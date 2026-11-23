@@ -125,13 +125,6 @@
     // Older name, still read: radio.url.
     "radio.stations.url": "",
 
-    // Address of the soundboard pad layout.
-    "soundboard.layout.url": "configuration/soundboard-layout.jsonc",
-
-    // Address of the older soundboard sound list; empty: the list bundled with the client.
-    // Older name, still read: soundboard.url.
-    "soundboard.sounds.url": "",
-
     // Base for a pad given by a relative url instead of a classname; empty uses asset.url.
     "soundboard.url.prefix": "",
 

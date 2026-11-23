@@ -266,7 +266,7 @@ export const SoundboardContentView: FC<SoundboardContentViewProps> = ({
                     </div>
                 )}
 
-                {rightsOnly && <div className="text-center text-[10px] text-black/60">{LocalizeText('soundboard.room.mode.rights')}</div>}
+                {rightsOnly && <div className="text-center text-[10px] text-black/60">{LocalizeText('soundboard.room.rights_only')}</div>}
 
                 <div className="text-center text-[10px] text-black/45">{LocalizeText('soundboard.hint')}</div>
             </div>

@@ -2,7 +2,6 @@ import {
     GetSessionDataManager,
     GetSoundManager,
     ISoundboardSound,
-    loadGamedata,
     SoundboardPlayComposer,
     SoundboardPlayDeniedEvent,
     SoundboardPlayEvent,
@@ -12,23 +11,14 @@ import {
 } from '@octane/renderer';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
-import { DispatchUiEvent, GetConfigurationValue, GetRenamedConfigurationValue, LocalizeText, NotificationBubbleType, SendMessageComposer } from '../../api';
+import { DispatchUiEvent, LocalizeText, NotificationBubbleType, SendMessageComposer } from '../../api';
 import { SoundboardRoomMessageEvent } from '../../events';
 import { useMessageEvent } from '../events';
 import { useNotificationActions } from '../notification';
 import { loadFavoriteIds, saveFavoriteIds, toggleFavoriteId } from './soundboardFavorites';
 import { addSilencedUserId, loadSilencedUserIds, saveSilencedUserIds } from './soundboardSilencedUsers';
 import { useSoundboardFeedStore } from './soundboardFeedStore';
-import { normalizeLegacySoundboardCatalog } from './soundboardLegacyCatalog';
-import {
-    DisplaySoundboardSound,
-    mergeSoundboardPresentation,
-    normalizeSoundboardLayout,
-    pushRecentSound,
-    SoundboardCategory,
-    SoundboardLayout,
-    soundboardPlayOptions
-} from './soundboardPresentation';
+import { DisplaySoundboardSound, mergeSoundboardPresentation, pushRecentSound, soundboardPlayOptions } from './soundboardPresentation';
 import { getRemainingCooldownSeconds, remainingPadCooldowns, shouldStartOwnCooldown } from './soundboardUi.helpers';
 import { resolveSoundboardSoundUrl } from './soundboardUrl';
 import { useSoundboardManifest } from './useSoundboardManifest';
@@ -44,7 +34,7 @@ const deniedReasonText: Record<number, string> = {
     4: 'soundboard.error.rights_required'
 };
 
-export type ClientSoundboardSound = DisplaySoundboardSound & { local?: boolean };
+export type ClientSoundboardSound = DisplaySoundboardSound;
 
 // The server ignores a second mode change within a second without answering it, so the
 // client spaces them out and sends only the last one.
@@ -54,8 +44,6 @@ export const useSoundboardState = () => {
     const [roomMode, setRoomModeState] = useState(0);
     const enabled = roomMode > 0;
     const [serverSounds, setServerSounds] = useState<ISoundboardSound[]>([]);
-    const [legacySounds, setLegacySounds] = useState<ISoundboardSound[]>([]);
-    const [layout, setLayout] = useState<SoundboardLayout>(() => normalizeSoundboardLayout(null));
     const [recentSoundIds, setRecentSoundIds] = useState<number[]>([]);
     const [cooldownRemainingSeconds, setCooldownRemainingSeconds] = useState(0);
     const [cooldownTotalSeconds, setCooldownTotalSeconds] = useState(0);
@@ -64,7 +52,6 @@ export const useSoundboardState = () => {
     const silencedUserIdsRef = useRef(silencedUserIds);
     const cooldownSecondsRef = useRef(0);
     const cooldownUntilRef = useRef(0);
-    const legacyLoadStartedRef = useRef(false);
     const knownRoomModeRef = useRef<number | null>(null);
     // The mode this player asked for and the server has not answered yet; null when none.
     const [requestedRoomMode, setRequestedRoomMode] = useState<number | null>(null);
@@ -219,73 +206,12 @@ export const useSoundboardState = () => {
         []
     );
 
-    useEffect(() => {
-        if (!enabled) return;
-
-        let cancelled = false;
-        const url = GetConfigurationValue<string>('soundboard.layout.url') || 'configuration/soundboard-layout.jsonc';
-
-        void loadGamedata<unknown>(url)
-            .then((value) => {
-                if (!cancelled) setLayout(normalizeSoundboardLayout(value));
-            })
-            .catch(() => {
-                if (!cancelled) setLayout(normalizeSoundboardLayout(null));
-            });
-
-        return () => {
-            cancelled = true;
-        };
-    }, [enabled]);
-
-    useEffect(() => {
-        if (!enabled || serverSounds.length || legacyLoadStartedRef.current) return;
-
-        legacyLoadStartedRef.current = true;
-        let cancelled = false;
-        const url =
-            GetRenamedConfigurationValue<string>('soundboard.sounds.url', 'soundboard.url', '') || 'configuration/soundboard-sounds.jsonc';
-
-        void loadGamedata<unknown>(url)
-            .then((value) => {
-                if (!cancelled) setLegacySounds(normalizeLegacySoundboardCatalog(value));
-            })
-            .catch(() => {
-                if (!cancelled) setLegacySounds([]);
-            });
-
-        return () => {
-            cancelled = true;
-        };
-    }, [enabled, serverSounds.length]);
-
-    const sounds = useMemo<ClientSoundboardSound[]>(() => {
-        if (serverSounds.length) return mergeSoundboardPresentation(serverSounds, layout, manifest);
-
-        return mergeSoundboardPresentation(legacySounds, layout, manifest).map((sound) => ({ ...sound, local: true }));
-    }, [serverSounds, legacySounds, layout, manifest]);
-
-    // Categories declared in the layout file win on label; the manifest fills
-    // in any the hotel has not named.
-    const categories = useMemo<SoundboardCategory[]>(() => {
-        const seen = new Set(layout.categories.map((category) => category.id));
-
-        return [...layout.categories, ...manifest.categories.filter((category) => !seen.has(category.id))];
-    }, [layout.categories, manifest.categories]);
+    const sounds = useMemo<ClientSoundboardSound[]>(() => mergeSoundboardPresentation(serverSounds, manifest), [serverSounds, manifest]);
+    const categories = manifest.categories;
 
     const play = useCallback(
         (sound: ClientSoundboardSound) => {
             if (!sound) return;
-
-            if (sound.local) {
-                void GetSoundManager()
-                    .playSoundboard(resolveSoundboardSoundUrl(sound, manifestRef.current), soundboardPlayOptions(sound))
-                    .then((played) => {
-                        if (!played) showSingleBubble(LocalizeText('soundboard.error.audio'), NotificationBubbleType.SOUNDBOARD);
-                    });
-                setRecentSoundIds((current) => pushRecentSound(current, sound.id));
-                return;
-            }
 
             const now = Date.now();
             const remainingSeconds = getRemainingCooldownSeconds(cooldownUntilRef.current, now);
@@ -358,15 +284,12 @@ export const useSoundboardState = () => {
         knownRoomModeRef.current = null;
         setRoomModeState(0);
         setServerSounds([]);
-        setLegacySounds([]);
-        setLayout(normalizeSoundboardLayout(null));
         setRecentSoundIds([]);
         setCooldownRemainingSeconds(0);
         setCooldownTotalSeconds(0);
         useSoundboardFeedStore.getState().clear();
         cooldownUntilRef.current = 0;
         cooldownSecondsRef.current = 0;
-        legacyLoadStartedRef.current = false;
         if (roomModeTimerRef.current !== null) window.clearTimeout(roomModeTimerRef.current);
         roomModeTimerRef.current = null;
         awaitingRoomModeRef.current = false;

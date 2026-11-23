@@ -1,10 +1,11 @@
 /* @vitest-environment jsdom */
 
 import { SoundboardPlayDeniedEvent, SoundboardPlayEvent, SoundboardSettingsEvent } from '@octane/renderer';
-import { act, renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { NotificationBubbleType } from '../../api/notification/NotificationBubbleType';
 import { useSoundboardFeedStore } from './soundboardFeedStore';
+import { normalizeSoundboardManifest } from './soundboardManifest';
 import { ROOM_MODE_MIN_INTERVAL_MS, useSoundboardState } from './useSoundboard';
 
 const mocks = vi.hoisted(() => ({
@@ -226,27 +227,27 @@ describe('useSoundboardState', () => {
         });
     });
 
-    it('keeps the JSON and JSONC catalog fallback local-only', async () => {
-        mocks.loadGamedata.mockImplementation(async (url: string) =>
-            url.includes('layout')
-                ? {}
-                : {
-                      sounds: [{ id: 11, name: 'Local click', url: 'sounds/soundboard/click.ogg' }]
-                  }
-        );
-        const { result } = renderHook(() => useSoundboardState());
+    it('shows only the pads the server sends, presented from the manifest, and fetches no other list', () => {
+        mocks.manifest = normalizeSoundboardManifest({
+            categories: [{ id: 'fx', label: 'Effects' }],
+            soundboard: [{ classname: 'bong', file: 'bong.ogg', category: 'fx', tone: 'gold' }]
+        });
 
-        act(() =>
-            mocks.handlers.get(SoundboardSettingsEvent)?.({
-                getParser: () => ({ enabled: true, roomMode: 1, cooldownSeconds: 30, sounds: [] })
-            })
-        );
+        try {
+            const { result } = renderHook(() => useSoundboardState());
 
-        await waitFor(() => expect(result.current.sounds).toEqual([expect.objectContaining({ id: 11, name: 'Local click', local: true })]));
-        act(() => result.current.play(result.current.sounds[0]));
+            act(() =>
+                mocks.handlers.get(SoundboardSettingsEvent)?.({
+                    getParser: () => ({ enabled: true, roomMode: 1, cooldownSeconds: 30, sounds: [{ id: 4, name: 'Bong', url: '', classname: 'bong' }] })
+                })
+            );
 
-        expect(mocks.playSoundboard).toHaveBeenCalledWith('sounds/soundboard/click.ogg', { gain: 1 });
-        expect(mocks.sendMessage).toHaveBeenCalledTimes(0);
+            expect(result.current.sounds).toEqual([expect.objectContaining({ id: 4, name: 'Bong', categoryId: 'fx', tone: 'gold' })]);
+            expect(result.current.categories).toEqual([{ id: 'fx', label: 'Effects' }]);
+            expect(mocks.loadGamedata).not.toHaveBeenCalled();
+        } finally {
+            mocks.manifest = { categories: [], byClassname: new Map() };
+        }
     });
 
     describe('a play announced by the server', () => {

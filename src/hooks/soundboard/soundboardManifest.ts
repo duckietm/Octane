@@ -89,8 +89,8 @@ export const normalizeSoundboardManifest = (input: unknown): SoundboardManifest 
             const id = candidate.id.trim();
             const label = candidate.label.trim();
 
-            // `all` and `recent` are the two built-in tabs; a manifest may not shadow them.
-            if (!id || !label || id === 'all' || id === 'recent' || categoryIds.has(id)) continue;
+            // `all`, `recent` and `favorites` are the built-in tabs; a manifest may not shadow them.
+            if (!id || !label || id === 'all' || id === 'recent' || id === 'favorites' || categoryIds.has(id)) continue;
 
             categoryIds.add(id);
             categories.push({ id, label });

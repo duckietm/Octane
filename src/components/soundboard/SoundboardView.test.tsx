@@ -52,12 +52,12 @@ describe('SoundboardContentView', () => {
     test('says so when only people with rights may play', () => {
         renderContent([], { rightsOnly: true });
 
-        expect(screen.getByText('soundboard.room.mode.rights')).toBeInTheDocument();
+        expect(screen.getByText('soundboard.room.rights_only')).toBeInTheDocument();
 
         cleanup();
         renderContent([]);
 
-        expect(screen.queryByText('soundboard.room.mode.rights')).toBeNull();
+        expect(screen.queryByText('soundboard.room.rights_only')).toBeNull();
     });
 
     test('puts the favourites on the shelf, or the recent sounds when there are none, and hides it while searching', () => {
