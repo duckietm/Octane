@@ -19,6 +19,8 @@ export interface SoundboardManifestEntry {
     group: string;
     /** Level relative to the player's soundboard volume, above 0 and at most 1. */
     gain: number;
+    /** Where this entry's file lives, `%file%` standing for it; absent means `soundboard.asset.url`. */
+    fileTemplate?: string;
 }
 
 export interface SoundboardManifest {
@@ -49,6 +51,30 @@ const readGain = (value: unknown): number => (typeof value === 'number' && value
  */
 const CLASSNAME_PATTERN = /^[a-z0-9_-]{1,64}$/;
 const GROUP_PATTERN = /^[a-z0-9_-]{1,32}$/;
+
+/**
+ * The hotel's manifest first; the one bundled with the client fills in what it lacks,
+ * so a pad of the default catalog still plays on a hotel that never installed the assets.
+ */
+export const mergeSoundboardManifests = (primary: SoundboardManifest, fallback: SoundboardManifest): SoundboardManifest => {
+    const categoryIds = new Set(primary.categories.map((category) => category.id));
+    const byClassname = new Map(primary.byClassname);
+
+    for (const [classname, entry] of fallback.byClassname) {
+        if (!byClassname.has(classname)) byClassname.set(classname, entry);
+    }
+
+    return {
+        categories: [...primary.categories, ...fallback.categories.filter((category) => !categoryIds.has(category.id))],
+        byClassname
+    };
+};
+
+/** Gives every entry of a manifest the same file location. */
+export const withFileTemplate = (manifest: SoundboardManifest, fileTemplate: string): SoundboardManifest => ({
+    categories: manifest.categories,
+    byClassname: new Map([...manifest.byClassname].map(([classname, entry]) => [classname, { ...entry, fileTemplate }]))
+});
 
 export const normalizeSoundboardManifest = (input: unknown): SoundboardManifest => {
     if (!isRecord(input)) return EMPTY_SOUNDBOARD_MANIFEST;

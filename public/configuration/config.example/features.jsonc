@@ -111,9 +111,11 @@
     // Radio stations and the soundboard.
 
     // Soundboard clip address, %file% is the file; empty: nitro-assets/sounds/soundboard/%file%.
+    // A relative address is read from the page, like the manifest; asset.url is not put in front.
     "soundboard.asset.url": "",
 
     // Address of the sound manifest; empty: nitro-assets/gamedata/SoundData.json.
+    // The client also carries sounds/soundboard/SoundData.json, which fills in any pad this one lacks.
     "soundboard.manifest.url": "",
 
     // Shows the radio player (not on touch devices).
@@ -130,7 +132,7 @@
     // Older name, still read: soundboard.url.
     "soundboard.sounds.url": "",
 
-    // Base for relative soundboard clip addresses; empty uses asset.url.
+    // Base for a pad given by a relative url instead of a classname; empty uses asset.url.
     "soundboard.url.prefix": "",
 
 

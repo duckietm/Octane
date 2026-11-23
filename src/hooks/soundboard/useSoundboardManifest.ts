@@ -2,9 +2,13 @@ import { loadGamedata } from '@octane/renderer';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { GetConfigurationValue } from '../../api';
-import { EMPTY_SOUNDBOARD_MANIFEST, normalizeSoundboardManifest, SoundboardManifest } from './soundboardManifest';
+import { EMPTY_SOUNDBOARD_MANIFEST, mergeSoundboardManifests, normalizeSoundboardManifest, SoundboardManifest, withFileTemplate } from './soundboardManifest';
 
 const DEFAULT_MANIFEST_URL = 'nitro-assets/gamedata/SoundData.json';
+
+// The default catalog ships with the client, so its pads play even where the hotel's assets lack them.
+const BUNDLED_MANIFEST_URL = 'sounds/soundboard/SoundData.json';
+const BUNDLED_FILE_TEMPLATE = 'sounds/soundboard/%file%';
 
 /**
  * Loads `gamedata/SoundData.json`, the asset pipeline's view of the soundboard.
@@ -34,9 +38,14 @@ const useSoundboardManifestState = () => {
             setLoaded(true);
         };
 
-        void loadGamedata<unknown>(url)
-            .then((value) => apply(normalizeSoundboardManifest(value)))
-            .catch(() => apply(EMPTY_SOUNDBOARD_MANIFEST));
+        const load = (source: string) =>
+            loadGamedata<unknown>(source)
+                .then(normalizeSoundboardManifest)
+                .catch(() => EMPTY_SOUNDBOARD_MANIFEST);
+
+        void Promise.all([load(url), load(BUNDLED_MANIFEST_URL)]).then(([hotel, bundled]) =>
+            apply(mergeSoundboardManifests(hotel, withFileTemplate(bundled, BUNDLED_FILE_TEMPLATE)))
+        );
 
         return () => {
             cancelled = true;
