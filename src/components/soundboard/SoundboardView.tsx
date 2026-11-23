@@ -33,6 +33,8 @@ interface SoundboardContentViewProps {
     cooldownRemainingSeconds?: number;
     cooldownTotalSeconds?: number;
     playingSoundId?: number | null;
+    /** Seconds left on each pad held by its own cooldown, by sound id. */
+    padCooldowns?: Record<number, number>;
     silencedCount?: number;
     rightsOnly?: boolean;
     onPlay: (sound: DisplaySoundboardSound) => void;
@@ -49,6 +51,7 @@ export const SoundboardContentView: FC<SoundboardContentViewProps> = ({
     cooldownRemainingSeconds = 0,
     cooldownTotalSeconds = 0,
     playingSoundId = null,
+    padCooldowns = {},
     silencedCount = 0,
     rightsOnly = false,
     onPlay,
@@ -107,7 +110,7 @@ export const SoundboardContentView: FC<SoundboardContentViewProps> = ({
 
             if (/^[0-9]$/.test(event.key)) {
                 const sound = pageSounds[(Number(event.key) + 9) % 10];
-                if (!sound || isCoolingDown) return;
+                if (!sound || isCoolingDown || padCooldowns[sound.id]) return;
 
                 event.preventDefault();
                 onPlay(sound);
@@ -183,6 +186,7 @@ export const SoundboardContentView: FC<SoundboardContentViewProps> = ({
                         sounds={shelfSounds}
                         disabled={isCoolingDown}
                         playingSoundId={playingSoundId}
+                        padCooldowns={padCooldowns}
                         onPlay={onPlay}
                     />
                 )}
@@ -223,7 +227,8 @@ export const SoundboardContentView: FC<SoundboardContentViewProps> = ({
                                 hotkey={String((index + 1) % 10)}
                                 favorite={favoriteSet.has(sound.id)}
                                 playing={sound.id === playingSoundId}
-                                disabled={isCoolingDown}
+                                disabled={isCoolingDown || !!padCooldowns[sound.id]}
+                                cooldownSeconds={padCooldowns[sound.id]}
                                 onPlay={onPlay}
                                 onToggleFavorite={onToggleFavorite}
                             />
@@ -282,6 +287,7 @@ export const SoundboardView: FC<{}> = () => {
         isCoolingDown,
         cooldownRemainingSeconds,
         cooldownTotalSeconds,
+        padCooldowns,
         play,
         toggleFavorite,
         restoreSilencedUsers,
@@ -364,6 +370,7 @@ export const SoundboardView: FC<{}> = () => {
             cooldownRemainingSeconds={cooldownRemainingSeconds}
             cooldownTotalSeconds={cooldownTotalSeconds}
             playingSoundId={playingSoundId}
+            padCooldowns={padCooldowns}
             silencedCount={silencedUserIds.length}
             rightsOnly={roomMode === 2}
             onPlay={play}

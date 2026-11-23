@@ -29,7 +29,7 @@ import {
     SoundboardLayout,
     soundboardPlayOptions
 } from './soundboardPresentation';
-import { getRemainingCooldownSeconds, shouldStartOwnCooldown } from './soundboardUi.helpers';
+import { getRemainingCooldownSeconds, remainingPadCooldowns, shouldStartOwnCooldown } from './soundboardUi.helpers';
 import { resolveSoundboardSoundUrl } from './soundboardUrl';
 import { useSoundboardManifest } from './useSoundboardManifest';
 
@@ -45,6 +45,10 @@ const deniedReasonText: Record<number, string> = {
 };
 
 export type ClientSoundboardSound = DisplaySoundboardSound & { local?: boolean };
+
+// The server ignores a second mode change within a second without answering it, so the
+// client spaces them out and sends only the last one.
+export const ROOM_MODE_MIN_INTERVAL_MS = 1_100;
 
 export const useSoundboardState = () => {
     const [roomMode, setRoomModeState] = useState(0);
@@ -62,6 +66,16 @@ export const useSoundboardState = () => {
     const cooldownUntilRef = useRef(0);
     const legacyLoadStartedRef = useRef(false);
     const knownRoomModeRef = useRef<number | null>(null);
+    // The mode this player asked for and the server has not answered yet; null when none.
+    const [requestedRoomMode, setRequestedRoomMode] = useState<number | null>(null);
+    const requestedRoomModeRef = useRef<number | null>(null);
+    const roomModeSentAtRef = useRef(0);
+    const awaitingRoomModeRef = useRef(false);
+    const roomModeTimerRef = useRef<number | null>(null);
+    // Pads held by their own cooldown: sound id -> end of the wait, and the seconds left for the view.
+    const padCooldownUntilRef = useRef(new Map<number, number>());
+    const [padCooldowns, setPadCooldowns] = useState<Record<number, number>>({});
+    const lastRequestedSoundIdRef = useRef<number | null>(null);
     const { showSingleBubble } = useNotificationActions();
     const { manifest, manifestRef } = useSoundboardManifest();
 
@@ -77,14 +91,27 @@ export const useSoundboardState = () => {
         (event: SoundboardSettingsEvent) => {
             const parser = event.getParser();
             const previousMode = knownRoomModeRef.current;
+            const answersOwnRequest = awaitingRoomModeRef.current && requestedRoomModeRef.current === parser.roomMode;
             knownRoomModeRef.current = parser.roomMode;
             cooldownSecondsRef.current = Math.max(0, parser.cooldownSeconds);
             setRoomModeState(parser.roomMode);
             setServerSounds(parser.sounds);
 
-            // Only a change made while the player is in the room is news; the first packet of a room is not.
+            // A request already sent is answered by this packet, applied or refused; one still waiting to go stays.
+            if (roomModeTimerRef.current === null) {
+                awaitingRoomModeRef.current = false;
+                requestedRoomModeRef.current = null;
+                setRequestedRoomMode(null);
+            }
+
+            // The catalog may have changed, and a changed pad cooldown ends every wait on it.
+            padCooldownUntilRef.current.clear();
+            setPadCooldowns({});
+
+            // Only a change made while the player is in the room is news; the first packet of a room is not,
+            // and neither is the confirmation of the change this player made.
             const noticeKey = roomModeNoticeKeys[parser.roomMode];
-            if (previousMode !== null && previousMode !== parser.roomMode && noticeKey) {
+            if (previousMode !== null && previousMode !== parser.roomMode && noticeKey && !answersOwnRequest) {
                 showSingleBubble(LocalizeText(noticeKey), NotificationBubbleType.SOUNDBOARD);
             }
         },
@@ -107,9 +134,16 @@ export const useSoundboardState = () => {
                 return;
             }
 
-            // This pad is held, the others are not: tell the player, but leave the panel unlocked.
+            // This pad is held, the others are not: lock that pad alone until its wait ends.
             if (parser.reason === 5) {
                 const seconds = Math.max(1, parser.remainingSeconds);
+                const soundId = lastRequestedSoundIdRef.current;
+
+                if (soundId !== null) {
+                    const now = Date.now();
+                    padCooldownUntilRef.current.set(soundId, now + seconds * 1_000);
+                    setPadCooldowns(remainingPadCooldowns(padCooldownUntilRef.current, now));
+                }
                 showSingleBubble(LocalizeText('soundboard.error.pad_cooldown', ['seconds'], [seconds.toString()]), NotificationBubbleType.SOUNDBOARD);
                 return;
             }
@@ -167,6 +201,23 @@ export const useSoundboardState = () => {
 
         return () => window.clearInterval(timer);
     }, [isCoolingDown]);
+
+    const hasHeldPads = Object.keys(padCooldowns).length > 0;
+
+    useEffect(() => {
+        if (!hasHeldPads) return;
+
+        const timer = window.setInterval(() => setPadCooldowns(remainingPadCooldowns(padCooldownUntilRef.current, Date.now())), 250);
+
+        return () => window.clearInterval(timer);
+    }, [hasHeldPads]);
+
+    useEffect(
+        () => () => {
+            if (roomModeTimerRef.current !== null) window.clearTimeout(roomModeTimerRef.current);
+        },
+        []
+    );
 
     useEffect(() => {
         if (!enabled) return;
@@ -236,13 +287,21 @@ export const useSoundboardState = () => {
                 return;
             }
 
-            const remainingSeconds = getRemainingCooldownSeconds(cooldownUntilRef.current, Date.now());
+            const now = Date.now();
+            const remainingSeconds = getRemainingCooldownSeconds(cooldownUntilRef.current, now);
             if (remainingSeconds > 0) {
                 setCooldownRemainingSeconds(remainingSeconds);
                 showCooldownBubble(remainingSeconds);
                 return;
             }
 
+            const padSeconds = getRemainingCooldownSeconds(padCooldownUntilRef.current.get(sound.id) ?? 0, now);
+            if (padSeconds > 0) {
+                showSingleBubble(LocalizeText('soundboard.error.pad_cooldown', ['seconds'], [padSeconds.toString()]), NotificationBubbleType.SOUNDBOARD);
+                return;
+            }
+
+            lastRequestedSoundIdRef.current = sound.id;
             SendMessageComposer(new SoundboardPlayComposer(sound.id));
         },
         [showCooldownBubble, showSingleBubble]
@@ -273,10 +332,23 @@ export const useSoundboardState = () => {
         SendMessageComposer(new SoundboardRequestSettingsComposer());
     }, []);
 
+    // The room keeps the mode the server reports; until it answers, the choice shows as requested.
     const setRoomMode = useCallback((mode: number) => {
-        knownRoomModeRef.current = mode;
-        setRoomModeState(mode);
-        SendMessageComposer(new SoundboardSetEnabledComposer(mode));
+        requestedRoomModeRef.current = mode;
+        setRequestedRoomMode(mode);
+
+        const send = () => {
+            roomModeTimerRef.current = null;
+            roomModeSentAtRef.current = Date.now();
+            awaitingRoomModeRef.current = true;
+            SendMessageComposer(new SoundboardSetEnabledComposer(requestedRoomModeRef.current ?? mode));
+        };
+
+        if (roomModeTimerRef.current !== null) return;
+
+        const wait = roomModeSentAtRef.current + ROOM_MODE_MIN_INTERVAL_MS - Date.now();
+        if (wait > 0) roomModeTimerRef.current = window.setTimeout(send, wait);
+        else send();
     }, []);
 
     const setRoomEnabled = useCallback((value: boolean) => setRoomMode(value ? 1 : 0), [setRoomMode]);
@@ -295,11 +367,21 @@ export const useSoundboardState = () => {
         cooldownUntilRef.current = 0;
         cooldownSecondsRef.current = 0;
         legacyLoadStartedRef.current = false;
+        if (roomModeTimerRef.current !== null) window.clearTimeout(roomModeTimerRef.current);
+        roomModeTimerRef.current = null;
+        awaitingRoomModeRef.current = false;
+        requestedRoomModeRef.current = null;
+        setRequestedRoomMode(null);
+        padCooldownUntilRef.current.clear();
+        setPadCooldowns({});
+        lastRequestedSoundIdRef.current = null;
     }, []);
 
     return {
         enabled,
         roomMode,
+        requestedRoomMode,
+        padCooldowns,
         sounds,
         categories,
         recentSoundIds,

@@ -11,6 +11,8 @@ interface SoundboardPadViewProps {
     hotkey?: string;
     favorite?: boolean;
     playing?: boolean;
+    /** Seconds left before this pad may be played again; shown in place of its key. */
+    cooldownSeconds?: number;
     onToggleFavorite?: (sound: DisplaySoundboardSound) => void;
 }
 
@@ -38,7 +40,7 @@ export const SoundboardPadIcon: FC<{ tone: SoundboardTone; playing?: boolean; cl
     </NativeTextTree>
 );
 
-export const SoundboardPadView: FC<SoundboardPadViewProps> = ({ sound, disabled, onPlay, hotkey, favorite = false, playing = false, onToggleFavorite }) => {
+export const SoundboardPadView: FC<SoundboardPadViewProps> = ({ sound, disabled, onPlay, hotkey, favorite = false, playing = false, cooldownSeconds = 0, onToggleFavorite }) => {
     const toggleFavorite = (event: MouseEvent) => {
         if (!onToggleFavorite) return;
 
@@ -62,7 +64,13 @@ export const SoundboardPadView: FC<SoundboardPadViewProps> = ({ sound, disabled,
                 <SoundboardPadIcon tone={sound.tone} playing={playing} />
                 <span className="soundboard-pad__name">{sound.name}</span>
                 {favorite && <span aria-hidden="true" className="soundboard-pad__star">★</span>}
-                {hotkey && <span aria-hidden="true" className="soundboard-pad__key">{hotkey}</span>}
+                {cooldownSeconds > 0 ? (
+                    <span className="soundboard-pad__key" data-testid="soundboard-pad-cooldown">
+                        {cooldownSeconds}s
+                    </span>
+                ) : (
+                    hotkey && <span aria-hidden="true" className="soundboard-pad__key">{hotkey}</span>
+                )}
             </BaseButton></Hint>
         </NativeTextTree>
     );
