@@ -5,6 +5,8 @@ import { RENTABLE_SPACE_ERROR_TEXTS, useFurnitureRentableSpaceWidget } from '../
 import '../../../../css/room/RoomWidgetsSweepAir.css';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldRentableSpaceView } from './handheld/HandheldFurniCardViews';
 
 const errorText = (code: number) => {
     const entry = RENTABLE_SPACE_ERROR_TEXTS.get(code);
@@ -25,9 +27,29 @@ export const FurnitureRentableSpaceView: FC<{}> = () => {
         onClose = null
     } = useFurnitureRentableSpaceWidget();
 
+    const isHandheld = useIsHandheld();
+
     if (!isOpen || !status) return null;
 
     const rentErrorText = rentView && rentView.errorCode ? errorText(rentView.errorCode) : '';
+
+    if (isHandheld)
+        return (
+            <HandheldRentableSpaceView
+                canCancelRent={canCancelRent}
+                errorText={errorCode > 0 ? errorText(errorCode) || ' ' : ''}
+                price={status.price}
+                rentEnabled={!!rentView?.rentEnabled}
+                rentErrorText={rentErrorText}
+                rented={status.rented}
+                renterName={status.renterName}
+                timeRemaining={formatQuestWaitTime(status.timeRemaining)}
+                title={localizeWithFallback('rentablespace.widget.title', 'For rent')}
+                onCancelRent={cancelRent}
+                onClose={onClose}
+                onRent={rent}
+            />
+        );
 
     return (
         <NativeTextTree>

@@ -5,6 +5,8 @@ import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../
 import { useHelp } from '../../../hooks';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldSanctionLine, HandheldSanctionStatusView } from './HandheldHelpStatusViews';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 
 const SERVER_DATE = /^\w{3} (\w{3}) (\d{1,2}) (\d{2}:\d{2}:\d{2}) [A-Z]{2,5} (\d{4})$/;
@@ -22,6 +24,7 @@ export const formatServerDate = (text: string): string => {
 
 export const SanctionSatusView: FC<{}> = (props) => {
     const { sanctionInfo = null, setSanctionInfo = null } = useHelp();
+    const isHandheld = useIsHandheld();
 
     const sanctionLocalization = (param: string, sanctionName: string, length?: number) => {
         let localizationName = `help.sanction.${param}`;
@@ -48,6 +51,39 @@ export const SanctionSatusView: FC<{}> = (props) => {
     };
 
     if (!sanctionInfo) return null;
+
+    if (isHandheld) {
+        // The same lines as the desktop window below, in the same order and under the same conditions.
+        const empty = sanctionInfo.sanctionReason === 'cfh.reason.EMPTY';
+        const lines: HandheldSanctionLine[] = [];
+
+        if (empty) lines.push({ text: LocalizeText('help.sanction.current.none'), look: 'strong' });
+        else {
+            if (sanctionInfo.probationHoursLeft > 0 || sanctionInfo.isSanctionActive) lines.push({ text: LocalizeText('help.sanction.probation.reminder'), look: 'strong' });
+            lines.push({
+                text: `${LocalizeText('help.sanction.last.sanction')} ${sanctionLocalization('current', sanctionInfo.sanctionName, sanctionInfo.sanctionLengthHours)}`,
+                look: sanctionInfo.isSanctionNew ? 'alert' : 'strong'
+            });
+            lines.push({ text: `${LocalizeText('generic.start.time')} ${formatServerDate(sanctionInfo.sanctionCreationTime)}` });
+            lines.push({ text: `${LocalizeText('generic.reason')} ${sanctionInfo.sanctionReason}` });
+            lines.push({ text: `${LocalizeText('help.sanction.probation.days.left')} ${Math.trunc(sanctionInfo.probationHoursLeft / 24) + 1}` });
+        }
+        if (sanctionInfo.hasCustomMute && !sanctionInfo.isSanctionActive) lines.push({ text: LocalizeText('help.sanction.custom.mute'), look: 'strong' });
+        if (sanctionInfo.tradeLockExpiryTime && sanctionInfo.tradeLockExpiryTime.length > 0)
+            lines.push({ text: `${LocalizeText('trade.locked.until')} ${formatServerDate(sanctionInfo.tradeLockExpiryTime)}`, look: 'strong' });
+        if (!empty) lines.push({ text: sanctionLocalization('next', sanctionInfo.nextSanctionName, sanctionInfo.nextSanctionLengthHours) });
+
+        return (
+            <HandheldSanctionStatusView
+                faqLabel={LocalizeText('help.main.faq.link.text')}
+                lines={lines}
+                okLabel={localizeWithFallback('generic.got.it', 'Got it')}
+                title={LocalizeText('help.sanction.info.title')}
+                onClose={() => setSanctionInfo(null)}
+                onFaq={() => CreateLinkEvent('habbopages/help')}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

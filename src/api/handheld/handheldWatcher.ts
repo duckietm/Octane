@@ -6,11 +6,15 @@ import { HandheldForce, HandheldLayout, parseHandheldForce, resolveHandheldLayou
 export const HANDHELD_QUERY_PARAM = 'handheld';
 export const HANDHELD_FORCE_STORAGE_KEY = 'octane.handheld.force';
 export const HANDHELD_CONFIG_KEY = 'ui.handheld.enabled';
+/** Frosted (backdrop-blurred) glass on the phone HUD, drawers and panels; off by default, it costs GPU time every room frame. */
+export const HANDHELD_GLASS_BLUR_CONFIG_KEY = 'ui.handheld.glass.blur';
 
 /** The attribute on <html> the handheld stylesheet keys on: `portrait` / `landscape`, absent on desktop. */
 export const HANDHELD_ROOT_ATTRIBUTE = 'data-handheld';
 export const HANDHELD_KEYBOARD_ATTRIBUTE = 'data-handheld-keyboard';
 export const HANDHELD_KEYBOARD_PROPERTY = '--octane-keyboard-inset';
+/** `blur` on <html> while the phone layout is on and ui.handheld.glass.blur asks for the frosted glass (HandheldTokens.css). */
+export const HANDHELD_GLASS_ATTRIBUTE = 'data-handheld-glass';
 
 const TEXT_INPUT_TYPES = new Set(['text', 'search', 'email', 'url', 'tel', 'number', 'password', '']);
 
@@ -46,6 +50,14 @@ const readEnabled = (): boolean => {
     }
 };
 
+const readGlassBlur = (): boolean => {
+    try {
+        return GetConfigurationValue<boolean>(HANDHELD_GLASS_BLUR_CONFIG_KEY, false) === true;
+    } catch {
+        return false;
+    }
+};
+
 const matches = (query: string): boolean => {
     try {
         return !!window.matchMedia?.(query).matches;
@@ -63,9 +75,12 @@ export const isTextFieldFocused = (element: Element | null = document.activeElem
 };
 
 /** Writes the layout onto <html>, so the stylesheet switches with no React render in between. */
-export const applyHandheldRootAttributes = (root: HTMLElement, layout: HandheldLayout): void => {
+export const applyHandheldRootAttributes = (root: HTMLElement, layout: HandheldLayout, glassBlur = false): void => {
     if (layout.active) root.setAttribute(HANDHELD_ROOT_ATTRIBUTE, layout.orientation);
     else root.removeAttribute(HANDHELD_ROOT_ATTRIBUTE);
+
+    if (layout.active && glassBlur) root.setAttribute(HANDHELD_GLASS_ATTRIBUTE, 'blur');
+    else root.removeAttribute(HANDHELD_GLASS_ATTRIBUTE);
 };
 
 const applyKeyboard = (root: HTMLElement, inset: number): void => {
@@ -87,6 +102,7 @@ export const startHandheldWatcher = (): (() => void) => {
     const root = document.documentElement;
     const enabled = readEnabled();
     const forced = readForce();
+    const glassBlur = readGlassBlur();
     const store = useHandheldStore.getState();
 
     const measureLayout = () => {
@@ -100,7 +116,7 @@ export const startHandheldWatcher = (): (() => void) => {
         });
 
         store.setLayout(layout);
-        applyHandheldRootAttributes(root, layout);
+        applyHandheldRootAttributes(root, layout, glassBlur);
 
         return layout;
     };

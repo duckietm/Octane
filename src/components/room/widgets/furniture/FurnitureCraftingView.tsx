@@ -17,6 +17,8 @@ import { canCraftMixerVerdict, countInMixer, CraftingMixerVerdict, MIXER_CAPACIT
 import '../../../../css/room/FurniWindowsCAir.css';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldCraftingAction, HandheldCraftingNeededTile, HandheldCraftingView } from './handheld/HandheldCraftingView';
 
 /** The official info texts of the free mixer, with English for a hotel whose texts lack them. */
 const MIXER_INFO: Record<CraftingMixerVerdict, [key: string, fallback: string]> = {
@@ -78,7 +80,87 @@ export const FurnitureCraftingView: FC<{}> = (props) => {
         setWaitingToConfirm(false);
     }, [selectedRecipe]);
 
+    const isHandheld = useIsHandheld();
+
     if (objectId === -1) return null;
+
+    if (isHandheld) {
+        const mixerOk = canCraftMixerVerdict(mixerVerdict?.verdict ?? null);
+        const needed: HandheldCraftingNeededTile[] = [];
+
+        for (const ingredient of requiredIngredients ?? []) {
+            const ingredientData = ingredients.find((i) => i.name === ingredient.itemName);
+
+            for (let i = 0; i < ingredient.count; i++)
+                needed.push({ key: `${ingredient.itemName}:${i}`, iconUrl: ingredientData?.iconUrl ?? '', missing: (ingredientData?.count ?? 0) - i <= 0 });
+        }
+
+        // The same texts, colours and rules as the desktop's button under the mixer or the recipe.
+        let action: HandheldCraftingAction = null;
+
+        if (selectedRecipe)
+            action = {
+                label: LocalizeText(!isOwner ? 'crafting.btn.notowner' : !canCraft ? 'crafting.status.recipe.incomplete' : waitingToConfirm ? 'generic.confirm' : 'crafting.btn.craft'),
+                disabled: !isOwner || !canCraft || isCrafting,
+                tone: !isOwner || !canCraft ? 'danger' : waitingToConfirm ? 'warning' : isCrafting ? 'plain' : 'primary',
+                busy: isCrafting,
+                onClick: tryCraft
+            };
+        else if (mixerItems.length)
+            action = {
+                label: !isOwner
+                    ? LocalizeText('crafting.btn.notowner')
+                    : mixerOk
+                      ? LocalizeText('crafting.btn.craft')
+                      : localizeWithFallback('crafting.status.mixer.notavailable', 'Not available'),
+                disabled: !isOwner || isCrafting || !mixerOk,
+                tone: !isOwner || !mixerOk ? 'danger' : isCrafting ? 'plain' : 'primary',
+                busy: isCrafting,
+                onClick: craftMixer
+            };
+
+        return (
+            <HandheldCraftingView
+                action={action}
+                ingredients={ingredients.map((item) => {
+                    const available = item.count - countInMixer(item.name, mixerItems);
+
+                    return {
+                        key: item.name,
+                        name: item.name,
+                        iconUrl: item.iconUrl,
+                        available,
+                        canAdd: isOwner && !isCrafting && available > 0 && mixerItems.length < MIXER_CAPACITY
+                    };
+                })}
+                mixer={mixerItems.map((item) => ({ key: item.inventoryId, name: item.name, iconUrl: item.iconUrl }))}
+                mixerBusy={isCrafting}
+                mixerText={
+                    mixerVerdict
+                        ? localizeWithFallback(MIXER_INFO[mixerVerdict.verdict][0], MIXER_INFO[mixerVerdict.verdict][1], ['number'], [mixerVerdict.count.toString()])
+                        : ''
+                }
+                needed={needed}
+                recipes={recipes.map((item) => ({ key: item.name, name: item.localizedName || item.name, iconUrl: item.iconUrl }))}
+                result={selectedRecipe ? { name: selectedRecipe.localizedName, iconUrl: selectedRecipe.iconUrl } : null}
+                selectedRecipe={selectedRecipe?.name ?? null}
+                startText={LocalizeText('crafting.info.start')}
+                work={selectedRecipe ? 'recipe' : mixerItems.length ? 'mixer' : 'start'}
+                onAdd={(name) => {
+                    const item = ingredients.find((entry) => entry.name === name);
+
+                    if (item) addToMixer(item);
+                }}
+                onClose={onClose}
+                onRemove={(inventoryId) => removeFromMixer(Number(inventoryId))}
+                onSelectRecipe={(name) => {
+                    const recipe = recipes.find((entry) => entry.name === name);
+
+                    if (recipe) selectRecipe(recipe);
+                }}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

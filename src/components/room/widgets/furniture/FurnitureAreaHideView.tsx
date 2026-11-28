@@ -7,6 +7,8 @@ import '../../../../css/room/FurniWindowsCAir.css';
 import { Native0Button, Native0Checkbox } from '../../../mod-tools/native/NativeWindow0';
 import { Native3Frame } from '../../../mod-tools/native/NativeWindow3';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldAreaHideView } from './handheld/HandheldAreaHideView';
 
 // AIR layout area_hide_ui: a 292x334 frame style 3 in 0x67a3bf with its content at the frame margins (6, 25).
 const WIDTH = 292;
@@ -76,10 +78,33 @@ export const FurnitureAreaHideView: FC<{}> = () => {
         onClose = null
     } = useFurnitureAreaHideWidget();
     const [selectWidth, setSelectWidth] = useState(0);
+    const isHandheld = useIsHandheld();
 
     if (objectId === -1) return null;
 
     const { optionsDisabled, selectDisabled, clearDisabled } = getAreaHideControlState(isOn, selecting, selectionActive);
+
+    if (isHandheld)
+        return (
+            <HandheldAreaHideView
+                clearDisabled={clearDisabled}
+                invisibility={invisibility}
+                inverted={inverted}
+                isOn={isOn}
+                optionsDisabled={optionsDisabled}
+                selectDisabled={selectDisabled}
+                selecting={selecting}
+                wallItems={wallItems}
+                onClear={clearSelection}
+                onClose={onClose}
+                onInverted={(value) => setInverted(value)}
+                onInvisibility={(value) => setInvisibility(value)}
+                onSelect={startSelecting}
+                onStopSelecting={stopSelecting}
+                onToggle={toggleOnOff}
+                onWallItems={(value) => setWallItems(value)}
+            />
+        );
 
     return (
         <DraggableWindow

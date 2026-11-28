@@ -4,7 +4,7 @@ import { GetConfiguration } from '@octane/renderer';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useHandheldStore } from '../../state/handheldStore';
 import { DESKTOP_LAYOUT } from './handheldLayout';
-import { HANDHELD_FORCE_STORAGE_KEY, HANDHELD_ROOT_ATTRIBUTE, startHandheldWatcher } from './handheldWatcher';
+import { HANDHELD_FORCE_STORAGE_KEY, HANDHELD_GLASS_ATTRIBUTE, HANDHELD_GLASS_BLUR_CONFIG_KEY, HANDHELD_ROOT_ATTRIBUTE, startHandheldWatcher } from './handheldWatcher';
 
 const setViewport = (width: number, height: number) => {
     vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(width);
@@ -25,6 +25,7 @@ afterEach(() => {
     setQuery('');
     vi.restoreAllMocks();
     document.documentElement.removeAttribute(HANDHELD_ROOT_ATTRIBUTE);
+    document.documentElement.removeAttribute(HANDHELD_GLASS_ATTRIBUTE);
 });
 
 describe('startHandheldWatcher', () => {
@@ -59,6 +60,33 @@ describe('startHandheldWatcher', () => {
 
         expect(window.localStorage.getItem(HANDHELD_FORCE_STORAGE_KEY)).toBeNull();
         expect(document.documentElement.hasAttribute(HANDHELD_ROOT_ATTRIBUTE)).toBe(false);
+    });
+
+    it('leaves the frosted glass off on a phone unless the hotel asks for it', () => {
+        setViewport(390, 844);
+        setQuery('?handheld=on');
+        stop = startHandheldWatcher();
+
+        expect(document.documentElement.hasAttribute(HANDHELD_GLASS_ATTRIBUTE)).toBe(false);
+    });
+
+    it('puts the frosted glass on for a phone when ui.handheld.glass.blur is on, and never on the desktop', () => {
+        const config = { getValue: (key: string, fallback: unknown) => (key === HANDHELD_GLASS_BLUR_CONFIG_KEY ? true : fallback) } as never;
+
+        vi.mocked(GetConfiguration).mockReturnValueOnce(config).mockReturnValueOnce(config);
+        setViewport(390, 844);
+        setQuery('?handheld=on');
+        stop = startHandheldWatcher();
+
+        expect(document.documentElement.getAttribute(HANDHELD_GLASS_ATTRIBUTE)).toBe('blur');
+
+        stop();
+        setQuery('?handheld=off');
+        vi.mocked(GetConfiguration).mockReturnValueOnce(config).mockReturnValueOnce(config);
+        setViewport(1280, 800);
+        stop = startHandheldWatcher();
+
+        expect(document.documentElement.hasAttribute(HANDHELD_GLASS_ATTRIBUTE)).toBe(false);
     });
 
     it('stays off when the hotel turned ui.handheld.enabled off', () => {

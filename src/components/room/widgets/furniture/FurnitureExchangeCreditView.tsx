@@ -5,11 +5,30 @@ import { useFurnitureExchangeWidget } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsBAir.css';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldExchangeCreditView } from './handheld/HandheldFurniCardViews';
 
 export const FurnitureExchangeCreditView: FC<{}> = (props) => {
     const { objectId = -1, value = 0, isNft = false, onClose = null, redeem = null } = useFurnitureExchangeWidget();
 
+    const isHandheld = useIsHandheld();
+
     if (objectId === -1) return null;
+
+    if (isHandheld)
+        return (
+            <HandheldExchangeCreditView
+                description={
+                    isNft
+                        ? localizeWithFallback('nft.creditfurni.redeem.description', `This item contains ${value} emeralds.`, ['value'], [value.toString()])
+                        : LocalizeText('creditfurni.description', ['credits'], [value.toString()])
+                }
+                prompt={isNft ? localizeWithFallback('nft.creditfurni.redeem.prompt', 'Do you want to redeem it for emeralds?') : LocalizeText('creditfurni.prompt')}
+                title={LocalizeText('catalog.redeem.dialog.title')}
+                onClose={onClose}
+                onRedeem={redeem}
+            />
+        );
 
     return (
         <NativeTextTree>

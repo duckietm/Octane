@@ -13,6 +13,8 @@ import { useMessageEvent } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsBAir.css';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldMysteryBoxView } from './handheld/HandheldMysteryBoxView';
 
 interface FurnitureMysteryBoxOpenDialogViewProps {
     ownerId: number;
@@ -33,6 +35,7 @@ export const FurnitureMysteryBoxOpenDialogView: FC<FurnitureMysteryBoxOpenDialog
     const { ownerId = -1 } = props;
     const [mode, setMode] = useState<ViewMode>(ViewMode.HIDDEN);
     const [prizeData, setPrizeData] = useState<PrizeData>(undefined);
+    const isHandheld = useIsHandheld();
 
     const close = () => {
         if (mode === ViewMode.WAITING) SendMessageComposer(new MysteryBoxWaitingCanceledMessageComposer(ownerId));
@@ -58,6 +61,19 @@ export const FurnitureMysteryBoxOpenDialogView: FC<FurnitureMysteryBoxOpenDialog
     const isOwner = GetSessionDataManager().userId === ownerId;
 
     if (mode === ViewMode.HIDDEN) return null;
+
+    if (isHandheld) {
+        if (mode === ViewMode.PRIZE && !prizeData) return null;
+
+        return (
+            <HandheldMysteryBoxView
+                prize={prizeData ? <LayoutPrizeProductImageView classId={prizeData.classId} productType={prizeData.contentType} /> : null}
+                role={isOwner ? 'owner' : 'other'}
+                waiting={mode === ViewMode.WAITING}
+                onClose={close}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

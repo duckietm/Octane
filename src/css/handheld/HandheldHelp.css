@@ -1,0 +1,1361 @@
+/*
+ * Phone help and reporting, in the Octane handheld look (HandheldTokens.css). The help centre and the report flow are one
+ * sheet (HandheldSheetFrame via HandheldHelpSheet): the centre as cards of big rows, each report step a page with the step
+ * indicator under the header and Back / Continue in a bar at the bottom. The Habbo Way, the safety booklet and the quiz are
+ * sheets of their own; my reports, the sanction status, the Guardians' notices and the name change are centred cards
+ * (HandheldCenterCard). Everything is scoped to :root[data-handheld], which only a phone-sized touch device gets.
+ */
+
+/* ---------------------------------------------------------------- sheet and pages */
+
+:root[data-handheld] .octane-handheld-help .octane-handheld-sheet__body {
+    padding: 0;
+}
+
+:root[data-handheld] .octane-handheld-help__page {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+:root[data-handheld] .octane-handheld-help__scroll {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    box-sizing: border-box;
+    gap: var(--hh-space-3);
+    min-width: 0;
+    min-height: 0;
+    padding: var(--hh-space-3) var(--hh-space-3) var(--hh-space-4);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+}
+
+:root[data-handheld] .octane-handheld-help__scroll > * {
+    flex: none;
+}
+
+/* The page's own content: a column of cards. */
+:root[data-handheld] .octane-handheld-help__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-help__content > * {
+    flex: none;
+}
+
+/* On its side a report step reads as two columns: what the step asks at the left, the answer at the right. */
+:root[data-handheld='landscape'] .octane-handheld-help__scroll:has(> .octane-handheld-help__intro) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--hh-space-4);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-help__scroll > .octane-handheld-help__intro {
+    position: sticky;
+    top: 0;
+    flex: 0 0 34%;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-help__scroll > .octane-handheld-help__content {
+    flex: 1 1 0;
+}
+
+:root[data-handheld] .octane-handheld-help__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-1);
+}
+
+:root[data-handheld] .octane-handheld-help__title {
+    margin: 0;
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-xl);
+    font-weight: 700;
+    line-height: 22px;
+}
+
+:root[data-handheld] .octane-handheld-help__lead {
+    margin: 0;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+}
+
+:root[data-handheld] .octane-handheld-help__empty {
+    margin: 0;
+    padding: var(--hh-space-4);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-panel);
+    color: var(--hh-air-text-muted);
+    text-align: center;
+}
+
+/* The bar at the bottom of a page: Back and the main action, clear of the home indicator. */
+:root[data-handheld] .octane-handheld-help__bar {
+    display: flex;
+    flex: none;
+    gap: var(--hh-space-2);
+    padding: var(--hh-space-2) var(--hh-space-3) calc(var(--hh-space-2) + var(--octane-safe-bottom, 0px));
+    border-top: 1px solid var(--hh-air-box);
+    background: var(--hh-air-panel);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-help__bar {
+    justify-content: flex-end;
+    padding-right: calc(var(--hh-space-3) + var(--octane-safe-right, 0px));
+}
+
+:root[data-handheld='landscape'] .octane-handheld-help__bar .octane-handheld-help__button.is-wide {
+    flex: 0 1 280px;
+}
+
+/* ---------------------------------------------------------------- step indicator */
+
+:root[data-handheld] .octane-handheld-help__steps {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 6px;
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border-bottom: 1px solid var(--hh-air-box);
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-help__steps {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--hh-space-3);
+    padding: 6px var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-help__steps-label {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-2);
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    font-weight: 700;
+    line-height: 16px;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-help__steps-icon {
+    max-width: 24px;
+    max-height: 20px;
+}
+
+:root[data-handheld] .octane-handheld-help__steps-track {
+    display: flex;
+    flex: 1 1 auto;
+    gap: var(--hh-space-1);
+}
+
+:root[data-handheld] .octane-handheld-help__steps-segment {
+    flex: 1 1 0;
+    height: 6px;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-box);
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-help__steps-segment[data-state='done'] {
+    background: var(--hh-air-track-blue);
+}
+
+:root[data-handheld] .octane-handheld-help__steps-segment[data-state='current'] {
+    background: var(--hh-air-count-yellow);
+}
+
+/* The quiz: one bar filled as far as the question on screen. */
+:root[data-handheld] .octane-handheld-help__bar-track {
+    position: relative;
+    display: block;
+    flex: 1 1 auto;
+    height: 10px;
+    overflow: hidden;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-white);
+    box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+:root[data-handheld] .octane-handheld-help__bar-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--hh-fill);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-count-green);
+    transition: width var(--hh-fast) var(--hh-ease);
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+:root[data-handheld] .octane-handheld-help__button {
+    position: relative;
+    display: inline-flex;
+    flex: 0 1 auto;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    gap: var(--hh-space-2);
+    min-width: 88px;
+    height: var(--hh-touch);
+    margin: 0;
+    padding: 0 var(--hh-space-4);
+    overflow: hidden;
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+    color: var(--hh-air-blue-deep);
+    cursor: pointer;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: background-color var(--hh-fast) var(--hh-ease), opacity var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-help__button.is-wide {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-help__button:active {
+    background: var(--hh-air-cream);
+}
+
+:root[data-handheld] .octane-handheld-help__button[data-tone='primary'] {
+    border-color: var(--hh-air-green-border);
+    background: var(--hh-primary);
+    box-shadow: var(--hh-shadow-primary);
+    color: var(--hh-on-primary);
+}
+
+:root[data-handheld] .octane-handheld-help__button[data-tone='primary']:active {
+    background: var(--hh-primary-pressed);
+}
+
+:root[data-handheld] .octane-handheld-help__button[data-tone='danger'] {
+    border-color: var(--hh-air-red-deep);
+    background: var(--hh-dismiss);
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-help__button[data-tone='danger']:active {
+    background: var(--hh-air-red-deep);
+}
+
+/* "Get help now!" on the red emergency card: the white button. */
+:root[data-handheld] .octane-handheld-help__button[data-tone='alarm'] {
+    border-color: var(--hh-air-red-deep);
+    background: var(--hh-air-white);
+    color: var(--hh-air-red);
+}
+
+:root[data-handheld] .octane-handheld-help__button:disabled {
+    box-shadow: none;
+    cursor: default;
+    filter: grayscale(0.6);
+    opacity: 0.45;
+}
+
+:root[data-handheld] .octane-handheld-help__count {
+    flex: none;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    box-sizing: border-box;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-white);
+    color: var(--hh-air-green-deep);
+    font-size: var(--hh-size-s);
+    line-height: 22px;
+}
+
+/* A small pill inside a card (another user, another category, a suggested name). */
+:root[data-handheld] .octane-handheld-help__chip {
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    height: 36px;
+    margin: 0;
+    padding: 0 var(--hh-space-3);
+    border: 1px solid var(--hh-air-track-medium);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-white);
+    color: var(--hh-air-blue-deep);
+    cursor: pointer;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+/* The pill is 36 px; the finger gets 44. */
+:root[data-handheld] .octane-handheld-help__chip::after {
+    content: "";
+    position: absolute;
+    inset: -4px 0;
+}
+
+:root[data-handheld] .octane-handheld-help__chip:active {
+    background: var(--hh-air-track-active);
+}
+
+:root[data-handheld] .octane-handheld-help__chip.is-suggestion {
+    height: var(--hh-touch);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-l);
+    font-weight: 400;
+}
+
+:root[data-handheld] .octane-handheld-help__chip.is-suggestion::after {
+    content: none;
+}
+
+:root[data-handheld] .octane-handheld-help__chevron {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: var(--hh-air-box-line);
+    stroke-width: 2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------------------------------------------------------------- cards and rows */
+
+:root[data-handheld] .octane-handheld-help__section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+:root[data-handheld] .octane-handheld-help__caption {
+    margin: 0;
+    padding: 0 var(--hh-space-1);
+    color: var(--hh-air-text-muted);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 16px;
+    text-transform: uppercase;
+}
+
+:root[data-handheld] .octane-handheld-help__card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-help__card > * + * {
+    border-top: 1px solid var(--hh-air-cream);
+}
+
+:root[data-handheld] .octane-handheld-help__row {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    gap: var(--hh-space-3);
+    width: 100%;
+    min-height: 64px;
+    margin: 0;
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border: 0;
+    background: var(--hh-air-white);
+    color: var(--hh-air-text);
+    cursor: pointer;
+    text-align: left;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-help__row.is-category {
+    min-height: 52px;
+}
+
+:root[data-handheld] .octane-handheld-help__row:active {
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-help__row:disabled {
+    cursor: default;
+    opacity: 0.45;
+}
+
+:root[data-handheld] .octane-handheld-help__row-picture {
+    display: flex;
+    flex: 0 0 48px;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    overflow: hidden;
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-help__row-picture img {
+    max-width: 44px;
+    max-height: 44px;
+    object-fit: contain;
+}
+
+:root[data-handheld] .octane-handheld-help__row-picture[data-kind='glyph'] {
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-track-blue);
+}
+
+:root[data-handheld] .octane-handheld-help__row-picture svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: var(--hh-on-dark);
+    stroke-width: 1.4px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+:root[data-handheld] .octane-handheld-help__row-text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-help__row-title {
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+}
+
+:root[data-handheld] .octane-handheld-help__row-sub {
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+}
+
+/* ---------------------------------------------------------------- help centre */
+
+:root[data-handheld] .octane-handheld-help__index {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-4);
+}
+
+/* On its side the cards stand in two columns. */
+:root[data-handheld='landscape'] .octane-handheld-help__index {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--hh-space-3) var(--hh-space-4);
+}
+
+:root[data-handheld] .octane-handheld-help__emergency {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+    padding: var(--hh-space-3);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-dismiss);
+    box-shadow: var(--hh-shadow-card);
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-help__emergency .octane-handheld-help__button {
+    flex: none;
+}
+
+:root[data-handheld] .octane-handheld-help__emergency-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-help__emergency-title {
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-xl);
+    font-weight: 700;
+    line-height: 22px;
+}
+
+:root[data-handheld] .octane-handheld-help__emergency-sub {
+    color: var(--hh-on-dark-muted);
+    font-size: var(--hh-size-s);
+}
+
+/* ---------------------------------------------------------------- checks, radios */
+
+:root[data-handheld] .octane-handheld-help__check {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-height: var(--hh-touch);
+    cursor: pointer;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-help__check.is-row {
+    min-height: 52px;
+    padding: var(--hh-space-2) var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-help__check.is-row[data-checked='true'] {
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-help__check.is-light {
+    padding: 0 var(--hh-space-1);
+    font-size: var(--hh-size-m);
+}
+
+:root[data-handheld] .octane-handheld-help__chat-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] :is(.octane-handheld-help, .octane-handheld-help-card) .octane-checkbox,
+:root[data-handheld] :is(.octane-handheld-help, .octane-handheld-help-card) .octane-radio {
+    position: relative;
+    flex: 0 0 24px;
+    box-sizing: border-box;
+    width: 24px;
+    min-width: 24px;
+    height: 24px;
+    margin: 0;
+    border: 2px solid var(--hh-air-border);
+    background: var(--hh-air-white);
+    transition: background-color var(--hh-fast) var(--hh-ease), border-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] :is(.octane-handheld-help, .octane-handheld-help-card) .octane-checkbox {
+    border-radius: 6px;
+}
+
+:root[data-handheld] :is(.octane-handheld-help, .octane-handheld-help-card) .octane-radio {
+    border-radius: var(--hh-radius-pill);
+}
+
+:root[data-handheld] :is(.octane-handheld-help, .octane-handheld-help-card) .octane-checkbox[data-checked] {
+    border-color: var(--hh-air-blue-deep);
+    background: var(--hh-air-blue-deep);
+}
+
+:root[data-handheld] :is(.octane-handheld-help, .octane-handheld-help-card) .octane-checkbox[data-checked]::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 6px;
+    width: 6px;
+    height: 11px;
+    border: solid var(--hh-on-dark);
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+}
+
+:root[data-handheld] :is(.octane-handheld-help, .octane-handheld-help-card) .octane-radio[data-checked] {
+    border-color: var(--hh-air-blue-deep);
+}
+
+:root[data-handheld] :is(.octane-handheld-help, .octane-handheld-help-card) .octane-radio[data-checked]::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-blue-deep);
+}
+
+/* On the red card the box is white with a red tick. */
+:root[data-handheld] .octane-handheld-help__check.is-light .octane-checkbox {
+    border-color: var(--hh-air-white);
+}
+
+:root[data-handheld] .octane-handheld-help__check.is-light .octane-checkbox[data-checked] {
+    border-color: var(--hh-air-white);
+    background: var(--hh-air-white);
+}
+
+:root[data-handheld] .octane-handheld-help__check.is-light .octane-checkbox[data-checked]::after {
+    border-color: var(--hh-air-red);
+}
+
+:root[data-handheld] :is(.octane-handheld-help, .octane-handheld-help-card) :is(.octane-checkbox, .octane-radio):focus-visible {
+    outline: var(--hh-focus-on-paper);
+    outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- report steps */
+
+:root[data-handheld] .octane-handheld-help__head {
+    position: relative;
+    display: flex;
+    flex: 0 0 40px;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-track-medium);
+}
+
+:root[data-handheld] .octane-handheld-help__user {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    gap: var(--hh-space-3);
+    width: 100%;
+    min-height: 56px;
+    margin: 0;
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border: 0;
+    background: var(--hh-air-white);
+    color: var(--hh-air-text);
+    cursor: pointer;
+    text-align: left;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-help__user[data-pressed] {
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-help__user-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* The picked user's mark: a ring that fills. */
+:root[data-handheld] .octane-handheld-help__mark {
+    position: relative;
+    flex: 0 0 24px;
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--hh-air-border);
+    border-radius: var(--hh-radius-pill);
+    transition: border-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-help__user[data-pressed] .octane-handheld-help__mark {
+    border-color: var(--hh-air-blue-deep);
+    background: var(--hh-air-blue-deep);
+}
+
+:root[data-handheld] .octane-handheld-help__user[data-pressed] .octane-handheld-help__mark::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 6px;
+    width: 6px;
+    height: 11px;
+    border: solid var(--hh-on-dark);
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+}
+
+/* The user (or category) picked in the step before, with the way to pick another. */
+:root[data-handheld] .octane-handheld-help__picked {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-height: 56px;
+    box-sizing: border-box;
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-track-light);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-help__picked-text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+}
+
+:root[data-handheld] .octane-handheld-help__picked-text b {
+    overflow: hidden;
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-help__textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 168px;
+    margin: 0;
+    padding: var(--hh-space-3);
+    border: 1px solid var(--hh-air-border);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    color: var(--hh-air-text);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-field);
+    line-height: 22px;
+    resize: none;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-help__textarea {
+    min-height: 120px;
+}
+
+:root[data-handheld] .octane-handheld-help__textarea:focus {
+    border-color: var(--hh-air-blue);
+    outline: var(--hh-focus-on-paper);
+    outline-offset: 0;
+}
+
+:root[data-handheld] .octane-handheld-help__hint {
+    margin: calc(var(--hh-space-1) * -1) 0 0;
+    padding: 0 var(--hh-space-1);
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+}
+
+:root[data-handheld] .octane-handheld-help__hint[data-enough='true'] {
+    color: var(--hh-air-green-deep);
+}
+
+:root[data-handheld] .octane-handheld-help__card.is-summary {
+    padding: var(--hh-space-1) var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-help__summary-line {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--hh-space-2) 0;
+}
+
+:root[data-handheld] .octane-handheld-help__summary-label {
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+}
+
+:root[data-handheld] .octane-handheld-help__summary-value {
+    overflow-wrap: anywhere;
+    color: var(--hh-air-text);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    white-space: pre-wrap;
+}
+
+/* ---------------------------------------------------------------- centred cards (status, notices, name) */
+
+:root[data-handheld] .octane-handheld-help-card .octane-handheld-rx-card__body {
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-help-card.is-reports {
+    width: min(100%, 600px);
+}
+
+:root[data-handheld] .octane-handheld-help__report {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 6px;
+    padding: var(--hh-space-3);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-help__report-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-help__report-account {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-help__report-account b {
+    overflow: hidden;
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-help__report-label {
+    display: block;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+}
+
+:root[data-handheld] .octane-handheld-help__report-meta,
+:root[data-handheld] .octane-handheld-help__report-reason {
+    display: flex;
+    flex-direction: column;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-help__report-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hh-space-2);
+    padding-top: var(--hh-space-2);
+    border-top: 1px solid var(--hh-air-cream);
+}
+
+:root[data-handheld] .octane-handheld-help__report-outcome {
+    font-family: var(--hh-font-bold);
+    font-weight: 700;
+}
+
+:root[data-handheld] .octane-handheld-help__pill {
+    flex: none;
+    padding: 2px var(--hh-space-2);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-count-empty);
+    color: var(--hh-air-text);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    font-weight: 700;
+    line-height: 18px;
+}
+
+:root[data-handheld] .octane-handheld-help__pill[data-tone='pending'] {
+    background: var(--hh-air-count-yellow);
+}
+
+:root[data-handheld] .octane-handheld-help__pill[data-tone='decided'] {
+    background: var(--hh-air-count-green);
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-help__pill[data-tone='appealed'] {
+    background: var(--hh-air-track-blue);
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-help__lines {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-help__line {
+    margin: 0;
+    padding: 10px var(--hh-space-3);
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-help__line + .octane-handheld-help__line {
+    border-top: 1px solid var(--hh-air-cream);
+}
+
+:root[data-handheld] .octane-handheld-help__line:not([data-look='plain']) {
+    font-family: var(--hh-font-bold);
+    font-weight: 700;
+}
+
+:root[data-handheld] .octane-handheld-help__line[data-look='alert'] {
+    background: var(--hh-air-track-free);
+    color: var(--hh-air-red);
+}
+
+:root[data-handheld] .octane-handheld-help__notice {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-help__notice-picture {
+    flex: none;
+    max-width: 96px;
+    max-height: 110px;
+    object-fit: contain;
+}
+
+:root[data-handheld] .octane-handheld-help__notice-text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-help__notice-caption {
+    margin: 0;
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+}
+
+:root[data-handheld] .octane-handheld-help__notice-body {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-help__note {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-2);
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-track-tip);
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+}
+
+:root[data-handheld] .octane-handheld-help__note img {
+    flex: none;
+}
+
+:root[data-handheld] .octane-handheld-help__ticket {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+:root[data-handheld] .octane-handheld-help__ticket-user {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-3);
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-help__ticket-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+}
+
+:root[data-handheld] .octane-handheld-help__ticket-text b {
+    color: var(--hh-air-text);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    line-height: 20px;
+}
+
+/* The name change: the pages of the card, with their own actions at the bottom. */
+:root[data-handheld] .octane-handheld-help__name {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-help__info {
+    margin: 0;
+    padding: var(--hh-space-3);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-track-light);
+    color: var(--hh-air-blue-header);
+    text-align: center;
+}
+
+:root[data-handheld] .octane-handheld-help__name-current {
+    margin: 0;
+    padding: var(--hh-space-2) 0;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-help__name-new {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--hh-space-1);
+    padding: var(--hh-space-2) 0;
+    text-align: center;
+}
+
+:root[data-handheld] .octane-handheld-help__name-new b {
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-xl);
+    line-height: 22px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-help__field-row {
+    display: flex;
+    gap: var(--hh-space-2);
+    margin: 0;
+}
+
+:root[data-handheld] .octane-handheld-help__input {
+    flex: 1 1 auto;
+    box-sizing: border-box;
+    min-width: 0;
+    height: var(--hh-touch);
+    margin: 0;
+    padding: 0 var(--hh-space-3);
+    border: 1px solid var(--hh-air-border);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-white);
+    color: var(--hh-air-text);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-field);
+}
+
+:root[data-handheld] .octane-handheld-help__input:focus {
+    border-color: var(--hh-air-blue);
+    outline: var(--hh-focus-on-paper);
+    outline-offset: 0;
+}
+
+:root[data-handheld] .octane-handheld-help__notice-line {
+    margin: 0;
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-panel);
+    color: var(--hh-air-text-muted);
+    text-align: center;
+}
+
+:root[data-handheld] .octane-handheld-help__notice-line[data-tone='error'] {
+    background: var(--hh-air-red);
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-help__notice-line[data-tone='ok'] {
+    background: var(--hh-air-green-mid);
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-help__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-help__actions {
+    display: flex;
+    gap: var(--hh-space-2);
+    padding-top: var(--hh-space-1);
+}
+
+:root[data-handheld] .octane-handheld-help__actions > .octane-handheld-help__button,
+:root[data-handheld] .octane-handheld-rx-card__actions > .octane-handheld-help__button {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+/* ---------------------------------------------------------------- Habbo Way, safety booklet, quiz */
+
+:root[data-handheld] .octane-handheld-help__booklet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-help__dove {
+    flex: none;
+    max-width: 40px;
+    max-height: 32px;
+}
+
+:root[data-handheld] .octane-handheld-help__dots {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+:root[data-handheld] .octane-handheld-help__dots-label {
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    font-weight: 700;
+}
+
+:root[data-handheld] .octane-handheld-help__dots-row {
+    display: flex;
+    gap: var(--hh-space-1);
+}
+
+:root[data-handheld] .octane-handheld-help__dots-row > span {
+    flex: 1 1 0;
+    height: 6px;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-box);
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-help__dots-row > span[data-state='done'] {
+    background: var(--hh-air-track-blue);
+}
+
+:root[data-handheld] .octane-handheld-help__dots-row > span[data-state='current'] {
+    background: var(--hh-air-count-yellow);
+}
+
+:root[data-handheld] .octane-handheld-help__booklet {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+}
+
+/* On its side the picture stands at the left of the text. */
+:root[data-handheld='landscape'] .octane-handheld-help__booklet {
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+:root[data-handheld] .octane-handheld-help__booklet-picture {
+    display: block;
+    align-self: center;
+    max-width: 100%;
+    max-height: 180px;
+    object-fit: contain;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-help__booklet-picture {
+    flex: 0 0 auto;
+    max-width: 34%;
+    max-height: 200px;
+}
+
+:root[data-handheld] .octane-handheld-help__rules {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-help__rule {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--hh-space-1);
+    min-width: 0;
+    padding: var(--hh-space-3);
+    border-left: 4px solid var(--hh-air-track-blue);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-help__rule[data-tone='right'] {
+    border-left-color: var(--hh-air-count-green);
+}
+
+:root[data-handheld] .octane-handheld-help__rule[data-tone='wrong'] {
+    border-left-color: var(--hh-air-count-red);
+}
+
+:root[data-handheld] .octane-handheld-help__rule p {
+    margin: 0;
+    font-size: var(--hh-size-m);
+    line-height: 19px;
+}
+
+:root[data-handheld] .octane-handheld-help__rule-title {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-2);
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+}
+
+:root[data-handheld] .octane-handheld-help__rule-title img {
+    flex: none;
+}
+
+:root[data-handheld] .octane-handheld-help__tip {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--hh-space-2);
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-track-tip);
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+}
+
+:root[data-handheld] .octane-handheld-help__tip img {
+    flex: none;
+    margin-top: 1px;
+}
+
+:root[data-handheld] .octane-handheld-help__final {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--hh-space-3);
+    padding: var(--hh-space-2) 0;
+    text-align: center;
+}
+
+:root[data-handheld] .octane-handheld-help__final-picture {
+    max-width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-help__final-picture {
+    max-height: 130px;
+}
+
+:root[data-handheld] .octane-handheld-help__score {
+    margin: 0;
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 32px;
+}
+
+:root[data-handheld] .octane-handheld-help__final[data-tone='success'] .octane-handheld-help__score {
+    color: var(--hh-air-green-deep);
+}
+
+:root[data-handheld] .octane-handheld-help__question {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-help__question-picture {
+    flex: none;
+    max-width: 72px;
+    max-height: 72px;
+    object-fit: contain;
+}
+
+:root[data-handheld] .octane-handheld-help__answers {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-help__answers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* An answer: a big card the finger taps anywhere on; the chosen one is blue. */
+:root[data-handheld] .octane-handheld-help__answer {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-height: 56px;
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border: 2px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    cursor: pointer;
+    font-size: var(--hh-size-l);
+    line-height: 20px;
+    transition: background-color var(--hh-fast) var(--hh-ease), border-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-help__answer[data-checked='true'] {
+    border-color: var(--hh-air-blue-deep);
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-help__review {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: var(--hh-space-3);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-help__review p {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--hh-space-2);
+    margin: 0;
+}
+
+:root[data-handheld] .octane-handheld-help__review img {
+    flex: none;
+    max-width: 24px;
+    max-height: 24px;
+}
+
+:root[data-handheld] .octane-handheld-help__review-question {
+    font-family: var(--hh-font-bold);
+    font-weight: 700;
+}
+
+:root[data-handheld] .octane-handheld-help__review-answer {
+    color: var(--hh-air-red);
+}
+
+:root[data-handheld] .octane-handheld-help__review-explanation {
+    color: var(--hh-air-text-muted);
+}
+
+:root[data-handheld] .octane-handheld-help :where(button, label):focus-visible {
+    outline: var(--hh-focus-on-paper);
+    outline-offset: 2px;
+}

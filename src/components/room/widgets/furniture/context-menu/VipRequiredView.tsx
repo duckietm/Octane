@@ -5,6 +5,8 @@ import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../
 import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../../hooks/handheld/useHandheldLayout';
+import { HandheldVipRequiredView } from '../handheld/HandheldFurniConfirmViews';
 
 /** Which furni sent the user here: AIR's TYPE_VIPHOPPER uses `viphopper.*` texts, the HC gate `gate.*`. */
 export type VipRequiredKind = 'viphopper' | 'gate';
@@ -27,29 +29,46 @@ const text = (key: string): string => localizeWithFallback(key, FALLBACKS[key] ?
  * VIP benefits window (showVipBenefits). "Get HC" and the close button close the notification; the
  * benefits link leaves it open, as in AIR's eventProc.
  */
-export const VipRequiredView: FC<{ kind: VipRequiredKind; onClose: () => void }> = ({ kind, onClose }) => (
-    <NativeTextTree>
-        <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} classNames={['octane-vip-required']} frameStyle={3} isResizable={false} theme="primary-slim" uniqueKey="vip-required">
-            <OctaneCardHeaderView headerText={text('viprequired.header')} onCloseClick={onClose} />
-            <OctaneCardContentView classNames={['octane-vip-required-content']} overflow="hidden">
-                <span className="octane-vip-required-title">{text(`${kind}.viprequired.title`)}</span>
-                <span className="octane-vip-required-body" data-testid="vip-required-body">
-                    {text(`${kind}.viprequired.bodytext`)}
-                </span>
-                <span className="octane-vip-required-separator" aria-hidden="true" />
-                <BaseButton
-                    className="octane-vip-required-buy"
-                    onClick={() => {
-                        CreateLinkEvent('habboUI/open/hccenter');
-                        onClose();
-                    }}
-                >
-                    {text('viprequired.buy.vip')}
-                </BaseButton>
-                <BaseButton className="octane-vip-required-benefits" onClick={() => ShowVipBenefits()}>
-                    {text('viprequired.vip.benefits')}
-                </BaseButton>
-            </OctaneCardContentView>
-        </OctaneCardView>
-    </NativeTextTree>
-);
+export const VipRequiredView: FC<{ kind: VipRequiredKind; onClose: () => void }> = ({ kind, onClose }) => {
+    const isHandheld = useIsHandheld();
+    const buy = () => {
+        CreateLinkEvent('habboUI/open/hccenter');
+        onClose();
+    };
+
+    if (isHandheld) {
+        return (
+            <HandheldVipRequiredView
+                benefitsLabel={text('viprequired.vip.benefits')}
+                body={text(`${kind}.viprequired.bodytext`)}
+                buyLabel={text('viprequired.buy.vip')}
+                header={text('viprequired.header')}
+                title={text(`${kind}.viprequired.title`)}
+                onBenefits={() => ShowVipBenefits()}
+                onBuy={buy}
+                onClose={onClose}
+            />
+        );
+    }
+
+    return (
+        <NativeTextTree>
+            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} classNames={['octane-vip-required']} frameStyle={3} isResizable={false} theme="primary-slim" uniqueKey="vip-required">
+                <OctaneCardHeaderView headerText={text('viprequired.header')} onCloseClick={onClose} />
+                <OctaneCardContentView classNames={['octane-vip-required-content']} overflow="hidden">
+                    <span className="octane-vip-required-title">{text(`${kind}.viprequired.title`)}</span>
+                    <span className="octane-vip-required-body" data-testid="vip-required-body">
+                        {text(`${kind}.viprequired.bodytext`)}
+                    </span>
+                    <span className="octane-vip-required-separator" aria-hidden="true" />
+                    <BaseButton className="octane-vip-required-buy" onClick={buy}>
+                        {text('viprequired.buy.vip')}
+                    </BaseButton>
+                    <BaseButton className="octane-vip-required-benefits" onClick={() => ShowVipBenefits()}>
+                        {text('viprequired.vip.benefits')}
+                    </BaseButton>
+                </OctaneCardContentView>
+            </OctaneCardView>
+        </NativeTextTree>
+    );
+};

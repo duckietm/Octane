@@ -6,6 +6,8 @@ import { OctaneInput } from '../../../../layout';
 import { NameChangeLayoutViewProps } from './NameChangeView.types';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldNameChangeInputView, nameChangeFieldLabel } from './HandheldNameChangeViews';
 
 const AVAILABLE: number = 0;
 const TOO_SHORT: number = 2;
@@ -21,6 +23,7 @@ export const NameChangeInputView: FC<NameChangeLayoutViewProps> = (props) => {
     const [isChecking, setIsChecking] = useState<boolean>(false);
     const [errorCode, setErrorCode] = useState<string>(null);
     const [suggestions, setSuggestions] = useState<string[]>([]);
+    const isHandheld = useIsHandheld();
 
     const check = () => {
         if (newUsername === '') return;
@@ -68,6 +71,36 @@ export const NameChangeInputView: FC<NameChangeLayoutViewProps> = (props) => {
                 setErrorCode('change_not_allowed');
         }
     });
+
+    if (isHandheld) {
+        // The same notices as the desktop below: the rules until checked, then what is wrong, or that the name is free.
+        const notice = errorCode
+            ? { text: LocalizeText(`help.tutorial.name.${errorCode}`, ['name'], [newUsername]), tone: 'error' as const }
+            : canProceed
+              ? { text: LocalizeText('help.tutorial.name.available', ['name'], [newUsername]), tone: 'ok' as const }
+              : { text: LocalizeText('help.tutorial.name.info'), tone: 'info' as const };
+
+        return (
+            <HandheldNameChangeInputView
+                canProceed={canProceed}
+                checking={isChecking}
+                intro={LocalizeText('tutorial.name_change.info.select')}
+                labels={{
+                    check: LocalizeText('tutorial.name_change.check'),
+                    pick: LocalizeText('tutorial.name_change.pick'),
+                    cancel: LocalizeText('cancel'),
+                    field: nameChangeFieldLabel()
+                }}
+                name={newUsername}
+                notice={notice}
+                suggestions={suggestions ?? []}
+                onCancel={() => onAction('close')}
+                onCheck={check}
+                onName={handleUsernameChange}
+                onPick={() => onAction('confirmation', newUsername)}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

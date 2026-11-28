@@ -6,6 +6,8 @@ import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../
 import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../../hooks/handheld/useHandheldLayout';
+import { HandheldRespectFailedView } from '../handheld/HandheldFurniConfirmViews';
 
 /** Why the talent show refused the respect: the user is not on the stage, or the room has too small an audience. */
 export type RespectFailedKind = 'stage' | 'audience';
@@ -34,25 +36,42 @@ export const respectFailedBody = (kind: RespectFailedKind, minAudience: string |
  * and one button that closes it. AIR loads the pictures from the image library
  * (notifications/habbo_talent_show_<kind>.png); they ship with the client.
  */
-export const RespectFailedView: FC<{ kind: RespectFailedKind; onClose: () => void }> = ({ kind, onClose }) => (
-    <NativeTextTree>
-        <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} classNames={['octane-respect-failed']} frameStyle={3} isResizable={false} theme="primary-slim" uniqueKey="respect-failed">
-            <OctaneCardHeaderView
-                headerText={localizeWithFallback('respect.giving.failed.title', FALLBACKS['respect.giving.failed.title'])}
-                onCloseClick={onClose}
+export const RespectFailedView: FC<{ kind: RespectFailedKind; onClose: () => void }> = ({ kind, onClose }) => {
+    const isHandheld = useIsHandheld();
+
+    if (isHandheld) {
+        return (
+            <HandheldRespectFailedView
+                body={respectFailedBody(kind, GetConfigurationValue<string>('respect.talent.show.min.audience', ''))}
+                buttonLabel={localizeWithFallback('respect.giving.failed.button', FALLBACKS['respect.giving.failed.button'])}
+                caption={localizeWithFallback('respect.giving.failed.caption', FALLBACKS['respect.giving.failed.caption'])}
+                picture={PICTURES[kind]}
+                title={localizeWithFallback('respect.giving.failed.title', FALLBACKS['respect.giving.failed.title'])}
+                onClose={onClose}
             />
-            <OctaneCardContentView classNames={['octane-respect-failed-content']} overflow="hidden">
-                <div className="octane-respect-failed-caption">
-                    {localizeWithFallback('respect.giving.failed.caption', FALLBACKS['respect.giving.failed.caption'])}
-                </div>
-                <div className="octane-respect-failed-body" data-testid="respect-failed-body">
-                    {respectFailedBody(kind, GetConfigurationValue<string>('respect.talent.show.min.audience', ''))}
-                </div>
-                <img alt="" className="octane-respect-failed-picture" src={PICTURES[kind]} />
-                <BaseButton className="octane-respect-failed-close" onClick={onClose}>
-                    {localizeWithFallback('respect.giving.failed.button', FALLBACKS['respect.giving.failed.button'])}
-                </BaseButton>
-            </OctaneCardContentView>
-        </OctaneCardView>
-    </NativeTextTree>
-);
+        );
+    }
+
+    return (
+        <NativeTextTree>
+            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} classNames={['octane-respect-failed']} frameStyle={3} isResizable={false} theme="primary-slim" uniqueKey="respect-failed">
+                <OctaneCardHeaderView
+                    headerText={localizeWithFallback('respect.giving.failed.title', FALLBACKS['respect.giving.failed.title'])}
+                    onCloseClick={onClose}
+                />
+                <OctaneCardContentView classNames={['octane-respect-failed-content']} overflow="hidden">
+                    <div className="octane-respect-failed-caption">
+                        {localizeWithFallback('respect.giving.failed.caption', FALLBACKS['respect.giving.failed.caption'])}
+                    </div>
+                    <div className="octane-respect-failed-body" data-testid="respect-failed-body">
+                        {respectFailedBody(kind, GetConfigurationValue<string>('respect.talent.show.min.audience', ''))}
+                    </div>
+                    <img alt="" className="octane-respect-failed-picture" src={PICTURES[kind]} />
+                    <BaseButton className="octane-respect-failed-close" onClick={onClose}>
+                        {localizeWithFallback('respect.giving.failed.button', FALLBACKS['respect.giving.failed.button'])}
+                    </BaseButton>
+                </OctaneCardContentView>
+            </OctaneCardView>
+        </NativeTextTree>
+    );
+};

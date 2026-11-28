@@ -20,6 +20,8 @@ import { Select } from '../../../../common/Select';
 import '../../../../css/room/FurniWindowsCAir.css';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldRecolorView } from './handheld/HandheldFurniBoxViews';
 
 const WHITE = 0xffffff;
 
@@ -44,6 +46,7 @@ export const FurnitureRecolorView: FC = () =>
     const [, setTick] = useState(0);
     const [selected, setSelected] = useState(NO_RECOLOR);
     const [scope, setScope] = useState(RECOLOR_SCOPE_THIS);
+    const isHandheld = useIsHandheld();
 
     useEffect(() =>
     {
@@ -96,6 +99,38 @@ export const FurnitureRecolorView: FC = () =>
         setSelected(NO_RECOLOR);
     };
 
+    const scopeSelect = (
+        <Select className="form-select form-select-sm grow" value={scope} onChange={(event) => setScope(Number(event.target.value))}>
+            {RECOLOR_SCOPES.map((value) => (
+                <option key={value} value={value}>
+                    {localizeWithFallback(`furniture.recolor.scope.${value}`, SCOPE_FALLBACKS[value])}
+                </option>
+            ))}
+        </Select>
+    );
+    const applyDisabled = target === NO_RECOLOR || (target === current && scope === RECOLOR_SCOPE_THIS);
+
+    if (isHandheld) {
+        const toSwatches = (colors: number[]) => colors.map((color) => ({ color, css: ColorConverter.int2rgb(color), label: recolorHex(color) }));
+
+        return (
+            <HandheldRecolorView
+                after={<LayoutFurniImageView productClassId={typeId} productType="s" recolor={target === NO_RECOLOR ? WHITE : target} />}
+                applyDisabled={applyDisabled}
+                before={<LayoutFurniImageView productClassId={typeId} productType="s" recolor={current === NO_RECOLOR ? WHITE : current} />}
+                palette={toSwatches(palette)}
+                roomColors={toSwatches(roomColors)}
+                scope={scopeSelect}
+                scopeLabel={localizeWithFallback('furniture.recolor.scope', 'Apply to:')}
+                target={target}
+                title={localizeWithFallback('furniture.recolor.title', 'Recolor furniture')}
+                onApply={apply}
+                onClose={close}
+                onPick={setSelected}
+            />
+        );
+    }
+
     return (
         <NativeTextTree>
             <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} className="octane-furni-recolor" theme="primary-slim">
@@ -125,14 +160,8 @@ export const FurnitureRecolorView: FC = () =>
                         {localizeWithFallback('furniture.recolor.scope', 'Apply to:')}
                     </Text>
                     <div className="flex items-center gap-2">
-                        <Select className="form-select form-select-sm grow" value={scope} onChange={(event) => setScope(Number(event.target.value))}>
-                            {RECOLOR_SCOPES.map((value) => (
-                                <option key={value} value={value}>
-                                    {localizeWithFallback(`furniture.recolor.scope.${value}`, SCOPE_FALLBACKS[value])}
-                                </option>
-                            ))}
-                        </Select>
-                        <Button disabled={target === NO_RECOLOR || (target === current && scope === RECOLOR_SCOPE_THIS)} variant="success" onClick={apply}>
+                        {scopeSelect}
+                        <Button disabled={applyDisabled} variant="success" onClick={apply}>
                             {localizeWithFallback('furniture.recolor.apply', 'Apply')}
                         </Button>
                     </div>

@@ -12,6 +12,8 @@ import { Button, Column, LayoutAvatarImageView, OctaneCardContentView, OctaneCar
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useRoom } from '../../../../../hooks';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../../hooks/handheld/useHandheldLayout';
+import { HandheldPurchasableClothingConfirmView } from '../handheld/HandheldFurniConfirmViews';
 
 interface PurchasableClothingConfirmViewProps {
     objectId: number;
@@ -27,6 +29,7 @@ export const PurchasableClothingConfirmView: FC<PurchasableClothingConfirmViewPr
     const [gender, setGender] = useState<string>(AvatarFigurePartType.MALE);
     const [newFigure, setNewFigure] = useState<string>(null);
     const { roomSession = null } = useRoom();
+    const isHandheld = useIsHandheld();
 
     const useProduct = () => {
         SendMessageComposer(new RedeemItemClothingComposer(objectId));
@@ -74,6 +77,17 @@ export const PurchasableClothingConfirmView: FC<PurchasableClothingConfirmViewPr
     }, [roomSession, objectId, onClose]);
 
     if (mode === MODE_DEFAULT) return null;
+
+    if (isHandheld) {
+        return (
+            <HandheldPurchasableClothingConfirmView
+                figure={newFigure}
+                title={LocalizeText('useproduct.widget.title.bind_clothing')}
+                onCancel={onClose}
+                onConfirm={useProduct}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { ButtonHTMLAttributes, CSSProperties, PropsWithChildren } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -52,6 +52,7 @@ vi.mock('@octane/renderer', () => {
         ConditionDefinition,
         GetRoomEngine: () => ({ areaSelectionManager: { clearHighlight: vi.fn(), deactivate: vi.fn() } }),
         GetSessionDataManager: () => ({ getFloorItemData: () => mocks.floorItem }),
+        GetLocalizationManager: () => ({ getValueWithParameters: (key: string) => key }),
         Triggerable,
         TriggerDefinition,
         WiredActionDefinition,
@@ -121,6 +122,7 @@ vi.mock('./WiredFurniSelectorView', () => ({ WiredFurniSelectorView: () => null 
 
 import { TriggerDefinition, WiredActionDefinition, WiredVariableDefinition } from '@octane/renderer';
 import { WiredBaseView } from './WiredBaseView';
+import { useHandheldStore } from '../../../state/handheldStore';
 
 const openMenu = () => {
     const toggle = screen.getByRole('button', { name: 'Menu' });
@@ -360,5 +362,147 @@ describe('WiredBaseView active box', () => {
         expect(mocks.activeWired).toEqual([77]);
         unmount();
         expect(mocks.activeWired).toEqual([]);
+    });
+});
+
+describe('WiredBaseView on a phone', () => {
+    beforeEach(() => {
+        for (const value of Object.values(mocks.wired)) if (typeof value === 'function' && 'mockReset' in value) (value as ReturnType<typeof vi.fn>).mockReset();
+        mocks.wired.clipboardEntry = null;
+        mocks.wired.furniIds = [];
+        mocks.wired.pasteIntoMode = false;
+        mocks.roomSettings.canModify = true;
+        mocks.links.length = 0;
+        if (!document.getElementById('draggable-windows-container')) {
+            const container = document.createElement('div');
+
+            container.id = 'draggable-windows-container';
+            document.body.appendChild(container);
+        }
+        act(() => useHandheldStore.setState({ layout: { active: true, orientation: 'portrait' } as never }));
+    });
+
+    afterEach(() => {
+        cleanup();
+        act(() => useHandheldStore.setState({ layout: { active: false, orientation: 'portrait' } as never }));
+    });
+
+    const openPhoneMenu = () => {
+        const toggle = screen.getByRole('button', { name: 'Menu' });
+
+        fireEvent.pointerDown(toggle);
+        fireEvent.mouseDown(toggle);
+        fireEvent.mouseUp(toggle);
+        fireEvent.click(toggle);
+    };
+
+    it('is a docked sheet with the box name, not the scaled desktop window', () => {
+        render(
+            <WiredBaseView hasSpecialInput={false} requiresFurni={0} save={vi.fn()} wiredType="action">
+                <span>box controls</span>
+            </WiredBaseView>
+        );
+
+        expect(screen.queryByTestId('wired-window')).toBeNull();
+        const sheet = screen.getByTestId('wired-phone-sheet');
+
+        expect(sheet.closest('.draggable-window')).toHaveAttribute('data-window-key', 'octane-wired');
+        expect(within(sheet).getByText('EFFECT')).toBeInTheDocument();
+        expect(within(sheet).getByText('Toggle state')).toBeInTheDocument();
+        expect(within(sheet).getByText('box controls')).toBeInTheDocument();
+        // The controls keep the classes their desktop rules are scoped to.
+        expect(within(sheet).getByText('box controls').closest('.octane-wired.octane-wired--style-illumina')).not.toBeNull();
+    });
+
+    it('saves and cancels with the desktop handlers, and Save is off without modify rights', () => {
+        const save = vi.fn();
+        const { unmount } = render(<WiredBaseView hasSpecialInput={false} requiresFurni={0} save={save} wiredType="action" />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'wiredfurni.ready' }));
+        expect(save).toHaveBeenCalledTimes(1);
+        expect(mocks.wired.saveWired).toHaveBeenCalledTimes(1);
+
+        fireEvent.click(screen.getByRole('button', { name: 'cancel' }));
+        expect(mocks.wired.setTrigger).toHaveBeenCalledWith(null);
+        unmount();
+
+        mocks.roomSettings.canModify = false;
+        render(<WiredBaseView hasSpecialInput={false} requiresFurni={0} save={vi.fn()} wiredType="action" />);
+        expect(screen.getByRole('button', { name: 'wiredfurni.ready' })).toBeDisabled();
+    });
+
+    it('has every quick menu action in its phone list', () => {
+        const save = vi.fn();
+        mocks.wired.furniIds = [900];
+        render(<WiredBaseView hasSpecialInput={false} requiresFurni={0} save={save} wiredType="action" />);
+
+        openPhoneMenu();
+        fireEvent.click(screen.getByRole('menuitem', { name: /^Copy/ }));
+        expect(mocks.wired.copyWiredToClipboard).toHaveBeenCalledTimes(1);
+
+        openPhoneMenu();
+        expect(screen.getByRole('menuitem', { name: /^Paste$/ })).toHaveAttribute('aria-disabled', 'true');
+        fireEvent.click(screen.getByRole('menuitemcheckbox', { name: /Paste into/ }));
+        expect(mocks.wired.setPasteIntoMode).toHaveBeenCalledWith(true);
+
+        // The switch keeps the list open: the button closes it, and opens it again.
+        openPhoneMenu();
+        openPhoneMenu();
+        fireEvent.click(screen.getByRole('menuitem', { name: /^Clear furni picks/ }));
+        expect(mocks.wired.clearWiredPicks).toHaveBeenCalledTimes(1);
+
+        openPhoneMenu();
+        fireEvent.click(screen.getByRole('menuitem', { name: /^Reset to default/ }));
+        expect(mocks.wired.resetWiredToDefault).toHaveBeenCalledTimes(1);
+
+        openPhoneMenu();
+        fireEvent.click(screen.getByRole('menuitem', { name: /^Save/ }));
+        expect(mocks.wired.saveWiredAndKeepOpen).toHaveBeenCalledTimes(1);
+
+        openPhoneMenu();
+        fireEvent.click(screen.getByRole('menuitem', { name: /^Open the Wired Creator Tools/ }));
+        expect(mocks.links).toEqual(['wiredmenu/open']);
+    });
+
+    it('steps aside for furni picking and comes back on Done', () => {
+        mocks.wired.furniIds = [1, 2];
+        (mocks.wired.trigger as Record<string, unknown>).maximumItemSelectionCount = 20;
+        render(<WiredBaseView hasSpecialInput={false} requiresFurni={1} save={vi.fn()} wiredType="action" />);
+
+        const window = screen.getByTestId('wired-phone-sheet').closest('.draggable-window');
+
+        fireEvent.click(screen.getByTestId('wired-phone-pick'));
+        expect(window).toHaveAttribute('data-handheld-peeked');
+        expect(screen.getByRole('status')).toHaveTextContent('Tap furni in the room');
+
+        fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+        expect(window).not.toHaveAttribute('data-handheld-peeked');
+        delete (mocks.wired.trigger as Record<string, unknown>).maximumItemSelectionCount;
+    });
+
+    it('a source row selection toggle also opens the room for its picks', () => {
+        const toggle = vi.fn();
+        render(
+            <WiredBaseView hasSpecialInput={false} requiresFurni={0} save={vi.fn()} wiredType="action">
+                <button className="octane-wired__selection-toggle" type="button" onClick={toggle}>
+                    pick list
+                </button>
+            </WiredBaseView>
+        );
+
+        fireEvent.click(screen.getByRole('button', { name: 'pick list' }));
+        expect(toggle).toHaveBeenCalledTimes(1);
+        expect(screen.getByTestId('wired-phone-sheet').closest('.draggable-window')).toHaveAttribute('data-handheld-peeked');
+    });
+
+    it('keeps the header button of a variable box', () => {
+        const original = mocks.wired.trigger;
+
+        mocks.wired.trigger = Object.assign(Object.create(WiredVariableDefinition.prototype), { ...original, code: 0, stringData: 'score' });
+        render(<WiredBaseView hasSpecialInput={false} requiresFurni={0} save={vi.fn()} wiredType="variable" />);
+        mocks.wired.trigger = original;
+
+        fireEvent.click(screen.getByRole('button', { name: 'View in menu' }));
+        expect(mocks.links).toEqual(['wiredmenu/open/variable_overview/score']);
     });
 });

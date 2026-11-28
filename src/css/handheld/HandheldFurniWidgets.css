@@ -1,0 +1,1638 @@
+/*
+ * Phone furniture widgets in the Octane handheld look (HandheldTokens.css). Two families:
+ *   room tools   the dimmer, the background toner, the stack height helper and the area hider are used while looking at
+ *                the room, so they are a low dark-glass panel over the toolbar strip (the drawer shell, HandheldDrawer.css;
+ *                a panel at the right edge on its side) with big swatches, sliders with round knobs and 44 px keys
+ *   content      the YouTube and Vimeo screens, the playlist editor, a wall photo and the crafting table are sheets in the
+ *                phone frame (HandheldSheet.css) with their actions in a bar at the bottom; a credit furni, a rentable
+ *                space and a mannequin are centred cards (HandheldCenterCard, HandheldRoomExtras.css); the high score
+ *                boards are a glass card under the top bar that folds away.
+ * Scoped to :root[data-handheld] (set only on a phone-sized touch device), so the desktop windows stay as they are.
+ */
+
+/* ---------------------------------------------------------------- buttons (glass, cream and cards) */
+
+:root[data-handheld] .octane-handheld-fw__button {
+    display: inline-flex;
+    flex: 1 1 0;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    gap: var(--hh-space-2);
+    min-width: 0;
+    height: var(--hh-touch);
+    margin: 0;
+    padding: 0 var(--hh-space-3);
+    overflow: hidden;
+    border: 1px solid var(--hh-hairline);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-well);
+    color: var(--hh-on-dark);
+    cursor: pointer;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        filter var(--hh-fast) var(--hh-ease),
+        transform var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-fw__button > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+:root[data-handheld] .octane-handheld-fw__button > svg {
+    flex: none;
+    font-size: var(--hh-size-l);
+}
+
+:root[data-handheld] .octane-handheld-fw__button:active:not(:disabled) {
+    filter: brightness(1.15);
+    transform: scale(0.97);
+}
+
+:root[data-handheld] .octane-handheld-fw__button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+:root[data-handheld] .octane-handheld-fw__button[data-tone='primary'] {
+    border-color: var(--hh-air-green-border);
+    background: var(--hh-primary);
+    box-shadow: var(--hh-shadow-primary);
+    color: var(--hh-on-primary);
+}
+
+:root[data-handheld] .octane-handheld-fw__button[data-tone='danger'] {
+    border-color: var(--hh-air-red-deep);
+    background: var(--hh-dismiss);
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-fw__button[data-tone='warning'] {
+    border-color: var(--hh-air-box-line);
+    background: var(--hh-air-count-yellow);
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-fw__button.is-icon {
+    flex: 0 0 var(--hh-touch);
+    width: var(--hh-touch);
+    padding: 0;
+}
+
+/* On cream and on the cards the plain button is the white AIR one. */
+:root[data-handheld] :is(.octane-handheld-fw-sheet, .octane-handheld-fw-card) .octane-handheld-fw__button[data-tone='plain'] {
+    border-color: var(--hh-air-border);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] :is(.octane-handheld-fw-sheet, .octane-handheld-fw-card) .octane-handheld-fw__button:focus-visible {
+    outline: var(--hh-focus-on-paper);
+    outline-offset: 2px;
+}
+
+:root[data-handheld] .octane-handheld-fw-tool .octane-handheld-fw__button:focus-visible {
+    outline: var(--hh-focus-on-dark);
+    outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- room tool panel (dark glass) */
+
+:root[data-handheld] .octane-handheld-fw-tool .octane-handheld-drawer__details {
+    padding: var(--hh-space-2) var(--hh-space-3) var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-fw-tool .octane-handheld-drawer__actions {
+    display: flex;
+    max-height: none;
+    padding: var(--hh-space-2) var(--hh-space-3) var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-fw__actions {
+    display: flex;
+    flex: 1 1 auto;
+    gap: var(--hh-space-2);
+    min-width: 0;
+}
+
+/* On its side the panel at the right edge reads top to bottom too: the controls, then the actions pinned to its foot. */
+:root[data-handheld='landscape'] .octane-handheld-fw-tool .octane-handheld-drawer__details {
+    flex: 1 0 auto;
+    order: 0;
+    border-top: 0;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-fw-tool .octane-handheld-drawer__actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    order: 2;
+    border-top: 1px solid var(--hh-hairline);
+    background: var(--hh-air-hud-900);
+}
+
+/* The subtitle (the brightness, the toner's hint, the tool's text) stays one line under the title. */
+:root[data-handheld] .octane-handheld-fw-tool .octane-handheld-drawer__subtitle {
+    margin: 0;
+    overflow: hidden;
+    color: var(--hh-on-dark-muted);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-s);
+    line-height: 15px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* The area being chosen: only the bar, so the room is free for the finger. */
+:root[data-handheld] .octane-handheld-fw-tool--area-pick .octane-handheld-drawer__subtitle {
+    white-space: normal;
+}
+
+:root[data-handheld] .octane-handheld-fw {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+    min-width: 0;
+    color: var(--hh-on-dark);
+    font-size: var(--hh-size-m);
+    line-height: 17px;
+}
+
+:root[data-handheld] .octane-handheld-fw__label {
+    color: var(--hh-on-dark-muted);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 14px;
+    text-transform: uppercase;
+}
+
+:root[data-handheld] .octane-handheld-fw__value {
+    color: var(--hh-on-dark);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+:root[data-handheld] .octane-handheld-fw__text,
+:root[data-handheld] .octane-handheld-fw__hint {
+    margin: 0;
+    color: var(--hh-on-dark);
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-fw__hint {
+    color: var(--hh-on-dark-muted);
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+}
+
+:root[data-handheld] .octane-handheld-fw__heading {
+    margin: 0;
+    color: var(--hh-on-dark);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    line-height: 17px;
+}
+
+:root[data-handheld] .octane-handheld-fw__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+    min-width: 0;
+    transition: opacity var(--hh-fast) var(--hh-ease);
+}
+
+/* While the area is hidden its settings are locked: they read dimmed, as on the desktop. */
+:root[data-handheld] .octane-handheld-fw__section[data-dimmed] {
+    opacity: 0.6;
+}
+
+:root[data-handheld] .octane-handheld-fw__row {
+    display: flex;
+    gap: var(--hh-space-2);
+}
+
+/* ---------------------------------------------------------------- head pictures */
+
+:root[data-handheld] .octane-handheld-fw-tool .octane-handheld-drawer__picture {
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+}
+
+/* The moodlight: a bulb in the chosen colour that glows by the brightness while the dimmer is on. */
+:root[data-handheld] .octane-handheld-fw__lamp {
+    width: 26px;
+    height: 26px;
+    border: 2px solid var(--hh-hairline);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-hud-700);
+    transition:
+        background-color var(--hh-fast) var(--hh-ease),
+        box-shadow var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-fw__lamp[data-on] {
+    border-color: var(--hh-air-white);
+    background: var(--fw-colour);
+    box-shadow: 0 0 calc(var(--fw-glow, 50%) * 0.2) calc(var(--fw-glow, 50%) * 0.06) var(--fw-colour);
+}
+
+/* The toner's colour as it will be in the room. */
+:root[data-handheld] .octane-handheld-fw__preview {
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--hh-air-white);
+    border-radius: var(--hh-radius-s);
+    background: var(--fw-colour);
+    box-shadow: var(--hh-shadow-card);
+}
+
+/* The stack height: three tiles stacked. */
+:root[data-handheld] .octane-handheld-fw__stack {
+    width: 24px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--hh-air-select);
+    box-shadow:
+        0 -8px 0 var(--hh-air-blue-light),
+        0 8px 0 var(--hh-air-blue);
+}
+
+:root[data-handheld] .octane-handheld-fw__area-icon {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: var(--hh-air-select);
+    stroke-linejoin: round;
+    stroke-width: 1.6;
+}
+
+/* ---------------------------------------------------------------- presets, swatches, colour field */
+
+:root[data-handheld] .octane-handheld-fw__pills {
+    display: flex;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-fw__pill {
+    flex: 1 1 0;
+    min-width: 0;
+    height: var(--hh-touch);
+    margin: 0;
+    padding: 0 var(--hh-space-2);
+    overflow: hidden;
+    border: 1px solid var(--hh-hairline);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-well);
+    color: var(--hh-on-dark);
+    cursor: pointer;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    touch-action: manipulation;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-fw__pill[data-pressed] {
+    border-color: var(--hh-air-select);
+    background: var(--hh-air-blue);
+    box-shadow: inset 0 0 0 1px var(--hh-air-select-outer);
+}
+
+:root[data-handheld] .octane-handheld-fw__swatches {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: var(--hh-space-2);
+    justify-items: center;
+}
+
+:root[data-handheld] .octane-handheld-fw__swatch {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--hh-touch);
+    aspect-ratio: 1;
+    margin: 0;
+    padding: 0;
+    border: 2px solid var(--hh-hairline);
+    border-radius: var(--hh-radius-pill);
+    background: var(--fw-colour);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+        transform var(--hh-fast) var(--hh-ease),
+        box-shadow var(--hh-fast) var(--hh-ease);
+}
+
+/* The finger's reach goes past the drawn disc on a narrow phone. */
+:root[data-handheld] .octane-handheld-fw__swatch::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+}
+
+:root[data-handheld] .octane-handheld-fw__swatch[data-pressed] {
+    border-color: var(--hh-air-white);
+    box-shadow:
+        0 0 0 2px var(--hh-air-select),
+        var(--hh-shadow-float);
+    transform: scale(1.08);
+}
+
+:root[data-handheld] .octane-handheld-fw__swatch:active {
+    transform: scale(0.94);
+}
+
+:root[data-handheld] .octane-handheld-fw__colour-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-fw__colour-input {
+    flex: 0 0 120px;
+    height: var(--hh-touch);
+    padding: 2px;
+    border: 1px solid var(--hh-hairline);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-hud-900);
+    cursor: pointer;
+}
+
+/* ---------------------------------------------------------------- sliders */
+
+:root[data-handheld] .octane-handheld-fw__slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-fw__slider-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-fw__slider {
+    position: relative;
+    height: 36px;
+    margin: 0 14px;
+    touch-action: none;
+}
+
+:root[data-handheld] .octane-handheld-fw__slider .octane-slider-bare-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+:root[data-handheld] .octane-handheld-fw__slider .octane-slider-bare-track {
+    position: relative;
+    flex: none;
+    width: calc(100% + 28px);
+    height: 8px;
+    margin: 0 0 0 -14px;
+    border-radius: var(--hh-radius-pill);
+    background: linear-gradient(90deg, var(--hh-air-select) 0 var(--hh-fill, 0%), var(--hh-well-pressed) var(--hh-fill, 0%) 100%);
+    box-shadow: inset 0 0 0 1px var(--hh-hairline);
+}
+
+/* A painted track (the toner's colour ramps) is thicker, so its colours read. */
+:root[data-handheld] .octane-handheld-fw__slider-row[data-painted] .octane-slider-bare-track {
+    height: 14px;
+    box-shadow:
+        inset 0 0 0 1px var(--hh-air-outline),
+        0 0 0 1px var(--hh-hairline);
+}
+
+:root[data-handheld] .octane-handheld-fw__slider .octane-slider-bare-thumb {
+    width: 28px;
+    height: 28px;
+    border: 3px solid var(--hh-air-white);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-blue);
+    box-shadow: var(--hh-shadow-float);
+    cursor: grab;
+    transition: transform var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-fw__slider-row[data-painted] .octane-slider-bare-thumb {
+    background: transparent;
+    box-shadow:
+        0 0 0 1px var(--hh-air-outline),
+        var(--hh-shadow-float);
+}
+
+/* The knob takes the whole 44 px of a finger. */
+:root[data-handheld] .octane-handheld-fw__slider .octane-slider-bare-thumb::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+}
+
+:root[data-handheld] .octane-handheld-fw__slider .octane-slider-bare-thumb:active,
+:root[data-handheld] .octane-handheld-fw__slider .octane-slider-bare-thumb[data-dragging] {
+    transform: scale(1.12);
+}
+
+:root[data-handheld] .octane-handheld-fw__slider .octane-slider-bare-thumb:has(:focus-visible) {
+    outline: var(--hh-focus-on-dark);
+    outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- check rows */
+
+:root[data-handheld] .octane-handheld-fw__check {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-height: var(--hh-touch);
+    padding: var(--hh-space-1) var(--hh-space-3);
+    border: 1px solid var(--hh-hairline);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-well);
+    color: var(--hh-on-dark);
+    cursor: pointer;
+    font-size: var(--hh-size-m);
+    line-height: 17px;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-fw__check:active {
+    background: var(--hh-well-pressed);
+}
+
+:root[data-handheld] .octane-handheld-fw__check .octane-checkbox {
+    flex: none;
+}
+
+:root[data-handheld] .octane-handheld-fw__check:has(.octane-checkbox[data-checked]) {
+    border-color: var(--hh-air-select);
+    background: var(--hh-well-pressed);
+    box-shadow: inset 3px 0 0 var(--hh-air-select);
+}
+
+:root[data-handheld] .octane-handheld-fw__check[data-locked] {
+    cursor: default;
+    opacity: 0.55;
+}
+
+:root[data-handheld] .octane-handheld-fw__check:focus-within {
+    outline: var(--hh-focus-on-dark);
+    outline-offset: 2px;
+}
+
+:root[data-handheld] .octane-handheld-fw__check-text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-fw__check-hint {
+    color: var(--hh-on-dark-muted);
+    font-size: var(--hh-size-s);
+    line-height: 15px;
+}
+
+/* ---------------------------------------------------------------- stepper (stack height) */
+
+:root[data-handheld] .octane-handheld-fw__stepper {
+    display: grid;
+    grid-template-columns: var(--hh-touch) minmax(64px, 1fr) var(--hh-touch);
+    align-items: center;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-fw__key {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    width: var(--hh-touch);
+    height: var(--hh-touch);
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--hh-air-blue-light);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-blue);
+    color: var(--hh-on-dark);
+    cursor: pointer;
+    font-size: var(--hh-size-xl);
+    touch-action: manipulation;
+    transition: transform var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-fw__key[data-step='up'] {
+    border-color: var(--hh-air-green-border);
+    background: var(--hh-primary);
+}
+
+:root[data-handheld] .octane-handheld-fw__key:active {
+    transform: scale(0.94);
+}
+
+:root[data-handheld] .octane-handheld-fw__stepper .octane-number-input {
+    min-width: 0;
+    border-radius: var(--hh-radius-s);
+    color: var(--hh-on-dark);
+    font-size: var(--hh-size-field);
+}
+
+:root[data-handheld] .octane-handheld-drawer .octane-handheld-fw__stepper input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: var(--hh-touch);
+    padding: 0 var(--hh-space-1);
+    border: 1px solid var(--hh-hairline);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-hud-900);
+    color: var(--hh-on-dark);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-field);
+    font-weight: 700;
+    text-align: center;
+    transition: border-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-drawer .octane-handheld-fw__stepper input:focus {
+    border-color: var(--hh-air-select);
+    outline: none;
+}
+
+/* ---------------------------------------------------------------- dimmer off */
+
+:root[data-handheld] .octane-handheld-fw__off {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-3);
+    padding: var(--hh-space-2);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-well);
+}
+
+:root[data-handheld] .octane-handheld-fw__off-image {
+    flex: none;
+    image-rendering: var(--octane-pixel-art, pixelated);
+}
+
+/* ---------------------------------------------------------------- sheets (cream) */
+
+:root[data-handheld] .octane-handheld-fw-sheet__content {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    margin: 0 calc(var(--hh-space-3) * -1);
+    padding: 2px var(--hh-space-3) var(--hh-space-3);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+:root[data-handheld] .octane-handheld-fw-sheet__bar {
+    display: flex;
+    flex: none;
+    gap: var(--hh-space-2);
+    margin: 0 calc(var(--hh-space-3) * -1) calc(var(--hh-space-2) * -1);
+    padding: var(--hh-space-2) var(--hh-space-3) calc(var(--hh-space-2) + var(--octane-safe-bottom, 0px));
+    border-top: 1px solid var(--hh-air-box);
+    background: var(--hh-air-panel);
+}
+
+:root[data-handheld] .octane-handheld-fw-sheet__heading {
+    margin: 0;
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+}
+
+:root[data-handheld] .octane-handheld-fw-sheet__text,
+:root[data-handheld] .octane-handheld-fw-sheet__hint {
+    margin: 0;
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-m);
+    line-height: 19px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-fw-sheet__hint {
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+}
+
+:root[data-handheld] .octane-handheld-fw-sheet__text.is-centred {
+    text-align: center;
+}
+
+:root[data-handheld] .octane-handheld-fw-sheet__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-fw-sheet__row > .octane-handheld-fw__button {
+    flex: 1 1 140px;
+}
+
+:root[data-handheld] .octane-handheld-fw-sheet__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-fw-sheet__input,
+:root[data-handheld] .octane-handheld-fw-card__input {
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--hh-touch);
+    padding: 0 var(--hh-space-3);
+    border: 1px solid var(--hh-air-border);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-white);
+    color: var(--hh-air-text);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-field);
+    transition: border-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] :is(.octane-handheld-fw-sheet__input, .octane-handheld-fw-card__input):focus {
+    border-color: var(--hh-air-blue);
+    outline: var(--hh-focus-on-paper);
+    outline-offset: 1px;
+}
+
+:root[data-handheld] .octane-handheld-fw-sheet__input:disabled {
+    background: var(--hh-air-cream);
+    color: var(--hh-air-text-muted);
+}
+
+/* ---------------------------------------------------------------- video screens (YouTube, Vimeo) */
+
+:root[data-handheld] .octane-handheld-fw-video {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-fw-video__screen {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-hud-900);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-fw-video__screen.is-wide {
+    aspect-ratio: 16 / 9;
+}
+
+:root[data-handheld] .octane-handheld-fw-video__screen > :not(.octane-handheld-fw-video__empty),
+:root[data-handheld] .octane-handheld-fw-video__screen iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+:root[data-handheld] .octane-handheld-fw-video__empty {
+    padding: var(--hh-space-4);
+    color: var(--hh-on-dark-muted);
+    font-size: var(--hh-size-m);
+    text-align: center;
+}
+
+:root[data-handheld] .octane-handheld-fw-video__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-fw-video__row {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    gap: var(--hh-space-3);
+    width: 100%;
+    min-height: var(--hh-touch);
+    margin: 0;
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+    color: var(--hh-air-text);
+    cursor: pointer;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    text-align: left;
+    touch-action: manipulation;
+    transition: border-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-fw-video__row-mark {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--hh-air-border);
+    border-radius: var(--hh-radius-pill);
+}
+
+:root[data-handheld] .octane-handheld-fw-video__row-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-fw-video__row[data-pressed] {
+    border-color: var(--hh-air-blue);
+    background: var(--hh-air-track-light);
+    box-shadow: inset 3px 0 0 var(--hh-air-blue);
+}
+
+:root[data-handheld] .octane-handheld-fw-video__row[data-pressed] .octane-handheld-fw-video__row-mark {
+    border-color: var(--hh-air-blue);
+    background: var(--hh-air-blue);
+}
+
+:root[data-handheld] .octane-handheld-fw-video__row:focus-visible {
+    outline: var(--hh-focus-on-paper);
+    outline-offset: 2px;
+}
+
+/* On its side the video takes the height at the left, the list or the field the rest. */
+:root[data-handheld='landscape'] .octane-handheld-fw-sheet--youtube .octane-handheld-fw-sheet__content,
+:root[data-handheld='landscape'] .octane-handheld-fw-sheet--vimeo .octane-handheld-fw-sheet__content {
+    overflow: hidden;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-fw-video {
+    flex: 1 1 0;
+    flex-direction: row;
+    min-height: 0;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-fw-video__screen {
+    width: auto;
+    height: 100%;
+    max-width: 62%;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-fw-video__list {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* ---------------------------------------------------------------- playlist editor */
+
+:root[data-handheld] .octane-handheld-fw-playlist {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-fw-playlist[data-split] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-fw-playlist__pane {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-fw-playlist__pane[hidden] {
+    display: none;
+}
+
+:root[data-handheld] .octane-handheld-fw-playlist__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+:root[data-handheld] .octane-handheld-fw-playlist__song {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    gap: var(--hh-space-2);
+    min-height: 56px;
+    padding: var(--hh-space-1) var(--hh-space-2) var(--hh-space-1) var(--hh-space-3);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+    transition: border-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-fw-playlist__song[data-playing] {
+    border-color: var(--hh-air-green-bottom);
+    box-shadow: inset 3px 0 0 var(--hh-air-green-bottom);
+}
+
+:root[data-handheld] .octane-handheld-fw-playlist__disk {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--hh-radius-pill);
+    box-shadow:
+        inset 0 0 0 10px transparent,
+        inset 0 0 0 1px var(--hh-air-outline);
+    background-image: radial-gradient(circle, var(--hh-air-white) 0 3px, var(--hh-air-hud-900) 3px 5px, transparent 5px);
+}
+
+:root[data-handheld] .octane-handheld-fw-playlist__name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--hh-air-text);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-fw-playlist__pick {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: var(--hh-space-2);
+    min-width: 0;
+    min-height: var(--hh-touch);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--hh-radius-s);
+    background: none;
+    cursor: pointer;
+    text-align: left;
+}
+
+:root[data-handheld] .octane-handheld-fw-playlist__song:has(.octane-handheld-fw-playlist__pick[data-pressed]) {
+    border-color: var(--hh-air-blue);
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-fw-playlist__key {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--hh-touch);
+    height: var(--hh-touch);
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--hh-air-border);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-panel);
+    color: var(--hh-air-blue-deep);
+    cursor: pointer;
+    font-size: var(--hh-size-l);
+    touch-action: manipulation;
+    transition: transform var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-fw-playlist__key[data-pressed] {
+    border-color: var(--hh-air-blue);
+    background: var(--hh-air-blue);
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-fw-playlist__key[data-tone='primary'] {
+    border-color: var(--hh-air-green-border);
+    background: var(--hh-primary);
+    color: var(--hh-on-primary);
+}
+
+:root[data-handheld] .octane-handheld-fw-playlist__key[data-tone='danger'] {
+    border-color: var(--hh-air-red-deep);
+    background: var(--hh-dismiss);
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-fw-playlist__key:active {
+    transform: scale(0.94);
+}
+
+:root[data-handheld] .octane-handheld-fw-playlist :is(.octane-handheld-fw-playlist__key, .octane-handheld-fw-playlist__pick):focus-visible {
+    outline: var(--hh-focus-on-paper);
+    outline-offset: 2px;
+}
+
+:root[data-handheld] .octane-handheld-fw-playlist__more,
+:root[data-handheld] .octane-handheld-fw-playlist__empty,
+:root[data-handheld] .octane-handheld-fw-playlist__now {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+    margin-top: var(--hh-space-1);
+    padding: var(--hh-space-3);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-panel);
+}
+
+:root[data-handheld] .octane-handheld-fw-playlist__now {
+    position: sticky;
+    bottom: 0;
+    border-color: var(--hh-air-green-border);
+    box-shadow: var(--hh-shadow-float);
+}
+
+:root[data-handheld] .octane-handheld-fw-playlist__now .octane-handheld-fw__button {
+    flex: none;
+}
+
+:root[data-handheld] .octane-handheld-fw-playlist__now-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+/* ---------------------------------------------------------------- wall photo */
+
+:root[data-handheld] .octane-handheld-fw-photo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-fw-photo__mount {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 420px;
+    margin: 0;
+    padding: var(--hh-space-2);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-float);
+    transform: rotate(-1deg);
+}
+
+:root[data-handheld] .octane-handheld-fw-photo__image {
+    display: block;
+    width: 100%;
+    max-height: 52dvh;
+    object-fit: contain;
+    outline: 1px solid var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-fw-photo__missing {
+    width: 100%;
+    aspect-ratio: 1;
+    background: repeating-linear-gradient(45deg, var(--hh-air-cream) 0 8px, var(--hh-air-box) 8px 16px);
+}
+
+:root[data-handheld] .octane-handheld-fw-photo__info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--hh-space-2);
+    width: 100%;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-fw-photo__caption {
+    margin: 0;
+    color: var(--hh-air-text);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-fw-photo__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--hh-space-2) var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-fw-photo__creator {
+    min-height: 36px;
+    margin: 0;
+    padding: 0 var(--hh-space-3);
+    border: 1px solid var(--hh-air-blue-light);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-track-light);
+    color: var(--hh-air-blue-deep);
+    cursor: pointer;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-fw-photo__creator:active {
+    background: var(--hh-air-track-active);
+}
+
+:root[data-handheld] .octane-handheld-fw-photo__browse {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-fw-photo__browse .octane-handheld-fw__button.is-icon {
+    flex: 0 0 var(--hh-touch);
+}
+
+:root[data-handheld] .octane-handheld-fw-photo__position {
+    padding: 2px var(--hh-space-2);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-box);
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-s);
+    font-variant-numeric: tabular-nums;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-fw-photo {
+    flex: 1 1 auto;
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--hh-space-4);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-fw-photo__mount {
+    width: auto;
+    max-width: 58%;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-fw-photo__image {
+    width: auto;
+    max-width: 100%;
+    height: calc(100dvh - 170px - var(--octane-safe-bottom, 0px));
+    max-height: none;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-fw-photo__info {
+    flex: 1 1 0;
+    align-items: flex-start;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-fw-photo__caption {
+    text-align: left;
+}
+
+/* ---------------------------------------------------------------- crafting */
+
+:root[data-handheld] .octane-handheld-fw-craft {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-fw-craft__lists,
+:root[data-handheld] .octane-handheld-fw-craft__work {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-fw-craft__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-fw-craft__section.is-card {
+    padding: var(--hh-space-3);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-panel);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-fw-craft__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-fw-craft__tile {
+    position: relative;
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--hh-touch);
+    aspect-ratio: 1;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+        border-color var(--hh-fast) var(--hh-ease),
+        transform var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-fw-craft__tile img {
+    max-width: 80%;
+    max-height: 80%;
+    image-rendering: var(--octane-pixel-art, pixelated);
+    pointer-events: none;
+}
+
+:root[data-handheld] .octane-handheld-fw-craft__tile[data-pressed] {
+    border-color: var(--hh-air-blue);
+    background: var(--hh-air-track-light);
+    box-shadow:
+        0 0 0 2px var(--hh-air-select),
+        var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-fw-craft__tile:active:not(:disabled):not(.is-static) {
+    transform: scale(0.95);
+}
+
+:root[data-handheld] .octane-handheld-fw-craft__tile:disabled,
+:root[data-handheld] .octane-handheld-fw-craft__tile.is-static {
+    cursor: default;
+}
+
+:root[data-handheld] .octane-handheld-fw-craft__tile[data-empty] {
+    opacity: 0.45;
+}
+
+:root[data-handheld] .octane-handheld-fw-craft__tile:focus-visible {
+    outline: var(--hh-focus-on-paper);
+    outline-offset: 2px;
+}
+
+:root[data-handheld] .octane-handheld-fw-craft__count {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    min-width: 18px;
+    padding: 0 4px;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-count-red);
+    color: var(--hh-on-dark);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-xs);
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+}
+
+:root[data-handheld] .octane-handheld-fw-craft__tile[data-empty] .octane-handheld-fw-craft__count {
+    background: var(--hh-air-count-empty);
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-fw-craft__result {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-fw-craft__result img {
+    flex: none;
+    max-width: 64px;
+    max-height: 64px;
+    image-rendering: var(--octane-pixel-art, pixelated);
+}
+
+:root[data-handheld] .octane-handheld-fw-craft__result-name {
+    color: var(--hh-air-text);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+}
+
+:root[data-handheld] .octane-handheld-fw-sheet--crafting .octane-handheld-fw-sheet__bar .octane-handheld-fw__button {
+    flex: 1 1 auto;
+}
+
+/* On its side the lists and the work card side by side, each scrolling on its own. */
+:root[data-handheld='landscape'] .octane-handheld-fw-sheet--crafting .octane-handheld-fw-sheet__content {
+    overflow: hidden;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-fw-craft {
+    display: grid;
+    flex: 1 1 0;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    min-height: 0;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-fw-craft__lists,
+:root[data-handheld='landscape'] .octane-handheld-fw-craft__work {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* ---------------------------------------------------------------- high score boards (glass card) */
+
+:root[data-handheld] .octane-handheld-fw-score {
+    position: fixed;
+    top: calc(var(--octane-safe-top, 0px) + 64px);
+    right: calc(var(--hh-space-2) + var(--octane-safe-right, 0px));
+    z-index: 84;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: min(320px, calc(100vw - var(--hh-space-4)));
+    max-height: min(46dvh, 420px);
+    overflow: hidden;
+    border: 1px solid var(--hh-air-outline);
+    border-radius: var(--hh-radius-l);
+    background: var(--hh-air-hud);
+    box-shadow: var(--hh-shadow-float), var(--hh-edge);
+    -webkit-backdrop-filter: var(--hh-blur);
+    backdrop-filter: var(--hh-blur);
+    color: var(--hh-on-dark);
+    font-family: var(--hh-font);
+    pointer-events: auto;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-fw-score {
+    top: calc(var(--octane-safe-top, 0px) + var(--hh-space-2));
+    right: auto;
+    left: calc(var(--hh-space-2) + var(--octane-safe-left, 0px));
+    width: min(300px, 40vw);
+    max-height: calc(100dvh - var(--octane-safe-top, 0px) - var(--octane-handheld-toolbar) - var(--hh-space-4));
+}
+
+:root[data-handheld] .octane-handheld-fw-score[data-folded] {
+    width: auto;
+    max-width: min(260px, calc(100vw - var(--hh-space-4)));
+    border-radius: var(--hh-radius-pill);
+}
+
+:root[data-handheld] .octane-handheld-fw-score__head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--hh-space-2);
+    min-height: var(--hh-touch);
+    padding: 0 0 0 var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-fw-score__trophy {
+    flex: none;
+    color: var(--hh-air-count-yellow);
+    font-size: var(--hh-size-l);
+}
+
+:root[data-handheld] .octane-handheld-fw-score__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    line-height: 17px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-fw-score__fold {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--hh-touch);
+    height: var(--hh-touch);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--hh-radius-pill);
+    background: none;
+    color: var(--hh-on-dark);
+    cursor: pointer;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-fw-score__fold:active {
+    background: var(--hh-well-pressed);
+}
+
+:root[data-handheld] .octane-handheld-fw-score :is(button):focus-visible {
+    outline: var(--hh-focus-on-dark);
+    outline-offset: -2px;
+}
+
+:root[data-handheld] .octane-handheld-fw-score__chips {
+    display: flex;
+    flex: none;
+    gap: var(--hh-space-1);
+    padding: 0 var(--hh-space-3) var(--hh-space-2);
+    overflow-x: auto;
+}
+
+:root[data-handheld] .octane-handheld-fw-score__chip {
+    flex: none;
+    min-width: 36px;
+    height: 36px;
+    margin: 0;
+    border: 1px solid var(--hh-hairline);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-well);
+    color: var(--hh-on-dark);
+    cursor: pointer;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-fw-score__chip[data-pressed] {
+    border-color: var(--hh-air-select);
+    background: var(--hh-air-blue);
+}
+
+:root[data-handheld] .octane-handheld-fw-score__table {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    border-top: 1px solid var(--hh-hairline);
+}
+
+:root[data-handheld] .octane-handheld-fw-score__rows {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding-bottom: var(--hh-space-2);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+:root[data-handheld] .octane-handheld-fw-score__row {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--hh-space-2);
+    min-height: 32px;
+    padding: 0 var(--hh-space-3);
+    font-size: var(--hh-size-m);
+    line-height: 17px;
+}
+
+:root[data-handheld] .octane-handheld-fw-score__row.is-head {
+    min-height: 28px;
+    color: var(--hh-on-dark-muted);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+:root[data-handheld] .octane-handheld-fw-score__rows .octane-handheld-fw-score__row:nth-child(odd) {
+    background: var(--hh-well);
+}
+
+:root[data-handheld] .octane-handheld-fw-score__rank {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-hud-700);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-xs);
+    font-weight: 700;
+}
+
+:root[data-handheld] .octane-handheld-fw-score__row[data-rank='1'] .octane-handheld-fw-score__rank {
+    background: var(--hh-air-count-yellow);
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-fw-score__row[data-rank='2'] .octane-handheld-fw-score__rank {
+    background: var(--hh-air-box);
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-fw-score__row[data-rank='3'] .octane-handheld-fw-score__rank {
+    background: var(--hh-air-track-tip);
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-fw-score__users {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-fw-score__score {
+    font-family: var(--hh-font-bold);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* ---------------------------------------------------------------- centred cards (credit furni, rentable space, mannequin) */
+
+:root[data-handheld] .octane-handheld-fw-card .octane-handheld-rx-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-fw-card .octane-handheld-rx-card__actions .octane-handheld-fw__button {
+    flex: 1 1 0;
+}
+
+:root[data-handheld] .octane-handheld-fw-card__hero {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-fw-card__picture {
+    flex: none;
+    width: 88px;
+    height: 88px;
+    object-fit: contain;
+    image-rendering: var(--octane-pixel-art, pixelated);
+}
+
+:root[data-handheld] .octane-handheld-fw-card__lines {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-fw-card__strong,
+:root[data-handheld] .octane-handheld-fw-card__text {
+    margin: 0;
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-m);
+    line-height: 19px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-fw-card__strong {
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+}
+
+:root[data-handheld] .octane-handheld-fw-card__strong.is-italic {
+    font-style: italic;
+}
+
+:root[data-handheld] .octane-handheld-fw-card__text.is-error {
+    color: var(--hh-air-red);
+    font-weight: 700;
+}
+
+:root[data-handheld] .octane-handheld-fw-card__price {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-2);
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    color: var(--hh-air-text);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-xl);
+    font-weight: 700;
+}
+
+:root[data-handheld] .octane-handheld-fw-card__price img {
+    image-rendering: var(--octane-pixel-art, pixelated);
+}
+
+:root[data-handheld] .octane-handheld-fw-card__club {
+    margin-left: auto;
+}
+
+:root[data-handheld] .octane-handheld-fw-card__facts {
+    display: grid;
+    gap: var(--hh-space-1);
+    margin: 0;
+}
+
+:root[data-handheld] .octane-handheld-fw-card__facts dt {
+    color: var(--hh-air-text-muted);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    font-weight: 700;
+}
+
+:root[data-handheld] .octane-handheld-fw-card__facts dd {
+    margin: 0 0 var(--hh-space-2);
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-l);
+    font-style: italic;
+    line-height: 20px;
+}
+
+:root[data-handheld] .octane-handheld-fw-card__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-1);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-fw-card__label {
+    color: var(--hh-air-text-muted);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    font-weight: 700;
+}
+
+/* The mannequin: the outfit standing in a tall well. */
+:root[data-handheld] .octane-handheld-fw-card__avatar {
+    position: relative;
+    flex: none;
+    width: 96px;
+    height: 136px;
+    overflow: hidden;
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: linear-gradient(180deg, var(--hh-air-track-light) 0%, var(--hh-air-white) 100%);
+}
+
+:root[data-handheld] .octane-handheld-fw-card__avatar .avatar-image {
+    left: 50%;
+    bottom: -8px;
+    transform: translateX(-50%);
+}
+
+:root[data-handheld] .octane-handheld-fw-card__hc {
+    position: absolute;
+    right: var(--hh-space-1);
+    bottom: var(--hh-space-1);
+}

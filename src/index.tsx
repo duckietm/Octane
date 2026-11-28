@@ -178,6 +178,10 @@ import './css/handheld/HandheldRoomSettings.css';
 import './css/handheld/HandheldInventoryDialogs.css';
 import './css/handheld/HandheldShopDialogs.css';
 import './css/handheld/HandheldRoomExtras.css';
+import './css/handheld/HandheldHelp.css';
+import './css/handheld/HandheldWiredEditor.css';
+import './css/handheld/HandheldFurniWidgets.css';
+import './css/handheld/HandheldFurniDialogs.css';
 import './css/common/ClassicScrollbar.css';
 
 document.documentElement.classList.add('has-classic-scrollbar');

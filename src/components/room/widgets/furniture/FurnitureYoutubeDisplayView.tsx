@@ -7,6 +7,8 @@ import { BaseButton } from '../../../../common/BaseButton';
 import '../../../../css/room/FurniWindowsCAir.css';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldYoutubeDisplayView } from './handheld/HandheldVideoViews';
 
 interface FurnitureYoutubeDisplayViewProps extends AutoGridProps {}
 
@@ -27,6 +29,7 @@ export const FurnitureYoutubeDisplayView: FC<{}> = (FurnitureYoutubeDisplayViewP
         selectVideo = null
     } = useFurnitureYoutubeWidget();
     const playerRef = useRef<HTMLVideoElement>(null);
+    const isHandheld = useIsHandheld();
 
     const handlePlay = () => {
         if (objectId === -1) return;
@@ -42,6 +45,42 @@ export const FurnitureYoutubeDisplayView: FC<{}> = (FurnitureYoutubeDisplayViewP
 
     const playing = currentVideoState === null ? true : currentVideoState === YoutubeVideoPlaybackStateEnum.PLAYING;
 
+    // One player for both layouts: the same props, events and player options; only its size follows the screen.
+    const player =
+        videoId && videoId.length > 0 ? (
+            <ReactPlayer
+                ref={playerRef}
+                src={`https://www.youtube.com/watch?v=${videoId}`}
+                width={isHandheld ? '100%' : 500}
+                height={isHandheld ? '100%' : 375}
+                playing={playing}
+                controls={false}
+                onPlay={handlePlay}
+                onPause={handlePause}
+                config={{
+                    youtube: {
+                        disablekb: 1,
+                        origin: window.origin,
+                        start: videoStart,
+                        end: videoEnd
+                    }
+                }}
+            />
+        ) : null;
+
+    if (isHandheld)
+        return (
+            <HandheldYoutubeDisplayView
+                player={player}
+                playlists={playlists ?? []}
+                selectedVideo={selectedVideo}
+                onClose={onClose}
+                onNext={next}
+                onPrevious={previous}
+                onSelect={(video) => selectVideo(video)}
+            />
+        );
+
     return (
         <NativeTextTree>
             <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} className="youtube-tv-widget">
@@ -49,26 +88,7 @@ export const FurnitureYoutubeDisplayView: FC<{}> = (FurnitureYoutubeDisplayViewP
                 <OctaneCardContentView>
                     <div className="row size-full">
                         <div className="youtube-video-container col-span-9 overflow-hidden">
-                            {videoId && videoId.length > 0 && (
-                                <ReactPlayer
-                                    ref={playerRef}
-                                    src={`https://www.youtube.com/watch?v=${videoId}`}
-                                    width={500}
-                                    height={375}
-                                    playing={playing}
-                                    controls={false}
-                                    onPlay={handlePlay}
-                                    onPause={handlePause}
-                                    config={{
-                                        youtube: {
-                                            disablekb: 1,
-                                            origin: window.origin,
-                                            start: videoStart,
-                                            end: videoEnd
-                                        }
-                                    }}
-                                />
-                            )}
+                            {player}
                             {(!videoId || videoId.length === 0) && (
                                 <div className="empty-video size-full justify-center items-center flex">{LocalizeText('widget.furni.video_viewer.no_videos')}</div>
                             )}

@@ -29,6 +29,8 @@ import { ducketsToClaim, exceedsDucketLimit, hasClaimableEarnings, useEarningsIn
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { HandheldVaultView } from './HandheldVaultView';
 
 const localizeWithFallback = (key: string, fallback: string) => {
     const text = LocalizeText(key);
@@ -111,6 +113,7 @@ export const VaultView: FC<{}> = (props) => {
     const { showSingleBubble = null, showConfirm = null } = useNotification();
     const { purse = null } = usePurse();
     const firstStatus = useRef(true);
+    const isHandheld = useIsHandheld();
 
     // AIR SessionDataManager asks for the income reward status at login, so the purse indicator knows of rewards
     // that were already waiting.
@@ -262,6 +265,34 @@ export const VaultView: FC<{}> = (props) => {
         });
 
     if (!isVisible) return null;
+
+    if (isHandheld) {
+        return (
+            <HandheldVaultView
+                canClaimAll={anyClaimable}
+                claimAllLabel={localizeWithFallback('earnings.claim.all', 'Richiedili Tutti')}
+                claimLabel={localizeWithFallback('earnings.claim.button', 'Riscatta')}
+                rows={visibleEarningCategories(entriesByKey).map((category) => {
+                    const entry = entriesByKey.get(category.key) ?? null;
+                    const rewards = entry?.rewards ?? [];
+
+                    return {
+                        key: category.key,
+                        label: localizeWithFallback(category.textKey, category.label),
+                        picture: category.img,
+                        canClaim: !!entry && entry.enabled && entry.claimable && !claimingAll && !pendingClaims.has(category.key),
+                        rewards: rewards.length
+                            ? rewards.map((reward, index) => ({ key: String(index), currency: rewardCurrencyType(reward), amount: reward.amount }))
+                            : category.fallbackCurrencies.map((currency, index) => ({ key: String(index), currency, amount: 0 }))
+                    };
+                })}
+                title={localizeWithFallback('earnings.title', 'Guadagni')}
+                onClaim={claimOne}
+                onClaimAll={claimAll}
+                onClose={() => setIsVisible(false)}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

@@ -3,7 +3,6 @@ import {
     GetAvatarRenderManager,
     GetCommunication,
     GetConfiguration,
-    GetDesiredResolution,
     GetLocalizationManager,
     GetRoomContentLoader,
     GetRoomEngine,
@@ -29,6 +28,7 @@ import { LoginView } from './components/login/LoginView';
 import { MainView } from './components/MainView';
 import { ReconnectView } from './components/reconnect/ReconnectView';
 import { ClearStoredChatHistory, getConnectionFailureAction, getDisconnectReasonKey, shouldClearLoginAfterDisconnect, useConnectionState, useDevicePixelRatio, useMessageEvent, useOctaneEvent } from './hooks';
+import { getRoomRenderResolution, isRoomCovered, readHandheldRoomMaxFps, RoomDrawGate } from './api/handheld/handheldRoomRendering';
 import { isHandheldActive, useHandheldStore } from './state/handheldStore';
 import { SharedHookRegistry } from './state/useSharedHook';
 
@@ -354,7 +354,7 @@ export const App: FC<{}> = (props) => {
         return PrepareRenderer({
             width: Math.floor(width),
             height: Math.floor(height),
-            resolution: GetDesiredResolution(),
+            resolution: getRoomRenderResolution(),
             autoDensity: true,
             backgroundAlpha: 0,
             preference: 'webgl',
@@ -592,7 +592,14 @@ export const App: FC<{}> = (props) => {
                 if (!tickersStartedRef.current) {
                     tickersStartedRef.current = true;
                     GetTicker().add((ticker) => GetRoomEngine().update(ticker));
-                    GetTicker().add((ticker) => renderer.render(GetStage()));
+                    // The room engine above updates every frame; only the drawing is skipped (handheldRoomRendering.ts).
+                    const drawGate = new RoomDrawGate(readHandheldRoomMaxFps());
+                    GetTicker().add((ticker) => {
+                        const stage = GetStage();
+
+                        if (drawGate.shouldDraw({ now: ticker.lastTime, handheld: isHandheldActive(), covered: isRoomCovered(), stageEmpty: stage.children.length === 0 }))
+                            renderer.render(stage);
+                    });
                     GetTicker().add((ticker) => GetTexturePool().run());
                 }
 

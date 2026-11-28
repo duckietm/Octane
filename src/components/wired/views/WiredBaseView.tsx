@@ -50,6 +50,8 @@ import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useHandheldRoomPickStore } from '../../../state/handheldRoomPickStore';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldWiredEditorView, HandheldWiredPickButton } from './HandheldWiredEditorView';
 
 export interface WiredBaseViewProps {
     wiredType: string;
@@ -150,6 +152,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
     const { roomSettings, accountPreferences } = useWiredTools();
     const roomPicking = useHandheldRoomPickStore((state) => state.picking);
     const endRoomPick = useHandheldRoomPickStore((state) => state.end);
+    const isHandheld = useIsHandheld();
     const { showSingleBubble = null, showConfirm = null, simpleAlert = null } = useNotification();
     // Official determineActiveWiredStyle(): the proto furni force their own look, the rest wear the user's pick.
     const wiredStyle = resolveWiredStyle(accountPreferences?.wiredStyle, furniClassName);
@@ -422,6 +425,92 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
         onReturn: endRoomPick ?? undefined
     };
 
+    // The box's own sections, the same on a phone and on the desktop.
+    const renderSections = (phonePick: ReactNode = null) => (
+        <>
+            {!!children && <div className="octane-wired__divider" />}
+            {!!children && <div className="octane-wired__section octane-wired__section--body">{children}</div>}
+            {selectorOptions && (
+                <>
+                    <div className="octane-wired__divider" />
+                    <div className="octane-wired__section octane-wired__section--selector-options">{selectorOptions}</div>
+                </>
+            )}
+            {showSelection && requiresFurni > WiredFurniType.STUFF_SELECTION_OPTION_NONE && (
+                <>
+                    <div className="octane-wired__divider" />
+                    <div className="octane-wired__section octane-wired__section--selector">
+                        {selectionPreview || <WiredFurniSelectorView />}
+                        {phonePick}
+                    </div>
+                </>
+            )}
+            {delaySection && (
+                <>
+                    <div className="octane-wired__divider" />
+                    {delaySection}
+                </>
+            )}
+            {footer && (
+                <>
+                    <div className="octane-wired__divider" />
+                    <div className="octane-wired__section octane-wired__section--footer">
+                        {footerFolds ? (
+                            <>
+                                <BaseButton className="octane-wired__advanced-toggle" type="button" onClick={() => setShowFooter((value) => !value)}>
+                                    {LocalizeText(showFooter ? 'wiredfurni.params.sources.collapse' : 'wiredfurni.params.sources.expand')}
+                                </BaseButton>
+                                {/* Folding hides the rows instead of unmounting them, so what was typed in them survives. */}
+                                <div className="octane-wired__advanced-body" hidden={!showFooter}>
+                                    {footer}
+                                </div>
+                            </>
+                        ) : (
+                            footer
+                        )}
+                    </div>
+                </>
+            )}
+        </>
+    );
+
+    if (isHandheld) {
+        // Phone: a sheet docked over the room in the handheld look, always in the plain (Illumina) style so its colours match the sheet.
+        const holder = trigger ? holderKind(trigger) : null;
+        const name = splitWiredName(wiredName);
+        const picksFurni = requiresFurni > WiredFurniType.STUFF_SELECTION_OPTION_NONE;
+        const pickCount = furniIds?.length ?? 0;
+
+        return (
+            <HandheldWiredEditorView
+                areaPicking={roomPicking}
+                bodyClassName={`octane-wired ${wiredStyleClassName('illumina')} ${allowScrolling ? 'octane-wired--scrolling' : ''}`}
+                canSave={canEdit}
+                headerButton={
+                    headerButton
+                        ? { label: localizeWithFallback(WIRED_HEADER_BUTTON_KEYS[headerButton].key, WIRED_HEADER_BUTTON_KEYS[headerButton].fallback), onClick: onHeaderButton }
+                        : null
+                }
+                icon={holder ? WIRED_TYPE_ICONS[holder] : null}
+                kind={name.kind}
+                menuItems={menuItems}
+                pickCount={pickCount}
+                pickLimit={pickLimit}
+                styleVariables={wiredStyleVariables('illumina') as CSSProperties}
+                title={name.title || LocalizeText('wiredfurni.title')}
+                onClose={onClose}
+                onEndAreaPick={endRoomPick ?? undefined}
+                onSave={() => onSave(false)}
+            >
+                {({ startPicking }) => (
+                    <div className="octane-wired__sections">
+                        {renderSections(picksFurni && showSelection ? <HandheldWiredPickButton count={pickCount} limit={pickLimit} onPick={startPicking} /> : null)}
+                    </div>
+                )}
+            </HandheldWiredEditorView>
+        );
+    }
+
     return (
         <NativeTextTree>
             <OctaneCardView
@@ -522,48 +611,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
                     </div>
                     <div className="octane-wired__body">
                         {/* The sections; the proto styles draw them inside an inner border (InnerBorderFramePreset). */}
-                        <div className="octane-wired__sections">
-                            {!!children && <div className="octane-wired__divider" />}
-                            {!!children && <div className="octane-wired__section octane-wired__section--body">{children}</div>}
-                            {selectorOptions && (
-                                <>
-                                    <div className="octane-wired__divider" />
-                                    <div className="octane-wired__section octane-wired__section--selector-options">{selectorOptions}</div>
-                                </>
-                            )}
-                            {showSelection && requiresFurni > WiredFurniType.STUFF_SELECTION_OPTION_NONE && (
-                                <>
-                                    <div className="octane-wired__divider" />
-                                    <div className="octane-wired__section octane-wired__section--selector">{selectionPreview || <WiredFurniSelectorView />}</div>
-                                </>
-                            )}
-                            {delaySection && (
-                                <>
-                                    <div className="octane-wired__divider" />
-                                    {delaySection}
-                                </>
-                            )}
-                            {footer && (
-                                <>
-                                    <div className="octane-wired__divider" />
-                                    <div className="octane-wired__section octane-wired__section--footer">
-                                        {footerFolds ? (
-                                            <>
-                                                <BaseButton className="octane-wired__advanced-toggle" type="button" onClick={() => setShowFooter((value) => !value)}>
-                                                    {LocalizeText(showFooter ? 'wiredfurni.params.sources.collapse' : 'wiredfurni.params.sources.expand')}
-                                                </BaseButton>
-                                                {/* Folding hides the rows instead of unmounting them, so what was typed in them survives. */}
-                                                <div className="octane-wired__advanced-body" hidden={!showFooter}>
-                                                    {footer}
-                                                </div>
-                                            </>
-                                        ) : (
-                                            footer
-                                        )}
-                                    </div>
-                                </>
-                            )}
-                        </div>
+                        <div className="octane-wired__sections">{renderSections()}</div>
                         <div className="octane-wired__divider octane-wired__divider--actions" />
                         <div className="flex items-center gap-3 octane-wired__actions">
                             <Button

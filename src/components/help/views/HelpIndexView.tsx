@@ -9,12 +9,15 @@ import { isGuardiansEnabled, useHelp } from '../../../hooks';
 import { Checkbox } from '../../../common/Checkbox';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldHelpIndexView } from './HandheldHelpIndexView';
 
 /* Official main_help: a 420 px page of sections, each headed by its title: the help of the guides,
    the report of a bully, the self-help links, and the emergency box with its way out of the room. */
 export const HelpIndexView: FC<{}> = () => {
     const { setActiveReport = null, startBullyReport = null } = useHelp();
     const [leaveRoom, setLeaveRoom] = useState(false);
+    const isHandheld = useIsHandheld();
 
     const startReport = (reportType: number) => {
         // With the Guardians on, a bully report asks first whether the user may report (AIR bully_button).
@@ -50,6 +53,28 @@ export const HelpIndexView: FC<{}> = () => {
         CreateLinkEvent('help/hide');
     };
 
+    const askGuide = () => DispatchUiEvent(new GuideToolEvent(GuideToolEvent.CREATE_HELP_REQUEST));
+    const showSanctionStatus = () => SendMessageComposer(new GetCfhStatusMessageComposer(false));
+    const showMyReports = () => SendMessageComposer(new GetMyReportsStatusMessageComposer());
+
+    if (isHandheld) {
+        return (
+            <HandheldHelpIndexView
+                guidesEnabled={!!GetConfigurationValue('guides.enabled')}
+                leaveRoom={leaveRoom}
+                onAskGuide={askGuide}
+                onBully={() => startReport(ReportType.BULLY)}
+                onEmergency={() => startReport(ReportType.EMERGENCY)}
+                onFaq={openFaq}
+                onHabboWay={openHabboWay}
+                onLeaveRoom={setLeaveRoom}
+                onMyReports={showMyReports}
+                onSafetyBooklet={openSafetyBooklet}
+                onSanctionStatus={showSanctionStatus}
+            />
+        );
+    }
+
     return (
         <NativeTextTree>
             <div className="octane-help-index">
@@ -63,7 +88,7 @@ export const HelpIndexView: FC<{}> = () => {
                             className="octane-help-index__button"
                             disabled={!GetConfigurationValue('guides.enabled')}
                             type="button"
-                            onClick={() => DispatchUiEvent(new GuideToolEvent(GuideToolEvent.CREATE_HELP_REQUEST))}
+                            onClick={askGuide}
                         >
                             {localizeWithFallback('help.main.help.button', 'Ask for instructions')}
                         </BaseButton>
@@ -122,10 +147,10 @@ export const HelpIndexView: FC<{}> = () => {
                 </div>
 
                 <div className="octane-help-index__status">
-                    <BaseButton className="octane-help-index__link" type="button" onClick={() => SendMessageComposer(new GetCfhStatusMessageComposer(false))}>
+                    <BaseButton className="octane-help-index__link" type="button" onClick={showSanctionStatus}>
                         {localizeWithFallback('help.main.my.sanction.status', 'My sanction status')}
                     </BaseButton>
-                    <BaseButton className="octane-help-index__link" type="button" onClick={() => SendMessageComposer(new GetMyReportsStatusMessageComposer())}>
+                    <BaseButton className="octane-help-index__link" type="button" onClick={showMyReports}>
                         {localizeWithFallback('help.main.my.reports.status', 'My reports')}
                     </BaseButton>
                 </div>

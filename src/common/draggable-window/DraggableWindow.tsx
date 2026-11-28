@@ -24,6 +24,7 @@ import {
     placeHandheldWindow,
     readSafeInsets
 } from '../../api/handheld/handheldWindowFit';
+import { useHandheldRoomCover } from '../../hooks/handheld/useHandheldRoomCover';
 import { useHandheldStore } from '../../state/handheldStore';
 import { NativeTextTransformScale } from '../native-text/NativeTextTransformScale';
 import { HandheldPeekControls } from './HandheldPeekControls';
@@ -149,6 +150,8 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
     const [peekHiddenByUser, setPeekHiddenByUser] = useState(false);
     const peek = resolveHandheldPeek(handheldActive, handheldPeek, peekHiddenByUser);
     const scaledFit = handheldScale !== undefined && handheldScale > 0 && !handheldSheet;
+    // A placed full-screen phone sheet that is not put aside hides the whole room: the room canvas is not drawn under it.
+    useHandheldRoomCover(elementRef, handheldActive && handheldSheet && handheldMode === 'sheet' && isPositioned && !peek.hidden);
     const bringToTop = useCallback(() => {
         let zIndex = 400;
         for (const existingWindow of CURRENT_WINDOWS) {

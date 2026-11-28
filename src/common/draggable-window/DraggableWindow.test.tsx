@@ -3,6 +3,7 @@
 import { act, cleanup, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DESKTOP_LAYOUT } from '../../api/handheld/handheldLayout';
+import { isRoomCovered } from '../../api/handheld/handheldRoomRendering';
 import { useHandheldStore } from '../../state/handheldStore';
 import { DraggableWindow } from './DraggableWindow';
 
@@ -237,6 +238,55 @@ describe('DraggableWindow in the phone layout', () => {
         expect(element.style.height).toBe('844px');
         // A window that asks to be a sheet is a full screen: it covers the HUD and the toolbar strip too.
         expect(element.hasAttribute('data-handheld-fullscreen')).toBe(true);
+    });
+
+    it('stops the room drawing under an opaque full-screen sheet, but not under a see-through one or one put aside', () => {
+        // The sheet's colours of Handheld.css; the camera viewfinder's window clears them.
+        const style = document.createElement('style');
+
+        style.textContent =
+            ".draggable-window[data-handheld-fullscreen] { background-color: rgb(55, 98, 117); } .draggable-window[data-handheld-fullscreen]:has(> .see-through) { background-color: transparent; }";
+        document.head.appendChild(style);
+        goHandheld();
+
+        const sheet = render(
+            <DraggableWindow handheldSheet>
+                <div>inventory</div>
+            </DraggableWindow>
+        );
+
+        expect(isRoomCovered()).toBe(true);
+        sheet.unmount();
+        expect(isRoomCovered()).toBe(false);
+
+        const viewfinder = render(
+            <DraggableWindow handheldSheet>
+                <div className="see-through">camera</div>
+            </DraggableWindow>
+        );
+
+        expect(isRoomCovered()).toBe(false);
+        viewfinder.unmount();
+
+        const peeked = render(
+            <DraggableWindow handheldSheet handheldPeek={{ label: 'Wired', forced: true }}>
+                <div>wired</div>
+            </DraggableWindow>
+        );
+
+        expect(isRoomCovered()).toBe(false);
+        peeked.unmount();
+
+        act(() => useHandheldStore.setState({ layout: DESKTOP_LAYOUT }));
+        const desktop = render(
+            <DraggableWindow handheldSheet>
+                <div>desktop</div>
+            </DraggableWindow>
+        );
+
+        expect(isRoomCovered()).toBe(false);
+        desktop.unmount();
+        style.remove();
     });
 
     it('draws a fixed-layout window smaller and centres it when it then fits', () => {

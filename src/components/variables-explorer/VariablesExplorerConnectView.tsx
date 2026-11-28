@@ -18,6 +18,8 @@ import { Checkbox } from '../../common/Checkbox';
 import { Select } from '../../common/Select';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { HandheldVariablesExplorerConnect } from './HandheldVariablesExplorerViews';
 
 export interface VariablesExplorerConnectViewProps {
     prefill: VariablesExplorerPrefill | null;
@@ -39,6 +41,7 @@ export const VariablesExplorerConnectView: FC<VariablesExplorerConnectViewProps>
     const [errors, setErrors] = useState<Partial<Record<ExplorerConnectField, string>>>({});
     const [message, setMessage] = useState('');
     const [busy, setBusy] = useState(false);
+    const isHandheld = useIsHandheld();
 
     const fillRememberedKeys = () => {
         if (readKey || writeKey) return;
@@ -82,6 +85,29 @@ export const VariablesExplorerConnectView: FC<VariablesExplorerConnectViewProps>
                 {errors[field]}
             </span>
         ) : null;
+
+    if (isHandheld)
+        return (
+            <HandheldVariablesExplorerConnect
+                busy={busy}
+                errors={errors}
+                hotelUrl={hotelUrl}
+                hotels={hotels}
+                message={message}
+                readKey={readKey}
+                remember={remember}
+                roomId={roomId}
+                writeKey={writeKey}
+                onClose={onClose}
+                onHotelUrl={setHotelUrl}
+                onReadKey={(value) => setReadKey(value.trim())}
+                onRemember={setRemember}
+                onRoomId={(value) => setRoomId(sanitizeRoomIdInput(value))}
+                onRoomIdBlur={fillRememberedKeys}
+                onSubmit={() => void submit()}
+                onWriteKey={(value) => setWriteKey(value.trim())}
+            />
+        );
 
     return (
         <NativeTextTree>

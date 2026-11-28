@@ -6,6 +6,8 @@ import { ECOTRONBOX_CARD_FURNIMATIC, useFurnitureEcotronBoxWidget } from '../../
 import '../../../../css/room/FurniWindowsBAir.css';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldEcotronBoxView } from './handheld/HandheldFurniBoxViews';
 
 /**
  * Official `ecotronbox_card` / `ecotronbox_card_furnimatic` (257 x 114): the gift-card background from
@@ -15,6 +17,7 @@ import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../
  */
 export const FurnitureEcotronBoxView: FC = () => {
     const { objectId = -1, card, date, prizeName, prizeImageUrl, prizeChatStyleId = 0, canOpen, open, onClose } = useFurnitureEcotronBoxWidget();
+    const isHandheld = useIsHandheld();
 
     if (objectId === -1) return null;
 
@@ -26,6 +29,22 @@ export const FurnitureEcotronBoxView: FC = () => {
     const openText = isFurnimatic
         ? localizeWithFallback('widget.furni.furnimaticbox.open', 'Open the box')
         : localizeWithFallback('widget.furni.ecotronbox.open', 'Open the box');
+
+    if (isHandheld) {
+        return (
+            <HandheldEcotronBoxView
+                canOpen={canOpen}
+                date={date}
+                openLabel={openText}
+                prizeChatStyleId={prizeChatStyleId}
+                prizeImageUrl={prizeImageUrl}
+                prizeName={prizeName}
+                title={title}
+                onClose={onClose}
+                onOpen={open}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

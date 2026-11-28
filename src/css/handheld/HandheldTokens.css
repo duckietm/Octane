@@ -97,7 +97,10 @@
     --hh-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.06);
     --hh-shadow-float: 0 6px 18px rgba(0, 0, 0, 0.34), 0 1px 3px rgba(0, 0, 0, 0.3);
     --hh-shadow-primary: 0 3px 10px rgba(10, 90, 16, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
-    --hh-blur: blur(12px) saturate(1.2);
+    /* No backdrop blur by default: blurring what lies under the glass re-filters the room canvas on every frame it
+       redraws, a steady cost on a phone GPU. The glass stays AIR's see-through grey (--hh-air-hud); a hotel that wants the
+       frosted look sets ui.handheld.glass.blur, which puts data-handheld-glass on <html> (rule below). */
+    --hh-blur: none;
 
     /* Type: AIR's Ubuntu at the sizes our windows use (16 px for fields, so mobile Safari does not zoom into them). */
     --hh-font: HabboAirUbuntu, UbuntuRegular, Ubuntu, sans-serif;
@@ -117,6 +120,11 @@
     /* Focus rings: the selection blue on dark, the deep window blue on cream. */
     --hh-focus-on-dark: 2px solid var(--hh-air-select);
     --hh-focus-on-paper: 2px solid var(--hh-air-blue-deep);
+}
+
+/* The frosted glass, opt-in (ui.handheld.glass.blur). */
+:root[data-handheld][data-handheld-glass='blur'] {
+    --hh-blur: blur(12px) saturate(1.2);
 }
 
 /* Somebody who asked for less motion gets none of ours. */
