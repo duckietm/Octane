@@ -96,8 +96,7 @@
     // Shows the selection arrow over the selected avatar.
     "enable.avatar.arrow": false,
 
-    // Extra currencies a credit furni name can pay in, as seasonal.currency.<name> numbers them on the server
-    // (credits, duckets, pixels and diamonds are built in): "XX_10_shells" pays 10 of type 4 with { "shell": 4 }.
+    // Extra currencies a credit furni name can pay in, as seasonal.currency.<name> numbers them on the server (credits, duckets, pixels and diamonds are built in): "XX_10_shells" pays 10 of type 4 with { "shell": 4 }.
     "credit.furni.currencies": {},
 
     // Frames of the bounce when a furni is rotated.
