@@ -320,3 +320,14 @@
     color: #ffffff;
     white-space: normal;
 }
+
+/* credit_redeem "link": the read-more text, underlined, with no button chrome. */
+.octane-furni-exchange-credit .octane-exchange-credit-readmore {
+    align-self: flex-start;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
