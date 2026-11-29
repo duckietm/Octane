@@ -5,10 +5,13 @@ import { useMessageEvent } from '../../../../hooks';
 import { NameChangeLayoutViewProps } from './NameChangeView.types';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldNameChangeConfirmationView } from './HandheldNameChangeViews';
 
 export const NameChangeConfirmationView: FC<NameChangeLayoutViewProps> = (props) => {
     const { username = '', onAction = null } = props;
     const [isConfirming, setIsConfirming] = useState<boolean>(false);
+    const isHandheld = useIsHandheld();
 
     const confirm = () => {
         if (isConfirming) return;
@@ -26,6 +29,21 @@ export const NameChangeConfirmationView: FC<NameChangeLayoutViewProps> = (props)
 
         onAction('close');
     });
+
+    if (isHandheld) {
+        return (
+            <HandheldNameChangeConfirmationView
+                cancelLabel={LocalizeText('cancel')}
+                confirming={isConfirming}
+                info={LocalizeText('tutorial.name_change.info.confirm')}
+                name={username}
+                okLabel={LocalizeText('generic.ok')}
+                question={LocalizeText('tutorial.name_change.confirm')}
+                onCancel={() => onAction('close')}
+                onConfirm={confirm}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

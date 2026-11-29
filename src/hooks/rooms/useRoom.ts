@@ -1,6 +1,5 @@
 import {
     ColorConverter,
-    GetDesiredResolution,
     GetRenderer,
     GetRoomEngine,
     GetStage,
@@ -33,6 +32,8 @@ import {
     SetActiveRoomId,
     StartRoomSession
 } from '../../api';
+import { getRoomRenderResolution } from '../../api/handheld/handheldRoomRendering';
+import { useHandheldStore } from '../../state/handheldStore';
 import { useMessageEvent, useOctaneEvent, useUiEvent } from '../events';
 import { RoomTintTarget, updateRoomTint } from './updateRoomTint';
 import { useWiredFurniOpacity } from './useWiredFurniOpacity';
@@ -252,7 +253,7 @@ const useRoomState = () => {
         const { width, height } = getViewportSize();
         const renderer = GetRenderer();
 
-        if (renderer) renderer.resize(width, height);
+        if (renderer) renderer.resize(width, height, getRoomRenderResolution());
 
         const displayObject = roomEngine.getRoomInstanceDisplay(roomId, canvasId, width, height, RoomGeometry.SCALE_ZOOMED_IN);
         const canvas = GetRoomEngine().getRoomInstanceRenderingCanvas(roomId, canvasId);
@@ -306,7 +307,7 @@ const useRoomState = () => {
             const offsetX = canvas.screenOffsetX - (newWidth - canvas.width) / 2;
             const offsetY = canvas.screenOffsetY - (newHeight - canvas.height) / 2;
 
-            renderer.resize(newWidth, newHeight, GetDesiredResolution());
+            renderer.resize(newWidth, newHeight, getRoomRenderResolution());
 
             background.width = newWidth;
             background.height = newHeight;
@@ -322,7 +323,13 @@ const useRoomState = () => {
         viewport?.addEventListener('resize', resize);
         viewport?.addEventListener('scroll', resize);
 
+        // The phone layout caps the canvas resolution: switching layout (a mouse attached or detached) redraws it at the other one.
+        const stopLayoutWatch = useHandheldStore.subscribe((state, previous) => {
+            if (state.layout.active !== previous.layout.active) resize();
+        });
+
         return () => {
+            stopLayoutWatch();
             setRoomBackground(null);
             setRoomFilter(null);
             updateRoomTint(master, filter, 0xffffff);

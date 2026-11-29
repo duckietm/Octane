@@ -1,0 +1,1558 @@
+/*
+ * The last windows that were still the desktop look on a phone, now pages of one sheet each in the Octane handheld look
+ * (HandheldTokens.css, inside HandheldSheetFrame): quests and daily tasks, the account / translation / Discord settings,
+ * the guide tool (with the guardians' chat reviews) and the Admin switch of the phone shop. The page parts they share
+ * (HandheldPageParts.tsx) are the `octane-handheld-page__*` rules; each window adds a few of its own below. Everything is
+ * scoped to :root[data-handheld], which only a phone-sized touch device gets.
+ */
+
+/* ================================================================ shared page parts */
+
+:root[data-handheld] .octane-handheld-page .octane-handheld-sheet__body {
+    padding: 0;
+}
+
+:root[data-handheld] .octane-handheld-page__layout {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* The list and a page's scrolling part: columns of cards that scroll on their own. */
+:root[data-handheld] .octane-handheld-page__list,
+:root[data-handheld] .octane-handheld-page__scroll {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    box-sizing: border-box;
+    gap: var(--hh-space-2);
+    min-width: 0;
+    min-height: 0;
+    padding: var(--hh-space-3) var(--hh-space-3) calc(var(--hh-space-4) + var(--octane-safe-bottom, 0px));
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+}
+
+:root[data-handheld] .octane-handheld-page__list > *,
+:root[data-handheld] .octane-handheld-page__scroll > * {
+    flex: none;
+}
+
+/* A page: what scrolls, and under it the bar of actions. */
+:root[data-handheld] .octane-handheld-page__detail {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* On its side the list keeps a column at the left and the page takes the rest. */
+:root[data-handheld='landscape'] .octane-handheld-page__layout[data-page] > .octane-handheld-page__list {
+    flex: 0 0 42%;
+    border-right: 1px solid var(--hh-air-box);
+}
+
+/* A page of one column (a form) keeps a readable width in the middle of a flat phone. */
+:root[data-handheld='landscape'] .octane-handheld-page__layout.is-single > * {
+    box-sizing: border-box;
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+:root[data-handheld] .octane-handheld-page__card {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    gap: var(--hh-space-2);
+    min-width: 0;
+    padding: var(--hh-space-3);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+    color: var(--hh-air-text);
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-page__heading {
+    margin-top: var(--hh-space-1);
+    padding: 0 var(--hh-space-1);
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    line-height: 18px;
+}
+
+:root[data-handheld] .octane-handheld-page__title {
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-xl);
+    font-weight: 700;
+    line-height: 22px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-page__text {
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-page__muted {
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+}
+
+:root[data-handheld] .octane-handheld-page__empty {
+    padding: var(--hh-space-4) var(--hh-space-2);
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-m);
+    text-align: center;
+}
+
+/* An information strip: blue by default, the tip yellow, an error red, a success green. */
+:root[data-handheld] .octane-handheld-page__note {
+    display: flex;
+    box-sizing: border-box;
+    align-items: flex-start;
+    gap: var(--hh-space-2);
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-track-light);
+    color: var(--hh-air-blue-header);
+    font-size: var(--hh-size-s);
+    line-height: 17px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-page__note > svg {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    margin-top: 1px;
+}
+
+:root[data-handheld] .octane-handheld-page__note.is-tip {
+    background: var(--hh-air-track-tip);
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-page__note.is-error {
+    background: var(--hh-air-white);
+    box-shadow: inset 3px 0 0 var(--hh-air-red);
+    color: var(--hh-air-red-deep);
+}
+
+:root[data-handheld] .octane-handheld-page__note.is-success {
+    background: var(--hh-air-white);
+    box-shadow: inset 3px 0 0 var(--hh-air-green-mid);
+    color: var(--hh-air-green-deep);
+}
+
+:root[data-handheld] .octane-handheld-page__note a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------- bar, chevron, back */
+
+:root[data-handheld] .octane-handheld-page__bar {
+    position: relative;
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 8px;
+    overflow: hidden;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-box);
+    box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+:root[data-handheld] .octane-handheld-page__bar-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--hh-fill);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-count-yellow);
+    transition: width var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-page__chevron {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: var(--hh-air-border);
+    stroke-width: 2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+:root[data-handheld] .octane-handheld-page__back {
+    position: relative;
+    display: flex;
+    flex: none;
+    box-sizing: border-box;
+    align-items: center;
+    align-self: flex-start;
+    gap: 2px;
+    height: 36px;
+    padding: 0 var(--hh-space-3) 0 6px;
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-white);
+    color: var(--hh-air-blue-deep);
+    cursor: pointer;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    line-height: 20px;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+/* The pill is 36 px; the finger gets 44. */
+:root[data-handheld] .octane-handheld-page__back::after {
+    content: '';
+    position: absolute;
+    inset: -4px 0;
+}
+
+:root[data-handheld] .octane-handheld-page__back:active {
+    background: var(--hh-air-cream);
+}
+
+:root[data-handheld] .octane-handheld-page__back:disabled {
+    opacity: 0.5;
+}
+
+:root[data-handheld] .octane-handheld-page__back .octane-handheld-page__chevron {
+    stroke: currentColor;
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+:root[data-handheld] .octane-handheld-page__button {
+    display: inline-flex;
+    flex: none;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: var(--hh-touch);
+    height: var(--hh-touch);
+    padding: 0 var(--hh-space-4);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+    color: var(--hh-air-blue-deep);
+    cursor: pointer;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+    transition:
+        background-color var(--hh-fast) var(--hh-ease),
+        opacity var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-page__button:active {
+    background: var(--hh-air-cream);
+}
+
+:root[data-handheld] .octane-handheld-page__button.is-primary {
+    border-color: var(--hh-air-green-border);
+    background: var(--hh-primary);
+    box-shadow: var(--hh-shadow-primary);
+    color: var(--hh-on-primary);
+}
+
+:root[data-handheld] .octane-handheld-page__button.is-primary:active {
+    background: var(--hh-primary-pressed);
+}
+
+:root[data-handheld] .octane-handheld-page__button.is-danger {
+    border-color: var(--hh-air-red-deep);
+    background: var(--hh-dismiss);
+    color: var(--hh-on-dark);
+}
+
+/* A quieter way out (cancel a quest from its card): red text on white. */
+:root[data-handheld] .octane-handheld-page__button.is-quiet {
+    box-shadow: none;
+    color: var(--hh-air-red);
+}
+
+:root[data-handheld] .octane-handheld-page__button:disabled {
+    cursor: default;
+    opacity: 0.45;
+}
+
+:root[data-handheld] .octane-handheld-page__button > svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+}
+
+/* The bar of a page's actions: under what scrolls, above the safe area (and the keyboard, the sheet ends above it). */
+:root[data-handheld] .octane-handheld-page__actions {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+    gap: var(--hh-space-2);
+    padding: var(--hh-space-2) var(--hh-space-3) calc(var(--hh-space-2) + var(--octane-safe-bottom, 0px));
+    border-top: 1px solid var(--hh-air-box);
+    background: var(--hh-air-panel);
+}
+
+:root[data-handheld] .octane-handheld-page__actions > .octane-handheld-page__button {
+    flex: 1 1 0;
+    min-width: 120px;
+}
+
+/* ---------------------------------------------------------------- rows and fields */
+
+/* A row of a list: a check box, a switch or a link with its text; 48 px high, the whole row takes the finger. */
+:root[data-handheld] .octane-handheld-page__row {
+    position: relative;
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    gap: var(--hh-space-3);
+    width: 100%;
+    min-height: 48px;
+    margin: 0;
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    color: var(--hh-air-text);
+    cursor: pointer;
+    font: 400 var(--hh-size-l) / 20px var(--hh-font);
+    text-align: left;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-page__row:active {
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-page__row[data-disabled],
+:root[data-handheld] .octane-handheld-page__row:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+:root[data-handheld] .octane-handheld-page__row-text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-page__row-title {
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+}
+
+:root[data-handheld] .octane-handheld-page__row-hint {
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+}
+
+:root[data-handheld] .octane-handheld-page__row .octane-checkbox {
+    flex: none;
+    width: 24px !important;
+    min-width: 24px !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    margin: 0 !important;
+    background-size: 100% 100% !important;
+}
+
+/* The round icon at the start of a row that leads somewhere. */
+:root[data-handheld] .octane-handheld-page__row-icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-blue);
+    box-shadow: var(--hh-edge);
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-page__row-icon > svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* On / off: a pill with a knob; the row around it is the target. */
+:root[data-handheld] .octane-handheld-page__switch {
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    width: 48px;
+    height: 28px;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-box-line);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-page__switch::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-white);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    transition: transform var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] [aria-checked='true'] > .octane-handheld-page__switch {
+    background: var(--hh-air-green-mid);
+}
+
+:root[data-handheld] [aria-checked='true'] > .octane-handheld-page__switch::after {
+    transform: translateX(20px);
+}
+
+/* A labelled field: 16 px text (mobile Safari does not zoom into it) in a 44 px box. */
+:root[data-handheld] .octane-handheld-page__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    color: var(--hh-air-text);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    line-height: 18px;
+}
+
+:root[data-handheld] .octane-handheld-page__input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+:root[data-handheld] .octane-handheld-page :is(.octane-handheld-page__input, .octane-handheld-page__textarea) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: var(--hh-touch);
+    padding: 0 var(--hh-space-3);
+    border: 1px solid var(--hh-air-border);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-white);
+    color: var(--hh-air-text);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-field);
+    font-weight: 400;
+    line-height: 20px;
+    transition: border-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-page .octane-handheld-page__textarea {
+    height: auto;
+    min-height: 112px;
+    padding: var(--hh-space-2) var(--hh-space-3);
+    resize: none;
+}
+
+:root[data-handheld] .octane-handheld-page :is(.octane-handheld-page__input, .octane-handheld-page__textarea):focus {
+    border-color: var(--hh-air-blue-deep);
+    outline: var(--hh-focus-on-paper);
+    outline-offset: 0;
+}
+
+:root[data-handheld] .octane-handheld-page__input[aria-invalid='true'] {
+    border-color: var(--hh-air-red);
+}
+
+:root[data-handheld] .octane-handheld-page__input.has-end {
+    padding-right: var(--hh-touch);
+}
+
+/* What sits at a field's end: the eye that shows the password (the field's whole height) or the green tick. */
+:root[data-handheld] .octane-handheld-page__input-end {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--hh-touch);
+    height: var(--hh-touch);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--hh-air-text-muted);
+}
+
+:root[data-handheld] .octane-handheld-page__input-end.is-ok {
+    color: var(--hh-air-green-deep);
+    pointer-events: none;
+}
+
+:root[data-handheld] .octane-handheld-page__input-end > svg {
+    width: 18px;
+    height: 18px;
+}
+
+:root[data-handheld] .octane-handheld-page__field-hint {
+    color: var(--hh-air-text-muted);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-s);
+    font-weight: 400;
+    line-height: 16px;
+}
+
+/* ================================================================ quests */
+
+:root[data-handheld] .octane-handheld-quests__card {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+/* The quest the player is on, and (on its side) the one open beside the list. */
+:root[data-handheld] .octane-handheld-quests__card[data-state='accepted'] {
+    border-color: var(--hh-air-track-blue);
+}
+
+:root[data-handheld] .octane-handheld-quests__card[data-active='true'] {
+    box-shadow:
+        0 0 0 2px var(--hh-air-select),
+        var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-quests__card[data-state='completed'] {
+    background: var(--hh-air-panel);
+    box-shadow: none;
+}
+
+:root[data-handheld] .octane-handheld-quests__open {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    gap: var(--hh-space-3);
+    width: 100%;
+    min-height: 72px;
+    padding: var(--hh-space-2) var(--hh-space-2) var(--hh-space-2) var(--hh-space-2);
+    border: 0;
+    background: transparent;
+    color: var(--hh-air-text);
+    cursor: pointer;
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+    text-align: left;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-quests__open:active {
+    background: var(--hh-air-track-light);
+}
+
+/* The campaign's picture on a soft tile in the campaign's state colour. */
+:root[data-handheld] .octane-handheld-quests__picture {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    overflow: hidden;
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-track-free);
+    box-shadow: inset 0 0 0 1px var(--hh-air-box);
+}
+
+:root[data-handheld] .octane-handheld-quests__picture.is-large {
+    width: 72px;
+    height: 72px;
+}
+
+:root[data-handheld] [data-state='accepted'] > * > .octane-handheld-quests__picture,
+:root[data-handheld] [data-state='accepted'] > .octane-handheld-quests__picture {
+    background: var(--hh-air-track-medium);
+}
+
+:root[data-handheld] [data-state='completed'] > * > .octane-handheld-quests__picture,
+:root[data-handheld] [data-state='completed'] > .octane-handheld-quests__picture {
+    background: var(--hh-air-cream);
+}
+
+:root[data-handheld] .octane-handheld-quests__picture img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+:root[data-handheld] .octane-handheld-quests__text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-quests__campaign {
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-quests__line {
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-quests__progress {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] [data-state='completed'] .octane-handheld-page__bar-fill {
+    background: var(--hh-air-count-green);
+}
+
+:root[data-handheld] .octane-handheld-quests__count {
+    flex: none;
+    color: var(--hh-air-text-muted);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    font-weight: 700;
+    line-height: 16px;
+}
+
+/* Under the card: reward, state chips and accept / cancel. */
+:root[data-handheld] .octane-handheld-quests__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--hh-space-2);
+    padding: var(--hh-space-2);
+    border-top: 1px solid var(--hh-air-box);
+    background: var(--hh-air-panel);
+}
+
+:root[data-handheld] .octane-handheld-page__spacer {
+    flex: 1 1 0;
+}
+
+:root[data-handheld] .octane-handheld-quests__reward {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--hh-space-1);
+    min-height: 28px;
+    padding: 0 var(--hh-space-2);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-track-free);
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+}
+
+:root[data-handheld] .octane-handheld-quests__reward strong {
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+}
+
+:root[data-handheld] .octane-handheld-quests__chip {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 24px;
+    padding: 0 var(--hh-space-2);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-track-tip);
+    color: var(--hh-air-text);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    font-weight: 700;
+    line-height: 16px;
+}
+
+:root[data-handheld] .octane-handheld-quests__foot .octane-handheld-quests__chip {
+    align-self: center;
+}
+
+:root[data-handheld] .octane-handheld-quests__chip.is-accepted {
+    background: var(--hh-air-track-blue);
+    color: var(--hh-on-dark);
+}
+
+/* A quest's page. */
+:root[data-handheld] .octane-handheld-quests__hero {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-3);
+    padding: var(--hh-space-3);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-track-light);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-quests__quest-head {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-quests__quest-image {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+:root[data-handheld] .octane-handheld-quests__quest-name {
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-quests__quest .octane-handheld-quests__reward {
+    align-self: flex-start;
+}
+
+:root[data-handheld] .octane-handheld-quests__wait {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+}
+
+:root[data-handheld] .octane-handheld-quests__wait strong {
+    color: var(--hh-air-blue-deep);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-xl);
+    line-height: 22px;
+}
+
+:root[data-handheld] .octane-handheld-quests__done {
+    background: var(--hh-air-panel);
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+}
+
+/* The HC line under the list: its text and the green way to HC. */
+:root[data-handheld] .octane-handheld-quests__hc {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--hh-air-track-free);
+}
+
+:root[data-handheld] .octane-handheld-quests__hc > .octane-handheld-page__text {
+    flex: 1 1 160px;
+}
+
+/* ================================================================ daily tasks */
+
+:root[data-handheld] .octane-handheld-daily__refresh {
+    align-self: flex-start;
+    padding: var(--hh-space-1) var(--hh-space-3);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-track-light);
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    font-weight: 700;
+    line-height: 18px;
+}
+
+/* One column upright, two on its side. */
+:root[data-handheld] .octane-handheld-daily__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-daily__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* The task's state as a band at its left: yellow in progress, green done, purple for the bonus task. */
+:root[data-handheld] .octane-handheld-daily__task {
+    box-shadow:
+        inset 4px 0 0 var(--hh-air-count-yellow),
+        var(--hh-shadow-card);
+    padding-left: var(--hh-space-4);
+}
+
+:root[data-handheld] .octane-handheld-daily__task[data-style='green'] {
+    box-shadow:
+        inset 4px 0 0 var(--hh-air-count-green),
+        var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-daily__task[data-style='yellow'] {
+    background: var(--hh-air-track-premium);
+    box-shadow:
+        inset 4px 0 0 var(--hh-air-premium),
+        var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-daily__task[data-state='claimed'] {
+    background: var(--hh-air-panel);
+}
+
+:root[data-handheld] .octane-handheld-daily__head {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-daily__image {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+:root[data-handheld] .octane-handheld-daily__text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-daily__name {
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+}
+
+:root[data-handheld] .octane-handheld-daily__progress {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-daily__count {
+    flex: none;
+    color: var(--hh-air-text-muted);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    font-weight: 700;
+}
+
+:root[data-handheld] .octane-handheld-daily__done {
+    align-self: flex-start;
+    padding: 2px var(--hh-space-2);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-count-green);
+    color: var(--hh-on-dark);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    font-weight: 700;
+    line-height: 18px;
+}
+
+:root[data-handheld] .octane-handheld-daily__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--hh-space-2);
+    padding-top: var(--hh-space-2);
+    border-top: 1px solid var(--hh-air-box);
+}
+
+:root[data-handheld] .octane-handheld-daily__reward-title {
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+}
+
+:root[data-handheld] .octane-handheld-daily__rewards {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--hh-space-2);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-daily__reward {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hh-space-1);
+    min-height: 32px;
+    padding: 0 var(--hh-space-2);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-cream);
+}
+
+:root[data-handheld] .octane-handheld-daily__reward-name,
+:root[data-handheld] .octane-handheld-daily__amount {
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    font-weight: 700;
+}
+
+:root[data-handheld] .octane-handheld-daily__foot > .octane-handheld-page__button {
+    min-width: 112px;
+}
+
+/* ================================================================ guide tool */
+
+/* While a session must not be left the close button goes, as on the desktop (the eye still shows the room). */
+:root[data-handheld] .octane-handheld-guide.is-locked .octane-handheld-sheet__caption-button.is-close {
+    display: none;
+}
+
+:root[data-handheld] .octane-handheld-guide__look svg {
+    width: 18px;
+    height: 18px;
+}
+
+:root[data-handheld] .octane-handheld-guide__session {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+:root[data-handheld] .octane-handheld-guide__session[hidden] {
+    display: none;
+}
+
+/* The duty switch: the whole row is the switch, green when on duty. */
+:root[data-handheld] .octane-handheld-guide__duty {
+    min-height: 64px;
+    background: var(--hh-air-track-light);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-guide__duty[data-on='true'] {
+    border-color: var(--hh-air-green-mid);
+    background: var(--hh-air-white);
+    box-shadow:
+        inset 4px 0 0 var(--hh-air-green-mid),
+        var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-guide__locked {
+    padding: 0 var(--hh-space-1);
+}
+
+:root[data-handheld] .octane-handheld-guide__counts {
+    gap: var(--hh-space-1);
+    background: var(--hh-air-panel);
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+}
+
+:root[data-handheld] .octane-handheld-guide__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-guide__links > .octane-handheld-page__button {
+    flex: 1 1 140px;
+    height: auto;
+    min-height: var(--hh-touch);
+    padding-top: var(--hh-space-1);
+    padding-bottom: var(--hh-space-1);
+}
+
+:root[data-handheld] .octane-handheld-guide__request {
+    gap: var(--hh-space-1);
+}
+
+/* The user's own words, set apart like a quote. */
+:root[data-handheld] .octane-handheld-guide__quote {
+    margin-top: var(--hh-space-1);
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-cream);
+    box-shadow: inset 3px 0 0 var(--hh-air-blue);
+    font-size: var(--hh-size-l);
+    line-height: 20px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+:root[data-handheld] .octane-handheld-guide__question {
+    flex: 1 0 100%;
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+}
+
+:root[data-handheld] .octane-handheld-guide__counter {
+    align-self: flex-end;
+}
+
+:root[data-handheld] .octane-handheld-guide__partner {
+    flex-direction: row;
+    align-items: center;
+}
+
+/* ---------------------------------------------------------------- the chat of a session */
+
+:root[data-handheld] .octane-handheld-guide__strip {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--hh-space-2);
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border-bottom: 1px solid var(--hh-air-box);
+    background: var(--hh-air-panel);
+}
+
+:root[data-handheld] .octane-handheld-guide__chat {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+    min-height: 0;
+    padding: var(--hh-space-3);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+:root[data-handheld] .octane-handheld-guide__line {
+    display: flex;
+    flex: none;
+    align-items: flex-end;
+    gap: var(--hh-space-2);
+    max-width: 88%;
+}
+
+:root[data-handheld] .octane-handheld-guide__line[data-own='true'] {
+    flex-direction: row-reverse;
+    align-self: flex-end;
+}
+
+/* The head beside a bubble, in a round frame. */
+:root[data-handheld] .octane-handheld-guide__avatar {
+    position: relative;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    overflow: hidden;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-track-medium);
+    box-shadow: inset 0 0 0 1px var(--hh-air-box);
+}
+
+:root[data-handheld] .octane-handheld-guide__avatar > * {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+:root[data-handheld] .octane-handheld-guide__bubble {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-l) var(--hh-radius-l) var(--hh-radius-l) var(--hh-radius-s);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] [data-own='true'] > .octane-handheld-guide__bubble {
+    border-color: var(--hh-air-select-outer);
+    border-radius: var(--hh-radius-l) var(--hh-radius-l) var(--hh-radius-s) var(--hh-radius-l);
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-guide__name {
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    font-weight: 700;
+    line-height: 16px;
+}
+
+:root[data-handheld] .octane-handheld-guide__message {
+    font-size: var(--hh-size-l);
+    line-height: 20px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+/* A room the helper invited to: a link that takes the user there. */
+:root[data-handheld] .octane-handheld-guide__room {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--hh-air-blue-deep);
+    cursor: pointer;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    text-align: left;
+    text-decoration: underline;
+}
+
+:root[data-handheld] .octane-handheld-guide__typing {
+    flex: none;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    font-style: italic;
+}
+
+/* The field and Say, pinned under the chat (and so on the keyboard, the sheet ends above it). */
+:root[data-handheld] .octane-handheld-guide__composer {
+    display: flex;
+    flex: none;
+    gap: var(--hh-space-2);
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border-top: 1px solid var(--hh-air-box);
+    background: var(--hh-air-white);
+}
+
+:root[data-handheld] .octane-handheld-guide__composer > .octane-handheld-page__input {
+    flex: 1 1 auto;
+    border-radius: var(--hh-radius-pill);
+}
+
+/* On its side the end of the session sits in the strip on top and the bar goes, so the chat keeps its height. */
+:root[data-handheld] .octane-handheld-guide__resolve-side,
+:root[data-handheld='landscape'] .octane-handheld-guide__page.is-chat > .octane-handheld-page__actions {
+    display: none;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-guide__resolve-side {
+    display: inline-flex;
+}
+
+/* With the keyboard open there is little height: the session's own end button waits under the field. */
+:root[data-handheld][data-handheld-keyboard] .octane-handheld-guide__page.is-chat > .octane-handheld-page__actions {
+    display: none;
+}
+
+/* ---------------------------------------------------------------- the guardians' chat review */
+
+:root[data-handheld] .octane-handheld-guide__countdown {
+    display: flex;
+    align-self: flex-end;
+    justify-content: flex-end;
+}
+
+:root[data-handheld] .octane-handheld-guide__countdown .octane-guardian-countdown {
+    position: static;
+    min-width: 64px;
+    padding: var(--hh-space-1) var(--hh-space-3);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-blue-header);
+    color: var(--hh-on-dark);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+}
+
+:root[data-handheld] .octane-handheld-guide__review {
+    align-items: center;
+    text-align: center;
+}
+
+:root[data-handheld] .octane-handheld-guide__review-image {
+    max-width: 100%;
+}
+
+:root[data-handheld] .octane-handheld-guide__review-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-guide__review-head .octane-handheld-guide__countdown {
+    flex: none;
+    align-self: center;
+}
+
+:root[data-handheld] .octane-handheld-guide__waiting {
+    align-items: center;
+    text-align: center;
+}
+
+:root[data-handheld] .octane-handheld-guide__log {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-guide__log-line {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-guide__log-line > img {
+    flex: none;
+}
+
+:root[data-handheld] .octane-handheld-guide__log-line[data-suspect='true'] .octane-handheld-guide__bubble {
+    border-color: var(--hh-air-red);
+    box-shadow: inset 3px 0 0 var(--hh-air-red);
+}
+
+:root[data-handheld] .octane-handheld-guide__log-line[data-suspect='true'] .octane-handheld-guide__name {
+    color: var(--hh-air-red-deep);
+}
+
+/* The three votes as big tiles over the bar. */
+:root[data-handheld] .octane-handheld-guide__votes {
+    display: grid;
+    flex: 1 0 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-guide__vote {
+    display: flex;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--hh-space-1);
+    min-height: 72px;
+    padding: var(--hh-space-2) var(--hh-space-1);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+    color: var(--hh-air-text);
+    cursor: pointer;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-guide__vote:active {
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-guide__vote:disabled {
+    opacity: 0.45;
+}
+
+:root[data-handheld] .octane-handheld-guide__vote img {
+    max-width: 48px;
+    max-height: 40px;
+}
+
+/* On its side the votes take the row with "I can't decide" beside them, so the log keeps its height. */
+:root[data-handheld='landscape'] .octane-handheld-guide__page.is-review .octane-handheld-guide__votes {
+    flex: 3 1 0;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-guide__page.is-review .octane-handheld-guide__vote {
+    flex-direction: row;
+    min-height: var(--hh-touch);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-guide__page.is-review .octane-handheld-guide__question {
+    display: none;
+}
+
+:root[data-handheld] .octane-handheld-guide__verdict {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-guide__results {
+    gap: 0;
+    padding-top: var(--hh-space-1);
+    padding-bottom: var(--hh-space-1);
+}
+
+:root[data-handheld] .octane-handheld-guide__result {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-height: 44px;
+    border-bottom: 1px solid var(--hh-air-box);
+}
+
+:root[data-handheld] .octane-handheld-guide__result:last-child {
+    border-bottom: 0;
+}
+
+:root[data-handheld] .octane-handheld-guide__result > .octane-handheld-page__text {
+    flex: 1 1 auto;
+}
+
+:root[data-handheld] .octane-handheld-guide__thanks {
+    font-family: var(--hh-font-bold);
+    font-weight: 700;
+}
+
+/* ================================================================ account, translation and Discord settings */
+
+/* A drop-down of a settings page: the shared Select at a finger's height, full width. */
+:root[data-handheld] .octane-handheld-page .octane-select-trigger.octane-handheld-page__select {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    height: var(--hh-touch);
+    padding: 0 var(--hh-space-3);
+    border: 1px solid var(--hh-air-border);
+    border-radius: var(--hh-radius-s);
+    background-color: var(--hh-air-white);
+    color: var(--hh-air-text);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-l);
+    font-weight: 400;
+    transition: border-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-page .octane-select-trigger.octane-handheld-page__select:disabled {
+    opacity: 0.5;
+}
+
+/* The round icons of the account rows, each action in its own colour. */
+:root[data-handheld] .octane-handheld-page__row-icon[data-tone='deep'] {
+    background: var(--hh-air-blue-header-line);
+}
+
+:root[data-handheld] .octane-handheld-page__row-icon[data-tone='gold'] {
+    background: var(--hh-air-count-yellow);
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-page__row-icon[data-tone='off'] {
+    background: var(--hh-air-box);
+    box-shadow: none;
+    color: var(--hh-air-text-muted);
+}
+
+/* The player at the top of the account page. */
+:root[data-handheld] .octane-handheld-account__hero,
+:root[data-handheld] .octane-handheld-discord__hero {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-3);
+    padding: var(--hh-space-3);
+    border-radius: var(--hh-radius-m);
+    background: linear-gradient(180deg, var(--hh-air-blue-light) 0%, var(--hh-air-blue) 100%);
+    box-shadow: var(--hh-shadow-card);
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-account__avatar {
+    position: relative;
+    flex: none;
+    width: 56px;
+    height: 56px;
+    overflow: hidden;
+    border: 2px solid var(--hh-hairline);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-well);
+}
+
+:root[data-handheld] .octane-handheld-account__avatar > * {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+:root[data-handheld] .octane-handheld-account__label {
+    color: var(--hh-on-dark);
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+    opacity: 0.85;
+}
+
+:root[data-handheld] .octane-handheld-account__name {
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-xl);
+    font-weight: 700;
+    line-height: 22px;
+    overflow-wrap: anywhere;
+}
+
+/* How strong a new password is: four steps, red to green. */
+:root[data-handheld] .octane-handheld-account__strength {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-account__strength-bar {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--hh-space-1);
+}
+
+:root[data-handheld] .octane-handheld-account__strength-bar > span {
+    height: 6px;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-box);
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] [data-tone='weak'] .octane-handheld-account__strength-bar > [data-on='true'] {
+    background: var(--hh-air-red);
+}
+
+:root[data-handheld] [data-tone='fair'] .octane-handheld-account__strength-bar > [data-on='true'] {
+    background: var(--hh-air-count-yellow);
+}
+
+:root[data-handheld] [data-tone='good'] .octane-handheld-account__strength-bar > [data-on='true'] {
+    background: var(--hh-air-blue);
+}
+
+:root[data-handheld] [data-tone='strong'] .octane-handheld-account__strength-bar > [data-on='true'] {
+    background: var(--hh-air-green-mid);
+}
+
+:root[data-handheld] .octane-handheld-translation__languages {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hh-space-2);
+    padding: 0 var(--hh-space-1);
+}
+
+/* Discord: its mark in a round well on the blue, and the hotel's servers as links. */
+:root[data-handheld] .octane-handheld-discord__mark {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--hh-hairline);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-well);
+}
+
+:root[data-handheld] .octane-handheld-discord__mark > svg {
+    width: 24px;
+    height: 24px;
+}
+
+:root[data-handheld] .octane-handheld-discord__subtitle {
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+    opacity: 0.85;
+}
+
+:root[data-handheld] .octane-handheld-discord__server {
+    justify-content: flex-start;
+    width: 100%;
+}
+
+/* ================================================================ the Admin switch of the phone shop */
+
+:root[data-handheld] .octane-handheld-sheet__caption-button.octane-handheld-shop__admin svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    stroke: none;
+    transition: transform var(--hh-fast) var(--hh-ease);
+}
+
+/* On: the selection blue with the cog turned, so staff see at a glance that they edit the live catalogue. */
+:root[data-handheld] .octane-handheld-sheet__caption-button.octane-handheld-shop__admin[data-pressed] {
+    background: var(--hh-air-select);
+    box-shadow: 0 0 0 2px var(--hh-air-select-outer);
+    color: var(--hh-air-blue-header);
+}
+
+:root[data-handheld] .octane-handheld-sheet__caption-button.octane-handheld-shop__admin[data-pressed] svg {
+    transform: rotate(45deg);
+}
+
+/* Beside the switch the coins that fit keep to the right, next to it. */
+:root[data-handheld] .octane-handheld-shop__purse:has(+ .octane-handheld-shop__admin) {
+    justify-content: flex-end;
+}
+
+/* The page and offer editors the staff catalogue manager opens: centred cards over its sheet that take the phone's width,
+   scroll inside, and keep 16 px fields and finger-sized buttons like the manager itself (HandheldShopDialogs.css). */
+:root[data-handheld] .octane-catalog-admin-modal {
+    width: calc(100vw - 2 * var(--hh-space-2)) !important;
+    max-height: calc(100dvh - var(--octane-safe-top, 0px) - var(--octane-safe-bottom, 0px) - 2 * var(--hh-space-2));
+}
+
+:root[data-handheld] .octane-catalog-admin-modal .octane-catalog-admin-body {
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+}
+
+:root[data-handheld] .octane-catalog-admin-modal :is(input, textarea, .octane-select-trigger) {
+    font-size: var(--hh-size-field) !important;
+}
+
+:root[data-handheld] .octane-catalog-admin-modal button:not(.octane-card-close-button) {
+    min-height: 36px;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}

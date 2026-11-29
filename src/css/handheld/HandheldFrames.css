@@ -66,60 +66,6 @@
     zoom: var(--octane-handheld-scale, 1);
 }
 
-/* ---------------------------------------------------------------- guide tool */
-
-/* The helper windows have no width of their own (they follow their text), which a phone would stretch across the
-   screen and then draw smaller. Here they are AIR's 282 px, so DraggableWindow can draw them bigger (handheldMaxScale)
-   until they fill the phone's width; the chat of a running session keeps a fixed height and scrolls inside. */
-:root[data-handheld] .draggable-window > .octane-guide-tool {
-    width: 282px !important;
-    max-width: none !important;
-    /* Taller than a flat phone: the whole window is panned, instead of a second scroll inside it. */
-    max-height: none !important;
-}
-
-:root[data-handheld] .octane-guide-tool .chat-messages {
-    flex: none;
-    height: 190px;
-}
-
-:root[data-handheld] .octane-guide-tool .chat-messages > * {
-    flex: 1 1 auto;
-    min-height: 0;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-}
-
-:root[data-handheld] .octane-guide-tool textarea.request-message {
-    display: block;
-    box-sizing: border-box;
-    width: 100%;
-    min-height: 64px;
-}
-
-/* The underlined links (cancel, skip, "I cannot decide") and the three ticket boxes get a finger's height around them. */
-:root[data-handheld] .octane-guide-tool .octane-card-content-shell :is(.octane-guardian-link, button.underline) {
-    min-height: 30px;
-}
-
-:root[data-handheld] .octane-guide-tool .octane-checkbox {
-    position: relative;
-}
-
-:root[data-handheld] .octane-guide-tool .octane-checkbox::after {
-    content: '';
-    position: absolute;
-    inset: -6px;
-}
-
-/* A field is 16 px on screen whatever the window is scaled to, so mobile Safari does not zoom into it. The guide tool
-   sets its field size with an important rule in the base layer (GuideTool.css), hence the same here. */
-@layer base {
-    :root[data-handheld] .octane-guide-tool .octane-card-content-shell :where(input, textarea) {
-        font-size: calc(16px / var(--octane-handheld-scale, 1)) !important;
-    }
-}
-
 /* ---------------------------------------------------------------- collectibles */
 
 /* The hub (500 x 600) and the reward box (424 x 570) are pixel layouts too: on a narrow screen their own stylesheet

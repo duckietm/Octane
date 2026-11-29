@@ -8,6 +8,8 @@ import { AirModalDialog } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { HabboWayNavButtonView, HabboWayPageDotsView, LibraryImageView } from './HabboWayPagerView';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldHabboWayView } from './HandheldHabboWayViews';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 
 interface HabboWayViewProps {
@@ -24,6 +26,21 @@ export const HabboWayView: FC<HabboWayViewProps> = ({ page, setPage, startQuiz }
     const finalPage = GetConfigurationValue<number>('help.habboway.page.count', HABBO_WAY_DEFAULT_PAGE_COUNT);
     const library = GetConfigurationValue<string>('image.library.url', '');
     const isFinal = page >= finalPage;
+    const isHandheld = useIsHandheld();
+
+    if (isHandheld) {
+        return (
+            <HandheldHabboWayView
+                finalPage={finalPage}
+                images={{ correct: correctIcon, wrong: wrongIcon, dove: isFinal ? doveOn : doveOff }}
+                library={library}
+                page={page}
+                onClose={() => setPage(-1)}
+                onPage={setPage}
+                onStartQuiz={() => startQuiz(HABBO_WAY_QUIZ_CODE)}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

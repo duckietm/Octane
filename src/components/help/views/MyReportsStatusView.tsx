@@ -5,6 +5,8 @@ import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../
 import { useMessageEvent } from '../../../hooks';
 import { OctaneButton } from '../../../layout';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldMyReportsView } from './HandheldHelpStatusViews';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 
 const formatTime = (time: number): string => (time > 0 ? new Date(time).toLocaleString() : '-');
@@ -33,7 +35,42 @@ export const MyReportsStatusView: FC<{}> = () => {
 
     useMessageEvent<MyReportsStatusMessageEvent>(MyReportsStatusMessageEvent, (event) => setReports([...(event.getParser().reports ?? [])]));
 
+    const isHandheld = useIsHandheld();
+
     if (!reports) return null;
+
+    const appeal = (reportId: number) => SendMessageComposer(new AppealReportMessageComposer(reportId));
+
+    if (isHandheld) {
+        return (
+            <HandheldMyReportsView
+                appealLabel={localizeWithFallback('report.status.button.appeal', 'Appeal')}
+                emptyText={localizeWithFallback('report.status.no_reports', 'Nothing to show')}
+                labels={{
+                    date: localizeWithFallback('report.status.col.report_date', 'Report date'),
+                    account: localizeWithFallback('report.status.col.reported_account', 'Account'),
+                    reason: localizeWithFallback('report.status.col.report_reason', 'Reason')
+                }}
+                reports={reports.map((report) => {
+                    const status = statusText(report);
+
+                    return {
+                        id: report.id,
+                        date: formatTime(report.creationTime),
+                        account: report.reportedAccountName || '-',
+                        reason: report.userMessage,
+                        state: status.state,
+                        outcome: status.outcome,
+                        tone: report.appealStatus !== MyReportStatusData.APPEAL_NONE ? 'appealed' : report.closeTime <= 0 ? 'pending' : 'decided',
+                        canAppeal: canAppeal(report)
+                    };
+                })}
+                title={localizeWithFallback('report.status.title', 'My reports')}
+                onAppeal={appeal}
+                onClose={() => setReports(null)}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>
@@ -69,7 +106,7 @@ export const MyReportsStatusView: FC<{}> = () => {
                                                     <div className="font-bold">{status.state}</div>
                                                     {status.outcome && <div>{status.outcome}</div>}
                                                     {canAppeal(report) && (
-                                                        <OctaneButton className="octane-my-reports__appeal" onClick={() => SendMessageComposer(new AppealReportMessageComposer(report.id))}>
+                                                        <OctaneButton className="octane-my-reports__appeal" onClick={() => appeal(report.id)}>
                                                             {localizeWithFallback('report.status.button.appeal', 'Appeal')}
                                                         </OctaneButton>
                                                     )}

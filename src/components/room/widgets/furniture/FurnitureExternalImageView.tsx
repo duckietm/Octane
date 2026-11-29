@@ -7,6 +7,8 @@ import { BaseButton } from '../../../../common/BaseButton';
 import { Hint } from '../../../../common/Tooltip';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldExternalImageView } from './handheld/HandheldExternalImageView';
 
 // Official stories_image_widget: the photo in a 1px black outline on a translucent panel, browse arrows
 // either side, date and creator under it, and report / remove / close at the top right.
@@ -23,6 +25,7 @@ export const FurnitureExternalImageView: FC<{}> = (props) => {
     const { roomSession = null } = useRoom();
     const { showConfirm = null } = useNotification();
     const [failedUrl, setFailedUrl] = useState('');
+    const isHandheld = useIsHandheld();
 
     if (objectId === -1 || currentPhotoIndex === -1) return null;
 
@@ -70,6 +73,26 @@ export const FurnitureExternalImageView: FC<{}> = (props) => {
             LocalizeText('inventory.remove.external_image_wallitem_header')
         );
     };
+
+    if (isHandheld)
+        return (
+            <HandheldExternalImageView
+                canBrowse={canBrowse}
+                canRemove={canRemove}
+                caption={caption}
+                creatorName={creator.name}
+                date={creationDate}
+                photoUrl={photoUrl && photoUrl !== failedUrl ? photoUrl : ''}
+                position={`${currentPhotoIndex + 1} / ${currentPhotos.length}`}
+                onClose={onClose}
+                onCreator={() => creator.id > 0 && GetUserProfile(creator.id)}
+                onNext={() => browse(1)}
+                onPhotoError={() => setFailedUrl(photoUrl)}
+                onPrevious={() => browse(-1)}
+                onRemove={onRemove}
+                onReport={onReport}
+            />
+        );
 
     return (
         <NativeTextTree>

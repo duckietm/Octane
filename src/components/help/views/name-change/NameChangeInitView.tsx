@@ -4,9 +4,25 @@ import { LocalizeText } from '../../../../api';
 import { NameChangeLayoutViewProps } from './NameChangeView.types';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldNameChangeInitView } from './HandheldNameChangeViews';
 
 export const NameChangeInitView: FC<NameChangeLayoutViewProps> = (props) => {
     const { onAction = null } = props;
+    const isHandheld = useIsHandheld();
+
+    if (isHandheld) {
+        return (
+            <HandheldNameChangeInitView
+                changeLabel={LocalizeText('tutorial.name_change.change')}
+                current={LocalizeText('tutorial.name_change.current', ['name'], [GetSessionDataManager().userName])}
+                info={LocalizeText('tutorial.name_change.info.main')}
+                keepLabel={LocalizeText('tutorial.name_change.keep')}
+                onChange={() => onAction('start')}
+                onKeep={() => onAction('confirmation', GetSessionDataManager().userName)}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

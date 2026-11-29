@@ -11,6 +11,8 @@ import { BaseButton } from '../../../../common/BaseButton';
 import '../../../../css/room/RoomWidgetsSweepAir.css';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldWiredLinkConnections } from './HandheldWiredLinkViews';
 
 /**
  * AIR WiredLinkConnectionsView (wired_link_connections_view_xml): the Links of one network in every room (room
@@ -24,6 +26,7 @@ const WiredLinkConnectionsWindow: FC<{ networkId: string }> = ({ networkId }) =>
     const renameCount = useWiredLinkStore(state => state.renameCount);
     const closeConnections = useWiredLinkStore(state => state.closeConnections);
     const { showConfirm } = useNotification();
+    const isHandheld = useIsHandheld();
     const [ nameDraft, setNameDraft ] = useState({ seq: -1, text: '' });
     const nameInput = (nameDraft.seq === renameCount) ? nameDraft.text : networkName;
     const loading = connections?.loading ?? false;
@@ -68,6 +71,32 @@ const WiredLinkConnectionsWindow: FC<{ networkId: string }> = ({ networkId }) =>
     const statusText = loading
         ? localizeWithFallback('wiredlink.loading.connections', 'Loading connected rooms...')
         : (errorCode ? localizeWithFallback(`wiredlink.error.${ errorCode }`, WIRED_LINK_FALLBACKS[`wiredlink.error.${ errorCode }`] ?? '') : '');
+
+    if(isHandheld)
+    {
+        return (
+            <HandheldWiredLinkConnections
+                emptyText={ loading ? '' : localizeWithFallback('wiredlink.empty.connections', '') }
+                hint={ localizeWithFallback('wiredlink.connections.hint', '') }
+                isError={ !!errorCode }
+                nameInput={ nameInput }
+                rows={ rows.map(connection => ({
+                    id: `${ connection.roomId }:${ connection.furniId }`,
+                    roomName: connection.roomName,
+                    roomId: connection.roomId,
+                    furniId: connection.furniId,
+                    receiveLocal: connection.receiveLocal,
+                    onVisit: () => visitWiredLinkRoom(connection.roomId)
+                })) }
+                statusText={ statusText }
+                title={ localizeWithFallback('wiredlink.connections.title', `Connected rooms: ${ networkName }`, [ 'name' ], [ networkName ]) }
+                onClose={ closeConnections }
+                onDelete={ requestDelete }
+                onName={ text => setNameDraft({ seq: renameCount, text }) }
+                onRename={ () => renameWiredLinkNetwork(networkId, nameInput) }
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

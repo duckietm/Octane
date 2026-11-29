@@ -3,6 +3,8 @@ import { IGroupData, LocalizeText } from '../../../../api';
 import { LayoutBadgeImageView } from '../../../../common';
 import { useGroup } from '../../../../hooks';
 import { flatText, GroupBox, GroupSwatch, GroupText } from '../GroupNativeLayout';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldGroupConfirmView } from '../handheld/HandheldGroupTabViews';
 
 interface GroupTabCreatorConfirmationViewProps {
     groupData: IGroupData;
@@ -16,6 +18,7 @@ const STEP_Y = 111;
 export const GroupTabCreatorConfirmationView: FC<GroupTabCreatorConfirmationViewProps> = (props) => {
     const { groupData = null, purchaseCost = 0 } = props;
     const { groupCustomize = null } = useGroup();
+    const isHandheld = useIsHandheld();
 
     const getCompleteBadgeCode = () => {
         if (!groupData || !groupData.groupBadgeParts || !groupData.groupBadgeParts.length) return '';
@@ -34,6 +37,9 @@ export const GroupTabCreatorConfirmationView: FC<GroupTabCreatorConfirmationView
     };
 
     if (!groupData) return null;
+
+    if (isHandheld)
+        return <HandheldGroupConfirmView badgeCode={getCompleteBadgeCode()} colorHex={getGroupColor} name={groupData.groupName} purchaseCost={purchaseCost} />;
 
     return (
         <div className="octane-group-native__step-body" style={{ top: STEP_Y }}>

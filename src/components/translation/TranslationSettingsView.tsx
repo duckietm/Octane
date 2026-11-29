@@ -1,4 +1,4 @@
-import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
+import { AddLinkEventTracker, CreateLinkEvent, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
 import { FC, useEffect, useState } from 'react';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
@@ -9,6 +9,9 @@ import '../../css/translation/TranslationSettings.css';
 import { localizeWithFallback } from '../../api';
 import { HANDHELD_PAN_ONLY_SCALE } from '../../api/handheld/handheldWindowFit';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { DraggableWindow } from '../../common/draggable-window';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { HandheldTranslationSettingsView } from './HandheldTranslationSettingsView';
 
 export const TranslationSettingsView: FC<{}> = () => {
     const [isVisible, setIsVisible] = useState(false);
@@ -25,6 +28,7 @@ export const TranslationSettingsView: FC<{}> = () => {
         ensureSupportedLanguagesLoaded,
         getLanguageName
     } = useTranslation();
+    const isHandheld = useIsHandheld();
 
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {
@@ -60,6 +64,36 @@ export const TranslationSettingsView: FC<{}> = () => {
     }, [ensureSupportedLanguagesLoaded, isVisible]);
 
     if (!isVisible) return null;
+
+    // Phone layout: a page of the phone settings in the phone's own look; the same store and requests.
+    if (isHandheld)
+        return (
+            <DraggableWindow handheldSheet uniqueKey="translation-settings">
+                <HandheldTranslationSettingsView
+                    enabled={settings.enabled}
+                    incomingDetected={getLanguageName(lastIncomingLanguage)}
+                    incomingTargetLanguage={settings.incomingTargetLanguage}
+                    languages={supportedLanguages}
+                    languagesLoading={languagesLoading}
+                    lastError={lastError}
+                    outgoingDetected={getLanguageName(lastOutgoingLanguage)}
+                    outgoingTargetLanguage={settings.outgoingTargetLanguage}
+                    textLocales={availableTextLocales}
+                    textsLoading={localizationTextsLoading}
+                    uiTextLanguage={settings.uiTextLanguage || ''}
+                    onClose={() => setIsVisible(false)}
+                    onEnabled={(enabled) => updateSettings({ enabled })}
+                    onIncoming={(code) => updateSettings({ incomingTargetLanguage: code })}
+                    onOutgoing={(code) => updateSettings({ outgoingTargetLanguage: code })}
+                    onRefresh={() => ensureSupportedLanguagesLoaded(true)}
+                    onSettings={() => {
+                        setIsVisible(false);
+                        CreateLinkEvent('user-settings/show');
+                    }}
+                    onUiTextLanguage={(code) => updateSettings({ uiTextLanguage: code })}
+                />
+            </DraggableWindow>
+        );
 
     return (
         <NativeTextTree>

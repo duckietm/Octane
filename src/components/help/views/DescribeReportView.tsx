@@ -3,13 +3,19 @@ import { LocalizeText, ReportState, ReportType } from '../../../api';
 import { Button, Flex, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useHelp } from '../../../hooks';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldDescribeReportView } from './HandheldHelpReportSteps';
+
+/** The fewest characters a description of a report may have. */
+const MINIMUM_MESSAGE_LENGTH = 15;
 
 export const DescribeReportView: FC<{}> = (props) => {
     const [message, setMessage] = useState('');
     const { activeReport = null, setActiveReport = null } = useHelp();
+    const isHandheld = useIsHandheld();
 
     const submitMessage = () => {
-        if (message.length < 15) return;
+        if (message.length < MINIMUM_MESSAGE_LENGTH) return;
 
         setActiveReport((prevValue) => {
             const currentStep = ReportState.REPORT_SUMMARY;
@@ -23,6 +29,19 @@ export const DescribeReportView: FC<{}> = (props) => {
             return { ...prevValue, currentStep: prevValue.currentStep - 1 };
         });
     };
+
+    if (isHandheld) {
+        return (
+            <HandheldDescribeReportView
+                backDisabled={!(activeReport.reportType === ReportType.BULLY || activeReport.reportType === ReportType.EMERGENCY)}
+                message={message}
+                minimum={MINIMUM_MESSAGE_LENGTH}
+                onBack={back}
+                onMessage={setMessage}
+                onSubmit={submitMessage}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>
@@ -44,7 +63,7 @@ export const DescribeReportView: FC<{}> = (props) => {
                     >
                         {LocalizeText('generic.back')}
                     </Button>
-                    <Button disabled={message.length < 15} onClick={submitMessage}>
+                    <Button disabled={message.length < MINIMUM_MESSAGE_LENGTH} onClick={submitMessage}>
                         {LocalizeText('help.emergency.main.submit.button')}
                     </Button>
                 </Flex>

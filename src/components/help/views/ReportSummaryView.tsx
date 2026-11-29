@@ -6,13 +6,17 @@ import {
     CallForHelpMessageComposer
 } from '@octane/renderer';
 import { FC } from 'react';
-import { ChatEntryPlainText, GoToDesktop, LocalizeText, ReportType, SendMessageComposer } from '../../../api';
+import { ChatEntryPlainText, GoToDesktop, localizeWithFallback, LocalizeText, ReportType, SendMessageComposer } from '../../../api';
 import { Button, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { useHelp } from '../../../hooks';
+import { useHelp, useModTools } from '../../../hooks';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldReportSummaryView } from './HandheldHelpReportSteps';
 
 export const ReportSummaryView: FC<{}> = (props) => {
     const { activeReport = null, setActiveReport = null } = useHelp();
+    const { cfhCategories = [] } = useModTools();
+    const isHandheld = useIsHandheld();
 
     const submitReport = () => {
         const chats: (string | number)[] = [];
@@ -68,6 +72,33 @@ export const ReportSummaryView: FC<{}> = (props) => {
 
         setActiveReport(null);
     };
+
+    if (isHandheld) {
+        const category = cfhCategories[activeReport.cfhCategory];
+        const reported = activeReport.reportedChats?.[0]?.name ?? '';
+        const chats = activeReport.reportedChats?.length ?? 0;
+
+        return (
+            <HandheldReportSummaryView
+                lines={[
+                    [localizeWithFallback('octane.handheld.help.summary.user', 'Who'), reported],
+                    [localizeWithFallback('octane.handheld.help.summary.room', 'Room'), activeReport.roomName ?? ''],
+                    [
+                        localizeWithFallback('octane.handheld.help.summary.messages', 'Messages'),
+                        chats > 0 ? localizeWithFallback('octane.handheld.help.summary.messages.count', '%count% picked', ['count'], [String(chats)]) : ''
+                    ],
+                    [
+                        localizeWithFallback('octane.handheld.help.summary.topic', 'Topic'),
+                        activeReport.cfhTopic >= 0
+                            ? [category ? LocalizeText(`help.cfh.reason.${category.name}`) : '', LocalizeText(`help.cfh.topic.${activeReport.cfhTopic}`)].filter(Boolean).join(' · ')
+                            : ''
+                    ],
+                    [localizeWithFallback('octane.handheld.help.summary.message', 'In your words'), activeReport.message ?? '']
+                ]}
+                onSubmit={submitReport}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

@@ -4,6 +4,8 @@ import { ChatEntryPlainText, ChatEntryType, IChatEntry, localizeWithFallback, Lo
 import { AutoGrid, Button, Column, Flex, LayoutAvatarImageView, LayoutGridItem, Text } from '../../../common';
 import { useChatHistory, useFriendsState, useHelp, useMessenger } from '../../../hooks';
 import { BaseButton } from '../../../common/BaseButton';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldSelectReportedChatsView } from './HandheldHelpReportSteps';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 
 export const SelectReportedChatsView: FC<{}> = (props) => {
@@ -12,6 +14,7 @@ export const SelectReportedChatsView: FC<{}> = (props) => {
     const { chatHistory = [], messengerHistory = [] } = useChatHistory();
     const { friends = [] } = useFriendsState();
     const { messageThreads = [] } = useMessenger();
+    const isHandheld = useIsHandheld();
 
     const userChats = useMemo(() => {
         switch (activeReport.reportType) {
@@ -71,6 +74,26 @@ export const SelectReportedChatsView: FC<{}> = (props) => {
             return { ...prevValue, currentStep: prevValue.currentStep - 1 };
         });
     };
+
+    if (isHandheld) {
+        return (
+            <HandheldSelectReportedChatsView
+                backDisabled={activeReport.reportType === ReportType.IM}
+                canChangeUser={activeReport.reportType !== ReportType.IM}
+                chats={userChats.map((chat) => ({ id: chat.id, text: ChatEntryPlainText(chat), selected: selectedChats.indexOf(chat) >= 0 }))}
+                reportedUser={reportedUser ? { name: reportedUser.name, look: reportedUser.look ?? '' } : null}
+                selectedCount={selectedChats.length}
+                onBack={back}
+                onChangeUser={changeUser}
+                onSubmit={submitChats}
+                onToggle={(chatId) => {
+                    const chat = userChats.find((entry) => entry.id === chatId);
+
+                    if (chat) selectChat(chat);
+                }}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

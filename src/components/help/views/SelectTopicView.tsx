@@ -3,12 +3,15 @@ import { LocalizeText, ReportState } from '../../../api';
 import { Button, Column, Flex, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useHelp, useModTools } from '../../../hooks';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldSelectTopicView } from './HandheldHelpReportSteps';
 
 export const SelectTopicView: FC<{}> = (props) => {
     const [selectedCategory, setSelectedCategory] = useState(-1);
     const [selectedTopic, setSelectedTopic] = useState(-1);
     const { setActiveReport = null } = useHelp();
     const { cfhCategories = [] } = useModTools();
+    const isHandheld = useIsHandheld();
 
     const submitTopic = () => {
         if (selectedCategory < 0 || selectedTopic < 0) return;
@@ -28,6 +31,26 @@ export const SelectTopicView: FC<{}> = (props) => {
             return { ...prevValue, currentStep: prevValue.currentStep - 1 };
         });
     };
+
+    if (isHandheld) {
+        return (
+            <HandheldSelectTopicView
+                categories={cfhCategories.map((category) => LocalizeText(`help.cfh.reason.${category.name}`))}
+                selectedCategory={selectedCategory}
+                selectedTopic={selectedTopic}
+                topics={selectedCategory >= 0 ? (cfhCategories[selectedCategory]?.topics ?? []).map((topic) => LocalizeText(`help.cfh.topic.${topic.id}`)) : []}
+                onBack={back}
+                onCategory={setSelectedCategory}
+                onChangeCategory={() => {
+                    // The phone shows the topics as a page of their category; this goes back to the categories.
+                    setSelectedTopic(-1);
+                    setSelectedCategory(-1);
+                }}
+                onSubmit={submitTopic}
+                onTopic={setSelectedTopic}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

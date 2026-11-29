@@ -26,6 +26,8 @@ import { AirModalDialog, Radio } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { HabboWayNavButtonView, LibraryImageView } from './HabboWayPagerView';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldHabboWayQuizView } from './HandheldHabboWayViews';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 
 interface HabboWayQuizViewProps {
@@ -70,6 +72,79 @@ export const HabboWayQuizView: FC<HabboWayQuizViewProps> = ({ quiz, selectAnswer
             ? key('question.page', `PART ${current + 1}/${count}`, ['current_page', 'page_count'], [(current + 1).toString(), count])
             : key('analysis.top', 'WRONG ANSWERS');
     const waitKey = quizCode === HABBO_WAY_QUIZ_CODE ? 'habbo.way.quiz.wait.indication' : `quiz.${quizCode}.wait.indication`;
+
+    const isHandheld = useIsHandheld();
+
+    if (isHandheld) {
+        const questionId = questionIds[current];
+        const answers = locked || page !== QUIZ_PAGE_QUESTION ? [] : getQuizAnswerTexts(quizCode, questionId, localizeOrEmpty);
+        const order = quiz.answerOrders[current] ?? answers.map((_, index) => index);
+        const correct = getQuizCorrectCount(questionIds, quiz.wrongQuestionIds).toString();
+        const kind = locked
+            ? 'locked'
+            : page === QUIZ_PAGE_QUESTION
+              ? 'question'
+              : page === QUIZ_PAGE_SUCCESS
+                ? 'success'
+                : page === QUIZ_PAGE_FAILURE
+                  ? 'failure'
+                  : 'analysis';
+
+        return (
+            <HandheldHabboWayQuizView
+                analysis={
+                    kind === 'analysis'
+                        ? getQuizAnalysis(quiz).map(({ questionId: id, answer }) => ({
+                              questionId: id,
+                              question: localizeWithFallback(getQuizQuestionKey(quizCode, id), ''),
+                              answer: localizeWithFallback(getQuizAnswerKey(quizCode, id, answer), ''),
+                              explanation: localizeWithFallback(getQuizExplanationKey(quizCode, id, answer), '')
+                          }))
+                        : []
+                }
+                canNext={quiz.answers[current] !== null && !quiz.submitted}
+                canPrevious={current > 0}
+                caption={caption}
+                images={{ decline: declineIcon, explanation: images.explanation }}
+                indicator={showIndicator ? { text: indicator, ratio: page === QUIZ_PAGE_QUESTION ? (current + 1) / Math.max(1, questionIds.length) : null } : null}
+                indicatorImage={images.indicator}
+                kind={kind}
+                labels={{
+                    previous: localizeWithFallback('habbo.way.previous.button', 'Previous'),
+                    next: localizeWithFallback('habbo.way.next.button', 'Show next'),
+                    review: localizeWithFallback(quizCode === HABBO_WAY_QUIZ_CODE ? 'habbo.way.quiz.review.button' : `quiz.${quizCode}.review.button`, 'Review my results'),
+                    exit: localizeWithFallback('habbo.way.quiz.exit.button', 'Exit'),
+                    wait: localizeWithFallback(waitKey, 'You can try again in 2 hours')
+                }}
+                question={
+                    kind === 'question'
+                        ? {
+                              text: localizeWithFallback(getQuizQuestionKey(quizCode, questionId), ''),
+                              image: images.question,
+                              answers: order.map((answer) => ({ answer, text: answers[answer] })),
+                              selected: quiz.answers[current] ?? null
+                          }
+                        : undefined
+                }
+                result={
+                    kind === 'success'
+                        ? { title: key('success.results', `${count} of ${count}!`, ['question_count'], [count]), advice: '', image: images.success }
+                        : kind === 'failure'
+                          ? {
+                                title: key('failure.results', `${correct} of ${count}`, ['correct_count', 'total_count'], [correct, count]),
+                                advice: key('failure.advice', localizeWithFallback('octane.help.have_a_look_at_your_results', 'Have a look at your results and try again later.')),
+                                image: images.failure
+                            }
+                          : undefined
+                }
+                onClose={closeQuiz}
+                onNext={() => moveQuestion(current + 1)}
+                onPrevious={() => moveQuestion(current - 1)}
+                onReview={reviewQuiz}
+                onSelect={selectAnswer}
+            />
+        );
+    }
 
     const renderQuestion = () => {
         const questionId = questionIds[current];

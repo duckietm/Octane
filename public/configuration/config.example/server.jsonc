@@ -363,6 +363,12 @@
     // Render frame rate cap (fps); 0 = the display's refresh rate.
     "system.fps.max": 60,
 
+    // Phone layout only: highest room canvas resolution (pixels per CSS pixel); a ratio-3 phone draws 2.25x fewer pixels at 2. 0 = the screen's own ratio.
+    "room.render.handheld.max_resolution": 2,
+
+    // Phone layout only: most room frames drawn per second (a 120 Hz phone draws every second refresh at 60); the room still updates every frame. 0 = the display's rate.
+    "room.render.handheld.max_fps": 60,
+
     // Logs debug messages to the browser console, and the configuration files read.
     "system.log.debug": true,
 

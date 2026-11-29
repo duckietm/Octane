@@ -6,6 +6,8 @@ import { BaseButton } from '../../../../common/BaseButton';
 import '../../../../css/room/FurniWindowsAAir.css';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldStickieView } from './handheld/HandheldStickieView';
 
 // Must match PostItColor on the gameserver — YELLOW is the server-side default.
 const STICKIE_COLORS = ['FF9C9C', 'FFC69C', 'FFFF33', '9CFF9C', '9CFFE8', '9CCEFF', 'C69CFF', 'FF9CFF'];
@@ -37,6 +39,7 @@ export const FurnitureStickieView: FC<{}> = (props) => {
         onClose = null
     } = useFurnitureStickieWidget();
     const [isEditing, setIsEditing] = useState(false);
+    const isHandheld = useIsHandheld();
 
     useEffect(() => {
         setIsEditing(false);
@@ -45,6 +48,24 @@ export const FurnitureStickieView: FC<{}> = (props) => {
     if (objectId === -1) return null;
 
     const isThemed = isThemedStickie(type);
+
+    if (isHandheld) {
+        return (
+            <HandheldStickieView
+                key={`${objectId}-${color}-${text}-${type}`}
+                canModify={canModify}
+                color={getStickieColor(color)}
+                colors={isThemed ? [] : STICKIE_COLORS}
+                mode="commit"
+                text={text}
+                themeName={isThemed ? getStickieTypeName(type) : null}
+                onClose={onClose}
+                onColor={updateColor}
+                onText={updateText}
+                onTrash={trash}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

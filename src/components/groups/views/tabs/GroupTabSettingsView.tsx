@@ -8,6 +8,8 @@ import { useNotification } from '../../../../hooks';
 import { GroupBox, GroupText } from '../GroupNativeLayout';
 import { GroupRichText } from '../GroupRichText';
 import { BaseButton } from '../../../../common/BaseButton';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldGroupSettingsView } from '../handheld/HandheldGroupTabViews';
 
 const STATES: string[] = ['regular', 'exclusive', 'private'];
 const TYPE_ICONS: string[] = [groupTypeIcon0, groupTypeIcon1, groupTypeIcon2];
@@ -31,6 +33,7 @@ export const GroupTabSettingsView: FC<GroupTabSettingsViewProps> = (props) => {
     const [groupDecorate, setGroupDecorate] = useState<boolean>(groupData.groupCanMembersDecorate);
     const [groupForum, setGroupForum] = useState<boolean>(groupData.groupHasForum ?? false);
     const { showConfirm = null } = useNotification();
+    const isHandheld = useIsHandheld();
 
     const handleForumToggle = useCallback(() => {
         if (groupForum) {
@@ -84,6 +87,18 @@ export const GroupTabSettingsView: FC<GroupTabSettingsViewProps> = (props) => {
 
         return () => setCloseAction(null);
     }, [setCloseAction, saveSettings]);
+
+    if (isHandheld)
+        return (
+            <HandheldGroupSettingsView
+                decorate={groupDecorate}
+                forum={groupForum}
+                state={groupState}
+                onDecorate={() => setGroupDecorate((value) => !value)}
+                onForum={handleForumToggle}
+                onState={setGroupState}
+            />
+        );
 
     return (
         <div className="octane-group-native__step-body" style={{ top: STEP_Y }}>

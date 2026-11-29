@@ -4,6 +4,8 @@ import { Button, Column, OctaneCardContentView, OctaneCardHeaderView, OctaneCard
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useRoom } from '../../../../../hooks';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../../hooks/handheld/useHandheldLayout';
+import { HandheldEffectBoxConfirmView } from '../handheld/HandheldFurniConfirmViews';
 
 interface EffectBoxConfirmViewProps {
     objectId: number;
@@ -13,12 +15,26 @@ interface EffectBoxConfirmViewProps {
 export const EffectBoxConfirmView: FC<EffectBoxConfirmViewProps> = (props) => {
     const { objectId = -1, onClose = null } = props;
     const { roomSession = null } = useRoom();
+    const isHandheld = useIsHandheld();
 
     const useProduct = () => {
         roomSession.useMultistateItem(objectId);
 
         onClose();
     };
+
+    if (isHandheld) {
+        return (
+            <HandheldEffectBoxConfirmView
+                cancelLabel={LocalizeText('generic.cancel')}
+                confirmLabel={LocalizeText('generic.ok')}
+                text={LocalizeText('effectbox.header.description')}
+                title={LocalizeText('effectbox.header.title')}
+                onCancel={onClose}
+                onConfirm={useProduct}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

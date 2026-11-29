@@ -3,6 +3,8 @@ import { FC } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../api';
 import { Button, Column, Flex, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldGuideFeedbackPage } from './HandheldGuideToolPages';
 
 interface GuideToolUserFeedbackViewProps {
     userName: string;
@@ -13,6 +15,9 @@ export const GuideToolUserFeedbackView: FC<GuideToolUserFeedbackViewProps> = (pr
     const { userName = null, onReport = null } = props;
 
     const giveFeedback = (recommend: boolean) => SendMessageComposer(new GuideSessionFeedbackMessageComposer(recommend));
+    const isHandheld = useIsHandheld();
+
+    if (isHandheld) return <HandheldGuideFeedbackPage canReport={!!onReport} userName={userName} onFeedback={giveFeedback} onReport={() => onReport?.()} />;
 
     return (
         <NativeTextTree>

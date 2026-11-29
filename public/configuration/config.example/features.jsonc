@@ -29,6 +29,9 @@
     // Phone layout on phone-sized touch screens (sheets, room gestures, touch toolbar); false keeps the desktop layout everywhere. Test it with ?handheld=on|off|auto.
     "ui.handheld.enabled": true,
 
+    // Phone layout only: frosted (backdrop-blurred) glass on the HUD, drawers and panels; false (default) keeps AIR's plain see-through grey, which costs the GPU nothing per room frame.
+    "ui.handheld.glass.blur": false,
+
     // Labels drawn with AIR's native text renderer; false uses browser text everywhere.
     "ui.native.text.enabled": true,
 

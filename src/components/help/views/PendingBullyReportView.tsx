@@ -4,6 +4,8 @@ import bullyIllustration from '../../../assets/images/guide-tool/chat-review/ill
 import { Button, LayoutAvatarImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useHelp } from '../../../hooks';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldGuardianNoticeView, HandheldPendingTicket } from './HandheldHelpStatusViews';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 
 /**
@@ -13,6 +15,7 @@ import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindow
  */
 export const PendingBullyReportView: FC<{}> = () => {
     const { pendingBullyTicket = null, setPendingBullyTicket = null } = useHelp();
+    const isHandheld = useIsHandheld();
 
     if (!pendingBullyTicket) return null;
 
@@ -22,6 +25,33 @@ export const PendingBullyReportView: FC<{}> = () => {
 
     const close = () => setPendingBullyTicket(null);
     const showsTicket = kind === 'bully' || kind === 'instructions';
+
+    if (isHandheld) {
+        return (
+            <HandheldGuardianNoticeView
+                body={guardianText(`guide.pending.${kind}.description`)}
+                caption={guardianText(`guide.pending.${kind}.subtitle`)}
+                closeLabel={guardianText('alert.close.button')}
+                illustration={bullyIllustration}
+                testId="help-pending-ticket"
+                title={guardianText(`guide.pending.${kind}.title`)}
+                onClose={close}
+            >
+                {showsTicket && (
+                    <HandheldPendingTicket
+                        details={[
+                            kind === 'bully' && !!pendingBullyTicket.roomName ? guardianText('guide.pending.bully.room', ['room'], [pendingBullyTicket.roomName]) : '',
+                            kind === 'instructions' ? (pendingBullyTicket.description ?? '') : '',
+                            FriendlyTime.format(pendingBullyTicket.secondsAgo, '.ago')
+                        ]}
+                        figure={pendingBullyTicket.otherPartyFigure ?? ''}
+                        heading={guardianText(`guide.pending.${kind}.report`)}
+                        name={pendingBullyTicket.otherPartyName}
+                    />
+                )}
+            </HandheldGuardianNoticeView>
+        );
+    }
 
     return (
         <NativeTextTree>

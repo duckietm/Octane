@@ -4,6 +4,8 @@ import { GetGroupMembers, IGroupData, LocalizeText, localizeWithFallback, SendMe
 import { LayoutBadgeImageView } from '../../../../common';
 import { useGroupAlert } from '../GroupNativeAlertView';
 import { flatText, GroupBox, GroupDropMenu, GroupInput, GroupText } from '../GroupNativeLayout';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldGroupIdentityView } from '../handheld/HandheldGroupTabViews';
 
 interface GroupTabIdentityViewProps {
     groupData: IGroupData;
@@ -22,6 +24,7 @@ export const GroupTabIdentityView: FC<GroupTabIdentityViewProps> = (props) => {
     const [groupDescription, setGroupDescription] = useState<string>('');
     const [groupHomeroomId, setGroupHomeroomId] = useState<number>(-1);
     const showAlert = useGroupAlert();
+    const isHandheld = useIsHandheld();
 
     const saveIdentity = useCallback(() => {
         if (!groupData) return false;
@@ -79,6 +82,26 @@ export const GroupTabIdentityView: FC<GroupTabIdentityViewProps> = (props) => {
     }, [setCloseAction, saveIdentity]);
 
     if (!groupData) return null;
+
+    if (isHandheld)
+        return (
+            <HandheldGroupIdentityView
+                badgeCode={groupData.groupBadgeParts.map((part) => part.previewCode || '').join('')}
+                description={groupDescription}
+                homeroomId={groupHomeroomId}
+                isCreator={isCreator}
+                membersCount={groupData.groupMembersCount ?? 0}
+                name={groupName}
+                rooms={availableRooms ?? []}
+                onCreateRoom={() => CreateLinkEvent('navigator/create')}
+                onDescription={setGroupDescription}
+                onHomeroom={setGroupHomeroomId}
+                onMembers={() => {
+                    if (saveIdentity()) GetGroupMembers(groupData.groupId);
+                }}
+                onName={setGroupName}
+            />
+        );
 
     return (
         <div className="octane-group-native__step-body" style={{ top: STEP_Y }}>

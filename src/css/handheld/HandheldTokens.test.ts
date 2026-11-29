@@ -38,7 +38,13 @@ const SHEETS = [
     'HandheldRoomSettings.css',
     'HandheldInventoryDialogs.css',
     'HandheldShopDialogs.css',
-    'HandheldRoomExtras.css'
+    'HandheldRoomExtras.css',
+    'HandheldHelp.css',
+    'HandheldWiredEditor.css',
+    'HandheldFurniWidgets.css',
+    'HandheldFurniDialogs.css',
+    'HandheldGroups.css',
+    'HandheldLeftovers.css'
 ];
 
 /** The sheets written wholly for the phone: every rule of theirs is scoped to it. */
@@ -68,7 +74,13 @@ const PHONE_ONLY = [
     'HandheldRoomSettings.css',
     'HandheldInventoryDialogs.css',
     'HandheldShopDialogs.css',
-    'HandheldRoomExtras.css'
+    'HandheldRoomExtras.css',
+    'HandheldHelp.css',
+    'HandheldWiredEditor.css',
+    'HandheldFurniWidgets.css',
+    'HandheldFurniDialogs.css',
+    'HandheldGroups.css',
+    'HandheldLeftovers.css'
 ];
 
 /** Custom properties a sheet sets itself, on one of its own elements. */
@@ -101,7 +113,7 @@ describe('Octane handheld design tokens', () => {
         const selectors = [...tokens.matchAll(/([^{}]+)\{[^{}]*\}/g)].map((match) => match[1].trim()).filter((selector) => !selector.startsWith('@'));
 
         expect(defined.size).toBeGreaterThan(40);
-        expect(selectors).toEqual([':root[data-handheld]', ':root[data-handheld]']);
+        expect(selectors).toEqual([':root[data-handheld]', ":root[data-handheld][data-handheld-glass='blur']", ':root[data-handheld]']);
     });
 
     it('are loaded before every phone stylesheet', () => {
@@ -116,6 +128,11 @@ describe('Octane handheld design tokens', () => {
             expect(read(file).toLowerCase(), `${file}: ${value}`).toContain(value);
             expect(tokens, token).toContain(`${token};`);
         }
+    });
+
+    it('leave the backdrop blur off unless the hotel asks for the frosted glass', () => {
+        expect(tokens).toMatch(/:root\[data-handheld\] \{[^}]*--hh-blur: none;/);
+        expect(tokens).toMatch(/:root\[data-handheld\]\[data-handheld-glass='blur'\] \{\s*--hh-blur: blur\(12px\) saturate\(1\.2\);\s*\}/);
     });
 
     it('switch the motion off for somebody who asked for less of it', () => {

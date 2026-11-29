@@ -6,6 +6,8 @@ import { BaseButton } from '../../../../common/BaseButton';
 import '../../../../css/room/FurniWindowsBAir.css';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldFriendFurniConfirmView, HandheldFriendFurniEngravingView } from './handheld/HandheldFurniBoxViews';
 
 const formatEngravingDate = (value: string) => {
     if (!value) return value;
@@ -32,11 +34,23 @@ const getEngravingCaption = (type: number) => {
 
 export const FurnitureFriendFurniView: FC<{}> = (props) => {
     const { objectId = -1, type = 0, stage = 0, partnerConfirmed = false, usernames = [], figures = [], date = null, onClose = null, cancelLock = null, respond = null } = useFurnitureFriendFurniWidget();
+    const isHandheld = useIsHandheld();
 
     if (objectId === -1) return null;
 
     if (stage > 0) {
         const lockStage = partnerConfirmed ? 2 : stage;
+
+        if (isHandheld) {
+            return (
+                <HandheldFriendFurniConfirmView
+                    lockStage={lockStage}
+                    otherLocked={stage === 2 || partnerConfirmed}
+                    onCancel={() => (cancelLock ?? onClose)()}
+                    onConfirm={() => respond(true)}
+                />
+            );
+        }
 
         return (
             <NativeTextTree>
@@ -66,6 +80,19 @@ export const FurnitureFriendFurniView: FC<{}> = (props) => {
 
     if (usernames.length > 0) {
         const engravingTypeClass = type === 3 || type === 4 ? `engraving-lock-${type}` : '';
+
+        if (isHandheld) {
+            return (
+                <HandheldFriendFurniEngravingView
+                    caption={getEngravingCaption(type)}
+                    date={formatEngravingDate(date)}
+                    figures={figures}
+                    type={type}
+                    usernames={usernames}
+                    onClose={onClose}
+                />
+            );
+        }
 
         return (
             <NativeTextTree>

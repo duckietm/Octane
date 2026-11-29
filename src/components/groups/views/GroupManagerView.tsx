@@ -9,6 +9,8 @@ import { GroupTabColorsView } from './tabs/GroupTabColorsView';
 import { GroupTabIdentityView } from './tabs/GroupTabIdentityView';
 import { GroupTabSettingsView } from './tabs/GroupTabSettingsView';
 import { BaseButton } from '../../../common/BaseButton';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldGroupManagementView } from './handheld/HandheldGroupManagementView';
 
 const TABS: number[] = [1, 2, 3, 5];
 
@@ -24,6 +26,7 @@ export const GroupManagerView: FC<{}> = (props) => {
     const [currentTab, setCurrentTab] = useState<number>(1);
     const [closeAction, setCloseAction] = useState<{ action: () => boolean }>(null);
     const [groupData, setGroupData] = useState<IGroupData>(null);
+    const isHandheld = useIsHandheld();
 
     const onClose = () => {
         if (closeAction?.action && !closeAction.action()) return;
@@ -93,6 +96,32 @@ export const GroupManagerView: FC<{}> = (props) => {
 
     if (!groupData || groupData.groupId <= 0) return null;
 
+    const tabView = (
+        <>
+            {currentTab === 1 && <GroupTabIdentityView groupData={groupData} setCloseAction={setCloseAction} setGroupData={setGroupData} />}
+            {currentTab === 2 && <GroupTabBadgeView groupData={groupData} setCloseAction={setCloseAction} setGroupData={setGroupData} skipDefault={true} />}
+            {currentTab === 3 && <GroupTabColorsView groupData={groupData} setCloseAction={setCloseAction} setGroupData={setGroupData} />}
+            {currentTab === 5 && <GroupTabSettingsView groupData={groupData} setCloseAction={setCloseAction} setGroupData={setGroupData} />}
+        </>
+    );
+
+    if (isHandheld)
+        return (
+            <HandheldGroupManagementView
+                caption={LocalizeText(`group.edit.tabcaption.${currentTab}`)}
+                current={currentTab}
+                description={LocalizeText(`group.edit.tabdesc.${currentTab}`)}
+                mode="manage"
+                tabs={TABS}
+                onClose={onClose}
+                // Saves the tab on screen as leaving it would; a refused value raises the tab's own alert.
+                onSave={() => closeAction?.action?.()}
+                onTab={changeTab}
+            >
+                {tabView}
+            </HandheldGroupManagementView>
+        );
+
     return (
         <GroupManagementWindow
             caption={LocalizeText(`group.edit.tabcaption.${currentTab}`)}
@@ -116,10 +145,7 @@ export const GroupManagerView: FC<{}> = (props) => {
             uniqueKey="group-manager"
             onClose={onClose}
         >
-            {currentTab === 1 && <GroupTabIdentityView groupData={groupData} setCloseAction={setCloseAction} setGroupData={setGroupData} />}
-            {currentTab === 2 && <GroupTabBadgeView groupData={groupData} setCloseAction={setCloseAction} setGroupData={setGroupData} skipDefault={true} />}
-            {currentTab === 3 && <GroupTabColorsView groupData={groupData} setCloseAction={setCloseAction} setGroupData={setGroupData} />}
-            {currentTab === 5 && <GroupTabSettingsView groupData={groupData} setCloseAction={setCloseAction} setGroupData={setGroupData} />}
+            {tabView}
         </GroupManagementWindow>
     );
 };

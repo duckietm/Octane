@@ -15,6 +15,8 @@ import { useFurnitureDimmerWidget, useOctaneEvent } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsAAir.css';
 import { shownZoomOf, toLayoutOffset } from '../../../../api/handheld/handheldPointer';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldDimmerView } from './handheld/HandheldDimmerView';
 
 // AIR dimmer_ui: the brightness slider_movement_area is 206 wide and its 12 px slider_button moves over the 194 px between.
 const SLIDER_AREA_WIDTH = 206;
@@ -119,7 +121,16 @@ export interface FurnitureDimmerLayoutProps {
  * overlay per cell), the brightness slider, the "background only" checkbox and the grey info text; apply on the left, the small on/off
  * button on the right. While the dimmer is off the tabs make way for off_border (the info picture and text) and apply is disabled.
  */
-export const FurnitureDimmerLayout: FC<FurnitureDimmerLayoutProps> = ({
+export const FurnitureDimmerLayout: FC<FurnitureDimmerLayoutProps> = (props) => {
+    const isHandheld = useIsHandheld();
+
+    // On a phone the same props and handlers go to the low glass panel over the room.
+    if (isHandheld) return <HandheldDimmerView {...props} />;
+
+    return <FurnitureDimmerDesktopLayout {...props} />;
+};
+
+const FurnitureDimmerDesktopLayout: FC<FurnitureDimmerLayoutProps> = ({
     presetIds,
     isOn,
     selectedPresetId,

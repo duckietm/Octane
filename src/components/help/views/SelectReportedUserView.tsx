@@ -4,12 +4,15 @@ import { ChatEntryType, GetRoomSession, guardianText, IReportedUser, LocalizeTex
 import { AutoGrid, Button, Column, Flex, LayoutAvatarImageView, LayoutGridItem, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { isGuardiansEnabled, useChatHistory, useHelp } from '../../../hooks';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldSelectReportedUserView } from './HandheldHelpReportSteps';
 
 export const SelectReportedUserView: FC<{}> = (props) => {
     const { chatHistory = [] } = useChatHistory();
     const { activeReport = null, setActiveReport = null } = useHelp();
     // AIR bully_report: with the Guardians on, a bully report is only the user, sent for review.
     const isGuardianReport = activeReport?.reportType === ReportType.BULLY && isGuardiansEnabled();
+    const isHandheld = useIsHandheld();
     const [selectedUserId, setSelectedUserId] = useState(() => (isGuardianReport && activeReport.reportedUserId > 0 ? activeReport.reportedUserId : -1));
 
     /** The room each user last chatted in, where the guardians read the chat log. */
@@ -68,6 +71,21 @@ export const SelectReportedUserView: FC<{}> = (props) => {
             return { ...prevValue, currentStep: prevValue.currentStep - 1 };
         });
     };
+
+    if (isHandheld) {
+        return (
+            <HandheldSelectReportedUserView
+                lead={availableUsers.length > 0 ? (isGuardianReport ? guardianText('help.bully.description') : LocalizeText('report.user.pick.user')) : null}
+                selectedUserId={selectedUserId}
+                submitLabel={isGuardianReport ? guardianText('help.bully.submit') : LocalizeText('help.emergency.main.submit.button')}
+                title={isGuardianReport ? guardianText('help.bully.subtitle') : LocalizeText('help.emergency.main.step.two.title')}
+                users={availableUsers.map((user) => ({ id: user.id, username: user.username, look: user.look ?? '' }))}
+                onBack={back}
+                onSelect={selectUser}
+                onSubmit={() => submitUser(selectedUserId)}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

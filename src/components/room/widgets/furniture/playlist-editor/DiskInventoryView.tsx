@@ -4,6 +4,8 @@ import { CatalogPageName, GetConfigurationValue, GetDiskColor, LocalizeText, loc
 import { AutoGrid, Button, Flex, LayoutGridItem, Text } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
+import { useIsHandheld } from '../../../../../hooks/handheld/useHandheldLayout';
+import { HandheldDiskInventoryView } from '../handheld/HandheldPlaylistEditorView';
 
 export interface DiskInventoryViewProps {
     diskInventory: IAdvancedMap<number, number>;
@@ -38,6 +40,8 @@ export const DiskInventoryView: FC<DiskInventoryViewProps> = (props) =>
         CreateLinkEvent('catalog/open/' + CatalogPageName.TRAX_SONGS);
     };
 
+    const isHandheld = useIsHandheld();
+
     useEffect(() =>
     {
         if (previewSongId === -1) return;
@@ -54,6 +58,30 @@ export const DiskInventoryView: FC<DiskInventoryViewProps> = (props) =>
     {
         return () => setPreviewSongId(-1);
     }, []);
+
+    if (isHandheld)
+    {
+        const disks = diskInventory
+            ? diskInventory.getKeys().map((key, index) =>
+            {
+                const songId = diskInventory.getWithIndex(index);
+                const songInfo = GetSoundManager().musicController?.getSongInfo(songId);
+
+                return { index, diskId: diskInventory.getKey(index), songId, name: songInfo?.name ?? '', colour: GetDiskColor(songInfo?.songData) };
+            })
+            : [];
+
+        return (
+            <HandheldDiskInventoryView
+                disks={disks}
+                previewSongId={previewSongId}
+                onAdd={(diskId) => addToPlaylist(diskId, GetSoundManager().musicController?.getRoomItemPlaylist()?.length)}
+                onCompose={() => CreateLinkEvent('trax-editor/show')}
+                onOpenCatalogue={openCatalogPage}
+                onPreview={(songId) => setPreviewSongId((prevValue) => (prevValue === songId ? -1 : songId))}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

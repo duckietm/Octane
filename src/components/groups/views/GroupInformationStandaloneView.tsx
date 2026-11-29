@@ -6,9 +6,12 @@ import { useMessageEvent } from '../../../hooks';
 import { GroupInformationNativeView } from './GroupInformationNativeView';
 import { GroupWindowTitle } from './GroupNativeLayout';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldGroupSheet } from './handheld/HandheldGroupParts';
 
 export const GroupInformationStandaloneView: FC<{}> = (props) => {
     const [groupInformation, setGroupInformation] = useState<GroupInformationParser>(null);
+    const isHandheld = useIsHandheld();
 
     useMessageEvent<GroupInformationEvent>(GroupInformationEvent, (event) => {
         const parser = event.getParser();
@@ -22,6 +25,13 @@ export const GroupInformationStandaloneView: FC<{}> = (props) => {
     });
 
     if (!groupInformation) return null;
+
+    if (isHandheld)
+        return (
+            <HandheldGroupSheet className="octane-handheld-groups-info" title={LocalizeText('group.window.title')} uniqueKey="group-information" onClose={() => setGroupInformation(null)}>
+                <GroupInformationNativeView groupInformation={groupInformation} />
+            </HandheldGroupSheet>
+        );
 
     return (
         <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}

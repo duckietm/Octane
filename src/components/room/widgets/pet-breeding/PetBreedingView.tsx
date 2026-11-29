@@ -14,6 +14,9 @@ import { useOctaneEvent, useRoom } from '../../../../hooks';
 import '../../../../css/room/RoomWidgetsSweepAir.css';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldFurniNoticeView } from '../furniture/handheld/HandheldFurniConfirmViews';
+import { HandheldPetBreedingConfirmView, HandheldPetBreedingSuccessView } from './HandheldPetBreedingView';
 
 interface BreedingRequest {
     nestId: number;
@@ -48,6 +51,7 @@ export const PetBreedingView: FC = () => {
     const [isSending, setIsSending] = useState(false);
     const [success, setSuccess] = useState<{ petName: string; rarity: number }>(null);
     const { roomSession = null } = useRoom();
+    const isHandheld = useIsHandheld();
 
     useOctaneEvent<RoomSessionConfirmPetBreedingEvent>(RoomSessionConfirmPetBreedingEvent.CONFIRM_PET_BREEDING, (event) => {
         setRequest({ nestId: event.nestId, pet1: event.pet1, pet2: event.pet2, rarities: event.rarityCategories ?? [] });
@@ -84,6 +88,16 @@ export const PetBreedingView: FC = () => {
         setSuccess({ petName, rarity: event.rarityCategory });
     });
 
+    if (success && isHandheld) {
+        return (
+            <HandheldPetBreedingSuccessView
+                petName={success.petName}
+                rarity={localizeWithFallback(`breedpets.nestbreeding.success.raritycategory.${success.rarity}`, '')}
+                onClose={() => setSuccess(null)}
+            />
+        );
+    }
+
     if (success) {
         return (
             <NativeTextTree>
@@ -104,6 +118,18 @@ export const PetBreedingView: FC = () => {
 
     if (!request) {
         if (!error) return null;
+
+        if (isHandheld) {
+            return (
+                <HandheldFurniNoticeView
+                    buttonLabel={localizeWithFallback('generic.ok', 'OK')}
+                    testId="handheld-pet-breeding-error"
+                    text={error}
+                    title={localizeWithFallback('breedpets.confirmation.alert.title', 'Error!')}
+                    onClose={() => setError('')}
+                />
+            );
+        }
 
         return (
             <NativeTextTree>
@@ -139,6 +165,30 @@ export const PetBreedingView: FC = () => {
         setIsSending(true);
         SendMessageComposer(new ConfirmPetBreedingComposer(request.nestId, name, request.pet1.webId, request.pet2.webId));
     };
+
+    if (isHandheld) {
+        return (
+            <HandheldPetBreedingConfirmView
+                babyName={babyName}
+                chances={request.rarities.map((rarity, index) =>
+                    localizeWithFallback(`breedpets.confirmation.widget.raritycategory.${index + 1}`, `${rarity.chance}%`, ['percent'], [rarity.chance.toString()])
+                )}
+                error={error}
+                isSending={isSending}
+                maxNameLength={MAX_NAME_LENGTH}
+                parents={[request.pet1, request.pet2].map((pet, index) => ({
+                    key: `${index}-${pet.webId}`,
+                    figure: pet.figure,
+                    name: pet.name,
+                    level: localizeWithFallback('breedpets.widget.pet1.level', `Level ${pet.level}`, ['level'], [pet.level.toString()]),
+                    owner: pet.owner
+                }))}
+                onBabyName={setBabyName}
+                onBreed={breed}
+                onCancel={cancel}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

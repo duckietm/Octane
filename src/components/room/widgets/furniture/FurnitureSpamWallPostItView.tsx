@@ -6,6 +6,9 @@ import { BaseButton } from '../../../../common/BaseButton';
 import '../../../../css/room/FurniWindowsAAir.css';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { localizeWithFallback } from '../../../../api/utils/localizeWithFallback';
+import { HandheldStickieView } from './handheld/HandheldStickieView';
 
 // Must match PostItColor on the gameserver — YELLOW is the server-side default.
 const STICKIE_COLORS = ['FF9C9C', 'FFC69C', 'FFFF33', '9CFF9C', '9CFFE8', '9CCEFF', 'C69CFF', 'FF9CFF'];
@@ -19,8 +22,26 @@ const getStickieColor = (color: string) => {
 
 export const FurnitureSpamWallPostItView: FC<{}> = (props) => {
     const { objectId = -1, color = '0', setColor = null, text = '', setText = null, canModify = false, onClose = null } = useFurnitureSpamWallPostItWidget();
+    const isHandheld = useIsHandheld();
 
     if (objectId === -1) return null;
+
+    // On a phone the note is a card; closing it posts the note, as the desktop's close (and its trash) do.
+    if (isHandheld) {
+        return (
+            <HandheldStickieView
+                canModify={canModify}
+                color={getStickieColor(color)}
+                colors={STICKIE_COLORS}
+                doneLabel={localizeWithFallback('octane.handheld.furni_dialogs.stickie.done', 'Stick it on')}
+                mode="live"
+                text={text}
+                onClose={onClose}
+                onColor={setColor}
+                onText={setText}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

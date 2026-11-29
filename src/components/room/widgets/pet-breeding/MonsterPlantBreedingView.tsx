@@ -33,6 +33,9 @@ import { ContextMenuView } from "../context-menu/ContextMenuView";
 import '../../../../css/room/RoomWidgetsSweepAir.css';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldFurniNoticeView } from '../furniture/handheld/HandheldFurniConfirmViews';
+import { HandheldMonsterPlantBreedingConfirmView, HandheldMonsterPlantBreedingResultView } from './HandheldPetBreedingView';
 
 // Official RoomWidgetPetBreedingEvent states.
 const STATE_OPEN = 0;
@@ -71,6 +74,7 @@ export const MonsterPlantBreedingView: FC = () => {
         second: IPetBreedingResultData;
     }>(null);
     const { roomSession = null } = useRoom();
+    const isHandheld = useIsHandheld();
 
     const userData = (roomIndex: number) =>
         roomSession?.userDataManager?.getUserDataByIndex(roomIndex) ?? null;
@@ -216,6 +220,107 @@ export const MonsterPlantBreedingView: FC = () => {
     };
 
     const ownUserId = GetSessionDataManager().userId;
+
+    const cancelWaiting = () => {
+        send(BreedPetsMessageComposer.STATE_CANCEL, waiting);
+        setWaiting(null);
+    };
+
+    if (isHandheld) {
+        const resultSeeds = result
+            ? [result.first, result.second]
+                  .map((seed, index) => ({ seed, index }))
+                  // An empty slot: no seed for that side (-1 officially, 0 from the emulator).
+                  .filter(({ seed }) => seed && seed.stuffId > 0)
+                  .map(({ seed, index }) => ({
+                      key: index,
+                      figure: '',
+                      picture: <LayoutFurniImageView direction={2} productClassId={seed.classId} productType="s" />,
+                      name: LocalizeText(`breedpetsresult.widget.seed${index + 1}.name`, ['name'], [GetSessionDataManager().getFloorItemData(seed.classId)?.name ?? '']),
+                      level: LocalizeText(`breedpetsresult.widget.seed${index + 1}.raritylevel`, ['level'], [String(seed.rarityLevel)]),
+                      owner: LocalizeText(`breedpetsresult.widget.seed${index + 1}.description`, ['name'], [seed.userName]),
+                      note: seed.hasMutation ? LocalizeText('breedpetsresult.widget.info.mutation') : undefined
+                  }))
+            : [];
+
+        return (
+            <NativeTextTree>
+                <>
+                    {bubbles &&
+                        bubbles.targets.map((target) => (
+                            <ContextMenuView
+                                key={target.roomIndex}
+                                category={RoomObjectCategory.UNIT}
+                                collapsable={true}
+                                objectId={target.roomIndex}
+                                userType={RoomObjectType.PET}
+                                onClose={() => setBubbles(null)}
+                            >
+                                <ContextMenuHeaderView>{target.name}</ContextMenuHeaderView>
+                                <ContextMenuListItemView
+                                    onClick={() => {
+                                        setConfirm({ requestIndex: bubbles.requestIndex, targetIndex: target.roomIndex, requested: false });
+                                        setBubbles(null);
+                                    }}
+                                >
+                                    {LocalizeText('infostand.button.breed')}
+                                </ContextMenuListItemView>
+                            </ContextMenuView>
+                        ))}
+                    {confirm && confirmFirst && confirmSecond && (
+                        <HandheldMonsterPlantBreedingConfirmView
+                            cancelLabel={LocalizeText('breedpets.widget.cancel')}
+                            confirmLabel={LocalizeText(confirm.requested ? 'breedpets.widget.accept' : 'breedpets.widget.use')}
+                            info={LocalizeText('breedpets.widget.info')}
+                            parents={[confirmFirst, confirmSecond].map((plant, index) => ({
+                                key: plant.roomIndex,
+                                figure: plant.figure,
+                                name: LocalizeText(`breedpets.widget.plant${index + 1}.name`, ['name'], [plant.name]),
+                                level: LocalizeText(`breedpets.widget.plant${index + 1}.raritylevel`, ['level'], [String(plant.rarityLevel)]),
+                                owner: LocalizeText(`breedpets.widget.plant${index + 1}.description`, ['name'], [plant.ownerName])
+                            }))}
+                            text={confirm.requested ? LocalizeText('breedpets.widget.request', ['name'], [confirmSecond.ownerName]) : LocalizeText('breedpets.widget.text')}
+                            title={LocalizeText('breedpets.widget.title', ['name'], [confirmFirst.name])}
+                            onCancel={cancelConfirm}
+                            onConfirm={confirm.requested ? acceptConfirm : useConfirm}
+                        />
+                    )}
+                    {waiting && (
+                        <HandheldFurniNoticeView
+                            buttonLabel={LocalizeText('breedpets.widget.cancel')}
+                            testId="handheld-monsterplant-waiting"
+                            text={LocalizeText('breedpets.confirmation.notification.text')}
+                            title={LocalizeText('breedpets.confirmation.notification.title')}
+                            onClose={cancelWaiting}
+                            onDismiss={() => setWaiting(null)}
+                        />
+                    )}
+                    {cancelled && (
+                        <HandheldFurniNoticeView
+                            buttonLabel={localizeWithFallback('generic.ok', 'OK')}
+                            testId="handheld-monsterplant-cancelled"
+                            text={LocalizeText('breedpets.cancel.notification.text')}
+                            title={LocalizeText('breedpets.cancel.notification.title')}
+                            onClose={() => setCancelled(false)}
+                        />
+                    )}
+                    {result && (
+                        <HandheldMonsterPlantBreedingResultView
+                            closeLabel={LocalizeText('breedpetsresult.widget.close')}
+                            seeds={resultSeeds}
+                            text={
+                                result.first.userId === ownUserId || result.second.userId === ownUserId
+                                    ? LocalizeText('breedpetsresult.widget.text')
+                                    : LocalizeText('breedpetsresult.widget.text.sorry', ['name'], [result.first.userName || result.second.userName || ''])
+                            }
+                            title={LocalizeText('breedpetsresult.widget.title')}
+                            onClose={() => setResult(null)}
+                        />
+                    )}
+                </>
+            </NativeTextTree>
+        );
+    }
 
     return (
         <NativeTextTree>

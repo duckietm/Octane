@@ -4,6 +4,8 @@ import { GetConfigurationValue, GetDiskColor, LocalizeText } from '../../../../.
 import { Button, Text } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
+import { useIsHandheld } from '../../../../../hooks/handheld/useHandheldLayout';
+import { HandheldSongPlaylistView } from '../handheld/HandheldPlaylistEditorView';
 
 export interface SongPlaylistViewProps {
     furniId: number;
@@ -16,6 +18,7 @@ export interface SongPlaylistViewProps {
 export const SongPlaylistView: FC<SongPlaylistViewProps> = (props) => {
     const { furniId = -1, playlist = null, currentPlayingIndex = -1, removeFromPlaylist = null, togglePlayPause = null } = props;
     const [selectedItem, setSelectedItem] = useState<number>(-1);
+    const isHandheld = useIsHandheld();
 
     const action = (index: number) => {
         if (selectedItem === index) removeFromPlaylist(index);
@@ -24,6 +27,18 @@ export const SongPlaylistView: FC<SongPlaylistViewProps> = (props) => {
     const playPause = (furniId: number, selectedItem: number) => {
         togglePlayPause(furniId, selectedItem !== -1 ? selectedItem : 0);
     };
+
+    if (isHandheld)
+        return (
+            <HandheldSongPlaylistView
+                currentPlayingIndex={currentPlayingIndex}
+                selectedIndex={selectedItem}
+                songs={(playlist ?? []).map((songInfo) => ({ name: songInfo.name, creator: songInfo.creator, colour: GetDiskColor(songInfo.songData) }))}
+                onPlayPause={() => playPause(furniId, selectedItem)}
+                onRemove={(index) => removeFromPlaylist(index)}
+                onSelect={(index) => setSelectedItem((prev) => (prev === index ? -1 : index))}
+            />
+        );
 
     return (
         <NativeTextTree>

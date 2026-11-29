@@ -1,8 +1,10 @@
 import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
 import { FC, useEffect, useState } from 'react';
-import { LocalizeText, ReportState, ReportType } from '../../api';
+import { getHelpReportProgress, LocalizeText, ReportState, ReportType } from '../../api';
 import { Column, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
-import { useHelp } from '../../hooks';
+import { isGuardiansEnabled, useHelp } from '../../hooks';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { HandheldHelpSheet } from './HandheldHelpParts';
 import { ChatReviewReporterFeedbackView } from './views/ChatReviewReporterFeedbackView';
 import { HabboWayWindowsView } from './habbo-way/HabboWayWindowsView';
 import { DescribeReportView } from './views/DescribeReportView';
@@ -21,6 +23,7 @@ import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit
 export const HelpView: FC<{}> = (props) => {
     const [isVisible, setIsVisible] = useState(false);
     const { activeReport = null, setActiveReport = null, report = null } = useHelp();
+    const isHandheld = useIsHandheld();
 
     const onClose = () => {
         setActiveReport(null);
@@ -96,7 +99,21 @@ export const HelpView: FC<{}> = (props) => {
     return (
         <NativeTextTree>
             <>
-                {isVisible && (
+                {isVisible && isHandheld && (
+                    <HandheldHelpSheet
+                        progress={
+                            isReporting
+                                ? getHelpReportProgress(activeReport.reportType, activeReport.currentStep, activeReport.reportType === ReportType.BULLY && isGuardiansEnabled())
+                                : null
+                        }
+                        title={LocalizeText('help.button.cfh')}
+                        uniqueKey="help"
+                        onClose={onClose}
+                    >
+                        <CurrentStepView />
+                    </HandheldHelpSheet>
+                )}
+                {isVisible && !isHandheld && (
                     <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} uniqueKey="help"
                         className={`octane-help min-w-0 ${isReporting ? 'w-[min(448px,calc(100vw-16px))]' : 'w-[min(420px,calc(100vw-16px))]'} max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]`}
                         theme="primary-slim"

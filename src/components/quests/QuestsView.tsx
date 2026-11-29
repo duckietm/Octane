@@ -14,6 +14,9 @@ import { OctaneCard } from '../../layout';
 import { QuestEntryView } from './QuestEntryView';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { DraggableWindow } from '../../common/draggable-window';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { HandheldQuestsView } from './HandheldQuestsView';
 
 /**
  * The official Quests window (512x448): one row per campaign with the current quest, plus the HC
@@ -26,6 +29,7 @@ export const QuestsView: FC<{}> = () => {
     const { enabled: seasonalCalendarEnabled = false, toggle: toggleSeasonalCalendar = null } = useSeasonalCalendar();
 
     const hasClub = GetSessionDataManager().clubLevel > 0;
+    const isHandheld = useIsHandheld();
 
     const show = useCallback(() => {
         setIsVisible(true);
@@ -121,6 +125,35 @@ export const QuestsView: FC<{}> = () => {
         },
         [rejectQuest]
     );
+
+    // Phone layout: one sheet in the phone's own look; the details window is a page of it (beside the list on its side).
+    if (isHandheld) {
+        if (!isVisible && !detailsQuest) return null;
+
+        return (
+            <DraggableWindow handheldSheet uniqueKey="quests">
+                <HandheldQuestsView
+                    hasClub={hasClub}
+                    quests={quests}
+                    selected={detailsQuest}
+                    onAccept={onAccept}
+                    onBack={() => {
+                        // Opened on a quest alone (quests/details): Back shows the list, as the desktop list would be.
+                        if (!isVisible) show();
+                        setDetailsQuest(null);
+                    }}
+                    onClose={() => {
+                        setIsVisible(false);
+                        setDetailsQuest(null);
+                    }}
+                    onGetHc={() => CreateLinkEvent('catalog/open/hc_membership')}
+                    onOpenCatalog={(pageName) => CreateLinkEvent(`catalog/open/${pageName}`)}
+                    onReject={onReject}
+                    onSelect={setDetailsQuest}
+                />
+            </DraggableWindow>
+        );
+    }
 
     return (
         <NativeTextTree>

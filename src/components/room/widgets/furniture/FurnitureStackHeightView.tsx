@@ -9,6 +9,8 @@ import { Hint } from '../../../../common/Tooltip';
 import '../../../../css/room/FurniWindowsAAir.css';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldStackHeightView } from './handheld/HandheldStackHeightView';
 
 /**
  * Official `CustomStackHeightWidget` (`custom_stack_height_xml`): description, the move up / move down
@@ -35,7 +37,29 @@ export const FurnitureStackHeightView: FC<{}> = (props) => {
         setTempHeight(height.toString());
     }, [height]);
 
+    const isHandheld = useIsHandheld();
+
     if (objectId === -1) return null;
+
+    if (isHandheld)
+        return (
+            <HandheldStackHeightView
+                fieldValue={tempHeight}
+                height={height}
+                isWalkTile={isWalkTile}
+                maxHeight={maxHeight}
+                multiWalk={multiWalk}
+                text={LocalizeText(textKey)}
+                title={LocalizeText(titleKey)}
+                onAboveStack={() => SendMessageComposer(new FurnitureStackHeightComposer(objectId, -100))}
+                onClose={onClose}
+                onField={updateTempHeight}
+                onFloorLevel={() => SendMessageComposer(new FurnitureStackHeightComposer(objectId, 0))}
+                onHeight={(value) => updateHeight(value)}
+                onMoveAdjacent={(down) => moveAdjacent(down)}
+                onMultiWalk={(checked) => setMultiWalk(checked)}
+            />
+        );
 
     return (
         <NativeTextTree>

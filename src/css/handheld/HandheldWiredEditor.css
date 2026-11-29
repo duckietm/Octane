@@ -1,0 +1,958 @@
+/*
+ * Phone wired editor, in the Octane handheld look (HandheldTokens.css): every trigger / condition / effect / extra /
+ * selector / variable box is HandheldWiredEditorView, a sheet docked over the room instead of the desktop window drawn
+ * smaller. Upright it floats at the bottom, above the toolbar strip, only as tall as the box needs (it scrolls inside
+ * from about two thirds of the screen), so the room stays in view above it; on its side it is a full-height panel at the
+ * right, the room at the left. The header is the sheet frame's blue (type icon, name, the eye, the quick menu, close),
+ * the box's own sections are white cards on the cream and Save / Cancel stay in a bar at the bottom. The per-type
+ * controls are the desktop's own, restyled here inside .octane-wired-phone: 16 px fields 44 px tall, 44 px check and
+ * radio rows, a slider with a big knob and finger-sized steps, finger-sized pickers. The desktop's WiredView.css keeps
+ * its !important rules, so the overrides below carry !important where they meet one. Scoped to :root[data-handheld].
+ */
+
+/* ---------------------------------------------------------------- the window: a dock, not a full screen */
+
+:root[data-handheld] .draggable-window[data-window-key='octane-wired'][data-handheld-window]:has(> .octane-wired-phone) {
+    top: auto !important;
+    right: calc(var(--hh-space-2) + var(--octane-safe-right, 0px)) !important;
+    bottom: calc(var(--octane-handheld-toolbar) + var(--hh-space-1) + var(--octane-safe-bottom, 0px)) !important;
+    left: calc(var(--hh-space-2) + var(--octane-safe-left, 0px)) !important;
+    display: flex;
+    flex-direction: column;
+    width: auto !important;
+    height: auto !important;
+    max-height: min(72dvh, calc(100dvh - var(--octane-handheld-toolbar) - var(--octane-safe-top, 0px) - 120px));
+    padding: 0 !important;
+    transform: none !important;
+    border-radius: var(--hh-radius-l);
+    background: none !important;
+    box-shadow: var(--hh-shadow-float);
+}
+
+/* The keyboard is up: the toolbar stepped aside and the sheet sits right on the keyboard, as tall as the rest allows. */
+:root[data-handheld][data-handheld-keyboard] .draggable-window[data-window-key='octane-wired'][data-handheld-window]:has(> .octane-wired-phone) {
+    bottom: calc(var(--octane-keyboard-inset, 0px) + var(--hh-space-1)) !important;
+    max-height: calc(100dvh - var(--octane-keyboard-inset, 0px) - var(--octane-safe-top, 0px) - var(--hh-space-3));
+}
+
+/* On its side: a full-height panel at the right edge; the room and the toolbar keep the left. */
+:root[data-handheld='landscape'] .draggable-window[data-window-key='octane-wired'][data-handheld-window]:has(> .octane-wired-phone) {
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: auto !important;
+    width: min(420px, 52vw) !important;
+    max-height: none;
+    border-radius: var(--hh-radius-l) 0 0 var(--hh-radius-l);
+}
+
+:root[data-handheld='landscape'][data-handheld-keyboard] .draggable-window[data-window-key='octane-wired'][data-handheld-window]:has(> .octane-wired-phone) {
+    bottom: var(--octane-keyboard-inset, 0px) !important;
+}
+
+:root[data-handheld] .draggable-window[data-window-key='octane-wired'][data-handheld-window] > .octane-wired-phone {
+    flex: 0 1 auto !important;
+    height: auto !important;
+    max-height: 100% !important;
+    border-radius: inherit;
+}
+
+:root[data-handheld='landscape'] .draggable-window[data-window-key='octane-wired'][data-handheld-window] > .octane-wired-phone {
+    flex: 1 1 auto !important;
+    padding: var(--octane-safe-top, 0px) var(--octane-safe-right, 0px) 0 0;
+}
+
+/* ---------------------------------------------------------------- header */
+
+:root[data-handheld] .octane-wired-phone__caption {
+    gap: var(--hh-space-2);
+    padding-left: var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-wired-phone__icon {
+    flex: none;
+    max-width: 16px;
+    max-height: 16px;
+    object-fit: contain;
+    zoom: 2;
+}
+
+:root[data-handheld] .octane-wired-phone__heading {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-wired-phone__kind {
+    overflow: hidden;
+    color: var(--hh-air-select-outer);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-wired-phone__title {
+    flex: none;
+    min-width: 0;
+    font-size: var(--hh-size-l);
+    line-height: 20px;
+}
+
+:root[data-handheld] .octane-wired-phone__look svg circle {
+    fill: currentColor;
+    stroke: none;
+}
+
+:root[data-handheld] .octane-wired-phone__menu-toggle[data-popup-open] {
+    background: var(--hh-well-pressed);
+}
+
+/* ---------------------------------------------------------------- quick menu: a finger-sized action list */
+
+:root[data-handheld] .octane-wired-phone__menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    background: var(--hh-air-outline);
+}
+
+/* Not a drop-down under the button: an action sheet docked at the bottom of the screen (at the right on its side). */
+:root[data-handheld] .octane-wired-phone__menu-positioner {
+    position: fixed !important;
+    top: auto !important;
+    right: calc(var(--hh-space-2) + var(--octane-safe-right, 0px)) !important;
+    bottom: calc(var(--hh-space-2) + var(--octane-safe-bottom, 0px)) !important;
+    left: calc(var(--hh-space-2) + var(--octane-safe-left, 0px)) !important;
+    z-index: 1501 !important;
+    transform: none !important;
+}
+
+:root[data-handheld='landscape'] .octane-wired-phone__menu-positioner {
+    left: auto !important;
+    width: min(404px, calc(52vw - 16px));
+}
+
+:root[data-handheld] .octane-wired-phone__menu {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    max-height: calc(100dvh - var(--octane-safe-top, 0px) - var(--octane-safe-bottom, 0px) - var(--hh-space-4));
+    padding: var(--hh-space-2) 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--hh-air-outline);
+    border-radius: var(--hh-radius-l);
+    background: var(--hh-air-panel);
+    box-shadow: var(--hh-shadow-float);
+    color: var(--hh-air-text);
+    font-family: var(--hh-font);
+    outline: none;
+}
+
+:root[data-handheld] .octane-wired-phone__menu-item {
+    position: relative;
+    flex: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--hh-space-3);
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--hh-touch);
+    margin: 0;
+    padding: var(--hh-space-2) var(--hh-space-4);
+    border: 0;
+    background: transparent;
+    color: var(--hh-air-text);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    line-height: 20px;
+    text-align: left;
+    cursor: pointer;
+}
+
+:root[data-handheld] .octane-wired-phone__menu-item[data-highlighted],
+:root[data-handheld] .octane-wired-phone__menu-item:active {
+    background: var(--hh-air-track-active);
+}
+
+:root[data-handheld] .octane-wired-phone__menu-item[data-disabled] {
+    color: var(--hh-air-text-muted);
+    opacity: 0.55;
+    cursor: default;
+}
+
+:root[data-handheld] .octane-wired-phone__menu-label {
+    grid-column: 1;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-wired-phone__menu-hint {
+    grid-column: 1;
+    color: var(--hh-air-text-muted);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-s);
+    font-weight: 400;
+    line-height: 16px;
+}
+
+/* Paste into other wired is a switch: its state at the right of the row. */
+:root[data-handheld] .octane-wired-phone__switch {
+    position: relative;
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    width: 40px;
+    height: 24px;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-box);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-wired-phone__switch::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--hh-air-white);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    transition: transform var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-wired-phone__switch.is-on {
+    background: var(--hh-air-green-mid);
+}
+
+:root[data-handheld] .octane-wired-phone__switch.is-on::after {
+    transform: translateX(16px);
+}
+
+:root[data-handheld] .octane-wired-phone__menu-gap {
+    flex: none;
+    height: 1px;
+    margin: var(--hh-space-1) var(--hh-space-4);
+    background: var(--hh-air-box);
+}
+
+/* ---------------------------------------------------------------- body: the box's sections as cards on the cream */
+
+:root[data-handheld] .octane-wired-phone .octane-wired-phone__body.octane-wired {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    padding: 0;
+    border: 0 !important;
+    border-radius: var(--hh-radius-l) var(--hh-radius-l) 0 0 !important;
+    background: var(--hh-air-cream);
+    box-shadow: none !important;
+    color: var(--hh-air-text);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+}
+
+/* The box's header button (apply the settings, view logs...): a pill under the header. */
+:root[data-handheld] .octane-wired-phone__strip {
+    display: flex;
+    flex: none;
+    padding: var(--hh-space-3) var(--hh-space-3) 0;
+}
+
+:root[data-handheld] .octane-wired-phone__chip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    max-width: 100%;
+    min-height: 40px;
+    padding: 0 var(--hh-space-4);
+    border: 1px solid var(--hh-air-blue-deep);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-white);
+    color: var(--hh-air-blue-deep);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+:root[data-handheld] .octane-wired-phone__chip:active {
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-wired-phone__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: var(--hh-space-3);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+:root[data-handheld] .octane-wired-phone .octane-wired__sections {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+:root[data-handheld] .octane-wired-phone .octane-wired__divider {
+    display: none;
+}
+
+:root[data-handheld] .octane-wired-phone .octane-wired__sections > .octane-wired__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+    min-width: 0;
+    padding: var(--hh-space-3);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+/* A section's own blocks and rows breathe a little more than on the desktop. */
+:root[data-handheld] .octane-wired-phone .octane-wired__sections :is(.gap-1, .gap-\[2px\], .gap-\[3px\]) {
+    gap: 6px;
+}
+
+:root[data-handheld] .octane-wired-phone .octane-wired__sections :is(.gap-2) {
+    gap: var(--hh-space-2) var(--hh-space-3);
+}
+
+/* Text: 13 px, the headings bold; nothing under 12 px. */
+:root[data-handheld] .octane-wired-phone__scroll :is(span, p, div, label, b, strong, small) {
+    font-size: max(var(--hh-size-s), 1em);
+}
+
+:root[data-handheld] .octane-wired-phone__scroll :is(.text-sm, .text-xs, .small, [class*='text-[9px]'], [class*='text-[10px]'], [class*='text-[11px]']) {
+    font-size: var(--hh-size-s) !important;
+    line-height: 16px;
+}
+
+:root[data-handheld] .octane-wired-phone .octane-wired__sections :is(.font-bold, b, strong) {
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+}
+
+:root[data-handheld] .octane-wired-phone .octane-wired__furni-selector-description {
+    color: var(--hh-air-text-muted);
+}
+
+/* ---------------------------------------------------------------- fields */
+
+:root[data-handheld] .octane-wired-phone
+    :is(input[type='text'], input[type='number'], input[type='search'], .form-control, .octane-number-input, .octane-select-trigger, .octane-hdropdown) {
+    box-sizing: border-box;
+    min-height: var(--hh-touch) !important;
+    padding-right: var(--hh-space-3) !important;
+    padding-left: var(--hh-space-3) !important;
+    border: 1px solid var(--hh-air-border) !important;
+    border-radius: var(--hh-radius-s) !important;
+    background: var(--hh-air-white) !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12) !important;
+    color: var(--hh-air-text) !important;
+    font-family: var(--hh-font) !important;
+    font-size: var(--hh-size-field) !important;
+    line-height: 20px;
+}
+
+:root[data-handheld] .octane-wired-phone textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 96px !important;
+    padding: var(--hh-space-2) var(--hh-space-3) !important;
+    border: 1px solid var(--hh-air-border) !important;
+    border-radius: var(--hh-radius-s) !important;
+    background: var(--hh-air-white) !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12) !important;
+    color: var(--hh-air-text) !important;
+    font-family: var(--hh-font) !important;
+    font-size: var(--hh-size-field) !important;
+    line-height: 22px;
+}
+
+:root[data-handheld] .octane-wired-phone :is(input, textarea, .octane-select-trigger):focus-visible {
+    outline: var(--hh-focus-on-paper);
+    outline-offset: 1px;
+}
+
+/* A short number in a heading (the slider's, the delay's) stays short, but finger-sized. */
+:root[data-handheld] .octane-wired-phone :is(.octane-wired__number-input, .octane-wired__delay-input) {
+    width: 76px !important;
+    text-align: center;
+}
+
+/* Fields fill their row, unless their view gave them a size of their own. */
+:root[data-handheld] .octane-wired-phone :is(.octane-select-trigger, .octane-number-field) {
+    max-width: 100%;
+}
+
+:root[data-handheld] .octane-wired-phone .octane-select-trigger {
+    min-width: 96px;
+}
+
+/* The number field's up / down steppers: bigger targets at the field's right. */
+:root[data-handheld] .octane-wired-phone .octane-number-steppers {
+    width: 32px;
+}
+
+:root[data-handheld] .octane-wired-phone .octane-number-step {
+    min-height: 22px;
+}
+
+/* The fly-out drop-down's rows (the variable fx styles). */
+:root[data-handheld] body:has(.octane-wired-phone) .octane-hdropdown-row {
+    min-height: 40px;
+    font-size: var(--hh-size-m);
+}
+
+/* A select's options, while a wired box is open on the phone (the list is drawn in the body, outside the sheet). */
+:root[data-handheld] body:has(.octane-wired-phone) .octane-select-popup .octane-select-item {
+    min-height: var(--hh-touch);
+    font-size: var(--hh-size-l);
+}
+
+/* ---------------------------------------------------------------- check boxes and radios: 44 px rows */
+
+:root[data-handheld] .octane-wired-phone :is(.octane-checkbox, .octane-radio) {
+    flex: none;
+    width: 24px !important;
+    min-width: 24px !important;
+    height: 24px !important;
+    border-color: var(--hh-air-box-line);
+    background: var(--hh-air-white);
+}
+
+:root[data-handheld] .octane-wired-phone .octane-radio[data-checked] {
+    border-color: var(--hh-air-blue-deep);
+    background: radial-gradient(circle at center, var(--hh-air-blue-deep) 0 36%, var(--hh-air-white) 40%);
+}
+
+:root[data-handheld] .octane-wired-phone .octane-checkbox[data-checked] {
+    border-color: var(--hh-air-blue-deep);
+    background: var(--hh-air-blue-deep);
+}
+
+:root[data-handheld] .octane-wired-phone .octane-checkbox[data-checked]::before,
+:root[data-handheld] .octane-wired-phone .octane-checkbox[data-checked]::after {
+    background: var(--hh-air-white);
+}
+
+:root[data-handheld] .octane-wired-phone label:has(.octane-checkbox, .octane-radio, input[type='checkbox'], input[type='radio']) {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-2);
+    min-height: var(--hh-touch);
+    cursor: pointer;
+}
+
+/* A label written beside its box (not around it) still reads as one row. */
+:root[data-handheld] .octane-wired-phone .form-check,
+:root[data-handheld] .octane-wired-phone div:has(> .octane-checkbox),
+:root[data-handheld] .octane-wired-phone div:has(> .octane-radio-group) {
+    min-height: var(--hh-touch);
+    align-items: center;
+}
+
+/* Icon radios (move directions, rotations): pictures at twice their size, the groups wrap. */
+:root[data-handheld] .octane-wired-phone label:has(.octane-radio, .octane-checkbox) img {
+    min-width: 24px;
+    image-rendering: var(--octane-pixel-art, pixelated);
+    zoom: 1.5;
+}
+
+:root[data-handheld] .octane-wired-phone .grid.w-fit {
+    width: auto;
+    column-gap: var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-wired-phone .flex-wrap {
+    row-gap: 0;
+    column-gap: var(--hh-space-4);
+}
+
+/* ---------------------------------------------------------------- sliders */
+
+:root[data-handheld] .octane-wired-phone .octane-slider-wrapper {
+    align-items: center;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-wired-phone .octane-slider {
+    height: var(--hh-touch);
+    touch-action: none;
+}
+
+:root[data-handheld] .octane-wired-phone .octane-slider .track {
+    height: 8px;
+    border-color: var(--hh-air-border);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-box);
+}
+
+:root[data-handheld] .octane-wired-phone .octane-slider .track.track-0 {
+    height: 100%;
+    background: var(--hh-air-blue);
+}
+
+:root[data-handheld] .octane-wired-phone .octane-slider .thumb {
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--hh-air-blue-deep);
+    background: var(--hh-air-white);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* The step buttons beside it, and every other small square button of a box: 44 px. */
+:root[data-handheld] .octane-wired-phone :is(.octane-slider-button, .octane-wired__picker-button) {
+    flex: 0 0 var(--hh-touch) !important;
+    width: var(--hh-touch) !important;
+    height: var(--hh-touch) !important;
+    border-color: var(--hh-air-border) !important;
+    border-radius: var(--hh-radius-s) !important;
+    background: linear-gradient(180deg, var(--hh-air-white) 0%, var(--hh-air-cream) 100%) !important;
+    color: var(--hh-air-blue-header) !important;
+    /* The shared Button squares its corners from a cascade layer: the rounding is a clip. */
+    clip-path: inset(0 round var(--hh-radius-s));
+}
+
+:root[data-handheld] .octane-wired-phone :is(.octane-slider-button, .octane-wired__picker-button):active {
+    background: var(--hh-air-track-active) !important;
+}
+
+:root[data-handheld] .octane-wired-phone :is(.octane-slider-button, .octane-wired__picker-button) svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* ---------------------------------------------------------------- source rows, selection toggles, targets */
+
+:root[data-handheld] .octane-wired-phone .octane-wired__source-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+:root[data-handheld] .octane-wired-phone .octane-wired__picker-label {
+    min-height: var(--hh-touch);
+    padding: 0 var(--hh-space-2);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-panel);
+}
+
+:root[data-handheld] .octane-wired-phone .octane-wired__selection-toggle {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--hh-radius-s);
+}
+
+:root[data-handheld] .octane-wired-phone .octane-wired__selection-toggle::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+}
+
+:root[data-handheld] .octane-wired-phone .octane-wired__selection-toggle svg {
+    font-size: 15px;
+}
+
+/* Variable targets (furni / user / room / context) and other small pictured toggles: 40 px squares in a wrapping row. */
+:root[data-handheld] .octane-wired-phone .octane-wired__give-var-targets {
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+:root[data-handheld] .octane-wired-phone :is(.octane-wired__give-var-target, .octane-wired__value-input-target, .octane-wired__value-input-button) {
+    position: relative;
+    flex: 0 0 40px;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    border-radius: var(--hh-radius-s);
+}
+
+:root[data-handheld] .octane-wired-phone :is(.octane-wired__give-var-target, .octane-wired__value-input-target, .octane-wired__value-input-button) img {
+    zoom: 1.5;
+}
+
+/* The header rows (a title beside its targets or its toggle) wrap instead of running off the card. */
+:root[data-handheld] .octane-wired-phone .octane-wired__sections .justify-between {
+    flex-wrap: wrap;
+    row-gap: 6px;
+}
+
+/* ---------------------------------------------------------------- the variable picker and the value-or-variable field */
+
+:root[data-handheld] .octane-wired-phone .octane-wired__vpicker-collapsed,
+:root[data-handheld] .octane-wired-phone .octane-wired__vpicker-collapsed .octane-wired__vpicker-input-region {
+    height: var(--hh-touch);
+}
+
+:root[data-handheld] .octane-wired-phone .octane-wired__vpicker-collapsed .octane-wired__vpicker-input-region {
+    box-sizing: border-box;
+    border-color: var(--hh-air-border);
+    border-radius: var(--hh-radius-s);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+:root[data-handheld] .octane-wired-phone .octane-wired__vpicker-collapsed .octane-wired__vpicker-input-region::after {
+    top: 19px;
+    right: 14px;
+}
+
+:root[data-handheld] .octane-wired-phone .octane-wired__vpicker-input-region .octane-wired__vpicker-input.octane-wired__vpicker-input {
+    left: var(--hh-space-3);
+    width: calc(100% - 44px);
+    height: 42px;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font: var(--hh-size-field) / 42px var(--hh-font) !important;
+}
+
+/* Opened, the picker's list: finger-sized rows and field. */
+:root[data-handheld] body:has(.octane-wired-phone) .octane-wired__vpicker-search .octane-wired__vpicker-input-region {
+    height: var(--hh-touch);
+}
+
+:root[data-handheld] body:has(.octane-wired-phone) .octane-wired__vpicker-search .octane-wired__vpicker-input {
+    height: 42px !important;
+    font: var(--hh-size-field) / 42px var(--hh-font) !important;
+}
+
+:root[data-handheld] body:has(.octane-wired-phone) .octane-wired__vpicker-tab {
+    min-height: 36px;
+}
+
+:root[data-handheld] body:has(.octane-wired-phone) .octane-wired__vpicker-node {
+    min-height: 40px;
+    font-size: var(--hh-size-m) !important;
+    line-height: 40px !important;
+}
+
+:root[data-handheld] .octane-wired-phone .octane-wired__value-input {
+    box-sizing: border-box;
+    min-height: var(--hh-touch);
+    border-color: var(--hh-air-border);
+    border-radius: var(--hh-radius-s);
+}
+
+:root[data-handheld] .octane-wired-phone .octane-wired__value-input input.octane-wired__value-field,
+:root[data-handheld] .octane-wired-phone .octane-wired__value-input input {
+    height: 42px;
+    min-height: 0 !important;
+    padding: 0 0 0 var(--hh-space-3) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    font-size: var(--hh-size-field) !important;
+}
+
+/* ---------------------------------------------------------------- delay, advanced toggle, small buttons */
+
+:root[data-handheld] .octane-wired-phone .octane-wired__delay-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-wired-phone .octane-wired__delay-mode-button {
+    position: relative;
+    min-width: 40px;
+    min-height: 40px;
+}
+
+:root[data-handheld] .octane-wired-phone .octane-wired__delay-mode-button img {
+    zoom: 2;
+}
+
+:root[data-handheld] .octane-wired-phone .octane-wired__advanced-toggle {
+    min-height: var(--hh-touch);
+    color: var(--hh-air-blue-deep) !important;
+    font-family: var(--hh-font-bold) !important;
+    font-size: var(--hh-size-m) !important;
+    text-decoration: none !important;
+}
+
+:root[data-handheld] .octane-wired-phone .octane-wired__advanced-body {
+    gap: var(--hh-space-3);
+}
+
+/* Any other button a box draws itself (add, remove, preview...): at least 40 px, text 13 px. */
+:root[data-handheld] .octane-wired-phone .octane-wired__sections :is(button, .octane-button):not(.octane-wired__selection-toggle, .octane-wired__give-var-target, .octane-wired__value-input-target, .octane-wired__value-input-button, .octane-number-step, .octane-wired__vpicker-cancel) {
+    min-height: 40px !important;
+    font-size: max(var(--hh-size-m), 1em);
+}
+
+/* ---------------------------------------------------------------- pick in the room */
+
+:root[data-handheld] .octane-wired-phone__pick {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hh-space-2);
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--hh-touch) !important;
+    padding: 0 var(--hh-space-2) 0 var(--hh-space-4);
+    border: 0;
+    border-radius: var(--hh-radius-pill);
+    background: linear-gradient(180deg, var(--hh-air-blue-light) 0%, var(--hh-air-blue) 55%, var(--hh-air-blue-deep) 100%);
+    box-shadow: var(--hh-edge), 0 1px 3px rgba(0, 0, 0, 0.3);
+    color: var(--hh-on-dark);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l) !important;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+:root[data-handheld] .octane-wired-phone__pick:active {
+    background: var(--hh-air-blue-deep);
+}
+
+:root[data-handheld] .octane-wired-phone__pick-count {
+    flex: none;
+    min-width: 44px;
+    padding: 4px 10px;
+    border-radius: var(--hh-radius-pill);
+    background: rgba(0, 0, 0, 0.22);
+    font-size: var(--hh-size-m) !important;
+    text-align: center;
+}
+
+/* ---------------------------------------------------------------- Save / Cancel */
+
+:root[data-handheld] .octane-wired-phone__actions {
+    display: flex;
+    flex: none;
+    gap: var(--hh-space-2);
+    padding: var(--hh-space-2) var(--hh-space-3) var(--hh-space-3);
+    border-top: 1px solid var(--hh-air-box);
+    background: var(--hh-air-panel);
+    border-radius: 0 0 var(--hh-radius-l) var(--hh-radius-l);
+}
+
+:root[data-handheld='landscape'] .octane-wired-phone__actions {
+    padding-bottom: calc(var(--hh-space-2) + var(--octane-safe-bottom, 0px));
+    border-radius: 0 0 0 var(--hh-radius-l);
+}
+
+:root[data-handheld] .octane-wired-phone__button {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 0;
+    height: var(--hh-touch);
+    padding: 0 var(--hh-space-3);
+    border: 0;
+    border-radius: var(--hh-radius-pill);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+:root[data-handheld] .octane-wired-phone__button.is-save {
+    flex-grow: 2;
+    background: var(--hh-primary);
+    box-shadow: var(--hh-shadow-primary), var(--hh-edge);
+    color: var(--hh-on-primary);
+}
+
+:root[data-handheld] .octane-wired-phone__button.is-save:active {
+    background: var(--hh-primary-pressed);
+}
+
+:root[data-handheld] .octane-wired-phone__button.is-save:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+:root[data-handheld] .octane-wired-phone__button.is-cancel {
+    border: 1px solid var(--hh-air-border);
+    background: var(--hh-air-white);
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-wired-phone__button.is-cancel:active {
+    background: var(--hh-air-cream);
+}
+
+:root[data-handheld] .octane-wired-phone :where(.octane-wired-phone__button, .octane-wired-phone__pick, .octane-wired-phone__chip, .octane-wired-phone__menu-item):focus-visible {
+    outline: var(--hh-focus-on-paper);
+    outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- Variables Explorer and WIRED Link (sheets in the wired tools' look) */
+
+:root[data-handheld] .octane-explorer-phone__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-explorer-phone__text {
+    margin: 0;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+}
+
+:root[data-handheld] .octane-explorer-phone__key {
+    font-family: ui-monospace, monospace;
+}
+
+:root[data-handheld] .octane-explorer-phone__error {
+    color: var(--hh-air-red);
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+}
+
+:root[data-handheld] :is(.octane-explorer-phone__check, .octane-wired-link-phone__check) {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-height: var(--hh-touch);
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+    cursor: pointer;
+}
+
+:root[data-handheld] .octane-wired-link-phone__check {
+    padding: 0 var(--hh-space-3);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] :is(.octane-explorer-phone, .octane-wired-link-phone) .octane-checkbox {
+    flex: none;
+    width: 24px;
+    height: 24px;
+}
+
+:root[data-handheld] .octane-explorer-phone__status {
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border: 1px solid var(--hh-air-green-mid);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    color: var(--hh-air-green-deep);
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+}
+
+:root[data-handheld] .octane-explorer-phone__status.is-error {
+    border-color: var(--hh-air-red);
+    color: var(--hh-air-red-deep);
+}
+
+/* The variables tab inside the explorer's scroll: its own columns flow with the page. */
+:root[data-handheld] .octane-explorer-phone__variables {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-explorer-phone__variables .octane-handheld-wired__split {
+    flex: none;
+    padding: 0;
+    overflow: visible;
+}
+
+:root[data-handheld='landscape'] .octane-explorer-phone__variables .octane-handheld-wired__split {
+    min-height: 260px;
+    max-height: 70dvh;
+}
+
+:root[data-handheld] .octane-explorer-phone__warning {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-1);
+    padding: var(--hh-space-3);
+    border: 1px solid var(--hh-air-red);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    color: var(--hh-air-red-deep);
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+    white-space: pre-line;
+}
+
+:root[data-handheld] .octane-explorer-phone .octane-handheld-rx-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-explorer-phone .octane-handheld-rx-card__actions > .octane-handheld-wired__button {
+    flex: 1 1 0;
+}
+
+:root[data-handheld] .octane-wired-link-phone__network {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-1);
+    padding: var(--hh-space-2) 0;
+    border-top: 1px solid var(--hh-air-box);
+}
+
+:root[data-handheld] .octane-wired-link-phone__network:first-of-type {
+    border-top: 0;
+}
+
+:root[data-handheld] .octane-wired-link-phone__network-name {
+    overflow-wrap: anywhere;
+    color: var(--hh-air-text);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+}
+
+:root[data-handheld] .octane-wired-link-phone__network.is-current .octane-wired-link-phone__network-name {
+    color: var(--hh-air-green-deep);
+}
+
+:root[data-handheld] .octane-wired-link-phone__state {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--hh-touch);
+    color: var(--hh-air-text-muted);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+}
+
+:root[data-handheld] .octane-wired-link-phone__network.is-current .octane-wired-link-phone__state {
+    color: var(--hh-air-green-deep);
+}
+
+:root[data-handheld] .octane-wired-link-phone__network .octane-handheld-wired__pair {
+    padding: 2px 0;
+    border-top: 0;
+}

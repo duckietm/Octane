@@ -1,4 +1,5 @@
 import { FC, ReactNode, useMemo } from 'react';
+import { FaCog } from 'react-icons/fa';
 import {
     GetConfigurationValue,
     handheldCatalogLabel,
@@ -12,6 +13,7 @@ import {
 } from '../../../../api';
 import { LayoutCurrencyIcon } from '../../../../common';
 import { HandheldSheetFrame } from '../../../../common/handheld/HandheldSheetFrame';
+import { ToggleButton } from '../../../../common/ToggleButton';
 import { HandheldCatalogPageContext } from '../../../../hooks/catalog/handheldCatalogPageContext';
 import { useHandheldCatalogBrowser } from '../../../../hooks/catalog/useHandheldCatalogBrowser';
 import { usePurse } from '../../../../hooks/purse/usePurse';
@@ -27,6 +29,10 @@ export interface HandheldCatalogViewProps {
     isBusy: boolean;
     /** The catalogue is being edited by staff: a page without offers keeps its grid. */
     adminMode?: boolean;
+    /** Staff who may edit the catalogue (acc_catalogfurni): the Admin switch beside the purse, as in the desktop header. */
+    canAdmin?: boolean;
+    /** Turns the catalogue's admin mode (and with it the staff catalogue manager) on or off. */
+    onAdminMode?: (value: boolean) => void;
     /** The top pages are tabs (the catalogue); off for the Builders Club warehouse, whose tree has no tab row. */
     useTabs: boolean;
     /** The open page as its layout draws it. */
@@ -67,7 +73,21 @@ const HandheldCatalogPurseView: FC<{}> = () => {
  * (HandheldCatalogLayoutDefaultView); every other layout keeps its AIR content inside the sheet.
  */
 export const HandheldCatalogView: FC<HandheldCatalogViewProps> = (props) => {
-    const { rootNode = null, currentPage = null, activeNodes = [], searchResult = null, isBusy = false, adminMode = false, useTabs, renderPage, title, onClose, children = null } = props;
+    const {
+        rootNode = null,
+        currentPage = null,
+        activeNodes = [],
+        searchResult = null,
+        isBusy = false,
+        adminMode = false,
+        canAdmin = false,
+        onAdminMode,
+        useTabs,
+        renderPage,
+        title,
+        onClose,
+        children = null
+    } = props;
     const browser = useHandheldCatalogBrowser(rootNode, useTabs);
     const tabs = useMemo(
         () => (useTabs ? visibleCatalogChildren(rootNode).map((node) => ({ id: String(node.pageId) + ':' + node.pageName, label: handheldCatalogLabel(node.localization), node })) : []),
@@ -86,7 +106,22 @@ export const HandheldCatalogView: FC<HandheldCatalogViewProps> = (props) => {
         <HandheldSheetFrame
             activeTab={activeTab}
             className="octane-handheld-shop"
-            headerExtra={<HandheldCatalogPurseView />}
+            headerExtra={
+                <>
+                    <HandheldCatalogPurseView />
+                    {canAdmin && (
+                        <ToggleButton
+                            aria-label={localizeWithFallback('octane.catalog.admin', 'Admin')}
+                            className="octane-handheld-sheet__caption-button octane-handheld-shop__admin"
+                            data-testid="handheld-catalog-admin"
+                            pressed={adminMode}
+                            onPressedChange={(value) => onAdminMode?.(value)}
+                        >
+                            <FaCog aria-hidden="true" />
+                        </ToggleButton>
+                    )}
+                </>
+            }
             icon="icon-catalog"
             tabs={tabs}
             tabsLabel={localizeWithFallback('octane.handheld.catalog.tabs', 'Shop sections')}

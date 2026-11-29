@@ -5,6 +5,8 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useFurnitureVimeoWidget } from '../../../../hooks';
 import { sanitizeVimeoVideoIdInput, vimeoPlayerUrl } from '../../../../hooks/rooms/widgets/furniture/useFurnitureVimeoWidget.helpers';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldVimeoDisplayView } from './handheld/HandheldVideoViews';
 
 /**
  * The official Vimeo viewer (`vimeo_viewer_xml`, 451x356, caption "Vimeo Display"):
@@ -29,6 +31,7 @@ interface VimeoViewerProps {
 const VimeoViewer: FC<VimeoViewerProps> = ({ videoId, canEdit, onClose, onSave }) => {
     const [draft, setDraft] = useState(videoId > 0 ? String(videoId) : '');
     const playerUrl = vimeoPlayerUrl(videoId);
+    const isHandheld = useIsHandheld();
 
     const commit = () => {
         if ((sanitizeVimeoVideoIdInput(draft) || '0') !== String(videoId)) onSave(draft);
@@ -38,23 +41,42 @@ const VimeoViewer: FC<VimeoViewerProps> = ({ videoId, canEdit, onClose, onSave }
         if (event.key === 'Enter') commit();
     };
 
+    // The same frame (URL, sandbox, permissions) for both layouts.
+    const player = playerUrl ? (
+        <iframe
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowFullScreen
+            className="octane-vimeo-viewer-player"
+            // The player keeps what it needs to play; it may not navigate the client away.
+            sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox"
+            referrerPolicy="strict-origin"
+            src={playerUrl}
+            title="Vimeo"
+        />
+    ) : null;
+
+    if (isHandheld)
+        return (
+            <HandheldVimeoDisplayView
+                canEdit={canEdit}
+                draft={draft}
+                hasVideo={videoId > 0}
+                player={player}
+                title={localizeWithFallback('widget.furni.vimeo_viewer.title', 'Vimeo Display')}
+                onClose={onClose}
+                onCommit={commit}
+                onDraft={(value) => setDraft(sanitizeVimeoVideoIdInput(value))}
+            />
+        );
+
     return (
         <NativeTextTree>
             <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} classNames={['octane-vimeo-viewer']} frameStyle={3} isResizable={false} theme="primary-slim" uniqueKey="vimeo-viewer">
                 <OctaneCardHeaderView headerText={localizeWithFallback('widget.furni.vimeo_viewer.title', 'Vimeo Display')} onCloseClick={onClose} />
                 <div className="octane-vimeo-viewer-content">
                     <div className="octane-vimeo-viewer-background" data-testid="vimeo-video-background">
-                        {playerUrl ? (
-                            <iframe
-                                allow="autoplay; fullscreen; picture-in-picture"
-                                allowFullScreen
-                                className="octane-vimeo-viewer-player"
-                                // The player keeps what it needs to play; it may not navigate the client away.
-                                sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox"
-                                referrerPolicy="strict-origin"
-                                src={playerUrl}
-                                title="Vimeo"
-                            />
+                        {player ? (
+                            player
                         ) : (
                             <span className="octane-vimeo-viewer-empty">
                                 {localizeWithFallback('widget.furni.video_viewer.no_videos', 'No videos available.')}

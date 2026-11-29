@@ -7,6 +7,8 @@ import { useUiEvent } from '../../../../hooks';
 import { NameChangeConfirmationView } from './NameChangeConfirmationView';
 import { NameChangeInitView } from './NameChangeInitView';
 import { NameChangeInputView } from './NameChangeInputView';
+import { HandheldCenterCard } from '../../../../common/handheld/HandheldCenterCard';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 
 const INIT: string = 'INIT';
@@ -17,6 +19,7 @@ export const NameChangeView: FC<{}> = (props) => {
     const [isVisible, setIsVisible] = useState<boolean>(false);
     const [layout, setLayout] = useState<string>(INIT);
     const [newUsername, setNewUsername] = useState<string>('');
+    const isHandheld = useIsHandheld();
 
     const onAction = (action: string, value?: string) => {
         switch (action) {
@@ -52,15 +55,27 @@ export const NameChangeView: FC<{}> = (props) => {
 
     if (!isVisible) return null;
 
+    const content = (
+        <>
+            {layout === INIT && <NameChangeInitView onAction={onAction} />}
+            {layout === INPUT && <NameChangeInputView onAction={onAction} />}
+            {layout === CONFIRMATION && <NameChangeConfirmationView username={newUsername} onAction={onAction} />}
+        </>
+    );
+
+    if (isHandheld) {
+        return (
+            <HandheldCenterCard className="octane-handheld-help-card is-name" testId="help-name-change" title={LocalizeText(titleKey)} onClose={() => onAction('close')}>
+                {content}
+            </HandheldCenterCard>
+        );
+    }
+
     return (
         <NativeTextTree>
             <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} className="octane-change-username" theme="primary-slim">
                 <OctaneCardHeaderView headerText={LocalizeText(titleKey)} onCloseClick={() => onAction('close')} />
-                <OctaneCardContentView className="text-black">
-                    {layout === INIT && <NameChangeInitView onAction={onAction} />}
-                    {layout === INPUT && <NameChangeInputView onAction={onAction} />}
-                    {layout === CONFIRMATION && <NameChangeConfirmationView username={newUsername} onAction={onAction} />}
-                </OctaneCardContentView>
+                <OctaneCardContentView className="text-black">{content}</OctaneCardContentView>
             </OctaneCardView>
         </NativeTextTree>
     );

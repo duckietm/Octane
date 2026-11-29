@@ -47,8 +47,12 @@ export const HandheldWiredVariablesTab: FC<WiredVariablesTabViewProps> = (props)
     } = props;
     const { orientation } = useHandheldLayout();
     const sideBySide = orientation === 'landscape';
-    const variablesType = useWiredCreatorToolsUiStore((s) => s.variablesType);
-    const setVariablesType = useWiredCreatorToolsUiStore((s) => s.setVariablesType);
+    const storeVariablesType = useWiredCreatorToolsUiStore((s) => s.variablesType);
+    const setStoreVariablesType = useWiredCreatorToolsUiStore((s) => s.setVariablesType);
+    // As on the desktop tab: the type comes from outside the creator tools store when its owner drives it (the Variables Explorer).
+    const externalType = props.variablesType !== undefined && !!props.onVariablesTypeChange;
+    const variablesType = externalType ? props.variablesType : storeVariablesType;
+    const setVariablesType = externalType ? props.onVariablesTypeChange : setStoreVariablesType;
     const isVariableHighlightActive = useWiredCreatorToolsUiStore((s) => s.isVariableHighlightActive);
     const setIsVariableHighlightActive = useWiredCreatorToolsUiStore((s) => s.setIsVariableHighlightActive);
     const [openedKey, setOpenedKey] = useState<string | null>(null);

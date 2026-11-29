@@ -11,6 +11,8 @@ import { Checkbox } from '../../../../common/Checkbox';
 import '../../../../css/room/RoomWidgetsSweepAir.css';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldWiredLinkView } from './HandheldWiredLinkViews';
 
 /**
  * AIR WiredLinkView (wired_link_view_xml): the Link's current network with "clear connection", the user's
@@ -29,6 +31,7 @@ export const WiredLinkView: FC<{}> = () =>
     const nameInput = (nameDraft.seq === createCount) ? nameDraft.text : '';
     const sortedNetworks = useMemo(() => sortWiredLinkNetworks(networks), [ networks ]);
     const selectedName = networks.find(network => (network.id === selectedNetworkId))?.name;
+    const isHandheld = useIsHandheld();
 
     const columns: WiredLinkColumn[] = [
         { id: 'name', title: localizeWithFallback('wiredlink.column.name', 'Network name'), fraction: 0.44, left: true },
@@ -65,6 +68,40 @@ export const WiredLinkView: FC<{}> = () =>
     const selectedLine = (selectedName === undefined)
         ? localizeWithFallback('wiredlink.selected.none', 'Selected network: None')
         : localizeWithFallback('wiredlink.selected', `Selected network: ${ selectedName }`, [ 'name' ], [ selectedName ]);
+
+    if(isHandheld)
+    {
+        return (
+            <HandheldWiredLinkView
+                emptyText={ localizeWithFallback('wiredlink.empty', '') }
+                nameInput={ nameInput }
+                networks={ sortedNetworks.map(network =>
+                {
+                    const current = (network.id === selectedNetworkId);
+
+                    return {
+                        id: network.id,
+                        name: network.name,
+                        connectionCount: network.connectionCount,
+                        stateText: (!current && !network.linkedInCurrentRoom) ? null : (current ? localizeWithFallback('wiredlink.status.connected', 'Connected') : localizeWithFallback('wiredlink.status.linked_in_room', 'Linked in room')),
+                        isCurrent: current,
+                        canConnect: canConnectWiredLink(networks, network.id, selectedNetworkId),
+                        onConnect: () => saveWiredLink(network.id, receiveLocal),
+                        onManage: () => requestWiredLinkConnections(network.id)
+                    };
+                }) }
+                receiveLocal={ receiveLocal }
+                selectedLine={ selectedLine }
+                status={ status ? { text: localizeWithFallback(status.key, WIRED_LINK_FALLBACKS[status.key] ?? status.key), error: !!status.error } : null }
+                title={ title }
+                onClear={ clearWiredLinkConnection }
+                onClose={ closeWiredLink }
+                onCreate={ () => createWiredLinkNetwork(nameInput) }
+                onName={ text => setNameDraft({ seq: createCount, text }) }
+                onReceiveLocal={ setWiredLinkReceiveLocal }
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

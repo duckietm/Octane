@@ -26,6 +26,9 @@ import { VariablesExplorerHoldersView } from './VariablesExplorerHoldersView';
 import { Select } from '../../common/Select';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { WiredVariablesTabViewProps } from '../wired-tools/WiredVariablesTabView';
+import { HandheldVariablesExplorerMain } from './HandheldVariablesExplorerViews';
 
 export interface VariablesExplorerMainViewProps {
     connection: ExplorerConnection;
@@ -55,6 +58,7 @@ export const VariablesExplorerMainView: FC<VariablesExplorerMainViewProps> = ({ 
     const [lookupKind, setLookupKind] = useState<ExplorerLookupKind>('username');
     const [lookupInput, setLookupInput] = useState('');
     const [status, setStatus] = useState<{ text: string; isError: boolean } | null>(null);
+    const isHandheld = useIsHandheld();
 
     const scope = scopeOfVariablesType(variablesType);
     const definitions = useMemo(
@@ -104,6 +108,98 @@ export const VariablesExplorerMainView: FC<VariablesExplorerMainViewProps> = ({ 
             .finally(() => setBulkBusy(false));
     };
 
+    // The variables tab, the same on a phone and on the desktop.
+    const tabProps: WiredVariablesTabViewProps = {
+        variablePickerDefinitions: definitions,
+        emptyPickerText: emptyPickerText(scope),
+        selectedVariableDefinition: selectedDefinition,
+        onPickVariable: (key) => setSelectedKeys((previous) => ({ ...previous, [variablesType]: key })),
+        canVariableHighlight: false,
+        variableManageCanOpen: !!selectedDefinition,
+        onOpenManagePanel: () => {
+            if (!selectedDefinition) return;
+
+            if (scope === 'global') setHolderTarget({ scope: 'global' });
+            else setIsOwnersOpen(true);
+        },
+        arrayInspectorCanOpen: false,
+        onOpenArrayInspector: () => undefined,
+        canVariableClear: !!selectedDefinition && client.hasWriteAccess,
+        onClearVariable: () => selectedDefinition && setBulkDeleteName(selectedDefinition.key),
+        selectedVariableProperties: variableProperties(selectedDefinition),
+        selectedVariableTextValues: [],
+        variablesType,
+        onVariablesTypeChange: (type) => {
+            if (type === 'context') return;
+
+            setVariablesType(type);
+            setIsOwnersOpen(false);
+        },
+        variableElements: EXPLORER_VARIABLE_ELEMENTS,
+        showHighlight: false,
+        showArrayInspector: false,
+        showTextValues: false
+    };
+
+    // The windows the explorer opens over itself; on a phone they are pages and cards of their own.
+    const subWindows = (
+        <>
+            {isOwnersOpen && !!selectedDefinition && scope !== 'global' && (
+                <VariablesExplorerHoldersView
+                    client={client}
+                    scope={scope}
+                    variableName={selectedDefinition.key}
+                    hasValue={selectedDefinition.hasValue}
+                    onManage={setHolderTarget}
+                    onClose={() => setIsOwnersOpen(false)}
+                />
+            )}
+            {!!holderTarget && (
+                <VariablesExplorerHolderView
+                    client={client}
+                    roomId={connection.roomId}
+                    target={holderTarget}
+                    variables={variables}
+                    onClose={() => setHolderTarget(null)}
+                />
+            )}
+            {!!bulkDeleteName && (
+                <VariablesExplorerBulkDeleteView
+                    variableName={bulkDeleteName}
+                    busy={bulkBusy}
+                    onConfirm={runBulkDelete}
+                    onCancel={() => setBulkDeleteName(null)}
+                />
+            )}
+        </>
+    );
+
+    if (isHandheld)
+        return (
+            <NativeTextTree>
+                <>
+                    <HandheldVariablesExplorerMain
+                        hasWriteAccess={client.hasWriteAccess}
+                        hotelName={hotelName}
+                        lookupInput={lookupInput}
+                        lookupKind={lookupKind}
+                        lookupKinds={EXPLORER_LOOKUP_KINDS}
+                        roomId={connection.roomId}
+                        status={status}
+                        tab={tabProps}
+                        onClose={onClose}
+                        onDisconnect={onDisconnect}
+                        onGlobalVariables={() => setHolderTarget({ scope: 'global' })}
+                        onLookupInput={setLookupInput}
+                        onLookupKind={(value) => setLookupKind(value as ExplorerLookupKind)}
+                        onOpenLookup={openLookup}
+                        onReload={reloadVariables}
+                    />
+                    {subWindows}
+                </>
+            </NativeTextTree>
+        );
+
     return (
         <NativeTextTree>
             <>
@@ -135,37 +231,7 @@ export const VariablesExplorerMainView: FC<VariablesExplorerMainViewProps> = ({ 
                                 </Button>
                             </div>
                         </div>
-                        <WiredVariablesTabView
-                            variablePickerDefinitions={definitions}
-                            emptyPickerText={emptyPickerText(scope)}
-                            selectedVariableDefinition={selectedDefinition}
-                            onPickVariable={(key) => setSelectedKeys((previous) => ({ ...previous, [variablesType]: key }))}
-                            canVariableHighlight={false}
-                            variableManageCanOpen={!!selectedDefinition}
-                            onOpenManagePanel={() => {
-                                if (!selectedDefinition) return;
-
-                                if (scope === 'global') setHolderTarget({ scope: 'global' });
-                                else setIsOwnersOpen(true);
-                            }}
-                            arrayInspectorCanOpen={false}
-                            onOpenArrayInspector={() => undefined}
-                            canVariableClear={!!selectedDefinition && client.hasWriteAccess}
-                            onClearVariable={() => selectedDefinition && setBulkDeleteName(selectedDefinition.key)}
-                            selectedVariableProperties={variableProperties(selectedDefinition)}
-                            selectedVariableTextValues={[]}
-                            variablesType={variablesType}
-                            onVariablesTypeChange={(type) => {
-                                if (type === 'context') return;
-
-                                setVariablesType(type);
-                                setIsOwnersOpen(false);
-                            }}
-                            variableElements={EXPLORER_VARIABLE_ELEMENTS}
-                            showHighlight={false}
-                            showArrayInspector={false}
-                            showTextValues={false}
-                        />
+                        <WiredVariablesTabView {...tabProps} />
                         <div className="mx-3 flex flex-wrap items-center gap-2 text-[12px]">
                             <Text bold>{localizeWithFallback('octane.variables_explorer.look_up_a_holder', 'Look up a holder:')}</Text>
                             <Select
@@ -212,33 +278,7 @@ export const VariablesExplorerMainView: FC<VariablesExplorerMainViewProps> = ({ 
                         </div>
                     </OctaneCardContentView>
                 </OctaneCardView>
-                {isOwnersOpen && !!selectedDefinition && scope !== 'global' && (
-                    <VariablesExplorerHoldersView
-                        client={client}
-                        scope={scope}
-                        variableName={selectedDefinition.key}
-                        hasValue={selectedDefinition.hasValue}
-                        onManage={setHolderTarget}
-                        onClose={() => setIsOwnersOpen(false)}
-                    />
-                )}
-                {!!holderTarget && (
-                    <VariablesExplorerHolderView
-                        client={client}
-                        roomId={connection.roomId}
-                        target={holderTarget}
-                        variables={variables}
-                        onClose={() => setHolderTarget(null)}
-                    />
-                )}
-                {!!bulkDeleteName && (
-                    <VariablesExplorerBulkDeleteView
-                        variableName={bulkDeleteName}
-                        busy={bulkBusy}
-                        onConfirm={runBulkDelete}
-                        onCancel={() => setBulkDeleteName(null)}
-                    />
-                )}
+                {subWindows}
             </>
         </NativeTextTree>
     );
