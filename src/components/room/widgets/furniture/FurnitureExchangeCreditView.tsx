@@ -1,6 +1,6 @@
 import { FC } from 'react';
 import { LocalizeText, localizeWithFallback, OpenUrl } from '../../../../api';
-import { Button, Column, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
+import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { useFurnitureExchangeWidget } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsBAir.css';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -54,32 +54,21 @@ export const FurnitureExchangeCreditView: FC<{}> = (props) => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} className="octane-widget-exchange-credit octane-furni-exchange-credit" theme="primary-slim">
+            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} className="octane-widget-exchange-credit octane-furni-exchange-credit" isResizable={false} theme="primary-slim">
                 <OctaneCardHeaderView headerText={LocalizeText('catalog.redeem.dialog.title')} onCloseClick={onClose} />
-                <OctaneCardContentView center>
-                    <div className="flex gap-2 overflow-hidden">
-                        <div className="flex flex-col items-center justify-conent-center">
-                            <div className="exchange-image" />
-                        </div>
-                        <div className="flex flex-col justify-between overflow-hidden grow!">
-                            <Column gap={1} overflow="auto">
-                                <Text fontWeight="bold">{exchangeText(isNft, value)}</Text>
-                                {!isNft && readMoreUrl && (
-                                    <BaseButton className="octane-exchange-credit-readmore" onClick={() => OpenUrl(readMoreUrl)}>
-                                        {localizeWithFallback('catelog.redeem.dialog.readmore.description', 'Read more >>')}
-                                    </BaseButton>
-                                )}
-                            </Column>
-                            <div className="flex items-center justify-between gap-2">
-                                <Button variant="secondary" onClick={onClose}>
-                                    {LocalizeText('generic.cancel')}
-                                </Button>
-                                <Button variant="success" onClick={redeem}>
-                                    {LocalizeText('catalog.redeem.dialog.button.exchange')}
-                                </Button>
-                            </div>
-                        </div>
-                    </div>
+                <OctaneCardContentView classNames={['octane-exchange-credit-content']} overflow="hidden">
+                    <span className="octane-exchange-credit-text">{exchangeText(isNft, value)}</span>
+                    {!isNft && readMoreUrl && (
+                        <BaseButton className="octane-exchange-credit-readmore" onClick={() => OpenUrl(readMoreUrl)}>
+                            {localizeWithFallback('catelog.redeem.dialog.readmore.description', 'Read more >>')}
+                        </BaseButton>
+                    )}
+                    <Button classNames={['octane-exchange-credit-cancel']} size="md" variant="secondary" onClick={onClose}>
+                        {LocalizeText('generic.cancel')}
+                    </Button>
+                    <Button classNames={['octane-exchange-credit-exchange']} size="md" variant="success" onClick={redeem}>
+                        {LocalizeText('catalog.redeem.dialog.button.exchange')}
+                    </Button>
                 </OctaneCardContentView>
             </OctaneCardView>
         </NativeTextTree>
