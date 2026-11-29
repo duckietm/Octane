@@ -321,13 +321,78 @@
     white-space: normal;
 }
 
-/* credit_redeem "link": the read-more text, underlined, with no button chrome. */
+/*
+ * AIR credit_redeem: a 315 x 165 frame around a 303 x 133 border. exchange_text (Volter Bold, word
+ * wrap) at 20/17 in 265 x 26, the read-more link at 20/60, cancel (80 x 22) at 12/100 and the thick
+ * exchange button (100 x 22) at 190/100. Nothing scrolls.
+ */
+.octane-card-shell.octane-furni-exchange-credit,
+.draggable-window:has(> .octane-furni-exchange-credit) {
+    box-sizing: border-box;
+    width: 315px !important;
+    min-width: 315px !important;
+    max-width: 315px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    resize: none !important;
+}
+
+.octane-card-shell.octane-furni-exchange-credit .octane-exchange-credit-content.container-fluid {
+    position: relative;
+    display: block !important;
+    width: 303px !important;
+    height: 133px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    color: #000000;
+}
+
+.octane-furni-exchange-credit .octane-exchange-credit-text {
+    position: absolute;
+    left: 20px;
+    top: 17px;
+    width: 265px;
+    height: 26px;
+    overflow: hidden;
+    font-weight: 700;
+    line-height: 13px;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
 .octane-furni-exchange-credit .octane-exchange-credit-readmore {
-    align-self: flex-start;
+    position: absolute;
+    left: 20px;
+    top: 60px;
+    height: 17px;
     padding: 0;
     border: 0;
     background: none;
-    color: inherit;
+    color: #000000;
+    line-height: 13px;
     text-decoration: underline;
+    white-space: nowrap;
     cursor: pointer;
+}
+
+.octane-furni-exchange-credit .octane-exchange-credit-cancel,
+.octane-furni-exchange-credit .octane-exchange-credit-exchange {
+    position: absolute !important;
+    top: 100px;
+    box-sizing: border-box !important;
+    height: 22px !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 4px !important;
+}
+
+.octane-furni-exchange-credit .octane-exchange-credit-cancel {
+    left: 12px;
+    width: 80px !important;
+}
+
+.octane-furni-exchange-credit .octane-exchange-credit-exchange {
+    left: 190px;
+    width: 100px !important;
 }
