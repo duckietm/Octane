@@ -189,6 +189,7 @@ const CatalogViewInner: FC<{}> = () => {
                     <HandheldCatalogView
                         activeNodes={activeNodes}
                         adminMode={adminMode}
+                        canAdmin={isMod}
                         currentPage={currentPage}
                         isBusy={isBusy}
                         renderPage={() => GetCatalogLayout(currentPage, hideNavigation)}
@@ -196,6 +197,7 @@ const CatalogViewInner: FC<{}> = () => {
                         searchResult={searchResult}
                         title={isBusy ? LocalizeText('generic.loading') || 'Loading...' : catalogTitle}
                         useTabs={!isBuilder}
+                        onAdminMode={setAdminMode}
                         onClose={() => setIsVisible(false)}
                     >
                         {(isBusy || catalogLoadError) && <CatalogLoadingStateView error={catalogLoadError} onRetry={retryCurrentPage} />}

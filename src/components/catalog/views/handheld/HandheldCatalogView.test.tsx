@@ -37,7 +37,7 @@ node(3, 'hidden', root, false);
 
 const onClose = vi.fn();
 
-const Shop = ({ useTabs = true, layoutCode = 'frontpage4' }) => {
+const Shop = ({ useTabs = true, layoutCode = 'frontpage4', canAdmin = false, adminMode = false, onAdminMode = undefined as ((value: boolean) => void) | undefined }) => {
     const activeNodes = useCatalogStore((state) => state.activeNodes);
     const searchResult = useCatalogStore((state) => state.searchResult);
     const leaf = activeNodes[activeNodes.length - 1] ?? null;
@@ -45,6 +45,8 @@ const Shop = ({ useTabs = true, layoutCode = 'frontpage4' }) => {
     return (
         <HandheldCatalogView
             activeNodes={activeNodes}
+            adminMode={adminMode}
+            canAdmin={canAdmin}
             currentPage={leaf ? ({ pageId: leaf.pageId, layoutCode, offers: [] } as any) : null}
             isBusy={false}
             renderPage={() => <div data-testid="page">page of {leaf?.pageName}</div>}
@@ -52,6 +54,7 @@ const Shop = ({ useTabs = true, layoutCode = 'frontpage4' }) => {
             searchResult={searchResult}
             title="Shop"
             useTabs={useTabs}
+            onAdminMode={onAdminMode}
             onClose={onClose}
         />
     );
@@ -192,5 +195,31 @@ describe('HandheldCatalogView', () => {
         fireEvent.click(document.querySelector('.octane-handheld-sheet__caption-button.is-close') as HTMLElement);
 
         expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
+    it('offers staff the Admin switch beside the purse, which turns the admin mode on and off', () => {
+        const onAdminMode = vi.fn();
+
+        render(<Shop canAdmin onAdminMode={onAdminMode} />);
+
+        const admin = screen.getByRole('button', { name: 'Admin' });
+
+        expect(admin).toHaveAttribute('aria-pressed', 'false');
+
+        fireEvent.click(admin);
+
+        expect(onAdminMode).toHaveBeenLastCalledWith(true);
+
+        cleanup();
+        render(<Shop adminMode canAdmin onAdminMode={onAdminMode} />);
+        fireEvent.click(screen.getByRole('button', { name: 'Admin' }));
+
+        expect(onAdminMode).toHaveBeenLastCalledWith(false);
+    });
+
+    it('has no Admin switch for players without the catalogue right', () => {
+        render(<Shop />);
+
+        expect(screen.queryByRole('button', { name: 'Admin' })).toBeNull();
     });
 });

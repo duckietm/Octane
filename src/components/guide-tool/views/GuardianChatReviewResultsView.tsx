@@ -11,6 +11,8 @@ import decisionWaiting2 from '../../../assets/images/guide-tool/chat-review/deci
 import { Button } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { GuardianAnimatedIcon } from './GuardianAnimatedIcon';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldGuardianResultsPage } from './HandheldGuideToolPages';
 
 /** help_chat_review_decision_<status>, the animated ones with their two frames. */
 const STATUS_FRAMES: Record<string, string[]> = {
@@ -45,6 +47,36 @@ interface GuardianChatReviewResultsViewProps {
 export const GuardianChatReviewResultsView: FC<GuardianChatReviewResultsViewProps> = ({ final, ownVote, statuses, winningVote, onClose }) => {
     const ownStatus = statusFromVote(ownVote);
     const resultStatus = statusFromVote(winningVote);
+    const isHandheld = useIsHandheld();
+
+    if (isHandheld)
+        return (
+            <HandheldGuardianResultsPage
+                closeLabel={guardianText('alert.close.button')}
+                final={final}
+                footer={guardianText(final ? 'guide.bully.request.guide.results.thanks' : 'guide.bully.request.guide.results.wait')}
+                heading={guardianText(final ? 'guide.bully.request.guide.results.final.votes' : 'guide.bully.request.guide.results.votes')}
+                ownLabel={guardianText('guide.bully.request.guide.results.your_vote')}
+                rows={[
+                    { key: 'own', own: true, text: guardianStatusText(ownStatus), icon: <StatusIcon status={ownStatus} /> },
+                    ...statuses.map((status, index) => ({
+                        key: String(index),
+                        own: false,
+                        text: guardianStatusText(status),
+                        icon: <StatusIcon status={status} />
+                    }))
+                ]}
+                verdict={
+                    <>
+                        <StatusIcon status={resultStatus} />
+                        <span className="octane-handheld-page__title">{guardianResultText(resultStatus)}</span>
+                    </>
+                }
+                waitingText={guardianText('guide.bully.request.guide.results.waiting.description')}
+                waitingTitle={guardianText('guide.bully.request.guide.results.waiting.title')}
+                onClose={onClose}
+            />
+        );
 
     return (
         <NativeTextTree>

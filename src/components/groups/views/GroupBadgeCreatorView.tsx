@@ -12,6 +12,8 @@ import { useGroup } from '../../../hooks';
 import { GroupBox, GroupText } from './GroupNativeLayout';
 import { BaseButton } from '../../../common/BaseButton';
 import { pointerInElement } from '../../../api/handheld/handheldPointer';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldGroupBadgeEditor } from './handheld/HandheldGroupTabViews';
 
 interface GroupBadgeCreatorViewProps {
     badgeParts: GroupBadgePart[];
@@ -35,6 +37,7 @@ export const GroupBadgeCreatorView: FC<GroupBadgeCreatorViewProps> = (props) => 
     const { badgeParts = [], setBadgeParts = null } = props;
     const [selectedIndex, setSelectedIndex] = useState<number>(-1);
     const { groupCustomize = null } = useGroup();
+    const isHandheld = useIsHandheld();
 
     const setPartProperty = (partIndex: number, property: string, value: number) => {
         const newBadgeParts = [...badgeParts];
@@ -64,6 +67,8 @@ export const GroupBadgeCreatorView: FC<GroupBadgeCreatorViewProps> = (props) => 
     const getAvailableSymbols = () => groupCustomize?.badgeSymbols || [];
 
     if (!groupCustomize || !badgeParts || !badgeParts.length) return null;
+
+    if (isHandheld) return <HandheldGroupBadgeEditor badgeParts={badgeParts} customize={groupCustomize} onPart={setPartProperty} />;
 
     // The last symbol layer is listed first and the base last (the part list is stored base first).
     const layerOrder = [...badgeParts.keys()].slice(1).reverse().concat(0);

@@ -20,6 +20,8 @@ import { BaseButton } from '../../../common/BaseButton';
 import { GuardianAnimatedIcon } from './GuardianAnimatedIcon';
 import { GuardianCountdownView } from './GuardianCountdownView';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldGuardianVotePage } from './HandheldGuideToolPages';
 
 const PROGRESS_FRAMES = [progress1, progress2, progress3, progress4];
 
@@ -95,6 +97,42 @@ export const GuardianChatReviewVoteView: FC<GuardianChatReviewVoteViewProps> = (
     }, []);
 
     const incidentTime = waiting || !record ? null : `(${FriendlyTime.format(secondsSinceIncident(record.incidentTime, now), '.ago')})`;
+    const isHandheld = useIsHandheld();
+
+    if (isHandheld)
+        return (
+            <HandheldGuardianVotePage
+                closeLabel={guardianText('guide.bully.request.guide.vote.close')}
+                countdown={<GuardianCountdownView countdownId={countdownId} seconds={countdownSeconds} />}
+                lines={(waiting ? [] : (record?.lines ?? [])).map((line, index) => {
+                    const suspect = line.userIndex === 0;
+
+                    return {
+                        key: String(index),
+                        suspect,
+                        image: suspect ? avatarPerpetrator : avatarAnonymous,
+                        name: suspect
+                            ? guardianText('guide.bully.request.guide.vote.perpetrator')
+                            : guardianText('guide.bully.request.guide.vote.anonymous', ['id'], [String(line.userIndex)]),
+                        text: line.messages.join('\n')
+                    };
+                })}
+                question={guardianText('guide.bully.request.guide.vote.question')}
+                subtitle={guardianText('guide.bully.request.guide.vote.subtitle')}
+                time={incidentTime}
+                votes={VOTES.map((vote) => ({
+                    key: vote.key,
+                    image: vote.images[0],
+                    label: guardianText(`guide.bully.request.guide.vote.${vote.key}`),
+                    hint: guardianText(`guide.bully.request.guide.vote.${vote.key}.tooltip`),
+                    onVote: () => onVote(vote.code)
+                }))}
+                waiting={waiting}
+                waitingIcon={<GuardianAnimatedIcon frames={PROGRESS_FRAMES} />}
+                waitingText={guardianText('guide.bully.request.guide.vote.waiting')}
+                onClose={onClose}
+            />
+        );
 
     return (
         <NativeTextTree>

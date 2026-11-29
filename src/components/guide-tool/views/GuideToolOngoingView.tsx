@@ -12,6 +12,8 @@ import { Button, Column, Flex, LayoutAvatarImageView, Text } from '../../../comm
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useGuideSessionTyping, useMessageEvent } from '../../../hooks';
 import { classNames, OctaneInput } from '../../../layout';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldGuideOngoingPage } from './HandheldGuideToolPages';
 
 interface GuideToolOngoingViewProps {
     isGuide: boolean;
@@ -29,6 +31,7 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
     const { isGuide = false, userId = 0, userName = null, userFigure = null, isTyping = false, messageGroups = [], onReport = null } = props;
 
     const [messageText, setMessageText] = useState<string>('');
+    const isHandheld = useIsHandheld();
     const { restart: restartTyping } = useGuideSessionTyping(messageText.length);
 
     useEffect(() => {
@@ -73,6 +76,42 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
     const isOwnChat = useCallback((userId: number) => {
         return userId === GetSessionDataManager().userId;
     }, []);
+
+    if (isHandheld) {
+        const session = GetSessionDataManager();
+
+        return (
+            <HandheldGuideOngoingPage
+                canReport={!!onReport}
+                endRef={scrollDiv}
+                isGuide={isGuide}
+                isTyping={isTyping}
+                lines={messageGroups.map((group, index) => {
+                    const own = isOwnChat(group.userId);
+
+                    return {
+                        key: `${index}-${group.userId}`,
+                        own,
+                        name: own ? session.userName : userName,
+                        figure: own ? session.figure : userFigure,
+                        messages: group.messages.map((chat, line) => ({ key: String(line), text: chat.message, roomId: chat.roomId }))
+                    };
+                })}
+                messageText={messageText}
+                partnerName={userName}
+                placeholder={LocalizeText('guide.help.request.guide.ongoing.input.empty', ['name'], [userName])}
+                resolveLabel={LocalizeText('guide.help.request.' + (isGuide ? 'guide' : 'user') + '.ongoing.close.link')}
+                onInvite={invite}
+                onKeyDown={onKeyDown}
+                onMessageText={setMessageText}
+                onReport={() => onReport?.()}
+                onResolve={resolve}
+                onSend={sendMessage}
+                onVisit={visit}
+                onVisitRoom={(roomId) => TryVisitRoom(roomId)}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

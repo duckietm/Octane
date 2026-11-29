@@ -18,6 +18,8 @@ import { GroupTabBadgeView } from './tabs/GroupTabBadgeView';
 import { GroupTabColorsView } from './tabs/GroupTabColorsView';
 import { GroupTabCreatorConfirmationView } from './tabs/GroupTabCreatorConfirmationView';
 import { GroupTabIdentityView } from './tabs/GroupTabIdentityView';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldGroupManagementView } from './handheld/HandheldGroupManagementView';
 
 interface GroupCreatorViewProps {
     onClose: () => void;
@@ -37,6 +39,7 @@ export const GroupCreatorView: FC<GroupCreatorViewProps> = (props) => {
     const { simpleAlert = null } = useNotification();
     const buyPendingRef = useRef(false);
     const buyTimeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
+    const isHandheld = useIsHandheld();
 
     const releaseBuy = () => {
         buyPendingRef.current = false;
@@ -154,6 +157,35 @@ export const GroupCreatorView: FC<GroupCreatorViewProps> = (props) => {
 
     if (!groupData) return null;
 
+    const stepView = (
+        <>
+            {currentTab === 1 && (
+                <GroupTabIdentityView availableRooms={availableRooms} groupData={groupData} isCreator={true} setCloseAction={setCloseAction} setGroupData={setGroupData} />
+            )}
+            {currentTab === 2 && <GroupTabBadgeView groupData={groupData} setCloseAction={setCloseAction} setGroupData={setGroupData} />}
+            {currentTab === 3 && <GroupTabColorsView groupData={groupData} setCloseAction={setCloseAction} setGroupData={setGroupData} />}
+            {currentTab === 4 && <GroupTabCreatorConfirmationView groupData={groupData} purchaseCost={purchaseCost} setGroupData={setGroupData} />}
+        </>
+    );
+
+    if (isHandheld)
+        return (
+            <HandheldGroupManagementView
+                caption={LocalizeText(`group.create.stepcaption.${currentTab}`)}
+                current={currentTab}
+                description={LocalizeText(`group.create.stepdesc.${currentTab}`)}
+                mode="create"
+                purchaseCost={purchaseCost}
+                onBack={previousStep}
+                onBuy={buyGroup}
+                onClose={onCloseClose}
+                onGetVip={hasClub ? undefined : () => CreateLinkEvent('habboUI/open/hccenter')}
+                onNext={nextStep}
+            >
+                {stepView}
+            </HandheldGroupManagementView>
+        );
+
     return (
         <GroupManagementWindow
             caption={LocalizeText(`group.create.stepcaption.${currentTab}`)}
@@ -163,12 +195,7 @@ export const GroupCreatorView: FC<GroupCreatorViewProps> = (props) => {
             uniqueKey="group-creator"
             onClose={onCloseClose}
         >
-            {currentTab === 1 && (
-                <GroupTabIdentityView availableRooms={availableRooms} groupData={groupData} isCreator={true} setCloseAction={setCloseAction} setGroupData={setGroupData} />
-            )}
-            {currentTab === 2 && <GroupTabBadgeView groupData={groupData} setCloseAction={setCloseAction} setGroupData={setGroupData} />}
-            {currentTab === 3 && <GroupTabColorsView groupData={groupData} setCloseAction={setCloseAction} setGroupData={setGroupData} />}
-            {currentTab === 4 && <GroupTabCreatorConfirmationView groupData={groupData} purchaseCost={purchaseCost} setGroupData={setGroupData} />}
+            {stepView}
             <div className="octane-group-native__footer">
                 <GroupText
                     className="is-link"

@@ -1,0 +1,1918 @@
+/*
+ * Phone groups, in the Octane handheld look (HandheldTokens.css) inside the shared frame (HandheldSheetFrame): the
+ * creator (a step bar, the step's page, Back / Next / Buy at the bottom), the manager (the tabs as pills, Save at the
+ * bottom), the badge editor (a big live badge, the layers as chips, shapes, colours and the 3x3 place), the colours,
+ * the members (cards, search, lists as chips, pages), the group details, the small windows as centred cards and the
+ * group card of a room in the side column. Upright everything reads top to bottom; on its side the pages use the
+ * width. Every selector is scoped to :root[data-handheld].
+ */
+
+/* ---------------------------------------------------------------- the sheet's body */
+
+:root[data-handheld] .octane-handheld-groups .octane-handheld-sheet__body {
+    gap: var(--hh-space-2);
+    padding-bottom: 0;
+}
+
+/* A page scrolls on its own; the steps and the bar stay. */
+:root[data-handheld] .octane-handheld-groups__page {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+    min-width: 0;
+    min-height: 0;
+    margin: 0 calc(var(--hh-space-3) * -1);
+    padding: var(--hh-space-1) var(--hh-space-3) var(--hh-space-4);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ---------------------------------------------------------------- step bar (creator) */
+
+:root[data-handheld] .octane-handheld-groups__steps {
+    display: flex;
+    flex: none;
+    gap: var(--hh-space-1);
+    margin: 0;
+    padding: 0 0 var(--hh-space-1);
+    list-style: none;
+}
+
+:root[data-handheld] .octane-handheld-groups__step {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--hh-space-1);
+    min-width: 0;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    line-height: 14px;
+    text-align: center;
+}
+
+/* The line between two marks: filled up to the step on screen. */
+:root[data-handheld] .octane-handheld-groups__step + .octane-handheld-groups__step::before {
+    content: "";
+    position: absolute;
+    top: 13px;
+    right: calc(50% + 16px);
+    left: calc(-50% + 16px);
+    height: 2px;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-box);
+}
+
+:root[data-handheld] .octane-handheld-groups__step:is([data-state='done'], [data-state='current'])::before {
+    background: var(--hh-air-blue);
+}
+
+:root[data-handheld] .octane-handheld-groups__step-mark {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--hh-air-border);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-panel);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    transition: background-color var(--hh-fast) var(--hh-ease), border-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-groups__step[data-state='current'] {
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-weight: 700;
+}
+
+:root[data-handheld] .octane-handheld-groups__step[data-state='current'] .octane-handheld-groups__step-mark {
+    border-color: var(--hh-air-blue-deep);
+    background: var(--hh-air-blue-deep);
+    box-shadow: 0 0 0 3px var(--hh-air-track-active);
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-groups__step[data-state='done'] .octane-handheld-groups__step-mark {
+    border-color: var(--hh-air-green-mid);
+    background: var(--hh-air-green-mid);
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-groups__step-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* On its side the marks and their labels sit in one line. */
+:root[data-handheld='landscape'] .octane-handheld-groups__steps {
+    padding-bottom: 0;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__step {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__step + .octane-handheld-groups__step::before {
+    display: none;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__step-mark {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    font-size: var(--hh-size-s);
+}
+
+/* ---------------------------------------------------------------- what the step is about */
+
+:root[data-handheld] .octane-handheld-groups__intro {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-width: 0;
+    padding: var(--hh-space-2) var(--hh-space-3) var(--hh-space-2) var(--hh-space-2);
+    border-radius: var(--hh-radius-m);
+    background: linear-gradient(180deg, var(--hh-air-blue-light) 0%, var(--hh-air-blue) 100%);
+    box-shadow: var(--hh-shadow-card);
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-groups__intro-image {
+    flex: none;
+    width: 86px;
+    height: 47px;
+    object-fit: contain;
+}
+
+:root[data-handheld] .octane-handheld-groups__intro-text {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-groups__intro-title {
+    margin: 0;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 19px;
+}
+
+:root[data-handheld] .octane-handheld-groups__intro-description {
+    margin: 0;
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+}
+
+/* On its side there is little height: one line each, no picture. */
+:root[data-handheld='landscape'] .octane-handheld-groups__intro {
+    padding: 6px var(--hh-space-3);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__intro-image {
+    display: none;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__intro-text {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__intro-title {
+    flex: none;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__intro-description {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- the bottom bar */
+
+:root[data-handheld] .octane-handheld-groups__bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--hh-space-2);
+    margin: 0 calc(var(--hh-space-3) * -1);
+    padding: var(--hh-space-2) var(--hh-space-3) calc(var(--hh-space-2) + var(--octane-safe-bottom, 0px));
+    border-top: 1px solid var(--hh-air-box);
+    background: var(--hh-air-panel);
+}
+
+:root[data-handheld] .octane-handheld-groups__bar-hint {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    line-height: 15px;
+}
+
+:root[data-handheld] .octane-handheld-groups__bar-hint + .octane-handheld-groups__button {
+    flex: 0 0 auto;
+    min-width: 128px;
+}
+
+/* The bar of the creator's last step: the price on the buy button. */
+:root[data-handheld] .octane-handheld-groups__price {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hh-space-1);
+    margin-left: var(--hh-space-2);
+    padding: 2px var(--hh-space-2) 2px 6px;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-well-pressed);
+    font-size: var(--hh-size-m);
+}
+
+:root[data-handheld] .octane-handheld-groups__price img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+/* No Habbo Club: the red strip to the Club centre, over the bar. */
+:root[data-handheld] .octane-handheld-groups__vip {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-height: var(--hh-touch);
+    padding: 6px var(--hh-space-3);
+    border: 0;
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-dismiss);
+    box-shadow: var(--hh-shadow-card);
+    color: var(--hh-on-dark);
+    cursor: pointer;
+    text-align: left;
+    transition: opacity var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-groups__vip:active {
+    opacity: 0.85;
+}
+
+:root[data-handheld] .octane-handheld-groups__vip img {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+:root[data-handheld] .octane-handheld-groups__vip-text {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+}
+
+:root[data-handheld] .octane-handheld-groups__vip-text strong {
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+:root[data-handheld] .octane-handheld-groups__button {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: var(--hh-touch);
+    padding: 0 var(--hh-space-4);
+    border: 0;
+    border-radius: var(--hh-radius-pill);
+    cursor: pointer;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+    white-space: nowrap;
+    transition: background-color var(--hh-fast) var(--hh-ease), opacity var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-groups__button.is-primary {
+    background: var(--hh-primary);
+    box-shadow: var(--hh-shadow-primary);
+    color: var(--hh-on-primary);
+}
+
+:root[data-handheld] .octane-handheld-groups__button.is-primary:active {
+    background: var(--hh-primary-pressed);
+}
+
+:root[data-handheld] .octane-handheld-groups__button.is-secondary {
+    background: var(--hh-air-white);
+    box-shadow: inset 0 0 0 1px var(--hh-air-border);
+    color: var(--hh-air-blue-header);
+}
+
+:root[data-handheld] .octane-handheld-groups__button.is-secondary:active {
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-groups__button.is-buy {
+    flex-grow: 1.6;
+}
+
+/* A quiet full-width button inside a card (create a room, accept everybody, more about the Club). */
+:root[data-handheld] .octane-handheld-groups__row-button {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: var(--hh-space-2);
+    min-height: var(--hh-touch);
+    padding: 0 var(--hh-space-3);
+    border: 0;
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-track-light);
+    color: var(--hh-air-blue-header);
+    cursor: pointer;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-groups__row-button:active {
+    background: var(--hh-air-track-active);
+}
+
+/* A small pill beside a picture (members, reset); the finger gets the whole 44 px around it. */
+:root[data-handheld] .octane-handheld-groups__chip {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    box-sizing: border-box;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 var(--hh-space-3);
+    border: 0;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-white);
+    box-shadow: inset 0 0 0 1px var(--hh-air-border);
+    color: var(--hh-air-blue-header);
+    cursor: pointer;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-groups__chip::after {
+    content: "";
+    position: absolute;
+    inset: -4px 0;
+}
+
+:root[data-handheld] .octane-handheld-groups__chip:active {
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-groups__icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+:root[data-handheld] .octane-handheld-groups__icon.is-more {
+    stroke-width: 2.8px;
+}
+
+/* ---------------------------------------------------------------- cards, sections and fields */
+
+:root[data-handheld] .octane-handheld-groups__stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-groups__section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-groups__section-title {
+    margin: 0;
+    padding: 0 var(--hh-space-1);
+    color: var(--hh-air-blue-deep);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    font-weight: 700;
+    line-height: 16px;
+}
+
+:root[data-handheld] .octane-handheld-groups__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+    min-width: 0;
+    padding: var(--hh-space-3);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-groups__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-groups__label {
+    color: var(--hh-air-text);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    font-weight: 700;
+    line-height: 16px;
+}
+
+/* Fields: 16 px so the phone does not zoom in, 44 px high. */
+:root[data-handheld] :is(.octane-handheld-groups, .octane-handheld-groups-card) .octane-handheld-groups__input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: var(--hh-touch);
+    margin: 0;
+    padding: 0 var(--hh-space-3);
+    border: 1px solid var(--hh-air-border);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-panel);
+    color: var(--hh-air-text);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-field);
+    line-height: 20px;
+    transition: border-color var(--hh-fast) var(--hh-ease), background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-groups .octane-handheld-groups__input:focus {
+    border-color: var(--hh-air-blue-deep);
+    background: var(--hh-air-white);
+    outline: none;
+}
+
+:root[data-handheld] .octane-handheld-groups .octane-handheld-groups__input::placeholder {
+    color: var(--hh-air-text-muted);
+    opacity: 1;
+}
+
+:root[data-handheld] .octane-handheld-groups .octane-handheld-groups__input.is-area {
+    height: 104px;
+    padding: 10px var(--hh-space-3);
+    line-height: 21px;
+    resize: none;
+}
+
+:root[data-handheld] .octane-handheld-groups__counter {
+    align-self: flex-end;
+    margin-top: -2px;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    line-height: 14px;
+}
+
+:root[data-handheld] .octane-handheld-groups .octane-select-trigger.octane-handheld-groups__select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: var(--hh-touch);
+    min-height: var(--hh-touch);
+    padding: 0 var(--hh-space-3);
+    border: 1px solid var(--hh-air-border);
+    border-radius: var(--hh-radius-s);
+    background-color: var(--hh-air-panel);
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-field);
+    transition: border-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-groups__note {
+    margin: 0;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    font-style: italic;
+    line-height: 16px;
+}
+
+/* Text from the external texts with its <b> and <br>. */
+:root[data-handheld] .octane-handheld-groups__html {
+    margin: 0;
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-groups__html strong {
+    font-family: var(--hh-font-bold);
+    font-weight: 700;
+}
+
+:root[data-handheld] .octane-handheld-groups__html.is-help {
+    padding: 0 0 var(--hh-space-3) 36px;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+}
+
+/* On its side the fields of a page sit in two columns. */
+:root[data-handheld='landscape'] .octane-handheld-groups__stack[data-testid='group-identity'] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__stack[data-testid='group-identity']:has(> .octane-handheld-groups__summary) {
+    grid-template-columns: 132px minmax(0, 1fr);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__stack[data-testid='group-identity'] > .octane-handheld-groups__summary {
+    flex-direction: column;
+}
+
+/* ---------------------------------------------------------------- badges and summaries */
+
+:root[data-handheld] .octane-handheld-groups__badge {
+    display: flex;
+    flex: none;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    overflow: hidden;
+    border: 4px solid var(--hh-air-white);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-box);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-groups__badge[data-size='l'] {
+    width: 96px;
+    height: 96px;
+    border-width: 5px;
+    border-radius: var(--hh-radius-l);
+}
+
+:root[data-handheld] .octane-handheld-groups__badge[data-size='xl'] {
+    width: 124px;
+    height: 124px;
+    border-width: 6px;
+    border-radius: var(--hh-radius-l);
+}
+
+:root[data-handheld] .octane-handheld-groups__summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-groups__summary-label {
+    flex: 1 1 0;
+    min-width: 0;
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+}
+
+/* Two group colours, side by side in one rounded tile. */
+:root[data-handheld] .octane-handheld-groups__pair {
+    display: block;
+    flex: none;
+    width: 64px;
+    height: 64px;
+    border: 4px solid var(--hh-air-white);
+    border-radius: var(--hh-radius-m);
+    background: linear-gradient(90deg, var(--group-color-a) 0 50%, var(--group-color-b) 50% 100%);
+    box-shadow: var(--hh-shadow-card), inset 0 0 0 1px var(--hh-air-outline);
+}
+
+:root[data-handheld] .octane-handheld-groups__pair.is-small {
+    width: 32px;
+    height: 20px;
+    border-width: 2px;
+    border-radius: var(--hh-radius-s);
+}
+
+/* ---------------------------------------------------------------- badge editor */
+
+:root[data-handheld] .octane-handheld-groups__badge-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+    min-width: 0;
+}
+
+/* The badge stays in view (and the layers under it) while the shapes scroll. */
+:root[data-handheld] .octane-handheld-groups__preview {
+    position: sticky;
+    top: calc(var(--hh-space-1) * -1);
+    z-index: 2;
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    gap: var(--hh-space-3);
+    height: 140px;
+    margin: 0 calc(var(--hh-space-3) * -1);
+    padding: var(--hh-space-2) var(--hh-space-3);
+    background: var(--hh-air-cream);
+}
+
+:root[data-handheld] .octane-handheld-groups__editor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-groups__layers {
+    position: sticky;
+    top: 136px;
+    z-index: 2;
+    display: flex;
+    gap: var(--hh-space-2);
+    margin: calc(var(--hh-space-3) * -1) calc(var(--hh-space-3) * -1) 0;
+    padding: 0 var(--hh-space-3) var(--hh-space-2);
+    overflow-x: auto;
+    background: var(--hh-air-cream);
+    box-shadow: 0 6px 6px -6px var(--hh-air-outline);
+}
+
+:root[data-handheld] .octane-handheld-groups__layer {
+    display: flex;
+    flex: 1 0 56px;
+    flex-direction: column;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 56px;
+    height: 68px;
+    padding: var(--hh-space-1);
+    border: 0;
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: inset 0 0 0 1px var(--hh-air-box);
+    color: var(--hh-air-text-muted);
+    cursor: pointer;
+    transition: background-color var(--hh-fast) var(--hh-ease), box-shadow var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-groups__layer[data-pressed] {
+    background: var(--hh-air-track-light);
+    box-shadow: inset 0 0 0 2px var(--hh-air-blue-deep);
+    color: var(--hh-air-blue-header);
+}
+
+:root[data-handheld] .octane-handheld-groups__layer-picture {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-box);
+}
+
+:root[data-handheld] .octane-handheld-groups__layer-name {
+    max-width: 100%;
+    overflow: hidden;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    font-weight: 700;
+    line-height: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-groups__shapes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+    gap: 6px;
+    padding: var(--hh-space-2);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-groups__shape {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    height: 52px;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-box);
+    cursor: pointer;
+    transition: box-shadow var(--hh-fast) var(--hh-ease), background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-groups__shape:active {
+    background: var(--hh-air-track-active);
+}
+
+:root[data-handheld] .octane-handheld-groups__shape[data-pressed] {
+    background: var(--hh-air-track-light);
+    box-shadow: inset 0 0 0 3px var(--hh-air-blue-deep);
+}
+
+:root[data-handheld] .octane-handheld-groups__shape img {
+    max-width: 40px;
+    max-height: 40px;
+}
+
+/* Colours and the place of the layer: side by side when they fit. */
+:root[data-handheld] .octane-handheld-groups__layer-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--hh-space-3);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-groups__layer-options > .is-colors {
+    flex: 1 1 160px;
+}
+
+:root[data-handheld] .octane-handheld-groups__layer-options > .is-position {
+    flex: none;
+}
+
+:root[data-handheld] .octane-handheld-groups__swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    gap: var(--hh-space-2);
+    padding: var(--hh-space-2);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-groups__swatches.is-large {
+    grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+}
+
+:root[data-handheld] .octane-handheld-groups__swatch {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--hh-radius-s);
+    background: var(--group-color);
+    box-shadow: inset 0 0 0 1px var(--hh-air-outline), inset 0 2px 0 var(--hh-hairline);
+    color: var(--hh-on-dark);
+    cursor: pointer;
+    transition: box-shadow var(--hh-fast) var(--hh-ease), transform var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-groups__swatches.is-large .octane-handheld-groups__swatch {
+    height: 48px;
+}
+
+:root[data-handheld] .octane-handheld-groups__swatch:active {
+    transform: scale(0.94);
+}
+
+:root[data-handheld] .octane-handheld-groups__swatch[data-pressed] {
+    box-shadow:
+        0 0 0 3px var(--hh-air-white),
+        0 0 0 5px var(--hh-air-blue-deep);
+}
+
+:root[data-handheld] .octane-handheld-groups__swatch .octane-handheld-groups__icon {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2.6px;
+    filter: drop-shadow(0 0 1px var(--hh-air-text)) drop-shadow(0 0 1px var(--hh-air-text));
+}
+
+/* The place of a symbol on the badge: nine 44 px cells, the chosen one dotted. */
+:root[data-handheld] .octane-handheld-groups__positions {
+    display: grid;
+    grid-template-columns: repeat(3, 44px);
+    gap: var(--hh-space-1);
+    padding: var(--hh-space-2);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-groups__position {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-box);
+    cursor: pointer;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-groups__position-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-border);
+    transition: background-color var(--hh-fast) var(--hh-ease), transform var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-groups__position[data-pressed] {
+    background: var(--hh-air-blue-deep);
+}
+
+:root[data-handheld] .octane-handheld-groups__position[data-pressed] .octane-handheld-groups__position-dot {
+    background: var(--hh-on-dark);
+    transform: scale(1.5);
+}
+
+/* On its side: the badge at the left, the layers over the shapes in the middle, colours and place at the right; the
+   step's description gives its height to them. */
+:root[data-handheld='landscape'] .is-create .octane-handheld-groups__page:is([data-step='2'], [data-step='4']) .octane-handheld-groups__intro,
+:root[data-handheld='landscape'] .is-manage .octane-handheld-groups__page[data-step='2'] .octane-handheld-groups__intro {
+    display: none;
+}
+
+/* On its side the Club strip is one line. */
+:root[data-handheld='landscape'] .octane-handheld-groups__vip-text > span {
+    display: none;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__badge-page {
+    display: grid;
+    grid-template-areas:
+        'preview layers layers'
+        'preview shapes options';
+    grid-template-columns: 112px minmax(0, 1fr) auto;
+    column-gap: var(--hh-space-3);
+    align-items: start;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__editor {
+    display: contents;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__preview {
+    grid-area: preview;
+    top: 0;
+    flex-direction: column;
+    height: auto;
+    margin: 0;
+    padding: 0;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__badge[data-size='xl'] {
+    width: 112px;
+    height: 112px;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__layers {
+    grid-area: layers;
+    top: calc(var(--hh-space-1) * -1);
+    margin: 0;
+    padding: var(--hh-space-1) 0 var(--hh-space-2);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__layer {
+    flex-direction: row;
+    gap: var(--hh-space-2);
+    height: 52px;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__badge-page .is-shapes {
+    grid-area: shapes;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__layer-options {
+    position: sticky;
+    top: 60px;
+    grid-area: options;
+    flex-wrap: nowrap;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__layer-options > .is-colors {
+    flex: none;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__layer-options .octane-handheld-groups__swatches {
+    grid-template-columns: repeat(3, 44px);
+}
+
+/* ---------------------------------------------------------------- colours */
+
+:root[data-handheld] .octane-handheld-groups__columns {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+    min-width: 0;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+}
+
+/* ---------------------------------------------------------------- confirm (creator, last step) */
+
+:root[data-handheld] .octane-handheld-groups__ticket {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-3);
+    padding: var(--hh-space-3);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-groups__ticket-text {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-groups__ticket-name {
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-xl);
+    font-weight: 700;
+    line-height: 22px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-groups__ticket-colors {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-2);
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+}
+
+:root[data-handheld] .octane-handheld-groups__cost {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-2);
+    margin: 0;
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-track-tip);
+    color: var(--hh-air-text);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    line-height: 18px;
+}
+
+:root[data-handheld] .octane-handheld-groups__cost img {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__stack[data-testid='group-confirm'] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__stack[data-testid='group-confirm'] > .octane-handheld-groups__section {
+    grid-row: span 2;
+}
+
+/* ---------------------------------------------------------------- settings: choice rows */
+
+:root[data-handheld] .octane-handheld-groups__card:has(> .octane-handheld-groups__choice) {
+    gap: 0;
+    padding-top: var(--hh-space-1);
+    padding-bottom: 0;
+}
+
+:root[data-handheld] .octane-handheld-groups__choice {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--hh-air-box);
+}
+
+:root[data-handheld] .octane-handheld-groups__choice:last-child {
+    border-bottom: 0;
+}
+
+/* The whole row is the control's label: a finger anywhere on it picks it. */
+:root[data-handheld] .octane-handheld-groups__choice-label {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-height: var(--hh-touch);
+    color: var(--hh-air-text);
+    cursor: pointer;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    line-height: 18px;
+}
+
+:root[data-handheld] .octane-handheld-groups__choice-icon {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin-left: -4px;
+    object-fit: contain;
+}
+
+:root[data-handheld] .octane-handheld-groups__choice-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-groups__choice[data-checked='true'] .octane-handheld-groups__choice-text {
+    color: var(--hh-air-blue-header);
+}
+
+:root[data-handheld] .octane-handheld-groups .octane-checkbox,
+:root[data-handheld] .octane-handheld-groups .octane-radio {
+    position: relative;
+    box-sizing: border-box;
+    flex: 0 0 24px;
+    width: 24px;
+    min-width: 24px;
+    height: 24px;
+    border: 2px solid var(--hh-air-border);
+    border-radius: 6px;
+    background: var(--hh-air-white);
+    transition: background-color var(--hh-fast) var(--hh-ease), border-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-groups .octane-radio {
+    border-radius: var(--hh-radius-pill);
+}
+
+:root[data-handheld] .octane-handheld-groups .octane-checkbox[data-checked] {
+    border-color: var(--hh-air-blue-deep);
+    background: var(--hh-air-blue-deep);
+}
+
+:root[data-handheld] .octane-handheld-groups .octane-checkbox[data-checked]::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 6px;
+    width: 6px;
+    height: 11px;
+    border: solid var(--hh-on-dark);
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+}
+
+:root[data-handheld] .octane-handheld-groups .octane-radio[data-checked] {
+    border-color: var(--hh-air-blue-deep);
+}
+
+:root[data-handheld] .octane-handheld-groups .octane-radio[data-checked]::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-blue-deep);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__stack.is-settings {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+}
+
+/* ---------------------------------------------------------------- group details */
+
+:root[data-handheld] .octane-handheld-groups-info .octane-handheld-sheet__body {
+    padding-top: var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-groups__info {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+}
+
+:root[data-handheld] .octane-handheld-groups__info-scroll {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+    min-height: 0;
+    margin: 0 calc(var(--hh-space-3) * -1);
+    padding: 0 var(--hh-space-3) var(--hh-space-4);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+:root[data-handheld] .octane-handheld-groups__hero {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-3);
+    padding: var(--hh-space-3);
+    border-radius: var(--hh-radius-l);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-groups__hero-text {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: var(--hh-space-1);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-groups__hero-name {
+    margin: 0;
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-xl);
+    font-weight: 700;
+    line-height: 22px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-groups__hero-meta {
+    margin: 0;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+}
+
+:root[data-handheld] .octane-handheld-groups__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--hh-space-1);
+    margin-top: 2px;
+}
+
+:root[data-handheld] .octane-handheld-groups__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hh-space-1);
+    max-width: 100%;
+    padding: 2px var(--hh-space-2) 2px var(--hh-space-1);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-track-light);
+    color: var(--hh-air-blue-header);
+    font-size: var(--hh-size-s);
+    line-height: 18px;
+}
+
+:root[data-handheld] .octane-handheld-groups__tag img {
+    flex: none;
+    max-width: 18px;
+    max-height: 18px;
+}
+
+:root[data-handheld] .octane-handheld-groups__description {
+    margin: 0;
+    padding: var(--hh-space-3);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-panel);
+    box-shadow: inset 0 0 0 1px var(--hh-air-box);
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-m);
+    line-height: 19px;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-groups__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-groups__stat {
+    display: flex;
+    flex: 1 1 140px;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    gap: var(--hh-space-2);
+    min-height: var(--hh-touch);
+    padding: 0 var(--hh-space-3);
+    border: 0;
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-track-light);
+    color: var(--hh-air-blue-header);
+    cursor: pointer;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-groups__stat:active {
+    background: var(--hh-air-track-active);
+}
+
+:root[data-handheld] .octane-handheld-groups__stat.is-pending {
+    background: var(--hh-air-track-tip);
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-groups__stat-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-red);
+    box-shadow: 0 0 0 2px var(--hh-air-white);
+}
+
+:root[data-handheld] .octane-handheld-groups__rows {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-groups__row {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-height: 50px;
+    padding: 0 var(--hh-space-3);
+    border: 0;
+    border-bottom: 1px solid var(--hh-air-box);
+    background: transparent;
+    color: var(--hh-air-text);
+    cursor: pointer;
+    font-size: var(--hh-size-l);
+    text-align: left;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-groups__row:last-child {
+    border-bottom: 0;
+}
+
+:root[data-handheld] .octane-handheld-groups__row:active {
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-groups__row-icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-track-light);
+    color: var(--hh-air-blue-deep);
+}
+
+:root[data-handheld] .octane-handheld-groups__row-label {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-groups__row > .octane-handheld-groups__icon {
+    color: var(--hh-air-border);
+}
+
+:root[data-handheld] .octane-handheld-groups__row[data-tone='danger'] {
+    color: var(--hh-air-red);
+}
+
+:root[data-handheld] .octane-handheld-groups__row[data-tone='danger'] .octane-handheld-groups__row-icon {
+    background: var(--hh-air-panel);
+    color: var(--hh-air-red);
+}
+
+:root[data-handheld] .octane-handheld-groups__role {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: var(--hh-space-2);
+    min-width: 0;
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    line-height: 17px;
+}
+
+:root[data-handheld] .octane-handheld-groups__role img {
+    flex: none;
+    max-width: 32px;
+    max-height: 32px;
+}
+
+:root[data-handheld] .octane-handheld-groups__role.is-pending {
+    justify-content: center;
+    min-height: var(--hh-touch);
+    color: var(--hh-air-text-muted);
+}
+
+:root[data-handheld] .octane-handheld-groups__role + .octane-handheld-groups__button {
+    flex: 0 1 auto;
+    min-width: 132px;
+}
+
+/* On its side: the group at the left, where it leads at the right. */
+:root[data-handheld='landscape'] .octane-handheld-groups__info-scroll {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-auto-rows: min-content;
+    align-content: start;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups__info-scroll > .octane-handheld-groups__rows {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+}
+
+/* ---------------------------------------------------------------- members */
+
+:root[data-handheld] .octane-handheld-groups__members-head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-groups__members-title {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+}
+
+:root[data-handheld] .octane-handheld-groups__members-title strong {
+    overflow: hidden;
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-groups__search {
+    flex: none;
+}
+
+:root[data-handheld] .octane-handheld-groups__filters {
+    display: flex;
+    flex: none;
+    gap: 6px;
+    margin: 0 calc(var(--hh-space-3) * -1);
+    padding: var(--hh-space-1) var(--hh-space-3);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+:root[data-handheld] .octane-handheld-groups__filter {
+    position: relative;
+    flex: none;
+    height: 36px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-white);
+    box-shadow: inset 0 0 0 1px var(--hh-air-border);
+    color: var(--hh-air-text);
+    cursor: pointer;
+    font-size: var(--hh-size-m);
+    white-space: nowrap;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-groups__filter::after {
+    content: "";
+    position: absolute;
+    inset: -4px 0;
+}
+
+:root[data-handheld] .octane-handheld-groups__filter[data-pressed] {
+    background: var(--hh-air-blue-deep);
+    box-shadow: none;
+    color: var(--hh-on-dark);
+    font-family: var(--hh-font-bold);
+    font-weight: 700;
+}
+
+:root[data-handheld] .octane-handheld-groups__members {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+    min-height: 0;
+    margin: 0 calc(var(--hh-space-3) * -1);
+    padding: var(--hh-space-1) var(--hh-space-3) var(--hh-space-3);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+:root[data-handheld] .octane-handheld-groups__member {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--hh-space-2);
+    min-height: 60px;
+    padding: var(--hh-space-1) var(--hh-space-2) var(--hh-space-1) var(--hh-space-1);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-groups__member[data-rank='blocked'] {
+    background: var(--hh-air-panel);
+}
+
+:root[data-handheld] .octane-handheld-groups__member-profile {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-width: 0;
+    min-height: 52px;
+    padding: 0 var(--hh-space-1);
+    border: 0;
+    border-radius: var(--hh-radius-s);
+    background: transparent;
+    color: var(--hh-air-text);
+    cursor: pointer;
+    text-align: left;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-groups__member-profile:active {
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-groups__member-head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    overflow: hidden;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-groups__member-text {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-groups__member-name {
+    overflow: hidden;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 19px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-groups__member-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-groups__member-since {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    line-height: 15px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-groups__rank {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--hh-space-1);
+    max-width: 120px;
+    padding: 0 var(--hh-space-2);
+    overflow: hidden;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-track-light);
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    font-weight: 700;
+    line-height: 16px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-groups__rank[data-rank='owner'] {
+    background: var(--hh-air-track-tip);
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-groups__rank[data-rank='requested'] {
+    background: var(--hh-air-track-free);
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-groups__rank[data-rank='blocked'] {
+    background: var(--hh-air-red);
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-groups__member-answers {
+    display: flex;
+    flex: none;
+    gap: var(--hh-space-1);
+}
+
+/* The round 44 px buttons of a card: "...", accept, turn down. */
+:root[data-handheld] .octane-handheld-groups__round {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--hh-touch);
+    height: var(--hh-touch);
+    padding: 0;
+    border: 0;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-panel);
+    box-shadow: inset 0 0 0 1px var(--hh-air-box);
+    color: var(--hh-air-blue-header);
+    cursor: pointer;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-groups__round:active {
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-groups__round[data-tone='ok'] {
+    background: var(--hh-primary);
+    box-shadow: none;
+    color: var(--hh-on-primary);
+}
+
+:root[data-handheld] .octane-handheld-groups__round[data-tone='danger'] {
+    background: var(--hh-dismiss);
+    box-shadow: none;
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-groups__empty {
+    margin: var(--hh-space-4) 0;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-m);
+    text-align: center;
+}
+
+/* The pages, at the bottom of the sheet. */
+:root[data-handheld] .octane-handheld-groups__pager {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: var(--hh-space-1);
+    margin: 0 calc(var(--hh-space-3) * -1);
+    padding: 6px var(--hh-space-3) calc(6px + var(--octane-safe-bottom, 0px));
+    border-top: 1px solid var(--hh-air-box);
+    background: var(--hh-air-panel);
+}
+
+:root[data-handheld] .octane-handheld-groups__pager-button {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--hh-touch);
+    height: var(--hh-touch);
+    padding: 0;
+    border: 0;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-white);
+    box-shadow: inset 0 0 0 1px var(--hh-air-box);
+    color: var(--hh-air-blue-header);
+    cursor: pointer;
+    transition: background-color var(--hh-fast) var(--hh-ease), opacity var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-groups__pager-button:disabled {
+    cursor: default;
+    opacity: 0.4;
+}
+
+:root[data-handheld] .octane-handheld-groups__pager-page {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 var(--hh-space-1);
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-m);
+}
+
+:root[data-handheld] .octane-handheld-groups .octane-number-input.octane-handheld-groups__pager-input {
+    box-sizing: border-box;
+    width: 56px;
+    height: var(--hh-touch);
+    margin: 0;
+    padding: 0 var(--hh-space-1);
+    border: 1px solid var(--hh-air-border);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-white);
+    color: var(--hh-air-text);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-field);
+    text-align: center;
+    transition: border-color var(--hh-fast) var(--hh-ease);
+}
+
+/* On its side: the group, the search and the lists at the left, the members and the pages at the right. */
+:root[data-handheld='landscape'] .octane-handheld-groups-members .octane-handheld-sheet__body {
+    display: grid;
+    grid-template-columns: 232px minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    column-gap: var(--hh-space-3);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups-members .octane-handheld-groups__filters {
+    flex-direction: column;
+    align-items: stretch;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups-members .octane-handheld-groups__filter {
+    text-align: left;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups-members .octane-handheld-groups__members {
+    display: grid;
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-auto-rows: min-content;
+    align-content: start;
+    margin: 0 calc(var(--hh-space-3) * -1) 0 0;
+    padding-left: 0;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups-members .octane-handheld-groups__pager {
+    grid-column: 2;
+    grid-row: 4;
+    margin-left: 0;
+}
+
+/* ---------------------------------------------------------------- centred cards */
+
+:root[data-handheld] .octane-handheld-groups-card .octane-handheld-rx-card__actions > .octane-handheld-groups__button {
+    font-size: var(--hh-size-m);
+}
+
+:root[data-handheld] .octane-handheld-groups__card-text {
+    margin: 0;
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-m);
+    line-height: 19px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-groups__card-art {
+    align-self: center;
+    max-width: 100%;
+    height: auto;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-groups-card.is-created .octane-handheld-groups__card-art {
+    display: none;
+}
+
+:root[data-handheld] .octane-handheld-groups__card-icon {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+:root[data-handheld] .octane-handheld-groups__menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-1);
+}
+
+:root[data-handheld] .octane-handheld-groups__menu-row {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-height: 48px;
+    padding: 0 var(--hh-space-3);
+    border: 0;
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+    color: var(--hh-air-blue-header);
+    cursor: pointer;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    text-align: left;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-groups__menu-row:active {
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-groups__menu-row[data-tone='danger'] {
+    color: var(--hh-air-red);
+}
+
+:root[data-handheld] :is(.octane-handheld-groups, .octane-handheld-groups-card) :where(button, input, textarea, [role='option']):focus-visible {
+    outline: var(--hh-focus-on-paper);
+    outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- the group card of a room (side column) */
+
+/* As wide as the side column, dark glass like the HUD, the one button a finger wide. */
+:root[data-handheld] .octane-handheld-side-widgets .octane-group-room-info {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    border: 0 !important;
+    border-radius: var(--hh-radius-m) !important;
+    background: var(--hh-air-hud) !important;
+    box-shadow: var(--hh-shadow-float), inset 0 0 0 1px var(--hh-air-outline) !important;
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-side-widgets .octane-group-room-info__contracted {
+    display: flex !important;
+    box-sizing: border-box;
+    align-items: center;
+    gap: var(--hh-space-2);
+    width: 100% !important;
+    height: 36px !important;
+    padding: 0 var(--hh-space-3) 0 var(--hh-space-2) !important;
+    border-radius: 0 !important;
+    background: var(--hh-air-hud-900) !important;
+}
+
+:root[data-handheld] .octane-handheld-side-widgets .octane-group-room-info__contracted::after {
+    background: var(--hh-hairline);
+}
+
+:root[data-handheld] .octane-handheld-side-widgets .octane-group-room-info__base-icon {
+    position: static !important;
+    flex: none;
+}
+
+:root[data-handheld] .octane-handheld-side-widgets .octane-group-room-info__title {
+    position: static !important;
+    flex: 1 1 0;
+    width: auto !important;
+    height: auto !important;
+    font-size: var(--hh-size-m) !important;
+    line-height: 18px;
+    text-align: left;
+}
+
+:root[data-handheld] .octane-handheld-side-widgets .octane-group-room-info__toggle {
+    position: relative !important;
+    inset: auto !important;
+    flex: none;
+}
+
+:root[data-handheld] .octane-handheld-side-widgets .octane-group-room-info__content {
+    display: flex !important;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+    width: 100% !important;
+    height: auto !important;
+    padding: var(--hh-space-2) !important;
+    background: transparent !important;
+    box-sizing: border-box;
+}
+
+:root[data-handheld] .octane-handheld-side-widgets .octane-group-room-info.is-closed .octane-group-room-info__content {
+    display: none !important;
+}
+
+:root[data-handheld] .octane-handheld-side-widgets .octane-group-room-info__main {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    align-items: center;
+    gap: var(--hh-space-3);
+    width: 100% !important;
+    height: auto !important;
+    min-height: var(--hh-touch);
+    padding: 0 var(--hh-space-1) !important;
+    border-radius: var(--hh-radius-s);
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-side-widgets .octane-group-room-info__main:active {
+    background: var(--hh-well);
+}
+
+:root[data-handheld] .octane-handheld-side-widgets .octane-group-room-info__badge {
+    position: static !important;
+    flex: none;
+}
+
+:root[data-handheld] .octane-handheld-side-widgets .octane-group-room-info__group-name {
+    position: static !important;
+    flex: 1 1 0;
+    width: auto !important;
+    height: auto !important;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m) !important;
+    line-height: 17px;
+    text-align: left;
+}
+
+:root[data-handheld] .octane-handheld-side-widgets .octane-group-room-info__button-wrap {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+}
+
+/* The one button keeps the shared Button's AIR skin (its utilities win in their layer); it only gets the card's width and
+   a finger's height. */
+:root[data-handheld] .octane-handheld-side-widgets .octane-group-room-info .octane-group-room-info__button {
+    width: 100% !important;
+    height: 40px !important;
+    min-height: 40px !important;
+}

@@ -6,6 +6,9 @@ import { useDailyTasks } from '../../hooks';
 import { OctaneCard } from '../../layout';
 import { Hint } from '../../common/Tooltip';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { DraggableWindow } from '../../common/draggable-window';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { HandheldDailyTasksView } from './HandheldDailyTasksView';
 
 /** One row of the official daily tasks list (task_template 402x119). */
 const DailyTaskRowView: FC<{ task: DailyTaskData; onClaim: (task: DailyTaskData) => void }> = ({ task, onClaim }) => {
@@ -96,6 +99,7 @@ export const DailyTasksView: FC<{}> = () => {
     const { activeTasks = [], unclaimedTasks = [], requestTasks = null, claimTask = null } = useDailyTasks();
 
     const hasClub = GetSessionDataManager().clubLevel > 0;
+    const isHandheld = useIsHandheld();
 
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {
@@ -146,6 +150,28 @@ export const DailyTasksView: FC<{}> = () => {
     if (!isVisible) return null;
 
     const onClaim = (task: DailyTaskData) => claimTask && claimTask(task.taskId);
+
+    // Phone layout: one sheet in the phone's own look; the unclaimed rewards window is its second tab.
+    if (isHandheld) {
+        return (
+            <DraggableWindow handheldSheet uniqueKey="daily-tasks">
+                <HandheldDailyTasksView
+                    activeTasks={activeTasks}
+                    maxSecondsLeft={maxSecondsLeft}
+                    hasClub={hasClub}
+                    tab={showUnclaimed ? 'unclaimed' : 'today'}
+                    unclaimedTasks={unclaimedTasks}
+                    onClaim={onClaim}
+                    onClose={() => {
+                        setIsVisible(false);
+                        setShowUnclaimed(false);
+                    }}
+                    onGetHc={() => CreateLinkEvent('catalog/open/hc_membership')}
+                    onTab={(tab) => setShowUnclaimed(tab === 'unclaimed')}
+                />
+            </DraggableWindow>
+        );
+    }
 
     return (
         <NativeTextTree>

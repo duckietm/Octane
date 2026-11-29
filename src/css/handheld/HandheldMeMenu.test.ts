@@ -13,10 +13,11 @@ const progress = strip(read('src/css/handheld/HandheldProgress.css'));
 const settings = strip(read('src/css/handheld/HandheldSettings.css'));
 const badges = strip(read('src/css/handheld/HandheldBadgeCreator.css'));
 const talent = strip(read('src/css/handheld/HandheldTalent.css'));
+const leftovers = strip(read('src/css/handheld/HandheldLeftovers.css'));
 
 /** The windows behind the toolbar's Me menu, as a phone shows them. */
 describe('phone layout of the Me menu windows', () => {
-    it.each(['HandheldFrames.css', 'HandheldWindows.css', 'HandheldProgress.css', 'HandheldSettings.css', 'HandheldBadgeCreator.css', 'HandheldTalent.css'])(
+    it.each(['HandheldFrames.css', 'HandheldWindows.css', 'HandheldProgress.css', 'HandheldSettings.css', 'HandheldBadgeCreator.css', 'HandheldTalent.css', 'HandheldLeftovers.css'])(
         '%s only styles the phone layout',
         (sheet) => {
             const selectors = selectorsOf(read(`src/css/handheld/${sheet}`));
@@ -62,28 +63,27 @@ describe('phone layout of the Me menu windows', () => {
     });
 
     it('keeps the fixed frames whole instead of squeezing them to the screen', () => {
-        expect(frames).toMatch(/\.draggable-window > \.octane-guide-tool \{[^}]*width: 282px !important;[^}]*max-height: none !important/);
         expect(frames).toMatch(/\.draggable-window > :is\(\.octane-collectibles-hub, \.octane-collectibles-reward-box\) \{[^}]*max-width: none !important/);
         expect(frames).toMatch(/\.draggable-window > \.octane-forum \{[^}]*max-width: none !important/);
         expect(frames).toMatch(/\.draggable-window > \.octane-talent-levelup \{[^}]*width: 430px !important/);
-        expect(frames).toMatch(/\.octane-guide-tool \.chat-messages \{[^}]*height: 190px/);
+        // The guide tool is a phone sheet now (HandheldLeftovers.css): no scaled-frame rules are left for it.
+        expect(frames).not.toContain('.octane-guide-tool');
     });
 
     it('keeps the fields of scaled windows at 16 px on screen', () => {
         expect(frames).toMatch(
-            /@layer base \{\s*:root\[data-handheld\] \.octane-guide-tool \.octane-card-content-shell :where\(input, textarea\) \{\s*font-size: calc\(16px \/ var\(--octane-handheld-scale, 1\)\) !important/
-        );
-        expect(frames).toMatch(
             /\.octane-forum :is\(input, textarea\)\.octane-group-native__input \{[^}]*font-size: calc\(16px \/ var\(--octane-handheld-scale, 1\)\) !important/
         );
-        expect(windows).toMatch(/@layer base \{\s*:root\[data-handheld\] \.user-account-settings__content input \{\s*font-size: 16px !important/);
+        // The account, translation and Discord windows are phone sheets now, with their own 16 px fields.
+        expect(windows).not.toMatch(/user-account-settings|translation-settings-window|discord-settings-window/);
+        expect(leftovers).toMatch(/:is\(\.octane-handheld-page__input, \.octane-handheld-page__textarea\) \{[^}]*font-size: var\(--hh-size-field\)/);
     });
 
     it('sizes the shared Button by its height, which its own important utilities leave alone', () => {
         expect(progress).toMatch(/\.octane-quest-accept \{[^}]*height: 40px/);
-        expect(progress).toMatch(/\.octane-daily-tasks-extra button \{[^}]*height: 40px/);
-        expect(progress).toMatch(/\.octane-quests-hc-info \{[^}]*flex: none/);
-        expect(windows).toMatch(/\.user-account-settings__content :is\(\.habbo-btn-primary, \.habbo-btn-secondary\) \{[^}]*height: 40px/);
+        // The quests list and the daily tasks are phone sheets now; only the seasonal calendar's quest entry keeps these rules.
+        expect(progress).not.toMatch(/octane-daily-task|octane-quests-hc-info|octane-quests-list/);
+        expect(leftovers).toMatch(/\.octane-handheld-page__button \{[^}]*height: var\(--hh-touch\)/);
     });
 });
 
@@ -92,11 +92,13 @@ describe('phone windows of the Me menu', () => {
     const ENLARGE = 'handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}';
 
     it.each([
-        ['src/components/guide-tool/GuideToolView.tsx', [PAN, ENLARGE]],
+        ['src/components/guide-tool/GuideToolView.tsx', [PAN, ENLARGE, '<DraggableWindow', 'handheldSheet', 'HandheldSheetFrame']],
+        ['src/components/quests/QuestsView.tsx', ['<HandheldQuestsView']],
+        ['src/components/quests/DailyTasksView.tsx', ['<HandheldDailyTasksView']],
         ['src/components/guide-tool/views/GuideToolReportView.tsx', [PAN, ENLARGE]],
-        ['src/components/user-settings/UserAccountSettingsView.tsx', [PAN]],
-        ['src/components/translation/TranslationSettingsView.tsx', [PAN]],
-        ['src/components/discord/DiscordSettingsView.tsx', [PAN]],
+        ['src/components/user-settings/UserAccountSettingsView.tsx', [PAN, '<HandheldUserAccountSettingsView']],
+        ['src/components/translation/TranslationSettingsView.tsx', [PAN, '<HandheldTranslationSettingsView']],
+        ['src/components/discord/DiscordSettingsView.tsx', [PAN, '<HandheldDiscordSettingsView']],
         ['src/components/user-settings/UserSettingsView.tsx', ['<DraggableWindow handheldSheet uniqueKey="user-settings">', 'HandheldSheetFrame']],
         ['src/components/badge-creator/BadgeCreatorView.tsx', ['<DraggableWindow handheldSheet uniqueKey="badge-creator">', 'onTouchStart={handleTouchStart}']],
         ['src/components/talent/TalentTrackView.tsx', ['if (isHandheld) return <HandheldTalentTrackView']],
