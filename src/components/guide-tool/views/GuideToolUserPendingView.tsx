@@ -3,6 +3,8 @@ import { FC } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../api';
 import { Button, Column, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldGuidePendingPage } from './HandheldGuideToolPages';
 
 interface GuideToolUserPendingViewProps {
     helpRequestDescription: string;
@@ -13,6 +15,16 @@ export const GuideToolUserPendingView: FC<GuideToolUserPendingViewProps> = (prop
     const { helpRequestDescription = null, helpRequestAverageTime = 0 } = props;
 
     const cancelRequest = () => SendMessageComposer(new GuideSessionRequesterCancelsMessageComposer());
+    const isHandheld = useIsHandheld();
+
+    if (isHandheld)
+        return (
+            <HandheldGuidePendingPage
+                description={helpRequestDescription}
+                waitingText={LocalizeText('guide.help.request.user.pending.info.waiting', ['waitingtime'], [helpRequestAverageTime.toString()])}
+                onCancel={cancelRequest}
+            />
+        );
 
     return (
         <NativeTextTree>

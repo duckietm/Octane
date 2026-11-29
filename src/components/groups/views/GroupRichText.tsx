@@ -15,13 +15,13 @@ interface Line {
     ascent: number;
 }
 
-interface Run {
+export interface Run {
     text: string;
     bold: boolean;
 }
 
 // An html text field: <b> switches to the bold face, <br> breaks the line, any other tag is dropped.
-const parseHtml = (html: string): Run[] =>
+export const parseHtml = (html: string): Run[] =>
 {
     const runs: Run[] = [];
     let bold = false;

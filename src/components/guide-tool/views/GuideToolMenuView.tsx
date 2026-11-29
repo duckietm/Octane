@@ -5,6 +5,8 @@ import { Button, Column, Flex, Text } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
 import { Checkbox } from '../../../common/Checkbox';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldGuideMenuPage } from './HandheldGuideToolPages';
 
 interface GuideToolMenuViewProps {
     isOnDuty: boolean;
@@ -37,6 +39,48 @@ export const GuideToolMenuView: FC<GuideToolMenuViewProps> = (props) => {
         canJudgeChatReviews = true,
         processAction = null
     } = props;
+    const isHandheld = useIsHandheld();
+
+    if (isHandheld) {
+        const queues = [
+            {
+                key: 'guide',
+                label: LocalizeText('guide.help.guide.tool.tickettypeselection.guiderequests'),
+                checked: isHandlingGuideRequests,
+                onChange: (value: boolean) => setIsHandlingGuideRequests(value)
+            },
+            {
+                key: 'help',
+                label: LocalizeText('guide.help.guide.tool.tickettypeselection.onlyhelprequests'),
+                checked: isHandlingHelpRequests,
+                onChange: (value: boolean) => setIsHandlingHelpRequests(value)
+            }
+        ];
+
+        if (canJudgeChatReviews)
+            queues.push({
+                key: 'bully',
+                label: LocalizeText('guide.help.guide.tool.tickettypeselection.bullyreports'),
+                checked: isHandlingBullyReports,
+                onChange: (value: boolean) => setIsHandlingBullyReports(value)
+            });
+
+        return (
+            <HandheldGuideMenuPage
+                counts={[
+                    LocalizeText('guide.help.guide.tool.guidesonduty', ['amount'], [guidesOnDuty.toString()]),
+                    LocalizeText('guide.help.guide.tool.helpersonduty', ['amount'], [helpersOnDuty.toString()]),
+                    LocalizeText('guide.help.guide.tool.guardiansonduty', ['amount'], [guardiansOnDuty.toString()])
+                ]}
+                isOnDuty={isOnDuty}
+                queues={queues}
+                talentEnabled={GetConfigurationValue<boolean>('talent.track.enabled', true)}
+                onForum={() => processAction('forum_link')}
+                onTalent={() => CreateLinkEvent('talent/open/helper')}
+                onToggleDuty={() => processAction('toggle_duty')}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

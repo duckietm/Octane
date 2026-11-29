@@ -6,6 +6,8 @@ import { useGroup } from '../../../../hooks';
 import { GroupBadgeCreatorView } from '../GroupBadgeCreatorView';
 import { useGroupAlert } from '../GroupNativeAlertView';
 import { GroupBox, GroupButton, GroupText } from '../GroupNativeLayout';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldGroupBadgeView } from '../handheld/HandheldGroupTabViews';
 
 interface GroupTabBadgeViewProps {
     skipDefault?: boolean;
@@ -22,6 +24,7 @@ export const GroupTabBadgeView: FC<GroupTabBadgeViewProps> = (props) => {
     const [badgeParts, setBadgeParts] = useState<GroupBadgePart[]>(null);
     const { groupCustomize = null } = useGroup();
     const showAlert = useGroupAlert();
+    const isHandheld = useIsHandheld();
 
     const getModifiedBadgeCode = () => {
         if (!badgeParts || !badgeParts.length) return '';
@@ -102,6 +105,17 @@ export const GroupTabBadgeView: FC<GroupTabBadgeViewProps> = (props) => {
         return () => setCloseAction(null);
     }, [setCloseAction, saveBadge]);
 
+    const resetBadge = () => setBadgeParts(GroupBadgePart.withPaletteColors([...groupData.groupBadgeParts], groupCustomize?.badgePartColors?.map((color) => color.id) ?? []));
+
+    if (isHandheld)
+        return (
+            <HandheldGroupBadgeView
+                badgeCode={getModifiedBadgeCode()}
+                editor={<GroupBadgeCreatorView badgeParts={badgeParts} setBadgeParts={setBadgeParts} />}
+                onReset={groupData.groupId > 0 ? resetBadge : undefined}
+            />
+        );
+
     return (
         <div className="octane-group-native__step-body" style={{ top: STEP_Y }}>
             <GroupText text={LocalizeText('group.edit.badge.badge')} textStyle="u_bold" x={25} y={8} />
@@ -118,7 +132,7 @@ export const GroupTabBadgeView: FC<GroupTabBadgeViewProps> = (props) => {
                     width={94}
                     x={17}
                     y={135}
-                    onClick={() => setBadgeParts(GroupBadgePart.withPaletteColors([...groupData.groupBadgeParts], groupCustomize?.badgePartColors?.map((color) => color.id) ?? []))}
+                    onClick={resetBadge}
                 />
             )}
             <GroupBadgeCreatorView badgeParts={badgeParts} setBadgeParts={setBadgeParts} />

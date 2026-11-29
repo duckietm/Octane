@@ -22,6 +22,8 @@ import { LayoutBadgeImageView } from '../../../common';
 import { useGroupLeave, useNotification } from '../../../hooks';
 import { flatText, GroupBox, GroupButton, GroupText } from './GroupNativeLayout';
 import { Hint } from '../../../common/Tooltip';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldGroupInformationView } from './handheld/HandheldGroupInformationView';
 
 const TYPE_ICONS: string[] = [typeIconRegular, typeIconExclusive, typeIconPrivate];
 const TYPE_HELP: string[] = ['regular', 'exclusive', 'private'];
@@ -41,6 +43,7 @@ export const GroupInformationNativeView: FC<GroupInformationNativeViewProps> = (
     const shownGroupId = groupInformation?.id ?? 0;
     const shownGroupIdRef = useRef<number>(shownGroupId);
     const leaveGroup = useGroupLeave(shownGroupId);
+    const isHandheld = useIsHandheld();
 
     // Read by the delete confirmation; refreshed before it can run.
     useLayoutEffect(() => {
@@ -105,6 +108,18 @@ export const GroupInformationNativeView: FC<GroupInformationNativeViewProps> = (
                 break;
         }
     };
+
+    if (isHandheld)
+        return (
+            <HandheldGroupInformationView
+                canDelete={canDelete}
+                groupInformation={groupInformation}
+                onAction={handleAction}
+                onDelete={deleteGroup}
+                onJoin={() => TryJoinGroup(groupInformation.id)}
+                onLeave={leaveGroup}
+            />
+        );
 
     return (
         <>

@@ -117,6 +117,7 @@ export const UserSettingsView: FC<{}> = () => {
     const [chatWindowEnabled, setChatWindowEnabled] = useChatWindow();
     const [keyboardMovement, setKeyboardMovement] = useKeyboardMovement();
     const { updateWiredWhisperDisabled } = useWiredToolsActions();
+    const isHandheld = useIsHandheld();
 
     const closeView = () => {
         setIsVisible(false);
@@ -344,7 +345,15 @@ export const UserSettingsView: FC<{}> = () => {
                         <BaseButton className="air-settings-button" onClick={() => openMenuSection('privacy')} type="button">
                             {localizeWithFallback('privacy.settings.title', 'Game Privacy')}
                         </BaseButton>
-                        <BaseButton className="air-settings-button" onClick={() => CreateLinkEvent('user-account-settings/show')} type="button">
+                        <BaseButton
+                            className="air-settings-button"
+                            onClick={() => {
+                                CreateLinkEvent('user-account-settings/show');
+                                // On a phone the account sheet is the next page of this flow (its Back returns here), not a sheet on top.
+                                if (isHandheld) closeView();
+                            }}
+                            type="button"
+                        >
                             {localizeWithFallback('usersettings.open.title', 'User Settings')}
                         </BaseButton>
                         <BaseButton

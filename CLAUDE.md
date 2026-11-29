@@ -642,6 +642,52 @@ See `docs/ARCHITECTURE.md` "Recently fixed" for fix shapes.
   and hands them to `chat-history/HandheldChatHistoryView`, a tall frame sheet ending above the composer (and the keyboard), one
   sticky-headed section per room visit (`api/chat-history/ChatHistorySections.ts`) with the room's own bubbles; on its side a
   rooms list on the left scrolls to a room.
+- Phone shop dialogs (`src/css/handheld/HandheldShopDialogs.css`): each catalogue dialog branches on `useIsHandheld()` after its hooks
+  into a twin built from `catalog/views/handheld/HandheldShopDialogParts.tsx`: confirms (purchase, HC, club gift, marketplace tokens)
+  are `HandheldShopCard`s over the shop sheet; gift wrapping, marketplace offer, HC benefits, targeted offer, special items and
+  dragon adoption are `HandheldShopSheet`s with a bottom action bar; the staff catalogue manager is a scrolling `handheldSheet`.
+- Phone inventory dialogs and small windows (`HandheldInventoryDialogs.css`): delete furni, trade name-scam warning and the ad
+  window are centred phone cards; `ChatWidgetWindowView` hands its virtualised rows and filters to `HandheldChatWidgetWindowView`
+  (a panel under the room chip, above the composer and keyboard); `ChatInputMentionSelectorView` adds `is-handheld` for a glass
+  44 px list above the composer.
+- Phone room extras (`HandheldRoomExtras.css`): soundboard (sheet docked over the room, pads as tiles, star = right-click), trax
+  machine (songs / editor / sound-set pages, a sideways-scrolling 36 px timeline, Erase toggle), rare values, seasonal calendar and
+  raid protection hand their state to `Handheld*` twins in sheets; the door, room link and finished quest are
+  `common/handheld/HandheldCenterCard` cards. Phone-only sheets keep no `@keyframes` (the token test reads `0%` as a selector):
+  reuse those in `index.css`.
+- Phone wired editor (`src/css/handheld/HandheldWiredEditor.css`): `WiredBaseView` renders `wired/views/HandheldWiredEditorView` on
+  phones: a sheet docked over the room (at the right on its side) with type icon and name, the eye, the quick menu as an action
+  sheet and close; the box's own sections (`renderSections`, as on the desktop, always the Illumina style) are cards restyled by
+  CSS; Save / Cancel in a bottom bar. "Pick furni in the room" and any selection toggle put the sheet aside behind the peek bar
+  until Done. Variables Explorer and WIRED Link branch into `Handheld*` twins built from the wired tools' phone parts.
+- Phone help & reporting (`src/css/handheld/HandheldHelp.css`): `HelpView` renders `HandheldHelpSheet` (`help/HandheldHelpParts.tsx`,
+  step bar from `api/help/HelpReportProgress.ts`); the help centre and every report step branch into twins shown as pages with a
+  Back / Continue bar; my reports, sanction status, the Guardians' notices and the name change are `HandheldCenterCard`s; the Habbo
+  Way, safety booklet and quiz are sheets (`help/habbo-way/HandheldHabboWayViews`).
+- Phone furniture widgets (`HandheldFurniWidgets.css`, `HandheldFurniDialogs.css`, views in `room/widgets/furniture/handheld/`):
+  room tools (dimmer, background toner, stack height, area hide) are low glass panels (`HandheldFurniToolPanel`), the content
+  windows (YouTube / Vimeo / playlist editor / wall photo / crafting, wired chest, earnings) are sheets with a bottom bar, the
+  small dialogs and confirms (notes, gift, mystery box / trophy, surprise box, love lock, football gate, recolour, wired reward,
+  context-menu confirms, credit exchange, rentable space, mannequin, pet / monster plant breeding) are `HandheldCenterCard`s.
+  The video views pass their own player element, so the player API is unchanged.
+- Phone performance (`src/api/handheld/handheldRoomRendering.ts`, wired in `App.tsx` / `useRoom.ts`): on phones the room canvas
+  resolution is capped (`room.render.handheld.max_resolution`, default 2, through the renderer's `GetDesiredResolution(max)`;
+  room art sits on whole CSS pixels, so a ratio-3 screen shows the same pixels from 2.25x fewer), the room is drawn at most
+  `room.render.handheld.max_fps` (default 60) times a second, and not at all while an opaque full-screen phone sheet covers it
+  (`useHandheldRoomCover` in `DraggableWindow`: placed sheet, not put aside, computed background opaque, so the camera viewfinder
+  and dim card layers keep the room drawn). `RoomDrawGate` only skips `renderer.render`; `RoomEngine.update` and packets run
+  every frame. An empty stage (no room) is cleared once and then not redrawn, on every layout. The phone glass has no backdrop
+  blur by default (`--hh-blur: none`); `ui.handheld.glass.blur` puts `data-handheld-glass="blur"` on `<html>` for the frosted look.
+  A hidden tab needs nothing: Pixi's ticker runs on requestAnimationFrame, which the browser stops.
+- Phone groups (`src/css/handheld/HandheldGroups.css`): the creator, manager, each tab, the badge editor, members and group details
+  branch on `useIsHandheld()` after their hooks into `groups/views/handheld/Handheld*` twins. Creator and manager are sheets with a
+  step bar or tab pills and a bottom bar (Back / Next / Buy with price; Save calls the tab's own `closeAction`); the badge editor
+  keeps a sticky live badge and layer chips; members are cards with a "..." card of the desktop actions; created, HC required and
+  alerts are `HandheldCenterCard`s.
+- Phone leftovers (`HandheldLeftovers.css`, parts in `common/handheld/HandheldPageParts.tsx`): quests, daily tasks, the account /
+  translation / Discord settings and the guide tool hand their state to `Handheld*` twins in one sheet (the guide tool's views
+  branch into `guide-tool/views/HandheldGuideToolPages.tsx`; report is a page over the session; an eye puts the sheet aside). The
+  phone shop shows an Admin cog beside the purse for staff with `acc_catalogfurni`; it flips the same `adminMode`.
 - Renderer-SDK mock for Vitest: `src/octane-renderer.mock.ts`
   (aliased over `@octane/renderer` via `vitest.config.mts`).
   Hosts the explicit `OctaneLogger` mock, the `mockEventDispatcher` /

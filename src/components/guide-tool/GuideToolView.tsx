@@ -17,7 +17,7 @@ import {
     PerkEnum,
     RemoveLinkEventTracker
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { FC, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import {
     GetConfigurationValue,
     GuideSessionState,
@@ -26,11 +26,16 @@ import {
     guardianText,
     isSafeExternalUrl,
     LocalizeText,
+    localizeWithFallback,
     SendMessageComposer
 } from '../../api';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_PAN_ONLY_SCALE } from '../../api/handheld/handheldWindowFit';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
+import { BaseButton } from '../../common/BaseButton';
+import { DraggableWindow } from '../../common/draggable-window';
+import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { GuideToolEvent } from '../../events';
 import { useGuardianChatReview, useMessageEvent, useNotification, useUiEvent } from '../../hooks';
 import { GuardianChatReviewAcceptView } from './views/GuardianChatReviewAcceptView';
@@ -76,6 +81,9 @@ export const GuideToolView: FC<{}> = (props) => {
     const [ongoingMessageGroups, setOngoingMessageGroups] = useState<GuideToolMessageGroup[]>([]);
     const [isReporting, setIsReporting] = useState<boolean>(false);
     const [canJudgeChatReviews, setCanJudgeChatReviews] = useState<boolean>(true);
+    // Phone layout: the sheet put aside to see the room (a visit during a session), brought back from the bar at the top.
+    const [isAside, setIsAside] = useState<boolean>(false);
+    const isHandheld = useIsHandheld();
 
     const { simpleAlert = null } = useNotification();
     const { review, accept: acceptReview, skip: skipReview, vote: voteReview, close: closeReview } = useGuardianChatReview();
@@ -375,6 +383,50 @@ export const GuideToolView: FC<{}> = (props) => {
 
     if (!isVisible) return null;
 
+    /**
+     * Phone layout: the tool is one sheet in the phone's own look (HandheldLeftovers.css) whose pages are the session's states;
+     * the views hand their data and packets to their phone pages. While a session must not be left (accept, chat, pending,
+     * feedback) the close button is hidden as on the desktop; the eye puts the sheet aside to see the room.
+     */
+    const renderHandheldSheet = (title: string, locked: boolean, onClose: () => void, page: ReactNode) => {
+        const showRoom = localizeWithFallback('octane.handheld.window.peek', 'Show the room');
+
+        return (
+            <NativeTextTree>
+                <DraggableWindow
+                    handheldSheet
+                    handheldPeek={isAside ? { label: title, forced: true, onReturn: () => setIsAside(false) } : undefined}
+                    uniqueKey="guide-tool"
+                >
+                    <HandheldSheetFrame
+                        className={`octane-handheld-page octane-handheld-guide${locked ? ' is-locked' : ''}`}
+                        headerExtra={
+                            <BaseButton
+                                aria-label={showRoom}
+                                className="octane-handheld-sheet__caption-button octane-handheld-guide__look"
+                                data-testid="guide-show-room"
+                                onClick={() => setIsAside(true)}
+                            >
+                                <svg aria-hidden="true" viewBox="0 0 16 16">
+                                    <path d="M1.5 8 C3.5 4.5 5.6 3 8 3 C10.4 3 12.5 4.5 14.5 8 C12.5 11.5 10.4 13 8 13 C5.6 13 3.5 11.5 1.5 8 Z" />
+                                    <circle cx="8" cy="8" r="2.2" />
+                                </svg>
+                            </BaseButton>
+                        }
+                        icon="icon-me-helper-tool"
+                        title={title}
+                        onClose={() => {
+                            setIsAside(false);
+                            onClose();
+                        }}
+                    >
+                        <div className="octane-handheld-page__layout">{page}</div>
+                    </HandheldSheetFrame>
+                </DraggableWindow>
+            </NativeTextTree>
+        );
+    };
+
     if (review.state) {
         const reviewHeader: Record<string, string> = {
             [GuideSessionState.GUARDIAN_CHAT_REVIEW_ACCEPT]: 'guide.bully.request.guide.accept.title',
@@ -386,6 +438,40 @@ export const GuideToolView: FC<{}> = (props) => {
         // Only the two result windows have a close button (AIR openWindow(..., true)).
         const reviewClosable =
             review.state === GuideSessionState.GUARDIAN_CHAT_REVIEW_WAIT_FOR_RESULTS || review.state === GuideSessionState.GUARDIAN_CHAT_REVIEW_RESULTS;
+        const reviewPage = (
+            <>
+                {review.state === GuideSessionState.GUARDIAN_CHAT_REVIEW_ACCEPT && (
+                    <GuardianChatReviewAcceptView
+                        countdownId={review.countdownId}
+                        countdownSeconds={review.countdownSeconds}
+                        onAccept={acceptReview}
+                        onSkip={skipReview}
+                    />
+                )}
+                {(review.state === GuideSessionState.GUARDIAN_CHAT_REVIEW_WAIT_FOR_VOTERS || review.state === GuideSessionState.GUARDIAN_CHAT_REVIEW_VOTE) && (
+                    <GuardianChatReviewVoteView
+                        countdownId={review.countdownId}
+                        countdownSeconds={review.countdownSeconds}
+                        record={review.record}
+                        waiting={review.state === GuideSessionState.GUARDIAN_CHAT_REVIEW_WAIT_FOR_VOTERS}
+                        onClose={closeReview}
+                        onVote={voteReview}
+                    />
+                )}
+                {(review.state === GuideSessionState.GUARDIAN_CHAT_REVIEW_WAIT_FOR_RESULTS ||
+                    review.state === GuideSessionState.GUARDIAN_CHAT_REVIEW_RESULTS) && (
+                    <GuardianChatReviewResultsView
+                        final={review.state === GuideSessionState.GUARDIAN_CHAT_REVIEW_RESULTS}
+                        ownVote={review.ownVote}
+                        statuses={review.statuses}
+                        winningVote={review.winningVote}
+                        onClose={closeReview}
+                    />
+                )}
+            </>
+        );
+
+        if (isHandheld) return renderHandheldSheet(guardianText(reviewHeader[review.state]), !reviewClosable, closeReview, reviewPage);
 
         return (
             <NativeTextTree>
@@ -397,37 +483,7 @@ export const GuideToolView: FC<{}> = (props) => {
                     theme="primary-slim"
                 >
                     <OctaneCardHeaderView headerText={guardianText(reviewHeader[review.state])} noCloseButton={!reviewClosable} onCloseClick={closeReview} />
-                    <OctaneCardContentView className="text-black">
-                        {review.state === GuideSessionState.GUARDIAN_CHAT_REVIEW_ACCEPT && (
-                            <GuardianChatReviewAcceptView
-                                countdownId={review.countdownId}
-                                countdownSeconds={review.countdownSeconds}
-                                onAccept={acceptReview}
-                                onSkip={skipReview}
-                            />
-                        )}
-                        {(review.state === GuideSessionState.GUARDIAN_CHAT_REVIEW_WAIT_FOR_VOTERS ||
-                            review.state === GuideSessionState.GUARDIAN_CHAT_REVIEW_VOTE) && (
-                            <GuardianChatReviewVoteView
-                                countdownId={review.countdownId}
-                                countdownSeconds={review.countdownSeconds}
-                                record={review.record}
-                                waiting={review.state === GuideSessionState.GUARDIAN_CHAT_REVIEW_WAIT_FOR_VOTERS}
-                                onClose={closeReview}
-                                onVote={voteReview}
-                            />
-                        )}
-                        {(review.state === GuideSessionState.GUARDIAN_CHAT_REVIEW_WAIT_FOR_RESULTS ||
-                            review.state === GuideSessionState.GUARDIAN_CHAT_REVIEW_RESULTS) && (
-                            <GuardianChatReviewResultsView
-                                final={review.state === GuideSessionState.GUARDIAN_CHAT_REVIEW_RESULTS}
-                                ownVote={review.ownVote}
-                                statuses={review.statuses}
-                                winningVote={review.winningVote}
-                                onClose={closeReview}
-                            />
-                        )}
-                    </OctaneCardContentView>
+                    <OctaneCardContentView className="text-black">{reviewPage}</OctaneCardContentView>
                 </OctaneCardView>
             </NativeTextTree>
         );
@@ -435,6 +491,63 @@ export const GuideToolView: FC<{}> = (props) => {
 
     // AIR offers "report" in the ongoing windows of both sides and in the user's feedback window.
     const canReport = [GuideSessionState.GUIDE_ONGOING, GuideSessionState.USER_ONGOING, GuideSessionState.USER_FEEDBACK].includes(sessionState);
+    const sessionPage = (
+        <>
+            {sessionState === GuideSessionState.GUIDE_TOOL_MENU && (
+                <GuideToolMenuView
+                    canJudgeChatReviews={canJudgeChatReviews}
+                    guardiansOnDuty={guardiansOnDuty}
+                    guidesOnDuty={guidesOnDuty}
+                    helpersOnDuty={helpersOnDuty}
+                    isHandlingBullyReports={isHandlingBullyReports}
+                    isHandlingGuideRequests={isHandlingGuideRequests}
+                    isHandlingHelpRequests={isHandlingHelpRequests}
+                    isOnDuty={isOnDuty}
+                    processAction={processAction}
+                    setIsHandlingBullyReports={setIsHandlingBullyReports}
+                    setIsHandlingGuideRequests={setIsHandlingGuideRequests}
+                    setIsHandlingHelpRequests={setIsHandlingHelpRequests}
+                />
+            )}
+            {sessionState === GuideSessionState.GUIDE_ACCEPT && (
+                <GuideToolAcceptView helpRequestAverageTime={helpRequestAverageTime} helpRequestDescription={helpRequestDescription} />
+            )}
+            {[GuideSessionState.GUIDE_ONGOING, GuideSessionState.USER_ONGOING].includes(sessionState) && (
+                <GuideToolOngoingView
+                    isGuide={isOnDuty}
+                    isTyping={ongoingIsTyping}
+                    messageGroups={ongoingMessageGroups}
+                    userFigure={ongoingFigure}
+                    userId={ongoingUserId}
+                    userName={ongoingUsername}
+                    onReport={() => setIsReporting(true)}
+                />
+            )}
+            {sessionState === GuideSessionState.USER_CREATE && <GuideToolUserCreateRequestView setUserRequest={setUserRequest} userRequest={userRequest} />}
+            {sessionState === GuideSessionState.USER_PENDING && (
+                <GuideToolUserPendingView helpRequestAverageTime={helpRequestAverageTime} helpRequestDescription={helpRequestDescription} />
+            )}
+            {sessionState === GuideSessionState.USER_FEEDBACK && <GuideToolUserFeedbackView userName={ongoingUsername} onReport={() => setIsReporting(true)} />}
+            {sessionState === GuideSessionState.USER_THANKS && <GuideToolUserThanksView />}
+            {sessionState === GuideSessionState.USER_NO_HELPERS && <GuideToolUserNoHelpersView />}
+            {sessionState === GuideSessionState.USER_SOMETHING_WRONG && <GuideToolUserSomethingWrogView />}
+        </>
+    );
+
+    // On a phone the report is a page of the sheet over the session (Back returns to it).
+    if (isHandheld)
+        return renderHandheldSheet(
+            headerText,
+            noCloseButton,
+            () => processAction('close'),
+            <>
+                {isReporting && canReport && <GuideToolReportView onClose={() => setIsReporting(false)} />}
+                {/* The session stays mounted under the report, so a half-typed line is kept. */}
+                <div className="octane-handheld-guide__session" hidden={isReporting && canReport}>
+                    {sessionPage}
+                </div>
+            </>
+        );
 
     return (
         <NativeTextTree>
@@ -448,50 +561,7 @@ export const GuideToolView: FC<{}> = (props) => {
                     theme="primary-slim"
                 >
                     <OctaneCardHeaderView headerText={headerText} noCloseButton={noCloseButton} onCloseClick={(event) => processAction('close')} />
-                    <OctaneCardContentView className="text-black">
-                        {sessionState === GuideSessionState.GUIDE_TOOL_MENU && (
-                            <GuideToolMenuView
-                                canJudgeChatReviews={canJudgeChatReviews}
-                                guardiansOnDuty={guardiansOnDuty}
-                                guidesOnDuty={guidesOnDuty}
-                                helpersOnDuty={helpersOnDuty}
-                                isHandlingBullyReports={isHandlingBullyReports}
-                                isHandlingGuideRequests={isHandlingGuideRequests}
-                                isHandlingHelpRequests={isHandlingHelpRequests}
-                                isOnDuty={isOnDuty}
-                                processAction={processAction}
-                                setIsHandlingBullyReports={setIsHandlingBullyReports}
-                                setIsHandlingGuideRequests={setIsHandlingGuideRequests}
-                                setIsHandlingHelpRequests={setIsHandlingHelpRequests}
-                            />
-                        )}
-                        {sessionState === GuideSessionState.GUIDE_ACCEPT && (
-                            <GuideToolAcceptView helpRequestAverageTime={helpRequestAverageTime} helpRequestDescription={helpRequestDescription} />
-                        )}
-                        {[GuideSessionState.GUIDE_ONGOING, GuideSessionState.USER_ONGOING].includes(sessionState) && (
-                            <GuideToolOngoingView
-                                isGuide={isOnDuty}
-                                isTyping={ongoingIsTyping}
-                                messageGroups={ongoingMessageGroups}
-                                userFigure={ongoingFigure}
-                                userId={ongoingUserId}
-                                userName={ongoingUsername}
-                                onReport={() => setIsReporting(true)}
-                            />
-                        )}
-                        {sessionState === GuideSessionState.USER_CREATE && (
-                            <GuideToolUserCreateRequestView setUserRequest={setUserRequest} userRequest={userRequest} />
-                        )}
-                        {sessionState === GuideSessionState.USER_PENDING && (
-                            <GuideToolUserPendingView helpRequestAverageTime={helpRequestAverageTime} helpRequestDescription={helpRequestDescription} />
-                        )}
-                        {sessionState === GuideSessionState.USER_FEEDBACK && (
-                            <GuideToolUserFeedbackView userName={ongoingUsername} onReport={() => setIsReporting(true)} />
-                        )}
-                        {sessionState === GuideSessionState.USER_THANKS && <GuideToolUserThanksView />}
-                        {sessionState === GuideSessionState.USER_NO_HELPERS && <GuideToolUserNoHelpersView />}
-                        {sessionState === GuideSessionState.USER_SOMETHING_WRONG && <GuideToolUserSomethingWrogView />}
-                    </OctaneCardContentView>
+                    <OctaneCardContentView className="text-black">{sessionPage}</OctaneCardContentView>
                 </OctaneCardView>
             </>
         </NativeTextTree>

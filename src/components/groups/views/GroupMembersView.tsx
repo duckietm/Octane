@@ -43,6 +43,8 @@ import { BaseButton } from '../../../common/BaseButton';
 import { Hint } from '../../../common/Tooltip';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldGroupMembersView } from './handheld/HandheldGroupMembersView';
 
 const MEMBERS_REQUEST_INTERVAL_MS = 550;
 const SEARCH_DELAY_MS = 1000;
@@ -66,6 +68,7 @@ export const GroupMembersView: FC<{}> = (props) => {
     const { request: requestMemberRemoval, claimReply, isCurrentSession } = useGroupMemberRemoval();
     const groupIdRef = useRef<number>(-1);
     const blockingEnabled = GetConfigurationValue<boolean>('group.blocking.enabled', true);
+    const isHandheld = useIsHandheld();
 
     // Read by the removal confirmation callback; refreshed before it can run.
     useLayoutEffect(() => {
@@ -293,6 +296,34 @@ export const GroupMembersView: FC<{}> = (props) => {
     }, [groupId]);
 
     if (groupId === -1 || !membersData) return null;
+
+    if (isHandheld)
+        return (
+            <HandheldGroupMembersView
+                blockingEnabled={blockingEnabled}
+                levelId={levelId}
+                membersData={membersData}
+                ownUserId={GetSessionDataManager().userId}
+                pageCount={totalPages}
+                pageDraft={pageDraft}
+                pageIndex={pageId}
+                rankDescription={getRankDescription}
+                searchText={searchText}
+                onAccept={acceptMembership}
+                onAcceptAll={acceptAllMemberships}
+                onBlock={blockMember}
+                onClose={() => setGroupId(-1)}
+                onDraft={setPageDraft}
+                onLevel={setLevelId}
+                onPage={(page) => setPageId(Math.min(Math.max(0, page), Math.max(0, totalPages - 1)))}
+                onProfile={(member) => GetUserProfile(member.id)}
+                onRemove={removeMemberOrDeclineMembership}
+                onSearch={setSearchText}
+                onSubmitDraft={submitPageDraft}
+                onToggleAdmin={toggleAdmin}
+                onUnblock={unblockMember}
+            />
+        );
 
     return (
         <NativeTextTree>
