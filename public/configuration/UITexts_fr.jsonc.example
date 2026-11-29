@@ -3703,6 +3703,7 @@
     "widgets.chatinput.emoji": "Émojis",
     "widgets.chatinput.help": "Commandes du chat",
     "widgets.chatinput.styles": "Styles de bulles",
+    "widgets.furniture.credit.redeem.value.currency": "Ce Mobi vaut %value% %currency%, tu peux l'échanger maintenant en cliquant sur Échanger",
 
     // ------------------------------------------------------------------------
     // wired_transactions

@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { LocalizeText, localizeWithFallback, OpenUrl } from '../../../../api';
+import { getActivityPointName, LocalizeText, localizeWithFallback, OpenUrl } from '../../../../api';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { useFurnitureExchangeWidget } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsBAir.css';
@@ -9,13 +9,25 @@ import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldExchangeCreditView } from './handheld/HandheldFurniCardViews';
 
+/** The value sentence for a furni that pays a currency other than credits, named as the quests name it. */
+const currencyExchangeText = (value: number, currency: number): string =>
+    localizeWithFallback(
+        'widgets.furniture.credit.redeem.value.currency',
+        'This Furni is worth %value% %currency%, you can exchange it now by clicking Exchange',
+        ['value', 'currency'],
+        [value.toString(), getActivityPointName(currency)]
+    );
+
 /**
  * The official credit_redeem text: one sentence with the value, and for an emerald furni the
  * description followed by the prompt.
  */
-export const exchangeText = (isNft: boolean, value: number): string => {
+export const exchangeText = (isNft: boolean, value: number, currency = -1): string => {
     if (isNft)
         return `${localizeWithFallback('nft.creditfurni.redeem.description', `This item contains ${value} emeralds.`, ['value'], [value.toString()])} ${localizeWithFallback('nft.creditfurni.redeem.prompt', 'Do you want to redeem it for emeralds?')}`;
+
+    // A furni that pays duckets, diamonds or seasonal points names that currency instead of credits.
+    if (currency !== -1) return currencyExchangeText(value, currency);
 
     return localizeWithFallback(
         'widgets.furniture.credit.redeem.value',
@@ -29,7 +41,7 @@ export const exchangeText = (isNft: boolean, value: number): string => {
 export const exchangeReadMoreUrl = (url: string): string | null => (url && url.startsWith('http') ? url : null);
 
 export const FurnitureExchangeCreditView: FC<{}> = (props) => {
-    const { objectId = -1, value = 0, isNft = false, onClose = null, redeem = null } = useFurnitureExchangeWidget();
+    const { objectId = -1, value = 0, currency = -1, isNft = false, onClose = null, redeem = null } = useFurnitureExchangeWidget();
 
     const isHandheld = useIsHandheld();
 
@@ -43,9 +55,17 @@ export const FurnitureExchangeCreditView: FC<{}> = (props) => {
                 description={
                     isNft
                         ? localizeWithFallback('nft.creditfurni.redeem.description', `This item contains ${value} emeralds.`, ['value'], [value.toString()])
-                        : LocalizeText('creditfurni.description', ['credits'], [value.toString()])
+                        : currency !== -1
+                          ? currencyExchangeText(value, currency)
+                          : LocalizeText('creditfurni.description', ['credits'], [value.toString()])
                 }
-                prompt={isNft ? localizeWithFallback('nft.creditfurni.redeem.prompt', 'Do you want to redeem it for emeralds?') : LocalizeText('creditfurni.prompt')}
+                prompt={
+                    isNft
+                        ? localizeWithFallback('nft.creditfurni.redeem.prompt', 'Do you want to redeem it for emeralds?')
+                        : currency !== -1
+                          ? ''
+                          : LocalizeText('creditfurni.prompt')
+                }
                 title={LocalizeText('catalog.redeem.dialog.title')}
                 onClose={onClose}
                 onRedeem={redeem}
@@ -57,7 +77,7 @@ export const FurnitureExchangeCreditView: FC<{}> = (props) => {
             <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} className="octane-widget-exchange-credit octane-furni-exchange-credit" isResizable={false} theme="primary-slim">
                 <OctaneCardHeaderView headerText={LocalizeText('catalog.redeem.dialog.title')} onCloseClick={onClose} />
                 <OctaneCardContentView classNames={['octane-exchange-credit-content']} overflow="hidden">
-                    <span className="octane-exchange-credit-text">{exchangeText(isNft, value)}</span>
+                    <span className="octane-exchange-credit-text">{exchangeText(isNft, value, currency)}</span>
                     {!isNft && readMoreUrl && (
                         <BaseButton className="octane-exchange-credit-readmore" onClick={() => OpenUrl(readMoreUrl)}>
                             {localizeWithFallback('catelog.redeem.dialog.readmore.description', 'Read more >>')}

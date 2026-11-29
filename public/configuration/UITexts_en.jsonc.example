@@ -3703,6 +3703,7 @@
     "widgets.chatinput.emoji": "Emoji",
     "widgets.chatinput.help": "Chat commands",
     "widgets.chatinput.styles": "Chat styles",
+    "widgets.furniture.credit.redeem.value.currency": "This Furni is worth %value% %currency%, you can exchange it now by clicking Exchange",
 
     // ------------------------------------------------------------------------
     // wired_transactions

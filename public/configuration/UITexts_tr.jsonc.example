@@ -3703,6 +3703,7 @@
     "widgets.chatinput.emoji": "Emoji",
     "widgets.chatinput.help": "Sohbet komutları",
     "widgets.chatinput.styles": "Sohbet stilleri",
+    "widgets.furniture.credit.redeem.value.currency": "Bu Mobi %value% %currency% değerinde, Takas'a tıklayarak hemen dönüştürebilirsin",
 
     // ------------------------------------------------------------------------
     // wired_transactions
