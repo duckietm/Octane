@@ -6,7 +6,7 @@ import { exchangeReadMoreUrl, FurnitureExchangeCreditView } from './FurnitureExc
 
 const mocks = vi.hoisted(() => ({
     texts: new Map<string, string>(),
-    widget: { objectId: 5, value: 200, isNft: false, onClose: vi.fn(), redeem: vi.fn() },
+    widget: { objectId: 5, value: 200, currency: -1, isNft: false, onClose: vi.fn(), redeem: vi.fn() },
     openUrl: vi.fn()
 }));
 
@@ -16,7 +16,8 @@ const fill = (text: string, names: string[] = [], values: string[] = []) =>
 vi.mock('../../../../api', () => ({
     LocalizeText: (key: string, names?: string[], values?: string[]) => fill(mocks.texts.get(key) ?? key, names, values),
     localizeWithFallback: (key: string, fallback: string, names?: string[], values?: string[]) => fill(mocks.texts.get(key) ?? fallback, names, values),
-    OpenUrl: mocks.openUrl
+    OpenUrl: mocks.openUrl,
+    getActivityPointName: (type: number) => ({ 0: 'Ducket', 5: 'Diamanti' } as Record<number, string>)[type] ?? 'Punti'
 }));
 
 vi.mock('../../../../hooks', () => ({
@@ -33,7 +34,7 @@ describe('FurnitureExchangeCreditView', () => {
             ['generic.cancel', 'Annulla'],
             ['catalog.redeem.dialog.button.exchange', 'Scambia']
         ]);
-        mocks.widget = { objectId: 5, value: 200, isNft: false, onClose: vi.fn(), redeem: vi.fn() };
+        mocks.widget = { objectId: 5, value: 200, currency: -1, isNft: false, onClose: vi.fn(), redeem: vi.fn() };
         mocks.openUrl.mockClear();
     });
 
@@ -60,6 +61,14 @@ describe('FurnitureExchangeCreditView', () => {
         render(<FurnitureExchangeCreditView />);
 
         expect(screen.getByText('Questo Furni può essere convertito in 200 crediti.')).toBeInTheDocument();
+    });
+
+    it('names the currency a furni pays in when it is not credits', () => {
+        mocks.texts.set('widgets.furniture.credit.redeem.value.currency', 'Questo Furni vale %value% %currency%, puoi convertirlo subito cliccando su Scambia');
+        mocks.widget = { ...mocks.widget, value: 1000, currency: 5 };
+        render(<FurnitureExchangeCreditView />);
+
+        expect(screen.getByText('Questo Furni vale 1000 Diamanti, puoi convertirlo subito cliccando su Scambia')).toBeInTheDocument();
     });
 
     it('shows no read-more link for an emerald furni', () => {

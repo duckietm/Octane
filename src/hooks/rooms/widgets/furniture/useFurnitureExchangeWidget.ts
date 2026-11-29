@@ -19,6 +19,8 @@ const useFurnitureExchangeWidgetState = () => {
     const [objectId, setObjectId] = useState(-1);
     const [category, setCategory] = useState(-1);
     const [value, setValue] = useState(0);
+    // The currency the furni pays in, as activity point types: -1 credits, 0 duckets, 5 diamonds.
+    const [currency, setCurrency] = useState(-1);
     // furniture_nft_credit: an emerald furni, redeemed for emeralds (official `nft.credit.converting.enabled`).
     const [isNft, setIsNft] = useState(false);
 
@@ -26,6 +28,7 @@ const useFurnitureExchangeWidgetState = () => {
         setObjectId(-1);
         setCategory(-1);
         setValue(0);
+        setCurrency(-1);
         setIsNft(false);
     };
 
@@ -50,6 +53,7 @@ const useFurnitureExchangeWidgetState = () => {
         setObjectId(event.objectId);
         setCategory(event.category);
         setValue(roomObject.model.getValue<number>(RoomObjectVariable.FURNITURE_CREDIT_VALUE) || 0);
+        setCurrency(roomObject.model.getValue<number>(RoomObjectVariable.FURNITURE_CREDIT_CURRENCY) ?? -1);
     });
 
     useFurniRemovedEvent(objectId !== -1 && category !== -1, (event) => {
@@ -58,7 +62,7 @@ const useFurnitureExchangeWidgetState = () => {
         onClose();
     });
 
-    return { objectId, value, isNft, redeem, onClose };
+    return { objectId, value, currency, isNft, redeem, onClose };
 };
 
 export const useFurnitureExchangeWidget = useFurnitureExchangeWidgetState;

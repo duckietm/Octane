@@ -3703,6 +3703,7 @@
     "widgets.chatinput.emoji": "Emoji's",
     "widgets.chatinput.help": "Chatcommando's",
     "widgets.chatinput.styles": "Chatstijlen",
+    "widgets.furniture.credit.redeem.value.currency": "Dit Meubi is %value% %currency% waard, je kunt het nu inwisselen door op Inwisselen te klikken",
 
     // ------------------------------------------------------------------------
     // wired_transactions

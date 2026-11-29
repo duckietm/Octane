@@ -3703,6 +3703,7 @@
     "widgets.chatinput.emoji": "الرموز التعبيرية",
     "widgets.chatinput.help": "أوامر الدردشة",
     "widgets.chatinput.styles": "أنماط الدردشة",
+    "widgets.furniture.credit.redeem.value.currency": "قيمة هذا الأثاث %value% %currency%، يمكنك استبداله الآن بالنقر على استبدال",
 
     // ------------------------------------------------------------------------
     // wired_transactions
