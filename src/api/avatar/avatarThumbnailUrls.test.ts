@@ -1,6 +1,13 @@
 /* @vitest-environment jsdom */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { canvasToThumbnailUrl, centerCanvasIntoBox, ThumbnailUrlCache, THUMBNAIL_REVOKE_GRACE_MS, trimCanvasToOpaqueBounds } from './avatarThumbnailUrls';
+import {
+    canvasToThumbnailUrl,
+    centerCanvasIntoBox,
+    fitPartThumbnailIntoBox,
+    ThumbnailUrlCache,
+    THUMBNAIL_REVOKE_GRACE_MS,
+    trimCanvasToOpaqueBounds
+} from './avatarThumbnailUrls';
 
 /** A canvas stub: jsdom has no 2D context, so the pixels are supplied by the test. */
 const canvasStub = (width: number, height: number, options: { alpha?: (x: number, y: number) => number; toBlob?: unknown } = {}) => {
@@ -107,6 +114,25 @@ describe('canvas shaping', () => {
         const source = canvasStub(10, 10, { alpha: () => 0 });
 
         expect(trimCanvasToOpaqueBounds(source)).toBe(source);
+    });
+
+    it('centres a part on what it draws, not on its transparent margin', () => {
+        // A pet drawn in the top-left corner of a 40x40 render: 8 wide, 6 high, from (2, 3).
+        const source = canvasStub(40, 40, { alpha: (x, y) => (x >= 2 && x < 10 && y >= 3 && y < 9 ? 255 : 0) });
+        const trimmed = canvasStub(0, 0);
+        const boxed = canvasStub(0, 0);
+        const createElement = vi.spyOn(document, 'createElement').mockReturnValueOnce(trimmed).mockReturnValueOnce(boxed);
+
+        const fitted = fitPartThumbnailIntoBox(source, 50);
+
+        expect(trimmed.width).toBe(8);
+        expect(trimmed.height).toBe(6);
+        expect(trimmed.drawn).toEqual([{ source, args: [2, 3, 8, 6, 0, 0, 8, 6] }]);
+        expect(fitted).toBe(boxed);
+        // (50 - 8) / 2 across, (50 - 6) / 2 down: the drawing itself sits in the middle of the box.
+        expect(boxed.drawn).toEqual([{ source: trimmed, args: [21, 22] }]);
+
+        createElement.mockRestore();
     });
 });
 

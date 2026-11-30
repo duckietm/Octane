@@ -128,6 +128,13 @@ export const trimCanvasToOpaqueBounds = (canvas: HTMLCanvasElement): HTMLCanvasE
     return trimmed;
 };
 
+/**
+ * A part thumbnail centred on what it draws, not on the whole render: pets, hand items and small accessories sit
+ * beside or above the body, so the render's transparent margin differs per part and centring it put each one elsewhere.
+ */
+export const fitPartThumbnailIntoBox = (canvas: HTMLCanvasElement, box: number): HTMLCanvasElement =>
+    centerCanvasIntoBox(trimCanvasToOpaqueBounds(canvas), box);
+
 export const centerCanvasIntoBox = (canvas: HTMLCanvasElement, box: number): HTMLCanvasElement => {
     const width = canvas?.width ?? 0;
     const height = canvas?.height ?? 0;

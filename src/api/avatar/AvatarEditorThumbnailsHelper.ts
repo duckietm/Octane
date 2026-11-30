@@ -12,7 +12,7 @@ import {
     OctaneSprite,
     TextureUtils
 } from '@octane/renderer';
-import { canvasToThumbnailUrl, centerCanvasIntoBox, imageUrlToCanvas, ThumbnailUrlCache, trimCanvasToOpaqueBounds } from './avatarThumbnailUrls';
+import { canvasToThumbnailUrl, fitPartThumbnailIntoBox, imageUrlToCanvas, ThumbnailUrlCache, trimCanvasToOpaqueBounds } from './avatarThumbnailUrls';
 import { IAvatarEditorCategoryPartItem } from './IAvatarEditorCategoryPartItem';
 
 const MAX_CACHE_BYTES = 48 * 1024 * 1024;
@@ -207,7 +207,7 @@ export class AvatarEditorThumbnailsHelper {
                     const imageUrl = rendered
                         ? await AvatarEditorThumbnailsHelper.cacheCanvas(
                               thumbnailKey,
-                              centerCanvasIntoBox(rendered, AvatarEditorThumbnailsHelper.THUMB_BOX)
+                              fitPartThumbnailIntoBox(rendered, AvatarEditorThumbnailsHelper.THUMB_BOX)
                           )
                         : null;
 
