@@ -110,6 +110,7 @@
     "motto.max.length": 38,
     "effects.reactivate.on.room.entry": false,
     "enable.avatar.arrow": false,
+    "credit.furni.currencies": {},
     "furni.rotation.bounce.steps": 8,
     "furni.rotation.bounce.height": 0.0625,
     "room.zoom.enabled": true,
