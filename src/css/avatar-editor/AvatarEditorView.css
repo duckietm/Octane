@@ -533,6 +533,11 @@
     object-fit: contain;
 }
 
+/* The equipped pet is cropped to its drawing and scaled to the slot: keep its pixels sharp. */
+.octane-avatar-editor-pet-equipped > img {
+    image-rendering: pixelated;
+}
+
 .octane-avatar-editor-pet-equipped > span {
     min-width: 0;
     overflow: hidden;

@@ -64,7 +64,14 @@ export const AvatarEditorPetView: FC<{
         let disposed = false;
 
         const loadThumb = async () => {
-            const url = await AvatarEditorThumbnailsHelper.build(AvatarFigurePartType.PET, selectedPartItem, selectedPartItem.usesColor, selectedPetColors);
+            const url = await AvatarEditorThumbnailsHelper.build(
+                AvatarFigurePartType.PET,
+                selectedPartItem,
+                selectedPartItem.usesColor,
+                selectedPetColors,
+                false,
+                'drawing'
+            );
 
             if (!disposed && thumbnailRequestRef.current === requestId && url) setSlotThumbnail({ partId: selectedPartItem.id, url });
         };

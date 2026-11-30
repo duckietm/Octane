@@ -129,7 +129,7 @@ export const trimCanvasToOpaqueBounds = (canvas: HTMLCanvasElement, minAlpha: nu
 };
 
 /** Pixels fainter than this (stray near-transparent ones some libraries carry) do not count as part of a drawing. */
-const PART_THUMBNAIL_MIN_ALPHA = 16;
+export const PART_THUMBNAIL_MIN_ALPHA = 16;
 
 /** A canvas scaled down, without smoothing, so its longer side fits the box; a canvas that already fits is kept. */
 export const shrinkCanvasToFit = (canvas: HTMLCanvasElement, box: number): HTMLCanvasElement => {
