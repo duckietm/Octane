@@ -163,6 +163,26 @@ export const shrinkCanvasToFit = (canvas: HTMLCanvasElement, box: number): HTMLC
 export const fitPartThumbnailIntoBox = (canvas: HTMLCanvasElement, box: number): HTMLCanvasElement =>
     centerCanvasIntoBox(shrinkCanvasToFit(trimCanvasToOpaqueBounds(canvas, PART_THUMBNAIL_MIN_ALPHA), box), box);
 
+/**
+ * How to show a drawing in a square slot of `slot` pixels without making it grainy: a drawing that fits is enlarged
+ * only by a whole factor (every source pixel becomes the same square block), a larger one is shrunk smoothly.
+ */
+export const slotImageFit = (width: number, height: number, slot: number): { width: number; height: number; pixelated: boolean } => {
+    const longest = Math.max(width, height);
+
+    if (!width || !height || !slot) return { width: slot, height: slot, pixelated: false };
+
+    if (longest <= slot) {
+        const factor = Math.max(1, Math.floor(slot / longest));
+
+        return { width: width * factor, height: height * factor, pixelated: true };
+    }
+
+    const scale = slot / longest;
+
+    return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)), pixelated: false };
+};
+
 export const centerCanvasIntoBox = (canvas: HTMLCanvasElement, box: number): HTMLCanvasElement => {
     const width = canvas?.width ?? 0;
     const height = canvas?.height ?? 0;

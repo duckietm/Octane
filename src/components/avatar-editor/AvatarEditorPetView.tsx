@@ -1,6 +1,7 @@
 import { AvatarFigurePartType } from '@octane/renderer';
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { FC, SyntheticEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AvatarEditorThumbnailsHelper, CreateLinkEvent, GetClubMemberLevel, IAvatarEditorCategory, IAvatarEditorCategoryPartItem, localizeWithFallback } from '../../api';
+import { slotImageFit } from '../../api/avatar/avatarThumbnailUrls';
 import { LayoutCurrencyIcon } from '../../common';
 import { useAvatarEditor } from '../../hooks';
 import { AvatarEditorIcon } from './AvatarEditorIcon';
@@ -11,6 +12,9 @@ import { ToggleButton } from '../../common/ToggleButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldLooksPartsView } from './HandheldLooksPartsView';
+
+/** The equipped pet slot in the pets tab header, in pixels (see AvatarEditorView.css). */
+const PET_SLOT_SIZE = 35;
 
 export const AvatarEditorPetView: FC<{
     categories: IAvatarEditorCategory[];
@@ -83,6 +87,18 @@ export const AvatarEditorPetView: FC<{
         };
     }, [selectedPartItem, selectedPetColors]);
 
+    const fitSlotImage = useCallback((event: SyntheticEvent<HTMLImageElement>) => {
+        const image = event.currentTarget;
+        const fit = slotImageFit(image.naturalWidth, image.naturalHeight, PET_SLOT_SIZE);
+
+        // The image keeps the slot's 35x35 footprint: what the drawing does not fill becomes margin.
+        image.style.width = `${fit.width}px`;
+        image.style.minWidth = '0';
+        image.style.height = `${fit.height}px`;
+        image.style.margin = `${(PET_SLOT_SIZE - fit.height) / 2}px ${(PET_SLOT_SIZE - fit.width) / 2}px`;
+        image.style.imageRendering = fit.pixelated ? 'pixelated' : 'auto';
+    }, []);
+
     const removePet = useCallback(() => {
         selectEditorPart?.('pt', -1);
         setSlotThumbnail(null);
@@ -128,7 +144,7 @@ export const AvatarEditorPetView: FC<{
                         <AvatarEditorIcon icon="pt" selected />
                     </ToggleButton>
                     <div className="octane-avatar-editor-pet-equipped">
-                        {selectedPartItem && slotThumbUrl ? <img src={slotThumbUrl} alt="" draggable={false} /> : <AvatarEditorIcon icon="pt" />}
+                        {selectedPartItem && slotThumbUrl ? <img src={slotThumbUrl} alt="" draggable={false} onLoad={fitSlotImage} /> : <AvatarEditorIcon icon="pt" />}
                         <span>{selectedPartItem ? localizeWithFallback('octane.avatar_editor.companion_equipped', 'Companion equipped') : localizeWithFallback('octane.avatar_editor.no_companion_selected', 'No companion selected')}</span>
                         {selectedPartItem && (
                             <BaseButton type="button" className="octane-avatar-editor-pet-remove" aria-label={localizeWithFallback('octane.avatar_editor.remove_companion', 'Remove companion')} onClick={removePet}>

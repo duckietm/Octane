@@ -4,6 +4,7 @@ import {
     canvasToThumbnailUrl,
     centerCanvasIntoBox,
     fitPartThumbnailIntoBox,
+    slotImageFit,
     ThumbnailUrlCache,
     THUMBNAIL_REVOKE_GRACE_MS,
     trimCanvasToOpaqueBounds
@@ -169,6 +170,21 @@ describe('canvas shaping', () => {
         expect(boxed.drawn).toEqual([{ source: shrunk, args: [10, 0] }]);
 
         createElement.mockRestore();
+    });
+});
+
+describe('slotImageFit', () => {
+    it('enlarges a small drawing only by a whole factor, so its pixels stay even', () => {
+        // 35 / 16 = 2.19: twice, not 2.19 times.
+        expect(slotImageFit(12, 16, 35)).toEqual({ width: 24, height: 32, pixelated: true });
+    });
+
+    it('shows a drawing that just fits at its own size', () => {
+        expect(slotImageFit(20, 30, 35)).toEqual({ width: 20, height: 30, pixelated: true });
+    });
+
+    it('shrinks a larger drawing smoothly instead of dropping pixels', () => {
+        expect(slotImageFit(27, 56, 35)).toEqual({ width: 17, height: 35, pixelated: false });
     });
 });
 
