@@ -134,6 +134,42 @@ describe('canvas shaping', () => {
 
         createElement.mockRestore();
     });
+
+    it('leaves stray near-transparent pixels out of the bounds', () => {
+        // The drawing is 8x6 from (2, 3); one pixel of alpha 3 sits far away at (39, 39).
+        const source = canvasStub(40, 40, {
+            alpha: (x, y) => (x >= 2 && x < 10 && y >= 3 && y < 9 ? 255 : x === 39 && y === 39 ? 3 : 0)
+        });
+        const trimmed = canvasStub(0, 0);
+        const boxed = canvasStub(0, 0);
+        const createElement = vi.spyOn(document, 'createElement').mockReturnValueOnce(trimmed).mockReturnValueOnce(boxed);
+
+        fitPartThumbnailIntoBox(source, 50);
+
+        expect(trimmed.width).toBe(8);
+        expect(trimmed.height).toBe(6);
+
+        createElement.mockRestore();
+    });
+
+    it('scales a drawing larger than the box down to fit, without smoothing, instead of cutting it', () => {
+        // A 40x70 drawing that fills its render: no trim, scaled by 50 / 70 to 29x50, then centred.
+        const source = canvasStub(40, 70);
+        const shrunk = canvasStub(0, 0);
+        const boxed = canvasStub(0, 0);
+        const createElement = vi.spyOn(document, 'createElement').mockReturnValueOnce(shrunk).mockReturnValueOnce(boxed);
+
+        const fitted = fitPartThumbnailIntoBox(source, 50);
+
+        expect(shrunk.width).toBe(29);
+        expect(shrunk.height).toBe(50);
+        expect(shrunk.context.imageSmoothingEnabled).toBe(false);
+        expect(shrunk.drawn).toEqual([{ source, args: [0, 0, 40, 70, 0, 0, 29, 50] }]);
+        expect(fitted).toBe(boxed);
+        expect(boxed.drawn).toEqual([{ source: shrunk, args: [10, 0] }]);
+
+        createElement.mockRestore();
+    });
 });
 
 describe('ThumbnailUrlCache', () => {
