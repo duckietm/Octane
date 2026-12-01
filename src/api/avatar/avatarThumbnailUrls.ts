@@ -73,7 +73,7 @@ export const imageUrlToCanvas = async (imageUrl: string): Promise<HTMLCanvasElem
     return canvas;
 };
 
-export const trimCanvasToOpaqueBounds = (canvas: HTMLCanvasElement): HTMLCanvasElement => {
+export const trimCanvasToOpaqueBounds = (canvas: HTMLCanvasElement, minAlpha: number = 1): HTMLCanvasElement => {
     const width = canvas?.width ?? 0;
     const height = canvas?.height ?? 0;
 
@@ -98,7 +98,7 @@ export const trimCanvasToOpaqueBounds = (canvas: HTMLCanvasElement): HTMLCanvasE
 
     for (let y = 0; y < height; y++) {
         for (let x = 0; x < width; x++) {
-            if (data[(y * width + x) * 4 + 3] > 0) {
+            if (data[(y * width + x) * 4 + 3] >= minAlpha) {
                 if (x < minX) minX = x;
                 if (x > maxX) maxX = x;
                 if (y < minY) minY = y;
@@ -126,6 +126,61 @@ export const trimCanvasToOpaqueBounds = (canvas: HTMLCanvasElement): HTMLCanvasE
     trimmedContext.drawImage(canvas, minX, minY, trimmedWidth, trimmedHeight, 0, 0, trimmedWidth, trimmedHeight);
 
     return trimmed;
+};
+
+/** Pixels fainter than this (stray near-transparent ones some libraries carry) do not count as part of a drawing. */
+export const PART_THUMBNAIL_MIN_ALPHA = 16;
+
+/** A canvas scaled down, without smoothing, so its longer side fits the box; a canvas that already fits is kept. */
+export const shrinkCanvasToFit = (canvas: HTMLCanvasElement, box: number): HTMLCanvasElement => {
+    const width = canvas?.width ?? 0;
+    const height = canvas?.height ?? 0;
+
+    if (!width || !height || (width <= box && height <= box)) return canvas;
+
+    const scale = box / Math.max(width, height);
+    const shrunk = document.createElement('canvas');
+
+    shrunk.width = Math.max(1, Math.round(width * scale));
+    shrunk.height = Math.max(1, Math.round(height * scale));
+
+    const context = shrunk.getContext('2d');
+
+    if (!context) return canvas;
+
+    context.imageSmoothingEnabled = false;
+    context.drawImage(canvas, 0, 0, width, height, 0, 0, shrunk.width, shrunk.height);
+
+    return shrunk;
+};
+
+/**
+ * A part thumbnail centred on what it draws, not on the whole render: pets, hand items and small accessories sit
+ * beside or above the body, so the render's transparent margin differs per part and centring it put each one elsewhere.
+ * Stray near-transparent pixels are left out of the bounds, and a drawing larger than the box is scaled down to fit
+ * instead of being cut.
+ */
+export const fitPartThumbnailIntoBox = (canvas: HTMLCanvasElement, box: number): HTMLCanvasElement =>
+    centerCanvasIntoBox(shrinkCanvasToFit(trimCanvasToOpaqueBounds(canvas, PART_THUMBNAIL_MIN_ALPHA), box), box);
+
+/**
+ * How to show a drawing in a square slot of `slot` pixels without making it grainy: a drawing that fits is enlarged
+ * only by a whole factor (every source pixel becomes the same square block), a larger one is shrunk smoothly.
+ */
+export const slotImageFit = (width: number, height: number, slot: number): { width: number; height: number; pixelated: boolean } => {
+    const longest = Math.max(width, height);
+
+    if (!width || !height || !slot) return { width: slot, height: slot, pixelated: false };
+
+    if (longest <= slot) {
+        const factor = Math.max(1, Math.floor(slot / longest));
+
+        return { width: width * factor, height: height * factor, pixelated: true };
+    }
+
+    const scale = slot / longest;
+
+    return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)), pixelated: false };
 };
 
 export const centerCanvasIntoBox = (canvas: HTMLCanvasElement, box: number): HTMLCanvasElement => {
