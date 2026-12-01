@@ -135,9 +135,9 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
             return code;
         });
 
-        const oldBadges = avatarInfo.badges.join('');
+        const oldBadges = avatarInfo.badges.join(',');
 
-        if (oldBadges === dedupedBadges.join('')) return;
+        if (oldBadges === dedupedBadges.join(',')) return;
 
         setAvatarInfo((prevValue) => {
             if (!prevValue) return prevValue;
