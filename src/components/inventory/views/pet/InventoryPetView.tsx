@@ -5,7 +5,7 @@ import { FaTrashAlt } from 'react-icons/fa';
 import { attemptPetPlacement, LocalizeText, localizeWithFallback, SendMessageComposer, UnseenItemCategory } from '../../../../api';
 import { LayoutRarityLevelView } from '../../../../common';
 import { ClassicScrollAreaView } from '../../../../common/scroll-area/ClassicScrollAreaView';
-import { useInventoryPets, useInventoryUnseenTracker, useNotification, usePlayTestRestricted } from '../../../../hooks';
+import { useInventoryPets, useInventoryUnseenTracker, useNotificationActions, usePlayTestRestricted } from '../../../../hooks';
 import { OctaneButton } from '../../../../layout';
 import { InventoryCategoryEmptyView } from '../InventoryCategoryEmptyView';
 import { InventoryCategoryLoadingView } from '../InventoryCategoryLoadingView';
@@ -23,8 +23,8 @@ export const InventoryPetView: FC<{
     const { roomSession = null } = props;
     const [isVisible, setIsVisible] = useState(false);
     const { petItems = null, isLoaded = false, selectedPet = null, setSelectedPet, activate = null, deactivate = null } = useInventoryPets();
-    const { isUnseen = null, removeUnseen = null } = useInventoryUnseenTracker();
-    const { showConfirm = null } = useNotification();
+    const { isUnseen = null, removeUnseen = null } = useInventoryUnseenTracker('isUnseen', 'removeUnseen');
+    const { showConfirm = null } = useNotificationActions();
     const playTestRestricted = usePlayTestRestricted();
     const isHandheld = useIsHandheld();
 

@@ -9,7 +9,7 @@ import { WiredSelectorLayoutView } from './views/selectors/WiredSelectorLayoutVi
 import { WiredTriggerLayoutView } from './views/triggers/WiredTriggerLayoutView';
 
 export const WiredView: FC<{}> = (props) => {
-    const { trigger = null } = useWired();
+    const { trigger = null } = useWired('trigger');
 
     if (!trigger) return null;
 

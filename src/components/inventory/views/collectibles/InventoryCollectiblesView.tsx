@@ -30,7 +30,7 @@ const typeLabel = (productTypeId: number) => {
  * grouped by product, a product type filter and a name search, and the picked one's preview.
  */
 export const InventoryCollectiblesView: FC = () => {
-    const { inventory = null, requestInventory = null } = useCollectibles();
+    const { inventory = null, requestInventory = null } = useCollectibles('inventory', 'requestInventory');
     const [filterIndex, setFilterIndex] = useState(0);
     const [search, setSearch] = useState('');
     const [selectedCode, setSelectedCode] = useState<string>(null);

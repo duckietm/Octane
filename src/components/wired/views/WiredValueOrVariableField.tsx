@@ -95,7 +95,12 @@ export const variableTokenFromId = (text: string) => {
 
 /** The room's own variables with a value on one holder type: what a value section can read. */
 export const useWiredValueVariableEntries = (target: WiredVariablePickerTarget, token: string) => {
-    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools();
+    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools(
+        'userVariableDefinitions',
+        'furniVariableDefinitions',
+        'roomVariableDefinitions',
+        'contextVariableDefinitions'
+    );
 
     return useMemo(() => {
         const definitions = { furni: furniVariableDefinitions, user: userVariableDefinitions, global: roomVariableDefinitions, context: contextVariableDefinitions }[target];
@@ -146,7 +151,7 @@ interface WiredValueOrVariableFieldProps {
  */
 export const WiredValueOrVariableField: FC<WiredValueOrVariableFieldProps> = (props) => {
     const { label, isVariable, literal, target, token, targets = null, min = undefined, max = undefined, disabled = false, holderSource = null } = props;
-    const { trigger = null } = useWired();
+    const { trigger = null } = useWired('trigger');
     const availableUserSources = useAvailableUserSources(trigger, VALUE_USER_SOURCES);
     const targetKey = wiredValueTargetKey(target);
     const targetKeys = useMemo(() => WIRED_VALUE_TARGETS.filter((entry) => !targets || targets.includes(entry.value)).map((entry) => entry.key), [targets]);

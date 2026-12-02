@@ -38,7 +38,12 @@ const normalizeCompareValue = (value: number) => {
 };
 
 export const WiredExtraOrEvalView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes'
+    );
     const [evaluationMode, setEvaluationMode] = useState(MODE_ALL);
     const [furniSource, setFurniSource] = useState(0);
     const [compareValue, setCompareValue] = useState(DEFAULT_COMPARE_VALUE);

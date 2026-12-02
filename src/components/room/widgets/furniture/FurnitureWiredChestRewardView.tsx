@@ -106,7 +106,7 @@ const HandheldRewardCard: FC<{ receipt: IWiredRewardReceipt; more: number; onClo
  */
 export const FurnitureWiredChestRewardView: FC = () =>
 {
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
     const roomId = roomSession?.roomId ?? -1;
     const receipts = useWiredRewardStore(state => state.receipts);
     const open = useWiredRewardStore(state => state.open);

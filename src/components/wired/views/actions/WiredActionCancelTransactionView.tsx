@@ -20,7 +20,13 @@ const MATCH_LABELS = ['Specific contract', 'Any running transaction'];
  * the contract picker is disabled while any transaction matches (isInputSourceDisabled).
  */
 export const WiredActionCancelTransactionView: FC<{}> = () => {
-    const { trigger = null, furniIds = [], setIntParams = null, setSourceTypes = null, setAllowsFurni = null } = useWired();
+    const { trigger = null, furniIds = [], setIntParams = null, setSourceTypes = null, setAllowsFurni = null } = useWired(
+        'trigger',
+        'furniIds',
+        'setIntParams',
+        'setSourceTypes',
+        'setAllowsFurni'
+    );
     const [matchCriteria, setMatchCriteria] = useState(CANCEL_MATCH_SPECIFIC_CONTRACT);
     const [contractSource, setContractSource] = useState(SOURCE_SELECTED);
 

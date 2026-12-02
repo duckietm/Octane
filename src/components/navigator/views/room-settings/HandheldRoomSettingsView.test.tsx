@@ -65,7 +65,7 @@ vi.mock('../../../../hooks', async () => {
             categories: [{ id: 1, name: 'Chat', visible: true, automatic: false }],
             navigatorData: { enteredGuestRoom: null, homeRoomId: 0 }
         }),
-        useNotification: () => ({ showConfirm: (...args: unknown[]) => h.confirms.push(args) }),
+        useNotificationActions: () => ({ showConfirm: (...args: unknown[]) => h.confirms.push(args) }),
         useSoundboard: () => ({ roomMode: 1, setRoomMode: () => undefined }),
         useFriends: () => ({ onlineFriends: [{ id: 5, name: 'Lotte' }], offlineFriends: [] })
     };

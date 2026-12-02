@@ -3,7 +3,7 @@ import { FC, useEffect, useMemo, useState } from 'react';
 import { getPrefixEffectStyle, getPrefixFontStyle, IPrefixItem, localizeWithFallback, LocalizeText, parsePrefixColors } from '../../../../api';
 import { GetNickIconUrl } from '../../../../assets/images/user_custom/nick_icons';
 import { ClassicScrollAreaView } from '../../../../common/scroll-area/ClassicScrollAreaView';
-import { useInventoryNickIcons, useInventoryPrefixes, useNotification } from '../../../../hooks';
+import { useInventoryNickIcons, useInventoryPrefixes, useNotificationActions } from '../../../../hooks';
 import { OctaneButton } from '../../../../layout';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldInventorySelectionView } from '../HandheldInventorySelectionView';
@@ -77,7 +77,7 @@ export const InventoryPrefixView: FC<{}> = () => {
         activate: activateNickIcons = null,
         deactivate: deactivateNickIcons = null
     } = useInventoryNickIcons();
-    const { showConfirm = null } = useNotification();
+    const { showConfirm = null } = useNotificationActions();
     const isHandheld = useIsHandheld();
     const selectedIconUrl = useMemo(() => (selectedNickIcon ? GetNickIconUrl(selectedNickIcon.iconKey) : ''), [selectedNickIcon]);
 

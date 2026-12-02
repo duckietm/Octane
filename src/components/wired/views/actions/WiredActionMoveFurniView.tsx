@@ -42,7 +42,7 @@ const rotationOptions: number[] = [0, 1, 2, 3];
 export const WiredActionMoveFurniView: FC<{}> = (props) => {
     const [movement, setMovement] = useState(0);
     const [rotation, setRotation] = useState(0);
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [furniSource, setFurniSource] = useState<number>(() => slotFurniSource(trigger));
 
     // Official layout: [movement, rotation] (both 0 by default); the furni source is the official slot.

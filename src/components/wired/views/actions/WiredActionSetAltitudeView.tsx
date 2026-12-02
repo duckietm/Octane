@@ -52,7 +52,12 @@ const normalizeOperator = (value: number) => {
 };
 
 export const WiredActionSetAltitudeView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes'
+    );
 
     const [operator, setOperator] = useState(2);
     const [furniSource, setFurniSource] = useState<number>(() => slotFurniSource(trigger));

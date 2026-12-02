@@ -4,7 +4,7 @@ import { IGroupData, LocalizeText, localizeWithFallback, SendMessageComposer } f
 import groupTypeIcon0 from '../../../../assets/images/groups/native/grouptype_icon_0.png';
 import groupTypeIcon1 from '../../../../assets/images/groups/native/grouptype_icon_1.png';
 import groupTypeIcon2 from '../../../../assets/images/groups/native/grouptype_icon_2.png';
-import { useNotification } from '../../../../hooks';
+import { useNotificationActions } from '../../../../hooks';
 import { GroupBox, GroupText } from '../GroupNativeLayout';
 import { GroupRichText } from '../GroupRichText';
 import { BaseButton } from '../../../../common/BaseButton';
@@ -32,7 +32,7 @@ export const GroupTabSettingsView: FC<GroupTabSettingsViewProps> = (props) => {
     const [groupState, setGroupState] = useState<number>(groupData.groupState);
     const [groupDecorate, setGroupDecorate] = useState<boolean>(groupData.groupCanMembersDecorate);
     const [groupForum, setGroupForum] = useState<boolean>(groupData.groupHasForum ?? false);
-    const { showConfirm = null } = useNotification();
+    const { showConfirm = null } = useNotificationActions();
     const isHandheld = useIsHandheld();
 
     const handleForumToggle = useCallback(() => {

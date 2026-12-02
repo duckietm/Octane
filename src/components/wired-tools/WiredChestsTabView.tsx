@@ -12,7 +12,7 @@ import {
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../api';
 import { Button, Text } from '../../common';
-import { useMessageEvent, useNotification, useRoom } from '../../hooks';
+import { useMessageEvent, useNotificationActions, useRoom } from '../../hooks';
 import { Select } from '../../common/Select';
 import { BaseButton } from '../../common/BaseButton';
 import { Hint } from '../../common/Tooltip';
@@ -39,8 +39,8 @@ const FILTERS = [
 ];
 
 export const WiredChestsTabView: FC<{}> = () => {
-    const { roomSession = null } = useRoom();
-    const { showConfirm = null } = useNotification();
+    const { roomSession = null } = useRoom('roomSession');
+    const { showConfirm = null } = useNotificationActions();
 
     const [filter, setFilter] = useState(CHEST_LOG_FILTER_ALL);
     const [rows, setRows] = useState<IWiredChestTransactionRow[]>([]);

@@ -7,7 +7,7 @@ import {
     useCatalogData,
     useCatalogSkipPurchaseConfirmation,
     useCatalogUiState,
-    useNotification,
+    useNotificationActions,
     usePurse
 } from '../../../../../hooks';
 import { CatalogPurchaseWidgetView } from './CatalogPurchaseWidgetView';
@@ -77,7 +77,7 @@ vi.mock('../../../../../hooks', () => ({
     useCatalogData: vi.fn(),
     useCatalogSkipPurchaseConfirmation: vi.fn(),
     useCatalogUiState: vi.fn(),
-    useNotification: vi.fn(),
+    useNotificationActions: vi.fn(),
     usePurse: vi.fn(),
     useUiEvent: (type: string, handler: (event: unknown) => void) => {
         uiHandlers.set(type, handler);
@@ -137,7 +137,7 @@ beforeEach(() => {
         setCatalogPlaceMultipleObjects: vi.fn(),
         setPurchaseOptions: vi.fn()
     } as any);
-    vi.mocked(useNotification).mockReturnValue({ showConfirm: vi.fn(), showSingleBubble: vi.fn(), simpleAlert: vi.fn() } as any);
+    vi.mocked(useNotificationActions).mockReturnValue({ showConfirm: vi.fn(), showSingleBubble: vi.fn(), simpleAlert: vi.fn() } as any);
     vi.mocked(usePurse).mockReturnValue({ getCurrencyAmount: () => 100 } as any);
     setOffer(makeOffer());
 });
@@ -265,7 +265,7 @@ describe('catalog purchase widget', () => {
         };
 
         it('ends the purchase and offers the shop when credits are short', () => {
-            const { showConfirm } = vi.mocked(useNotification)();
+            const { showConfirm } = vi.mocked(useNotificationActions)();
 
             startPurchase();
             act(() => messageHandlers.get('NotEnoughBalanceMessageEvent')(notEnough(true, false, 0)));
@@ -282,7 +282,7 @@ describe('catalog purchase widget', () => {
         });
 
         it('names the short currency when activity points are short', () => {
-            const { simpleAlert } = vi.mocked(useNotification)();
+            const { simpleAlert } = vi.mocked(useNotificationActions)();
 
             startPurchase();
             act(() => messageHandlers.get('NotEnoughBalanceMessageEvent')(notEnough(false, true, 5)));
@@ -297,7 +297,7 @@ describe('catalog purchase widget', () => {
         });
 
         it('ignores a short balance for a purchase this widget did not send', () => {
-            const { showConfirm, simpleAlert } = vi.mocked(useNotification)();
+            const { showConfirm, simpleAlert } = vi.mocked(useNotificationActions)();
 
             render(<CatalogPurchaseWidgetView />);
             act(() => messageHandlers.get('NotEnoughBalanceMessageEvent')(notEnough(true, false, 0)));
@@ -328,7 +328,7 @@ describe('catalog purchase widget', () => {
         });
 
         it('closes the dialog without a note when the draw result arrives', () => {
-            const { showSingleBubble } = vi.mocked(useNotification)();
+            const { showSingleBubble } = vi.mocked(useNotificationActions)();
 
             startLimitedPurchase();
             confirmProps.current = null;
@@ -339,7 +339,7 @@ describe('catalog purchase widget', () => {
         });
 
         it('leaves the ongoing note when the dialog is closed while the raffle runs', () => {
-            const { showSingleBubble } = vi.mocked(useNotification)();
+            const { showSingleBubble } = vi.mocked(useNotificationActions)();
 
             startLimitedPurchase();
             act(() => confirmProps.current.onCancel());
@@ -348,7 +348,7 @@ describe('catalog purchase widget', () => {
         });
 
         it('leaves the ongoing note when the catalog closes while the raffle runs', () => {
-            const { showSingleBubble } = vi.mocked(useNotification)();
+            const { showSingleBubble } = vi.mocked(useNotificationActions)();
             const { unmount } = startLimitedPurchase();
 
             unmount();

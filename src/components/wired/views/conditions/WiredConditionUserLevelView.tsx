@@ -22,7 +22,12 @@ const COMPARISON_EQUAL = 1;
  */
 export const WiredConditionUserLevelView: FC<{}> = () => {
     // Official layout: [level, comparison], the users in the official source slot; the quantifier is the base view's.
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes'
+    );
     const [level, setLevel] = useState(MIN_LEVEL);
     const [comparison, setComparison] = useState(COMPARISON_EQUAL);
     const [userSource, setUserSource] = useState(0);

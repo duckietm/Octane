@@ -32,7 +32,7 @@ vi.mock('../events', async (importOriginal) => {
         })
     };
 });
-vi.mock('../notification', () => ({ useNotification: () => ({ simpleAlert: vi.fn(), showConfirm: vi.fn() }) }));
+vi.mock('../notification', () => ({ useNotificationActions: () => ({ simpleAlert: vi.fn(), showConfirm: vi.fn() }) }));
 vi.mock('./useCatalogPlaceMultipleItems', () => ({ useCatalogPlaceMultipleItems: () => [false, vi.fn()] }));
 vi.mock('./useCatalogSkipPurchaseConfirmation', () => ({ useCatalogSkipPurchaseConfirmation: () => [false, vi.fn()] }));
 vi.mock('../../api', async (importOriginal) => {

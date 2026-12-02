@@ -1,4 +1,4 @@
-import { CreateLinkEvent, GetSessionDataManager, RelationshipStatusInfoMessageParser, RequestFriendComposer, UserProfileParser } from '@octane/renderer';
+import { CreateLinkEvent, RelationshipStatusInfoMessageParser, RequestFriendComposer, UserProfileParser } from '@octane/renderer';
 import { FC, ReactNode, useEffect, useMemo, useState } from 'react';
 import {
     ensureBadgeLeaderboardLoaded,
@@ -21,6 +21,7 @@ import { BaseButton } from '../../common/BaseButton';
 import { ToggleButton } from '../../common/ToggleButton';
 import { Hint } from '../../common/Tooltip';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { useUserDataSnapshot } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 
 interface UserContainerViewProps {
@@ -45,12 +46,13 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
     const avatarPose = profileAvatarPose(userProfile);
 
     const [requestSent, setRequestSent] = useState(userProfile.requestSent);
-    const isOwnProfile = userProfile.id === GetSessionDataManager().userId;
+    const { userId: viewerUserId } = useUserDataSnapshot();
+    const isOwnProfile = userProfile.id === viewerUserId;
     // "Hide my profile": the server left the counts, last login and relationships out.
-    const profileHidden = isProfileHiddenFromViewer(userProfile, GetSessionDataManager().userId);
+    const profileHidden = isProfileHiddenFromViewer(userProfile, viewerUserId);
     const canSendFriendRequest = !requestSent && !isOwnProfile && !userProfile.isMyFriend && !userProfile.requestSent;
     const selectedBadges = useMemo(() => [...userBadges].slice(0, 5), [userBadges]);
-    const totalBadges = (userProfile as any).totalBadges ?? userBadges.length ?? 0;
+    const totalBadges = (userProfile as any).totalBadges ?? userBadges.filter(Boolean).length;
 
     // Official badgeRank "(#N)" next to the badge count, read from the badge leaderboard.
     const [badgesRank, setBadgesRank] = useState(-1);

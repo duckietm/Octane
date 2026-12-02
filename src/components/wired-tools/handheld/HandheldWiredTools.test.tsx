@@ -15,7 +15,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('../../../hooks', () => ({
     useMessageEvent: () => undefined,
-    useNotification: () => ({ showConfirm: null, simpleAlert: null }),
+    useNotificationActions: () => ({ showConfirm: null, simpleAlert: null }),
     useRoom: () => ({ roomSession: mocks.session }),
     useWiredTools: () => ({
         accountPreferences: { showToolbarButton: true, showInspectButton: true, playTestMode: false, showSystemNotifications: false, wiredStyle: '' },

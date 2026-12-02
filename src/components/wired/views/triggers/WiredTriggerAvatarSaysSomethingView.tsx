@@ -25,7 +25,7 @@ export const WiredTriggerAvatarSaysSomethingView: FC<WiredTriggerAvatarSaysSomet
     const [matchMode, setMatchMode] = useState(MATCH_CONTAINS);
     const [hideMessage, setHideMessage] = useState(false);
     const [ownerOnly, setOwnerOnly] = useState(false);
-    const { trigger = null, setStringParam = null, setIntParams = null } = useWired();
+    const { trigger = null, setStringParam = null, setIntParams = null } = useWired('trigger', 'setStringParam', 'setIntParams');
 
     const save = () => {
         setStringParam(usernameOnly ? '' : message);

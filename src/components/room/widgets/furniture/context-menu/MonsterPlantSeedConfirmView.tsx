@@ -21,7 +21,7 @@ export const MonsterPlantSeedConfirmView: FC<MonsterPlantSeedConfirmViewProps> =
     const { objectId = -1, onClose = null } = props;
     const [furniData, setFurniData] = useState<IFurnitureData>(null);
     const [mode, setMode] = useState(MODE_DEFAULT);
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
     const isHandheld = useIsHandheld();
 
     const useProduct = () => {

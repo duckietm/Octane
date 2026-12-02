@@ -2,15 +2,15 @@ import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { HabboWebTools } from '@octane/renderer';
 import { useEffect } from 'react';
 import { isSafeExternalUrl, LocalizeText } from '../api';
-import { useNotification } from './notification';
+import { useNotificationActions } from './notification';
 
-type ShowConfirm = ReturnType<typeof useNotification>['showConfirm'];
+type ShowConfirm = ReturnType<typeof useNotificationActions>['showConfirm'];
 
 const confirmOpenUrl = (showConfirm: ShowConfirm, url: string, open: () => void) =>
     showConfirm(LocalizeText('chat.confirm.openurl', ['url'], [url]), open, null, null, null, LocalizeText('generic.alert.title'), null);
 
 const useOnClickChatState = () => {
-    const { showConfirm = null } = useNotification();
+    const { showConfirm = null } = useNotificationActions();
 
     // Links other users chose in the room (billboards) ask first, like chat links.
     useEffect(() => {

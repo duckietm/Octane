@@ -41,7 +41,7 @@ export const isTyping = () => {
 };
 
 export const useRoomKeyboardMovement = () => {
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
     const [enabled] = useKeyboardMovement();
     const lastStep = useRef(0);
 

@@ -4,7 +4,7 @@ import { GetConfigurationValue, resolveGameFrame, SendMessageComposer } from '..
 import { useGameCenter } from '../../../hooks';
 
 export const GameStageView = () => {
-    const { gameURL, setGameURL } = useGameCenter();
+    const { gameURL, setGameURL } = useGameCenter('gameURL', 'setGameURL');
     const [loadTimes, setLoadTimes] = useState<number>(0);
     const ref = useRef<HTMLDivElement>(null);
 

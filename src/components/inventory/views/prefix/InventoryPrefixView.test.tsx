@@ -48,7 +48,7 @@ vi.mock('../../../../hooks', () => ({
         deactivate: vi.fn()
     }),
     useInventoryNickIcons: () => ({ nickIcons: [], isLoaded: true, activate: () => 1, deactivate: vi.fn() }),
-    useNotification: () => ({ showConfirm: vi.fn() })
+    useNotificationActions: () => ({ showConfirm: vi.fn() })
 }));
 
 const { InventoryPrefixView } = await import('./InventoryPrefixView');

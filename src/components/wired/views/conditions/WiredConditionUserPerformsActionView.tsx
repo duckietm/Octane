@@ -21,7 +21,12 @@ export const WiredConditionUserPerformsActionView: FC = () => {
     const [showAdvanced, setShowAdvanced] = useState(false);
     // Official layout: [action], the extra in the string, the users in the official source slot, the quantifier
     // in its slot (this view's advanced block).
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes'
+    );
 
     const save = () => {
         setIntParams([choice.action]);

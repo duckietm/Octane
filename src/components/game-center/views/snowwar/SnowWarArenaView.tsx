@@ -1,22 +1,13 @@
-import { CSSProperties, FC, MouseEvent, PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { FC, MouseEvent, PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     getCountdownFrame,
-    GetConfigurationValue,
     getExplosionAssetName,
-    getLoopFrame,
-    getPingPongFrame,
     getScoreFlashFrame,
     GetSessionDataManager,
-    LocalizeText,
     SNOWWAR_EXPLOSION_OFFSETS
 } from '../../../../api';
-import { SNOWWAR_AIR_ASSETS } from '../../../../assets/images/snowstorm/air';
 import {
     findSnowWarOfficialBackdrop,
-    INITIAL_SNOWBALL_COUNT,
-    LONG_LOB_MAX_RANGE_WORLD,
-    QUICK_THROW_MAX_RANGE_WORLD,
-    SHORT_LOB_MAX_RANGE_WORLD,
     SNOWWAR_SNOWBALL_IMAGE,
     SNOWWAR_SNOWBALL_SHADOW,
     SNOWWAR_SPLASH_FRAMES,
@@ -29,487 +20,30 @@ import {
     TRAJECTORY_DEFAULT,
     TRAJECTORY_LONG_LOB,
     TRAJECTORY_QUICK,
-    TRAJECTORY_SHORT_LOB,
     layoutSnowWarOfficialBackdrop,
-    tileToWorld,
+    tileToWorld
 } from '../../../../api/snowwar';
 import snowballPileImage from '../../../../assets/images/snowstorm/original/snst_ballpile.png';
 import { LayoutAvatarImageView, LayoutFurniImageView } from '../../../../common';
-import { useNotification, useSnowWar } from '../../../../hooks';
+import { useNotificationActions, useSnowWar } from '../../../../hooks';
 import { FloorplanEditorView } from '../../../floorplan-editor/FloorplanEditorView';
+import { SnowWarArenaEditorPanel, SnowWarEditorHud, SnowWarOfficialHud } from './SnowWarArenaPanels';
 import { SnowWarAvatarView } from './SnowWarAvatarView';
-import { SnowWarStrokeText } from './SnowWarStrokeText';
 import {
     canPlaceSnowWarEditorItem,
     getSnowWarEditorArea,
     isSnowWarFloorTile,
     SnowWarEditorTile,
 } from './SnowWarEditorTools';
-import { Checkbox } from '../../../../common/Checkbox';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Hint } from '../../../../common/Tooltip';
 import { isTextEntryTarget } from '../../../../hooks/rooms/useRoomKeyboardMovement';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
-const localizeWithFallback = (key: string, fallback: string) =>
-{
-    const text = LocalizeText(key);
-    return text && text !== key ? text : fallback;
-};
-
-// RoomDesktop creates every AIR game session at RoomEngine scale 32 (normal
-// rooms use 64). Keep the DOM layer at 2x for crisp pixel rendering, but author
-// every world coordinate and sprite at the matching half-size underneath it.
-const AIR_GAME_CANVAS_SCALE = 32;
-const ZOOM = 2;
-const TILE_HALF_W = AIR_GAME_CANVAS_SCALE / (2 * ZOOM);
-const TILE_HALF_H = TILE_HALF_W / 2;
-
-// Furni images come from getFurnitureFloorImage at geometry scale 64, i.e.
-// authored for a 64px-wide tile (half-width 32). The SnowWar tile is only
-// TILE_HALF_W*2 wide, so this scale makes one furni tile exactly cover one
-// arena tile - a 2x2 grid furni then lines up with the 2x2 floor tiles instead
-// of overhanging them.
-const SNOWWAR_FURNI_SCALE = TILE_HALF_W / 32;
-// SnowWar's embedded game sprites are already authored for the 32px game
-// canvas, unlike normal RoomEngine furniture and LARGE avatar renders (64px).
-const SNOWWAR_GAME_SPRITE_SCALE = 1 / ZOOM;
-
-// Duckie's water tiles are an additive editor feature. The original
-// block_basic/block_ice suffixes describe progressively taller one-tile
-// obstacles, not wider floor footprints.
-const CUSTOM_FLOOR_SIZES: Record<string, { w: number; l: number }> = {
-    block_water1: { w: 1, l: 1 },
-    block_water2: { w: 2, l: 2 },
-    block_water3: { w: 3, l: 3 },
-};
-
-// Draws one flat isometric floor tile (diamond) with its top vertex at (tsx,tsy).
-const drawFloorDiamond = (context: CanvasRenderingContext2D, tsx: number, tsy: number, kind: 'stone' | 'ice' | 'water'): void =>
-{
-    const midY = tsy + TILE_HALF_H;
-    const bottomY = tsy + (TILE_HALF_H * 2);
-
-    context.beginPath();
-    context.moveTo(tsx, tsy);
-    context.lineTo(tsx + TILE_HALF_W, midY);
-    context.lineTo(tsx, bottomY);
-    context.lineTo(tsx - TILE_HALF_W, midY);
-    context.closePath();
-
-    if (kind === 'water')
-    {
-        // Deep-to-light vertical gradient so the tile reads as water with depth.
-        const gradient = context.createLinearGradient(tsx, tsy, tsx, bottomY);
-        gradient.addColorStop(0, '#7cc3ec');
-        gradient.addColorStop(1, '#2f7cb8');
-        context.fillStyle = gradient;
-    }
-    else
-    {
-        context.fillStyle = kind === 'ice' ? '#bfe6f7' : '#c7cfd6';
-    }
-    context.fill();
-    context.strokeStyle = kind === 'ice' ? '#7fbfe0' : kind === 'water' ? '#276fa8' : '#9aa5b0';
-    context.lineWidth = 1;
-    context.stroke();
-
-    if (kind === 'ice')
-    {
-        // Glossy highlight: a bright facet in the upper-left of the tile.
-        context.fillStyle = 'rgba(255, 255, 255, 0.55)';
-        context.beginPath();
-        context.moveTo(tsx, tsy + 2);
-        context.lineTo(tsx - TILE_HALF_W * 0.55, tsy + TILE_HALF_H * 0.7);
-        context.lineTo(tsx, tsy + TILE_HALF_H);
-        context.lineTo(tsx + TILE_HALF_W * 0.3, tsy + TILE_HALF_H * 0.55);
-        context.closePath();
-        context.fill();
-    }
-    else if (kind === 'water')
-    {
-        // Two short wavy ripples across the middle, kept well inside the diamond.
-        context.strokeStyle = 'rgba(226, 246, 255, 0.75)';
-        context.lineWidth = 1;
-        for (const dy of [-2.5, 2])
-        {
-            context.beginPath();
-            context.moveTo(tsx - 6, midY + dy);
-            context.quadraticCurveTo(tsx - 3, midY + dy - 1.4, tsx, midY + dy);
-            context.quadraticCurveTo(tsx + 3, midY + dy + 1.4, tsx + 6, midY + dy);
-            context.stroke();
-        }
-    }
-};
-
-interface OfficialSnowWarSprite
-{
-    image: string;
-    shadow?: string;
-}
-
-// Original hh_game_snowwar_room artwork. Comet itself resolves these classnames
-// through RoomEngine; it never paints substitute trees or snowmen.
-const OFFICIAL_SNOWWAR_SPRITES: Record<string, OfficialSnowWarSprite> = {
-    sw_tree1: { image: 'sw_tree1.png', shadow: 'sw_tree1_shadow.png' },
-    sw_tree2: { image: 'sw_tree2.png', shadow: 'sw_tree2_shadow.png' },
-    sw_tree3: { image: 'sw_tree3.png', shadow: 'sw_tree3_shadow.png' },
-    sw_tree4: { image: 'sw_tree4.png', shadow: 'sw_tree4_shadow.png' },
-    obst_snowman: { image: 'obst_snowman.png' },
-    obst_duck: { image: 'obst_duck.png' },
-    block_basic: { image: 'block_basic.png' },
-    block_basic2: { image: 'block_basic2.png' },
-    block_basic3: { image: 'block_basic3.png' },
-    block_ice: { image: 'block_ice.png' },
-    block_ice2: { image: 'block_ice2.png' },
-    block_small: { image: 'block_small.png' },
-    // The a/b arch variants are distinct official pieces (different collision
-    // heights server-side), not rotations of one classname.
-    block_arch1: { image: 'block_arch1.png' },
-    block_arch2: { image: 'block_arch2.png' },
-    block_arch3: { image: 'block_arch3.png' },
-    block_arch1b: { image: 'block_arch1b.png' },
-    block_arch2b: { image: 'block_arch2b.png' },
-    block_arch3b: { image: 'block_arch3b.png' },
-};
-
-const getArenaPropAssetUrl = (fileName: string): string =>
-{
-    const imageLibraryUrl = GetConfigurationValue<string>('image.library.url', '');
-    const baseUrl = imageLibraryUrl && !imageLibraryUrl.endsWith('/') ? `${imageLibraryUrl}/` : imageLibraryUrl;
-    return `${baseUrl}snowstorm_client/arena_props/${fileName}?v=official-2`;
-};
-
-const getOfficialSnowWarAssetUrl = (fileName: string): string =>
-{
-    const imageLibraryUrl = GetConfigurationValue<string>('image.library.url', '');
-    const baseUrl = imageLibraryUrl && !imageLibraryUrl.endsWith('/') ? `${imageLibraryUrl}/` : imageLibraryUrl;
-    return `${baseUrl}snowstorm_client/official/${fileName}?v=air-room-2`;
-};
-
-// HUD bitmaps are bundled (AIR habbo-games-com); the image library copy is
-// only a fallback for a name that is not bundled.
-const getHudAssetUrl = (name: string): string => SNOWWAR_AIR_ASSETS[name] ?? getOfficialSnowWarAssetUrl(`${ name }.png`);
-
-const getOfficialSnowWarSprite = (name: string, rotation: number): OfficialSnowWarSprite | null =>
-{
-    if (name === 'sw_fence' || name === 'sw_fence2')
-    {
-        const alternate = (rotation === 2 || rotation === 6) !== (name === 'sw_fence2');
-        return { image: alternate ? 'sw_fence_dir2.png' : 'sw_fence_dir4.png' };
-    }
-    return OFFICIAL_SNOWWAR_SPRITES[name] ?? null;
-};
-
-const loadSnowWarImage = (url: string): Promise<HTMLImageElement> => new Promise((resolve, reject) =>
-{
-    const image = new Image();
-    image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error(`Unable to load SnowStorm asset: ${url}`));
-    image.src = url;
-});
-
-// Draws Duckie's additive water tiles and a neutral fallback for newer editor
-// pieces that do not exist in the archived original asset library.
-const drawCustomProp = (context: CanvasRenderingContext2D, name: string, sx: number, sy: number, _rotation = 0): void =>
-{
-    const centerY = sy + TILE_HALF_H;
-
-    const size = CUSTOM_FLOOR_SIZES[name];
-    if (size)
-    {
-        const kind = name.includes('ice') ? 'ice' : name.includes('water') ? 'water' : 'stone';
-        for (let dx = 0; dx < size.w; dx++)
-        {
-            for (let dy = 0; dy < size.l; dy++)
-            {
-                const tsx = sx + ((dx - dy) * TILE_HALF_W);
-                const tsy = sy + ((dx + dy) * TILE_HALF_H);
-                drawFloorDiamond(context, tsx, tsy, kind);
-            }
-        }
-        return;
-    }
-
-    // Any other block / fence / obstacle: raised cube.
-    const height = name.includes('3') ? 26 : name.includes('2') ? 18 : 10;
-    const isIce = name.includes('ice');
-    context.beginPath();
-    context.moveTo(sx, centerY - height - TILE_HALF_H);
-    context.lineTo(sx + TILE_HALF_W, centerY - height);
-    context.lineTo(sx + TILE_HALF_W, centerY);
-    context.lineTo(sx, centerY + TILE_HALF_H);
-    context.lineTo(sx - TILE_HALF_W, centerY);
-    context.lineTo(sx - TILE_HALF_W, centerY - height);
-    context.closePath();
-    context.fillStyle = isIce ? '#bfe3f5' : '#cfd6dd';
-    context.fill();
-    context.strokeStyle = isIce ? '#8fc3de' : '#9aa5b0';
-    context.stroke();
-};
-
-const isFlatFloorProp = (name: string) => !!CUSTOM_FLOOR_SIZES[name];
-
-// v26 sprites use a ~30px isometric tile; the arena's authored tile is 24px.
-const OFFICIAL_SNOWWAR_SPRITE_SCALE = (TILE_HALF_W * 2) / 30;
-const PROP_BOX_W = 64;
-const PROP_BOX_H = 112;
-const PROP_ANCHOR_Y = 100;
-
-// Paint the original bitmap and its original shadow into a per-tile canvas.
-const ClassicPropSprite: FC<{ name: string; rotation: number; opacity?: number }> = ({ name, rotation, opacity }) =>
-{
-    const ref = useRef<HTMLCanvasElement>(null);
-    useEffect(() =>
-    {
-        const context = ref.current?.getContext('2d');
-        if (!context) return;
-
-        let cancelled = false;
-        const fallback = () =>
-        {
-            context.clearRect(0, 0, PROP_BOX_W, PROP_BOX_H);
-            drawCustomProp(context, name, PROP_BOX_W / 2, PROP_ANCHOR_Y, rotation);
-        };
-        const sprite = getOfficialSnowWarSprite(name, rotation);
-        if (!sprite)
-        {
-            fallback();
-            return;
-        }
-
-        const render = async () =>
-        {
-            try
-            {
-                const [image, shadow] = await Promise.all([
-                    loadSnowWarImage(getArenaPropAssetUrl(sprite.image)),
-                    sprite.shadow ? loadSnowWarImage(getArenaPropAssetUrl(sprite.shadow)) : Promise.resolve(null),
-                ]);
-                if (cancelled) return;
-
-                context.clearRect(0, 0, PROP_BOX_W, PROP_BOX_H);
-                context.imageSmoothingEnabled = false;
-                const baseY = PROP_ANCHOR_Y + TILE_HALF_H;
-                if (shadow)
-                {
-                    const shadowWidth = Math.round(shadow.naturalWidth * OFFICIAL_SNOWWAR_SPRITE_SCALE);
-                    const shadowHeight = Math.round(shadow.naturalHeight * OFFICIAL_SNOWWAR_SPRITE_SCALE);
-                    context.drawImage(
-                        shadow,
-                        Math.round((PROP_BOX_W - shadowWidth) / 2),
-                        Math.round(baseY + 4 - shadowHeight),
-                        shadowWidth,
-                        shadowHeight);
-                }
-
-                const width = Math.round(image.naturalWidth * OFFICIAL_SNOWWAR_SPRITE_SCALE);
-                const height = Math.round(image.naturalHeight * OFFICIAL_SNOWWAR_SPRITE_SCALE);
-                context.drawImage(
-                    image,
-                    Math.round((PROP_BOX_W - width) / 2),
-                    Math.round(baseY - height),
-                    width,
-                    height);
-            }
-            catch
-            {
-                if (!cancelled) fallback();
-            }
-        };
-        void render();
-        return () =>
-        {
-            cancelled = true;
-        };
-    }, [name, rotation]);
-    return <canvas ref={ref} width={PROP_BOX_W} height={PROP_BOX_H} className="snowwar-classic-prop-canvas" style={opacity != null ? { opacity } : undefined} />;
-};
-
-const TEAM_COLORS = ['#e64545', '#4577e6', '#3fb550', '#e6c245'];
-
-// How long (ms) an avatar holds the SnowWarThrow arm-out pose after throwing.
-const SNOWWAR_THROW_POSE_MS = 450;
-// Official AIR snowball height rendering: the simulated z (world units) maps
-// linearly to screen pixels exactly like room-engine z — roomZ = worldZ / 1600
-// (Tile.TILE_HALFWIDTH), drawn at 16px per z unit on the 32px game canvas.
-// That is worldZ / 100 screen px here. No per-trajectory baselines or caps: a
-// resting ball sits at z=3000 (hand height), quick throws fly flat there and
-// lobs follow the full parabola. The splash shares the mapping so flight and
-// impact never drift apart.
-const SNOWWAR_WORLD_Z_TO_PX = (TILE_HALF_W * ZOOM) / 1600;
-const snowballRise = (height: number): number => height * SNOWWAR_WORLD_Z_TO_PX;
-
-// Design base: the arena is authored for a 1920x1080 stage. Larger screens
-// centre this stage; smaller screens cap the viewport to the screen and follow
-// the player.
-const DESIGN_W = 1920;
-const DESIGN_H = 1080;
-
-// The official room-ad backdrops (Arctic Island, Dragon Top, Fight Night) are
-// fitted from SNOWWAR_OFFICIAL_BACKDROPS (api/snowwar/SnowWarBackdrops.ts): each
-// is drawn at the size whose painted tiles are 32px and pinned to its own tile
-// anchor. Their painted fields are off-centre in the artwork, so the stage is
-// built around the artwork instead of centring a 1920x1080 stage on the floor -
-// that left empty strips at the edges.
-
-// Camera dead zone: the avatar roams the central (1 - 2*DEADZONE) of the
-// viewport with the camera held still; only when it pushes into the outer
-// DEADZONE band near an edge does the camera ease back to re-centre it. This
-// keeps the background static most of the time (no per-step scroll, so jitter
-// stays invisible) and only follows when the avatar is about to leave the view.
-const CAMERA_DEADZONE = 0.2;
-const CAMERA_EASE = 0.15;
-
-interface EditItem { name: string; x: number; y: number; rotation: number; imageUrl: string; offsetZ: number; width?: number; length?: number; state: number; stateCount?: number; walkableHeight?: number }
-
-const SNOWWAR_EDITOR_MAX_ITEMS = 2048;
-
-interface EditorGesture
-{
-    mode: 'paint' | 'area';
-    start: SnowWarEditorTile;
-    end: SnowWarEditorTile;
-}
-
-// Editor preview walker: a purely client-side avatar you can stroll around the
-// arena while editing (no server / game simulation involved), to test the
-// layout. It steps one tile every SNOWWAR_EDITOR_STEP_MS.
-const SNOWWAR_EDITOR_STEP_MS = 260;
-
-interface EditorWalk { path: { x: number; y: number }[]; startMs: number; endDir: number }
-
-// Tile delta -> Habbo 8-direction (0 N .. 7 NW; +x = E, +y = S on the grid).
-const tileDirection = (dx: number, dy: number): number =>
-{
-    const sx = Math.sign(dx);
-    const sy = Math.sign(dy);
-    if (sx === 0 && sy > 0) return 4;
-    if (sx > 0 && sy > 0) return 3;
-    if (sx > 0 && sy === 0) return 2;
-    if (sx > 0 && sy < 0) return 1;
-    if (sx === 0 && sy < 0) return 0;
-    if (sx < 0 && sy < 0) return 7;
-    if (sx < 0 && sy === 0) return 6;
-    if (sx < 0 && sy > 0) return 5;
-    return 4;
-};
-
-// Breadth-first shortest walk over every non-void floor-plan height, 8-way but
-// never cutting a diagonal through a void corner. Returns the tile path
-// (including the start) or null when the target is void / unreachable.
-const findEditorPath = (rows: string[], from: { x: number; y: number }, to: { x: number; y: number }, width: number, height: number, blocked?: Set<number>): { x: number; y: number }[] | null =>
-{
-    const walkable = (x: number, y: number) => x >= 0 && y >= 0 && x < width && y < height && isSnowWarFloorTile(rows[y]?.charAt(x)) && !(blocked?.has((y * width) + x));
-    if (!walkable(from.x, from.y) || !walkable(to.x, to.y)) return null;
-    if (from.x === to.x && from.y === to.y) return [from];
-
-    const key = (x: number, y: number) => (y * width) + x;
-    const prev = new Map<number, number>();
-    const seen = new Set<number>([key(from.x, from.y)]);
-    const queue: { x: number; y: number }[] = [from];
-    const steps = [
-        { dx: 1, dy: 0 }, { dx: -1, dy: 0 }, { dx: 0, dy: 1 }, { dx: 0, dy: -1 },
-        { dx: 1, dy: 1 }, { dx: 1, dy: -1 }, { dx: -1, dy: 1 }, { dx: -1, dy: -1 },
-    ];
-
-    while (queue.length)
-    {
-        const cur = queue.shift();
-        if (cur.x === to.x && cur.y === to.y)
-        {
-            const path: { x: number; y: number }[] = [];
-            let cx = cur.x;
-            let cy = cur.y;
-            let k = key(cx, cy);
-            for (;;)
-            {
-                path.unshift({ x: cx, y: cy });
-                if (cx === from.x && cy === from.y) break;
-                k = prev.get(k);
-                cx = k % width;
-                cy = Math.floor(k / width);
-            }
-            return path;
-        }
-        for (const s of steps)
-        {
-            const nx = cur.x + s.dx;
-            const ny = cur.y + s.dy;
-            if (!walkable(nx, ny)) continue;
-            // No diagonal corner-cutting: both orthogonal neighbours must be open.
-            if (s.dx !== 0 && s.dy !== 0 && (!walkable(cur.x + s.dx, cur.y) || !walkable(cur.x, cur.y + s.dy))) continue;
-            const nk = key(nx, ny);
-            if (seen.has(nk)) continue;
-            seen.add(nk);
-            prev.set(nk, key(cur.x, cur.y));
-            queue.push({ x: nx, y: ny });
-        }
-    }
-    return null;
-};
-
-// Placeable classnames for the in-arena editor, mirroring the server's
-// SnowWarItemProperties registry.
-const EDITOR_PALETTE = [
-    'sw_tree1', 'sw_tree2', 'sw_tree3', 'sw_tree4',
-    'block_basic', 'block_basic2', 'block_basic3', 'block_small',
-    'block_ice', 'block_ice2',
-    'block_arch1', 'block_arch2', 'block_arch3',
-    'block_arch1b', 'block_arch2b', 'block_arch3b',
-    'block_water1', 'block_water2', 'block_water3',
-    'obst_snowman', 'obst_duck', 'sw_fence', 'sw_fence2',
-];
-
-/** AIR projectile caps, expressed in world coordinates like the emulator. */
-const isThrowInRange = (fromX: number, fromY: number, toX: number, toY: number, trajectory: number) =>
-{
-    const maxRange = trajectory === TRAJECTORY_QUICK
-        ? QUICK_THROW_MAX_RANGE_WORLD
-        : trajectory === TRAJECTORY_SHORT_LOB
-            ? SHORT_LOB_MAX_RANGE_WORLD
-            : LONG_LOB_MAX_RANGE_WORLD;
-    const dx = toX - fromX;
-    const dy = toY - fromY;
-    return ((dx * dx) + (dy * dy)) <= (maxRange * maxRange);
-};
-
-/** Original AIR modifier mapping; opponent clicks default to adaptive aim. */
-const getAirTrajectory = (altKey: boolean, shiftKey: boolean, opponent: boolean): number | null =>
-{
-    if (altKey && shiftKey) return TRAJECTORY_SHORT_LOB;
-    if (altKey) return TRAJECTORY_LONG_LOB;
-    if (shiftKey) return TRAJECTORY_QUICK;
-    return opponent ? TRAJECTORY_DEFAULT : null;
-};
-
-/** Exact isometric direction mapping from AIR's KeyboardControl. */
-const getKeyboardDirection = (keys: Set<string>): { x: number; y: number } | null =>
-{
-    if (keys.has('ArrowUp') && keys.has('ArrowLeft')) return { x: -1, y: 0 };
-    if (keys.has('ArrowUp') && keys.has('ArrowRight')) return { x: 0, y: -1 };
-    if (keys.has('ArrowDown') && keys.has('ArrowLeft')) return { x: 0, y: 1 };
-    if (keys.has('ArrowDown') && keys.has('ArrowRight')) return { x: 1, y: 0 };
-    if (keys.has('ArrowUp')) return { x: -1, y: -1 };
-    if (keys.has('ArrowDown')) return { x: 1, y: 1 };
-    if (keys.has('ArrowLeft')) return { x: -1, y: 1 };
-    if (keys.has('ArrowRight')) return { x: 1, y: -1 };
-
-    const letterDirections: [string, number, number][] = [
-        ['KeyQ', -1, 0], ['KeyW', -1, -1], ['KeyE', 0, -1],
-        ['KeyA', -1, 1], ['KeyD', 1, -1],
-        ['KeyZ', 0, 1], ['KeyX', 1, 1], ['KeyC', 1, 0],
-    ];
-    for (const [code, x, y] of letterDirections)
-    {
-        if (keys.has(code)) return { x, y };
-    }
-    return null;
-};
-
-/** Classic SnowWar props drawn as canvas shapes; everything else is furni. */
-const isClassicItem = (name: string) =>
-    name.startsWith('sw_') || name.startsWith('block_') || name.startsWith('obst_') || name.startsWith('snowball_machine');
+import { EditItem, EditorGesture, EditorWalk, findEditorPath, SNOWWAR_EDITOR_MAX_ITEMS, SNOWWAR_EDITOR_STEP_MS, tileDirection } from './SnowWarArenaEditor';
+import { getAirTrajectory, getKeyboardDirection, isClassicItem, isThrowInRange } from './SnowWarArenaInput';
+import { CAMERA_DEADZONE, CAMERA_EASE, CUSTOM_FLOOR_SIZES, DESIGN_H, DESIGN_W, drawCustomProp, getHudAssetUrl, getOfficialSnowWarAssetUrl, isFlatFloorProp, localizeWithFallback, PROP_ANCHOR_Y, PROP_BOX_W, snowballRise, SNOWWAR_FURNI_SCALE, SNOWWAR_GAME_SPRITE_SCALE, SNOWWAR_THROW_POSE_MS, TEAM_COLORS, TILE_HALF_H, TILE_HALF_W, ZOOM, formatSnowWarClock } from './SnowWarArenaScene';
+import { SnowWarClassicPropSprite } from './SnowWarClassicPropSprite';
 
 export const SnowWarArenaView: FC = () =>
 {
@@ -532,8 +66,27 @@ export const SnowWarArenaView: FC = () =>
         stopEditing,
         sendChat,
         requestFullStatus,
-    } = useSnowWar();
-    const { showConfirm = null } = useNotification();
+    } = useSnowWar(
+        'phase',
+        'levelData',
+        'secondsLeft',
+        'preparingSeconds',
+        'preparingEndsAt',
+        'chatMessages',
+        'simulation',
+        'editing',
+        'walkTo',
+        'throwAtLocation',
+        'throwAtPlayer',
+        'createSnowball',
+        'exitGame',
+        'startEditing',
+        'saveArena',
+        'stopEditing',
+        'sendChat',
+        'requestFullStatus'
+    );
+    const { showConfirm = null } = useNotificationActions();
 
     // Official client asks before leaving a running match (losing it and the
     // short block on new games are explained in the dialog).
@@ -1599,12 +1152,6 @@ export const SnowWarArenaView: FC = () =>
         return [...scores.entries()].sort((a, b) => a[0] - b[0]);
     }, [simulation, simulation.subturnCount]);
 
-    const formatClock = (totalSeconds: number) =>
-    {
-        const minutes = Math.floor(Math.max(0, totalSeconds) / 60);
-        const seconds = Math.max(0, totalSeconds) % 60;
-        return `${minutes}:${seconds.toString().padStart(2, '0')}`;
-    };
     const redScore = teamScores.find(([teamId]) => teamId === 0)?.[1] ?? 0;
     const blueScore = teamScores.find(([teamId]) => teamId === 1)?.[1] ?? 0;
     const healthFrame = Math.max(0, Math.min(5, ownAvatar?.health ?? 0));
@@ -1643,303 +1190,55 @@ export const SnowWarArenaView: FC = () =>
         <NativeTextTree>
             <div className="snowwar-arena">
                 {editing ? (
-                    <div className="snowwar-hud snowwar-hud--editor">
-                        <div className="snowwar-hud__clock">{formatClock(secondsLeft)}</div>
-                        <div className="snowwar-hud__actions">
-                            <input
-                                type="text"
-                                className="snowwar-hud__arena-name"
-                                value={editorArenaName}
-                                maxLength={64}
-                                aria-label={localizeWithFallback('snowwar.editor.name', 'Arena name')}
-                                onChange={event => setEditorArenaName(event.target.value)}
-                            />
-                            <BaseButton type="button" className="snowwar-button" onClick={() => saveEditor()}>
-                                {localizeWithFallback('snowwar.editor.publish', 'Publish arena')}
-                            </BaseButton>
-                            <BaseButton type="button" className="snowwar-button snowwar-button--danger" onClick={() => stopEditing()}>
-                                {localizeWithFallback('snowwar.editor.exit', 'Exit editor')}
-                            </BaseButton>
-                        </div>
-                    </div>
+                    <SnowWarEditorHud
+                        arenaName={editorArenaName}
+                        clock={formatSnowWarClock(secondsLeft)}
+                        onArenaNameChange={setEditorArenaName}
+                        onExit={() => stopEditing()}
+                        onPublish={() => saveEditor()}
+                    />
                 ) : (
-                    <div className="snowwar-official-hud">
-                        {/* AIR snowwar_exit: the ui_exit_up / ui_exit_down bitmap button, no caption. */}
-                        <Hint content={localizeWithFallback('snowwar.exit.title', 'Leave game?')}>
-                            <BaseButton
-                                aria-label={localizeWithFallback('snowwar.exit.title', 'Leave game?')}
-                                className="snowwar-official-hud__quit"
-                                style={{ '--exit-up': `url(${getHudAssetUrl('ui_exit_up')})`, '--exit-down': `url(${getHudAssetUrl('ui_exit_down')})` } as CSSProperties}
-                                type="button"
-                                onClick={confirmExitGame}
-                            />
-                        </Hint>
-
-                        {ownAvatar && (
-                            <>
-                                <div
-                                    className="snowwar-official-hud__ammo"
-                                    title={localizeWithFallback('snowwar.hud.snowballs', 'Snowball inventory')}
-                                >
-                                    <img
-                                        alt=""
-                                        className="snowwar-official-hud__ammo-bg"
-                                        draggable={false}
-                                        src={getHudAssetUrl('ui_ball_indicator_bg')}
-                                    />
-                                    {Array.from({ length: INITIAL_SNOWBALL_COUNT }, (_, index) => (
-                                        <img
-                                            key={index}
-                                            alt=""
-                                            className="snowwar-official-hud__ammo-ball"
-                                            draggable={false}
-                                            src={getHudAssetUrl('ui_ball')}
-                                            style={{ top: 10 + (index * 37), visibility: index < ownAvatar.snowballCount ? 'visible' : 'hidden' }}
-                                        />
-                                    ))}
-                                    {/* AIR SnowWarUI: ui_no_balls_ flashes while empty, load_ spins while making a ball. */}
-                                    {(ownAvatar.snowballCount === 0) && (ownAvatar.activityState !== SNOWWAR_STATE_CREATING) && (
-                                        <img
-                                            alt=""
-                                            className="snowwar-official-hud__ammo-empty"
-                                            draggable={false}
-                                            src={getHudAssetUrl(`ui_no_balls_${getPingPongFrame(frameNow, 4, 75)}`)}
-                                        />
-                                    )}
-                                    {(ownAvatar.activityState === SNOWWAR_STATE_CREATING) && (
-                                        <img
-                                            alt=""
-                                            className="snowwar-official-hud__ammo-loading"
-                                            draggable={false}
-                                            src={getHudAssetUrl(`load_${getLoopFrame(frameNow, 8)}`)}
-                                        />
-                                    )}
-                                    <Hint content={localizeWithFallback('snowwar.make_snowball', 'Scoop up a snowball')}><BaseButton aria-label={localizeWithFallback('snowwar.make_snowball', 'Scoop up a snowball')}
-                                        type="button"
-                                        className="snowwar-official-hud__make-ball"
-                                        disabled={phase !== 'playing' || ownAvatar.snowballCount >= INITIAL_SNOWBALL_COUNT}
-                                        onClick={() => createSnowball()}
-                                    /></Hint>
-                                </div>
-
-                                <div
-                                    className="snowwar-official-hud__personal"
-                                    title={localizeWithFallback('snowwar.hud.health', 'Energy and personal score')}
-                                >
-                                    <img
-                                        alt=""
-                                        className="snowwar-official-hud__personal-bg"
-                                        draggable={false}
-                                        src={getHudAssetUrl('ui_me_bg')}
-                                    />
-                                    <img
-                                        alt=""
-                                        className="snowwar-official-hud__health"
-                                        draggable={false}
-                                        src={getHudAssetUrl(`ui_me_health_${healthFrame}`)}
-                                    />
-                                    <div className="snowwar-official-hud__head">
-                                        <LayoutAvatarImageView
-                                            compactHead
-                                            compactHeadPadding={0}
-                                            compactHeadSize={52}
-                                            direction={2}
-                                            figure={ownAvatar.figure}
-                                            gender={ownAvatar.gender}
-                                            headOnly
-                                        />
-                                    </div>
-                                    {(scoreFlashFrame > 0) && (
-                                        <img
-                                            alt=""
-                                            className="snowwar-official-hud__score-flash"
-                                            draggable={false}
-                                            src={getHudAssetUrl(`${scoreFlash.plus ? 'ui_me_plus_' : 'ui_me_minus_'}${scoreFlashFrame}`)}
-                                        />
-                                    )}
-                                    <div className="snowwar-official-hud__personal-score">{ownAvatar.score}</div>
-                                </div>
-                            </>
-                        )}
-
-                        <div className="snowwar-official-hud__scores">
-                            <img
-                                alt=""
-                                className="snowwar-official-hud__scores-bg"
-                                draggable={false}
-                                src={getHudAssetUrl('ui_timer_and_points')}
-                            />
-                            {/* AIR snowwar_team_scores / snowwar_timer: white over UbuntuThick strokes. */}
-                            <div className="snowwar-official-hud__score snowwar-official-hud__score--blue"><SnowWarStrokeText stroke="#1077ac" text={blueScore} /></div>
-                            <div className="snowwar-official-hud__score snowwar-official-hud__score--red"><SnowWarStrokeText stroke="#fd6859" text={redScore} /></div>
-                            <div className="snowwar-official-hud__timer"><SnowWarStrokeText stroke="#1077ac" text={formatClock(secondsLeft)} /></div>
-                            <div className="snowwar-official-hud__time-label">{localizeWithFallback('snowwar.hud.time_left', 'Time left')}</div>
-                        </div>
-
-                        {levelData.canEditRoom && (
-                            <BaseButton type="button" className="snowwar-button snowwar-official-hud__edit" onClick={() => startEditing()}>
-                                {localizeWithFallback('snowwar.editor.build_custom', 'Build Custom Arena')}
-                            </BaseButton>
-                        )}
-                    </div>
+                    <SnowWarOfficialHud
+                        blueScore={blueScore}
+                        canEditRoom={levelData.canEditRoom}
+                        clock={formatSnowWarClock(secondsLeft)}
+                        frameNow={frameNow}
+                        healthFrame={healthFrame}
+                        ownAvatar={ownAvatar}
+                        phase={phase}
+                        redScore={redScore}
+                        scoreFlash={scoreFlash}
+                        scoreFlashFrame={scoreFlashFrame}
+                        onCreateSnowball={() => createSnowball()}
+                        onExit={confirmExitGame}
+                        onStartEditing={() => startEditing()}
+                    />
                 )}
 
                 {editing && (
-                    <div className="snowwar-editor">
-                        <div className="snowwar-editor__title">
-                            <span className="snowwar-editor__title-ball" />
-                            {localizeWithFallback('snowwar.editor.title', 'SnowStorm Arena Workshop')}
-                        </div>
-                        <div className="snowwar-editor__hint">
-                            {localizeWithFallback('snowwar.editor.hint', 'Pick a piece, floor tile, or hotel furni and build directly on the arena. Select / Move and Edit let you refine placed pieces; Walk tests the finished routes.')}
-                        </div>
-                        <div className="snowwar-editor__shortcuts">
-                            <span><kbd>Ctrl / ⌘</kbd> {localizeWithFallback('octane.game_center.drag', '+ drag')} <b>{localizeWithFallback('octane.game_center.paint_line', 'Paint line')}</b></span>
-                            <span><kbd>Shift</kbd> {localizeWithFallback('octane.game_center.drag', '+ drag')} <b>{localizeWithFallback('octane.game_center.fill_area', 'Fill area')}</b></span>
-                        </div>
-                        {/* Function controls (modes + tools), grouped and separated
-                            from the furni palette below - these are actions, not furni. */}
-                        <div className="snowwar-editor__tools snowwar-editor__tools--modes">
-                            <BaseButton
-                                type="button"
-                                className={'snowwar-editor__chip' + (paletteSel === null ? ' snowwar-editor__chip--active' : '')}
-                                onClick={() => setPaletteSel(null)}
-                            >
-                                {localizeWithFallback('snowwar.editor.select', 'Select / Move')}
-                            </BaseButton>
-                            <BaseButton
-                                type="button"
-                                className={'snowwar-editor__chip' + (paletteSel === 'edit' ? ' snowwar-editor__chip--active' : '')}
-                                onClick={() => setPaletteSel('edit')}
-                            >
-                                {localizeWithFallback('snowwar.editor.edit', 'Edit')}
-                            </BaseButton>
-                            <BaseButton
-                                type="button"
-                                className={'snowwar-editor__chip' + (paletteSel === 'walk' ? ' snowwar-editor__chip--active' : '')}
-                                onClick={() => { setPaletteSel('walk'); setSelectedIndex(-1); }}
-                            >
-                                {localizeWithFallback('snowwar.editor.walk', 'Walk')}
-                            </BaseButton>
-                            <BaseButton type="button" className="snowwar-button snowwar-button--danger" onClick={() => clearAllItems()}>
-                                {localizeWithFallback('snowwar.editor.clear', 'Clear all furni')}
-                            </BaseButton>
-                        </div>
-                        <div className="snowwar-editor__floor-plan">
-                            <div className="snowwar-editor__floor-plan-heading">
-                                <strong>{localizeWithFallback('snowwar.editor.floor_plan', 'Floor plan')}</strong>
-                                <span>{walkableTileCount} {localizeWithFallback('snowwar.editor.walkable_tiles', 'walkable tiles')}</span>
-                            </div>
-                            <div className="snowwar-editor__hint">
-                                {localizeWithFallback('snowwar.editor.floor_plan_hint', 'Open the full floor plan editor to shape the playable snowfield with its canvas, height tools, selection, undo and redo.')}
-                            </div>
-                            <div className="snowwar-editor__tools">
-                                <BaseButton type="button" className="snowwar-button" onClick={() => setFloorplanEditorVisible(true)}>
-                                    {localizeWithFallback('snowwar.editor.floor_open', 'Edit floor plan')}
-                                </BaseButton>
-                            </div>
-                        </div>
-                        {EDITOR_PALETTE.length > 0 && (
-                            <div className="snowwar-editor__palette">
-                                {EDITOR_PALETTE.map(name => (
-                                    <BaseButton
-                                        key={name}
-                                        type="button"
-                                        className={'snowwar-editor__chip' + (paletteSel === name ? ' snowwar-editor__chip--active' : '')}
-                                        onClick={() => { setPaletteSel(prev => prev === name ? null : name); setSelectedIndex(-1); setHoverTile(null); }}
-                                    >
-                                        {name.replace('block_', '').replace('obst_', '').replace('sw_', '')}
-                                    </BaseButton>
-                                ))}
-                            </div>
-                        )}
-                        <input
-                            type="text"
-                            className="snowwar-editor__search"
-                            value={furniSearch}
-                            placeholder={localizeWithFallback('snowwar.editor.furni_search', 'Search furniture to place...')}
-                            onChange={event => setFurniSearch(event.target.value)}
-                        />
-                        {furniMatches.length > 0 && (
-                            <div className="snowwar-editor__palette snowwar-editor__palette--furni">
-                                {furniMatches.map(furni => (
-                                    <Hint key={furni.id} content={furni.className}><BaseButton
-                                        type="button"
-                                        className={'snowwar-editor__chip' + (paletteSel === furni.className ? ' snowwar-editor__chip--active' : '')}
-                                        onClick={() => { setPaletteSel(prev => prev === furni.className ? null : furni.className); setSelectedIndex(-1); setHoverTile(null); }}
-                                    >
-                                        {(furni.name && furni.name.trim()) || furni.className}
-                                    </BaseButton></Hint>
-                                ))}
-                            </div>
-                        )}
-                        {placingFurni && (
-                            <div className="snowwar-editor__preview">
-                                <span className="snowwar-editor__preview-label">{localizeWithFallback('snowwar.editor.placing', 'Placing')}:</span>
-                                <LayoutFurniImageView direction={2} productClassId={placingFurni.id} productType="s" style={{ transform: 'scale(0.5)' }} />
-                                <span>{(placingFurni.name && placingFurni.name.trim()) || paletteSel}</span>
-                            </div>
-                        )}
-                        {selectedItem && (
-                            <div className="snowwar-editor__selected">
-                                <div className="snowwar-editor__preview">
-                                    {selectedFurni
-                                        ? <LayoutFurniImageView direction={selectedItem.rotation} productClassId={selectedFurni.id} productType="s" state={selectedItem.state ?? 0} style={{ transform: 'scale(0.5)' }} />
-                                        : <div className="snowwar-furni__fallback" />}
-                                    <span>{(selectedFurni?.name && selectedFurni.name.trim()) || selectedItem.name}</span>
-                                </div>
-                                <div className="snowwar-editor__tools">
-                                    <BaseButton type="button" className="snowwar-button" onClick={() => rotateSelected()}>
-                                        {localizeWithFallback('snowwar.editor.rotate', 'Rotate')}
-                                    </BaseButton>
-                                    <BaseButton type="button" className="snowwar-button snowwar-button--danger" onClick={() => deleteSelected()}>
-                                        {localizeWithFallback('snowwar.editor.delete', 'Delete')}
-                                    </BaseButton>
-                                </div>
-                                {!selectedItem.imageUrl && selectedStateMax > 0 && (
-                                    <div className="snowwar-editor__state">
-                                        <span>{localizeWithFallback('snowwar.editor.state', 'State')}</span>
-                                        <BaseButton
-                                            type="button"
-                                            className="snowwar-button snowwar-button--icon"
-                                            disabled={(selectedItem.state ?? 0) <= 0}
-                                            onClick={() => cycleState(-1)}>
-                                            &#8722;
-                                        </BaseButton>
-                                        <span className="snowwar-editor__state-value">
-                                            {(selectedItem.state ?? 0)}{selectedStateCount ? ` / ${selectedStateMax}` : ''}
-                                        </span>
-                                        <BaseButton
-                                            type="button"
-                                            className="snowwar-button snowwar-button--icon"
-                                            disabled={(selectedItem.state ?? 0) >= selectedStateMax}
-                                            onClick={() => cycleState(1)}>
-                                            +
-                                        </BaseButton>
-                                    </div>
-                                )}
-                            </div>
-                        )}
-
-                        <div className="snowwar-editor__selected">
-                            <div className="snowwar-editor__field snowwar-editor__field--stack">
-                                <span>{localizeWithFallback('snowwar.editor.bg', 'Arena background (ads_bg)')}</span>
-                                <input
-                                    type="text"
-                                    className="snowwar-editor__search"
-                                    value={backdropItem?.imageUrl ?? ''}
-                                    placeholder={localizeWithFallback('snowwar.editor.bg_url', 'Full-screen background image URL...')}
-                                    onChange={event => setBackdropUrl(event.target.value)}
-                                />
-                            </div>
-                            {backdropItem && (
-                                <label className="snowwar-editor__field">
-                                    {localizeWithFallback('snowwar.editor.overlay', 'Overlay floor tiles (hide tiles behind image)')}
-                                    <Checkbox checked={(backdropItem.offsetZ ?? 0) > 0} onCheckedChange={(nextChecked) => setBackdropOffsetZ(nextChecked ? 1 : 0)} />
-                                </label>
-                            )}
-                        </div>
-                    </div>
+                    <SnowWarArenaEditorPanel
+                        backdropItem={backdropItem}
+                        furniMatches={furniMatches}
+                        furniSearch={furniSearch}
+                        paletteSel={paletteSel}
+                        placingFurni={placingFurni}
+                        selectedFurni={selectedFurni}
+                        selectedItem={selectedItem}
+                        selectedStateCount={selectedStateCount}
+                        selectedStateMax={selectedStateMax}
+                        walkableTileCount={walkableTileCount}
+                        onBackdropOffsetZ={setBackdropOffsetZ}
+                        onBackdropUrl={setBackdropUrl}
+                        onClearAll={() => clearAllItems()}
+                        onCycleState={cycleState}
+                        onDelete={() => deleteSelected()}
+                        onFurniSearch={setFurniSearch}
+                        onOpenFloorplan={() => setFloorplanEditorVisible(true)}
+                        onPaletteSelect={setPaletteSel}
+                        onResetHover={() => setHoverTile(null)}
+                        onRotate={() => rotateSelected()}
+                        onSelectIndex={setSelectedIndex}
+                    />
                 )}
                 {editing && floorplanEditorVisible && (
                     <FloorplanEditorView
@@ -2255,7 +1554,7 @@ export const SnowWarArenaView: FC = () =>
                                         data-snowwar-y={item.y}
                                         style={{ left: screenX - (PROP_BOX_W / 2), top: screenY - PROP_ANCHOR_Y, zIndex: 100 + Math.round(screenY + TILE_HALF_H) }}
                                     >
-                                        <ClassicPropSprite name={item.name} rotation={item.rotation} />
+                                        <SnowWarClassicPropSprite name={item.name} rotation={item.rotation} />
                                     </div>
                                 );
                             })}
@@ -2268,7 +1567,7 @@ export const SnowWarArenaView: FC = () =>
                                     className="snowwar-classic-prop"
                                     style={{ left: screenX - (PROP_BOX_W / 2), top: screenY - PROP_ANCHOR_Y, zIndex: 100 + Math.round(screenY + TILE_HALF_H) }}
                                 >
-                                    <ClassicPropSprite name={paletteSel} rotation={0} opacity={0.55} />
+                                    <SnowWarClassicPropSprite name={paletteSel} rotation={0} opacity={0.55} />
                                 </div>
                             );
                         })()}

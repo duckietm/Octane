@@ -22,7 +22,7 @@ import {
 import { useCallback, useState } from 'react';
 import { IsAnyRoomController, IsOwnerOfFurniture, LocalizeText, NotificationAlertType, NotificationBubbleType, SendMessageComposer } from '../../../../api';
 import { useMessageEvent, useOctaneEvent } from '../../../events';
-import { useNotification } from '../../../notification';
+import { useNotificationActions } from '../../../notification';
 import { useFurniRemovedEvent } from '../../engine';
 import { useRoom } from '../../useRoom';
 
@@ -32,8 +32,8 @@ const useFurniturePlaylistEditorWidgetState = () => {
     const [currentPlayingIndex, setCurrentPlayingIndex] = useState(-1);
     const [diskInventory, setDiskInventory] = useState<IAdvancedMap<number, number>>(new AdvancedMap());
     const [playlist, setPlaylist] = useState<ISongInfo[]>([]);
-    const { roomSession = null } = useRoom();
-    const { showSingleBubble = null, simpleAlert = null } = useNotification();
+    const { roomSession = null } = useRoom('roomSession');
+    const { showSingleBubble = null, simpleAlert = null } = useNotificationActions();
 
     const onClose = () => {
         setObjectId(-1);

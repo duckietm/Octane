@@ -2,17 +2,15 @@ import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { useNavigatorStore } from './useNavigatorStore';
 
 export const useNavigatorData = () => {
-    const { categories, eventCategories, topLevelContext, topLevelContexts, navigatorSearches, navigatorData, liftedRooms } = useSharedHook(useNavigatorStore);
-
-    return {
-        categories,
-        eventCategories,
-        topLevelContext,
-        topLevelContexts,
-        navigatorSearches,
-        navigatorData,
-        liftedRooms
-    };
+    return useSharedHook(useNavigatorStore, (state) => ({
+        categories: state.categories,
+        eventCategories: state.eventCategories,
+        topLevelContext: state.topLevelContext,
+        topLevelContexts: state.topLevelContexts,
+        navigatorSearches: state.navigatorSearches,
+        navigatorData: state.navigatorData,
+        liftedRooms: state.liftedRooms
+    }));
 };
 
 registerSharedHook(useNavigatorStore);

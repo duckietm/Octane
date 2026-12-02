@@ -49,7 +49,12 @@ const splitStringData = (value: string) => {
 const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 export const WiredExtraTextOutputUsernameView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes'
+    );
     const [placeholderName, setPlaceholderName] = useState(DEFAULT_PLACEHOLDER_NAME);
     const [placeholderType, setPlaceholderType] = useState(TYPE_SINGLE);
     const [delimiter, setDelimiter] = useState(DEFAULT_DELIMITER);

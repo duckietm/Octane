@@ -43,7 +43,7 @@ vi.mock('../../../api', () => ({
 
 vi.mock('../../../hooks', () => ({
     useCamera: () => mocks.camera,
-    useNotification: () => ({ simpleAlert: mocks.simpleAlert }),
+    useNotificationActions: () => ({ simpleAlert: mocks.simpleAlert }),
     useRoom: () => ({ roomBackgroundColor: 0 })
 }));
 

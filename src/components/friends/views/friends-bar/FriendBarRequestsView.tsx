@@ -23,7 +23,7 @@ export const FriendBarRequestsView: FC = () => {
         requestResponseAll = null,
         isFriendListFull = null,
         showFriendListFullAlert = null
-    } = useFriends();
+    } = useFriends('requests', 'requestResponse', 'requestResponseAll', 'isFriendListFull', 'showFriendListFullAlert');
 
     useEffect(() => {
         const onClick = (event: MouseEvent) => {

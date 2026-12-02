@@ -31,7 +31,7 @@ vi.mock('../../../events', () => ({
 }));
 
 vi.mock('../../../inventory', () => ({ useInventoryFurni: () => ({}) }));
-vi.mock('./../../../notification', () => ({ useNotification: () => ({}) }));
+vi.mock('./../../../notification', () => ({ useNotificationActions: () => ({}) }));
 
 import { CraftingRecipeEvent } from '@octane/renderer';
 import { useFurnitureCraftingWidget } from './useFurnitureCraftingWidget';

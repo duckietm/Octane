@@ -79,7 +79,7 @@ vi.mock('../../../../hooks', async () => {
 
     return {
         useHelp: () => ({ report: (...args: unknown[]) => mocks.reports.push(args) }),
-        useNotification: () => ({ simpleAlert: vi.fn() }),
+        useNotificationActions: () => ({ simpleAlert: vi.fn() }),
         // The newest handler of every mounted view, by event class.
         useMessageEvent: (type: unknown, handler: (event: unknown) => void) => {
             const latest = useRef(handler);

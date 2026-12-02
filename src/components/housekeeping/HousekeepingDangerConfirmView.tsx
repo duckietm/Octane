@@ -11,7 +11,7 @@ import { NativeTextTree } from '../../common/native-text/NativeTextTree';
  * type the target before the confirm button unlocks.
  */
 export const HousekeepingDangerConfirmView: FC = () => {
-    const { dangerRequest, setDangerRequest } = useHousekeepingStore();
+    const { dangerRequest, setDangerRequest } = useHousekeepingStore('dangerRequest', 'setDangerRequest');
     const [typed, setTyped] = useState('');
 
     if (!dangerRequest) return null;

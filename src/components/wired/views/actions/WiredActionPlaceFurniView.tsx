@@ -12,7 +12,7 @@ const MODE_THIS_TILE = 0;
 const MODE_STORED_XY = 1;
 
 export const WiredActionPlaceFurniView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null } = useWired();
+    const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
     const [baseItemId, setBaseItemId] = useState<number>(0);
     const [quantity, setQuantity] = useState<number>(1);
     const [placementMode, setPlacementMode] = useState<number>(MODE_THIS_TILE);

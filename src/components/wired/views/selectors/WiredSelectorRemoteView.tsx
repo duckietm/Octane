@@ -18,7 +18,7 @@ const MAX_PICK_COUNT = 20;
 export const WiredSelectorRemoteView: FC<{}> = () => {
     const [intersect, setIntersect] = useState(false);
     const [pickCount, setPickCount] = useState(0);
-    const { trigger = null, setIntParams = null } = useWired();
+    const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
 
     useEffect(() => {
         if (!trigger) return;

@@ -31,6 +31,16 @@ describe('applyUserBadgesUpdate', () => {
         expect(applyUserBadgesUpdate(state, event)).toBe(state);
     });
 
+    it('takes a badge moved to another slot, though the codes read alike without the gaps', () => {
+        const state = buildAvatarInfoUser({ webID: 42, badges: ['', 'TAIL'] });
+        const event = { userId: 42, badges: ['TAIL', ''] } as any;
+
+        const next = applyUserBadgesUpdate(state, event) as AvatarInfoUser;
+
+        expect(next).not.toBe(state);
+        expect(next.badges).toEqual(['TAIL', '']);
+    });
+
     it('returns the same reference when state is null', () => {
         const event = { userId: 42, badges: ['a'] } as any;
 

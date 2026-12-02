@@ -28,7 +28,7 @@ const COPY_CONFIRM_MS = 1600;
  *   `http://` deployment.
  */
 export const HousekeepingPasswordReveal: FC = () => {
-    const { passwordReveal, clearPasswordReveal } = useHousekeepingStore();
+    const { passwordReveal, clearPasswordReveal } = useHousekeepingStore('passwordReveal', 'clearPasswordReveal');
     const [copyState, setCopyState] = useState<'idle' | 'ok' | 'fail'>('idle');
 
     // Reset the "copied!" visual whenever a new reveal lands so the

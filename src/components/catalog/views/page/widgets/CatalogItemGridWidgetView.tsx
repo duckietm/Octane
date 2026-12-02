@@ -91,7 +91,7 @@ export const CatalogItemGridWidgetView: FC<CatalogItemGridWidgetViewProps> = (pr
                 : [...visibleMixedEntries, ...mixedLayout.entries.filter((entry) => entry.index === dragIndex)],
         [visibleMixedEntries, mixedLayout, dragIndex]
     );
-    const { isVisible: inventoryVisible = false } = useInventoryFurni();
+    const { isVisible: inventoryVisible = false } = useInventoryFurni('isVisible');
 
     // A deep link (the infostand's "buy", a `catalog/open/offerId/…` link) selected an offer of this page: bring it
     // into view. Declared after the page's scroll reset, so it wins over it; handled once per request.

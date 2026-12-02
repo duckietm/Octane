@@ -9,7 +9,7 @@ import { Radio } from '../../../../common/Radio';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 export const WiredActionToggleFurniStateView: FC<{}> = (props) => {
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [toggleType, setToggleType] = useState<number>(() => trigger?.intData?.[0] ?? 0);
     const [furniSource, setFurniSource] = useState<number>(() => slotFurniSource(trigger));
 

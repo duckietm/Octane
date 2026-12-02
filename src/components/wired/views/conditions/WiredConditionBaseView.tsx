@@ -38,7 +38,7 @@ export const WiredConditionBaseView: FC<PropsWithChildren<WiredConditionBaseView
         showSelection = true,
         showQuantifier = true
     } = props;
-    const { trigger = null } = useWired();
+    const { trigger = null } = useWired('trigger');
 
     const onSave = () => save && save();
 

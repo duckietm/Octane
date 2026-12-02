@@ -15,7 +15,7 @@ const actions = vi.hoisted(() => ({
 }));
 
 vi.mock('../../../../hooks/rooms/widgets/useWiredLinkActions', () => actions);
-vi.mock('../../../../hooks', async (orig) => ({ ...(await orig<Record<string, unknown>>()), useNotification: () => ({ showConfirm: actions.showConfirm }) }));
+vi.mock('../../../../hooks', async (orig) => ({ ...(await orig<Record<string, unknown>>()), useNotificationActions: () => ({ showConfirm: actions.showConfirm }) }));
 
 import { useWiredLinkStore } from '../../../../hooks/rooms/widgets/useWiredLinkState';
 import { useHandheldStore } from '../../../../state/handheldStore';

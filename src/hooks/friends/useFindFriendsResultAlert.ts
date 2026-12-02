@@ -2,11 +2,11 @@ import { registerSharedHook } from '@/state/useSharedHook';
 import { FindFriendsProcessResultEvent } from '@octane/renderer';
 import { localizeWithFallback } from '../../api';
 import { useMessageEvent } from '../events';
-import { useNotification } from '../notification';
+import { useNotificationActions } from '../notification';
 
 /** The outcome of "Find new friends", as the official friend bar reports it: found a room to go to, or none. */
 const useFindFriendsResultAlertState = () => {
-    const { simpleAlert = null } = useNotification();
+    const { simpleAlert = null } = useNotificationActions();
 
     useMessageEvent<FindFriendsProcessResultEvent>(FindFriendsProcessResultEvent, (event) => {
         const success = event.getParser().success;

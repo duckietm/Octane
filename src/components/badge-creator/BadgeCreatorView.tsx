@@ -14,7 +14,7 @@ import {
 import { Button, Column, Flex, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { Hint } from '../../common/Tooltip';
-import { useNotification } from '../../hooks';
+import { useNotificationActions } from '../../hooks';
 import '../../css/badge-creator/BadgeCreatorView.css';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { DraggableWindow } from '../../common/draggable-window';
@@ -219,7 +219,7 @@ export const BadgeCreatorView: FC<{}> = () => {
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-    const { showConfirm } = useNotification();
+    const { showConfirm } = useNotificationActions();
     const isHandheld = useIsHandheld();
 
     const refresh = useCallback(async () => {

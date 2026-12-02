@@ -3,7 +3,7 @@ import { FC, useState } from 'react';
 import { LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../../api';
 import { Button } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
-import { useMessageEvent, useNotification } from '../../../../../hooks';
+import { useMessageEvent, useNotificationActions } from '../../../../../hooks';
 import { OctaneInput } from '../../../../../layout';
 
 export interface CatalogRedeemVoucherViewProps {
@@ -14,7 +14,7 @@ export const CatalogRedeemVoucherView: FC<CatalogRedeemVoucherViewProps> = (prop
     const { text = null } = props;
     const [voucher, setVoucher] = useState<string>('');
     const [isWaiting, setIsWaiting] = useState(false);
-    const { simpleAlert = null } = useNotification();
+    const { simpleAlert = null } = useNotificationActions();
 
     const redeemVoucher = () => {
         if (isWaiting) return;

@@ -1,7 +1,6 @@
 import {
     AddLinkEventTracker,
     ApproveAllMembershipRequestsMessageComposer,
-    GetSessionDataManager,
     GroupAdminGiveComposer,
     GroupAdminTakeComposer,
     GroupConfirmMemberRemoveEvent,
@@ -35,7 +34,7 @@ import {
     OctaneCardView,
     Text
 } from '../../../common';
-import { useGroupMemberRemoval, useMessageEvent, useNotification } from '../../../hooks';
+import { useGroupMemberRemoval, useMessageEvent, useNotificationActions, useUserDataSnapshot } from '../../../hooks';
 import { classNames } from '../../../layout';
 import { Select } from '../../../common/Select';
 import { NumberInput } from '../../../common/NumberInput';
@@ -60,7 +59,7 @@ export const GroupMembersView: FC<{}> = (props) => {
     const [searchQuery, setSearchQuery] = useState<string>('');
     // The page typed in the footer; asked for on Enter or when the field is left (onPageInputDown / onPageInputClickAway).
     const [pageDraft, setPageDraft] = useState<string>(null);
-    const { showConfirm = null } = useNotification();
+    const { showConfirm = null } = useNotificationActions();
     const pendingActionsRef = useRef<Set<string>>(new Set());
     // The confirm reply only carries the user id, so remember who it was for and whether it was a kick or a block.
     const pendingRemovalRef = useRef<{ groupId: number; userId: number; name: string; block: boolean }>(null);
@@ -69,6 +68,7 @@ export const GroupMembersView: FC<{}> = (props) => {
     const groupIdRef = useRef<number>(-1);
     const blockingEnabled = GetConfigurationValue<boolean>('group.blocking.enabled', true);
     const isHandheld = useIsHandheld();
+    const { userId: ownUserId } = useUserDataSnapshot();
 
     // Read by the removal confirmation callback; refreshed before it can run.
     useLayoutEffect(() => {
@@ -303,7 +303,7 @@ export const GroupMembersView: FC<{}> = (props) => {
                 blockingEnabled={blockingEnabled}
                 levelId={levelId}
                 membersData={membersData}
-                ownUserId={GetSessionDataManager().userId}
+                ownUserId={ownUserId}
                 pageCount={totalPages}
                 pageDraft={pageDraft}
                 pageIndex={pageId}
@@ -413,7 +413,7 @@ export const GroupMembersView: FC<{}> = (props) => {
                                                 </BaseButton></Hint>
                                             </Flex>
                                         )}
-                                        {membersData.admin && blockingEnabled && (member.rank === GroupRank.MEMBER || member.rank === GroupRank.ADMIN) && member.id !== GetSessionDataManager().userId && (
+                                        {membersData.admin && blockingEnabled && (member.rank === GroupRank.MEMBER || member.rank === GroupRank.ADMIN) && member.id !== ownUserId && (
                                             <Flex alignItems="center">
                                                 <Hint content={localizeWithFallback('group.members.block', 'Block from group')}><BaseButton aria-label={localizeWithFallback('group.members.block', 'Block from group')}
                                                     className="octane-group-member-row__action cursor-pointer text-[#a81a12] hover:text-[#6f0f0a]"
@@ -424,7 +424,7 @@ export const GroupMembersView: FC<{}> = (props) => {
                                                 </BaseButton></Hint>
                                             </Flex>
                                         )}
-                                        {membersData.admin && member.rank !== GroupRank.OWNER && member.rank !== GroupRank.BLOCKED && member.id !== GetSessionDataManager().userId && (
+                                        {membersData.admin && member.rank !== GroupRank.OWNER && member.rank !== GroupRank.BLOCKED && member.id !== ownUserId && (
                                             <Flex alignItems="center">
                                                 <Hint content={LocalizeText(member.rank === GroupRank.REQUESTED ? 'group.members.reject' : 'group.members.kick')}><BaseButton type="button" aria-label={LocalizeText(member.rank === GroupRank.REQUESTED ? 'group.members.reject' : 'group.members.kick')}
                                                     className="cursor-pointer octane-friends-spritesheet icon-deny"

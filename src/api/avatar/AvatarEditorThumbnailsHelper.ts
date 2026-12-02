@@ -12,7 +12,7 @@ import {
     OctaneSprite,
     TextureUtils
 } from '@octane/renderer';
-import { canvasToThumbnailUrl, centerCanvasIntoBox, imageUrlToCanvas, ThumbnailUrlCache, trimCanvasToOpaqueBounds } from './avatarThumbnailUrls';
+import { canvasToThumbnailUrl, fitPartThumbnailIntoBox, imageUrlToCanvas, PART_THUMBNAIL_MIN_ALPHA, ThumbnailUrlCache, trimCanvasToOpaqueBounds } from './avatarThumbnailUrls';
 import { IAvatarEditorCategoryPartItem } from './IAvatarEditorCategoryPartItem';
 
 const MAX_CACHE_BYTES = 48 * 1024 * 1024;
@@ -86,8 +86,14 @@ export class AvatarEditorThumbnailsHelper {
         return entry.url;
     }
 
-    private static getThumbnailKey(setType: string, part: IAvatarEditorCategoryPartItem, partColors?: IPartColor[], isDisabled?: boolean): string {
-        let key = `${setType}-${part.partSet.id}`;
+    private static getThumbnailKey(
+        setType: string,
+        part: IAvatarEditorCategoryPartItem,
+        partColors?: IPartColor[],
+        isDisabled?: boolean,
+        framing: 'box' | 'drawing' = 'box'
+    ): string {
+        let key = `${setType}-${part.partSet.id}${framing === 'drawing' ? '-t' : ''}`;
 
         if (partColors?.length) {
             key += '-' + partColors.map((c) => c?.rgb?.toString(16) ?? '0').join(',');
@@ -107,11 +113,13 @@ export class AvatarEditorThumbnailsHelper {
         part: IAvatarEditorCategoryPartItem,
         useColors: boolean,
         partColors: IPartColor[],
-        isDisabled: boolean = false
+        isDisabled: boolean = false,
+        /** 'box': centred in the grid's square cell; 'drawing': cropped to the drawing, for slots that scale it to fit. */
+        framing: 'box' | 'drawing' = 'box'
     ): Promise<string> {
         if (!setType || !setType.length || !part || !part.partSet || !part.partSet.parts || !part.partSet.parts.length) return null;
 
-        const thumbnailKey = this.getThumbnailKey(setType, part, useColors ? partColors : null, isDisabled);
+        const thumbnailKey = this.getThumbnailKey(setType, part, useColors ? partColors : null, isDisabled, framing);
         const cached = this.THUMBNAIL_CACHE.get(thumbnailKey);
 
         if (cached) return cached;
@@ -207,7 +215,9 @@ export class AvatarEditorThumbnailsHelper {
                     const imageUrl = rendered
                         ? await AvatarEditorThumbnailsHelper.cacheCanvas(
                               thumbnailKey,
-                              centerCanvasIntoBox(rendered, AvatarEditorThumbnailsHelper.THUMB_BOX)
+                              framing === 'drawing'
+                                  ? trimCanvasToOpaqueBounds(rendered, PART_THUMBNAIL_MIN_ALPHA)
+                                  : fitPartThumbnailIntoBox(rendered, AvatarEditorThumbnailsHelper.THUMB_BOX)
                           )
                         : null;
 

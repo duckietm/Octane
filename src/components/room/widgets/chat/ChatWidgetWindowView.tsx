@@ -21,9 +21,9 @@ export const ChatWidgetWindowView: FC<{}> = () => {
     const [hideAvatars, setHideAvatars] = useState(false);
     const [hideBalloons, setHideBalloons] = useState(false);
     const [search, setSearch] = useState('');
-    const { chatHistory = [], clearChatHistory = null } = useChatHistory();
+    const { chatHistory = [], clearChatHistory = null } = useChatHistory('chatHistory', 'clearChatHistory');
     const [, setChatWindowEnabled] = useChatWindow();
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
     const { onClickChat } = useOnClickChat();
     const ownUserId = GetSessionDataManager()?.userId || -1;
     const isHandheld = useIsHandheld();

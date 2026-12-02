@@ -44,7 +44,12 @@ const OPERATION_FALLBACKS: Record<number, string> = {
 };
 
 export const WiredActionModifyArrayView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setAllowsFurni = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setAllowsFurni = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setAllowsFurni'
+    );
     const [payload, setPayload] = useState<IWiredModifyArrayPayload>(() => parseWiredModifyArrayPayload(''));
 
     useEffect(() => {

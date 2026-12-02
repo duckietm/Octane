@@ -40,7 +40,7 @@ const dateText = (seconds: number | undefined) => (seconds && seconds > 0 ? Wire
 export const WiredConditionDateRangeView: FC<{}> = () => {
     const [startDate, setStartDate] = useState('');
     const [endDate, setEndDate] = useState('');
-    const { trigger = null, setIntParams = null } = useWired();
+    const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
 
     const save = () => setIntParams(dateRangeParams(startDate, endDate));
 

@@ -37,7 +37,7 @@ export const HousekeepingListView: FC<{ lists: HousekeepingListChoice[]; targetI
     targetId,
     hotelWide = false
 }) => {
-    const { lookupUserById, lookupRoomById, setActiveTab } = useHousekeepingStore();
+    const { lookupUserById, lookupRoomById, setActiveTab } = useHousekeepingStore('lookupUserById', 'lookupRoomById', 'setActiveTab');
     const [listKey, setListKey] = useState(lists[0]?.key ?? '');
     const [list, setList] = useState<IHousekeepingList | null>(null);
     const [error, setError] = useState<string | null>(null);

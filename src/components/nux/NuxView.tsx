@@ -13,10 +13,12 @@ import {
 import { DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { useNotification, useNuxDialogs } from '../../hooks';
+import { useNotificationActions, useNuxDialogs } from '../../hooks';
 import { LibraryImageView } from '../help/habbo-way/HabboWayPagerView';
 import { UiHelpBubblesView } from './UiHelpBubblesView';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { HandheldNuxView } from './HandheldNuxView';
 
 /** NuxGiftSelectionView.getProductName: the localization key, the product data or the furni name. */
 const getProductName = (product: INuxGiftProduct): string => {
@@ -36,7 +38,7 @@ const getProductName = (product: INuxGiftProduct): string => {
 /** AIR nux/HabboNuxDialogs and the help bubbles of the new user tour. */
 export const NuxView: FC = () => {
     const { oldUserOffer, acceptOldUserOffer, neverAgainOldUserOffer, giftSteps, giftStep, selectGift, lobbyOffer, hideLobbyOffer } = useNuxDialogs();
-    const { showConfirm = null } = useNotification();
+    const { showConfirm = null } = useNotificationActions();
     const library = GetConfigurationValue<string>('image.library.url', '');
     const step = giftSteps?.[giftStep] ?? null;
     const separator = decodeNuxGiftSeparator(LocalizeText('nux.gift.selection.separator'));
@@ -50,6 +52,33 @@ export const NuxView: FC = () => {
             null,
             null,
             localizeWithFallback('phone.number.never.again.confirm.title', 'Are you sure?')
+        );
+    const isHandheld = useIsHandheld();
+
+    if (isHandheld)
+        return (
+            <>
+                <UiHelpBubblesView />
+                <HandheldNuxView
+                    giftStep={
+                        step && {
+                            title: getNuxGiftCaption(localizeWithFallback('nux.gift.selection.title', 'Choose a gift'), giftStep, giftSteps.length),
+                            options: step.options.map((option) => ({
+                                name: getNuxGiftOptionName(option, getProductName, separator),
+                                thumbnail: getNuxGiftThumbnailUrl(library, option) || ''
+                            }))
+                        }
+                    }
+                    library={library}
+                    lobbyOffer={!!lobbyOffer}
+                    oldUserOffer={!!oldUserOffer}
+                    onAcceptOldUserOffer={acceptOldUserOffer}
+                    onGoToLobby={() => CreateLinkEvent('navigator/goto/predefined_noob_lobby')}
+                    onHideLobbyOffer={hideLobbyOffer}
+                    onRejectOldUserOffer={rejectOldUserOffer}
+                    onSelectGift={selectGift}
+                />
+            </>
         );
 
     return (

@@ -43,6 +43,6 @@ const usePurchasableChatStylesState = () => {
 };
 
 /** The purchasable chat bubble styles this account owns (AIR `hasPurchasableChatStyle`). */
-export const usePurchasableChatStyles = () => useSharedHook(usePurchasableChatStylesState).ownedStyleIds;
+export const usePurchasableChatStyles = () => useSharedHook(usePurchasableChatStylesState, (state) => state.ownedStyleIds);
 
 registerSharedHook(usePurchasableChatStylesState);

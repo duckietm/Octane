@@ -60,7 +60,7 @@ vi.mock('../../common', () => ({
 
 vi.mock('../../hooks', () => ({
     useMessageEvent: (type: unknown, handler: (event: unknown) => void) => mocks.handlers.set(type, handler),
-    useNotification: () => ({ showConfirm: mocks.showConfirm }),
+    useNotificationActions: () => ({ showConfirm: mocks.showConfirm }),
     useRoom: () => ({ roomSession: { roomId: 12 } }),
     useWiredTools: () => ({ roomSettings: { isLoaded: true, canModify: mocks.canModify } })
 }));

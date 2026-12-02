@@ -30,7 +30,7 @@ const useFurnitureContextMenuWidgetState = () => {
     // The furni selected now. The group menu reply carries no request id, so a late reply for a furni the user has
     // left used to turn the next furni's menu into its group menu, or reopen a menu already closed.
     const selectedFurniIdRef = useRef(-1);
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
 
     const onClose = () => {
         setObjectId(-1);

@@ -5,7 +5,7 @@ import { LayoutAvatarImageView, UserProfileIconView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../../common/Tooltip';
-import { useFriends, useNotification } from '../../../../hooks';
+import { useFriends, useNotificationActions } from '../../../../hooks';
 import { resolveAvatarFigure } from './resolveAvatarFigure';
 import { resolveAvatarGender } from './resolveAvatarGender';
 
@@ -21,8 +21,13 @@ interface FriendsSearchViewProps {
 export const FriendsSearchView: FC<FriendsSearchViewProps> = ({ className = '', friendResults = null, otherResults = null, onSearchSent = null }) => {
     const [searchValue, setSearchValue] = useState('');
     const [askedIds, setAskedIds] = useState<number[]>([]);
-    const { canRequestFriend = null, requestFriend = null, isFriendListFull = null, showFriendListFullAlert = null } = useFriends();
-    const { simpleAlert = null } = useNotification();
+    const { canRequestFriend = null, requestFriend = null, isFriendListFull = null, showFriendListFullAlert = null } = useFriends(
+        'canRequestFriend',
+        'requestFriend',
+        'isFriendListFull',
+        'showFriendListFullAlert'
+    );
+    const { simpleAlert = null } = useNotificationActions();
     const messagesPersisted = GetConfigurationValue<boolean>('friend_list.persistent_message_status.enabled', true) !== false;
 
     const submitSearch = (event: FormEvent<HTMLFormElement>) => {

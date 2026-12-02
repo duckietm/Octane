@@ -5,7 +5,7 @@ import { mockEventDispatcher } from '../../octane-renderer.mock';
 
 const simpleAlert = vi.fn();
 
-vi.mock('../notification', () => ({ useNotification: () => ({ simpleAlert }) }));
+vi.mock('../notification', () => ({ useNotificationActions: () => ({ simpleAlert }) }));
 
 import { buildRoomLimitAlert, HC_CENTER_LINK, useRoomCreateLimitAlert } from './useRoomCreateLimitAlert';
 

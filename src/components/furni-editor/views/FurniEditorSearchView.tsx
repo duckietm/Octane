@@ -7,6 +7,8 @@ import { ToggleButton } from '../../../common/ToggleButton';
 import { Hint } from '../../../common/Tooltip';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { localizeWithFallback } from '../../../api';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldFurniEditorSearchView } from './HandheldFurniEditorSearchView';
 
 interface FurniEditorSearchViewProps {
     items: FurniItem[];
@@ -136,6 +138,37 @@ export const FurniEditorSearchView: FC<FurniEditorSearchViewProps> = (props) => 
         },
         [totalPages, query, typeFilter, sortField, sortDir, onSearch]
     );
+
+    const isHandheld = useIsHandheld();
+
+    if (isHandheld)
+        return (
+            <HandheldFurniEditorSearchView
+                flaggedCount={flaggedCount}
+                from={from}
+                itemCount={items.length}
+                loading={loading}
+                onlyFlagged={onlyFlagged}
+                page={page}
+                pageInput={pageInput}
+                query={query}
+                rows={rows}
+                sortDir={sortDir}
+                sortField={sortField}
+                sortFields={COLUMNS}
+                to={to}
+                total={total}
+                totalPages={totalPages}
+                typeFilter={typeFilter}
+                onGoTo={goTo}
+                onPageInput={(text) => setPageInput(text.replace(/[^0-9]/g, ''))}
+                onQuery={setQuery}
+                onSelect={onSelect}
+                onSort={applySort}
+                onToggleFlagged={() => setOnlyFlagged((prev) => !prev)}
+                onType={applyType}
+            />
+        );
 
     const inputClass =
         'w-full pl-9 pr-8 py-2 text-sm leading-normal rounded-lg border border-slate-300 bg-[#ffffff] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 transition';

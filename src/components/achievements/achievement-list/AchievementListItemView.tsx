@@ -12,7 +12,7 @@ interface AchievementListItemViewProps {
 
 export const AchievementListItemView: FC<AchievementListItemViewProps> = (props) => {
     const { achievement = null } = props;
-    const { selectedAchievement = null, setSelectedAchievementId = null } = useAchievements();
+    const { selectedAchievement = null, setSelectedAchievementId = null } = useAchievements('selectedAchievement', 'setSelectedAchievementId');
 
     if (!achievement) {
         return (

@@ -121,8 +121,18 @@ export const readEchoEditor = (
  * context list. The name follows the chosen variable while it was empty or still the previous variable's name.
  */
 export const WiredExtraVariableEchoView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired();
-    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools();
+    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setVariableIds'
+    );
+    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools(
+        'userVariableDefinitions',
+        'furniVariableDefinitions',
+        'roomVariableDefinitions',
+        'contextVariableDefinitions'
+    );
     const [variableName, setVariableName] = useState('');
     const [sourceTargetType, setSourceTargetType] = useState<EchoSourceTarget>('user');
     const [sourceVariableToken, setSourceVariableToken] = useState('');

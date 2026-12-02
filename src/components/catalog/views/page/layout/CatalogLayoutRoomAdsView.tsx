@@ -10,14 +10,14 @@ import { LocalizeText, localizeWithFallback, NotificationAlertType, SendMessageC
 import { Button } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { Select } from '../../../../../common/Select';
-import { useCatalogUiState, useMessageEvent, useNavigatorData, useNotification, useRoomPromote } from '../../../../../hooks';
+import { useCatalogUiState, useMessageEvent, useNavigatorData, useNotificationActions, useRoomPromote } from '../../../../../hooks';
 import { OctaneInput } from '../../../../../layout';
 import { CatalogPriceDisplayWidgetView } from '../widgets/CatalogPriceDisplayWidgetView';
 import { CatalogLayoutProps } from './CatalogLayout.types';
 
 export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
     const { page = null } = props;
-    const { simpleAlert = null } = useNotification();
+    const { simpleAlert = null } = useNotificationActions();
     const [eventName, setEventName] = useState<string>('');
     const [eventDesc, setEventDesc] = useState<string>('');
     const [roomId, setRoomId] = useState<number>(-1);
@@ -28,7 +28,7 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
     const { categories: roomCategories, eventCategories = null } = useNavigatorData();
     const categories = eventCategories?.length ? eventCategories.filter((category) => category.visible) : roomCategories;
     const { setIsVisible = null } = useCatalogUiState();
-    const { promoteInformation, isExtended, setIsExtended } = useRoomPromote();
+    const { promoteInformation, isExtended, setIsExtended } = useRoomPromote('promoteInformation', 'isExtended', 'setIsExtended');
     const promoteData = promoteInformation?.data ?? null;
 
     const [availableRooms, setAvailableRooms] = useState<RoomEntryData[]>([]);

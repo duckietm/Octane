@@ -7,7 +7,7 @@ import { NumberInput } from '../../../../common/NumberInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 export const WiredActionSetRollerSpeedView: FC<{}> = (props) => {
-    const { trigger = null, setIntParams = null } = useWired();
+    const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
     const [speed, setSpeed] = useState<number>(() => ((trigger?.intData?.length ?? 0) > 0 ? trigger.intData[0] : 2));
 
     useEffect(() => {

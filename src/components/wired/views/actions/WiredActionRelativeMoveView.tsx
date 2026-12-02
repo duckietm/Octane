@@ -29,7 +29,7 @@ const normalizeDistance = (value: number) => {
 };
 
 export const WiredActionRelativeMoveView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
 
     const [horizontalDirection, setHorizontalDirection] = useState(1);
     const [horizontalDistance, setHorizontalDistance] = useState(0);

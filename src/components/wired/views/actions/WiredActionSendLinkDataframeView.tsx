@@ -19,7 +19,7 @@ import {
     writeLinkSend
 } from '../../../../api/wired/WiredLinkDataframe';
 import { Text } from '../../../../common';
-import { useNotification, useWired, useWiredTools } from '../../../../hooks';
+import { useNotificationActions, useWired, useWiredTools } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredVariablePicker } from '../WiredVariablePicker';
@@ -70,9 +70,23 @@ interface IRowState extends ILinkSendRow
  */
 export const WiredActionSendLinkDataframeView: FC<{}> = () =>
 {
-    const { trigger = null, furniIds = [], setFurniIds = null, setFurniIds2 = null, setIntParams = null, setStringParam = null, setVariableIds = null, setSourceTypes = null } = useWired();
-    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools();
-    const { simpleAlert = null } = useNotification();
+    const { trigger = null, furniIds = [], setFurniIds = null, setFurniIds2 = null, setIntParams = null, setStringParam = null, setVariableIds = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'furniIds',
+        'setFurniIds',
+        'setFurniIds2',
+        'setIntParams',
+        'setStringParam',
+        'setVariableIds',
+        'setSourceTypes'
+    );
+    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools(
+        'userVariableDefinitions',
+        'furniVariableDefinitions',
+        'roomVariableDefinitions',
+        'contextVariableDefinitions'
+    );
+    const { simpleAlert = null } = useNotificationActions();
     const [ endpointSource, setEndpointSource ] = useState(100);
     const [ rows, setRows ] = useState<IRowState[]>([]);
     const [ invalid, setInvalid ] = useState(false);

@@ -9,7 +9,7 @@ import { WiredLeaderboardPanelView } from './WiredLeaderboardPanelView';
  * preview panel, and the other panels fade.
  */
 export const WiredLeaderboardOverlayView: FC<{}> = () => {
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
     const roomId = roomSession?.roomId ?? 0;
 
     useWiredLeaderboardEvents(roomId);

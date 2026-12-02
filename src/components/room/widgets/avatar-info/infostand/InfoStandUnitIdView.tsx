@@ -1,8 +1,8 @@
-import { GetSessionDataManager, RoomControllerLevel } from '@octane/renderer';
+import { RoomControllerLevel } from '@octane/renderer';
 import { FC } from 'react';
 import { Text } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
-import { useHasPermission, useRoom } from '../../../../../hooks';
+import { useHasPermission, useRoom, useUserDataSnapshot } from '../../../../../hooks';
 
 interface InfoStandUnitIdViewProps {
     id: number;
@@ -15,14 +15,15 @@ interface InfoStandUnitIdViewProps {
  */
 export const InfoStandUnitIdView: FC<InfoStandUnitIdViewProps> = ({ id: webId, ownerId = -1 }) => {
     const id = Math.abs(webId);
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
     const canManageAnyRoom = useHasPermission('acc_anyroomowner');
+    const { userId: sessionUserId } = useUserDataSnapshot();
     const canSee =
         !!roomSession &&
         (roomSession.isRoomOwner ||
             roomSession.controllerLevel >= RoomControllerLevel.GUEST ||
             canManageAnyRoom ||
-            (ownerId > 0 && ownerId === GetSessionDataManager().userId));
+            (ownerId > 0 && ownerId === sessionUserId));
 
     if (!canSee || !id) return null;
 

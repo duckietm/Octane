@@ -52,7 +52,7 @@ vi.mock('../../../api/utils/LocalizeText', () => ({ LocalizeText: (key: string) 
 
 vi.mock('../../../hooks', () => ({
     useMessageEvent: (type: unknown, handler: (event: unknown) => void) => mocks.handlers.set(type, handler),
-    useNotification: () => ({ showConfirm: null, simpleAlert: mocks.simpleAlert }),
+    useNotificationActions: () => ({ showConfirm: null, simpleAlert: mocks.simpleAlert }),
     usePurse: () => ({ getCurrencyAmount: () => mocks.currency })
 }));
 

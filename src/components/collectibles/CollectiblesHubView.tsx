@@ -31,7 +31,7 @@ export const CollectiblesHubView: FC = () => {
         emeralds = 0,
         silver = 0,
         rewardClaims = null
-    } = useCollectibles();
+    } = useCollectibles('isVisible', 'currentTab', 'setCurrentTab', 'closeHub', 'score', 'emeralds', 'silver', 'rewardClaims');
     const isHandheld = useIsHandheld();
     const tabs = visibleCollectiblesTabs((key) => GetConfigurationValue<boolean>(key, false) === true);
 

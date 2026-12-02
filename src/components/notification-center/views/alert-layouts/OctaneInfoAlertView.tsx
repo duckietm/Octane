@@ -1,65 +1,15 @@
 import { FC, useMemo } from 'react';
-import { LocalizeText, NotificationAlertItem, NotificationAlertType, OpenUrl, localizeWithFallback } from '../../../../api';
+import { LocalizeText, NotificationAlertItem, NotificationAlertType, OCTANE_INFO_SECTION_ICON as sectionIcon, OCTANE_REPORT_ISSUES_URL as REPORT_ISSUES_URL, OpenUrl, localizeWithFallback, parseOctaneInfo as parseInfoSections, splitInfoLine as splitLabel } from '../../../../api';
 import { Button, Column, Flex, LayoutAvatarImageView, LayoutNotificationAlertView, LayoutNotificationAlertViewProps, Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldOctaneInfoAlertView } from './HandheldOctaneInfoAlertView';
 
 const INFO_AVATAR_FIGURE = 'hr-831-61.hd-180-2.lg-270-100.sh-290-110.ha-3129-100.fa-1205-63.cc-3039-100';
 
 interface OctaneInfoAlertViewProps extends LayoutNotificationAlertViewProps {
     item: NotificationAlertItem;
 }
-
-const REPORT_ISSUES_URL = 'https://github.com/duckietm/Octane/issues';
-
-type InfoSection = { title: string; lines: string[]; kind: 'hotel' | 'server' | 'credits' | 'generic' };
-
-const detectKind = (title: string): InfoSection['kind'] => {
-    const t = title.toLowerCase();
-    if (t.includes('hotel')) return 'hotel';
-    if (t.includes('server')) return 'server';
-    if (t.includes('credit')) return 'credits';
-    return 'generic';
-};
-
-const parseInfoSections = (text: string): { version: string; sections: InfoSection[] } => {
-    const version = (text.match(/<b>([^<]+)<\/b>/) || ['', ''])[1];
-
-    const stripped = text.replace(/^<b>[^<]+<\/b>\r?\n?/, '').replace(/Report issues at:[^]*$/, '');
-
-    const sections: InfoSection[] = [];
-    const blocks = stripped.split(/\r?\n+/);
-
-    for (const block of blocks) {
-        if (!block.trim()) continue;
-
-        const headerMatch = block.match(/<b>([^<]+)<\/b>/);
-        if (!headerMatch) continue;
-
-        const title = headerMatch[1];
-        const rest = block.substring(block.indexOf('</b>') + 4);
-        const lines = rest
-            .split(/\r/)
-            .map((l) => l.trim().replace(/^-\s*/, ''))
-            .filter(Boolean);
-
-        sections.push({ title, lines, kind: detectKind(title) });
-    }
-
-    return { version, sections };
-};
-
-const sectionIcon: Record<InfoSection['kind'], string> = {
-    hotel: '🏨',
-    server: '🖥️',
-    credits: '⭐',
-    generic: 'ℹ️'
-};
-
-const splitLabel = (line: string): { label: string; value: string } => {
-    const idx = line.indexOf(':');
-    if (idx === -1) return { label: '', value: line };
-    return { label: line.substring(0, idx).trim(), value: line.substring(idx + 1).trim() };
-};
 
 export const OctaneInfoAlertView: FC<OctaneInfoAlertViewProps> = (props) => {
     const { item = null, title: titleProp = null, onClose = null, ...rest } = props;
@@ -71,6 +21,20 @@ export const OctaneInfoAlertView: FC<OctaneInfoAlertViewProps> = (props) => {
 
     const rawTitle = titleProp || (item && item.title) || '';
     const displayTitle = rawTitle && rawTitle !== 'nitro.info.title' ? rawTitle : localizeWithFallback('octane.notification_center.hotel_info', 'Hotel Info');
+    const isHandheld = useIsHandheld();
+
+    if (isHandheld) {
+        return (
+            <HandheldOctaneInfoAlertView
+                avatarFigure={INFO_AVATAR_FIGURE}
+                sections={sections}
+                title={displayTitle}
+                version={version}
+                onClose={() => onClose?.()}
+                onReport={() => OpenUrl(REPORT_ISSUES_URL)}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

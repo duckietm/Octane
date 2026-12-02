@@ -25,7 +25,7 @@ export const WiredActionJoinTeamView: FC<{}> = () => {
     const [selectedTeamType, setSelectedTeamType] = useState(0);
     const [selectedTeam, setSelectedTeam] = useState(1);
     const [joinMode, setJoinMode] = useState(0);
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [userSource, setUserSource] = useState<number>(() => slotUserSource(trigger));
 
     const save = () => {

@@ -24,7 +24,7 @@ const PRODUCT_PAGE_FERTILIZE: number = 7;
 export const AvatarInfoUseProductView: FC<AvatarInfoUseProductViewProps> = (props) => {
     const { item = null, updateConfirmingProduct = null, onClose = null } = props;
     const [mode, setMode] = useState(0);
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
 
     const processAction = (name: string) => {
         if (!name) return;

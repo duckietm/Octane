@@ -37,7 +37,7 @@ export const WiredActionBaseView: FC<PropsWithChildren<WiredActionBaseViewProps>
         widthModifier = 1,
         allowScrolling = false
     } = props;
-    const { trigger = null, actionDelay = 0, setActionDelay = null } = useWired();
+    const { trigger = null, actionDelay = 0, setActionDelay = null } = useWired('trigger', 'actionDelay', 'setActionDelay');
 
     useEffect(() => {
         setActionDelay((trigger as WiredActionDefinition).delayInPulses);

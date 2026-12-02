@@ -10,8 +10,8 @@ import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 
 export const SelectReportedChatsView: FC<{}> = (props) => {
     const [selectedChats, setSelectedChats] = useState<IChatEntry[]>([]);
-    const { activeReport = null, setActiveReport = null } = useHelp();
-    const { chatHistory = [], messengerHistory = [] } = useChatHistory();
+    const { activeReport = null, setActiveReport = null } = useHelp('activeReport', 'setActiveReport');
+    const { chatHistory = [], messengerHistory = [] } = useChatHistory('chatHistory', 'messengerHistory');
     const { friends = [] } = useFriendsState();
     const { messageThreads = [] } = useMessenger();
     const isHandheld = useIsHandheld();

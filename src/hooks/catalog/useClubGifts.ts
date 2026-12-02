@@ -45,7 +45,7 @@ const useClubGiftsState = () => {
 
 export const useClubGifts = (options: { enabled?: boolean } = {}): { data: ClubGiftsSnapshot | null } => {
     const { enabled = true } = options;
-    const shared = useSharedHook(useClubGiftsState);
+    const data = useSharedHook(useClubGiftsState, (state) => state?.data ?? null);
 
     // Asked each time a consumer opens: the gifts may have changed since the last answer.
     useEffect(() => {
@@ -54,7 +54,7 @@ export const useClubGifts = (options: { enabled?: boolean } = {}): { data: ClubG
         SendMessageComposer(new GetClubGiftInfo());
     }, [enabled]);
 
-    return { data: shared?.data ?? null };
+    return { data };
 };
 
 registerSharedHook(useClubGiftsState);

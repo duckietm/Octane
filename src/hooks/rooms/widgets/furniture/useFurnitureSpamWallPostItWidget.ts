@@ -12,7 +12,7 @@ const useFurnitureSpamWallPostItWidgetState = () => {
     const [color, setColor] = useState('0');
     const [text, setText] = useState('');
     const [canModify, setCanModify] = useState(false);
-    const { getWallItemById = null } = useInventoryFurni();
+    const { getWallItemById = null } = useInventoryFurni('getWallItemById');
 
     const onClose = () => {
         SendMessageComposer(new AddSpamWallPostItMessageComposer(objectId, location, color, text));

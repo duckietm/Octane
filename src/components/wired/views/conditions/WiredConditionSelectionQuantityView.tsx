@@ -56,7 +56,14 @@ const normalizeSourceType = (value: number, allowed: number[]) => {
 
 export const WiredConditionSelectionQuantityView: FC<{}> = () => {
     // Official layout: [merged, amount, comparison], what is counted in the official furni or user source slot.
-    const { trigger = null, furniIds = [], setFurniIds = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired();
+    const { trigger = null, furniIds = [], setFurniIds = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'furniIds',
+        'setFurniIds',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes'
+    );
     const rawAvailableUserSources = useAvailableUserSources(trigger, USER_SOURCES);
     const availableUserSources = useMemo(() => sortWiredSourceOptions(rawAvailableUserSources, 'users'), [rawAvailableUserSources]);
     const [comparison, setComparison] = useState(1);

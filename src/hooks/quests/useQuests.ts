@@ -15,10 +15,10 @@ import {
     StartCampaignMessageComposer
 } from '@octane/renderer';
 import { useCallback, useMemo, useState } from 'react';
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import { GetConfigurationValue, isSeasonalQuest, localizeWithFallback, NotificationAlertType, SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';
-import { useNotification } from '../notification';
+import { useNotificationActions } from '../notification';
 import { useRoom } from '../rooms';
 
 export interface QuestCompletion {
@@ -44,8 +44,8 @@ const useQuestsState = () => {
     const [completion, setCompletion] = useState<QuestCompletion>(null);
     const [dailyQuest, setDailyQuest] = useState<DailyQuestState>(null);
     const [questClock, setQuestClock] = useState(0);
-    const { roomSession = null } = useRoom();
-    const { simpleAlert = null } = useNotification();
+    const { roomSession = null } = useRoom('roomSession');
+    const { simpleAlert = null } = useNotificationActions();
 
     const isInRoom = !!roomSession;
 
@@ -183,4 +183,4 @@ const useQuestsState = () => {
 
 registerSharedHook(useQuestsState);
 
-export const useQuests = () => useSharedHook(useQuestsState);
+export const useQuests = createSharedFieldsHook(useQuestsState);

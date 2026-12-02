@@ -14,7 +14,7 @@ import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindow
  * question or help case of a guide gets its own title and text, as in AIR.
  */
 export const PendingBullyReportView: FC<{}> = () => {
-    const { pendingBullyTicket = null, setPendingBullyTicket = null } = useHelp();
+    const { pendingBullyTicket = null, setPendingBullyTicket = null } = useHelp('pendingBullyTicket', 'setPendingBullyTicket');
     const isHandheld = useIsHandheld();
 
     if (!pendingBullyTicket) return null;

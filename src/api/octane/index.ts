@@ -9,3 +9,4 @@ export * from './SendMessageComposer';
 export * from './session';
 export * from './resolveHabboPageUrl';
 export * from './habboPages';
+export * from './OctaneAbout';

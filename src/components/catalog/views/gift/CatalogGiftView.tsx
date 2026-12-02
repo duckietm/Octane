@@ -36,7 +36,7 @@ import {
     CatalogPurchaseNotAllowedEvent,
     CatalogPurchaseSoldOutEvent
 } from '../../../../events';
-import { useCatalogActions, useCatalogUiState, useFriends, useGiftConfiguration, useMessageEvent, useNotification, useUiEvent } from '../../../../hooks';
+import { useCatalogActions, useCatalogUiState, useFriends, useGiftConfiguration, useMessageEvent, useNotificationActions, useUiEvent } from '../../../../hooks';
 import {
     filterGiftRecipients,
     findGiftRecipientMatchIndex,
@@ -80,11 +80,11 @@ export const CatalogGiftView: FC = () => {
     const recipientInputRef = useRef<HTMLInputElement>(null);
     const messageInputRef = useRef<HTMLTextAreaElement>(null);
     const shouldFocusMessageRef = useRef(false);
-    const { friends } = useFriends();
+    const { friends } = useFriends('friends');
     const { data: giftConfiguration = null, refetch: refetchGiftConfiguration } = useGiftConfiguration();
     const { resetPlacedOfferData = null } = useCatalogActions();
     const { setGiftReceiver = null } = useCatalogUiState();
-    const { showConfirm = null, simpleAlert = null } = useNotification();
+    const { showConfirm = null, simpleAlert = null } = useNotificationActions();
     const sessionDataManager = GetSessionDataManager();
     const isModerator = HasSessionPermission('acc_gift_hide_sender', SecurityLevel.MODERATOR);
     const isHandheld = useIsHandheld();

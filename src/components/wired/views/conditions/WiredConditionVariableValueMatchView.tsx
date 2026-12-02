@@ -154,9 +154,24 @@ export const WiredConditionVariableValueMatchView: FC<{}> = () => {
     // Official layout: [target, comparison, operandIsVariable, operandHigh, operandLow, operandTarget, sameHolder,
     // our reference user source, our reference furni source], the furni and users in the official slots; the quantifier
     // is the base view's.
-    const { trigger = null, furniIds = [], setAllowsFurni = null, setFurniIds = null, setIntParams = null, setStringParam = null, setSourceTypes = null, setVariableIds = null, setFurniIds2 = null } = useWired();
+    const { trigger = null, furniIds = [], setAllowsFurni = null, setFurniIds = null, setIntParams = null, setStringParam = null, setSourceTypes = null, setVariableIds = null, setFurniIds2 = null } = useWired(
+        'trigger',
+        'furniIds',
+        'setAllowsFurni',
+        'setFurniIds',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes',
+        'setVariableIds',
+        'setFurniIds2'
+    );
     const [sameHolder, setSameHolder] = useState(false);
-    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools();
+    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools(
+        'userVariableDefinitions',
+        'furniVariableDefinitions',
+        'roomVariableDefinitions',
+        'contextVariableDefinitions'
+    );
     const [targetType, setTargetType] = useState<VariableTargetType>('user');
     const [variableToken, setVariableToken] = useState('');
     const [comparison, setComparison] = useState(2);

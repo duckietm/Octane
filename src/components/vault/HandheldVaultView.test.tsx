@@ -9,7 +9,7 @@ vi.mock('../../api/utils/LocalizeText', () => ({ LocalizeText: (key: string) => 
 vi.mock('../../hooks', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
     useMessageEvent: (type: unknown, handler: (event: unknown) => void) => h.handlers.set(type, handler),
-    useNotification: () => ({ showSingleBubble: vi.fn(), showConfirm: vi.fn() }),
+    useNotificationActions: () => ({ showSingleBubble: vi.fn(), showConfirm: vi.fn() }),
     usePurse: () => ({ purse: { activityPoints: new Map() } })
 }));
 vi.mock('../../api', async (importOriginal) => ({

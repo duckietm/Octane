@@ -15,7 +15,7 @@ const PLAYBACK_OPTIONS = [
 export const WiredActionPlayYoutubeView: FC<{}> = (props) => {
     const [videoId, setVideoId] = useState<string>('');
     const [autoStart, setAutoStart] = useState<number>(1);
-    const { trigger = null, setStringParam = null, setIntParams = null } = useWired();
+    const { trigger = null, setStringParam = null, setIntParams = null } = useWired('trigger', 'setStringParam', 'setIntParams');
 
     useEffect(() => {
         if (!trigger) return;

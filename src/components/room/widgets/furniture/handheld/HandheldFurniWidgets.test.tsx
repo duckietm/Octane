@@ -27,7 +27,7 @@ vi.mock('../../../../../hooks', async (importOriginal) => {
         'useFurnitureExchangeWidget',
         'useRoom',
         'useHelp',
-        'useNotification',
+        'useNotificationActions',
         'useHasPermission'
     ])
         proxy[name] = () => w.hooks[name];
@@ -100,7 +100,7 @@ beforeEach(() => {
     w.hooks = {
         useRoom: { roomSession: { roomId: 1, isRoomOwner: true, controllerLevel: 4 } },
         useHelp: { report: vi.fn() },
-        useNotification: { showConfirm: vi.fn() },
+        useNotificationActions: { showConfirm: vi.fn() },
         useHasPermission: false
     };
     w.sent = [];

@@ -6,7 +6,7 @@ import { confirmCompostPlant, ConvertSeconds, GetConfigurationRecord, IsAnyRoomC
 import { Button, Column, Flex, LayoutCounterTimeView, LayoutPetImageView, LayoutRarityLevelView, Text, UserProfileIconView } from '../../../../../common';
 import { HandheldDrawerAction, useHandheldDrawer } from '../../../../../common/handheld/HandheldInfoDrawer';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
-import { useNotification, useRoom, useSessionInfo } from '../../../../../hooks';
+import { useNotificationActions, useRoom, useSessionInfo } from '../../../../../hooks';
 import { InfoStandHeaderView } from './InfoStandHeaderView';
 import { InfoStandUnitIdView } from './InfoStandUnitIdView';
 
@@ -214,8 +214,8 @@ const RegularPetStats: FC<{ avatarInfo: AvatarInfoPet }> = ({ avatarInfo }) => (
 export const InfoStandWidgetPetView: FC<InfoStandWidgetPetViewProps> = ({ avatarInfo, onClose }) => {
     const [remainingGrowTime, setRemainingGrowTime] = useState(0);
     const [remainingTimeToLive, setRemainingTimeToLive] = useState(0);
-    const { roomSession = null } = useRoom();
-    const { showConfirm = null } = useNotification();
+    const { roomSession = null } = useRoom('roomSession');
+    const { showConfirm = null } = useNotificationActions();
     const drawer = useHandheldDrawer();
     const { petRespectRemaining = 0, respectPet = null } = useSessionInfo();
 

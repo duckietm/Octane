@@ -2,6 +2,7 @@ import { GetConfiguration, GetSessionDataManager } from '@octane/renderer';
 import { getAccessToken } from '../auth';
 import { localizeServerMessage } from '../utils/localizeServerMessage';
 import { localizeWithFallback } from '../utils/localizeWithFallback';
+import { onSessionReset } from '../octane/session/SessionLifecycle';
 
 export type BadgeRarityKey = 'common' | 'rare' | 'epic' | 'legendary' | 'mythical' | 'unique';
 
@@ -182,6 +183,9 @@ export const resetBadgeLeaderboardCache = (): void => {
     cacheStatsMap = new Map();
     lastFailureAt = 0;
 };
+
+// Another player, or none: the leaderboard (with the viewer's own rank) is loaded again for the next session.
+onSessionReset(() => resetBadgeLeaderboardCache());
 
 export const getCachedBadgeLeaderboard = (): BadgeLeaderboardResponse => {
     return cacheValue;

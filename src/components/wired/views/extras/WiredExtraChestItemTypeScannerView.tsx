@@ -54,8 +54,18 @@ export const isChestScannerVariableCandidate = (definition: IScannerVariableCand
  * variable as the first variable id; furni slot 0 the item types (first picks), slot 1 the chests (second picks).
  */
 export const WiredExtraChestItemTypeScannerView: FC<{}> = () => {
-    const { trigger = null, furniIds = [], setFurniIds, setFurniIds2, setIntParams, setStringParam, setVariableIds, setSourceTypes, setAllowsFurni } = useWired();
-    const { contextVariableDefinitions = [] } = useWiredTools();
+    const { trigger = null, furniIds = [], setFurniIds, setFurniIds2, setIntParams, setStringParam, setVariableIds, setSourceTypes, setAllowsFurni } = useWired(
+        'trigger',
+        'furniIds',
+        'setFurniIds',
+        'setFurniIds2',
+        'setIntParams',
+        'setStringParam',
+        'setVariableIds',
+        'setSourceTypes',
+        'setAllowsFurni'
+    );
+    const { contextVariableDefinitions = [] } = useWiredTools('contextVariableDefinitions');
     const [variableToken, setVariableToken] = useState('');
     const [mode, setMode] = useState(0);
     const [typeSource, setTypeSource] = useState(SOURCE_SELECTED);

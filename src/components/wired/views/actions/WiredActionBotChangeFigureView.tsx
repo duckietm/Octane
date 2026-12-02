@@ -14,7 +14,12 @@ export const WiredActionBotChangeFigureView: FC<{}> = (props) => {
     const [botName, setBotName] = useState('');
     const [figure, setFigure] = useState('');
     const [botSource, setBotSource] = useState<number>(100);
-    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setStringParam',
+        'setIntParams',
+        'setSourceTypes'
+    );
 
     const save = () => {
         // Official: "name\tfigure" (the name always), no int params; the bots are user slot 0.

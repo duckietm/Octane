@@ -15,7 +15,7 @@ import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindow
  * status (blocked, too quick) and the verdict of the guardians (valid, invalid).
  */
 export const ChatReviewReporterFeedbackView: FC<{}> = () => {
-    const { bullyReportFeedback = null, setBullyReportFeedback = null } = useHelp();
+    const { bullyReportFeedback = null, setBullyReportFeedback = null } = useHelp('bullyReportFeedback', 'setBullyReportFeedback');
     const isHandheld = useIsHandheld();
 
     if (!bullyReportFeedback) return null;

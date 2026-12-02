@@ -164,8 +164,25 @@ export const WiredActionChangeVariableValueView: FC<{}> = () => {
         setSourceTypes = null,
         setStringParam = null,
         setVariableIds = null
-    } = useWired();
-    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools();
+    } = useWired(
+        'trigger',
+        'furniIds',
+        'actionDelay',
+        'setActionDelay',
+        'setAllowsFurni',
+        'setFurniIds',
+        'setFurniIds2',
+        'setIntParams',
+        'setSourceTypes',
+        'setStringParam',
+        'setVariableIds'
+    );
+    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools(
+        'userVariableDefinitions',
+        'furniVariableDefinitions',
+        'roomVariableDefinitions',
+        'contextVariableDefinitions'
+    );
     const [destinationTargetType, setDestinationTargetType] = useState<VariableTargetType>('user');
     const [destinationVariableToken, setDestinationVariableToken] = useState('');
     const [operation, setOperation] = useState(0);

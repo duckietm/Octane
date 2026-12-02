@@ -11,7 +11,7 @@ import {
 } from '../../api';
 import { NotificationConfirmItem } from '../../api/notification/NotificationConfirmItem';
 import { Button, Text } from '../../common';
-import { useNotification, useRoom, useWiredTools } from '../../hooks';
+import { useNotificationActions, useRoom, useWiredTools } from '../../hooks';
 import { Checkbox } from '../../common/Checkbox';
 import { Select } from '../../common/Select';
 import { buildTimezoneOptions } from '../../api/wired/WiredTimezones';
@@ -77,10 +77,19 @@ const buildModifyOptions = (): RoomAccessOption[] => [
 export { buildTimezoneOptions };
 
 export const WiredToolsSettingsTabView: FC<WiredToolsSettingsTabViewProps> = ({ onOpenSelfDonation = null }) => {
-    const { roomSession = null } = useRoom();
-    const { showConfirm = null } = useNotification();
+    const { roomSession = null } = useRoom('roomSession');
+    const { showConfirm = null } = useNotificationActions();
     const { accountPreferences, roomSettings, saveRoomSettings, saveRoomTimezone, reloadRoomWired, rollbackRoomWired, setPlayTestMode, updateAccountPreferences } =
-        useWiredTools();
+        useWiredTools(
+            'accountPreferences',
+            'roomSettings',
+            'saveRoomSettings',
+            'saveRoomTimezone',
+            'reloadRoomWired',
+            'rollbackRoomWired',
+            'setPlayTestMode',
+            'updateAccountPreferences'
+        );
 
     const canManageSettings = roomSettings.canManageSettings;
     const canChangeRoomState = roomSettings.isLoaded && roomSettings.canModify;

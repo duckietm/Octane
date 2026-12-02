@@ -20,7 +20,7 @@ import { HandheldOfferWindowView } from '../handheld/HandheldShopSheetViews';
 export const OfferWindowView = (props: { offer: TargetedOfferData; secondsLeft: number | null; onMinimize: () => void }) => {
     const { offer = null, secondsLeft = null, onMinimize = null } = props;
 
-    const { getCurrencyAmount } = usePurse();
+    const { getCurrencyAmount } = usePurse('getCurrencyAmount');
     const isHandheld = useIsHandheld();
 
     const [chosenAmount, setAmount] = useState<number>(1);

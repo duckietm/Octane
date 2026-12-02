@@ -38,7 +38,8 @@ vi.mock('@octane/renderer', () => {
         GetSessionDataManager: () => ({ userId: 1 })
     };
 });
-vi.mock('@/state/useSharedHook', () => ({ registerSharedHook: vi.fn(), useSharedHook: (hook: () => unknown) => hook() }));
+vi.mock('@/state/useSharedHook', () => ({ createSharedFieldsHook: (hook: () => unknown) => () => hook(),
+    registerSharedHook: vi.fn(), useSharedHook: (hook: () => unknown) => hook() }));
 vi.mock('../../api', async () => {
     const { TradeState } = await import('../../api/inventory/TradeState');
     const { CloneObject } = await import('../../api/utils/CloneObject');
@@ -65,7 +66,7 @@ vi.mock('../../api', async () => {
     };
 });
 vi.mock('../events', () => ({ useMessageEvent: (type: unknown, handler: (event: any) => void) => handlers.set(type, handler) }));
-vi.mock('../notification', () => ({ useNotification: () => ({ simpleAlert: vi.fn(), showTradeAlert: vi.fn() }) }));
+vi.mock('../notification', () => ({ useNotificationActions: () => ({ simpleAlert: vi.fn(), showTradeAlert: vi.fn() }) }));
 vi.mock('./useInventoryFurni', () => ({ useInventoryFurni: () => ({ groupItems: [], setGroupItems: vi.fn(), activate: vi.fn(), deactivate: vi.fn() }) }));
 
 import { TradingListItemEvent, TradingOpenEvent } from '@octane/renderer';

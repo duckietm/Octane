@@ -7,8 +7,8 @@ import { useRoom, useWiredTools } from '../../../../hooks';
 
 /** The room's wired timezone (the settings tab), or the hotel's when the room has none. */
 export const useWiredRoomTimezone = () => {
-    const { roomSession = null } = useRoom();
-    const { roomSettings = null } = useWiredTools();
+    const { roomSession = null } = useRoom('roomSession');
+    const { roomSettings = null } = useWiredTools('roomSettings');
     const hotelZone = roomSession?.hotelTimeZone || 'UTC';
 
     return { hotelZone, roomZone: roomSettings?.timezone || hotelZone };

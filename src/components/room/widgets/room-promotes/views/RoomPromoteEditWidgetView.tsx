@@ -6,6 +6,8 @@ import { OctaneInput } from '../../../../../layout';
 import '../../../../../css/room/RoomWidgetsSweepAir.css';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../../hooks/handheld/useHandheldLayout';
+import { HandheldRoomPromoteEditView } from './HandheldRoomPromoteEditView';
 
 interface RoomPromoteEditWidgetViewProps {
     eventId: number;
@@ -29,6 +31,21 @@ export const RoomPromoteEditWidgetView: FC<RoomPromoteEditWidgetViewProps> = (pr
         SendMessageComposer(new CancelEventMessageComposer(eventId));
         setIsEditingPromote(false);
     };
+
+    const isHandheld = useIsHandheld();
+
+    if (isHandheld)
+        return (
+            <HandheldRoomPromoteEditView
+                description={newEventDescription}
+                name={newEventName}
+                onClose={() => setIsEditingPromote(false)}
+                onDescription={setNewEventDescription}
+                onEnd={endPromote}
+                onName={setNewEventName}
+                onSave={updatePromote}
+            />
+        );
 
     return (
         <NativeTextTree>

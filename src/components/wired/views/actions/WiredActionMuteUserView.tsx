@@ -15,7 +15,12 @@ const MESSAGE_MAX_LENGTH = 100;
 export const WiredActionMuteUserView: FC<{}> = () => {
     const [time, setTime] = useState(1);
     const [message, setMessage] = useState('');
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes'
+    );
     const [userSource, setUserSource] = useState<number>(() => slotUserSource(trigger));
 
     const save = () => {

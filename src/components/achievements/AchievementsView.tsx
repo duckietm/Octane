@@ -29,7 +29,22 @@ export const AchievementsView: FC = () => {
         visibleAchievements = [],
         selectedAchievement = null,
         setSelectedAchievementId = null
-    } = useAchievements();
+    } = useAchievements(
+        'isVisible',
+        'isLoaded',
+        'show',
+        'close',
+        'achievementCategories',
+        'selectedCategoryCode',
+        'setSelectedCategoryCode',
+        'achievementScore',
+        'getProgress',
+        'getMaxProgress',
+        'selectedCategory',
+        'visibleAchievements',
+        'selectedAchievement',
+        'setSelectedAchievementId'
+    );
     const isHandheld = useIsHandheld();
 
     useEffect(() => {

@@ -11,7 +11,7 @@ import { WiredTriggerBaseView } from './WiredTriggerBaseView';
  * the failure reason (@event.transaction_failed.reason) is listed.
  */
 export const WiredTriggerTransactionFailView: FC = () => {
-    const { trigger = null } = useWired();
+    const { trigger = null } = useWired('trigger');
 
     return (
         <NativeTextTree>

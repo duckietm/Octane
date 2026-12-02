@@ -36,7 +36,7 @@ const scrollImages = (direction: 'up' | 'down'): CSSProperties => ({
  */
 export const SnowWarLeaderboardView: FC = () =>
 {
-    const { leaderboard, requestLeaderboard, closeLeaderboard } = useSnowWar();
+    const { leaderboard, requestLeaderboard, closeLeaderboard } = useSnowWar('leaderboard', 'requestLeaderboard', 'closeLeaderboard');
     const [ rowOffset, setRowOffset ] = useState(0);
     const [ clock, setClock ] = useState(() => Date.now());
     const ownUserId = GetSessionDataManager()?.userId ?? 0;

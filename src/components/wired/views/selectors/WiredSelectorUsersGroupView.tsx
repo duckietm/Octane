@@ -15,7 +15,7 @@ export const WiredSelectorUsersGroupView: FC<{}> = () => {
     const [groupType, setGroupType] = useState(GROUP_CURRENT_ROOM);
     const [selectedGroupId, setSelectedGroupId] = useState(0);
     // Official layout: the group id in the string (empty: the room's group), no int params.
-    const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
 
     useEffect(() => {
         if (!trigger) return;

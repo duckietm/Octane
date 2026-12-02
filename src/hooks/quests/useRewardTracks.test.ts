@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@/state/useSharedHook', () => ({
+    createSharedFieldsHook: (hook: () => unknown) => () => hook(),
     registerSharedHook: () => undefined,
     useSharedHook: (hook: () => unknown) => hook()
 }));
@@ -17,7 +18,7 @@ vi.mock('../events', () => ({
         mocks.handlers.set(type, handler);
     }
 }));
-vi.mock('../notification', () => ({ useNotification: () => ({ showSingleBubble: mocks.bubble, simpleAlert: vi.fn() }) }));
+vi.mock('../notification', () => ({ useNotificationActions: () => ({ showSingleBubble: mocks.bubble, simpleAlert: vi.fn() }) }));
 
 import { useRewardTracks } from './useRewardTracks';
 

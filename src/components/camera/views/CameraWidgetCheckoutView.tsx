@@ -31,7 +31,7 @@ import {
 import creditIcon from '../../../assets/images/camera/checkout/credit.png';
 import ducketIcon from '../../../assets/images/camera/checkout/ducket.png';
 import { OctaneCardView } from '../../../common';
-import { useMessageEvent, useNotification, usePurse } from '../../../hooks';
+import { useMessageEvent, useNotificationActions, usePurse } from '../../../hooks';
 import { joinCameraPhotoUrl } from '../CameraAirUtilities';
 import { CAMERA_BOX_COLOR, CAMERA_COMPETITION_COLOR, CameraCenteredText, CameraNativeText } from './CameraNativeText';
 import { CameraSkinButton } from './CameraSkinButton';
@@ -85,8 +85,8 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
     const [competitionState, setCompetitionState] = useState<'idle' | 'submitted' | 'limit' | 'email' | 'error'>('idle');
     const productImageContainerRef = useRef<HTMLDivElement>(null);
     const productImageRef = useRef<HTMLImageElement>(null);
-    const { getCurrencyAmount = null } = usePurse();
-    const { showConfirm = null, simpleAlert = null } = useNotification();
+    const { getCurrencyAmount = null } = usePurse('getCurrencyAmount');
+    const { showConfirm = null, simpleAlert = null } = useNotificationActions();
     // On a phone the same state and actions are shown by HandheldCameraCheckoutView.
     const isHandheld = useIsHandheld();
 

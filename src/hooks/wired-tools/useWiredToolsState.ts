@@ -11,33 +11,18 @@ import { useWiredToolsStore } from './useWiredToolsStore';
  * imperative ones (which use useWiredToolsActions).
  */
 export const useWiredToolsState = () => {
-    const {
-        accountPreferences,
-        roomSettings,
-        showInspectButton,
-        showToolbarButton,
-        userVariableDefinitions,
-        userVariableAssignments,
-        furniVariableDefinitions,
-        furniVariableAssignments,
-        roomVariableDefinitions,
-        roomVariableAssignments,
-        contextVariableDefinitions,
-        areUserVariablesLoaded
-    } = useSharedHook(useWiredToolsStore);
-
-    return {
-        accountPreferences,
-        roomSettings,
-        showInspectButton,
-        showToolbarButton,
-        userVariableDefinitions,
-        userVariableAssignments,
-        furniVariableDefinitions,
-        furniVariableAssignments,
-        roomVariableDefinitions,
-        roomVariableAssignments,
-        contextVariableDefinitions,
-        areUserVariablesLoaded
-    };
+    return useSharedHook(useWiredToolsStore, (state) => ({
+        accountPreferences: state.accountPreferences,
+        roomSettings: state.roomSettings,
+        showInspectButton: state.showInspectButton,
+        showToolbarButton: state.showToolbarButton,
+        userVariableDefinitions: state.userVariableDefinitions,
+        userVariableAssignments: state.userVariableAssignments,
+        furniVariableDefinitions: state.furniVariableDefinitions,
+        furniVariableAssignments: state.furniVariableAssignments,
+        roomVariableDefinitions: state.roomVariableDefinitions,
+        roomVariableAssignments: state.roomVariableAssignments,
+        contextVariableDefinitions: state.contextVariableDefinitions,
+        areUserVariablesLoaded: state.areUserVariablesLoaded
+    }));
 };

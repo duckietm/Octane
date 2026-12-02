@@ -45,7 +45,7 @@ const handleVariableNameKeyDown = (event: React.KeyboardEvent<HTMLInputElement>,
 };
 
 export const WiredExtraRoomVariableView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [variableName, setVariableName] = useState('');
     const [availability, setAvailability] = useState(AVAILABILITY_ROOM_ACTIVE);
     const [currentValue, setCurrentValue] = useState(0);

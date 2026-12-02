@@ -19,7 +19,7 @@ import typeIconRegular from '../../../assets/images/groups/native/grouptype_icon
 import typeIconExclusive from '../../../assets/images/groups/native/grouptype_icon_1.png';
 import typeIconPrivate from '../../../assets/images/groups/native/grouptype_icon_2.png';
 import { LayoutBadgeImageView } from '../../../common';
-import { useGroupLeave, useNotification } from '../../../hooks';
+import { useGroupLeave, useNotificationActions } from '../../../hooks';
 import { flatText, GroupBox, GroupButton, GroupText } from './GroupNativeLayout';
 import { Hint } from '../../../common/Tooltip';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
@@ -39,7 +39,7 @@ interface GroupInformationNativeViewProps {
 /** groups_info_window: the official 363x268 group information window. */
 export const GroupInformationNativeView: FC<GroupInformationNativeViewProps> = (props) => {
     const { groupInformation = null } = props;
-    const { showConfirm = null } = useNotification();
+    const { showConfirm = null } = useNotificationActions();
     const shownGroupId = groupInformation?.id ?? 0;
     const shownGroupIdRef = useRef<number>(shownGroupId);
     const leaveGroup = useGroupLeave(shownGroupId);

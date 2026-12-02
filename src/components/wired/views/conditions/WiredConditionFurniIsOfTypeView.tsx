@@ -29,7 +29,16 @@ export const WiredConditionFurniIsOfTypeView: FC = () => {
     // Official StuffTypeMatches: no int params, the furni checked and the furni whose types they must have in the
     // two source slots; source 100 is the picks (stuffIds), 101 the other picks (stuffIds2). The quantifier is the
     // base view's.
-    const { trigger = null, furniIds = [], setFurniIds, setFurniIds2, setIntParams, setStringParam, setAllowsFurni, setSourceTypes } = useWired();
+    const { trigger = null, furniIds = [], setFurniIds, setFurniIds2, setIntParams, setStringParam, setAllowsFurni, setSourceTypes } = useWired(
+        'trigger',
+        'furniIds',
+        'setFurniIds',
+        'setFurniIds2',
+        'setIntParams',
+        'setStringParam',
+        'setAllowsFurni',
+        'setSourceTypes'
+    );
 
     // AIR tints by pick list: the picks (stuffIds) the first tint, the other picks (stuffIds2) the blue one.
     const syncHighlights = useCallback((nextPrimaryIds: number[], nextSecondaryIds: number[]) => {

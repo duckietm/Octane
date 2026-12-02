@@ -9,7 +9,9 @@ import { useHabbiconCatalog } from '../../../../hooks/habbicons/useHabbiconCatal
 import { FriendsMessengerView } from './FriendsMessengerView';
 import { FriendsMessengerThreadGroup } from './messenger-thread/FriendsMessengerThreadGroup';
 
-vi.mock('../../../../hooks', () => ({
+vi.mock('../../../../hooks', async () => ({
+    useUserDataSnapshot: (await vi.importActual<typeof import('../../../../hooks/session/useSessionSnapshots')>('../../../../hooks/session/useSessionSnapshots'))
+        .useUserDataSnapshot,
     useFriends: vi.fn(),
     useHelp: vi.fn(),
     useMessenger: vi.fn(),
@@ -97,11 +99,11 @@ describe('Messenger avatar heads', () => {
                 dispose: vi.fn()
             })
         } as unknown as ReturnType<typeof GetAvatarRenderManager>);
+        const ownUserData = { userId: 7, userName: 'Simoleo', figure };
         vi.mocked(GetSessionDataManager).mockReturnValue({
-            userId: 7,
-            userName: 'Simoleo',
-            figure
-        } as ReturnType<typeof GetSessionDataManager>);
+            ...ownUserData,
+            getUserDataSnapshot: () => ownUserData
+        } as unknown as ReturnType<typeof GetSessionDataManager>);
         vi.mocked(useFriends).mockReturnValue({ getFriend: () => friend } as unknown as ReturnType<typeof useFriends>);
         vi.mocked(useHelp).mockReturnValue({ report: vi.fn() } as unknown as ReturnType<typeof useHelp>);
         vi.mocked(useTranslation).mockReturnValue({

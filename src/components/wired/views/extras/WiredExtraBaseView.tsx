@@ -38,7 +38,7 @@ export const WiredExtraBaseView: FC<PropsWithChildren<WiredExtraBaseViewProps>> 
         showSelection = true,
         confirmSave = null
     } = props;
-    const { trigger = null, setActionDelay = null } = useWired();
+    const { trigger = null, setActionDelay = null } = useWired('trigger', 'setActionDelay');
 
     useEffect(() => {
         setActionDelay((trigger as WiredActionDefinition)?.delayInPulses ?? 0);

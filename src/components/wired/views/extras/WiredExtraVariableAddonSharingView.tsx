@@ -27,8 +27,8 @@ interface WiredExtraVariableAddonSharingViewProps
  */
 const WiredExtraVariableAddonSharingView: FC<WiredExtraVariableAddonSharingViewProps> = ({ usageInfoKey, synchronize = false }) =>
 {
-    const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
-    const { roomSettings = null } = useWiredTools();
+    const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
+    const { roomSettings = null } = useWiredTools('roomSettings');
     const [ categories, setCategories ] = useState<boolean[]>([ false, false, false ]);
 
     useEffect(() =>

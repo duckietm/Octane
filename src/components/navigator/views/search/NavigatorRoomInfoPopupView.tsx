@@ -1,8 +1,8 @@
-import { GetSessionDataManager, RoomSettingsComposer, UpdateHomeRoomMessageComposer } from '@octane/renderer';
+import { RoomSettingsComposer, UpdateHomeRoomMessageComposer } from '@octane/renderer';
 import { FC } from 'react';
 import { FriendlyTime, GetConfigurationValue, GetGroupInformation, GetUserProfile, LocalizeText, ReportType, SendMessageComposer } from '../../../../api';
 import { LayoutBadgeImageView, LayoutRoomThumbnailView, UserProfileIconView } from '../../../../common';
-import { useHelp, useNavigatorData, useNavigatorFavourite, useNavigatorRoomInfoPopupStore, useNavigatorUiStore } from '../../../../hooks';
+import { useHelp, useNavigatorData, useNavigatorFavourite, useNavigatorRoomInfoPopupStore, useNavigatorUiStore, useUserDataSnapshot } from '../../../../hooks';
 import { classNames } from '../../../../layout';
 import { InlineDialog } from '../../../../common/InlineDialog';
 import { BaseButton } from '../../../../common/BaseButton';
@@ -26,7 +26,8 @@ export const NavigatorRoomInfoPopupView: FC<{}> = () => {
     const y = useNavigatorRoomInfoPopupStore((state) => state.y);
     const { navigatorData } = useNavigatorData();
     const { isFavourite, toggle: toggleFavourite } = useNavigatorFavourite(room?.roomId ?? 0);
-    const { report = null } = useHelp();
+    const { report = null } = useHelp('report');
+    const { userId } = useUserDataSnapshot();
 
     if (!visible || !room) return null;
 
@@ -35,7 +36,7 @@ export const NavigatorRoomInfoPopupView: FC<{}> = () => {
     const hasActiveRoomAd = room.roomAdExpiresInMin > 0;
     const rankingEnabled = GetConfigurationValue<boolean>('room.ranking.enabled', false);
     const roomReportingEnabled = GetConfigurationValue<boolean>('room.report.enabled', true);
-    const isOwner = GetSessionDataManager().userId === room.ownerId;
+    const isOwner = userId === room.ownerId;
 
     const closePopup = () => useNavigatorRoomInfoPopupStore.getState().hide();
 

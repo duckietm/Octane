@@ -8,7 +8,7 @@ import {
     FurnitureListRemoveMultipleEvent
 } from '@octane/renderer';
 import { SetStateAction, useCallback, useEffect, useRef, useState } from 'react';
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import { DispatchUiEvent, GroupItem, getGroupItemKey, mergeFurniFragments, SendMessageComposer, UnseenItemCategory } from '../../api';
 import { InventoryFurniAddedEvent } from '../../events';
 import { useMessageEvent } from '../events';
@@ -32,7 +32,7 @@ const useInventoryFurniState = () => {
     const [selectedItem, setSelectedItem] = useState<GroupItem>(null);
     const fragmentsRef = useRef<Map<number, FurnitureListItemParser>[] | null>(null);
     const { isVisible = false, activate = null, deactivate = null } = useSharedVisibility();
-    const { isUnseen = null, resetCategory = null } = useInventoryUnseenTracker();
+    const { isUnseen = null, resetCategory = null } = useInventoryUnseenTracker('isUnseen', 'resetCategory');
 
     const getItemsByType = (type: number) => {
         if (!groupItems || !groupItems.length) return;
@@ -198,6 +198,6 @@ const useInventoryFurniState = () => {
     };
 };
 
-export const useInventoryFurni = () => useSharedHook(useInventoryFurniState);
+export const useInventoryFurni = createSharedFieldsHook(useInventoryFurniState);
 
 registerSharedHook(useInventoryFurniState);

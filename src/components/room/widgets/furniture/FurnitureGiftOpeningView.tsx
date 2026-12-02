@@ -26,7 +26,7 @@ export const FurnitureGiftOpeningView: FC<{}> = (props) => {
         openPresent = null,
         onClose = null
     } = useFurniturePresentWidget();
-    const { groupItems = [] } = useInventoryFurni();
+    const { groupItems = [] } = useInventoryFurni('groupItems');
     const { setGiftReceiver = null } = useCatalogUiState();
     const isHandheld = useIsHandheld();
 

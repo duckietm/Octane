@@ -22,7 +22,7 @@ const useFurnitureDimmerWidgetState = () => {
     const [selectedEffectId, setSelectedEffectId] = useState(0);
     const [selectedColor, setSelectedColor] = useState(0);
     const [selectedBrightness, setSelectedBrightness] = useState(0);
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
 
     // Playtest refuses the dimmer to its owner too (the hotel's own rule beyond AIR), as the server does.
     const canOpenWidget = () =>

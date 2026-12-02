@@ -11,7 +11,12 @@ import { HandheldCollectiblesRewardsView } from './HandheldCollectiblesRewardsVi
 
 /** `RewardClaimsTab`: the level rewards waiting to be claimed and the claim all button. */
 export const CollectiblesRewardsTabView: FC = () => {
-    const { rewardClaims = null, claimAllPending = false, claimAllRewards = null, score = null } = useCollectibles();
+    const { rewardClaims = null, claimAllPending = false, claimAllRewards = null, score = null } = useCollectibles(
+        'rewardClaims',
+        'claimAllPending',
+        'claimAllRewards',
+        'score'
+    );
     const isHandheld = useIsHandheld();
 
     if (rewardClaims === null || claimAllPending) return <CollectiblesLoadingView />;

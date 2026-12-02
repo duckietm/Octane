@@ -19,16 +19,10 @@ import {
     FurnitureFloorUpdateEvent,
     FurnitureListComposer,
     FurnitureType,
-    GetRoomEngine,
-    GetSessionDataManager,
-    IChestFurniStoredItem,
-    RoomObjectCategory,
-    RoomObjectVariable,
+    IChestFurniStoredItem
 } from '@octane/renderer';
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-    GetConfigurationValue,
-    GetRoomSession,
     getWiredChestLayout,
     snapChestCapacityDraft,
     getWiredChestMaxCapacity,
@@ -38,12 +32,11 @@ import {
     LocalizeText,
     localizeWithFallback,
     ProductImageUtility,
-    readWiredChestStuffData,
     SanitizeHtml,
     SendMessageComposer,
     WIRED_CHEST_KIND_COINS,
     WIRED_CHEST_KIND_FURNI,
-    WiredChestKind,
+    WiredChestKind
 } from '../../../../api';
 import darkSceneHigh from '../../../../assets/images/chest/dark_coins_chest_balance_high.png';
 import darkSceneLow from '../../../../assets/images/chest/dark_coins_chest_balance_low.png';
@@ -59,12 +52,12 @@ import gearIcon from '../../../../assets/images/chest/wired_chests_gear_icon.png
 import checkmarkIcon from '../../../../assets/images/reward-track/check.png';
 import wiredIcon from '../../../../assets/images/wiredtools/wired_menu.png';
 import { Column, Flex, LayoutCurrencyIcon, LayoutFurniImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, PIXEL_ART_RENDERING, Text } from '../../../../common';
-import { useMessageEvent, usePurse } from '../../../../hooks';
+import { useActiveRoomSessionSnapshot, useMessageEvent, usePurse, useUserDataSnapshot } from '../../../../hooks';
 import { useWiredToolsState } from '../../../../hooks/wired-tools/useWiredToolsState';
 import { WiredChestTransactionLogView } from '../../../wired-tools/WiredChestTransactionLogView';
 import { ChestButton } from './ChestButton';
 import { ChestAppearanceFields, ChestSelect, ChestSettingsSection } from './ChestSettingsFields';
-import { ChestFurniGroup, chestFurniDisplayName, groupStoredFurni } from './chestFurniGrouping';
+import { ChestFurniGroup, groupStoredFurni } from './chestFurniGrouping';
 import { clampUpgradeQuantity } from './chestUpgradeQuantity';
 import { FurniChestGridItem } from './FurniChestGridItem';
 import { FurniChestSearchBar } from './FurniChestSearchBar';
@@ -79,58 +72,7 @@ import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldChestCheckRow, HandheldChestConfirm, HandheldChestPage, HandheldChestView } from './handheld/HandheldChestView';
 import { HandheldFurniButton, HandheldFurniSection } from './handheld/HandheldFurniDialogParts';
-
-const CREDITS = -1;
-const NON_DIGITS = /\D/g;
-/** Matches the server's per-purchase cap. */
-const MAX_UPGRADES_PER_PURCHASE = 10;
-/** Coin chests stop at 100000 capacity and furni chests at 10000. */
-const COIN_MAX_CAPACITY = 100_000;
-const FURNI_MAX_CAPACITY = 10_000;
-const LOCK_INFO_RULES = [1, 2, 3, 4, 5, 6, 7].map((n) => `wiredchests.lock_info.rule_${ n }`);
-const CAPACITY_INFO_RULES = [1, 2, 3, 4].map((n) => `wiredchests.capacity_info.rule_${ n }`);
-const FURNI_SEARCH_THRESHOLD = 31;
-const COST_CREDITS = 10;
-const COST_DIAMONDS = 10;
-
-/** The lock and capacity rules carry markup in some texts; the phone card shows them as plain text. */
-const plainText = (text: string): string => text.replace(/<[^>]+>/g, '');
-
-const furniName = (baseItemId: number, wallItem = false): string => {
-    const data = wallItem
-        ? GetSessionDataManager().getWallItemData(baseItemId)
-        : GetSessionDataManager().getFloorItemData(baseItemId);
-    return data?.name || `#${baseItemId}`;
-};
-
-const groupLabel = (group: ChestFurniGroup): string =>
-    chestFurniDisplayName(
-        group,
-        LocalizeText,
-        (id) => furniName(id, false),
-        (id) => furniName(id, true),
-    );
-
-const configNumber = (key: string): number | null => {
-    const value = GetConfigurationValue<number>(key, null);
-
-    return typeof value === 'number' && Number.isFinite(value) ? value : null;
-};
-
-/** The chest furni as the room engine holds it: stuff data map, owner and furni type. */
-const readChestObject = (chestId: number) => {
-    const roomId = GetRoomSession()?.roomId ?? -1;
-    const roomObject = chestId > 0 && roomId >= 0 ? GetRoomEngine().getRoomObject(roomId, chestId, RoomObjectCategory.FLOOR) : null;
-    const model = roomObject?.model ?? null;
-    const typeId = model?.getValue<number>(RoomObjectVariable.FURNITURE_TYPE_ID) ?? 0;
-
-    return {
-        data: readWiredChestStuffData(model?.getValue<Record<string, string>>(RoomObjectVariable.FURNITURE_DATA)),
-        ownerId: model?.getValue<number>(RoomObjectVariable.FURNITURE_OWNER_ID) ?? -1,
-        typeId,
-        className: (typeId > 0 && GetSessionDataManager().getFloorItemData(typeId)?.className) || '',
-    };
-};
+import { CAPACITY_INFO_RULES, COIN_MAX_CAPACITY, configNumber, COST_CREDITS, COST_DIAMONDS, CREDITS, FURNI_MAX_CAPACITY, FURNI_SEARCH_THRESHOLD, groupLabel, LOCK_INFO_RULES, MAX_UPGRADES_PER_PURCHASE, NON_DIGITS, plainText, readChestObject } from './FurnitureChest.helpers';
 
 /**
  * The wired chest window, after AIR WiredChestController / WiredChestWrapperView (WIN63-202610131318-860371703).
@@ -191,11 +133,13 @@ export const FurnitureChestView: FC = () => {
     /** The chest a ChestOpen (1595) was sent for; only its 988 / 44 answers open the window. */
     const openingIdRef = useRef(-1);
 
-    const { getCurrencyAmount } = usePurse();
+    const { getCurrencyAmount } = usePurse('getCurrencyAmount');
     const creditsWallet = getCurrencyAmount(-1);
     const diamondsWallet = getCurrencyAmount(5);
     const { roomSettings } = useWiredToolsState();
     const isHandheld = useIsHandheld();
+    const { userId: sessionUserId } = useUserDataSnapshot();
+    const isRoomOwner = !!useActiveRoomSessionSnapshot()?.isRoomOwner;
 
     const chestObject = readChestObject(itemId);
     const stuff = chestObject.data;
@@ -206,10 +150,10 @@ export const FurnitureChestView: FC = () => {
     // AIR's "space used" shows the capacity the chest stores, not one cut down to the current maximum.
     const storedCapacity = stuff.capacity > 0 ? stuff.capacity : capacityMax;
     const used = isFurni ? storedFurniItems.length : coins;
-    const isOwner = chestObject.ownerId > 0 && chestObject.ownerId === GetSessionDataManager().userId;
+    const isOwner = chestObject.ownerId > 0 && chestObject.ownerId === sessionUserId;
     const rights = getWiredChestRights({
         owner: isOwner,
-        roomOwner: !!GetRoomSession()?.isRoomOwner,
+        roomOwner: isRoomOwner,
         hasWiredRead: !!roomSettings?.canInspect,
         hasWiredWrite: !!roomSettings?.canModify,
         empty: used <= 0,

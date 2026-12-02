@@ -12,10 +12,10 @@ import {
     ModeratorInitMessageEvent
 } from '@octane/renderer';
 import { useCallback, useState } from 'react';
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import { NotificationAlertType, SendMessageComposer, localizeWithFallback } from '../../api';
 import { useMessageEvent } from '../events';
-import { useNotification } from '../notification';
+import { useNotificationActions } from '../notification';
 import { showModAlert } from './modAlertStore';
 
 export interface ModToolsSanctionEntry {
@@ -37,7 +37,7 @@ const useModToolsState = () => {
     const [sanctionLog, setSanctionLog] = useState<Record<number, ModToolsSanctionEntry[]>>({});
     // The sanction the server proposes for an issue's topic; it arrives when the issue is picked.
     const [issueSanctions, setIssueSanctions] = useState<Record<number, CfhSanctionTypeData>>({});
-    const { simpleAlert = null } = useNotification();
+    const { simpleAlert = null } = useNotificationActions();
 
     useMessageEvent<ModeratorInitMessageEvent>(ModeratorInitMessageEvent, (event) => {
         const data = event.getParser().data;
@@ -104,6 +104,6 @@ const useModToolsState = () => {
     };
 };
 
-export const useModTools = () => useSharedHook(useModToolsState);
+export const useModTools = createSharedFieldsHook(useModToolsState);
 
 registerSharedHook(useModToolsState);

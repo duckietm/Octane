@@ -96,7 +96,7 @@ export const ModActionView: FC<ModActionProps> = ({ userId, userName, settings, 
     const defaultButton = findNativeNode(root, 'default_sanction_button');
     const customButton = findNativeNode(root, 'custom_sanction_button');
     const label = rectOf(findNativeNode(root, 'default_sanction_label'));
-    const { cfhCategories = [], sanctionLog = null, recordSanction = null } = useModTools();
+    const { cfhCategories = [], sanctionLog = null, recordSanction = null } = useModTools('cfhCategories', 'sanctionLog', 'recordSanction');
     const topics = useMemo(() => cfhCategories.flatMap((category) => category.topics ?? []), [cfhCategories]);
     const topicMap = useMemo(readTopicSanctionMap, []);
     const [topicIndex, setTopicIndex] = useState(-1);

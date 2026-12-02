@@ -23,7 +23,7 @@ export const CatalogLayoutSpacesView: FC<CatalogLayoutProps> = (props) => {
     const { page = null } = props;
     const { currentOffer = null, roomPreviewer = null } = useCatalogData();
     const { setCurrentOffer = null, setPurchaseOptions = null } = useCatalogUiState();
-    const { isVisible: inventoryVisible = false } = useInventoryFurni();
+    const { isVisible: inventoryVisible = false } = useInventoryFurni('isVisible');
     const groups = useMemo(() => groupSpacesOffers(page?.offers ?? []), [page]);
     const [groupIndex, setGroupIndex] = useState(0);
     const [chosen, setChosen] = useState<IPurchasableOffer[]>([]);

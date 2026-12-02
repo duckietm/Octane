@@ -11,7 +11,7 @@ import { FC, useEffect, useRef, useState } from 'react';
 import { CreateLinkEvent, GroupBadgePart, HasHabboClub, IGroupData, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../api';
 import creditIcon from '../../../assets/images/groups/native/gcreate_icon_credit.png';
 import vipIcon from '../../../assets/images/groups/native/icon-vip-square.png';
-import { useMessageEvent, useNotification } from '../../../hooks';
+import { useMessageEvent, useNotificationActions } from '../../../hooks';
 import { flatText, GroupBox, GroupButton, GroupText } from './GroupNativeLayout';
 import { GroupManagementWindow } from './GroupManagementWindow';
 import { GroupTabBadgeView } from './tabs/GroupTabBadgeView';
@@ -36,7 +36,7 @@ export const GroupCreatorView: FC<GroupCreatorViewProps> = (props) => {
     const [availableRooms, setAvailableRooms] = useState<{ id: number; name: string }[]>(null);
     const [purchaseCost, setPurchaseCost] = useState<number>(0);
     const hasClub = HasHabboClub();
-    const { simpleAlert = null } = useNotification();
+    const { simpleAlert = null } = useNotificationActions();
     const buyPendingRef = useRef(false);
     const buyTimeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
     const isHandheld = useIsHandheld();

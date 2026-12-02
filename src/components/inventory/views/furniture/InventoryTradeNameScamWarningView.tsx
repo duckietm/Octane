@@ -43,7 +43,7 @@ const findNameScamWarning = (
 export const InventoryTradeNameScamWarningView: FC<{}> = () => {
     const [warning, setWarning] = useState<NameScamWarning>(null);
     const [lockSeconds, setLockSeconds] = useState(0);
-    const { isTrading = false, otherUser = null } = useInventoryTrade();
+    const { isTrading = false, otherUser = null } = useInventoryTrade('isTrading', 'otherUser');
     const { friends = [] } = useFriendsState();
     const roomUsers = useRoomUserListSnapshot();
     const isHandheld = useIsHandheld();

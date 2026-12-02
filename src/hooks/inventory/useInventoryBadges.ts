@@ -1,6 +1,6 @@
 import { BadgeReceivedEvent, BadgesEvent, RequestBadgesComposer, SetActivatedBadgesComposer } from '@octane/renderer';
 import { useEffect, useRef, useState } from 'react';
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import { GetConfigurationValue, SendMessageComposer, UnseenItemCategory } from '../../api';
 import { rememberBadgeRarityFromPacket, rememberReceivedBadgeRarity } from '../../api/badges/badgeRarity';
 import { useMessageEvent } from '../events';
@@ -17,7 +17,7 @@ const useInventoryBadgesState = () => {
     activeBadgeCodesRef.current = activeBadgeCodes;
     const [selectedBadgeCode, setSelectedBadgeCode] = useState<string>(null);
     const { isVisible = false, activate = null, deactivate = null } = useSharedVisibility();
-    const { isUnseen = null, resetCategory = null } = useInventoryUnseenTracker();
+    const { isUnseen = null, resetCategory = null } = useInventoryUnseenTracker('isUnseen', 'resetCategory');
 
     const maxBadgeCount = GetConfigurationValue<number>('user.badges.max.slots', 5);
     const isWearingBadge = (badgeCode: string) => activeBadgeCodes.some((code) => code === badgeCode);
@@ -235,6 +235,6 @@ const useInventoryBadgesState = () => {
     };
 };
 
-export const useInventoryBadges = () => useSharedHook(useInventoryBadgesState);
+export const useInventoryBadges = createSharedFieldsHook(useInventoryBadgesState);
 
 registerSharedHook(useInventoryBadgesState);

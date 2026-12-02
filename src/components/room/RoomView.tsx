@@ -17,7 +17,7 @@ import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 const ROOM_WHEEL_STEP_MS = 120;
 
 export const RoomView: FC<{}> = (props) => {
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
     const elementRef = useRef<HTMLDivElement>(null);
 
     useRoomKeyboardMovement();

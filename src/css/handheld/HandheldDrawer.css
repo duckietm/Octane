@@ -445,6 +445,8 @@
 :root[data-handheld] .octane-handheld-drawer__action-label {
     display: -webkit-box;
     max-width: 100%;
+    /* Two lines at most, also for a pixel-text label (a canvas the line clamp does not cut): a tile never stretches its row. */
+    max-height: 2.8em;
     overflow: hidden;
     overflow-wrap: anywhere;
     pointer-events: none;
@@ -529,9 +531,13 @@
     vertical-align: middle;
 }
 
-/* The bubble cuts its long labels to one line; a button has two. */
+/*
+ * The bubble cuts its long labels to one line; a button has two. A block as wide as the button: an inline span gives the
+ * pixel-text label inside it no width to wrap in, and it was drawn one letter per line, a tile as tall as the screen.
+ */
 :root[data-handheld] .octane-handheld-drawer__action .air-avatar-menu-extra-label {
-    display: inline;
+    display: block;
+    width: 100%;
     max-width: none;
     overflow: visible;
     white-space: normal;

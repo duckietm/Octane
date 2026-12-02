@@ -54,7 +54,7 @@ const SUBMIT_RESULT_MISSING_FURNI = 3;
 
 export const RoomCompetitionView: FC = () => {
     const [state, setState] = useState<CompetitionState>(null);
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
     const isFirstRoomEnter = useRoomEnterOnce();
 
     useMessageEvent<GetGuestRoomResultEvent>(GetGuestRoomResultEvent, (event) => {

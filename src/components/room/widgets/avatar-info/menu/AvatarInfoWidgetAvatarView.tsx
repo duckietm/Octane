@@ -42,7 +42,7 @@ import {
     useIsUserBlocked,
     useIsUserIgnored,
     useMessageEvent,
-    useNotification,
+    useNotificationActions,
     usePurse,
     useRoom,
     useSessionInfo,
@@ -71,13 +71,13 @@ const DUCKETS = 0;
 export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (props) => {
     const { avatarInfo = null, onClose = null } = props;
     const [mode, setMode] = useState(MODE_NORMAL);
-    const { canRequestFriend = null } = useFriends();
-    const { report = null } = useHelp();
-    const { roomSession = null } = useRoom();
+    const { canRequestFriend = null } = useFriends('canRequestFriend');
+    const { report = null } = useHelp('report');
+    const { roomSession = null } = useRoom('roomSession');
     const { userRespectRemaining = 0, respectReplenishesLeft = 0, respectUser = null, replenishRespect = null } = useSessionInfo();
-    const { showConfirm = null, simpleAlert = null } = useNotification();
-    const { getCurrencyAmount = null } = usePurse();
-    const { openInspectionForUser, showInspectButton } = useWiredTools();
+    const { showConfirm = null, simpleAlert = null } = useNotificationActions();
+    const { getCurrencyAmount = null } = usePurse('getCurrencyAmount');
+    const { openInspectionForUser, showInspectButton } = useWiredTools('openInspectionForUser', 'showInspectButton');
     const canOpenHousekeeping = useHasPermission('acc_housekeeping') && isHousekeepingEnabled();
     // Reactive: the menu auto-flips Ignore <-> Unignore if the state
     // changes while the popup is open. Direct snapshot hook call

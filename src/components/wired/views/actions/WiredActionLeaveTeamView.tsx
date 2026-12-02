@@ -7,7 +7,7 @@ import { WiredActionBaseView } from './WiredActionBaseView';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 export const WiredActionLeaveTeamView: FC<{}> = (props) => {
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     /**
      * "All users leave team" walks every habbo in the room, so the source picker never chose its
      * targets. The saved value is still sent back untouched, because it decides whether the stack

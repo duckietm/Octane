@@ -2,7 +2,7 @@ import { GetRoomEngine, OpenPetPackageMessageComposer, RoomObjectCategory, RoomS
 import { useReducer, useRef } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../api';
 import { useOctaneEvent } from '../../events';
-import { useNotification } from '../../notification';
+import { useNotificationActions } from '../../notification';
 import { getPetPackageNameError } from './usePetPackageWidget.helpers';
 
 export interface PetPackageFigure {
@@ -49,7 +49,7 @@ export { getPetPackageNameError };
 const usePetPackageWidgetState = () => {
     const [state, dispatch] = useReducer(petPackageReducer, INITIAL_STATE);
 
-    const { simpleAlert = null } = useNotification();
+    const { simpleAlert = null } = useNotificationActions();
     // A result only counts while a name is on its way to the server, as in AIR.
     const pendingRef = useRef(false);
 

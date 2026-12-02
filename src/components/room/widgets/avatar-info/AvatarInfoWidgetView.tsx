@@ -21,7 +21,7 @@ import {
     RoomWidgetUpdateRentableBotTextSkillEvent
 } from '../../../../api';
 import { Column, LayoutFurniIconImageView } from '../../../../common';
-import { useAvatarInfoWidget, useFurniPickupGuard, useIsHandheld, useOctaneEvent, useRoom, useUiEvent } from '../../../../hooks';
+import { useAvatarInfoWidget, useFurniPickupGuard, useIsHandheld, useOctaneEvent, useRoom, useUiEvent, useUserDataSnapshot } from '../../../../hooks';
 import { AvatarInfoPetTrainingPanelView } from './AvatarInfoPetTrainingPanelView';
 import { AvatarInfoRentableBotChatView } from './AvatarInfoRentableBotChatView';
 import { AvatarInfoRentableBotTextSkillView } from './AvatarInfoRentableBotTextSkillView';
@@ -73,8 +73,9 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
         isDecorating = false,
         setIsDecorating = null
     } = useAvatarInfoWidget();
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
     const isHandheld = useIsHandheld();
+    const { userId: sessionUserId, userName: sessionUserName } = useUserDataSnapshot();
 
     const updateAvatarClickControl = (updates: { suppressMenuUntil?: number; suppressRotateUntil?: number }) => {
         const globalScope = globalThis as any;
@@ -301,8 +302,8 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
                     <AvatarInfoWidgetDecorateView
                         roomIndex={roomSession.ownRoomIndex}
                         setIsDecorating={setIsDecorating}
-                        userId={GetSessionDataManager().userId}
-                        userName={GetSessionDataManager().userName}
+                        userId={sessionUserId}
+                        userName={sessionUserName}
                     />
                 )}
                 {getMenuView()}

@@ -298,11 +298,12 @@ vi.mock('../../../../hooks', () => ({
         roomSettings: { canModify: true }
     }),
     useRoom: () => ({ roomSession: mocks.roomSession }),
+    useUserDataSnapshot: () => ({ userId: 1, userName: 'Octavia', tags: [] as string[] }),
     useFriends: () => ({ canRequestFriend: () => mocks.canRequestFriend }),
     useHelp: () => ({ report: vi.fn() }),
     useIsUserBlocked: () => false,
     useIsUserIgnored: () => false,
-    useNotification: () => ({ showConfirm: vi.fn(), simpleAlert: vi.fn() }),
+    useNotificationActions: () => ({ showConfirm: vi.fn(), simpleAlert: vi.fn() }),
     usePurse: () => ({ getCurrencyAmount: () => 100 }),
     useSessionInfo: () => ({
         userRespectRemaining: 3,

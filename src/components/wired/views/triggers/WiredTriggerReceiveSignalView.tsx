@@ -18,7 +18,7 @@ export const WiredTriggerReceiveSignalView: FC<{}> = () => {
     const [channel, setChannel] = useState(0);
     const [furniSource, setFurniSource] = useState(100);
 
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
 
     // Ours: [channel]; the antenna source in the official source slot.
     const save = () => {

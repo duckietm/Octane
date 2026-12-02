@@ -17,7 +17,7 @@ const useFurnitureBackgroundColorWidgetState = () => {
     const [hue, setHue] = useState(0);
     const [saturation, setSaturation] = useState(0);
     const [lightness, setLightness] = useState(0);
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
 
     const applyToner = () => SendMessageComposer(new ApplyTonerComposer(objectId, hue, saturation, lightness));
 

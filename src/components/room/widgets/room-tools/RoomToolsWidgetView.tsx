@@ -90,8 +90,8 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
     const [isRoomInfoHovered, setIsRoomInfoHovered] = useState(false);
     const roomInfoTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
     const { navigatorData } = useNavigatorData();
-    const { hasWiredAchievements } = useAchievements();
-    const { roomSession = null } = useRoom();
+    const { hasWiredAchievements } = useAchievements('hasWiredAchievements');
+    const { roomSession = null } = useRoom('roomSession');
 
     useEffect(() => {
         setPlugins(getRegisteredPlugins());

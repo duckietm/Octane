@@ -17,7 +17,12 @@ const normalizeFurniSource = (value: number) =>
     FURNI_SOURCES.some((option) => option.value === value) ? value : SOURCE_SELECTED;
 
 export const WiredActionRemoveFurniView: FC<{}> = () => {
-    const { trigger = null, setFurniIds = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setFurniIds = null, setIntParams = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setFurniIds',
+        'setIntParams',
+        'setSourceTypes'
+    );
     const [mode, setMode] = useState<number>(MODE_RETURN);
     const [furniSource, setFurniSource] = useState<number>(SOURCE_SELECTED);
 

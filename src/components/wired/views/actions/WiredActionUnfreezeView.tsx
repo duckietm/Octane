@@ -8,7 +8,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 export const WiredActionUnfreezeView: FC<{}> = () => {
     const [userSource, setUserSource] = useState(0);
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
 
     // Official: no int params; the user source is the official source slot.
     const save = () => {

@@ -28,7 +28,7 @@ import { CatalogLayoutProps } from './CatalogLayout.types';
 export const CatalogLayoutBadgeDisplayView: FC<CatalogLayoutProps> = (props) => {
     const { page = null } = props;
     const { currentOffer = null, roomPreviewer = null } = useCatalogData();
-    const { density = 'standard', showTilePrices = true } = useCatalogDisplayPreferences();
+    const { density = 'standard', showTilePrices = true } = useCatalogDisplayPreferences('density', 'showTilePrices');
     const gridMetrics = getCatalogGridMetrics(density);
     const isBundleOffer = currentOffer?.pricingModel === Offer.PRICING_MODEL_BUNDLE;
     const isBadgeOffer = !isBundleOffer && currentOffer?.product?.productType === ProductTypeEnum.BADGE;

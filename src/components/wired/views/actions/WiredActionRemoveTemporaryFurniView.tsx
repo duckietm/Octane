@@ -15,7 +15,12 @@ const SOURCE_SELECTED = 100;
  */
 export const WiredActionRemoveTemporaryFurniView: FC<{}> = () =>
 {
-    const { trigger = null, setIntParams = null, setFurniIds = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setFurniIds = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setFurniIds',
+        'setSourceTypes'
+    );
     const [ furniSource, setFurniSource ] = useState(SOURCE_TRIGGER);
 
     useEffect(() =>

@@ -17,7 +17,7 @@ import {
 } from '../../../../api';
 import { NotificationConfirmItem } from '../../../../api/notification/NotificationConfirmItem';
 import { Button, Text } from '../../../../common';
-import { useMessageEvent, useNotification, useWired } from '../../../../hooks';
+import { useMessageEvent, useNotificationActions, useWired } from '../../../../hooks';
 import { useVariablesExplorerStore } from '../../../../state/variablesExplorer';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
 import { Checkbox } from '../../../../common/Checkbox';
@@ -34,8 +34,8 @@ const localizeText = (key: string, fallback: string): string =>
  * box already holds, or an empty one to clear it; the server ignores anything else.
  */
 export const WiredExtraVariableWebApiView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
-    const { showSingleBubble = null, showConfirm = null } = useNotification();
+    const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
+    const { showSingleBubble = null, showConfirm = null } = useNotificationActions();
     const openExplorer = useVariablesExplorerStore((s) => s.open);
     const [readKey, setReadKey] = useState('');
     const [writeKey, setWriteKey] = useState('');

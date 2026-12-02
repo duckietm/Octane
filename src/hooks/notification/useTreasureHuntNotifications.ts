@@ -10,7 +10,7 @@ import {
 import { useCallback, useEffect, useRef } from 'react';
 import { getTreasureHuntFailText, getTreasureHuntUpdateText, getTreasureHuntWinnerText, LocalizeText, NotificationBubbleType } from '../../api';
 import { useMessageEvent } from '../events';
-import { useNotification } from './useNotification';
+import { useNotificationActions } from './useNotification';
 
 /** How long the winner bubble waits for the avatar parts before it shows without the head. */
 const WINNER_HEAD_WAIT_MS = 5000;
@@ -22,7 +22,7 @@ const WINNER_HEAD_WAIT_MS = 5000;
  * waits for the figure parts when the head is still a placeholder.
  */
 export const useTreasureHuntNotifications = () => {
-    const { showSingleBubble = null } = useNotification();
+    const { showSingleBubble = null } = useNotificationActions();
     const pendingWinner = useRef<{ cancel: () => void }>(null);
 
     const showBubble = useCallback(

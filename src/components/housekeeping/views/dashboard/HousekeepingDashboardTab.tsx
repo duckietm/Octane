@@ -11,7 +11,7 @@ import {
     NotificationBubbleType,
     resolveHousekeepingTarget
 } from '../../../../api';
-import { useHousekeepingStore, useNotification } from '../../../../hooks';
+import { useHousekeepingStore, useNotificationActions } from '../../../../hooks';
 import { HousekeepingButton } from '../common/HousekeepingParts';
 import { HousekeepingStatsView } from './HousekeepingStatsView';
 import { BaseButton } from '../../../../common/BaseButton';
@@ -69,8 +69,17 @@ const StatCard: FC<StatCardProps> = ({ icon, label, value, subtle, tone = 'sky',
 };
 
 export const HousekeepingDashboardTab: FC = () => {
-    const { dashboard, isDashboardLoading, refreshDashboard, actionLog, recentLookups, lookupUserById, lookupRoomById, setActiveTab } = useHousekeepingStore();
-    const { simpleAlert = null } = useNotification();
+    const { dashboard, isDashboardLoading, refreshDashboard, actionLog, recentLookups, lookupUserById, lookupRoomById, setActiveTab } = useHousekeepingStore(
+        'dashboard',
+        'isDashboardLoading',
+        'refreshDashboard',
+        'actionLog',
+        'recentLookups',
+        'lookupUserById',
+        'lookupRoomById',
+        'setActiveTab'
+    );
+    const { simpleAlert = null } = useNotificationActions();
     const [alertMessage, setAlertMessage] = useState('');
     const [isSendingAlert, setIsSendingAlert] = useState(false);
     const [now, setNow] = useState(() => Date.now());

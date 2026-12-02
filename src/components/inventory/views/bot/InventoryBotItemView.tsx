@@ -13,7 +13,7 @@ export const InventoryBotItemView: FC<
     const { botItem = null, children = null, ...rest } = props;
     const [isMouseDown, setMouseDown] = useState(false);
     const { selectedBot = null, setSelectedBot = null } = useInventoryBots();
-    const { isUnseen = null } = useInventoryUnseenTracker();
+    const { isUnseen = null } = useInventoryUnseenTracker('isUnseen');
     const unseen = isUnseen(UnseenItemCategory.BOT, botItem.botData.id);
 
     const onMouseEvent = (event: MouseEvent) => {

@@ -27,7 +27,7 @@ const formatAltitude = (value: number) => {
 };
 
 export const WiredSelectorFurniAltitudeView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [comparison, setComparison] = useState(1);
     const [altitude, setAltitude] = useState(0);
     const [altitudeInput, setAltitudeInput] = useState('0');

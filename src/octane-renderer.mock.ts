@@ -71,6 +71,13 @@ export const mockEventDispatcher = {
     removeEventListener(type: string, handler: Listener) {
         listeners.get(type)?.delete(handler);
     },
+    // The renderer's EventDispatcher.subscribe (what useSyncExternalStore-based snapshot hooks use): registers the
+    // handler and returns the function that removes it, so a test that dispatches *_UPDATED sees the hook re-render.
+    subscribe(type: string, handler: Listener): () => void {
+        mockEventDispatcher.addEventListener(type, handler);
+
+        return () => mockEventDispatcher.removeEventListener(type, handler);
+    },
     dispatchEvent(event: { type: string }) {
         // Fire OctaneEvent listeners first, then MessageEvent listeners.
         const bucket = listeners.get(event.type);
@@ -144,6 +151,20 @@ export class RoomControllerLevel {
     static readonly GUILD_ADMIN = 3;
     static readonly ROOM_OWNER = 4;
     static readonly MODERATOR = 5;
+}
+
+// Mirrors `packages/api/src/ui/enums/AvatarExpressionEnum.ts` (the ordinals the room object stores).
+export class AvatarExpressionEnum {
+    static readonly NONE = new AvatarExpressionEnum(0);
+    static readonly WAVE = new AvatarExpressionEnum(1);
+    static readonly BLOW = new AvatarExpressionEnum(2);
+    static readonly LAUGH = new AvatarExpressionEnum(3);
+    static readonly CRY = new AvatarExpressionEnum(4);
+    static readonly IDLE = new AvatarExpressionEnum(5);
+    static readonly JUMP = new AvatarExpressionEnum(6);
+    static readonly RESPECT = new AvatarExpressionEnum(7);
+
+    constructor(public readonly ordinal: number) {}
 }
 
 // Mirrors the perk codes of `packages/communication/.../perk/common/PerkEnum.ts` that the client checks.
@@ -506,6 +527,43 @@ export class GetSecondsUntilMessageComposer {
 }
 export class GuideSessionIsTypingMessageComposer {
     constructor(public readonly isTyping: boolean) {}
+}
+export class FurnitureWallMultiStateComposer {
+    constructor(
+        public readonly itemId: number,
+        public readonly state: number = 0
+    ) {}
+}
+export class FurnitureWallUpdateComposer {
+    constructor(
+        public readonly itemId: number,
+        public readonly location: string
+    ) {}
+}
+export class UpdateFurniturePositionComposer {
+    constructor(
+        public readonly itemId: number,
+        public readonly x: number,
+        public readonly y: number,
+        public readonly z: number,
+        public readonly direction: number
+    ) {}
+}
+export class WiredUserInspectMoveComposer {
+    constructor(
+        public readonly roomIndex: number,
+        public readonly x: number,
+        public readonly y: number,
+        public readonly direction: number
+    ) {}
+}
+export class WiredFurniRuntimeStateRequestComposer {
+    constructor(
+        public readonly itemId: number,
+        public readonly action: number,
+        public readonly key: string,
+        public readonly value: number = 0
+    ) {}
 }
 export class FurnitureMultiStateComposer {
     constructor(

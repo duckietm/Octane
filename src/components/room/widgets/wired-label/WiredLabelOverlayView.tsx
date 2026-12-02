@@ -11,8 +11,8 @@ import { WiredLabelSettingsView } from './WiredLabelSettingsView';
 export const WiredLabelOverlayView: FC<{}> = () => {
     useWiredLabelEvents();
 
-    const { roomSession = null } = useRoom();
-    const { roomSettings = null } = useWiredTools();
+    const { roomSession = null } = useRoom('roomSession');
+    const { roomSettings = null } = useWiredTools('roomSettings');
     const labels = useWiredLabelStore((state) => state.labels);
     const openIds = useWiredLabelStore((state) => state.openIds);
     const hoveredId = useWiredLabelStore((state) => state.hoveredId);

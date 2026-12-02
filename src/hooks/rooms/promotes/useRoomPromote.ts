@@ -1,6 +1,6 @@
 import { RoomEventCancelEvent, RoomEventEvent, RoomEventMessageParser } from '@octane/renderer';
 import { useState } from 'react';
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import { useMessageEvent } from '../../events';
 
 const useRoomPromoteState = () => {
@@ -24,6 +24,6 @@ const useRoomPromoteState = () => {
     return { promoteInformation, isExtended, setPromoteInformation, setIsExtended };
 };
 
-export const useRoomPromote = () => useSharedHook(useRoomPromoteState);
+export const useRoomPromote = createSharedFieldsHook(useRoomPromoteState);
 
 registerSharedHook(useRoomPromoteState);

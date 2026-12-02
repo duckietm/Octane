@@ -7,7 +7,7 @@ import { ToggleButton } from '../../common/ToggleButton';
 import { canMint } from '../../hooks/collectibles/collectibles.helpers';
 import { useCollectibles } from '../../hooks/collectibles/useCollectibles';
 import { useInventoryFurni } from '../../hooks/inventory/useInventoryFurni';
-import { useNotification } from '../../hooks/notification';
+import { useNotificationActions } from '../../hooks/notification';
 import lockClosed from '../../assets/images/collectibles/collectables_lock_closed.png';
 import lockOpen from '../../assets/images/collectibles/collectables_lock_open.png';
 import silverIcon from '../../assets/images/collectibles/pursearea_mid_silver_icon.png';
@@ -40,9 +40,20 @@ export const CollectiblesMintTabView: FC = () => {
         silver = 0,
         buyMintTokens = null,
         mint = null
-    } = useCollectibles();
-    const { groupItems = [], activate = null, deactivate = null } = useInventoryFurni();
-    const { showConfirm = null } = useNotification();
+    } = useCollectibles(
+        'mintables',
+        'mintTokens',
+        'mintTokenOffers',
+        'mintingEnabled',
+        'mintPending',
+        'purchasePending',
+        'activeWallet',
+        'silver',
+        'buyMintTokens',
+        'mint'
+    );
+    const { groupItems = [], activate = null, deactivate = null } = useInventoryFurni('groupItems', 'activate', 'deactivate');
+    const { showConfirm = null } = useNotificationActions();
     const [selectedId, setSelectedId] = useState<number>(null);
     const [offerIndex, setOfferIndex] = useState(0);
     const [now, setNow] = useState(() => Date.now());

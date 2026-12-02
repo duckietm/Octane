@@ -55,8 +55,13 @@ const normalizeCapturerName = (value: string) => {
 const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 export const WiredExtraTextInputVariableView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired();
-    const { contextVariableDefinitions = [] } = useWiredTools();
+    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setVariableIds'
+    );
+    const { contextVariableDefinitions = [] } = useWiredTools('contextVariableDefinitions');
     const [variableToken, setVariableToken] = useState('');
     const [capturerName, setCapturerName] = useState(DEFAULT_CAPTURER_NAME);
     const [displayType, setDisplayType] = useState(DISPLAY_NUMERIC);

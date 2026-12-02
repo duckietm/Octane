@@ -1,9 +1,9 @@
 import { useCallback } from 'react';
 import { LocalizeText } from '../../api';
-import { useNotification } from '../notification';
+import { useNotificationActions } from '../notification';
 
 /**
- * Themed confirmation wrapper around `useNotification().showConfirm`.
+ * Themed confirmation wrapper around `useNotificationActions().showConfirm`.
  *
  * Destructive HK actions (delete room, kick-all, bulk ban) used to
  * call `window.confirm` directly — that's a system-modal that breaks
@@ -18,7 +18,7 @@ import { useNotification } from '../notification';
  * the generic confirm).
  */
 export const useHousekeepingConfirm = () => {
-    const { showConfirm } = useNotification();
+    const { showConfirm } = useNotificationActions();
 
     return useCallback(
         (message: string, onConfirm: () => void, options: { confirmText?: string; cancelText?: string; title?: string } = {}) => {

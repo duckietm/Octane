@@ -39,9 +39,7 @@ export const useUserGroupsStore = () => {
 };
 
 export const useUserGroups = (): { data: HabboGroupEntryData[]; refresh: () => void } => {
-    const { groups, refresh } = useSharedHook(useUserGroupsStore);
-
-    return { data: groups, refresh };
+    return useSharedHook(useUserGroupsStore, ({ groups, refresh }) => ({ data: groups, refresh }));
 };
 
 registerSharedHook(useUserGroupsStore);

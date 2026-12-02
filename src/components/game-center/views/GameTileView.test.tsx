@@ -23,7 +23,7 @@ vi.mock('../../../api', async (importOriginal) => ({
 vi.mock('../../../hooks', () => ({
     useGameCenter: () => mocks.gameCenter,
     useSnowWar: () => mocks.snowWar,
-    useNotification: () => ({ showConfirm: mocks.showConfirm })
+    useNotificationActions: () => ({ showConfirm: mocks.showConfirm })
 }));
 
 const game = { gameId: 0, gameNameId: 'snowwar', bgColor: 0, assetUrl: '' } as any;

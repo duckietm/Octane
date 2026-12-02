@@ -29,7 +29,7 @@ import {
     useCatalogUiState,
     useClubOffers,
     useGiftConfiguration,
-    useNotification,
+    useNotificationActions,
     usePurse,
     useUiEvent
 } from '../../../../../hooks';
@@ -46,8 +46,8 @@ export const CatalogLayoutVipBuyView: FC<CatalogLayoutProps> = ({ page = null })
     const { resetPlacedOfferData = null } = useCatalogActions();
     const { giftReceiver = null } = useCatalogUiState();
     const { data: giftConfiguration = null } = useGiftConfiguration();
-    const { purse = null, getCurrencyAmount = null } = usePurse();
-    const { showConfirm = null, simpleAlert = null } = useNotification();
+    const { purse = null, getCurrencyAmount = null } = usePurse('purse', 'getCurrencyAmount');
+    const { showConfirm = null, simpleAlert = null } = useNotificationActions();
     const isPurchasingRef = useRef(false);
     const pageData = currentPage ?? page;
     const layoutCode = pageData?.layoutCode ?? 'club_buy';

@@ -1,8 +1,8 @@
-import { DesktopViewEvent, GetSessionDataManager } from '@octane/renderer';
+import { DesktopViewEvent } from '@octane/renderer';
 import { FC, useState } from 'react';
 import { FaChevronDown, FaChevronUp } from 'react-icons/fa';
 import { Flex, Text } from '../../../../common';
-import { useMessageEvent, useRoomPromote } from '../../../../hooks';
+import { useMessageEvent, useRoomPromote, useUserDataSnapshot } from '../../../../hooks';
 import { RoomPromoteEditWidgetView, RoomPromoteMyOwnEventWidgetView, RoomPromoteOtherEventWidgetView } from './views';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -10,7 +10,8 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 export const RoomPromotesWidgetView: FC<{}> = (props) => {
     const [isEditingPromote, setIsEditingPromote] = useState<boolean>(false);
     const [isOpen, setIsOpen] = useState<boolean>(true);
-    const { promoteInformation, setPromoteInformation } = useRoomPromote();
+    const { promoteInformation, setPromoteInformation } = useRoomPromote('promoteInformation', 'setPromoteInformation');
+    const { userId } = useUserDataSnapshot();
 
     useMessageEvent<DesktopViewEvent>(DesktopViewEvent, (event) => {
         setPromoteInformation(null);
@@ -31,10 +32,10 @@ export const RoomPromotesWidgetView: FC<{}> = (props) => {
                                 {isOpen && <FaChevronUp className="fa-icon" />}
                                 {!isOpen && <FaChevronDown className="fa-icon" />}
                             </Flex>
-                            {isOpen && GetSessionDataManager().userId !== promoteInformation.data.ownerAvatarId && (
+                            {isOpen && userId !== promoteInformation.data.ownerAvatarId && (
                                 <RoomPromoteOtherEventWidgetView eventDescription={promoteInformation.data.eventDescription} />
                             )}
-                            {isOpen && GetSessionDataManager().userId === promoteInformation.data.ownerAvatarId && (
+                            {isOpen && userId === promoteInformation.data.ownerAvatarId && (
                                 <RoomPromoteMyOwnEventWidgetView
                                     eventDescription={promoteInformation.data.eventDescription}
                                     setIsEditingPromote={() => setIsEditingPromote(true)}

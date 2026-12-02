@@ -24,7 +24,7 @@ import imgLevel from '../../assets/images/vault/levelprogression.png';
 import imgMarketplace from '../../assets/images/vault/marketplace.png';
 import imgSurprise from '../../assets/images/vault/surprise.png';
 import { LayoutCurrencyIcon, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../common';
-import { useMessageEvent, useNotification, usePurse } from '../../hooks';
+import { useMessageEvent, useNotificationActions, usePurse } from '../../hooks';
 import { ducketsToClaim, exceedsDucketLimit, hasClaimableEarnings, useEarningsIndicatorStore } from '../../state/earningsIndicatorStore';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
@@ -110,8 +110,8 @@ export const VaultView: FC<{}> = (props) => {
     const [pendingClaims, setPendingClaims] = useState<ReadonlySet<string>>(new Set());
     const claimingAll = pendingClaims.has(ALL_CLAIMS);
     const anyClaimable = useMemo(() => entries.some((entry) => entry.enabled && entry.claimable), [entries]) && pendingClaims.size === 0;
-    const { showSingleBubble = null, showConfirm = null } = useNotification();
-    const { purse = null } = usePurse();
+    const { showSingleBubble = null, showConfirm = null } = useNotificationActions();
+    const { purse = null } = usePurse('purse');
     const firstStatus = useRef(true);
     const isHandheld = useIsHandheld();
 

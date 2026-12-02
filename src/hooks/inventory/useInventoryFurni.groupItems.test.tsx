@@ -13,7 +13,8 @@ vi.mock('@octane/renderer', () => ({
     FurnitureListRemovedEvent: class {},
     FurnitureListRemoveMultipleEvent: class {}
 }));
-vi.mock('@/state/useSharedHook', () => ({ registerSharedHook: vi.fn(), useSharedHook: (hook: () => unknown) => hook() }));
+vi.mock('@/state/useSharedHook', () => ({ createSharedFieldsHook: (hook: () => unknown) => () => hook(),
+    registerSharedHook: vi.fn(), useSharedHook: (hook: () => unknown) => hook() }));
 vi.mock('../../api', () => ({
     DispatchUiEvent: vi.fn(),
     getGroupItemKey: (group: unknown) => group,

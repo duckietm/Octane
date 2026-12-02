@@ -12,7 +12,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
  * The log holds the most recent entries only, so older actions are not here.
  */
 export const HousekeepingHistoryView: FC<{ entries: IHousekeepingActionLogEntry[] }> = ({ entries }) => {
-    const { refreshAuditLog } = useHousekeepingStore();
+    const { refreshAuditLog } = useHousekeepingStore('refreshAuditLog');
     const [expandedId, setExpandedId] = useState<number | null>(null);
 
     return (

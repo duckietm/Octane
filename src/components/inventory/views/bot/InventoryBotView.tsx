@@ -19,7 +19,7 @@ export const InventoryBotView: FC<{
     const { roomSession = null } = props;
     const [isVisible, setIsVisible] = useState(false);
     const { botItems = [], isLoaded = false, selectedBot = null, activate = null, deactivate = null } = useInventoryBots();
-    const { isUnseen = null, removeUnseen = null } = useInventoryUnseenTracker();
+    const { isUnseen = null, removeUnseen = null } = useInventoryUnseenTracker('isUnseen', 'removeUnseen');
     const playTestRestricted = usePlayTestRestricted();
     const isHandheld = useIsHandheld();
 

@@ -1,5 +1,6 @@
 import { GetConfiguration } from '@octane/renderer';
 import { getAccessToken } from '../auth';
+import { onSessionReset } from '../octane/session/SessionLifecycle';
 
 export interface EmuStatsOverview {
     uptimeSeconds: number;
@@ -152,6 +153,11 @@ let cacheValue: EmuStatsSnapshot = null;
 // The snapshot belongs to the session that fetched it: after a logout in the same tab, the next user used to see the
 // last staff snapshot without the permission to fetch one.
 let cacheOwner: string = null;
+
+onSessionReset(() => {
+    cacheValue = null;
+    cacheOwner = null;
+});
 
 const parseJson = async <T>(response: Response): Promise<T> => {
     const text = await response.text();

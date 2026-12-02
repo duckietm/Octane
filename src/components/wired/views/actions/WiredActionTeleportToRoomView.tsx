@@ -20,7 +20,13 @@ const PICKED_SOURCE = 100;
  * teleporter leads to, arriving on the linker's or teleporter's pair, or else to the typed room.
  */
 export const WiredActionTeleportToRoomView: FC<{}> = () => {
-    const { trigger = null, furniIds = [], setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired();
+    const { trigger = null, furniIds = [], setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'furniIds',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes'
+    );
     const [roomId, setRoomId] = useState('');
     const [userSource, setUserSource] = useState(0);
     const [furniSource, setFurniSource] = useState(PICKED_SOURCE);

@@ -2,7 +2,7 @@ import { FC, useState } from 'react';
 import { LocalizeText, localizeWithFallback, NotificationAlertType } from '../../../../api';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-import { useNotification } from '../../../../hooks';
+import { useNotificationActions } from '../../../../hooks';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 
 interface FriendsRoomInviteViewProps {
@@ -14,7 +14,7 @@ interface FriendsRoomInviteViewProps {
 export const FriendsRoomInviteView: FC<FriendsRoomInviteViewProps> = (props) => {
     const { selectedFriendsIds = null, onCloseClick = null, sendRoomInvite = null } = props;
     const [roomInviteMessage, setRoomInviteMessage] = useState<string>('');
-    const { simpleAlert = null } = useNotification();
+    const { simpleAlert = null } = useNotificationActions();
 
     return (
         <NativeTextTree>

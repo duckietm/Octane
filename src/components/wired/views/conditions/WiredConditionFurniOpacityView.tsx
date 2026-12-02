@@ -16,7 +16,7 @@ const clampOpacity = (value: number) => (Number.isNaN(value) ? MAX_OPACITY : Mat
 // Server contract (WiredConditionFurniOpacityIs): intData = [opacity, comparison], the furni in the official
 // source slot, plus the picked furni. Every resolved furni has to compare as asked; the negative box passes when none does.
 export const WiredConditionFurniOpacityView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [opacity, setOpacity] = useState(MAX_OPACITY);
     const [comparison, setComparison] = useState(WIRED_CMP_EQUAL);
     const [furniSource, setFurniSource] = useState(SOURCE_SELECTED);

@@ -36,7 +36,7 @@ const useFurnitureAreaHideWidgetState = () => {
     const [settings, setSettings] = useState<AreaHideSettings>(EMPTY_SETTINGS);
     const [selecting, setSelecting] = useState<boolean>(false);
     const [selectionActive, setSelectionActive] = useState<boolean>(false);
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
     const latest = useRef({ objectId: -1, isOn: false, settings: EMPTY_SETTINGS });
 
     useLayoutEffect(() => {

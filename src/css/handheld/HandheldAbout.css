@@ -1,0 +1,242 @@
+/*
+ * The :about / :info and :octane / :client windows on a phone (HandheldOctaneInfoAlertView /
+ * HandheldOctaneAboutAlertView): centred cards (the card, its buttons and pills come from HandheldRoomExtras.css)
+ * with a deep-blue band for the version, the hotel's avatar beside it, and one cream card per section. Every rule is
+ * scoped to :root[data-handheld], which only a phone-sized touch device gets.
+ */
+
+/* ---------------------------------------------------------------- the band */
+
+:root[data-handheld] .octane-handheld-about__hero {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-height: 96px;
+    padding: var(--hh-space-3) var(--hh-space-4);
+    border-radius: var(--hh-radius-m);
+    background: linear-gradient(160deg, var(--hh-air-blue-header), var(--hh-air-blue-deep));
+    box-shadow: var(--hh-shadow-card);
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-about__hero.is-client {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+}
+
+:root[data-handheld] .octane-handheld-about__avatar {
+    display: flex;
+    flex: none;
+    align-items: flex-end;
+    justify-content: center;
+    width: 64px;
+    height: 88px;
+    overflow: hidden;
+}
+
+:root[data-handheld] .octane-handheld-about__avatar .octane-handheld-about__avatar-image {
+    width: 64px;
+    height: 110px;
+    margin-bottom: -18px;
+    background-position: center bottom;
+}
+
+:root[data-handheld] .octane-handheld-about__version {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: var(--hh-space-2);
+    min-width: 0;
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-well);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    color: var(--hh-air-premium);
+    text-align: center;
+}
+
+:root[data-handheld] .octane-handheld-about__version-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-about__intro {
+    margin: 0;
+    font-size: var(--hh-size-m);
+    line-height: 1.4;
+}
+
+/* ---------------------------------------------------------------- chips */
+
+:root[data-handheld] .octane-handheld-about__chips,
+:root[data-handheld] .octane-handheld-about__team {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--hh-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+:root[data-handheld] .octane-handheld-about__chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: calc(var(--hh-space-4) * 2);
+    padding: 0 var(--hh-space-3);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-well);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-about__chip.is-name {
+    min-height: 32px;
+    background: var(--hh-air-white);
+    box-shadow: inset 0 0 0 1px var(--hh-air-box-line);
+    color: var(--hh-air-text);
+}
+
+/* ---------------------------------------------------------------- sections */
+
+:root[data-handheld] .octane-handheld-about__section {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+    padding: var(--hh-space-3);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-about__section-title {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-2);
+    margin: 0;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-about__section-icon {
+    font-size: var(--hh-size-l);
+}
+
+:root[data-handheld] .octane-handheld-about__text {
+    margin: 0;
+    font-size: var(--hh-size-m);
+    line-height: 1.45;
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-about__stats {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+:root[data-handheld] .octane-handheld-about__stat {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--hh-space-3);
+    min-height: calc(var(--hh-touch) - var(--hh-space-3));
+    padding: var(--hh-space-1) 0;
+    border-bottom: var(--hh-hairline) solid var(--hh-air-box-line);
+}
+
+:root[data-handheld] .octane-handheld-about__stat:last-child {
+    border-bottom: 0;
+}
+
+:root[data-handheld] .octane-handheld-about__stat dt {
+    flex: 0 1 auto;
+    min-width: 0;
+    font-size: var(--hh-size-s);
+    color: var(--hh-air-text-muted);
+}
+
+:root[data-handheld] .octane-handheld-about__stat dd {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-variant-numeric: tabular-nums;
+    color: var(--hh-air-text);
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-about__stat dd.is-wide {
+    text-align: left;
+}
+
+:root[data-handheld] .octane-handheld-about__credits {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--hh-size-m);
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-about__credits li::before {
+    content: '★ ';
+    color: var(--hh-air-premium);
+}
+
+:root[data-handheld] .octane-handheld-about__note {
+    margin: 0;
+    font-size: var(--hh-size-s);
+    font-style: italic;
+    color: var(--hh-air-text-muted);
+    text-align: center;
+}
+
+/* ---------------------------------------------------------------- buttons: a short press, as the other cards */
+
+:root[data-handheld] .octane-handheld-about .octane-handheld-rx__button {
+    transition:
+        transform var(--hh-fast) var(--hh-ease),
+        background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-about .octane-handheld-rx__button:active {
+    transform: scale(0.97);
+}
+
+:root[data-handheld] .octane-handheld-about .octane-handheld-rx__button:focus-visible {
+    outline: var(--hh-hairline) solid var(--hh-focus-on-paper);
+    outline-offset: var(--hh-space-1);
+}
+
+/* ---------------------------------------------------------------- on its side: the band beside the sections */
+
+:root[data-handheld='landscape'] .octane-handheld-about__hero {
+    min-height: 72px;
+    padding: var(--hh-space-2) var(--hh-space-3);
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-about__section {
+    padding: var(--hh-space-2) var(--hh-space-3);
+    gap: var(--hh-space-1);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-about__section-title {
+    font-size: var(--hh-size-m);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-about__avatar {
+    height: 72px;
+}

@@ -9,7 +9,7 @@ import {
     WiredEnvironmentEvent
 } from '@octane/renderer';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import { AchievementCategory, AchievementUtilities, GetConfigurationList, SendMessageComposer } from '../../api';
 import { useMessageEvent, useOctaneEvent } from '../events';
 
@@ -205,6 +205,6 @@ const useAchievementsState = () => {
     };
 };
 
-export const useAchievements = () => useSharedHook(useAchievementsState);
+export const useAchievements = createSharedFieldsHook(useAchievementsState);
 
 registerSharedHook(useAchievementsState);

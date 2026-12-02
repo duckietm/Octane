@@ -9,7 +9,7 @@ import {
     useCatalogUiState,
     useClubOffers,
     useGiftConfiguration,
-    useNotification,
+    useNotificationActions,
     usePurse
 } from '../../../../../hooks';
 import { CatalogLayoutVipBuyView } from './CatalogLayoutVipBuyView';
@@ -101,7 +101,7 @@ vi.mock('../../../../../hooks', () => ({
     useClubOffers: vi.fn(),
     useGiftConfiguration: vi.fn(),
     useMessageEvent: vi.fn(),
-    useNotification: vi.fn(),
+    useNotificationActions: vi.fn(),
     usePurse: vi.fn(),
     useUiEvent: vi.fn(),
     useUserDataSnapshot: () => ({ userName: 'Owner' })
@@ -144,7 +144,7 @@ beforeEach(() => {
     vi.mocked(useGiftConfiguration).mockReturnValue({ data: { isEnabled: true } } as any);
     vi.mocked(useCatalogSkipPurchaseConfirmation).mockReturnValue([false] as any);
     vi.mocked(useCatalogUiState).mockReturnValue({ giftReceiver: 'Gift Friend' } as any);
-    vi.mocked(useNotification).mockReturnValue({ showConfirm: vi.fn(), simpleAlert: vi.fn() } as any);
+    vi.mocked(useNotificationActions).mockReturnValue({ showConfirm: vi.fn(), simpleAlert: vi.fn() } as any);
     vi.mocked(usePurse).mockReturnValue({
         getCurrencyAmount: () => 1000,
         purse: { clubDays: 0, clubPeriods: 0, isVip: false }

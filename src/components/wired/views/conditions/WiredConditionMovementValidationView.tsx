@@ -4,7 +4,7 @@ import { useWired } from '../../../../hooks';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 
 export const WiredConditionMovementValidationView: FC<{}> = () => {
-    const { setIntParams = null, setStringParam = null } = useWired();
+    const { setIntParams = null, setStringParam = null } = useWired('setIntParams', 'setStringParam');
 
     const save = () => {
         setIntParams([]);

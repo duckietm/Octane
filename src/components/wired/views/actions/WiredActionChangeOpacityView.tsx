@@ -1,7 +1,7 @@
 import { FC, useEffect, useRef, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Slider, Text } from '../../../../common';
-import { useNotification, useWired } from '../../../../hooks';
+import { useNotificationActions, useWired } from '../../../../hooks';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
 import {
@@ -35,8 +35,13 @@ const visibilityChoice = (opacity: number): VisibilityChoice =>
  * Ours on top: an in-between transparency and the transition seconds.
  */
 export const WiredActionChangeOpacityView: FC<{}> = () => {
-    const { trigger = null, setFurniIds = null, setIntParams = null, setSourceTypes = null } = useWired();
-    const { simpleAlert = null } = useNotification();
+    const { trigger = null, setFurniIds = null, setIntParams = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setFurniIds',
+        'setIntParams',
+        'setSourceTypes'
+    );
+    const { simpleAlert = null } = useNotificationActions();
     const read = () => normalizeWiredActionChangeOpacity(trigger?.intData, trigger?.furniSourceTypes, trigger?.userSourceTypes);
     const [state, setState] = useState<WiredActionChangeOpacityState>(read);
     const everyoneInfoShown = useRef(false);

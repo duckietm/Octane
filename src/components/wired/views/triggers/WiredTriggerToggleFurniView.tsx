@@ -22,7 +22,7 @@ interface WiredTriggerToggleFurniViewProps {
 export const WiredTriggerToggleFurniView: FC<WiredTriggerToggleFurniViewProps> = ({ includesWiredChanges = false }) => {
     const [triggerMode, setTriggerMode] = useState(0);
     const [furniSource, setFurniSource] = useState(100);
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
 
     // Official: [mode]; the furni source in the official source slot.
     const save = () => {

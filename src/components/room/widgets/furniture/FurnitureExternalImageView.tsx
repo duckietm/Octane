@@ -2,7 +2,7 @@ import { GetRoomEngine, RoomControllerLevel, RoomObjectCategory, RoomObjectVaria
 import { FC, useState } from 'react';
 import { formatCameraPhotoDate, GetAllowedCameraPhotoUrl, GetUserProfile, LocalizeText, ReportType } from '../../../../api';
 import { DraggableWindow } from '../../../../common';
-import { getPhotoCreator, useFurnitureExternalImageWidget, useHelp, useNotification, useRoom } from '../../../../hooks';
+import { getPhotoCreator, useFurnitureExternalImageWidget, useHelp, useNotificationActions, useRoom } from '../../../../hooks';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Hint } from '../../../../common/Tooltip';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -21,9 +21,9 @@ export const FurnitureExternalImageView: FC<{}> = (props) => {
         currentObjectIds = [],
         onClose = null
     } = useFurnitureExternalImageWidget();
-    const { report = null } = useHelp();
-    const { roomSession = null } = useRoom();
-    const { showConfirm = null } = useNotification();
+    const { report = null } = useHelp('report');
+    const { roomSession = null } = useRoom('roomSession');
+    const { showConfirm = null } = useNotificationActions();
     const [failedUrl, setFailedUrl] = useState('');
     const isHandheld = useIsHandheld();
 

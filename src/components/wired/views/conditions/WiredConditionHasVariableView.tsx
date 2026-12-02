@@ -93,8 +93,20 @@ const getSourceTitle = (targetType: ConditionVariableTargetType) => {
 export const WiredConditionHasVariableView: FC = () => {
     // Official layout: [variable target], the furni and users in the official source slots; the quantifier
     // (labelled `.neg` for the not twin, as the server marks it) is the base view's.
-    const { trigger = null, furniIds = [], setFurniIds = null, setIntParams = null, setStringParam = null, setSourceTypes = null, setVariableIds = null } = useWired();
-    const { userVariableDefinitions = [], furniVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools();
+    const { trigger = null, furniIds = [], setFurniIds = null, setIntParams = null, setStringParam = null, setSourceTypes = null, setVariableIds = null } = useWired(
+        'trigger',
+        'furniIds',
+        'setFurniIds',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes',
+        'setVariableIds'
+    );
+    const { userVariableDefinitions = [], furniVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools(
+        'userVariableDefinitions',
+        'furniVariableDefinitions',
+        'contextVariableDefinitions'
+    );
     const [targetType, setTargetType] = useState<ConditionVariableTargetType>('user');
     const [variableToken, setVariableToken] = useState('');
     const [userSource, setUserSource] = useState(SOURCE_TRIGGER);

@@ -123,7 +123,7 @@ export const InventoryWiredTradeView: FC<{}> = () => {
         progress,
         cancel,
     } = useWiredTrading();
-    const { groupItems = [] } = useInventoryFurni();
+    const { groupItems = [] } = useInventoryFurni('groupItems');
     const [filteredGroupItems, setFilteredGroupItems] = useState<GroupItem[]>([]);
     const [groupItem, setGroupItem] = useState<GroupItem>(null);
     const [quantity, setQuantity] = useState(1);

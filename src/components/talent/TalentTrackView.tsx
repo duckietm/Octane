@@ -1,4 +1,3 @@
-import { GetSessionDataManager } from '@octane/renderer';
 import { FC, useState } from 'react';
 import {
     GetConfigurationValue,
@@ -32,6 +31,7 @@ import vipReward from '../../assets/images/talent/talent_vip_reward.png';
 import { AirModalDialog, LayoutAvatarImageView, LayoutBadgeImageView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { useUserDataSnapshot } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { RewardTrackMiniBar } from '../quests/RewardTrackMiniBar';
 import { RewardTrackScrollList } from '../quests/RewardTrackScrollList';
@@ -289,7 +289,7 @@ export const TalentTrackView: FC<TalentTrackViewProps> = ({ track, onClose, onSe
     const citizenshipEnabled = GetConfigurationValue<boolean>('talent.track.citizenship.enabled', true);
     const progress = getTalentTrackProgress(track.levels);
     const currentLevel = getCurrentLevelIndex(track.levels);
-    const figure = GetSessionDataManager().figure;
+    const { figure } = useUserDataSnapshot();
     const name = track.name;
     // The selection belongs to the track it was made on; another track starts on its own level in progress.
     const [selection, setSelection] = useState<{ track: string; index: number }>(null);

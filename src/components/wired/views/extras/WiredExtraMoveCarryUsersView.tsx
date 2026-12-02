@@ -22,7 +22,7 @@ const normalizeCarryMode = (value: number) => (value === CARRY_MODE_SAME_TILE ? 
 const normalizeUserSource = (value: number) => (USER_SOURCES.some((option) => option.value === value) ? value : SOURCE_ALL_ROOM_USERS);
 
 export const WiredExtraMoveCarryUsersView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [carryMode, setCarryMode] = useState(CARRY_MODE_DIRECT);
     const [userSource, setUserSource] = useState(SOURCE_ALL_ROOM_USERS);
 

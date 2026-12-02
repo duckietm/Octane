@@ -44,7 +44,13 @@ const SHEETS = [
     'HandheldFurniWidgets.css',
     'HandheldFurniDialogs.css',
     'HandheldGroups.css',
-    'HandheldLeftovers.css'
+    'HandheldLeftovers.css',
+    'HandheldOnboarding.css',
+    'HandheldClub.css',
+    'HandheldPlayerWidgets.css',
+    'HandheldRoomTools.css',
+    'HandheldStaffTools.css',
+    'HandheldAbout.css'
 ];
 
 /** The sheets written wholly for the phone: every rule of theirs is scoped to it. */
@@ -80,7 +86,13 @@ const PHONE_ONLY = [
     'HandheldFurniWidgets.css',
     'HandheldFurniDialogs.css',
     'HandheldGroups.css',
-    'HandheldLeftovers.css'
+    'HandheldLeftovers.css',
+    'HandheldOnboarding.css',
+    'HandheldClub.css',
+    'HandheldPlayerWidgets.css',
+    'HandheldRoomTools.css',
+    'HandheldStaffTools.css',
+    'HandheldAbout.css'
 ];
 
 /** Custom properties a sheet sets itself, on one of its own elements. */

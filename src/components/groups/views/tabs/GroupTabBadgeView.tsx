@@ -22,7 +22,7 @@ const STEP_Y = 110;
 export const GroupTabBadgeView: FC<GroupTabBadgeViewProps> = (props) => {
     const { groupData = null, setGroupData = null, setCloseAction = null, skipDefault = null } = props;
     const [badgeParts, setBadgeParts] = useState<GroupBadgePart[]>(null);
-    const { groupCustomize = null } = useGroup();
+    const { groupCustomize = null } = useGroup('groupCustomize');
     const showAlert = useGroupAlert();
     const isHandheld = useIsHandheld();
 

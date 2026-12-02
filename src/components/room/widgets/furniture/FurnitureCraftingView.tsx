@@ -45,7 +45,7 @@ export const FurnitureCraftingView: FC<{}> = (props) => {
         craftMixer = null,
         onClose = null
     } = useFurnitureCraftingWidget();
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
     const [waitingToConfirm, setWaitingToConfirm] = useState(false);
 
     const isOwner = useMemo(() => {

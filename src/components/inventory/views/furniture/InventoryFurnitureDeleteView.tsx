@@ -5,7 +5,7 @@ import { FurnitureItem, LocalizeText, localizeWithFallback, ProductTypeEnum, Sen
 import { LayoutFurniImageView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { DeleteItemConfirmEvent } from '../../../../events';
-import { useNotification, useUiEvent } from '../../../../hooks';
+import { useNotificationActions, useUiEvent } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { OctaneButton, OctaneInput } from '../../../../layout';
 import { HandheldInventoryFurnitureDeleteView } from './HandheldInventoryFurnitureDeleteView';
@@ -17,7 +17,7 @@ export const InventoryFurnitureDeleteView: FC<{}> = (props) => {
     const [confirming, setConfirming] = useState(false);
     // A second click on Delete used to stack a second confirm, and confirming both deleted the amount twice.
     const confirmOpenRef = useRef(false);
-    const { showConfirm = null } = useNotification();
+    const { showConfirm = null } = useNotificationActions();
     const isHandheld = useIsHandheld();
 
     const releaseConfirm = () => {

@@ -2,7 +2,7 @@ import { GetSessionDataManager, GroupConfirmMemberRemoveEvent, GroupRemoveMember
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';
-import { useNotification } from '../notification';
+import { useNotificationActions } from '../notification';
 import { useGroupMemberRemoval } from './useGroupMemberRemoval';
 
 /**
@@ -14,7 +14,7 @@ import { useGroupMemberRemoval } from './useGroupMemberRemoval';
  * `shownGroupId` is the group the window shows now: a confirmation is only valid while that group is still shown.
  */
 export const useGroupLeave = (shownGroupId: number, onLeft: () => void = null) => {
-    const { showConfirm = null } = useNotification();
+    const { showConfirm = null } = useNotificationActions();
     const shownGroupIdRef = useRef<number>(shownGroupId);
     const onLeftRef = useRef(onLeft);
     const confirmOpenRef = useRef<boolean>(false);

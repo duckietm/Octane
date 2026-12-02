@@ -19,7 +19,7 @@ export const WiredActionMoveAndRotateFurniView: FC<{}> = (props) => {
     const [movement, setMovement] = useState(0);
     const [rotation, setRotation] = useState(0);
     const [blockOnUserCollision, setBlockOnUserCollision] = useState(false);
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [furniSource, setFurniSource] = useState<number>(() => slotFurniSource(trigger));
 
     // Official layout: [start direction, turn, stop on user collision]; the furni source is the

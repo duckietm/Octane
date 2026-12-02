@@ -18,7 +18,7 @@ export const limitNamesText = (text: string) => text.slice(0, MAX_NAMES_LENGTH).
 
 export const WiredSelectorUsersByNameView: FC<{}> = () => {
     const [namesText, setNamesText] = useState('');
-    const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
 
     useEffect(() => {
         if (!trigger) return;

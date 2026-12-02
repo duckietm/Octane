@@ -26,7 +26,7 @@ import {
     OctaneCardView,
     Text,
 } from "../../../../common";
-import { useOctaneEvent, useRoom } from "../../../../hooks";
+import { useOctaneEvent, useRoom, useUserDataSnapshot } from "../../../../hooks";
 import { ContextMenuHeaderView } from "../context-menu/ContextMenuHeaderView";
 import { ContextMenuListItemView } from "../context-menu/ContextMenuListItemView";
 import { ContextMenuView } from "../context-menu/ContextMenuView";
@@ -73,8 +73,9 @@ export const MonsterPlantBreedingView: FC = () => {
         first: IPetBreedingResultData;
         second: IPetBreedingResultData;
     }>(null);
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
     const isHandheld = useIsHandheld();
+    const sessionUser = useUserDataSnapshot();
 
     const userData = (roomIndex: number) =>
         roomSession?.userDataManager?.getUserDataByIndex(roomIndex) ?? null;
@@ -219,7 +220,7 @@ export const MonsterPlantBreedingView: FC = () => {
         setConfirm(null);
     };
 
-    const ownUserId = GetSessionDataManager().userId;
+    const ownUserId = sessionUser.userId;
 
     const cancelWaiting = () => {
         send(BreedPetsMessageComposer.STATE_CANCEL, waiting);

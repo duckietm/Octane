@@ -10,7 +10,7 @@ import { useWired } from '../../../../hooks';
  * edits the quantifier the save packet sends in its own slot; a condition without a quantifier draws nothing.
  */
 export const WiredConditionQuantifierSection: FC = () => {
-    const { trigger = null, quantifierCode = null, setQuantifierCode = null } = useWired();
+    const { trigger = null, quantifierCode = null, setQuantifierCode = null } = useWired('trigger', 'quantifierCode', 'setQuantifierCode');
     const quantifierType = trigger?.quantifierType ?? 0;
 
     if (!trigger || !hasWiredQuantifier(quantifierType)) return null;

@@ -13,9 +13,16 @@ import { FurniCategory } from './FurniCategory';
 import { GroupItem } from './GroupItem';
 import { IBotItem } from './IBotItem';
 import { IPetItem } from './IPetItem';
+import { onSessionReset } from '../octane/session/SessionLifecycle';
 
 let objectMoverRequested = false;
 let itemIdInPlacing = -1;
+
+// A placement belongs to the session it started in: the room it was for is gone with it.
+onSessionReset(() => {
+    objectMoverRequested = false;
+    itemIdInPlacing = -1;
+});
 
 export const isObjectMoverRequested = () => objectMoverRequested;
 

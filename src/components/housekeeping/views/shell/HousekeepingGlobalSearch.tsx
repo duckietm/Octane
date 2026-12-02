@@ -20,7 +20,16 @@ interface SearchRow {
  */
 export const HousekeepingGlobalSearch: FC = () => {
     const { userSuggestions, roomSuggestions, requestUserSuggestions, requestRoomSuggestions, recentLookups, lookupUserById, lookupRoomById, setActiveTab } =
-        useHousekeepingStore();
+        useHousekeepingStore(
+            'userSuggestions',
+            'roomSuggestions',
+            'requestUserSuggestions',
+            'requestRoomSuggestions',
+            'recentLookups',
+            'lookupUserById',
+            'lookupRoomById',
+            'setActiveTab'
+        );
     const [query, setQuery] = useState('');
     const [isOpen, setIsOpen] = useState(false);
     const boxRef = useRef<HTMLDivElement>(null);

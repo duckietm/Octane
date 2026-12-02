@@ -17,7 +17,14 @@ const NEXT_QUEST_TIMEOUT_MS = 600;
  * accepted: quest name, image, description, progress bar and the "more info" link (in room only).
  */
 export const QuestTrackerView: FC<{}> = () => {
-    const { trackedQuest = null, completion = null, isInRoom = false, requestNextQuest = null, clearTrackedQuest = null, questClock = 0 } = useQuests();
+    const { trackedQuest = null, completion = null, isInRoom = false, requestNextQuest = null, clearTrackedQuest = null, questClock = 0 } = useQuests(
+        'trackedQuest',
+        'completion',
+        'isInRoom',
+        'requestNextQuest',
+        'clearTrackedQuest',
+        'questClock'
+    );
     const [frame, setFrame] = useState(-1);
 
     const completing = completion && trackedQuest && completion.quest.id === trackedQuest.id;

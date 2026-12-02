@@ -31,7 +31,7 @@ const collectionTitle = (collection: CollectibleCollectionData) =>
 
 /** `CollectionView`: one set, its preview area (reward, bonus or the picked product) and its products. */
 const CollectionDetailView: FC<{ collection: CollectibleCollectionData; onBack?: (() => void) | null }> = ({ collection, onBack = null }) => {
-    const { pendingClaims = {}, claimCollection = null } = useCollectibles();
+    const { pendingClaims = {}, claimCollection = null } = useCollectibles('pendingClaims', 'claimCollection');
     const isHandheld = useIsHandheld();
     const [selected, setSelected] = useState<CollectibleProductData>(null);
     const [now, setNow] = useState(() => Date.now());
@@ -202,7 +202,7 @@ const CollectionDetailView: FC<{ collection: CollectibleCollectionData; onBack?:
 
 /** `CollectionsTab`: the wallet, sort and search on the left with the sets, the picked set on the right. */
 export const CollectiblesCollectionsTabView: FC = () => {
-    const { collections = null } = useCollectibles();
+    const { collections = null } = useCollectibles('collections');
     const [sortMode, setSortMode] = useState(0);
     const [search, setSearch] = useState('');
     const [selectedId, setSelectedId] = useState<string>(null);

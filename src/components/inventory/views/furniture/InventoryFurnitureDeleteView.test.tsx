@@ -6,7 +6,7 @@ const sent = vi.fn();
 let openDelete: (event: any) => void = () => {};
 
 vi.mock('../../../../hooks', () => ({
-    useNotification: () => ({ showConfirm }),
+    useNotificationActions: () => ({ showConfirm }),
     useUiEvent: (_type: string, handler: (event: any) => void) => {
         openDelete = handler;
     }

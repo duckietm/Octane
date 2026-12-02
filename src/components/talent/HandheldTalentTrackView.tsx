@@ -1,4 +1,3 @@
-import { GetSessionDataManager } from '@octane/renderer';
 import { CSSProperties, FC, useState } from 'react';
 import {
     GetConfigurationValue,
@@ -27,6 +26,7 @@ import { BaseButton } from '../../common/BaseButton';
 import { DraggableWindow } from '../../common/draggable-window';
 import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { useUserDataSnapshot } from '../../hooks';
 import { useHandheldLayout } from '../../hooks/handheld/useHandheldLayout';
 import { TalentImageView } from './TalentImageView';
 import { getTalentLevelTasks, getTalentTaskInstruction, getTalentTaskRatio, getTalentTaskTitle, TALENT_BEGIN_INDEX } from './TalentTrackView';
@@ -215,7 +215,7 @@ interface HandheldTalentTrackViewProps {
 export const HandheldTalentTrackView: FC<HandheldTalentTrackViewProps> = ({ track, onClose, onSelectTask, onOpenTrack }) => {
     const { orientation } = useHandheldLayout();
     const citizenshipEnabled = GetConfigurationValue<boolean>('talent.track.citizenship.enabled', true);
-    const figure = GetSessionDataManager().figure;
+    const { figure } = useUserDataSnapshot();
     const name = track.name;
     const currentLevel = getCurrentLevelIndex(track.levels);
     // The level opened belongs to the track it was opened on; another track starts closed again.

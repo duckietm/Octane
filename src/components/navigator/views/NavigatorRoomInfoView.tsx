@@ -2,7 +2,6 @@ import {
     CreateLinkEvent,
     GetCustomRoomFilterMessageComposer,
     GetGuestRoomMessageComposer,
-    GetSessionDataManager,
     RemoveOwnRoomRightsRoomMessageComposer,
     RoomControllerLevel,
     RoomMuteComposer,
@@ -25,7 +24,7 @@ import {
     UserProfileIconView
 } from '../../../common';
 import { RoomWidgetThumbnailEvent } from '../../../events';
-import { isRaidProtectionFeatureEnabled, useHasPermission, useHelp, useNavigatorData, useNavigatorFavourite, useRaidProtectionStore, useRoom } from '../../../hooks';
+import { isRaidProtectionFeatureEnabled, useHasPermission, useHelp, useNavigatorData, useNavigatorFavourite, useRaidProtectionStore, useRoom, useUserDataSnapshot } from '../../../hooks';
 import { classNames } from '../../../layout';
 import { BaseButton } from '../../../common/BaseButton';
 import { Hint } from '../../../common/Tooltip';
@@ -41,14 +40,15 @@ export const NavigatorRoomInfoView: FC<NavigatorRoomInfoViewProps> = (props) => 
     const { onCloseClick = null } = props;
     const [isRoomPicked, setIsRoomPicked] = useState(false);
     const [isRoomMuted, setIsRoomMuted] = useState(false);
-    const { report = null } = useHelp();
+    const { report = null } = useHelp('report');
     const { navigatorData } = useNavigatorData();
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
     const canManageAnyRoom = useHasPermission('acc_anyroomowner');
     const canUseRoomThumbnailCamera = useHasPermission('acc_camera');
     const canStaffPick = useHasPermission('acc_staff_pick');
     const canOpenHousekeeping = useHasPermission('acc_housekeeping') && isHousekeepingEnabled();
     const isHandheld = useIsHandheld();
+    const { userId } = useUserDataSnapshot();
 
     const enteredRoomId = navigatorData?.enteredGuestRoom?.roomId ?? 0;
     // AIR refreshRaidProtectionButton: the room's capability packet says whether the viewer may manage it.
@@ -65,7 +65,7 @@ export const NavigatorRoomInfoView: FC<NavigatorRoomInfoViewProps> = (props) => 
 
         switch (permission) {
             case 'settings':
-                return GetSessionDataManager().userId === navigatorData.enteredGuestRoom.ownerId || canManageAnyRoom;
+                return userId === navigatorData.enteredGuestRoom.ownerId || canManageAnyRoom;
             case 'staff_pick':
                 return canStaffPick;
             case 'floor':
@@ -155,7 +155,7 @@ export const NavigatorRoomInfoView: FC<NavigatorRoomInfoViewProps> = (props) => 
                 access={{
                     settings: hasPermission('settings'),
                     camera: hasPermission('settings') && canUseRoomThumbnailCamera,
-                    favourite: GetSessionDataManager().userId !== navigatorData.enteredGuestRoom.ownerId,
+                    favourite: userId !== navigatorData.enteredGuestRoom.ownerId,
                     removeRights: hasPermission('guest'),
                     raidProtection: canManageRaidProtection,
                     floorPlan: hasPermission('settings') || hasPermission('floor'),
@@ -224,7 +224,7 @@ export const NavigatorRoomInfoView: FC<NavigatorRoomInfoViewProps> = (props) => 
                         )}
                     </LayoutRoomThumbnailView>
                     <Flex className="octane-room-info__quick-actions" gap={1} justifyContent="center">
-                        {GetSessionDataManager().userId !== navigatorData.enteredGuestRoom.ownerId && (
+                        {userId !== navigatorData.enteredGuestRoom.ownerId && (
                             <Hint content={LocalizeText('navigator.room.popup.room.info.favorite')}>
                                 <BaseButton
                                     aria-label={LocalizeText('navigator.room.popup.room.info.favorite')}

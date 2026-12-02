@@ -31,7 +31,7 @@ const localizeWithFallback = (key: string, fallback: string) =>
  */
 export const SnowWarLobbyView: FC = () =>
 {
-    const { phase, levelData, lobbyTeams, simulation, exitGame } = useSnowWar();
+    const { phase, levelData, lobbyTeams, simulation, exitGame } = useSnowWar('phase', 'levelData', 'lobbyTeams', 'simulation', 'exitGame');
     const previewRef = useRef<HTMLCanvasElement>(null);
     const [ now, setNow ] = useState(() => Date.now());
 

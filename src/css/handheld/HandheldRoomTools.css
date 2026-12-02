@@ -1,0 +1,569 @@
+/*
+ * Room tools on a phone, in the Octane handheld look (HandheldTokens.css): the badge leaderboard and the staff user /
+ * furni chooser as sheets (HandheldSheetFrame, with the page parts of HandheldLeftovers.css), and a wired label's
+ * settings as a centred card (HandheldCenterCard, HandheldRoomExtras.css). Everything is scoped to :root[data-handheld],
+ * which only a phone-sized touch device gets.
+ */
+
+/* ================================================================ badge leaderboard */
+
+:root[data-handheld] .octane-handheld-leaderboard .octane-handheld-sheet__body {
+    padding: 0;
+}
+
+:root[data-handheld] .octane-handheld-leaderboard__scroll {
+    gap: var(--hh-space-2);
+}
+
+/* On its side the board keeps a readable width in the middle. */
+:root[data-handheld='landscape'] .octane-handheld-leaderboard__scroll {
+    padding-right: max(var(--hh-space-3), calc((100% - 640px) / 2));
+    padding-left: max(var(--hh-space-3), calc((100% - 640px) / 2));
+}
+
+:root[data-handheld] .octane-handheld-leaderboard__state {
+    padding: var(--hh-space-4) var(--hh-space-3);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-m);
+    text-align: center;
+}
+
+:root[data-handheld] .octane-handheld-leaderboard__state.is-error {
+    background: var(--hh-air-white);
+    color: var(--hh-air-red);
+}
+
+/* What the board ranks: its emblem and the desktop's text on a light blue card. */
+:root[data-handheld] .octane-handheld-leaderboard__info {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-3);
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border: 1px solid var(--hh-air-track-medium);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-track-light);
+    color: var(--hh-air-blue-header);
+    font-size: var(--hh-size-s);
+    line-height: 17px;
+}
+
+:root[data-handheld] .octane-handheld-leaderboard__info-emblem {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    image-rendering: var(--octane-pixel-art, pixelated);
+}
+
+:root[data-handheld] .octane-handheld-leaderboard__info-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-leaderboard__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* A place in the ranking: rank, head, name, score and the board's emblem in one 52 px row. */
+:root[data-handheld] .octane-handheld-leaderboard__row {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    gap: var(--hh-space-2);
+    min-height: 52px;
+    padding: var(--hh-space-1) var(--hh-space-3) var(--hh-space-1) var(--hh-space-2);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+    color: var(--hh-air-text);
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-leaderboard__row.is-current-user {
+    border-color: var(--hh-air-select);
+    background: var(--hh-air-track-active);
+}
+
+/* The viewer below the page, when they are not on it: set apart from the ranking above. */
+:root[data-handheld] .octane-handheld-leaderboard__row.is-viewer-extra {
+    margin-top: var(--hh-space-2);
+    border-style: dashed;
+}
+
+:root[data-handheld] .octane-handheld-leaderboard__rank {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 28px;
+    padding: 0 var(--hh-space-1);
+    box-sizing: border-box;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-cream);
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+}
+
+:root[data-handheld] .octane-handheld-leaderboard__row[data-rank='1'] .octane-handheld-leaderboard__rank {
+    background: var(--hh-air-count-yellow);
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-leaderboard__row[data-rank='2'] .octane-handheld-leaderboard__rank {
+    background: var(--hh-air-box);
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-leaderboard__row[data-rank='3'] .octane-handheld-leaderboard__rank {
+    background: var(--hh-air-track-tip);
+    color: var(--hh-air-text);
+}
+
+/* The head is drawn at its own pixel size and cut to a round frame. */
+:root[data-handheld] .octane-handheld-leaderboard__avatar {
+    position: relative;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-panel);
+}
+
+/* The head-only avatar is a background div: framed as the desktop board frames it. */
+:root[data-handheld] .octane-handheld-leaderboard__avatar .avatar-image {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    background-repeat: no-repeat;
+    background-size: 82px auto !important;
+    background-position: -20px -24px !important;
+    transform: none !important;
+    image-rendering: var(--octane-pixel-art, pixelated);
+}
+
+:root[data-handheld] .octane-handheld-leaderboard__name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-leaderboard__score {
+    flex: none;
+    color: var(--hh-air-blue-deep);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+}
+
+:root[data-handheld] .octane-handheld-leaderboard__emblem {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    image-rendering: var(--octane-pixel-art, pixelated);
+}
+
+/* The pages: Previous, the board and page in the middle, Next. */
+:root[data-handheld] .octane-handheld-leaderboard__pager {
+    flex-wrap: nowrap;
+    align-items: center;
+}
+
+:root[data-handheld] .octane-handheld-leaderboard__pager > .octane-handheld-page__button {
+    flex: 0 1 auto;
+    min-width: 96px;
+}
+
+:root[data-handheld] .octane-handheld-leaderboard__page {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+    text-align: center;
+}
+
+:root[data-handheld] .octane-handheld-leaderboard__page-name {
+    max-width: 100%;
+    overflow: hidden;
+    font-family: var(--hh-font-bold);
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-leaderboard__page-count {
+    color: var(--hh-air-text-muted);
+}
+
+/* ================================================================ user / furni chooser */
+
+:root[data-handheld] .octane-handheld-chooser .octane-handheld-sheet__body {
+    padding: 0;
+}
+
+:root[data-handheld] .octane-handheld-chooser__look svg circle {
+    fill: currentColor;
+    stroke: none;
+}
+
+/* The search and the type / owner menu side by side (stacked on a narrow phone). */
+:root[data-handheld] .octane-handheld-chooser__bar {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: var(--hh-space-2);
+    padding: var(--hh-space-3) var(--hh-space-3) var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-chooser__search {
+    position: relative;
+    flex: 1 1 180px;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-chooser__input {
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--hh-touch);
+    margin: 0;
+    padding: 0 var(--hh-touch) 0 var(--hh-space-3);
+    border: 1px solid var(--hh-air-border);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-white);
+    color: var(--hh-air-text);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-field);
+    transition: border-color var(--hh-fast) var(--hh-ease);
+    appearance: none;
+}
+
+:root[data-handheld] .octane-handheld-chooser__input::-webkit-search-cancel-button {
+    display: none;
+}
+
+:root[data-handheld] .octane-handheld-chooser__input:focus {
+    border-color: var(--hh-air-blue-deep);
+    outline: none;
+}
+
+:root[data-handheld] .octane-handheld-chooser__clear {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--hh-touch);
+    height: var(--hh-touch);
+    padding: 0;
+    border: 0;
+    border-radius: var(--hh-radius-pill);
+    background: transparent;
+    color: var(--hh-air-text-muted);
+    cursor: pointer;
+}
+
+:root[data-handheld] .octane-handheld-chooser__clear svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2px;
+    stroke-linecap: round;
+}
+
+:root[data-handheld] .octane-handheld-chooser .octane-select-trigger.octane-handheld-chooser__filter {
+    display: flex;
+    flex: 1 1 140px;
+    box-sizing: border-box;
+    align-items: center;
+    min-width: 0;
+    height: var(--hh-touch);
+    padding: 0 var(--hh-space-3);
+    border: 1px solid var(--hh-air-border);
+    border-radius: var(--hh-radius-s);
+    background-color: var(--hh-air-white);
+    color: var(--hh-air-text);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-l);
+    transition: border-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-chooser__all {
+    flex: none;
+    padding: 0 var(--hh-space-3) var(--hh-space-2);
+}
+
+/* The rows scroll in their own box (the list is virtual: only what is in view is drawn). */
+:root[data-handheld] .octane-handheld-chooser__list {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0 var(--hh-space-3);
+    overflow: hidden;
+}
+
+:root[data-handheld] .octane-handheld-chooser__list > * {
+    flex: 1 1 0;
+    min-height: 0;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+:root[data-handheld] .octane-handheld-chooser__empty {
+    padding: var(--hh-space-4) var(--hh-space-2);
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-m);
+    text-align: center;
+}
+
+/* A row: the check (the owner's chooser) and the 52 px button that selects it in the room. */
+:root[data-handheld] .octane-handheld-chooser__row {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    gap: var(--hh-space-2);
+    min-height: 56px;
+    margin-bottom: var(--hh-space-1);
+    padding-left: var(--hh-space-1);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    transition:
+        background-color var(--hh-fast) var(--hh-ease),
+        border-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-chooser__row.is-selected {
+    border-color: var(--hh-air-select);
+    background: var(--hh-air-track-active);
+}
+
+/* The check takes a 44 px square of the row. */
+:root[data-handheld] .octane-handheld-chooser__row .octane-checkbox.octane-handheld-chooser__check {
+    flex: none;
+    width: 24px !important;
+    min-width: 24px !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    margin: 0 var(--hh-space-1) 0 var(--hh-space-2) !important;
+    background-size: 100% 100% !important;
+}
+
+:root[data-handheld] .octane-handheld-chooser__pick {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    min-height: 52px;
+    margin: 0;
+    padding: var(--hh-space-1) var(--hh-space-3) var(--hh-space-1) var(--hh-space-2);
+    border: 0;
+    border-radius: var(--hh-radius-m);
+    background: transparent;
+    color: var(--hh-air-text);
+    cursor: pointer;
+    text-align: left;
+}
+
+:root[data-handheld] .octane-handheld-chooser__pick:active {
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-chooser__name {
+    max-width: 100%;
+    overflow: hidden;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-chooser__meta {
+    display: flex;
+    gap: var(--hh-space-3);
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-chooser__detail {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+:root[data-handheld] .octane-handheld-chooser__id {
+    flex: none;
+    color: var(--hh-air-blue-deep);
+}
+
+:root[data-handheld] .octane-handheld-chooser__foot {
+    flex-wrap: nowrap;
+    align-items: center;
+}
+
+:root[data-handheld] .octane-handheld-chooser__count {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    line-height: var(--hh-touch);
+}
+
+:root[data-handheld] .octane-handheld-chooser__foot > .octane-handheld-page__button {
+    flex: 0 1 auto;
+}
+
+/* On its side the rows keep a readable width in the middle. */
+:root[data-handheld='landscape'] :is(.octane-handheld-chooser__bar, .octane-handheld-chooser__all, .octane-handheld-chooser__list) {
+    padding-right: max(var(--hh-space-3), calc((100% - 640px) / 2));
+    padding-left: max(var(--hh-space-3), calc((100% - 640px) / 2));
+}
+
+/* ================================================================ wired label settings */
+
+:root[data-handheld] .octane-handheld-wired-label__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-wired-label__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hh-space-2);
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    line-height: 18px;
+}
+
+/* The picked colour as the label would show it. */
+:root[data-handheld] .octane-handheld-wired-label__preview {
+    flex: none;
+    width: 52px;
+    height: 28px;
+    border: 1px solid var(--hh-air-outline);
+    border-radius: var(--hh-radius-s);
+    background: var(--octane-wired-label-color);
+    box-shadow: var(--hh-edge);
+}
+
+:root[data-handheld] .octane-handheld-wired-label__swatches {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(var(--hh-touch), 1fr));
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-wired-label__swatches {
+    grid-template-columns: repeat(8, minmax(var(--hh-touch), 1fr));
+}
+
+:root[data-handheld] .octane-handheld-wired-label__swatch {
+    box-sizing: border-box;
+    height: var(--hh-touch);
+    margin: 0;
+    padding: 0;
+    border: 2px solid var(--hh-air-white);
+    border-radius: var(--hh-radius-s);
+    background: var(--octane-wired-label-color);
+    box-shadow: 0 0 0 1px var(--hh-air-box-line);
+    cursor: pointer;
+    transition: box-shadow var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-wired-label__swatch[data-pressed] {
+    box-shadow:
+        0 0 0 2px var(--hh-air-select),
+        0 0 0 4px var(--hh-air-blue-deep);
+}
+
+:root[data-handheld] .octane-handheld-wired-label__swatch:focus-visible {
+    outline: var(--hh-focus-on-paper);
+    outline-offset: 4px;
+}
+
+:root[data-handheld] .octane-handheld-wired-label__color-name {
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+}
+
+/* Who may see the label: a 48 px row per choice; the whole row takes the finger. */
+:root[data-handheld] .octane-handheld-wired-label__option {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-height: 48px;
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    color: var(--hh-air-text);
+    cursor: pointer;
+    font-size: var(--hh-size-l);
+    line-height: 20px;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-wired-label__option:active {
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-wired-label__option:has([data-checked]) {
+    border-color: var(--hh-air-select);
+}
+
+:root[data-handheld] .octane-handheld-wired-label__option .octane-radio {
+    flex: none;
+    width: 24px !important;
+    min-width: 24px !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    margin: 0 !important;
+    background-size: 100% 100% !important;
+}
+
+:root[data-handheld] .octane-handheld-wired-label__option-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}

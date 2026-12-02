@@ -161,6 +161,8 @@ export const EDITABLE_FURNI_VARIABLES: string[] = [
 ];
 export const WIRED_FURNI_RUNTIME_ACTION_READ = 0;
 export const WIRED_FURNI_RUNTIME_ACTION_WRITE = 1;
+/** The room object model key the client keeps a furni's wired gravity (0 / 1) under. */
+export const WIRED_FURNI_GRAVITY_MODEL_KEY = 'wired_furni_gravity';
 export const EDITABLE_USER_VARIABLES: string[] = ['@position_x', '@position_y', '@direction'];
 
 /** Official text connectors of built-in variables: the label shown after a value, per holder. */

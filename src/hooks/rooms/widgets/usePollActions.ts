@@ -7,7 +7,7 @@ import { useRoom } from '../useRoom';
  * listeners.
  */
 export const usePollActions = () => {
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
 
     return {
         startPoll: (pollId: number) => roomSession?.sendPollStartMessage(pollId),

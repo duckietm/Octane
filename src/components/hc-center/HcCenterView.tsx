@@ -31,6 +31,8 @@ import { BaseButton } from '../../common/BaseButton';
 import '../../css/hc-center/HcCenterView.css';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { HandheldHcCenterView } from './HandheldHcCenterView';
 
 export const HcCenterView: FC<{}> = (props) => {
     const [isVisible, setIsVisible] = useState(false);
@@ -38,8 +40,8 @@ export const HcCenterView: FC<{}> = (props) => {
     const [unclaimedGifts, setUnclaimedGifts] = useState(0);
     const [badgeCode, setBadgeCode] = useState(null);
     const { userFigure = null } = useSessionInfo();
-    const { purse = null, clubStatus = null } = usePurse();
-    const { badgeCodes = [], activate = null, deactivate = null } = useInventoryBadges();
+    const { purse = null, clubStatus = null } = usePurse('purse', 'clubStatus');
+    const { badgeCodes = [], activate = null, deactivate = null } = useInventoryBadges('badgeCodes', 'activate', 'deactivate');
 
     const getClubText = () => {
         if (purse.clubDays <= 0) return LocalizeText('purse.clubdays.zero.amount.text');
@@ -129,7 +131,41 @@ export const HcCenterView: FC<{}> = (props) => {
         SendMessageComposer(new ScrGetKickbackInfoMessageComposer());
     }, []);
 
+    const isHandheld = useIsHandheld();
+
     if (!isVisible) return null;
+
+    if (isHandheld) {
+        const hcCenter = GetConfigurationRecord('hc.center');
+
+        return (
+            <HandheldHcCenterView
+                badgeCode={badgeCode}
+                benefitsInfoHtml={hcCenter['benefits.info'] ? SanitizeHtml(LocalizeText('hccenter.general.info')) : null}
+                clubActive={clubStatus === ClubStatus.ACTIVE}
+                gifts={
+                    hcCenter['gift.info']
+                        ? {
+                              infoHtml: SanitizeHtml(
+                                  unclaimedGifts > 0
+                                      ? LocalizeText('hccenter.unclaimedgifts', ['unclaimedgifts'], [unclaimedGifts.toString()])
+                                      : LocalizeText('hccenter.gift.info')
+                              )
+                          }
+                        : null
+                }
+                payday={hcCenter['payday.info'] ? { time: getHcPaydayTime(), amount: clubStatus === ClubStatus.ACTIVE ? getHcPaydayAmount() : null } : null}
+                statusInfoHtml={SanitizeHtml(getInfoText())}
+                statusTitle={LocalizeText('hccenter.status.' + clubStatus)}
+                userFigure={userFigure}
+                onBenefitsInfo={() => CreateLinkEvent('habbopages/' + hcCenter['benefits.habbopage'])}
+                onBuy={() => CreateLinkEvent('catalog/open/' + GetConfigurationRecord('catalog.links')['hc.buy_hc'])}
+                onClose={() => setIsVisible(false)}
+                onGifts={() => CreateLinkEvent('catalog/open/' + GetConfigurationRecord('catalog.links')['hc.hc_gifts'])}
+                onPaydayInfo={() => CreateLinkEvent('habbopages/' + hcCenter['payday.habbopage'])}
+            />
+        );
+    }
 
     const popover = (
         <>

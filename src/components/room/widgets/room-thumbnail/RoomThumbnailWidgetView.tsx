@@ -4,7 +4,7 @@ import { CaptureCameraRenderMessage, GetCameraRenderMode, LocalizeText, RefreshR
 import { LayoutMiniCameraView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { RoomWidgetThumbnailEvent } from '../../../../events';
-import { useMessageEvent, useNotification, useRoom, useUiEvent } from '../../../../hooks';
+import { useMessageEvent, useNotificationActions, useRoom, useUiEvent } from '../../../../hooks';
 
 const THUMBNAIL_UPLOAD_TIMEOUT_MS = 10_000;
 
@@ -12,8 +12,8 @@ export const RoomThumbnailWidgetView: FC<{}> = (props) => {
     const [isVisible, setIsVisible] = useState(false);
     const [isSaving, setIsSaving] = useState(false);
     const uploadTimeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
-    const { roomSession = null, roomBackgroundColor = 0 } = useRoom();
-    const { simpleAlert = null } = useNotification();
+    const { roomSession = null, roomBackgroundColor = 0 } = useRoom('roomSession', 'roomBackgroundColor');
+    const { simpleAlert = null } = useNotificationActions();
 
     const clearUploadTimeout = useCallback(() => {
         if (!uploadTimeoutRef.current) return;

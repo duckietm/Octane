@@ -12,7 +12,7 @@ interface RoomPromoteMyOwnEventWidgetViewProps {
 
 export const RoomPromoteMyOwnEventWidgetView: FC<RoomPromoteMyOwnEventWidgetViewProps> = (props) => {
     const { eventDescription = '', setIsEditingPromote = null } = props;
-    const { setIsExtended } = useRoomPromote();
+    const { setIsExtended } = useRoomPromote('setIsExtended');
 
     const extendPromote = () => {
         setIsExtended(true);

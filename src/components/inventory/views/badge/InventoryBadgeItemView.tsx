@@ -6,8 +6,13 @@ import { useInventoryBadges, useInventoryUnseenTracker } from '../../../../hooks
 
 export const InventoryBadgeItemView: FC<PropsWithChildren<{ badgeCode: string }>> = (props) => {
     const { badgeCode = null, children = null, ...rest } = props;
-    const { selectedBadgeCode = null, setSelectedBadgeCode = null, toggleBadge = null, getBadgeId = null } = useInventoryBadges();
-    const { isUnseen = null } = useInventoryUnseenTracker();
+    const { selectedBadgeCode = null, setSelectedBadgeCode = null, toggleBadge = null, getBadgeId = null } = useInventoryBadges(
+        'selectedBadgeCode',
+        'setSelectedBadgeCode',
+        'toggleBadge',
+        'getBadgeId'
+    );
+    const { isUnseen = null } = useInventoryUnseenTracker('isUnseen');
     const unseen = isUnseen(UnseenItemCategory.BADGE, getBadgeId(badgeCode));
     const [isDragging, setIsDragging] = useState(false);
 

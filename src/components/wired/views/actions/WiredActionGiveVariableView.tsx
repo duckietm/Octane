@@ -72,8 +72,23 @@ export const WiredActionGiveVariableView: FC<{}> = () => {
         setStringParam = null,
         setSourceTypes = null,
         setVariableIds = null
-    } = useWired();
-    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools();
+    } = useWired(
+        'trigger',
+        'furniIds',
+        'actionDelay',
+        'setActionDelay',
+        'setIntParams',
+        'setFurniIds',
+        'setStringParam',
+        'setSourceTypes',
+        'setVariableIds'
+    );
+    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools(
+        'userVariableDefinitions',
+        'furniVariableDefinitions',
+        'roomVariableDefinitions',
+        'contextVariableDefinitions'
+    );
     const [selectedTargetType, setSelectedTargetType] = useState<VariableTargetType>('user');
     const [selectedVariableToken, setSelectedVariableToken] = useState('');
     const [overrideExisting, setOverrideExisting] = useState(false);

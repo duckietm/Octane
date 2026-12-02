@@ -65,7 +65,7 @@ const useHelpLabelWidth = (text: string): number | null => {
 const helpLabelLeft = (fieldWidth: number | null): number => 22 - Math.floor((fieldWidth ?? 0) / 2);
 
 export const PurseView: FC<{}> = (props) => {
-    const { purse = null, hcDisabled = false } = usePurse();
+    const { purse = null, hcDisabled = false } = usePurse('purse', 'hcDisabled');
     const [settingsMenuOpen, setSettingsMenuOpen] = useState(false);
     const vipQuestsPromo = useVipQuestsPromo();
     const earningsUnseen = useEarningsIndicatorStore((state) => state.showing);

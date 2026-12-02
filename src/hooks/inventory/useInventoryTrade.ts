@@ -20,7 +20,7 @@ import {
     TradingYouAreNotAllowedEvent
 } from '@octane/renderer';
 import { useEffect, useRef, useState } from 'react';
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import {
     CloneObject,
     GetRoomSession,
@@ -33,7 +33,7 @@ import {
     TradingNotificationType
 } from '../../api';
 import { useMessageEvent } from '../events';
-import { useNotification } from '../notification';
+import { useNotificationActions } from '../notification';
 import { reopenedTradeState } from '../../api/inventory/TradeReopen';
 import { useInventoryFurni } from './useInventoryFurni';
 
@@ -61,8 +61,13 @@ const useInventoryTradeState = () => {
     ownUserRef.current = ownUser;
     const [otherUser, setOtherUser] = useState<TradeUserData>(null);
     const [tradeState, setTradeState] = useState(TradeState.TRADING_STATE_READY);
-    const { groupItems = [], setGroupItems = null, activate = null, deactivate = null } = useInventoryFurni();
-    const { simpleAlert = null, showTradeAlert = null } = useNotification();
+    const { groupItems = [], setGroupItems = null, activate = null, deactivate = null } = useInventoryFurni(
+        'groupItems',
+        'setGroupItems',
+        'activate',
+        'deactivate'
+    );
+    const { simpleAlert = null, showTradeAlert = null } = useNotificationActions();
     const isTrading = tradeState >= TradeState.TRADING_STATE_RUNNING;
 
     const progressTrade = () => {
@@ -319,6 +324,6 @@ const useInventoryTradeState = () => {
     return { ownUser, otherUser, tradeState, setTradeState, isTrading, groupItems, progressTrade, removeItem, stopTrading };
 };
 
-export const useInventoryTrade = () => useSharedHook(useInventoryTradeState);
+export const useInventoryTrade = createSharedFieldsHook(useInventoryTradeState);
 
 registerSharedHook(useInventoryTradeState);

@@ -5,7 +5,7 @@ import { useWired } from '../../../../hooks';
 import { WiredSelectorBaseView } from './WiredSelectorBaseView';
 
 export const WiredSelectorFurniPicksView: FC<{}> = () => {
-    const { setIntParams = null } = useWired();
+    const { setIntParams = null } = useWired('setIntParams');
 
     const save = useCallback(() => {
         setIntParams([]);

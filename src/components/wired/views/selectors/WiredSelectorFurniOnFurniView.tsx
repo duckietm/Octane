@@ -9,7 +9,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 export const WiredSelectorFurniOnFurniView: FC<{}> = () => {
     // Official layout: [selection type], the furni in the official source slot, filter / invert in the official fields.
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [selectionType, setSelectionType] = useState(0);
     const [furniSource, setFurniSource] = useState<number>(() => trigger?.furniSourceTypes?.[0] ?? ((trigger?.selectedItems?.length ?? 0) > 0 ? 100 : 0));
 

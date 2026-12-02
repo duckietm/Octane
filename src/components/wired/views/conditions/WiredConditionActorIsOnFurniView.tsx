@@ -7,7 +7,7 @@ import { WiredConditionBaseView } from './WiredConditionBaseView';
 
 export const WiredConditionActorIsOnFurniView: FC = () => {
     // Official layout: no int params, the furni and users in the official source slots; the quantifier is the base view's.
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [furniSource, setFurniSource] = useState<number>(() => trigger?.furniSourceTypes?.[0] ?? ((trigger?.selectedItems?.length ?? 0) > 0 ? 100 : 0));
     const [userSource, setUserSource] = useState<number>(() => trigger?.userSourceTypes?.[0] ?? 0);
 

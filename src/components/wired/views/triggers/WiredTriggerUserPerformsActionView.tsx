@@ -8,7 +8,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 /** Official "user performs action" trigger: int params [action], the sign / dance extra in the string. */
 export const WiredTriggerUserPerformsActionView: FC<{}> = () =>
 {
-    const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [ choice, setChoice ] = useState<WiredUserActionChoice>(() => readWiredUserAction([], ''));
 
     useEffect(() =>

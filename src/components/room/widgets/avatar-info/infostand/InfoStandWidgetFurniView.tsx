@@ -19,15 +19,16 @@ import {
     SongInfoReceivedEvent,
     UpdateFurniturePositionComposer
 } from '@octane/renderer';
-import { FC, ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FaEraser, FaTimes } from 'react-icons/fa';
 import { GrFormNextLink, GrRotateLeft, GrRotateRight } from 'react-icons/gr';
 import {
     AvatarInfoFurni,
     BuilderFurniPlaceableStatus,
-    CopyToClipboard,
     FriendlyTime,
-    GetConfigurationValue, GetOptionalConfigurationValue, isBuildersClubEnabled,
+    GetConfigurationValue,
+    GetOptionalConfigurationValue,
+    isBuildersClubEnabled,
     GetGroupInformation,
     getWiredChestInfostandData,
     IPhotoData,
@@ -84,6 +85,7 @@ import { useCatalogStore } from '../../../../../hooks/catalog/catalogStore';
 import { NumberInput } from '../../../../../common/NumberInput';
 import { Hint } from '../../../../../common/Tooltip';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
+import { formatPlantDuration, getValidRoomObjectDirection, InfoStandStat, PICKUP_MODE_EJECT, PICKUP_MODE_FULL, PICKUP_MODE_NONE, removeLandscapeLabel, StatIcon } from './InfoStandFurniParts';
 
 interface InfoStandWidgetFurniViewProps {
     avatarInfo: AvatarInfoFurni;
@@ -92,117 +94,14 @@ interface InfoStandWidgetFurniViewProps {
     handheld?: { expanded: boolean; onExpandedChange: (expanded: boolean) => void };
 }
 
-const PICKUP_MODE_NONE: number = 0;
-const PICKUP_MODE_EJECT: number = 1;
-const PICKUP_MODE_FULL: number = 2;
-
-const removeLandscapeLabel = () => {
-    const localized = LocalizeText('infostand.button.remove_landscape');
-
-    return !localized || localized === 'infostand.button.remove_landscape' ? localizeWithFallback('octane.room.remove_landscape', 'Remove Landscape') : localized;
-};
-
-// One cell of the infostand stats grid: an icon and a value. Clicking copies the
-// value (a check replaces it for a moment); the cell lights up under the mouse.
-const InfoStandStat: FC<{ icon: ReactNode; label: string; value: string | number; iconAfter?: boolean; tooltip?: string }> = ({
-    icon,
-    label,
-    value,
-    iconAfter = false,
-    tooltip
-}) => {
-    const [copied, setCopied] = useState(false);
-
-    useEffect(() => {
-        if (!copied) return;
-
-        const timeout = setTimeout(() => setCopied(false), 1200);
-
-        return () => clearTimeout(timeout);
-    }, [copied]);
-
-    const shown = copied ? '✓' : value;
-
-    return (
-        <NativeTextTree>
-            <Hint content={`${tooltip ?? label}: ${value} - ${localizeWithFallback('infostand.copy.tooltip', 'Click to copy')}`}>
-                <BaseButton
-                    type="button"
-                    className={`octane-infostand-stat group flex items-center gap-1.5 min-w-0 w-full h-[24px] rounded-[4px] border-0 bg-[#0000002e] shadow-[inset_0_0_0_1px_#ffffff0f] cursor-pointer transition-colors duration-100 hover:bg-[#ffffff14] active:bg-[#ffffff24] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#7ec8e3] ${iconAfter ? 'flex-row-reverse pl-1.5 pr-0.5' : 'pl-0.5 pr-1.5'}`}
-                    onClick={() => void CopyToClipboard(String(value)).then((ok) => setCopied(ok))}
-                >
-                    {icon}
-                    <Text small truncate variant="white" className={`flex-1 min-w-0 font-bold tabular-nums transition-colors duration-100 ${iconAfter ? 'text-right' : 'text-left'} ${copied ? '!text-[#7ec8e3]' : 'group-hover:!text-[#7ec8e3]'}`}>
-                        {shown}
-                    </Text>
-                </BaseButton>
-            </Hint>
-        </NativeTextTree>
-    );
-};
-
-const StatIcon: FC<{ src: string }> = ({ src }) => (
-    <NativeTextTree>
-        <img alt="" className="shrink-0 w-[22px] h-[22px] -my-[1px] transition-[filter] duration-100 group-hover:brightness-150 group-active:brightness-125" draggable={false} src={src} style={{ imageRendering: PIXEL_ART_RENDERING }} />
-    </NativeTextTree>
-);
-
-function formatPlantDuration(totalSeconds: number): string {
-    const seconds = Math.max(0, Math.floor(totalSeconds));
-    const hours = Math.floor(seconds / 3600);
-    const minutes = Math.floor((seconds % 3600) / 60);
-    const secs = seconds % 60;
-
-    if (hours > 0) return `${hours}h ${minutes}m`;
-    if (minutes > 0) return `${minutes}m ${secs}s`;
-
-    return `${secs}s`;
-}
-
-function getValidRoomObjectDirection(roomObject: any, isPositive: boolean) {
-    if (!roomObject || !roomObject.model) return 0;
-
-    let allowedDirections: number[] = [];
-
-    if (roomObject.type === 'monster_plant') {
-        allowedDirections = roomObject.model.getValue('pet_allowed_directions');
-    } else {
-        allowedDirections = roomObject.model.getValue('furniture_allowed_directions');
-    }
-
-    let direction = roomObject.getDirection().x;
-
-    if (allowedDirections && allowedDirections.length) {
-        let index = allowedDirections.indexOf(direction);
-
-        if (index < 0) {
-            index = 0;
-
-            for (let i = 0; i < allowedDirections.length; i++) {
-                if (direction <= allowedDirections[i]) break;
-
-                index++;
-            }
-
-            index = index % allowedDirections.length;
-        }
-
-        if (isPositive) {
-            index = (index + 1) % allowedDirections.length;
-        } else {
-            index = (index - 1 + allowedDirections.length) % allowedDirections.length;
-        }
-
-        direction = allowedDirections[index];
-    }
-
-    return direction;
-}
-
 export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (props) => {
     const { avatarInfo = null, onClose = null, handheld = null } = props;
-    const { roomSession = null } = useRoom();
-    const { openInspectionForFurni, showInspectButton, roomSettings = null } = useWiredTools();
+    const { roomSession = null } = useRoom('roomSession');
+    const { openInspectionForFurni, showInspectButton, roomSettings = null } = useWiredTools(
+        'openInspectionForFurni',
+        'showInspectButton',
+        'roomSettings'
+    );
     const hasLabel = useWiredLabelStore((state) => !!avatarInfo && !avatarInfo.isWallItem && !!state.labels[avatarInfo.id]);
     const openLabelSettings = useWiredLabelStore((state) => state.openSettings);
     const isModerator = useHasPermission('acc_anyroomowner');

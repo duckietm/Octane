@@ -11,7 +11,7 @@ const FROM_SECONDS = (seconds: number) => Math.round(seconds / 5);
 /** Official: [v], 1..120 steps of 5 seconds, the seconds editable in the section header. */
 export const WiredTriggeExecutePeriodicallyLongView: FC<{}> = () => {
     const [time, setTime] = useState(1);
-    const { trigger = null, setIntParams = null } = useWired();
+    const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
 
     const save = () => setIntParams([time]);
 

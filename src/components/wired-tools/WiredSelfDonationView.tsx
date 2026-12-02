@@ -2,7 +2,7 @@ import { FurnitureType, GetSessionDataManager, IFurnitureData, SelfDonationMessa
 import { useMemo, useState } from 'react';
 import { GetConfigurationValue, localizeWithFallback, NotificationAlertType, SendMessageComposer } from '../../api';
 import { Button, DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../common';
-import { useMessageEvent, useNotification } from '../../hooks';
+import { useMessageEvent, useNotificationActions } from '../../hooks';
 import { NumberInput } from '../../common/NumberInput';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
@@ -56,7 +56,7 @@ export const searchFurnitureTypes = (all: IFurnitureData[], query: string, limit
  * server decides who may use it.
  */
 export const WiredSelfDonationView = ({ onClose }: WiredSelfDonationViewProps) => {
-    const { simpleAlert = null } = useNotification();
+    const { simpleAlert = null } = useNotificationActions();
     const maxAmount = Math.max(1, GetConfigurationValue<number>('wired.selfdonation.max.amount', DEFAULT_MAX_AMOUNT));
     const [amount, setAmount] = useState(1);
     const [query, setQuery] = useState('');

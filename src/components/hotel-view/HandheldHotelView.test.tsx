@@ -65,7 +65,9 @@ vi.mock('../../common', async () => {
 
     return {
         ...actual,
-        LayoutAvatarImageView: ({ classNames = [] }: { classNames?: string[] }) => <div className={classNames.join(' ')} data-testid="avatar" />
+        LayoutAvatarImageView: ({ classNames = [], figure }: { classNames?: string[]; figure?: string }) => (
+            <div className={classNames.join(' ')} data-figure={figure} data-testid="avatar" />
+        )
     };
 });
 
@@ -78,7 +80,7 @@ vi.mock('../../common/draggable-window', () => ({
     )
 }));
 
-import { CreateLinkEvent } from '@octane/renderer';
+import { CreateLinkEvent, GetEventDispatcher, GetSessionDataManager, OctaneEventType } from '@octane/renderer';
 import { SendMessageComposer } from '../../api';
 import { HotelView } from './HotelView';
 
@@ -257,5 +259,44 @@ describe('HotelView on the desktop', () => {
 
         expect(container.querySelector('form.hotelview-editor')).toBeTruthy();
         expect(screen.queryByTestId('window')).toBeNull();
+    });
+});
+
+describe('HotelView and the signed-in player', () => {
+    it("draws the player's look, and the new one after a look change", () => {
+        // A dispatcher with the renderer's subscribe API and a manager whose user data snapshot is replaced on a change.
+        const listeners = new Map<string, Set<() => void>>();
+        const dispatcher = {
+            subscribe: (type: string, callback: () => void) => {
+                if (!listeners.has(type)) listeners.set(type, new Set());
+                listeners.get(type).add(callback);
+
+                return () => listeners.get(type)?.delete(callback);
+            }
+        };
+        let userData = { figure: 'hd-180-1', gender: 'M' };
+        const originalDispatcher = vi.mocked(GetEventDispatcher).getMockImplementation();
+        const originalManager = vi.mocked(GetSessionDataManager).getMockImplementation();
+
+        vi.mocked(GetEventDispatcher).mockImplementation(() => dispatcher as unknown as ReturnType<typeof GetEventDispatcher>);
+        vi.mocked(GetSessionDataManager).mockImplementation(() => ({ getUserDataSnapshot: () => userData }) as unknown as ReturnType<typeof GetSessionDataManager>);
+
+        try {
+            const { container } = render(<HotelView />);
+
+            sendLanding(false);
+
+            const avatar = () => container.querySelector('.hotelview-avatar-figure');
+
+            expect(avatar()).toHaveAttribute('data-figure', 'hd-180-1');
+
+            userData = { figure: 'hd-190-2.ch-210-66', gender: 'M' };
+            act(() => listeners.get(OctaneEventType.SESSION_DATA_UPDATED)?.forEach((callback) => callback()));
+
+            expect(avatar()).toHaveAttribute('data-figure', 'hd-190-2.ch-210-66');
+        } finally {
+            vi.mocked(GetEventDispatcher).mockImplementation(originalDispatcher);
+            vi.mocked(GetSessionDataManager).mockImplementation(originalManager);
+        }
     });
 });

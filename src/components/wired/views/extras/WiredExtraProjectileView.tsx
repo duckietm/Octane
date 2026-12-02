@@ -194,7 +194,12 @@ interface ValueOrVariableProps {
 /** Habbo's "set value / from variable" pair, as the time per tile and the distance use it. */
 const ValueOrVariable: FC<ValueOrVariableProps> = (props) => {
     const { name, label, value, fromVariable, target, token, userSource, furniSource, userSources } = props;
-    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools();
+    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools(
+        'userVariableDefinitions',
+        'furniVariableDefinitions',
+        'roomVariableDefinitions',
+        'contextVariableDefinitions'
+    );
     const targetKey = targetKeyOf(target);
 
     const entries = useMemo(() => {
@@ -259,7 +264,12 @@ const ValueOrVariable: FC<ValueOrVariableProps> = (props) => {
 };
 
 export const WiredExtraProjectileView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setVariableIds'
+    );
     const [params, setParams] = useState<number[]>(defaultProjectileParams);
     const [timeToken, setTimeToken] = useState('');
     const [distanceToken, setDistanceToken] = useState('');

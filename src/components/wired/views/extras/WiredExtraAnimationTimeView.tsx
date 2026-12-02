@@ -17,7 +17,7 @@ const normalizeDuration = (value: number) => {
 };
 
 export const WiredExtraAnimationTimeView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [duration, setDuration] = useState(DEFAULT_DURATION);
 
     useEffect(() => {

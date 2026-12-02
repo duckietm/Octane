@@ -35,7 +35,7 @@ const INSTRUCTION_FALLBACKS = [
  */
 export const SnowWarInstructionsView: FC = () =>
 {
-    const { setInstructionsOpen } = useGameCenter();
+    const { setInstructionsOpen } = useGameCenter('setInstructionsOpen');
     const [ page, setPage ] = useState(0);
     const [ frame, setFrame ] = useState(0);
 

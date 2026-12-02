@@ -108,7 +108,12 @@ const groupByRoom = (shared: IReferenceSharedVariable[]): IReferenceRoom[] => {
  * empty or still the previous variable's name.
  */
 export const WiredExtraVariableReferenceView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setVariableIds'
+    );
     const [variableName, setVariableName] = useState('');
     const [readOnly, setReadOnly] = useState(true);
     const [variableId, setVariableId] = useState('');

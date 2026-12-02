@@ -25,7 +25,7 @@ const normalizeControl = (value: number) => {
 };
 
 export const WiredActionControlClockView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [control, setControl] = useState(0);
     const [furniSource, setFurniSource] = useState<number>(() => slotFurniSource(trigger));
 

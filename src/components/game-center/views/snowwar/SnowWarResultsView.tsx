@@ -39,8 +39,14 @@ const getTeamDirection = (teamReference: 1 | 2) => (teamReference === 1 ? 2 : 4)
  * games left, plus the games-left status and the leave link.
  */
 export const SnowWarResultsView: FC = () => {
-    const { results, levelData, rematchedUserIds, playAgain, exitGame } = useSnowWar();
-    const { accountStatus } = useGameCenter();
+    const { results, levelData, rematchedUserIds, playAgain, exitGame } = useSnowWar(
+        'results',
+        'levelData',
+        'rematchedUserIds',
+        'playAgain',
+        'exitGame'
+    );
+    const { accountStatus } = useGameCenter('accountStatus');
     const [rematchRequested, setRematchRequested] = useState(false);
     const [secondsLeft, setSecondsLeft] = useState(0);
     const unlimited = accountStatus?.hasUnlimitedGames ?? true;

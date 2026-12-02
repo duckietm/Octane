@@ -1,0 +1,361 @@
+/*
+ * Phone onboarding in the Octane handheld look (HandheldTokens.css): the first login setup as a sheet
+ * (HandheldSheetFrame: intro, the look as a card, the starter rooms as radio cards, "Done" in the bottom bar), and the
+ * new user offers (old user offer, gift choice, lobby) and the room event editor as centred cards (HandheldCenterCard,
+ * styled by HandheldRoomExtras.css; only their own content is shaped here). Upright everything reads top to bottom; on
+ * its side the setup puts the look in a column at the left and the gift options stand side by side.
+ * Scoped to :root[data-handheld] (set only on a phone-sized touch device), so the desktop windows stay as they are.
+ */
+
+/* ---------------------------------------------------------------- first login setup (sheet) */
+
+:root[data-handheld] .octane-handheld-first-login .octane-handheld-sheet__body {
+    padding-bottom: 0;
+}
+
+:root[data-handheld] .octane-handheld-onboarding__columns {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+    min-width: 0;
+    min-height: 0;
+    margin: 0 calc(var(--hh-space-3) * -1);
+    padding: 2px calc(var(--hh-space-3) + var(--octane-safe-right, 0px)) var(--hh-space-3) calc(var(--hh-space-3) + var(--octane-safe-left, 0px));
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+:root[data-handheld] .octane-handheld-onboarding__aside,
+:root[data-handheld] .octane-handheld-onboarding__rooms {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-onboarding__intro {
+    margin: 0;
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-m);
+    line-height: 19px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-onboarding__card {
+    display: flex;
+    gap: var(--hh-space-3);
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--hh-space-3);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-onboarding__avatar {
+    position: relative;
+    flex: 0 0 72px;
+    width: 72px;
+    height: 120px;
+    overflow: hidden;
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-well);
+}
+
+:root[data-handheld] .octane-handheld-onboarding__avatar > * {
+    position: absolute;
+    inset: 0;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+}
+
+:root[data-handheld] .octane-handheld-onboarding__look-body {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--hh-space-2);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-onboarding__heading {
+    margin: 0;
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+}
+
+:root[data-handheld] .octane-handheld-onboarding__hint {
+    margin: 0;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    line-height: 17px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-onboarding__look-button {
+    margin-top: auto;
+}
+
+:root[data-handheld] .octane-handheld-onboarding__room-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+}
+
+/* A starter room: the whole card takes the finger (at least 48 px), the chosen one in the selection blue. */
+:root[data-handheld] .octane-handheld-onboarding__room {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-height: 48px;
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background-color var(--hh-fast) var(--hh-ease),
+        border-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-onboarding__room:active {
+    background: var(--hh-air-cream);
+}
+
+:root[data-handheld] .octane-handheld-onboarding__room.is-selected {
+    border-color: var(--hh-air-select-outer);
+    background: var(--hh-air-blue-light);
+    box-shadow: inset 0 0 0 1px var(--hh-air-select-outer);
+}
+
+:root[data-handheld] .octane-handheld-onboarding__room .octane-radio {
+    flex: none;
+}
+
+:root[data-handheld] .octane-handheld-onboarding__room-thumb {
+    flex: 0 0 64px;
+    width: 64px;
+    height: 48px;
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-well);
+    object-fit: contain;
+}
+
+:root[data-handheld] .octane-handheld-onboarding__room-text {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-onboarding__room-title {
+    color: var(--hh-air-text);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    line-height: 18px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-onboarding__actions {
+    margin: 0 calc(var(--hh-space-3) * -1);
+    padding-right: calc(var(--hh-space-3) + var(--octane-safe-right, 0px));
+    padding-left: calc(var(--hh-space-3) + var(--octane-safe-left, 0px));
+}
+
+:root[data-handheld] .octane-handheld-onboarding :where(button, label):focus-visible,
+:root[data-handheld] .octane-handheld-onboarding__room:focus-within {
+    outline: var(--hh-focus-on-paper);
+    outline-offset: 2px;
+}
+
+/* On its side: the look in a column at the left, the rooms scroll at the right. */
+:root[data-handheld='landscape'] .octane-handheld-onboarding__columns {
+    flex-direction: row;
+    align-items: flex-start;
+    overflow-y: hidden;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-onboarding__aside {
+    flex: 0 0 min(42%, 320px);
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-onboarding__rooms {
+    flex: 1 1 0;
+    align-self: stretch;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-onboarding__actions {
+    justify-content: flex-end;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-onboarding__actions > .octane-handheld-page__button {
+    flex: 0 0 auto;
+    min-width: 200px;
+}
+
+/* ---------------------------------------------------------------- new user offers (cards) */
+
+:root[data-handheld] .octane-handheld-nux__banner {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-nux__banner-image {
+    flex: none;
+    max-width: 96px;
+    max-height: 96px;
+}
+
+:root[data-handheld] .octane-handheld-nux__headline {
+    flex: 1 1 0;
+    min-width: 0;
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-xl);
+    font-weight: 700;
+    line-height: 22px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-nux__lobby-image {
+    align-self: center;
+    max-width: 100%;
+    height: auto;
+}
+
+/* The gift options: one card per option, stacked upright, side by side on its side. */
+:root[data-handheld] .octane-handheld-nux__gifts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+:root[data-handheld] .octane-handheld-nux__gift {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-width: 0;
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-nux__gift-thumb {
+    display: flex;
+    flex: 0 0 56px;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-well);
+}
+
+:root[data-handheld] .octane-handheld-nux__gift-thumb img {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+:root[data-handheld] .octane-handheld-nux__gift-name {
+    flex: 1 1 0;
+    min-width: 0;
+    color: var(--hh-air-text);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    line-height: 18px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-nux__gift-get.octane-handheld-rx__button {
+    flex: 0 0 auto;
+    font-size: var(--hh-size-m);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-nux.is-gifts {
+    width: min(100%, 600px);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-nux__gifts {
+    flex-direction: row;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-nux__gift {
+    flex: 1 1 0;
+    flex-direction: column;
+    text-align: center;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-nux__gift-name {
+    flex: none;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-nux__gift-get.octane-handheld-rx__button {
+    align-self: stretch;
+}
+
+/* ---------------------------------------------------------------- room event editor (card) */
+
+:root[data-handheld] .octane-handheld-promote-edit__textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 88px;
+    margin: 0;
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border: 1px solid var(--hh-air-border);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+    color: var(--hh-air-text);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-field);
+    line-height: 20px;
+    outline: 0;
+    resize: none;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+:root[data-handheld] .octane-handheld-promote-edit__textarea::placeholder {
+    color: var(--hh-air-box-line);
+    opacity: 1;
+}
+
+:root[data-handheld] .octane-handheld-promote-edit__textarea:focus {
+    border-color: var(--hh-air-blue);
+}
+
+:root[data-handheld] .octane-handheld-promote-edit__end.octane-handheld-rx__button {
+    color: var(--hh-air-red);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-promote-edit__textarea {
+    min-height: 64px;
+}

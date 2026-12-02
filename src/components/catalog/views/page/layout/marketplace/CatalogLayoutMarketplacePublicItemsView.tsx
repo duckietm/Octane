@@ -27,7 +27,7 @@ import {
 } from '../../../../../../api';
 import { BaseButton, ClassicScrollAreaView } from '../../../../../../common';
 import { NativeTextTree } from '../../../../../../common/native-text/NativeTextTree';
-import { useMarketplaceConfiguration, useMessageEvent, useNotification, usePurse } from '../../../../../../hooks';
+import { useMarketplaceConfiguration, useMessageEvent, useNotificationActions, usePurse } from '../../../../../../hooks';
 import { CatalogLayoutProps } from '../CatalogLayout.types';
 import { CatalogLayoutMarketplaceItemView, PUBLIC_OFFER } from './CatalogLayoutMarketplaceItemView';
 import { CatalogLayoutMarketplaceOfferDetailsView } from './CatalogLayoutMarketplaceOfferDetailsView';
@@ -73,8 +73,8 @@ export const CatalogLayoutMarketplacePublicItemsView: FC<CatalogLayoutMarketplac
     const lastSearchRef = useRef<SearchRequest>(null);
     const { data: configuration = null } = useMarketplaceConfiguration();
     const collectiblesEnabled = isCollectiblesMarketplaceEnabled(configuration);
-    const { getCurrencyAmount = null } = usePurse();
-    const { simpleAlert = null, showConfirm = null } = useNotification();
+    const { getCurrencyAmount = null } = usePurse('getCurrencyAmount');
+    const { simpleAlert = null, showConfirm = null } = useNotificationActions();
     const isBuyingRef = useRef<boolean>(false);
     const sortTypes = MARKETPLACE_SORT_TYPES[searchType];
 

@@ -50,7 +50,7 @@ const useFurnitureExternalImageWidgetState = () => {
     const [currentPhotos, setCurrentPhotos] = useState<IPhotoData[]>([]);
     // The wall item behind each photo, in the same order: report and remove act on the one shown.
     const [currentObjectIds, setCurrentObjectIds] = useState<number[]>([]);
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
 
     const onClose = () => {
         setObjectId(-1);

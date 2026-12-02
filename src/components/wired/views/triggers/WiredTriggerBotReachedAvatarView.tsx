@@ -17,7 +17,12 @@ const normalizeBotSource = (value: number) => (BOT_SOURCE_OPTIONS.some((option) 
 export const WiredTriggerBotReachedAvatarView: FC<{}> = (props) => {
     const [botName, setBotName] = useState('');
     const [botSource, setBotSource] = useState(100);
-    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setStringParam',
+        'setIntParams',
+        'setSourceTypes'
+    );
 
     const save = () => {
         // Official: the bot name, no int params; the bot source in the official user slot.

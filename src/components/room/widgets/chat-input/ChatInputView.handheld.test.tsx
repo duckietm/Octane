@@ -59,6 +59,7 @@ vi.mock('../../../../hooks', async () => {
         useRoom: () => ({ roomSession: { isSpectator: false, ownRoomIndex: 0 } }),
         useRoomUserListSnapshot: () => mocks.users,
         useSessionInfo: () => ({ chatStyleId: 3, updateChatStyleId: vi.fn() }),
+        useUserDataSnapshot: () => ({ securityLevel: 0, isAmbassador: false }),
         useUiEvent: (_type: string, handler: typeof mocks.uiEvent) => {
             mocks.uiEvent = handler;
         }

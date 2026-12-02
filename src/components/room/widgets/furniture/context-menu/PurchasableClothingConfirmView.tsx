@@ -28,7 +28,7 @@ export const PurchasableClothingConfirmView: FC<PurchasableClothingConfirmViewPr
     const [mode, setMode] = useState(MODE_DEFAULT);
     const [gender, setGender] = useState<string>(AvatarFigurePartType.MALE);
     const [newFigure, setNewFigure] = useState<string>(null);
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
     const isHandheld = useIsHandheld();
 
     const useProduct = () => {

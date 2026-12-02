@@ -53,9 +53,9 @@ export const FriendsMessengerView: FC<{}> = (props) => {
         typingUserIds = [],
         sendTypingStatus = null
     } = useMessenger();
-    const { getFriend = null } = useFriends();
-    const { report = null } = useHelp();
-    const { settings, translateOutgoing } = useTranslation();
+    const { getFriend = null } = useFriends('getFriend');
+    const { report = null } = useHelp('report');
+    const { settings, translateOutgoing } = useTranslation('settings', 'translateOutgoing');
     const messagesBox = useRef<HTMLDivElement>(null);
     const isTypingRef = useRef<boolean>(false);
     const typingTimeoutRef = useRef<ReturnType<typeof setTimeout>>(null);

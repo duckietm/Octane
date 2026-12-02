@@ -8,7 +8,7 @@ import { NumberInput } from '../../../../common/NumberInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 export const WiredActionQuickBopperView: FC<{}> = (props) => {
-    const { trigger = null, setIntParams = null } = useWired();
+    const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
     const [playOrStop, setPlayOrStop] = useState<number>(1);
     const [trackIndex, setTrackIndex] = useState<number>(0);
 

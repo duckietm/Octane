@@ -33,7 +33,19 @@ export const HousekeepingView: FC = () => {
         lookupRoomById,
         seedUserFromAvatar,
         selectedUserIds
-    } = useHousekeepingStore();
+    } = useHousekeepingStore(
+        'isVisible',
+        'setIsVisible',
+        'togglePanel',
+        'activeTab',
+        'setActiveTab',
+        'setUserSection',
+        'closePanel',
+        'lookupUserById',
+        'lookupRoomById',
+        'seedUserFromAvatar',
+        'selectedUserIds'
+    );
     // Gate behind a dedicated HK permission so the panel stays hidden
     // for plain users/mods on servers that haven't granted it. Reactive
     // — promote/demote takes effect on the next render without a relog.
@@ -67,7 +79,7 @@ export const HousekeepingView: FC = () => {
     // populated value — no Suspense needed.
     const hkEnabled = useMemo(() => isHousekeepingEnabled(), []);
     // Tickets waiting for someone, shown on the Support entry.
-    const { tickets = [] } = useModTools();
+    const { tickets = [] } = useModTools('tickets');
     const openTickets = tickets.filter((ticket) => ticket.state === HK_TICKET_STATE_OPEN).length;
 
     useEffect(() => {

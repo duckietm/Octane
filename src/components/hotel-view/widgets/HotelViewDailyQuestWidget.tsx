@@ -11,7 +11,12 @@ import { useQuests } from '../../../hooks';
  * forwards to a room of `landing.view.roomcategory` while a quest runs.
  */
 export const HotelViewDailyQuestWidget: FC<{ fallback: ReactNode }> = ({ fallback }) => {
-    const { dailyQuest = null, requestDailyQuest = null, acceptQuest = null, cancelDailyQuest = null } = useQuests();
+    const { dailyQuest = null, requestDailyQuest = null, acceptQuest = null, cancelDailyQuest = null } = useQuests(
+        'dailyQuest',
+        'requestDailyQuest',
+        'acceptQuest',
+        'cancelDailyQuest'
+    );
     const [index, setIndex] = useState(0);
     const quest = dailyQuest?.quest ?? null;
     const easyCount = dailyQuest?.easyQuestCount ?? 0;

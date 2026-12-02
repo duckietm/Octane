@@ -52,7 +52,7 @@ import {
     useMarketplaceItemStats,
     useMessageEvent,
     useNftMarketplaceItemStats,
-    useNotification,
+    useNotificationActions,
     useUiEvent
 } from '../../../../../../hooks';
 import { useIsHandheld } from '../../../../../../hooks/handheld/useHandheldLayout';
@@ -129,7 +129,7 @@ export const MarketplacePostOfferView: FC<{}> = () => {
     const buyingTokensRef = useRef(false);
     const answerRequestRef = useRef(0);
     const { data: configuration = null } = useMarketplaceConfiguration({ enabled: !!item || !!tokenDialog || !!collectibleCandidate });
-    const { showConfirm = null, simpleAlert = null } = useNotification();
+    const { showConfirm = null, simpleAlert = null } = useNotificationActions();
     const maxAmount = Math.max(1, Math.min(items.length, MARKETPLACE_MAX_OFFER_AMOUNT));
     const uniqueNumber = item?.stuffData?.uniqueNumber ?? 0;
     const furniStats = useMarketplaceItemStats(

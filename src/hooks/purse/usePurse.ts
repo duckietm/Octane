@@ -8,7 +8,7 @@ import {
     UserSubscriptionParser
 } from '@octane/renderer';
 import { useEffect, useMemo, useState } from 'react';
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import { CloneObject, ClubStatus, GetConfigurationValue, IPurse, PlaySound, Purse, SendMessageComposer, SoundNames } from '../../api';
 import { useMessageEvent } from '../events';
 
@@ -117,6 +117,6 @@ const usePurseState = () => {
     return { purse, hcDisabled, clubStatus, getCurrencyAmount };
 };
 
-export const usePurse = () => useSharedHook(usePurseState);
+export const usePurse = createSharedFieldsHook(usePurseState);
 
 registerSharedHook(usePurseState);

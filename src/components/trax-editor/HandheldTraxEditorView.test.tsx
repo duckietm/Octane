@@ -40,7 +40,7 @@ vi.mock('../../hooks', async (importOriginal) => {
             clearError: () => undefined
         }),
         usePurse: () => ({ getCurrencyAmount: () => 0 }),
-        useNotification: () => ({ showConfirm: editor.showConfirm }),
+        useNotificationActions: () => ({ showConfirm: editor.showConfirm }),
         useOctaneEvent: () => undefined
     };
 });

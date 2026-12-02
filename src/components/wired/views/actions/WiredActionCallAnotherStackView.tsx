@@ -7,7 +7,7 @@ import { WiredActionBaseView } from './WiredActionBaseView';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 export const WiredActionCallAnotherStackView: FC<{}> = (props) => {
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [furniSource, setFurniSource] = useState<number>(() => slotFurniSource(trigger));
 
     useEffect(() => {

@@ -30,7 +30,12 @@ export const WiredConditionActorIsWearingBadgeView: FC<WiredConditionActorIsWear
     const [badge, setBadge] = useState('');
     // Official layout: the badge in the string, no int params, the users in the official source slot; the
     // quantifier is the base view's.
-    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setStringParam',
+        'setIntParams',
+        'setSourceTypes'
+    );
     const [userSource, setUserSource] = useState<number>(() => trigger?.userSourceTypes?.[0] ?? 0);
 
     const text = field ? TEXT_FIELDS[field] : null;

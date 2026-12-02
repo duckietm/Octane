@@ -1,7 +1,6 @@
 import {
     AddLinkEventTracker,
     CreateLinkEvent,
-    GetSessionDataManager,
     ILinkEventTracker,
     RemoveLinkEventTracker,
     RewardTrackData,
@@ -55,7 +54,7 @@ import { Button, DraggableWindowPosition, LayoutAvatarImageView, LayoutCurrencyI
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Hint } from '../../common/Tooltip';
-import { useHasPermission, useNotification, useRewardTrackProgressBar, useRewardTracks, useUserDataSnapshot } from '../../hooks';
+import { useHasPermission, useNotificationActions, useRewardTrackProgressBar, useRewardTracks, useUserDataSnapshot } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { OctaneCard } from '../../layout';
 import { HandheldRewardTrackView } from './HandheldRewardTrackView';
@@ -297,10 +296,21 @@ export const RewardTrackView: FC<{}> = () => {
         purchasePremium = null,
         copyTrackId = null,
         copyTaskId = null
-    } = useRewardTracks();
+    } = useRewardTracks(
+        'tracks',
+        'reloadCount',
+        'tracksVersion',
+        'pendingPurchase',
+        'requestTracks',
+        'claimPrize',
+        'purchasePremium',
+        'copyTrackId',
+        'copyTaskId'
+    );
     // RewardTrackController._ra5fbf8bddad7bd: EMPLOYEE or MODERATOR security (level 4+) may copy the ids.
-    const canCopyIds = useUserDataSnapshot().securityLevel >= SecurityLevel.EMPLOYEE;
-    const { simpleAlert = null } = useNotification();
+    const { securityLevel, figure } = useUserDataSnapshot();
+    const canCopyIds = securityLevel >= SecurityLevel.EMPLOYEE;
+    const { simpleAlert = null } = useNotificationActions();
     const isHandheld = useIsHandheld();
 
     const track = useMemo(() => tracks.find((existing) => existing.id === trackId) ?? null, [tracks, trackId]);
@@ -556,7 +566,7 @@ export const RewardTrackView: FC<{}> = () => {
                                         <span className="octane-reward-track-bulge" />
                                         <div className="octane-reward-track-profile">
                                             <LayoutAvatarImageView
-                                                figure={GetSessionDataManager().figure}
+                                                figure={figure}
                                                 direction={2}
                                                 className="octane-reward-track-avatar"
                                             />

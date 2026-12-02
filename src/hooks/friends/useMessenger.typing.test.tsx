@@ -28,9 +28,10 @@ vi.mock('@octane/renderer', async (importOriginal) => {
         MessengerMessageType: { Habbicon: 2 }
     };
 });
-vi.mock('@/state/useSharedHook', () => ({ registerSharedHook: vi.fn(), useSharedHook: (hook: () => unknown) => hook() }));
+vi.mock('@/state/useSharedHook', () => ({ createSharedFieldsHook: (hook: () => unknown) => () => hook(),
+    registerSharedHook: vi.fn(), useSharedHook: (hook: () => unknown) => hook() }));
 vi.mock('../events', () => ({ useMessageEvent: (type: unknown, handler: (event: any) => void) => handlers.set(type, handler) }));
-vi.mock('../notification', () => ({ useNotification: () => ({ simpleAlert: vi.fn() }) }));
+vi.mock('../notification', () => ({ useNotificationActions: () => ({ simpleAlert: vi.fn() }) }));
 vi.mock('../translation', () => ({ useTranslation: () => ({ settings: { enabled: false }, translateIncoming: vi.fn() }) }));
 vi.mock('./messenger', () => ({
     useMessengerHistory: () => ({ loadInitial: vi.fn(), loadOlder: vi.fn() }),

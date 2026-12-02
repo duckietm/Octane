@@ -3,7 +3,7 @@ import { FC, MouseEvent, PointerEvent, ReactNode, useCallback, useEffect, useLay
 import { GetDiskColor, localizeWithFallback } from '../../api';
 import { GetTraxCartridgeUrl } from '../../assets/images/trax';
 import { Button, Column, Flex, LayoutCurrencyIcon, Text } from '../../common';
-import { useNotification, useOctaneEvent, usePurse, useTraxEditor, useTraxSongRequests } from '../../hooks';
+import { useNotificationActions, useOctaneEvent, usePurse, useTraxEditor, useTraxSongRequests } from '../../hooks';
 import { OctaneCard, OctaneInput } from '../../layout';
 import { CreateEmptyChannels, ITraxPlacement, ParseTraxSong, SerializeTraxSong, TRAX_CHANNEL_COUNT, TRAX_DEFAULT_UNITS, TRAX_MAX_UNITS, TRAX_MIN_UNITS, TraxChannels } from './TraxSongData';
 import { GetTraxSampleId, GetTraxSoundSetForSample, TraxSoundSets } from './TraxSoundSets';
@@ -78,8 +78,8 @@ export const TraxEditorView: FC<{}> = () =>
     const [hoverCell, setHoverCell] = useState<{ channel: number; unit: number } | null>(null);
     const [playheadUnit, setPlayheadUnit] = useState(0);
     const { songs, maxSongs, costCurrency, costAmount, lastError, errorCount, loaded, requestSongs, buySong, saveSong, deleteSong, clearError } = useTraxEditor();
-    const { getCurrencyAmount } = usePurse();
-    const { showConfirm = null } = useNotification();
+    const { getCurrencyAmount } = usePurse('getCurrencyAmount');
+    const { showConfirm = null } = useNotificationActions();
 
     const canAfford = costAmount <= 0 || getCurrencyAmount(costCurrency) >= costAmount;
     const isHandheld = useIsHandheld();

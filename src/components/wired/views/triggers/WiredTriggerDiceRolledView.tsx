@@ -9,7 +9,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 export const WiredTriggerDiceRolledView: FC<{}> = () =>
 {
-    const { trigger = null, setIntParams = null } = useWired();
+    const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
     const [ matchEnabled, setMatchEnabled ] = useState(false);
     const [ requiredValue, setRequiredValue ] = useState(0);
 

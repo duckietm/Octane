@@ -1,7 +1,6 @@
 import {
     AddLinkEventTracker,
     CreateLinkEvent,
-    GetSessionDataManager,
     ILinkEventTracker,
     QuestMessageData,
     RemoveLinkEventTracker
@@ -9,7 +8,7 @@ import {
 import { FC, useCallback, useEffect, useState } from 'react';
 import { localizeWithFallback } from '../../api';
 import { Button, DraggableWindowPosition, Text } from '../../common';
-import { useQuests, useSeasonalCalendar } from '../../hooks';
+import { useQuests, useSeasonalCalendar, useUserDataSnapshot } from '../../hooks';
 import { OctaneCard } from '../../layout';
 import { QuestEntryView } from './QuestEntryView';
 import { BaseButton } from '../../common/BaseButton';
@@ -25,10 +24,18 @@ import { HandheldQuestsView } from './HandheldQuestsView';
 export const QuestsView: FC<{}> = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [detailsQuest, setDetailsQuest] = useState<QuestMessageData>(null);
-    const { quests = [], openRequests = 0, trackedQuest = null, requestQuests = null, acceptQuest = null, rejectQuest = null } = useQuests();
+    const { quests = [], openRequests = 0, trackedQuest = null, requestQuests = null, acceptQuest = null, rejectQuest = null } = useQuests(
+        'quests',
+        'openRequests',
+        'trackedQuest',
+        'requestQuests',
+        'acceptQuest',
+        'rejectQuest'
+    );
     const { enabled: seasonalCalendarEnabled = false, toggle: toggleSeasonalCalendar = null } = useSeasonalCalendar();
 
-    const hasClub = GetSessionDataManager().clubLevel > 0;
+    const { clubLevel } = useUserDataSnapshot();
+    const hasClub = clubLevel > 0;
     const isHandheld = useIsHandheld();
 
     const show = useCallback(() => {

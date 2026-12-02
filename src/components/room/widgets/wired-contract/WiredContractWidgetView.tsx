@@ -1,6 +1,6 @@
 import { FC, useEffect } from 'react';
 import { LocalizeText, NotificationAlertType } from '../../../../api';
-import { useNotification } from '../../../../hooks';
+import { useNotificationActions } from '../../../../hooks';
 import { saveWiredContract, useWiredContractEvents, useWiredContractStore } from '../../../../hooks/rooms/widgets/useWiredContractState';
 import { useWiredToolsState } from '../../../../hooks/wired-tools';
 import { WiredContractEditorView } from './WiredContractEditorView';
@@ -22,7 +22,7 @@ export const WiredContractWidgetView: FC<{}> = () =>
     // AIR footerPreset.saveButtonDisabled = !wiredMenu.hasWritePermission.
     const { roomSettings } = useWiredToolsState();
     const canWrite = !!roomSettings?.canModify;
-    const { simpleAlert } = useNotification();
+    const { simpleAlert } = useNotificationActions();
 
     // AIR shows a refused save (and a refused element) as an alert titled ${wiredfurni.error.title}.
     useEffect(() =>

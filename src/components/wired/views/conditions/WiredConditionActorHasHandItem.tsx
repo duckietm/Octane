@@ -9,7 +9,7 @@ import { WiredConditionBaseView } from './WiredConditionBaseView';
 export const WiredConditionActorHasHandItemView: FC = () => {
     const [handItemId, setHandItemId] = useState(-1);
     // Official layout: [hand item (0 any)], the users in the official source slot; the quantifier is the base view's.
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [userSource, setUserSource] = useState<number>(() => trigger?.userSourceTypes?.[0] ?? 0);
 
     const save = () => {

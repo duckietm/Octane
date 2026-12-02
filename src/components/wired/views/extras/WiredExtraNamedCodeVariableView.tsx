@@ -43,7 +43,7 @@ interface WiredExtraNamedCodeVariableViewProps {
  * variable's name, then the code of the quest, chain or task. No int params; string `name\tcode`.
  */
 export const WiredExtraNamedCodeVariableView: FC<WiredExtraNamedCodeVariableViewProps> = ({ codeTitleKey, maxCodeLength, placeholder = '' }) => {
-    const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [variableName, setVariableName] = useState('');
     const [code, setCode] = useState('');
 

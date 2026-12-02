@@ -15,7 +15,7 @@ import {
     RoomEnterEvent
 } from '@octane/renderer';
 import { useCallback, useEffect, useState } from 'react';
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import { GetRoomSession, SendMessageComposer, setSnowWarReturnRoom, snowWarBlockDeadline, VisitDesktop } from '../../api';
 import { useMessageEvent } from '../events';
 
@@ -140,6 +140,6 @@ const useGameCenterState = () => {
     };
 };
 
-export const useGameCenter = () => useSharedHook(useGameCenterState);
+export const useGameCenter = createSharedFieldsHook(useGameCenterState);
 
 registerSharedHook(useGameCenterState);

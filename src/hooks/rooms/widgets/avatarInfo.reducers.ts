@@ -27,7 +27,8 @@ export const applyUserBadgesUpdate = (state: IAvatarInfo | null, event: RoomSess
 
     const dedupedBadges = dedupeBadges(event.badges);
 
-    if (state.badges.join('') === dedupedBadges.join('')) return state;
+    // The badges are by slot with '' for a gap: without a separator a badge moved to another slot compares equal.
+    if (state.badges.join(',') === dedupedBadges.join(',')) return state;
 
     const next = cloneAvatarInfoUser(state);
 

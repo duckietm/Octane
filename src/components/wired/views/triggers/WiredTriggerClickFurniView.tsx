@@ -7,7 +7,7 @@ import { clickTriggerFurniSources, normalizeClickTriggerFurniSource } from './cl
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 export const WiredTriggerClickFurniView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [furniSource, setFurniSource] = useState(100);
     const [storedSource, setStoredSource] = useState(100);
     const furniSources = useMemo(() => clickTriggerFurniSources(storedSource), [storedSource]);

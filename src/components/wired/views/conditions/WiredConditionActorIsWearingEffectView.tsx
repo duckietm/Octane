@@ -25,7 +25,7 @@ interface WiredConditionActorIsWearingEffectViewProps {
 export const WiredConditionActorIsWearingEffectView: FC<WiredConditionActorIsWearingEffectViewProps> = ({ showEffect = true }) => {
     const [effect, setEffect] = useState(0);
     // Official layout: [effect (0 any)], the users in the official source slot; the quantifier is the base view's.
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [userSource, setUserSource] = useState<number>(() => trigger?.userSourceTypes?.[0] ?? 0);
 
     const save = () => {

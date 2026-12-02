@@ -68,8 +68,22 @@ export const WiredActionRemoveVariableView: FC<{}> = () => {
         setStringParam = null,
         setSourceTypes = null,
         setVariableIds = null
-    } = useWired();
-    const { userVariableDefinitions = [], furniVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools();
+    } = useWired(
+        'trigger',
+        'furniIds',
+        'actionDelay',
+        'setActionDelay',
+        'setIntParams',
+        'setFurniIds',
+        'setStringParam',
+        'setSourceTypes',
+        'setVariableIds'
+    );
+    const { userVariableDefinitions = [], furniVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools(
+        'userVariableDefinitions',
+        'furniVariableDefinitions',
+        'contextVariableDefinitions'
+    );
     const [selectedTargetType, setSelectedTargetType] = useState<VariableTargetType>('user');
     const [selectedVariableToken, setSelectedVariableToken] = useState('');
     const [userSource, setUserSource] = useState(0);

@@ -16,7 +16,7 @@ import {
 } from '@octane/renderer';
 import { useCallback, useRef, useState } from 'react';
 import { NotificationAlertType, SendMessageComposer, localizeWithFallback } from '../../api';
-import { useMessageEvent, useNotification } from '../../hooks';
+import { useMessageEvent, useNotificationActions } from '../../hooks';
 
 export interface FurniItem {
     id: number;
@@ -75,7 +75,7 @@ export const useFurniEditor = () => {
     const pendingActionRef = useRef<{ action: string; itemId: number } | null>(null);
     const [importResult, setImportResult] = useState<{ found: boolean; name: string; description: string; classname: string; nonce: number } | null>(null);
     const importNonceRef = useRef(0);
-    const { simpleAlert = null } = useNotification();
+    const { simpleAlert = null } = useNotificationActions();
 
     const clearError = useCallback(() => setError(null), []);
 

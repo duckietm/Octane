@@ -14,7 +14,12 @@ const normalizeBotSource = (value: number, hasBotName = false) => (BOT_SOURCES.s
 export const WiredActionBotFollowAvatarView: FC<{}> = (props) => {
     const [botName, setBotName] = useState('');
     const [followMode, setFollowMode] = useState(1);
-    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setStringParam',
+        'setIntParams',
+        'setSourceTypes'
+    );
     const [botSource, setBotSource] = useState<number>(100);
     const [userSource, setUserSource] = useState<number>(() => slotUserSource(trigger, 1));
 

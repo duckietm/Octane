@@ -50,7 +50,7 @@ export const PetBreedingView: FC = () => {
     const [error, setError] = useState('');
     const [isSending, setIsSending] = useState(false);
     const [success, setSuccess] = useState<{ petName: string; rarity: number }>(null);
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
     const isHandheld = useIsHandheld();
 
     useOctaneEvent<RoomSessionConfirmPetBreedingEvent>(RoomSessionConfirmPetBreedingEvent.CONFIRM_PET_BREEDING, (event) => {

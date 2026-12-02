@@ -13,7 +13,7 @@ const TEAM_IDS: number[] = [1, 2, 3, 4];
 export const WiredConditionActorIsTeamMemberView: FC = () => {
     const [selectedTeam, setSelectedTeam] = useState(-1);
     // Official layout: [team (0 any team, 1-4)], the users in the official source slot; the quantifier is the base view's.
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [userSource, setUserSource] = useState<number>(() => trigger?.userSourceTypes?.[0] ?? 0);
 
     const save = () => {

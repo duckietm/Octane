@@ -25,7 +25,7 @@ vi.mock('../../../../common', () => ({
 }));
 vi.mock('../../../../hooks', () => ({
     usePollActions: () => ({ startPoll, rejectPoll, answerPoll: vi.fn() }),
-    useNotification: () => ({ simpleAlert: vi.fn(), showConfirm: vi.fn() }),
+    useNotificationActions: () => ({ simpleAlert: vi.fn(), showConfirm: vi.fn() }),
     useUiEvent: (type: string, handler: (event: unknown) => void) => {
         handlers[type] = handler;
     }

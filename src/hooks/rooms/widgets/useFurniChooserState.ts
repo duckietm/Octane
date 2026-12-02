@@ -63,7 +63,7 @@ const buildFloorItem = (roomObject: IRoomObject): RoomObjectItem | null => {
  */
 export const useFurniChooserState = () => {
     const [items, setItems] = useState<RoomObjectItem[]>(null);
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
 
     const onClose = () => setItems(null);
 

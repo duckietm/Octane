@@ -1,4 +1,4 @@
-import { CreateLinkEvent, GetSessionDataManager, RewardTrackData, RewardTrackPrizeData, RewardTrackTaskData } from '@octane/renderer';
+import { CreateLinkEvent, RewardTrackData, RewardTrackPrizeData, RewardTrackTaskData } from '@octane/renderer';
 import { CSSProperties, FC, ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { FaCog } from 'react-icons/fa';
 import {
@@ -37,6 +37,7 @@ import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useHandheldLayout } from '../../hooks/handheld/useHandheldLayout';
 import { useRewardTrackProgressBar } from '../../hooks/quests/useRewardTrackProgressBar';
+import { useUserDataSnapshot } from '../../hooks/session/useSessionSnapshots';
 import { RewardTrackAdminView } from './RewardTrackAdminView';
 import { RewardTrackRewardIcon } from './RewardTrackRewardIcon';
 
@@ -291,6 +292,7 @@ export const HandheldRewardTrackView: FC<HandheldRewardTrackViewProps> = (props)
     // Upright, a task's details are a page that opens on a tap; on its side they stand beside the list.
     const [detailOpen, setDetailOpen] = useState(false);
     const landscape = useHandheldLayout().orientation === 'landscape';
+    const { figure } = useUserDataSnapshot();
     const roadRef = useRef<HTMLOListElement>(null);
 
     const trackId = track?.id ?? null;
@@ -364,7 +366,7 @@ export const HandheldRewardTrackView: FC<HandheldRewardTrackViewProps> = (props)
             <section className="octane-handheld-rt__summary" data-testid="handheld-rt-summary">
                 <div className="octane-handheld-rt__identity">
                     <span className="octane-handheld-rt__head">
-                        <LayoutAvatarImageView airMeMenu direction={3} figure={GetSessionDataManager().figure} />
+                        <LayoutAvatarImageView airMeMenu direction={3} figure={figure} />
                     </span>
                     <div className="octane-handheld-rt__titles">
                         {canCopyIds ? (

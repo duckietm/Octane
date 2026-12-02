@@ -36,7 +36,7 @@ export const AvatarInfoUseProductConfirmView: FC<AvatarInfoUseProductConfirmView
     const [mode, setMode] = useState(PRODUCT_PAGE_UKNOWN);
     const [petData, setPetData] = useState<IRoomUserData>(null);
     const [furniData, setFurniData] = useState<IFurnitureData>(null);
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
 
     const selectRoomObject = () => {
         if (!petData) return;

@@ -110,7 +110,7 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
     const topicIndex = chosenTopic >= 0 ? chosenTopic : topics.findIndex((topic) => topic.id === categoryId);
     const evidenceIssue = issues.find((tracked) => tracked.issue.issueId === evidenceIssueId) ?? primary;
     const evidence = useEvidence('cfh', evidenceIssue?.issue.issueId ?? 0);
-    const { issueSanctions = {} } = useModTools();
+    const { issueSanctions = {} } = useModTools('issueSanctions');
     const isHandheld = useIsHandheld();
 
     // phone: a ticket that is gone (closed or released elsewhere) keeps its page until it is closed, saying so

@@ -91,7 +91,14 @@ export const isChestAmountValid = (state: IChestAmountState, literalValid: boole
  * `sources.furni.title.chests`), the picks by default, or the trigger, a selector or a signal.
  */
 export const WiredConditionChestHasItemsView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null, setSourceTypes = null, setFurniIds = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null, setSourceTypes = null, setFurniIds = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setVariableIds',
+        'setSourceTypes',
+        'setFurniIds'
+    );
     const [state, setState] = useState<IChestAmountState>(() => readChestAmountState([], [], ''));
     const [literalValid, setLiteralValid] = useState(true);
     const [furniSource, setFurniSource] = useState(SOURCE_SELECTED);

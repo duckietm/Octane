@@ -34,7 +34,7 @@ const PriceRow: FC<{ label: string; credits: number; points: number; pointsType:
 export const ClubExtendView: FC = () => {
     const [offer, setOffer] = useState<ClubOfferExtendData>(null);
     const [error, setError] = useState('');
-    const { getCurrencyAmount = null } = usePurse();
+    const { getCurrencyAmount = null } = usePurse('getCurrencyAmount');
 
     useMessageEvent<HabboClubExtendOfferMessageEvent>(HabboClubExtendOfferMessageEvent, (event) => {
         const parser = event.getParser();

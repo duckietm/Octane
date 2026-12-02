@@ -53,6 +53,7 @@ import { useOfficialNotices } from './useOfficialNotices';
 import { usePetNotifications } from './usePetNotifications';
 import { useRecyclerNotifications } from './useRecyclerNotifications';
 import { useWiredTransactionNotifications } from './useWiredTransactionNotifications';
+import { onSessionReset } from '../../api/octane/session/SessionLifecycle';
 
 const cleanText = (text: string) => (text && text.length ? text.replace(/\\r/g, '\r') : '');
 
@@ -62,6 +63,12 @@ const HOTEL_ALERT_TOAST_MAX_LENGTH = 240;
 const MAX_MENTION_BUBBLES = 3;
 
 let modDisclaimerTimeout: ReturnType<typeof setTimeout> = null;
+
+// The moderation disclaimer that was about to show belongs to the session that asked for it.
+onSessionReset(() => {
+    if (modDisclaimerTimeout) clearTimeout(modDisclaimerTimeout);
+    modDisclaimerTimeout = null;
+});
 const recentBadgeNotifications = new Set<string>();
 
 /**
@@ -662,20 +669,17 @@ const CHEST_NOTIFICATION_KEYS = [
 ];
 
 export const useNotificationActions = () => {
-    const { simpleAlert, showOctaneAlert, showTradeAlert, showConfirm, showSingleBubble, showMentionBubble, closeAlert, closeBubbleAlert, closeConfirm } =
-        useSharedHook(useNotificationStore);
-
-    return {
-        simpleAlert,
-        showOctaneAlert,
-        showTradeAlert,
-        showConfirm,
-        showSingleBubble,
-        showMentionBubble,
-        closeAlert,
-        closeBubbleAlert,
-        closeConfirm
-    };
+    return useSharedHook(useNotificationStore, (state) => ({
+        simpleAlert: state.simpleAlert,
+        showOctaneAlert: state.showOctaneAlert,
+        showTradeAlert: state.showTradeAlert,
+        showConfirm: state.showConfirm,
+        showSingleBubble: state.showSingleBubble,
+        showMentionBubble: state.showMentionBubble,
+        closeAlert: state.closeAlert,
+        closeBubbleAlert: state.closeBubbleAlert,
+        closeConfirm: state.closeConfirm
+    }));
 };
 
 export const useNotification = () => useSharedHook(useNotificationStore);

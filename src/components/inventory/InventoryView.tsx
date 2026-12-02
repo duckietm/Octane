@@ -136,11 +136,11 @@ export const InventoryView: FC<{}> = () => {
     const [badgeMetadata, setBadgeMetadata] = useState<Awaited<ReturnType<typeof ensureBadgeLeaderboardLoaded>>>(null);
     const [mainFilter, setMainFilter] = useState<string>(FURNI_MAIN_FILTER.ALL);
     const [typeFilter, setTypeFilter] = useState<string>('any');
-    const { isTrading = false, stopTrading = null } = useInventoryTrade();
+    const { isTrading = false, stopTrading = null } = useInventoryTrade('isTrading', 'stopTrading');
     const { isOpen: isWiredTrading = false, cancel: cancelWiredTrade = null } = useWiredTrading();
-    const { getCount = null } = useInventoryUnseenTracker();
-    const { groupItems = [], setSelectedItem = null } = useInventoryFurni();
-    const { badgeCodes = [], setSelectedBadgeCode = null } = useInventoryBadges();
+    const { getCount = null } = useInventoryUnseenTracker('getCount');
+    const { groupItems = [], setSelectedItem = null } = useInventoryFurni('groupItems', 'setSelectedItem');
+    const { badgeCodes = [], setSelectedBadgeCode = null } = useInventoryBadges('badgeCodes', 'setSelectedBadgeCode');
     // Phone layout: the inventory is a sheet in the phone's own look (HandheldSheetFrame) instead of the AIR window.
     const isHandheld = useIsHandheld();
     // The link tracker below is registered once: it reads the latest inventory through this ref.

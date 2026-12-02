@@ -184,6 +184,12 @@ import './css/handheld/HandheldFurniWidgets.css';
 import './css/handheld/HandheldFurniDialogs.css';
 import './css/handheld/HandheldGroups.css';
 import './css/handheld/HandheldLeftovers.css';
+import './css/handheld/HandheldOnboarding.css';
+import './css/handheld/HandheldClub.css';
+import './css/handheld/HandheldPlayerWidgets.css';
+import './css/handheld/HandheldRoomTools.css';
+import './css/handheld/HandheldStaffTools.css';
+import './css/handheld/HandheldAbout.css';
 import './css/common/ClassicScrollbar.css';
 
 document.documentElement.classList.add('has-classic-scrollbar');

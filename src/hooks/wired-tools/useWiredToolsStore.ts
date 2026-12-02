@@ -1,6 +1,5 @@
 import {
     CreateLinkEvent,
-    GetSessionDataManager,
     RoomRightsEvent,
     WiredMenuPermissionsSaveComposer,
     WiredRoomSettingsDataEvent,
@@ -30,8 +29,9 @@ import {
 } from '../../api';
 import { useMessageEvent } from '../events';
 import { useWiredPlayTest } from './useWiredPlayTest';
-import { useNotification } from '../notification';
+import { useNotificationActions } from '../notification';
 import { useRoom } from '../rooms';
+import { useUserDataSnapshot } from '../session/useSessionSnapshots';
 
 export interface IWiredAccountPreferences {
     /**
@@ -174,8 +174,9 @@ const DEFAULT_ROOM_SETTINGS: IWiredRoomSettings = {
  * shared-store wiring).
  */
 export const useWiredToolsStore = () => {
-    const { roomSession = null } = useRoom();
-    const { simpleAlert = null, showSingleBubble = null } = useNotification();
+    const { roomSession = null } = useRoom('roomSession');
+    const { simpleAlert = null, showSingleBubble = null } = useNotificationActions();
+    const { userId: sessionUserId } = useUserDataSnapshot();
     const [accountPreferences, setAccountPreferences] = useState<IWiredAccountPreferences>(DEFAULT_ACCOUNT_PREFERENCES);
     const accountPreferencesRef = useRef<IWiredAccountPreferences>(DEFAULT_ACCOUNT_PREFERENCES);
     // Once the server sent stored preferences, the local copy no longer overrides them.
@@ -207,11 +208,7 @@ export const useWiredToolsStore = () => {
         });
     }, [roomSettings.canInspect]);
 
-    const storageKey = useMemo(() => {
-        const userId = GetSessionDataManager().userId;
-
-        return `${WIRED_TOOLS_STORAGE_PREFIX}.${userId || 'guest'}`;
-    }, []);
+    const storageKey = useMemo(() => `${WIRED_TOOLS_STORAGE_PREFIX}.${sessionUserId || 'guest'}`, [sessionUserId]);
 
     useEffect(() => {
         if (serverPreferencesAppliedRef.current) return;

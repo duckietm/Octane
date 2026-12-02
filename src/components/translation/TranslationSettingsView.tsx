@@ -27,7 +27,19 @@ export const TranslationSettingsView: FC<{}> = () => {
         updateSettings,
         ensureSupportedLanguagesLoaded,
         getLanguageName
-    } = useTranslation();
+    } = useTranslation(
+        'settings',
+        'supportedLanguages',
+        'availableTextLocales',
+        'languagesLoading',
+        'localizationTextsLoading',
+        'lastIncomingLanguage',
+        'lastOutgoingLanguage',
+        'lastError',
+        'updateSettings',
+        'ensureSupportedLanguagesLoaded',
+        'getLanguageName'
+    );
     const isHandheld = useIsHandheld();
 
     useEffect(() => {

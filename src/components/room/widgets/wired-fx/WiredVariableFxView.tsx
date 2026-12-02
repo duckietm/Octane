@@ -7,7 +7,7 @@ import { useRoom, useWiredVariableFxEvents, useWiredVariableFxRoomDrawing } from
  * holding the variables, as AIR does; this feeds it from the four fx packets.
  */
 export const WiredVariableFxView: FC<{}> = () => {
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
 
     useWiredVariableFxEvents();
     useWiredVariableFxRoomDrawing(roomSession ? roomSession.roomId : null);
