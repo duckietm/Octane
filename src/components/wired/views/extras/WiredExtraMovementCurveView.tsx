@@ -77,8 +77,21 @@ const targetOf = (value: number): VariableTarget => TARGETS.find((target) => tar
 const targetValue = (key: VariableTarget) => TARGETS.find((target) => target.key === key)?.value ?? 1;
 
 export const WiredExtraMovementCurveView: FC<{}> = () => {
-    const { trigger = null, furniIds = [], setFurniIds = null, setIntParams = null, setStringParam = null, setSourceTypes = null, setVariableIds = null } = useWired();
-    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools();
+    const { trigger = null, furniIds = [], setFurniIds = null, setIntParams = null, setStringParam = null, setSourceTypes = null, setVariableIds = null } = useWired(
+        'trigger',
+        'furniIds',
+        'setFurniIds',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes',
+        'setVariableIds'
+    );
+    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools(
+        'userVariableDefinitions',
+        'furniVariableDefinitions',
+        'roomVariableDefinitions',
+        'contextVariableDefinitions'
+    );
     const [curveType, setCurveType] = useState(CURVE_JUMP);
     const [intensity, setIntensity] = useState(INTENSITY_DEFAULT);
     const [strengthInput, setStrengthInput] = useState(String(STRENGTH_DEFAULT));

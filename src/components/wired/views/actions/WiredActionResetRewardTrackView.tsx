@@ -15,7 +15,12 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
  * user source is the official slot.
  */
 export const WiredActionResetRewardTrackView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes'
+    );
     const [trackId, setTrackId] = useState('');
     const [userSource, setUserSource] = useState(0);
 

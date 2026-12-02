@@ -24,7 +24,7 @@ import {
     wiredShareFileName
 } from '../../api';
 import { Button, Text } from '../../common';
-import { useMessageEvent, useNotification, useRoom, useWiredTools } from '../../hooks';
+import { useMessageEvent, useNotificationActions, useRoom, useWiredTools } from '../../hooks';
 import { Checkbox } from '../../common/Checkbox';
 import { Radio } from '../../common/Radio';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
@@ -40,9 +40,9 @@ const furniName = (type: string): string => GetSessionDataManager()?.getFloorIte
  * importer placed, or places from their own inventory; nothing here is trusted.
  */
 export const WiredShareTabView: FC<{}> = () => {
-    const { roomSession = null } = useRoom();
-    const { showConfirm = null } = useNotification();
-    const { roomSettings } = useWiredTools();
+    const { roomSession = null } = useRoom('roomSession');
+    const { showConfirm = null } = useNotificationActions();
+    const { roomSettings } = useWiredTools('roomSettings');
     const canModify = roomSettings.isLoaded && roomSettings.canModify;
 
     const [exportCode, setExportCode] = useState('');

@@ -31,7 +31,7 @@ const CatalogLayoutColorGroupingGridView: FC<CatalogLayoutColorGroupViewProps> =
     const [colorableItems, setColorableItems] = useState<Map<string, number[]>>(new Map<string, number[]>());
     const { currentOffer = null, roomPreviewer = null } = useCatalogData();
     const { setCurrentOffer = null } = useCatalogUiState();
-    const { isVisible: inventoryVisible = false } = useInventoryFurni();
+    const { isVisible: inventoryVisible = false } = useInventoryFurni('isVisible');
     const [colorsShowing, setColorsShowing] = useState<boolean>(false);
 
     const sortByColorIndex = (a: IPurchasableOffer, b: IPurchasableOffer) => {

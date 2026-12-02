@@ -16,7 +16,7 @@ const clampRank = (value: number) => (Number.isNaN(value) ? MIN_RANK : Math.max(
 // Server contract (WiredConditionHabboHasRank): intData = [rank, comparison], the users in the official source
 // slot and the quantifier in its slot (the base view's). The negative box shares the dialog and turns the per-user check around on the server.
 export const WiredConditionUserRankView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [rank, setRank] = useState(MIN_RANK);
     const [comparison, setComparison] = useState(WIRED_CMP_GREATER_EQUAL);
     const [userSource, setUserSource] = useState(0);

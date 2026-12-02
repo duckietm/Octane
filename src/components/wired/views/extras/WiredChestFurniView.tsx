@@ -8,7 +8,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 // Config-based v1: the chest stocks a single furni base-type (base item id) x quantity.
 export const WiredChestFurniView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [baseItemId, setBaseItemId] = useState(0);
     const [quantity, setQuantity] = useState(0);
 

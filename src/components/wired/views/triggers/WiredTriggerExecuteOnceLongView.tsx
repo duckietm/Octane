@@ -11,7 +11,7 @@ const STEP_SECONDS = 5;
 // repeater uses; the half-second execute-once dialog cannot reach the delays this box is for.
 export const WiredTriggerExecuteOnceLongView: FC<{}> = () => {
     const [time, setTime] = useState(1);
-    const { trigger = null, setIntParams = null } = useWired();
+    const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
 
     const save = () => setIntParams([time]);
 

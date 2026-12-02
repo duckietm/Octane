@@ -4,7 +4,9 @@ import { NavigatorRoomInfoView } from './NavigatorRoomInfoView';
 
 const mocks = vi.hoisted(() => ({
     dispatchUiEvent: vi.fn(),
-    permissions: new Map<string, boolean>()
+    permissions: new Map<string, boolean>(),
+    // The renderer's user data snapshot of the signed-in player (one stable object).
+    ownUserData: { userId: 7 }
 }));
 
 vi.mock('@octane/renderer', async () => {
@@ -12,7 +14,7 @@ vi.mock('@octane/renderer', async () => {
 
     return {
         ...actual,
-        GetSessionDataManager: () => ({ userId: 7 }),
+        GetSessionDataManager: () => ({ userId: 7, getUserDataSnapshot: () => mocks.ownUserData }),
         RoomControllerLevel: { GUEST: 0 },
         CreateLinkEvent: vi.fn()
     };

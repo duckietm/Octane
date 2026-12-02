@@ -14,7 +14,7 @@ const DESCRIPTION_MAX_LENGTH = 200;
 export const withoutTabs = (value: string) => value.replace(/\t/g, ' ');
 
 export const WiredActionSetRoomAdView: FC<{}> = (props) => {
-    const { trigger = null, setStringParam = null, setIntParams = null } = useWired();
+    const { trigger = null, setStringParam = null, setIntParams = null } = useWired('trigger', 'setStringParam', 'setIntParams');
     const [caption, setCaption] = useState<string>('');
     const [description, setDescription] = useState<string>('');
     const [category, setCategory] = useState<number>(0);

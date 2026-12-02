@@ -22,7 +22,7 @@ import recyclerTitle from '../../../../../../assets/images/catalog/air/recycler/
 import { BaseButton } from '../../../../../../common/BaseButton';
 import { LayoutCurrencyIcon } from '../../../../../../common/layout/LayoutCurrencyIcon';
 import { NativeTextTree } from '../../../../../../common/native-text/NativeTextTree';
-import { useInventoryFurni, useInventoryTrade, useMessageEvent, useNotification, usePurse, useRoom } from '../../../../../../hooks';
+import { useInventoryFurni, useInventoryTrade, useMessageEvent, useNotificationActions, usePurse, useRoom } from '../../../../../../hooks';
 import { useRecyclerEngineAnimation } from '../../../../../../hooks/catalog/useRecyclerEngineAnimation';
 import { useRecyclerSessionStore } from '../../../../../../state/recyclerSessionStore';
 import { CatalogLayoutProps } from '../CatalogLayout.types';
@@ -50,7 +50,7 @@ const OBJECT_PLACE = 'OBJECT_PLACE';
 const SLOT_ROWS = [0, 44, 90];
 
 export const CatalogLayoutRecyclerView: FC<CatalogLayoutProps> = () => {
-    const { groupItems = [], setGroupItems = null } = useInventoryFurni();
+    const { groupItems = [], setGroupItems = null } = useInventoryFurni('groupItems', 'setGroupItems');
     const [slots, setSlots] = useState<RecyclerInventoryChoice[]>([]);
     const [status, setStatus] = useState(RecyclerStatusMessageEvent.SYSTEM_STATUS_DISABLED);
     const [secondsLeft, setSecondsLeft] = useState(0);
@@ -72,10 +72,10 @@ export const CatalogLayoutRecyclerView: FC<CatalogLayoutProps> = () => {
     const eligibleIds = useMemo(() => getRecyclerEligibleItemIds(groupItems, selectedIds), [groupItems, selectedIds]);
     const choices = useMemo(() => getRecyclerInventoryChoices(groupItems, selectedIds), [groupItems, selectedIds]);
     const enabled = status !== RecyclerStatusMessageEvent.SYSTEM_STATUS_DISABLED;
-    const { roomSession = null } = useRoom();
-    const { isTrading = false } = useInventoryTrade();
-    const { getCurrencyAmount = null } = usePurse();
-    const { simpleAlert = null } = useNotification();
+    const { roomSession = null } = useRoom('roomSession');
+    const { isTrading = false } = useInventoryTrade('isTrading');
+    const { getCurrencyAmount = null } = usePurse('getCurrencyAmount');
+    const { simpleAlert = null } = useNotificationActions();
     const resetTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     // RecyclerLogic.ducketCost / timeout: what a run costs and how long the button waits after one.
     const ducketCost = Math.max(0, Number(GetConfigurationValue<number>('recycler.ducket_cost', 0)) || 0);

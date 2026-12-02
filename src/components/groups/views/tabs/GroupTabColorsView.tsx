@@ -20,7 +20,7 @@ const STEP_Y = 110;
 export const GroupTabColorsView: FC<GroupTabColorsViewProps> = (props) => {
     const { groupData = null, setGroupData = null, setCloseAction = null } = props;
     const [colors, setColors] = useState<number[]>(null);
-    const { groupCustomize = null } = useGroup();
+    const { groupCustomize = null } = useGroup('groupCustomize');
     const showAlert = useGroupAlert();
     const isHandheld = useIsHandheld();
 

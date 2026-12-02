@@ -40,7 +40,12 @@ const passesFilter = (entry: IHousekeepingActionLogEntry, target: TargetFilter, 
 };
 
 export const HousekeepingAuditTab: FC = () => {
-    const { actionLog, refreshAuditLog, metricsByAction, resetActionMetrics } = useHousekeepingStore();
+    const { actionLog, refreshAuditLog, metricsByAction, resetActionMetrics } = useHousekeepingStore(
+        'actionLog',
+        'refreshAuditLog',
+        'metricsByAction',
+        'resetActionMetrics'
+    );
     const telemetryEnabled = useMemo(() => GetConfigurationValue<boolean>('housekeeping.telemetry.enabled', false) === true, []);
     const [isTelemetryExpanded, setIsTelemetryExpanded] = useState(false);
     const [expandedId, setExpandedId] = useState<number | null>(null);

@@ -24,7 +24,7 @@ const settingsKey = (room: IHousekeepingRoom) => JSON.stringify([room.id, room.n
 export const HousekeepingRoomsTab: FC = () => {
     const { selectedRoom, setSelectedRoom, lookupRoomById, isRoomLoading, isActionPending, saveRoomSettings, roomSection, setRoomSection, actionLog } =
         useHousekeeping();
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
     const [query, setQuery] = useState('');
     const currentRoomId = roomSession && roomSession.roomId > 0 ? roomSession.roomId : 0;
     const history = useMemo(() => (selectedRoom ? actionLog.filter((entry) => isAuditEntryAboutRoom(entry, selectedRoom.id)) : []), [actionLog, selectedRoom]);

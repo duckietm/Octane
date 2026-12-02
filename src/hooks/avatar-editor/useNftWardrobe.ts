@@ -32,7 +32,7 @@ interface LookSnapshot {
  * shows it and the clothing tabs the look it replaced.
  */
 export const useNftWardrobe = (enabled: boolean, activeModelKey: string) => {
-    const { loadOutfitFigure = null, getFigureString = '', gender = 'M' } = useAvatarEditor();
+    const { loadOutfitFigure = null, getFigureString = '', gender = 'M' } = useAvatarEditor('loadOutfitFigure', 'getFigureString', 'gender');
     const [outfits, setOutfits] = useState<NftOutfit[]>([]);
     const [worn, setWorn] = useState<NftWornOutfit>(null);
     const [pendingOutfit, setPendingOutfit] = useState<NftOutfit>(null);

@@ -119,7 +119,7 @@ export const resolveCatalogAdminOfferInteraction = (
 export const CatalogAdminOfferEditView: FC<{}> = () => {
     const { currentPage = null } = useCatalogData();
     const { currentType } = useCatalogUiState();
-    const { purse } = usePurse();
+    const { purse } = usePurse('purse');
     const catalogAdmin = useCatalogAdmin();
     const studio = useCatalogStudio();
     const editingOffer = catalogAdmin?.editingOffer ?? null;

@@ -28,7 +28,7 @@ import {
 import { BaseButton, ClassicScrollAreaView } from '../../../../../../common';
 import { UbuntuDropmenuView } from '../../../../../../common/dropmenu/UbuntuDropmenuView';
 import { NativeTextTree } from '../../../../../../common/native-text/NativeTextTree';
-import { useMessageEvent, useNotification } from '../../../../../../hooks';
+import { useMessageEvent, useNotificationActions } from '../../../../../../hooks';
 import { CatalogLayoutProps } from '../CatalogLayout.types';
 import { CatalogLayoutMarketplaceItemView, OWN_OFFER } from './CatalogLayoutMarketplaceItemView';
 
@@ -75,7 +75,7 @@ export const CatalogLayoutMarketplaceOwnItemsView: FC<CatalogLayoutProps> = () =
     const [category, setCategory] = useState<number>(MarketPlaceOfferState.ONGOING);
     const [searchInput, setSearchInput] = useState('');
     const [searchText, setSearchText] = useState('');
-    const { simpleAlert = null, showConfirm = null } = useNotification();
+    const { simpleAlert = null, showConfirm = null } = useNotificationActions();
     const isRedeemingRef = useRef<boolean>(false);
     const isBulkActionRef = useRef<boolean>(false);
     const pendingCancelsRef = useRef<Set<number>>(new Set());

@@ -35,7 +35,7 @@ const useFurniturePresentWidgetState = () => {
     const [placedItemType, setPlacedItemType] = useState<string>(null);
     const [placedInRoom, setPlacedInRoom] = useState(false);
     const [imageUrl, setImageUrl] = useState<string>(null);
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
     // Official `PresentFurniWidget` only shows the contents of the present it is opening itself, so the
     // `PresentOpened` answer to an Ecotron box (the same packet) stays with the Ecotron card.
     const openingRef = useRef(false);

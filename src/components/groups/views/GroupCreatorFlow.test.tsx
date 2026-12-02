@@ -42,7 +42,7 @@ vi.mock('../../../api', async () => {
 vi.mock('../../../hooks', () => ({
     useMessageEvent: (type: unknown, handler: (event?: unknown) => void) => handlers.set(type, handler),
     useGroup: () => ({ groupCustomize: customize.value }),
-    useNotification: () => ({ simpleAlert: vi.fn() })
+    useNotificationActions: () => ({ simpleAlert: vi.fn() })
 }));
 
 // The badge preview needs the renderer's badge textures, which the step-by-step flow does not check.

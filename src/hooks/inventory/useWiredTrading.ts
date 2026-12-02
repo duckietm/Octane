@@ -17,7 +17,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer, wiredTradeInitialSecondsLeft } from '../../api';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { useMessageEvent } from '../events';
-import { useNotification } from '../notification';
+import { useNotificationActions } from '../notification';
 import { useInventoryFurni } from './useInventoryFurni';
 
 /**
@@ -60,8 +60,8 @@ const useWiredTradingState = () => {
     const [rewardCredits, setRewardCredits] = useState(0);
     const [countdown, setCountdown] = useState(0);
 
-    const { simpleAlert = null } = useNotification();
-    const { setGroupItems = null, activate = null, deactivate = null } = useInventoryFurni();
+    const { simpleAlert = null } = useNotificationActions();
+    const { setGroupItems = null, activate = null, deactivate = null } = useInventoryFurni('setGroupItems', 'activate', 'deactivate');
 
     const secondsLeftRef = useRef(0);
     secondsLeftRef.current = secondsLeft;

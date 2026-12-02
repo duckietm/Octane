@@ -27,7 +27,7 @@ vi.mock('../../hooks', () => ({
     useCatalogUiState: () => ({ currentType: 'NORMAL' }),
     useMessageEvent: (eventType: any, handler: (event: any) => void) =>
         mocks.handlers.set(`${eventType?.name ?? 'anonymous'}-${mocks.handlers.size}`, handler),
-    useNotification: () => ({ simpleAlert: null })
+    useNotificationActions: () => ({ simpleAlert: null })
 }));
 
 vi.mock('./admin/studio/useCatalogStudio', () => ({

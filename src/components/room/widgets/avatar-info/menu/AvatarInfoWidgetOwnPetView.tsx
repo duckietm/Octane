@@ -10,7 +10,7 @@ import {
 import { FC, useEffect, useMemo, useState } from 'react';
 import { FaBoxOpen, FaCookieBite, FaGraduationCap, FaHandHolding, FaHeart, FaHorse, FaPaw, FaRecycle, FaSearch, FaSeedling, FaShoppingCart, FaTimesCircle, FaWalking } from 'react-icons/fa';
 import { AvatarInfoPet, confirmCompostPlant, GetConfigurationValue, GetConfigurationRecord, GetOwnRoomObject, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../../api';
-import { useNotification, useRoom, useSessionInfo, useWiredTools } from '../../../../../hooks';
+import { useNotificationActions, useRoom, useSessionInfo, useWiredTools } from '../../../../../hooks';
 import { ContextMenuHeaderView } from '../../context-menu/ContextMenuHeaderView';
 import { ContextMenuListItemView } from '../../context-menu/ContextMenuListItemView';
 import { ContextMenuView } from '../../context-menu/ContextMenuView';
@@ -31,9 +31,9 @@ const MODE_MONSTER_PLANT: number = 3;
 export const AvatarInfoWidgetOwnPetView: FC<AvatarInfoWidgetOwnPetViewProps> = (props) => {
     const { avatarInfo = null, onClose = null } = props;
     const [mode, setMode] = useState(MODE_NORMAL);
-    const { roomSession = null } = useRoom();
-    const { openInspectionForUser, showInspectButton } = useWiredTools();
-    const { showConfirm = null } = useNotification();
+    const { roomSession = null } = useRoom('roomSession');
+    const { openInspectionForUser, showInspectButton } = useWiredTools('openInspectionForUser', 'showInspectButton');
+    const { showConfirm = null } = useNotificationActions();
     const { petRespectRemaining = 0, respectPet = null, chatStyleId = 0 } = useSessionInfo();
 
     // AIR PetMenuView / OwnPetMenuView: only handitem.give.pet.enabled, not the room's hand-item flag.

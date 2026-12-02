@@ -13,7 +13,7 @@ import {
 import { DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { useNotification, useNuxDialogs } from '../../hooks';
+import { useNotificationActions, useNuxDialogs } from '../../hooks';
 import { LibraryImageView } from '../help/habbo-way/HabboWayPagerView';
 import { UiHelpBubblesView } from './UiHelpBubblesView';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
@@ -38,7 +38,7 @@ const getProductName = (product: INuxGiftProduct): string => {
 /** AIR nux/HabboNuxDialogs and the help bubbles of the new user tour. */
 export const NuxView: FC = () => {
     const { oldUserOffer, acceptOldUserOffer, neverAgainOldUserOffer, giftSteps, giftStep, selectGift, lobbyOffer, hideLobbyOffer } = useNuxDialogs();
-    const { showConfirm = null } = useNotification();
+    const { showConfirm = null } = useNotificationActions();
     const library = GetConfigurationValue<string>('image.library.url', '');
     const step = giftSteps?.[giftStep] ?? null;
     const separator = decodeNuxGiftSeparator(LocalizeText('nux.gift.selection.separator'));

@@ -3,7 +3,7 @@ import { FC, useState } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { WIRED_LINK_FALLBACKS } from '../../../../api/wired/WiredLink';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
-import { useNotification } from '../../../../hooks';
+import { useNotificationActions } from '../../../../hooks';
 import { deleteWiredLinkNetwork, renameWiredLinkNetwork, visitWiredLinkRoom } from '../../../../hooks/rooms/widgets/useWiredLinkActions';
 import { useWiredLinkStore } from '../../../../hooks/rooms/widgets/useWiredLinkState';
 import { WiredLinkAction, WiredLinkColumn, WiredLinkTable } from './WiredLinkTable';
@@ -25,7 +25,7 @@ const WiredLinkConnectionsWindow: FC<{ networkId: string }> = ({ networkId }) =>
     const connections = useWiredLinkStore(state => state.connections);
     const renameCount = useWiredLinkStore(state => state.renameCount);
     const closeConnections = useWiredLinkStore(state => state.closeConnections);
-    const { showConfirm } = useNotification();
+    const { showConfirm } = useNotificationActions();
     const isHandheld = useIsHandheld();
     const [ nameDraft, setNameDraft ] = useState({ seq: -1, text: '' });
     const nameInput = (nameDraft.seq === renameCount) ? nameDraft.text : networkName;

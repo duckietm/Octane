@@ -1,4 +1,4 @@
-import { CreateLinkEvent, GetSessionDataManager, HabboClubLevelEnum, SecurityLevel } from '@octane/renderer';
+import { CreateLinkEvent, HabboClubLevelEnum, SecurityLevel } from '@octane/renderer';
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
@@ -29,7 +29,8 @@ import {
     useRoom,
     useRoomUserListSnapshot,
     useSessionInfo,
-    useUiEvent
+    useUiEvent,
+    useUserDataSnapshot
 } from '../../../../hooks';
 import { applyComposerMode, parseChatSubmission } from '../../../../hooks/rooms/widgets/chatInputSubmission';
 import type { HandheldChatMode } from '../../../../state/handheldChatComposerStore';
@@ -53,6 +54,7 @@ export const ChatInputView: FC<{}> = (props) => {
     const [portalTarget, setPortalTarget] = useState<HTMLElement>(null);
     const { chatStyleId = 0, updateChatStyleId = null } = useSessionInfo();
     const ownedPurchasableStyleIds = usePurchasableChatStyles();
+    const { securityLevel, isAmbassador } = useUserDataSnapshot();
     const {
         selectedUsername = '',
         floodBlocked = false,
@@ -61,7 +63,7 @@ export const ChatInputView: FC<{}> = (props) => {
         setIsIdle = null,
         sendChat = null
     } = useChatInputWidget();
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
     const inputRef = useRef<HTMLInputElement>(null);
     const {
         isVisible: commandSelectorVisible,
@@ -317,14 +319,15 @@ export const ChatInputView: FC<{}> = (props) => {
     const chatStyleIds = useMemo(
         () =>
             ResolveChatStyleIds(GetConfigurationValue<ChatStyleConfigEntry[]>('chat.styles'), {
-                hasSecurity: (rank) => GetSessionDataManager().hasSecurity(rank),
+                // SessionDataManager.hasSecurity(rank) is securityLevel >= rank.
+                hasSecurity: (rank) => securityLevel >= rank,
                 canUseSystemStyles: HasSessionPermission('acc_anychatcolor', SecurityLevel.MODERATOR),
                 disabledStyleIds: GetConfigurationValue<number[]>('chat.styles.disabled') ?? [],
                 isClubMember: GetClubMemberLevel() >= HabboClubLevelEnum.CLUB,
-                isAmbassador: GetSessionDataManager().isAmbassador,
+                isAmbassador,
                 ownedPurchasableStyleIds
             }),
-        [ownedPurchasableStyleIds]
+        [ownedPurchasableStyleIds, securityLevel, isAmbassador]
     );
 
     useEffect(() => {

@@ -28,7 +28,7 @@ vi.mock('../../api/badges', () => ({
     updateCustomBadge: vi.fn()
 }));
 
-vi.mock('../../hooks', () => ({ useNotification: () => ({ showConfirm: vi.fn() }) }));
+vi.mock('../../hooks', () => ({ useNotificationActions: () => ({ showConfirm: vi.fn() }) }));
 
 // The windows are DraggableWindow's business (and tested there); here each is a plain box that shows what it was given.
 vi.mock('../../common/draggable-window', () => ({

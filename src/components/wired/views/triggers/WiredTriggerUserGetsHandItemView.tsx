@@ -9,7 +9,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 export const WiredTriggerUserGetsHandItemView: FC<{}> = () =>
 {
-    const { trigger = null, setIntParams = null } = useWired();
+    const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
     const [ filterEnabled, setFilterEnabled ] = useState(false);
     const [ handItemId, setHandItemId ] = useState(0);
 

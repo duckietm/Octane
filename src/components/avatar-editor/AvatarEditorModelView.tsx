@@ -43,7 +43,7 @@ export const AvatarEditorModelView: FC<{
         selectedColorParts = null,
         getFirstSelectableColor = null,
         selectEditorColor = null
-    } = useAvatarEditor();
+    } = useAvatarEditor('maxPaletteCount', 'gender', 'setGender', 'selectedColorParts', 'getFirstSelectableColor', 'selectEditorColor');
 
     const resolvedSetType = useMemo(() => {
         if (categories.some((category) => category.setType === activeSetType)) return activeSetType;

@@ -13,7 +13,8 @@ vi.mock('@octane/renderer', () => ({
         constructor(public category: number) {}
     }
 }));
-vi.mock('@/state/useSharedHook', () => ({ registerSharedHook: vi.fn(), useSharedHook: (hook: () => unknown) => hook() }));
+vi.mock('@/state/useSharedHook', () => ({ createSharedFieldsHook: (hook: () => unknown) => () => hook(),
+    registerSharedHook: vi.fn(), useSharedHook: (hook: () => unknown) => hook() }));
 vi.mock('../../api', async () => {
     const categories = await vi.importActual<typeof import('../../api/inventory/UnseenItemCategory')>('../../api/inventory/UnseenItemCategory');
 

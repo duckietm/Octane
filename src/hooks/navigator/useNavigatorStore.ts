@@ -55,7 +55,7 @@ import {
     IsAnyRoomController
 } from '../../api';
 import { useMessageEvent, useOctaneEvent } from '../events';
-import { useNotification } from '../notification';
+import { useNotificationActions } from '../notification';
 import { useRoomEnterOnce } from '../rooms/useRoomEnterOnce';
 import { useNavigatorFavouritesStore } from './navigatorFavouritesStore';
 import { useNavigatorUiStore } from './navigatorUiStore';
@@ -99,7 +99,7 @@ export const useNavigatorStore = () => {
     // Whether the navigator settings of this connection have arrived; the first ones forward the user to a room.
     const settingsReceivedRef = useRef(false);
 
-    const { simpleAlert = null } = useNotification();
+    const { simpleAlert = null } = useNotificationActions();
 
     useMessageEvent<FavouritesEvent>(
         FavouritesEvent,

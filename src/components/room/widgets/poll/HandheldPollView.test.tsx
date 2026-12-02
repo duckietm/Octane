@@ -15,7 +15,7 @@ const h = vi.hoisted(() => ({
 vi.mock('../../../../hooks', async () => ({
     ...(await vi.importActual<typeof import('../../../../hooks')>('../../../../hooks')),
     usePollActions: () => ({ startPoll: h.startPoll, rejectPoll: h.rejectPoll, answerPoll: h.answerPoll }),
-    useNotification: () => ({ simpleAlert: h.simpleAlert, showConfirm: h.showConfirm }),
+    useNotificationActions: () => ({ simpleAlert: h.simpleAlert, showConfirm: h.showConfirm }),
     useUiEvent: (type: string, handler: (event: unknown) => void) => {
         h.handlers[type] = handler;
     }

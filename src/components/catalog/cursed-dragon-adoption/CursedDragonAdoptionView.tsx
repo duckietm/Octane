@@ -10,7 +10,7 @@ import {
 import { LayoutPetImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { useNotification } from '../../../hooks';
+import { useNotificationActions } from '../../../hooks';
 import { useCursedDragonAdoption } from '../../../hooks/catalog/useCursedDragonAdoption';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldCursedDragonAdoptionView } from './HandheldCursedDragonAdoptionView';
@@ -28,7 +28,7 @@ const CHOICES: { choice: CursedDragonChoiceValue; side: 'blue' | 'purple'; direc
  */
 export const CursedDragonAdoptionView: FC<{}> = () => {
     const { isVisible = false, claimState = CursedDragonClaimState.UNKNOWN, canClaim = false, close = null, makeClaim = null } = useCursedDragonAdoption();
-    const { showConfirm = null } = useNotification();
+    const { showConfirm = null } = useNotificationActions();
     const [elapsed, setElapsed] = useState(0);
     const isHandheld = useIsHandheld();
 

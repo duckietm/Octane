@@ -55,7 +55,13 @@ const clamp = (value: number, bound: number) => Math.max(-bound, Math.min(bound,
  */
 export const WiredActionPlaceTemporaryFurniView: FC<{}> = () =>
 {
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null, setVariableIds = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null, setVariableIds = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes',
+        'setVariableIds'
+    );
     const [ targetIsUser, setTargetIsUser ] = useState(false);
     const [ location, setLocation ] = useState(0);
     const [ altitude, setAltitude ] = useState(0);
@@ -78,7 +84,7 @@ export const WiredActionPlaceTemporaryFurniView: FC<{}> = () =>
     const [ valueUserSource, setValueUserSource ] = useState(SOURCE_TRIGGER);
     const [ valueValid, setValueValid ] = useState(true);
     const availableUserSources = useAvailableUserSources(trigger, TARGET_USER_SOURCES);
-    const { furniVariableDefinitions = [] } = useWiredTools();
+    const { furniVariableDefinitions = [] } = useWiredTools('furniVariableDefinitions');
     const spawnEntries = useMemo(
         () => customVariablePickerEntries('furni', 'give', furniVariableDefinitions.filter(definition => !definition.isReadOnly), spawnToken),
         [ furniVariableDefinitions, spawnToken ]

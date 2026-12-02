@@ -37,7 +37,7 @@ import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { GuideToolEvent } from '../../events';
-import { useGuardianChatReview, useMessageEvent, useNotification, useUiEvent } from '../../hooks';
+import { useGuardianChatReview, useMessageEvent, useNotificationActions, useUiEvent } from '../../hooks';
 import { GuardianChatReviewAcceptView } from './views/GuardianChatReviewAcceptView';
 import { GuardianChatReviewResultsView } from './views/GuardianChatReviewResultsView';
 import { GuardianChatReviewVoteView } from './views/GuardianChatReviewVoteView';
@@ -85,7 +85,7 @@ export const GuideToolView: FC<{}> = (props) => {
     const [isAside, setIsAside] = useState<boolean>(false);
     const isHandheld = useIsHandheld();
 
-    const { simpleAlert = null } = useNotification();
+    const { simpleAlert = null } = useNotificationActions();
     const { review, accept: acceptReview, skip: skipReview, vote: voteReview, close: closeReview } = useGuardianChatReview();
 
     // A review offered to the guardian opens the guide tool on it, as AIR opens the chat review window.

@@ -2,7 +2,7 @@ import { FindNewFriendsMessageComposer, RelationshipStatusEnum, RelationshipStat
 import { FC } from 'react';
 import { GetUserProfile, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../api';
 import { Flex, LayoutAvatarImageView } from '../../common';
-import { useNotification } from '../../hooks';
+import { useNotificationActions } from '../../hooks';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 
@@ -18,7 +18,7 @@ interface RelationshipsContainerRelationshipViewProps {
 
 export const RelationshipsContainerView: FC<RelationshipsContainerViewProps> = (props) => {
     const { relationships = null, onClose = null } = props;
-    const { showConfirm = null } = useNotification();
+    const { showConfirm = null } = useNotificationActions();
 
     // Official ExtendedProfileWindowCtrl: an empty category asks first, then runs the
     // find-friends search and closes the profile.

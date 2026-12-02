@@ -24,7 +24,7 @@ const normalizeSkipExecutions = (value: number) => clampSlider(value, MIN_SKIP_E
  * neither with a number input; the value shows in the title. Ints `[skips, picks]`.
  */
 export const WiredExtraRandomView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [pickAmount, setPickAmount] = useState(MIN_PICK_AMOUNT);
     const [skipExecutions, setSkipExecutions] = useState(MIN_SKIP_EXECUTIONS);
 

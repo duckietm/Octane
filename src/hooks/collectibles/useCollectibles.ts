@@ -56,10 +56,10 @@ import {
     TransferCollectiblesComposer
 } from '@octane/renderer';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import { GetConfigurationValue, IsOwnerOfFurniture, LocalizeBadgeName, localizeWithFallback, NotificationBubbleType, SendMessageComposer } from '../../api';
 import { useMessageEvent, useOctaneEvent } from '../events';
-import { useNotification } from '../notification';
+import { useNotificationActions } from '../notification';
 import { applyCollectiblesUpdate, COLLECTIBLES_LINK_PREFIX, collectibleProductName, CollectiblesTab, PendingClaims, rarityColor } from './collectibles.helpers';
 import curatorStampLarge from '../../assets/images/collectibles/collectables_icon_curator_stamp_large.png';
 
@@ -115,7 +115,7 @@ const useCollectiblesStore = () => {
     useEffect(() => {
         visibleRef.current = isVisible;
     }, [isVisible]);
-    const { simpleAlert = null, showSingleBubble = null, showConfirm = null } = useNotification();
+    const { simpleAlert = null, showSingleBubble = null, showConfirm = null } = useNotificationActions();
 
     const activeWallet = wallets && wallets.length ? wallets[0] : null;
 
@@ -466,6 +466,6 @@ const useCollectiblesStore = () => {
     };
 };
 
-export const useCollectibles = () => useSharedHook(useCollectiblesStore);
+export const useCollectibles = createSharedFieldsHook(useCollectiblesStore);
 
 registerSharedHook(useCollectiblesStore);

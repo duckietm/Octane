@@ -36,7 +36,7 @@ interface WiredConditionTeamHasScoreViewProps {
 }
 
 export const WiredConditionTeamHasScoreView: FC<WiredConditionTeamHasScoreViewProps> = ({ scoped = true }) => {
-    const { trigger = null, setIntParams = null } = useWired();
+    const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
     const ceiling = scoped ? MAX_SCORE : MAX_AMOUNT;
     const [team, setTeam] = useState(1);
     const [comparison, setComparison] = useState(scoped ? 1 : WIRED_CMP_GREATER_EQUAL);

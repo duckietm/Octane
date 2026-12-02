@@ -38,7 +38,13 @@ export const normalizeRewardTrackId = (value: string): string => (value ?? '').r
 export const normalizeResetRewardTrackId = (value: string): string => (value ?? '').replace(/\t/g, '').slice(0, REWARD_TRACK_ID_MAX_LENGTH);
 
 export const WiredActionProgressRewardTrackView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null, setVariableIds = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null, setVariableIds = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes',
+        'setVariableIds'
+    );
     const [trackId, setTrackId] = useState('');
     const [taskId, setTaskId] = useState('');
     const [addToExisting, setAddToExisting] = useState(false);

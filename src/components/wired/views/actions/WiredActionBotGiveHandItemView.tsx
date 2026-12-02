@@ -32,7 +32,12 @@ const BOT_EXTRA_HAND_ITEM_IDS = [1126, 1127, 1128];
 export const WiredActionBotGiveHandItemView: FC<{}> = (props) => {
     const [botName, setBotName] = useState('');
     const [handItemId, setHandItemId] = useState(-1);
-    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setStringParam',
+        'setIntParams',
+        'setSourceTypes'
+    );
     const [userSource, setUserSource] = useState<number>(0);
     const [botSource, setBotSource] = useState<number>(100);
     // Official: "use the bot name" is checked when a name is stored, and only then is it sent.

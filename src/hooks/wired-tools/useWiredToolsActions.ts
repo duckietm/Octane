@@ -12,49 +12,26 @@ import { useWiredToolsStore } from './useWiredToolsStore';
  * to trigger Wired actions don't have to pull in the full state shape.
  */
 export const useWiredToolsActions = () => {
-    const {
-        updateAccountPreferences,
-        setPlayTestMode,
-        togglePlayTestMode,
-        updateWiredWhisperDisabled,
-        saveRoomSettings,
-        saveRoomTimezone,
-        reloadRoomWired,
-        rollbackRoomWired,
-        requestUserVariables,
-        assignUserVariable,
-        removeUserVariable,
-        updateUserVariableValue,
-        assignFurniVariable,
-        removeFurniVariable,
-        clearVariableForAllHolders,
-        updateFurniVariableValue,
-        updateRoomVariableValue,
-        openMonitor,
-        openInspectionForFurni,
-        openInspectionForUser
-    } = useSharedHook(useWiredToolsStore);
-
-    return {
-        updateAccountPreferences,
-        setPlayTestMode,
-        togglePlayTestMode,
-        updateWiredWhisperDisabled,
-        saveRoomSettings,
-        saveRoomTimezone,
-        reloadRoomWired,
-        rollbackRoomWired,
-        requestUserVariables,
-        assignUserVariable,
-        removeUserVariable,
-        updateUserVariableValue,
-        assignFurniVariable,
-        removeFurniVariable,
-        clearVariableForAllHolders,
-        updateFurniVariableValue,
-        updateRoomVariableValue,
-        openMonitor,
-        openInspectionForFurni,
-        openInspectionForUser
-    };
+    return useSharedHook(useWiredToolsStore, (state) => ({
+        updateAccountPreferences: state.updateAccountPreferences,
+        setPlayTestMode: state.setPlayTestMode,
+        togglePlayTestMode: state.togglePlayTestMode,
+        updateWiredWhisperDisabled: state.updateWiredWhisperDisabled,
+        saveRoomSettings: state.saveRoomSettings,
+        saveRoomTimezone: state.saveRoomTimezone,
+        reloadRoomWired: state.reloadRoomWired,
+        rollbackRoomWired: state.rollbackRoomWired,
+        requestUserVariables: state.requestUserVariables,
+        assignUserVariable: state.assignUserVariable,
+        removeUserVariable: state.removeUserVariable,
+        updateUserVariableValue: state.updateUserVariableValue,
+        assignFurniVariable: state.assignFurniVariable,
+        removeFurniVariable: state.removeFurniVariable,
+        clearVariableForAllHolders: state.clearVariableForAllHolders,
+        updateFurniVariableValue: state.updateFurniVariableValue,
+        updateRoomVariableValue: state.updateRoomVariableValue,
+        openMonitor: state.openMonitor,
+        openInspectionForFurni: state.openInspectionForFurni,
+        openInspectionForUser: state.openInspectionForUser
+    }));
 };

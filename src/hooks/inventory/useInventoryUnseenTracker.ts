@@ -1,6 +1,6 @@
 import { UnseenItemsEvent, UnseenResetCategoryComposer, UnseenResetItemsComposer } from '@octane/renderer';
 import { useCallback, useMemo, useState } from 'react';
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import { getInventoryIconUnseenCount, SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';
 
@@ -122,6 +122,6 @@ const useInventoryUnseenTrackerState = () => {
     return { getCount, getFullCount, resetCategory, resetItems, isUnseen, removeUnseen };
 };
 
-export const useInventoryUnseenTracker = () => useSharedHook(useInventoryUnseenTrackerState);
+export const useInventoryUnseenTracker = createSharedFieldsHook(useInventoryUnseenTrackerState);
 
 registerSharedHook(useInventoryUnseenTrackerState);

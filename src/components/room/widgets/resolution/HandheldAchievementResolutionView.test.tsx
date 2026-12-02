@@ -48,7 +48,7 @@ vi.mock('../../../../hooks', async () => ({
     useMessageEvent: (type: unknown, handler: (event: unknown) => void) => {
         h.handlers.set(type, handler);
     },
-    useNotification: () => ({ showConfirm: (text: string, onConfirm: () => void) => h.confirm?.(text, onConfirm) })
+    useNotificationActions: () => ({ showConfirm: (text: string, onConfirm: () => void) => h.confirm?.(text, onConfirm) })
 }));
 
 import {

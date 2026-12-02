@@ -2,7 +2,7 @@ import { CreateLinkEvent, GetGuestRoomMessageComposer, GetGuestRoomResultEvent, 
 import { useRef } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { useMessageEvent, useOctaneEvent } from '../../../events';
-import { useNotification } from '../../../notification';
+import { useNotificationActions } from '../../../notification';
 
 const INTERNALLINK = 'internalLink';
 
@@ -19,7 +19,7 @@ export const roomLinkConfirmationMessage = (template: string, roomName: string, 
 const useFurnitureRoomLinkWidgetState = () => {
     // The room a double-clicked link furni points at, until its room info arrives.
     const pendingRoomId = useRef(0);
-    const { showConfirm = null } = useNotification();
+    const { showConfirm = null } = useNotificationActions();
 
     useOctaneEvent<RoomEngineTriggerWidgetEvent>(RoomEngineTriggerWidgetEvent.REQUEST_ROOM_LINK, (event) => {
         const roomObject = GetRoomEngine().getRoomObject(event.roomId, event.objectId, event.category);

@@ -2,7 +2,7 @@ import { FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { LINK_MESSAGE_MAX_BYTES, utf8Length } from '../../../../api/wired/WiredLinkDataframe';
 import { Text } from '../../../../common';
-import { useNotification, useWired } from '../../../../hooks';
+import { useNotificationActions, useWired } from '../../../../hooks';
 import { WiredPlaceholderInsert } from '../WiredPlaceholderInsert';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
@@ -22,8 +22,13 @@ const LINK_SOURCES = [
  */
 export const WiredActionSendLinkMessageView: FC<{}> = () =>
 {
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired();
-    const { simpleAlert = null } = useNotification();
+    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes'
+    );
+    const { simpleAlert = null } = useNotificationActions();
     const [ source, setSource ] = useState(FROM_TRIGGER);
     const [ message, setMessage ] = useState('');
     const [ furniSource, setFurniSource ] = useState(100);

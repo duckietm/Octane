@@ -92,12 +92,13 @@ vi.mock('../events', () => ({
 }));
 
 vi.mock('../notification', () => ({
-    useNotification: () => ({ showConfirm: mocks.showConfirm, showSingleBubble: vi.fn(), simpleAlert: vi.fn() })
+    useNotificationActions: () => ({ showConfirm: mocks.showConfirm, showSingleBubble: vi.fn(), simpleAlert: vi.fn() })
 }));
 
 vi.mock('../wired-tools/useWiredTools', () => ({ useWiredTools: () => ({ requestUserVariables: null, roomSettings: null }) }));
 
-vi.mock('@/state/useSharedHook', () => ({ registerSharedHook: vi.fn(), useSharedHook: vi.fn() }));
+vi.mock('@/state/useSharedHook', () => ({ createSharedFieldsHook: (hook: () => unknown) => () => hook(),
+    registerSharedHook: vi.fn(), useSharedHook: vi.fn() }));
 
 import { TriggerDefinition, WiredSaveSuccessEvent } from '@octane/renderer';
 import { useWiredState } from './useWired';

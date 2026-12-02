@@ -20,7 +20,7 @@ const useInventoryBotsState = () => {
     const [botItems, setBotItems] = useState<IBotItem[]>([]);
     const [selectedBot, setSelectedBot] = useState<IBotItem>(null);
     const { isVisible = false, activate = null, deactivate = null } = useSharedVisibility();
-    const { isUnseen = null, resetCategory = null } = useInventoryUnseenTracker();
+    const { isUnseen = null, resetCategory = null } = useInventoryUnseenTracker('isUnseen', 'resetCategory');
 
     // Each change is worked out from the latest list and committed once; the placement side effects run outside any
     // state updater, which React may run twice (it cancelled the placement and opened the inventory twice).

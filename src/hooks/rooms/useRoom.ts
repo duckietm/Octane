@@ -20,7 +20,7 @@ import {
     Vector3d
 } from '@octane/renderer';
 import { useEffect, useRef, useState } from 'react';
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import {
     CanManipulateFurniture,
     DispatchUiEvent,
@@ -347,6 +347,6 @@ const useRoomState = () => {
     return { roomSession, roomBackgroundColor: originalRoomBackgroundColor };
 };
 
-export const useRoom = () => useSharedHook(useRoomState);
+export const useRoom = createSharedFieldsHook(useRoomState);
 
 registerSharedHook(useRoomState);

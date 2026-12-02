@@ -16,7 +16,7 @@ import { WiredExtraBaseView } from './WiredExtraBaseView';
 
 /** The custom contract as our older free-form editor saved it: alternatives on the paying side, any currency and node count. Kept for contracts the official form (`WiredCustomContractOfficialView`) cannot say. */
 export const WiredCustomContractFreeFormView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [giveRules, setGiveRules] = useState<ContractTermRow[][]>([[emptyRow(CONTRACT_DIR_PAY)]]);
     const [getRule, setGetRule] = useState<ContractTermRow[]>([]);
 

@@ -10,13 +10,15 @@ const mocks = vi.hoisted(() => ({
     send: vi.fn(),
     createLinkEvent: vi.fn(),
     showConfirm: vi.fn(),
-    blocked: false
+    blocked: false,
+    // The renderer's user data snapshot: a stable object, replaced (never mutated) when the player data changes.
+    userData: { userId: 7, userName: 'DeployCheck' } as { userId: number; userName: string }
 }));
 
 vi.mock('@octane/renderer', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
     CreateLinkEvent: mocks.createLinkEvent,
-    GetSessionDataManager: () => ({ userId: 7, userName: 'DeployCheck', blockUser: vi.fn(), unblockUser: vi.fn() }),
+    GetSessionDataManager: () => ({ ...mocks.userData, getUserDataSnapshot: () => mocks.userData, blockUser: vi.fn(), unblockUser: vi.fn() }),
     UserProfileEvent: class UserProfileEvent {},
     UserCurrentBadgesEvent: class UserCurrentBadgesEvent {},
     RelationshipStatusInfoEvent: class RelationshipStatusInfoEvent {},
@@ -46,11 +48,13 @@ vi.mock('../../api', async (importOriginal) => ({
     SendMessageComposer: mocks.send
 }));
 
-vi.mock('../../hooks', () => ({
+vi.mock('../../hooks', async () => ({
+    useUserDataSnapshot: (await vi.importActual<typeof import('../../hooks/session/useSessionSnapshots')>('../../hooks/session/useSessionSnapshots'))
+        .useUserDataSnapshot,
     useBackgroundTone: () => null,
     useIsUserBlocked: () => mocks.blocked,
     useMessageEvent: (type: unknown, handler: (event: unknown) => void) => mocks.handlers.set(type, handler),
-    useNotification: () => ({ showConfirm: mocks.showConfirm }),
+    useNotificationActions: () => ({ showConfirm: mocks.showConfirm }),
     useOctaneEvent: () => undefined
 }));
 
@@ -66,7 +70,7 @@ vi.mock('../groups/views/GroupInformationView', () => ({
 }));
 vi.mock('./ProfileCustomizeView', () => ({ ProfileCustomizeView: () => <div className="customize-stub" /> }));
 
-import { GroupInformationEvent, RelationshipStatusInfoEvent, UserCurrentBadgesEvent, UserProfileEvent } from '@octane/renderer';
+import { GetEventDispatcher, GroupInformationEvent, OctaneEventType, RelationshipStatusInfoEvent, UserCurrentBadgesEvent, UserProfileEvent } from '@octane/renderer';
 import { UserProfileView } from './UserProfileView';
 
 const profile = (overrides: object = {}) => ({
@@ -131,6 +135,7 @@ afterEach(() => {
     vi.clearAllMocks();
     mocks.handlers.clear();
     mocks.blocked = false;
+    mocks.userData = { userId: 7, userName: 'DeployCheck' };
 });
 
 describe('UserProfileView on a phone, own profile', () => {
@@ -300,5 +305,40 @@ describe('UserProfileView on the desktop', () => {
         expect(document.querySelector('.octane-extended-profile-window__body--groups .octane-extended-profile-no-groups')).not.toBeNull();
         expect(screen.queryByRole('tab')).toBeNull();
         expect(document.querySelector('.octane-extended-profile__banner-edit')).not.toBeNull();
+    });
+});
+
+describe('UserProfileView and the signed-in player', () => {
+    it('turns into the own profile once the player data arrives after the window opened', async () => {
+        // A dispatcher with the renderer's subscribe API, so SESSION_DATA_UPDATED reaches useUserDataSnapshot.
+        const listeners = new Map<string, Set<() => void>>();
+        const dispatcher = {
+            subscribe: (type: string, callback: () => void) => {
+                if (!listeners.has(type)) listeners.set(type, new Set());
+                listeners.get(type).add(callback);
+
+                return () => listeners.get(type)?.delete(callback);
+            }
+        };
+        const original = vi.mocked(GetEventDispatcher).getMockImplementation();
+
+        vi.mocked(GetEventDispatcher).mockImplementation(() => dispatcher as unknown as ReturnType<typeof GetEventDispatcher>);
+
+        try {
+            // The player data is not in yet: the profile of id 7 reads as somebody else's.
+            mocks.userData = { userId: 0, userName: '' };
+            await show();
+
+            expect(screen.getByRole('button', { name: 'extendedprofile.addasafriend' })).toBeInTheDocument();
+            expect(screen.queryByRole('button', { name: 'extended.profile.change.looks' })).toBeNull();
+
+            mocks.userData = { userId: 7, userName: 'DeployCheck' };
+            act(() => listeners.get(OctaneEventType.SESSION_DATA_UPDATED)?.forEach((callback) => callback()));
+
+            expect(screen.queryByRole('button', { name: 'extendedprofile.addasafriend' })).toBeNull();
+            expect(screen.getByRole('button', { name: 'extended.profile.change.looks' })).toBeInTheDocument();
+        } finally {
+            vi.mocked(GetEventDispatcher).mockImplementation(original);
+        }
     });
 });

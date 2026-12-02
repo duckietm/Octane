@@ -5,7 +5,7 @@ import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../hooks';
 
 export const WiredFurniSelectorView: FC<{}> = () => {
-    const { trigger = null, furniIds = [] } = useWired();
+    const { trigger = null, furniIds = [] } = useWired('trigger', 'furniIds');
 
     const count = furniIds?.length ?? 0;
     const limit = trigger?.maximumItemSelectionCount ?? 0;

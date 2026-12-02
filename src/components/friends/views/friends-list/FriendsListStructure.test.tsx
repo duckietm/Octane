@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useFriends } from '../../../../hooks';
 import { FriendsListView } from './FriendsListView';
 
-vi.mock('../../../../hooks', () => ({ useFriends: vi.fn(), useMessageEvent: vi.fn(), useNotification: () => ({ simpleAlert: vi.fn() }) }));
+vi.mock('../../../../hooks', () => ({ useFriends: vi.fn(), useMessageEvent: vi.fn(), useNotificationActions: () => ({ simpleAlert: vi.fn() }) }));
 
 vi.mock('./FriendsListSearchView', () => ({
     FriendsSearchView: () => <div data-testid="friend-search">search</div>

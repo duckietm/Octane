@@ -23,7 +23,7 @@ export const formatServerDate = (text: string): string => {
 };
 
 export const SanctionSatusView: FC<{}> = (props) => {
-    const { sanctionInfo = null, setSanctionInfo = null } = useHelp();
+    const { sanctionInfo = null, setSanctionInfo = null } = useHelp('sanctionInfo', 'setSanctionInfo');
     const isHandheld = useIsHandheld();
 
     const sanctionLocalization = (param: string, sanctionName: string, length?: number) => {

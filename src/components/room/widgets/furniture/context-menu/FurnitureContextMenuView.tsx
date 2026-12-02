@@ -10,7 +10,8 @@ import {
     PURCHASABLE_CLOTHING_CONFIRMATION,
     useFurnitureContextMenuWidget,
     useMessageEvent,
-    useNotification
+    useNotificationActions,
+    useUserDataSnapshot
 } from '../../../../../hooks';
 import { ContextMenuHeaderView } from '../../context-menu/ContextMenuHeaderView';
 import { ContextMenuListItemView } from '../../context-menu/ContextMenuListItemView';
@@ -36,7 +37,8 @@ export const FurnitureContextMenuView: FC<{}> = (props) => {
         isGroupMember = false,
         objectOwnerId = -1
     } = useFurnitureContextMenuWidget();
-    const { simpleAlert = null } = useNotification();
+    const { simpleAlert = null } = useNotificationActions();
+    const { userId: sessionUserId } = useUserDataSnapshot();
     const [vipRequired, setVipRequired] = useState<VipRequiredKind>(null);
     const [respectFailed, setRespectFailed] = useState<RespectFailedKind>(null);
 
@@ -79,7 +81,7 @@ export const FurnitureContextMenuView: FC<{}> = (props) => {
         }
     });
 
-    const isOwner = GetSessionDataManager().userId === objectOwnerId;
+    const isOwner = sessionUserId === objectOwnerId;
 
     return (
         <NativeTextTree>

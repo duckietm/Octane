@@ -269,7 +269,7 @@ export const WiredSourcesSelector: FC<WiredSourcesSelectorProps> = (props) => {
         onChangeFurni = null,
         onChangeUsers = null
     } = props;
-    const { trigger = null } = useWired();
+    const { trigger = null } = useWired('trigger');
     const furniSources = useMemo(
         () => keepStoredSource(getServerSlotSources(trigger, 'furni', furniSlot, viewFurniSources), viewFurniSources, furniSource),
         [trigger, furniSlot, viewFurniSources, furniSource]

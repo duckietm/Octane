@@ -6,6 +6,8 @@ import { DESKTOP_LAYOUT } from '../../api/handheld/handheldLayout';
 import { useHandheldStore } from '../../state/handheldStore';
 
 const mocks = vi.hoisted(() => ({
+    // The signed-in player: one stable object, as the renderer's user data snapshot is.
+    userData: { userName: 'DeployCheck', figure: 'hd-180-1', gender: 'M' },
     tracker: null as { linkReceived: (url: string) => void } | null,
     send: vi.fn(),
     createLinkEvent: vi.fn(),
@@ -22,7 +24,7 @@ vi.mock('@octane/renderer', async (importOriginal) => ({
     AvatarFigurePartType: { MALE: 'M', FEMALE: 'F', PET: 'pt', MISC: 'mc' },
     FigureDataContainer: { MALE: 'M', FEMALE: 'F' },
     HabboClubLevelEnum: { NO_CLUB: 0, CLUB: 1, VIP: 2 },
-    GetSessionDataManager: () => ({ userName: 'DeployCheck', figure: 'hd-180-1', gender: 'M' }),
+    GetSessionDataManager: () => ({ ...mocks.userData, getUserDataSnapshot: () => mocks.userData }),
     GetAvatarRenderManager: () => ({ createFigureContainer: (figure: string) => ({ getFigureString: () => figure }) }),
     UserFigureComposer: class {
         constructor(
@@ -51,7 +53,9 @@ vi.mock('../../api', async (importOriginal) => ({
     localizeWithFallback: (_key: string, fallback: string) => fallback
 }));
 
-vi.mock('../../hooks', () => ({
+vi.mock('../../hooks', async () => ({
+    useUserDataSnapshot: (await vi.importActual<typeof import('../../hooks/session/useSessionSnapshots')>('../../hooks/session/useSessionSnapshots'))
+        .useUserDataSnapshot,
     useAvatarEditor: () => mocks.editor,
     useAvatarEffects: () => mocks.effects,
     useHotLooks: () => ({ M: [{ figure: 'hd-190-2', gender: 'M' }], F: [] }),

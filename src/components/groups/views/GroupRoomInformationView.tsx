@@ -1,7 +1,6 @@
 import {
     DesktopViewEvent,
     GetGuestRoomResultEvent,
-    GetSessionDataManager,
     GroupInformationComposer,
     GroupInformationEvent,
     GroupInformationParser,
@@ -12,7 +11,7 @@ import { FC, useEffect, useRef, useState } from 'react';
 import { GetGroupInformation, GetGroupManager, GroupMembershipType, GroupType, LocalizeText, SendMessageComposer, TryJoinGroup } from '../../../api';
 import groupBaseIcon from '../../../assets/images/groups/swf/group_base_icon.png';
 import { Button, Flex, LayoutBadgeImageView, Text } from '../../../common';
-import { useGroupLeave, useMessageEvent, useRoomEnterOnce } from '../../../hooks';
+import { useGroupLeave, useMessageEvent, useRoomEnterOnce, useUserDataSnapshot } from '../../../hooks';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 
@@ -113,12 +112,13 @@ export const GroupRoomInformationView: FC<{}> = (props) => {
 
     // The official leave: ask the server what leaving costs, then confirm (shared with the group windows).
     const leaveGroup = useGroupLeave(groupInformation?.id ?? 0);
+    const { userName } = useUserDataSnapshot();
 
     // Bail out before the handlers below: the React Compiler caches them on groupInformation's fields and reads
     // those fields where the handlers are created, so a check further down came too late in a room without a group.
     if (!groupInformation) return null;
 
-    const isRealOwner = groupInformation.ownerName === GetSessionDataManager().userName;
+    const isRealOwner = groupInformation.ownerName === userName;
 
     const getButtonText = () => {
         if (isRealOwner) return 'group.manage';

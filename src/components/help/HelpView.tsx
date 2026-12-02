@@ -22,7 +22,7 @@ import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit
 
 export const HelpView: FC<{}> = (props) => {
     const [isVisible, setIsVisible] = useState(false);
-    const { activeReport = null, setActiveReport = null, report = null } = useHelp();
+    const { activeReport = null, setActiveReport = null, report = null } = useHelp('activeReport', 'setActiveReport', 'report');
     const isHandheld = useIsHandheld();
 
     const onClose = () => {

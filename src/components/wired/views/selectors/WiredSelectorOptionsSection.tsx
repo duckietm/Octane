@@ -11,7 +11,7 @@ import { useWired } from '../../../../hooks';
  * every change to the save (`setSelectorOptions`), which also asks before an invert without a filter.
  */
 export const WiredSelectorOptionsSection: FC<{}> = () => {
-    const { trigger = null, setSelectorOptions = null } = useWired();
+    const { trigger = null, setSelectorOptions = null } = useWired('trigger', 'setSelectorOptions');
     const [filter, setFilter] = useState(false);
     const [invert, setInvert] = useState(false);
 

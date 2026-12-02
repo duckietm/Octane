@@ -35,7 +35,12 @@ export const WiredConditionTriggererMatchView: FC = () => {
     const [showAdvanced, setShowAdvanced] = useState(false);
     // Official layout: [type mask (1 Habbo, 2 pet, 4 bot), our compare source], the name in the string (empty:
     // any), the users in the official source slot, the quantifier in its slot (this view's advanced block).
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes'
+    );
 
     const needsUsername = avatarMode === AVATAR_MODE_CERTAIN || compareUserSource === SOURCE_SPECIFIED_USERNAME;
 

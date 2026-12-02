@@ -9,7 +9,7 @@ import { WiredCustomContractOfficialView } from './WiredCustomContractOfficialVi
  * official form cannot say (the server sends that one's rules, `[-1, ...]`, instead of the official ints).
  */
 export const WiredCustomContractView: FC<{}> = () => {
-    const { trigger = null } = useWired();
+    const { trigger = null } = useWired('trigger');
 
     return isOfficialCustomContractParams(trigger?.intData ?? []) ? <WiredCustomContractOfficialView /> : <WiredCustomContractFreeFormView />;
 };

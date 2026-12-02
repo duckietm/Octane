@@ -17,7 +17,7 @@ const SHOW_DELAY_MS = 2000;
  * either the "next quest" button or, for the last quest of a campaign, the "more quests" button.
  */
 export const QuestCompletedView: FC<{}> = () => {
-    const { completion = null, requestNextQuest = null, clearCompletion = null } = useQuests();
+    const { completion = null, requestNextQuest = null, clearCompletion = null } = useQuests('completion', 'requestNextQuest', 'clearCompletion');
     const [visibleFor, setVisibleFor] = useState<number>(0);
     const isHandheld = useIsHandheld();
 

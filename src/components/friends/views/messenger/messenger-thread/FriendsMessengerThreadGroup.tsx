@@ -1,4 +1,4 @@
-import { GetSessionDataManager, MessengerMessageType } from '@octane/renderer';
+import { MessengerMessageType } from '@octane/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
 import {
     FriendlyTime,
@@ -15,7 +15,7 @@ import MessengerCautionIcon from '../../../../../assets/images/friends/messenger
 import MessengerNotificationIcon from '../../../../../assets/images/friends/messenger_notification_icon.png';
 import { LayoutAvatarImageView, LayoutHabbiconImageView } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
-import { useFriends } from '../../../../../hooks';
+import { useFriends, useUserDataSnapshot } from '../../../../../hooks';
 import { resolveAvatarFigure } from '../../friends-list/resolveAvatarFigure';
 import { MessengerMessageStatusView } from '../MessengerMessageStatusView';
 import { getMessageStatusPresentation } from './messageStatus.helpers';
@@ -35,12 +35,13 @@ const MessengerMessageTime: FC<{ date: Date }> = ({ date }) => {
 };
 
 export const FriendsMessengerThreadGroup: FC<{ thread: MessengerThread; group: MessengerThreadChatGroup }> = ({ thread, group }) => {
-    const { getFriend = null } = useFriends();
+    const { getFriend = null } = useFriends('getFriend');
     const habbicons = useHabbiconCatalog();
+    const { userId: ownUserId, userName: ownUserName, figure: ownFigure } = useUserDataSnapshot();
     const groupChatData = useMemo(() => group.type === MessengerGroupType.GROUP_CHAT && GetGroupChatData(group.chats[0].extraData), [group]);
     const own =
-        (group.type === MessengerGroupType.PRIVATE_CHAT && group.userId === GetSessionDataManager().userId) ||
-        (!!groupChatData && group.chats.length > 0 && groupChatData.userId === GetSessionDataManager().userId);
+        (group.type === MessengerGroupType.PRIVATE_CHAT && group.userId === ownUserId) ||
+        (!!groupChatData && group.chats.length > 0 && groupChatData.userId === ownUserId);
 
     if (!group.userId)
         return (
@@ -71,9 +72,9 @@ export const FriendsMessengerThreadGroup: FC<{ thread: MessengerThread; group: M
         );
 
     const friend = getFriend?.(thread.participant.id);
-    const name = own ? GetSessionDataManager().userName : groupChatData?.username || thread.participant.name;
+    const name = own ? ownUserName : groupChatData?.username || thread.participant.name;
     const figure = own
-        ? GetSessionDataManager().figure
+        ? ownFigure
         : groupChatData?.figure || resolveAvatarFigure(friend?.figure || thread.participant.figure, friend?.gender ?? thread.participant.gender);
     const renderMessage = (chat: MessengerThreadChat) => {
         if (chat.type !== MessengerMessageType.Habbicon) return chat.message;

@@ -10,7 +10,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 export const WiredTriggerAvatarEnterRoomView: FC<{}> = (props) => {
     const [username, setUsername] = useState('');
     const [avatarMode, setAvatarMode] = useState(0);
-    const { trigger = null, setStringParam = null } = useWired();
+    const { trigger = null, setStringParam = null } = useWired('trigger', 'setStringParam');
 
     const save = () => setStringParam(avatarMode === 1 ? username : '');
 

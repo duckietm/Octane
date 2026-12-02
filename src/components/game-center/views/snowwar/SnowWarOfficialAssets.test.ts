@@ -5,7 +5,10 @@ import { describe, expect, it } from 'vitest';
 const readSource = (relativePath: string) => readFileSync(resolve(process.cwd(), relativePath), 'utf8');
 
 describe('SnowWar official arena artwork', () => {
-    const arena = readSource('src/components/game-center/views/snowwar/SnowWarArenaView.tsx');
+    // The arena view and the modules split out of it (scene, sprite, input, editor).
+    const arena = ['SnowWarArenaView.tsx', 'SnowWarArenaScene.ts', 'SnowWarClassicPropSprite.tsx', 'SnowWarArenaInput.ts', 'SnowWarArenaEditor.ts']
+        .map((file) => readSource(`src/components/game-center/views/snowwar/${file}`))
+        .join('\n');
     const gameTile = readSource('src/components/game-center/views/GameTileView.tsx');
     const leaderboard = readSource('src/components/game-center/views/snowwar/SnowWarLeaderboardView.tsx');
     const css = readSource('src/css/game-center/GameCenterView.css');

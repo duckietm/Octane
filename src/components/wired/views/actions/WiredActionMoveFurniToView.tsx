@@ -31,7 +31,7 @@ const directionOptions: { value: number; icon: string }[] = [
 export const WiredActionMoveFurniToView: FC<{}> = (props) => {
     const [spacing, setSpacing] = useState(1);
     const [movement, setMovement] = useState(0);
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [furniSource, setFurniSource] = useState<number>(() => slotFurniSource(trigger));
 
     // Official layout: [direction (0 by default), empty tiles (1 by default)]; the furni source is the

@@ -9,8 +9,8 @@ import { HandheldSelectTopicView } from './HandheldHelpReportSteps';
 export const SelectTopicView: FC<{}> = (props) => {
     const [selectedCategory, setSelectedCategory] = useState(-1);
     const [selectedTopic, setSelectedTopic] = useState(-1);
-    const { setActiveReport = null } = useHelp();
-    const { cfhCategories = [] } = useModTools();
+    const { setActiveReport = null } = useHelp('setActiveReport');
+    const { cfhCategories = [] } = useModTools('cfhCategories');
     const isHandheld = useIsHandheld();
 
     const submitTopic = () => {

@@ -14,7 +14,7 @@ interface WiredConditionFurniHasAvatarOnViewProps {
 export const WiredConditionFurniHasAvatarOnView: FC<WiredConditionFurniHasAvatarOnViewProps> = ({ negative = false }) => {
     // Official layout: param 0 "all", the furni in the official source slot. AIR FurnisHaveAvatars lists 0 (.2, one
     // furni) then 1 (.3, every furni); FurnisHaveNoAvatars lists 1 (.2, one furni is free) then 0 (.3, none has one).
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const options = negative ? [1, 0] : [0, 1];
     const [requireAll, setRequireAll] = useState(options[0]);
     const [furniSource, setFurniSource] = useState<number>(() => trigger?.furniSourceTypes?.[0] ?? ((trigger?.selectedItems?.length ?? 0) > 0 ? 100 : 0));

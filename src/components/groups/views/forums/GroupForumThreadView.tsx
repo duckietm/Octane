@@ -64,7 +64,7 @@ export const GroupForumThreadView: FC<GroupForumThreadViewProps> = ({
     const [pageIndex, setPageIndex] = useState<number>(initialPageIndex);
     const viewportRef = useRef<HTMLDivElement>(null);
     const pendingScroll = useRef<number>(scrollIndex);
-    const { report = null } = useHelp();
+    const { report = null } = useHelp('report');
     const canModerate = forumData?.canModerate ?? false;
     const isStaff = forumData?.isStaff ?? false;
     const canReport = forumData?.canReport ?? false;

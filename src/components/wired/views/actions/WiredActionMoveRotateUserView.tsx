@@ -34,7 +34,7 @@ const clampTileCount = (value: number) => {
 export const WiredActionMoveRotateUserView: FC<{}> = (props) => {
     const [movementDirection, setMovementDirection] = useState(-1);
     const [rotationDirection, setRotationDirection] = useState(-1);
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     /**
      * "Move user N tiles" reads a fourth slot the window never sent, so it always moved exactly one
      * tile whatever the box was meant to do. The server keeps it between 1 and 10.

@@ -1,8 +1,8 @@
-import { AddLinkEventTracker, CreateLinkEvent, DailyTaskData, GetSessionDataManager, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
+import { AddLinkEventTracker, CreateLinkEvent, DailyTaskData, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { getDailyTaskImageUrl, getDailyTaskProgressPercent, getDailyTaskRewardIcon, getDailyTaskStyle, getDailyTasksWindowCaption, localizeWithFallback } from '../../api';
 import { Button, DraggableWindowPosition, LayoutBadgeImageView, LayoutCurrencyIcon, LayoutFurniIconImageView, LayoutProgressBar, Text } from '../../common';
-import { useDailyTasks } from '../../hooks';
+import { useDailyTasks, useUserDataSnapshot } from '../../hooks';
 import { OctaneCard } from '../../layout';
 import { Hint } from '../../common/Tooltip';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
@@ -98,7 +98,8 @@ export const DailyTasksView: FC<{}> = () => {
     const [, setTick] = useState(0);
     const { activeTasks = [], unclaimedTasks = [], requestTasks = null, claimTask = null } = useDailyTasks();
 
-    const hasClub = GetSessionDataManager().clubLevel > 0;
+    const { clubLevel } = useUserDataSnapshot();
+    const hasClub = clubLevel > 0;
     const isHandheld = useIsHandheld();
 
     useEffect(() => {

@@ -1,11 +1,11 @@
 import { useCallback } from 'react';
 import { localizeWithFallback, ToggleFavoriteRoom } from '../../api';
-import { useNotification } from '../notification';
+import { useNotificationActions } from '../notification';
 import { useNavigatorFavouritesStore } from './navigatorFavouritesStore';
 
 export const useNavigatorFavourite = (roomId: number) => {
     const isFavourite = useNavigatorFavouritesStore((s) => s.ids.has(Number(roomId)));
-    const { simpleAlert = null } = useNotification();
+    const { simpleAlert = null } = useNotificationActions();
 
     const toggle = useCallback(() => {
         const { ids, limit } = useNavigatorFavouritesStore.getState();

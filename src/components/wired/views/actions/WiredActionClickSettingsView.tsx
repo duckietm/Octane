@@ -31,7 +31,7 @@ export const WiredActionClickSettingsView: FC<{}> = () => {
     const [userOption, setUserOption] = useState(0);
     const [furniOption, setFurniOption] = useState(0);
     const [userSource, setUserSource] = useState(0);
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
 
     // Official layout: [user option, furni option]; the user source is the official source slot.
     const save = () => {

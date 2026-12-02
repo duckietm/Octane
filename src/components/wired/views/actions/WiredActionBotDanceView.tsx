@@ -19,7 +19,7 @@ export const WiredActionBotDanceView: FC<{}> = props =>
 {
     const [ botName, setBotName ] = useState<string>('');
     const [ danceType, setDanceType ] = useState<number>(0);
-    const { trigger = null, setStringParam = null, setIntParams = null } = useWired();
+    const { trigger = null, setStringParam = null, setIntParams = null } = useWired('trigger', 'setStringParam', 'setIntParams');
 
     useEffect(() =>
     {

@@ -7,7 +7,7 @@ import { ChooserWidgetView } from './ChooserWidgetView';
 
 export const FurniChooserWidgetView: FC<{}> = (props) => {
     const { items = null, onClose = null, selectItem = null, populateChooser = null } = useFurniChooserWidget();
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
 
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {

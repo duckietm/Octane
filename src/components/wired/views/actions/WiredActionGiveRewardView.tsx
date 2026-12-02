@@ -182,7 +182,12 @@ export const WiredActionGiveRewardView: FC<{}> = (props) => {
     const [limitationInterval, setLimitationInterval] = useState('1');
     const [error, setError] = useState<string | null>(null);
     const [rewards, setRewards] = useState<RewardEntry[]>([]);
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes'
+    );
     const [userSource, setUserSource] = useState<number>(() => slotUserSource(trigger));
 
     const addReward = () => setRewards((rewards) => (rewards.length >= MAX_REWARDS ? rewards : [...rewards, createReward()]));

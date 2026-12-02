@@ -16,7 +16,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
  * the official source slots.
  */
 export const WiredActionTeleportView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const isTeleportEffect = trigger?.code === WiredActionLayoutCode.TELEPORT;
     const isUserToFurniEffect = trigger?.code === WiredActionLayoutCode.USER_TO_FURNI;
     const isFurniToUserEffect = trigger?.code === WiredActionLayoutCode.FURNI_TO_USER;

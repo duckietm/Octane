@@ -23,7 +23,12 @@ import { useQuests } from '../../hooks';
  * goes back to the tracker.
  */
 export const NextQuestTimerView: FC<{}> = () => {
-    const { trackedQuest = null, isInRoom = false, questClock = 0, releaseDelayedQuest = null } = useQuests();
+    const { trackedQuest = null, isInRoom = false, questClock = 0, releaseDelayedQuest = null } = useQuests(
+        'trackedQuest',
+        'isInRoom',
+        'questClock',
+        'releaseDelayedQuest'
+    );
     const [expanded, setExpanded] = useState(false);
     const [now, setNow] = useState(() => Date.now());
     const [missingArt, setMissingArt] = useState(false);

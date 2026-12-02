@@ -26,6 +26,8 @@ vi.mock('../../../../../api', async (importOriginal) => ({
 
 vi.mock('@octane/renderer', async (importOriginal) => {
     const original = await importOriginal<Record<string, unknown>>();
+    // One object, as the renderer keeps its snapshot until the player data changes.
+    const sessionUser = { userId: 1 };
     const event = (name: string) => Object.defineProperty(class {}, 'name', { value: name });
     const composer = (name: string) =>
         Object.defineProperty(
@@ -68,6 +70,7 @@ vi.mock('@octane/renderer', async (importOriginal) => {
         ...Object.fromEntries(events.map((name) => [name, event(name)])),
         GetSessionDataManager: () => ({
             userId: 1,
+            getUserDataSnapshot: () => sessionUser,
             getFloorItemData: () => ({ name: 'Throne', className: 'wf_storage_furni' }),
             getWallItemData: () => ({ name: 'Poster' })
         }),

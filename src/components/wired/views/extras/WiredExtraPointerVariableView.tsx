@@ -52,8 +52,13 @@ const normalizeVariableName = (value: string) => {
  * selector picks which variable list (furni, user, global, context) the pointer is listed in.
  */
 export const WiredExtraPointerVariableView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired();
-    const { contextVariableDefinitions = [] } = useWiredTools();
+    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setVariableIds'
+    );
+    const { contextVariableDefinitions = [] } = useWiredTools('contextVariableDefinitions');
     const [variableName, setVariableName] = useState('');
     const [sourceType, setSourceType] = useState(POINTER_SOURCE_FURNI);
     const [accessorToken, setAccessorToken] = useState('');

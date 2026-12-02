@@ -117,7 +117,17 @@ const ElementSection: FC<ElementSectionProps> = ({ half, element, onChange, onVa
  * slot 1 the reward furni (second picks), each usable only while its element is on and furni.
  */
 export const WiredCustomContractOfficialView: FC<{}> = () => {
-    const { trigger = null, furniIds = [], setFurniIds, setFurniIds2, setIntParams, setStringParam, setVariableIds, setSourceTypes, setAllowsFurni } = useWired();
+    const { trigger = null, furniIds = [], setFurniIds, setFurniIds2, setIntParams, setStringParam, setVariableIds, setSourceTypes, setAllowsFurni } = useWired(
+        'trigger',
+        'furniIds',
+        'setFurniIds',
+        'setFurniIds2',
+        'setIntParams',
+        'setStringParam',
+        'setVariableIds',
+        'setSourceTypes',
+        'setAllowsFurni'
+    );
     const [payment, setPayment] = useState<CustomContractElement>(emptyCustomContractElement);
     const [reward, setReward] = useState<CustomContractElement>(emptyCustomContractElement);
     const [paymentValid, setPaymentValid] = useState(true);

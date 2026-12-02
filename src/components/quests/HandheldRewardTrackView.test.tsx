@@ -23,7 +23,7 @@ vi.mock('../../hooks', async () => {
     return {
         ...progressBar,
         useHasPermission: () => mocks.isEditor,
-        useNotification: () => ({ simpleAlert: null }),
+        useNotificationActions: () => ({ simpleAlert: null }),
         useUserDataSnapshot: () => ({ securityLevel: mocks.securityLevel }),
         useRewardTracks: () => ({
             tracks: mocks.tracks,

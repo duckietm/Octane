@@ -66,7 +66,7 @@ const CatalogViewInner: FC<{}> = () => {
     const catalogTitle = isBuilder ? localizeWithFallback('builder.catalog.title', 'The Builders Club Warehouse') : LocalizeText('catalog.title');
     const adminToggle = <FaCog className={`text-[10px] ${adminMode ? 'animate-spin' : ''}`} style={adminMode ? { animationDuration: '3s' } : {}} />;
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-    const { purse = null } = usePurse();
+    const { purse = null } = usePurse('purse');
     const displayedCurrencies = GetConfigurationValue<number[]>('system.currency.types', []);
     const activeCatalogNode = activeNodes?.[activeNodes.length - 1] ?? null;
     // A search leaves no node active (CatalogNavigator.filter); the tab of the page still open stays selected in the strip.

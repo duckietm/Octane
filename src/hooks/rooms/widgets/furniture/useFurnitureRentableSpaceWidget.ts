@@ -35,7 +35,7 @@ const useFurnitureRentableSpaceWidgetState = () => {
     const [errorCode, setErrorCode] = useState(0);
     const [canCancelRent, setCanCancelRent] = useState(false);
     const targetRef = useRef<RentableSpaceTarget>(null);
-    const { getCurrencyAmount = null } = usePurse();
+    const { getCurrencyAmount = null } = usePurse('getCurrencyAmount');
 
     const objectId = target?.objectId ?? -1;
     const isOpen = !!target && !!status;

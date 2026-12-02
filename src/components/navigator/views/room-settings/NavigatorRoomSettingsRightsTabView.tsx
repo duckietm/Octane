@@ -28,7 +28,7 @@ const STAFF_CHAT_NAME = 'Staff Chat';
 export const NavigatorRoomSettingsRightsTabView: FC<NavigatorRoomSettingsTabViewProps> = (props) => {
     const { roomData = null } = props;
     const [usersWithRights, setUsersWithRights] = useState<Map<number, string>>(new Map());
-    const { onlineFriends = [], offlineFriends = [] } = useFriends();
+    const { onlineFriends = [], offlineFriends = [] } = useFriends('onlineFriends', 'offlineFriends');
     const pendingActionsRef = useRef<Set<string>>(new Set());
     const isHandheld = useIsHandheld();
 

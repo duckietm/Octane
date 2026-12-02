@@ -114,7 +114,7 @@ vi.mock('../../../common', () => ({
 
 vi.mock('../../../hooks', () => ({
     useWired: () => mocks.wired,
-    useNotification: () => ({ showSingleBubble: mocks.showSingleBubble, showConfirm: mocks.showConfirm, simpleAlert: mocks.simpleAlert }),
+    useNotificationActions: () => ({ showSingleBubble: mocks.showSingleBubble, showConfirm: mocks.showConfirm, simpleAlert: mocks.simpleAlert }),
     useWiredTools: () => ({ roomSettings: mocks.roomSettings, accountPreferences: { wiredStyle: mocks.wiredStyle } })
 }));
 

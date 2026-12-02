@@ -45,7 +45,7 @@ vi.mock('../../../../common/Checkbox', () => ({ Checkbox: () => null }));
 vi.mock('../../../../common/NumberInput', () => ({ NumberInput: () => null }));
 vi.mock('../../../../common/Select', () => ({ Select: () => null }));
 vi.mock('../../../../hooks', () => ({
-    useNotification: () => ({ simpleAlert: vi.fn() }),
+    useNotificationActions: () => ({ simpleAlert: vi.fn() }),
     useWired: () => ({ trigger, furniIds: noFurni, setFurniIds, setFurniIds2, setIntParams, setSourceTypes, setStringParam, setVariableIds }),
     useWiredTools: () => ({})
 }));

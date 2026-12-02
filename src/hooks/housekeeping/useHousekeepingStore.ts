@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import {
     emptySample,
     GetConfigurationValue,
@@ -503,6 +503,6 @@ const useHousekeepingStoreInner = () => {
  * shares the same view of the world — and reopening the panel
  * doesn't re-fetch state that's already in memory.
  */
-export const useHousekeepingStore = () => useSharedHook(useHousekeepingStoreInner);
+export const useHousekeepingStore = createSharedFieldsHook(useHousekeepingStoreInner);
 
 registerSharedHook(useHousekeepingStoreInner);

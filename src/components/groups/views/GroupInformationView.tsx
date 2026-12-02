@@ -1,4 +1,4 @@
-import { CreateLinkEvent, GetSessionDataManager, GroupDeleteComposer, GroupInformationParser } from '@octane/renderer';
+import { CreateLinkEvent, GroupDeleteComposer, GroupInformationParser } from '@octane/renderer';
 import { FC } from 'react';
 import {
     CatalogPageName,
@@ -12,7 +12,7 @@ import {
     TryVisitRoom
 } from '../../../api';
 import { Button, LayoutBadgeImageView, Text } from '../../../common';
-import { useGroupLeave, useNotification } from '../../../hooks';
+import { useGroupLeave, useNotificationActions, useUserDataSnapshot } from '../../../hooks';
 import { BaseButton } from '../../../common/BaseButton';
 import { Hint } from '../../../common/Tooltip';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
@@ -26,16 +26,17 @@ interface GroupInformationViewProps {
 
 export const GroupInformationView: FC<GroupInformationViewProps> = (props) => {
     const { groupInformation = null, onClose = null } = props;
-    const { showConfirm = null } = useNotification();
+    const { showConfirm = null } = useNotificationActions();
+    const { userName, securityLevel } = useUserDataSnapshot();
 
-    const isRealOwner = groupInformation && groupInformation.ownerName === GetSessionDataManager().userName;
+    const isRealOwner = groupInformation && groupInformation.ownerName === userName;
 
     const joinGroup = () => groupInformation && TryJoinGroup(groupInformation.id);
 
     // The official leave: the server names the furni left behind first (shared removal transaction), then a confirmation sends the removal.
     const leaveGroup = useGroupLeave(groupInformation?.id ?? 0, onClose);
     // GroupDetailsCtrl: the owner, or staff with security level 5, may delete the group from its information.
-    const canDelete = !!groupInformation && (groupInformation.isOwner || GetSessionDataManager().hasSecurity(5));
+    const canDelete = !!groupInformation && (groupInformation.isOwner || securityLevel >= 5);
 
     const deleteGroup = () => {
         const groupId = groupInformation.id;

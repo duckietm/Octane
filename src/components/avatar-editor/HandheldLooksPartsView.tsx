@@ -25,7 +25,7 @@ export interface HandheldLooksPartsViewProps {
 export const HandheldLooksPartsView: FC<HandheldLooksPartsViewProps> = (props) => {
     const { category, chips = null, chipsLabel, showColours = true } = props;
     const [advancedColorMode, setAdvancedColorMode] = useState(false);
-    const { maxPaletteCount = 1 } = useAvatarEditor();
+    const { maxPaletteCount = 1 } = useAvatarEditor('maxPaletteCount');
     const hasHC = GetClubMemberLevel() > 0;
     const paletteCount = Math.min(Math.max(maxPaletteCount, 1), category.colorItems?.length ?? 0);
     const hasColours = showColours && paletteCount > 0 && !!category.colorItems[0]?.length;

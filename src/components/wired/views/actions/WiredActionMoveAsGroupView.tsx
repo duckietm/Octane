@@ -45,7 +45,7 @@ const clampOffset = (value: number) => Math.max(-MAX_OFFSET, Math.min(MAX_OFFSET
  */
 export const WiredActionMoveAsGroupView: FC<{}> = () =>
 {
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [ targetIsUser, setTargetIsUser ] = useState(true);
     const [ offsetX, setOffsetX ] = useState(0);
     const [ offsetY, setOffsetY ] = useState(0);

@@ -28,7 +28,7 @@ vi.mock('../../../api', () => ({
 }));
 vi.mock('../../../hooks', () => ({
     useMessageEvent: (type: unknown, handler: (event?: unknown) => void) => handlers.set(type, handler),
-    useNotification: () => ({ simpleAlert })
+    useNotificationActions: () => ({ simpleAlert })
 }));
 vi.mock('./GroupNativeLayout', () => ({
     flatText: () => ({}),

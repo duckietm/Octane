@@ -77,7 +77,7 @@ export const ModToolsView: FC<{}> = () => {
     const resizeWindow = useModWindowTrackerStore((state) => state.resize);
     const startPanel = useModWindowTrackerStore((state) => state.startPanel);
     const setStartPanel = useModWindowTrackerStore((state) => state.setStartPanel);
-    const { settings = null, cfhCategories = [] } = useModTools();
+    const { settings = null, cfhCategories = [] } = useModTools('settings', 'cfhCategories');
     const settingsRef = useRef<typeof settings>(null);
     const issueContext = useIssueManager();
     const openIssueCount = useOpenIssueCount();

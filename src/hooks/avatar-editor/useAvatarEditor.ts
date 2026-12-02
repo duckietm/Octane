@@ -17,7 +17,7 @@ import {
     UserWardrobePageEvent
 } from '@octane/renderer';
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import {
     AvatarEditorColorSorter,
     AvatarEditorPartSorter,
@@ -481,6 +481,6 @@ const useAvatarEditorState = () => {
     };
 };
 
-export const useAvatarEditor = () => useSharedHook(useAvatarEditorState);
+export const useAvatarEditor = createSharedFieldsHook(useAvatarEditorState);
 
 registerSharedHook(useAvatarEditorState);

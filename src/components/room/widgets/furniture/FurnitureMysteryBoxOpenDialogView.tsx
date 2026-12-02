@@ -1,6 +1,5 @@
 import {
     CancelMysteryBoxWaitMessageEvent,
-    GetSessionDataManager,
     GotMysteryBoxPrizeMessageEvent,
     MysteryBoxWaitingCanceledMessageComposer,
     ShowMysteryBoxWaitMessageEvent
@@ -9,7 +8,7 @@ import { FC, useState } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../../api';
 import { Button, Flex, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { LayoutPrizeProductImageView } from '../../../../common/layout/LayoutPrizeProductImageView';
-import { useMessageEvent } from '../../../../hooks';
+import { useMessageEvent, useUserDataSnapshot } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsBAir.css';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
@@ -36,6 +35,7 @@ export const FurnitureMysteryBoxOpenDialogView: FC<FurnitureMysteryBoxOpenDialog
     const [mode, setMode] = useState<ViewMode>(ViewMode.HIDDEN);
     const [prizeData, setPrizeData] = useState<PrizeData>(undefined);
     const isHandheld = useIsHandheld();
+    const { userId: sessionUserId } = useUserDataSnapshot();
 
     const close = () => {
         if (mode === ViewMode.WAITING) SendMessageComposer(new MysteryBoxWaitingCanceledMessageComposer(ownerId));
@@ -58,7 +58,7 @@ export const FurnitureMysteryBoxOpenDialogView: FC<FurnitureMysteryBoxOpenDialog
         setMode(ViewMode.PRIZE);
     });
 
-    const isOwner = GetSessionDataManager().userId === ownerId;
+    const isOwner = sessionUserId === ownerId;
 
     if (mode === ViewMode.HIDDEN) return null;
 

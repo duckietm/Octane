@@ -34,7 +34,7 @@ import {
     WIRED_PLAYTEST_TOGGLE_LINK,
     WIRED_RESET_EVENT
 } from '../../../api';
-import { useNotification } from '../../notification';
+import { useNotificationActions } from '../../notification';
 import { usePerkAllowed } from '../../session/usePerkAllowances';
 import { useTranslation } from '../../translation';
 import { useRoom } from '../useRoom';
@@ -57,10 +57,15 @@ import { useRoomStatsStore } from './roomStatsStore';
  * to useChatInputState.
  */
 export const useChatInputActions = () => {
-    const { showOctaneAlert = null, showConfirm = null } = useNotification();
-    const { settings, translateOutgoing, enqueueOutgoingTranslation, updateSettings = null } = useTranslation();
+    const { showOctaneAlert = null, showConfirm = null } = useNotificationActions();
+    const { settings, translateOutgoing, enqueueOutgoingTranslation, updateSettings = null } = useTranslation(
+        'settings',
+        'translateOutgoing',
+        'enqueueOutgoingTranslation',
+        'updateSettings'
+    );
     const cameraAllowed = usePerkAllowed('CAMERA');
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
     // Translated lines leave in the order they were typed and only in the room they were typed in: each waits for
     // the one before it, and one whose room has changed meanwhile is dropped.
     const roomSessionRef = useRef(roomSession);

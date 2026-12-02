@@ -26,7 +26,7 @@ const PIECE_HEIGHT = 37;
 export const FriendBarItemView: FC<{ friend: MessengerFriend }> = (props) => {
     const { friend = null } = props;
     const [isVisible, setVisible] = useState(false);
-    const { followFriend = null } = useFriends();
+    const { followFriend = null } = useFriends('followFriend');
     const elementRef = useRef<HTMLDivElement>(null);
     const friendId = friend?.id ?? 0;
     const notifications = useFriendBarNotificationsStore((state) => state.byFriend[friendId]) ?? NO_NOTIFICATIONS;

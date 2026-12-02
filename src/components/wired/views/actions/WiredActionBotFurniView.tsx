@@ -17,7 +17,12 @@ const normalizeBotSource = (value: number) => (BOT_SOURCES.some((option) => opti
 export const WiredActionBotFurniView: FC<{}> = () => {
     const [botName, setBotName] = useState('');
     const [botSource, setBotSource] = useState<number>(100);
-    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setStringParam',
+        'setIntParams',
+        'setSourceTypes'
+    );
     const [furniSource, setFurniSource] = useState<number>(() => slotFurniSource(trigger));
 
     const save = () => {

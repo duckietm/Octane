@@ -36,7 +36,7 @@ export const hasWiredAdvancedSources = (trigger: Triggerable | null, skipFurni: 
  */
 export const WiredAdvancedSourceRows: FC<WiredAdvancedSourceRowsProps> = (props) => {
     const { skipFurni = [], skipUsers = [], furniTitles = {}, usersTitles = {}, onFurniSourceChange = null } = props;
-    const { trigger = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setSourceTypes = null } = useWired('trigger', 'setSourceTypes');
     const conf = trigger?.inputSourcesConf;
     const [furni, setFurni] = useState<number[]>([]);
     const [users, setUsers] = useState<number[]>([]);

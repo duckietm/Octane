@@ -13,7 +13,7 @@ interface WiredConditionUserOnceViewProps {
 // Server contract (WiredConditionUserFirstTime / WiredConditionUserDaily): no settings. The box keeps
 // its own memory of who has passed, so the window only has to say what the box does.
 export const WiredConditionUserOnceView: FC<WiredConditionUserOnceViewProps> = ({ daily = false }) => {
-    const { setIntParams = null, setStringParam = null } = useWired();
+    const { setIntParams = null, setStringParam = null } = useWired('setIntParams', 'setStringParam');
 
     const save = () => {
         setIntParams([]);

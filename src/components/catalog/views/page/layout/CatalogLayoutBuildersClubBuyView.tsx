@@ -62,7 +62,7 @@ export const CatalogLayoutBuildersClubBuyView: FC<CatalogLayoutProps> = (props) 
     const isAddon = layout === 'builders_club_addons';
     const showArt = layout !== 'builders_club_frontpage';
     const { data: offers = null } = useClubOffers(isAddon ? BUILDERS_CLUB_ADDONS_WINDOW_ID : BUILDERS_CLUB_WINDOW_ID);
-    const { getCurrencyAmount = null } = usePurse();
+    const { getCurrencyAmount = null } = usePurse('getCurrencyAmount');
     const [catalogSkipPurchaseConfirmation] = useCatalogSkipPurchaseConfirmation();
     const [pendingOffer, setPendingOffer] = useState<ClubOfferData>(null);
     const [purchaseState, setPurchaseState] = useState(CatalogPurchaseState.NONE);

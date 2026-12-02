@@ -2,7 +2,7 @@ import { GetRoomEngine, GetSessionDataManager, RoomEngineTriggerWidgetEvent, Roo
 import { useState } from 'react';
 import { LocalizeBadgeDescription, LocalizeBadgeName, LocalizeText } from '../../../../api';
 import { useOctaneEvent } from '../../../events';
-import { useNotification } from '../../../notification';
+import { useNotificationActions } from '../../../notification';
 import { useFurniRemovedEvent } from '../../engine';
 
 const useFurnitureBadgeDisplayWidgetState = () => {
@@ -13,7 +13,7 @@ const useFurnitureBadgeDisplayWidgetState = () => {
     const [badgeDesc, setBadgeDesc] = useState('');
     const [date, setDate] = useState('');
     const [senderName, setSenderName] = useState('');
-    const { simpleAlert = null } = useNotification();
+    const { simpleAlert = null } = useNotificationActions();
 
     const onClose = () => {
         setObjectId(-1);

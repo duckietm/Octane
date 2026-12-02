@@ -34,7 +34,7 @@ const clampHeight = (value: number) => {
 };
 
 export const WiredActionOverrideHeightView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
 
     const [height, setHeight] = useState<number>(0);
     const [mode, setMode] = useState<number>(MODE_SET);

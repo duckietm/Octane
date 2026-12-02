@@ -13,12 +13,12 @@ import {
     SecurityLevel
 } from '@octane/renderer';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import { CopyToClipboard, getRewardTrackResultText, localizeWithFallback, NotificationAlertType, NotificationBubbleType, SendMessageComposer } from '../../api';
 import FREE_CLAIM_ICON from '../../assets/images/reward-track/free-track.png';
 import PREMIUM_CLAIM_ICON from '../../assets/images/reward-track/premium-track.png';
 import { useMessageEvent } from '../events';
-import { useNotification } from '../notification';
+import { useNotificationActions } from '../notification';
 
 /** RewardTrackController: the active tracks, claims, progress and the premium purchase. */
 const useRewardTracksState = () => {
@@ -29,7 +29,7 @@ const useRewardTracksState = () => {
     // Bumped on every RewardTracksMessageEvent: AIR rebuilds the track views then, so their bars snap.
     const [tracksVersion, setTracksVersion] = useState(0);
     const [pendingPurchase, setPendingPurchase] = useState<string>(null);
-    const { showSingleBubble = null, simpleAlert = null } = useNotification();
+    const { showSingleBubble = null, simpleAlert = null } = useNotificationActions();
     // The tracks as last rendered, for event handlers that must decide something before they update them.
     const tracksRef = useRef<RewardTrackData[]>(tracks);
 
@@ -213,4 +213,4 @@ const useRewardTracksState = () => {
 
 registerSharedHook(useRewardTracksState);
 
-export const useRewardTracks = () => useSharedHook(useRewardTracksState);
+export const useRewardTracks = createSharedFieldsHook(useRewardTracksState);

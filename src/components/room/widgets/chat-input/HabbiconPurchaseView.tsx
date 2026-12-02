@@ -9,7 +9,7 @@ import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWin
 
 export const HabbiconPurchaseView: FC = () => {
     const catalog = useHabbiconCatalog();
-    const { getCurrencyAmount } = usePurse();
+    const { getCurrencyAmount } = usePurse('getCurrencyAmount');
     const { purchase, pending } = catalog;
     const item = purchase.collection ? catalog.sets.find((set) => set.collectionId === purchase.id) : catalog.entries.find((entry) => entry.id === purchase.id);
     if (!item) return null;

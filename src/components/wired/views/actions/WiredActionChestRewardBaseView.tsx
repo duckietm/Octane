@@ -43,7 +43,13 @@ interface ChestRewardExtra {
  * rewarded users.
  */
 export const WiredActionChestRewardBaseView: FC<{ extra: ChestRewardExtra }> = ({ extra }) => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null, setVariableIds = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null, setVariableIds = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes',
+        'setVariableIds'
+    );
     const [mode, setMode] = useState(CHEST_REWARD_MODE_AMOUNT);
     const [amount, setAmount] = useState('1');
     const [isVariable, setIsVariable] = useState(false);

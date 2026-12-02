@@ -15,7 +15,14 @@ const localizeWithFallback = (key: string, fallback: string) =>
 };
 
 export const GameCenterView = () => {
-    const { isVisible, setIsVisible, games, selectedGame, accountStatus, instructionsOpen } = useGameCenter();
+    const { isVisible, setIsVisible, games, selectedGame, accountStatus, instructionsOpen } = useGameCenter(
+        'isVisible',
+        'setIsVisible',
+        'games',
+        'selectedGame',
+        'accountStatus',
+        'instructionsOpen'
+    );
 
     useEffect(() => {
         const toggleGameCenter = () => {

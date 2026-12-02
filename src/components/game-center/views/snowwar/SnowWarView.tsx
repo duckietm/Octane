@@ -14,8 +14,8 @@ import { SnowWarTeamsView } from './SnowWarTeamsView';
  */
 export const SnowWarView: FC = () =>
 {
-    const { phase, errorCode, queueExpired, leaderboard } = useSnowWar();
-    const { isVisible: gameCenterVisible, setIsVisible: setGameCenterVisible } = useGameCenter();
+    const { phase, errorCode, queueExpired, leaderboard } = useSnowWar('phase', 'errorCode', 'queueExpired', 'leaderboard');
+    const { isVisible: gameCenterVisible, setIsVisible: setGameCenterVisible } = useGameCenter('isVisible', 'setIsVisible');
 
     // Queue wait timed out: drop the player back onto the game center main
     // screen and show the "time has passed" popup (text is UITexts-driven).

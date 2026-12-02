@@ -25,7 +25,12 @@ export const WiredTriggerBotReachedStuffView: FC<{}> = (props) => {
     const [botName, setBotName] = useState('');
     const [furniSource, setFurniSource] = useState(100);
     const [botSource, setBotSource] = useState(100);
-    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setStringParam',
+        'setIntParams',
+        'setSourceTypes'
+    );
 
     const save = () => {
         // Official: the bot name, no int params; the furni and bot sources in the official slots.

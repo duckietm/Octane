@@ -36,7 +36,7 @@ const cancelPlacement = () => {
  */
 export const HandheldPlacementBarView: FC<{}> = () => {
     const isHandheld = useIsHandheld();
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
     const [isPlacing, setIsPlacing] = useState(false);
 
     useEffect(() => {

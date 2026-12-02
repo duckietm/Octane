@@ -6,7 +6,7 @@ import { WiredConditionBaseView } from './WiredConditionBaseView';
 
 export const WiredConditionNoBattleBanzaiView: FC<{}> = () =>
 {
-    const { setIntParams = null, setStringParam = null } = useWired();
+    const { setIntParams = null, setStringParam = null } = useWired('setIntParams', 'setStringParam');
 
     const save = () =>
     {

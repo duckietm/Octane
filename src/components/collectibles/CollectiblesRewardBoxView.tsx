@@ -15,7 +15,7 @@ import { HandheldCollectiblesRewardBoxView } from './HandheldCollectiblesRewardB
  * turning star in the colour of its rarity. Rewards that arrive while one shows wait their turn.
  */
 export const CollectiblesRewardBoxView: FC = () => {
-    const { rewardQueue = [], dismissReward = null } = useCollectibles();
+    const { rewardQueue = [], dismissReward = null } = useCollectibles('rewardQueue', 'dismissReward');
     const reward = rewardQueue[0] ?? null;
     const isHandheld = useIsHandheld();
 

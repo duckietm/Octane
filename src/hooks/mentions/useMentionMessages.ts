@@ -2,7 +2,7 @@ import { MentionListItem, MentionReceivedEvent, MentionsListEvent, MentionsPageE
 import { useCallback, useEffect } from 'react';
 import { GetConfigurationValue, GetRoomSession, IMentionEntry, PlaySound } from '../../api';
 import { useMessageEvent } from '../events';
-import { useNotification } from '../notification/useNotification';
+import { useNotificationActions } from '../notification/useNotification';
 import { requestMentions } from './mentionsRequests';
 import { addMention, appendMentions, isMentionsPanelOpen, setMentions } from './mentionsStore';
 
@@ -23,7 +23,7 @@ const toEntry = (mention: MentionListItem, read: boolean): IMentionEntry => ({
 });
 
 export const useMentionMessages = (): void => {
-    const { showMentionBubble } = useNotification();
+    const { showMentionBubble } = useNotificationActions();
 
     const onMentionsList = useCallback((event: MentionsListEvent) => {
         const parser = event.getParser();

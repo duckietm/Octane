@@ -14,7 +14,7 @@ const LINK_SOURCES = [ { value: 100, label: 'wiredfurni.params.sources.furni.100
  */
 export const WiredTriggerReceiveLinkMessageView: FC<{}> = () =>
 {
-    const { setIntParams = null, setSourceTypes = null } = useWired();
+    const { setIntParams = null, setSourceTypes = null } = useWired('setIntParams', 'setSourceTypes');
 
     const save = () =>
     {

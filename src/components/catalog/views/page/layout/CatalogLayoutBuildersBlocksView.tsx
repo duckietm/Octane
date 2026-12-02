@@ -20,7 +20,7 @@ export const CatalogLayoutBuildersBlocksView: FC<CatalogLayoutProps> = (props) =
     const { page = null } = props;
     const { currentOffer = null, roomPreviewer = null } = useCatalogData();
     const { setCurrentOffer = null } = useCatalogUiState();
-    const { isVisible: inventoryVisible = false } = useInventoryFurni();
+    const { isVisible: inventoryVisible = false } = useInventoryFurni('isVisible');
     const families = useMemo(() => groupBlockFamilies(page?.offers ?? []), [page?.offers]);
     const [colors, setColors] = useState(NO_BLOCK_COLORS);
 

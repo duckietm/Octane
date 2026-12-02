@@ -18,7 +18,7 @@ export const FriendsListGroupItemView: FC<{ friend: MessengerFriend; selected: b
     odd = false
 }) => {
     const [isRelationshipOpen, setIsRelationshipOpen] = useState(false);
-    const { followFriend = null, updateRelationship = null } = useFriends();
+    const { followFriend = null, updateRelationship = null } = useFriends('followFriend', 'updateRelationship');
     if (!friend) return null;
 
     const isStaffChat = isStaffChatIdentity(friend);

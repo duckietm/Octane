@@ -14,7 +14,7 @@ import {
 } from '../../../../api';
 import { Column, Flex, Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
-import { useMessageEvent, useNavigatorData, useNotification, useSoundboard } from '../../../../hooks';
+import { useMessageEvent, useNavigatorData, useNotificationActions, useSoundboard } from '../../../../hooks';
 import { Checkbox } from '../../../../common/Checkbox';
 import { Select } from '../../../../common/Select';
 import { NavigatorRoomSettingsFieldErrorView } from './NavigatorRoomSettingsFieldErrorView';
@@ -41,9 +41,9 @@ export const NavigatorRoomSettingsBasicTabView: FC<NavigatorRoomSettingsTabViewP
     const [roomTag1, setRoomTag1] = useState<string>('');
     const [roomTag2, setRoomTag2] = useState<string>('');
     const [youtubeEnabled, setYoutubeEnabled] = useState(getYoutubeRoomEnabled());
-    const { showConfirm = null } = useNotification();
+    const { showConfirm = null } = useNotificationActions();
     const { categories, navigatorData } = useNavigatorData();
-    const { roomMode: soundboardRoomMode, setRoomMode: setSoundboardRoomMode } = useSoundboard();
+    const { roomMode: soundboardRoomMode, setRoomMode: setSoundboardRoomMode } = useSoundboard('roomMode', 'setRoomMode');
     const isHandheld = useIsHandheld();
 
     useMessageEvent<YouTubeRoomSettingsEvent>(YouTubeRoomSettingsEvent, (event) => {

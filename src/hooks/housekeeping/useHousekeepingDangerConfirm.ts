@@ -8,7 +8,7 @@ import { useHousekeepingStore } from './useHousekeepingStore';
  * before the action runs. Plain confirmations stay on useHousekeepingConfirm.
  */
 export const useHousekeepingDangerConfirm = () => {
-    const { setDangerRequest } = useHousekeepingStore();
+    const { setDangerRequest } = useHousekeepingStore('setDangerRequest');
 
     return useCallback(
         (message: string, expected: string, onConfirm: () => void, confirmLabel?: string) =>

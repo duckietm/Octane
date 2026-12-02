@@ -18,7 +18,12 @@ const localizeOrPassthrough = (key: string | null): string => {
 const AUTO_DISMISS_MS = 4000;
 
 export const HousekeepingStatusBanner: FC = () => {
-    const { lastError, lastSuccess, clearStatus, isActionPending } = useHousekeepingStore();
+    const { lastError, lastSuccess, clearStatus, isActionPending } = useHousekeepingStore(
+        'lastError',
+        'lastSuccess',
+        'clearStatus',
+        'isActionPending'
+    );
     const visible = !!(lastError || lastSuccess);
 
     useEffect(() => {

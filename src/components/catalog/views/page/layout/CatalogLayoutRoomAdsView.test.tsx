@@ -14,7 +14,7 @@ vi.mock('../../../../../hooks', async (importOriginal) => ({
     useCatalogUiState: () => ({ setIsVisible: vi.fn() }),
     useMessageEvent: (type: unknown, handler: (event: unknown) => void) => state.handlers.set(type, handler),
     useNavigatorData: () => ({ categories: [{ id: 1, name: 'cat.one', visible: true }] }),
-    useNotification: () => ({ simpleAlert: (message: string) => state.alerts.push(message) }),
+    useNotificationActions: () => ({ simpleAlert: (message: string) => state.alerts.push(message) }),
     useRoomPromote: () => ({ promoteInformation: null, isExtended: false, setIsExtended: vi.fn() })
 }));
 

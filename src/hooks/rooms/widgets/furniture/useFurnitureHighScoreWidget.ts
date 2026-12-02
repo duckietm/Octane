@@ -54,7 +54,7 @@ export const formatScore = (score: number, scoreType: number) => {
 
 const useFurnitureHighScoreWidgetState = () => {
     const [stuffDatas, setStuffDatas] = useState<Map<number, HighScoreDataType>>(new Map());
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
 
     useOctaneEvent<RoomEngineTriggerWidgetEvent>(RoomEngineTriggerWidgetEvent.REQUEST_HIGH_SCORE_DISPLAY, (event) => {
         const roomObject = GetRoomEngine().getRoomObject(event.roomId, event.objectId, event.category);

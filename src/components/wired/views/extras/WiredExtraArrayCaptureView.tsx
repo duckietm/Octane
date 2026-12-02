@@ -39,8 +39,13 @@ const DIRECTION_OPTIONS: Array<{ fallback: string; value: number }> = [
 ];
 
 export const WiredExtraArrayCaptureView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setAllowsFurni = null } = useWired();
-    const { contextVariableDefinitions = [] } = useWiredTools();
+    const { trigger = null, setIntParams = null, setStringParam = null, setAllowsFurni = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setAllowsFurni'
+    );
+    const { contextVariableDefinitions = [] } = useWiredTools('contextVariableDefinitions');
     const [payload, setPayload] = useState<IWiredArrayCapturePayload>(() => parseWiredArrayCapturePayload(''));
 
     useEffect(() => {

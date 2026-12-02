@@ -50,7 +50,7 @@ export const readNewFeatureConfigurationProperty: NewFeaturePropertyReader = (ke
  * dropped. "Cancel" removes it for this session only: AIR stores nothing.
  */
 export const useNewFeatureNotifications = (property: NewFeaturePropertyReader = readNewFeatureConfigurationProperty) => {
-    const { tracks = [] } = useRewardTracks();
+    const { tracks = [] } = useRewardTracks('tracks');
     const [entries, setEntries] = useState<NewFeatureNotificationEntry[]>([]);
     const tracksRef = useRef(tracks);
     const pendingKeysRef = useRef<string[]>([]);

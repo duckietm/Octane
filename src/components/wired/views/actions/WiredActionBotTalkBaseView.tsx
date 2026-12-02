@@ -36,7 +36,12 @@ export const WiredActionBotTalkBaseView: FC<WiredActionBotTalkBaseViewProps> = (
     const [userSource, setUserSource] = useState<number>(0);
     const [bubbleWidth, setBubbleWidth] = useState<number>(-1);
     const [hideBotName, setHideBotName] = useState(false);
-    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setStringParam',
+        'setIntParams',
+        'setSourceTypes'
+    );
 
     const save = () => {
         setStringParam(botName + WIRED_STRING_DELIMETER + message);

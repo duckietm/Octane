@@ -1,7 +1,7 @@
 import { CanCreateRoomEvent } from '@octane/renderer';
 import { localizeWithFallback } from '../../api';
 import { useMessageEvent } from '../events';
-import { useNotification } from '../notification';
+import { useNotificationActions } from '../notification';
 
 export const ROOM_CREATE_ALLOWED = 0;
 export const HC_CENTER_LINK = 'habboUI/open/hccenter';
@@ -34,7 +34,7 @@ export const buildRoomLimitAlert = (roomLimit: number, hasVip: boolean): RoomLim
  * FlatCreated. Show AIR's message and hand the creator its lockout back.
  */
 export const useRoomCreateLimitAlert = (hasVip: boolean, onLimitReached: () => void) => {
-    const { simpleAlert = null } = useNotification();
+    const { simpleAlert = null } = useNotificationActions();
 
     useMessageEvent<CanCreateRoomEvent>(CanCreateRoomEvent, (event) => {
         const parser = event.getParser();

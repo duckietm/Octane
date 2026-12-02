@@ -18,7 +18,12 @@ export const WiredConditionActorIsGroupMemberView: FC = () => {
     const [selectedGroupId, setSelectedGroupId] = useState(0);
     // Official layout: the group id in the string (empty: the room's group), no int params, the users in the
     // official source slot; the quantifier is the base view's.
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes'
+    );
 
     useEffect(() => {
         if (!trigger) return;

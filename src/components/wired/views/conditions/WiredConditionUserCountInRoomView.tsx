@@ -10,7 +10,7 @@ export const WiredConditionUserCountInRoomView: FC<{}> = (props) => {
     const [min, setMin] = useState(1);
     const [max, setMax] = useState(0);
     // Official layout: [min, max], the users in the official source slot.
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [userSource, setUserSource] = useState<number>(() => trigger?.userSourceTypes?.[0] ?? 0);
 
     const save = () => {

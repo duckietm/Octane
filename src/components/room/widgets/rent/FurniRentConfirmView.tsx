@@ -12,7 +12,7 @@ import {
 import { FC, useEffect, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback, NotificationAlertType, SendMessageComposer } from '../../../../api';
 import { Button, Column, LayoutCurrencyIcon, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
-import { useMessageEvent, useNotification, usePurse, useRoom } from '../../../../hooks';
+import { useMessageEvent, useNotificationActions, usePurse, useRoom } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsBAir.css';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
@@ -35,9 +35,9 @@ interface RentOffer extends RentRequest {
 export const FurniRentConfirmView: FC = () => {
     const [offer, setOffer] = useState<RentOffer>(null);
     const pendingRef = useRef<RentRequest>(null);
-    const { roomSession = null } = useRoom();
-    const { getCurrencyAmount = null } = usePurse();
-    const { simpleAlert = null } = useNotification();
+    const { roomSession = null } = useRoom('roomSession');
+    const { getCurrencyAmount = null } = usePurse('getCurrencyAmount');
+    const { simpleAlert = null } = useNotificationActions();
 
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {

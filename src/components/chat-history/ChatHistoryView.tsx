@@ -1,7 +1,7 @@
 import { AddLinkEventTracker, GetSessionDataManager, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
 import { FC, useEffect, useMemo, useRef, useState } from 'react';
 import { ChatEntryType, IChatEntry, LocalizeText, localizeWithFallback } from '../../api';
-import { useChatHistory, useIgnoredUsersSnapshot, useNotification } from '../../hooks';
+import { useChatHistory, useIgnoredUsersSnapshot, useNotificationActions, useUserDataSnapshot } from '../../hooks';
 import { useHandheldKeyboardInset, useHandheldLayout } from '../../hooks/handheld/useHandheldLayout';
 import { ChatHistoryBubbleView } from './ChatHistoryBubbleView';
 import { HandheldChatHistoryView } from './HandheldChatHistoryView';
@@ -18,9 +18,10 @@ export const canIgnoreFromHistory = (entry: Pick<IChatEntry, 'type' | 'webId'>, 
 
 export const ChatHistoryView: FC<{}> = (props) => {
     const [isVisible, setIsVisible] = useState(false);
-    const { chatHistory = [] } = useChatHistory();
+    const { chatHistory = [] } = useChatHistory('chatHistory');
     const ignoredUserIds = useIgnoredUsersSnapshot();
-    const { showConfirm = null } = useNotification();
+    const { userId: ownUserId } = useUserDataSnapshot();
+    const { showConfirm = null } = useNotificationActions();
     const elementRef = useRef<HTMLDivElement>(null);
     const prevChatLength = useRef<number>(0);
     const handheldLayout = useHandheldLayout();
@@ -97,7 +98,6 @@ export const ChatHistoryView: FC<{}> = (props) => {
 
     if (!isVisible) return null;
 
-    const ownUserId = GetSessionDataManager().userId;
     const ignoreLabel = localizeWithFallback('chat.ignore_user.confirm.title', 'Ignore user');
 
     if (isHandheld) {

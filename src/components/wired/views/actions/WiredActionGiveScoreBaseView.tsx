@@ -26,7 +26,7 @@ export const WiredActionGiveScoreBaseView: FC<WiredActionGiveScoreBaseViewProps>
     const [times, setTimes] = useState(TIMES_UNLIMITED);
     const [operation, setOperation] = useState(0);
     const [team, setTeam] = useState(1);
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [userSource, setUserSource] = useState<number>(() => slotUserSource(trigger));
 
     useEffect(() => {

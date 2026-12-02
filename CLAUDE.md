@@ -306,26 +306,35 @@ const useFooStore = () => {
     return { data, doThing };
 };
 
-// public: read-only filter
-export const useFooState = () => {
-    const { data } = useSharedHook(useFooStore);
-    return { data };
-};
+// public: read-only filter (a selector: re-renders only when `data` changes)
+export const useFooState = () => useSharedHook(useFooStore, (state) => ({ data: state.data }));
 
 // public: imperative filter
-export const useFooActions = () => {
-    const { doThing } = useSharedHook(useFooStore);
-    return { doThing };
-};
+export const useFooActions = () => useSharedHook(useFooStore, (state) => ({ doThing: state.doThing }));
 
-// deprecated shim — keeps the historical return shape
-export const useFoo = () => useSharedHook(useFooStore);
+// public: whole source, or only the fields a caller names
+export const useFoo = createSharedFieldsHook(useFooStore);
 
 registerSharedHook(useFooStore);
 ```
 
-`useSharedHook` ensures all three entry points read the same Zustand
+`useSharedHook` ensures all entry points read the same Zustand
 store, while the registered source owns listeners and effects once.
+
+**Re-renders.** `useSharedHook(source, select?)` compares what the consumer
+reads shallowly (zustand `useShallow`). Without a selector that is the whole
+source output, so the consumer re-renders on every change of any field.
+Hooks built with `createSharedFieldsHook` (useWired, useRoom, usePurse,
+useFriends, useHelp, useInventory*, useHousekeepingStore, useAvatarEditor,
+useCollectibles, useSnowWar, useModTools, ...) and `useWiredTools` /
+`useTranslation` take the names of the fields a caller reads:
+`const { roomSession } = useRoom('roomSession');`. **Always name the fields**
+when destructuring; a bare `useFoo()` is for callers that really need the
+whole object. Action-only callers of the notification hook use
+`useNotificationActions()`; only `NotificationCenterView` reads the alert lists.
+Tests that mock `@/state/useSharedHook` must also mock `createSharedFieldsHook`
+(`(hook) => () => hook()`); test mocks of `useFoo: () => ({...})` ignore the names
+and keep working.
 
 ### Zustand stores
 
@@ -346,6 +355,27 @@ const value = useFooStore(s => s.value);
 ```
 
 Adoptions: `src/components/navigator/views/navigatorRoomCreatorStore.ts` (create-room lockout) and `src/components/wired-tools/wiredCreatorToolsUiStore.ts` (UI-only flags for the WiredCreatorTools panel — tab nav, modal/popover open, monitor + variable-manage filters).
+
+### Session lifecycle (per-player module state)
+
+`src/api/octane/session/SessionLifecycle.ts` is the one place that says a player's session ended: the connection closed
+for good after a sign-in (`disconnected` / `failed`; a `reconnecting` of the same player is not an end) or another player
+signed in in the same tab. `useSessionLifecycle` (mounted once in `App`) feeds it the connection state and the player id.
+A module that keeps something for the signed-in player at module level (a cache, a half-received packet list, a pending
+placement) registers its reset at import:
+
+```ts
+let previousRoomId: number | null = null;
+
+onSessionReset(() => {
+    previousRoomId = null;
+});
+```
+
+`src/api/octane/session/ModuleState.test.ts` fails on any new module-level `let` that neither registers with the
+lifecycle nor is listed there with its reason (id counters, lazy loaders, pointer input state, auth). Registered so far:
+inventory placement, pet inventory fragments, SnowWar return room, the camera's full-roll alert, the moderation
+disclaimer timer, the badge leaderboard and the emulator stats caches.
 
 ### `WidgetErrorBoundary`
 
@@ -688,11 +718,31 @@ See `docs/ARCHITECTURE.md` "Recently fixed" for fix shapes.
   translation / Discord settings and the guide tool hand their state to `Handheld*` twins in one sheet (the guide tool's views
   branch into `guide-tool/views/HandheldGuideToolPages.tsx`; report is a page over the session; an eye puts the sheet aside). The
   phone shop shows an Admin cog beside the purse for staff with `acc_catalogfurni`; it flips the same `adminMode`.
+- Phone versions of the last desktop-only windows, each a `Handheld*View` twin beside its desktop view (which keeps the
+  state and packets and branches on `useIsHandheld()` after its hooks): first login setup (sheet), NUX offers and the room
+  event editor (cards) in `HandheldOnboarding.css`; HC centre, campaign calendar (day tiles, Open = `octane.handheld.calendar.open`)
+  and Octanepedia in `HandheldClub.css`; room polls, New Year resolutions (cards) and the nickname icon customiser (sheet,
+  pill tabs) in `HandheldPlayerWidgets.css`; badge leaderboard, user/furni chooser (steps aside to show the room) and wired
+  label settings in `HandheldRoomTools.css`; emulator stats, the furni editor (its Edit page is the desktop view reflowed)
+  and the wired contract editor in `HandheldStaffTools.css`. The :about / :info (server statistics) and :octane / :client
+  alerts are centred cards (`HandheldOctane*AlertView`, `HandheldAbout.css`); their texts and the server text parser are in
+  `src/api/octane/OctaneAbout.ts`, shared with the desktop alerts. All six sheets are in `HandheldTokens.test.ts`.
+- Split giant views (behaviour unchanged, each piece tested). Wired creator tools: inspection value helpers
+  `WiredInspectionDisplay.helpers.ts`, the typed-value commit `WiredInspectionEdit.ts`, the inspection lists
+  `WiredInspectionVariables.ts`, the monitor numbers `WiredMonitorDisplay.helpers.ts`, the Manage panel
+  `WiredVariableManage.helpers.ts`; hooks `useWiredInspectionSelection`, `useWiredMonitorFeed`, `useWiredCreatorToolsLinks`
+  (src/hooks/wired-tools). SnowWar arena: `SnowWarArenaScene` / `SnowWarArenaEditor` / `SnowWarArenaInput` (module code),
+  `SnowWarClassicPropSprite`, `SnowWarArenaPanels` (HUDs, workshop panel). Login: `components/RegisterDialog`,
+  `ResetDialog`, `ForgotDialog`, `LoginDialogShared`, `utils/loginLocale`. Furni editor: `FurniEditorEditForm`,
+  `FurniEditorEditParts`. Infostand: `InfoStandFurniParts`; wired chest: `FurnitureChest.helpers`. A component moved
+  out of a view wraps its own JSX in `NativeTextTree` (the parent's tree does not reach into another component's
+  markup); a test that reads a view's source text must read the files split out of it too.
 - Renderer-SDK mock for Vitest: `src/octane-renderer.mock.ts`
   (aliased over `@octane/renderer` via `vitest.config.mts`).
   Hosts the explicit `OctaneLogger` mock, the `mockEventDispatcher` /
   `clearMockEventDispatcher` helpers used by hook tests, the
-  `RoomSessionDoorbellEvent` stub, and a long list of placeholder
+  `RoomSessionDoorbellEvent` stub (`mockEventDispatcher.subscribe` too, so the `useSessionSnapshots` hooks re-render
+  when a test dispatches `SESSION_DATA_UPDATED`; a stubbed `getUserDataSnapshot` must return one stable object), and a long list of placeholder
   classes/enums kept around just so the `src/api/*` barrel cascade
   imports without throwing. **Grow this file when a new test needs a
   symbol; prefer real deterministic stubs over `vi.fn()`.**

@@ -116,8 +116,8 @@ const toInt = (raw: string, fallback: number) => {
  */
 export const WiredExtraVariableFxView: FC<WiredExtraVariableFxViewProps> = (props) => {
     const { category } = props;
-    const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
-    const tools = useWiredTools();
+    const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
+    const tools = useWiredTools('userVariableDefinitions', 'furniVariableDefinitions', 'roomVariableDefinitions');
     // AIR's override and audience pickers leave pointers out: an fx is drawn without a running stack.
     const userVariableDefinitions = useMemo(() => withoutExecutionContextVariables(tools.userVariableDefinitions), [tools.userVariableDefinitions]);
     const furniVariableDefinitions = useMemo(() => withoutExecutionContextVariables(tools.furniVariableDefinitions), [tools.furniVariableDefinitions]);

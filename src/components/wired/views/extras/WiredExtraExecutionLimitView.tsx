@@ -34,7 +34,7 @@ const formatTimeWindow = (value: number) => {
 };
 
 export const WiredExtraExecutionLimitView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [executions, setExecutions] = useState(DEFAULT_EXECUTIONS);
     const [timeWindowMs, setTimeWindowMs] = useState(DEFAULT_TIME_WINDOW_MS);
 

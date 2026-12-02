@@ -286,7 +286,22 @@ export const SoundboardView: FC<{}> = () => {
         toggleFavorite,
         restoreSilencedUsers,
         refresh
-    } = useSoundboard();
+    } = useSoundboard(
+        'enabled',
+        'roomMode',
+        'sounds',
+        'categories',
+        'recentSoundIds',
+        'favoriteIds',
+        'silencedUserIds',
+        'isCoolingDown',
+        'cooldownRemainingSeconds',
+        'cooldownTotalSeconds',
+        'play',
+        'toggleFavorite',
+        'restoreSilencedUsers',
+        'refresh'
+    );
     const lastPlayed = useSoundboardFeedStore((state) => state.lastPlayed);
     const [playingSoundId, setPlayingSoundId] = useState<number | null>(null);
     const wasVisibleRef = useRef(false);

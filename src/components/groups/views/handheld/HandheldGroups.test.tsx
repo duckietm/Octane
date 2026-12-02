@@ -13,7 +13,9 @@ const h = vi.hoisted(() => ({
     trackers: [] as { linkReceived: (url: string) => void; eventUrlPrefix: string }[],
     hasClub: true,
     admin: true,
-    staff: false
+    staff: false,
+    // The renderer's user data snapshot: one stable object per state, security level 5 while `staff` is on.
+    userData: { player: { userId: 1, userName: 'Me', securityLevel: 0 }, staff: { userId: 1, userName: 'Me', securityLevel: 5 } }
 }));
 
 // Every packet is a named class that keeps its arguments, so a test can read what was sent.
@@ -25,7 +27,12 @@ vi.mock('@octane/renderer', async (importOriginal) => {
         AddLinkEventTracker: (tracker: (typeof h.trackers)[number]) => h.trackers.push(tracker),
         RemoveLinkEventTracker: (tracker: (typeof h.trackers)[number]) => h.trackers.splice(h.trackers.indexOf(tracker), 1),
         GroupRank: { OWNER: 0, ADMIN: 1, MEMBER: 2, REQUESTED: 3, DELETED: 4, BLOCKED: 4 },
-        GetSessionDataManager: () => ({ userId: 1, userName: 'Me', hasSecurity: () => h.staff })
+        GetSessionDataManager: () => ({
+            userId: 1,
+            userName: 'Me',
+            hasSecurity: () => h.staff,
+            getUserDataSnapshot: () => (h.staff ? h.userData.staff : h.userData.player)
+        })
     };
 
     return new Proxy(target, {
@@ -104,7 +111,7 @@ vi.mock('../../../../hooks', async () => {
         useMessageEvent: (type: { name: string }, handler: (event: unknown) => void) => {
             h.handlers.set(type.name, handler);
         },
-        useNotification: () => ({
+        useNotificationActions: () => ({
             showConfirm: (...args: unknown[]) => h.confirms.push(args),
             simpleAlert: (...args: unknown[]) => h.confirms.push(args)
         }),

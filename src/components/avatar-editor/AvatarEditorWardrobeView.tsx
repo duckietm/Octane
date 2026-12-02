@@ -22,7 +22,13 @@ const isWardrobeSlotEnabled = (slotId: number): boolean => {
 };
 
 export const AvatarEditorWardrobeView: FC<{}> = () => {
-    const { savedFigures = [], setSavedFigures = null, loadAvatarData = null, getFigureString = null, gender = null } = useAvatarEditor();
+    const { savedFigures = [], setSavedFigures = null, loadAvatarData = null, getFigureString = null, gender = null } = useAvatarEditor(
+        'savedFigures',
+        'setSavedFigures',
+        'loadAvatarData',
+        'getFigureString',
+        'gender'
+    );
     const maxSlots = GetConfigurationValue<number>('avatar.wardrobe.max.slots', DEFAULT_SLOT_COUNT);
 
     const slots = useMemo(() => {

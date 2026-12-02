@@ -34,7 +34,7 @@ export const useChatInputState = () => {
     // The countdown itself: it was worked out inside a state updater and read right after, which React does not
     // promise to have run, and a message that was not a number (NaN) ended the block at once.
     const floodRemainingRef = useRef(0);
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
 
     useOctaneEvent<RoomSessionChatEvent>(RoomSessionChatEvent.FLOOD_EVENT, (event) => {
         const seconds = floodBlockSeconds(event.message);

@@ -123,11 +123,24 @@ export const WiredConditionVariableAgeMatchView: FC<{}> = () => {
     // Official layout: [target, comparison, useUpdate, durationHigh, durationLow, unit, fromVariable, durationTarget],
     // "variable\tdurationVariable" in the string, the furni and users in the official slots; the quantifier is the
     // base view's.
-    const { trigger = null, furniIds = [], setFurniIds = null, setIntParams = null, setStringParam = null, setSourceTypes = null, setVariableIds = null } = useWired();
+    const { trigger = null, furniIds = [], setFurniIds = null, setIntParams = null, setStringParam = null, setSourceTypes = null, setVariableIds = null } = useWired(
+        'trigger',
+        'furniIds',
+        'setFurniIds',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes',
+        'setVariableIds'
+    );
     const [fromVariable, setFromVariable] = useState(false);
     const [durationTarget, setDurationTarget] = useState(-10);
     const [durationToken, setDurationToken] = useState('');
-    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools();
+    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools(
+        'userVariableDefinitions',
+        'furniVariableDefinitions',
+        'roomVariableDefinitions',
+        'contextVariableDefinitions'
+    );
     const [targetType, setTargetType] = useState<VariableTargetType>('user');
     const [variableToken, setVariableToken] = useState('');
     const [compareValue, setCompareValue] = useState(COMPARE_VALUE_CREATED);

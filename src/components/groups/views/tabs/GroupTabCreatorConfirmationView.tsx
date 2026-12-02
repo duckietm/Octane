@@ -17,7 +17,7 @@ const STEP_Y = 111;
 
 export const GroupTabCreatorConfirmationView: FC<GroupTabCreatorConfirmationViewProps> = (props) => {
     const { groupData = null, purchaseCost = 0 } = props;
-    const { groupCustomize = null } = useGroup();
+    const { groupCustomize = null } = useGroup('groupCustomize');
     const isHandheld = useIsHandheld();
 
     const getCompleteBadgeCode = () => {

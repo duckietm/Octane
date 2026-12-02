@@ -20,7 +20,7 @@ const useWordQuizWidgetState = () => {
     // handle on unmount instead of the closed-over one.
     const questionClearTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const { answerPoll } = usePollActions();
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
 
     const clearQuestion = () => {
         setPollId(-1);

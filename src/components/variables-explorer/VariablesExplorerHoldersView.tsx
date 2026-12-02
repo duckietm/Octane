@@ -9,7 +9,7 @@ import {
     WebApiHolderScope,
     WebApiTargetKind
 } from '../../api';
-import { useNotification } from '../../hooks/notification';
+import { useNotificationActions } from '../../hooks/notification';
 import { useVariablesExplorerHolders } from '../../hooks/variables-explorer/useVariablesExplorerHolders';
 import { WiredVariableOwnersPanel } from '../wired-tools/WiredVariableOwnersPanel';
 import { explorerHolderDescription, ExplorerHolderTarget } from './VariablesExplorer.helpers';
@@ -26,7 +26,7 @@ export interface VariablesExplorerHoldersViewProps {
 
 /** The creator tools' "Variable Management" window, fed from the Variables Web API. */
 export const VariablesExplorerHoldersView: FC<VariablesExplorerHoldersViewProps> = ({ client, scope, variableName, hasValue, onManage, onClose }) => {
-    const { showConfirm = null } = useNotification();
+    const { showConfirm = null } = useNotificationActions();
     const holders = useVariablesExplorerHolders(client, scope, variableName);
     const { targetKind, sortId, page, currentPage, lastPage, scrollKey, status, setStatus, requests, changeFilters } = holders;
 

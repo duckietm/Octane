@@ -1,7 +1,6 @@
 import type { IHotelViewLandingScene, IHotelViewLandingSlot } from '@octane/renderer';
 import {
     CreateLinkEvent,
-    GetSessionDataManager,
     HotelViewLandingEvent,
     HotelViewLandingRequestComposer,
     HotelViewLandingResetVotesComposer,
@@ -12,7 +11,7 @@ import {
 import { CSSProperties, FC, FormEvent, PointerEvent, useEffect, useRef, useState } from 'react';
 import { GetConfigurationValue, GetOptionalConfigurationValue, SendMessageComposer, localizeWithFallback } from '../../api';
 import { LayoutAvatarImageView } from '../../common';
-import { useMessageEvent } from '../../hooks';
+import { useMessageEvent, useUserDataSnapshot } from '../../hooks';
 import { Checkbox } from '../../common/Checkbox';
 import { Select } from '../../common/Select';
 import { NumberInput } from '../../common/NumberInput';
@@ -239,6 +238,7 @@ export const HotelView: FC = () => {
     const imageLibraryUrl = GetConfigurationValue<string>('image.library.url', '');
     const assetUrl = GetConfigurationValue<string>('asset.url', '');
     const isHandheld = useIsHandheld();
+    const { figure, gender } = useUserDataSnapshot();
 
     useMessageEvent<HotelViewLandingEvent>(HotelViewLandingEvent, (event) => {
         const parser = event.getParser();
@@ -703,7 +703,7 @@ export const HotelView: FC = () => {
     // stands where the stylesheet puts it.
     const renderSceneAvatar = (className: string) => (
         <div className={className} style={getScenePositionStyle('avatar')}>
-            <LayoutAvatarImageView classNames={['hotelview-avatar-figure']} figure={GetSessionDataManager().figure} gender={GetSessionDataManager().gender} direction={2} />
+            <LayoutAvatarImageView classNames={['hotelview-avatar-figure']} figure={figure} gender={gender} direction={2} />
             {landingData.canEdit && (
                 <Hint content={localizeWithFallback('octane.hotel_view.drag_avatar', 'Drag avatar')}>
                     <BaseButton
@@ -731,8 +731,8 @@ export const HotelView: FC = () => {
         return (
             <HandheldHotelView
                 scene={{ backgroundUrl: art(scene.backgroundUrl), leftUrl: art(scene.leftUrl), rightUrl: art(scene.rightUrl), drapeUrl: art(scene.drapeUrl) }}
-                figure={GetSessionDataManager().figure}
-                gender={GetSessionDataManager().gender}
+                figure={figure}
+                gender={gender}
                 cards={visibleSlots.map((slot) => ({
                     id: slot.id,
                     type: slot.type,

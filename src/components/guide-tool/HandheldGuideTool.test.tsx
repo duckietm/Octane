@@ -34,7 +34,7 @@ vi.mock('../../hooks', async () => {
         ...actual,
         useGuardianChatReview: () => hooks.review,
         useGuideSessionTyping: () => ({ restart: () => undefined }),
-        useNotification: () => ({ simpleAlert: hooks.simpleAlert }),
+        useNotificationActions: () => ({ simpleAlert: hooks.simpleAlert }),
         useMessageEvent: (type: unknown, handler: (event: unknown) => void) => {
             hooks.messageHandlers.set(type, handler);
         },

@@ -76,8 +76,13 @@ const retypeColumn = (column: ILeaderboardColumn, type: number): ILeaderboardCol
  * dragging the panel moves the location here.
  */
 export const WiredExtraVariableLeaderboardView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired();
-    const tools = useWiredTools();
+    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setVariableIds'
+    );
+    const tools = useWiredTools('userVariableDefinitions', 'roomVariableDefinitions');
     // AIR's leaderboard picker leaves pointers out: a leaderboard is read without a running stack.
     const userVariableDefinitions = useMemo(() => withoutExecutionContextVariables(tools.userVariableDefinitions), [tools.userVariableDefinitions]);
     const roomVariableDefinitions = useMemo(() => withoutExecutionContextVariables(tools.roomVariableDefinitions), [tools.roomVariableDefinitions]);

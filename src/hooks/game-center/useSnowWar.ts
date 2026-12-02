@@ -51,7 +51,7 @@ import {
 import { GetCommunication, OctaneEventType } from '@octane/renderer';
 import type { ConnectionStatePhase } from '@octane/renderer';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import { CreateRoomSession, PlaySound, SendMessageComposer, SoundNames, TryVisitRoom } from '../../api';
 import {
     consumeSnowWarReturnRoom,
@@ -941,6 +941,6 @@ const useSnowWarState = () =>
     };
 };
 
-export const useSnowWar = () => useSharedHook(useSnowWarState);
+export const useSnowWar = createSharedFieldsHook(useSnowWarState);
 
 registerSharedHook(useSnowWarState);

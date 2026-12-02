@@ -14,7 +14,7 @@ const clampSeconds = (value: number) => (Number.isNaN(value) ? MIN_SECONDS : Mat
 // Server contract (WiredConditionUserCooldown): intData = [seconds]. The user who triggers passes, and
 // then not again until the seconds have gone by; the memory is per user and per box.
 export const WiredConditionUserCooldownView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null } = useWired();
+    const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
     const [seconds, setSeconds] = useState(MIN_SECONDS);
 
     useEffect(() => {

@@ -36,7 +36,7 @@ export const ToolbarMeView: FC<
     const { useGuideTool = false, unseenAchievementCount = 0, setMeExpanded = null, selectOwnAvatar = true, children = null, ...rest } = props;
     const elementRef = useRef<HTMLDivElement>(null);
     const { unseenCount: unseenDailyTaskCount = 0 } = useDailyTasks();
-    const { tracks: rewardTracks = [] } = useRewardTracks();
+    const { tracks: rewardTracks = [] } = useRewardTracks('tracks');
     // The entry opens one track (the first with prizes to claim), so it counts that track's claimable prizes only:
     // a total over every track left a badge that the opened track had nothing for.
     const rewardTrack = getRewardTrackMenuTarget(rewardTracks);

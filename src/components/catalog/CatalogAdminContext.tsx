@@ -18,7 +18,7 @@ import {
 import { createContext, FC, ReactNode, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { ICatalogNode, IPurchasableOffer, NotificationAlertType, SendMessageComposer, localizeWithFallback } from '../../api';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { useCatalogActions, useCatalogUiState, useMessageEvent, useNotification } from '../../hooks';
+import { useCatalogActions, useCatalogUiState, useMessageEvent, useNotificationActions } from '../../hooks';
 import { nextCatalogStudioOperationId } from './admin/studio/CatalogStudioOperationId';
 import { CatalogStudioHistoryGroup, CatalogStudioOfferSnapshot, CatalogStudioPageSnapshot } from './admin/studio/CatalogStudioTypes';
 import { useCatalogStudio } from './admin/studio/useCatalogStudio';
@@ -208,7 +208,7 @@ export const CatalogAdminProvider: FC<{ children: ReactNode }> = ({ children }) 
     const pendingActionRef = useRef<string | null>(null);
     const pendingSmartSaveRef = useRef<Map<string, PendingCatalogAdminMutation>>(new Map());
     const pendingSmartSaveOrderRef = useRef<string[]>([]);
-    const { simpleAlert = null } = useNotification();
+    const { simpleAlert = null } = useNotificationActions();
 
     const beginAdminAction = useCallback((action: string, _summary: string) => {
         if (pendingActionRef.current) return null;

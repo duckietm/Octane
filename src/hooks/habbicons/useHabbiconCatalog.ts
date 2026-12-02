@@ -24,7 +24,7 @@ import {
     UserHabbiconsEvent
 } from '@octane/renderer';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import {
     GetConfigurationValue,
     getHabbiconsBaseUrl,
@@ -39,7 +39,7 @@ import {
 } from '../../api';
 import { useMessageEvent } from '../events';
 import { useInventoryUnseenTracker } from '../inventory/useInventoryUnseenTracker';
-import { useNotification } from '../notification';
+import { useNotificationActions } from '../notification';
 
 type HabbiconPurchase = { id: number; collection: boolean };
 
@@ -75,8 +75,8 @@ const useHabbiconCatalogState = () => {
     const notificationSession = useRef(0);
     const statesRef = useRef(states);
     statesRef.current = states;
-    const { showSingleBubble } = useNotification();
-    const { getCount, resetCategory, resetItems, isUnseen } = useInventoryUnseenTracker();
+    const { showSingleBubble } = useNotificationActions();
+    const { getCount, resetCategory, resetItems, isUnseen } = useInventoryUnseenTracker('getCount', 'resetCategory', 'resetItems', 'isUnseen');
 
     const refresh = () => SendMessageComposer(new GetHabbiconShopDataComposer());
 
@@ -356,5 +356,5 @@ const useHabbiconCatalogState = () => {
     };
 };
 
-export const useHabbiconCatalog = () => useSharedHook(useHabbiconCatalogState);
+export const useHabbiconCatalog = createSharedFieldsHook(useHabbiconCatalogState);
 registerSharedHook(useHabbiconCatalogState);

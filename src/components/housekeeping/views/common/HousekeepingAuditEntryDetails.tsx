@@ -14,7 +14,7 @@ import { BaseButton } from '../../../../common/BaseButton';
 
 /** The full record behind one audit row, with a jump to the user or room it acted on. */
 export const HousekeepingAuditEntryDetails: FC<{ entry: IHousekeepingActionLogEntry }> = ({ entry }) => {
-    const { lookupUserById, lookupRoomById, setActiveTab } = useHousekeepingStore();
+    const { lookupUserById, lookupRoomById, setActiveTab } = useHousekeepingStore('lookupUserById', 'lookupRoomById', 'setActiveTab');
     const fields = parseAuditDetail(entry.detail);
     const roomField = fields.find((field) => field.key === 'roomId');
     const roomId = entry.targetType === 'room' && entry.targetId ? entry.targetId : roomField ? parseInt(roomField.value) || 0 : 0;

@@ -172,7 +172,7 @@ const SeasonalDayView: FC<{
 /** CatalogPromo: the offer of the day, its furni, and the balance of the calendar currency. */
 const SeasonalCatalogPromoView: FC<{ currency: number; handheld?: boolean }> = ({ currency, handheld = false }) => {
     const { dailyOffer = null } = useSeasonalCalendar();
-    const { getCurrencyAmount = null } = usePurse();
+    const { getCurrencyAmount = null } = usePurse('getCurrencyAmount');
     const offer = dailyOffer?.offer ?? null;
     const product = offer?.products?.[0] ?? null;
     const productType = product ? String(product.productType).toLowerCase() : '';
@@ -315,8 +315,8 @@ const SeasonalRareTeaserView: FC<{ highestDay: number; imageHost: string; handhe
  */
 export const SeasonalCalendarView: FC<{}> = () => {
     const { enabled = false, prefix = '', quests = [], isVisible = false, close = null, goToQuestRoom = null } = useSeasonalCalendar();
-    const { acceptQuest = null, rejectQuest = null } = useQuests();
-    const { roomSession = null } = useRoom();
+    const { acceptQuest = null, rejectQuest = null } = useQuests('acceptQuest', 'rejectQuest');
+    const { roomSession = null } = useRoom('roomSession');
     const [offset, setOffset] = useState(-1);
     const [detailsQuest, setDetailsQuest] = useState<QuestMessageData>(null);
     const previousRoomRef = useRef(roomSession);

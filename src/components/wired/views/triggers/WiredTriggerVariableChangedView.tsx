@@ -95,9 +95,14 @@ const normalizeTargetType = (value: number): VariableTargetType => {
 };
 
 export const WiredTriggerVariableChangedView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setVariableIds'
+    );
     const [mode, setMode] = useState(MODE_SELECTED_VARIABLE);
-    const tools = useWiredTools();
+    const tools = useWiredTools('userVariableDefinitions', 'furniVariableDefinitions', 'roomVariableDefinitions');
     // A pointer only exists while a stack runs, so nothing can watch it change (AIR VariableUpdate filter).
     const userVariableDefinitions = useMemo(() => withoutExecutionContextVariables(tools.userVariableDefinitions), [tools.userVariableDefinitions]);
     const furniVariableDefinitions = useMemo(() => withoutExecutionContextVariables(tools.furniVariableDefinitions), [tools.furniVariableDefinitions]);

@@ -1,6 +1,6 @@
 import { GetGuestRoomResultEvent, NewConsoleMessageEvent, RoomInviteEvent, RoomSessionEvent } from '@octane/renderer';
 import { useMemo, useState } from 'react';
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import { ChatEntryType, ChatHistoryCurrentDate, GetConfigurationValue, IChatEntry, IRoomHistoryEntry, MessengerHistoryCurrentDate } from '../../api';
 import { useMessageEvent, useOctaneEvent } from '../events';
 import { discardAccountLocalStorage, useAccountLocalStorage } from '../useLocalStorage';
@@ -176,6 +176,6 @@ const useChatHistoryState = () => {
     return { addChatEntry, updateChatEntry, clearChatHistory, chatHistory, roomHistory, messengerHistory };
 };
 
-export const useChatHistory = () => useSharedHook(useChatHistoryState);
+export const useChatHistory = createSharedFieldsHook(useChatHistoryState);
 
 registerSharedHook(useChatHistoryState);

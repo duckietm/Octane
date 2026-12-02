@@ -15,7 +15,7 @@ const BadgeMiniPicker: FC<{
     onSelect: (badgeCode: string) => void;
     activeBadgeCodes: (string | null)[];
 }> = ({ onSelect, activeBadgeCodes }) => {
-    const { badgeCodes = [], requestBadges = null } = useInventoryBadges();
+    const { badgeCodes = [], requestBadges = null } = useInventoryBadges('badgeCodes', 'requestBadges');
     const [search, setSearch] = useState('');
 
     useEffect(() => {
@@ -61,7 +61,13 @@ const BadgeMiniPicker: FC<{
 };
 
 export const InfoStandBadgeSlotView: FC<InfoStandBadgeSlotProps> = ({ slotIndex, badgeCode: badgeCodeFromProps, isOwnUser }) => {
-    const { activeBadgeCodes = [], setBadgeAtSlot = null, swapBadges = null, removeBadge = null, requestBadges = null } = useInventoryBadges();
+    const { activeBadgeCodes = [], setBadgeAtSlot = null, swapBadges = null, removeBadge = null, requestBadges = null } = useInventoryBadges(
+        'activeBadgeCodes',
+        'setBadgeAtSlot',
+        'swapBadges',
+        'removeBadge',
+        'requestBadges'
+    );
     const [isDragOver, setIsDragOver] = useState(false);
     const [isDragging, setIsDragging] = useState(false);
     const [justDropped, setJustDropped] = useState(false);

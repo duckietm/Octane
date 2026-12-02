@@ -11,7 +11,7 @@ const adoption = vi.hoisted(() => ({ isVisible: true, claimState: 2, canClaim: t
 const showConfirm = vi.hoisted(() => vi.fn());
 
 vi.mock('../../../hooks/catalog/useCursedDragonAdoption', () => ({ useCursedDragonAdoption: () => adoption }));
-vi.mock('../../../hooks', () => ({ useNotification: () => ({ showConfirm }) }));
+vi.mock('../../../hooks', () => ({ useNotificationActions: () => ({ showConfirm }) }));
 vi.mock('../../../common/draggable-window', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
     DraggableWindow: ({ children, handheldSheet }: { children: React.ReactNode; handheldSheet?: boolean }) => (

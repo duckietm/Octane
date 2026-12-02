@@ -16,7 +16,7 @@ export const CatalogLayoutSoundMachineView: FC<CatalogLayoutProps> = (props) => 
     const [officialSongId, setOfficialSongId] = useState('');
     const [songLength, setSongLength] = useState<number | null>(null);
     const { currentOffer = null } = useCatalogData();
-    const { density = 'standard', showTilePrices = true } = useCatalogDisplayPreferences();
+    const { density = 'standard', showTilePrices = true } = useCatalogDisplayPreferences('density', 'showTilePrices');
     const gridMetrics = getCatalogGridMetrics(density);
 
     const updateSongLength = useCallback((id: number) => {

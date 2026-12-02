@@ -114,7 +114,7 @@ export const AvatarInfoWidgetRentableBotView: FC<AvatarInfoWidgetRentableBotView
     });
 
     const requestBotCommandConfiguration = (skillType: number) => SendMessageComposer(new RequestBotCommandConfigurationComposer(avatarInfo.webID, skillType));
-    const { openInspectionForUser, showInspectButton } = useWiredTools();
+    const { openInspectionForUser, showInspectButton } = useWiredTools('openInspectionForUser', 'showInspectButton');
 
     const processAction = (name: string) => {
         let hideMenu = true;

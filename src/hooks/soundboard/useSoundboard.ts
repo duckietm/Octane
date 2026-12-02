@@ -11,7 +11,7 @@ import {
     SoundboardSettingsEvent
 } from '@octane/renderer';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import { DispatchUiEvent, GetConfigurationValue, GetRenamedConfigurationValue, LocalizeText, NotificationBubbleType, SendMessageComposer } from '../../api';
 import { SoundboardRoomMessageEvent } from '../../events';
 import { useMessageEvent } from '../events';
@@ -319,6 +319,6 @@ export const useSoundboardState = () => {
     };
 };
 
-export const useSoundboard = () => useSharedHook(useSoundboardState);
+export const useSoundboard = createSharedFieldsHook(useSoundboardState);
 
 registerSharedHook(useSoundboardState);

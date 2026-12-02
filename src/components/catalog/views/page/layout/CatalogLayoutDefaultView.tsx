@@ -28,7 +28,7 @@ export const CatalogLayoutDefaultView: FC<CatalogLayoutProps> = (props) => {
     const { currentType = CatalogType.NORMAL, activeNodes = null } = useCatalogUiState();
     const { activateNode = null } = useCatalogActions();
     const adminMode = useCatalogAdmin()?.adminMode ?? false;
-    const { density = 'standard', showTilePrices = true } = useCatalogDisplayPreferences();
+    const { density = 'standard', showTilePrices = true } = useCatalogDisplayPreferences('density', 'showTilePrices');
     const gridMetrics = getCatalogGridMetrics(density);
     const isHandheld = useIsHandheld();
 

@@ -39,7 +39,7 @@ vi.mock('../../../../hooks', () => ({
     useMessageEvent: (_type: unknown, handler: (event: unknown) => void) => {
         mocks.handlers.push(handler);
     },
-    useNotification: () => ({ showSingleBubble: mocks.showSingleBubble, showConfirm: mocks.showConfirm }),
+    useNotificationActions: () => ({ showSingleBubble: mocks.showSingleBubble, showConfirm: mocks.showConfirm }),
     useWired: () => ({ trigger, setIntParams: mocks.setIntParams, setStringParam: mocks.setStringParam })
 }));
 

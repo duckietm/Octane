@@ -62,7 +62,7 @@ interface WiredExtraVariableViewProps
 
 export const WiredExtraVariableView: FC<WiredExtraVariableViewProps> = props =>
 {
-    const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [ variableName, setVariableName ] = useState('');
     const [ hasValue, setHasValue ] = useState(false);
     const [ availability, setAvailability ] = useState(props.availabilityRoomValue);

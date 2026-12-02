@@ -43,7 +43,7 @@ import wiredTypeIconSelector from '../../../assets/images/wired/type/icon_select
 import wiredTypeIconTrigger from '../../../assets/images/wired/type/icon_trigger.png';
 import wiredTypeIconVariable from '../../../assets/images/wired/type/icon_variable.png';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../common';
-import { useNotification, useWired, useWiredTools } from '../../../hooks';
+import { useNotificationActions, useWired, useWiredTools } from '../../../hooks';
 import { WiredFurniSelectorView } from './WiredFurniSelectorView';
 import { finalizeWiredVariablePickers } from './WiredVariablePickerHistory';
 import { BaseButton } from '../../../common/BaseButton';
@@ -148,12 +148,30 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
         furniIds2 = null,
         pasteIntoMode = false,
         setPasteIntoMode = null
-    } = useWired();
-    const { roomSettings, accountPreferences } = useWiredTools();
+    } = useWired(
+        'trigger',
+        'setTrigger',
+        'setIntParams',
+        'setStringParam',
+        'setFurniIds',
+        'furniIds',
+        'setAllowsFurni',
+        'saveWired',
+        'saveWiredAndKeepOpen',
+        'clipboardEntry',
+        'copyWiredToClipboard',
+        'pasteWiredFromClipboard',
+        'resetWiredToDefault',
+        'clearWiredPicks',
+        'furniIds2',
+        'pasteIntoMode',
+        'setPasteIntoMode'
+    );
+    const { roomSettings, accountPreferences } = useWiredTools('roomSettings', 'accountPreferences');
     const roomPicking = useHandheldRoomPickStore((state) => state.picking);
     const endRoomPick = useHandheldRoomPickStore((state) => state.end);
     const isHandheld = useIsHandheld();
-    const { showSingleBubble = null, showConfirm = null, simpleAlert = null } = useNotification();
+    const { showSingleBubble = null, showConfirm = null, simpleAlert = null } = useNotificationActions();
     // Official determineActiveWiredStyle(): the proto furni force their own look, the rest wear the user's pick.
     const wiredStyle = resolveWiredStyle(accountPreferences?.wiredStyle, furniClassName);
     const styleTokens = WIRED_STYLE_TOKENS[wiredStyle];

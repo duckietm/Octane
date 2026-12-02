@@ -48,7 +48,7 @@ vi.mock('../../../../hooks', () => ({
     useMessageEvent: (_eventType: unknown, handler: (event: any) => void) => {
         mocks.messageHandler = handler;
     },
-    useNotification: () => ({ simpleAlert: mocks.simpleAlert }),
+    useNotificationActions: () => ({ simpleAlert: mocks.simpleAlert }),
     useRoom: () => ({ roomSession: { roomId: 42 }, roomBackgroundColor: 0x123456 }),
     useUiEvent: (_types: string[], handler: (event: { type: string }) => void) => {
         mocks.uiHandler = handler;

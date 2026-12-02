@@ -13,7 +13,7 @@ export const WiredActionSetFurniStateToView: FC<{}> = (props) => {
     const [directionFlag, setDirectionFlag] = useState(0);
     const [positionFlag, setPositionFlag] = useState(0);
     const [altitudeFlag, setAltitudeFlag] = useState(0);
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [furniSource, setFurniSource] = useState<number>(() => slotFurniSource(trigger));
 
     // Official layout: [state, direction, position, altitude]; the furni source is the official slot.

@@ -15,7 +15,7 @@ import {
     validateReason,
     validateRoomSettings
 } from '../../api';
-import { useNotification } from '../notification';
+import { useNotificationActions } from '../notification';
 import { useHousekeepingStore } from './useHousekeepingStore';
 
 const SUCCESS_KEY = 'housekeeping.action.success';
@@ -101,8 +101,17 @@ const validationOr = (key: HousekeepingErrorKey, markDone: (e: string | null, s:
  */
 export const useHousekeepingActions = () => {
     const { selectedUser, selectedRoom, markActionPending, markActionDone, setSelectedUser, setSelectedRoom, recordActionMetric, revealPassword } =
-        useHousekeepingStore();
-    const { showSingleBubble } = useNotification();
+        useHousekeepingStore(
+            'selectedUser',
+            'selectedRoom',
+            'markActionPending',
+            'markActionDone',
+            'setSelectedUser',
+            'setSelectedRoom',
+            'recordActionMetric',
+            'revealPassword'
+        );
+    const { showSingleBubble } = useNotificationActions();
     // Stable closure-bound runner so every action below stays a
     // one-liner: only the runner thunk + a per-action telemetry
     // label change per call site. The label keys into the metrics

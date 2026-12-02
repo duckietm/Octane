@@ -16,7 +16,7 @@ export interface ActiveFriendRequest {
  */
 export const useFriendRequestState = () => {
     const [activeRequests, setActiveRequests] = useState<ActiveFriendRequest[]>([]);
-    const { requests = [], dismissedRequestIds = [] } = useFriends();
+    const { requests = [], dismissedRequestIds = [] } = useFriends('requests', 'dismissedRequestIds');
 
     const displayedRequests = useMemo(
         () => activeRequests.filter((entry) => dismissedRequestIds.indexOf(entry.request.requesterUserId) === -1),

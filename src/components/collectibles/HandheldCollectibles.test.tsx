@@ -52,7 +52,7 @@ vi.mock('../../common/draggable-window', () => ({
 
 const notification = { simpleAlert: vi.fn(), showConfirm: vi.fn() };
 
-vi.mock('../../hooks/notification', () => ({ useNotification: () => notification }));
+vi.mock('../../hooks/notification', () => ({ useNotificationActions: () => notification }));
 vi.mock('../../hooks/inventory/useInventoryFurni', () => ({
     useInventoryFurni: () => ({
         groupItems: [

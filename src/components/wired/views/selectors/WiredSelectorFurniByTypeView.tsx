@@ -13,7 +13,7 @@ export const WiredSelectorFurniByTypeView: FC<{}> = () => {
     const [furniSource, setFurniSource] = useState(100);
 
     // Official layout: [match state], the picked furni (the types) in the official source slot.
-    const { trigger = null, setIntParams, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
 
     useEffect(() => {
         if (!trigger) return;

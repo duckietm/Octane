@@ -1,6 +1,6 @@
 import { GetConfiguration, GetLocalizationManager, GetSessionDataManager, TranslationLanguagesEvent, TranslationLanguagesRequestComposer, TranslationResultEvent, TranslationTextRequestComposer } from '@octane/renderer';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { registerSharedHook, useSharedHook, useSharedHookFields } from '@/state/useSharedHook';
 import { LocalStorageKeys, SendMessageComposer, setActiveTextLocale } from '../../api';
 import { parseJsonDocument } from '../../json/JsonDocumentParser';
 import { useMessageEvent } from '../events';
@@ -647,58 +647,44 @@ const useTranslationStore = () =>
 
 export const useTranslationState = () =>
 {
-    const {
-        settings,
-        supportedLanguages,
-        availableTextLocales,
-        languagesLoading,
-        languagesLoaded,
-        localizationTextsLoading,
-        lastIncomingLanguage,
-        lastOutgoingLanguage,
-        lastError,
-        getLanguageName
-    } = useSharedHook(useTranslationStore);
-
-    return {
-        settings,
-        supportedLanguages,
-        availableTextLocales,
-        languagesLoading,
-        languagesLoaded,
-        localizationTextsLoading,
-        lastIncomingLanguage,
-        lastOutgoingLanguage,
-        lastError,
-        getLanguageName
-    };
+    return useSharedHook(useTranslationStore, (state) => ({
+        settings: state.settings,
+        supportedLanguages: state.supportedLanguages,
+        availableTextLocales: state.availableTextLocales,
+        languagesLoading: state.languagesLoading,
+        languagesLoaded: state.languagesLoaded,
+        localizationTextsLoading: state.localizationTextsLoading,
+        lastIncomingLanguage: state.lastIncomingLanguage,
+        lastOutgoingLanguage: state.lastOutgoingLanguage,
+        lastError: state.lastError,
+        getLanguageName: state.getLanguageName
+    }));
 };
 
 export const useTranslationActions = () =>
 {
-    const {
-        settings,
-        updateSettings,
-        ensureSupportedLanguagesLoaded,
-        translateText,
-        translateIncoming,
-        translateOutgoing,
-        enqueueOutgoingTranslation,
-        consumeOutgoingTranslation
-    } = useSharedHook(useTranslationStore);
-
-    return {
-        settings,
-        updateSettings,
-        ensureSupportedLanguagesLoaded,
-        translateText,
-        translateIncoming,
-        translateOutgoing,
-        enqueueOutgoingTranslation,
-        consumeOutgoingTranslation
-    };
+    return useSharedHook(useTranslationStore, (state) => ({
+        settings: state.settings,
+        updateSettings: state.updateSettings,
+        ensureSupportedLanguagesLoaded: state.ensureSupportedLanguagesLoaded,
+        translateText: state.translateText,
+        translateIncoming: state.translateIncoming,
+        translateOutgoing: state.translateOutgoing,
+        enqueueOutgoingTranslation: state.enqueueOutgoingTranslation,
+        consumeOutgoingTranslation: state.consumeOutgoingTranslation
+    }));
 };
 
-export const useTranslation = () => useSharedHook(useTranslationStore);
+export type TranslationValue = ReturnType<typeof useTranslationStore>;
+
+/**
+ * The translation store, state and actions together. Name the fields you read (`useTranslation('settings')`) and the
+ * caller re-renders only when one of them changes; without names it gets everything.
+ */
+export function useTranslation(): TranslationValue;
+export function useTranslation<K extends keyof TranslationValue>(...keys: [K, ...K[]]): Pick<TranslationValue, K>;
+export function useTranslation<K extends keyof TranslationValue>(...keys: K[]): TranslationValue | Pick<TranslationValue, K> {
+    return useSharedHookFields(useTranslationStore, keys);
+}
 
 registerSharedHook(useTranslationStore);

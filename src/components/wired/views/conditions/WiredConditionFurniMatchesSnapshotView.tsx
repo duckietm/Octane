@@ -14,7 +14,7 @@ export const WiredConditionFurniMatchesSnapshotView: FC = () => {
     const [altitudeFlag, setAltitudeFlag] = useState(0);
     // Official layout: [state, direction, position, altitude], the furni in the official source slot; the
     // quantifier is the base view's.
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [furniSource, setFurniSource] = useState<number>(() => trigger?.furniSourceTypes?.[0] ?? ((trigger?.selectedItems?.length ?? 0) > 0 ? 100 : 0));
 
     const save = () => {

@@ -17,7 +17,7 @@ export const AvatarEditorFigureSetView: FC<{
     estimateSize?: number;
 }> = (props) => {
     const { category = null, columnCount = 3, estimateSize = 50 } = props;
-    const { selectedParts = null, selectEditorPart } = useAvatarEditor();
+    const { selectedParts = null, selectEditorPart } = useAvatarEditor('selectedParts', 'selectEditorPart');
     // Phone layout: five finger-sized tiles across with room between them, scrolled by the finger (no AIR scrollbar).
     const isHandheld = useIsHandheld();
 

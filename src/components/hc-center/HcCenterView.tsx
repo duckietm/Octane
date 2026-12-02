@@ -40,8 +40,8 @@ export const HcCenterView: FC<{}> = (props) => {
     const [unclaimedGifts, setUnclaimedGifts] = useState(0);
     const [badgeCode, setBadgeCode] = useState(null);
     const { userFigure = null } = useSessionInfo();
-    const { purse = null, clubStatus = null } = usePurse();
-    const { badgeCodes = [], activate = null, deactivate = null } = useInventoryBadges();
+    const { purse = null, clubStatus = null } = usePurse('purse', 'clubStatus');
+    const { badgeCodes = [], activate = null, deactivate = null } = useInventoryBadges('badgeCodes', 'activate', 'deactivate');
 
     const getClubText = () => {
         if (purse.clubDays <= 0) return LocalizeText('purse.clubdays.zero.amount.text');

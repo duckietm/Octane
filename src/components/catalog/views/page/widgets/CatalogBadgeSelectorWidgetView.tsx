@@ -16,7 +16,7 @@ export const CatalogBadgeSelectorWidgetView: FC<CatalogBadgeSelectorWidgetViewPr
     const [searchText, setSearchText] = useState('');
     const { currentOffer = null } = useCatalogData();
     const { setPurchaseOptions = null } = useCatalogUiState();
-    const { badgeCodes = [], activate = null, deactivate = null } = useInventoryBadges();
+    const { badgeCodes = [], activate = null, deactivate = null } = useInventoryBadges('badgeCodes', 'activate', 'deactivate');
 
     const excludedBadgeCodes = useMemo(
         () =>

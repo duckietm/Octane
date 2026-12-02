@@ -3,7 +3,7 @@ import { localizeWithFallback } from '../../api';
 import { BaseButton } from '../../common/BaseButton';
 import { canTransfer } from '../../hooks/collectibles/collectibles.helpers';
 import { useCollectibles } from '../../hooks/collectibles/useCollectibles';
-import { useNotification } from '../../hooks/notification';
+import { useNotificationActions } from '../../hooks/notification';
 import silverIcon from '../../assets/images/collectibles/pursearea_mid_silver_icon.png';
 import { CollectiblesLoadingView } from './CollectiblesLoadingView';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
@@ -16,8 +16,14 @@ import { HandheldCollectiblesTransferView } from './HandheldCollectiblesTransfer
  * them.
  */
 export const CollectiblesTransferTabView: FC = () => {
-    const { transferFee = null, silver = 0, collectorWallet = '', transferPending = false, transfer = null } = useCollectibles();
-    const { showConfirm = null } = useNotification();
+    const { transferFee = null, silver = 0, collectorWallet = '', transferPending = false, transfer = null } = useCollectibles(
+        'transferFee',
+        'silver',
+        'collectorWallet',
+        'transferPending',
+        'transfer'
+    );
+    const { showConfirm = null } = useNotificationActions();
     const [recipient, setRecipient] = useState('');
     const isHandheld = useIsHandheld();
 

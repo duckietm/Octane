@@ -14,7 +14,7 @@ import { WiredExtraBaseView } from './WiredExtraBaseView';
 export const ACHIEVEMENT_ENABLER_MAX_LENGTH = 2000;
 
 export const WiredExtraAchievementEnablerView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [text, setText] = useState('');
 
     useEffect(() => {

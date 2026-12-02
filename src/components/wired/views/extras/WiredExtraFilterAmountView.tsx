@@ -24,7 +24,12 @@ const clampValue = (value: number) => {
  * [random pick]. The variable is read on the triggering holder.
  */
 export const WiredExtraFilterAmountView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setVariableIds'
+    );
     const [amount, setAmount] = useState(String(MIN_FILTER));
     const [fromVariable, setFromVariable] = useState(false);
     const [target, setTarget] = useState(TARGET_USER);

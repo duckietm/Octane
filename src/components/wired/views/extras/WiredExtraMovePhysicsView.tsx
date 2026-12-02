@@ -28,7 +28,12 @@ const normalizeSource = (value: number, options: WiredSourceOption[]) => (option
 const getFlag = (value: number) => value === 1;
 
 export const WiredExtraMovePhysicsView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes'
+    );
     const [keepAltitude, setKeepAltitude] = useState(false);
     const [moveThroughFurni, setMoveThroughFurni] = useState(false);
     const [moveThroughUsers, setMoveThroughUsers] = useState(false);

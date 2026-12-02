@@ -30,7 +30,7 @@ import {
 import homeIcon from '../../../../../assets/images/infostand/home-icon.png';
 import pencilIcon from '../../../../../assets/images/infostand/pencil-icon.png';
 import { Base, Column, Flex, LayoutAvatarImageView, LayoutBadgeImageView, Text, UserIdentityView } from '../../../../../common';
-import { useBackgroundTone, useIsUserBlocked, useMessageEvent, useOctaneEvent, useRoom } from '../../../../../hooks';
+import { useBackgroundTone, useIsUserBlocked, useMessageEvent, useOctaneEvent, useRoom, useUserDataSnapshot } from '../../../../../hooks';
 import { InfoStandBadgeSlotView } from './InfoStandBadgeSlotView';
 import { InfoStandWidgetUserRelationshipsView } from './InfoStandWidgetUserRelationshipsView';
 import { InfoStandWidgetUserTagsView } from './InfoStandWidgetUserTagsView';
@@ -62,7 +62,8 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
     const [cardBackgroundId, setCardBackgroundId] = useState<number>(null);
     const [borderId, setBorderId] = useState<number>(null);
     const [badgesRank, setBadgesRank] = useState<{ userId: number; rank: number }>(null);
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
+    const { tags: sessionTags } = useUserDataSnapshot();
     const webID = avatarInfo?.webID ?? 0;
     const packetBadgesRank = avatarInfo?.badgesRank ?? -1;
 
@@ -406,7 +407,7 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
                     <InfoStandWidgetUserRelationshipsView relationships={relationships} />
                     {GetConfigurationValue('user.tags.enabled') && (
                         <Column className="mt-1" gap={1}>
-                            <InfoStandWidgetUserTagsView tags={GetSessionDataManager().tags} />
+                            <InfoStandWidgetUserTagsView tags={sessionTags as string[]} />
                         </Column>
                     )}
                     </Fragment>

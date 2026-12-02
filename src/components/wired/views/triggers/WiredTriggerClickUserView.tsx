@@ -9,7 +9,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 export const WiredTriggerClickUserView: FC<{}> = () => {
     const [blockMenuOpen, setBlockMenuOpen] = useState(false);
     const [doNotRotate, setDoNotRotate] = useState(false);
-    const { trigger = null, setIntParams = null } = useWired();
+    const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
 
     const save = () => setIntParams([blockMenuOpen ? 1 : 0, doNotRotate ? 1 : 0]);
 

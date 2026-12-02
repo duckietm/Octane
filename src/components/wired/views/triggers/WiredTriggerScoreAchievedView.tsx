@@ -13,7 +13,7 @@ const TEAM_TYPES = [0, 1, 2, 3, 4];
 export const WiredTriggeScoreAchievedView: FC<{}> = () => {
     const [points, setPoints] = useState(1);
     const [teamType, setTeamType] = useState(0);
-    const { trigger = null, setIntParams = null } = useWired();
+    const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
 
     const save = () => setIntParams([points, teamType]);
 

@@ -6,7 +6,8 @@ const read = (path: string) => readFileSync(join(process.cwd(), path), 'utf8');
 
 const css = read('src/css/furni-editor/FurniEditorAirText.css');
 const view = read('src/components/furni-editor/FurniEditorView.tsx');
-const edit = read('src/components/furni-editor/views/FurniEditorEditView.tsx');
+// The edit view and the parts split out of it.
+const edit = read('src/components/furni-editor/views/FurniEditorEditView.tsx') + read('src/components/furni-editor/views/FurniEditorEditParts.tsx');
 
 describe('furni editor text (AIR conventions)', () => {
     it('is regular Ubuntu with pure black body text and an 11 px floor', () => {

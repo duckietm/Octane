@@ -17,7 +17,7 @@ export const WiredActionFreezeView: FC<{}> = () => {
     const [effectIndex, setEffectIndex] = useState(0);
     const [cancelOnTeleport, setCancelOnTeleport] = useState(false);
     const [userSource, setUserSource] = useState(0);
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
 
     const save = () => {
         setIntParams([effectIndex, cancelOnTeleport ? 1 : 0]);

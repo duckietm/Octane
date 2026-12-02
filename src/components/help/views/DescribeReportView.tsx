@@ -11,7 +11,7 @@ const MINIMUM_MESSAGE_LENGTH = 15;
 
 export const DescribeReportView: FC<{}> = (props) => {
     const [message, setMessage] = useState('');
-    const { activeReport = null, setActiveReport = null } = useHelp();
+    const { activeReport = null, setActiveReport = null } = useHelp('activeReport', 'setActiveReport');
     const isHandheld = useIsHandheld();
 
     const submitMessage = () => {

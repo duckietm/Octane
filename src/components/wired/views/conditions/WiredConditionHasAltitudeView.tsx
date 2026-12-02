@@ -81,7 +81,12 @@ interface WiredConditionHasAltitudeViewProps {
 export const WiredConditionHasAltitudeView: FC<WiredConditionHasAltitudeViewProps> = ({ variant = 'altitude' }) => {
     const spec = VARIANTS[variant];
 
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes'
+    );
     // The official has-altitude box: [altitude in hundredths, comparison], the furni in the official source slot.
     // Our range / property variants keep their own layout. The quantifier goes in its slot for every variant.
     const official = variant === 'altitude';

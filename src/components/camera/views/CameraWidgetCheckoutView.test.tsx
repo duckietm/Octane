@@ -42,7 +42,7 @@ vi.mock('../../../api', () => ({
 
 vi.mock('../../../hooks', () => ({
     useMessageEvent: vi.fn(),
-    useNotification: () => ({ showConfirm: vi.fn(), simpleAlert: mocks.simpleAlert }),
+    useNotificationActions: () => ({ showConfirm: vi.fn(), simpleAlert: mocks.simpleAlert }),
     usePurse: () => ({ getCurrencyAmount: () => 0 })
 }));
 

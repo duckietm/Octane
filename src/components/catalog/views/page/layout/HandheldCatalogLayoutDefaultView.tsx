@@ -56,7 +56,7 @@ const HandheldCatalogPriceView: FC<{}> = () => {
  */
 export const HandheldCatalogLayoutDefaultView: FC<CatalogLayoutProps> = ({ page = null }) => {
     const { currentOffer = null, roomPreviewer = null } = useCatalogData();
-    const { showTilePrices = true } = useCatalogDisplayPreferences();
+    const { showTilePrices = true } = useCatalogDisplayPreferences('showTilePrices');
     const [folded, setPreviewFolded] = useState(false);
     // Only a phone held upright can fold the preview away; on its side the panel has a column of its own.
     const { orientation } = useHandheldLayout();

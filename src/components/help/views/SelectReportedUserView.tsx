@@ -1,18 +1,19 @@
-import { ChatReviewSessionCreateMessageComposer, GetSessionDataManager, RoomObjectType } from '@octane/renderer';
+import { ChatReviewSessionCreateMessageComposer, RoomObjectType } from '@octane/renderer';
 import { FC, useMemo, useState } from 'react';
 import { ChatEntryType, GetRoomSession, guardianText, IReportedUser, LocalizeText, ReportState, ReportType, SendMessageComposer } from '../../../api';
 import { AutoGrid, Button, Column, Flex, LayoutAvatarImageView, LayoutGridItem, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { isGuardiansEnabled, useChatHistory, useHelp } from '../../../hooks';
+import { isGuardiansEnabled, useChatHistory, useHelp, useUserDataSnapshot } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldSelectReportedUserView } from './HandheldHelpReportSteps';
 
 export const SelectReportedUserView: FC<{}> = (props) => {
-    const { chatHistory = [] } = useChatHistory();
-    const { activeReport = null, setActiveReport = null } = useHelp();
+    const { chatHistory = [] } = useChatHistory('chatHistory');
+    const { activeReport = null, setActiveReport = null } = useHelp('activeReport', 'setActiveReport');
     // AIR bully_report: with the Guardians on, a bully report is only the user, sent for review.
     const isGuardianReport = activeReport?.reportType === ReportType.BULLY && isGuardiansEnabled();
     const isHandheld = useIsHandheld();
+    const { userId: ownUserId } = useUserDataSnapshot();
     const [selectedUserId, setSelectedUserId] = useState(() => (isGuardianReport && activeReport.reportedUserId > 0 ? activeReport.reportedUserId : -1));
 
     /** The room each user last chatted in, where the guardians read the chat log. */
@@ -33,14 +34,14 @@ export const SelectReportedUserView: FC<{}> = (props) => {
             if (
                 chat.type === ChatEntryType.TYPE_CHAT &&
                 chat.entityType === RoomObjectType.USER &&
-                chat.webId !== GetSessionDataManager().userId &&
+                chat.webId !== ownUserId &&
                 !users.has(chat.webId)
             )
                 users.set(chat.webId, { id: chat.webId, username: chat.name, look: chat.look });
         });
 
         return Array.from(users.values());
-    }, [chatHistory]);
+    }, [chatHistory, ownUserId]);
 
     const submitUser = (userId: number) => {
         if (userId <= 0) return;

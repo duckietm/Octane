@@ -26,7 +26,7 @@ export const InfoStandWidgetRentableBotView: FC<InfoStandWidgetRentableBotViewPr
         return true;
     }, [avatarInfo]);
 
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
     const drawer = useHandheldDrawer();
 
     // Official InfoStandRentableBotView: an owned bot is moved and turned like furni by whoever has rights in the

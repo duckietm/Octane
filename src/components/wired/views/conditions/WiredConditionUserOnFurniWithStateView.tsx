@@ -10,7 +10,12 @@ export const WiredConditionUserOnFurniWithStateView: FC<{}> = () =>
 {
     // As user on furni: no int params, the furni and users in the official source slots, the required state in the
     // string; the quantifier is the base view's.
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes'
+    );
     const [ furniSource, setFurniSource ] = useState<number>(() => trigger?.furniSourceTypes?.[0] ?? ((trigger?.selectedItems?.length ?? 0) > 0 ? 100 : 0));
     const [ userSource, setUserSource ] = useState<number>(() => trigger?.userSourceTypes?.[0] ?? 0);
     const [ requiredState, setRequiredState ] = useState<string>(() => trigger?.stringData ?? '');

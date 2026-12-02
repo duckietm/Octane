@@ -10,7 +10,7 @@ import {
 import { FC, useEffect, useState } from 'react';
 import { FriendlyTime, LocalizeBadgeDescription, LocalizeBadgeName, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { Button, LayoutBadgeImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
-import { useMessageEvent, useNotification } from '../../../../hooks';
+import { useMessageEvent, useNotificationActions } from '../../../../hooks';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Hint } from '../../../../common/Tooltip';
 import '../../../../css/room/RoomWidgetsSweepAir.css';
@@ -31,7 +31,7 @@ export const AchievementResolutionView: FC = () => {
     const [view, setView] = useState<ResolutionView>(null);
     const [selectedId, setSelectedId] = useState(-1);
     const [now, setNow] = useState(() => Date.now());
-    const { showConfirm = null } = useNotification();
+    const { showConfirm = null } = useNotificationActions();
 
     useMessageEvent<AchievementResolutionsMessageEvent>(AchievementResolutionsMessageEvent, (event) => {
         const parser = event.getParser();

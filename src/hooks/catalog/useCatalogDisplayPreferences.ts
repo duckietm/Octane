@@ -1,4 +1,4 @@
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import { LocalStorageKeys } from '../../api';
 import { useLocalStorage } from '../useLocalStorage';
 
@@ -29,6 +29,6 @@ const useCatalogDisplayPreferencesState = () => {
     return { density, setDensity, showTilePrices, setShowTilePrices };
 };
 
-export const useCatalogDisplayPreferences = () => useSharedHook(useCatalogDisplayPreferencesState);
+export const useCatalogDisplayPreferences = createSharedFieldsHook(useCatalogDisplayPreferencesState);
 
 registerSharedHook(useCatalogDisplayPreferencesState);

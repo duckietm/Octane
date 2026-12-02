@@ -45,7 +45,18 @@ const getArenaPreviewUrl = (arenaId: number, official: boolean) =>
  */
 export const SnowWarTeamsView: FC = () =>
 {
-    const { phase, lobbyTeams, lobbySeconds, queuePosition, queueSize, queueInfo, arenaQueuePosition, leaveQueue, selectArena, startEditing } = useSnowWar();
+    const { phase, lobbyTeams, lobbySeconds, queuePosition, queueSize, queueInfo, arenaQueuePosition, leaveQueue, selectArena, startEditing } = useSnowWar(
+        'phase',
+        'lobbyTeams',
+        'lobbySeconds',
+        'queuePosition',
+        'queueSize',
+        'queueInfo',
+        'arenaQueuePosition',
+        'leaveQueue',
+        'selectArena',
+        'startEditing'
+    );
     const [now, setNow] = useState(() => Date.now());
 
     // AIR load_ spinner clock (100 ms per frame).

@@ -55,7 +55,7 @@ vi.mock('../../common', () => ({
 
 vi.mock('../../hooks', () => ({
     useRoom: () => ({ roomSession: { hotelTimeZone: 'UTC' } }),
-    useNotification: () => ({ showConfirm: mocks.showConfirm, showSingleBubble: mocks.showSingleBubble }),
+    useNotificationActions: () => ({ showConfirm: mocks.showConfirm, showSingleBubble: mocks.showSingleBubble }),
     useWiredTools: () => ({
         accountPreferences: mocks.preferences,
         roomSettings: mocks.roomSettings,

@@ -51,7 +51,7 @@ vi.mock('../../hooks', () => ({
     useMessageEvent: (_eventType: unknown, handler: (event: any) => void) => {
         mocks.handlers.push(handler);
     },
-    useNotification: () => ({ simpleAlert: mocks.simpleAlert })
+    useNotificationActions: () => ({ simpleAlert: mocks.simpleAlert })
 }));
 
 import { searchFurnitureTypes, WiredSelfDonationView } from './WiredSelfDonationView';

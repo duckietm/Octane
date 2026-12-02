@@ -18,7 +18,7 @@ vi.mock('@octane/renderer', async (importOriginal) => ({
     }
 }));
 vi.mock('../../../../hooks', () => ({
-    useNotification: () => ({ showConfirm }),
+    useNotificationActions: () => ({ showConfirm }),
     useUiEvent: (_type: string, handler: (event: any) => void) => {
         openDelete = handler;
     }

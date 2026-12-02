@@ -64,7 +64,12 @@ const STATE_OPTIONS: Array<{ fallback: string; value: number }> = [
 ];
 
 export const WiredConditionCheckArrayView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setAllowsFurni = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setAllowsFurni = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setAllowsFurni'
+    );
     const [payload, setPayload] = useState<IWiredCheckArrayPayload>(() => parseWiredCheckArrayPayload(''));
 
     useEffect(() => {

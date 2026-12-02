@@ -22,7 +22,7 @@ const useInventoryPrefixesState = () => {
     const [activePrefix, setActivePrefix] = useState<IPrefixItem | null>(null);
     const [selectedPrefix, setSelectedPrefix] = useState<IPrefixItem | null>(null);
     const { isVisible = false, activate = null, deactivate = null } = useSharedVisibility();
-    const { isUnseen = null, resetCategory = null } = useInventoryUnseenTracker();
+    const { isUnseen = null, resetCategory = null } = useInventoryUnseenTracker('isUnseen', 'resetCategory');
 
     // This list is the short one (no catalog id, display name or price): keep what the richer list already told us
     // about the same prefix instead of dropping it.

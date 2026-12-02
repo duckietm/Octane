@@ -10,7 +10,12 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 export const WiredActionKickFromRoomView: FC<{}> = (props) => {
     const [message, setMessage] = useState('');
-    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setStringParam',
+        'setIntParams',
+        'setSourceTypes'
+    );
     /** Sit, lie down and fast walk share this window for its user source; nobody is being kicked, so
      * the message the kicked person would see has nothing to say. */
     const showMessage = trigger?.code !== WiredActionLayoutCode.USER_TARGET;

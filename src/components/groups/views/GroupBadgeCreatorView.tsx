@@ -36,7 +36,7 @@ export const GroupColorChip: FC<{ color: string; selected: boolean; onSelect: ()
 export const GroupBadgeCreatorView: FC<GroupBadgeCreatorViewProps> = (props) => {
     const { badgeParts = [], setBadgeParts = null } = props;
     const [selectedIndex, setSelectedIndex] = useState<number>(-1);
-    const { groupCustomize = null } = useGroup();
+    const { groupCustomize = null } = useGroup('groupCustomize');
     const isHandheld = useIsHandheld();
 
     const setPartProperty = (partIndex: number, property: string, value: number) => {

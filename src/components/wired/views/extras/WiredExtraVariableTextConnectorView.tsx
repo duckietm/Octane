@@ -24,7 +24,7 @@ const getLineCount = (value: string) => {
 };
 
 export const WiredExtraVariableTextConnectorView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [mappingsText, setMappingsText] = useState('');
     const [fieldId, setFieldId] = useState(0);
 

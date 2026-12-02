@@ -10,7 +10,7 @@ import {
     localizeWithFallback,
     ProcessRoomObjectOperation
 } from '../../../api';
-import { useNotification } from '../../notification';
+import { useNotificationActions } from '../../notification';
 
 const localizeText = (key: string, fallback: string): string =>
     expandLocalizedText(localizeWithFallback(key, fallback), (nested) => localizeWithFallback(nested, '') || null);
@@ -37,7 +37,7 @@ export const needsWarehouseConfirm = (
 
 /** Picking up a web api box first asks (`wiredfurni.web_api.pickup.*`); everything else goes straight through. */
 export const useFurniPickupGuard = () => {
-    const { showConfirm = null } = useNotification();
+    const { showConfirm = null } = useNotificationActions();
 
     const confirmIfWebApiBox = useCallback(
         (objectIds: number[], category: number, proceed: () => void) => {

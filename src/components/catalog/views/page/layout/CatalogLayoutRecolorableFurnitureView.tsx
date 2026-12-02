@@ -35,7 +35,7 @@ export const CatalogLayoutRecolorableFurnitureView: FC<CatalogLayoutProps> = (pr
     const { page = null } = props;
     const { currentOffer = null, roomPreviewer = null } = useCatalogData();
     const { setCurrentOffer = null, setPurchaseOptions = null } = useCatalogUiState();
-    const { isVisible: inventoryVisible = false } = useInventoryFurni();
+    const { isVisible: inventoryVisible = false } = useInventoryFurni('isVisible');
     const colors = useRecolorableColorStore((state) => state.colors);
     const setColor = useRecolorableColorStore((state) => state.setColor);
 

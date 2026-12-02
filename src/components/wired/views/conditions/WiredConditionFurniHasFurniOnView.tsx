@@ -10,7 +10,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 export const WiredConditionFurniHasFurniOnView: FC<{}> = (props) => {
     const [requireAll, setRequireAll] = useState(-1);
     // Official layout: param 0 "all", the furni in the official source slot.
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [furniSource, setFurniSource] = useState<number>(() => trigger?.furniSourceTypes?.[0] ?? ((trigger?.selectedItems?.length ?? 0) > 0 ? 100 : 0));
 
     const save = () => {

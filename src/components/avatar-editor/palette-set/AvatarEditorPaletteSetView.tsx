@@ -10,7 +10,7 @@ export const AvatarEditorPaletteSetView: FC<{
     columnCount: number;
 }> = (props) => {
     const { category = null, paletteIndex = -1, columnCount = 3 } = props;
-    const { selectedColorParts = null, selectEditorColor = null } = useAvatarEditor();
+    const { selectedColorParts = null, selectEditorColor = null } = useAvatarEditor('selectedColorParts', 'selectEditorColor');
 
     const isPartColorSelected = (partColor: IPartColor) => {
         if (

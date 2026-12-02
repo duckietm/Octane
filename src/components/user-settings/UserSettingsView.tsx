@@ -113,7 +113,12 @@ export const UserSettingsView: FC<{}> = () => {
     const [userSettings, setUserSettings] = useState<OctaneSettingsEvent>(null);
     const [catalogPlaceMultipleObjects, setCatalogPlaceMultipleObjects] = useCatalogPlaceMultipleItems();
     const [catalogSkipPurchaseConfirmation, setCatalogSkipPurchaseConfirmation] = useCatalogSkipPurchaseConfirmation();
-    const { density: catalogGridDensity, setDensity: setCatalogGridDensity, showTilePrices, setShowTilePrices } = useCatalogDisplayPreferences();
+    const { density: catalogGridDensity, setDensity: setCatalogGridDensity, showTilePrices, setShowTilePrices } = useCatalogDisplayPreferences(
+        'density',
+        'setDensity',
+        'showTilePrices',
+        'setShowTilePrices'
+    );
     const [chatWindowEnabled, setChatWindowEnabled] = useChatWindow();
     const [keyboardMovement, setKeyboardMovement] = useKeyboardMovement();
     const { updateWiredWhisperDisabled } = useWiredToolsActions();

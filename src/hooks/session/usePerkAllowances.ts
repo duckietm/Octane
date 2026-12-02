@@ -21,6 +21,6 @@ const usePerkAllowancesStore = () => {
 };
 
 /** Whether the server allows this perk (a PerkEnum code) for the logged-in user. */
-export const usePerkAllowed = (perkCode: string): boolean => useSharedHook(usePerkAllowancesStore).allowed.has(perkCode);
+export const usePerkAllowed = (perkCode: string): boolean => useSharedHook(usePerkAllowancesStore, (state) => state.allowed.has(perkCode));
 
 registerSharedHook(usePerkAllowancesStore);

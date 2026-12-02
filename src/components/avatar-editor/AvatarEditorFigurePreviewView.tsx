@@ -15,7 +15,7 @@ const AVATAR_DIRECTIONS: number = 8;
 export const AvatarEditorFigurePreviewView: FC<{ effectType?: number }> = (props) => {
     const { effectType = 0 } = props;
     const [direction, setDirection] = useState<number>(DEFAULT_DIRECTION);
-    const { getFigureString = null, gender = 'M' } = useAvatarEditor();
+    const { getFigureString = null, gender = 'M' } = useAvatarEditor('getFigureString', 'gender');
 
     // Phone layout: the same preview, on the stage card of the phone sheet (HandheldLooks.css).
     const isHandheld = useIsHandheld();

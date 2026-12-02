@@ -8,7 +8,7 @@ import { WiredTriggerBaseView } from './WiredTriggerBaseView';
 
 /** Official: no params, only the usage info; the contract comes with the transaction. */
 export const WiredTriggerTransactionCompleteView: FC = () => {
-    const { trigger = null } = useWired();
+    const { trigger = null } = useWired('trigger');
 
     return (
         <NativeTextTree>

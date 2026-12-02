@@ -14,7 +14,7 @@ interface EffectBoxConfirmViewProps {
 
 export const EffectBoxConfirmView: FC<EffectBoxConfirmViewProps> = (props) => {
     const { objectId = -1, onClose = null } = props;
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
     const isHandheld = useIsHandheld();
 
     const useProduct = () => {

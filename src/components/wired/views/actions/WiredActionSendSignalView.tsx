@@ -1,7 +1,7 @@
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredFurniType, WiredSelectionVisualizer  } from '../../../../api';
 import { Text } from '../../../../common';
-import { useNotification, useWired } from '../../../../hooks';
+import { useNotificationActions, useWired } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
 import { FURNI_SOURCES, USER_SOURCES } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
@@ -43,8 +43,16 @@ export const WiredActionSendSignalView: FC<{}> = () =>
     const [ selectionMode, setSelectionMode ] = useState<SelectionMode>('antenna');
     const highlightedIds = useRef<number[]>([]);
 
-    const { trigger = null, furniIds = [], setFurniIds = null, setFurniIds2 = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired();
-    const { showConfirm = null } = useNotification();
+    const { trigger = null, furniIds = [], setFurniIds = null, setFurniIds2 = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'furniIds',
+        'setFurniIds',
+        'setFurniIds2',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes'
+    );
+    const { showConfirm = null } = useNotificationActions();
 
     useEffect(() =>
     {

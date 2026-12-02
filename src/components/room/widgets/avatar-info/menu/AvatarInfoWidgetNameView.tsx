@@ -1,6 +1,6 @@
-import { GetSessionDataManager } from '@octane/renderer';
 import { FC, useMemo } from 'react';
 import { AvatarInfoName, MessengerFriend } from '../../../../../api';
+import { useUserDataSnapshot } from '../../../../../hooks';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { ContextMenuView } from '../../context-menu/ContextMenuView';
 
@@ -11,6 +11,7 @@ interface AvatarInfoWidgetNameViewProps {
 
 export const AvatarInfoWidgetNameView: FC<AvatarInfoWidgetNameViewProps> = (props) => {
     const { nameInfo = null, onClose = null } = props;
+    const { userId: sessionUserId } = useUserDataSnapshot();
 
     const getClassNames = useMemo(() => {
         const newClassNames: string[] = ['name-only'];
@@ -38,7 +39,7 @@ export const AvatarInfoWidgetNameView: FC<AvatarInfoWidgetNameViewProps> = (prop
             <ContextMenuView
                 category={nameInfo.category}
                 classNames={getClassNames}
-                fades={nameInfo.id !== GetSessionDataManager().userId}
+                fades={nameInfo.id !== sessionUserId}
                 objectId={nameInfo.roomIndex}
                 userType={nameInfo.userType}
                 onClose={onClose}

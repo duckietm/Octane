@@ -29,8 +29,8 @@ const MODE_MONSTER_PLANT: number = 3;
 export const AvatarInfoWidgetPetView: FC<AvatarInfoWidgetPetViewProps> = (props) => {
     const { avatarInfo = null, onClose = null } = props;
     const [mode, setMode] = useState(MODE_NORMAL);
-    const { roomSession = null } = useRoom();
-    const { openInspectionForUser, showInspectButton } = useWiredTools();
+    const { roomSession = null } = useRoom('roomSession');
+    const { openInspectionForUser, showInspectButton } = useWiredTools('openInspectionForUser', 'showInspectButton');
     const { petRespectRemaining = 0, respectPet = null } = useSessionInfo();
     const canManageAnyRoom = useHasPermission('acc_anyroomowner');
 

@@ -17,7 +17,7 @@ const clampPoints = (value: number) => (Number.isNaN(value) ? MIN_POINTS : Math.
 // official source slot and the quantifier in its slot (the base view's), plus the picked scoreboards. The user's best score across them is what
 // gets compared; a user with no entry has zero points, and a box with no scoreboard never passes.
 export const WiredConditionUserHighscorePointsView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [points, setPoints] = useState(MIN_POINTS);
     const [comparison, setComparison] = useState(WIRED_CMP_GREATER_EQUAL);
     const [userSource, setUserSource] = useState(0);

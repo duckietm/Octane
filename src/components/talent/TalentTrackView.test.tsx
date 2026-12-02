@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render } from '@testing-library/react';
+import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { PropsWithChildren } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -26,10 +26,11 @@ vi.mock('../../common', () => ({
             {children}
         </div>
     ),
-    LayoutAvatarImageView: () => <div />,
+    LayoutAvatarImageView: ({ figure }: { figure?: string }) => <div data-figure={figure} data-testid="avatar" />,
     LayoutBadgeImageView: ({ badgeCode }: { badgeCode: string }) => <div data-testid={`badge-${badgeCode}`} />
 }));
 
+import { GetEventDispatcher, GetSessionDataManager, OctaneEventType } from '@octane/renderer';
 import { TALENT_STATE_ACHIEVED, TALENT_STATE_IN_PROGRESS, TALENT_STATE_LOCKED } from '../../api';
 import { getTalentTaskInstruction, getTalentTaskRatio, TalentTrackView } from './TalentTrackView';
 
@@ -140,5 +141,42 @@ describe('TalentTrackView', () => {
     it('fills the %limit% the badge texts leave open with the task goal', () => {
         expect(getTalentTaskInstruction('ACH_GuideFeedbackGiver1', 5)).toBe('Rate 5 Helpers.');
         expect(getTalentTaskInstruction('ACH_GuideFeedbackGiver1')).toBe('Rate %limit% Helpers.');
+    });
+});
+
+describe('TalentTrackView and the signed-in player', () => {
+    it("draws the player's avatar, and the new look after a look change", () => {
+        // A dispatcher with the renderer's subscribe API and a manager whose user data snapshot is replaced on a change.
+        const listeners = new Map<string, Set<() => void>>();
+        const dispatcher = {
+            subscribe: (type: string, callback: () => void) => {
+                if (!listeners.has(type)) listeners.set(type, new Set());
+                listeners.get(type).add(callback);
+
+                return () => listeners.get(type)?.delete(callback);
+            }
+        };
+        let userData = { figure: 'hd-180-1' };
+        const originalDispatcher = vi.mocked(GetEventDispatcher).getMockImplementation();
+        const originalManager = vi.mocked(GetSessionDataManager).getMockImplementation();
+
+        vi.mocked(GetEventDispatcher).mockImplementation(() => dispatcher as unknown as ReturnType<typeof GetEventDispatcher>);
+        vi.mocked(GetSessionDataManager).mockImplementation(() => ({ getUserDataSnapshot: () => userData }) as unknown as ReturnType<typeof GetSessionDataManager>);
+
+        try {
+            const { getAllByTestId } = renderTrack();
+            const figures = () => getAllByTestId('avatar').map((avatar) => avatar.getAttribute('data-figure'));
+
+            expect(figures()).toContain('hd-180-1');
+
+            userData = { figure: 'hd-190-2.ch-210-66' };
+            act(() => listeners.get(OctaneEventType.SESSION_DATA_UPDATED)?.forEach((callback) => callback()));
+
+            expect(figures()).toContain('hd-190-2.ch-210-66');
+            expect(figures()).not.toContain('hd-180-1');
+        } finally {
+            vi.mocked(GetEventDispatcher).mockImplementation(originalDispatcher);
+            vi.mocked(GetSessionDataManager).mockImplementation(originalManager);
+        }
     });
 });

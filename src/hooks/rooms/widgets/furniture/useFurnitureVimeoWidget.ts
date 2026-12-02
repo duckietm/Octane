@@ -25,7 +25,7 @@ const useFurnitureVimeoWidgetState = () => {
     const [category, setCategory] = useState(-1);
     const [videoId, setVideoId] = useState(0);
     const objectIdRef = useRef(-1);
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
 
     const canEdit = !!roomSession && (roomSession.isRoomOwner || roomSession.controllerLevel >= RoomControllerLevel.GUEST || IsAnyRoomController());
 

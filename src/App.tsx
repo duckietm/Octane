@@ -27,7 +27,7 @@ import { LoadingView } from './components/loading/LoadingView';
 import { LoginView } from './components/login/LoginView';
 import { MainView } from './components/MainView';
 import { ReconnectView } from './components/reconnect/ReconnectView';
-import { ClearStoredChatHistory, getConnectionFailureAction, getDisconnectReasonKey, shouldClearLoginAfterDisconnect, useConnectionState, useDevicePixelRatio, useMessageEvent, useOctaneEvent } from './hooks';
+import { ClearStoredChatHistory, getConnectionFailureAction, getDisconnectReasonKey, shouldClearLoginAfterDisconnect, useConnectionState, useDevicePixelRatio, useMessageEvent, useOctaneEvent, useSessionLifecycle } from './hooks';
 import { getRoomRenderResolution, isRoomCovered, readHandheldRoomMaxFps, RoomDrawGate } from './api/handheld/handheldRoomRendering';
 import { isHandheldActive, useHandheldStore } from './state/handheldStore';
 import { SharedHookRegistry } from './state/useSharedHook';
@@ -73,6 +73,8 @@ const hasRememberLogin = (): boolean => !!GetRememberLogin();
 
 export const App: FC<{}> = (props) => {
     const connectionState = useConnectionState();
+    // Ends a player's session (logout, connection closed for good, another player) for every module that keeps state.
+    useSessionLifecycle();
     const devicePixelRatio = useDevicePixelRatio();
     const [isReady, setIsReady] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');

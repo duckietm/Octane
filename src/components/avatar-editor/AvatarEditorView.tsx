@@ -22,7 +22,7 @@ import wardrobeHangerSrc from '../../assets/images/avatareditor/wardrobe-hanger.
 import mainNftSrc from '../../assets/images/wardrobe/nft.png';
 import mainPetsSrc from '../../assets/images/wardrobe/pets.png';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardTabsItemView, OctaneCardTabsView, OctaneCardView } from '../../common';
-import { useAvatarEditor, useAvatarEffects, useHotLooks, useNftWardrobe } from '../../hooks';
+import { useAvatarEditor, useAvatarEffects, useHotLooks, useNftWardrobe, useUserDataSnapshot } from '../../hooks';
 import { AvatarEditorEffectsView } from './AvatarEditorEffectsView';
 import { AvatarEditorFigurePreviewView } from './AvatarEditorFigurePreviewView';
 import { AvatarEditorHotLooksView } from './AvatarEditorHotLooksView';
@@ -83,6 +83,7 @@ export const AvatarEditorView: FC<{}> = (props) => {
     // Phone layout: the editor is a sheet in the phone's own look (HandheldSheetFrame) instead of the AIR window; the
     // wardrobe takes the place of the part grid there, so it starts closed and is opened from the header.
     const isHandheld = useIsHandheld();
+    const { userName } = useUserDataSnapshot();
     const [isHandheldWardrobeOpen, setIsHandheldWardrobeOpen] = useState(false);
     // Effect picked in the effects tab; null until the user picks one.
     const [effectSelection, setEffectSelection] = useState<number>(null);
@@ -100,7 +101,20 @@ export const AvatarEditorView: FC<{}> = (props) => {
         randomizeCurrentFigure = null,
         getFigureString = null,
         getValidFigureString = null
-    } = useAvatarEditor();
+    } = useAvatarEditor(
+        'setIsVisible',
+        'clothingChangeData',
+        'setClothingChangeData',
+        'avatarModels',
+        'activeModelKey',
+        'setActiveModelKey',
+        'loadAvatarData',
+        'getFigureStringWithFace',
+        'gender',
+        'randomizeCurrentFigure',
+        'getFigureString',
+        'getValidFigureString'
+    );
 
     const isPetsOpen = activeModelKey === AvatarEditorFigureCategory.PETS;
     const isNftOpen = activeModelKey === AvatarEditorFigureCategory.NFT;
@@ -287,8 +301,8 @@ export const AvatarEditorView: FC<{}> = (props) => {
                         }}
                     >
                         <div className="octane-handheld-looks__layout">
-                            <section className="octane-handheld-looks__stage" aria-label={GetSessionDataManager().userName}>
-                                <span className="octane-handheld-looks__name">{GetSessionDataManager().userName}</span>
+                            <section className="octane-handheld-looks__stage" aria-label={userName}>
+                                <span className="octane-handheld-looks__name">{userName}</span>
                                 <AvatarEditorFigurePreviewView effectType={effectSelection ?? 0} />
                                 {isNftOpen && <AvatarEditorNftOutfitInfoView outfit={nftWardrobe.selectedOutfit} />}
                                 {!clothingChangeData && !isNftOpen && (
@@ -327,7 +341,7 @@ export const AvatarEditorView: FC<{}> = (props) => {
                 <OctaneCardContentView className="octane-avatar-editor-content">
                     <div className="octane-avatar-editor-stage">
                         <div className="octane-avatar-editor-nameplate">
-                            <span>{GetSessionDataManager().userName}</span>
+                            <span>{userName}</span>
                         </div>
                         <div className="octane-avatar-editor-tab-row">
                             <OctaneCardTabsView classNames={['avatar-editor-tabs']}>

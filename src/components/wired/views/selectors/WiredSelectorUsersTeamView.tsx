@@ -11,7 +11,7 @@ const TEAM_TYPES = [1, 2, 3, 4];
 
 export const WiredSelectorUsersTeamView: FC<{}> = () => {
     const [teamType, setTeamType] = useState(0);
-    const { trigger = null, setIntParams = null } = useWired();
+    const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
 
     useEffect(() => {
         if (!trigger) return;

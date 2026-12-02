@@ -10,7 +10,7 @@ export const InventoryPetItemView: FC<PropsWithChildren<{ petItem: IPetItem }>> 
     const { petItem = null, children = null, ...rest } = props;
     const [isMouseDown, setMouseDown] = useState(false);
     const { selectedPet = null, setSelectedPet = null } = useInventoryPets();
-    const { isUnseen } = useInventoryUnseenTracker();
+    const { isUnseen } = useInventoryUnseenTracker('isUnseen');
     const unseen = isUnseen(UnseenItemCategory.PET, petItem.petData.id);
 
     const onMouseEvent = (event: MouseEvent) => {

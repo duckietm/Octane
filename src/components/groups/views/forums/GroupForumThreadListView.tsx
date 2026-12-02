@@ -74,7 +74,7 @@ interface GroupForumThreadListViewProps {
 
 export const GroupForumThreadListView: FC<GroupForumThreadListViewProps> = ({ forumData, groupId, pageIndex, reloadKey = 0, getLastReadMessageIndex, onLeave, onNewThread, onOpenThread, onPageChange, activeThreadId = 0 }) => {
     const [threads, setThreads] = useState<GuildForumThread[]>([]);
-    const { report = null } = useHelp();
+    const { report = null } = useHelp('report');
     const canModerate = forumData.canModerate;
     const isStaff = forumData.isStaff;
     // ThreadListView: moderators and Hotel staff get working lock, pin and hide buttons.

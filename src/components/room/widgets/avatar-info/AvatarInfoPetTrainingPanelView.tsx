@@ -34,7 +34,7 @@ export const AvatarInfoPetTrainingPanelView: FC<{ /** Phone layout: back to the 
     const [cooling, setCooling] = useState(false);
     const coolingTimer = useRef<number | null>(null);
     const { chatStyleId = 0 } = useSessionInfo();
-    const { roomSession = null } = useRoom();
+    const { roomSession = null } = useRoom('roomSession');
 
     useMessageEvent<PetTrainingPanelMessageEvent>(PetTrainingPanelMessageEvent, (event) => {
         const parser = event.getParser();

@@ -18,7 +18,7 @@ import {
     UnseenItemCategory
 } from '../../../../api';
 import { LayoutBadgeImageView } from '../../../../common';
-import { useInventoryBadges, useInventoryUnseenTracker, useNotification } from '../../../../hooks';
+import { useInventoryBadges, useInventoryUnseenTracker, useNotificationActions } from '../../../../hooks';
 import { OctaneButton } from '../../../../layout';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldInventoryAction, HandheldInventorySelectionView } from '../HandheldInventorySelectionView';
@@ -86,9 +86,23 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
         setSelectedBadgeCode = null,
         activate = null,
         deactivate = null
-    } = useInventoryBadges();
-    const { isUnseen = null, removeUnseen = null } = useInventoryUnseenTracker();
-    const { showConfirm = null } = useNotification();
+    } = useInventoryBadges(
+        'badgeCodes',
+        'activeBadgeCodes',
+        'selectedBadgeCode',
+        'isWearingBadge',
+        'canWearBadges',
+        'toggleBadge',
+        'getBadgeId',
+        'setBadgeAtSlot',
+        'removeBadge',
+        'reorderBadges',
+        'setSelectedBadgeCode',
+        'activate',
+        'deactivate'
+    );
+    const { isUnseen = null, removeUnseen = null } = useInventoryUnseenTracker('isUnseen', 'removeUnseen');
+    const { showConfirm = null } = useNotificationActions();
     const isHandheld = useIsHandheld();
     const [isDragOverInventory, setIsDragOverInventory] = useState(false);
     const [isDraggingFromActive, setIsDraggingFromActive] = useState(false);

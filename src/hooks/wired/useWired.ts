@@ -34,7 +34,7 @@ import {
     WiredVariableDefinition
 } from '@octane/renderer';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import {
     GetRoomSession,
     IsOwnerOfFloorFurniture,
@@ -60,7 +60,7 @@ import {
     withTriggerableData
 } from '../../api';
 import { useMessageEvent, useOctaneEvent } from '../events';
-import { useNotification } from '../notification';
+import { useNotificationActions } from '../notification';
 import { useLiveState } from '../useLiveState';
 import { useWiredTools } from '../wired-tools/useWiredTools';
 
@@ -93,8 +93,8 @@ export const useWiredState = () => {
     // A view's own test for a floor furni pick, next to the interaction names.
     const [allowedFurniCheck, setAllowedFurniCheckState] = useState<WiredFurniPickCheck | null>(null);
     const setAllowedFurniCheck = useCallback((check: WiredFurniPickCheck | null) => setAllowedFurniCheckState(() => check), []);
-    const { showConfirm = null, simpleAlert = null, showSingleBubble = null } = useNotification();
-    const { requestUserVariables = null, roomSettings = null } = useWiredTools();
+    const { showConfirm = null, simpleAlert = null, showSingleBubble = null } = useNotificationActions();
+    const { requestUserVariables = null, roomSettings = null } = useWiredTools('requestUserVariables', 'roomSettings');
     // The quick menu's clipboard: one entry per holder and code, kept for the session.
     const [clipboard, setClipboard] = useState<Map<string, WiredClipboardEntry>>(() => new Map());
     // "Save without closing": the next save success leaves the window open.
@@ -764,6 +764,6 @@ export const useWiredState = () => {
     };
 };
 
-export const useWired = () => useSharedHook(useWiredState);
+export const useWired = createSharedFieldsHook(useWiredState);
 
 registerSharedHook(useWiredState);

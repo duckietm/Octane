@@ -29,7 +29,12 @@ const normalizeLevel = (value: number): number => (Number.isInteger(value) && va
 
 /** Official: [level], the message as typed (one line, 400 characters); the user source is the official slot. */
 export const WiredActionWriteToLogsView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes'
+    );
     const [message, setMessage] = useState('');
     const [level, setLevel] = useState(DEFAULT_LEVEL);
     const [userSource, setUserSource] = useState(0);

@@ -1,8 +1,7 @@
-import { GetSessionDataManager } from '@octane/renderer';
 import { FC, useEffect } from 'react';
 import { FaVolumeMute, FaVolumeUp } from 'react-icons/fa';
 import { LocalizeText } from '../../api';
-import { useSoundboard } from '../../hooks';
+import { useSoundboard, useUserDataSnapshot } from '../../hooks';
 import { SOUNDBOARD_FEED_DURATION_MS, SoundboardFeedEntry, useSoundboardFeedStore } from '../../hooks/soundboard/soundboardFeedStore';
 import { BaseButton } from '../../common/BaseButton';
 import { Hint } from '../../common/Tooltip';
@@ -56,8 +55,8 @@ export const SoundboardFeedItemView: FC<SoundboardFeedItemViewProps> = ({ entry,
 /** Who played what, stacked at the side of the room instead of in room chat. */
 export const SoundboardFeedView: FC<{}> = () => {
     const entries = useSoundboardFeedStore((state) => state.entries);
-    const { silenceUser } = useSoundboard();
-    const ownUserId = GetSessionDataManager().userId;
+    const { silenceUser } = useSoundboard('silenceUser');
+    const { userId: ownUserId } = useUserDataSnapshot();
 
     if (!entries.length) return null;
 

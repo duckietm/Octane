@@ -1,8 +1,15 @@
+import { onSessionReset } from '../octane/session/SessionLifecycle';
+
 // SnowWar leaves the player's room when the game center opens (VisitDesktop ->
 // removeSession), and the server's rejoin-previous-room packet carries no room
 // id, so the client has to remember which room to return to itself. We capture
 // it just before the room is dropped and consume it when SnowWar exits.
 let previousRoomId: number | null = null;
+
+// The room to go back to belongs to the player who left it.
+onSessionReset(() => {
+    previousRoomId = null;
+});
 
 export const setSnowWarReturnRoom = (roomId: number | null): void =>
 {

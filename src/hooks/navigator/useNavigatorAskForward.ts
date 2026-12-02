@@ -2,7 +2,7 @@ import { GetGuestRoomMessageComposer, GetGuestRoomResultEvent } from '@octane/re
 import { useCallback, useRef } from 'react';
 import { LocalizeText, localizeWithFallback, SendMessageComposer, TryVisitRoom } from '../../api';
 import { useMessageEvent } from '../events';
-import { useNotification } from '../notification';
+import { useNotificationActions } from '../notification';
 
 /** AIR HabboNewNavigator `ask_forward`: the room id of `navigator/ask_forward/<id>`, or 0 for anything else. */
 export const askForwardRoomId = (value: string): number => {
@@ -19,7 +19,7 @@ export const askForwardRoomId = (value: string): number => {
 export const useNavigatorAskForward = () => {
     // The room a link asked about, until its room info arrives.
     const pendingRoomId = useRef(0);
-    const { showConfirm = null } = useNotification();
+    const { showConfirm = null } = useNotificationActions();
 
     const askForward = useCallback((roomId: number) => {
         if (!(roomId > 0)) return;

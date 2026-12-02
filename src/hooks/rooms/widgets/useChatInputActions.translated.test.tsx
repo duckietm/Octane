@@ -9,7 +9,7 @@ const state = vi.hoisted(() => ({
     pending: new Map<string, (value: { translatedText: string }) => void>()
 }));
 
-vi.mock('../../notification', () => ({ useNotification: () => ({}) }));
+vi.mock('../../notification', () => ({ useNotificationActions: () => ({}) }));
 vi.mock('../../translation', () => ({
     useTranslation: () => ({
         settings: { enabled: true },

@@ -30,7 +30,7 @@ const nux = vi.hoisted(() => ({
 vi.mock('../../hooks', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
     useNuxDialogs: () => nux.dialogs,
-    useNotification: () => ({ showConfirm: nux.showConfirm }),
+    useNotificationActions: () => ({ showConfirm: nux.showConfirm }),
     useHelpBubbles: () => ({ current: null, isLast: true, closeBubble: vi.fn(), skipBubble: vi.fn() })
 }));
 vi.mock('@octane/renderer', async (importOriginal) => ({ ...(await importOriginal<Record<string, unknown>>()), CreateLinkEvent: nux.createLinkEvent }));

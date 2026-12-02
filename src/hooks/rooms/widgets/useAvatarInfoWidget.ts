@@ -61,9 +61,9 @@ const useAvatarInfoWidgetState = () => {
     // AIR keeps the last rentable bot it showed (class_2504) after its menu closes, so the server's
     // BotForceOpenContextMenu can reopen it and BotSkillListUpdate can refresh it.
     const lastRentableBot = useRef<AvatarInfoRentableBot>(null);
-    const { friends = [] } = useFriends();
-    const { selectObjectForWired = null } = useWired();
-    const { roomSession = null } = useRoom();
+    const { friends = [] } = useFriends('friends');
+    const { selectObjectForWired = null } = useWired('selectObjectForWired');
+    const { roomSession = null } = useRoom('roomSession');
 
     const clearPendingAvatarInfo = () => {
         // Any other selection, or none, drops the pet whose info is still on its way: its late reply used to replace

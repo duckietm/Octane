@@ -47,7 +47,16 @@ export const WiredActionFurniToFurniView: FC<{}> = () => {
 
     const highlightedIds = useRef<number[]>([]);
 
-    const { trigger = null, furniIds = [], setFurniIds, setFurniIds2, setIntParams, setStringParam, setSourceTypes, setAllowsFurni } = useWired();
+    const { trigger = null, furniIds = [], setFurniIds, setFurniIds2, setIntParams, setStringParam, setSourceTypes, setAllowsFurni } = useWired(
+        'trigger',
+        'furniIds',
+        'setFurniIds',
+        'setFurniIds2',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes',
+        'setAllowsFurni'
+    );
 
     // AIR tints by pick list: the furni to move (stuffIds) the first tint, the targets (stuffIds2) the blue one.
     const syncHighlights = useCallback((nextMoveIds: number[], nextTargetIds: number[]) => {

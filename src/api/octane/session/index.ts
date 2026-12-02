@@ -20,3 +20,4 @@ export * from './IsPlayTestRestricted';
 export * from './IsRidingHorse';
 export * from './StartRoomSession';
 export * from './VisitDesktop';
+export * from './SessionLifecycle';

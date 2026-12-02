@@ -5,8 +5,14 @@ import { addSinglePetItem, IPetItem, mergePetFragments, processPetFragment, remo
 import { useMessageEvent } from '../events';
 import { useSharedVisibility } from '../useSharedVisibility';
 import { useInventoryUnseenTracker } from './useInventoryUnseenTracker';
+import { onSessionReset } from '../../api/octane/session/SessionLifecycle';
 
 let petMsgFragments: Map<number, PetData>[] = null;
+
+// A pet list half received when the session ended is never completed: the next session starts a new one.
+onSessionReset(() => {
+    petMsgFragments = null;
+});
 
 const useInventoryPetsState = () => {
     const [needsUpdate, setNeedsUpdate] = useState(true);
@@ -15,7 +21,7 @@ const useInventoryPetsState = () => {
     const [petItems, setPetItems] = useState<IPetItem[]>([]);
     const [selectedPet, setSelectedPet] = useState<IPetItem>(null);
     const { isVisible = false, activate = null, deactivate = null } = useSharedVisibility();
-    const { isUnseen = null, resetCategory = null } = useInventoryUnseenTracker();
+    const { isUnseen = null, resetCategory = null } = useInventoryUnseenTracker('isUnseen', 'resetCategory');
 
     useMessageEvent<PetInventoryEvent>(PetInventoryEvent, (event) => {
         const parser = event.getParser();

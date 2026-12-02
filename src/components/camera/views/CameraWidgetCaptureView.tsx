@@ -2,7 +2,7 @@ import { CreateLinkEvent, GetRenderer, GetRoomEngine, OctaneTexture, TextureUtil
 import { FC, useEffect, useRef } from 'react';
 import { blitRoomCanvasToViewfinder, CameraPicture, CaptureCameraRenderMessage, GetCameraRenderMode, GetRoomSession, getViewfinderRoomFrame, LocalizeText, NotificationAlertType, PlaySound, SoundNames } from '../../../api';
 import { Column, DraggableWindow } from '../../../common';
-import { useCamera, useNotification, useRoom } from '../../../hooks';
+import { useCamera, useNotificationActions, useRoom } from '../../../hooks';
 import { getNextEmptyCameraSlot, willFillLastCameraSlot } from '../CameraAirUtilities';
 import { CameraCenteredText, CameraNativeText } from './CameraNativeText';
 import { BaseButton } from '../../../common/BaseButton';
@@ -11,6 +11,7 @@ import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { HANDHELD_PAN_ONLY_SCALE } from '../../../api/handheld/handheldWindowFit';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldCameraCaptureView } from './HandheldCameraCaptureView';
+import { onSessionReset } from '../../../api/octane/session/SessionLifecycle';
 
 export interface CameraWidgetCaptureViewProps {
     onClose: () => void;
@@ -23,6 +24,11 @@ const AIR_FALLBACK_FRAME_INTERVAL: number = 100;
 const ROOM_STREAM_FRAME_RATE: number = 60;
 let hasShownFullRollAlert: boolean = false;
 
+// The full-roll alert is shown once per session.
+onSessionReset(() => {
+    hasShownFullRollAlert = false;
+});
+
 export const CameraWidgetCaptureView: FC<CameraWidgetCaptureViewProps> = (props) => {
     const { onClose = null, onEdit = null, onDelete = null } = props;
     const {
@@ -33,8 +39,8 @@ export const CameraWidgetCaptureView: FC<CameraWidgetCaptureViewProps> = (props)
         activePictureSlotIndex = 0,
         setActivePictureSlotIndex = null
     } = useCamera();
-    const { simpleAlert = null } = useNotification();
-    const { roomBackgroundColor = 0 } = useRoom();
+    const { simpleAlert = null } = useNotificationActions();
+    const { roomBackgroundColor = 0 } = useRoom('roomBackgroundColor');
     // On a phone the same viewfinder, shutter and roll are laid out by HandheldCameraCaptureView.
     const isHandheld = useIsHandheld();
     const elementRef = useRef<HTMLCanvasElement>(null);

@@ -8,7 +8,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 export const WiredSelectorUsersByActionView: FC<{}> = () => {
     const [choice, setChoice] = useState<WiredUserActionChoice>(() => readWiredUserAction([], ''));
-    const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
 
     useEffect(() => {
         if (!trigger) return;

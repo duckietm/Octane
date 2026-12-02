@@ -9,7 +9,7 @@ import { useFriends } from '../../friends';
  * (via `setDismissedRequestIds`), so this hook is a thin adapter.
  */
 export const useFriendRequestActions = () => {
-    const { setDismissedRequestIds = null } = useFriends();
+    const { setDismissedRequestIds = null } = useFriends('setDismissedRequestIds');
 
     return {
         hideFriendRequest: (userId: number): void => {

@@ -2,7 +2,7 @@ import { FC, useEffect } from 'react';
 import { localizeWithFallback, NotificationAlertType } from '../../../../api';
 import { WIRED_LINK_FALLBACKS } from '../../../../api/wired/WiredLink';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-import { useNotification } from '../../../../hooks';
+import { useNotificationActions } from '../../../../hooks';
 import { useWiredLinkEvents, useWiredLinkStore } from '../../../../hooks/rooms/widgets/useWiredLinkState';
 import { WiredLinkConnectionsView } from './WiredLinkConnectionsView';
 import { WiredLinkView } from './WiredLinkView';
@@ -18,7 +18,7 @@ export const WiredLinkWidgetView: FC<{}> = () =>
     const isOpen = useWiredLinkStore(state => state.isOpen);
     const hasConnections = useWiredLinkStore(state => (state.connections !== null));
     const showReceiveLocalInfo = useWiredLinkStore(state => state.showReceiveLocalInfo);
-    const { simpleAlert } = useNotification();
+    const { simpleAlert } = useNotificationActions();
 
     // AIR WiredLinkView.showReceiveLocalInfo: receiving locally without a network is explained once.
     useEffect(() =>

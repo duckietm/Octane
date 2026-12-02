@@ -10,7 +10,7 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { localizeWithFallback, NotificationBubbleType, SendMessageComposer, sortDailyTasks } from '../../api';
 import { useMessageEvent } from '../events';
-import { useNotification } from '../notification';
+import { useNotificationActions } from '../notification';
 
 /** The official controller throttles list requests to one every ten seconds. */
 export const DAILY_TASKS_REQUEST_TIMEOUT_MS = 10000;
@@ -22,7 +22,7 @@ const DAILY_TASKS_LINK = 'dailytasks/open';
 const useDailyTasksState = () => {
     const [tasks, setTasks] = useState<DailyTaskData[]>([]);
     const lastRequestRef = useRef(0);
-    const { showSingleBubble = null } = useNotification();
+    const { showSingleBubble = null } = useNotificationActions();
 
     const requestTasks = useCallback((force: boolean = false) => {
         const now = Date.now();

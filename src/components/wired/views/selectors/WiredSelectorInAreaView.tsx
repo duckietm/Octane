@@ -20,7 +20,7 @@ export const WiredSelectorInAreaView: FC<{}> = () => {
     const [areaHeight, setAreaHeight] = useState(0);
     const [isActive, setIsActive] = useState(false);
     const [isSelecting, setIsSelecting] = useState(false);
-    const { trigger = null, setIntParams } = useWired();
+    const { trigger = null, setIntParams } = useWired('trigger', 'setIntParams');
     const startRoomPick = useHandheldRoomPickStore((state) => state.start);
     const stopRoomPick = useHandheldRoomPickStore((state) => state.stop);
 

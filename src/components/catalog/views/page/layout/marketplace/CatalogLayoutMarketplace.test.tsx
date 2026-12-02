@@ -64,7 +64,7 @@ vi.mock('../../../../../../hooks', () => ({
     useMessageEvent: (type: { eventName: string }, handler: (event: any) => void) => {
         mocks.handlers.set(type.eventName, handler);
     },
-    useNotification: () => ({ showConfirm: mocks.showConfirm, simpleAlert: mocks.simpleAlert }),
+    useNotificationActions: () => ({ showConfirm: mocks.showConfirm, simpleAlert: mocks.simpleAlert }),
     usePurse: () => ({ getCurrencyAmount: () => 1000 })
 }));
 

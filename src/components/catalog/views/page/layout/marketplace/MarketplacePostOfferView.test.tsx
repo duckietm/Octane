@@ -94,7 +94,7 @@ vi.mock('../../../../../../hooks', () => ({
     useUiEvent: (_type: unknown, handler: (event: any) => void) => {
         mocks.uiHandler = handler;
     },
-    useNotification: () => ({ showConfirm: mocks.showConfirm, simpleAlert: mocks.simpleAlert })
+    useNotificationActions: () => ({ showConfirm: mocks.showConfirm, simpleAlert: mocks.simpleAlert })
 }));
 
 import { MarketplacePostOfferView } from './MarketplacePostOfferView';

@@ -11,7 +11,7 @@ import { AcceptFriendResultEvent,
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GetConfigurationValue, GetUserProfile, LocalizeText, MessengerFriend, MessengerRequest, SendMessageComposer } from '../../../../api';
 import { DraggableWindow, DraggableWindowPosition } from '../../../../common';
-import { useFriends, useMessageEvent, useNotification } from '../../../../hooks';
+import { useFriends, useMessageEvent, useNotificationActions } from '../../../../hooks';
 import './FriendsListView.css';
 import { FriendsRemoveConfirmationView } from './FriendsListRemoveConfirmationView';
 import { FriendsRoomInviteView } from './FriendsListRoomInviteView';
@@ -52,8 +52,17 @@ export const FriendsListView: FC<{}> = (props) => {
         requestResponseAll = null,
         isFriendListFull = null,
         showFriendListFullAlert = null
-    } = useFriends();
-    const { simpleAlert = null } = useNotification();
+    } = useFriends(
+        'onlineFriends',
+        'offlineFriends',
+        'requests',
+        'requestFriend',
+        'requestResponse',
+        'requestResponseAll',
+        'isFriendListFull',
+        'showFriendListFullAlert'
+    );
+    const { simpleAlert = null } = useNotificationActions();
 
     const friendSearch = friendSearchValue.trim().toLocaleLowerCase();
     const matchesFriendSearch = (friend: MessengerFriend) => !friendSearch || friend.name.toLocaleLowerCase().includes(friendSearch);

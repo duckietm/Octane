@@ -16,7 +16,7 @@ import {
     TradeState
 } from '../../../../api';
 import { AutoGrid, BaseButton, Button, Column, Flex, Grid, LayoutGridItem, Text } from '../../../../common';
-import { useInventoryTrade, useNotification } from '../../../../hooks';
+import { useInventoryTrade, useNotificationActions } from '../../../../hooks';
 import { InventoryFurnitureSearchView } from './InventoryFurnitureSearchView';
 import { NumberInput } from '../../../../common/NumberInput';
 import { clampTradeQuantity } from '../../../../api/inventory/TradeQuantity';
@@ -44,8 +44,8 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
         progressTrade = null,
         removeItem = null,
         setTradeState = null
-    } = useInventoryTrade();
-    const { simpleAlert = null } = useNotification();
+    } = useInventoryTrade('ownUser', 'otherUser', 'groupItems', 'tradeState', 'progressTrade', 'removeItem', 'setTradeState');
+    const { simpleAlert = null } = useNotificationActions();
 
     const canTradeItem = (isWallItem: boolean, spriteId: number, category: number, groupable: boolean, stuffData: IObjectData) => {
         if (!ownUser || ownUser.accepts || !ownUser.userItems) return false;

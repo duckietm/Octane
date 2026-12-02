@@ -21,7 +21,7 @@ export const AvatarEditorFigureSetItemView: FC<
     const partKey = `${setType}:${partItem?.id ?? -1}`;
     const [thumbnail, setThumbnail] = useState<{ partKey: string; url: string }>(null);
     const [loadingState, setLoadingState] = useState<{ partKey: string; isLoading: boolean }>(null);
-    const { selectedColorParts = null, getFigureStringWithFace = null } = useAvatarEditor();
+    const { selectedColorParts = null, getFigureStringWithFace = null } = useAvatarEditor('selectedColorParts', 'getFigureStringWithFace');
     const selectedColors = selectedColorParts?.[setType] ?? null;
     // Phone layout: the tile has its own class, so the AIR tile's rules (and their !important) do not reach it.
     const isHandheld = useIsHandheld();

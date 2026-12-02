@@ -35,7 +35,7 @@ export const AvatarEditorAdvancedColorView: FC<{
     category: IAvatarEditorCategory;
     paletteIndex: number;
 }> = ({ category, paletteIndex }) => {
-    const { selectedColorParts = null, selectEditorColor = null } = useAvatarEditor();
+    const { selectedColorParts = null, selectEditorColor = null } = useAvatarEditor('selectedColorParts', 'selectEditorColor');
     const inputRef = useRef<HTMLInputElement>(null);
     const debounceRef = useRef<ReturnType<typeof setTimeout>>(null);
 

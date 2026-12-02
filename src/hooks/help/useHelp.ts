@@ -16,7 +16,7 @@ import {
     SanctionStatusMessageParser
 } from '@octane/renderer';
 import { useRef, useState } from 'react';
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import {
     CallForHelpResult,
     creationResultCode,
@@ -33,7 +33,7 @@ import {
     localizeWithFallback
 } from '../../api';
 import { useMessageEvent } from '../events';
-import { useNotification } from '../notification';
+import { useNotificationActions } from '../notification';
 
 /** AIR HabboHelp.guardiansEnabled: bully reports go to the Guardians instead of the moderators. */
 export const isGuardiansEnabled = (): boolean => GetConfigurationValue<boolean>('guardians.enabled', true) !== false;
@@ -67,7 +67,7 @@ const useHelpState = () => {
     const [pendingBullyTicket, setPendingBullyTicket] = useState<PendingGuideTicketData>(null);
     /** The user a bully report was asked for, while the server answers whether one may be made. */
     const pendingBullyReportRef = useRef<number>(null);
-    const { simpleAlert = null, showConfirm = null } = useNotification();
+    const { simpleAlert = null, showConfirm = null } = useNotificationActions();
 
     /**
      * AIR CallForHelpManager: with the Guardians on, a bully report first asks the server whether
@@ -267,6 +267,6 @@ const useHelpState = () => {
     };
 };
 
-export const useHelp = () => useSharedHook(useHelpState);
+export const useHelp = createSharedFieldsHook(useHelpState);
 
 registerSharedHook(useHelpState);

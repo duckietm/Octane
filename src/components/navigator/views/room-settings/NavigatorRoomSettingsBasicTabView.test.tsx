@@ -40,7 +40,7 @@ vi.mock('../../../../common', () => ({
 vi.mock('../../../../hooks', () => ({
     useMessageEvent: vi.fn(),
     useNavigatorData: () => ({ categories: [] }),
-    useNotification: () => ({ showConfirm: vi.fn() }),
+    useNotificationActions: () => ({ showConfirm: vi.fn() }),
     useSoundboard: () => ({ roomMode: 1, setRoomMode: setSoundboardRoomMode })
 }));
 

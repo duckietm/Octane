@@ -19,7 +19,7 @@ import {
 } from '@octane/renderer';
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { GetConfigurationValue, GetGroupInformation, LocalizeText, SendMessageComposer } from '../../../../api';
-import { useMessageEvent, useNotification } from '../../../../hooks';
+import { useMessageEvent, useNotificationActions } from '../../../../hooks';
 import { useGroupForumUnreadStore } from '../../../../state/groupForumUnreadStore';
 import listActive from '../../../../assets/images/groups/native/forum_forum_list0.png';
 import listViewed from '../../../../assets/images/groups/native/forum_forum_list1.png';
@@ -89,7 +89,7 @@ export const GroupForumView: FC<{}> = () =>
     const setUnreadForumsCount = useGroupForumUnreadStore((state) => state.setUnreadForumsCount);
     const [compose, setCompose] = useState<ForumCompose>(null);
     const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
-    const { simpleAlert = null } = useNotification();
+    const { simpleAlert = null } = useNotificationActions();
     // GroupForumController: the group whose data was asked for, the forum data of it and the newest message the reader has seen in it.
     const requestedGroup = useRef<number>(-1);
     const forumRef = useRef<ExtendedForumData>(null);

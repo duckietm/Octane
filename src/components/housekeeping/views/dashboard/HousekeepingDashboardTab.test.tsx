@@ -24,7 +24,7 @@ vi.mock('./HousekeepingStatsView', () => ({ HousekeepingStatsView: () => null })
 
 vi.mock('../../../../hooks', () => ({
     useHousekeepingStore: () => storeState,
-    useNotification: () => notificationState
+    useNotificationActions: () => notificationState
 }));
 
 vi.mock('../../../../api', () => {

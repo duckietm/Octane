@@ -12,7 +12,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
  */
 export const WiredExtraLinkSpeakerView: FC<{}> = () =>
 {
-    const { trigger = null, setIntParams = null } = useWired();
+    const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
     const [ message, setMessage ] = useState(true);
     const [ dataframe, setDataframe ] = useState(true);
 

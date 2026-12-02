@@ -49,7 +49,12 @@ export const WiredActionChatView: FC<{}> = (props) => {
     const [visibilitySelection, setVisibilitySelection] = useState<number>(0);
     const [bubbleStyle, setBubbleStyle] = useState<number>(DEFAULT_SHOW_MESSAGE_STYLE_ID);
     const [bubbleWidth, setBubbleWidth] = useState<number>(-1);
-    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setStringParam',
+        'setIntParams',
+        'setSourceTypes'
+    );
     const [userSource, setUserSource] = useState<number>(() => slotUserSource(trigger));
     const bubbleStyleIds = useMemo(() => SHOW_MESSAGE_STYLE_IDS, []);
     /** Undefined for the three chat effects, which keep the composer as it is. */

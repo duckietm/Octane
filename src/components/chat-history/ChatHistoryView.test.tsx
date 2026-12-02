@@ -11,11 +11,15 @@ import { canIgnoreFromHistory, ChatHistoryView } from './ChatHistoryView';
 
 const showConfirm = vi.hoisted(() => vi.fn());
 const ignored = vi.hoisted(() => ({ ids: [] as number[] }));
+// The signed-in player as the renderer's user data snapshot gives it: one stable object.
+const ownUserData = { userId: 1 };
 
-vi.mock('../../hooks', () => ({
+vi.mock('../../hooks', async () => ({
+    useUserDataSnapshot: (await vi.importActual<typeof import('../../hooks/session/useSessionSnapshots')>('../../hooks/session/useSessionSnapshots'))
+        .useUserDataSnapshot,
     useChatHistory: vi.fn(),
     useIgnoredUsersSnapshot: () => ignored.ids,
-    useNotification: () => ({ showConfirm }),
+    useNotificationActions: () => ({ showConfirm }),
     useOnClickChat: () => ({ onClickChat: vi.fn() })
 }));
 
@@ -103,7 +107,7 @@ describe('ChatHistoryView ignore cross', () => {
         ignoreUser.mockClear();
         ignored.ids = [];
         HTMLElement.prototype.scrollTo = vi.fn();
-        vi.mocked(GetSessionDataManager).mockReturnValue({ userId: 1, ignoreUser } as never);
+        vi.mocked(GetSessionDataManager).mockReturnValue({ userId: 1, ignoreUser, getUserDataSnapshot: () => ownUserData } as never);
     });
 
     afterEach(cleanup);
@@ -166,7 +170,7 @@ describe('ChatHistoryView in the phone layout', () => {
         ignoreUser.mockClear();
         ignored.ids = [];
         HTMLElement.prototype.scrollTo = vi.fn();
-        vi.mocked(GetSessionDataManager).mockReturnValue({ userId: 1, ignoreUser } as never);
+        vi.mocked(GetSessionDataManager).mockReturnValue({ userId: 1, ignoreUser, getUserDataSnapshot: () => ownUserData } as never);
     });
 
     afterEach(() => {

@@ -11,7 +11,7 @@ interface AchievementCategoryViewProps {
 
 export const AchievementCategoryView: FC<AchievementCategoryViewProps> = (props) => {
     const { category = null } = props;
-    const { selectedAchievement = null, visibleAchievements = [] } = useAchievements();
+    const { selectedAchievement = null, visibleAchievements = [] } = useAchievements('selectedAchievement', 'visibleAchievements');
 
     if (!category) return null;
 

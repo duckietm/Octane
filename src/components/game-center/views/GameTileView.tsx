@@ -16,7 +16,7 @@ import {
 } from '../../../api';
 import { SNOWWAR_AIR_ASSETS } from '../../../assets/images/snowstorm/air';
 import snowStormLogo from '../../../assets/images/snowstorm/snowstorm.png';
-import { useGameCenter, useNotification, useSnowWar } from '../../../hooks';
+import { useGameCenter, useNotificationActions, useSnowWar } from '../../../hooks';
 import { localizeWithFallback, snowWarErrorText } from './snowwar/SnowWarErrorTexts';
 import { SnowWarStrokeText } from './snowwar/SnowWarStrokeText';
 import { BaseButton } from '../../../common/BaseButton';
@@ -29,8 +29,14 @@ import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
  */
 export const GameTileView: FC<{ game: GameConfigurationData }> = ({ game }) =>
 {
-    const { accountStatus, setSelectedGame, blockedUntil, setInstructionsOpen, tokenOffers } = useGameCenter();
-    const { showConfirm = null } = useNotification();
+    const { accountStatus, setSelectedGame, blockedUntil, setInstructionsOpen, tokenOffers } = useGameCenter(
+        'accountStatus',
+        'setSelectedGame',
+        'blockedUntil',
+        'setInstructionsOpen',
+        'tokenOffers'
+    );
+    const { showConfirm = null } = useNotificationActions();
     const [now, setNow] = useState(() => Date.now());
 
     // Tick once a second while the leave block runs.
@@ -48,7 +54,18 @@ export const GameTileView: FC<{ game: GameConfigurationData }> = ({ game }) =>
     }, [ blockedUntil ]);
 
     const blockSeconds = snowWarBlockSecondsLeft(blockedUntil, now);
-    const { phase, queuePosition, queueSize, lobbySeconds, queueInfo, errorCode, arenaQueuePosition = -1, leaveQueue, requestLeaderboard, startEditing } = useSnowWar();
+    const { phase, queuePosition, queueSize, lobbySeconds, queueInfo, errorCode, arenaQueuePosition = -1, leaveQueue, requestLeaderboard, startEditing } = useSnowWar(
+        'phase',
+        'queuePosition',
+        'queueSize',
+        'lobbySeconds',
+        'queueInfo',
+        'errorCode',
+        'arenaQueuePosition',
+        'leaveQueue',
+        'requestLeaderboard',
+        'startEditing'
+    );
 
     const isSnowWar = (game.gameNameId === 'snowwar');
     const inQueue = isSnowWar && ((phase === 'queued') || (phase === 'lobby'));

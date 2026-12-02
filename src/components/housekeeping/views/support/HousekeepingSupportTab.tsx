@@ -1,8 +1,8 @@
-import { CloseIssuesMessageComposer, GetSessionDataManager, IssueMessageData, PickIssuesMessageComposer, ReleaseIssuesMessageComposer } from '@octane/renderer';
+import { CloseIssuesMessageComposer, IssueMessageData, PickIssuesMessageComposer, ReleaseIssuesMessageComposer } from '@octane/renderer';
 import { FC } from 'react';
 import { FaCheck, FaHandPaper, FaInbox, FaTimes, FaUndo, FaUser, FaUserShield } from 'react-icons/fa';
 import { groupHousekeepingTickets, HousekeepingTabId, LocalizeText, SendMessageComposer } from '../../../../api';
-import { useHousekeepingStore, useModTools } from '../../../../hooks';
+import { useHousekeepingStore, useModTools, useUserDataSnapshot } from '../../../../hooks';
 import { HousekeepingButton, HousekeepingEmptyState, HousekeepingPill, HousekeepingSection } from '../common/HousekeepingParts';
 import { HousekeepingTicketEscalationView } from './HousekeepingTicketEscalationView';
 import { HousekeepingTicketReplyView } from './HousekeepingTicketReplyView';
@@ -93,9 +93,10 @@ const TicketCard: FC<{ ticket: IssueMessageData; group: TicketGroup; onOpenUser:
  * receive, with pick, release and close through the same messages.
  */
 export const HousekeepingSupportTab: FC = () => {
-    const { tickets = [] } = useModTools();
-    const { lookupUserById, setActiveTab } = useHousekeepingStore();
-    const groups = groupHousekeepingTickets(tickets, GetSessionDataManager().userId);
+    const { tickets = [] } = useModTools('tickets');
+    const { lookupUserById, setActiveTab } = useHousekeepingStore('lookupUserById', 'setActiveTab');
+    const { userId: ownUserId } = useUserDataSnapshot();
+    const groups = groupHousekeepingTickets(tickets, ownUserId);
 
     const openUser = (userId: number) => {
         if (userId <= 0) return;

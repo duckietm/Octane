@@ -8,7 +8,7 @@ import { WiredTriggerBaseView } from './WiredTriggerBaseView';
 /** Official: [pulses], 1..1200 half seconds, the seconds editable in the section header. */
 export const WiredTriggeExecuteOnceView: FC<{}> = () => {
     const [time, setTime] = useState(1);
-    const { trigger = null, setIntParams = null } = useWired();
+    const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
 
     const save = () => setIntParams([time]);
 

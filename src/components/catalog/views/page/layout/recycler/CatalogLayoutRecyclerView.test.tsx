@@ -26,7 +26,7 @@ vi.mock('../../../../../../hooks', async (importOriginal) => ({
     ...(await importOriginal<typeof import('../../../../../../hooks')>()),
     useInventoryFurni: () => ({ groupItems: state.groups, setGroupItems: state.setGroups }),
     useInventoryTrade: () => ({ isTrading: state.trading }),
-    useNotification: () => ({ simpleAlert: (message: string) => state.alerts.push(message) }),
+    useNotificationActions: () => ({ simpleAlert: (message: string) => state.alerts.push(message) }),
     usePurse: () => ({ getCurrencyAmount: () => state.duckets }),
     useRoom: () => ({ roomSession: state.room }),
     useMessageEvent: (type: unknown, handler: (event: unknown) => void) => state.handlers.set(type, handler)

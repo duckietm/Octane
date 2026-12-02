@@ -58,12 +58,19 @@ export const InventoryFurnitureView: FC<{
 }> = (props) => {
     const { roomSession = null, roomPreviewer = null, filteredGroupItems = [], sectionGroupItems = null } = props;
     const [isVisible, setIsVisible] = useState(false);
-    const { groupItems = [], isLoaded = false, selectedItem = null, setSelectedItem = null, activate = null, deactivate = null } = useInventoryFurni();
+    const { groupItems = [], isLoaded = false, selectedItem = null, setSelectedItem = null, activate = null, deactivate = null } = useInventoryFurni(
+        'groupItems',
+        'isLoaded',
+        'selectedItem',
+        'setSelectedItem',
+        'activate',
+        'deactivate'
+    );
     const tabItems = sectionGroupItems ?? groupItems;
     // Phone layout: a finger on the preview looks at the furni (and may scroll past it); it does not pick it up as a
     // mouse press does. The place button is the way into the room there.
     const isHandheld = useIsHandheld();
-    const { resetItems = null } = useInventoryUnseenTracker();
+    const { resetItems = null } = useInventoryUnseenTracker('resetItems');
     const playTestRestricted = usePlayTestRestricted();
     const { data: marketplaceConfiguration = null } = useMarketplaceConfiguration();
     const selectedCollectible = !!selectedItem && isCollectiblesMarketplaceEnabled(marketplaceConfiguration) && isMarketplaceCollectibleItem(selectedItem);

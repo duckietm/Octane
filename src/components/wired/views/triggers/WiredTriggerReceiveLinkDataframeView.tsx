@@ -12,7 +12,7 @@ import {
     writeLinkReceive
 } from '../../../../api/wired/WiredLinkDataframe';
 import { Text } from '../../../../common';
-import { useNotification, useWired, useWiredTools } from '../../../../hooks';
+import { useNotificationActions, useWired, useWiredTools } from '../../../../hooks';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredVariablePicker } from '../WiredVariablePicker';
 import { buildWiredVariablePickerEntries, IWiredVariablePickerEntry, normalizeVariableTokenFromWire } from '../WiredVariablePickerData';
@@ -28,9 +28,15 @@ const LINK_SOURCES = [ { value: 100, label: 'wiredfurni.params.sources.furni.100
  */
 export const WiredTriggerReceiveLinkDataframeView: FC<{}> = () =>
 {
-    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null, setSourceTypes = null } = useWired();
-    const { contextVariableDefinitions = [] } = useWiredTools();
-    const { simpleAlert = null } = useNotification();
+    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setVariableIds',
+        'setSourceTypes'
+    );
+    const { contextVariableDefinitions = [] } = useWiredTools('contextVariableDefinitions');
+    const { simpleAlert = null } = useNotificationActions();
     const [ rows, setRows ] = useState<ILinkReceiveRow[]>([]);
     const [ invalid, setInvalid ] = useState(false);
 

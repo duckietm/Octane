@@ -30,7 +30,7 @@ export const AvatarEditorPetView: FC<{
         maxPaletteCount = 1,
         getFirstSelectableColor = null,
         selectEditorColor = null
-    } = useAvatarEditor();
+    } = useAvatarEditor('selectedParts', 'selectEditorPart', 'selectedColorParts', 'maxPaletteCount', 'getFirstSelectableColor', 'selectEditorColor');
     const hasHC = GetClubMemberLevel() > 0;
     // Phone layout: the worn companion as a strip over the phone's part grid (HandheldLooksPartsView).
     const isHandheld = useIsHandheld();

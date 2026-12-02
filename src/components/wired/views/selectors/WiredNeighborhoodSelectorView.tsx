@@ -208,7 +208,7 @@ export const NeighborhoodFloor: FC<NeighborhoodFloorProps> = ({ radius, tiles, r
 
 export const WiredNeighborhoodSelectorView: FC<{}> = () =>
 {
-    const { trigger = null, furniIds = [], setIntParams, setSourceTypes } = useWired();
+    const { trigger = null, furniIds = [], setIntParams, setSourceTypes } = useWired('trigger', 'furniIds', 'setIntParams', 'setSourceTypes');
     const [ isUser, setIsUser ] = useState(false);
     const [ source, setSource ] = useState(SOURCE_TRIGGER);
     const [ root, setRoot ] = useState<NeighborhoodTile>({ x: 0, y: 0 });

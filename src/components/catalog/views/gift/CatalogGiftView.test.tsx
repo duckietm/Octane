@@ -19,7 +19,7 @@ vi.mock('../../../../hooks', () => ({
     useGiftConfiguration: () => ({ data: hooks.configuration, refetch: vi.fn() }),
     useCatalogActions: () => ({ resetPlacedOfferData: vi.fn() }),
     useCatalogUiState: () => ({ setGiftReceiver: vi.fn() }),
-    useNotification: () => ({ showConfirm: vi.fn(), simpleAlert: vi.fn() }),
+    useNotificationActions: () => ({ showConfirm: vi.fn(), simpleAlert: vi.fn() }),
     useMessageEvent: () => undefined,
     useUiEvent: (_types: unknown, handler: (event: unknown) => void) => {
         hooks.uiHandler = handler;

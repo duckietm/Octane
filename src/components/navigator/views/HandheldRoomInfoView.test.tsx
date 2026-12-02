@@ -101,7 +101,7 @@ vi.mock('../../../hooks', async () => {
         useHelp: () => ({ report: (...args: unknown[]) => h.confirms.push(['report', ...args]) }),
         useRoom: () => ({ roomSession: { controllerLevel: 0 } }),
         useNavigatorFavourite: () => ({ isFavourite: false, toggle: () => h.links.push('favourite') }),
-        useUserDataSnapshot: () => ({ clubLevel: 0, securityLevel: 0 }),
+        useUserDataSnapshot: () => ({ userId: 1, clubLevel: 0, securityLevel: 0 }),
         useUserPermissions: () => new Map(),
         useRoomCreateLimitAlert: () => undefined
     };

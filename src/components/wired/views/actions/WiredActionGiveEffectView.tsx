@@ -21,7 +21,12 @@ const clamp = (value: number, min: number, max: number) => (Number.isFinite(valu
  * A box saved before the official layout kept its effect id as text.
  */
 export const WiredActionGiveEffectView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired();
+    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes'
+    );
     const [effectId, setEffectId] = useState(String(DEFAULT_EFFECT_ID));
     const [priority, setPriority] = useState(String(DEFAULT_PRIORITY));
     const [effectType, setEffectType] = useState(0);

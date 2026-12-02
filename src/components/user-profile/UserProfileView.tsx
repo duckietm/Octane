@@ -39,7 +39,7 @@ import pencilIcon from '../../assets/images/infostand/pencil-icon.png';
 import { frankStop } from '../../assets/images/user-profile';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useProfileCustomizeStore } from '../../state/profileCustomizeStore';
-import { useBackgroundTone, useIsUserBlocked, useMessageEvent, useNotification, useOctaneEvent } from '../../hooks';
+import { useBackgroundTone, useIsUserBlocked, useMessageEvent, useNotificationActions, useOctaneEvent, useUserDataSnapshot } from '../../hooks';
 import { OctaneCard } from '../../layout';
 import { BaseButton } from '../../common/BaseButton';
 import { DraggableWindow } from '../../common/draggable-window/DraggableWindow';
@@ -59,7 +59,8 @@ export const UserProfileView: FC<{}> = () => {
     // Official ExtendedProfileWindowCtrl: block_button / blocked_container run off the session
     // block list (BlockedUsersManager), not off the ignore list.
     const isBlocked = useIsUserBlocked(userProfile?.id ?? -1);
-    const { showConfirm = null } = useNotification();
+    const { showConfirm = null } = useNotificationActions();
+    const { userId: viewerUserId } = useUserDataSnapshot();
     const [isCustomizing, setIsCustomizing] = useState(false);
     const [moveBannerRequest, setMoveBannerRequest] = useState(0);
     // Opened from the infostand's edit button: the customiser alone, without the profile window behind it.
@@ -239,17 +240,17 @@ export const UserProfileView: FC<{}> = () => {
           ? (profileBackgroundStyleCss(ownStyle) as CSSProperties)
           : undefined;
     const showBanner = hasProfileFeature(userProfile, PROFILE_FEATURE_BANNER);
-    const isOwnProfile = userProfile.id === GetSessionDataManager().userId;
+    const isOwnProfile = userProfile.id === viewerUserId;
     const accentColor = getProfileAccentColor(userProfile.accentId ?? 0);
     const accentStyle = accentColor ? ({ '--profile-accent': accentColor } as CSSProperties) : undefined;
     const customizeLabel = localizeWithFallback('extendedprofile.customize.title', 'Customise profile');
     const customizeView = isOwnProfile && isCustomizing && (
         <ProfileCustomizeView userProfile={userProfile} moveBannerRequest={moveBannerRequest} onClose={() => (customizeOnly ? onClose() : setIsCustomizing(false))} />
     );
-    const groupsContent = isProfileHiddenFromViewer(userProfile, GetSessionDataManager().userId) ? (
+    const groupsContent = isProfileHiddenFromViewer(userProfile, viewerUserId) ? (
         <p className="octane-extended-profile__hidden-notice">{localizeWithFallback('profile.full_profile_hidden', 'The full profile of this user is hidden')}</p>
     ) : (
-        <GroupsContainerView fullWidth groups={userProfile.groups} itsMe={userProfile.id === GetSessionDataManager().userId} onLeaveGroup={onLeaveGroup} />
+        <GroupsContainerView fullWidth groups={userProfile.groups} itsMe={userProfile.id === viewerUserId} onLeaveGroup={onLeaveGroup} />
     );
     const blockedOverlay = isBlocked && (
         // Official blocked_container: the drama text, whose "event:profile/unblock" link

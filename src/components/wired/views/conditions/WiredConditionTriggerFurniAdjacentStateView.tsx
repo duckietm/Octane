@@ -9,7 +9,7 @@ import { WiredConditionBaseView } from './WiredConditionBaseView';
 export const WiredConditionTriggerFurniAdjacentStateView: FC<{}> = () =>
 {
     const [ requiredState, setRequiredState ] = useState<string>('');
-    const { trigger = null, setStringParam = null, setIntParams = null } = useWired();
+    const { trigger = null, setStringParam = null, setIntParams = null } = useWired('trigger', 'setStringParam', 'setIntParams');
 
     useEffect(() =>
     {

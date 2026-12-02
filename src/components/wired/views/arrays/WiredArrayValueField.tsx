@@ -55,7 +55,12 @@ interface WiredArrayValueFieldProps {
 
 export const WiredArrayValueField: FC<WiredArrayValueFieldProps> = (props) => {
     const { constantMin = undefined, label, recentScope, value, onChange } = props;
-    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools();
+    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools(
+        'userVariableDefinitions',
+        'furniVariableDefinitions',
+        'roomVariableDefinitions',
+        'contextVariableDefinitions'
+    );
 
     const target = wiredArrayPickerTarget(value.variableType);
     const definitions = useMemo(() => {

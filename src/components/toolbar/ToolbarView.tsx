@@ -1,7 +1,7 @@
 import { AddLinkEventTracker, CreateLinkEvent, Dispose, DropBounce, EaseOut, FindNewFriendsMessageComposer, ILinkEventTracker, JumpBy, Motions, OctaneToolbarAnimateIconEvent, PerkAllowancesMessageEvent, PerkEnum, Queue, RemoveLinkEventTracker, Wait, YouTubeRoomSettingsEvent } from '@octane/renderer';
 import { AnimatePresence, motion, Variants } from 'framer-motion';
 import { CSSProperties, FC, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { GetConfigurationValue, GetOptionalConfigurationValue, GetRoomSession, isBuildersClubEnabled, isHousekeepingEnabled, localizeWithFallback, MessengerIconState, OpenMessengerChat, SendMessageComposer, setYoutubeRoomEnabled, VisitDesktop } from '../../api';
+import { GetConfigurationValue, GetOptionalConfigurationValue, isBuildersClubEnabled, isHousekeepingEnabled, localizeWithFallback, MessengerIconState, OpenMessengerChat, SendMessageComposer, setYoutubeRoomEnabled, VisitDesktop } from '../../api';
 import collapseLeftImg from '../../assets/images/toolbar/air/collapse-left.png';
 import collapseRightImg from '../../assets/images/toolbar/air/collapse-right.png';
 import dividerImg from '../../assets/images/toolbar/air/divider.png';
@@ -9,7 +9,7 @@ import memenuBgImg from '../../assets/images/toolbar/air/memenu-bg.png';
 import memenuCircleImg from '../../assets/images/toolbar/air/memenu-circle.png';
 import { Flex, LayoutAvatarImageView, LayoutItemCountView } from '../../common';
 import { SoundboardRoomMessageEvent } from '../../events';
-import { useAchievements, useBuildHeight, useDailyTasks, useFriends, useHandheldChatLine, useHasPermission, useInventoryUnseenTracker, useIsHandheld, useMentionsSnapshot, useMessageEvent, useMessenger, useOctaneEvent, useOpenIssueCount, useRewardTracks, useSessionInfo, useSoundboard, useUiEvent, useWiredTools } from '../../hooks';
+import { useAchievements, useBuildHeight, useDailyTasks, useFriends, useHandheldChatLine, useHasPermission, useInventoryUnseenTracker, useIsHandheld, useMentionsSnapshot, useMessageEvent, useMessenger, useOctaneEvent, useOpenIssueCount, useRewardTracks, useSessionInfo, useSoundboard, useUiEvent, useWiredTools, useActiveRoomSessionSnapshot } from '../../hooks';
 import { BottomDockLayout, resolveBottomDockLayout } from './bottomDockLayout';
 import { HandheldToolbarExtra, HandheldToolbarView } from './HandheldToolbarView';
 import { ToolbarNavigatorItemView } from './ToolbarNavigatorItemView';
@@ -75,6 +75,7 @@ const highlightToolbarIcon = (name: string) =>
 export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
 {
     const { isInRoom } = props;
+    const isSpectator = !!useActiveRoomSessionSnapshot()?.isSpectator;
     const [ isMeExpanded, setMeExpanded ] = useState(false);
     const [ isProgressionExpanded, setProgressionExpanded ] = useState(false);
 
@@ -116,16 +117,16 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
     const leftDockRef = useRef<HTMLDivElement>(null);
     const rightDockRef = useRef<HTMLDivElement>(null);
     const { userFigure = null } = useSessionInfo();
-    const { getFullCount = 0 } = useInventoryUnseenTracker();
-    const { getTotalUnseen = 0 } = useAchievements();
+    const { getFullCount = 0 } = useInventoryUnseenTracker('getFullCount');
+    const { getTotalUnseen = 0 } = useAchievements('getTotalUnseen');
     const { unseenCount: unseenDailyTaskCount = 0 } = useDailyTasks();
-    const { tracks: rewardTracks = [], unseenCount: unseenRewardTrackCount = 0 } = useRewardTracks();
+    const { tracks: rewardTracks = [], unseenCount: unseenRewardTrackCount = 0 } = useRewardTracks('tracks', 'unseenCount');
     // HabboToolbar.setUnseenItemCount("HTIE_ICON_PROGRESSION", unseenProgMenuCount): achievements + daily tasks + reward track rewards.
     const unreadForumsCount = useGroupForumUnreadStore((state) => state.unreadForumsCount);
     const unseenProgMenuCount = getTotalUnseen + unseenDailyTaskCount + unseenRewardTrackCount;
     // The Me icon also counts the forums with unread messages (shown on the Forums entry of the Me menu).
     const meMenuCount = unseenProgMenuCount + unreadForumsCount;
-    const { requests = [] } = useFriends();
+    const { requests = [] } = useFriends('requests');
     const { iconState = MessengerIconState.HIDDEN, acknowledgeIcon = null, messageThreads = [] } = useMessenger();
 
     // AIR HabboFriendBarView.onOpenMessenger: toggle the messenger and stop the icon blinking.
@@ -140,8 +141,8 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
     const toolbarOpaqueClass = useMemo(() => (GetOptionalConfigurationValue<boolean>('toolbar.transparent', true) === false ? ' is-opaque' : ''), []);
     const buildersClubEnabled = useMemo(() => isBuildersClubEnabled(), []);
     const fortuneWheelEnabled = useMemo(() => GetConfigurationValue<boolean>('toolbar.fortunewheel.enabled', true), []);
-    const { openMonitor, showToolbarButton } = useWiredTools();
-    const { enabled: soundboardEnabled, reset: resetSoundboard } = useSoundboard();
+    const { openMonitor, showToolbarButton } = useWiredTools('openMonitor', 'showToolbarButton');
+    const { enabled: soundboardEnabled, reset: resetSoundboard } = useSoundboard('enabled', 'reset');
     const { available: buildHeightAvailable, toggle: toggleBuildHeight } = useBuildHeight();
     const isMod = useHasPermission('acc_supporttool');
     const isHk = useHasPermission('acc_housekeeping');
@@ -401,7 +402,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
     });
 
     // The phone's room chat button: only where the player can write (ChatInputView draws nothing for a spectator).
-    const hasRoomChat = isInRoom && !GetRoomSession()?.isSpectator;
+    const hasRoomChat = isInRoom && !isSpectator;
     const messengerUnreadCount = isHandheld ? messageThreads.reduce((total, thread) => total + (thread.unreadCount ?? 0), 0) : 0;
 
     // Phone dock: the desktop entries it has no icon for go into the Me popup, in the desktop toolbar's order.

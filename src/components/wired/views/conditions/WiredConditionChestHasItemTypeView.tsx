@@ -29,7 +29,17 @@ type SelectionMode = 'types' | 'chests';
  * (second picks, `sources.furni.title.chests`).
  */
 export const WiredConditionChestHasItemTypeView: FC<{}> = () => {
-    const { trigger = null, furniIds = [], setFurniIds, setFurniIds2, setIntParams, setStringParam, setVariableIds, setSourceTypes, setAllowsFurni } = useWired();
+    const { trigger = null, furniIds = [], setFurniIds, setFurniIds2, setIntParams, setStringParam, setVariableIds, setSourceTypes, setAllowsFurni } = useWired(
+        'trigger',
+        'furniIds',
+        'setFurniIds',
+        'setFurniIds2',
+        'setIntParams',
+        'setStringParam',
+        'setVariableIds',
+        'setSourceTypes',
+        'setAllowsFurni'
+    );
     const [state, setState] = useState<IChestAmountState>(() => readChestAmountState([], [], ''));
     const [literalValid, setLiteralValid] = useState(true);
     const [typeSource, setTypeSource] = useState(SOURCE_SELECTED);

@@ -51,9 +51,9 @@ const useChatWidgetState = () => {
         distance: 50,
         protection: RoomChatSettings.FLOOD_FILTER_NORMAL
     });
-    const { roomSession = null } = useRoom();
-    const { addChatEntry, updateChatEntry } = useChatHistory();
-    const { settings, translateIncoming, consumeOutgoingTranslation } = useTranslation();
+    const { roomSession = null } = useRoom('roomSession');
+    const { addChatEntry, updateChatEntry } = useChatHistory('addChatEntry', 'updateChatEntry');
+    const { settings, translateIncoming, consumeOutgoingTranslation } = useTranslation('settings', 'translateIncoming', 'consumeOutgoingTranslation');
     const isDisposed = useRef(false);
     // A crowd speaking in the same server tick is shown a few bubbles per frame (see chatBubblePacer).
     const pacerRef = useRef<ChatBubblePacer<ChatBubbleMessage>>(null);

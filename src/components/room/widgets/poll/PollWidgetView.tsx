@@ -19,7 +19,7 @@ import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../
 import { BaseButton } from '../../../../common/BaseButton';
 import { Checkbox } from '../../../../common/Checkbox';
 import { Radio } from '../../../../common/Radio';
-import { useNotification, usePollActions, useUiEvent } from '../../../../hooks';
+import { useNotificationActions, usePollActions, useUiEvent } from '../../../../hooks';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
@@ -51,7 +51,7 @@ export const PollWidgetView: FC = () => {
     const [selected, setSelected] = useState<number[]>([]);
     const [text, setText] = useState('');
     const { startPoll, rejectPoll, answerPoll } = usePollActions();
-    const { simpleAlert = null, showConfirm = null } = useNotification();
+    const { simpleAlert = null, showConfirm = null } = useNotificationActions();
 
     const thank = (endMessage: string) =>
         simpleAlert(

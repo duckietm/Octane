@@ -23,7 +23,7 @@ vi.mock('./SnowWarAvatarView', () => ({ SnowWarAvatarView: () => <div /> }));
 
 vi.mock('../../../../hooks', () => ({
     useSnowWar: () => mocks.snowWar,
-    useNotification: () => ({ showConfirm: vi.fn() })
+    useNotificationActions: () => ({ showConfirm: vi.fn() })
 }));
 
 const avatar = (overrides: Record<string, number> = {}) => ({

@@ -35,7 +35,7 @@ import {
     getMessengerIconState
 } from '../../api';
 import { useMessageEvent } from '../events';
-import { useNotification } from '../notification';
+import { useNotificationActions } from '../notification';
 import { IResolvedTranslation, useTranslation } from '../translation';
 import { useMessengerHistory, useMessengerRealtime } from './messenger';
 import { FriendNotificationType } from './friendBarNotifications.helpers';
@@ -54,9 +54,9 @@ const useMessengerState = () => {
     // Counts the messages that make the icon blink; clicking the icon remembers the count it has seen.
     const [blinkSignal, setBlinkSignal] = useState(0);
     const [acknowledgedBlinkSignal, setAcknowledgedBlinkSignal] = useState(0);
-    const { getFriend = null } = useFriends();
-    const { simpleAlert = null } = useNotification();
-    const { settings, translateIncoming } = useTranslation();
+    const { getFriend = null } = useFriends('getFriend');
+    const { simpleAlert = null } = useNotificationActions();
+    const { settings, translateIncoming } = useTranslation('settings', 'translateIncoming');
 
     const [typingUserIds, setTypingUserIds] = useState<number[]>([]);
     const typingTimersRef = useRef<Map<number, ReturnType<typeof setTimeout>>>(new Map());

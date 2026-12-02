@@ -19,7 +19,7 @@ import { ICraftingIngredient, ICraftingRecipe, LocalizeText, SendMessageComposer
 import { useMessageEvent, useOctaneEvent } from '../../../events';
 import { useInventoryFurni } from '../../../inventory';
 import { useFurniRemovedEvent } from '../../engine';
-import { useNotification } from './../../../notification';
+import { useNotificationActions } from './../../../notification';
 import { CraftingMixerItem, CraftingMixerVerdict, craftingMixerVerdict, pickMixerInventoryId } from './furnitureCraftingMixer';
 
 const useFurnitureCraftingWidgetState = () => {
@@ -34,8 +34,13 @@ const useFurnitureCraftingWidgetState = () => {
     const [mixerItems, setMixerItems] = useState<CraftingMixerItem[]>([]);
     const [mixerVerdict, setMixerVerdict] = useState<{ verdict: CraftingMixerVerdict; count: number } | null>(null);
     const requestedRecipesRef = useRef<string[]>([]);
-    const { groupItems = [], getItemsByType = null, activate = null, deactivate = null } = useInventoryFurni();
-    const { simpleAlert = null } = useNotification();
+    const { groupItems = [], getItemsByType = null, activate = null, deactivate = null } = useInventoryFurni(
+        'groupItems',
+        'getItemsByType',
+        'activate',
+        'deactivate'
+    );
+    const { simpleAlert = null } = useNotificationActions();
 
     const requiredIngredients = (selectedRecipe && cachedIngredients.get(selectedRecipe.name)) || null;
 

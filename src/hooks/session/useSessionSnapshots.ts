@@ -87,7 +87,8 @@ export const useUserDataSnapshot = (): Readonly<IUserDataSnapshot> =>
 
         if (!manager || typeof manager.getUserDataSnapshot !== 'function') return DEFAULT_USER_DATA;
 
-        return manager.getUserDataSnapshot();
+        // A manager that answers nothing (a stub, a renderer before its first user object) reads as the default too.
+        return manager.getUserDataSnapshot() ?? DEFAULT_USER_DATA;
     });
 
 export const useActiveRoomSessionSnapshot = (): Readonly<IRoomSessionSnapshot> | null =>

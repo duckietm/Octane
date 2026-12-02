@@ -31,8 +31,14 @@ export const clampProgressAmount = (value: number): number =>
 const normalizeMode = (value: number): number => (value === PROGRESS_ACHIEVEMENT_MODE_RAISE_TO ? PROGRESS_ACHIEVEMENT_MODE_RAISE_TO : PROGRESS_ACHIEVEMENT_MODE_ADD);
 
 export const WiredActionProgressAchievementView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null, setVariableIds = null } = useWired();
-    const { enabledWiredAchievements = [] } = useAchievements();
+    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null, setVariableIds = null } = useWired(
+        'trigger',
+        'setIntParams',
+        'setStringParam',
+        'setSourceTypes',
+        'setVariableIds'
+    );
+    const { enabledWiredAchievements = [] } = useAchievements('enabledWiredAchievements');
     const [achievement, setAchievement] = useState('');
     const [mode, setMode] = useState(PROGRESS_ACHIEVEMENT_MODE_ADD);
     const [amount, setAmount] = useState('1');
