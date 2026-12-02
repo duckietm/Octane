@@ -11,6 +11,8 @@ import { Select } from '../../../../common/Select';
 import '../../../../css/room/RoomWidgetsSweepAir.css';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldChooserWidgetView } from './HandheldChooserWidgetView';
 
 const LIMIT_FURNI_PICKALL = 100;
 
@@ -132,6 +134,40 @@ export const ChooserWidgetView: FC<ChooserWidgetViewProps> = (props) => {
         ? USER_TYPE_FILTERS.map((value) => ({ value, label: userTypeLabel(value) }))
         : ownerNames.map((name) => ({ value: OWNER_FILTER_PREFIX + name, label: name }));
     const isRowSelected = (row: RoomObjectItem) => (pickallFurni ? checkedKeys.includes(chooserItemKey(row)) : selectedKey === chooserItemKey(row));
+    const isHandheld = useIsHandheld();
+
+    if (isHandheld) {
+        return (
+            <HandheldChooserWidgetView
+                allChecked={allChecked}
+                canPickAll={checkedItems.some((item) => item.category === RoomObjectCategory.FLOOR)}
+                filter={selectedFilter}
+                filterAll={FILTER_ALL}
+                filterOptions={filterOptions}
+                foundText={foundText}
+                isUsers={isUsers}
+                pickall={pickallFurni}
+                rows={filteredItems.map((item) => ({
+                    key: chooserItemKey(item),
+                    item,
+                    name: item.name,
+                    detail: isUsers ? userTypeLabel(item.type) : furniOwnerCell(item),
+                    id: isUsers ? null : item.id,
+                    selected: isRowSelected(item),
+                    checked: checkedKeys.includes(chooserItemKey(item))
+                }))}
+                search={searchValue}
+                title={title}
+                onChoose={choose}
+                onClose={handleClose}
+                onFilter={setSelectedFilter}
+                onPickAll={onClickPickAll}
+                onSearch={setSearchValue}
+                onToggleAll={() => updateChecked(allChecked ? [] : checkableItems.map(chooserItemKey))}
+                onToggleChecked={toggleChecked}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

@@ -16,6 +16,8 @@ import { Hint } from '../../../../common/Tooltip';
 import '../../../../css/room/RoomWidgetsSweepAir.css';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldResolutionCompletedView, HandheldResolutionPickerView, HandheldResolutionProgressView } from './HandheldAchievementResolutionView';
 
 type ResolutionView =
     | { kind: 'picker'; stuffId: number; achievements: AchievementResolutionData[]; endsAt: number }
@@ -75,12 +77,16 @@ export const AchievementResolutionView: FC = () => {
         return () => clearInterval(timer);
     }, [view]);
 
+    const isHandheld = useIsHandheld();
+
     if (!view) return null;
 
     const close = () => setView(null);
     const timeLeft = (endsAt: number) => FriendlyTime.format(Math.max(0, Math.floor((endsAt - now) / 1000)));
 
     if (view.kind === 'completed') {
+        if (isHandheld) return <HandheldResolutionCompletedView badgeCode={view.badgeCode} onClose={close} />;
+
         return (
             <NativeTextTree>
                 <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} className="octane-resolution" theme="primary-slim">
@@ -111,6 +117,19 @@ export const AchievementResolutionView: FC = () => {
                 null,
                 localizeWithFallback('resolution.reset.confirmation.title', 'Reset progress')
             );
+
+        if (isHandheld) {
+            return (
+                <HandheldResolutionProgressView
+                    badgeCode={view.badgeCode}
+                    progress={view.progress}
+                    timeLeft={timeLeft(view.endsAt)}
+                    total={view.total}
+                    onClose={close}
+                    onReset={reset}
+                />
+            );
+        }
 
         return (
             <NativeTextTree>
@@ -162,6 +181,20 @@ export const AchievementResolutionView: FC = () => {
             localizeWithFallback('resolution.confirmation.title', 'Are you sure you want to pick this achievement?')
         );
     };
+
+    if (isHandheld) {
+        return (
+            <HandheldResolutionPickerView
+                achievements={view.achievements}
+                canPick={canPick}
+                selectedId={selectedId}
+                timeLeft={timeLeft(view.endsAt)}
+                onClose={close}
+                onPick={pick}
+                onSelect={setSelectedId}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

@@ -8,6 +8,8 @@ import { Radio } from '../../common/Radio';
 import { useFirstLoginSetup } from '../../hooks/session/useFirstLoginSetup';
 import { useUserDataSnapshot } from '../../hooks/session/useSessionSnapshots';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { HandheldFirstLoginSetupView } from './HandheldFirstLoginSetupView';
 
 /**
  * The welcome window of an account that was made outside Octane's register screen: the look and starter room that
@@ -18,8 +20,22 @@ export const FirstLoginSetupView: FC<{}> = () => {
     const { isVisible = false, templates = [], dismiss = null, finish = null } = useFirstLoginSetup();
     const userData = useUserDataSnapshot();
     const [selectedTemplateId, setSelectedTemplateId] = useState<number | null>(null);
+    const isHandheld = useIsHandheld();
 
     if (!isVisible) return null;
+
+    if (isHandheld)
+        return (
+            <HandheldFirstLoginSetupView
+                figure={userData.figure}
+                selectedTemplateId={selectedTemplateId}
+                templates={templates}
+                onChangeLook={() => CreateLinkEvent('avatar-editor/show')}
+                onClose={dismiss}
+                onDone={() => finish(selectedTemplateId)}
+                onSelect={setSelectedTemplateId}
+            />
+        );
 
     return (
         <NativeTextTree>

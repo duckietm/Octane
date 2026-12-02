@@ -1,0 +1,718 @@
+/*
+ * Phone player widgets in the Octane handheld look (HandheldTokens.css): the room poll (offer and questions) and the
+ * New Year resolution windows (picker, progress, kept) as centred cards (HandheldCenterCard, whose shell and 44 px
+ * pills live in HandheldRoomExtras.css), and the bubble identity customiser (nick icons, prefixes, display order) as a
+ * sheet (HandheldSheetFrame) with its Buy in a bar at the bottom. Upright everything reads top to bottom; on its side
+ * the customiser's tiles and swatches use the width. Scoped to :root[data-handheld], so the desktop windows stay as
+ * they are.
+ */
+
+/* ---------------------------------------------------------------- poll */
+
+:root[data-handheld] .octane-handheld-poll__hero {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-poll__image {
+    flex: none;
+    max-width: 64px;
+    max-height: 64px;
+    object-fit: contain;
+}
+
+:root[data-handheld] .octane-handheld-poll__hero-text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--hh-space-1);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-poll__headline,
+:root[data-handheld] .octane-handheld-resolution__title,
+:root[data-handheld] .octane-handheld-resolution__name {
+    margin: 0;
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-poll__number {
+    align-self: flex-start;
+    padding: 2px var(--hh-space-2);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-track-light);
+    color: var(--hh-air-blue-deep);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-xs);
+    font-weight: 700;
+    line-height: 16px;
+}
+
+:root[data-handheld] .octane-handheld-poll__text,
+:root[data-handheld] .octane-handheld-poll__question {
+    margin: 0;
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+:root[data-handheld] .octane-handheld-poll__question {
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+}
+
+:root[data-handheld] .octane-handheld-poll__choices {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+}
+
+/* One answer: the whole 48 px row takes the finger. */
+:root[data-handheld] .octane-handheld-poll__choice {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-height: 48px;
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+    cursor: pointer;
+    transition:
+        background-color var(--hh-fast) var(--hh-ease),
+        border-color var(--hh-fast) var(--hh-ease);
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root[data-handheld] .octane-handheld-poll__choice[data-selected] {
+    border-color: var(--hh-air-blue);
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-poll__choice-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+    overflow-wrap: anywhere;
+}
+
+/* Three answers to an offer share the row: a little less padding each. */
+:root[data-handheld] .octane-handheld-poll .octane-handheld-rx__button {
+    padding: 0 var(--hh-space-2);
+}
+
+/* ---------------------------------------------------------------- New Year resolution */
+
+/* Long labels ("No thanks, maybe later!"): the buttons go under each other, the main one last. */
+:root[data-handheld] .octane-handheld-resolution.is-stacked .octane-handheld-rx-card__actions {
+    flex-direction: column;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-resolution.is-stacked .octane-handheld-rx-card__actions {
+    flex-direction: row;
+}
+
+:root[data-handheld] .octane-handheld-resolution.is-stacked .octane-handheld-rx__button {
+    flex: none;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-resolution.is-stacked .octane-handheld-rx__button {
+    flex: 1 1 0;
+}
+
+:root[data-handheld] .octane-handheld-resolution__hero {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-resolution__hero.is-centred {
+    flex-direction: column;
+    text-align: center;
+}
+
+:root[data-handheld] .octane-handheld-resolution__hero-text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--hh-space-1);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-resolution__badge {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-resolution__badge.is-large {
+    width: 72px;
+    height: 72px;
+}
+
+:root[data-handheld] .octane-handheld-resolution__text,
+:root[data-handheld] .octane-handheld-resolution__time,
+:root[data-handheld] .octane-handheld-resolution__progress-text {
+    margin: 0;
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-resolution__text.is-centred {
+    text-align: center;
+}
+
+:root[data-handheld] .octane-handheld-resolution__text.is-target {
+    font-family: var(--hh-font-bold);
+    font-weight: 700;
+}
+
+:root[data-handheld] .octane-handheld-resolution__text.is-disabled {
+    color: var(--hh-air-red);
+}
+
+:root[data-handheld] .octane-handheld-resolution__time {
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+}
+
+:root[data-handheld] .octane-handheld-resolution__progress {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+:root[data-handheld] .octane-handheld-resolution__progress .octane-handheld-page__bar {
+    height: 12px;
+}
+
+:root[data-handheld] .octane-handheld-resolution__progress-text {
+    font-family: var(--hh-font-bold);
+    font-weight: 700;
+}
+
+/* The badges: 56 px tiles, as many in a row as fit. */
+:root[data-handheld] .octane-handheld-resolution__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+    gap: var(--hh-space-2);
+    max-height: 200px;
+    padding: var(--hh-space-2);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-panel);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-resolution__grid {
+    max-height: 132px;
+}
+
+:root[data-handheld] .octane-handheld-resolution__tile {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: 56px;
+    margin: 0;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-white);
+    cursor: pointer;
+    transition:
+        border-color var(--hh-fast) var(--hh-ease),
+        background-color var(--hh-fast) var(--hh-ease);
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root[data-handheld] .octane-handheld-resolution__tile[data-locked] {
+    opacity: 0.4;
+}
+
+:root[data-handheld] .octane-handheld-resolution__tile[data-pressed] {
+    border-color: var(--hh-air-blue-deep);
+    background: var(--hh-air-track-light);
+    opacity: 1;
+}
+
+:root[data-handheld] .octane-handheld-resolution__tile:focus-visible {
+    outline: var(--hh-focus-on-paper);
+    outline-offset: 1px;
+}
+
+:root[data-handheld] .octane-handheld-resolution__detail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-1);
+    padding: var(--hh-space-3);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+/* ---------------------------------------------------------------- bubble identity customiser */
+
+:root[data-handheld] .octane-handheld-customize__scroll {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+    min-width: 0;
+    min-height: 0;
+    margin: 0 calc(var(--hh-space-3) * -1);
+    padding: 2px var(--hh-space-3) var(--hh-space-3);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+:root[data-handheld] .octane-handheld-customize__section-title {
+    margin: 0;
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+}
+
+:root[data-handheld] .octane-handheld-customize__preview,
+:root[data-handheld] .octane-handheld-customize__form,
+:root[data-handheld] .octane-handheld-customize__group {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--hh-space-3);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+/* Inside the form the groups are plain blocks. */
+:root[data-handheld] .octane-handheld-customize__form .octane-handheld-customize__group {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+}
+
+/* The chat-bubble blue the desktop previews the identity on. */
+:root[data-handheld] .octane-handheld-customize__stage {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    padding: var(--hh-space-2) var(--hh-space-3);
+    overflow: hidden;
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-track-medium);
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-l);
+}
+
+:root[data-handheld] .octane-handheld-customize__error {
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border: 1px solid var(--hh-air-red);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    color: var(--hh-air-red-deep);
+    font-size: var(--hh-size-s);
+    line-height: 17px;
+}
+
+:root[data-handheld] .octane-handheld-customize__hint {
+    margin: 0;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    line-height: 17px;
+}
+
+/* Nick icons: two tiles a row upright, more on its side. */
+:root[data-handheld] .octane-handheld-customize__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-customize__grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+:root[data-handheld] .octane-handheld-customize__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-customize__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+:root[data-handheld] .octane-handheld-customize__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-1);
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--hh-space-3);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+    transition: border-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-customize__card.is-icon {
+    align-items: center;
+    text-align: center;
+}
+
+:root[data-handheld] .octane-handheld-customize__card[data-active] {
+    border-color: var(--hh-air-blue);
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-customize__active {
+    position: absolute;
+    top: var(--hh-space-1);
+    right: var(--hh-space-1);
+    padding: 1px 6px;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-blue);
+    color: var(--hh-on-dark);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-xxs);
+    font-weight: 700;
+    line-height: 14px;
+    text-transform: uppercase;
+}
+
+:root[data-handheld] .octane-handheld-customize__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+}
+
+:root[data-handheld] .octane-handheld-customize__icon img {
+    width: auto;
+    max-height: 32px;
+    object-fit: contain;
+}
+
+:root[data-handheld] .octane-handheld-customize__name {
+    max-width: 100%;
+    overflow: hidden;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    line-height: 18px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-customize__status {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--hh-space-1);
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    line-height: 17px;
+}
+
+:root[data-handheld] .octane-handheld-customize__price {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hh-space-1);
+    color: var(--hh-air-text);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    font-weight: 700;
+    line-height: 17px;
+}
+
+/* Buy / activate / deactivate: a 44 px pill, green while the thing is not owned yet. */
+:root[data-handheld] .octane-handheld-customize__action {
+    display: inline-flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    min-width: 0;
+    height: var(--hh-touch);
+    margin: var(--hh-space-1) 0 0;
+    padding: 0 var(--hh-space-3);
+    overflow: hidden;
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-white);
+    color: var(--hh-air-blue-deep);
+    cursor: pointer;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    line-height: 18px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root[data-handheld] .octane-handheld-customize__action:active {
+    background: var(--hh-air-cream);
+}
+
+:root[data-handheld] .octane-handheld-customize__action.is-primary {
+    border-color: var(--hh-air-green-border);
+    background: var(--hh-primary);
+    box-shadow: var(--hh-shadow-primary);
+    color: var(--hh-on-primary);
+}
+
+:root[data-handheld] .octane-handheld-customize__action.is-inline {
+    flex: none;
+    align-self: center;
+    min-width: 96px;
+    margin: 0;
+}
+
+:root[data-handheld] .octane-handheld-customize__action:disabled {
+    box-shadow: none;
+    cursor: default;
+    filter: grayscale(0.6);
+    opacity: 0.45;
+}
+
+:root[data-handheld] .octane-handheld-customize__identity {
+    min-height: 24px;
+    padding-right: 56px;
+    overflow: hidden;
+    font-size: var(--hh-size-l);
+}
+
+:root[data-handheld] .octane-handheld-customize__row {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-2);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-customize__facts {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-customize__form-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-customize__field {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-2);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-customize__count {
+    flex: none;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+}
+
+:root[data-handheld] .octane-handheld-customize__emoji {
+    display: inline-flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    min-width: 88px;
+    height: var(--hh-touch);
+    margin: 0;
+    padding: 0 var(--hh-space-3);
+    border: 1px solid var(--hh-air-border);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    color: var(--hh-air-text);
+    cursor: pointer;
+    font-size: var(--hh-size-field);
+    transition: border-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-customize__swatches {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-customize__swatches {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+:root[data-handheld] .octane-handheld-customize__swatch {
+    box-sizing: border-box;
+    min-width: 0;
+    height: var(--hh-touch);
+    margin: 0;
+    padding: 0;
+    border: 2px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-s);
+    color: var(--hh-on-dark);
+    cursor: pointer;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-xxs);
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: border-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-customize__swatch[data-pressed] {
+    border-color: var(--hh-air-blue-header);
+    box-shadow: 0 0 0 2px var(--hh-air-select);
+}
+
+:root[data-handheld] .octane-handheld-customize__label {
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    line-height: 18px;
+}
+
+:root[data-handheld] .octane-handheld-customize__option {
+    display: flex;
+    align-items: baseline;
+    gap: var(--hh-space-2);
+    color: var(--hh-air-text);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    font-weight: 700;
+}
+
+:root[data-handheld] .octane-handheld-customize__tier {
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-xxs);
+    text-transform: uppercase;
+}
+
+/* Display order: 48 px rows, the chosen one in the selection blue. */
+:root[data-handheld] .octane-handheld-customize__orders {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-customize__orders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+:root[data-handheld] .octane-handheld-customize__order {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    min-height: 48px;
+    margin: 0;
+    padding: 0 var(--hh-space-3);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-panel);
+    color: var(--hh-air-text);
+    cursor: pointer;
+    font-size: var(--hh-size-m);
+    text-align: left;
+    transition:
+        background-color var(--hh-fast) var(--hh-ease),
+        border-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-customize__order[data-pressed] {
+    border-color: var(--hh-air-blue-deep);
+    background: var(--hh-air-blue-deep);
+    color: var(--hh-on-dark);
+    font-family: var(--hh-font-bold);
+    font-weight: 700;
+}
+
+:root[data-handheld] .octane-handheld-customize__order:disabled {
+    cursor: default;
+}
+
+:root[data-handheld] .octane-handheld-customize :where(button):focus-visible {
+    outline: var(--hh-focus-on-paper);
+    outline-offset: 2px;
+}
+
+/* Price and Buy of the custom prefix, at the bottom above the safe area. */
+:root[data-handheld] .octane-handheld-customize__bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--hh-space-2);
+    margin: 0 calc(var(--hh-space-3) * -1) calc(var(--hh-space-2) * -1);
+    padding: var(--hh-space-2) calc(var(--hh-space-3) + var(--octane-safe-right, 0px)) calc(var(--hh-space-2) + var(--octane-safe-bottom, 0px))
+        calc(var(--hh-space-3) + var(--octane-safe-left, 0px));
+    border-top: 1px solid var(--hh-air-box);
+    background: var(--hh-air-panel);
+}
+
+:root[data-handheld] .octane-handheld-customize__total {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--hh-space-2);
+    max-width: 45%;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+}
+
+/* The emoji picker as a centred card: the picker fills it edge to edge. */
+:root[data-handheld] .octane-handheld-customize-emoji .octane-handheld-rx-card__body {
+    align-items: center;
+    padding: 0;
+}
+
+:root[data-handheld] .octane-handheld-customize-emoji em-emoji-picker {
+    width: 100%;
+    max-height: 100%;
+}

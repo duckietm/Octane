@@ -1,0 +1,910 @@
+/*
+ * The staff tools on a phone: emulator statistics (EmuStatsView -> HandheldEmuStatsView), the furni editor
+ * (FurniEditorView -> HandheldFurniEditorView, its search -> HandheldFurniEditorSearchView) and the wired contract
+ * editor with its element editor (WiredContract*EditorView -> HandheldWiredContract*EditorView). Each is a sheet in the
+ * shared frame: content that scrolls, cards instead of tables, 44 px targets, 16 px fields and the actions in a bar at
+ * the bottom above the safe area. Scoped to :root[data-handheld].
+ */
+
+/* ---------------------------------------------------------------- frame */
+
+:root[data-handheld] .octane-handheld-staff .octane-handheld-sheet__body {
+    padding: 0;
+}
+
+:root[data-handheld] .octane-handheld-staff__scroll {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    box-sizing: border-box;
+    gap: var(--hh-space-3);
+    min-width: 0;
+    min-height: 0;
+    padding: var(--hh-space-3) calc(var(--hh-space-3) + var(--octane-safe-right, 0px)) calc(var(--hh-space-4) + var(--octane-safe-bottom, 0px))
+        calc(var(--hh-space-3) + var(--octane-safe-left, 0px));
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    color: var(--hh-air-text);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+}
+
+/* A strip under the tabs: who and what (the operator and the server's state). */
+:root[data-handheld] .octane-handheld-staff__strip {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--hh-space-2);
+    min-height: var(--hh-touch);
+    padding: var(--hh-space-1) calc(var(--hh-space-3) + var(--octane-safe-right, 0px)) var(--hh-space-1) calc(var(--hh-space-3) + var(--octane-safe-left, 0px));
+    border-bottom: 1px solid var(--hh-air-box);
+    background: var(--hh-air-panel);
+}
+
+:root[data-handheld] .octane-handheld-staff__strip-text {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-staff__strip-title {
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+}
+
+:root[data-handheld] .octane-handheld-staff__strip-hint,
+:root[data-handheld] .octane-handheld-staff__bar-note {
+    overflow: hidden;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* The bar at the bottom: a note and the one action of the sheet. */
+:root[data-handheld] .octane-handheld-staff__bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--hh-space-2);
+    padding: var(--hh-space-2) calc(var(--hh-space-3) + var(--octane-safe-right, 0px)) calc(var(--hh-space-2) + var(--octane-safe-bottom, 0px))
+        calc(var(--hh-space-3) + var(--octane-safe-left, 0px));
+    border-top: 1px solid var(--hh-air-box);
+    background: var(--hh-air-panel);
+}
+
+:root[data-handheld] .octane-handheld-staff__bar-note {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-staff__bar > .octane-handheld-page__button {
+    flex: none;
+    min-width: 132px;
+}
+
+/* ---------------------------------------------------------------- messages */
+
+:root[data-handheld] .octane-handheld-staff__error {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--hh-space-2);
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border: 1px solid var(--hh-air-red);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    color: var(--hh-air-red-deep);
+    font-size: var(--hh-size-m);
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-staff > .octane-handheld-sheet__body > .octane-handheld-staff__error {
+    margin: var(--hh-space-2) var(--hh-space-3) 0;
+}
+
+:root[data-handheld] .octane-handheld-staff__error > span {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-staff__error-close,
+:root[data-handheld] .octane-handheld-staff__clear {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--hh-touch);
+    height: var(--hh-touch);
+    padding: 0;
+    border: 0;
+    border-radius: var(--hh-radius-pill);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-staff__error-close:active,
+:root[data-handheld] .octane-handheld-staff__clear:active {
+    background: var(--hh-well-pressed);
+}
+
+:root[data-handheld] :is(.octane-handheld-staff__error-close, .octane-handheld-staff__clear, .octane-handheld-staff__page-step) svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+}
+
+:root[data-handheld] .octane-handheld-staff__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--hh-space-1);
+    padding: var(--hh-space-4) var(--hh-space-3);
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-m);
+    text-align: center;
+}
+
+:root[data-handheld] .octane-handheld-staff__heading {
+    margin: var(--hh-space-1) 0 0;
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+}
+
+/* ---------------------------------------------------------------- cards */
+
+:root[data-handheld] .octane-handheld-staff__cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--hh-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-staff-stats .octane-handheld-staff__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+:root[data-handheld] .octane-handheld-staff__card {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--hh-space-3);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-staff__card-title {
+    overflow: hidden;
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-staff__card-hint {
+    margin: var(--hh-space-1) 0 0;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+}
+
+:root[data-handheld] .octane-handheld-staff__pairs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--hh-space-1) var(--hh-space-3);
+    margin-top: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-staff__pair {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-staff__pair-label {
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-xs);
+}
+
+:root[data-handheld] .octane-handheld-staff__pair-value {
+    overflow: hidden;
+    color: var(--hh-air-text);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-staff__pair-value[data-tone='good'] {
+    color: var(--hh-air-green-deep);
+}
+
+:root[data-handheld] .octane-handheld-staff__pair-value[data-tone='warn'] {
+    color: var(--hh-air-red);
+}
+
+/* ---------------------------------------------------------------- fields, chips and pager */
+
+:root[data-handheld] .octane-handheld-staff__search {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+:root[data-handheld] .octane-handheld-staff__input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--hh-touch);
+    padding: 0 var(--hh-space-3);
+    border: 1px solid var(--hh-air-box-line);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-white);
+    color: var(--hh-air-text);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-field);
+    transition: border-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-staff__input:focus {
+    border-color: var(--hh-air-blue);
+    outline: var(--hh-focus-on-paper);
+}
+
+:root[data-handheld] .octane-handheld-staff__input:disabled,
+:root[data-handheld] .octane-handheld-staff__input[readonly] {
+    background: var(--hh-air-panel);
+    color: var(--hh-air-text-muted);
+}
+
+:root[data-handheld] .octane-handheld-staff__input.is-area {
+    min-height: 96px;
+    padding: var(--hh-space-2) var(--hh-space-3);
+    resize: vertical;
+}
+
+:root[data-handheld] .octane-handheld-staff__search > .octane-handheld-staff__input {
+    padding-right: var(--hh-touch);
+}
+
+:root[data-handheld] .octane-handheld-staff__search > .octane-handheld-staff__clear {
+    position: absolute;
+    right: 0;
+    color: var(--hh-air-text-muted);
+}
+
+:root[data-handheld] .octane-handheld-staff .octane-select-trigger.octane-handheld-staff__select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--hh-touch);
+    border-radius: var(--hh-radius-s);
+    font-size: var(--hh-size-field);
+}
+
+:root[data-handheld] .octane-handheld-staff__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-staff__chips.is-scroll {
+    flex-wrap: nowrap;
+    margin: 0 calc(-1 * var(--hh-space-3));
+    padding: 0 var(--hh-space-3);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+:root[data-handheld] .octane-handheld-staff__chip {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    min-height: var(--hh-touch);
+    padding: 0 var(--hh-space-3);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-white);
+    color: var(--hh-air-blue-deep);
+    cursor: pointer;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    white-space: nowrap;
+    transition:
+        background-color var(--hh-fast) var(--hh-ease),
+        color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-staff__chip[aria-pressed='true'] {
+    border-color: var(--hh-air-blue-deep);
+    background: var(--hh-air-blue);
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-staff__chip.is-warn {
+    margin-left: auto;
+    border-color: var(--hh-air-count-yellow);
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-staff__chip.is-warn[aria-pressed='true'] {
+    background: var(--hh-air-count-yellow);
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-staff__pager {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: var(--hh-space-1);
+}
+
+:root[data-handheld] .octane-handheld-staff__page-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--hh-touch);
+    height: var(--hh-touch);
+    padding: 0;
+    border: 0;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+    color: var(--hh-air-blue-deep);
+    cursor: pointer;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-staff__page-step:active {
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-staff__page-step:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+:root[data-handheld] .octane-handheld-staff__page-line {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-1);
+    padding: 0 var(--hh-space-1);
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+}
+
+:root[data-handheld] .octane-handheld-staff__page-input {
+    box-sizing: border-box;
+    width: 64px;
+    height: var(--hh-touch);
+    border: 1px solid var(--hh-air-box-line);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-white);
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-field);
+    text-align: center;
+}
+
+/* ---------------------------------------------------------------- emulator statistics */
+
+:root[data-handheld] .octane-handheld-staff-stats__status {
+    flex: none;
+    padding: var(--hh-space-1) var(--hh-space-3);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-blue);
+    color: var(--hh-on-dark);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    font-weight: 700;
+}
+
+/* The desktop's overview and system health cards, in one column upright and two on its side. */
+:root[data-handheld] .octane-handheld-staff-stats__reflow :is(.octane-emustats__overview, .octane-emustats__detail-layout) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--hh-space-3);
+    height: auto;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-staff-stats__reflow .octane-emustats__detail-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+:root[data-handheld] .octane-handheld-staff-stats__reflow .octane-emustats__overview-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-staff-stats__reflow .octane-emustats__overview-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+:root[data-handheld] .octane-handheld-staff-stats__reflow :is(.octane-emustats__metric-card, .octane-emustats__chart-card, .octane-emustats__detail-panel) {
+    border: 0;
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-staff-stats__reflow .octane-emustats__metric-card {
+    min-height: 76px;
+    padding: var(--hh-space-2) var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-staff-stats__reflow .octane-emustats__metric-card span,
+:root[data-handheld] .octane-handheld-staff-stats__reflow .octane-emustats__metric-card small {
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-xs);
+}
+
+:root[data-handheld] .octane-handheld-staff-stats__reflow .octane-emustats__chart-card {
+    min-height: 0;
+    padding: var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-staff-stats__reflow .octane-emustats__chart-shell {
+    grid-template-columns: 52px minmax(0, 1fr);
+    height: 180px;
+    min-height: 180px;
+}
+
+:root[data-handheld] .octane-handheld-staff-stats__reflow .octane-emustats__detail-panel {
+    padding: var(--hh-space-3);
+}
+
+/* ---------------------------------------------------------------- furni editor */
+
+:root[data-handheld] .octane-handheld-staff-furni__search {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-staff-furni__filters {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-staff-furni__count {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-2);
+    min-height: var(--hh-touch);
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-staff-furni .octane-handheld-staff__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+:root[data-handheld] .octane-handheld-staff-furni__row {
+    display: flex;
+    box-sizing: border-box;
+    align-items: flex-start;
+    gap: var(--hh-space-3);
+    width: 100%;
+    min-height: 64px;
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border: 0;
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+    color: var(--hh-air-text);
+    cursor: pointer;
+    text-align: left;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-staff-furni__row:active {
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-staff-furni__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    overflow: hidden;
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-panel);
+}
+
+:root[data-handheld] .octane-handheld-staff-furni__text {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-staff-furni__name {
+    overflow: hidden;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-staff-furni__dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: var(--hh-space-1);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-count-yellow);
+    vertical-align: middle;
+}
+
+:root[data-handheld] .octane-handheld-staff-furni__public {
+    overflow: hidden;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-staff-furni__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--hh-space-1) var(--hh-space-2);
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-xs);
+}
+
+:root[data-handheld] .octane-handheld-staff-furni__badge {
+    padding: 0 var(--hh-space-2);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-blue);
+    color: var(--hh-on-dark);
+    font-size: var(--hh-size-xxs);
+    font-weight: 700;
+}
+
+:root[data-handheld] .octane-handheld-staff-furni__badge[data-type='i'] {
+    background: var(--hh-air-box-line);
+}
+
+:root[data-handheld] .octane-handheld-staff-furni__interaction {
+    padding: 0 var(--hh-space-1);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-panel);
+    font-size: var(--hh-size-xxs);
+}
+
+:root[data-handheld] .octane-handheld-staff-furni__note {
+    color: var(--hh-air-red-deep);
+    font-size: var(--hh-size-xs);
+}
+
+:root[data-handheld] .octane-handheld-staff-furni__total {
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    text-align: center;
+}
+
+/* The desktop editor: its sidebar over the field groups upright, beside them on its side; fields at 16 px. */
+:root[data-handheld] .octane-handheld-staff-furni__edit > :first-child {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-staff-furni__edit > :first-child {
+    grid-template-columns: 200px minmax(0, 1fr);
+}
+
+:root[data-handheld] .octane-handheld-staff-furni__edit :is(input:not([type='checkbox'], [type='radio']), textarea, .octane-number-input, .octane-select-trigger) {
+    min-height: 36px;
+    font-size: var(--hh-size-field);
+}
+
+:root[data-handheld] .octane-handheld-staff-furni__edit :is(button, [role='tab']) {
+    min-height: var(--hh-touch);
+}
+
+/* ---------------------------------------------------------------- wired contracts */
+
+:root[data-handheld] .octane-handheld-staff-contract__editable {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-3);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+    min-width: 0;
+    margin: 0;
+    padding: var(--hh-space-3);
+    border: 0;
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__section:disabled {
+    opacity: 0.55;
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__section-title {
+    display: flex;
+    float: left;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hh-space-2);
+    width: 100%;
+    padding: 0;
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__choice {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-3);
+    min-height: var(--hh-touch);
+    padding: 0 var(--hh-space-1);
+    border-radius: var(--hh-radius-s);
+    cursor: pointer;
+    font-size: var(--hh-size-m);
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__choice:active {
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__rule {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+    padding: var(--hh-space-2);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-cream);
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__rule-head {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-2);
+    min-height: var(--hh-touch);
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__rule-title {
+    flex: 1 1 0;
+    min-width: 0;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__nodes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__node {
+    position: relative;
+}
+
+:root[data-handheld] :is(.octane-handheld-staff-contract__node-edit, .octane-handheld-staff-contract__add-node) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-white);
+    color: var(--hh-air-blue-deep);
+    cursor: pointer;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__add-node {
+    border-style: dashed;
+}
+
+:root[data-handheld] :is(.octane-handheld-staff-contract__node-edit, .octane-handheld-staff-contract__add-node):active {
+    background: var(--hh-air-track-light);
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__node-edit :is(img, canvas) {
+    max-width: 48px;
+    max-height: 48px;
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__quantity {
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    padding: 0 var(--hh-space-1);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-blue-header);
+    color: var(--hh-on-dark);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-xs);
+    font-weight: 700;
+}
+
+/* The x of an element sits on its corner; its target reaches past the tile to a full 44 px. */
+:root[data-handheld] .octane-handheld-staff-contract__remove-node {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--hh-touch);
+    height: var(--hh-touch);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__remove-node svg,
+:root[data-handheld] .octane-handheld-staff-contract__remove-rule svg {
+    box-sizing: border-box;
+    width: 22px;
+    height: 22px;
+    padding: 4px;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-red);
+    fill: none;
+    stroke: var(--hh-air-white);
+    stroke-linecap: round;
+    stroke-width: 2.4;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__remove-rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--hh-touch);
+    height: var(--hh-touch);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__add-node svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 2;
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__actions > .octane-handheld-page__button {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-staff-contract :is(.octane-radio, .octane-checkbox) {
+    flex: none;
+}
+
+/* The element editor: type and amount side by side on its side, the furni list a fixed window that scrolls. */
+:root[data-handheld] .octane-handheld-staff-contract__element-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--hh-space-3);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-staff-contract__element-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__selected-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-panel);
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__named {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-1);
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__items {
+    position: relative;
+    height: 312px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-white);
+}
+
+:root[data-handheld='landscape'] .octane-handheld-staff-contract__items {
+    height: 208px;
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__item {
+    position: absolute;
+    right: 0;
+    left: 0;
+    display: flex;
+    box-sizing: border-box;
+    flex-direction: column;
+    justify-content: center;
+    height: 52px;
+    padding: 0 var(--hh-space-3);
+    border: 0;
+    border-bottom: 1px solid var(--hh-air-panel);
+    background: var(--hh-air-white);
+    color: var(--hh-air-text);
+    cursor: pointer;
+    text-align: left;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__item[aria-selected='true'] {
+    background: var(--hh-air-select);
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__item-name {
+    overflow: hidden;
+    font-size: var(--hh-size-m);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__item-meta {
+    display: flex;
+    gap: var(--hh-space-2);
+    overflow: hidden;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-xs);
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-staff-contract__count {
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+}

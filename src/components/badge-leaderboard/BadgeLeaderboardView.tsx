@@ -37,6 +37,8 @@ import { Column, DraggableWindow, DraggableWindowPosition, Flex, LayoutAvatarIma
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { HandheldBadgeLeaderboardView } from './HandheldBadgeLeaderboardView';
 
 type LeaderboardPage =
     | { key: 'totalBadges'; board: BadgeLeaderboardBoard; frame: string; emblem: string; title: () => string; info: () => string; option: () => string }
@@ -245,8 +247,44 @@ export const BadgeLeaderboardView: FC<{}> = (props) => {
     const pageEntries = allEntries.slice(pageStart, pageStart + PAGE_SIZE);
     const isViewer = (entry: BadgeLeaderboardEntry) => !!viewerEntry?.userId && entry.userId === viewerEntry.userId;
     const showViewerEntry = !!viewerEntry?.userId && !pageEntries.some(isViewer);
+    const isHandheld = useIsHandheld();
 
     if (!isVisible) return null;
+
+    if (isHandheld) {
+        return (
+            <HandheldBadgeLeaderboardView
+                activeKey={currentPage?.key ?? ''}
+                categories={pages.map((page) => ({ key: page.key, option: page.option() }))}
+                emblem={currentPage?.emblem ?? null}
+                info={currentPage ? currentPage.info() : null}
+                pageIndex={clampedEntryPageIndex}
+                rows={[
+                    ...pageEntries.map((entry) => ({ entry, isCurrentUser: isViewer(entry) })),
+                    ...(showViewerEntry && currentPage ? [{ entry: viewerEntry, isCurrentUser: true, isViewerExtra: true }] : [])
+                ]}
+                state={
+                    leaderboard
+                        ? null
+                        : loadError
+                          ? { text: loadError, isError: true }
+                          : isLoading
+                            ? { text: LocalizeText('generic.loading'), isError: false }
+                            : null
+                }
+                title={currentPage?.title() || LocalizeText('badge_leaderboard.title.total_badges')}
+                totalPages={totalEntryPages}
+                onCategory={(key) => {
+                    const index = pages.findIndex((page) => page.key === key);
+
+                    if (index >= 0) setCategoryIndex(index);
+                }}
+                onClose={() => setIsVisible(false)}
+                onNext={() => setEntryPageIndex((value) => Math.min(totalEntryPages - 1, value + 1))}
+                onPrevious={() => setEntryPageIndex((value) => Math.max(0, value - 1))}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>

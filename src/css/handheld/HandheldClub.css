@@ -1,0 +1,402 @@
+/*
+ * Phone Habbo Club centre, campaign calendar and help pages (Octanepedia), in the Octane handheld look (HandheldTokens.css)
+ * inside the shared frame (HandheldSheetFrame) with the page parts of HandheldLeftovers.css (`octane-handheld-page__*`).
+ * HandheldHcCenterView: the status card, payday, gifts and benefits as cards and buy / extend in the bottom bar (two
+ * columns on its side). HandheldCalendarView: the selected day's card, every day as a tile, Open in the bottom bar.
+ * HandheldOctanepediaView: the page's html on white at a readable size. Everything is scoped to :root[data-handheld],
+ * which only a phone-sized touch device gets.
+ */
+
+/* ================================================================ Habbo Club centre */
+
+/* On its side the cards fill two columns; the status card spans both. */
+:root[data-handheld='landscape'] .octane-handheld-club__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    align-items: start;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-club__hero {
+    grid-column: 1 / -1;
+}
+
+:root[data-handheld] .octane-handheld-club__hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--hh-air-track-light) 0%, var(--hh-air-white) 70%);
+}
+
+:root[data-handheld] .octane-handheld-club__hero-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--hh-space-2);
+    min-height: 72px;
+}
+
+:root[data-handheld] .octane-handheld-club__logo {
+    flex: 0 1 auto;
+    max-width: 60%;
+    height: auto;
+    margin-bottom: var(--hh-space-2);
+    image-rendering: var(--octane-pixel-art, pixelated);
+}
+
+/* The avatar's head and chest, cut at the card's line under them. */
+:root[data-handheld] .octane-handheld-club__avatar {
+    position: relative;
+    flex: none;
+    width: 64px;
+    height: 72px;
+    overflow: hidden;
+}
+
+:root[data-handheld] .octane-handheld-club__avatar > * {
+    position: absolute !important;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+:root[data-handheld] .octane-handheld-club__status {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--hh-space-3);
+    padding-top: var(--hh-space-2);
+    border-top: 1px solid var(--hh-air-box);
+}
+
+:root[data-handheld] .octane-handheld-club__badge {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-cream);
+}
+
+:root[data-handheld] .octane-handheld-club__status-text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-club__status-title,
+:root[data-handheld] .octane-handheld-club__title {
+    margin: 0;
+    color: var(--hh-air-blue-header);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+}
+
+:root[data-handheld] .octane-handheld-club__status-info {
+    margin: 0;
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-club__payday,
+:root[data-handheld] .octane-handheld-club__gifts,
+:root[data-handheld] .octane-handheld-club__benefits {
+    border-left: 4px solid var(--hh-air-blue);
+}
+
+:root[data-handheld] .octane-handheld-club__gifts {
+    border-left-color: var(--hh-air-green-mid);
+}
+
+:root[data-handheld] .octane-handheld-club__payday p,
+:root[data-handheld] .octane-handheld-club__gifts p,
+:root[data-handheld] .octane-handheld-club__benefits p {
+    margin: 0;
+}
+
+/* When the payday comes and what it pays: two tiles on the post-it yellow of the desktop. */
+:root[data-handheld] .octane-handheld-club__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--hh-space-2);
+    margin: 0;
+}
+
+:root[data-handheld] .octane-handheld-club__fact {
+    display: flex;
+    flex: 1 1 120px;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-track-tip);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+:root[data-handheld] .octane-handheld-club__fact dt {
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+}
+
+:root[data-handheld] .octane-handheld-club__fact dd {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    color: var(--hh-air-text);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+}
+
+:root[data-handheld] .octane-handheld-club__clock {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* A help link of a card: a 44 px row with a chevron. */
+:root[data-handheld] .octane-handheld-club__link {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hh-space-2);
+    width: 100%;
+    min-height: var(--hh-touch);
+    padding: 0 var(--hh-space-1);
+    border: 0;
+    border-top: 1px solid var(--hh-air-box);
+    background: transparent;
+    color: var(--hh-air-blue-deep);
+    cursor: pointer;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    text-align: left;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-club__link:active {
+    background: var(--hh-air-cream);
+}
+
+:root[data-handheld] .octane-handheld-club__gifts-button {
+    align-self: flex-start;
+}
+
+/* ================================================================ campaign calendar */
+
+:root[data-handheld] .octane-handheld-calendar__info {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-3);
+    padding: var(--hh-space-3);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-blue-header);
+    box-shadow: var(--hh-shadow-card);
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-calendar__icon {
+    flex: none;
+    width: 47px;
+    height: 51px;
+    image-rendering: var(--octane-pixel-art, pixelated);
+}
+
+:root[data-handheld] .octane-handheld-calendar__texts {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-calendar__heading {
+    margin: 0;
+    color: var(--hh-air-select);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-xl);
+    font-weight: 700;
+    line-height: 22px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-calendar__body {
+    margin: 0;
+    color: var(--hh-on-dark);
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-calendar__steps {
+    display: flex;
+    flex: none;
+    gap: var(--hh-space-1);
+}
+
+:root[data-handheld] .octane-handheld-calendar__step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--hh-touch);
+    height: var(--hh-touch);
+    padding: 0;
+    border: 1px solid var(--hh-well-pressed);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-well);
+    color: var(--hh-on-dark);
+    cursor: pointer;
+    transition:
+        background-color var(--hh-fast) var(--hh-ease),
+        opacity var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-calendar__step:active {
+    background: var(--hh-well-pressed);
+}
+
+:root[data-handheld] .octane-handheld-calendar__step:disabled {
+    cursor: default;
+    opacity: 0.35;
+}
+
+:root[data-handheld] .octane-handheld-calendar__step .octane-handheld-page__chevron {
+    stroke: currentColor;
+}
+
+:root[data-handheld] .octane-handheld-calendar__step:focus-visible {
+    outline: var(--hh-focus-on-dark);
+    outline-offset: 2px;
+}
+
+/* Every day as a tile: as many columns of at least 72 px as fit. */
+:root[data-handheld] .octane-handheld-calendar__days {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-calendar__day {
+    position: relative;
+    display: flex;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 88px;
+    padding: var(--hh-space-2) var(--hh-space-1);
+    border: 2px solid transparent;
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-blue-header);
+    box-shadow: var(--hh-shadow-card);
+    color: var(--hh-on-dark);
+    cursor: pointer;
+    transition:
+        border-color var(--hh-fast) var(--hh-ease),
+        filter var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-calendar__day[data-look='missed'],
+:root[data-handheld] .octane-handheld-calendar__day[data-look='future'] {
+    background: var(--hh-air-hud-700);
+}
+
+:root[data-handheld] .octane-handheld-calendar__day[data-look='missed'] .octane-handheld-calendar__present,
+:root[data-handheld] .octane-handheld-calendar__day[data-look='future'] .octane-handheld-calendar__present {
+    opacity: 0.45;
+}
+
+:root[data-handheld] .octane-handheld-calendar__day[data-look='available'] {
+    background: var(--hh-air-blue-deep);
+}
+
+:root[data-handheld] .octane-handheld-calendar__day[data-selected] {
+    border-color: var(--hh-air-count-yellow);
+}
+
+:root[data-handheld] .octane-handheld-calendar__day:active {
+    filter: brightness(1.15);
+}
+
+:root[data-handheld] .octane-handheld-calendar__present {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+}
+
+:root[data-handheld] .octane-handheld-calendar__present > img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+:root[data-handheld] .octane-handheld-calendar__present > .octane-handheld-calendar__prize {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    max-width: 36px;
+    max-height: 36px;
+    transform: translate(-50%, -50%);
+    image-rendering: var(--octane-pixel-art, pixelated);
+}
+
+:root[data-handheld] .octane-handheld-calendar__number {
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    line-height: 16px;
+}
+
+:root[data-handheld] .octane-handheld-calendar__lock {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 21px;
+    height: 21px;
+}
+
+/* ================================================================ help pages (Octanepedia) */
+
+/* The page on white, at the phone's reading size (its own inline sizes still win). */
+:root[data-handheld] .octane-handheld-pedia .octane-handheld-pedia__page {
+    box-sizing: border-box;
+    min-height: 100%;
+    padding: var(--hh-space-3);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+    font-size: var(--hh-size-m);
+    line-height: 19px;
+    overflow-wrap: anywhere;
+}
+
+/* Pictures and tables made for the 450 px window shrink to the screen or scroll sideways on their own. */
+:root[data-handheld] .octane-handheld-pedia .octane-handheld-pedia__page img {
+    max-width: 100%;
+    height: auto;
+}
+
+:root[data-handheld] .octane-handheld-pedia .octane-handheld-pedia__page table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+:root[data-handheld] .octane-handheld-pedia .octane-handheld-pedia__page a {
+    padding: 2px 0;
+}

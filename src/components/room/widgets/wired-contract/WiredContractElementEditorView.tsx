@@ -20,6 +20,8 @@ import { BaseButton } from '../../../../common/BaseButton';
 import { NumberInput } from '../../../../common/NumberInput';
 import { Radio } from '../../../../common/Radio';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { HandheldWiredContractElementEditorView } from './HandheldWiredContractElementEditorView';
 
 /** AIR TableView rows are 20px; only the rows in view (and a few around them) are drawn. */
 const ROW_HEIGHT = 20;
@@ -53,6 +55,7 @@ export const WiredContractElementEditorView: FC<WiredContractElementEditorViewPr
     const selectedCandidate = useMemo(() => all.find(candidate => wiredContractItemKey(candidate.itemType) === wiredContractItemKey(selected)) ?? null, [ all, selected ]);
     const first = Math.max(0, Math.floor(scrollTop / ROW_HEIGHT) - 2);
     const visible = filtered.slice(first, first + VISIBLE_ROWS);
+    const isHandheld = useIsHandheld();
 
     const save = () =>
     {
@@ -69,6 +72,24 @@ export const WiredContractElementEditorView: FC<WiredContractElementEditorViewPr
 
         onSave(createWiredContractNode(type, value, selectedCandidate?.itemType ?? null));
     };
+
+    if(isHandheld) return (
+        <HandheldWiredContractElementEditorView
+            title={ LocalizeText(initial ? 'wiredcontracts.edit_element.title' : 'wiredcontracts.add_element.title') }
+            canWrite={ canWrite }
+            type={ type }
+            amount={ amount }
+            selected={ selected }
+            selectedCandidate={ selectedCandidate }
+            query={ query }
+            filtered={ filtered }
+            onType={ setType }
+            onAmount={ setAmount }
+            onQuery={ setQuery }
+            onSelect={ setSelected }
+            onSave={ save }
+            onClose={ onClose } />
+    );
 
     return (
         <NativeTextTree>

@@ -11,6 +11,8 @@ import '../../css/furni-editor/FurniEditorAirText.css';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { localizeWithFallback } from '../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { HandheldFurniEditorView } from './views/HandheldFurniEditorView';
 
 const TAB_SEARCH = 0;
 const TAB_EDIT = 1;
@@ -141,7 +143,55 @@ export const FurniEditorView: FC<{}> = () => {
         setIsVisible(false);
     }, []);
 
+    const isHandheld = useIsHandheld();
+
     if (!isVisible || !isMod) return null;
+
+    const searchView = (
+        <FurniEditorSearchView
+            items={items}
+            total={total}
+            page={page}
+            loading={loading}
+            interactions={interactions}
+            onSearch={searchItems}
+            onSelect={handleSelect}
+        />
+    );
+    const editView = selectedItem && (
+        <FurniEditorEditView
+            item={selectedItem}
+            catalogItems={catalogItems}
+            furniDataEntry={furniDataEntry}
+            furniDataDiagnostic={furniDataDiagnostic}
+            interactions={interactions}
+            relatedItems={relatedItems}
+            loading={loading}
+            onUpdate={updateItem}
+            onDelete={deleteItem}
+            onBack={handleBack}
+            onUpdateFurnidata={updateFurnidata}
+            onRevertFurnidata={revertFurnidata}
+            onUpdateFurnidataStructure={updateFurnidataStructure}
+            onSyncPublicName={syncPublicName}
+            onImportText={importText}
+            importResult={importResult}
+        />
+    );
+
+    if (isHandheld)
+        return (
+            <HandheldFurniEditorView
+                activeTab={activeTab === TAB_EDIT && selectedItem ? 'edit' : 'search'}
+                editView={editView}
+                error={error}
+                hasSelection={!!selectedItem}
+                searchView={searchView}
+                onClose={handleClose}
+                onDismissError={clearError}
+                onTab={(tab) => (tab === 'search' ? setActiveTab(TAB_SEARCH) : selectedItem && setActiveTab(TAB_EDIT))}
+            />
+        );
 
     return (
         <NativeTextTree>
@@ -165,38 +215,9 @@ export const FurniEditorView: FC<{}> = () => {
                         </div>
                     )}
 
-                    {activeTab === TAB_SEARCH && (
-                        <FurniEditorSearchView
-                            items={items}
-                            total={total}
-                            page={page}
-                            loading={loading}
-                            interactions={interactions}
-                            onSearch={searchItems}
-                            onSelect={handleSelect}
-                        />
-                    )}
+                    {activeTab === TAB_SEARCH && searchView}
 
-                    {activeTab === TAB_EDIT && selectedItem && (
-                        <FurniEditorEditView
-                            item={selectedItem}
-                            catalogItems={catalogItems}
-                            furniDataEntry={furniDataEntry}
-                            furniDataDiagnostic={furniDataDiagnostic}
-                            interactions={interactions}
-                            relatedItems={relatedItems}
-                            loading={loading}
-                            onUpdate={updateItem}
-                            onDelete={deleteItem}
-                            onBack={handleBack}
-                            onUpdateFurnidata={updateFurnidata}
-                            onRevertFurnidata={revertFurnidata}
-                            onUpdateFurnidataStructure={updateFurnidataStructure}
-                            onSyncPublicName={syncPublicName}
-                            onImportText={importText}
-                            importResult={importResult}
-                        />
-                    )}
+                    {activeTab === TAB_EDIT && editView}
                 </OctaneCardContentView>
             </OctaneCardView>
         </NativeTextTree>

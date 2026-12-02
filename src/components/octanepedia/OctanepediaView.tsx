@@ -8,6 +8,8 @@ import { getClickedAnchor } from './getClickedAnchor';
 import { fetchHabboPage } from './fetchHabboPage';
 import { createLatestRequest } from './latestRequest';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { HandheldOctanepediaView } from './HandheldOctanepediaView';
 
 const NEW_LINE_REGEX = /\n\r|\n|\r/gm;
 /** Help pages shipped in the client's own public folder. */
@@ -118,7 +120,11 @@ export const OctanepediaView: FC<{}> = (props) => {
         };
     }, []);
 
+    const isHandheld = useIsHandheld();
+
     if (!content) return null;
+
+    if (isHandheld) return <HandheldOctanepediaView html={content} pageRef={elementRef} title={header} onClose={() => setContent(null)} />;
 
     return (
         <NativeTextTree>
