@@ -88,8 +88,16 @@
     return null;
   };
 
+  // The build's version, from this script's own address (index.html loads configuration/bootstrap.js?v=<build>):
+  // the asset loader keeps one address per build, so the browser can keep it until the next deploy.
+  const BUILD_VERSION = (() => {
+    try { return new URL(document.currentScript?.src || "").searchParams.get("v"); }
+    catch { return null; }
+  })();
+
   const loadPlainBootstrap = async () => {
-    const url = withCacheBust(new URL("./asset-loader.js", LOADER_BASE));
+    const url = new URL("./asset-loader.js", LOADER_BASE);
+    url.searchParams.set("v", BUILD_VERSION || Date.now().toString(36));
     await import(url.href);
   };
 

@@ -32,6 +32,7 @@
         {"key":"image.library.url","comment":"Base address of the image library (c_images); many views and texts build image paths from it.","value":"","example":"http://localhost/gamedata/c_images/"},
         {"key":"images.url","comment":"Base address of the client images: login defaults, room model previews, badge loading icon.","value":"","example":"${asset.url}/images"},
         {"key":"gamedata.url","comment":"Base address of the gamedata files; read only through ${gamedata.url} in other keys.","value":"${asset.url}"},
+        {"key":"gamedata.version","comment":"What %timestamp% in gamedata addresses becomes (empty: 1). The files are re-checked with the server on every start; change this only for a CDN that keeps its own copy.","value":""},
         {"key":"sounds.url","comment":"Address template of the client's own sound samples; %sample% is the sample name.","value":"${asset.url}/sounds/%sample%.mp3","runtime":true},
         {"key":"base.locale","comment":"Language the base texts are written in; choosing it loads no translation pack. Default en.","value":"en","runtime":true},
         {"key":"external.texts.url","comment":"Text files to load, in order; later files override earlier ones. Required.","value":["${gamedata.url}/config/ExternalTexts.json?t=%timestamp%","${gamedata.url}/config/UITexts.jsonc?t=%timestamp%"],"runtime":true},

@@ -97,8 +97,16 @@ const BOOTSTRAP_JS = `(() => {
     return null;
   };
 
+  // The build's version, from this script's own address (index.html loads configuration/bootstrap.js?v=<build>):
+  // the asset loader keeps one address per build, so the browser can keep it until the next deploy.
+  const BUILD_VERSION = (() => {
+    try { return new URL(document.currentScript?.src || "").searchParams.get("v"); }
+    catch { return null; }
+  })();
+
   const loadPlainBootstrap = async () => {
-    const url = withCacheBust(new URL("./asset-loader.js", LOADER_BASE));
+    const url = new URL("./asset-loader.js", LOADER_BASE);
+    url.searchParams.set("v", BUILD_VERSION || Date.now().toString(36));
     await import(url.href);
   };
 
@@ -228,6 +236,29 @@ const ASSET_LOADER_JS = `(() => {
     return url;
   };
 
+  // The build's fingerprint: a hash of manifest.json or index.html, which are read fresh on every start and change
+  // with every build. The app's own files (app.js, app.css, the .dat files) use it as ?v=, so a start asks the
+  // server "changed?" (a 304 when not) instead of downloading them again, and the probe and the real load share one
+  // download. A new build gives new addresses everywhere, a CDN included. Unknown (no manifest, no index.html): the
+  // current time, as before.
+  let assetVersion = null;
+
+  const hashText = (text) => {
+    let hash = 0x811c9dc5;
+    for(let index = 0; index < text.length; index++) {
+      hash ^= text.charCodeAt(index);
+      hash = Math.imul(hash, 0x01000193);
+    }
+    return (hash >>> 0).toString(36);
+  };
+
+  const withAssetVersion = (url) => {
+    url.searchParams.set("v", assetVersion || Date.now().toString(36));
+    return url;
+  };
+
+  const assetCacheMode = () => (assetVersion ? "no-cache" : "no-store");
+
   const renderShell = () => {
     const root = document.getElementById("root");
     if(!root || root.firstChild) return;
@@ -284,7 +315,7 @@ const ASSET_LOADER_JS = `(() => {
     for(const candidate of expandAssetCandidates(path)) {
       try {
         debug("loader: try " + candidate.href);
-        const response = await fetch(withCacheBust(candidate), { cache: "no-store" });
+        const response = await fetch(withAssetVersion(new URL(candidate.href)), { cache: assetCacheMode() });
         if(!response.ok) {
           error = new Error("asset " + candidate.pathname + " " + response.status);
           continue;
@@ -317,7 +348,9 @@ const ASSET_LOADER_JS = `(() => {
     for(const candidate of expandAssetCandidates(path)) {
       try {
         debug("loader: probe " + candidate.href);
-        const response = await fetch(withCacheBust(candidate), { cache: "no-store" });
+        // The same address as the import below: the probe's download is the one the import uses.
+        const url = withAssetVersion(new URL(candidate.href));
+        const response = await fetch(url, { cache: assetCacheMode() });
         if(!response.ok) {
           lastError = new Error("asset " + candidate.pathname + " " + response.status);
           continue;
@@ -328,8 +361,6 @@ const ASSET_LOADER_JS = `(() => {
           continue;
         }
         debug("loader: probe ok " + candidate.href);
-        const url = new URL(candidate.href);
-        url.searchParams.set("v", Date.now().toString(36));
         return url;
       } catch(caught) {
         lastError = caught;
@@ -440,6 +471,7 @@ const ASSET_LOADER_JS = `(() => {
           continue;
         }
         debug("loader: entry from manifest " + candidate.href + " " + jsPath);
+        assetVersion = "m" + hashText(JSON.stringify(json));
         return {
           js: jsPath,
           css: entry.css.map(file => resolveManifestPath(manifestBase, file))
@@ -510,6 +542,7 @@ const ASSET_LOADER_JS = `(() => {
         const jsAbs = resolveAttr(scriptNode);
         const cssAbs = cssNodes.map(resolveAttr);
         debug("loader: entry from index.html " + jsAbs);
+        assetVersion = "h" + hashText(html);
         return { js: jsAbs, css: cssAbs };
       } catch {}
     }
