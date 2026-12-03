@@ -340,6 +340,23 @@ For the JS / CSS chunks the filenames are content-hashed by Vite, so
 a long cache is safe — apply the same `Cache-Control: max-age=2592000`
 to the `/octane/assets/` location.
 
+How the client uses these caches:
+
+- **Gamedata.** `%timestamp%` in a gamedata address (`FurnitureData.json?t=%timestamp%`) is a fixed value, no
+  longer the current time, and the renderer asks for the files with `cache: 'no-cache'`. Every start checks with
+  the server, which answers `304 Not Modified` for an unchanged file, so nothing is downloaded again. A changed
+  file (new furni) still arrives on the next start, whatever `max-age` says. nginx and IIS send `ETag` /
+  `Last-Modified` for static files, which this needs. Behind a CDN that keeps its own copy (Cloudflare "Cache
+  Everything"), set `gamedata.version` in `server.jsonc` and change it after editing gamedata, so the address
+  changes.
+- **The app's own files.** `asset-loader.js` gives `app.js`, `app.css` and their `.dat` files a `?v=` made
+  from the build (a hash of `manifest.json`), not the time. A start asks `304?` instead of downloading them, and
+  the type check and the real load share one download (before: twice per start). A new build changes the
+  address, so a CDN cannot serve an old one.
+- **The chunks** (`octane-renderer-*.js`, `vendor-*.js`…) are cached under their hashed names. A hotel website
+  can fetch them ahead (`<link rel="prefetch">`) while the player is still on the site (Octane CMS does this
+  from the client's `manifest.json`), so entering the hotel takes them from the cache.
+
 ### 5.3 The `try_files → manifest.jsonc` fallback
 
 `loadGamedata(url)` in the renderer SDK can be pointed at either a

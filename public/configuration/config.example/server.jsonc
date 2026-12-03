@@ -93,6 +93,9 @@
     // Base address of the gamedata files; read only through ${gamedata.url} in other keys.
     "gamedata.url": "${asset.url}",
 
+    // What %timestamp% in gamedata addresses becomes (empty: 1). The files are re-checked with the server on every start; change this only for a CDN that keeps its own copy.
+    "gamedata.version": "",
+
     // Address template of the client's own sound samples; %sample% is the sample name.
     "sounds.url": "${asset.url}/sounds/%sample%.mp3",
 
