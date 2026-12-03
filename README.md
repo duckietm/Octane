@@ -257,7 +257,7 @@ documentation for how it embeds the client.
 | [Polaris Emulator](https://github.com/duckietm/Polaris-Emulator) | The game server |
 | [Confurter](https://github.com/duckietm/all-in-1-converter) | Downloads Habbo's assets and converts SWF / Nitro / HAB bundles |
 
-Questions, bugs or ideas? Join us on [Discord](https://discord.gg/aJ46cd3F9g).
+Questions, bugs or ideas? Join us on [Discord](https://discord.gg/ErmjWMjZYG).
 
 ## 📄 License
 
