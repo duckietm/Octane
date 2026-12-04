@@ -29,6 +29,7 @@ import {
     getFootballGateLook,
     IAvatarEditorCategory,
     IAvatarEditorCategoryPartItem,
+    isListedInAvatarEditor,
     Randomizer,
     sanitizeAvatarFigure,
     SendMessageComposer
@@ -384,9 +385,8 @@ const useAvatarEditorState = () => {
 
                 const isSellableNotOwned = partSet.isSellable && figureSetIds.indexOf(partSet.id) === -1;
 
-                const showUnownedSellables = GetConfigurationValue<boolean>('avatareditor.show.unowned.sellables', false);
-
-                if (isSellableNotOwned && !showUnownedSellables && setType !== AvatarFigurePartType.PET) continue;
+                // Companions too: as in the official editor they appear once bound ("Use & Bind Clothing").
+                if (!isListedInAvatarEditor(partSet, figureSetIds, GetConfigurationValue<boolean>('avatareditor.show.unowned.sellables', false))) continue;
 
                 let maxPaletteCount = 0;
 
