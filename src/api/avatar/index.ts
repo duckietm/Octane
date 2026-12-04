@@ -1,4 +1,5 @@
 export * from './avatarThumbnailUrls';
+export * from './AvatarEditorPartSetVisibility';
 export * from './AvatarEditorAction';
 export * from './AvatarEditorColorSorter';
 export * from './AvatarEditorPartSorter';
