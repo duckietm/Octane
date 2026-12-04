@@ -6,7 +6,25 @@
 
   .octane-card-content-shell {
     max-height: calc(100vh - 72px);
-    overflow: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  /* Use & bind clothing: the texts take the room beside the mannequin and wrap; the buttons wrap onto a second line. */
+  .octane-bind-clothing__body {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .octane-bind-clothing__actions {
+    flex-wrap: wrap;
+    gap: 6px;
+
+    > * {
+      flex: 1 1 auto;
+      max-width: 100%;
+    }
   }
 
   .product-preview {

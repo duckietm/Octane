@@ -94,18 +94,19 @@ export const PurchasableClothingConfirmView: FC<PurchasableClothingConfirmViewPr
             <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} className="octane-use-product-confirmation">
                 <OctaneCardHeaderView headerText={LocalizeText('useproduct.widget.title.bind_clothing')} onCloseClick={onClose} />
                 <OctaneCardContentView center>
-                    <div className="flex overflow-hidden gap-2">
-                        <div className="flex flex-col">
+                    <div className="octane-bind-clothing flex gap-2">
+                        <div className="flex flex-col shrink-0">
                             <div className="mannequin-preview">
                                 <LayoutAvatarImageView direction={2} figure={newFigure} />
                             </div>
                         </div>
-                        <div className="flex flex-col justify-between overflow-auto">
+                        {/* The texts wrap and the buttons go onto their own line when a language makes them wide: never a scrollbar. */}
+                        <div className="octane-bind-clothing__body flex flex-col justify-between gap-2">
                             <Column gap={2}>
                                 <Text>{LocalizeText('useproduct.widget.text.bind_clothing')}</Text>
                                 <Text>{LocalizeText('useproduct.widget.info.bind_clothing')}</Text>
                             </Column>
-                            <div className="flex items-center justify-between">
+                            <div className="octane-bind-clothing__actions flex items-center justify-between">
                                 <Button variant="danger" onClick={onClose}>
                                     {LocalizeText('useproduct.widget.cancel')}
                                 </Button>
