@@ -16,6 +16,7 @@ import { badgeEmblemDefault } from '../../assets/images/leaderboard_badge';
 import { block as profileBlockIcon, level as profileLevelIcon, rooms as profileRoomsIcon } from '../../assets/images/user-profile';
 import { LayoutBadgeImageView, Text, UserIdentityView } from '../../common';
 import { ProfileAvatarFrameView } from './ProfileAvatarFrameView';
+import { ProfileChangeNameLink } from './ProfileChangeNameLink';
 import { RelationshipsContainerView } from './RelationshipsContainerView';
 import { BaseButton } from '../../common/BaseButton';
 import { ToggleButton } from '../../common/ToggleButton';
@@ -165,6 +166,7 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                                     <BaseButton className="octane-handheld-profile__action" onClick={() => CreateLinkEvent('inventory/show/badges')}>
                                         {LocalizeText('extended.profile.change.badges')}
                                     </BaseButton>
+                                    <ProfileChangeNameLink className="octane-handheld-profile__action" />
                                     {onCustomize && (
                                         <BaseButton className="octane-handheld-profile__action is-wide" onClick={onCustomize}>
                                             {localizeWithFallback('extendedprofile.customize.title', 'Customise profile')}
@@ -313,6 +315,7 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                                 <BaseButton className="octane-extended-profile__link" type="button" onClick={() => CreateLinkEvent('inventory/show/badges')}>
                                     {LocalizeText('extended.profile.change.badges')}
                                 </BaseButton>
+                                <ProfileChangeNameLink className="octane-extended-profile__link" />
                                 {onCustomize && (
                                     <BaseButton className="octane-extended-profile__link" type="button" onClick={onCustomize}>
                                         {localizeWithFallback('extendedprofile.customize.title', 'Customise profile')}

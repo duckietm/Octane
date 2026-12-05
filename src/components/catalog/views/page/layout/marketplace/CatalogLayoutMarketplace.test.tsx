@@ -1,10 +1,11 @@
 /* @vitest-environment jsdom */
 
-import { GetSessionDataManager } from '@octane/renderer';
+import { CreateLinkEvent, GetSessionDataManager } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
+    privateEnabled: false as boolean,
     send: vi.fn(),
     showConfirm: vi.fn(),
     simpleAlert: vi.fn(),
@@ -58,6 +59,7 @@ vi.mock('../../../../../../api', async (importOriginal) => {
 });
 
 vi.mock('../../../../../../hooks', () => ({
+    isPrivateMarketplaceEnabled: () => mocks.privateEnabled === true,
     useMarketplaceConfiguration: () => ({ data: mocks.configuration ?? { displayTime: 7 } }),
     useMarketplaceItemStats: () => null,
     useNftMarketplaceItemStats: () => null,
@@ -96,6 +98,7 @@ describe('marketplace catalog pages', () => {
         mocks.simpleAlert.mockClear();
         mocks.handlers.clear();
         mocks.configuration = null;
+        mocks.privateEnabled = false;
         vi.mocked(GetSessionDataManager).mockReturnValue({
             getFloorItemData: (id: number) => (id === 2270 ? { name: 'Troon', className: 'throne', description: 'Voor belangrijke Habbis' } : null),
             getWallItemData: () => null
@@ -276,5 +279,17 @@ describe('marketplace catalog pages', () => {
 
         fireEvent.click(screen.getByRole('button', { name: 'clear' }));
         expect(screen.getAllByTestId('marketplace-own-row')).toHaveLength(2);
+    });
+
+    it('opens the private offers from the own offers page while they are on', () => {
+        render(<CatalogLayoutMarketplaceOwnItemsView page={null} hideNavigation={null} />);
+        expect(screen.queryByRole('button', { name: 'Private offers' })).toBeNull();
+        cleanup();
+
+        mocks.privateEnabled = true;
+        render(<CatalogLayoutMarketplaceOwnItemsView page={null} hideNavigation={null} />);
+        fireEvent.click(screen.getByRole('button', { name: 'Private offers' }));
+
+        expect(CreateLinkEvent).toHaveBeenCalledWith('marketplace-private/show');
     });
 });

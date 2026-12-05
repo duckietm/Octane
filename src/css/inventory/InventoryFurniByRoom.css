@@ -1,0 +1,130 @@
+/* The inventory's "Rooms" tab (inventory.furni_by_room.enabled): search above a list of rooms, in the AIR
+   inventory's own pieces (white search frame, shiny buttons, classic scrollbar beside the rows). */
+.octane-inventory-furni-rooms {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding-top: 2px;
+}
+
+.octane-inventory-furni-rooms__search {
+    position: relative;
+    flex: 0 0 auto;
+    width: 180px;
+    height: 20px;
+}
+
+.octane-inventory-furni-rooms__search::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 6px solid transparent;
+    border-image: var(--habbo-skin-border-white) 6 fill / 6px stretch;
+    pointer-events: none;
+}
+
+.octane-inventory-furni-rooms__search-input {
+    position: absolute;
+    left: 4px;
+    top: 2px;
+    width: calc(100% - 8px) !important;
+    height: 15px !important;
+    min-height: 15px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    font-family: HabboAirUbuntu, sans-serif;
+    font-size: 12px !important;
+    line-height: 15px;
+}
+
+.octane-inventory-furni-rooms__list {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Room for the classic scrollbar, which sits over the viewport's right edge. */
+.octane-inventory-furni-rooms__viewport {
+    padding-right: 20px;
+}
+
+.octane-inventory-furni-rooms__list ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.octane-inventory-furni-rooms__row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 40px;
+    padding: 3px 4px 3px 6px;
+    background: #fff;
+    border: 1px solid #c3c2b9;
+    border-radius: 3px;
+}
+
+.octane-inventory-furni-rooms__row:nth-child(even) {
+    background: #f1f0ea;
+}
+
+.octane-inventory-furni-rooms__text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    font-size: 12px;
+    line-height: 15px;
+}
+
+.octane-inventory-furni-rooms__name {
+    font-weight: bold;
+}
+
+.octane-inventory-furni-rooms__meta {
+    color: #555;
+}
+
+.octane-inventory-furni-rooms__name,
+.octane-inventory-furni-rooms__meta {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.octane-inventory-furni-rooms__button {
+    flex: none;
+    min-width: 64px;
+    height: 26px;
+    min-height: 26px;
+    padding: 0 6px;
+    border: 5px solid transparent !important;
+    border-image: var(--habbo-skin-shiny) 5 fill / 5px !important;
+    background: transparent;
+    box-shadow: none;
+    color: #000;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+    white-space: nowrap;
+    image-rendering: var(--octane-pixel-art, pixelated);
+}
+
+.octane-inventory-furni-rooms__button:hover { border-image-source: var(--habbo-skin-shiny-hover) !important; }
+.octane-inventory-furni-rooms__button:active { border-image-source: var(--habbo-skin-shiny-pressed) !important; }
+.octane-inventory-furni-rooms__button:disabled {
+    border-image-source: url('@/assets/images/habbo-skin/slices/button-shiny-disabled.png') !important;
+    color: #8a8a8a;
+}

@@ -10,7 +10,7 @@ const compareItems = (a: RoomObjectItem, b: RoomObjectItem) => (a.name.toUpperCa
  * AIR UserChooserWidgetHandler.handleUserChooserRequest: every room unit with user data (Habbos, pets and both
  * bot kinds), with its user type kept as the type the table localizes (`new_user_chooser.usertype.<type>`).
  */
-const buildUserItem = (roomIndex: number): RoomObjectItem | null => {
+export const buildUserItem = (roomIndex: number): RoomObjectItem | null => {
     if (roomIndex < 0) return null;
 
     const userData = GetRoomSession()?.userDataManager?.getUserDataByIndex(roomIndex);

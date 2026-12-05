@@ -55,7 +55,9 @@ vi.mock('../../hooks', async () => ({
     useIsUserBlocked: () => mocks.blocked,
     useMessageEvent: (type: unknown, handler: (event: unknown) => void) => mocks.handlers.set(type, handler),
     useNotificationActions: () => ({ showConfirm: mocks.showConfirm }),
-    useOctaneEvent: () => undefined
+    useOctaneEvent: () => undefined,
+    openNameChangeWindow: () => undefined,
+    usePaidNameChange: () => ({ offer: null, pending: false, buy: () => undefined })
 }));
 
 vi.mock('../../common', async (importOriginal) => ({

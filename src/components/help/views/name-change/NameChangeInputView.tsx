@@ -8,6 +8,7 @@ import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldNameChangeInputView, nameChangeFieldLabel } from './HandheldNameChangeViews';
+import { NameChangePreviewView } from './NameChangePreviewView';
 
 const AVAILABLE: number = 0;
 const TOO_SHORT: number = 2;
@@ -93,6 +94,7 @@ export const NameChangeInputView: FC<NameChangeLayoutViewProps> = (props) => {
                 }}
                 name={newUsername}
                 notice={notice}
+                preview={<NameChangePreviewView name={newUsername} />}
                 suggestions={suggestions ?? []}
                 onCancel={() => onAction('close')}
                 onCheck={check}
@@ -106,6 +108,7 @@ export const NameChangeInputView: FC<NameChangeLayoutViewProps> = (props) => {
         <NativeTextTree>
             <div className="flex flex-col h-full gap-3">
                 <div>{LocalizeText('tutorial.name_change.info.select')}</div>
+                <NameChangePreviewView name={newUsername} />
                 <div className="flex gap-2">
                     <OctaneInput type="text" value={newUsername} onChange={(event) => handleUsernameChange(event.target.value)} />
                     <BaseButton className="habbo-btn-secondary" disabled={newUsername === '' || isChecking} onClick={check}>
@@ -114,7 +117,9 @@ export const NameChangeInputView: FC<NameChangeLayoutViewProps> = (props) => {
                 </div>
                 {!errorCode && !canProceed && <div className="octane-card-panel p-2 text-center">{LocalizeText('help.tutorial.name.info')}</div>}
                 {errorCode && (
-                    <div className="p-2 text-center text-white rounded bg-danger">{LocalizeText(`help.tutorial.name.${errorCode}`, ['name'], [newUsername])}</div>
+                    <div className="p-2 text-center text-white rounded bg-danger">
+                        {LocalizeText(`help.tutorial.name.${errorCode}`, ['name'], [newUsername])}
+                    </div>
                 )}
                 {canProceed && (
                     <div className="p-2 text-center text-white rounded bg-success">{LocalizeText('help.tutorial.name.available', ['name'], [newUsername])}</div>
@@ -122,7 +127,11 @@ export const NameChangeInputView: FC<NameChangeLayoutViewProps> = (props) => {
                 {suggestions && (
                     <div className="flex flex-col gap-2">
                         {suggestions.map((suggestion, index) => (
-                            <BaseButton key={index} className="octane-card-row p-1 cursor-pointer col w-full text-left" onClick={() => handleUsernameChange(suggestion)}>
+                            <BaseButton
+                                key={index}
+                                className="octane-card-row p-1 cursor-pointer col w-full text-left"
+                                onClick={() => handleUsernameChange(suggestion)}
+                            >
                                 {suggestion}
                             </BaseButton>
                         ))}

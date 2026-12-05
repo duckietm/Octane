@@ -7,6 +7,10 @@ vi.mock('./useFurniChooserState', () => ({
     buildWallItem: (object: { id: number; type: string }) => ({ id: object.id, category: 20, name: `wall ${object.type}` })
 }));
 
+vi.mock('./useUserChooserState', () => ({
+    buildUserItem: (roomIndex: number) => (roomIndex === 99 ? null : { id: roomIndex, category: 100, name: `unit ${roomIndex}` })
+}));
+
 afterEach(() => {
     useFurniAreaMenuStore.getState().close();
     vi.mocked(GetRoomEngine).mockReset();
@@ -29,7 +33,7 @@ describe('the furni area menu', () => {
         ]);
 
         expect(openFurniAreaMenuAt(120, 80)).toBe(true);
-        expect(getFurnitureAt).toHaveBeenCalledWith(1, 120, 80);
+        expect(getFurnitureAt).toHaveBeenCalledWith(1, 120, 80, true);
         expect(useFurniAreaMenuStore.getState().menu).toEqual({
             x: 120,
             y: 80,
@@ -38,6 +42,20 @@ describe('the furni area menu', () => {
                 { id: 2, category: 20, name: 'wall poster' }
             ]
         });
+    });
+
+    it('lists the players, pets and bots there too, in their place in the stack', () => {
+        engineWith([
+            { object: { id: 7, type: 'user' }, category: RoomObjectCategory.UNIT },
+            { object: { id: 99, type: 'gone' }, category: RoomObjectCategory.UNIT },
+            { object: { id: 4, type: 'chair' }, category: RoomObjectCategory.FLOOR }
+        ]);
+
+        expect(openFurniAreaMenuAt(10, 10)).toBe(true);
+        expect(useFurniAreaMenuStore.getState().menu?.items).toEqual([
+            { id: 7, category: 100, name: 'unit 7' },
+            { id: 4, category: 10, name: 'floor chair' }
+        ]);
     });
 
     it('opens nothing, and closes an open menu, where no furni is', () => {

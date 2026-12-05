@@ -523,6 +523,32 @@ export class RenamePetComposer {
     ) {}
 }
 export class TeleportRelinkResultEvent extends StubClass {}
+export class WornCollectiblesEvent extends StubClass {}
+export class GetWornCollectiblesComposer {
+    constructor(public readonly roomUnitId: number) {}
+}
+export class PetLocationsEvent extends StubClass {}
+export class PetRetirementPriceEvent extends StubClass {}
+export class PetRetirementResultEvent extends StubClass {}
+export class GetPetLocationsComposer {}
+export class GetPetRetirementPriceComposer {}
+export class FurniRoomsEvent extends StubClass {}
+export class FurniRoomPickedUpEvent extends StubClass {}
+export class GetFurniRoomsComposer {}
+export class PickUpFurniFromRoomComposer {
+    constructor(public readonly roomId: number) {}
+}
+export class NameChangeOfferEvent extends StubClass {}
+export class GetPrivateMarketplaceOffersComposer extends StubClass {}
+export class MakePrivateMarketplaceOfferComposer extends StubClass {}
+export class PrivateMarketplaceOfferResultEvent extends StubClass {}
+export class PrivateMarketplaceOffersEvent extends StubClass {}
+export class NameChangeBoughtEvent extends StubClass {}
+export class GetNameChangeOfferComposer {}
+export class BuyNameChangeComposer {}
+export class RetirePetComposer {
+    constructor(public readonly petId: number) {}
+}
 export class RelinkTeleportComposer {
     constructor(
         public readonly sourceId: number,

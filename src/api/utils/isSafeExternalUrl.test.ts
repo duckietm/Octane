@@ -29,6 +29,12 @@ describe('isSafeExternalUrl', () => {
         expect(isSafeExternalUrl('about:blank')).toBe(false);
     });
 
+    it('rejects links carrying a user name or password', () => {
+        expect(isSafeExternalUrl('https://hotel.example@evil.example/')).toBe(false);
+        expect(isSafeExternalUrl('https://user:secret@example.com/')).toBe(false);
+        expect(isSafeExternalUrl('https://example.com/@user')).toBe(true);
+    });
+
     it('rejects empty / malformed input', () => {
         expect(isSafeExternalUrl('')).toBe(false);
         expect(isSafeExternalUrl(null as unknown as string)).toBe(false);

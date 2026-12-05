@@ -740,3 +740,30 @@
 .octane-infostand.has-dark-background .octane-infostand__profile-link :where(*) {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
 }
+
+/* The collectibles the user wears (avatar collectible, numbered clothing), under the scores. */
+.octane-infostand__collectibles {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 170px;
+    color: #ffffff;
+    font-family: Volter, monospace;
+    font-size: 9px;
+    line-height: 13px;
+}
+
+.octane-infostand__collectibles-title {
+    font-weight: bold;
+}
+
+.octane-infostand__collectible {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.octane-infostand__collectible-kind,
+.octane-infostand__collectible-serial {
+    color: #c9c9c9;
+}

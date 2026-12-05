@@ -249,7 +249,10 @@ export const sortCollections = (collections: CollectibleCollectionData[], mode: 
     const claimable = list.filter((collection) => collectionClaimState(collection).bonusClaimable);
     const running = list.filter((collection) => !!collection.bonusItem && !claimable.includes(collection) && !(collection.bonusEnd < now));
 
-    return claimable.concat(running, list.filter((collection) => !claimable.includes(collection) && !running.includes(collection)));
+    return claimable.concat(
+        running,
+        list.filter((collection) => !claimable.includes(collection) && !running.includes(collection))
+    );
 };
 
 // ------------------------------------------------------------------ shop
@@ -387,3 +390,12 @@ export const canMint = (options: {
     options.endTime * 1000 >= options.now &&
     options.mintingEnabled &&
     !options.pending;
+
+// ------------------------------------------------------------------ worn collectibles (user infostand)
+
+/** The serial of a worn collectible: "#4/100" for a limited series, "#4" for an unlimited one, empty without one. */
+export const wornCollectibleSerial = (serial: number, seriesSize: number): string => {
+    if (!(serial > 0)) return '';
+
+    return seriesSize > 0 ? `#${serial}/${seriesSize}` : `#${serial}`;
+};

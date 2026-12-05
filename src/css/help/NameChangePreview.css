@@ -1,0 +1,54 @@
+/* Client build 128's name preview: the own avatar under a chat bubble that shows the name being picked. */
+.octane-name-preview {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 140px;
+    padding: 6px 8px 0;
+    overflow: hidden;
+    border-radius: 6px;
+    background: linear-gradient(#9fd3e8, #cfeaf3 70%, #9cc47a 70%);
+}
+
+.octane-name-preview__bubble {
+    position: relative;
+    z-index: 1;
+    max-width: 100%;
+    padding: 3px 8px;
+    border: 1px solid #000;
+    border-radius: 6px;
+    background: #fff;
+    color: #000;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.octane-name-preview__name {
+    display: inline-block;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+}
+
+.octane-name-preview__bubble::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    border-right: 1px solid #000;
+    border-bottom: 1px solid #000;
+    background: #fff;
+    transform: rotate(45deg);
+}
+
+.octane-name-preview__avatar {
+    width: 64px;
+    height: 110px;
+    margin-top: 2px;
+    background-position: center bottom;
+}

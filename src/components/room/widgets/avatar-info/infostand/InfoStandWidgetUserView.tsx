@@ -34,6 +34,7 @@ import { useBackgroundTone, useIsUserBlocked, useMessageEvent, useOctaneEvent, u
 import { InfoStandBadgeSlotView } from './InfoStandBadgeSlotView';
 import { InfoStandWidgetUserRelationshipsView } from './InfoStandWidgetUserRelationshipsView';
 import { InfoStandWidgetUserTagsView } from './InfoStandWidgetUserTagsView';
+import { InfoStandWornCollectiblesView } from './InfoStandWornCollectiblesView';
 import { BaseButton } from '../../../../../common/BaseButton';
 import { Hint } from '../../../../../common/Tooltip';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
@@ -403,6 +404,7 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
                             </Text>
                         </>
                     )}
+                    <InfoStandWornCollectiblesView roomIndex={avatarInfo.roomIndex} />
                     <div className={`octane-infostand__rule ${hasRelationships ? '' : 'octane-infostand__rule--footer'}`} />
                     <InfoStandWidgetUserRelationshipsView relationships={relationships} />
                     {GetConfigurationValue('user.tags.enabled') && (
