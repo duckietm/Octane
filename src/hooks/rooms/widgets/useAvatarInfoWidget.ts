@@ -194,7 +194,14 @@ const useAvatarInfoWidgetState = () => {
         let addedNameBubbles: AvatarInfoName[] = [];
 
         event.addedUsers.forEach((user) => {
-            if (user.webID === GetSessionDataManager().userId || user.type !== RoomObjectType.USER) return;
+            if (user.type !== RoomObjectType.USER) return;
+
+            // As AIR's dispatchOwnAvatarInfo: the own name over the own avatar once it is in the room, until
+            // something else is selected.
+            if (user.webID === GetSessionDataManager().userId) {
+                addedNameBubbles.push(new AvatarInfoName(user.roomIndex, RoomObjectCategory.UNIT, user.webID, user.name, user.type));
+                return;
+            }
 
             const friend = friends.find((friend) => friend.id === user.webID);
 
