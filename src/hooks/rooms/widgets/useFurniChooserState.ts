@@ -1,6 +1,6 @@
 import { GetRoomEngine, GetSessionDataManager, IRoomObject, RoomObjectCategory, RoomObjectVariable } from '@octane/renderer';
 import { useState } from 'react';
-import { GetRoomSession, IsBuildersClubFurniId, IsTemporaryFurniId, LocalizeText, RoomObjectItem, localizeWithFallback } from '../../../api';
+import { GetRoomSession, IsBuildersClubFurniId, IsTemporaryFurniId, LocalizeText, localizeWithFallback, RoomObjectItem } from '../../../api';
 import { useFurniAddedEvent, useFurniRemovedEvent } from '../engine';
 import { useRoom } from '../useRoom';
 
@@ -19,7 +19,7 @@ const chooserOwnerName = (roomObject: IRoomObject, ownerId: number): string => {
     return roomObject.model.getValue<string>(RoomObjectVariable.FURNITURE_OWNER_NAME) || `User_${ownerId}`;
 };
 
-const buildWallItem = (roomObject: IRoomObject): RoomObjectItem | null => {
+export const buildWallItem = (roomObject: IRoomObject): RoomObjectItem | null => {
     if (roomObject.id < 0 || isPetOrBot(roomObject.type)) return null;
 
     const sessionDataManager = GetSessionDataManager();
@@ -40,7 +40,7 @@ const buildWallItem = (roomObject: IRoomObject): RoomObjectItem | null => {
     return new RoomObjectItem(roomObject.id, RoomObjectCategory.WALL, name, ownerId, ownerName, 'furniture');
 };
 
-const buildFloorItem = (roomObject: IRoomObject): RoomObjectItem | null => {
+export const buildFloorItem = (roomObject: IRoomObject): RoomObjectItem | null => {
     if (roomObject.id < 0 || isPetOrBot(roomObject.type)) return null;
 
     const sessionDataManager = GetSessionDataManager();

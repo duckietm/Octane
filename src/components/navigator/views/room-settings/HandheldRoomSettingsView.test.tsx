@@ -16,7 +16,7 @@ vi.mock('@octane/renderer', async (importOriginal) => {
     const target: Record<string, unknown> = {
         ...actual,
         CreateLinkEvent: (link: string) => h.links.push(link),
-        RoomDataParser: { OPEN_STATE: 0, DOORBELL_STATE: 1, PASSWORD_STATE: 2, INVISIBLE_STATE: 3 },
+        RoomDataParser: { OPEN_STATE: 0, DOORBELL_STATE: 1, PASSWORD_STATE: 2, INVISIBLE_STATE: 3, FRIENDS_ONLY_STATE: 7 },
         GetSessionDataManager: () => ({ userId: 1, hasSecurity: () => false })
     };
 
@@ -170,6 +170,10 @@ describe('room settings on a phone', () => {
         fireEvent.click(screen.getByRole('radio', { name: 'navigator.roomsettings.doormode.doorbell' }));
 
         expect(sent('SaveRoomSettingsComposer').at(-1).args[3]).toBe(1);
+
+        fireEvent.click(screen.getByRole('radio', { name: 'Friends Only' }));
+
+        expect(sent('SaveRoomSettingsComposer').at(-1).args[3]).toBe(7);
 
         fireEvent.click(screen.getByRole('radio', { name: 'navigator.roomsettings.doormode.password' }));
 

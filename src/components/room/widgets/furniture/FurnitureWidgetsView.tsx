@@ -1,5 +1,6 @@
 import { FC } from 'react';
 import { WidgetErrorBoundary } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { FurnitureContextMenuView } from './context-menu/FurnitureContextMenuView';
 import { FurnitureAreaHideView } from './FurnitureAreaHideView';
 import { FurnitureBackgroundColorView } from './FurnitureBackgroundColorView';
@@ -16,18 +17,18 @@ import { FurnitureGiftOpeningView } from './FurnitureGiftOpeningView';
 import { FurnitureHighScoreView } from './FurnitureHighScoreView';
 import { FurnitureInternalLinkView } from './FurnitureInternalLinkView';
 import { FurnitureMannequinView } from './FurnitureMannequinView';
-import { FurnitureRoomLinkView } from './FurnitureRoomLinkView';
-import { FurnitureSpamWallPostItView } from './FurnitureSpamWallPostItView';
 import { FurnitureRecolorView } from './FurnitureRecolorView';
 import { FurnitureRentableSpaceView } from './FurnitureRentableSpaceView';
+import { FurnitureRoomLinkView } from './FurnitureRoomLinkView';
+import { FurnitureSpamWallPostItView } from './FurnitureSpamWallPostItView';
 import { FurnitureStackHeightView } from './FurnitureStackHeightView';
 import { FurnitureStickieView } from './FurnitureStickieView';
+import { FurnitureTeleportRelinkView } from './FurnitureTeleportRelinkView';
 import { FurnitureTrophyView } from './FurnitureTrophyView';
-import { FurnitureWiredChestRewardView } from './FurnitureWiredChestRewardView';
 import { FurnitureVimeoDisplayView } from './FurnitureVimeoDisplayView';
+import { FurnitureWiredChestRewardView } from './FurnitureWiredChestRewardView';
 import { FurnitureYoutubeDisplayView } from './FurnitureYoutubeDisplayView';
 import { FurniturePlaylistEditorWidgetView } from './playlist-editor/FurniturePlaylistEditorWidgetView';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 export const FurnitureWidgetsView: FC<{}> = (props) => {
     return (
@@ -50,6 +51,9 @@ export const FurnitureWidgetsView: FC<{}> = (props) => {
                 </WidgetErrorBoundary>
                 <WidgetErrorBoundary name="FurnitureRecolor">
                     <FurnitureRecolorView />
+                </WidgetErrorBoundary>
+                <WidgetErrorBoundary name="FurnitureTeleportRelink">
+                    <FurnitureTeleportRelinkView />
                 </WidgetErrorBoundary>
                 <WidgetErrorBoundary name="FurnitureCrafting">
                     <FurnitureCraftingView />

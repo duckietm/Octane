@@ -25,21 +25,31 @@ import { GrFormNextLink, GrRotateLeft, GrRotateRight } from 'react-icons/gr';
 import {
     AvatarInfoFurni,
     BuilderFurniPlaceableStatus,
+    canOfferTeleportRelink,
     FriendlyTime,
     GetConfigurationValue,
-    GetOptionalConfigurationValue,
-    isBuildersClubEnabled,
     GetGroupInformation,
+    GetOptionalConfigurationValue,
     getWiredChestInfostandData,
     IPhotoData,
     IPurchasableOffer,
+    isBuildersClubEnabled,
     isRecolorableClass,
-    recolorOfData,
     isSafeExternalUrl,
     LocalizeText,
     localizeWithFallback,
+    recolorOfData,
     SendMessageComposer
 } from '../../../../../api';
+import chestLockedIcon from '../../../../../assets/images/groups/native/forum_forum_locked.png';
+import furniPlaceIcon from '../../../../../assets/images/infostand/air/furni_place.png';
+import furniShopIcon from '../../../../../assets/images/infostand/air/furni_shop.png';
+import statHeightIcon from '../../../../../assets/images/infostand/stat-height.png';
+import statIdIcon from '../../../../../assets/images/infostand/stat-id.png';
+import statRotationIcon from '../../../../../assets/images/infostand/stat-rotation.png';
+import statStateIcon from '../../../../../assets/images/infostand/stat-state.png';
+import statXIcon from '../../../../../assets/images/infostand/stat-x.png';
+import statYIcon from '../../../../../assets/images/infostand/stat-y.png';
 import {
     Button,
     Column,
@@ -53,6 +63,10 @@ import {
     Text,
     UserProfileIconView
 } from '../../../../../common';
+import { BaseButton } from '../../../../../common/BaseButton';
+import { NumberInput } from '../../../../../common/NumberInput';
+import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../../../common/Tooltip';
 import {
     useFurniPickupGuard,
     useFurnitureRecolorWidget,
@@ -62,30 +76,38 @@ import {
     useRareValues,
     useRecolorableColorStore,
     useRoom,
+    useTeleportRelinkWidget,
     useWiredLabelStore,
     useWiredTools
 } from '../../../../../hooks';
+import { canPlaceMore, requestPlaceMore, resolvePlaceMoreOfferId } from '../../../../../hooks/catalog/buildersClubPlaceMore';
+import { useCatalogStore } from '../../../../../hooks/catalog/catalogStore';
 import { OctaneInput } from '../../../../../layout';
-import furniPlaceIcon from '../../../../../assets/images/infostand/air/furni_place.png';
-import furniShopIcon from '../../../../../assets/images/infostand/air/furni_shop.png';
-import statHeightIcon from '../../../../../assets/images/infostand/stat-height.png';
-import statIdIcon from '../../../../../assets/images/infostand/stat-id.png';
-import statRotationIcon from '../../../../../assets/images/infostand/stat-rotation.png';
-import statStateIcon from '../../../../../assets/images/infostand/stat-state.png';
-import statXIcon from '../../../../../assets/images/infostand/stat-x.png';
-import statYIcon from '../../../../../assets/images/infostand/stat-y.png';
-import chestLockedIcon from '../../../../../assets/images/groups/native/forum_forum_locked.png';
 import { HandheldBuildToolsView } from './HandheldBuildToolsView';
 import { HandheldFurniDrawerAction, HandheldFurniDrawerView } from './HandheldFurniDrawerView';
 import { ImagePositionEditorView } from './ImagePositionEditorView';
-import { BRANDING_NUMBER_RANGES, brandingSaveMap, customVariablesSaveMap, infostandCustomVariableLabel, infostandCustomVariables, infostandFurniOwnerText, infostandFurniPanelClass, parseBrandingOptions, parseFurniHeight, unsavedCustomVariables } from './infostandFurni.helpers';
-import { BaseButton } from '../../../../../common/BaseButton';
-import { canPlaceMore, resolvePlaceMoreOfferId, requestPlaceMore } from '../../../../../hooks/catalog/buildersClubPlaceMore';
-import { useCatalogStore } from '../../../../../hooks/catalog/catalogStore';
-import { NumberInput } from '../../../../../common/NumberInput';
-import { Hint } from '../../../../../common/Tooltip';
-import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
-import { formatPlantDuration, getValidRoomObjectDirection, InfoStandStat, PICKUP_MODE_EJECT, PICKUP_MODE_FULL, PICKUP_MODE_NONE, removeLandscapeLabel, StatIcon } from './InfoStandFurniParts';
+import {
+    formatPlantDuration,
+    getValidRoomObjectDirection,
+    InfoStandStat,
+    PICKUP_MODE_EJECT,
+    PICKUP_MODE_FULL,
+    PICKUP_MODE_NONE,
+    removeLandscapeLabel,
+    StatIcon
+} from './InfoStandFurniParts';
+import {
+    BRANDING_NUMBER_RANGES,
+    brandingSaveMap,
+    customVariablesSaveMap,
+    infostandCustomVariableLabel,
+    infostandCustomVariables,
+    infostandFurniOwnerText,
+    infostandFurniPanelClass,
+    parseBrandingOptions,
+    parseFurniHeight,
+    unsavedCustomVariables
+} from './infostandFurni.helpers';
 
 interface InfoStandWidgetFurniViewProps {
     avatarInfo: AvatarInfoFurni;
@@ -97,11 +119,7 @@ interface InfoStandWidgetFurniViewProps {
 export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (props) => {
     const { avatarInfo = null, onClose = null, handheld = null } = props;
     const { roomSession = null } = useRoom('roomSession');
-    const { openInspectionForFurni, showInspectButton, roomSettings = null } = useWiredTools(
-        'openInspectionForFurni',
-        'showInspectButton',
-        'roomSettings'
-    );
+    const { openInspectionForFurni, showInspectButton, roomSettings = null } = useWiredTools('openInspectionForFurni', 'showInspectButton', 'roomSettings');
     const hasLabel = useWiredLabelStore((state) => !!avatarInfo && !avatarInfo.isWallItem && !!state.labels[avatarInfo.id]);
     const openLabelSettings = useWiredLabelStore((state) => state.openSettings);
     const isModerator = useHasPermission('acc_anyroomowner');
@@ -132,6 +150,13 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
     const [canRotate, setCanRotate] = useState(false);
     const [canRecolor, setCanRecolor] = useState(false);
     const { open: openRecolor = null } = useFurnitureRecolorWidget();
+    const { open: openTeleportRelink = null } = useTeleportRelinkWidget();
+    const canRelinkTeleport = canOfferTeleportRelink(
+        GetConfigurationValue<boolean>('furni.teleport.relink.enabled', false),
+        avatarInfo.isWallItem,
+        avatarInfo.isOwner,
+        avatarInfo.teleportTargetId
+    );
     const [canUse, setCanUse] = useState(false);
     const { pickupRoomObject } = useFurniPickupGuard();
     const [canRemoveBackground, setCanRemoveBackground] = useState(false);
@@ -192,7 +217,9 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
 
             if (!immediate && held < 2) return;
 
-            setItemLocation((prev) => (prev.x === location.x && prev.y === location.y && prev.z === location.z ? prev : { x: location.x, y: location.y, z: location.z }));
+            setItemLocation((prev) =>
+                prev.x === location.x && prev.y === location.y && prev.z === location.z ? prev : { x: location.x, y: location.y, z: location.z }
+            );
             setFurniDirection(direction);
             setFurniState(state);
         };
@@ -823,7 +850,12 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                 </div>
                 {avatarInfo.isOwner && avatarInfo.expiration >= 0 && (
                     <Text small wrap variant="white">
-                        {localizeWithFallback('infostand.rent.expiration', `Rental time remaining: ${FriendlyTime.format(avatarInfo.expiration)}`, ['time', 'TIME'], [FriendlyTime.format(avatarInfo.expiration), FriendlyTime.format(avatarInfo.expiration)])}
+                        {localizeWithFallback(
+                            'infostand.rent.expiration',
+                            `Rental time remaining: ${FriendlyTime.format(avatarInfo.expiration)}`,
+                            ['time', 'TIME'],
+                            [FriendlyTime.format(avatarInfo.expiration), FriendlyTime.format(avatarInfo.expiration)]
+                        )}
                     </Text>
                 )}
                 {/* Official purchase_buttons: a row of real buttons, 23 high. "Place more" and "Buy" carry their icon;
@@ -915,9 +947,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                                         {LocalizeText('infostand.plant.rewater')}
                                     </Text>
                                     <Text small wrap variant={plantWaterSeconds > 0 ? 'white' : 'success'}>
-                                        {plantWaterSeconds > 0
-                                            ? formatPlantDuration(plantWaterSeconds)
-                                            : LocalizeText('infostand.plant.ready')}
+                                        {plantWaterSeconds > 0 ? formatPlantDuration(plantWaterSeconds) : LocalizeText('infostand.plant.ready')}
                                     </Text>
                                 </Flex>
                                 <Flex alignItems="center" gap={1} justifyContent="between">
@@ -925,9 +955,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                                         {LocalizeText('infostand.plant.dies')}
                                     </Text>
                                     <Text small wrap variant={plantDeathSeconds > 0 ? 'white' : 'danger'}>
-                                        {plantDeathSeconds > 0
-                                            ? formatPlantDuration(plantDeathSeconds)
-                                            : LocalizeText('infostand.plant.needswater')}
+                                        {plantDeathSeconds > 0 ? formatPlantDuration(plantDeathSeconds) : LocalizeText('infostand.plant.needswater')}
                                     </Text>
                                 </Flex>
                             </div>
@@ -952,10 +980,24 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                             {showLocation && (
                                 <>
                                     <InfoStandStat icon={<StatIcon src={statXIcon} />} label="X" value={itemLocation.x} />
-                                    <InfoStandStat iconAfter icon={<StatIcon src={statRotationIcon} />} label={localizeWithFallback('octane.room.rotation_0_7', 'Rotation (0-7)')} value={furniDirection} />
+                                    <InfoStandStat
+                                        iconAfter
+                                        icon={<StatIcon src={statRotationIcon} />}
+                                        label={localizeWithFallback('octane.room.rotation_0_7', 'Rotation (0-7)')}
+                                        value={furniDirection}
+                                    />
                                     <InfoStandStat icon={<StatIcon src={statYIcon} />} label="Y" value={itemLocation.y} />
-                                    <InfoStandStat iconAfter icon={<StatIcon src={statStateIcon} />} label={localizeWithFallback('octane.room.state', 'State')} value={furniState} />
-                                    <InfoStandStat icon={<StatIcon src={statHeightIcon} />} label="H" value={itemLocation.z < 0.01 ? 0 : Number(itemLocation.z.toFixed(2))} />
+                                    <InfoStandStat
+                                        iconAfter
+                                        icon={<StatIcon src={statStateIcon} />}
+                                        label={localizeWithFallback('octane.room.state', 'State')}
+                                        value={furniState}
+                                    />
+                                    <InfoStandStat
+                                        icon={<StatIcon src={statHeightIcon} />}
+                                        label="H"
+                                        value={itemLocation.z < 0.01 ? 0 : Number(itemLocation.z.toFixed(2))}
+                                    />
                                 </>
                             )}
                             {showIds && (
@@ -999,7 +1041,8 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                                         onClick={() => {
                                             CreateLinkEvent('furni-editor/show');
 
-                                            if (furniTypeId !== '?') window.dispatchEvent(new CustomEvent('furni-editor:open', { detail: { spriteId: furniTypeId } }));
+                                            if (furniTypeId !== '?')
+                                                window.dispatchEvent(new CustomEvent('furni-editor:open', { detail: { spriteId: furniTypeId } }));
                                         }}
                                     >
                                         {localizeWithFallback('infostand.button.edit_furni', 'Edit furni')}
@@ -1077,7 +1120,16 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                                             <Text small variant="white">
                                                 {LocalizeText('stack.magic.tile.height.label')}
                                             </Text>
-                                            <NumberInput spellCheck={false} className="w-full text-xs bg-[#1a1a2a] text-white border border-[#ffffff44] rounded px-1 py-0.5" value={furniLocationZ !== null ? furniLocationZ.toString() : ''} onChange={handleHeightChange} onBlur={handleHeightBlur} min={0} max={40} step={0.1} />
+                                            <NumberInput
+                                                spellCheck={false}
+                                                className="w-full text-xs bg-[#1a1a2a] text-white border border-[#ffffff44] rounded px-1 py-0.5"
+                                                value={furniLocationZ !== null ? furniLocationZ.toString() : ''}
+                                                onChange={handleHeightChange}
+                                                onBlur={handleHeightBlur}
+                                                min={0}
+                                                max={40}
+                                                step={0.1}
+                                            />
                                             <div className="flex justify-center gap-1">
                                                 <div className="flex flex-col items-center gap-[2px]">
                                                     <div
@@ -1227,7 +1279,10 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
 
     if (handheld) {
         const showInspect = showInspectButton && !roomSession?.playTestMode;
-        const pickupLabel = isPlant && plantDead ? LocalizeText('generic.delete') : LocalizeText(pickupMode === PICKUP_MODE_EJECT ? 'infostand.button.eject' : 'infostand.button.pickup');
+        const pickupLabel =
+            isPlant && plantDead
+                ? LocalizeText('generic.delete')
+                : LocalizeText(pickupMode === PICKUP_MODE_EJECT ? 'infostand.button.eject' : 'infostand.button.pickup');
         const openFurniEditor = () => {
             CreateLinkEvent('furni-editor/show');
 
@@ -1262,9 +1317,30 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                 run: () => CreateLinkEvent(`rent-furni/buyout/${avatarInfo.id}/${avatarInfo.category}`)
             },
             showPlaceMore && { id: 'place_more', section: 'shop', label: localizeWithFallback('infostand.button.place_more', 'Place more'), run: placeMore },
-            canRecolor && { id: 'recolor', section: 'item', label: localizeWithFallback('infostand.button.recolor', 'Recolor'), run: () => openRecolor && openRecolor(avatarInfo.id) },
-            canRemoveBackground && { id: 'remove_background', section: 'item', label: removeLandscapeLabel(), run: () => processButtonAction('remove_background') },
-            hasBrandingOffsets && { id: 'position_editor', section: 'item', label: LocalizeText('image.position.editor.button'), run: () => setShowPositionEditor(true) },
+            canRecolor && {
+                id: 'recolor',
+                section: 'item',
+                label: localizeWithFallback('infostand.button.recolor', 'Recolor'),
+                run: () => openRecolor && openRecolor(avatarInfo.id)
+            },
+            canRelinkTeleport && {
+                id: 'relink_teleport',
+                section: 'item',
+                label: localizeWithFallback('infostand.button.relink_teleport', 'Link teleport'),
+                run: () => openTeleportRelink?.(avatarInfo.id)
+            },
+            canRemoveBackground && {
+                id: 'remove_background',
+                section: 'item',
+                label: removeLandscapeLabel(),
+                run: () => processButtonAction('remove_background')
+            },
+            hasBrandingOffsets && {
+                id: 'position_editor',
+                section: 'item',
+                label: LocalizeText('image.position.editor.button'),
+                run: () => setShowPositionEditor(true)
+            },
             showInspect && {
                 id: 'inspect',
                 section: 'wired',
@@ -1279,7 +1355,12 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                     label: localizeWithFallback('infostand.button.label_settings', 'Settings'),
                     run: () => openLabelSettings(avatarInfo.id)
                 },
-            showEditFurni && { id: 'edit_furni', section: 'staff', label: localizeWithFallback('infostand.button.edit_furni', 'Edit furni'), run: openFurniEditor },
+            showEditFurni && {
+                id: 'edit_furni',
+                section: 'staff',
+                label: localizeWithFallback('infostand.button.edit_furni', 'Edit furni'),
+                run: openFurniEditor
+            },
             showBuildtools && {
                 id: 'buildtools',
                 section: 'staff',
@@ -1380,6 +1461,11 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                     {canRecolor && (
                         <Button variant="dark" onClick={() => openRecolor && openRecolor(avatarInfo.id)}>
                             {localizeWithFallback('infostand.button.recolor', 'Recolor')}
+                        </Button>
+                    )}
+                    {canRelinkTeleport && (
+                        <Button variant="dark" onClick={() => openTeleportRelink?.(avatarInfo.id)}>
+                            {localizeWithFallback('infostand.button.relink_teleport', 'Link teleport')}
                         </Button>
                     )}
                     {pickupMode !== PICKUP_MODE_NONE && (

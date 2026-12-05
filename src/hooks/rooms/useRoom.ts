@@ -35,7 +35,7 @@ import {
 import { getRoomRenderResolution } from '../../api/handheld/handheldRoomRendering';
 import { useHandheldStore } from '../../state/handheldStore';
 import { useMessageEvent, useOctaneEvent, useUiEvent } from '../events';
-import { RoomTintTarget, updateRoomTint } from './updateRoomTint';
+import { applyRoomDimmerColor, RoomTintTarget, updateRoomTint } from './updateRoomTint';
 import { useWiredFurniOpacity } from './useWiredFurniOpacity';
 
 const getViewportSize = () => {
@@ -70,10 +70,12 @@ const useRoomState = () => {
         }
     };
 
-    const updateRoomFilter = (color: number) => {
+    const updateRoomFilter = (color: number, keepLights: boolean = false) => {
         if (!roomFilter) return;
 
-        updateRoomTint(roomMasterRef.current, roomFilter, color);
+        const canvas = roomSession ? GetRoomEngine().getRoomInstanceRenderingCanvas(roomSession.roomId, 1) : null;
+
+        applyRoomDimmerColor(roomMasterRef.current, roomFilter, canvas, color, keepLights);
     };
 
     useUiEvent<RoomWidgetUpdateBackgroundColorPreviewEvent>(RoomWidgetUpdateBackgroundColorPreviewEvent.PREVIEW, (event) =>
@@ -104,7 +106,7 @@ const useRoomState = () => {
             brightness = event.brightness;
         }
 
-        updateRoomFilter(ColorConverter.hslToRGB((ColorConverter.rgbToHSL(color) & 0xffff00) + brightness));
+        updateRoomFilter(ColorConverter.hslToRGB((ColorConverter.rgbToHSL(color) & 0xffff00) + brightness), !event.bgOnly && !!event.keepLights);
     });
 
     useOctaneEvent<RoomEngineEvent>([RoomEngineEvent.INITIALIZED, RoomEngineEvent.DISPOSED], (event) => {

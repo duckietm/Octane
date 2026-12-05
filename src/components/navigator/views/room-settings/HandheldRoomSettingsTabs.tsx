@@ -235,10 +235,10 @@ export interface HandheldRoomSettingsAccessViewProps {
 export const HandheldRoomSettingsAccessView: FC<HandheldRoomSettingsAccessViewProps> = (props) => {
     const { roomData, errors, handleChange, password, confirmPassword, isTryingPassword } = props;
     const passwordOpen = isTryingPassword || roomData.lockState === RoomDataParser.PASSWORD_STATE;
-    const doorRow = (state: number, key: string) => (
+    const doorRow = (state: number, key: string, fallback?: string) => (
         <HandheldRsRadioRow
             checked={roomData.lockState === state && !isTryingPassword}
-            label={LocalizeText(key)}
+            label={fallback ? localizeWithFallback(key, fallback) : LocalizeText(key)}
             name="lockState"
             onSelect={() => handleChange('lock_state', state)}
         />
@@ -265,6 +265,7 @@ export const HandheldRoomSettingsAccessView: FC<HandheldRoomSettingsAccessViewPr
                     {doorRow(RoomDataParser.OPEN_STATE, 'navigator.roomsettings.doormode.open')}
                     {doorRow(RoomDataParser.DOORBELL_STATE, 'navigator.roomsettings.doormode.doorbell')}
                     {doorRow(RoomDataParser.INVISIBLE_STATE, 'navigator.roomsettings.doormode.invisible')}
+                    {doorRow(RoomDataParser.FRIENDS_ONLY_STATE, 'roomsettings.access_rights.friends', 'Friends Only')}
                     <HandheldRsRadioRow
                         checked={passwordOpen}
                         label={LocalizeText('navigator.roomsettings.doormode.password')}

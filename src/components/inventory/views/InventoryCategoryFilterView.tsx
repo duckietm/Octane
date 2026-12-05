@@ -1,9 +1,18 @@
-import { InventoryFilterSelect } from './InventoryFilterSelect';
 import { FC } from 'react';
-import { FURNI_MAIN_FILTER, FURNI_TYPE_OPTIONS, FurniMainFilter, furniMainFilterKey, furniTypeFilterKey, LocalizeText, localizeWithFallback } from '../../../api';
+import {
+    FURNI_MAIN_FILTER,
+    FURNI_TYPE_OPTIONS,
+    FurniMainFilter,
+    furniMainFilterKey,
+    furniTypeFilterKey,
+    INVENTORY_FURNI_SORTS,
+    LocalizeText,
+    localizeWithFallback
+} from '../../../api';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { InventoryFilterSelect } from './InventoryFilterSelect';
 
 export const BADGE_MAIN_ALL = 'all';
 export const BADGE_MAIN_NORMAL = 'normal';
@@ -23,6 +32,9 @@ interface InventoryCategoryFilterViewProps {
     onSearchApply: (value: string) => void;
     onMainFilterChange: (value: string) => void;
     onTypeFilterChange: (value: string) => void;
+    /** Build 116's sort menu, furni tabs only; without it the menu is not shown. */
+    sort?: string;
+    onSortChange?: (value: string) => void;
 }
 
 const FILTER_LABELS: Record<string, string> = {
@@ -74,7 +86,9 @@ export const InventoryCategoryFilterView: FC<InventoryCategoryFilterViewProps> =
         onSearchChange = null,
         onSearchApply = null,
         onMainFilterChange = null,
-        onTypeFilterChange = null
+        onTypeFilterChange = null,
+        sort = null,
+        onSortChange = null
     } = props;
 
     // Phone layout: the field carries its hint as a placeholder (the AIR bar draws a magnifying glass instead).
@@ -137,6 +151,19 @@ export const InventoryCategoryFilterView: FC<InventoryCategoryFilterViewProps> =
                                 </option>
                             ))}
                         </InventoryFilterSelect>
+                        {sort !== null && (
+                            <InventoryFilterSelect
+                                value={sort}
+                                aria-label={localizeOr('inventory.sort', localizeWithFallback('octane.inventory.sort', 'Sort'))}
+                                onChange={(value) => onSortChange?.(value)}
+                            >
+                                {INVENTORY_FURNI_SORTS.map(([id, text]) => (
+                                    <option key={id} value={id}>
+                                        {localizeOr(`inventory.sort.${id}`, text)}
+                                    </option>
+                                ))}
+                            </InventoryFilterSelect>
+                        )}
                     </>
                 )}
                 {isBadges && (
@@ -147,7 +174,9 @@ export const InventoryCategoryFilterView: FC<InventoryCategoryFilterViewProps> =
                             onChange={(value) => onMainFilterChange?.(value)}
                         >
                             <option value={BADGE_MAIN_ALL}>{localizeOr('inventory.badges.filter.all', 'All')}</option>
-                            <option value={BADGE_MAIN_NORMAL}>{localizeOr('inventory.badges.filter.normal_badges', localizeWithFallback('octane.inventory.normal_badges', 'Normal badges'))}</option>
+                            <option value={BADGE_MAIN_NORMAL}>
+                                {localizeOr('inventory.badges.filter.normal_badges', localizeWithFallback('octane.inventory.normal_badges', 'Normal badges'))}
+                            </option>
                             <option value={BADGE_MAIN_ACHIEVEMENTS}>{localizeOr('inventory.badges.filter.achievements', 'Achievements')}</option>
                         </InventoryFilterSelect>
                         <InventoryFilterSelect
@@ -155,7 +184,9 @@ export const InventoryCategoryFilterView: FC<InventoryCategoryFilterViewProps> =
                             aria-label={isBadges ? localizeOr('inventory.badges.filter.rarity.all', 'Rarity') : localizeOr('inventory.filter.type', 'Type')}
                             onChange={(value) => onTypeFilterChange?.(value)}
                         >
-                            <option value={String(BADGE_RARITY_ALL)}>{localizeOr('inventory.badges.filter.rarity.all', localizeWithFallback('octane.inventory.all_rarities', 'All rarities'))}</option>
+                            <option value={String(BADGE_RARITY_ALL)}>
+                                {localizeOr('inventory.badges.filter.rarity.all', localizeWithFallback('octane.inventory.all_rarities', 'All rarities'))}
+                            </option>
                             <option value="0">{localizeOr('inventory.badges.filter.rarity.common', 'Common')}</option>
                             <option value="1">{localizeOr('badge.rarity.uncommon', 'Uncommon')}</option>
                             <option value="2">{localizeOr('badge.rarity.rare', 'Rare')}</option>

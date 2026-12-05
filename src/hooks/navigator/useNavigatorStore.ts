@@ -11,7 +11,6 @@ import {
     GetGuestRoomMessageComposer,
     GetGuestRoomResultEvent,
     GetRoomSessionManager,
-    RoomSettingsUpdatedEvent,
     GetSessionDataManager,
     GetUserEventCatsMessageComposer,
     GetUserFlatCatsMessageComposer,
@@ -32,6 +31,7 @@ import {
     RoomEntryInfoMessageEvent,
     RoomForwardEvent,
     RoomScoreEvent,
+    RoomSettingsUpdatedEvent,
     SecurityLevel,
     UserEventCatsEvent,
     UserFlatCatsEvent,
@@ -46,14 +46,14 @@ import {
     GetRenamedConfigurationValue,
     INavigatorData,
     INavigatorLiftedRoom,
+    IsAnyRoomController,
     LocalizeText,
     localizeWithFallback,
     NotificationAlertType,
     SendMessageComposer,
-    toNavigatorLiftedRooms,
     TryVisitRoom,
-    VisitDesktop,
-    IsAnyRoomController
+    toNavigatorLiftedRooms,
+    VisitDesktop
 } from '../../api';
 import { useMessageEvent, useOctaneEvent } from '../events';
 import { useNotificationActions } from '../notification';
@@ -416,6 +416,20 @@ export const useNavigatorStore = () => {
                             null,
                             localizeWithFallback('navigator.blocked.title', 'Blocked by the room owner')
                         );
+                        break;
+                    case CantConnectMessageParser.REASON_CLOSED:
+                        // Polaris: a friends-only door the player is not a friend of the owner for.
+                        if (parser.parameter === 'friends_only') {
+                            simpleAlert(
+                                localizeWithFallback('navigator.friendsonly.text', "Only the room owner's friends can enter this room."),
+                                NotificationAlertType.DEFAULT,
+                                null,
+                                null,
+                                localizeWithFallback('navigator.friendsonly.title', 'Friends only')
+                            );
+                            break;
+                        }
+                        simpleAlert(LocalizeText('room.queue.error.title'), NotificationAlertType.DEFAULT, null, null, LocalizeText('room.queue.error.title'));
                         break;
                     default:
                         simpleAlert(LocalizeText('room.queue.error.title'), NotificationAlertType.DEFAULT, null, null, LocalizeText('room.queue.error.title'));

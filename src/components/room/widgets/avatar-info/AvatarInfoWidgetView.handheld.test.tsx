@@ -287,6 +287,7 @@ vi.mock('../../../../hooks', () => ({
     useIsHandheld: () => mocks.handheld,
     useFurniPickupGuard: () => ({ pickupRoomObject: mocks.pickupRoomObject }),
     useFurnitureRecolorWidget: () => ({ open: vi.fn() }),
+    useTeleportRelinkWidget: () => ({ open: vi.fn() }),
     useHasPermission: () => mocks.staff,
     useRareValues: () => ({ getValue: () => null }),
     useRecolorableColorStore: Object.assign(() => null, { getState: () => ({ setColor: vi.fn() }) }),

@@ -1,6 +1,6 @@
 import { GetSessionDataManager, RoomDataParser } from '@octane/renderer';
 import { FC, useEffect, useState } from 'react';
-import { CreateLinkEvent, IRoomData, LocalizeText, RoomSettingsSaveErrorResult } from '../../../../api';
+import { CreateLinkEvent, IRoomData, LocalizeText, localizeWithFallback, RoomSettingsSaveErrorResult } from '../../../../api';
 import { Button, Column, Flex, Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -101,6 +101,14 @@ export const NavigatorRoomSettingsAccessTabView: FC<NavigatorRoomSettingsTabView
                                     onCheckedChange={() => handleChange('lock_state', RoomDataParser.INVISIBLE_STATE)}
                                 />
                                 <Text>{LocalizeText('navigator.roomsettings.doormode.invisible')}</Text>
+                            </Flex>
+                            <Flex alignItems="center" gap={1}>
+                                <Radio
+                                    name="lockState"
+                                    checked={roomData.lockState === RoomDataParser.FRIENDS_ONLY_STATE && !isTryingPassword}
+                                    onCheckedChange={() => handleChange('lock_state', RoomDataParser.FRIENDS_ONLY_STATE)}
+                                />
+                                <Text>{localizeWithFallback('roomsettings.access_rights.friends', 'Friends Only')}</Text>
                             </Flex>
                             <Flex fullWidth gap={1}>
                                 <Radio

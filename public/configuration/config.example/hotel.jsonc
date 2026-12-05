@@ -233,6 +233,15 @@
     // Dimmer offers a free colour picker instead of the preset colours.
     "widget.dimmer.colorwheel": false,
 
+    // Dimmer offers "keep furniture lights unchanged": the dimmer then colours the room but leaves glowing furni alone (needs the server's keep-lights support).
+    "widget.dimmer.keep_lights.enabled": false,
+
+    // Offers "Rename" in the menu of the player's own pets (needs the server's pet rename support).
+    "pets.rename.enabled": false,
+
+    // Offers "Link teleport" on the infostand of the player's own teleports, to pair them with another of their teleports in the room (needs the server's relink support).
+    "furni.teleport.relink.enabled": false,
+
     // Trade window shows the item and credit totals and the credit furni warning.
     "trading.warning.enabled": true,
 

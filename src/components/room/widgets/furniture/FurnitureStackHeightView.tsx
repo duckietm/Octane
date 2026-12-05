@@ -1,14 +1,14 @@
 import { FurnitureStackHeightComposer } from '@octane/renderer';
 import { FC, useEffect, useState } from 'react';
 import { FaCaretDown, FaCaretUp } from 'react-icons/fa';
-import { LocalizeText, SendMessageComposer, localizeWithFallback } from '../../../../api';
+import { LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { Button, Checkbox, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Slider, Text } from '../../../../common';
-import { useFurnitureStackHeightWidget } from '../../../../hooks';
 import { NumberInput } from '../../../../common/NumberInput';
 import { Hint } from '../../../../common/Tooltip';
+import { useFurnitureStackHeightWidget } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsAAir.css';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldStackHeightView } from './handheld/HandheldStackHeightView';
 
@@ -18,7 +18,18 @@ import { HandheldStackHeightView } from './handheld/HandheldStackHeightView';
  * multi-walk checkbox row.
  */
 export const FurnitureStackHeightView: FC<{}> = (props) => {
-    const { objectId = -1, height = 0, maxHeight = 40, isWalkHeightHelper = false, isWalkTile = false, multiWalk = false, onClose = null, updateHeight = null, moveAdjacent = null, setMultiWalk = null } = useFurnitureStackHeightWidget();
+    const {
+        objectId = -1,
+        height = 0,
+        maxHeight = 80,
+        isWalkHeightHelper = false,
+        isWalkTile = false,
+        multiWalk = false,
+        onClose = null,
+        updateHeight = null,
+        moveAdjacent = null,
+        setMultiWalk = null
+    } = useFurnitureStackHeightWidget();
     const [tempHeight, setTempHeight] = useState('');
     const titleKey = isWalkHeightHelper ? 'widget.custom.walk.height.title' : 'widget.custom.stack.height.title';
     const textKey = isWalkHeightHelper ? 'widget.custom.walk.height.text' : 'widget.custom.stack.height.text';
@@ -63,7 +74,12 @@ export const FurnitureStackHeightView: FC<{}> = (props) => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} className="octane-widget-custom-stack-height" theme="primary-slim">
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+                className="octane-widget-custom-stack-height"
+                theme="primary-slim"
+            >
                 <OctaneCardHeaderView headerText={LocalizeText(titleKey)} onCloseClick={onClose} />
                 <OctaneCardContentView justifyContent="between">
                     <Text>{LocalizeText(textKey)}</Text>
@@ -97,7 +113,14 @@ export const FurnitureStackHeightView: FC<{}> = (props) => {
                             value={height}
                             onChange={(event) => updateHeight(event)}
                         />
-                        <NumberInput className="show-number-arrows" max={maxHeight} min={0} style={{ width: 50 }} value={tempHeight} onChange={(event) => updateTempHeight(event.target.value)} />
+                        <NumberInput
+                            className="show-number-arrows"
+                            max={maxHeight}
+                            min={0}
+                            style={{ width: 50 }}
+                            value={tempHeight}
+                            onChange={(event) => updateTempHeight(event.target.value)}
+                        />
                     </div>
                     <div className="flex gap-2">
                         <Button className="grow" onClick={(event) => SendMessageComposer(new FurnitureStackHeightComposer(objectId, -100))}>

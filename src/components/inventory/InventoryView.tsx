@@ -11,7 +11,7 @@ import {
     RoomPreviewer,
     RoomSessionEvent
 } from '@octane/renderer';
-import { useRef, FC, useEffect, useMemo, useState } from 'react';
+import { FC, useEffect, useMemo, useRef, useState } from 'react';
 import {
     ensureBadgeLeaderboardLoaded,
     FURNI_MAIN_FILTER,
@@ -19,11 +19,14 @@ import {
     FurnitureSection,
     filterFurnitureGroupItems,
     getCachedBadgeRarityStat,
+    InventoryFurniSort,
     inFurnitureSection,
+    isInventoryFurniSort,
     isObjectMoverRequested,
     LocalizeBadgeName,
     LocalizeText,
     setObjectMoverRequested,
+    sortFurnitureGroupItems,
     UnseenItemCategory
 } from '../../api';
 import { OctaneCardHeaderView, OctaneCardTabsItemView, OctaneCardTabsView, OctaneCardView } from '../../common';
@@ -136,6 +139,8 @@ export const InventoryView: FC<{}> = () => {
     const [badgeMetadata, setBadgeMetadata] = useState<Awaited<ReturnType<typeof ensureBadgeLeaderboardLoaded>>>(null);
     const [mainFilter, setMainFilter] = useState<string>(FURNI_MAIN_FILTER.ALL);
     const [typeFilter, setTypeFilter] = useState<string>('any');
+    // Build 116's sort menu: kept when the filters reset or the tab changes, as there.
+    const [furniSort, setFurniSort] = useState<InventoryFurniSort>('classic');
     const { isTrading = false, stopTrading = null } = useInventoryTrade('isTrading', 'stopTrading');
     const { isOpen: isWiredTrading = false, cancel: cancelWiredTrade = null } = useWiredTrading();
     const { getCount = null } = useInventoryUnseenTracker('getCount');
@@ -181,8 +186,11 @@ export const InventoryView: FC<{}> = () => {
     const filteredGroupItems = useMemo(() => {
         if (!section) return groupItems;
 
-        return filterFurnitureGroupItems(sectionGroupItems, appliedSearch, mainFilter as FurniMainFilter, typeFilter);
-    }, [groupItems, sectionGroupItems, appliedSearch, mainFilter, typeFilter, section]);
+        // A wired trade's grid keeps the inventory's order, as in build 116.
+        const filtered = filterFurnitureGroupItems(sectionGroupItems, appliedSearch, mainFilter as FurniMainFilter, typeFilter);
+
+        return isWiredTrading ? filtered : sortFurnitureGroupItems(filtered, furniSort);
+    }, [groupItems, sectionGroupItems, appliedSearch, mainFilter, typeFilter, section, furniSort, isWiredTrading]);
 
     const filteredBadgeCodes = useMemo(() => {
         const comparison = appliedSearch.toLocaleLowerCase().trim();
@@ -339,12 +347,21 @@ export const InventoryView: FC<{}> = () => {
             }}
             onSearchChange={setSearchValue}
             onSearchApply={setAppliedSearch}
+            sort={section ? furniSort : null}
+            onSortChange={(value) => {
+                if (isInventoryFurniSort(value)) setFurniSort(value);
+            }}
         />
     );
     const tabContent = (
         <>
             {section && (
-                <InventoryFurnitureView filteredGroupItems={filteredGroupItems} roomPreviewer={roomPreviewer} roomSession={roomSession} sectionGroupItems={sectionGroupItems} />
+                <InventoryFurnitureView
+                    filteredGroupItems={filteredGroupItems}
+                    roomPreviewer={roomPreviewer}
+                    roomSession={roomSession}
+                    sectionGroupItems={sectionGroupItems}
+                />
             )}
             {showsCollectibles && <InventoryCollectiblesView />}
             {currentTab === TAB_PETS && <InventoryPetView roomPreviewer={roomPreviewer} roomSession={roomSession} />}
@@ -417,9 +434,7 @@ export const InventoryView: FC<{}> = () => {
                             {tabs}
                             <div className="octane-inventory-body">
                                 {filterBar}
-                                <div className={`octane-inventory-content ${section ? 'is-furniture' : ''}`}>
-                                    {tabContent}
-                                </div>
+                                <div className={`octane-inventory-content ${section ? 'is-furniture' : ''}`}>{tabContent}</div>
                             </div>
                         </>
                     )}

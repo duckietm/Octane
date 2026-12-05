@@ -393,3 +393,12 @@
         height: 22px;
     }
 }
+
+/* Polaris: "keep furniture lights unchanged" sits under "background only"; the info text moves down a row. */
+.octane-dimmer__keep-lights {
+    top: 90px;
+}
+
+.octane-dimmer .has-keep-lights .octane-dimmer__info {
+    top: 110px;
+}

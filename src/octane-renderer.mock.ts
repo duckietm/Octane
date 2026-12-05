@@ -515,6 +515,21 @@ export class BotDialogueChooseComposer {
     ) {}
 }
 
+export class PetRenameResultEvent extends StubClass {}
+export class RenamePetComposer {
+    constructor(
+        public readonly petId: number,
+        public readonly name: string
+    ) {}
+}
+export class TeleportRelinkResultEvent extends StubClass {}
+export class RelinkTeleportComposer {
+    constructor(
+        public readonly sourceId: number,
+        public readonly targetId: number
+    ) {}
+}
+
 // Composers that keep their constructor arguments, so a test can read what was sent.
 export class SetObjectDataMessageComposer {
     constructor(
@@ -631,6 +646,7 @@ export class ObjectDataFactory extends StubClass {}
 export class RoomDataParser {
     static readonly DOORBELL_STATE = 1;
     static readonly PASSWORD_STATE = 2;
+    static readonly FRIENDS_ONLY_STATE = 7;
 }
 
 export class RoomModerationSettings extends StubClass {}
@@ -644,8 +660,9 @@ export class NavigatorSearchResultSet extends StubClass {}
 export class NavigatorTopLevelContext extends StubClass {}
 export class CantConnectMessageParser extends StubClass {
     static readonly REASON_FULL = 1;
-    static readonly REASON_QUEUE_ERROR = 2;
-    static readonly REASON_BANNED = 3;
+    static readonly REASON_CLOSED = 2;
+    static readonly REASON_QUEUE_ERROR = 3;
+    static readonly REASON_BANNED = 4;
     static readonly REASON_BLOCKED = 5;
 }
 
