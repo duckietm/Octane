@@ -40,7 +40,7 @@
         "@fontsource/vampiro-one": "^5.3.0",
         "@tanstack/react-query": "^5.107.1",
         "@tanstack/react-virtual": "^3.14.26",
-        "dompurify": "^3.4.18",
+        "dompurify": "^3.5.1",
         "emoji-mart": "^5.6.0",
         "framer-motion": "^14.14.0",
         "react": "^19.3.1",
@@ -78,5 +78,8 @@
         "typescript7": "npm:typescript@^7.0.2",
         "vite": "^8.3.8",
         "vitest": "^5.1.0"
+    },
+    "resolutions": {
+        "tar": "^8.1.0"
     }
 }
