@@ -12,6 +12,10 @@ vi.mock('../../../../hooks', () => ({
     useRoom: () => ({ roomSession: null })
 }));
 
+vi.mock('../choosers/ChooserWidgetView', () => ({
+    userTypeLabel: (type: string) => (type === '2' ? 'Pet' : `type ${type}`)
+}));
+
 afterEach(() => {
     cleanup();
     selectItem.mockReset();
@@ -19,11 +23,20 @@ afterEach(() => {
 });
 
 const items = [
-    { id: 4, category: 10, name: 'Chair' },
-    { id: 2, category: 20, name: 'Poster' }
+    { id: 4, category: 30, name: 'Chair' },
+    { id: 2, category: 40, name: 'Poster' }
 ];
 
 describe('FurniAreaMenuView', () => {
+    it('names the kind of a player, pet or bot row', () => {
+        render(<FurniAreaMenuView />);
+        act(() =>
+            useFurniAreaMenuStore.getState().open({ x: 30, y: 40, items: [{ id: 9, category: 20, name: 'Rex', type: '2' }, ...items] as never })
+        );
+
+        expect(screen.getAllByRole('menuitem').map((row) => row.textContent)).toEqual(['Rex (Pet)', 'Chair', 'Poster']);
+    });
+
     it('shows nothing while no menu is open', () => {
         render(<FurniAreaMenuView />);
 

@@ -38,3 +38,8 @@
     background: #4a6670;
     outline: none;
 }
+
+/* Client build 128: a player, pet or bot row names its kind after the name. */
+.octane-furni-area-menu__type {
+    opacity: 0.6;
+}

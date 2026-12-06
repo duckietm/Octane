@@ -1,9 +1,11 @@
+import { RoomObjectCategory } from '@octane/renderer';
 import { FC, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useFurniChooserActions, useRoom } from '../../../../hooks';
 import { useFurniAreaMenuStore } from '../../../../hooks/rooms/widgets/furniAreaMenuStore';
+import { userTypeLabel } from '../choosers/ChooserWidgetView';
 import '../../../../css/room/FurniAreaMenu.css';
 
 /** Room between the menu and the window's edges. */
@@ -87,6 +89,9 @@ export const FurniAreaMenuView: FC<{}> = () => {
                         }}
                     >
                         {item.name}
+                        {item.category === RoomObjectCategory.UNIT && (
+                            <span className="octane-furni-area-menu__type"> ({userTypeLabel(item.type)})</span>
+                        )}
                     </BaseButton>
                 ))}
             </div>
