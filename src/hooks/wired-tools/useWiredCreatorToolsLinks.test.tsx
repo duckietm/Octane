@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { act, renderHook } from '@testing-library/react';
+import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useWiredCreatorToolsUiStore } from '../../components/wired-tools/wiredCreatorToolsUiStore';
 import { useWiredCreatorToolsLinks } from './useWiredCreatorToolsLinks';
@@ -21,6 +21,8 @@ const options = () => ({
 });
 
 afterEach(() => {
+    // Unmount before the store reset, or the mounted hook re-renders after the file's jsdom is gone.
+    cleanup();
     vi.mocked(AddLinkEventTracker).mockClear();
     useWiredCreatorToolsUiStore.setState({ isVisible: false, activeTab: 'monitor', isRoomLogsOpen: false });
 });

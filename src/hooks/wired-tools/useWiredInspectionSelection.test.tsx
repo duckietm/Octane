@@ -1,5 +1,5 @@
 /* @vitest-environment jsdom */
-import { act, renderHook } from '@testing-library/react';
+import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { handlers, selected, sent, furniInfo } = vi.hoisted(() => ({
@@ -63,6 +63,9 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+    // Unmount first: a hook still mounted re-renders on the store reset below, and that render can run after the
+    // file's jsdom is gone ("window is not defined" in CI). Vitest runs without globals, so nothing unmounts on its own.
+    cleanup();
     handlers.clear();
     useWiredCreatorToolsUiStore.setState({ selectedFurni: null, selectedFurniLiveState: null, selectedUser: null, selectedUserActionVersion: 0 });
 });
