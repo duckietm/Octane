@@ -1,7 +1,10 @@
 import { GetRoomEngine, PetData, PetFigureData, Vector3d } from '@octane/renderer';
 import { FC, useEffect, useState } from 'react';
 
-export const InventoryPetImageView: FC<{ pet: PetData; preview?: boolean }> = ({ pet, preview = false }) => {
+/** The fields a pet picture is drawn from: an inventory pet, or a pet known only by its figure (level 0 if unknown). */
+export type InventoryPetImageSource = Pick<PetData, 'figureString' | 'typeId' | 'level'>;
+
+export const InventoryPetImageView: FC<{ pet: InventoryPetImageSource; preview?: boolean }> = ({ pet, preview = false }) => {
     const [image, setImage] = useState<HTMLImageElement>(null);
 
     useEffect(() => {

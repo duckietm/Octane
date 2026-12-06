@@ -1,4 +1,4 @@
-import { ChangeQueueMessageComposer, GetSessionDataManager, RoomQueueStatusEvent, RoomSessionEvent } from '@octane/renderer';
+import { ChangeQueueMessageComposer, GetSessionDataManager, RoomEnterErrorEvent, RoomQueueStatusEvent, RoomSessionEvent } from '@octane/renderer';
 import { useState } from 'react';
 import { GoToDesktop, SendMessageComposer } from '../../../api';
 import { useMessageEvent, useOctaneEvent } from '../../events';
@@ -79,8 +79,11 @@ const useRoomQueueWidgetState = () => {
         }
     });
 
-    // Entering a room (the forward once a slot frees, or any other room) ends the wait.
+    // Entering a room (the forward once a slot frees, or any other room) ends the wait, and so does leaving
+    // (the session ends) or being turned away at the door (banned, full, closed).
     useOctaneEvent<RoomSessionEvent>(RoomSessionEvent.CREATED, () => setStatus(null));
+    useOctaneEvent<RoomSessionEvent>(RoomSessionEvent.ENDED, () => setStatus(null));
+    useMessageEvent<RoomEnterErrorEvent>(RoomEnterErrorEvent, () => setStatus(null));
 
     const leaveQueue = () => {
         setStatus(null);

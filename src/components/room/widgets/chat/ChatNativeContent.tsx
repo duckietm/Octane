@@ -5,6 +5,7 @@ import { NativeText } from '../../../../common/native-text/NativeText';
 import { resolveLineMetrics } from '../../../../common/native-text/NativeTextRenderer';
 import { isNativeTextEnabled } from '../../../../common/native-text/nativeTextEnabled';
 import { resolveCssNativeFont } from '../../../../common/native-text/resolveCssNativeFont';
+import { cachedChatStyle } from './chatNativeStyleCache';
 
 interface ChatNativeContentProps {
     /** Changes whenever the bubble's text, size or translation changes: the content is measured again. */
@@ -20,7 +21,10 @@ interface ChatNativeLayout {
     lineHeight: number;
 }
 
-const cssFont = (element: Element) => {
+// Read once per bubble look (chatNativeStyleCache): a fresh getComputedStyle per bubble recalculated the page's styles each time.
+const cssFont = (element: Element) => cachedChatStyle('font', element, () => readCssFont(element));
+
+const readCssFont = (element: Element) => {
     const css = getComputedStyle(element);
 
     return resolveCssNativeFont({
@@ -37,7 +41,9 @@ const cssFont = (element: Element) => {
 };
 
 // The width the bubble lets its text use: its max-width less what sits left and right of the text.
-const wrapWidth = (content: HTMLElement) => {
+const wrapWidth = (content: HTMLElement) => cachedChatStyle('wrap', content, () => readWrapWidth(content));
+
+const readWrapWidth = (content: HTMLElement) => {
     const bubble = content.parentElement;
     const maxWidth = bubble ? parseFloat(getComputedStyle(bubble).maxWidth) : NaN;
 

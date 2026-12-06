@@ -1,10 +1,18 @@
-import { FurnitureAdjacentStackHeightComposer, FurnitureStackHeightComposer, FurnitureStackHeightEvent, GetRoomEngine, RoomEngineTriggerWidgetEvent, RoomObjectVariable } from '@octane/renderer';
+import {
+    FurnitureAdjacentStackHeightComposer,
+    FurnitureStackHeightComposer,
+    FurnitureStackHeightEvent,
+    GetRoomEngine,
+    RoomEngineTriggerWidgetEvent,
+    RoomObjectVariable
+} from '@octane/renderer';
 import { useEffect, useState } from 'react';
 import { CanManipulateFurniture, GetRoomSession, IsPlayTestRestricted, SendMessageComposer } from '../../../../api';
 import { useMessageEvent, useOctaneEvent } from '../../../events';
 import { useFurniRemovedEvent } from '../../engine';
 
-const MAX_HEIGHT: number = 40;
+// The server's Room.MAXIMUM_FURNI_HEIGHT: a stack may reach 80, as in client build 116.
+const MAX_HEIGHT: number = 80;
 const WALK_HEIGHT_HELPER_MODEL_KEY = 'furniture_is_walk_height_helper';
 // Official `CustomStackHeightWidgetHandler`: a walk tile is a furni whose class name starts with
 // `tile_walkmagic`, and its multi-walk checkbox starts from `furniture_extra === 1`.
@@ -103,7 +111,18 @@ const useFurnitureStackHeightWidgetState = () => {
         return () => clearTimeout(timeout);
     }, [objectId, pendingHeight]);
 
-    return { objectId, height, maxHeight: MAX_HEIGHT, isWalkHeightHelper: isWalkHeightHelper || isWalkTile, isWalkTile, multiWalk, onClose, updateHeight, moveAdjacent, setMultiWalk };
+    return {
+        objectId,
+        height,
+        maxHeight: MAX_HEIGHT,
+        isWalkHeightHelper: isWalkHeightHelper || isWalkTile,
+        isWalkTile,
+        multiWalk,
+        onClose,
+        updateHeight,
+        moveAdjacent,
+        setMultiWalk
+    };
 };
 
 export const useFurnitureStackHeightWidget = useFurnitureStackHeightWidgetState;

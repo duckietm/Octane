@@ -75,7 +75,8 @@ export const NavigatorSearchResultItemView: FC<NavigatorSearchResultItemViewProp
     };
 
     // Phone layout: a room is a card (with its picture, or compact without) that enters on a tap; the "i" opens its info.
-    if (isHandheld) return <HandheldNavigatorRoomRowView compact={!thumbnail} doorClassName={doorClass()} roomData={roomData} title={title} onVisit={visitRoom} />;
+    if (isHandheld)
+        return <HandheldNavigatorRoomRowView compact={!thumbnail} doorClassName={doorClass()} roomData={roomData} title={title} onVisit={visitRoom} />;
 
     if (thumbnail)
         return (
@@ -94,7 +95,7 @@ export const NavigatorSearchResultItemView: FC<NavigatorSearchResultItemViewProp
                             <LayoutBadgeImageView badgeCode={roomData.groupBadgeCode} className="octane-navigator-air__tile-badge" isGroup={true} />
                         )}
                         <NavigatorUserCountView userCount={roomData.userCount} maxUserCount={roomData.maxUserCount} />
-                        {roomData.doorMode !== RoomDataParser.OPEN_STATE && <i className={`octane-navigator-air__tile-door ${doorClass()}`} />}
+                        {doorClass() && <i className={`octane-navigator-air__tile-door ${doorClass()}`} />}
                     </LayoutRoomThumbnailView>
                     <div className="octane-navigator-air__tile-name">
                         <span>{title}</span>
@@ -117,7 +118,7 @@ export const NavigatorSearchResultItemView: FC<NavigatorSearchResultItemViewProp
             >
                 <NavigatorUserCountView userCount={roomData.userCount} maxUserCount={roomData.maxUserCount} />
                 <span className="octane-navigator-air__row-name">{title}</span>
-                {roomData.doorMode !== RoomDataParser.OPEN_STATE && <i className={`octane-navigator-air__row-door ${doorClass()}`} />}
+                {doorClass() && <i className={`octane-navigator-air__row-door ${doorClass()}`} />}
                 {roomData.habboGroupId > 0 && <i className="octane-navigator-air__row-group octane-navigator-air__group" />}
                 <NavigatorSearchResultItemInfoView roomData={roomData} />
             </div>

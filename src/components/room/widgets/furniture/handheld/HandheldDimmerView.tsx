@@ -21,6 +21,9 @@ export const HandheldDimmerView: FC<FurnitureDimmerLayoutProps> = ({
     selectedBrightness,
     selectedEffectId,
     freeColorMode,
+    keepLightsEnabled = false,
+    selectedKeepLights = false,
+    onSelectKeepLights,
     onClose,
     onSelectPreset,
     onSelectColor,
@@ -129,6 +132,13 @@ export const HandheldDimmerView: FC<FurnitureDimmerLayoutProps> = ({
                             label={LocalizeText('widget.dimmer.type.checkbox')}
                             onChange={(checked) => onSelectEffect(checked ? 2 : 1)}
                         />
+                        {keepLightsEnabled && (
+                            <HandheldFurniCheckRow
+                                checked={selectedKeepLights}
+                                label={localizeWithFallback('widget.dimmer.keep_lights', 'Keep furniture lights unchanged')}
+                                onChange={(checked) => onSelectKeepLights?.(checked)}
+                            />
+                        )}
                     </>
                 ) : (
                     <div className="octane-handheld-fw__off">

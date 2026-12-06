@@ -1,6 +1,5 @@
 import type { IHotelViewLandingScene, IHotelViewLandingSlot } from '@octane/renderer';
 import {
-    CreateLinkEvent,
     HotelViewLandingEvent,
     HotelViewLandingRequestComposer,
     HotelViewLandingResetVotesComposer,
@@ -9,7 +8,7 @@ import {
     HotelViewLandingVoteComposer
 } from '@octane/renderer';
 import { CSSProperties, FC, FormEvent, PointerEvent, useEffect, useRef, useState } from 'react';
-import { GetConfigurationValue, GetOptionalConfigurationValue, SendMessageComposer, localizeWithFallback } from '../../api';
+import { GetConfigurationValue, GetOptionalConfigurationValue, OpenUrl, SendMessageComposer, localizeWithFallback } from '../../api';
 import { LayoutAvatarImageView } from '../../common';
 import { useMessageEvent, useUserDataSnapshot } from '../../hooks';
 import { Checkbox } from '../../common/Checkbox';
@@ -299,15 +298,9 @@ export const HotelView: FC = () => {
         overflow: 'hidden'
     } as CSSProperties;
 
+    // A web link opens only when it is a plain http(s) page; anything else is a client link.
     const handleSlotClick = (link: string) => {
-        if (!link) return;
-
-        if (link.startsWith('http://') || link.startsWith('https://')) {
-            window.open(link, '_blank', 'noopener,noreferrer');
-            return;
-        }
-
-        CreateLinkEvent(link);
+        if (link) OpenUrl(link);
     };
 
     const getCatalogLink = (slot: IHotelViewLandingSlot) => {

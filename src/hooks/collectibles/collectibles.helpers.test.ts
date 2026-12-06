@@ -14,7 +14,8 @@ import {
     groupShopOffers,
     rarityColor,
     sortCollections,
-    visibleCollectiblesTabs
+    visibleCollectiblesTabs,
+    wornCollectibleSerial
 } from './collectibles.helpers';
 
 const product = (code: string, type = 1, amount = 0, itemTypeId = '18') =>
@@ -146,5 +147,13 @@ describe('collectibles helpers', () => {
         expect(canMint({ ...base, endTime: 1, now: 5000 })).toBe(false);
         expect(canMint({ ...base, endTime: 5, now: 5000 })).toBe(true);
         expect(canMint({ ...base, endTime: 0 })).toBe(false);
+    });
+});
+
+describe('wornCollectibleSerial', () => {
+    it('shows the series size only for a limited series, and nothing without a serial', () => {
+        expect(wornCollectibleSerial(4, 100)).toBe('#4/100');
+        expect(wornCollectibleSerial(9, 0)).toBe('#9');
+        expect(wornCollectibleSerial(0, 100)).toBe('');
     });
 });

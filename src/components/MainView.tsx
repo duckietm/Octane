@@ -54,6 +54,7 @@ import { ExternalPluginLoader } from './plugins/ExternalPluginLoader';
 import { PluginChannelListener } from './plugins/PluginChannelListener';
 import { DailyTasksView, NextQuestTimerView, QuestCompletedView, QuestsView, QuestTrackerView, RewardTrackView, SeasonalCalendarView } from './quests';
 import { RadioView } from './radio/RadioView';
+import { PrivateMarketplaceView } from './catalog/views/private-marketplace/PrivateMarketplaceView';
 import { RareValuesView } from './rare-values/RareValuesView';
 import { RightSideView } from './right-side/RightSideView';
 import { RoomView } from './room/RoomView';
@@ -264,6 +265,7 @@ export const MainView: FC<{}> = (props) =>
                 <WidgetErrorBoundary name="FloorplanEditorView"><FloorplanEditorView /></WidgetErrorBoundary>
                 <WidgetErrorBoundary name="FurniEditorView"><FurniEditorView /></WidgetErrorBoundary>
                 <WidgetErrorBoundary name="RareValuesView"><RareValuesView /></WidgetErrorBoundary>
+                <WidgetErrorBoundary name="PrivateMarketplaceView"><PrivateMarketplaceView /></WidgetErrorBoundary>
                 {GetConfigurationValue<boolean>('toolbar.fortunewheel.enabled', true) && (
                     <WidgetErrorBoundary name="FortuneWheelView">
                         <FortuneWheelView />

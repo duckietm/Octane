@@ -22,6 +22,8 @@ const useFurnitureDimmerWidgetState = () => {
     const [selectedEffectId, setSelectedEffectId] = useState(0);
     const [selectedColor, setSelectedColor] = useState(0);
     const [selectedBrightness, setSelectedBrightness] = useState(0);
+    const [keepLights, setKeepLights] = useState(false);
+    const [selectedKeepLights, setSelectedKeepLights] = useState(false);
     const { roomSession = null } = useRoom('roomSession');
 
     // Playtest refuses the dimmer to its owner too (the hotel's own rule beyond AIR), as the server does.
@@ -37,6 +39,7 @@ const useFurnitureDimmerWidgetState = () => {
         setSelectedEffectId(preset.type);
         setSelectedColor(preset.color);
         setSelectedBrightness(preset.light);
+        setSelectedKeepLights(preset.keepLights);
     };
 
     const applyChanges = () => {
@@ -48,17 +51,30 @@ const useFurnitureDimmerWidgetState = () => {
 
         const preset = presets[selectedPresetIndex];
 
-        if (!preset || (selectedEffectId === preset.type && selectedColor === preset.color && selectedBrightness === preset.light)) return;
+        if (
+            !preset ||
+            (selectedEffectId === preset.type &&
+                selectedColor === preset.color &&
+                selectedBrightness === preset.light &&
+                selectedKeepLights === preset.keepLights)
+        )
+            return;
 
         setPresets((prevValue) => {
             const newValue = [...prevValue];
 
-            newValue[selectedPresetIndex] = new DimmerFurnitureWidgetPresetItem(preset.id, selectedEffectId, selectedColor, selectedBrightness);
+            newValue[selectedPresetIndex] = new DimmerFurnitureWidgetPresetItem(
+                preset.id,
+                selectedEffectId,
+                selectedColor,
+                selectedBrightness,
+                selectedKeepLights
+            );
 
             return newValue;
         });
 
-        FurnitureDimmerUtilities.savePreset(preset.id, selectedEffectId, selectedColor, selectedBrightness, true);
+        FurnitureDimmerUtilities.savePreset(preset.id, selectedEffectId, selectedColor, selectedBrightness, true, selectedKeepLights);
     };
 
     useOctaneEvent<RoomEngineTriggerWidgetEvent>(RoomEngineTriggerWidgetEvent.REQUEST_DIMMER, (event) => {
@@ -75,7 +91,7 @@ const useFurnitureDimmerWidgetState = () => {
         while (i < event.presetCount) {
             const preset = event.getPreset(i);
 
-            if (preset) presets.push(new DimmerFurnitureWidgetPresetItem(preset.id, preset.type, preset.color, preset.brightness));
+            if (preset) presets.push(new DimmerFurnitureWidgetPresetItem(preset.id, preset.type, preset.color, preset.brightness, preset.keepLights ?? false));
 
             i++;
         }
@@ -96,13 +112,15 @@ const useFurnitureDimmerWidgetState = () => {
         setSelectedColor(event.color);
         setBrightness(event.brightness);
         setSelectedBrightness(event.brightness);
+        setKeepLights(event.keepLights ?? false);
+        setSelectedKeepLights(event.keepLights ?? false);
     });
 
     useEffect(() => {
         if (dimmerState === 0 && lastDimmerState === 0) return;
 
-        FurnitureDimmerUtilities.previewDimmer(selectedColor, selectedBrightness, selectedEffectId === 2);
-    }, [dimmerState, lastDimmerState, selectedColor, selectedBrightness, selectedEffectId]);
+        FurnitureDimmerUtilities.previewDimmer(selectedColor, selectedBrightness, selectedEffectId === 2, selectedKeepLights);
+    }, [dimmerState, lastDimmerState, selectedColor, selectedBrightness, selectedEffectId, selectedKeepLights]);
 
     return {
         presets,
@@ -118,6 +136,9 @@ const useFurnitureDimmerWidgetState = () => {
         setSelectedColor,
         selectedBrightness,
         setSelectedBrightness,
+        keepLights,
+        selectedKeepLights,
+        setSelectedKeepLights,
         selectPresetId,
         applyChanges
     };

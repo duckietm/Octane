@@ -233,6 +233,33 @@
     // Dimmer offers a free colour picker instead of the preset colours.
     "widget.dimmer.colorwheel": false,
 
+    // Dimmer offers "keep furniture lights unchanged": the dimmer then colours the room but leaves glowing furni alone (needs the server's keep-lights support).
+    "widget.dimmer.keep_lights.enabled": false,
+
+    // Offers "Rename" in the menu of the player's own pets (needs the server's pet rename support).
+    "pets.rename.enabled": false,
+
+    // Offers "Link teleport" on the infostand of the player's own teleports, to pair them with another of their teleports in the room (needs the server's relink support).
+    "furni.teleport.relink.enabled": false,
+
+    // The user infostand lists the collectibles a user wears (avatar collectible, numbered clothing) with their serials (needs the server's worn collectibles support and collectibles on).
+    "infostand.collectibles.enabled": false,
+
+    // The pets page of the inventory can list the player's pets that stand in rooms, with a way to each room (needs the server's pet locations support).
+    "inventory.pets.locations.enabled": false,
+
+    // The pets page of the inventory offers "Retire pet" when the server names a retirement price; the pet leaves for good.
+    "inventory.pets.retire.enabled": false,
+
+    // Private marketplace offers: a "Private offers" window (marketplace-private/show, button on the marketplace's own offers page) lists offers made to the player and offers an item to one player. The server must have hotel.marketplace.private.enabled on.
+    "marketplace.private.enabled": false,
+
+    // The inventory gets a "Rooms" tab listing the rooms that hold the player's furni, with a visit and a pick up of all of it (needs the server's furni by room support).
+    "inventory.furni_by_room.enabled": false,
+
+    // The player's own profile offers "Change name": it buys a name change for the server's price (or opens the name change window when one is already allowed). Needs the server's paid name change support.
+    "namechange.paid.enabled": false,
+
     // Trade window shows the item and credit totals and the credit furni warning.
     "trading.warning.enabled": true,
 

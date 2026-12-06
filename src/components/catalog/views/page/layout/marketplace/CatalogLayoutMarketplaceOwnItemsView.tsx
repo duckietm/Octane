@@ -2,6 +2,7 @@ import {
     CancelAllMarketplaceOffersMessageComposer,
     CancelMarketplaceOfferMessageComposer,
     ClearOwnMarketplaceHistoryMessageComposer,
+    CreateLinkEvent,
     GetMarketplaceOwnOffersMessageComposer,
     MarketplaceCancelAllOffersResultEvent,
     MarketplaceCancelOfferResultEvent,
@@ -28,7 +29,7 @@ import {
 import { BaseButton, ClassicScrollAreaView } from '../../../../../../common';
 import { UbuntuDropmenuView } from '../../../../../../common/dropmenu/UbuntuDropmenuView';
 import { NativeTextTree } from '../../../../../../common/native-text/NativeTextTree';
-import { useMessageEvent, useNotificationActions } from '../../../../../../hooks';
+import { isPrivateMarketplaceEnabled, useMessageEvent, useNotificationActions } from '../../../../../../hooks';
 import { CatalogLayoutProps } from '../CatalogLayout.types';
 import { CatalogLayoutMarketplaceItemView, OWN_OFFER } from './CatalogLayoutMarketplaceItemView';
 
@@ -276,6 +277,11 @@ export const CatalogLayoutMarketplaceOwnItemsView: FC<CatalogLayoutProps> = () =
                         </>
                     ) : (
                         <span>{text('catalog.marketplace.redeem.no_sold_items')}</span>
+                    )}
+                    {isPrivateMarketplaceEnabled() && (
+                        <BaseButton className="octane-marketplace-button marketplace-own-private" onClick={() => CreateLinkEvent('marketplace-private/show')}>
+                            {localizeWithFallback('marketplace.private.title', 'Private offers')}
+                        </BaseButton>
                     )}
                 </div>
                 <div className="octane-marketplace-own-search">

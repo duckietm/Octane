@@ -7,16 +7,16 @@ export class FurnitureDimmerUtilities {
     public static MIN_BRIGHTNESS: number = 76;
     public static MAX_BRIGHTNESS: number = 255;
 
-    public static savePreset(presetNumber: number, effectTypeId: number, color: number, brightness: number, apply: boolean): void {
-        GetRoomSession().updateMoodlightData(presetNumber, effectTypeId, color, brightness, apply);
+    public static savePreset(presetNumber: number, effectTypeId: number, color: number, brightness: number, apply: boolean, keepLights: boolean = false): void {
+        GetRoomSession().updateMoodlightData(presetNumber, effectTypeId, color, brightness, apply, keepLights);
     }
 
     public static changeState(): void {
         GetRoomSession().toggleMoodlightState();
     }
 
-    public static previewDimmer(color: number, brightness: number, bgOnly: boolean): void {
-        GetRoomEngine().updateObjectRoomColor(GetRoomSession().roomId, color, brightness, bgOnly);
+    public static previewDimmer(color: number, brightness: number, bgOnly: boolean, keepLights: boolean = false): void {
+        GetRoomEngine().updateObjectRoomColor(GetRoomSession().roomId, color, brightness, bgOnly, keepLights);
     }
 
     public static scaleBrightness(value: number): number {

@@ -21,7 +21,10 @@ import {
     RoomWidgetUpdateRentableBotTextSkillEvent
 } from '../../../../api';
 import { Column, LayoutFurniIconImageView } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useAvatarInfoWidget, useFurniPickupGuard, useIsHandheld, useOctaneEvent, useRoom, useUiEvent, useUserDataSnapshot } from '../../../../hooks';
+import { AvatarInfoPetRenameView } from './AvatarInfoPetRenameView';
 import { AvatarInfoPetTrainingPanelView } from './AvatarInfoPetTrainingPanelView';
 import { AvatarInfoRentableBotChatView } from './AvatarInfoRentableBotChatView';
 import { AvatarInfoRentableBotTextSkillView } from './AvatarInfoRentableBotTextSkillView';
@@ -41,8 +44,6 @@ import { AvatarInfoWidgetOwnAvatarView } from './menu/AvatarInfoWidgetOwnAvatarV
 import { AvatarInfoWidgetOwnPetView } from './menu/AvatarInfoWidgetOwnPetView';
 import { AvatarInfoWidgetPetView } from './menu/AvatarInfoWidgetPetView';
 import { AvatarInfoWidgetRentableBotView } from './menu/AvatarInfoWidgetRentableBotView';
-import { BaseButton } from '../../../../common/BaseButton';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 export const AvatarInfoWidgetView: FC<{}> = (props) => {
     const BLOCK_MENU_WINDOW_MS = 500;
@@ -59,6 +60,7 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
     const subPageOriginRef = useRef<IAvatarInfo>(null);
     const [rentableBotChatEvent, setRentableBotChatEvent] = useState<RoomWidgetUpdateRentableBotChatEvent>(null);
     const [rentableBotTextSkillEvent, setRentableBotTextSkillEvent] = useState<RoomWidgetUpdateRentableBotTextSkillEvent>(null);
+    const [renamingPet, setRenamingPet] = useState<AvatarInfoPet>(null);
     const {
         avatarInfo = null,
         setAvatarInfo = null,
@@ -204,7 +206,8 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
                     if (info.isSpectatorMode) return null;
 
                     if (info.isOwnUser) {
-                        if (RoomEnterEffect.isRunning()) return forDrawer ? null : <AvatarInfoNewUserHelpView avatarInfo={info} onClose={() => setAvatarInfo(null)} />;
+                        if (RoomEnterEffect.isRunning())
+                            return forDrawer ? null : <AvatarInfoNewUserHelpView avatarInfo={info} onClose={() => setAvatarInfo(null)} />;
 
                         return (
                             <NativeTextTree>
@@ -223,7 +226,8 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
                 case AvatarInfoPet.PET_INFO: {
                     const info = avatarInfo as AvatarInfoPet;
 
-                    if (info.isOwner) return <AvatarInfoWidgetOwnPetView avatarInfo={info} onClose={() => setAvatarInfo(null)} />;
+                    if (info.isOwner)
+                        return <AvatarInfoWidgetOwnPetView avatarInfo={info} onClose={() => setAvatarInfo(null)} onRename={() => setRenamingPet(info)} />;
 
                     return <AvatarInfoWidgetPetView avatarInfo={info} onClose={() => setAvatarInfo(null)} />;
                 }
@@ -274,7 +278,13 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
     /** Phone layout: one drawer for whatever is selected. A furni's infostand builds its own drawer content. */
     const getHandheldDrawer = () => {
         if (avatarInfo.type === AvatarInfoFurni.FURNI)
-            return <InfoStandWidgetFurniView avatarInfo={avatarInfo as AvatarInfoFurni} handheld={{ expanded: drawerExpanded, onExpandedChange: setDrawerExpanded }} onClose={closeDrawer} />;
+            return (
+                <InfoStandWidgetFurniView
+                    avatarInfo={avatarInfo as AvatarInfoFurni}
+                    handheld={{ expanded: drawerExpanded, onExpandedChange: setDrawerExpanded }}
+                    onClose={closeDrawer}
+                />
+            );
 
         return (
             <HandheldUnitDrawerView
@@ -342,6 +352,14 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
                         skillEvent={rentableBotTextSkillEvent}
                         onBack={backToOrigin && (() => (setRentableBotTextSkillEvent(null), backToOrigin()))}
                         onClose={() => setRentableBotTextSkillEvent(null)}
+                    />
+                )}
+                {renamingPet && (
+                    <AvatarInfoPetRenameView
+                        key={renamingPet.id}
+                        pet={renamingPet}
+                        onBack={backToOrigin && (() => (setRenamingPet(null), backToOrigin()))}
+                        onClose={() => setRenamingPet(null)}
                     />
                 )}
                 {confirmingProduct && <AvatarInfoUseProductConfirmView item={confirmingProduct} onClose={() => updateConfirmingProduct(null)} />}

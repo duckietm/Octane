@@ -1,20 +1,22 @@
-import { InventoryFilterSelect } from '../InventoryFilterSelect';
 import { DeletePetMessageComposer, IRoomSession, PetType, RoomPreviewer } from '@octane/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { FaTrashAlt } from 'react-icons/fa';
 import { attemptPetPlacement, LocalizeText, localizeWithFallback, SendMessageComposer, UnseenItemCategory } from '../../../../api';
 import { LayoutRarityLevelView } from '../../../../common';
-import { ClassicScrollAreaView } from '../../../../common/scroll-area/ClassicScrollAreaView';
-import { useInventoryPets, useInventoryUnseenTracker, useNotificationActions, usePlayTestRestricted } from '../../../../hooks';
-import { OctaneButton } from '../../../../layout';
-import { InventoryCategoryEmptyView } from '../InventoryCategoryEmptyView';
-import { InventoryCategoryLoadingView } from '../InventoryCategoryLoadingView';
-import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
-import { HandheldInventorySelectionView } from '../HandheldInventorySelectionView';
-import { InventoryPetImageView } from './InventoryPetImageView';
-import { InventoryPetItemView } from './InventoryPetItemView';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { ClassicScrollAreaView } from '../../../../common/scroll-area/ClassicScrollAreaView';
+import { useInventoryPetExtras, useInventoryPets, useInventoryUnseenTracker, useNotificationActions, usePlayTestRestricted } from '../../../../hooks';
+import { useActiveRoomSessionSnapshot } from '../../../../hooks/session/useSessionSnapshots';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { OctaneButton } from '../../../../layout';
+import { HandheldInventorySelectionView } from '../HandheldInventorySelectionView';
+import { InventoryCategoryEmptyView } from '../InventoryCategoryEmptyView';
+import { InventoryCategoryLoadingView } from '../InventoryCategoryLoadingView';
+import { InventoryFilterSelect } from '../InventoryFilterSelect';
+import { InventoryPetImageView } from './InventoryPetImageView';
+import { InventoryPetItemView } from './InventoryPetItemView';
+import { InventoryPetLocationsView } from './InventoryPetLocationsView';
 
 export const InventoryPetView: FC<{
     roomSession: IRoomSession;
@@ -24,9 +26,13 @@ export const InventoryPetView: FC<{
     const [isVisible, setIsVisible] = useState(false);
     const { petItems = null, isLoaded = false, selectedPet = null, setSelectedPet, activate = null, deactivate = null } = useInventoryPets();
     const { isUnseen = null, removeUnseen = null } = useInventoryUnseenTracker('isUnseen', 'removeUnseen');
-    const { showConfirm = null } = useNotificationActions();
+    const { showConfirm = null, simpleAlert = null } = useNotificationActions();
     const playTestRestricted = usePlayTestRestricted();
     const isHandheld = useIsHandheld();
+    const retireTitle = localizeWithFallback('inventory.pets.retire.title', 'Retire pet');
+    const extras = useInventoryPetExtras(isVisible, (text) => simpleAlert?.(text, null, null, null, retireTitle));
+    const [showLocations, setShowLocations] = useState(false);
+    const currentRoomId = useActiveRoomSessionSnapshot()?.roomId ?? 0;
 
     const [searchInput, setSearchInput] = useState('');
     const [search, setSearch] = useState('');
@@ -40,7 +46,9 @@ export const InventoryPetView: FC<{
         () =>
             [
                 ...new Set(
-                    (petItems ?? []).filter(({ petData }) => petData.typeId === PetType.MONSTERPLANT && petData.rarityLevel >= 0).map(({ petData }) => petData.rarityLevel)
+                    (petItems ?? [])
+                        .filter(({ petData }) => petData.typeId === PetType.MONSTERPLANT && petData.rarityLevel >= 0)
+                        .map(({ petData }) => petData.rarityLevel)
                 )
             ].sort((a, b) => a - b),
         [petItems]
@@ -79,6 +87,35 @@ export const InventoryPetView: FC<{
         );
     };
 
+    const attemptRetirePet = () => {
+        if (!selectedPet?.petData || !extras.canRetire) return;
+
+        const pet = selectedPet.petData;
+        const text =
+            extras.retirementPrice > 0
+                ? localizeWithFallback(
+                      'inventory.pets.retire.confirm.price',
+                      `Send ${pet.name} to retirement for ${extras.retirementPrice} credits? The pet leaves for good.`,
+                      ['name', 'price'],
+                      [pet.name, String(extras.retirementPrice)]
+                  )
+                : localizeWithFallback('inventory.pets.retire.confirm', `Send ${pet.name} to retirement? The pet leaves for good.`, ['name'], [pet.name]);
+
+        showConfirm(text, () => extras.retire(pet.id), null, null, null, retireTitle);
+    };
+
+    // The server stores a placed pet's room a moment after placing it, so the list is asked again when it opens.
+    const toggleLocations = () => {
+        if (!showLocations) extras.refreshLocations();
+        setShowLocations(!showLocations);
+    };
+
+    const hasPets = !!petItems?.length;
+    const listingLocations = extras.locationsEnabled && (showLocations || !hasPets);
+    const locationsLabel = listingLocations
+        ? localizeWithFallback('inventory.pets.locations.back', 'Back to inventory')
+        : localizeWithFallback('inventory.pets.locations.show', `Pets in rooms (${extras.locations.length})`, ['count'], [String(extras.locations.length)]);
+
     useEffect(() => {
         if (!selectedPet || !isUnseen(UnseenItemCategory.PET, selectedPet.petData.id)) return;
         removeUnseen(UnseenItemCategory.PET, selectedPet.petData.id);
@@ -95,7 +132,7 @@ export const InventoryPetView: FC<{
         return () => setIsVisible(false);
     }, []);
 
-    if (!petItems || !petItems.length) {
+    if (!hasPets && !extras.locations.length) {
         if (!isLoaded) return <InventoryCategoryLoadingView />;
 
         return <InventoryCategoryEmptyView desc={LocalizeText('inventory.empty.pets.desc')} title={LocalizeText('inventory.empty.pets.title')} />;
@@ -177,21 +214,37 @@ export const InventoryPetView: FC<{
                 <div className="octane-handheld-inv__pane is-pets">
                     {filterBar}
                     <div className="octane-handheld-inv__gridbox">
-                        <div className="octane-handheld-inv__grid">
-                            {visiblePets.map((item) => (
-                                <InventoryPetItemView key={item.petData.id} petItem={item} />
-                            ))}
-                        </div>
+                        {listingLocations ? (
+                            <InventoryPetLocationsView currentRoomId={currentRoomId} locations={extras.locations} />
+                        ) : (
+                            <div className="octane-handheld-inv__grid">
+                                {visiblePets.map((item) => (
+                                    <InventoryPetItemView key={item.petData.id} petItem={item} />
+                                ))}
+                            </div>
+                        )}
                     </div>
-                    {selectedPet && (
+                    {extras.locationsEnabled && hasPets && (
+                        <BaseButton className="octane-inventory-pet-locations__toggle" onClick={toggleLocations}>
+                            {locationsLabel}
+                        </BaseButton>
+                    )}
+                    {selectedPet && !listingLocations && (
                         <HandheldInventorySelectionView
-                            actions={[{ key: 'delete', label: LocalizeText('generic.delete'), danger: true, onClick: attemptDeletePet }]}
+                            actions={[
+                                ...(extras.canRetire
+                                    ? [{ key: 'retire', label: retireTitle, disabled: extras.retiringPetId !== -1, onClick: attemptRetirePet }]
+                                    : []),
+                                { key: 'delete', label: LocalizeText('generic.delete'), danger: true, onClick: attemptDeletePet }
+                            ]}
                             meta={LocalizeText(`pet.type.${selectedPet.petData.typeId}`)}
                             name={selectedPet.petData.name}
                             preview={
                                 <>
                                     <InventoryPetImageView pet={selectedPet.petData} preview />
-                                    {selectedPet.petData.rarityLevel >= 0 && <LayoutRarityLevelView className="octane-handheld-inv__plate" level={selectedPet.petData.rarityLevel} />}
+                                    {selectedPet.petData.rarityLevel >= 0 && (
+                                        <LayoutRarityLevelView className="octane-handheld-inv__plate" level={selectedPet.petData.rarityLevel} />
+                                    )}
                                 </>
                             }
                             primary={{
@@ -214,11 +267,15 @@ export const InventoryPetView: FC<{
                 {filterBar}
                 <div className="octane-inventory-animal-grid">
                     <ClassicScrollAreaView className="size-full">
-                        <div className="octane-inventory-animal-cells">
-                            {visiblePets.map((item) => (
-                                <InventoryPetItemView key={item.petData.id} petItem={item} />
-                            ))}
-                        </div>
+                        {listingLocations ? (
+                            <InventoryPetLocationsView currentRoomId={currentRoomId} locations={extras.locations} />
+                        ) : (
+                            <div className="octane-inventory-animal-cells">
+                                {visiblePets.map((item) => (
+                                    <InventoryPetItemView key={item.petData.id} petItem={item} />
+                                ))}
+                            </div>
+                        )}
                     </ClassicScrollAreaView>
                 </div>
                 <div className="octane-inventory-animal-preview">
@@ -240,6 +297,12 @@ export const InventoryPetView: FC<{
                             <FaTrashAlt className="fa-icon" />
                             <span>{LocalizeText('generic.delete')}</span>
                         </OctaneButton>
+                        {extras.canRetire && (
+                            <OctaneButton disabled={!selectedPet || extras.retiringPetId !== -1} onClick={attemptRetirePet}>
+                                {retireTitle}
+                            </OctaneButton>
+                        )}
+                        {extras.locationsEnabled && hasPets && <OctaneButton onClick={toggleLocations}>{locationsLabel}</OctaneButton>}
                     </div>
                 </div>
             </div>

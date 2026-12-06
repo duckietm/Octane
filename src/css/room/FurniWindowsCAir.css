@@ -227,3 +227,34 @@
 .octane-chest-settings__amount.is-off {
     opacity: 0.5;
 }
+
+/* The teleport relink window: the player's other teleports, one row each. */
+.octane-teleport-relink {
+    width: 260px;
+}
+
+.octane-teleport-relink__list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.octane-teleport-relink__item {
+    min-height: 28px;
+    padding: 4px 8px;
+    border: 1px solid #c7c7c7;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #1d1d1d;
+    text-align: left;
+}
+
+.octane-teleport-relink__item:hover:not(:disabled) {
+    background: #e6f0f7;
+}
+
+.octane-teleport-relink__item:disabled {
+    opacity: 0.6;
+}

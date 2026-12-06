@@ -14,3 +14,4 @@ export * from './useNftMarketplaceItemStats';
 export * from './useSellablePetPalette';
 export * from './useScrollWindow';
 export * from './recolorableColorStore';
+export * from './usePrivateMarketplace';

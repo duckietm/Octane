@@ -41,6 +41,8 @@ import { applyFavouriteGroupUpdate, applyUserBadgesUpdate, applyUserFigureUpdate
 // which the context menu must NOT open. Set on `globalThis.__octaneAvatarClickControl`
 // by the click-routing code in the room engine.
 const CLICK_USER_DEBOUNCE_MS = 120;
+/** Flash asks an open pet infostand's info again this often. */
+export const PET_INFO_REFRESH_MS = 3000;
 
 interface OctaneAvatarClickControl {
     suppressMenuUntil: number;
@@ -194,7 +196,14 @@ const useAvatarInfoWidgetState = () => {
         let addedNameBubbles: AvatarInfoName[] = [];
 
         event.addedUsers.forEach((user) => {
-            if (user.webID === GetSessionDataManager().userId || user.type !== RoomObjectType.USER) return;
+            if (user.type !== RoomObjectType.USER) return;
+
+            // As AIR's dispatchOwnAvatarInfo: the own name over the own avatar once it is in the room, until
+            // something else is selected.
+            if (user.webID === GetSessionDataManager().userId) {
+                addedNameBubbles.push(new AvatarInfoName(user.roomIndex, RoomObjectCategory.UNIT, user.webID, user.name, user.type));
+                return;
+            }
 
             const friend = friends.find((friend) => friend.id === user.webID);
 
@@ -227,15 +236,29 @@ const useAvatarInfoWidgetState = () => {
 
         if (!petData) return;
 
-        if (petData.id !== pendingPetId) return;
+        // The pet whose infostand is open: its refreshed info (energy, happiness, experience...) replaces the shown one.
+        const isShownPet = avatarInfo instanceof AvatarInfoPet && avatarInfo.id === petData.id;
+
+        if (petData.id !== pendingPetId && !isShownPet) return;
 
         const petInfo = AvatarInfoUtilities.getPetInfo(petData);
 
         if (!petInfo) return;
 
         setAvatarInfo(petInfo);
-        setPendingPetId(-1);
+        if (petData.id === pendingPetId) setPendingPetId(-1);
     });
+
+    // As Flash: while a pet's infostand is open its info is asked again every 3 s, so the stats stay current.
+    const shownPetId = avatarInfo instanceof AvatarInfoPet ? avatarInfo.id : -1;
+
+    useEffect(() => {
+        if (shownPetId < 0 || !roomSession) return;
+
+        const interval = setInterval(() => roomSession.userDataManager.requestPetInfo(shownPetId), PET_INFO_REFRESH_MS);
+
+        return () => clearInterval(interval);
+    }, [shownPetId, roomSession]);
 
     useOctaneEvent<RoomEngineUseProductEvent>(RoomEngineUseProductEvent.USE_PRODUCT_FROM_ROOM, (event) => {
         const roomObject = GetRoomEngine().getRoomObject(roomSession.roomId, event.objectId, RoomObjectCategory.FLOOR);

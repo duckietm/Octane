@@ -1785,6 +1785,10 @@
     color: #eeeeee;
 }
 
+.air-bot-skill-label--error {
+    color: #ff9b9b;
+}
+
 .air-bot-skill-input {
     box-sizing: border-box;
     margin: 0;

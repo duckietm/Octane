@@ -2,16 +2,17 @@ import { CreateLinkEvent, GetEventDispatcher, GetRenderer, GetRoomEngine, RoomOb
 import { AnimatePresence, motion } from 'framer-motion';
 import { FC, useEffect, useRef } from 'react';
 import { DispatchHandheldTouchEvent, DispatchMouseEvent, DispatchTouchEvent } from '../../api';
-import { isHandheldActive } from '../../state/handheldStore';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useRoom, useRoomKeyboardMovement } from '../../hooks';
+import { openFurniAreaMenuAt } from '../../hooks/rooms/widgets/furniAreaMenuStore';
 import { classNames } from '../../layout';
+import { isHandheldActive } from '../../state/handheldStore';
 import { RoomSpectatorView } from './spectator/RoomSpectatorView';
-import { RoomStatsView } from './widgets/room-stats/RoomStatsView';
 import { RoomWidgetsView } from './widgets/RoomWidgetsView';
+import { RoomStatsView } from './widgets/room-stats/RoomStatsView';
+import { WiredVariableFxView } from './widgets/wired-fx/WiredVariableFxView';
 import { WiredLabelOverlayView } from './widgets/wired-label/WiredLabelOverlayView';
 import { WiredLeaderboardOverlayView } from './widgets/wired-leaderboard/WiredLeaderboardOverlayView';
-import { WiredVariableFxView } from './widgets/wired-fx/WiredVariableFxView';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 
 /** One wheel step per this many ms: a trackpad sends dozens of wheel events per swipe. */
 const ROOM_WHEEL_STEP_MS = 120;
@@ -33,6 +34,12 @@ export const RoomView: FC<{}> = (props) => {
         canvas.onmousemove = (event) => DispatchMouseEvent(event);
         canvas.onmousedown = (event) => DispatchMouseEvent(event);
         canvas.onmouseup = (event) => DispatchMouseEvent(event);
+        // A right click on furni lists every furni under the cursor; elsewhere the browser's menu stays.
+        canvas.oncontextmenu = (event) => {
+            if (isHandheldActive() || roomSession.isSpectator) return;
+
+            if (openFurniAreaMenuAt(event.clientX, event.clientY)) event.preventDefault();
+        };
 
         // The phone layout reads the fingers as gestures (tap, drag to pan, hold, pinch); elsewhere touch stays as it was.
         const onTouch = (event: TouchEvent) => (isHandheldActive() ? DispatchHandheldTouchEvent(event) : DispatchTouchEvent(event));

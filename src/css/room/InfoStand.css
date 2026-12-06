@@ -740,3 +740,83 @@
 .octane-infostand.has-dark-background .octane-infostand__profile-link :where(*) {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
 }
+
+/* The collectibles the user wears (client build 128): an NFT trigger for the avatar collectible and an LTD trigger for
+   the numbered clothing, under the scores; each opens a card of its items. */
+.octane-infostand__collectibles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.octane-infostand__collectible-trigger {
+    padding: 1px 6px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.35);
+    color: #ffffff;
+    font-family: Volter, monospace;
+    font-size: 9px;
+    line-height: 13px;
+    cursor: pointer;
+}
+
+.octane-infostand__collectible-trigger.is-nft {
+    border-color: #b48cff;
+}
+
+.octane-infostand__collectible-trigger.is-ltd {
+    border-color: #f2c94c;
+}
+
+.octane-infostand__collectible-trigger:hover,
+.octane-infostand__collectible-trigger[aria-expanded='true'] {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.octane-infostand__collectible-trigger[aria-pressed='true'] {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+/* The card a trigger opens, drawn on the page itself so the infostand never clips it. */
+.octane-infostand-collectible-card {
+    position: fixed;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 170px;
+    max-width: 260px;
+    padding: 6px 8px;
+    border: 1px solid #000000;
+    border-radius: 6px;
+    background: #2b2b2b;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    color: #ffffff;
+    font-family: Volter, monospace;
+    font-size: 9px;
+    line-height: 13px;
+}
+
+.octane-infostand-collectible-card__title {
+    margin-bottom: 2px;
+    font-weight: bold;
+}
+
+.octane-infostand-collectible-card__row {
+    display: flex;
+    gap: 6px;
+    justify-content: space-between;
+}
+
+.octane-infostand-collectible-card__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.octane-infostand-collectible-card__serial {
+    flex: 0 0 auto;
+    color: #c9c9c9;
+}
+

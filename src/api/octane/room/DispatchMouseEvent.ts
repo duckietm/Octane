@@ -46,5 +46,8 @@ export const DispatchMouseEvent = (event: MouseEvent, canvasId: number = 1) => {
             return;
     }
 
-    GetRoomEngine().dispatchMouseEvent(canvasId, x, y, eventType, event.altKey, event.ctrlKey || event.metaKey, event.shiftKey, false);
+    // Whether the main button is held: drag to turn drops its turn on a move made without it.
+    const buttonDown = (event.buttons & 1) === 1;
+
+    GetRoomEngine().dispatchMouseEvent(canvasId, x, y, eventType, event.altKey, event.ctrlKey || event.metaKey, event.shiftKey, buttonDown);
 };

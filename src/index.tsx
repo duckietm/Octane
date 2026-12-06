@@ -79,6 +79,7 @@ import './css/icons/icons.css';
 
 import './css/inventory/InventoryView.css';
 import './css/inventory/InventoryAnimals.css';
+import './css/inventory/InventoryFurniByRoom.css';
 import './css/inventory/InventoryPrefixes.css';
 import './css/inventory/InventoryBadges.css';
 import './css/inventory/InventoryFilters.css';

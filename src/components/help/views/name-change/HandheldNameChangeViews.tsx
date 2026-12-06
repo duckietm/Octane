@@ -1,4 +1,4 @@
-import { FC, FormEvent } from 'react';
+import { FC, FormEvent, ReactNode } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -38,6 +38,8 @@ interface HandheldNameChangeInputViewProps {
     suggestions: string[];
     canProceed: boolean;
     labels: { check: string; pick: string; cancel: string; field: string };
+    /** The avatar with the picked name in a chat bubble. */
+    preview?: ReactNode;
     onName: (name: string) => void;
     onCheck: () => void;
     onPick: () => void;
@@ -46,7 +48,7 @@ interface HandheldNameChangeInputViewProps {
 
 /** Pick a name: a 16 px field with Check beside it, the answer of the server, the names it suggests as chips, then Pick or Cancel. */
 export const HandheldNameChangeInputView: FC<HandheldNameChangeInputViewProps> = (props) => {
-    const { intro, name, checking, notice, suggestions, canProceed, labels, onName, onCheck, onPick, onCancel } = props;
+    const { intro, name, checking, notice, suggestions, canProceed, labels, preview = null, onName, onCheck, onPick, onCancel } = props;
     const submit = (event: FormEvent) => {
         event.preventDefault();
 
@@ -57,6 +59,7 @@ export const HandheldNameChangeInputView: FC<HandheldNameChangeInputViewProps> =
         <NativeTextTree>
             <div className="octane-handheld-help__name" data-testid="name-change-input">
                 <p className="octane-handheld-help__lead">{intro}</p>
+                {preview}
                 <form className="octane-handheld-help__field-row" onSubmit={submit}>
                     <input
                         aria-label={labels.field}

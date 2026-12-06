@@ -31,6 +31,7 @@ import {
     RoomEntryInfoMessageEvent,
     RoomForwardEvent,
     RoomScoreEvent,
+    RoomSettingsUpdatedEvent,
     SecurityLevel,
     UserEventCatsEvent,
     UserFlatCatsEvent,
@@ -45,14 +46,14 @@ import {
     GetRenamedConfigurationValue,
     INavigatorData,
     INavigatorLiftedRoom,
+    IsAnyRoomController,
     LocalizeText,
     localizeWithFallback,
     NotificationAlertType,
     SendMessageComposer,
-    toNavigatorLiftedRooms,
     TryVisitRoom,
-    VisitDesktop,
-    IsAnyRoomController
+    toNavigatorLiftedRooms,
+    VisitDesktop
 } from '../../api';
 import { useMessageEvent, useOctaneEvent } from '../events';
 import { useNotificationActions } from '../notification';
@@ -69,8 +70,10 @@ import { useNavigatorUiStore } from './navigatorUiStore';
  * asking about the room it points at, say - used to point room info, settings, the word
  * filter and favourites at a room the user is not in.
  */
-export const adoptsEnteredRoom = (currentRoomId: number, answeredRoomId: number): boolean =>
-    !currentRoomId || currentRoomId === answeredRoomId;
+/** Whether a RoomSettingsUpdated for {@link updatedRoomId} concerns the room the player is in. */
+export const refreshesEnteredRoom = (currentRoomId: number, updatedRoomId: number): boolean => currentRoomId > 0 && currentRoomId === updatedRoomId;
+
+export const adoptsEnteredRoom = (currentRoomId: number, answeredRoomId: number): boolean => !currentRoomId || currentRoomId === answeredRoomId;
 
 export const useNavigatorStore = () => {
     const [categories, setCategories] = useState<NavigatorCategoryDataParser[]>(null);
@@ -178,54 +181,70 @@ export const useNavigatorStore = () => {
         }, [])
     );
 
+    // AIR's onRoomInfoUpdated: the room the player is in had its settings changed (name, door, trading...), so its
+    // info is asked again and the room info, the infostand trade rules and the like show the new values.
+    useMessageEvent<RoomSettingsUpdatedEvent>(
+        RoomSettingsUpdatedEvent,
+        useCallback((event) => {
+            const roomId = event.getParser()?.roomId ?? 0;
+
+            if (!refreshesEnteredRoom(GetRoomSessionManager().getSession(-1)?.roomId ?? 0, roomId)) return;
+
+            SendMessageComposer(new GetGuestRoomMessageComposer(roomId, false, false));
+        }, [])
+    );
+
     const isFirstRoomEnter = useRoomEnterOnce();
 
     useMessageEvent<GetGuestRoomResultEvent>(
         GetGuestRoomResultEvent,
-        useCallback((event) => {
-            const parser = event.getParser();
-            if (parser.roomEnter) {
-                setNavigatorData((prev) => {
-                    if (!adoptsEnteredRoom(prev.currentRoomId, parser.data.roomId)) return prev;
+        useCallback(
+            (event) => {
+                const parser = event.getParser();
+                if (parser.roomEnter) {
+                    setNavigatorData((prev) => {
+                        if (!adoptsEnteredRoom(prev.currentRoomId, parser.data.roomId)) return prev;
 
-                    const next = { ...prev };
-                    next.enteredGuestRoom = parser.data;
-                    next.currentRoomIsStaffPick = parser.staffPick;
-                    const isCreated = next.createdFlatId === parser.data.roomId;
-                    // The data refreshes with every answer; the entry ad opens on the entry only, not on each refresh.
-                    if (!isCreated && parser.data.displayRoomEntryAd && isFirstRoomEnter(parser.data.roomId)) {
-                        const roomEnterAd = GetRenamedConfigurationValue<boolean>('roomenterad.octane.enabled', 'roomenterad.habblet.enabled', false);
+                        const next = { ...prev };
+                        next.enteredGuestRoom = parser.data;
+                        next.currentRoomIsStaffPick = parser.staffPick;
+                        const isCreated = next.createdFlatId === parser.data.roomId;
+                        // The data refreshes with every answer; the entry ad opens on the entry only, not on each refresh.
+                        if (!isCreated && parser.data.displayRoomEntryAd && isFirstRoomEnter(parser.data.roomId)) {
+                            const roomEnterAd = GetRenamedConfigurationValue<boolean>('roomenterad.octane.enabled', 'roomenterad.habblet.enabled', false);
 
-                        if (roomEnterAd) HabboWebTools.openRoomEnterAd();
-                    }
-                    next.createdFlatId = 0;
-                    return next;
-                });
-                return;
-            }
-            if (parser.roomForward) {
-                // Door-mode branches (DOORBELL_STATE / PASSWORD_STATE) are handled by useDoorState — skip them here.
-                const isOwner = parser.data.ownerName === GetSessionDataManager().userName;
-                if (!isOwner && !parser.isGroupMember) {
-                    if (parser.data.doorMode === RoomDataParser.DOORBELL_STATE) return;
-                    if (parser.data.doorMode === RoomDataParser.PASSWORD_STATE) return;
-                }
-                if (
-                    parser.data.doorMode === RoomDataParser.NOOB_STATE &&
-                    !GetSessionDataManager().isAmbassador &&
-                    !GetSessionDataManager().isRealNoob &&
-                    !IsAnyRoomController()
-                )
+                            if (roomEnterAd) HabboWebTools.openRoomEnterAd();
+                        }
+                        next.createdFlatId = 0;
+                        return next;
+                    });
                     return;
-                CreateRoomSession(parser.data.roomId);
-                return;
-            }
-            setNavigatorData((prev) => ({
-                ...prev,
-                enteredGuestRoom: parser.data,
-                currentRoomIsStaffPick: parser.staffPick
-            }));
-        }, [isFirstRoomEnter])
+                }
+                if (parser.roomForward) {
+                    // Door-mode branches (DOORBELL_STATE / PASSWORD_STATE) are handled by useDoorState — skip them here.
+                    const isOwner = parser.data.ownerName === GetSessionDataManager().userName;
+                    if (!isOwner && !parser.isGroupMember) {
+                        if (parser.data.doorMode === RoomDataParser.DOORBELL_STATE) return;
+                        if (parser.data.doorMode === RoomDataParser.PASSWORD_STATE) return;
+                    }
+                    if (
+                        parser.data.doorMode === RoomDataParser.NOOB_STATE &&
+                        !GetSessionDataManager().isAmbassador &&
+                        !GetSessionDataManager().isRealNoob &&
+                        !IsAnyRoomController()
+                    )
+                        return;
+                    CreateRoomSession(parser.data.roomId);
+                    return;
+                }
+                setNavigatorData((prev) => ({
+                    ...prev,
+                    enteredGuestRoom: parser.data,
+                    currentRoomIsStaffPick: parser.staffPick
+                }));
+            },
+            [isFirstRoomEnter]
+        )
     );
 
     useMessageEvent<RoomScoreEvent>(
@@ -397,6 +416,20 @@ export const useNavigatorStore = () => {
                             null,
                             localizeWithFallback('navigator.blocked.title', 'Blocked by the room owner')
                         );
+                        break;
+                    case CantConnectMessageParser.REASON_CLOSED:
+                        // Polaris: a friends-only door the player is not a friend of the owner for.
+                        if (parser.parameter === 'friends_only') {
+                            simpleAlert(
+                                localizeWithFallback('navigator.friendsonly.text', "Only the room owner's friends can enter this room."),
+                                NotificationAlertType.DEFAULT,
+                                null,
+                                null,
+                                localizeWithFallback('navigator.friendsonly.title', 'Friends only')
+                            );
+                            break;
+                        }
+                        simpleAlert(LocalizeText('room.queue.error.title'), NotificationAlertType.DEFAULT, null, null, LocalizeText('room.queue.error.title'));
                         break;
                     default:
                         simpleAlert(LocalizeText('room.queue.error.title'), NotificationAlertType.DEFAULT, null, null, LocalizeText('room.queue.error.title'));

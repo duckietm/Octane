@@ -80,6 +80,16 @@
     left: 274px;
 }
 
+/* Build 116's sort menu, the third drop menu: the room left of the type menu. */
+.octane-inventory-window .octane-inventory-filter-choice + .octane-inventory-filter-choice + .octane-inventory-filter-choice {
+    left: 398px;
+    width: 66px;
+}
+
+.octane-inventory-window .octane-inventory-filter-choice + .octane-inventory-filter-choice + .octane-inventory-filter-choice .octane-inventory-filter-select {
+    width: 66px;
+}
+
 .octane-inventory-window .octane-inventory-filter-choice::before {
     content: '';
     position: absolute;

@@ -1,6 +1,6 @@
 import { RoomEngineTriggerWidgetEvent } from '@octane/renderer';
 import { CSSProperties, FC, KeyboardEvent, PointerEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { ColorUtils, FurnitureDimmerUtilities, GetConfigurationValue, LocalizeText } from '../../../../api';
+import { ColorUtils, FurnitureDimmerUtilities, GetConfigurationValue, LocalizeText, localizeWithFallback } from '../../../../api';
 import colorButton from '../../../../assets/images/room-widgets/dimmer-widget/air-color_button.png';
 import colorFrame from '../../../../assets/images/room-widgets/dimmer-widget/air-color_frame.png';
 import colorSelected from '../../../../assets/images/room-widgets/dimmer-widget/air-color_selected.png';
@@ -40,7 +40,9 @@ const DimmerSlider: FC<{ value: number; min: number; max: number; onChange: (val
         const area = element?.getBoundingClientRect();
 
         // On a phone the window can be drawn smaller or bigger as a whole: the finger's offset is turned back into the slider's own pixels.
-        return area ? sliderValue(toLayoutOffset(clientX - area.left, shownZoomOf(element)) - (dragRef.current?.offset ?? SLIDER_BUTTON_WIDTH / 2), min, max) : value;
+        return area
+            ? sliderValue(toLayoutOffset(clientX - area.left, shownZoomOf(element)) - (dragRef.current?.offset ?? SLIDER_BUTTON_WIDTH / 2), min, max)
+            : value;
     };
 
     const onPointerDown = (event: PointerEvent<HTMLElement>) => {
@@ -107,6 +109,10 @@ export interface FurnitureDimmerLayoutProps {
     selectedBrightness: number;
     selectedEffectId: number;
     freeColorMode: boolean;
+    /** Polaris: whether the "keep furniture lights unchanged" choice is offered (`widget.dimmer.keep_lights.enabled`). */
+    keepLightsEnabled?: boolean;
+    selectedKeepLights?: boolean;
+    onSelectKeepLights?: (keepLights: boolean) => void;
     onClose: () => void;
     onSelectPreset: (presetId: number) => void;
     onSelectColor: (color: number) => void;
@@ -138,6 +144,9 @@ const FurnitureDimmerDesktopLayout: FC<FurnitureDimmerLayoutProps> = ({
     selectedBrightness,
     selectedEffectId,
     freeColorMode,
+    keepLightsEnabled = false,
+    selectedKeepLights = false,
+    onSelectKeepLights,
     onClose,
     onSelectPreset,
     onSelectColor,
@@ -150,7 +159,12 @@ const FurnitureDimmerDesktopLayout: FC<FurnitureDimmerLayoutProps> = ({
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldPeek={{ label: LocalizeText('widget.dimmer.title') }} handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} className="octane-room-widget-dimmer octane-dimmer">
+            <OctaneCardView
+                handheldPeek={{ label: LocalizeText('widget.dimmer.title') }}
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+                className="octane-room-widget-dimmer octane-dimmer"
+            >
                 <OctaneCardHeaderView headerText={LocalizeText('widget.dimmer.title')} onCloseClick={onClose} />
                 {/* AIR hides the tabbed view while the dimmer is off; its room stays, so the window keeps its size. */}
                 <OctaneCardTabsView aria-hidden={!isOn} classNames={['octane-dimmer__tabs', ...(isOn ? [] : ['is-hidden'])]}>
@@ -162,7 +176,7 @@ const FurnitureDimmerDesktopLayout: FC<FurnitureDimmerLayoutProps> = ({
                 </OctaneCardTabsView>
                 <OctaneCardContentView className="octane-dimmer__content">
                     {isOn ? (
-                        <div className="octane-dimmer__pane">
+                        <div className={`octane-dimmer__pane${keepLightsEnabled ? ' has-keep-lights' : ''}`}>
                             {freeColorMode ? (
                                 <input
                                     className="octane-dimmer__color-input"
@@ -206,6 +220,12 @@ const FurnitureDimmerDesktopLayout: FC<FurnitureDimmerLayoutProps> = ({
                                 <Checkbox checked={selectedEffectId === 2} onCheckedChange={(nextChecked) => onSelectEffect(nextChecked ? 2 : 1)} />
                                 <Text>{LocalizeText('widget.dimmer.type.checkbox')}</Text>
                             </div>
+                            {keepLightsEnabled && (
+                                <div className="octane-dimmer__type octane-dimmer__keep-lights">
+                                    <Checkbox checked={selectedKeepLights} onCheckedChange={(nextChecked) => onSelectKeepLights?.(nextChecked)} />
+                                    <Text>{localizeWithFallback('widget.dimmer.keep_lights', 'Keep furniture lights unchanged')}</Text>
+                                </div>
+                            )}
                             <Text className="octane-dimmer__info">{LocalizeText('widget.dimmer.info')}</Text>
                         </div>
                     ) : (
@@ -244,12 +264,15 @@ export const FurnitureDimmerView: FC<{}> = () => {
         setSelectedBrightness = null,
         selectedEffectId = 0,
         setSelectedEffectId = null,
+        keepLights = false,
+        selectedKeepLights = false,
+        setSelectedKeepLights = null,
         selectPresetId = null,
         applyChanges
     } = useFurnitureDimmerWidget();
 
     const onClose = () => {
-        FurnitureDimmerUtilities.previewDimmer(color, brightness, effectId === 2);
+        FurnitureDimmerUtilities.previewDimmer(color, brightness, effectId === 2, keepLights);
 
         setIsVisible(false);
     };
@@ -263,12 +286,16 @@ export const FurnitureDimmerView: FC<{}> = () => {
     }, [presets]);
 
     const isFreeColorMode = useMemo(() => GetConfigurationValue<boolean>('widget.dimmer.colorwheel', false), []);
+    const isKeepLightsEnabled = useMemo(() => GetConfigurationValue<boolean>('widget.dimmer.keep_lights.enabled', false), []);
 
     if (!isVisible) return null;
 
     return (
         <FurnitureDimmerLayout
             freeColorMode={isFreeColorMode}
+            keepLightsEnabled={isKeepLightsEnabled}
+            selectedKeepLights={selectedKeepLights}
+            onSelectKeepLights={(value) => setSelectedKeepLights(value)}
             isOn={dimmerState === 1}
             presetIds={presets.map((preset) => preset.id)}
             selectedBrightness={selectedBrightness}

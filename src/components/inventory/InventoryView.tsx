@@ -11,7 +11,7 @@ import {
     RoomPreviewer,
     RoomSessionEvent
 } from '@octane/renderer';
-import { useRef, FC, useEffect, useMemo, useState } from 'react';
+import { FC, useEffect, useMemo, useRef, useState } from 'react';
 import {
     ensureBadgeLeaderboardLoaded,
     FURNI_MAIN_FILTER,
@@ -19,11 +19,14 @@ import {
     FurnitureSection,
     filterFurnitureGroupItems,
     getCachedBadgeRarityStat,
+    InventoryFurniSort,
     inFurnitureSection,
+    isInventoryFurniSort,
     isObjectMoverRequested,
     LocalizeBadgeName,
     LocalizeText,
     setObjectMoverRequested,
+    sortFurnitureGroupItems,
     UnseenItemCategory
 } from '../../api';
 import { OctaneCardHeaderView, OctaneCardTabsItemView, OctaneCardTabsView, OctaneCardView } from '../../common';
@@ -41,9 +44,11 @@ import {
 } from '../../hooks';
 import { isCollectiblesEnabled } from '../../hooks/collectibles/useCollectibles';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { isFurniByRoomEnabled } from '../../hooks/inventory/useInventoryFurniByRoom';
 import { InventoryBadgeView } from './views/badge/InventoryBadgeView';
 import { InventoryBotView } from './views/bot/InventoryBotView';
 import { InventoryCollectiblesView } from './views/collectibles/InventoryCollectiblesView';
+import { InventoryFurniByRoomView } from './views/furni-by-room/InventoryFurniByRoomView';
 import { InventoryFurnitureDeleteView } from './views/furniture/InventoryFurnitureDeleteView';
 import { InventoryFurnitureView } from './views/furniture/InventoryFurnitureView';
 import { InventoryTradeMinimizedView, isTradeInventoryTab } from './views/furniture/InventoryTradeMinimizedView';
@@ -61,6 +66,7 @@ const TAB_BADGES = 'inventory.badges';
 const TAB_PREFIXES = 'inventory.prefixes';
 const TAB_COLLECTIBLES = 'inventory.collectibles';
 const TAB_RENTABLES = 'inventory.rentables';
+const TAB_FURNI_BY_ROOM = 'inventory.furni_by_room';
 // The order of the official inventory, with the prefixes of this client last.
 const TABS = [TAB_FURNITURE, TAB_COLLECTIBLES, TAB_RENTABLES, TAB_PETS, TAB_BADGES, TAB_BOTS, TAB_PREFIXES];
 /** The tabs a trade is made on; on any other tab the trade is minimised (AIR TradingModel.categorySwitch). */
@@ -79,7 +85,8 @@ const TAB_LABEL_FALLBACK: Record<string, string> = {
     [TAB_PETS]: 'Pets',
     [TAB_BADGES]: 'Badges',
     [TAB_BOTS]: 'Bots',
-    [TAB_PREFIXES]: 'Prefixes'
+    [TAB_PREFIXES]: 'Prefixes',
+    [TAB_FURNI_BY_ROOM]: 'Rooms'
 };
 
 const tabLabel = (name: string) => {
@@ -98,7 +105,8 @@ const TAB_BY_CODE: Record<string, string> = {
     pets: TAB_PETS,
     badges: TAB_BADGES,
     prefixes: TAB_PREFIXES,
-    bots: TAB_BOTS
+    bots: TAB_BOTS,
+    furni_by_room: TAB_FURNI_BY_ROOM
 };
 
 const UNSEEN_BY_TAB: Record<string, number> = {
@@ -136,6 +144,8 @@ export const InventoryView: FC<{}> = () => {
     const [badgeMetadata, setBadgeMetadata] = useState<Awaited<ReturnType<typeof ensureBadgeLeaderboardLoaded>>>(null);
     const [mainFilter, setMainFilter] = useState<string>(FURNI_MAIN_FILTER.ALL);
     const [typeFilter, setTypeFilter] = useState<string>('any');
+    // Build 116's sort menu: kept when the filters reset or the tab changes, as there.
+    const [furniSort, setFurniSort] = useState<InventoryFurniSort>('classic');
     const { isTrading = false, stopTrading = null } = useInventoryTrade('isTrading', 'stopTrading');
     const { isOpen: isWiredTrading = false, cancel: cancelWiredTrade = null } = useWiredTrading();
     const { getCount = null } = useInventoryUnseenTracker('getCount');
@@ -181,8 +191,11 @@ export const InventoryView: FC<{}> = () => {
     const filteredGroupItems = useMemo(() => {
         if (!section) return groupItems;
 
-        return filterFurnitureGroupItems(sectionGroupItems, appliedSearch, mainFilter as FurniMainFilter, typeFilter);
-    }, [groupItems, sectionGroupItems, appliedSearch, mainFilter, typeFilter, section]);
+        // A wired trade's grid keeps the inventory's order, as in build 116.
+        const filtered = filterFurnitureGroupItems(sectionGroupItems, appliedSearch, mainFilter as FurniMainFilter, typeFilter);
+
+        return isWiredTrading ? filtered : sortFurnitureGroupItems(filtered, furniSort);
+    }, [groupItems, sectionGroupItems, appliedSearch, mainFilter, typeFilter, section, furniSort, isWiredTrading]);
 
     const filteredBadgeCodes = useMemo(() => {
         const comparison = appliedSearch.toLocaleLowerCase().trim();
@@ -309,13 +322,15 @@ export const InventoryView: FC<{}> = () => {
 
     if (!isVisible) return null;
 
+    // The "Rooms" tab only on a hotel that switched it on (inventory.furni_by_room.enabled).
+    const visibleTabs = isFurniByRoomEnabled() ? [...TABS, TAB_FURNI_BY_ROOM] : TABS;
     const tradeMinimized = isTrading && !isTradeInventoryTab(currentTab, TRADE_TABS);
     const showTrade = isTrading && !tradeMinimized;
     const browsing = (!isTrading && !isWiredTrading) || tradeMinimized;
     const showFilter = browsing && ((section !== null && sectionGroupItems.length > 0) || currentTab === TAB_BADGES);
     const tabs = (
         <OctaneCardTabsView classNames={['octane-inventory-tabs-shell']}>
-            {TABS.map((name) => (
+            {visibleTabs.map((name) => (
                 <OctaneCardTabsItemView key={name} count={getTabUnseenCount(name, getCount)} isActive={currentTab === name} onClick={() => setCurrentTab(name)}>
                     <span className="octane-inventory-tab-label">{tabLabel(name)}</span>
                 </OctaneCardTabsItemView>
@@ -339,18 +354,28 @@ export const InventoryView: FC<{}> = () => {
             }}
             onSearchChange={setSearchValue}
             onSearchApply={setAppliedSearch}
+            sort={section ? furniSort : null}
+            onSortChange={(value) => {
+                if (isInventoryFurniSort(value)) setFurniSort(value);
+            }}
         />
     );
     const tabContent = (
         <>
             {section && (
-                <InventoryFurnitureView filteredGroupItems={filteredGroupItems} roomPreviewer={roomPreviewer} roomSession={roomSession} sectionGroupItems={sectionGroupItems} />
+                <InventoryFurnitureView
+                    filteredGroupItems={filteredGroupItems}
+                    roomPreviewer={roomPreviewer}
+                    roomSession={roomSession}
+                    sectionGroupItems={sectionGroupItems}
+                />
             )}
             {showsCollectibles && <InventoryCollectiblesView />}
             {currentTab === TAB_PETS && <InventoryPetView roomPreviewer={roomPreviewer} roomSession={roomSession} />}
             {currentTab === TAB_BADGES && <InventoryBadgeView filteredBadgeCodes={filteredBadgeCodes} />}
             {currentTab === TAB_BOTS && <InventoryBotView roomPreviewer={roomPreviewer} roomSession={roomSession} />}
             {currentTab === TAB_PREFIXES && <InventoryPrefixView />}
+            {currentTab === TAB_FURNI_BY_ROOM && isFurniByRoomEnabled() && <InventoryFurniByRoomView />}
         </>
     );
 
@@ -365,7 +390,7 @@ export const InventoryView: FC<{}> = () => {
                             activeTab={currentTab}
                             className="octane-handheld-inv"
                             icon="icon-inventory"
-                            tabs={wiredOnly ? [] : TABS.map((name) => ({ id: name, label: tabLabel(name), count: getTabUnseenCount(name, getCount) }))}
+                            tabs={wiredOnly ? [] : visibleTabs.map((name) => ({ id: name, label: tabLabel(name), count: getTabUnseenCount(name, getCount) }))}
                             tabsLabel={LocalizeText('inventory.title')}
                             title={LocalizeText('inventory.title')}
                             onClose={onClose}
@@ -417,9 +442,7 @@ export const InventoryView: FC<{}> = () => {
                             {tabs}
                             <div className="octane-inventory-body">
                                 {filterBar}
-                                <div className={`octane-inventory-content ${section ? 'is-furniture' : ''}`}>
-                                    {tabContent}
-                                </div>
+                                <div className={`octane-inventory-content ${section ? 'is-furniture' : ''}`}>{tabContent}</div>
                             </div>
                         </>
                     )}

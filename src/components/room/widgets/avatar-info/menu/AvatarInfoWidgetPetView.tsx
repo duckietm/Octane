@@ -97,7 +97,8 @@ export const AvatarInfoWidgetPetView: FC<AvatarInfoWidgetPetViewProps> = (props)
 
             return MODE_NORMAL;
         });
-    }, [avatarInfo]);
+        // The infostand asks the pet's info again every 3 s: only a change of kind, saddle or rider resets the menu.
+    }, [avatarInfo.petType, avatarInfo.saddle, avatarInfo.rider]);
 
     return (
         <NativeTextTree>
@@ -121,7 +122,9 @@ export const AvatarInfoWidgetPetView: FC<AvatarInfoWidgetPetViewProps> = (props)
                     {mode === MODE_SADDLED_UP && (
                         <>
                             {!!avatarInfo.publiclyRideable && (
-                                <ContextMenuListItemView icon={<FaHorse />} onClick={(event) => processAction('mount')}>{LocalizeText('infostand.button.mount')}</ContextMenuListItemView>
+                                <ContextMenuListItemView icon={<FaHorse />} onClick={(event) => processAction('mount')}>
+                                    {LocalizeText('infostand.button.mount')}
+                                </ContextMenuListItemView>
                             )}
                             {petRespectRemaining > 0 && (
                                 <ContextMenuListItemView icon={<FaPaw />} onClick={(event) => processAction('respect')}>
@@ -143,10 +146,14 @@ export const AvatarInfoWidgetPetView: FC<AvatarInfoWidgetPetViewProps> = (props)
                         </>
                     )}
                     {mode === MODE_MONSTER_PLANT && !avatarInfo.dead && avatarInfo.energy / avatarInfo.maximumEnergy < 0.98 && (
-                        <ContextMenuListItemView icon={<FaCookieBite />} onClick={(event) => processAction('treat')}>{LocalizeText('infostand.button.pettreat')}</ContextMenuListItemView>
+                        <ContextMenuListItemView icon={<FaCookieBite />} onClick={(event) => processAction('treat')}>
+                            {LocalizeText('infostand.button.pettreat')}
+                        </ContextMenuListItemView>
                     )}
                     {canPickUp && (
-                        <ContextMenuListItemView icon={<FaBoxOpen />} tone="danger" onClick={(event) => processAction('pick_up')}>{LocalizeText('infostand.button.pickup')}</ContextMenuListItemView>
+                        <ContextMenuListItemView icon={<FaBoxOpen />} tone="danger" onClick={(event) => processAction('pick_up')}>
+                            {LocalizeText('infostand.button.pickup')}
+                        </ContextMenuListItemView>
                     )}
                     {canGiveHandItem && (
                         <ContextMenuListItemView icon={<FaHandHolding />} onClick={(event) => processAction('pass_hand_item')}>

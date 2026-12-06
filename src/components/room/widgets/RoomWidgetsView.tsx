@@ -14,7 +14,8 @@ import {
 import { FC, useState } from 'react';
 import { DispatchUiEvent, LocalizeText, localizeWithFallback, NotificationAlertType, RoomWidgetUpdateRoomObjectEvent } from '../../../api';
 import { WidgetErrorBoundary } from '../../../common';
-import { useObjectRemoveConfirm, useOctaneEvent, useNotificationActions, usePollSubscriptions, useRoom } from '../../../hooks';
+import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { useNotificationActions, useObjectRemoveConfirm, useOctaneEvent, usePollSubscriptions, useRoom } from '../../../hooks';
 import { AvatarInfoWidgetView } from './avatar-info/AvatarInfoWidgetView';
 import { BuildHeightWidgetView } from './BuildHeightWidgetView';
 import { ChatWidgetView } from './chat/ChatWidgetView';
@@ -23,16 +24,17 @@ import { FurniChooserWidgetView } from './choosers/FurniChooserWidgetView';
 import { UserChooserWidgetView } from './choosers/UserChooserWidgetView';
 import { DoorbellWidgetView } from './doorbell/DoorbellWidgetView';
 import { FriendRequestWidgetView } from './friend-request/FriendRequestWidgetView';
+import { FurniAreaMenuView } from './furni-area-menu/FurniAreaMenuView';
 import { FurnitureWidgetsView } from './furniture/FurnitureWidgetsView';
 import { HandheldPlacementBarView } from './handheld-placement/HandheldPlacementBarView';
 import { MonsterPlantBreedingView } from './pet-breeding/MonsterPlantBreedingView';
 import { PetBreedingView } from './pet-breeding/PetBreedingView';
 import { PetPackageWidgetView } from './pet-package/PetPackageWidgetView';
 import { PollWidgetView } from './poll/PollWidgetView';
+import { RoomKeybindView } from './RoomKeybindView';
 import { FurniRentConfirmView } from './rent/FurniRentConfirmView';
 import { AchievementResolutionView } from './resolution/AchievementResolutionView';
 import { RoomCompetitionView } from './room-competition/RoomCompetitionView';
-import { RoomKeybindView } from './RoomKeybindView';
 import { RoomFilterWordsWidgetView } from './room-filter-words/RoomFilterWordsWidgetView';
 import { RoomThumbnailWidgetView } from './room-thumbnail/RoomThumbnailWidgetView';
 import { RoomToolsWidgetView } from './room-tools/RoomToolsWidgetView';
@@ -40,7 +42,6 @@ import { applyRoomZoom } from './room-tools/roomZoom.helpers';
 import { WiredContractWidgetView } from './wired-contract/WiredContractWidgetView';
 import { WiredLinkWidgetView } from './wired-link/WiredLinkWidgetView';
 import { WordQuizWidgetView } from './word-quiz/WordQuizWidgetView';
-import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 
 const MAX_ZOOM_SHIFT = 3;
 
@@ -96,7 +97,7 @@ export const RoomWidgetsView: FC<{}> = (props) => {
 
     useOctaneEvent<RoomZoomEvent>(RoomZoomEvent.ROOM_ZOOM, (event) => {
         const level = Number.isFinite(event.level) ? Math.floor(event.level) : 1;
-        const logicalScale = level < 1 ? 0.5 : (1 << Math.min(level - 1, MAX_ZOOM_SHIFT));
+        const logicalScale = level < 1 ? 0.5 : 1 << Math.min(level - 1, MAX_ZOOM_SHIFT);
         applyRoomZoom(event.roomId, logicalScale, event.isFlipForced);
     });
 
@@ -285,6 +286,9 @@ export const RoomWidgetsView: FC<{}> = (props) => {
                 </WidgetErrorBoundary>
                 <WidgetErrorBoundary name="FurniChooserWidget">
                     <FurniChooserWidgetView />
+                </WidgetErrorBoundary>
+                <WidgetErrorBoundary name="FurniAreaMenu">
+                    <FurniAreaMenuView />
                 </WidgetErrorBoundary>
                 <WidgetErrorBoundary name="PetPackageWidget">
                     <PetPackageWidgetView />
