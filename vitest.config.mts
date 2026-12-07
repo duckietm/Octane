@@ -12,10 +12,10 @@ import { resolve } from 'path';
  * the full message parser/composer registry at import time.
  */
 const alias = {
-    '@octane/renderer': resolve(__dirname, 'src/octane-renderer.mock.ts'),
-    'pixi.js': resolve(__dirname, 'src/pixi.mock.ts'),
-    '@': resolve(__dirname, 'src'),
-    '@layout': resolve(__dirname, 'src/layout')
+    '@octane/renderer': resolve(import.meta.dirname, 'src/octane-renderer.mock.ts'),
+    'pixi.js': resolve(import.meta.dirname, 'src/pixi.mock.ts'),
+    '@': resolve(import.meta.dirname, 'src'),
+    '@layout': resolve(import.meta.dirname, 'src/layout')
 };
 
 /**
