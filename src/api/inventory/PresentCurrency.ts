@@ -1,9 +1,5 @@
 import { localizeWithFallback } from '../utils/localizeWithFallback';
 
-/** The purse's type of a present's currency: credits, duckets, or the number of another currency. */
-export const PRESENT_CREDITS = -1;
-export const PRESENT_DUCKETS = 0;
-
 /**
  * The name an opened present of currency shows, as the official client picks it by product code: the purse's word
  * for credits, the duckets' own name, and the present's plain title for anything else. With the amount our server
