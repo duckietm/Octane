@@ -1,0 +1,145 @@
+/* The message field of a talking wired box and the message editor behind its pop-out button. */
+.octane-wired-message-field {
+    display: flex;
+    align-items: flex-start;
+    gap: 3px;
+}
+
+.octane-wired-message-field > textarea {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.octane-wired-message-field__popout {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    border: 1px solid #000;
+    border-radius: 3px;
+    background: #e9e9e1;
+    color: #000;
+    cursor: pointer;
+}
+
+.octane-wired-message-field__popout:hover:not(:disabled) {
+    background: #fff;
+}
+
+.octane-wired-message-field__popout:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.octane-wired-message-editor {
+    width: 700px;
+    max-width: calc(100vw - 16px);
+}
+
+.octane-wired-message-editor__content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+}
+
+.octane-wired-message-editor__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.octane-wired-message-editor__group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.octane-wired-message-editor__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px;
+    border: 1px solid #000;
+    border-radius: 3px;
+    background: #e9e9e1;
+    color: #000;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.octane-wired-message-editor__button:hover {
+    background: #fff;
+}
+
+.octane-wired-message-editor__button--text {
+    padding: 0 8px;
+}
+
+.octane-wired-message-editor__placeholders {
+    width: 180px;
+}
+
+.octane-wired-message-editor__counter {
+    margin-left: auto;
+    color: #666;
+    white-space: nowrap;
+}
+
+.octane-wired-message-editor__palette {
+    display: flex;
+    gap: 3px;
+    padding: 4px;
+    border: 1px solid #000;
+    border-radius: 4px;
+    background: #f4f4ee;
+}
+
+.octane-wired-message-editor__swatch {
+    width: 18px;
+    height: 18px;
+    border: 1px solid #000;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.octane-wired-message-editor__swatch:hover {
+    outline: 1px solid #fff;
+}
+
+textarea.octane-wired-message-editor__text {
+    width: 100%;
+    height: 140px;
+    resize: vertical;
+}
+
+.octane-wired-message-editor__preview-title {
+    color: #666;
+}
+
+.octane-wired-message-editor__preview-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    max-height: 220px;
+    padding: 6px 8px;
+    overflow: auto;
+}
+
+@media (max-width: 720px) {
+    .octane-wired-message-editor__placeholders {
+        width: 140px;
+    }
+
+    textarea.octane-wired-message-editor__text {
+        font-size: 16px;
+    }
+}

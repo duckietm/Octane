@@ -396,3 +396,11 @@
     left: 190px;
     width: 100px !important;
 }
+
+/* A present that held currency shows the currency's own icon, twice its purse size. */
+.octane-currency-icon.octane-gift-currency-icon {
+    width: 30px;
+    height: 30px;
+    background-size: contain;
+    image-rendering: pixelated;
+}

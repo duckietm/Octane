@@ -384,6 +384,30 @@
             "isSystemStyle": false,
             "isHcOnly": false,
             "isAmbassadorOnly": true
+        },
+        {
+            "styleId": 1028,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 10000,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 10001,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
         }
     ],
 

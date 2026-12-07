@@ -233,6 +233,9 @@
     // Dimmer offers a free colour picker instead of the preset colours.
     "widget.dimmer.colorwheel": false,
 
+    // Dimmer offers the official "Hex color" field under its colours, for any colour. The server must take free colours: set moodlight.color_check.enabled to 0 there.
+    "widget.dimmer.hex.enabled": false,
+
     // Dimmer offers "keep furniture lights unchanged": the dimmer then colours the room but leaves glowing furni alone (needs the server's keep-lights support).
     "widget.dimmer.keep_lights.enabled": false,
 

@@ -108,3 +108,30 @@ describe('RoomChatFormatter — emoji', () => {
         expect(div.textContent).toBe('<b>bold</b>');
     });
 });
+
+describe('RoomChatFormatter — wired text tags', () => {
+    it('colours the three tags the editor palette added', () => {
+        const div = parse('[orange]a[/orange][yellow]b[/yellow][pink]c[/pink]');
+        const spans = Array.from(div.querySelectorAll('span'));
+
+        expect(spans.map((span) => span.textContent)).toEqual(['a', 'b', 'c']);
+        expect(spans.every((span) => span.style.color !== '')).toBe(true);
+    });
+
+    it('lines the pieces after an align marker up in columns', () => {
+        const div = parse('Name[a]Score\nAnna[a][b]12[/b]\nthe end');
+        const rows = Array.from(div.querySelectorAll('span')).filter((span) => span.style.display === 'table-row');
+
+        expect(rows).toHaveLength(2);
+        expect(Array.from(rows[1].children).map((cell) => cell.textContent)).toEqual(['Anna', '12']);
+        expect(rows[1].querySelector('strong')?.textContent).toBe('12');
+        expect(div.textContent).not.toContain('[a]');
+        expect(div.textContent?.endsWith('the end')).toBe(true);
+    });
+
+    it('keeps an align marker from carrying markup into the page', () => {
+        const div = parse('[a]<img src=x onerror=alert(1)>');
+
+        expect(div.querySelector('img')).toBeNull();
+    });
+});

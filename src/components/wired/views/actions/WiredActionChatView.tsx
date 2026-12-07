@@ -3,6 +3,7 @@ import { LocalizeText, localizeWithFallback, WiredActionLayoutCode, WiredFurniTy
 import { Text } from '../../../../common';
 import { useWired } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
+import { WiredMessageEditor } from '../common/WiredMessageEditor';
 import { WiredTextCounter, WiredTextFormattingHelp } from '../common/WiredTextFormattingHelp';
 import { WiredBubbleWidthSelect } from '../WiredBubbleWidthSelect';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
@@ -94,12 +95,15 @@ export const WiredActionChatView: FC<{}> = (props) => {
                     <Text bold>{field ? localizeWithFallback(field.key, field.fallback) : LocalizeText('wiredfurni.params.message')}</Text>
                     {!field || field.multiline ? (
                         <>
-                            <textarea
-                                className="form-control form-control-sm octane-wired__resizable-textarea"
+                            <WiredMessageEditor
+                                count={message.length}
+                                limit={maxMessageLength}
                                 maxLength={maxMessageLength}
-                                rows={4}
+                                normalize={clampShowMessage}
+                                preview={isChat ? { styleId: bubbleStyle, bubbleWidth } : undefined}
+                                trigger={trigger}
                                 value={message}
-                                onChange={(event) => setMessage(clampShowMessage(event.target.value))}
+                                onChange={setMessage}
                             />
                             <WiredTextCounter maxLength={maxMessageLength} value={message} />
                             {isChat && <WiredPlaceholderInsert trigger={trigger} onInsert={(token) => setMessage((current) => clampShowMessage(current + token))} />}

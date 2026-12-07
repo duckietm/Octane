@@ -2389,6 +2389,7 @@
     "octane.hotel_view.avatar_position_custom": "Posición del avatar: personalizada",
     "octane.hotel_view.avatar_position_default": "Posición del avatar: predeterminada",
     "octane.hotel_view.background_preview": "Vista previa del fondo",
+    "octane.hotel_view.background_under_toolbar": "Fondo bajo la barra de herramientas",
     "octane.hotel_view.background_url": "URL del fondo",
     "octane.hotel_view.badge_code": "Código de la placa",
     "octane.hotel_view.body": "Texto",

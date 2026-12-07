@@ -12,6 +12,7 @@ import {
 } from '@octane/renderer';
 import { useMemo, useRef, useState } from 'react';
 import { IsOwnerOfFurniture, LocalizeText, ProductTypeEnum } from '../../../../api';
+import { getPresentCurrencyName } from '../../../../api/inventory/PresentCurrency';
 import { useOctaneEvent } from '../../../events';
 import { useFurniRemovedEvent } from '../../engine';
 import { useRoom } from '../../useRoom';
@@ -169,6 +170,10 @@ const useFurniturePresentWidgetState = () => {
 
                 break;
             }
+            case ProductTypeEnum.CURRENCY:
+                // Credits or duckets went straight to the purse; the view draws the currency's icon by its type.
+                setText(getPresentCurrencyName(event.productCode, event.classId, event.amount));
+                break;
             case ProductTypeEnum.HABBO_CLUB:
                 setText(LocalizeText('widget.furni.present.hc'));
                 //setImageUrl(getGiftImageUrl('packagecard_icon_hc'));
