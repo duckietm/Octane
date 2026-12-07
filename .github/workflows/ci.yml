@@ -150,3 +150,31 @@ jobs:
       - name: Vitest
         working-directory: octane
         run: yarn test --run
+
+      # Initial bundle budget: the gzip size of the JS and CSS the browser
+      # downloads before the client starts (chunks statically reachable from
+      # the boot entries). Budgets and boot entries live in
+      # bundle-budget.json; the report lands in the job summary. Lower the
+      # budget after a code-splitting step so the gain stays.
+      - name: Bundle size script tests
+        working-directory: octane
+        run: node --test scripts/bundle-size.test.mjs
+
+      - name: Build (with bundle treemap)
+        working-directory: octane
+        env:
+          OCTANE_ANALYZE: '1'
+        run: yarn build
+
+      - name: Initial bundle budget
+        working-directory: octane
+        run: node scripts/bundle-size.mjs --check
+
+      - name: Upload bundle treemap
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: bundle-treemap
+          path: octane/bundle-stats/bundle.html
+          if-no-files-found: ignore
+          retention-days: 14

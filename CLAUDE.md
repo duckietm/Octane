@@ -45,6 +45,8 @@ read that before starting anything non-trivial.
 | Dev server | `yarn start` |
 | Production build | `yarn build` |
 | Serve production build | `yarn preview` (defaults to http://localhost:4173) |
+| Bundle treemap | `yarn build:analyze` → `bundle-stats/bundle.html` (gitignored) |
+| Initial bundle size | `yarn size` after a build (`--check` fails over the gzip budget in `bundle-budget.json`; CI runs it) |
 | Lint | `yarn lint` (Biome) |
 | Hook-order lint (CI gate) | `yarn lint:hooks` |
 | Type-check (TS 7 native, fast) | `yarn typecheck` |
