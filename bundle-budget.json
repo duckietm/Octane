@@ -1,0 +1,8 @@
+{
+    "//": "Gzip budget of what the browser downloads before the client starts: the chunks statically reachable from these boot entries, plus their CSS (scripts/bundle-size.mjs, checked in CI). Measured on Dev 2026-12-07: JS 2903.5 KiB, CSS 1015.4 KiB. Lower these after a code-splitting step lands, so the gain cannot be lost again.",
+    "bootEntries": ["index.html", "src/index.tsx"],
+    "budgets": {
+        "js": { "gzipKiB": 2980 },
+        "css": { "gzipKiB": 1040 }
+    }
+}
