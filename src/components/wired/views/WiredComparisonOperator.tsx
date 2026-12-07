@@ -22,7 +22,7 @@ export const WIRED_CMP_NOT_EQUAL = 4;
 export const WIRED_CMP_GREATER_EQUAL = 5;
 
 // Default preserves the chest conditions' historical hard-coded ">=" behaviour.
-export const WIRED_CMP_DEFAULT = WIRED_CMP_GREATER_EQUAL;
+const WIRED_CMP_DEFAULT = WIRED_CMP_GREATER_EQUAL;
 
 const VALID_VALUES = [WIRED_CMP_LESS, WIRED_CMP_EQUAL, WIRED_CMP_GREATER, WIRED_CMP_LESS_EQUAL, WIRED_CMP_NOT_EQUAL, WIRED_CMP_GREATER_EQUAL];
 
