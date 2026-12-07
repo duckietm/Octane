@@ -402,3 +402,95 @@
 .octane-dimmer .has-keep-lights .octane-dimmer__info {
     top: 110px;
 }
+
+/* ---------- The official "Hex color" field of the dimmer and the background toner. ---------- */
+.octane-room-widget-background-color .bgcolor-widget-hex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.octane-room-widget-background-color .bgcolor-widget-hex-input,
+.octane-dimmer .octane-dimmer__hex-input {
+    box-sizing: border-box;
+    width: 70px;
+    height: 18px;
+    padding: 0 4px;
+    border: 1px solid #9c9c9c;
+    border-radius: 2px;
+    background: #fff;
+    color: #000;
+    text-transform: uppercase;
+    outline: none;
+}
+
+.octane-room-widget-background-color .bgcolor-widget-hex-input {
+    font-size: 11px;
+}
+
+.octane-room-widget-background-color .bgcolor-widget-hex-input[aria-invalid='true'],
+.octane-dimmer .octane-dimmer__hex-input[aria-invalid='true'] {
+    border-color: #c4352b;
+}
+
+/* The dimmer with the field: a row under the colour grid, everything below it one row lower. */
+.octane-dimmer__hex {
+    position: absolute;
+    left: 19px;
+    top: 41px;
+    width: 206px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.octane-dimmer__hex-label {
+    flex: 1 1 auto;
+}
+
+.octane-dimmer__hex-swatch {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    box-sizing: border-box;
+    border: 1px solid #000;
+}
+
+.octane-dimmer.has-hex .octane-dimmer__content {
+    height: 201px;
+}
+
+.octane-dimmer.has-hex .octane-dimmer__pane,
+.octane-dimmer.has-hex .octane-dimmer__off {
+    height: 166px;
+}
+
+.octane-dimmer.has-hex .octane-dimmer__off {
+    height: 157px;
+}
+
+.octane-dimmer.has-hex .octane-dimmer__brightness {
+    top: 71px;
+}
+
+.octane-dimmer.has-hex .octane-dimmer__type {
+    top: 96px;
+}
+
+.octane-dimmer.has-hex .octane-dimmer__info {
+    top: 116px;
+}
+
+.octane-dimmer.has-hex .octane-dimmer__keep-lights {
+    top: 114px;
+}
+
+.octane-dimmer.has-hex .has-keep-lights .octane-dimmer__info {
+    top: 134px;
+}
+
+.octane-dimmer.has-hex .octane-dimmer__actions {
+    top: 169px;
+}

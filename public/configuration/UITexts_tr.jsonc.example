@@ -2389,6 +2389,7 @@
     "octane.hotel_view.avatar_position_custom": "Avatar konumu: özel",
     "octane.hotel_view.avatar_position_default": "Avatar konumu: varsayılan",
     "octane.hotel_view.background_preview": "Arka plan önizlemesi",
+    "octane.hotel_view.background_under_toolbar": "Araç çubuğunun altında arka plan",
     "octane.hotel_view.background_url": "Arka plan URL'si",
     "octane.hotel_view.badge_code": "Rozet kodu",
     "octane.hotel_view.body": "Gövde metni",

@@ -1,6 +1,7 @@
-import { CSSProperties, FC } from 'react';
+import { CSSProperties, FC, useState } from 'react';
 import { LocalizeText } from '../../../../../api';
 import { BackgroundTonerChannel, BackgroundTonerToRgb, backgroundTonerTrackGradient } from '../../../../../api/room/widgets/BackgroundTonerTracks';
+import { HexColorField } from '../../../../../common/HexColorField';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { HandheldFurniButton, HandheldFurniSlider, HandheldFurniToolPanel } from './HandheldFurniWidgetParts';
 
@@ -10,6 +11,10 @@ export interface HandheldBackgroundTonerViewProps {
     lightness: number;
     /** The colour the room gets, as #rrggbb. */
     previewColour: string;
+    /** The same colour as 0xRRGGBB, for the hex colour field. */
+    previewRgb: number;
+    /** A colour typed in the hex colour field. */
+    onHexColor: (color: number) => void;
     /** The room's own conversion, so the tracks show the colours the toner will give. */
     toRgb: BackgroundTonerToRgb;
     onHue: (value: number) => void;
@@ -36,6 +41,8 @@ export const HandheldBackgroundTonerView: FC<HandheldBackgroundTonerViewProps> =
     saturation,
     lightness,
     previewColour,
+    previewRgb,
+    onHexColor,
     toRgb,
     onHue,
     onSaturation,
@@ -44,6 +51,7 @@ export const HandheldBackgroundTonerView: FC<HandheldBackgroundTonerViewProps> =
     onToggle,
     onClose
 }) => {
+    const [hexValid, setHexValid] = useState(true);
     const values: Record<BackgroundTonerChannel, number> = { hue, saturation, lightness };
     const setters: Record<BackgroundTonerChannel, (value: number) => void> = { hue: onHue, saturation: onSaturation, lightness: onLightness };
 
@@ -52,7 +60,7 @@ export const HandheldBackgroundTonerView: FC<HandheldBackgroundTonerViewProps> =
             <HandheldFurniToolPanel
                 actions={
                     <>
-                        <HandheldFurniButton tone="primary" onClick={onApply}>
+                        <HandheldFurniButton disabled={!hexValid} tone="primary" onClick={onApply}>
                             {LocalizeText('widget.backgroundcolor.button.apply')}
                         </HandheldFurniButton>
                         <HandheldFurniButton onClick={onToggle}>{LocalizeText('widget.backgroundcolor.button.on')}</HandheldFurniButton>
@@ -64,6 +72,14 @@ export const HandheldBackgroundTonerView: FC<HandheldBackgroundTonerViewProps> =
                 tool="toner"
                 onClose={onClose}
             >
+                <HexColorField
+                    className="octane-handheld-fw__colour-field"
+                    inputClassName="octane-handheld-fw__hex-input"
+                    labelClassName="octane-handheld-fw__label"
+                    value={previewRgb}
+                    onChange={onHexColor}
+                    onValidityChange={setHexValid}
+                />
                 {CHANNELS.map(([channel, key]) => (
                     <HandheldFurniSlider
                         key={channel}

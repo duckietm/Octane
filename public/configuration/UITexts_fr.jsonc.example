@@ -2389,6 +2389,7 @@
     "octane.hotel_view.avatar_position_custom": "Position de l'avatar : personnalisée",
     "octane.hotel_view.avatar_position_default": "Position de l'avatar : par défaut",
     "octane.hotel_view.background_preview": "Aperçu du fond",
+    "octane.hotel_view.background_under_toolbar": "Arrière-plan sous la barre d'outils",
     "octane.hotel_view.background_url": "URL du fond",
     "octane.hotel_view.badge_code": "Code du badge",
     "octane.hotel_view.body": "Texte",

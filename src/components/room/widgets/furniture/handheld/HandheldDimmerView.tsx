@@ -1,6 +1,7 @@
-import { CSSProperties, FC } from 'react';
+import { CSSProperties, FC, useState } from 'react';
 import { ColorUtils, FurnitureDimmerUtilities, LocalizeText, localizeWithFallback } from '../../../../../api';
 import offImage from '../../../../../assets/images/room-widgets/dimmer-widget/air-info.png';
+import { HexColorField } from '../../../../../common/HexColorField';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../../../../common/ToggleButton';
 import type { FurnitureDimmerLayoutProps } from '../FurnitureDimmerView';
@@ -24,6 +25,7 @@ export const HandheldDimmerView: FC<FurnitureDimmerLayoutProps> = ({
     keepLightsEnabled = false,
     selectedKeepLights = false,
     onSelectKeepLights,
+    hexColorEnabled = false,
     onClose,
     onSelectPreset,
     onSelectColor,
@@ -35,13 +37,14 @@ export const HandheldDimmerView: FC<FurnitureDimmerLayoutProps> = ({
     const title = LocalizeText('widget.dimmer.title');
     const brightnessLabel = LocalizeText('widget.backgroundcolor.lightness');
     const colourHex = ColorUtils.makeColorNumberHex(selectedColor);
+    const [hexValid, setHexValid] = useState(true);
 
     return (
         <NativeTextTree>
             <HandheldFurniToolPanel
                 actions={
                     <>
-                        <HandheldFurniButton disabled={!isOn} tone="primary" onClick={onApply}>
+                        <HandheldFurniButton disabled={!isOn || (hexColorEnabled && !hexValid)} tone="primary" onClick={onApply}>
                             {LocalizeText('widget.dimmer.button.apply')}
                         </HandheldFurniButton>
                         <HandheldFurniButton tone={isOn ? 'danger' : 'primary'} onClick={onToggle}>
@@ -116,6 +119,16 @@ export const HandheldDimmerView: FC<FurnitureDimmerLayoutProps> = ({
                                     />
                                 ))}
                             </div>
+                        )}
+                        {hexColorEnabled && (
+                            <HexColorField
+                                className="octane-handheld-fw__colour-field"
+                                inputClassName="octane-handheld-fw__hex-input"
+                                labelClassName="octane-handheld-fw__label"
+                                value={selectedColor}
+                                onChange={onSelectColor}
+                                onValidityChange={setHexValid}
+                            />
                         )}
                         <HandheldFurniSlider
                             label={brightnessLabel}

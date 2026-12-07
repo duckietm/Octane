@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, ReactNode } from 'react';
 import { LocalizeText } from '../../../../../api/utils/LocalizeText';
 import { localizeWithFallback } from '../../../../../api/utils/localizeWithFallback';
 import { LayoutAvatarImageView } from '../../../../../common/layout/LayoutAvatarImageView';
@@ -16,6 +16,10 @@ export interface HandheldGiftOpeningViewProps {
     /** The gift has been opened: the item is shown big. */
     opened: boolean;
     imageUrl: string | null;
+    /** Drawn instead of the item's picture: the icon of a present that held currency. */
+    icon?: ReactNode;
+    /** Club days or currency: it went to the account, so there is nothing to place or keep. */
+    accountReward?: boolean;
     placedInRoom: boolean;
     onGiveBack: () => void;
     onOpen: () => void;
@@ -40,6 +44,8 @@ export const HandheldGiftOpeningView: FC<HandheldGiftOpeningViewProps> = (props)
         isOwnerOfFurniture,
         opened,
         imageUrl,
+        icon = null,
+        accountReward = false,
         placedInRoom,
         onGiveBack,
         onOpen,
@@ -53,6 +59,7 @@ export const HandheldGiftOpeningView: FC<HandheldGiftOpeningViewProps> = (props)
         return (
             <HandheldFurniCard
                 actions={
+                    accountReward ? null : (
                     <>
                         {placedInRoom && (
                             <HandheldFurniButton onClick={onKeepInInventory ?? undefined}>
@@ -63,13 +70,14 @@ export const HandheldGiftOpeningView: FC<HandheldGiftOpeningViewProps> = (props)
                             {LocalizeText(placedInRoom ? 'widget.furni.present.keep_in_room' : 'widget.furni.present.place_in_room')}
                         </HandheldFurniButton>
                     </>
+                    )
                 }
                 className="octane-handheld-fd-gift is-opened"
                 testId="handheld-gift"
                 title={title}
                 onClose={onClose}
             >
-                <HandheldFurniHero reveal>{imageUrl && <LayoutImage className="octane-handheld-fd__hero-image" imageUrl={imageUrl} />}</HandheldFurniHero>
+                <HandheldFurniHero reveal>{icon ?? (imageUrl && <LayoutImage className="octane-handheld-fd__hero-image" imageUrl={imageUrl} />)}</HandheldFurniHero>
                 <p className="octane-handheld-fd__text is-centred">{LocalizeText('widget.furni.present.message_opened')}</p>
                 <p className="octane-handheld-fd__headline is-centred">{text}</p>
                 {giveBack && (

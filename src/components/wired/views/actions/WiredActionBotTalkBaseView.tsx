@@ -3,6 +3,7 @@ import { LocalizeText, localizeWithFallback, WIRED_STRING_DELIMETER, WiredFurniT
 import { Text } from '../../../../common';
 import { useWired } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
+import { WiredMessageEditor } from '../common/WiredMessageEditor';
 import { WiredTextCounter, WiredTextFormattingHelp } from '../common/WiredTextFormattingHelp';
 import { WiredBubbleWidthSelect } from '../WiredBubbleWidthSelect';
 import { BOT_SOURCES, WiredSourcesSelector } from '../WiredSourcesSelector';
@@ -15,6 +16,9 @@ import { CollapsibleSection } from '../../../../common/CollapsibleSection';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const MESSAGE_MAX_LENGTH = 400;
+
+/** The bubble a bot talks in, for the editor's preview. */
+const BOT_BUBBLE_STYLE = 2;
 
 const normalizeBotSource = (value: number) => (BOT_SOURCES.some((option) => option.value === value) ? value : 100);
 
@@ -103,13 +107,15 @@ export const WiredActionBotTalkBaseView: FC<WiredActionBotTalkBaseViewProps> = (
                 </div>
                 <div className="flex flex-col gap-1">
                     <Text bold>{LocalizeText('wiredfurni.params.message')}</Text>
-                    <textarea
-                        className="form-control form-control-sm octane-wired__resizable-textarea"
+                    <WiredMessageEditor
+                        count={message.length}
+                        limit={MESSAGE_MAX_LENGTH}
                         maxLength={MESSAGE_MAX_LENGTH}
-                        rows={4}
+                        preview={{ styleId: BOT_BUBBLE_STYLE, bubbleWidth, username: hideBotName ? '' : botName }}
                         title={LocalizeText('wiredfurni.tooltip.bot.chatmessage')}
+                        trigger={trigger}
                         value={message}
-                        onChange={(event) => setMessage(event.target.value)}
+                        onChange={setMessage}
                     />
                     <WiredTextCounter maxLength={MESSAGE_MAX_LENGTH} value={message} />
                     <WiredPlaceholderInsert trigger={trigger} onInsert={(token) => setMessage((current) => (current + token).slice(0, MESSAGE_MAX_LENGTH))} />

@@ -2389,6 +2389,7 @@
     "octane.hotel_view.avatar_position_custom": "Avatar position: custom",
     "octane.hotel_view.avatar_position_default": "Avatar position: default",
     "octane.hotel_view.background_preview": "Background preview",
+    "octane.hotel_view.background_under_toolbar": "Background under the toolbar",
     "octane.hotel_view.background_url": "Background URL",
     "octane.hotel_view.badge_code": "Badge code",
     "octane.hotel_view.body": "Body",
