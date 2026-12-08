@@ -1,5 +1,5 @@
 import { loadGamedata } from '@octane/renderer';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { GetConfigurationValue } from '../../api';
 import { EMPTY_SOUNDBOARD_MANIFEST, mergeSoundboardManifests, normalizeSoundboardManifest, SoundboardManifest, withFileTemplate } from './soundboardManifest';
@@ -15,8 +15,8 @@ const BUNDLED_FILE_TEMPLATE = 'sounds/soundboard/%file%';
  *
  * Shared because two unrelated surfaces need it — the pads themselves and the
  * Housekeeping editor — and neither should fetch it twice. It is loaded once
- * per session: the manifest ships with the assets, so it only changes when the
- * assets do.
+ * per session and again on `reload()`, which the pads ask for when the server
+ * names a pad the manifest does not know yet (a clip added while the hotel runs).
  */
 const useSoundboardManifestState = () => {
     const [manifest, setManifest] = useState<SoundboardManifest>(EMPTY_SOUNDBOARD_MANIFEST);
@@ -25,6 +25,7 @@ const useSoundboardManifestState = () => {
     // Broadcast handlers need the manifest synchronously, outside the render
     // that observed it.
     const manifestRef = useRef<SoundboardManifest>(EMPTY_SOUNDBOARD_MANIFEST);
+    const [revision, setRevision] = useState(0);
 
     useEffect(() => {
         let cancelled = false;
@@ -50,11 +51,14 @@ const useSoundboardManifestState = () => {
         return () => {
             cancelled = true;
         };
-    }, []);
+    }, [revision]);
+
+    // Fetched with `no-cache`, so the browser asks the server again and picks up an edited file.
+    const reload = useCallback(() => setRevision((value) => value + 1), []);
 
     const classnames = useMemo(() => [...manifest.byClassname.keys()].sort(), [manifest]);
 
-    return { manifest, manifestRef, classnames, loaded };
+    return { manifest, manifestRef, classnames, loaded, reload };
 };
 
 export const useSoundboardManifest = () => useSharedHook(useSoundboardManifestState);

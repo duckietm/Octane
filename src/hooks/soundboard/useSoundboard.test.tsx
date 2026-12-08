@@ -18,7 +18,8 @@ const mocks = vi.hoisted(() => ({
     sendMessage: vi.fn(),
     showSingleBubble: vi.fn(),
     loadGamedata: vi.fn().mockResolvedValue({}),
-    manifest: { categories: [] as unknown[], byClassname: new Map<string, unknown>() }
+    manifest: { categories: [] as unknown[], byClassname: new Map<string, unknown>() },
+    reloadManifest: vi.fn()
 }));
 
 vi.mock('@octane/renderer', () => {
@@ -67,7 +68,7 @@ vi.mock('../../api', () => ({
 // The manifest is its own shared source; this suite renders the soundboard
 // hook directly, without a SharedHookRegistry host to mount it.
 vi.mock('./useSoundboardManifest', () => ({
-    useSoundboardManifest: () => ({ manifest: mocks.manifest, manifestRef: { current: mocks.manifest }, classnames: [], loaded: true })
+    useSoundboardManifest: () => ({ manifest: mocks.manifest, manifestRef: { current: mocks.manifest }, classnames: [], loaded: true, reload: mocks.reloadManifest })
 }));
 
 vi.mock('../events', () => ({
@@ -361,6 +362,27 @@ describe('useSoundboardState', () => {
             expect(mocks.stopSoundboard).toHaveBeenCalled();
             expect(mocks.stopSoundboardPreview).toHaveBeenCalled();
         });
+    });
+
+    it('reads the manifest again once when the server names a pad it does not know', () => {
+        mocks.reloadManifest.mockClear();
+        const { result } = renderHook(() => useSoundboardState());
+        const settings = (sounds: unknown[]) =>
+            act(() =>
+                mocks.handlers.get(SoundboardSettingsEvent)?.({
+                    getParser: () => ({ enabled: true, roomMode: 1, cooldownSeconds: 0, sounds })
+                })
+            );
+
+        settings([{ id: 1, name: 'New', classname: 'annamo_bene', url: '', minRank: 1 }]);
+        expect(mocks.reloadManifest).toHaveBeenCalledTimes(1);
+
+        settings([{ id: 1, name: 'New', classname: 'annamo_bene', url: '', minRank: 1 }]);
+        expect(mocks.reloadManifest).toHaveBeenCalledTimes(1);
+
+        settings([{ id: 2, name: 'Hosted', classname: '', url: 'https://example.org/a.mp3', minRank: 1 }]);
+        expect(mocks.reloadManifest).toHaveBeenCalledTimes(1);
+        expect(result.current).toBeDefined();
     });
 });
 

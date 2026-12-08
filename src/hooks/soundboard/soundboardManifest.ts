@@ -128,3 +128,21 @@ export const normalizeSoundboardManifest = (input: unknown): SoundboardManifest 
 
     return { categories, byClassname };
 };
+
+/** Classnames of server pads that play through the manifest but are not in it (sorted, once each). */
+export const missingManifestClassnames = (
+    sounds: ReadonlyArray<{ classname?: string | null; url?: string | null }>,
+    manifest: SoundboardManifest
+): string[] => {
+    const missing = new Set<string>();
+
+    for (const sound of sounds) {
+        const classname = sound.classname?.trim().toLowerCase() ?? '';
+
+        if (!classname || sound.url?.trim() || manifest.byClassname.has(classname)) continue;
+
+        missing.add(classname);
+    }
+
+    return [...missing].sort();
+};

@@ -26,6 +26,7 @@ import {
 } from './soundboardSilencedUsers';
 import { useSoundboardActivityStore } from './soundboardActivityStore';
 import { useSoundboardFeedStore } from './soundboardFeedStore';
+import { missingManifestClassnames } from './soundboardManifest';
 import { DisplaySoundboardSound, mergeSoundboardPresentation, pushRecentSound, soundboardPlayOptions } from './soundboardPresentation';
 import { getRemainingCooldownSeconds, remainingPadCooldowns, shouldStartOwnCooldown } from './soundboardUi.helpers';
 import { resolveSoundboardSoundUrl } from './soundboardUrl';
@@ -73,7 +74,8 @@ export const useSoundboardState = () => {
     const [padCooldowns, setPadCooldowns] = useState<Record<number, number>>({});
     const lastRequestedSoundIdRef = useRef<number | null>(null);
     const { showSingleBubble } = useNotificationActions();
-    const { manifest, manifestRef } = useSoundboardManifest();
+    const { manifest, manifestRef, loaded: manifestLoaded, reload: reloadManifest } = useSoundboardManifest();
+    const manifestRetryRef = useRef('');
 
     const showCooldownBubble = useCallback(
         (remainingSeconds: number) => {
@@ -221,6 +223,20 @@ export const useSoundboardState = () => {
         },
         []
     );
+
+    // A pad the manifest does not know was added while the hotel runs (:update_soundboard): read the manifest
+    // again, once for each set of unknown classnames, so the new pad shows without reloading the page.
+    useEffect(() => {
+        if (!manifestLoaded) return;
+
+        const unknown = missingManifestClassnames(serverSounds, manifest);
+        const key = unknown.join(',');
+
+        if (!key || key === manifestRetryRef.current) return;
+
+        manifestRetryRef.current = key;
+        reloadManifest();
+    }, [manifest, manifestLoaded, reloadManifest, serverSounds]);
 
     const sounds = useMemo<ClientSoundboardSound[]>(() => mergeSoundboardPresentation(serverSounds, manifest), [serverSounds, manifest]);
     const categories = manifest.categories;

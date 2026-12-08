@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EMPTY_SOUNDBOARD_MANIFEST, mergeSoundboardManifests, normalizeSoundboardManifest, withFileTemplate } from './soundboardManifest';
+import { EMPTY_SOUNDBOARD_MANIFEST, mergeSoundboardManifests, missingManifestClassnames, normalizeSoundboardManifest, withFileTemplate } from './soundboardManifest';
 import { soundboardPlayOptions } from './soundboardPresentation';
 
 const manifestOf = (...pads: Record<string, unknown>[]) =>
@@ -63,5 +63,16 @@ describe('merging the hotel manifest with the bundled one', () => {
 
     it('is the bundled manifest alone when the hotel has none', () => {
         expect([...mergeSoundboardManifests(EMPTY_SOUNDBOARD_MANIFEST, bundled).byClassname.keys()]).toEqual(['bong', 'applauso']);
+    });
+
+    it('names the server pads the manifest does not know, leaving out pads with their own url', () => {
+        const manifest = normalizeSoundboardManifest({ soundboard: [{ classname: 'bong', name: 'Bong', file: 'bong.ogg' }] });
+
+        expect(
+            missingManifestClassnames(
+                [{ classname: 'Bong' }, { classname: 'new_one' }, { classname: 'new_one' }, { classname: 'hosted', url: 'https://example.org/a.mp3' }, { classname: '' }],
+                manifest
+            )
+        ).toEqual(['new_one']);
     });
 });
