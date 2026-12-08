@@ -32,4 +32,16 @@ describe('soundboard feed store', () => {
         useSoundboardFeedStore.getState().dismiss(key);
         expect(useSoundboardFeedStore.getState().entries.map((entry) => entry.username)).toEqual(['other']);
     });
+
+    it('counts the same person playing the same pad again instead of stacking lines', () => {
+        const { push } = useSoundboardFeedStore.getState();
+        const first = push({ username: 'tester', userId: 7, soundName: 'Bell', soundId: 3 });
+        const again = push({ username: 'tester', userId: 7, soundName: 'Bell', soundId: 3 });
+        push({ username: 'tester', userId: 7, soundName: 'Horn', soundId: 4 });
+
+        const { entries } = useSoundboardFeedStore.getState();
+        expect(again).toBe(first);
+        expect(entries.map((entry) => [entry.soundId, entry.count])).toEqual([[4, 1], [3, 2]]);
+    });
 });
+

@@ -20,7 +20,7 @@ export const SoundboardFeedItemView: FC<SoundboardFeedItemViewProps> = ({ entry,
         const timer = window.setTimeout(() => dismiss(entry.key), SOUNDBOARD_FEED_DURATION_MS);
 
         return () => window.clearTimeout(timer);
-    }, [dismiss, entry.key]);
+    }, [dismiss, entry.key, entry.count]);
 
     return (
         <NativeTextTree>
@@ -31,6 +31,7 @@ export const SoundboardFeedItemView: FC<SoundboardFeedItemViewProps> = ({ entry,
                     <span className="soundboard-feed__user">{entry.username}</span>
                     <span className="soundboard-feed__sound">{LocalizeText('soundboard.feed.played', ['sound'], [entry.soundName])}</span>
                 </div>
+                {entry.count > 1 && <span className="soundboard-feed__count">{`×${entry.count}`}</span>}
                 {canSilence && (
                     <Hint content={LocalizeText('soundboard.feed.silence', ['user'], [entry.username])}>
                         <BaseButton
@@ -47,7 +48,7 @@ export const SoundboardFeedItemView: FC<SoundboardFeedItemViewProps> = ({ entry,
                         </BaseButton>
                     </Hint>
                 )}
-                <span aria-hidden="true" className="soundboard-feed__timer" style={{ animationDuration: `${SOUNDBOARD_FEED_DURATION_MS}ms` }} />
+                <span key={entry.count} aria-hidden="true" className="soundboard-feed__timer" style={{ animationDuration: `${SOUNDBOARD_FEED_DURATION_MS}ms` }} />
             </div>
         </NativeTextTree>
     );

@@ -41,4 +41,13 @@ describe('SoundboardFeedItemView', () => {
 
         expect(screen.queryByRole('button')).toBeNull();
     });
+
+    test('shows how many times in a row the pad was played', () => {
+        useSoundboardFeedStore.getState().push({ username: 'tester', userId: 7, soundName: 'Bell', soundId: 3 });
+        const entry = pushEntry();
+        render(<SoundboardFeedItemView entry={entry} canSilence={false} onSilence={vi.fn()} />);
+
+        expect(screen.getByText('×2')).toBeInTheDocument();
+    });
 });
+

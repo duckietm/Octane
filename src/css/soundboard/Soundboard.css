@@ -736,6 +736,15 @@
     font-weight: 700;
 }
 
+.soundboard-feed__count {
+    flex: none;
+    padding: 0 5px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.18);
+    font-weight: 700;
+    line-height: 16px;
+}
+
 /* Shrinks over the time the entry stays, so the player sees when it goes away. */
 @keyframes soundboard-feed-timer {
     from { transform: scaleX(1); }
