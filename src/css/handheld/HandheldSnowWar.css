@@ -1,0 +1,622 @@
+/*
+ * SnowStorm on a phone, in the Octane handheld look (HandheldTokens.css). The arena gets a HUD of its own
+ * (HandheldSnowWarHudView): a dark-glass strip at the top with leaving, the scores (or the cooperative wave and
+ * snowman) and the clock; at the bottom the player's energy and score, the chips that say what a tap in the arena does
+ * (a phone has no Shift or Alt), the chat and one big button to scoop up a snowball. The lobby, the loading screen and
+ * the results keep their own snowy look and are reflowed: finger-sized choices, one column of teams, and the actions
+ * in a bar at the bottom. Everything is scoped to :root[data-handheld].
+ */
+
+/* ---------------------------------------------------------------- arena HUD */
+
+/* A layer over the arena that lets every tap through, except on its own parts. */
+:root[data-handheld] .octane-handheld-snowwar-hud {
+    position: absolute;
+    inset: 0;
+    z-index: 545;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    padding: calc(var(--hh-space-2) + var(--octane-safe-top, 0px)) calc(var(--hh-space-2) + var(--octane-safe-right, 0px)) calc(var(--hh-space-2) + var(--octane-safe-bottom, 0px))
+        calc(var(--hh-space-2) + var(--octane-safe-left, 0px));
+    color: var(--hh-on-dark);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-s);
+    pointer-events: none;
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__top,
+:root[data-handheld] .octane-handheld-snowwar-hud__bottom {
+    display: flex;
+    gap: var(--hh-space-2);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__top {
+    align-items: stretch;
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__top > *,
+:root[data-handheld] .octane-handheld-snowwar-hud__bottom > * {
+    pointer-events: auto;
+}
+
+/* The glass every part is made of. */
+:root[data-handheld] .octane-handheld-snowwar-hud__leave,
+:root[data-handheld] .octane-handheld-snowwar-hud__scores,
+:root[data-handheld] .octane-handheld-snowwar-hud__pve,
+:root[data-handheld] .octane-handheld-snowwar-hud__clock,
+:root[data-handheld] .octane-handheld-snowwar-hud__me,
+:root[data-handheld] .octane-handheld-snowwar-hud__chat,
+:root[data-handheld] .octane-handheld-snowwar-hud__modes,
+:root[data-handheld] .octane-handheld-snowwar-hud__chatline {
+    box-sizing: border-box;
+    border: 1px solid var(--hh-air-outline);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-hud);
+    box-shadow: var(--hh-edge), var(--hh-shadow-float);
+    backdrop-filter: var(--hh-blur);
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__leave,
+:root[data-handheld] .octane-handheld-snowwar-hud__chat,
+:root[data-handheld] .octane-handheld-snowwar-hud__chat-close {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--hh-touch);
+    height: var(--hh-touch);
+    padding: 0;
+    color: var(--hh-on-dark);
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__leave {
+    background: var(--hh-dismiss);
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__leave:active,
+:root[data-handheld] .octane-handheld-snowwar-hud__chat:active,
+:root[data-handheld] .octane-handheld-snowwar-hud__chat-close:active {
+    background: var(--hh-air-hud-700);
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__leave svg,
+:root[data-handheld] .octane-handheld-snowwar-hud__chat-close svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__chat svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__leave:focus-visible,
+:root[data-handheld] .octane-handheld-snowwar-hud__chat:focus-visible,
+:root[data-handheld] .octane-handheld-snowwar-hud__chat-close:focus-visible,
+:root[data-handheld] .octane-handheld-snowwar-hud__mode:focus-visible,
+:root[data-handheld] .octane-handheld-snowwar-hud__ball:focus-visible,
+:root[data-handheld] .octane-handheld-snowwar-hud__send:focus-visible {
+    outline: var(--hh-focus-on-dark);
+    outline-offset: 1px;
+}
+
+/* The two team scores, each on its team's colour. */
+:root[data-handheld] .octane-handheld-snowwar-hud__scores {
+    display: flex;
+    flex: none;
+    overflow: hidden;
+    margin-left: auto;
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__scores + .octane-handheld-snowwar-hud__clock {
+    margin-left: 0;
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__score {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    padding: 0 var(--hh-space-2);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-xl);
+    font-weight: 700;
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__score.is-blue {
+    background: var(--hh-air-track-blue);
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__score.is-red {
+    background: var(--hh-air-red);
+}
+
+/* Cooperative mode: wave and enemies on one line, the snowman's health under it. */
+:root[data-handheld] .octane-handheld-snowwar-hud__pve {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    max-width: 360px;
+    padding: var(--hh-space-1) var(--hh-space-2);
+    font-size: var(--hh-size-xs);
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__pve-line,
+:root[data-handheld] .octane-handheld-snowwar-hud__pve-health {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-2);
+    min-width: 0;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__pve-line b {
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__pve-line span {
+    overflow: hidden;
+    color: var(--hh-on-dark-muted);
+    text-overflow: ellipsis;
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__bar {
+    flex: 1 1 0;
+    height: 8px;
+    overflow: hidden;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-well);
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__bar i {
+    display: block;
+    width: var(--hh-fill, 0%);
+    height: 100%;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-count-green);
+    transition: width var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__bar.is-low i {
+    background: var(--hh-air-count-yellow);
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__bar.is-critical i {
+    background: var(--hh-air-count-red);
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__clock {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 64px;
+    margin-left: auto;
+    padding: 0 var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__clock b {
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-xl);
+    line-height: 1.1;
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__clock span {
+    color: var(--hh-on-dark-muted);
+    font-size: var(--hh-size-xxs);
+}
+
+/* The bottom: energy, score and the chat button over the tap chips, the snowball button at the thumb beside both. */
+:root[data-handheld] .octane-handheld-snowwar-hud__bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+        'me chat ball'
+        'tap tap ball';
+    align-items: end;
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__me {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-2);
+    grid-area: me;
+    justify-self: start;
+    height: var(--hh-touch);
+    padding: 0 var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__bottom > .octane-handheld-snowwar-hud__chat {
+    grid-area: chat;
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__energy {
+    display: flex;
+    gap: 3px;
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__energy i {
+    width: 10px;
+    height: 18px;
+    border-radius: 3px;
+    background: var(--hh-well);
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__energy i.is-on {
+    background: var(--hh-air-count-green);
+    box-shadow: var(--hh-edge);
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__points {
+    min-width: 28px;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    text-align: right;
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__modes {
+    display: flex;
+    grid-area: tap;
+    gap: var(--hh-space-1);
+    min-width: 0;
+    padding: var(--hh-space-1);
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__mode {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 40px;
+    padding: 0 var(--hh-space-1);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-well);
+    color: var(--hh-on-dark);
+    font-size: var(--hh-size-s);
+    line-height: 1.1;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__mode:active {
+    background: var(--hh-well-pressed);
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__mode[data-pressed] {
+    background: var(--hh-air-select);
+    color: var(--hh-air-text);
+    font-family: var(--hh-font-bold);
+}
+
+/* The snowball button: a white ball on the green primary, with how many the player carries. */
+:root[data-handheld] .octane-handheld-snowwar-hud__ball {
+    display: flex;
+    grid-area: ball;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    border: 1px solid var(--hh-air-green-border);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-primary);
+    box-shadow: var(--hh-edge), var(--hh-shadow-primary);
+    color: var(--hh-on-primary);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-s);
+    transition: opacity var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__ball:active {
+    background: var(--hh-primary-pressed);
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__ball:disabled {
+    opacity: 0.55;
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__ball i {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--hh-radius-pill);
+    background: radial-gradient(circle at 35% 30%, var(--hh-air-white) 0%, var(--hh-air-track-light) 60%, var(--hh-air-track-active) 100%);
+    box-shadow: 0 1px 2px var(--hh-air-outline);
+}
+
+/* The chat line takes the place of the chips while it is open. */
+:root[data-handheld] .octane-handheld-snowwar-hud__chatline {
+    display: flex;
+    grid-area: tap;
+    align-items: center;
+    gap: var(--hh-space-1);
+    min-width: 0;
+    padding: var(--hh-space-1);
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__field {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 40px;
+    padding: 0 var(--hh-space-3);
+    border: 0;
+    border-radius: var(--hh-radius-s);
+    outline: 0;
+    background: var(--hh-air-white);
+    color: var(--hh-air-text);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-field);
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__send {
+    flex: none;
+    height: 40px;
+    padding: 0 var(--hh-space-3);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-primary);
+    color: var(--hh-on-primary);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    transition: opacity var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__send:disabled {
+    opacity: 0.5;
+}
+
+:root[data-handheld] .octane-handheld-snowwar-hud__chat-close {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-well);
+}
+
+/* On its side there is room for one row: energy, chips, chat and the ball. */
+:root[data-handheld='landscape'] .octane-handheld-snowwar-hud__bottom {
+    grid-template-columns: auto auto minmax(0, 420px) minmax(0, 1fr) auto;
+    grid-template-areas: 'me chat tap . ball';
+}
+
+/* With the chat line open the chat button is gone: the line takes its column too. */
+:root[data-handheld='landscape'] .octane-handheld-snowwar-hud__chatline {
+    grid-column: 2 / 4;
+}
+
+:root[data-handheld='landscape'] .octane-handheld-snowwar-hud__ball {
+    width: 56px;
+    height: 56px;
+}
+
+/* With the keyboard up only the chat line matters. */
+:root[data-handheld][data-handheld-keyboard] .octane-handheld-snowwar-hud__me,
+:root[data-handheld][data-handheld-keyboard] .octane-handheld-snowwar-hud__ball {
+    display: none;
+}
+
+/* ---------------------------------------------------------------- arena */
+
+/* A tap is a tap: no double-tap zoom, no text selection callout while playing. */
+:root[data-handheld] .snowwar-viewport {
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* The banners sit under the top strip and never run off the screen. */
+:root[data-handheld] .snowwar-banner {
+    top: calc(var(--hh-touch) + var(--hh-space-4) + var(--octane-safe-top, 0px));
+    box-sizing: border-box;
+    max-width: calc(100% - var(--hh-space-4) * 2);
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border-radius: var(--hh-radius-m);
+    font-size: var(--hh-size-l);
+    text-align: center;
+}
+
+:root[data-handheld] .snowwar-banner--warning,
+:root[data-handheld] .snowwar-banner--saved {
+    top: calc(var(--hh-touch) + var(--hh-space-4) * 4 + var(--octane-safe-top, 0px));
+    font-size: var(--hh-size-m);
+}
+
+:root[data-handheld] .snowwar-chat-bubble {
+    max-width: 46vw;
+}
+
+:root[data-handheld] .snowwar-toast {
+    top: calc(var(--hh-touch) + var(--hh-space-4) + var(--octane-safe-top, 0px));
+    box-sizing: border-box;
+    max-width: calc(100vw - var(--hh-space-4) * 2);
+    border-radius: var(--hh-radius-m);
+    font-size: var(--hh-size-m);
+}
+
+/* ---------------------------------------------------------------- lobby and loading */
+
+:root[data-handheld] .snowwar-teams,
+:root[data-handheld] .snowwar-lobby {
+    padding: calc(var(--hh-space-3) + var(--octane-safe-top, 0px)) calc(var(--hh-space-3) + var(--octane-safe-right, 0px)) calc(var(--hh-space-4) + var(--octane-safe-bottom, 0px))
+        calc(var(--hh-space-3) + var(--octane-safe-left, 0px));
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+:root[data-handheld] .snowwar-lobby__logo {
+    width: min(220px, 60vw);
+    height: auto;
+}
+
+:root[data-handheld] .snowwar-teams__title {
+    font-size: var(--hh-size-xl);
+    text-align: center;
+}
+
+:root[data-handheld] .snowwar-teams__arenas,
+:root[data-handheld] .snowwar-teams__modes {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 520px;
+}
+
+/* The arenas: two tiles a row, each a finger wide and more. */
+:root[data-handheld] .snowwar-teams__arena-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .snowwar-teams__arena {
+    width: auto;
+    min-height: var(--hh-touch);
+    padding: var(--hh-space-2);
+    border-radius: var(--hh-radius-m);
+    font-size: var(--hh-size-m);
+    transition: border-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .snowwar-teams__mode-list {
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .snowwar-teams__mode {
+    min-height: var(--hh-touch);
+    border-radius: var(--hh-radius-m);
+    font-size: var(--hh-size-l);
+}
+
+:root[data-handheld] .snowwar-teams__mode-description {
+    font-size: var(--hh-size-m);
+}
+
+/* The teams under each other instead of side by side. */
+:root[data-handheld='portrait'] .snowwar-teams__board {
+    flex-direction: column;
+    gap: var(--hh-space-3);
+}
+
+:root[data-handheld] .snowwar-teams__board {
+    max-width: 520px;
+}
+
+:root[data-handheld='landscape'] .snowwar-teams__board {
+    max-width: none;
+    gap: var(--hh-space-3);
+}
+
+:root[data-handheld] .snowwar-teams__panel {
+    border-radius: var(--hh-radius-l);
+}
+
+/* Leaving the queue stays in reach: a bar at the bottom of the screen with a real button. */
+:root[data-handheld] .snowwar-teams__cancel {
+    position: sticky;
+    bottom: 0;
+    flex: none;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 520px;
+    height: var(--hh-touch);
+    margin-top: var(--hh-space-2);
+    border: 1px solid var(--hh-air-border);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-panel);
+    box-shadow: var(--hh-shadow-card);
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-l);
+    text-decoration: none;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .snowwar-teams__cancel:active {
+    background: var(--hh-air-box);
+}
+
+/* ---------------------------------------------------------------- results */
+
+/* The card fills the screen and scrolls; its buttons stay at the bottom. */
+:root[data-handheld] .snowwar-results {
+    align-items: stretch;
+    padding: calc(var(--hh-space-2) + var(--octane-safe-top, 0px)) calc(var(--hh-space-2) + var(--octane-safe-right, 0px)) calc(var(--hh-space-2) + var(--octane-safe-bottom, 0px))
+        calc(var(--hh-space-2) + var(--octane-safe-left, 0px));
+    overflow: hidden;
+}
+
+:root[data-handheld] .snowwar-results__card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 720px;
+    padding: var(--hh-space-3);
+    gap: var(--hh-space-3);
+    border-radius: var(--hh-radius-l);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+:root[data-handheld='portrait'] .snowwar-results__team {
+    flex: 1 1 100%;
+    max-width: none;
+}
+
+:root[data-handheld] .snowwar-results__buttons {
+    position: sticky;
+    bottom: calc(var(--hh-space-3) * -1);
+    z-index: 2;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--hh-space-2);
+    margin: 0 calc(var(--hh-space-3) * -1) calc(var(--hh-space-3) * -1);
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border-top: 1px solid var(--hh-hairline);
+    background: var(--hh-air-hud-solid);
+}
+
+:root[data-handheld] .snowwar-results__buttons .snowwar-button {
+    min-width: 0;
+    min-height: var(--hh-touch);
+    font-size: var(--hh-size-l);
+}
+
+:root[data-handheld] .snowwar-results__status {
+    min-height: var(--hh-touch);
+    align-items: center;
+    text-align: center;
+}
+
+/* Leaving is a real button too, under the list and above the bar. */
+:root[data-handheld] .snowwar-results__leave {
+    order: 1;
+    align-self: stretch;
+    flex: none;
+    height: var(--hh-touch);
+    /* A short list leaves room: the buttons still sit at the bottom of the card. */
+    margin-top: auto;
+    border: 1px solid var(--hh-hairline);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-well);
+    color: var(--hh-on-dark);
+    font-size: var(--hh-size-l);
+    text-decoration: none;
+    transition: background-color var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .snowwar-results__leave:active {
+    background: var(--hh-well-pressed);
+}
+
+:root[data-handheld] .snowwar-results__buttons {
+    order: 2;
+}

@@ -25,10 +25,11 @@ import {
 } from '../../../../api/snowwar';
 import snowballPileImage from '../../../../assets/images/snowstorm/original/snst_ballpile.png';
 import { LayoutAvatarImageView, LayoutFurniImageView } from '../../../../common';
-import { useNotificationActions, useSnowWar } from '../../../../hooks';
+import { useIsHandheld, useNotificationActions, useSnowWar } from '../../../../hooks';
 import { FloorplanEditorView } from '../../../floorplan-editor/FloorplanEditorView';
 import { SnowWarArenaEditorPanel, SnowWarEditorHud, SnowWarOfficialHud } from './SnowWarArenaPanels';
 import { SnowWarAvatarView } from './SnowWarAvatarView';
+import { SnowWarSnowmanView } from './SnowWarSnowmanView';
 import {
     canPlaceSnowWarEditorItem,
     getSnowWarEditorArea,
@@ -41,7 +42,8 @@ import { isTextEntryTarget } from '../../../../hooks/rooms/useRoomKeyboardMoveme
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 import { EditItem, EditorGesture, EditorWalk, findEditorPath, SNOWWAR_EDITOR_MAX_ITEMS, SNOWWAR_EDITOR_STEP_MS, tileDirection } from './SnowWarArenaEditor';
-import { getAirTrajectory, getKeyboardDirection, isClassicItem, isThrowInRange } from './SnowWarArenaInput';
+import { getAirTrajectory, getKeyboardDirection, getTouchTrajectory, isClassicItem, isThrowInRange, SnowWarTouchThrowMode } from './SnowWarArenaInput';
+import { HandheldSnowWarHudView } from './HandheldSnowWarHudView';
 import { CAMERA_DEADZONE, CAMERA_EASE, CUSTOM_FLOOR_SIZES, DESIGN_H, DESIGN_W, drawCustomProp, getHudAssetUrl, getOfficialSnowWarAssetUrl, isFlatFloorProp, localizeWithFallback, PROP_ANCHOR_Y, PROP_BOX_W, snowballRise, SNOWWAR_FURNI_SCALE, SNOWWAR_GAME_SPRITE_SCALE, SNOWWAR_THROW_POSE_MS, TEAM_COLORS, TILE_HALF_H, TILE_HALF_W, ZOOM, formatSnowWarClock } from './SnowWarArenaScene';
 import { SnowWarClassicPropSprite } from './SnowWarClassicPropSprite';
 
@@ -116,6 +118,9 @@ export const SnowWarArenaView: FC = () =>
     // Wall-clock of the last animation frame; doubles as the re-render tick.
     const [frameNow, setFrameNow] = useState(0);
     const [chatInput, setChatInput] = useState('');
+    // On a phone the HUD is our own and a tap's throw comes from its chips, not from Shift / Alt.
+    const isHandheld = useIsHandheld();
+    const [touchThrowMode, setTouchThrowMode] = useState<SnowWarTouchThrowMode>('walk');
     const chatInputRef = useRef<HTMLInputElement>(null);
 
     // Enter starts typing a chat line; other keys stay with the arena (movement).
@@ -657,7 +662,7 @@ export const SnowWarArenaView: FC = () =>
             return;
         }
 
-        const trajectory = getAirTrajectory(event.altKey, event.shiftKey, false);
+        const trajectory = isHandheld ? getTouchTrajectory(touchThrowMode, false) : getAirTrajectory(event.altKey, event.shiftKey, false);
         if (trajectory !== null)
         {
             event.preventDefault();
@@ -674,7 +679,7 @@ export const SnowWarArenaView: FC = () =>
         const tile = mapRows[tileY]?.charAt(tileX);
         if (tile === 'x' || tile === 'X') return;
         walkTo(tileToWorld(tileX), tileToWorld(tileY));
-    }, [editing, applyEditClick, mapHeight, mapRows, mapWidth, screenToTile, simulation, ownUserId, throwAtLocation, walkTo]);
+    }, [editing, applyEditClick, mapHeight, mapRows, mapWidth, screenToTile, simulation, ownUserId, throwAtLocation, walkTo, isHandheld, touchThrowMode]);
 
     const editorBrushActive = !!paletteSel && paletteSel !== 'edit' && paletteSel !== 'walk';
 
@@ -1197,6 +1202,23 @@ export const SnowWarArenaView: FC = () =>
                         onExit={() => stopEditing()}
                         onPublish={() => saveEditor()}
                     />
+                ) : isHandheld ? (
+                    <HandheldSnowWarHudView
+                        blueScore={blueScore}
+                        chatInput={chatInput}
+                        chatInputRef={chatInputRef}
+                        clock={formatSnowWarClock(secondsLeft)}
+                        ownAvatar={ownAvatar}
+                        phase={phase}
+                        redScore={redScore}
+                        snowman={simulation.snowman}
+                        throwMode={touchThrowMode}
+                        onChatInput={setChatInput}
+                        onCreateSnowball={() => createSnowball()}
+                        onExit={confirmExitGame}
+                        onSubmitChat={submitChat}
+                        onThrowMode={setTouchThrowMode}
+                    />
                 ) : (
                     <SnowWarOfficialHud
                         blueScore={blueScore}
@@ -1209,6 +1231,7 @@ export const SnowWarArenaView: FC = () =>
                         redScore={redScore}
                         scoreFlash={scoreFlash}
                         scoreFlashFrame={scoreFlashFrame}
+                        snowman={simulation.snowman}
                         onCreateSnowball={() => createSnowball()}
                         onExit={confirmExitGame}
                         onStartEditing={() => startEditing()}
@@ -1704,6 +1727,12 @@ export const SnowWarArenaView: FC = () =>
                             </div>
                         )}
 
+                        {!editing && simulation.snowman && (() =>
+                        {
+                            const { x, y } = worldToScreen(tileToWorld(simulation.snowman.tileX), tileToWorld(simulation.snowman.tileY));
+                            return <SnowWarSnowmanView label={localizeWithFallback('snowwar.pve.snowman', 'Snowman')} snowman={simulation.snowman} x={x} y={y} />;
+                        })()}
+
                         {!editing && [...simulation.avatars.values()].map(avatar =>
                         {
                             const ax = avatar.prevWorldX + (avatar.worldX - avatar.prevWorldX) * alpha;
@@ -1746,7 +1775,7 @@ export const SnowWarArenaView: FC = () =>
                                             createSnowball();
                                             return;
                                         }
-                                        throwAtOpponent(event, getAirTrajectory(event.altKey, event.shiftKey, true) ?? TRAJECTORY_DEFAULT);
+                                        throwAtOpponent(event, (isHandheld ? getTouchTrajectory(touchThrowMode, true) : getAirTrajectory(event.altKey, event.shiftKey, true)) ?? TRAJECTORY_DEFAULT);
                                     }}
                                     onContextMenu={event =>
                                     {
@@ -1756,7 +1785,7 @@ export const SnowWarArenaView: FC = () =>
                                             event.stopPropagation();
                                             return;
                                         }
-                                        throwAtOpponent(event, getAirTrajectory(event.altKey, event.shiftKey, true) ?? TRAJECTORY_DEFAULT);
+                                        throwAtOpponent(event, (isHandheld ? getTouchTrajectory(touchThrowMode, true) : getAirTrajectory(event.altKey, event.shiftKey, true)) ?? TRAJECTORY_DEFAULT);
                                     }}
                                 >
                                     <div aria-hidden="true" className="snowwar-avatar__hitbox" />
@@ -1764,7 +1793,7 @@ export const SnowWarArenaView: FC = () =>
                                         className={'snowwar-avatar__name' + (isOwn ? ' snowwar-avatar__name--own' : '')}
                                         style={{ color: TEAM_COLORS[avatar.teamId % TEAM_COLORS.length] }}
                                     >
-                                        {avatar.name}
+                                        {avatar.isBot ? localizeWithFallback('snowwar.pve.bot.name', 'Snow bandit') : avatar.name}
                                     </div>
                                     <span className="snowwar-avatar__body">
                                         <SnowWarAvatarView
@@ -1821,7 +1850,12 @@ export const SnowWarArenaView: FC = () =>
                     <div
                         key={message.id}
                         className={`snowwar-chat-bubble snowwar-chat-bubble--${avatar.teamId === 1 ? 'blue' : 'red'}`}
-                        style={{
+                        // A phone is narrower than the 600 px the two columns stand apart: there they sit a quarter of
+                        // the screen from the middle and stack down from under the HUD's top strip.
+                        style={isHandheld ? {
+                            left: `${avatar.teamId === 1 ? 26 : 74}%`,
+                            top: `calc(var(--octane-safe-top, 0px) + ${64 + (stackIndex * 36)}px)`,
+                        } : {
                             left: `calc(50% + ${avatar.teamId === 1 ? -300 : 300}px)`,
                             top: `calc(25% - ${stackIndex * 36}px)`,
                         }}
@@ -1841,52 +1875,43 @@ export const SnowWarArenaView: FC = () =>
                     </div>
                 ))}
 
-                {!editing && (
-                    // AIR keeps the room chat input in a game session (RoomChatInputView,
-                    // centred at desktop height - 104, no style menu) and sends its text as
-                    // Game2GameChat. Same skin as the room chat bar; the style button is inert.
+                {!editing && !isHandheld && (
+                    // AIR chatinput_game_window: in a game session the chat is one plain box (border 8, white with
+                    // a dark edge), up to 260 wide, centred 10 px above the bottom, with no style menu, no icons
+                    // and 100 characters at most; its text goes out as Game2GameChat.
                     // Typing does not grab focus here, so the QWEADZXC movement keys keep working.
                     <div className="snowwar-chat-input">
-                        <div className="octane-chat-input-container swf-chat-input relative flex w-full items-center justify-start overflow-visible">
-                            <div aria-hidden="true" className="swf-chat-style-trigger flex items-center select-none">
-                                <svg className="swf-chat-style-arrow shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path d="M19 9l-7 7-7-7" strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} />
-                                </svg>
-                                <div className="swf-chat-style-icon" />
-                            </div>
-                            <div className="flex-1 items-center input-sizer swf-chat-input-sizer" data-value={chatInput}>
-                                <input
-                                    ref={chatInputRef}
-                                    aria-label={localizeWithFallback('widgets.chatinput.default', 'Click here to chat')}
-                                    className="swf-chat-input-field w-full border-none bg-transparent"
-                                    maxLength={100}
-                                    placeholder={localizeWithFallback('widgets.chatinput.default', 'Click here to chat')}
-                                    type="text"
-                                    value={chatInput}
-                                    onChange={event => setChatInput(event.target.value)}
-                                    onKeyDown={event =>
-                                    {
-                                        if ((event.key === 'Enter') || (event.key === 'NumpadEnter'))
-                                        {
-                                            event.preventDefault();
-                                            submitChat();
-                                        }
-                                        else if (event.key === 'Escape')
-                                        {
-                                            event.currentTarget.blur();
-                                        }
-                                    }}
-                                />
-                            </div>
-                        </div>
+                        <input
+                            ref={chatInputRef}
+                            aria-label={localizeWithFallback('widgets.chatinput.default', 'Click here to chat')}
+                            className="snowwar-chat-input__field"
+                            maxLength={100}
+                            placeholder={localizeWithFallback('widgets.chatinput.default', 'Click here to chat')}
+                            type="text"
+                            value={chatInput}
+                            onChange={event => setChatInput(event.target.value)}
+                            onKeyDown={event =>
+                            {
+                                if ((event.key === 'Enter') || (event.key === 'NumpadEnter'))
+                                {
+                                    event.preventDefault();
+                                    submitChat();
+                                }
+                                else if (event.key === 'Escape')
+                                {
+                                    event.currentTarget.blur();
+                                }
+                            }}
+                        />
                     </div>
                 )}
 
-                <div className="snowwar-help">
+                {/* The keys and mouse buttons it lists do not exist on a phone: the HUD's chips say what a tap does. */}
+                {(editing || !isHandheld) && <div className="snowwar-help">
                     {editing
                         ? localizeWithFallback('snowwar.editor.help', 'Editor: click to place • Ctrl/Cmd + drag paints • Shift + drag fills an area • one piece per occupied tile')
                         : localizeWithFallback('snowwar.help', 'Click: walk • Enemy: adaptive throw • Shift: quick • Alt: long lob • Alt+Shift: short lob • Arrows/QWEADZXC: move • Right-click: quick')}
-                </div>
+                </div>}
             </div>
         </NativeTextTree>
     );

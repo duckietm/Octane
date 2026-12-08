@@ -32,6 +32,29 @@ export const getAirTrajectory = (altKey: boolean, shiftKey: boolean, opponent: b
     return opponent ? TRAJECTORY_DEFAULT : null;
 };
 
+/**
+ * What a tap does on a phone, where there is no Shift or Alt: the player picks it with the chips of the phone HUD.
+ * 'walk' is the plain click of the desktop (a tile is walked to, an opponent gets the adaptive throw); the other three
+ * throw at whatever is tapped, as Shift, Alt and Alt+Shift do.
+ */
+export type SnowWarTouchThrowMode = 'walk' | 'quick' | 'lob' | 'short';
+
+export const SNOWWAR_TOUCH_THROW_MODES: { mode: SnowWarTouchThrowMode; nameKey: string; nameFallback: string }[] = [
+    { mode: 'walk', nameKey: 'snowwar.touch.walk', nameFallback: 'Walk' },
+    { mode: 'quick', nameKey: 'snowwar.touch.quick', nameFallback: 'Quick' },
+    { mode: 'short', nameKey: 'snowwar.touch.short', nameFallback: 'Short lob' },
+    { mode: 'lob', nameKey: 'snowwar.touch.lob', nameFallback: 'Long lob' },
+];
+
+/** The trajectory of a tap in a touch mode; null means the tap walks. */
+export const getTouchTrajectory = (mode: SnowWarTouchThrowMode, opponent: boolean): number | null =>
+{
+    if (mode === 'quick') return TRAJECTORY_QUICK;
+    if (mode === 'lob') return TRAJECTORY_LONG_LOB;
+    if (mode === 'short') return TRAJECTORY_SHORT_LOB;
+    return opponent ? TRAJECTORY_DEFAULT : null;
+};
+
 /** Exact isometric direction mapping from AIR's KeyboardControl. */
 export const getKeyboardDirection = (keys: Set<string>): { x: number; y: number } | null =>
 {

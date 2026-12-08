@@ -192,6 +192,7 @@ import './css/handheld/HandheldPlayerWidgets.css';
 import './css/handheld/HandheldRoomTools.css';
 import './css/handheld/HandheldStaffTools.css';
 import './css/handheld/HandheldAbout.css';
+import './css/handheld/HandheldSnowWar.css';
 import './css/common/ClassicScrollbar.css';
 
 document.documentElement.classList.add('has-classic-scrollbar');

@@ -66,6 +66,34 @@ describe('SnowWarResultsView', () =>
         expect(screen.getAllByTestId('avatar').some(node => node.textContent.includes('ch-20000-1'))).toBe(true);
     });
 
+    it('says whether the snowman stood in a cooperative match, without a team winner', () =>
+    {
+        mocks.snowWar.results = {
+            ...mocks.snowWar.results,
+            cooperative: 1,
+            outcome: 1,
+            teams: [
+                { teamId: 0, score: 40, players: [ player(1, 'defender', 40, 8, 4) ] },
+                { teamId: 1, score: 0, players: [] }
+            ],
+            playerWithMostHits: 1,
+            playerWithMostKills: 1
+        };
+        render(<SnowWarResultsView />);
+
+        expect(screen.getByText('The snowman stands. You win!')).toBeTruthy();
+        expect(screen.queryByText('Blue Team wins!')).toBeNull();
+        expect(screen.getAllByText('defender').length).toBeGreaterThan(0);
+    });
+
+    it('says the snowman fell when the cooperative match is lost', () =>
+    {
+        mocks.snowWar.results = { ...mocks.snowWar.results, cooperative: 1, outcome: 2 };
+        render(<SnowWarResultsView />);
+
+        expect(screen.getByText('The snowman fell...')).toBeTruthy();
+    });
+
     it('counts the rematch down and switches to please wait once pressed', () =>
     {
         render(<SnowWarResultsView />);
