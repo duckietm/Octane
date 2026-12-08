@@ -1038,6 +1038,7 @@
     "housekeeping.soundboard.validation.invalid_name": "Gib einen Namen mit bis zu 64 Zeichen ein.",
     "housekeeping.soundboard.validation.invalid_rank": "Der Mindestrang muss eine positive ganze Zahl sein.",
     "housekeeping.soundboard.validation.invalid_url": "Verwende eine relative, HTTP- oder HTTPS-URL mit bis zu 255 Zeichen.",
+    "housekeeping.soundboard.validation.unknown_classname": "Dieser Klassenname steht nicht im Sound-Manifest.",
     "housekeeping.status.dismiss": "Schließen",
     "housekeeping.support.close.abusive": "Missbräuchlich",
     "housekeeping.support.close.resolved": "Gelöst",

@@ -1038,6 +1038,7 @@
     "housekeeping.soundboard.validation.invalid_name": "Voer een naam in van maximaal 64 tekens.",
     "housekeeping.soundboard.validation.invalid_rank": "De minimale rang moet een positief geheel getal zijn.",
     "housekeeping.soundboard.validation.invalid_url": "Gebruik een relatieve, HTTP- of HTTPS-URL van maximaal 255 tekens.",
+    "housekeeping.soundboard.validation.unknown_classname": "Die classname staat niet in het geluidsmanifest.",
     "housekeeping.status.dismiss": "Sluiten",
     "housekeeping.support.close.abusive": "Misbruik",
     "housekeeping.support.close.resolved": "Opgelost",

@@ -338,13 +338,11 @@
     ],
     "audio": [
         {"title":"Radio and soundboard","about":"Radio stations and the soundboard."},
-        {"key":"soundboard.asset.url","comment":"Soundboard clip address, %file% is the file; empty: nitro-assets/sounds/soundboard/%file%.","value":""},
-        {"key":"soundboard.manifest.url","comment":"Address of the sound manifest; empty: nitro-assets/gamedata/SoundData.json.","value":""},
+        {"key":"soundboard.asset.url","comment":"Soundboard clip address, %file% is the file; empty: nitro-assets/sounds/soundboard/%file%. A relative address is read from the page, like the manifest; asset.url is not put in front.","value":""},
+        {"key":"soundboard.manifest.url","comment":"Address of the sound manifest; empty: nitro-assets/gamedata/SoundData.json. The client also carries sounds/soundboard/SoundData.json, which fills in any pad this one lacks.","value":""},
         {"key":"radio_ui.enabled","comment":"Shows the radio player (not on touch devices).","value":false,"runtime":true},
         {"key":"radio.stations.url","comment":"Address of the radio station list; empty: the list bundled with the client.","value":"","replaces":[{"key":"radio.url"}],"runtime":true},
-        {"key":"soundboard.layout.url","comment":"Address of the soundboard pad layout.","value":"configuration/soundboard-layout.jsonc","runtime":true},
-        {"key":"soundboard.sounds.url","comment":"Address of the older soundboard sound list; empty: the list bundled with the client.","value":"","replaces":[{"key":"soundboard.url"}],"runtime":true},
-        {"key":"soundboard.url.prefix","comment":"Base for relative soundboard clip addresses; empty uses asset.url.","value":""}
+        {"key":"soundboard.url.prefix","comment":"Base for a pad given by a relative url instead of a classname; empty uses asset.url.","value":""}
     ],
     "staff": [
         {"title":"Staff tools","about":"Moderation tools and housekeeping."},

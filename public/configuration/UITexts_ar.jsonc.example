@@ -1038,6 +1038,7 @@
     "housekeeping.soundboard.validation.invalid_name": "أدخل اسمًا من 64 حرفًا كحد أقصى.",
     "housekeeping.soundboard.validation.invalid_rank": "يجب أن يكون الحد الأدنى للرتبة عددًا صحيحًا موجبًا.",
     "housekeeping.soundboard.validation.invalid_url": "استخدم رابطًا نسبيًا أو HTTP أو HTTPS من 255 حرفًا كحد أقصى.",
+    "housekeeping.soundboard.validation.unknown_classname": "اسم الفئة هذا غير موجود في قائمة الأصوات.",
     "housekeeping.status.dismiss": "إغلاق",
     "housekeeping.support.close.abusive": "مُسيء",
     "housekeeping.support.close.resolved": "تم الحل",

@@ -1038,6 +1038,7 @@
     "housekeeping.soundboard.validation.invalid_name": "En fazla 64 karakterlik bir ad gir.",
     "housekeeping.soundboard.validation.invalid_rank": "Minimum rütbe pozitif bir tam sayı olmalı.",
     "housekeeping.soundboard.validation.invalid_url": "En fazla 255 karakterlik göreli, HTTP veya HTTPS bir URL kullan.",
+    "housekeeping.soundboard.validation.unknown_classname": "Bu classname ses manifestinde yok.",
     "housekeeping.status.dismiss": "Kapat",
     "housekeeping.support.close.abusive": "Kötüye kullanım",
     "housekeeping.support.close.resolved": "Çözüldü",
