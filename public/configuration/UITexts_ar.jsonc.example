@@ -1431,6 +1431,8 @@
     "navigator.delete.homeroom.body": "تنبيه: هذه غرفتك الرئيسية. إذا حذفتها فلن تكون لديك غرفة رئيسية حتى تختار غرفة أخرى.",
     "navigator.enforcecategory.info": "تحتاج غرفتك إلى فئة حتى يجدها الآخرون. اختر واحدة أدناه.",
     "navigator.enforcecategory.title": "اختر فئة",
+    "navigator.filter.promotion": "ترويج",
+    "navigator.filter.room.description": "الوصف",
     "navigator.flatcategory.global.AGENCIES": "الوكالات",
     "navigator.flatcategory.global.Agencies": "الوكالات",
     "navigator.flatcategory.global.BC": "نادي البنائين",

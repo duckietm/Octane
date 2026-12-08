@@ -1431,6 +1431,8 @@
     "navigator.delete.homeroom.body": "Atención: esta es tu sala de inicio. Si la eliminas, no tendrás sala de inicio hasta que elijas otra.",
     "navigator.enforcecategory.info": "Tu sala necesita una categoría para que otros la encuentren. Elige una abajo.",
     "navigator.enforcecategory.title": "Elige una categoría",
+    "navigator.filter.promotion": "Promoción",
+    "navigator.filter.room.description": "Descripción",
     "navigator.flatcategory.global.AGENCIES": "Agencias",
     "navigator.flatcategory.global.Agencies": "Agencias",
     "navigator.flatcategory.global.BC": "Builders' Club",

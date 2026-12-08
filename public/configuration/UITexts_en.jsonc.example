@@ -1431,6 +1431,8 @@
     "navigator.delete.homeroom.body": "Warning: this is your home room. If you delete it you will have no home room until you choose another.",
     "navigator.enforcecategory.info": "Your room needs a category before others can find it. Pick one below.",
     "navigator.enforcecategory.title": "Choose a category",
+    "navigator.filter.promotion": "Promotion",
+    "navigator.filter.room.description": "Description",
     "navigator.flatcategory.global.AGENCIES": "Agencies",
     "navigator.flatcategory.global.Agencies": "Agencies",
     "navigator.flatcategory.global.BC": "Builders' Club",

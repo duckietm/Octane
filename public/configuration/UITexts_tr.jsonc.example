@@ -1431,6 +1431,8 @@
     "navigator.delete.homeroom.body": "Uyarı: bu senin ana odan. Silersen, başka birini seçene kadar ana odan olmaz.",
     "navigator.enforcecategory.info": "Başkalarının odanı bulabilmesi için bir kategori gerekli. Aşağıdan birini seç.",
     "navigator.enforcecategory.title": "Bir kategori seç",
+    "navigator.filter.promotion": "Tanıtım",
+    "navigator.filter.room.description": "Açıklama",
     "navigator.flatcategory.global.AGENCIES": "Ajanslar",
     "navigator.flatcategory.global.Agencies": "Ajanslar",
     "navigator.flatcategory.global.BC": "Builders Club",

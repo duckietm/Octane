@@ -1431,6 +1431,8 @@
     "navigator.delete.homeroom.body": "Attention : c'est ton appart d'accueil. Si tu le supprimes, tu n'auras plus d'appart d'accueil tant que tu n'en choisis pas un autre.",
     "navigator.enforcecategory.info": "Ton appart a besoin d'une catégorie pour que les autres le trouvent. Choisis-en une ci-dessous.",
     "navigator.enforcecategory.title": "Choisis une catégorie",
+    "navigator.filter.promotion": "Promotion",
+    "navigator.filter.room.description": "Description",
     "navigator.flatcategory.global.AGENCIES": "Agences",
     "navigator.flatcategory.global.Agencies": "Agences",
     "navigator.flatcategory.global.BC": "Builders' Club",

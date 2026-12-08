@@ -1,6 +1,6 @@
 import { useHandheldStore } from '../../state/handheldStore';
 import { GetConfigurationValue } from '../octane/GetConfigurationValue';
-import { HandheldForce, HandheldLayout, parseHandheldForce, resolveHandheldLayout, resolveKeyboardInset } from './handheldLayout';
+import { HandheldForce, HandheldLayout, isMobileUserAgent, parseHandheldForce, resolveHandheldLayout, resolveKeyboardInset } from './handheldLayout';
 
 /** `?handheld=on|off|auto` sets (or clears) a choice that this browser then remembers. */
 export const HANDHELD_QUERY_PARAM = 'handheld';
@@ -66,6 +66,16 @@ const matches = (query: string): boolean => {
     }
 };
 
+const readMobileUserAgent = (): boolean => {
+    try {
+        const hint = (navigator as Navigator & { userAgentData?: { mobile?: boolean } }).userAgentData?.mobile;
+
+        return isMobileUserAgent(navigator.userAgent, hint);
+    } catch {
+        return false;
+    }
+};
+
 export const isTextFieldFocused = (element: Element | null = document.activeElement): boolean => {
     if (!element) return false;
     if (element instanceof HTMLTextAreaElement) return true;
@@ -111,6 +121,7 @@ export const startHandheldWatcher = (): (() => void) => {
             height: window.innerHeight,
             coarsePointer: matches('(pointer: coarse)'),
             finePointerAttached: matches('(any-pointer: fine)'),
+            mobileUserAgent: readMobileUserAgent(),
             enabled,
             forced
         });

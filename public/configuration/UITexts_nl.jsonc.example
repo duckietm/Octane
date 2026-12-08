@@ -1431,6 +1431,8 @@
     "navigator.delete.homeroom.body": "Let op: dit is je thuiskamer. Als je hem verwijdert heb je geen thuiskamer meer totdat je een andere kiest.",
     "navigator.enforcecategory.info": "Je kamer heeft een categorie nodig voordat anderen hem kunnen vinden. Kies er hieronder een.",
     "navigator.enforcecategory.title": "Kies een categorie",
+    "navigator.filter.promotion": "Promotie",
+    "navigator.filter.room.description": "Beschrijving",
     "navigator.flatcategory.global.AGENCIES": "Agentschappen",
     "navigator.flatcategory.global.Agencies": "Bedrijven",
     "navigator.flatcategory.global.BC": "Builders' Club",

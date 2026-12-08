@@ -106,7 +106,7 @@ export const HandheldCatalogLayoutDefaultView: FC<CatalogLayoutProps> = ({ page 
                             {isBadge && <CatalogAddOnBadgeWidgetView className="octane-handheld-shop__badge" />}
                             {isChatStyle && (
                                 <>
-                                    <LayoutChatStyleImageView className="octane-catalog-chat-style-preview" styleId={currentOffer.product.extraParam} />
+                                    <LayoutChatStyleImageView large className="octane-catalog-chat-style-preview" styleId={currentOffer.product.extraParam} />
                                     <CatalogAddOnBadgeWidgetView className="octane-handheld-shop__addon" />
                                 </>
                             )}
