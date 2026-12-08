@@ -1,6 +1,6 @@
 import { createOctaneStore } from '@/state/createOctaneStore';
 
-export const SOUNDBOARD_FEED_LIMIT = 4;
+export const SOUNDBOARD_FEED_LIMIT = 3;
 export const SOUNDBOARD_FEED_DURATION_MS = 4_500;
 
 export interface SoundboardFeedEntry {

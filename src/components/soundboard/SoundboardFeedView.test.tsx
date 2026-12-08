@@ -49,5 +49,13 @@ describe('SoundboardFeedItemView', () => {
 
         expect(screen.getByText('×2')).toBeInTheDocument();
     });
+
+    test('says who played what on one line, with the name and the sound in bold', () => {
+        const { container } = render(<SoundboardFeedItemView entry={pushEntry()} canSilence={false} onSilence={vi.fn()} />);
+        const line = container.querySelector('.soundboard-pill__line');
+
+        expect(line?.textContent).toBe('tester soundboard.feed.played Bell');
+        expect([...(line?.querySelectorAll('strong') ?? [])].map((node) => node.textContent)).toEqual(['tester', 'Bell']);
+    });
 });
 

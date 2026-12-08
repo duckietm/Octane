@@ -7,6 +7,8 @@ import { BaseButton } from '../../common/BaseButton';
 import { Hint } from '../../common/Tooltip';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 
+const SOUND_MARK = '\u0000';
+
 interface SoundboardFeedItemViewProps {
     entry: SoundboardFeedEntry;
     canSilence: boolean;
@@ -22,22 +24,32 @@ export const SoundboardFeedItemView: FC<SoundboardFeedItemViewProps> = ({ entry,
         return () => window.clearTimeout(timer);
     }, [dismiss, entry.key, entry.count]);
 
+    // The sound's name is set apart in bold, so the text is split where the key puts it.
+    const [before = '', after = ''] = LocalizeText('soundboard.feed.played', ['sound'], [SOUND_MARK]).split(SOUND_MARK);
+    const silenceLabel = LocalizeText('soundboard.feed.silence', ['user'], [entry.username]);
+
     return (
         <NativeTextTree>
-            <div className="soundboard-feed__item octane-notification-bubble octane-swf-notification-bubble" role="status" onClick={() => dismiss(entry.key)}>
-                <FaVolumeUp aria-hidden="true" className="soundboard-feed__icon" />
-                {/* Name and sound on their own lines: each is drawn as its own label and needs a width to wrap in. */}
-                <div className="soundboard-feed__text">
-                    <span className="soundboard-feed__user">{entry.username}</span>
-                    <span className="soundboard-feed__sound">{LocalizeText('soundboard.feed.played', ['sound'], [entry.soundName])}</span>
-                </div>
-                {entry.count > 1 && <span className="soundboard-feed__count">{`×${entry.count}`}</span>}
+        <div className="soundboard-pill" role="status" onClick={() => dismiss(entry.key)}>
+            <span aria-hidden="true" className="soundboard-pill__badge">
+                <span className="soundboard-pill__dot">
+                    <FaVolumeUp />
+                </span>
+            </span>
+            <span className="soundboard-pill__body">
+                {/* One line of running text: the name and the sound stay inline, so it can never break letter by letter. */}
+                <span className="soundboard-pill__line">
+                    <strong>{entry.username}</strong> {before}
+                    <strong>{entry.soundName}</strong>
+                    {after}
+                </span>
+                {entry.count > 1 && <span className="soundboard-pill__count">{`×${entry.count}`}</span>}
                 {canSilence && (
-                    <Hint content={LocalizeText('soundboard.feed.silence', ['user'], [entry.username])}>
+                    <Hint content={silenceLabel}>
                         <BaseButton
                             type="button"
-                            className="soundboard-feed__silence"
-                            aria-label={LocalizeText('soundboard.feed.silence', ['user'], [entry.username])}
+                            className="soundboard-pill__silence"
+                            aria-label={silenceLabel}
                             onClick={(event) => {
                                 event.stopPropagation();
                                 onSilence(entry.userId);
@@ -48,13 +60,14 @@ export const SoundboardFeedItemView: FC<SoundboardFeedItemViewProps> = ({ entry,
                         </BaseButton>
                     </Hint>
                 )}
-                <span key={entry.count} aria-hidden="true" className="soundboard-feed__timer" style={{ animationDuration: `${SOUNDBOARD_FEED_DURATION_MS}ms` }} />
-            </div>
+            </span>
+            <span key={entry.count} aria-hidden="true" className="soundboard-pill__timer" style={{ animationDuration: `${SOUNDBOARD_FEED_DURATION_MS}ms` }} />
+        </div>
         </NativeTextTree>
     );
 };
 
-/** Who played what, stacked at the side of the room instead of in room chat. */
+/** Who played what, as one-line pills at the top of the notification stack instead of in room chat. */
 export const SoundboardFeedView: FC<{}> = () => {
     const entries = useSoundboardFeedStore((state) => state.entries);
     const { silenceUser } = useSoundboard('silenceUser');

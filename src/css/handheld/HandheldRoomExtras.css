@@ -1088,55 +1088,44 @@
     background: var(--hh-on-dark);
 }
 
-/* The feed in the right column: the AIR notification bubble of the column (its skin is NotificationCenterView.css'),
-   wider for a name and a sound on one line, at a readable size, with a 44 px silence button. */
-:root[data-handheld] .octane-right-side .soundboard-feed {
+/* The soundboard pills in the notification stack: the same one-line look, at a readable size; the silence button is
+   always there (no hover on a phone) and has a 44 px hit area. */
+:root[data-handheld] .soundboard-feed {
     gap: 6px;
 }
 
-:root[data-handheld] .octane-right-side .soundboard-feed .soundboard-feed__item {
-    box-sizing: border-box;
-    width: min(260px, calc(100vw - 72px));
+:root[data-handheld] .soundboard-pill {
+    height: 34px;
     max-width: min(300px, calc(100vw - 72px));
-    min-height: var(--hh-touch);
-    gap: var(--hh-space-2);
-    transition: opacity var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld] .octane-right-side .soundboard-feed :is(.soundboard-feed__user, .soundboard-feed__sound) {
+:root[data-handheld] .soundboard-pill__badge {
+    width: 34px;
+}
+
+:root[data-handheld] .soundboard-pill__dot {
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+}
+
+:root[data-handheld] .soundboard-pill__body {
     font-size: var(--hh-size-m);
     line-height: 17px;
 }
 
-:root[data-handheld] .octane-right-side .soundboard-feed .soundboard-feed__user {
-    font-family: var(--hh-font-bold);
-}
-
-:root[data-handheld] .octane-right-side .soundboard-feed .soundboard-feed__icon {
-    width: 16px;
-    height: 16px;
-    color: var(--hh-air-select);
-}
-
-:root[data-handheld] .octane-right-side .soundboard-feed .soundboard-feed__silence {
+:root[data-handheld] .soundboard-pill__silence {
     position: relative;
-    width: 36px;
-    height: 36px;
-    min-height: 36px;
-    padding: 0;
-    font-size: var(--hh-size-l);
-    opacity: 1;
+    display: flex;
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
 }
 
-:root[data-handheld] .octane-right-side .soundboard-feed .soundboard-feed__silence::after {
+:root[data-handheld] .soundboard-pill__silence::after {
     content: "";
     position: absolute;
-    inset: -4px;
-}
-
-:root[data-handheld] .octane-right-side .soundboard-feed .soundboard-feed__timer {
-    border-radius: var(--hh-radius-pill);
-    background: var(--hh-air-select);
+    inset: -9px;
 }
 
 /* ---------------------------------------------------------------- rare values */
