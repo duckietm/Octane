@@ -7,13 +7,19 @@ import {
     SNOWWAR_EVENT_LAUNCH_SNOWBALL,
     SNOWWAR_EVENT_MACHINE_TRANSFER,
     SNOWWAR_EVENT_MOVE,
+    SNOWWAR_EVENT_PVE_BOT_REMOVED,
+    SNOWWAR_EVENT_PVE_BOT_SPAWN,
+    SNOWWAR_EVENT_PVE_STATUS,
     SNOWWAR_EVENT_RAY_GUN_BURST,
     SNOWWAR_EVENT_STUN,
     SNOWWAR_EVENT_TREE_HIT,
     SNOWWAR_OBJECT_AVATAR,
     SNOWWAR_OBJECT_MACHINE,
     SNOWWAR_OBJECT_PILE,
+    SNOWWAR_OBJECT_SNOWMAN,
     SNOWWAR_OBJECT_TREE,
+    SNOWWAR_PVE_LOSS,
+    SNOWWAR_PVE_RUNNING,
     SNOWWAR_STATE_CREATING,
     SNOWWAR_STATE_INVINCIBLE,
     SNOWWAR_STATE_NORMAL,
@@ -443,5 +449,75 @@ describe('SnowWarSimulation', () =>
     {
         sim.removeAvatarAfterBuffer(2);
         expect(sim.avatars.has(2)).toBe(false);
+    });
+
+    describe('cooperative snowman defence', () =>
+    {
+        const snowmanObject = {
+            objectType: SNOWWAR_OBJECT_SNOWMAN,
+            objectId: 70,
+            worldX: tileToWorld(7),
+            worldY: tileToWorld(7),
+            rotation: 4,
+            maxHitPoints: 25,
+            hitPoints: 25,
+            wave: 0,
+            totalWaves: 5,
+            enemiesRemaining: 0,
+            outcome: SNOWWAR_PVE_RUNNING,
+        };
+
+        const botSpawn = (objectId: number): SnowWarSimEvent => ({
+            ...event(SNOWWAR_EVENT_PVE_BOT_SPAWN, objectId, tileToWorld(12), tileToWorld(3)),
+            bot: { userId: -1001, teamId: 1, rotation: 2, health: 2, snowballCount: 5, name: 'bot', figure: 'hd-180-1', gender: 'M' },
+        });
+
+        it('has no snowman in a team match', () =>
+        {
+            expect(sim.snowman).toBeNull();
+        });
+
+        it('reads the snowman from the full status', () =>
+        {
+            sim.applyFullStatus([ avatarObject(1, 100, 5, 5), snowmanObject ]);
+
+            expect(sim.snowman).toMatchObject({ objectId: 70, tileX: 7, tileY: 7, hitPoints: 25, maxHitPoints: 25, totalWaves: 5, outcome: SNOWWAR_PVE_RUNNING });
+        });
+
+        it('follows the wave, the enemies left, the health and the outcome', () =>
+        {
+            sim.applyFullStatus([ avatarObject(1, 100, 5, 5), snowmanObject ]);
+            applyTick([ { ...event(SNOWWAR_EVENT_PVE_STATUS, 24, 25, 1, 5, 3), p6: SNOWWAR_PVE_RUNNING } ]);
+            expect(sim.snowman).toMatchObject({ hitPoints: 24, wave: 1, enemiesRemaining: 3, outcome: SNOWWAR_PVE_RUNNING });
+
+            applyTick([ { ...event(SNOWWAR_EVENT_PVE_STATUS, 0, 25, 1, 5, 2), p6: SNOWWAR_PVE_LOSS } ]);
+            expect(sim.snowman).toMatchObject({ hitPoints: 0, outcome: SNOWWAR_PVE_LOSS });
+        });
+
+        it('ignores a status event without a snowman', () =>
+        {
+            applyTick([ { ...event(SNOWWAR_EVENT_PVE_STATUS, 3, 25, 1, 5, 3), p6: SNOWWAR_PVE_RUNNING } ]);
+            expect(sim.snowman).toBeNull();
+        });
+
+        it('adds a bot when it spawns and takes it away when it is removed', () =>
+        {
+            sim.applyFullStatus([ avatarObject(1, 100, 5, 5), snowmanObject ]);
+            applyTick([ botSpawn(90) ]);
+
+            expect(sim.avatars.get(90)).toMatchObject({ userId: -1001, teamId: 1, isBot: true, tileX: 12, tileY: 3, health: 2 });
+
+            applyTick([ event(SNOWWAR_EVENT_PVE_BOT_REMOVED, 90) ]);
+            expect(sim.avatars.has(90)).toBe(false);
+            expect(sim.avatars.has(1)).toBe(true);
+        });
+
+        it('forgets the snowman when a team match follows', () =>
+        {
+            sim.applyFullStatus([ avatarObject(1, 100, 5, 5), snowmanObject ]);
+            sim.applyFullStatus([ avatarObject(1, 100, 5, 5) ]);
+
+            expect(sim.snowman).toBeNull();
+        });
     });
 });
