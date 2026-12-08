@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { normalizeSoundboardManifest } from './soundboardManifest';
+import { EMPTY_SOUNDBOARD_MANIFEST, mergeSoundboardManifests, normalizeSoundboardManifest, withFileTemplate } from './soundboardManifest';
 import { soundboardPlayOptions } from './soundboardPresentation';
 
 const manifestOf = (...pads: Record<string, unknown>[]) =>
@@ -30,5 +30,38 @@ describe('soundboard play options', () => {
         expect(soundboardPlayOptions({ group: '', gain: 1 })).toEqual({ group: undefined, gain: 1 });
         expect(soundboardPlayOptions(undefined)).toBeUndefined();
         expect(soundboardPlayOptions(null)).toBeUndefined();
+    });
+});
+
+describe('merging the hotel manifest with the bundled one', () => {
+    const hotel = normalizeSoundboardManifest({
+        categories: [{ id: 'fx', label: 'Hotel FX' }],
+        soundboard: [{ classname: 'bong', file: 'hotel-bong.ogg', category: 'fx' }]
+    });
+    const bundled = withFileTemplate(
+        normalizeSoundboardManifest({
+            categories: [{ id: 'fx', label: 'Effects' }, { id: 'reactions', label: 'Reactions' }],
+            soundboard: [
+                { classname: 'bong', file: 'bong.ogg' },
+                { classname: 'applauso', file: 'applauso.mp3' }
+            ]
+        }),
+        'sounds/soundboard/%file%'
+    );
+
+    it('keeps what the hotel defines and fills in only what it lacks', () => {
+        const merged = mergeSoundboardManifests(hotel, bundled);
+
+        expect(merged.byClassname.get('bong')).toMatchObject({ file: 'hotel-bong.ogg' });
+        expect(merged.byClassname.get('bong')?.fileTemplate).toBeUndefined();
+        expect(merged.byClassname.get('applauso')).toMatchObject({ file: 'applauso.mp3', fileTemplate: 'sounds/soundboard/%file%' });
+        expect(merged.categories).toEqual([
+            { id: 'fx', label: 'Hotel FX' },
+            { id: 'reactions', label: 'Reactions' }
+        ]);
+    });
+
+    it('is the bundled manifest alone when the hotel has none', () => {
+        expect([...mergeSoundboardManifests(EMPTY_SOUNDBOARD_MANIFEST, bundled).byClassname.keys()]).toEqual(['bong', 'applauso']);
     });
 });

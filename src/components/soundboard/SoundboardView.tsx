@@ -306,7 +306,8 @@ export const SoundboardView: FC<{}> = () => {
         isCoolingDown,
         cooldownRemainingSeconds,
         cooldownTotalSeconds,
-        padCooldownSeconds,
+        padCooldowns,
+        requestedRoomMode,
         play,
         preview,
         stopAll,
@@ -328,7 +329,8 @@ export const SoundboardView: FC<{}> = () => {
         'isCoolingDown',
         'cooldownRemainingSeconds',
         'cooldownTotalSeconds',
-        'padCooldownSeconds',
+        'padCooldowns',
+        'requestedRoomMode',
         'play',
         'preview',
         'stopAll',
@@ -429,7 +431,7 @@ export const SoundboardView: FC<{}> = () => {
             );
             break;
         case 'room':
-            body = <SoundboardRoomModeView roomMode={roomMode} onRoomMode={setRoomMode} />;
+            body = <SoundboardRoomModeView roomMode={requestedRoomMode ?? roomMode} onRoomMode={setRoomMode} />;
             break;
         default:
             body = (
@@ -442,7 +444,7 @@ export const SoundboardView: FC<{}> = () => {
                     cooldownRemainingSeconds={cooldownRemainingSeconds}
                     cooldownTotalSeconds={cooldownTotalSeconds}
                     playingSoundId={playingSoundId}
-                    padCooldownSeconds={padCooldownSeconds}
+                    padCooldownSeconds={padCooldowns}
                     silencedCount={silencedUserIds.length}
                     rightsOnly={roomMode === 2}
                     onPlay={play}

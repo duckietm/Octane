@@ -1,12 +1,13 @@
 /* @vitest-environment jsdom */
 
 import { SoundboardPlayDeniedEvent, SoundboardPlayEvent, SoundboardSettingsEvent } from '@octane/renderer';
-import { act, renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { NotificationBubbleType } from '../../api/notification/NotificationBubbleType';
 import { useSoundboardActivityStore } from './soundboardActivityStore';
 import { useSoundboardFeedStore } from './soundboardFeedStore';
-import { useSoundboardState } from './useSoundboard';
+import { normalizeSoundboardManifest } from './soundboardManifest';
+import { ROOM_MODE_MIN_INTERVAL_MS, useSoundboardState } from './useSoundboard';
 
 const mocks = vi.hoisted(() => ({
     handlers: new Map<unknown, (event: any) => void>(),
@@ -108,6 +109,33 @@ describe('useSoundboardState', () => {
         expect(mocks.showSingleBubble).toHaveBeenCalledWith(expect.stringContaining('12'), NotificationBubbleType.SOUNDBOARD);
     });
 
+    it('locks only the pad its own cooldown holds, until the catalog comes again', () => {
+        const { result } = renderHook(() => useSoundboardState());
+
+        act(() => result.current.play({ id: 7 } as any));
+        act(() =>
+            mocks.handlers.get(SoundboardPlayDeniedEvent)?.({
+                getParser: () => ({ reason: 5, remainingSeconds: 20 })
+            })
+        );
+
+        expect(result.current.padCooldowns).toEqual({ 7: 20 });
+        expect(result.current.isCoolingDown).toBe(false);
+
+        mocks.sendMessage.mockClear();
+        act(() => result.current.play({ id: 7 } as any));
+        act(() => result.current.play({ id: 8 } as any));
+        expect(mocks.sendMessage).toHaveBeenCalledTimes(1);
+        expect((mocks.sendMessage.mock.calls[0][0] as any).id).toBe(8);
+
+        act(() =>
+            mocks.handlers.get(SoundboardSettingsEvent)?.({
+                getParser: () => ({ enabled: true, roomMode: 1, cooldownSeconds: 0, sounds: [] })
+            })
+        );
+        expect(result.current.padCooldowns).toEqual({});
+    });
+
     it('sends refresh and play composers when allowed', () => {
         const { result } = renderHook(() => useSoundboardState());
 
@@ -137,13 +165,40 @@ describe('useSoundboardState', () => {
             expect(result.current.enabled).toBe(false);
         });
 
-        it('sends the chosen mode to the server', () => {
+        it('sends the chosen mode and keeps the room on the mode the server reports', () => {
             const { result } = renderHook(() => useSoundboardState());
+            settings(1);
 
             act(() => result.current.setRoomMode(2));
 
-            expect(result.current.roomMode).toBe(2);
             expect((mocks.sendMessage.mock.calls[0][0] as any).mode).toBe(2);
+            expect(result.current.roomMode).toBe(1);
+            expect(result.current.requestedRoomMode).toBe(2);
+
+            // Refused: the server answers with the mode that holds, and nobody is told it changed.
+            settings(1);
+            expect(result.current.roomMode).toBe(1);
+            expect(result.current.requestedRoomMode).toBeNull();
+            expect(mocks.showSingleBubble).not.toHaveBeenCalled();
+        });
+
+        it('spaces out quick changes and sends only the last one', () => {
+            vi.useFakeTimers();
+            try {
+                const { result } = renderHook(() => useSoundboardState());
+
+                act(() => result.current.setRoomMode(2));
+                act(() => result.current.setRoomMode(0));
+                act(() => result.current.setRoomMode(1));
+                expect(mocks.sendMessage).toHaveBeenCalledTimes(1);
+                expect(result.current.requestedRoomMode).toBe(1);
+
+                act(() => vi.advanceTimersByTime(ROOM_MODE_MIN_INTERVAL_MS));
+                expect(mocks.sendMessage).toHaveBeenCalledTimes(2);
+                expect((mocks.sendMessage.mock.calls[1][0] as any).mode).toBe(1);
+            } finally {
+                vi.useRealTimers();
+            }
         });
 
         it('tells the player when somebody else changes it, but not on the first packet or on their own change', () => {
@@ -180,27 +235,27 @@ describe('useSoundboardState', () => {
         });
     });
 
-    it('keeps the JSON and JSONC catalog fallback local-only', async () => {
-        mocks.loadGamedata.mockImplementation(async (url: string) =>
-            url.includes('layout')
-                ? {}
-                : {
-                      sounds: [{ id: 11, name: 'Local click', url: 'sounds/soundboard/click.ogg' }]
-                  }
-        );
-        const { result } = renderHook(() => useSoundboardState());
+    it('shows only the pads the server sends, presented from the manifest, and fetches no other list', () => {
+        mocks.manifest = normalizeSoundboardManifest({
+            categories: [{ id: 'fx', label: 'Effects' }],
+            soundboard: [{ classname: 'bong', file: 'bong.ogg', category: 'fx', tone: 'gold' }]
+        });
 
-        act(() =>
-            mocks.handlers.get(SoundboardSettingsEvent)?.({
-                getParser: () => ({ enabled: true, roomMode: 1, cooldownSeconds: 30, sounds: [] })
-            })
-        );
+        try {
+            const { result } = renderHook(() => useSoundboardState());
 
-        await waitFor(() => expect(result.current.sounds).toEqual([expect.objectContaining({ id: 11, name: 'Local click', local: true })]));
-        act(() => result.current.play(result.current.sounds[0]));
+            act(() =>
+                mocks.handlers.get(SoundboardSettingsEvent)?.({
+                    getParser: () => ({ enabled: true, roomMode: 1, cooldownSeconds: 30, sounds: [{ id: 4, name: 'Bong', url: '', classname: 'bong' }] })
+                })
+            );
 
-        expect(mocks.playSoundboard).toHaveBeenCalledWith('sounds/soundboard/click.ogg', { gain: 1 });
-        expect(mocks.sendMessage).toHaveBeenCalledTimes(0);
+            expect(result.current.sounds).toEqual([expect.objectContaining({ id: 4, name: 'Bong', categoryId: 'fx', tone: 'gold' })]);
+            expect(result.current.categories).toEqual([{ id: 'fx', label: 'Effects' }]);
+            expect(mocks.loadGamedata).not.toHaveBeenCalled();
+        } finally {
+            mocks.manifest = { categories: [], byClassname: new Map() };
+        }
     });
 
     describe('a play announced by the server', () => {
@@ -262,27 +317,9 @@ describe('useSoundboardState', () => {
     });
 
     describe('the upgraded panel', () => {
-        it('holds the pad the server refused for its own cooldown, and only that pad', () => {
-            const { result } = renderHook(() => useSoundboardState());
-
-            act(() => result.current.play({ id: 7 } as any));
-            act(() => mocks.handlers.get(SoundboardPlayDeniedEvent)?.({ getParser: () => ({ reason: 5, remainingSeconds: 8 }) }));
-
-            expect(result.current.padCooldownSeconds).toEqual({ 7: 8 });
-
-            mocks.sendMessage.mockClear();
-            act(() => result.current.play({ id: 7 } as any));
-            expect(mocks.sendMessage).not.toHaveBeenCalled();
-
-            act(() => result.current.play({ id: 8 } as any));
-            expect((mocks.sendMessage.mock.calls[0][0] as any).id).toBe(8);
-
-            act(() => result.current.reset());
-            expect(result.current.padCooldownSeconds).toEqual({});
-        });
-
         it('keeps who played what for the activity tab and clears it on leaving the room', () => {
             const { result } = renderHook(() => useSoundboardState());
+            act(() => useSoundboardActivityStore.getState().clear());
 
             act(() =>
                 mocks.handlers.get(SoundboardPlayEvent)?.({

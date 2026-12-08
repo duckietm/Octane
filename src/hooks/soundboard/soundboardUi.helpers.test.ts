@@ -1,14 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import {
-    formatSoundboardSeconds,
-    getPadCooldownSeconds,
-    getRemainingCooldownSeconds,
-    holdPad,
-    pruneExpiredPadCooldowns,
-    shouldStartOwnCooldown
-} from './soundboardUi.helpers';
+import { formatSoundboardSeconds, getRemainingCooldownSeconds, remainingPadCooldowns, shouldStartOwnCooldown } from './soundboardUi.helpers';
 
 describe('soundboard UI helpers', () => {
     it('does not duplicate the external snapshot inside the singleton source', () => {
@@ -36,22 +29,17 @@ describe('soundboard UI helpers', () => {
     it('does not start a zero-second cooldown', () => {
         expect(shouldStartOwnCooldown(42, 42, 0)).toBe(false);
     });
+});
 
-    it('holds one pad and counts its time down', () => {
-        const held = holdPad({}, 7, 30, 1_000);
+describe('remainingPadCooldowns', () => {
+    it('reports the seconds left per pad and forgets the pads whose wait ended', () => {
+        const until = new Map([
+            [7, 10_500],
+            [8, 2_000]
+        ]);
 
-        expect(getPadCooldownSeconds(held, 7, 1_000)).toBe(30);
-        expect(getPadCooldownSeconds(held, 7, 30_500)).toBe(1);
-        expect(getPadCooldownSeconds(held, 8, 1_000)).toBe(0);
-        expect(holdPad(held, 0, 30, 1_000)).toBe(held);
-        expect(holdPad(held, 9, 0, 1_000)).toBe(held);
-    });
-
-    it('drops only the holds that ran out, and keeps the same object when none did', () => {
-        const held = { 7: 5_000, 8: 50_000 };
-
-        expect(pruneExpiredPadCooldowns(held, 1_000)).toBe(held);
-        expect(pruneExpiredPadCooldowns(held, 6_000)).toEqual({ 8: 50_000 });
+        expect(remainingPadCooldowns(until, 3_000)).toEqual({ 7: 8 });
+        expect([...until.keys()]).toEqual([7]);
     });
 
     it('formats the time left of a pad', () => {
@@ -60,4 +48,3 @@ describe('soundboard UI helpers', () => {
         expect(formatSoundboardSeconds(3_600)).toBe('1:00:00');
     });
 });
-

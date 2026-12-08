@@ -49,6 +49,7 @@ vi.mock('../../../../api', () => ({
 }));
 
 vi.mock('../../../../hooks', () => ({
+    SOUNDBOARD_CATALOG_NO_ANSWER_CODE: -1,
     useSoundboardCatalog: () => ({
         sounds: mocks.sounds,
         lastResult: mocks.lastResult,
@@ -108,7 +109,7 @@ describe('HousekeepingSoundboardTab', () => {
         expect(mocks.upsert).toHaveBeenCalledWith(expect.objectContaining({ id: 0, name: 'Fanfara', enabled: true }));
     });
 
-    it('suggests the known class names but keeps whatever is typed', () => {
+    it('suggests the known class names and refuses one the manifest lacks', () => {
         render(<HousekeepingSoundboardTab />);
         fireEvent.click(screen.getByRole('button', { name: 'New sound' }));
         fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), { target: { value: 'Fanfara' } });
@@ -123,9 +124,40 @@ describe('HousekeepingSoundboardTab', () => {
         fireEvent.change(classname, { target: { value: 'my_own_class' } });
         expect(classname).toHaveValue('my_own_class');
         expect(screen.queryAllByRole('option')).toHaveLength(0);
+        expect(screen.getByRole('alert')).toHaveTextContent('housekeeping.soundboard.validation.unknown_classname');
 
         fireEvent.click(screen.getByRole('button', { name: 'Save sound' }));
-        expect(mocks.upsert).toHaveBeenCalledWith(expect.objectContaining({ classname: 'my_own_class' }));
+        expect(mocks.upsert).not.toHaveBeenCalled();
+
+        fireEvent.change(classname, { target: { value: 'snd_b' } });
+        fireEvent.click(screen.getByRole('option', { name: 'snd_beta' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Save sound' }));
+        expect(mocks.upsert).toHaveBeenCalledWith(expect.objectContaining({ classname: 'snd_beta' }));
+    });
+
+    it('says the server did not answer instead of blaming the database', () => {
+        mocks.lastResult = { operation: 1, resultCode: -1, soundId: 0 };
+        render(<HousekeepingSoundboardTab />);
+
+        expect(screen.getByRole('status')).toHaveTextContent('housekeeping.soundboard.result.no_answer');
+    });
+
+    it('keeps an order not saved yet when the catalog comes again', () => {
+        const view = render(<HousekeepingSoundboardTab />);
+        fireEvent.click(within(screen.getByTestId('soundboard-catalog-row-7')).getByRole('button', { name: 'Move down Campanella' }));
+
+        const original = mocks.sounds;
+        mocks.sounds = [...original, { id: 20, name: 'Gong', url: '/gong.mp3', enabled: true, sortOrder: 30, minRank: 1, cooldownSeconds: 0 }];
+
+        try {
+            view.rerender(<HousekeepingSoundboardTab />);
+
+            const rows = screen.getAllByTestId(/soundboard-catalog-row-/).map((row) => row.dataset.testid);
+            expect(rows).toEqual(['soundboard-catalog-row-12', 'soundboard-catalog-row-7', 'soundboard-catalog-row-20']);
+            expect(screen.getByRole('button', { name: 'Save order' })).toBeEnabled();
+        } finally {
+            mocks.sounds = original;
+        }
     });
 
     it('adopts the server id after creation so a second save updates the same sound', () => {

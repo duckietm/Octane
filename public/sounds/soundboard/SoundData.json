@@ -1,0 +1,179 @@
+{
+    "categories": [
+        {
+            "id": "reactions",
+            "label": "Reactions"
+        },
+        {
+            "id": "effects",
+            "label": "Effects"
+        }
+    ],
+    "soundboard": [
+        {
+            "classname": "applauso",
+            "name": "Applauso",
+            "file": "applauso.mp3",
+            "category": "reactions",
+            "tone": "green",
+            "keywords": [
+                "clap",
+                "cheer"
+            ]
+        },
+        {
+            "classname": "bong",
+            "name": "Bong",
+            "file": "bong.ogg",
+            "category": "effects",
+            "tone": "gold",
+            "keywords": [
+                "bong",
+                "chime"
+            ]
+        },
+        {
+            "classname": "campanella",
+            "name": "Campanella",
+            "file": "campanella.mp3",
+            "category": "effects",
+            "tone": "gold",
+            "keywords": [
+                "bell",
+                "ding"
+            ]
+        },
+        {
+            "classname": "click",
+            "name": "Click",
+            "file": "click.ogg",
+            "category": "effects",
+            "tone": "blue",
+            "keywords": [
+                "click",
+                "button"
+            ]
+        },
+        {
+            "classname": "close",
+            "name": "Chiusura",
+            "file": "close.ogg",
+            "category": "effects",
+            "tone": "gold",
+            "keywords": [
+                "close",
+                "dismiss"
+            ]
+        },
+        {
+            "classname": "confirmation",
+            "name": "Conferma",
+            "file": "confirmation.ogg",
+            "category": "reactions",
+            "tone": "green",
+            "keywords": [
+                "confirm",
+                "success"
+            ]
+        },
+        {
+            "classname": "error",
+            "name": "Errore",
+            "file": "error.ogg",
+            "category": "reactions",
+            "tone": "purple",
+            "keywords": [
+                "error",
+                "wrong"
+            ]
+        },
+        {
+            "classname": "glass",
+            "name": "Vetro",
+            "file": "glass.ogg",
+            "category": "effects",
+            "tone": "blue",
+            "keywords": [
+                "glass",
+                "crystal"
+            ]
+        },
+        {
+            "classname": "glitch",
+            "name": "Glitch",
+            "file": "glitch.ogg",
+            "category": "effects",
+            "tone": "purple",
+            "keywords": [
+                "glitch",
+                "digital"
+            ]
+        },
+        {
+            "classname": "open",
+            "name": "Apertura",
+            "file": "open.ogg",
+            "category": "effects",
+            "tone": "green",
+            "keywords": [
+                "open",
+                "appear"
+            ]
+        },
+        {
+            "classname": "pluck",
+            "name": "Pizzico",
+            "file": "pluck.ogg",
+            "category": "effects",
+            "tone": "blue",
+            "keywords": [
+                "pluck",
+                "string"
+            ]
+        },
+        {
+            "classname": "question",
+            "name": "Domanda",
+            "file": "question.ogg",
+            "category": "reactions",
+            "tone": "purple",
+            "keywords": [
+                "question",
+                "doubt"
+            ]
+        },
+        {
+            "classname": "select",
+            "name": "Selezione",
+            "file": "select.ogg",
+            "category": "effects",
+            "tone": "green",
+            "keywords": [
+                "select",
+                "choose"
+            ]
+        },
+        {
+            "classname": "switch",
+            "name": "Interruttore",
+            "file": "switch.ogg",
+            "category": "effects",
+            "tone": "gold",
+            "keywords": [
+                "switch",
+                "toggle"
+            ]
+        },
+        {
+            "classname": "tick",
+            "name": "Tic",
+            "file": "tick.ogg",
+            "category": "effects",
+            "tone": "blue",
+            "keywords": [
+                "tick",
+                "clock"
+            ]
+        }
+    ]
+}
