@@ -9,7 +9,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';
-import { SoundboardCatalogDraft } from './soundboardCatalogState';
+import { SOUNDBOARD_CATALOG_NO_ANSWER_CODE, SoundboardCatalogDraft } from './soundboardCatalogState';
 
 export interface SoundboardCatalogOperationResult {
     operation: number;
@@ -20,7 +20,7 @@ export interface SoundboardCatalogOperationResult {
 // The server drops a packet that arrives too soon after the last one without answering,
 // so a pending operation has to give up on its own or the panel stays locked.
 export const SOUNDBOARD_CATALOG_TIMEOUT_MS = 8_000;
-export const SOUNDBOARD_CATALOG_NO_ANSWER_CODE = -1;
+export { SOUNDBOARD_CATALOG_NO_ANSWER_CODE };
 
 export const useSoundboardCatalog = () => {
     const [sounds, setSounds] = useState<ISoundboardCatalogSound[]>([]);

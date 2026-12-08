@@ -23,6 +23,9 @@ export interface SoundboardCatalogDraft {
 
 export const MAX_PAD_COOLDOWN_SECONDS = 3600;
 
+/** The result code a catalog operation gets when the server never answered it (see useSoundboardCatalog). */
+export const SOUNDBOARD_CATALOG_NO_ANSWER_CODE = -1;
+
 export interface SoundboardCatalogValidation {
     valid: boolean;
     errors: Partial<

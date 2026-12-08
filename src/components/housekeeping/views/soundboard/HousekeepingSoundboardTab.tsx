@@ -8,6 +8,7 @@ import {
     reorderCatalog,
     SoundboardCatalogDraft,
     SoundboardCatalogFilter,
+    SOUNDBOARD_CATALOG_NO_ANSWER_CODE,
     validateCatalogDraft
 } from '../../../../hooks/soundboard/soundboardCatalogState';
 import { resolveSoundboardSoundUrl } from '../../../../hooks/soundboard/soundboardUrl';
@@ -111,7 +112,12 @@ export const HousekeepingSoundboardTab: FC = () => {
         setDraggedId(null);
     };
 
-    const resultKey = lastResult ? (RESULT_KEYS[lastResult.resultCode] ?? 'persistence_failure') : null;
+    // An operation the server never answered (it drops packets sent too fast) is not a failed save: say so.
+    const resultKey = !lastResult
+        ? null
+        : lastResult.resultCode === SOUNDBOARD_CATALOG_NO_ANSWER_CODE
+          ? 'no_answer'
+          : (RESULT_KEYS[lastResult.resultCode] ?? 'persistence_failure');
 
     return (
         <NativeTextTree>
