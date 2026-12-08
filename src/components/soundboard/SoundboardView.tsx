@@ -1,28 +1,33 @@
 import { Progress } from '@base-ui/react/progress';
 import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, useEffect, useMemo, useRef, useState } from 'react';
+import { FC, ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import { FaChevronLeft, FaChevronRight, FaSearch } from 'react-icons/fa';
 import { LocalizeText } from '../../api';
-import { useSoundboard } from '../../hooks';
-import { isTextEntryTarget } from '../../hooks/rooms/useRoomKeyboardMovement';
-import { useSoundboardFeedStore } from '../../hooks/soundboard/soundboardFeedStore';
-import {
-    DisplaySoundboardSound,
-    filterSoundboardSounds,
-    SoundboardCategory
-} from '../../hooks/soundboard/soundboardPresentation';
-import { OctaneCard } from '../../layout';
-import { SoundboardPadView } from './SoundboardPadView';
-import { SoundboardShelfView } from './SoundboardShelfView';
+import { OctaneCardTabsItemView, OctaneCardTabsView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { ToggleButton } from '../../common/ToggleButton';
+import { useActiveRoomSessionSnapshot, useHasPermission, useSoundboard, useSoundboardVolume, useUserDataSnapshot } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { isTextEntryTarget } from '../../hooks/rooms/useRoomKeyboardMovement';
+import { useSoundboardActivityStore } from '../../hooks/soundboard/soundboardActivityStore';
+import { useSoundboardFeedStore } from '../../hooks/soundboard/soundboardFeedStore';
+import { DisplaySoundboardSound, filterSoundboardSounds, SoundboardCategory } from '../../hooks/soundboard/soundboardPresentation';
+import { OctaneCard } from '../../layout';
 import { HandheldSoundboardContentView, HandheldSoundboardView } from './HandheldSoundboardView';
+import { SoundboardActivityView } from './SoundboardActivityView';
+import { SoundboardMixerView } from './SoundboardMixerView';
+import { SoundboardPadView } from './SoundboardPadView';
+import { SoundboardRoomModeView } from './SoundboardRoomModeView';
+import { SoundboardShelfView } from './SoundboardShelfView';
 
 const PAGE_SIZE = 10;
 const PLAYING_MS = 1_500;
 const SHELF_SIZE = 6;
 
 const isTypingTarget = isTextEntryTarget;
+
+type SoundboardTab = 'pads' | 'activity' | 'room';
 
 interface SoundboardContentViewProps {
     sounds: DisplaySoundboardSound[];
@@ -33,12 +38,17 @@ interface SoundboardContentViewProps {
     cooldownRemainingSeconds?: number;
     cooldownTotalSeconds?: number;
     playingSoundId?: number | null;
+    /** Seconds left per pad held by its own cooldown, by sound id. */
+    padCooldownSeconds?: Readonly<Record<number, number>>;
     silencedCount?: number;
     rightsOnly?: boolean;
     onPlay: (sound: DisplaySoundboardSound) => void;
+    onPreview?: (sound: DisplaySoundboardSound) => void;
     onToggleFavorite?: (sound: DisplaySoundboardSound) => void;
     onRestoreSilenced?: () => void;
 }
+
+const NO_HELD_PADS: Readonly<Record<number, number>> = Object.freeze({});
 
 export const SoundboardContentView: FC<SoundboardContentViewProps> = ({
     sounds,
@@ -49,9 +59,11 @@ export const SoundboardContentView: FC<SoundboardContentViewProps> = ({
     cooldownRemainingSeconds = 0,
     cooldownTotalSeconds = 0,
     playingSoundId = null,
+    padCooldownSeconds = NO_HELD_PADS,
     silencedCount = 0,
     rightsOnly = false,
     onPlay,
+    onPreview,
     onToggleFavorite,
     onRestoreSilenced
 }) => {
@@ -90,6 +102,8 @@ export const SoundboardContentView: FC<SoundboardContentViewProps> = ({
 
     // Shortcuts while the panel is open: 1-9 and 0 play the visible pads, arrows page, "/" searches.
     useEffect(() => {
+        if (isHandheld) return;
+
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.ctrlKey || event.altKey || event.metaKey || isTypingTarget(event.target)) return;
 
@@ -107,7 +121,7 @@ export const SoundboardContentView: FC<SoundboardContentViewProps> = ({
 
             if (/^[0-9]$/.test(event.key)) {
                 const sound = pageSounds[(Number(event.key) + 9) % 10];
-                if (!sound || isCoolingDown) return;
+                if (!sound || isCoolingDown || (padCooldownSeconds[sound.id] ?? 0) > 0) return;
 
                 event.preventDefault();
                 onPlay(sound);
@@ -124,23 +138,24 @@ export const SoundboardContentView: FC<SoundboardContentViewProps> = ({
     };
 
     const shelfLabel = favoriteIds.length ? `★ ${LocalizeText('soundboard.category.favorites')}` : LocalizeText('soundboard.category.recent');
+    const chips = [
+        ...(favoriteIds.length ? [{ id: 'favorites', label: `★ ${LocalizeText('soundboard.category.favorites')}` }] : []),
+        { id: 'all', label: LocalizeText('soundboard.category.all') },
+        ...(recentSoundIds.length ? [{ id: 'recent', label: LocalizeText('soundboard.category.recent') }] : []),
+        ...categories.map((category) => ({ id: category.id, label: category.label }))
+    ];
 
     // Phone: every sound of the choice in one scrolling grid of tiles (no pages, no hotkeys).
     if (isHandheld) {
-        const chips = [
-            ...(favoriteIds.length ? [{ id: 'favorites', label: `★ ${LocalizeText('soundboard.category.favorites')}` }] : []),
-            { id: 'all', label: LocalizeText('soundboard.category.all') },
-            ...(recentSoundIds.length ? [{ id: 'recent', label: LocalizeText('soundboard.category.recent') }] : []),
-            ...categories.map((category) => ({ id: category.id, label: category.label }))
-        ];
-
         return (
             <HandheldSoundboardContentView
                 categoryId={categoryId}
                 chips={chips}
                 cooldownPercent={cooldownPercent}
+                cooldownRemainingSeconds={cooldownRemainingSeconds}
                 favoriteIds={favoriteSet}
                 isCoolingDown={isCoolingDown}
+                padCooldownSeconds={padCooldownSeconds}
                 playingSoundId={playingSoundId}
                 query={query}
                 rightsOnly={rightsOnly}
@@ -150,6 +165,7 @@ export const SoundboardContentView: FC<SoundboardContentViewProps> = ({
                 sounds={filteredSounds}
                 onCategory={selectCategory}
                 onPlay={onPlay}
+                onPreview={onPreview}
                 onQuery={setQuery}
                 onRestoreSilenced={onRestoreSilenced}
                 onToggleFavorite={onToggleFavorite}
@@ -157,25 +173,22 @@ export const SoundboardContentView: FC<SoundboardContentViewProps> = ({
         );
     }
 
-    const categoryClassName = (value: string) => `shrink-0 cursor-pointer rounded-full border px-2.5 py-1 text-[11px] font-bold transition-colors ${
-        categoryId === value
-            ? 'border-[#286889] bg-[#3d8fba] text-white'
-            : 'border-[#8ca9b8] bg-white/70 text-[#28566f] hover:bg-white'
-    }`;
-
     return (
         <NativeTextTree>
-            <div className="flex flex-col gap-2">
-                <input
-                    ref={searchRef}
-                    type="search"
-                    value={query}
-                    aria-label={LocalizeText('soundboard.search')}
-                    placeholder={`${LocalizeText('soundboard.search')}  ( / )`}
-                    onChange={(event) => setQuery(event.target.value)}
-                    onKeyDown={(event) => event.key === 'Escape' && event.currentTarget.blur()}
-                    className="h-8 w-full rounded-md border border-[#8ca9b8] bg-white px-2.5 text-xs text-[#17384b] outline-none focus:border-[#3d8fba] focus:ring-1 focus:ring-[#3d8fba]"
-                />
+            <div className="soundboard-pads">
+                <div className="soundboard-search">
+                    <FaSearch aria-hidden="true" className="soundboard-search__icon" />
+                    <input
+                        ref={searchRef}
+                        type="search"
+                        value={query}
+                        aria-label={LocalizeText('soundboard.search')}
+                        placeholder={`${LocalizeText('soundboard.search')}  ( / )`}
+                        onChange={(event) => setQuery(event.target.value)}
+                        onKeyDown={(event) => event.key === 'Escape' && event.currentTarget.blur()}
+                        className="soundboard-search__input"
+                    />
+                </div>
 
                 {!query.trim() && !!shelfSounds.length && (
                     <SoundboardShelfView
@@ -187,32 +200,19 @@ export const SoundboardContentView: FC<SoundboardContentViewProps> = ({
                     />
                 )}
 
-                <div className="flex gap-1.5 overflow-x-auto pb-0.5" aria-label={LocalizeText('soundboard.categories')}>
-                    {!!favoriteIds.length && (
-                        <BaseButton type="button" onClick={() => selectCategory('favorites')} className={categoryClassName('favorites')}>
-                            ★ {LocalizeText('soundboard.category.favorites')}
-                        </BaseButton>
-                    )}
-                    <BaseButton type="button" onClick={() => selectCategory('all')} className={categoryClassName('all')}>
-                        {LocalizeText('soundboard.category.all')}
-                    </BaseButton>
-                    {!!recentSoundIds.length && (
-                        <BaseButton type="button" onClick={() => selectCategory('recent')} className={categoryClassName('recent')}>
-                            {LocalizeText('soundboard.category.recent')}
-                        </BaseButton>
-                    )}
-                    {categories.map((category) => (
-                        <BaseButton key={category.id} type="button" onClick={() => selectCategory(category.id)} className={categoryClassName(category.id)}>
-                            {category.label}
-                        </BaseButton>
+                <div className="soundboard-chips" role="group" aria-label={LocalizeText('soundboard.categories')}>
+                    {chips.map((chip) => (
+                        <ToggleButton key={chip.id} pressed={categoryId === chip.id} onClick={() => selectCategory(chip.id)} className="soundboard-chip">
+                            {chip.label}
+                        </ToggleButton>
                     ))}
                 </div>
 
                 {!filteredSounds.length ? (
-                    <div className="py-4 text-center text-xs text-black/50">{LocalizeText('soundboard.empty')}</div>
+                    <div className="soundboard-empty">{LocalizeText('soundboard.empty')}</div>
                 ) : (
                     <div
-                        className="soundboard-list"
+                        className="soundboard-grid"
                         data-testid="soundboard-grid"
                         onWheel={(event) => totalPages > 1 && event.deltaY !== 0 && changePage(event.deltaY > 0 ? 1 : -1)}
                     >
@@ -223,47 +223,69 @@ export const SoundboardContentView: FC<SoundboardContentViewProps> = ({
                                 hotkey={String((index + 1) % 10)}
                                 favorite={favoriteSet.has(sound.id)}
                                 playing={sound.id === playingSoundId}
+                                heldSeconds={padCooldownSeconds[sound.id] ?? 0}
                                 disabled={isCoolingDown}
                                 onPlay={onPlay}
+                                onPreview={onPreview}
                                 onToggleFavorite={onToggleFavorite}
                             />
                         ))}
                     </div>
                 )}
 
-                <Progress.Root className="soundboard-cooldown" aria-label={LocalizeText('soundboard.cooldown')} max={100} min={0} value={cooldownPercent}>
-                    <Progress.Track className="soundboard-cooldown__track">
-                        <Progress.Indicator className="soundboard-cooldown__fill" />
-                    </Progress.Track>
-                </Progress.Root>
-
-                {totalPages > 1 && (
-                    <div className="flex select-none items-center justify-center gap-1.5">
-                        {Array.from({ length: totalPages }, (_, index) => (
+                <div className="soundboard-status">
+                    <Progress.Root
+                        className="soundboard-cooldown"
+                        data-cooling={isCoolingDown || undefined}
+                        aria-label={LocalizeText('soundboard.cooldown')}
+                        max={100}
+                        min={0}
+                        value={cooldownPercent}
+                    >
+                        <Progress.Track className="soundboard-cooldown__track">
+                            <Progress.Indicator className="soundboard-cooldown__fill" />
+                        </Progress.Track>
+                    </Progress.Root>
+                    {isCoolingDown && (
+                        <span className="soundboard-status__seconds">{LocalizeText('soundboard.cooldown.seconds', ['seconds'], [String(cooldownRemainingSeconds)])}</span>
+                    )}
+                    {totalPages > 1 && (
+                        <div className="soundboard-pager">
                             <BaseButton
-                                key={index}
                                 type="button"
-                                aria-label={LocalizeText('soundboard.pagination.page', ['page'], [String(index + 1)])}
-                                aria-current={index === page ? 'page' : undefined}
-                                onClick={() => setPage(index)}
-                                className={`h-2 w-2 cursor-pointer rounded-full transition-colors ${index === page ? 'bg-[#3d8fba]' : 'bg-[#9bb7c7] hover:bg-[#6f98b0]'}`}
-                            />
-                        ))}
-                    </div>
-                )}
+                                aria-label={LocalizeText('soundboard.pagination.previous')}
+                                aria-disabled={page === 0}
+                                onClick={() => changePage(-1)}
+                                className="soundboard-pager__button"
+                            >
+                                <FaChevronLeft aria-hidden="true" />
+                            </BaseButton>
+                            <span className="soundboard-pager__label" aria-live="polite">{`${page + 1} / ${totalPages}`}</span>
+                            <BaseButton
+                                type="button"
+                                aria-label={LocalizeText('soundboard.pagination.next')}
+                                aria-disabled={page >= totalPages - 1}
+                                onClick={() => changePage(1)}
+                                className="soundboard-pager__button"
+                            >
+                                <FaChevronRight aria-hidden="true" />
+                            </BaseButton>
+                        </div>
+                    )}
+                </div>
 
                 {silencedCount > 0 && (
-                    <div className="soundboard-silenced text-black/60">
+                    <div className="soundboard-silenced">
                         <span>{LocalizeText('soundboard.silenced.count', ['count'], [String(silencedCount)])}</span>
-                        <BaseButton type="button" className="soundboard-silenced__restore" onClick={onRestoreSilenced}>
+                        <BaseButton type="button" className="soundboard-link" onClick={onRestoreSilenced}>
                             {LocalizeText('soundboard.silenced.restore')}
                         </BaseButton>
                     </div>
                 )}
 
-                {rightsOnly && <div className="text-center text-[10px] text-black/60">{LocalizeText('soundboard.room.mode.rights')}</div>}
+                {rightsOnly && <div className="soundboard-note">{LocalizeText('soundboard.room.mode.rights')}</div>}
 
-                <div className="text-center text-[10px] text-black/45">{LocalizeText('soundboard.hint')}</div>
+                <div className="soundboard-hint">{LocalizeText('soundboard.hint')}</div>
             </div>
         </NativeTextTree>
     );
@@ -271,6 +293,7 @@ export const SoundboardContentView: FC<SoundboardContentViewProps> = ({
 
 export const SoundboardView: FC<{}> = () => {
     const [isVisible, setIsVisible] = useState(false);
+    const [tab, setTab] = useState<SoundboardTab>('pads');
     const {
         enabled,
         roomMode,
@@ -279,12 +302,19 @@ export const SoundboardView: FC<{}> = () => {
         recentSoundIds,
         favoriteIds,
         silencedUserIds,
+        silencedUserNames,
         isCoolingDown,
         cooldownRemainingSeconds,
         cooldownTotalSeconds,
+        padCooldownSeconds,
         play,
+        preview,
+        stopAll,
         toggleFavorite,
+        silenceUser,
+        unsilenceUser,
         restoreSilencedUsers,
+        setRoomMode,
         refresh
     } = useSoundboard(
         'enabled',
@@ -294,18 +324,33 @@ export const SoundboardView: FC<{}> = () => {
         'recentSoundIds',
         'favoriteIds',
         'silencedUserIds',
+        'silencedUserNames',
         'isCoolingDown',
         'cooldownRemainingSeconds',
         'cooldownTotalSeconds',
+        'padCooldownSeconds',
         'play',
+        'preview',
+        'stopAll',
         'toggleFavorite',
+        'silenceUser',
+        'unsilenceUser',
         'restoreSilencedUsers',
+        'setRoomMode',
         'refresh'
     );
+    const { volume, setVolume, toggleMute } = useSoundboardVolume();
     const lastPlayed = useSoundboardFeedStore((state) => state.lastPlayed);
+    const activity = useSoundboardActivityStore((state) => state.entries);
+    const { userId: ownUserId } = useUserDataSnapshot();
+    const roomSession = useActiveRoomSessionSnapshot();
+    const canManageAnyRoom = useHasPermission('acc_anyroomowner');
+    // The server lets the owner (or staff who may manage any room) change the mode; nobody else sees the tab.
+    const canManageRoom = !!roomSession?.isRoomOwner || canManageAnyRoom;
     const [playingSoundId, setPlayingSoundId] = useState<number | null>(null);
     const wasVisibleRef = useRef(false);
     const isHandheld = useIsHandheld();
+    const activeTab: SoundboardTab = tab === 'room' && !canManageRoom ? 'pads' : tab;
 
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {
@@ -322,6 +367,10 @@ export const SoundboardView: FC<{}> = () => {
                         return;
                     case 'toggle':
                         setIsVisible((current) => !current);
+                        return;
+                    case 'activity':
+                        setTab('activity');
+                        setIsVisible(true);
                         return;
                 }
             },
@@ -354,31 +403,87 @@ export const SoundboardView: FC<{}> = () => {
 
     if (!isVisible || !enabled) return null;
 
-    const content = (
-        <SoundboardContentView
-            sounds={sounds}
-            categories={categories}
-            recentSoundIds={recentSoundIds}
-            favoriteIds={favoriteIds}
-            isCoolingDown={isCoolingDown}
-            cooldownRemainingSeconds={cooldownRemainingSeconds}
-            cooldownTotalSeconds={cooldownTotalSeconds}
-            playingSoundId={playingSoundId}
-            silencedCount={silencedUserIds.length}
-            rightsOnly={roomMode === 2}
-            onPlay={play}
-            onToggleFavorite={(sound) => toggleFavorite(sound.id)}
-            onRestoreSilenced={restoreSilencedUsers}
-        />
-    );
+    const tabs: { id: SoundboardTab; label: string }[] = [
+        { id: 'pads', label: LocalizeText('soundboard.tab.pads') },
+        { id: 'activity', label: LocalizeText('soundboard.tab.activity') },
+        ...(canManageRoom ? [{ id: 'room' as const, label: LocalizeText('soundboard.tab.room') }] : [])
+    ];
 
-    if (isHandheld) return <HandheldSoundboardView onClose={() => setIsVisible(false)}>{content}</HandheldSoundboardView>;
+    let body: ReactNode = null;
+
+    switch (activeTab) {
+        case 'activity':
+            body = (
+                <SoundboardActivityView
+                    entries={activity}
+                    sounds={sounds}
+                    ownUserId={ownUserId}
+                    silencedUserIds={silencedUserIds}
+                    silencedUserNames={silencedUserNames}
+                    isCoolingDown={isCoolingDown}
+                    onReplay={play}
+                    onSilence={silenceUser}
+                    onUnsilence={unsilenceUser}
+                    onRestoreAll={restoreSilencedUsers}
+                />
+            );
+            break;
+        case 'room':
+            body = <SoundboardRoomModeView roomMode={roomMode} onRoomMode={setRoomMode} />;
+            break;
+        default:
+            body = (
+                <SoundboardContentView
+                    sounds={sounds}
+                    categories={categories}
+                    recentSoundIds={recentSoundIds}
+                    favoriteIds={favoriteIds}
+                    isCoolingDown={isCoolingDown}
+                    cooldownRemainingSeconds={cooldownRemainingSeconds}
+                    cooldownTotalSeconds={cooldownTotalSeconds}
+                    playingSoundId={playingSoundId}
+                    padCooldownSeconds={padCooldownSeconds}
+                    silencedCount={silencedUserIds.length}
+                    rightsOnly={roomMode === 2}
+                    onPlay={play}
+                    onPreview={preview}
+                    onToggleFavorite={(sound) => toggleFavorite(sound.id)}
+                    onRestoreSilenced={restoreSilencedUsers}
+                />
+            );
+    }
+
+    const mixer = <SoundboardMixerView volume={volume} onVolume={setVolume} onToggleMute={toggleMute} onStop={stopAll} />;
+
+    if (isHandheld) {
+        return (
+            <HandheldSoundboardView
+                activeTab={activeTab}
+                footer={mixer}
+                tabs={tabs}
+                onClose={() => setIsVisible(false)}
+                onTab={(id) => setTab(id as SoundboardTab)}
+            >
+                {activeTab === 'pads' ? body : <div className="octane-handheld-rx__scroll octane-handheld-rx-sb__page">{body}</div>}
+            </HandheldSoundboardView>
+        );
+    }
 
     return (
         <NativeTextTree>
-            <OctaneCard className="w-[420px] max-w-[96vw]" uniqueKey="soundboard">
+            <OctaneCard className="soundboard-window w-[452px] max-w-[96vw]" uniqueKey="soundboard">
                 <OctaneCard.Header headerText={LocalizeText('soundboard.title')} onCloseClick={() => setIsVisible(false)} />
-                <OctaneCard.Content>{content}</OctaneCard.Content>
+                <OctaneCardTabsView>
+                    {tabs.map((item) => (
+                        <OctaneCardTabsItemView key={item.id} isActive={activeTab === item.id} onClick={() => setTab(item.id)}>
+                            {item.label}
+                        </OctaneCardTabsItemView>
+                    ))}
+                </OctaneCardTabsView>
+                <OctaneCard.Content className="soundboard-window__content">
+                    <div className="soundboard-window__body">{body}</div>
+                    {mixer}
+                </OctaneCard.Content>
             </OctaneCard>
         </NativeTextTree>
     );

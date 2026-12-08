@@ -1,8 +1,11 @@
 import { FC, MouseEvent } from 'react';
-import { DisplaySoundboardSound, SoundboardTone } from '../../hooks/soundboard/soundboardPresentation';
+import { FaHeadphones } from 'react-icons/fa';
+import { LocalizeText } from '../../api';
 import { BaseButton } from '../../common/BaseButton';
-import { Hint } from '../../common/Tooltip';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { Hint } from '../../common/Tooltip';
+import { DisplaySoundboardSound, SoundboardTone } from '../../hooks/soundboard/soundboardPresentation';
+import { formatSoundboardSeconds } from '../../hooks/soundboard/soundboardUi.helpers';
 
 interface SoundboardPadViewProps {
     sound: DisplaySoundboardSound;
@@ -11,7 +14,10 @@ interface SoundboardPadViewProps {
     hotkey?: string;
     favorite?: boolean;
     playing?: boolean;
+    /** Seconds this pad is still held for the player by its own cooldown; 0 when free. */
+    heldSeconds?: number;
     onToggleFavorite?: (sound: DisplaySoundboardSound) => void;
+    onPreview?: (sound: DisplaySoundboardSound) => void;
 }
 
 export const SOUNDBOARD_TONE_CLASSES: Record<SoundboardTone, string> = {
@@ -21,24 +27,34 @@ export const SOUNDBOARD_TONE_CLASSES: Record<SoundboardTone, string> = {
     purple: 'border-[#62438a] bg-[#8d65ba] hover:bg-[#7b58a4]'
 };
 
-/** The tone icon of a pad: a note, or the bars of a sound that is playing right now. */
-export const SoundboardPadIcon: FC<{ tone: SoundboardTone; playing?: boolean; className?: string }> = ({ tone, playing = false, className = '' }) => (
-    <NativeTextTree>
-        <span aria-hidden="true" className={`soundboard-pad__icon ${SOUNDBOARD_TONE_CLASSES[tone]} ${className}`}>
-            {playing ? (
-                <span className="soundboard-bars">
-                    <i />
-                    <i />
-                    <i />
-                </span>
-            ) : (
-                '♪'
-            )}
-        </span>
-    </NativeTextTree>
+/** Three bars that move while a pad's sound is playing. */
+export const SoundboardBars: FC = () => (
+    <span aria-hidden="true" className="soundboard-bars">
+        <i />
+        <i />
+        <i />
+    </span>
 );
 
-export const SoundboardPadView: FC<SoundboardPadViewProps> = ({ sound, disabled, onPlay, hotkey, favorite = false, playing = false, onToggleFavorite }) => {
+/**
+ * One pad of the launchpad grid: a square key in the pad's tone with its name, the keyboard key that plays it and its
+ * star. Right click keeps it among the favourites; the headphones play it for this player only. A pad held by its own
+ * cooldown shows the time left instead of playing.
+ */
+export const SoundboardPadView: FC<SoundboardPadViewProps> = ({
+    sound,
+    disabled,
+    onPlay,
+    hotkey,
+    favorite = false,
+    playing = false,
+    heldSeconds = 0,
+    onToggleFavorite,
+    onPreview
+}) => {
+    const held = heldSeconds > 0;
+    const locked = disabled || held;
+
     const toggleFavorite = (event: MouseEvent) => {
         if (!onToggleFavorite) return;
 
@@ -48,22 +64,49 @@ export const SoundboardPadView: FC<SoundboardPadViewProps> = ({ sound, disabled,
 
     return (
         <NativeTextTree>
-            <Hint content={sound.name}><BaseButton
-                type="button"
-                aria-label={sound.name}
-                aria-disabled={disabled}
+            <div
+                className="soundboard-pad"
                 data-tone={sound.tone}
                 data-favorite={favorite || undefined}
                 data-playing={playing || undefined}
-                onClick={() => !disabled && onPlay(sound)}
-                onContextMenu={toggleFavorite}
-                className="soundboard-pad"
+                data-held={held || undefined}
             >
-                <SoundboardPadIcon tone={sound.tone} playing={playing} />
-                <span className="soundboard-pad__name">{sound.name}</span>
-                {favorite && <span aria-hidden="true" className="soundboard-pad__star">★</span>}
-                {hotkey && <span aria-hidden="true" className="soundboard-pad__key">{hotkey}</span>}
-            </BaseButton></Hint>
+                <Hint content={sound.name}>
+                    <BaseButton
+                        type="button"
+                        aria-label={held ? `${sound.name}, ${LocalizeText('soundboard.pad.held', ['time'], [formatSoundboardSeconds(heldSeconds)])}` : sound.name}
+                        aria-disabled={locked}
+                        data-pad-play=""
+                        onClick={() => !locked && onPlay(sound)}
+                        onContextMenu={toggleFavorite}
+                        className="soundboard-pad__play"
+                    >
+                        <span aria-hidden="true" className="soundboard-pad__face">
+                            {playing ? <SoundboardBars /> : <span className="soundboard-pad__note">♪</span>}
+                        </span>
+                        <span className="soundboard-pad__name">{sound.name}</span>
+                        {hotkey && <span aria-hidden="true" className="soundboard-pad__key">{hotkey}</span>}
+                        {favorite && <span aria-hidden="true" className="soundboard-pad__star">★</span>}
+                        {held && (
+                            <span aria-hidden="true" className="soundboard-pad__held">
+                                {formatSoundboardSeconds(heldSeconds)}
+                            </span>
+                        )}
+                    </BaseButton>
+                </Hint>
+                {onPreview && (
+                    <Hint content={LocalizeText('soundboard.preview')}>
+                        <BaseButton
+                            type="button"
+                            aria-label={LocalizeText('soundboard.preview.sound', ['sound'], [sound.name])}
+                            className="soundboard-pad__preview"
+                            onClick={() => onPreview(sound)}
+                        >
+                            <FaHeadphones aria-hidden="true" />
+                        </BaseButton>
+                    </Hint>
+                )}
+            </div>
         </NativeTextTree>
     );
 };

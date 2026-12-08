@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addSilencedUserId, normalizeSilencedUserIds } from './soundboardSilencedUsers';
+import { addSilencedUserId, normalizeSilencedUserIds, normalizeSilencedUserNames, removeSilencedUserId } from './soundboardSilencedUsers';
 
 describe('soundboard silenced users', () => {
     it('keeps positive unique integer ids only', () => {
@@ -17,4 +17,14 @@ describe('soundboard silenced users', () => {
 
         expect(addSilencedUserId(full, 201)).toHaveLength(200);
     });
+
+    it('removes one user', () => {
+        expect(removeSilencedUserId([1, 2, 3], 2)).toEqual([1, 3]);
+    });
+
+    it('keeps only the names of muted users', () => {
+        expect(normalizeSilencedUserNames({ 1: ' tester ', 2: 'gone', 3: 4 }, [1, 3])).toEqual({ 1: 'tester' });
+        expect(normalizeSilencedUserNames([], [1])).toEqual({});
+    });
 });
+

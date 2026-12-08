@@ -26,8 +26,9 @@ export const SoundboardFeedItemView: FC<SoundboardFeedItemViewProps> = ({ entry,
         <NativeTextTree>
             <div className="soundboard-feed__item octane-notification-bubble octane-swf-notification-bubble" role="status" onClick={() => dismiss(entry.key)}>
                 <FaVolumeUp aria-hidden="true" className="soundboard-feed__icon" />
-                <div className="min-w-0 flex-1">
-                    <span className="soundboard-feed__user">{entry.username}</span>{' '}
+                {/* Name and sound on their own lines: each is drawn as its own label and needs a width to wrap in. */}
+                <div className="soundboard-feed__text">
+                    <span className="soundboard-feed__user">{entry.username}</span>
                     <span className="soundboard-feed__sound">{LocalizeText('soundboard.feed.played', ['sound'], [entry.soundName])}</span>
                 </div>
                 {canSilence && (

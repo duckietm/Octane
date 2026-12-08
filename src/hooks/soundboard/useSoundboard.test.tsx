@@ -4,6 +4,7 @@ import { SoundboardPlayDeniedEvent, SoundboardPlayEvent, SoundboardSettingsEvent
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { NotificationBubbleType } from '../../api/notification/NotificationBubbleType';
+import { useSoundboardActivityStore } from './soundboardActivityStore';
 import { useSoundboardFeedStore } from './soundboardFeedStore';
 import { useSoundboardState } from './useSoundboard';
 
@@ -11,6 +12,8 @@ const mocks = vi.hoisted(() => ({
     handlers: new Map<unknown, (event: any) => void>(),
     playSoundboard: vi.fn().mockResolvedValue(true),
     stopSoundboard: vi.fn(),
+    playSoundboardPreview: vi.fn().mockResolvedValue(true),
+    stopSoundboardPreview: vi.fn(),
     sendMessage: vi.fn(),
     showSingleBubble: vi.fn(),
     loadGamedata: vi.fn().mockResolvedValue({}),
@@ -34,7 +37,12 @@ vi.mock('@octane/renderer', () => {
 
     return {
         GetSessionDataManager: () => ({ getUserDataSnapshot: () => ({ userId: 42 }) }),
-        GetSoundManager: () => ({ playSoundboard: mocks.playSoundboard, stopSoundboard: mocks.stopSoundboard }),
+        GetSoundManager: () => ({
+            playSoundboard: mocks.playSoundboard,
+            stopSoundboard: mocks.stopSoundboard,
+            playSoundboardPreview: mocks.playSoundboardPreview,
+            stopSoundboardPreview: mocks.stopSoundboardPreview
+        }),
         loadGamedata: mocks.loadGamedata,
         OctaneEvent,
         SoundboardPlayComposer,
@@ -252,4 +260,70 @@ describe('useSoundboardState', () => {
             expect(mocks.playSoundboard).toHaveBeenCalledWith(expect.any(String), undefined);
         });
     });
+
+    describe('the upgraded panel', () => {
+        it('holds the pad the server refused for its own cooldown, and only that pad', () => {
+            const { result } = renderHook(() => useSoundboardState());
+
+            act(() => result.current.play({ id: 7 } as any));
+            act(() => mocks.handlers.get(SoundboardPlayDeniedEvent)?.({ getParser: () => ({ reason: 5, remainingSeconds: 8 }) }));
+
+            expect(result.current.padCooldownSeconds).toEqual({ 7: 8 });
+
+            mocks.sendMessage.mockClear();
+            act(() => result.current.play({ id: 7 } as any));
+            expect(mocks.sendMessage).not.toHaveBeenCalled();
+
+            act(() => result.current.play({ id: 8 } as any));
+            expect((mocks.sendMessage.mock.calls[0][0] as any).id).toBe(8);
+
+            act(() => result.current.reset());
+            expect(result.current.padCooldownSeconds).toEqual({});
+        });
+
+        it('keeps who played what for the activity tab and clears it on leaving the room', () => {
+            const { result } = renderHook(() => useSoundboardState());
+
+            act(() =>
+                mocks.handlers.get(SoundboardPlayEvent)?.({
+                    getParser: () => ({ soundId: 3, classname: '', url: '/bell.ogg', soundName: 'Bell', username: 'tester', actorUserId: 7, actorRoomIndex: 1 })
+                })
+            );
+
+            expect(useSoundboardActivityStore.getState().entries).toEqual([
+                expect.objectContaining({ soundId: 3, soundName: 'Bell', username: 'tester', userId: 7 })
+            ]);
+
+            act(() => result.current.reset());
+            expect(useSoundboardActivityStore.getState().entries).toEqual([]);
+        });
+
+        it('mutes one person by name and unmutes only that person', () => {
+            const { result } = renderHook(() => useSoundboardState());
+
+            act(() => result.current.silenceUser(7, 'tester'));
+            act(() => result.current.silenceUser(9, 'other'));
+            expect(result.current.silencedUserNames).toEqual({ 7: 'tester', 9: 'other' });
+
+            act(() => result.current.unsilenceUser(7));
+            expect(result.current.silencedUserIds).toEqual([9]);
+            expect(result.current.silencedUserNames).toEqual({ 9: 'other' });
+
+            act(() => result.current.restoreSilencedUsers());
+            expect(result.current.silencedUserIds).toEqual([]);
+        });
+
+        it('previews a pad for the player only and stops every sound on request', () => {
+            const { result } = renderHook(() => useSoundboardState());
+
+            act(() => result.current.preview({ id: 7, url: '/bell.ogg', classname: '' } as any));
+            expect(mocks.playSoundboardPreview).toHaveBeenCalledWith('/bell.ogg');
+            expect(mocks.sendMessage).not.toHaveBeenCalled();
+
+            act(() => result.current.stopAll());
+            expect(mocks.stopSoundboard).toHaveBeenCalled();
+            expect(mocks.stopSoundboardPreview).toHaveBeenCalled();
+        });
+    });
 });
+

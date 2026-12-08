@@ -1,10 +1,13 @@
 import { Progress } from '@base-ui/react/progress';
 import { FC, MouseEvent, ReactNode } from 'react';
+import { FaHeadphones } from 'react-icons/fa';
 import { LocalizeText, localizeWithFallback } from '../../api';
 import { BaseButton } from '../../common/BaseButton';
-import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
+import { HandheldSheetFrame, HandheldSheetTab } from '../../common/handheld/HandheldSheetFrame';
 import { ToggleButton } from '../../common/ToggleButton';
 import { DisplaySoundboardSound } from '../../hooks/soundboard/soundboardPresentation';
+import { formatSoundboardSeconds } from '../../hooks/soundboard/soundboardUi.helpers';
+import { SoundboardBars } from './SoundboardPadView';
 
 export interface HandheldSoundboardChip {
     id: string;
@@ -24,20 +27,17 @@ interface HandheldSoundboardContentViewProps {
     playingSoundId: number | null;
     isCoolingDown: boolean;
     cooldownPercent: number;
+    cooldownRemainingSeconds?: number;
+    padCooldownSeconds?: Readonly<Record<number, number>>;
     silencedCount: number;
     rightsOnly: boolean;
     onPlay: (sound: DisplaySoundboardSound) => void;
+    onPreview?: (sound: DisplaySoundboardSound) => void;
     onToggleFavorite?: (sound: DisplaySoundboardSound) => void;
     onRestoreSilenced?: () => void;
 }
 
-const Bars: FC = () => (
-    <span aria-hidden="true" className="soundboard-bars">
-        <i />
-        <i />
-        <i />
-    </span>
-);
+const Bars = SoundboardBars;
 
 /** A pad of the phone grid: the tile plays at once on a tap; the star in its corner keeps it on the shelf. */
 const PadTile: FC<{
@@ -45,9 +45,14 @@ const PadTile: FC<{
     favorite: boolean;
     playing: boolean;
     disabled: boolean;
+    heldSeconds: number;
     onPlay: (sound: DisplaySoundboardSound) => void;
+    onPreview?: (sound: DisplaySoundboardSound) => void;
     onToggleFavorite?: (sound: DisplaySoundboardSound) => void;
-}> = ({ sound, favorite, playing, disabled, onPlay, onToggleFavorite }) => {
+}> = ({ sound, favorite, playing, disabled, heldSeconds, onPlay, onPreview, onToggleFavorite }) => {
+    const held = heldSeconds > 0;
+    const locked = disabled || held;
+
     const toggleFavorite = (event: MouseEvent) => {
         if (!onToggleFavorite) return;
 
@@ -56,19 +61,40 @@ const PadTile: FC<{
     };
 
     return (
-        <div className="octane-handheld-rx-sb__pad" data-favorite={favorite || undefined} data-playing={playing || undefined} data-tone={sound.tone}>
+        <div
+            className="octane-handheld-rx-sb__pad"
+            data-favorite={favorite || undefined}
+            data-held={held || undefined}
+            data-playing={playing || undefined}
+            data-tone={sound.tone}
+        >
             <BaseButton
-                aria-disabled={disabled}
-                aria-label={sound.name}
+                aria-disabled={locked}
+                aria-label={held ? `${sound.name}, ${LocalizeText('soundboard.pad.held', ['time'], [formatSoundboardSeconds(heldSeconds)])}` : sound.name}
                 className="octane-handheld-rx-sb__pad-play"
-                onClick={() => !disabled && onPlay(sound)}
+                data-pad-play=""
+                onClick={() => !locked && onPlay(sound)}
                 onContextMenu={toggleFavorite}
             >
                 <span aria-hidden="true" className="octane-handheld-rx-sb__pad-icon">
                     {playing ? <Bars /> : '♪'}
                 </span>
                 <span className="octane-handheld-rx-sb__pad-name">{sound.name}</span>
+                {held && (
+                    <span aria-hidden="true" className="octane-handheld-rx-sb__pad-held">
+                        {formatSoundboardSeconds(heldSeconds)}
+                    </span>
+                )}
             </BaseButton>
+            {onPreview && (
+                <BaseButton
+                    aria-label={LocalizeText('soundboard.preview.sound', ['sound'], [sound.name])}
+                    className="octane-handheld-rx-sb__preview"
+                    onClick={() => onPreview(sound)}
+                >
+                    <FaHeadphones aria-hidden="true" />
+                </BaseButton>
+            )}
             {onToggleFavorite && (
                 <ToggleButton
                     aria-label={localizeWithFallback('octane.handheld.room_extras.soundboard.favourite', 'Favourite: %sound%', ['sound'], [sound.name])}
@@ -105,9 +131,12 @@ export const HandheldSoundboardContentView: FC<HandheldSoundboardContentViewProp
         playingSoundId,
         isCoolingDown,
         cooldownPercent,
+        cooldownRemainingSeconds = 0,
+        padCooldownSeconds = {},
         silencedCount,
         rightsOnly,
         onPlay,
+        onPreview,
         onToggleFavorite,
         onRestoreSilenced
     } = props;
@@ -145,6 +174,11 @@ export const HandheldSoundboardContentView: FC<HandheldSoundboardContentViewProp
                     <Progress.Indicator className="octane-handheld-rx-sb__cooldown-fill" />
                 </Progress.Track>
             </Progress.Root>
+            {isCoolingDown && (
+                <p className="octane-handheld-rx__hint is-centred octane-handheld-rx-sb__cooldown-text">
+                    {LocalizeText('soundboard.cooldown.seconds', ['seconds'], [String(cooldownRemainingSeconds)])}
+                </p>
+            )}
             <div className="octane-handheld-rx__scroll octane-handheld-rx-sb__scroll">
                 {!query.trim() && !!shelfSounds.length && (
                     <div className="octane-handheld-rx-sb__shelf" data-testid="soundboard-shelf">
@@ -178,9 +212,11 @@ export const HandheldSoundboardContentView: FC<HandheldSoundboardContentViewProp
                                 key={sound.id}
                                 disabled={isCoolingDown}
                                 favorite={favoriteIds.has(sound.id)}
+                                heldSeconds={padCooldownSeconds[sound.id] ?? 0}
                                 playing={sound.id === playingSoundId}
                                 sound={sound}
                                 onPlay={onPlay}
+                                onPreview={onPreview}
                                 onToggleFavorite={onToggleFavorite}
                             />
                         ))}
@@ -205,22 +241,33 @@ export const HandheldSoundboardContentView: FC<HandheldSoundboardContentViewProp
 
 interface HandheldSoundboardViewProps {
     onClose: () => void;
+    tabs?: HandheldSheetTab[];
+    activeTab?: string;
+    onTab?: (id: string) => void;
+    /** The mixer strip (mute, volume, stop), kept under every tab. */
+    footer?: ReactNode;
     children?: ReactNode;
 }
 
 /**
  * The soundboard's frame on a phone: the sheet frame as a panel over the room (above the toolbar strip upright, at the
- * right edge on its side), so the room and who plays stay in view.
+ * right edge on its side), so the room and who plays stay in view. Pads, activity and the room's mode are pill tabs;
+ * the mixer stays at the bottom of each.
  */
-export const HandheldSoundboardView: FC<HandheldSoundboardViewProps> = ({ onClose, children = null }) => (
+export const HandheldSoundboardView: FC<HandheldSoundboardViewProps> = ({ onClose, tabs, activeTab, onTab, footer = null, children = null }) => (
     <div className="octane-handheld-rx-dock" data-testid="handheld-soundboard">
         <HandheldSheetFrame
+            activeTab={activeTab}
             className="octane-handheld-rx octane-handheld-rx-sb"
             icon="icon-soundboard"
+            tabs={tabs}
+            tabsLabel={LocalizeText('soundboard.title')}
             title={LocalizeText('soundboard.title')}
             onClose={onClose}
+            onTab={onTab}
         >
             {children}
+            {footer && <div className="octane-handheld-rx-sb__footer">{footer}</div>}
         </HandheldSheetFrame>
     </div>
 );

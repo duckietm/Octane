@@ -1,89 +1,596 @@
-/* Soundboard pads and the side feed that replaced the "played" line in room chat. */
-/* The pads are two columns of rows: a tone icon, the name, and the key that plays it. */
-.soundboard-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px;
+/* Soundboard window: tabs Pads / Activity / Room in the hotel card, the mixer strip under every tab. */
+.soundboard-window .soundboard-window__content {
+    gap: 8px;
+}
+
+.soundboard-window__body {
+    display: flex;
+    min-height: 268px;
+    flex-direction: column;
+}
+
+.soundboard-pads {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
 }
 
 .soundboard-pad {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    min-width: 0;
-    height: 34px;
-    padding: 0 8px 0 5px;
-    border: 1px solid #b4c6d1;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.78);
-    color: #17384b;
-    cursor: pointer;
-    text-align: left;
-    transition: background-color 0.12s, border-color 0.12s;
+    --sb-tone: #3d8fba;
+    --sb-tone-dark: #286889;
 }
 
-.soundboard-pad:hover,
-.soundboard-pad:focus-visible {
-    border-color: #3d8fba;
+.soundboard-pad[data-tone='green'] {
+    --sb-tone: #4da462;
+    --sb-tone-dark: #327143;
+}
+
+.soundboard-pad[data-tone='gold'] {
+    --sb-tone: #d4a43b;
+    --sb-tone-dark: #8b681f;
+}
+
+.soundboard-pad[data-tone='purple'] {
+    --sb-tone: #8d65ba;
+    --sb-tone-dark: #62438a;
+}
+
+/* Search with its glass, as in the other hotel windows. */
+.soundboard-search {
+    position: relative;
+}
+
+.soundboard-search__icon {
+    position: absolute;
+    top: 50%;
+    left: 9px;
+    color: #6d8da0;
+    font-size: 11px;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.soundboard-search__input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 28px;
+    padding: 0 9px 0 27px;
+    border: 1px solid #8ca9b8;
+    border-radius: 6px;
     background: #fff;
+    color: #17384b;
+    font-size: 12px;
     outline: none;
 }
 
-.soundboard-pad:active {
-    background: #e3f0f7;
-}
-
-.soundboard-pad[aria-disabled='true'] {
-    cursor: not-allowed;
-    opacity: 0.55;
-}
-
-.soundboard-pad[data-playing] {
+.soundboard-search__input:focus {
     border-color: #3d8fba;
-    background: #e3f0f7;
+    box-shadow: 0 0 0 1px #3d8fba;
 }
 
-.soundboard-pad__icon {
+/* Category chips that scroll sideways. */
+.soundboard-chips {
+    display: flex;
+    gap: 5px;
+    padding-bottom: 2px;
+    overflow-x: auto;
+}
+
+.soundboard-chip {
+    flex: none;
+    height: 22px;
+    padding: 0 10px;
+    border: 1px solid #8ca9b8;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.75);
+    color: #28566f;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background-color 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.soundboard-chip:hover {
+    background: #fff;
+}
+
+.soundboard-chip[data-pressed] {
+    border-color: #286889;
+    background: #3d8fba;
+    color: #fff;
+}
+
+.soundboard-empty {
+    display: flex;
+    flex: 1;
+    min-height: 120px;
+    align-items: center;
+    justify-content: center;
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 12px;
+}
+
+/* The launchpad: five keys a row, two rows a page, 1-0 like the number row of the keyboard. */
+.soundboard-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.soundboard-pad {
+    position: relative;
+    min-width: 0;
+}
+
+.soundboard-pad__play {
+    position: relative;
+    display: flex;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    width: 100%;
+    height: 82px;
+    padding: 6px 4px 6px;
+    border: 1px solid var(--sb-tone-dark);
+    border-bottom-width: 3px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, var(--sb-tone) 0 52%, #fff 52% 100%);
+    color: #17384b;
+    cursor: pointer;
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.08s, filter 0.12s, box-shadow 0.12s;
+}
+
+.soundboard-pad__play:hover,
+.soundboard-pad__play:focus-visible {
+    filter: brightness(1.06);
+    box-shadow: 0 0 0 2px rgba(61, 143, 186, 0.45);
+    outline: none;
+}
+
+.soundboard-pad__play:active {
+    border-bottom-width: 1px;
+    transform: translateY(2px);
+}
+
+.soundboard-pad[data-playing] .soundboard-pad__play {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--sb-tone);
+}
+
+.soundboard-pad__play[aria-disabled='true'] {
+    cursor: not-allowed;
+    filter: grayscale(0.65);
+    opacity: 0.6;
+    transform: none;
+}
+
+.soundboard-pad__face {
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 26px;
+    color: #fff;
+    font-size: 20px;
+    line-height: 1;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+    transform: translateX(-50%);
+}
+
+.soundboard-pad__name {
+    display: -webkit-box;
+    width: 100%;
+    min-height: 28px;
+    overflow: hidden;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 14px;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.soundboard-pad__key {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    min-width: 14px;
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.28);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 14px;
+    text-align: center;
+}
+
+.soundboard-pad__star {
+    position: absolute;
+    top: 3px;
+    right: 5px;
+    color: #ffd45c;
+    font-size: 11px;
+    line-height: 1;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* A pad held by its own cooldown: the time left over the key. */
+.soundboard-pad__held {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(23, 56, 75, 0.55);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Listen alone: a small round button in the pad's corner, shown on hover or focus. */
+.soundboard-pad__preview {
+    position: absolute;
+    right: 4px;
+    bottom: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    background: rgba(23, 56, 75, 0.55);
+    color: #fff;
+    cursor: pointer;
+    font-size: 10px;
+    opacity: 0;
+    transition: opacity 0.12s, background-color 0.12s;
+}
+
+.soundboard-pad:hover .soundboard-pad__preview,
+.soundboard-pad__preview:focus-visible {
+    opacity: 1;
+}
+
+.soundboard-pad__preview:hover {
+    background: #17384b;
+}
+
+/* Cooldown bar, seconds and pager on one line under the pads. */
+.soundboard-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 22px;
+}
+
+.soundboard-status .soundboard-cooldown {
+    flex: 1;
+}
+
+.soundboard-status__seconds {
+    flex: none;
+    color: #3d6178;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.soundboard-pager {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 4px;
+}
+
+.soundboard-pager__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid #8ca9b8;
+    border-radius: 5px;
+    background: #fff;
+    color: #28566f;
+    cursor: pointer;
+    font-size: 10px;
+}
+
+.soundboard-pager__button:hover {
+    border-color: #3d8fba;
+}
+
+.soundboard-pager__button[aria-disabled='true'] {
+    cursor: default;
+    opacity: 0.4;
+}
+
+.soundboard-pager__label {
+    min-width: 34px;
+    color: #28566f;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.soundboard-note,
+.soundboard-hint {
+    color: rgba(0, 0, 0, 0.55);
+    font-size: 10px;
+    text-align: center;
+}
+
+.soundboard-hint {
+    color: rgba(0, 0, 0, 0.42);
+}
+
+.soundboard-section-label {
+    color: #3d6178;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.soundboard-link {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #3d8fba;
+    cursor: pointer;
+    font-size: 11px;
+    text-decoration: underline;
+}
+
+/* Mixer: mute, volume and stop, under every tab. */
+.soundboard-mixer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border: 1px solid #b4c6d1;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.soundboard-mixer__mute,
+.soundboard-mixer__stop {
     display: flex;
     flex: none;
     align-items: center;
     justify-content: center;
     width: 24px;
     height: 24px;
-    border-width: 2px;
-    border-radius: 6px;
-    color: #fff;
-    font-size: 13px;
-    line-height: 1;
+    padding: 0;
+    border: 1px solid #8ca9b8;
+    border-radius: 5px;
+    background: #fff;
+    color: #28566f;
+    cursor: pointer;
+    font-size: 12px;
 }
 
-.soundboard-pad__name {
+.soundboard-mixer__mute[aria-pressed='true'] {
+    border-color: #a83c32;
+    color: #a83c32;
+}
+
+.soundboard-mixer__stop {
+    border-color: #a83c32;
+    background: #d9534f;
+    color: #fff;
+    font-size: 10px;
+}
+
+.soundboard-mixer__stop:hover {
+    background: #c9302c;
+}
+
+.soundboard-mixer__slider {
+    flex: 1;
+    min-width: 0;
+}
+
+.soundboard-mixer__control {
+    display: flex;
+    align-items: center;
+    height: 18px;
+    cursor: pointer;
+    touch-action: none;
+}
+
+.soundboard-mixer__track {
+    position: relative;
+    width: 100%;
+    height: 5px;
+    border-radius: 3px;
+    background: #b9ccd8;
+}
+
+.soundboard-mixer__fill {
+    border-radius: 3px;
+    background: #3d8fba;
+}
+
+.soundboard-mixer__thumb {
+    width: 13px;
+    height: 13px;
+    border: 2px solid #286889;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.soundboard-mixer__thumb:focus-visible {
+    outline: 2px solid #3d8fba;
+    outline-offset: 1px;
+}
+
+.soundboard-mixer__value {
+    flex: none;
+    min-width: 32px;
+    color: #28566f;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: right;
+}
+
+/* Activity: who played what in this room. */
+.soundboard-activity {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.soundboard-activity__empty {
+    margin: 0;
+    padding: 40px 0;
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 12px;
+    text-align: center;
+}
+
+.soundboard-activity__list,
+.soundboard-activity__silenced-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-height: 232px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.soundboard-activity__row,
+.soundboard-activity__silenced-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 26px;
+    padding: 0 6px;
+    border: 1px solid #c7d6df;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.78);
+    color: #17384b;
+    font-size: 11px;
+}
+
+.soundboard-activity__row[data-own] {
+    border-color: #9cc4da;
+    background: #e3f0f7;
+}
+
+.soundboard-activity__time {
+    flex: none;
+    color: #6d8da0;
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+.soundboard-activity__text {
     min-width: 0;
     flex: 1;
     overflow: hidden;
-    font-size: 11px;
-    font-weight: 700;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.soundboard-pad__star {
-    flex: none;
-    color: #d49a1c;
-    font-size: 11px;
-    line-height: 1;
+.soundboard-activity__user {
+    font-weight: 700;
 }
 
-.soundboard-pad__key {
+.soundboard-activity__action {
+    display: flex;
     flex: none;
-    min-width: 15px;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 1px solid #8ca9b8;
     border-radius: 4px;
-    background: #d6e3ea;
-    color: #3d6178;
+    background: #fff;
+    color: #286889;
+    cursor: pointer;
     font-size: 9px;
+}
+
+.soundboard-activity__action.is-danger {
+    color: #a83c32;
+}
+
+.soundboard-activity__action[aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.soundboard-activity__silenced {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.soundboard-activity__silenced-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.soundboard-activity__silenced-row .soundboard-activity__user {
+    flex: 1;
+}
+
+.soundboard-activity__silenced-row svg {
+    color: #a83c32;
+}
+
+/* Room: who may play here, for the owner. */
+.soundboard-room {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.soundboard-room__option {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 9px;
+    border: 1px solid #c7d6df;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.78);
+    cursor: pointer;
+}
+
+.soundboard-room__option[data-checked] {
+    border-color: #3d8fba;
+    background: #e3f0f7;
+}
+
+.soundboard-room__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.soundboard-room__label {
+    color: #17384b;
+    font-size: 12px;
     font-weight: 700;
-    line-height: 15px;
-    text-align: center;
+}
+
+.soundboard-room__desc {
+    color: #3d6178;
+    font-size: 11px;
 }
 
 /* Three bars that move while the pad's sound is playing. */
@@ -191,8 +698,10 @@
 
 .soundboard-feed__item {
     display: flex;
+    box-sizing: border-box;
     align-items: center;
     gap: 7px;
+    width: 188px;
     animation: soundboard-feed-in 0.35s ease-out;
     pointer-events: auto;
     cursor: pointer;
@@ -207,9 +716,24 @@
     color: rgba(255, 255, 255, 0.7);
 }
 
+/* A block with the bubble's width: the name and the sound are separate labels, and an inline label next to the
+   name had no width of its own, so it wrapped after every letter. */
+.soundboard-feed__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.soundboard-feed__user,
+.soundboard-feed__sound {
+    display: block;
+    width: 100%;
+    overflow-wrap: anywhere;
+}
+
 .soundboard-feed__user {
     font-weight: 700;
-    overflow-wrap: anywhere;
 }
 
 /* Shrinks over the time the entry stays, so the player sees when it goes away. */
@@ -257,11 +781,3 @@
     font-size: 11px;
 }
 
-.soundboard-silenced__restore {
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: #3d8fba;
-    cursor: pointer;
-    text-decoration: underline;
-}
