@@ -289,7 +289,7 @@ describe('useSoundboardState', () => {
             announce('bell');
 
             expect(mocks.playSoundboard).not.toHaveBeenCalled();
-            expect(useSoundboardFeedStore.getState().entries).toEqual([]);
+            expect(useSoundboardFeedStore.getState().lastPlayed).toBeNull();
             expect(result.current.silencedUserIds).toEqual([7]);
         });
 

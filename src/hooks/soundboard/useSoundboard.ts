@@ -174,7 +174,7 @@ export const useSoundboardState = () => {
                     if (!played) showSingleBubble(LocalizeText('soundboard.error.audio'), NotificationBubbleType.SOUNDBOARD);
                 });
             setRecentSoundIds((current) => pushRecentSound(current, parser.soundId));
-            useSoundboardFeedStore.getState().push({ username: parser.username, userId: parser.actorUserId, soundName: parser.soundName, soundId: parser.soundId });
+            useSoundboardFeedStore.getState().push({ soundId: parser.soundId });
             useSoundboardActivityStore.getState().push({
                 at: Date.now(),
                 userId: parser.actorUserId,
