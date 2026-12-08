@@ -1,7 +1,7 @@
 import { IFurnitureData } from '@octane/renderer';
 import { CSSProperties, Dispatch, FC, SetStateAction } from 'react';
 import { getLoopFrame, getPingPongFrame } from '../../../../api';
-import { INITIAL_SNOWBALL_COUNT, SNOWWAR_STATE_CREATING, SnowWarAvatarState } from '../../../../api/snowwar';
+import { getPveEnemiesText, getPveHealthPercent, getPveHealthTone, getPveWaveText, INITIAL_SNOWBALL_COUNT, SNOWWAR_STATE_CREATING, SnowWarAvatarState, SnowWarSnowmanState } from '../../../../api/snowwar';
 import { LayoutAvatarImageView, LayoutFurniImageView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Checkbox } from '../../../../common/Checkbox';
@@ -48,13 +48,15 @@ export interface SnowWarOfficialHudProps
     blueScore: number;
     redScore: number;
     canEditRoom: boolean;
+    /** Cooperative "Snowman defence" mode: the snowman and how the match stands. */
+    snowman?: SnowWarSnowmanState | null;
     onExit: () => void;
     onCreateSnowball: () => void;
     onStartEditing: () => void;
 }
 
 /** AIR's game HUD: exit, the snowball inventory, energy and personal score, the team scores and the timer. */
-export const SnowWarOfficialHud: FC<SnowWarOfficialHudProps> = ({ frameNow, phase, clock, ownAvatar, healthFrame, scoreFlash, scoreFlashFrame, blueScore, redScore, canEditRoom, onExit, onCreateSnowball, onStartEditing }) => (
+export const SnowWarOfficialHud: FC<SnowWarOfficialHudProps> = ({ frameNow, phase, clock, ownAvatar, healthFrame, scoreFlash, scoreFlashFrame, blueScore, redScore, canEditRoom, snowman = null, onExit, onCreateSnowball, onStartEditing }) => (
     <NativeTextTree>
             <div className="snowwar-official-hud">
                 {/* AIR snowwar_exit: the ui_exit_up / ui_exit_down bitmap button, no caption. */}
@@ -155,7 +157,7 @@ export const SnowWarOfficialHud: FC<SnowWarOfficialHudProps> = ({ frameNow, phas
                     </>
                 )}
 
-                <div className="snowwar-official-hud__scores">
+                <div className={`snowwar-official-hud__scores${snowman ? ' snowwar-official-hud__scores--cooperative' : ''}`}>
                     <img
                         alt=""
                         className="snowwar-official-hud__scores-bg"
@@ -163,11 +165,34 @@ export const SnowWarOfficialHud: FC<SnowWarOfficialHudProps> = ({ frameNow, phas
                         src={getHudAssetUrl('ui_timer_and_points')}
                     />
                     {/* AIR snowwar_team_scores / snowwar_timer: white over UbuntuThick strokes. */}
-                    <div className="snowwar-official-hud__score snowwar-official-hud__score--blue"><SnowWarStrokeText stroke="#1077ac" text={blueScore} /></div>
-                    <div className="snowwar-official-hud__score snowwar-official-hud__score--red"><SnowWarStrokeText stroke="#fd6859" text={redScore} /></div>
+                    {/* Cooperative mode has one team of players: no team scores, only the clock. */}
+                    {!snowman && <div className="snowwar-official-hud__score snowwar-official-hud__score--blue"><SnowWarStrokeText stroke="#1077ac" text={blueScore} /></div>}
+                    {!snowman && <div className="snowwar-official-hud__score snowwar-official-hud__score--red"><SnowWarStrokeText stroke="#fd6859" text={redScore} /></div>}
                     <div className="snowwar-official-hud__timer"><SnowWarStrokeText stroke="#1077ac" text={clock} /></div>
                     <div className="snowwar-official-hud__time-label">{localizeWithFallback('snowwar.hud.time_left', 'Time left')}</div>
                 </div>
+
+                {/* Cooperative mode: wave, enemies left and the snowman's health (AIR snowwar_pve_status, 170x60). */}
+                {snowman && (
+                    <div className="snowwar-official-hud__pve">
+                        <div className="snowwar-official-hud__pve-wave">
+                            {getPveWaveText(localizeWithFallback('snowwar.pve.wave', 'Wave %current%/%total%'), snowman.wave, snowman.totalWaves)}
+                        </div>
+                        <div className="snowwar-official-hud__pve-enemies">
+                            {getPveEnemiesText(localizeWithFallback('snowwar.pve.enemies', 'Enemies left: %count%'), snowman.enemiesRemaining)}
+                        </div>
+                        <div className="snowwar-official-hud__pve-health">
+                            <span>{localizeWithFallback('snowwar.pve.snowman', 'Snowman')}</span>
+                            <div className="snowwar-official-hud__pve-bar">
+                                <div
+                                    className={`snowwar-official-hud__pve-bar-fill snowwar-official-hud__pve-bar-fill--${getPveHealthTone(getPveHealthPercent(snowman))}`}
+                                    style={{ width: `${getPveHealthPercent(snowman)}%` }}
+                                />
+                            </div>
+                            <span>{snowman.hitPoints}/{snowman.maxHitPoints}</span>
+                        </div>
+                    </div>
+                )}
 
                 {canEditRoom && (
                     <BaseButton type="button" className="snowwar-button snowwar-official-hud__edit" onClick={onStartEditing}>

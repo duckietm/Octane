@@ -84,7 +84,7 @@ const HOTEL_VIEW_SCENE_BOTTOM = 55;
 const TEXT_SCALE_SETTLE_MS = 150;
 /** The scene fields a draggable thing's place is kept in. */
 const sceneKeyOf = (target: HotelViewSceneDragTarget): 'drape' | 'hallOfFame' | 'left' => (target === 'avatar' ? 'left' : target);
-const EMPTY_SCENE: IHotelViewLandingScene = { backgroundUrl: '', leftUrl: '', rightUrl: '', drapeUrl: '', leftX: -1, leftY: -1, rightX: -1, rightY: -1, drapeX: -1, drapeY: -1, hallOfFameX: -1, hallOfFameY: -1, hallOfFameEnabled: false, hallOfFameMode: 'latest_registered', hallOfFameCurrencyType: 0, hallOfFameUsers: [] };
+const EMPTY_SCENE: IHotelViewLandingScene = { backgroundUrl: '', leftUrl: '', rightUrl: '', drapeUrl: '', leftX: -1, leftY: -1, rightX: -1, rightY: -1, drapeX: -1, drapeY: -1, hallOfFameX: -1, hallOfFameY: -1, hallOfFameEnabled: false, hallOfFameMode: 'latest_registered', hallOfFameCurrencyType: 0, hallOfFameUsers: [], backgroundUnderToolbar: true };
 const HOTEL_VIEW_ACTIONS = [
     { value: 'catalog/open', get label() { return localizeWithFallback('octane.hotel_view.open_catalogue', 'Open catalogue'); } },
     { value: 'catalog/open/credits', get label() { return localizeWithFallback('octane.hotel_view.open_credits_catalogue', 'Open credits catalogue'); } },
@@ -291,7 +291,10 @@ export const HotelView: FC = () => {
         '--hotel-view-scaled-width': `${HOTEL_VIEW_WIDTH * scale}px`
     } as CSSProperties;
     // A solid toolbar (`toolbar.transparent: false`) hides whatever is behind it, so the view then ends on top of it.
-    const toolbarOpaque = GetOptionalConfigurationValue<boolean>('toolbar.transparent', true) === false;
+    // The scene can ask for the same on its own (editor: "Background under the toolbar" off); while the editor is
+    // open the view follows the checkbox, so the choice is seen before it is saved.
+    const sceneEndsAboveToolbar = (editingScene ?? scene).backgroundUnderToolbar === false;
+    const toolbarOpaque = GetOptionalConfigurationValue<boolean>('toolbar.transparent', true) === false || sceneEndsAboveToolbar;
     const containerStyle = {
         '--hotel-view-background': backgroundImage,
         '--hotel-view-scene-bottom': `${HOTEL_VIEW_SCENE_BOTTOM}px`,
@@ -668,6 +671,7 @@ export const HotelView: FC = () => {
             <label>{localizeWithFallback('octane.hotel_view.left_image_url', 'Left image URL')}<input value={editingScene.leftUrl} onChange={(event) => setEditingScene({ ...editingScene, leftUrl: event.target.value })} /></label>
             <label>{localizeWithFallback('octane.hotel_view.right_image_url', 'Right image URL')}<input value={editingScene.rightUrl} onChange={(event) => setEditingScene({ ...editingScene, rightUrl: event.target.value })} /></label>
             <label className="hotelview-editor-toggle"><Checkbox checked={editingScene.hallOfFameEnabled} onCheckedChange={(nextChecked) => setEditingScene({ ...editingScene, hallOfFameEnabled: nextChecked })} /><span>Hall of Fame: {editingScene.hallOfFameEnabled ? 'Enabled' : 'Disabled'}</span></label>
+            <label className="hotelview-editor-toggle"><Checkbox checked={editingScene.backgroundUnderToolbar !== false} onCheckedChange={(nextChecked) => setEditingScene({ ...editingScene, backgroundUnderToolbar: nextChecked })} /><span>{localizeWithFallback('octane.hotel_view.background_under_toolbar', 'Background under the toolbar')}</span></label>
             {editingScene.hallOfFameEnabled && <>
                 <label>{localizeWithFallback('octane.hotel_view.hall_of_fame_ranking', 'Hall of Fame ranking')}<Select value={editingScene.hallOfFameMode} onChange={(event) => setEditingScene({ ...editingScene, hallOfFameMode: event.target.value })}><option value="latest_registered">{localizeWithFallback('octane.hotel_view.latest_registered_users', 'Latest registered users')}</option><option value="online_time">{localizeWithFallback('octane.hotel_view.most_online_time', 'Most online time')}</option><option value="achievement_score">{localizeWithFallback('octane.hotel_view.highest_achievement_score', 'Highest achievement score')}</option><option value="currency">{localizeWithFallback('octane.hotel_view.highest_currency_balance', 'Highest currency balance')}</option></Select></label>
                 {editingScene.hallOfFameMode === 'currency' && <label>{localizeWithFallback('octane.hotel_view.currency_type', 'Currency type')}<NumberInput min="0" value={editingScene.hallOfFameCurrencyType} onChange={(event) => setEditingScene({ ...editingScene, hallOfFameCurrencyType: Math.max(0, Number(event.target.value) || 0) })} /></label>}
@@ -754,6 +758,9 @@ export const HotelView: FC = () => {
     return (
         // AIR fills the landing view behind the see-through toolbar; the scene keeps its old box, 55 px up.
         <NativeTextTree>
+        <>
+        {/* The view ends on top of the toolbar: a solid strip stands behind the see-through bar instead of the picture. */}
+        {sceneEndsAboveToolbar && <div className="hotelview-toolbar-backdrop" data-testid="hotelview-toolbar-backdrop" />}
         <div className={`octane-hotel-view block fixed w-full h-full${toolbarOpaque ? ' is-toolbar-opaque' : ''}`} style={containerStyle}>
             {/* The left and right artwork stand on the bottom of the window, behind the see-through toolbar, as in AIR. */}
             {scene.leftUrl && <div className="hotelview-edge hotelview-edge-left"><img src={resolveImageUrl(scene.leftUrl, imageLibraryUrl, assetUrl)} alt="" />{renderSceneAvatar('hotelview-avatar')}</div>}
@@ -813,6 +820,7 @@ export const HotelView: FC = () => {
                 </div>
             </div>
         </div>
+        </>
         </NativeTextTree>
     );
 };

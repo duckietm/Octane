@@ -45,6 +45,8 @@ read that before starting anything non-trivial.
 | Dev server | `yarn start` |
 | Production build | `yarn build` |
 | Serve production build | `yarn preview` (defaults to http://localhost:4173) |
+| Bundle treemap | `yarn build:analyze` → `bundle-stats/bundle.html` (gitignored) |
+| Initial bundle size | `yarn size` after a build (`--check` fails over the gzip budget in `bundle-budget.json`; CI runs it) |
 | Lint | `yarn lint` (Biome) |
 | Hook-order lint (CI gate) | `yarn lint:hooks` |
 | Type-check (TS 7 native, fast) | `yarn typecheck` |
@@ -727,6 +729,13 @@ See `docs/ARCHITECTURE.md` "Recently fixed" for fix shapes.
   and the wired contract editor in `HandheldStaffTools.css`. The :about / :info (server statistics) and :octane / :client
   alerts are centred cards (`HandheldOctane*AlertView`, `HandheldAbout.css`); their texts and the server text parser are in
   `src/api/octane/OctaneAbout.ts`, shared with the desktop alerts. All six sheets are in `HandheldTokens.test.ts`.
+- Phone SnowStorm (`src/css/handheld/HandheldSnowWar.css`): on a phone `SnowWarArenaView` renders
+  `game-center/views/snowwar/HandheldSnowWarHudView.tsx` instead of AIR's HUD (top strip: leave, team scores or the cooperative
+  wave / snowman, clock; bottom: energy, score, chat, the tap chips and the snowball button). A phone has no Shift / Alt: the
+  chips choose what a tap does (`SnowWarTouchThrowMode`, `getTouchTrajectory` in `SnowWarArenaInput.ts`: walk, quick, short
+  lob, long lob). The desktop chat box and the key help are not drawn there; the chat bubbles sit under the top strip. Lobby,
+  loading and results keep their markup and are reflowed by the sheet (44 px choices, Cancel / Rematch / Leave as real
+  buttons at the bottom). The arena editor stays desktop-only.
 - Split giant views (behaviour unchanged, each piece tested). Wired creator tools: inspection value helpers
   `WiredInspectionDisplay.helpers.ts`, the typed-value commit `WiredInspectionEdit.ts`, the inspection lists
   `WiredInspectionVariables.ts`, the monitor numbers `WiredMonitorDisplay.helpers.ts`, the Manage panel

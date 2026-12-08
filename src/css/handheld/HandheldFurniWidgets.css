@@ -1636,3 +1636,22 @@
     right: var(--hh-space-1);
     bottom: var(--hh-space-1);
 }
+
+/* The "Hex color" field of the dimmer and the toner: 16 px text so the page does not zoom in on focus. */
+:root[data-handheld] .octane-handheld-fw__hex-input {
+    flex: 0 0 120px;
+    min-width: 0;
+    height: var(--hh-touch);
+    padding: 0 var(--hh-space-2);
+    border: 1px solid var(--hh-hairline);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-hud-900);
+    color: var(--hh-on-dark);
+    font-size: 16px;
+    text-transform: uppercase;
+    outline: none;
+}
+
+:root[data-handheld] .octane-handheld-fw__hex-input[aria-invalid='true'] {
+    border-color: var(--hh-air-red);
+}

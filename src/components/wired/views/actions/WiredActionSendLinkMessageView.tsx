@@ -3,6 +3,7 @@ import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { LINK_MESSAGE_MAX_BYTES, utf8Length } from '../../../../api/wired/WiredLinkDataframe';
 import { Text } from '../../../../common';
 import { useNotificationActions, useWired } from '../../../../hooks';
+import { WiredMessageEditor } from '../common/WiredMessageEditor';
 import { WiredPlaceholderInsert } from '../WiredPlaceholderInsert';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
@@ -80,7 +81,7 @@ export const WiredActionSendLinkMessageView: FC<{}> = () =>
                 </div>
                 <div className={ `flex flex-col gap-1 ${ custom ? '' : 'opacity-50' }` }>
                     <Text bold>{ localizeWithFallback('wiredfurni.params.message', 'Message') }</Text>
-                    <textarea className="form-control form-control-sm octane-wired__resizable-textarea" disabled={ !custom } rows={ 4 } value={ message } onChange={ event => setMessage(event.target.value) } />
+                    <WiredMessageEditor count={ utf8Length(message) } disabled={ !custom } limit={ LINK_MESSAGE_MAX_BYTES } trigger={ trigger } value={ message } onChange={ setMessage } />
                     <Text small className={ (utf8Length(message) > LINK_MESSAGE_MAX_BYTES) ? 'text-[#ad3434]' : 'text-[#777]' }>{ `${ utf8Length(message) } / ${ LINK_MESSAGE_MAX_BYTES }` }</Text>
                     { custom && <WiredPlaceholderInsert trigger={ trigger } onInsert={ token => setMessage(current => current + token) } /> }
                 </div>

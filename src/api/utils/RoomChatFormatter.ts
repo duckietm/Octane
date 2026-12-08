@@ -44,14 +44,25 @@ const formatTag = (content: string, tag: string, replacement: (value: string) =>
     return next;
 };
 
+/** The colour tags of a wired text (`[red]...[/red]`), as the message editor's palette offers them. */
+export const WIRED_TEXT_COLORS: Record<string, string> = {
+    red: '#d60000',
+    orange: '#9c3b00',
+    yellow: '#6f5b00',
+    green: '#008000',
+    cyan: '#008b8b',
+    blue: '#005dff',
+    purple: '#7d31b8',
+    pink: '#9c145b'
+};
+
+/** The align marker of a wired text: what follows the nth marker of a line starts at the same place on every line. */
+const ALIGN_MARKER = /\[a\]/i;
+const ALIGN_MARKERS = /\[a\]/gi;
+const LINE_BREAK = /\r\n|\r|\n/;
+
 const applyWiredTextMarkup = (content: string) => {
-    const colorStyles: Record<string, string> = {
-        green: '#008000',
-        cyan: '#008b8b',
-        red: '#d60000',
-        blue: '#005dff',
-        purple: '#7d31b8'
-    };
+    const colorStyles = WIRED_TEXT_COLORS;
 
     let result = content;
 
@@ -162,12 +173,55 @@ const applyFontMarkup = (content: string) => {
     return next;
 };
 
+const ALIGN_BLOCK = 'display:inline-table;border-collapse:collapse;vertical-align:top';
+const ALIGN_CELL = 'display:table-cell;white-space:pre-wrap;padding:0';
+
+/**
+ * A text with align markers. Lines that carry a marker and follow each other form columns: each is cut at its markers
+ * and the pieces line up below one another. The markup is applied per piece, so a tag never crosses a column.
+ */
+const formatAlignedLines = (content: string) => {
+    const lines = content.split(LINE_BREAK);
+    const parts: string[] = [];
+    let rows: string[] = [];
+
+    const closeBlock = () => {
+        if (!rows.length) return;
+
+        parts.push(`<span style="${ALIGN_BLOCK}">${rows.join('')}</span>`);
+        rows = [];
+    };
+
+    for (const line of lines) {
+        if (!ALIGN_MARKER.test(line)) {
+            closeBlock();
+            parts.push(applyWiredTextMarkup(line));
+            continue;
+        }
+
+        const cells = line.split(ALIGN_MARKERS).map((cell) => `<span style="${ALIGN_CELL}">${applyWiredTextMarkup(cell)}</span>`);
+
+        rows.push(`<span style="display:table-row">${cells.join('')}</span>`);
+    }
+
+    closeBlock();
+
+    // A block is a line of its own already: a break after it would leave an empty line.
+    return parts.reduce((html, part, index) => {
+        if (!index) return part;
+
+        return html + '<br />' + part;
+    }, '');
+};
+
 export const RoomChatFormatter = (content: string) => {
     let result = '';
 
     content = convertEmojiShortcodes(content);
     content = encodeHTML(content);
     content = applyFontMarkup(content);
+    if (ALIGN_MARKER.test(content)) return formatAlignedLines(content);
+
     content = applyWiredTextMarkup(content);
 
     if (content.startsWith('@') && content.indexOf('@', 1) > -1) {

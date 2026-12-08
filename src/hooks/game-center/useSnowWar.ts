@@ -39,6 +39,7 @@ import {
     SnowWarRequestFullGameStatusComposer,
     SnowWarSaveEditorComposer,
     SnowWarSelectArenaComposer,
+    SnowWarSelectModeComposer,
     SnowWarStartLobbyCounterEvent,
     SnowWarThrowAtLocationComposer,
     SnowWarThrowAtPlayerComposer,
@@ -100,6 +101,10 @@ export interface SnowWarLobbyTeamsState {
     selectedArenaId: number;
     arenas: { id: number; name: string; official: boolean }[];
     players: { userId: number; teamId: number; name: string; figure: string; gender: string; skillLevel?: number }[];
+    /** 0 = teams, 1 = cooperative "Snowman defence". */
+    mode?: number;
+    /** The hotel offers the cooperative mode, so the lobby leader may choose it. */
+    cooperativeAvailable?: boolean;
 }
 
 export interface SnowWarResultsState {
@@ -112,6 +117,10 @@ export interface SnowWarResultsState {
     // Player ids the server names for the Most Hits / Most K.O.'s spotlights (0 = none).
     playerWithMostHits?: number;
     playerWithMostKills?: number;
+    /** The match was the cooperative "Snowman defence" mode. */
+    cooperative?: boolean;
+    /** Cooperative mode: 1 = snowman defended, 2 = snowman fell. */
+    outcome?: number;
 }
 
 /**
@@ -208,6 +217,20 @@ const toSimEvent = (event: {
     avatarObjectId: number;
     height: number;
     state: number;
+    hitPoints?: number;
+    maxHitPoints?: number;
+    wave?: number;
+    totalWaves?: number;
+    enemiesRemaining?: number;
+    outcome?: number;
+    userId?: number;
+    teamId?: number;
+    rotation?: number;
+    health?: number;
+    snowballCount?: number;
+    name?: string;
+    figure?: string;
+    gender?: string;
 }): SnowWarSimEvent =>
 {
     switch (event.eventType)
@@ -236,6 +259,35 @@ const toSimEvent = (event: {
             p5: event.trajectory,
         };
         case 13: return { type: 13, p1: event.targetX, p2: event.targetY, p3: event.state, p4: 0, p5: 0 };
+        // Cooperative mode: snowman status, a bot entering, a bot leaving.
+        case 14: return {
+            type: 14,
+            p1: event.hitPoints ?? 0,
+            p2: event.maxHitPoints ?? 0,
+            p3: event.wave ?? 0,
+            p4: event.totalWaves ?? 0,
+            p5: event.enemiesRemaining ?? 0,
+            p6: event.outcome ?? 0,
+        };
+        case 15: return {
+            type: 15,
+            p1: event.objectId,
+            p2: event.targetX,
+            p3: event.targetY,
+            p4: 0,
+            p5: 0,
+            bot: {
+                userId: event.userId ?? 0,
+                teamId: event.teamId ?? 0,
+                rotation: event.rotation ?? 0,
+                health: event.health ?? 0,
+                snowballCount: event.snowballCount ?? 0,
+                name: event.name ?? '',
+                figure: event.figure ?? '',
+                gender: event.gender ?? 'M',
+            },
+        };
+        case 16: return { type: 16, p1: event.objectId, p2: 0, p3: 0, p4: 0, p5: 0 };
         default: return { type: event.eventType, p1: 0, p2: 0, p3: 0, p4: 0, p5: 0 };
     }
 };
@@ -463,6 +515,8 @@ const useSnowWarState = () =>
                 gender: player.gender,
                 skillLevel: player.skillLevel,
             })),
+            mode: parser.mode ?? 0,
+            cooperativeAvailable: parser.cooperativeAvailable ?? false,
         });
     }, []);
 
@@ -555,6 +609,8 @@ const useSnowWarState = () =>
             teams: parser.teams,
             playerWithMostHits: parser.playerWithMostHits,
             playerWithMostKills: parser.playerWithMostKills,
+            cooperative: parser.cooperative ?? false,
+            outcome: parser.outcome ?? 0,
         };
         setResults(nextResults);
         setPhase('results');
@@ -798,6 +854,10 @@ const useSnowWarState = () =>
     const selectArena = useCallback((arenaId: number) =>
         SendMessageComposer(new SnowWarSelectArenaComposer(arenaId)), []);
 
+    /** Lobby leader only: 0 = teams, 1 = cooperative "Snowman defence". */
+    const selectMode = useCallback((mode: number) =>
+        SendMessageComposer(new SnowWarSelectModeComposer(mode)), []);
+
     const leaveQueue = useCallback(() =>
     {
         SendMessageComposer(new SnowWarLeaveQueueComposer());
@@ -924,6 +984,7 @@ const useSnowWarState = () =>
         simulation: SNOWWAR_SIMULATION,
         joinQueue,
         selectArena,
+        selectMode,
         leaveQueue,
         exitGame,
         startEditing,

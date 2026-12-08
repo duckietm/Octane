@@ -32,7 +32,7 @@ describe('SnowWar lobby and loading screens (AIR)', () =>
             phase: 'lobby', lobbySeconds: 7, queuePosition: 1, queueSize: 3, queueInfo: { minPlayers: 2, canEdit: false },
             lobbyTeams: { teamCount: 2, leaderUserId: 1, selectedArenaId: 9, arenas: [ { id: 9, name: 'b', official: true } ], players: lineUp },
             levelData: null, simulation: { avatars: new Map() },
-            leaveQueue: vi.fn(), selectArena: vi.fn(), startEditing: vi.fn(), exitGame: vi.fn()
+            leaveQueue: vi.fn(), selectArena: vi.fn(), selectMode: vi.fn(), startEditing: vi.fn(), exitGame: vi.fn()
         };
     });
 
@@ -44,6 +44,35 @@ describe('SnowWar lobby and loading screens (AIR)', () =>
 
         expect(screen.getByText('7 seconden voor de Storm!')).toBeTruthy();
         expect(screen.getByText('Drakenberg')).toBeTruthy();
+    });
+
+    it('offers no game choice while the cooperative mode is switched off', () =>
+    {
+        render(<SnowWarTeamsView />);
+
+        expect(screen.queryByText('Snowman defence')).toBeNull();
+    });
+
+    it('lets the leader pick the cooperative snowman defence', () =>
+    {
+        mocks.snowWar.lobbyTeams = { ...mocks.snowWar.lobbyTeams, mode: 0, cooperativeAvailable: true };
+        render(<SnowWarTeamsView />);
+
+        expect(screen.getByText('Choose the game')).toBeTruthy();
+        fireEvent.click(screen.getByRole('button', { name: 'Snowman defence' }));
+        expect(mocks.snowWar.selectMode).toHaveBeenCalledWith(1);
+    });
+
+    it('shows one team of defenders once the cooperative mode is chosen', () =>
+    {
+        mocks.snowWar.lobbyTeams = { ...mocks.snowWar.lobbyTeams, mode: 1, cooperativeAvailable: true, leaderUserId: 2, players: lineUp.map(player => ({ ...player, teamId: 0 })) };
+        render(<SnowWarTeamsView />);
+
+        expect(screen.getByText('Gathering defenders...')).toBeTruthy();
+        expect(screen.getByText('Snowman defenders')).toBeTruthy();
+        expect(screen.getByText('The lobby leader chooses the game')).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'Snowman defence' }).getAttribute('aria-pressed')).toBe('true');
+        expect(screen.getByRole('button', { name: 'Team battle' }).getAttribute('aria-disabled') ?? screen.getByRole('button', { name: 'Team battle' }).hasAttribute('disabled').toString()).toBe('true');
     });
 
     it('shows the queue position when this player is not in the forming match', () =>

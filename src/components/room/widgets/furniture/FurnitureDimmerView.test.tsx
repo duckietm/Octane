@@ -71,4 +71,32 @@ describe('FurnitureDimmerLayout (AIR dimmer_ui)', () => {
         fireEvent.click(onOff);
         expect(onToggle).toHaveBeenCalled();
     });
+
+    it('offers no hex colour field unless the hotel switches it on', () => {
+        render(<FurnitureDimmerLayout {...props()} />);
+
+        expect(screen.queryByRole('textbox', { name: 'Hex color' })).not.toBeInTheDocument();
+    });
+
+    it('sets a typed hex colour and keeps apply off while the text is not a whole colour', () => {
+        const onSelectColor = vi.fn();
+
+        render(<FurnitureDimmerLayout {...props({ hexColorEnabled: true, onSelectColor })} />);
+
+        const field = screen.getByRole('textbox', { name: 'Hex color' }) as HTMLInputElement;
+        const apply = screen.getAllByRole('button').find((button) => button.className.includes('octane-dimmer__apply'));
+
+        expect(field.value).toBe('#0053F7');
+
+        fireEvent.focus(field);
+        fireEvent.change(field, { target: { value: '#12ab' } });
+
+        expect(onSelectColor).not.toHaveBeenCalled();
+        expect(apply).toBeDisabled();
+
+        fireEvent.change(field, { target: { value: '#12ab9f' } });
+
+        expect(onSelectColor).toHaveBeenCalledWith(0x12ab9f);
+        expect(apply).not.toBeDisabled();
+    });
 });

@@ -1,10 +1,11 @@
 import { Game2GetAccountGameStatusMessageComposer } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
+import { CSSProperties, FC, useEffect, useMemo, useState } from 'react';
 import {
     CreateLinkEvent,
     GetConfigurationRecord,
     getGamesLeftStatus,
     getOfficialTeamReference,
+    getPveResultHeadline,
     getRematchButton,
     getResultHeadline,
     LocalizeText,
@@ -80,6 +81,9 @@ export const SnowWarResultsView: FC = () => {
     if (!results) return null;
 
     const headline = getResultHeadline(results.teams);
+    // Cooperative "Snowman defence": one team, won or lost together.
+    const cooperative = !!results.cooperative;
+    const pveHeadline = cooperative ? getPveResultHeadline(results.outcome ?? 0) : null;
     const freeGamesLeft = accountStatus?.freeGamesLeft ?? -1;
     const hasUnlimitedGames = accountStatus?.hasUnlimitedGames ?? true;
     const gamesLeft = getGamesLeftStatus(freeGamesLeft, hasUnlimitedGames);
@@ -114,7 +118,9 @@ export const SnowWarResultsView: FC = () => {
     const teamOf = (player: SnowWarResultPlayer) => results.teams.find((team) => team.players.includes(player))?.teamId ?? 0;
 
     // AIR lays team 1 (blue) on the left and team 2 (red) on the right.
-    const orderedTeams = [...results.teams].sort((a, b) => getOfficialTeamReference(a.teamId) - getOfficialTeamReference(b.teamId));
+    const orderedTeams = [...results.teams]
+        .filter((team) => !cooperative || team.players.length > 0)
+        .sort((a, b) => getOfficialTeamReference(a.teamId) - getOfficialTeamReference(b.teamId));
 
     const renderAvatar = (player: SnowWarResultPlayer, teamId: number) => {
         const figure = player.figure ?? figures.get(player.userId)?.figure ?? '';
@@ -184,12 +190,19 @@ export const SnowWarResultsView: FC = () => {
             <div className="snowwar-results">
                 <div className="snowwar-results__card">
                     {/* AIR endingInformation: white, its UbuntuThick stroke in the winner's colour (colorStrokes). */}
-                    <div className="snowwar-results__title">
-                        <SnowWarStrokeText
+                    <div className={`snowwar-results__title${pveHeadline ? ' snowwar-results__title--pve' : ''}`}>
+                        {/* A sentence, so it may run over two lines on a phone: one text layer with a drawn
+                            outline, where the two layers of SnowWarStrokeText would wrap apart. */}
+                        {pveHeadline && (
+                            <span className="snowwar-results__pve-headline" style={{ '--snowwar-stroke': pveHeadline.color } as CSSProperties}>
+                                {localizeWithFallback(pveHeadline.textKey, pveHeadline.fallback)}
+                            </span>
+                        )}
+                        {!pveHeadline && <SnowWarStrokeText
                             stroke={headline.color}
                             text={headline.type === 'tie'
                                 ? localizeWithFallback('snowwar.result.tie', 'Game Was A Tie!')
-                                : localizeWithFallback(headline.textKey, headline.textKey === 'snowwar.team_1_wins' ? localizeWithFallback('octane.game_center.blue_team_wins', 'Blue Team wins!') : localizeWithFallback('octane.game_center.red_team_wins', 'Red Team wins!'))} />
+                                : localizeWithFallback(headline.textKey, headline.textKey === 'snowwar.team_1_wins' ? localizeWithFallback('octane.game_center.blue_team_wins', 'Blue Team wins!') : localizeWithFallback('octane.game_center.red_team_wins', 'Red Team wins!'))} />}
                     </div>
 
                     <div className="snowwar-results__teams">
@@ -197,9 +210,11 @@ export const SnowWarResultsView: FC = () => {
                             const teamReference = getOfficialTeamReference(team.teamId);
                             return (
                                 <div key={team.teamId} className={`snowwar-results__team snowwar-results__team--${teamReference}`}>
-                                    <div className="snowwar-results__team-score">
-                                        <SnowWarStrokeText stroke={SNOWWAR_TEAM_COLORS[teamReference]} text={team.score} />
-                                    </div>
+                                    {!cooperative && (
+                                        <div className="snowwar-results__team-score">
+                                            <SnowWarStrokeText stroke={SNOWWAR_TEAM_COLORS[teamReference]} text={team.score} />
+                                        </div>
+                                    )}
                                     <div className="snowwar-results__team-list">
                                         {[...team.players].sort((a, b) => b.score - a.score).map((player) => renderPlayer(player, team.teamId))}
                                     </div>

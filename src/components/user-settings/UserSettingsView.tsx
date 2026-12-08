@@ -27,6 +27,7 @@ import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Radio } from '../../common/Radio';
 import { Select } from '../../common/Select';
 import {
+    useAvatarClickThrough,
     useCatalogDisplayPreferences,
     useCatalogPlaceMultipleItems,
     useCatalogSkipPurchaseConfirmation,
@@ -112,6 +113,7 @@ export const UserSettingsView: FC<{}> = () => {
     const [returnToMenu, setReturnToMenu] = useState(false);
     const [userSettings, setUserSettings] = useState<OctaneSettingsEvent>(null);
     const [catalogPlaceMultipleObjects, setCatalogPlaceMultipleObjects] = useCatalogPlaceMultipleItems();
+    const [avatarClickThrough, setAvatarClickThrough] = useAvatarClickThrough();
     const [catalogSkipPurchaseConfirmation, setCatalogSkipPurchaseConfirmation] = useCatalogSkipPurchaseConfirmation();
     const { density: catalogGridDensity, setDensity: setCatalogGridDensity, showTilePrices, setShowTilePrices } = useCatalogDisplayPreferences(
         'density',
@@ -588,6 +590,14 @@ export const UserSettingsView: FC<{}> = () => {
                                 onCheckedChange={(nextChecked) => processAction('wired_whisper_disabled', nextChecked)}
                             />
                             <span>{localizeWithFallback('memenu.settings.other.disable.wired.whisper', 'Hide wired whisper messages')}</span>
+                        </label>
+                        <label className="air-settings-check-row">
+                            <Checkbox
+                                checked={avatarClickThrough}
+                                className="air-settings-checkbox"
+                                onCheckedChange={(nextChecked) => setAvatarClickThrough(nextChecked)}
+                            />
+                            <span>{localizeWithFallback('memenu.settings.other.avatar.clickthrough', 'Click through avatars')}</span>
                         </label>
                         <label className="air-settings-check-row">
                             <Checkbox

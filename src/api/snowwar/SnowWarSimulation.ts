@@ -33,6 +33,8 @@ export const SNOWWAR_OBJECT_SNOWBALL = 2;
 export const SNOWWAR_OBJECT_MACHINE = 3;
 export const SNOWWAR_OBJECT_TREE = 4;
 export const SNOWWAR_OBJECT_PILE = 5;
+/** The snowman of the cooperative "Snowman defence" mode. */
+export const SNOWWAR_OBJECT_SNOWMAN = 6;
 
 export const SNOWWAR_EVENT_MOVE = 2;
 export const SNOWWAR_EVENT_CREATE_SNOWBALL = 3;
@@ -44,6 +46,14 @@ export const SNOWWAR_EVENT_DELETE_OBJECT = 8;
 export const SNOWWAR_EVENT_STUN = 9;
 export const SNOWWAR_EVENT_RAY_GUN_BURST = 10;
 export const SNOWWAR_EVENT_TREE_HIT = 13;
+// Cooperative "Snowman defence" mode.
+export const SNOWWAR_EVENT_PVE_STATUS = 14;
+export const SNOWWAR_EVENT_PVE_BOT_SPAWN = 15;
+export const SNOWWAR_EVENT_PVE_BOT_REMOVED = 16;
+
+export const SNOWWAR_PVE_RUNNING = 0;
+export const SNOWWAR_PVE_WIN = 1;
+export const SNOWWAR_PVE_LOSS = 2;
 
 export const SNOWWAR_STATE_NORMAL = 0;
 export const SNOWWAR_STATE_CREATING = 1;
@@ -57,6 +67,18 @@ export interface SnowWarSimEvent {
     p3: number;
     p4: number;
     p5: number;
+    p6?: number;
+    /** A bot entering the arena (SNOWWAR_EVENT_PVE_BOT_SPAWN). */
+    bot?: {
+        userId: number;
+        teamId: number;
+        rotation: number;
+        health: number;
+        snowballCount: number;
+        name: string;
+        figure: string;
+        gender: string;
+    };
 }
 
 export interface SnowWarAvatarState {
@@ -83,6 +105,23 @@ export interface SnowWarAvatarState {
     nextGoalX: number | null;
     nextGoalY: number | null;
     pathfindIterations: number;
+    /** A bot of the cooperative mode, played by the server. */
+    isBot?: boolean;
+}
+
+/** The snowman the players defend in the cooperative mode, and how the match stands. */
+export interface SnowWarSnowmanState {
+    objectId: number;
+    tileX: number;
+    tileY: number;
+    rotation: number;
+    maxHitPoints: number;
+    hitPoints: number;
+    wave: number;
+    totalWaves: number;
+    enemiesRemaining: number;
+    /** SNOWWAR_PVE_RUNNING / _WIN / _LOSS. */
+    outcome: number;
 }
 
 export interface SnowWarSnowballState {
@@ -143,6 +182,7 @@ interface FullStatusObject {
     snowballCount?: number;
     activityTimer?: number;
     activityState?: number;
+    isBot?: number;
     score?: number;
     userId?: number;
     teamId?: number;
@@ -161,6 +201,13 @@ interface FullStatusObject {
     maximumHits?: number;
     hits?: number;
     maxSnowballs?: number;
+    // snowman
+    maxHitPoints?: number;
+    hitPoints?: number;
+    wave?: number;
+    totalWaves?: number;
+    enemiesRemaining?: number;
+    outcome?: number;
 }
 
 const MAX_PATHFIND_ITERATIONS = 50;
@@ -192,6 +239,8 @@ export class SnowWarSimulation
     public readonly machines: Map<number, SnowWarMachineState> = new Map();
     public readonly trees: Map<string, SnowWarTreeState> = new Map();
     public readonly piles: Map<string, SnowWarPileState> = new Map();
+    /** Set only in the cooperative mode. */
+    public snowman: SnowWarSnowmanState | null = null;
 
     private _impacts: SnowWarImpactState[] = [];
     private _impactId = 0;
@@ -244,6 +293,7 @@ export class SnowWarSimulation
         this.machines.clear();
         this.trees.clear();
         this.piles.clear();
+        this.snowman = null;
         this._impacts = [];
         this._pendingSubturns = [];
         this._pendingRemovals = [];
@@ -310,6 +360,7 @@ export class SnowWarSimulation
         this.machines.clear();
         this.trees.clear();
         this.piles.clear();
+        this.snowman = null;
         this._impacts = [];
         this._pendingSubturns = [];
         this._pendingRemovals = [];
@@ -343,7 +394,22 @@ export class SnowWarSimulation
                         nextGoalX: null,
                         nextGoalY: null,
                         pathfindIterations: 0,
+                        isBot: object.isBot === 1,
                     });
+                    break;
+                case SNOWWAR_OBJECT_SNOWMAN:
+                    this.snowman = {
+                        objectId: object.objectId,
+                        tileX: worldToTile(object.worldX ?? 0),
+                        tileY: worldToTile(object.worldY ?? 0),
+                        rotation: object.rotation ?? 4,
+                        maxHitPoints: object.maxHitPoints ?? 0,
+                        hitPoints: object.hitPoints ?? 0,
+                        wave: object.wave ?? 0,
+                        totalWaves: object.totalWaves ?? 0,
+                        enemiesRemaining: object.enemiesRemaining ?? 0,
+                        outcome: object.outcome ?? SNOWWAR_PVE_RUNNING,
+                    };
                     break;
                 case SNOWWAR_OBJECT_SNOWBALL:
                     this.snowballs.set(object.objectId, {
@@ -641,6 +707,50 @@ export class SnowWarSimulation
                 if (tree) tree.hits = event.p3;
                 return;
             }
+            case SNOWWAR_EVENT_PVE_STATUS: {
+                if (!this.snowman) return;
+                this.snowman.hitPoints = event.p1;
+                this.snowman.maxHitPoints = event.p2;
+                this.snowman.wave = event.p3;
+                this.snowman.totalWaves = event.p4;
+                this.snowman.enemiesRemaining = event.p5;
+                this.snowman.outcome = event.p6 ?? SNOWWAR_PVE_RUNNING;
+                return;
+            }
+            case SNOWWAR_EVENT_PVE_BOT_SPAWN: {
+                if (!event.bot) return;
+                this.avatars.set(event.p1, {
+                    objectId: event.p1,
+                    userId: event.bot.userId,
+                    teamId: event.bot.teamId,
+                    name: event.bot.name,
+                    figure: event.bot.figure,
+                    gender: event.bot.gender,
+                    worldX: event.p2,
+                    worldY: event.p3,
+                    prevWorldX: event.p2,
+                    prevWorldY: event.p3,
+                    rotation: event.bot.rotation,
+                    health: event.bot.health,
+                    snowballCount: event.bot.snowballCount,
+                    activityState: SNOWWAR_STATE_NORMAL,
+                    activityTimer: 0,
+                    score: 0,
+                    tileX: worldToTile(event.p2),
+                    tileY: worldToTile(event.p3),
+                    walkGoalX: null,
+                    walkGoalY: null,
+                    nextGoalX: null,
+                    nextGoalY: null,
+                    pathfindIterations: 0,
+                    isBot: true,
+                });
+                return;
+            }
+            case SNOWWAR_EVENT_PVE_BOT_REMOVED: {
+                this.avatars.delete(event.p1);
+                return;
+            }
         }
     }
 
@@ -842,6 +952,8 @@ export class SnowWarSimulation
     {
         if (!this._mapHeight) return true;
         if (x < 0 || y < 0 || x >= this._mapWidth || y >= this._mapHeight) return false;
+        // The snowman of the cooperative mode stands in the way, as on the server.
+        if (this.snowman && this.snowman.tileX === x && this.snowman.tileY === y) return false;
         return !this._blockedTiles[y][x];
     }
 

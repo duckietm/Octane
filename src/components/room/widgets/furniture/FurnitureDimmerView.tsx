@@ -10,6 +10,7 @@ import sliderButton from '../../../../assets/images/room-widgets/dimmer-widget/a
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardTabsItemView, OctaneCardTabsView, OctaneCardView, Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Checkbox } from '../../../../common/Checkbox';
+import { HexColorField } from '../../../../common/HexColorField';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useFurnitureDimmerWidget, useOctaneEvent } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsAAir.css';
@@ -113,6 +114,8 @@ export interface FurnitureDimmerLayoutProps {
     keepLightsEnabled?: boolean;
     selectedKeepLights?: boolean;
     onSelectKeepLights?: (keepLights: boolean) => void;
+    /** The official "Hex color" field under the colours (`widget.dimmer.hex.enabled`); the server must take free colours. */
+    hexColorEnabled?: boolean;
     onClose: () => void;
     onSelectPreset: (presetId: number) => void;
     onSelectColor: (color: number) => void;
@@ -147,6 +150,7 @@ const FurnitureDimmerDesktopLayout: FC<FurnitureDimmerLayoutProps> = ({
     keepLightsEnabled = false,
     selectedKeepLights = false,
     onSelectKeepLights,
+    hexColorEnabled = false,
     onClose,
     onSelectPreset,
     onSelectColor,
@@ -155,6 +159,7 @@ const FurnitureDimmerDesktopLayout: FC<FurnitureDimmerLayoutProps> = ({
     onApply,
     onToggle
 }) => {
+    const [hexValid, setHexValid] = useState(true);
     const colorStep = (COLOR_GRID_WIDTH - COLOR_CELL_WIDTH) / (FurnitureDimmerUtilities.AVAILABLE_COLORS.length - 1);
 
     return (
@@ -163,7 +168,7 @@ const FurnitureDimmerDesktopLayout: FC<FurnitureDimmerLayoutProps> = ({
                 handheldPeek={{ label: LocalizeText('widget.dimmer.title') }}
                 handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
                 handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
-                className="octane-room-widget-dimmer octane-dimmer"
+                className={`octane-room-widget-dimmer octane-dimmer${hexColorEnabled ? ' has-hex' : ''}`}
             >
                 <OctaneCardHeaderView headerText={LocalizeText('widget.dimmer.title')} onCloseClick={onClose} />
                 {/* AIR hides the tabbed view while the dimmer is off; its room stays, so the window keeps its size. */}
@@ -210,6 +215,18 @@ const FurnitureDimmerDesktopLayout: FC<FurnitureDimmerLayoutProps> = ({
                                     ))}
                                 </div>
                             )}
+                            {hexColorEnabled && (
+                                <HexColorField
+                                    swatch
+                                    className="octane-dimmer__hex"
+                                    inputClassName="octane-dimmer__hex-input"
+                                    labelClassName="octane-dimmer__hex-label"
+                                    swatchClassName="octane-dimmer__hex-swatch"
+                                    value={selectedColor}
+                                    onChange={onSelectColor}
+                                    onValidityChange={setHexValid}
+                                />
+                            )}
                             <DimmerSlider
                                 max={FurnitureDimmerUtilities.MAX_BRIGHTNESS}
                                 min={FurnitureDimmerUtilities.MIN_BRIGHTNESS}
@@ -235,7 +252,7 @@ const FurnitureDimmerDesktopLayout: FC<FurnitureDimmerLayoutProps> = ({
                         </div>
                     )}
                     <div className="octane-dimmer__actions">
-                        <Button classNames={['octane-dimmer__apply']} disabled={!isOn} variant="secondary" onClick={onApply}>
+                        <Button classNames={['octane-dimmer__apply']} disabled={!isOn || (hexColorEnabled && !hexValid)} variant="secondary" onClick={onApply}>
                             {LocalizeText('widget.dimmer.button.apply')}
                         </Button>
                         <Button classNames={['octane-dimmer__on-off']} variant="secondary" onClick={onToggle}>
@@ -287,12 +304,14 @@ export const FurnitureDimmerView: FC<{}> = () => {
 
     const isFreeColorMode = useMemo(() => GetConfigurationValue<boolean>('widget.dimmer.colorwheel', false), []);
     const isKeepLightsEnabled = useMemo(() => GetConfigurationValue<boolean>('widget.dimmer.keep_lights.enabled', false), []);
+    const isHexColorEnabled = useMemo(() => GetConfigurationValue<boolean>('widget.dimmer.hex.enabled', false), []);
 
     if (!isVisible) return null;
 
     return (
         <FurnitureDimmerLayout
             freeColorMode={isFreeColorMode}
+            hexColorEnabled={isHexColorEnabled}
             keepLightsEnabled={isKeepLightsEnabled}
             selectedKeepLights={selectedKeepLights}
             onSelectKeepLights={(value) => setSelectedKeepLights(value)}

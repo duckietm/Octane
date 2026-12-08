@@ -1,9 +1,9 @@
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SNOWWAR_OBJECT_AVATAR, SNOWWAR_STATE_NORMAL, SnowWarSimulation, tileToWorld } from '../../../../api/snowwar';
+import { SNOWWAR_OBJECT_AVATAR, SNOWWAR_OBJECT_SNOWMAN, SNOWWAR_STATE_NORMAL, SnowWarSimulation, tileToWorld } from '../../../../api/snowwar';
 import { SnowWarArenaView } from './SnowWarArenaView';
 
-const mocks = vi.hoisted(() => ({ snowWar: null as any }));
+const mocks = vi.hoisted(() => ({ snowWar: null as any, handheld: false }));
 
 vi.mock('../../../../api', async (importOriginal) => ({
     ...(await importOriginal<any>()),
@@ -23,6 +23,7 @@ vi.mock('./SnowWarAvatarView', () => ({ SnowWarAvatarView: () => <div /> }));
 
 vi.mock('../../../../hooks', () => ({
     useSnowWar: () => mocks.snowWar,
+    useIsHandheld: () => mocks.handheld,
     useNotificationActions: () => ({ showConfirm: vi.fn() })
 }));
 
@@ -77,6 +78,7 @@ describe('SnowWarArenaView HUD animations (AIR SnowWarUI)', () =>
     afterEach(() =>
     {
         cleanup();
+        mocks.handheld = false;
         vi.restoreAllMocks();
         vi.useRealTimers();
     });
@@ -88,6 +90,54 @@ describe('SnowWarArenaView HUD animations (AIR SnowWarUI)', () =>
         const images = hudImages(container);
         expect(images.some(src => src.includes('ui_me_health_5'))).toBe(true);
         expect(images.every(src => !src.includes('snowstorm_client/official'))).toBe(true);
+    });
+
+    it('shows no snowman and no defence panel in a team match', () =>
+    {
+        const { container } = render(<SnowWarArenaView />);
+
+        expect(container.querySelector('.snowwar-snowman')).toBeNull();
+        expect(container.querySelector('.snowwar-official-hud__pve')).toBeNull();
+        expect(container.querySelectorAll('.snowwar-official-hud__score').length).toBe(2);
+    });
+
+    it('draws its own HUD on a phone, where a chip chooses what a tap in the arena does', () =>
+    {
+        mocks.handheld = true;
+
+        const { container, getByRole } = render(<SnowWarArenaView />);
+
+        expect(container.querySelector('.snowwar-official-hud')).toBeNull();
+        expect(container.querySelector('.snowwar-chat-input')).toBeNull();
+        expect(container.querySelector('.snowwar-help')).toBeNull();
+        expect(container.querySelector('.octane-handheld-snowwar-hud')).not.toBeNull();
+        expect(getByRole('button', { name: 'Walk' })).toHaveAttribute('aria-pressed', 'true');
+
+        fireEvent.click(getByRole('button', { name: 'Quick' }));
+
+        expect(getByRole('button', { name: 'Quick' })).toHaveAttribute('aria-pressed', 'true');
+        expect(getByRole('button', { name: 'Walk' })).toHaveAttribute('aria-pressed', 'false');
+    });
+
+    it('shows the snowman, its health, the wave and the enemies left in the cooperative mode', () =>
+    {
+        simulation.applyFullStatus([
+            avatar(),
+            { objectType: SNOWWAR_OBJECT_SNOWMAN, objectId: 70, worldX: tileToWorld(1), worldY: tileToWorld(1), rotation: 4, maxHitPoints: 20, hitPoints: 5, wave: 2, totalWaves: 5, enemiesRemaining: 3, outcome: 0 }
+        ]);
+        const { container } = render(<SnowWarArenaView />);
+
+        expect(container.querySelector('.snowwar-snowman')?.getAttribute('aria-label')).toBe('Snowman 5/20');
+        expect(container.querySelector('.snowwar-snowman__bar-fill--critical')).not.toBeNull();
+
+        // One team of players: the team scores are gone, the clock stays.
+        expect(container.querySelectorAll('.snowwar-official-hud__score').length).toBe(0);
+        expect(container.querySelector('.snowwar-official-hud__timer')).not.toBeNull();
+
+        const panel = container.querySelector('.snowwar-official-hud__pve');
+        expect(panel?.textContent).toContain('Wave 2/5');
+        expect(panel?.textContent).toContain('Enemies left: 3');
+        expect(panel?.textContent).toContain('5/20');
     });
 
     it('flashes the empty-ammo warning with no snowballs', () =>

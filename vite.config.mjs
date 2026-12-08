@@ -2,6 +2,7 @@ import babel from '@rolldown/plugin-babel';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import { existsSync, readFileSync } from 'fs';
 import { resolve } from 'path';
+import { visualizer } from 'rollup-plugin-visualizer';
 import { defineConfig } from 'vite';
 import sirv from 'sirv';
 import stripJsonComments from 'strip-json-comments';
@@ -186,13 +187,25 @@ const octaneSingleBundle = (process.env.OCTANE_SINGLE_BUNDLE ?? process.env.NITR
 process.stdout.write(`[vite] __OCTANE_JSON_MODE__ = ${ octaneJsonMode }\n`);
 process.stdout.write(`[vite] OCTANE_SINGLE_BUNDLE = ${ octaneSingleBundle ? '1' : '0' }\n`);
 
+// OCTANE_ANALYZE=1 (yarn build:analyze) writes a treemap of every chunk to bundle-stats/bundle.html,
+// outside dist/ so it is never deployed. scripts/bundle-size.mjs reads the Vite manifest for the
+// numbers the CI budget checks; the treemap is for finding out what is in them.
+const octaneAnalyze = process.env.OCTANE_ANALYZE === '1';
+
 export default defineConfig({
     base: process.env.VITE_BASE || './',
     plugins: [
         react(),
         // plugin-react 6 no longer reads a `babel` option: the compiler runs through the Babel plugin.
         babel({ presets: [ reactCompiler ] }),
-        octaneAssetsServer()
+        octaneAssetsServer(),
+        octaneAnalyze && visualizer({
+            filename: 'bundle-stats/bundle.html',
+            template: 'treemap',
+            title: 'Octane bundle',
+            gzipSize: true,
+            brotliSize: false
+        })
     ],
     define: {
         __OCTANE_JSON_MODE__: JSON.stringify(octaneJsonMode)

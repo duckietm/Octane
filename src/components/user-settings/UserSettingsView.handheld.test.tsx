@@ -9,7 +9,8 @@ const mocks = vi.hoisted(() => ({
     handlers: new Map<unknown, (event: unknown) => void>(),
     trackers: [] as { eventUrlPrefix: string; linkReceived: (url: string) => void }[],
     createLinkEvent: vi.fn(),
-    send: vi.fn()
+    send: vi.fn(),
+    setAvatarClickThrough: vi.fn()
 }));
 
 vi.mock('@octane/renderer', async (importOriginal) => {
@@ -71,6 +72,7 @@ vi.mock('../../api', async (importOriginal) => ({
 }));
 
 vi.mock('../../hooks', () => ({
+    useAvatarClickThrough: () => [false, mocks.setAvatarClickThrough],
     useCatalogDisplayPreferences: () => ({ density: 'standard', setDensity: () => undefined, showTilePrices: true, setShowTilePrices: () => undefined }),
     useCatalogPlaceMultipleItems: () => [false, () => undefined],
     useCatalogSkipPurchaseConfirmation: () => [false, () => undefined],
@@ -208,5 +210,19 @@ describe('UserSettingsView on the desktop', () => {
         expect(document.querySelector('.user-settings-window.air-settings-window--chat')).toBeTruthy();
         expect(document.querySelector('.octane-handheld-sheet')).toBeNull();
         expect(document.querySelector('.air-settings-window__back')).toBeTruthy();
+    });
+
+    it('offers "Click through avatars" among the other settings, off by default', () => {
+        openSettings();
+
+        fireEvent.click(screen.getByText('Other settings'));
+
+        const box = screen.getByRole('checkbox', { name: 'Click through avatars' });
+
+        expect(box.getAttribute('aria-checked')).toBe('false');
+
+        fireEvent.click(box);
+
+        expect(mocks.setAvatarClickThrough).toHaveBeenCalledWith(true);
     });
 });

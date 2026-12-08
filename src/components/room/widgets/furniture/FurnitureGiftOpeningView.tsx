@@ -1,7 +1,8 @@
 import { CreateLinkEvent } from '@octane/renderer';
 import { FC } from 'react';
-import { attemptItemPlacement, CatalogPageName, LocalizeText, localizeWithFallback } from '../../../../api';
-import { Button, Column, LayoutGiftTagView, LayoutImage, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
+import { attemptItemPlacement, CatalogPageName, LocalizeText, localizeWithFallback, ProductTypeEnum } from '../../../../api';
+import { isAccountRewardPresent } from '../../../../api/inventory/PresentCurrency';
+import { Button, Column, LayoutCurrencyIcon, LayoutGiftTagView, LayoutImage, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { useCatalogUiState, useFurniturePresentWidget, useInventoryFurni } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsBAir.css';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -47,9 +48,15 @@ export const FurnitureGiftOpeningView: FC<{}> = (props) => {
 
     const title = LocalizeText(senderName ? 'widget.furni.present.window.title_from' : 'widget.furni.present.window.title', ['name'], [senderName]);
 
+    // Club days and currency went straight to the account: nothing to place or to keep in the inventory.
+    const accountReward = isAccountRewardPresent(itemType);
+    const currencyIcon = itemType === ProductTypeEnum.CURRENCY ? <LayoutCurrencyIcon className="octane-gift-currency-icon" type={classId} /> : null;
+
     if (isHandheld) {
         return (
             <HandheldGiftOpeningView
+                accountReward={accountReward}
+                icon={currencyIcon}
                 imageUrl={imageUrl}
                 isOwnerOfFurniture={isOwnerOfFurniture}
                 opened={placedItemId > -1}
@@ -111,7 +118,7 @@ export const FurnitureGiftOpeningView: FC<{}> = (props) => {
                     {placedItemId > -1 && (
                         <div className="flex gap-2 overflow-hidden">
                             <Column center className="p-2">
-                                <LayoutImage imageUrl={imageUrl} />
+                                {currencyIcon ?? <LayoutImage imageUrl={imageUrl} />}
                             </Column>
                             <Column grow>
                                 <Column center gap={1}>
@@ -123,6 +130,7 @@ export const FurnitureGiftOpeningView: FC<{}> = (props) => {
                                     </Text>
                                 </Column>
                                 <Column grow gap={1}>
+                                    {!accountReward && (
                                     <div className="flex gap-1">
                                         {placedInRoom && (
                                             <Button fullWidth onClick={null}>
@@ -133,6 +141,7 @@ export const FurnitureGiftOpeningView: FC<{}> = (props) => {
                                             {LocalizeText(placedInRoom ? 'widget.furni.present.keep_in_room' : 'widget.furni.present.place_in_room')}
                                         </Button>
                                     </div>
+                                    )}
                                     {senderName && senderName.length && (
                                         <Button fullWidth onClick={giveGiftBack}>
                                             {LocalizeText('widget.furni.present.give_gift', ['name'], [senderName])}

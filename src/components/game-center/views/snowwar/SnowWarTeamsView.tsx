@@ -1,5 +1,5 @@
 import { FC, useEffect, useState } from 'react';
-import { applySnowWarPlural, GetConfigurationValue, getLoopFrame, getOfficialTeamReference, GetSessionDataManager, LocalizeText } from '../../../../api';
+import { applySnowWarPlural, GetConfigurationValue, getLoopFrame, getOfficialTeamReference, GetSessionDataManager, LocalizeText, SNOWWAR_MODE_COOPERATIVE, SNOWWAR_PVE_MODE_OPTIONS, SNOWWAR_PVE_PLAYER_TEAM } from '../../../../api';
 import { SNOWWAR_AIR_ASSETS } from '../../../../assets/images/snowstorm/air';
 import snowStormLogo from '../../../../assets/images/snowstorm/original/snowstorm_logo.png';
 import { LayoutAvatarImageView } from '../../../../common';
@@ -45,7 +45,7 @@ const getArenaPreviewUrl = (arenaId: number, official: boolean) =>
  */
 export const SnowWarTeamsView: FC = () =>
 {
-    const { phase, lobbyTeams, lobbySeconds, queuePosition, queueSize, queueInfo, arenaQueuePosition, leaveQueue, selectArena, startEditing } = useSnowWar(
+    const { phase, lobbyTeams, lobbySeconds, queuePosition, queueSize, queueInfo, arenaQueuePosition, leaveQueue, selectArena, selectMode, startEditing } = useSnowWar(
         'phase',
         'lobbyTeams',
         'lobbySeconds',
@@ -55,6 +55,7 @@ export const SnowWarTeamsView: FC = () =>
         'arenaQueuePosition',
         'leaveQueue',
         'selectArena',
+        'selectMode',
         'startEditing'
     );
     const [now, setNow] = useState(() => Date.now());
@@ -75,6 +76,12 @@ export const SnowWarTeamsView: FC = () =>
     const isLeader = lobbyTeams?.leaderUserId === ownUserId;
 
     const inLineUp = players.some(player => player.userId === ownUserId);
+    // Cooperative "Snowman defence": everyone on one team against bots.
+    const cooperative = (lobbyTeams?.mode === SNOWWAR_MODE_COOPERATIVE);
+    const selectedMode = SNOWWAR_PVE_MODE_OPTIONS.find(option => option.mode === (lobbyTeams?.mode ?? 0)) ?? SNOWWAR_PVE_MODE_OPTIONS[0];
+    const boardTeams = cooperative
+        ? TEAMS.filter(team => team.id === SNOWWAR_PVE_PLAYER_TEAM).map(team => ({ ...team, nameKey: 'snowwar.pve.team', nameFallback: 'Snowman defenders' }))
+        : TEAMS;
 
     // AIR GameLobbyWindowCtrl.updateDialog: the lobby countdown, else the
     // queue position when this player is not in the forming match, else
@@ -104,7 +111,9 @@ export const SnowWarTeamsView: FC = () =>
                 )}
                 <img className="snowwar-lobby__logo" src={snowStormLogo} alt="SnowStorm" />
                 <div className="snowwar-teams__title">
-                    {localizeWithFallback('snowwar.teams.assembling', 'Assembling teams...')}
+                    {cooperative
+                        ? localizeWithFallback('snowwar.pve.assembling', 'Gathering defenders...')
+                        : localizeWithFallback('snowwar.teams.assembling', 'Assembling teams...')}
                 </div>
                 {/* AIR wait_text over wait_text_stroke (UbuntuThick, 0x1077ac). */}
                 <div className="snowwar-teams__countdown"><SnowWarStrokeText text={status} /></div>
@@ -140,8 +149,33 @@ export const SnowWarTeamsView: FC = () =>
                     </div>
                 )}
 
+                {lobbyTeams?.cooperativeAvailable && (
+                    <div className="snowwar-teams__modes">
+                        <div className="snowwar-teams__arena-heading">
+                            {isLeader
+                                ? localizeWithFallback('snowwar.mode.choose', 'Choose the game')
+                                : localizeWithFallback('snowwar.mode.leader', 'The lobby leader chooses the game')}
+                        </div>
+                        <div className="snowwar-teams__mode-list">
+                            {SNOWWAR_PVE_MODE_OPTIONS.map(option => (
+                                <ToggleButton
+                                    key={option.mode}
+                                    type="button"
+                                    className={`snowwar-teams__mode${(selectedMode.mode === option.mode) ? ' snowwar-teams__mode--selected' : ''}`}
+                                    disabled={!isLeader} pressed={selectedMode.mode === option.mode}
+                                    onClick={() => selectMode(option.mode)}>
+                                    {localizeWithFallback(option.nameKey, option.nameFallback)}
+                                </ToggleButton>
+                            ))}
+                        </div>
+                        <div className="snowwar-teams__mode-description">
+                            {localizeWithFallback(selectedMode.descriptionKey, selectedMode.descriptionFallback)}
+                        </div>
+                    </div>
+                )}
+
                 <div className="snowwar-teams__board">
-                    {TEAMS.map(team =>
+                    {boardTeams.map(team =>
                     {
                         const roster = players.filter(player => (player.teamId % TEAMS.length) === team.id);
                         return (

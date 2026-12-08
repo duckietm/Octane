@@ -1229,6 +1229,103 @@
 @keyframes snowwar-splash-frame-3 { 0%, 65% { opacity: 0; } 66%, 100% { opacity: 1; } }
 @keyframes snowwar-splash-life { from { opacity: 1; } to { opacity: 1; } }
 
+/* Cooperative "Snowman defence": no team scores, so the two team heads of the
+   bitmap are cut off and the clock box moves up to the top. */
+.snowwar-official-hud__scores--cooperative {
+  top: -76px;
+}
+.snowwar-official-hud__scores--cooperative .snowwar-official-hud__scores-bg {
+  clip-path: inset(89px 0 0 0);
+}
+/* The status panel under the clock. */
+.snowwar-official-hud__pve {
+  position: absolute;
+  top: 98px;
+  right: 23px;
+  width: 170px;
+  padding: 6px 10px 8px;
+  color: #fff;
+  text-align: center;
+  background: rgba(16, 119, 172, 0.82);
+  border: 2px solid #fff;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+.snowwar-official-hud__pve-wave {
+  font-size: 16px;
+  font-weight: 700;
+}
+.snowwar-official-hud__pve-enemies {
+  font-size: 14px;
+}
+.snowwar-official-hud__pve-health {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  font-size: 11px;
+}
+.snowwar-official-hud__pve-bar,
+.snowwar-snowman__bar {
+  overflow: hidden;
+  background: rgba(10, 40, 70, 0.6);
+  border: 1px solid #fff;
+  border-radius: 4px;
+}
+.snowwar-official-hud__pve-bar {
+  flex: 1;
+  height: 8px;
+}
+.snowwar-official-hud__pve-bar-fill,
+.snowwar-snowman__bar-fill {
+  height: 100%;
+  transition: width 0.2s linear;
+}
+.snowwar-official-hud__pve-bar-fill--good,
+.snowwar-snowman__bar-fill--good {
+  background: #6fd24a;
+}
+.snowwar-official-hud__pve-bar-fill--low,
+.snowwar-snowman__bar-fill--low {
+  background: #f0b429;
+}
+.snowwar-official-hud__pve-bar-fill--critical,
+.snowwar-snowman__bar-fill--critical {
+  background: #e2483d;
+}
+/* The snowman itself: a 0x0 anchor at the middle of its tile, like an avatar.
+   Sizes are pre-zoom (the arena layer is drawn at 2x): a tile is 16px wide and
+   an avatar about 27px tall, so the snowman is a little taller than a player. */
+.snowwar-snowman {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.snowwar-snowman__body {
+  position: absolute;
+  left: -12px;
+  top: -28px;
+  width: 24px;
+  height: 30px;
+}
+.snowwar-snowman__bar {
+  position: absolute;
+  left: -10px;
+  /* Above the name labels of figures on the tiles around it: a label sits 37px
+     over its figure's feet, and the tile behind is 8px further up. */
+  top: -49px;
+  width: 20px;
+  height: 3px;
+  border-width: 0.5px;
+  border-radius: 2px;
+  box-sizing: border-box;
+}
+.snowwar-snowman--fallen .snowwar-snowman__body {
+  opacity: 0.45;
+  transform: rotate(80deg);
+  transform-origin: 12px 28px;
+}
 .snowwar-avatar {
   position: absolute;
   width: 0;
@@ -1344,17 +1441,45 @@
 .snowwar-avatar--invincible .avatar-image {
   opacity: 0.392;
 }
-/* AIR RoomChatInputView in a game session: the 471x38 room chat bar centred at
-   desktop height - 104 (the room skin comes from RoomWidgets.css). */
+/* AIR chatinput_game_window: a 260x28 box (skin border 8) centred 10 px above the bottom; narrower
+   windows shrink it to the width less 10 px on each side, never below 90. */
 .snowwar-chat-input {
   position: absolute;
   left: 50%;
-  top: calc(100% - 104px);
+  bottom: 10px;
   z-index: 540;
-  width: 471px;
-  max-width: calc(100% - 24px);
-  height: 38px;
+  box-sizing: border-box;
+  width: clamp(90px, calc(100% - 20px), 260px);
+  height: 28px;
   transform: translateX(-50%);
+  border: 10px solid transparent;
+  border-image-source: url('../../assets/images/habbo-skin/slices/border-ubuntu-8.png');
+  border-image-slice: 20 fill;
+  border-image-width: 10px;
+  border-image-repeat: stretch;
+  image-rendering: var(--octane-pixel-art, pixelated);
+}
+
+/* The input sits 7 px in from the sides and 5 px from the top, 18 px high: 13 px in #777777, in the
+   overlay's own Ubuntu. */
+.snowwar-chat-input__field {
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: -5px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 13px;
+  line-height: 18px;
+  color: #777777;
+}
+
+.snowwar-chat-input__field::placeholder {
+  color: #777777;
+  opacity: 1;
 }
 
 .snowwar-help {
@@ -1362,7 +1487,7 @@
   right: 12px;
   bottom: 12px;
   z-index: 540;
-  width: max(0px, calc(50% - 225px));
+  width: max(0px, calc(50% - 142px));
   overflow: hidden;
   font-size: 11px;
   line-height: 1.2;
@@ -1399,6 +1524,21 @@
   flex-direction: column;
   gap: 12px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+}
+/* The cooperative headline is a sentence, longer than "Blue Team wins!": on a
+   narrow screen it runs over two lines instead of out of the card. White with
+   an outline in the win or loss colour. The outline is a drop-shadow filter,
+   not a text-shadow, so it also follows the text when AIR's rasteriser draws it. */
+.snowwar-results__pve-headline {
+  display: inline-block;
+  max-width: 100%;
+  color: #fff;
+  text-wrap: balance;
+  filter:
+    drop-shadow(-1.5px 0 0 var(--snowwar-stroke, #1077ac))
+    drop-shadow(1.5px 0 0 var(--snowwar-stroke, #1077ac))
+    drop-shadow(0 -1.5px 0 var(--snowwar-stroke, #1077ac))
+    drop-shadow(0 1.5px 0 var(--snowwar-stroke, #1077ac));
 }
 .snowwar-results__title {
   text-align: center;
@@ -2351,11 +2491,15 @@
    SnowWar captions. See SnowWarStrokeText. */
 @font-face {
   font-family: SnowWarUbuntuThick;
+  /* One file for every weight: the caption asks for bold (below) without the browser thickening the face again. */
+  font-weight: 100 900;
   src: url('../../assets/webfonts/Ubuntu-bt.ttf') format('truetype');
   font-display: block;
 }
 @font-face {
   font-family: SnowWarUbuntuBold;
+  /* One file for every weight: the caption asks for bold (below) without the browser thickening the face again. */
+  font-weight: 100 900;
   src: url('../../assets/webfonts/Ubuntu-b.ttf') format('truetype');
   font-display: block;
 }
@@ -2365,7 +2509,13 @@
   isolation: isolate;
   color: #fff;
   font-family: SnowWarUbuntuBold, HabboAirUbuntu, UbuntuRegular, sans-serif;
-  font-weight: normal;
+  /* Bold, so AIR's rasteriser (NativeLabel) draws the caption in Ubuntu Bold like the browser face:
+     with `normal` it drew the regular cut, narrower than the UbuntuThick outline behind it. */
+  font-weight: 700;
+  /* The caption drawn by AIR's rasteriser has no ligatures and no pair kerning. The outline layer (and the
+     browser-drawn caption, when the rasteriser is off) follow it, or the outline runs short at "fi" or "AV". */
+  font-variant-ligatures: none;
+  font-kerning: none;
   white-space: nowrap;
   text-shadow: none;
 }
@@ -2428,4 +2578,40 @@
   color: #555;
   text-shadow: none;
   opacity: 1;
+}
+
+/* Lobby: the leader picks team battle or the cooperative snowman defence. */
+.snowwar-teams__modes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 4px 0;
+}
+.snowwar-teams__mode-list {
+  display: flex;
+  gap: 6px;
+}
+.snowwar-teams__mode {
+  flex: 1;
+  min-height: 26px;
+  padding: 2px 8px;
+  color: #1c5876;
+  font-weight: 700;
+  background: #fff;
+  border: 2px solid #78b9d5;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.snowwar-teams__mode:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+.snowwar-teams__mode--selected {
+  color: #fff;
+  background: #1077ac;
+  border-color: #0b5a83;
+}
+.snowwar-teams__mode-description {
+  color: #1c5876;
+  font-size: 11px;
 }

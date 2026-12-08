@@ -4,7 +4,7 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FurnitureGiftOpeningView } from './FurnitureGiftOpeningView';
 
-const present = vi.hoisted(() => ({ objectId: 5, classId: -1, text: 'hi', isOwnerOfFurniture: true, senderName: 'dennis', senderFigure: '', trustedSender: false, placedItemId: -1, openPresent: vi.fn(), onClose: vi.fn() }));
+const present = vi.hoisted(() => ({ objectId: 5, classId: -1, itemType: null as string | null, text: 'hi', isOwnerOfFurniture: true, senderName: 'dennis', senderFigure: '', trustedSender: false, placedItemId: -1, openPresent: vi.fn(), onClose: vi.fn() }));
 
 vi.mock('../../../../hooks', () => ({
     useFurniturePresentWidget: () => present,
@@ -13,7 +13,8 @@ vi.mock('../../../../hooks', () => ({
 }));
 vi.mock('../../../../common', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
-    LayoutGiftTagView: () => <i data-testid="gift-card" />
+    LayoutGiftTagView: () => <i data-testid="gift-card" />,
+    LayoutCurrencyIcon: ({ className, type }: { className?: string; type: number }) => <i className={className} data-type={type} />
 }));
 
 describe('gift card banner (AIR packagecard_new warning)', () => {
@@ -47,5 +48,31 @@ describe('gift card banner (AIR packagecard_new warning)', () => {
 
         expect(document.querySelector('.octane-gift-banner')).toBeNull();
         present.placedItemId = -1;
+    });
+
+    it('offers nothing to place for a present that held currency, and draws the currency icon', () => {
+        present.placedItemId = 0;
+        present.itemType = 'c';
+        present.classId = -1;
+        present.text = '500 Credits';
+
+        render(<FurnitureGiftOpeningView />);
+
+        expect(screen.getByText('500 Credits')).toBeInTheDocument();
+        expect(document.querySelector('.octane-gift-currency-icon')).not.toBeNull();
+        // Only "give a gift back" is left: no place-in-room button.
+        expect(screen.getAllByRole('button')).toHaveLength(1);
+
+        cleanup();
+        present.itemType = 's';
+
+        render(<FurnitureGiftOpeningView />);
+
+        expect(document.querySelector('.octane-gift-currency-icon')).toBeNull();
+        expect(screen.getAllByRole('button')).toHaveLength(2);
+
+        present.placedItemId = -1;
+        present.itemType = null;
+        present.text = 'hi';
     });
 });

@@ -115,7 +115,8 @@ const SCENE = {
     hallOfFameEnabled: true,
     hallOfFameMode: 'latest_registered',
     hallOfFameCurrencyType: 0,
-    hallOfFameUsers: [{ id: 7, username: 'Frank', figure: 'hd-180-1', gender: 'M' }]
+    hallOfFameUsers: [{ id: 7, username: 'Frank', figure: 'hd-180-1', gender: 'M' }],
+    backgroundUnderToolbar: true
 };
 
 const SLOTS = [
@@ -136,7 +137,7 @@ const SLOTS = [
     slot(3, 'habbowaypromo', { enabled: false })
 ];
 
-const sendLanding = (canEdit: boolean, slots = SLOTS) => act(() => landing.handler?.({ getParser: () => ({ canEdit, scene: SCENE, slots }) }));
+const sendLanding = (canEdit: boolean, slots = SLOTS, scene = SCENE) => act(() => landing.handler?.({ getParser: () => ({ canEdit, scene, slots }) }));
 
 const sent = () => vi.mocked(SendMessageComposer).mock.calls.map(([message]) => message as unknown as { name: string; args: unknown[] });
 
@@ -260,6 +261,41 @@ describe('HotelView on the desktop', () => {
         expect(container.querySelector('form.hotelview-editor')).toBeTruthy();
         expect(screen.queryByTestId('window')).toBeNull();
     });
+
+    it('runs the background on behind the toolbar unless the scene ends the view on top of it', () => {
+        const { container } = render(<HotelView />);
+
+        sendLanding(false);
+
+        expect(container.querySelector('.octane-hotel-view')).not.toHaveClass('is-toolbar-opaque');
+        expect(screen.queryByTestId('hotelview-toolbar-backdrop')).toBeNull();
+
+        sendLanding(false, SLOTS, { ...SCENE, backgroundUnderToolbar: false });
+
+        expect(container.querySelector('.octane-hotel-view')).toHaveClass('is-toolbar-opaque');
+        expect(screen.getByTestId('hotelview-toolbar-backdrop')).toBeInTheDocument();
+    });
+
+    it('lets staff turn the background under the toolbar off, shows it at once and saves it with the scene', () => {
+        const { container } = render(<HotelView />);
+
+        sendLanding(true);
+        fireEvent.click(screen.getByRole('button', { name: 'Edit HotelView background' }));
+
+        const toggle = screen.getByRole('checkbox', { name: 'Background under the toolbar' });
+
+        expect(toggle).toHaveAttribute('aria-checked', 'true');
+        fireEvent.click(toggle);
+
+        expect(toggle).toHaveAttribute('aria-checked', 'false');
+        expect(container.querySelector('.octane-hotel-view')).toHaveClass('is-toolbar-opaque');
+
+        fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+        const saved = sent().find((message) => message.name === 'saveScene');
+
+        expect(saved?.args[0]).toMatchObject({ backgroundUnderToolbar: false, backgroundUrl: 'https://images.example/bg.png' });
+    });
 });
 
 describe('HotelView and the signed-in player', () => {
@@ -279,7 +315,9 @@ describe('HotelView and the signed-in player', () => {
         const originalManager = vi.mocked(GetSessionDataManager).getMockImplementation();
 
         vi.mocked(GetEventDispatcher).mockImplementation(() => dispatcher as unknown as ReturnType<typeof GetEventDispatcher>);
-        vi.mocked(GetSessionDataManager).mockImplementation(() => ({ getUserDataSnapshot: () => userData }) as unknown as ReturnType<typeof GetSessionDataManager>);
+        vi.mocked(GetSessionDataManager).mockImplementation(
+            () => ({ getUserDataSnapshot: () => userData }) as unknown as ReturnType<typeof GetSessionDataManager>
+        );
 
         try {
             const { container } = render(<HotelView />);

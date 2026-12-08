@@ -1268,6 +1268,111 @@
             }
         }
 
+        /* WIRED Link Speaker (official style 253): a system notice with a speaker instead of a face. */
+        &.bubble-253 {
+            border-image-source: url('@/assets/images/chat/chatbubbles/bubble_253.png');
+            border-image-slice: 8 16 9 30 fill;
+            border-image-width: 8px 16px 9px 30px;
+            border-image-outset: 0;
+            min-width: 52px;
+            min-height: 27px;
+
+            &::before {
+                content: '';
+                position: absolute;
+                left: 6px;
+                top: 5px;
+                width: 18px;
+                height: 16px;
+                background: center / contain no-repeat url('@/assets/images/chat/chatbubbles/bubble_253_extra.png');
+                z-index: 1;
+            }
+
+            .user-container,
+            .pointer {
+                display: none;
+            }
+
+            .chat-content {
+                margin-left: 30px;
+                padding: 5px 10px 6px 4px;
+                min-height: 27px;
+                color: #183b43;
+            }
+
+            .message {
+                color: #183b43;
+            }
+        }
+
+        /* Gold bar (official style 1028). */
+        &.bubble-1028 {
+            border-image-source: url('@/assets/images/chat/chatbubbles/bubble_1028.png');
+            border-image-slice: 12 25 19 21 fill;
+            border-image-width: 12px 25px 19px 21px;
+            border-image-outset: 0;
+            min-width: 47px;
+            min-height: 32px;
+
+            .chat-content {
+                padding: 7px 9px 9px 4px;
+                min-height: 32px;
+            }
+
+            .pointer {
+                background: url('@/assets/images/chat/chatbubbles/bubble_1028_pointer.png');
+                width: 11px;
+                height: 9px;
+                bottom: -6px;
+            }
+        }
+
+        /* Recycled (official purchasable style 10000, the Furni-Matic prize). */
+        &.bubble-10000 {
+            border-image-source: url('@/assets/images/chat/chatbubbles/bubble_10000.png');
+            border-image-slice: 19 24 9 30 fill;
+            border-image-width: 19px 24px 9px 30px;
+            border-image-outset: 0;
+            min-width: 55px;
+            min-height: 29px;
+
+            .chat-content {
+                margin-left: 30px;
+                padding: 6px 12px 7px 4px;
+                min-height: 29px;
+            }
+
+            .pointer {
+                background: url('@/assets/images/chat/chatbubbles/bubble_10000_pointer.png');
+                width: 9px;
+                height: 6px;
+                bottom: -5px;
+            }
+        }
+
+        /* Paint splatter (official purchasable style 10001): the paint runs over the frame's top-left corner. */
+        &.bubble-10001 {
+            border-image-source: url('@/assets/images/chat/chatbubbles/bubble_10001.png');
+            border-image-slice: 21 19 12 45 fill;
+            border-image-width: 21px 19px 12px 45px;
+            border-image-outset: 5px 0 0 7px;
+            min-width: 58px;
+            min-height: 29px;
+
+            .chat-content {
+                margin-left: 31px;
+                padding: 6px 14px 7px 4px;
+                min-height: 29px;
+            }
+
+            .pointer {
+                background: url('@/assets/images/chat/chatbubbles/bubble_10001_pointer.png');
+                width: 9px;
+                height: 6px;
+                bottom: -5px;
+            }
+        }
+
         .user-container {
             z-index: 3;
             display: flex;
@@ -1815,6 +1920,22 @@
             height: 16px;
             background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='white'/%3E%3Cpath d='M8 5.2V11.7' stroke='%23af3131' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M5.8 9.5L8 11.7L10.2 9.5' stroke='%23af3131' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
         }
+    }
+
+    &.bubble-253 {
+        background-image: url('@/assets/images/chat/chatbubbles/bubble_253.png');
+    }
+
+    &.bubble-1028 {
+        background-image: url('@/assets/images/chat/chatbubbles/bubble_1028.png');
+    }
+
+    &.bubble-10000 {
+        background-image: url('@/assets/images/chat/chatbubbles/bubble_10000.png');
+    }
+
+    &.bubble-10001 {
+        background-image: url('@/assets/images/chat/chatbubbles/bubble_10001.png');
     }
 
     &.bubble-250 {

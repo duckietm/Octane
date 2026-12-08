@@ -122,6 +122,7 @@ import './css/user-settings/UserSettingsView.css';
 import './css/vault/VaultView.css';
 import './css/widgets/FurnitureWidgets.css';
 import './css/WiredView.css';
+import './css/wired/WiredMessageEditor.css';
 import './css/wired-tools/WiredTable.css';
 import './css/camera/CameraWidget.css';
 import './css/catalog/CatalogGiftView.css';
@@ -191,6 +192,7 @@ import './css/handheld/HandheldPlayerWidgets.css';
 import './css/handheld/HandheldRoomTools.css';
 import './css/handheld/HandheldStaffTools.css';
 import './css/handheld/HandheldAbout.css';
+import './css/handheld/HandheldSnowWar.css';
 import './css/common/ClassicScrollbar.css';
 
 document.documentElement.classList.add('has-classic-scrollbar');
