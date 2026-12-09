@@ -43,7 +43,7 @@ export const NavigatorRoomSettingsBasicTabView: FC<NavigatorRoomSettingsTabViewP
     const [youtubeEnabled, setYoutubeEnabled] = useState(getYoutubeRoomEnabled());
     const { showConfirm = null } = useNotificationActions();
     const { categories, navigatorData } = useNavigatorData();
-    const { roomMode: soundboardRoomMode, setRoomMode: setSoundboardRoomMode } = useSoundboard('roomMode', 'setRoomMode');
+    const { roomMode: soundboardRoomMode, requestedRoomMode: requestedSoundboardRoomMode, setRoomMode: setSoundboardRoomMode } = useSoundboard('roomMode', 'requestedRoomMode', 'setRoomMode');
     const isHandheld = useIsHandheld();
 
     useMessageEvent<YouTubeRoomSettingsEvent>(YouTubeRoomSettingsEvent, (event) => {
@@ -302,7 +302,7 @@ export const NavigatorRoomSettingsBasicTabView: FC<NavigatorRoomSettingsTabViewP
                     <Select
                         aria-label={LocalizeText('soundboard.room.allow')}
                         className="form-select form-select-sm"
-                        value={soundboardRoomMode}
+                        value={requestedSoundboardRoomMode ?? soundboardRoomMode}
                         onChange={(event) => setSoundboardRoomMode(Number(event.target.value))}
                     >
                         <option value="0">{LocalizeText('soundboard.room.mode.off')}</option>

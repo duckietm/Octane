@@ -1,9 +1,10 @@
 import { GetSoundManager, ISoundboardCatalogSound } from '@octane/renderer';
-import { DragEvent, FC, useEffect, useMemo, useState } from 'react';
+import { DragEvent, FC, useEffect, useMemo, useRef, useState } from 'react';
 import { LocalizeText } from '../../../../api';
-import { useSoundboardCatalog, useSoundboardManifest } from '../../../../hooks';
+import { SOUNDBOARD_CATALOG_NO_ANSWER_CODE, useSoundboardCatalog, useSoundboardManifest } from '../../../../hooks';
 import {
     filterCatalogSounds,
+    mergeCatalogOrder,
     MAX_PAD_COOLDOWN_SECONDS,
     reorderCatalog,
     SoundboardCatalogDraft,
@@ -43,7 +44,14 @@ export const HousekeepingSoundboardTab: FC = () => {
     const [previewFailed, setPreviewFailed] = useState(false);
 
     useEffect(() => request(), [request]);
-    useEffect(() => setOrderedIds(sounds.map((sound) => sound.id)), [sounds]);
+    const serverIdsRef = useRef<number[]>([]);
+
+    // A refresh of the catalog keeps an order not saved yet instead of throwing it away.
+    useEffect(() => {
+        const nextServerIds = sounds.map((sound) => sound.id);
+        setOrderedIds((current) => mergeCatalogOrder(current, serverIdsRef.current, nextServerIds));
+        serverIdsRef.current = nextServerIds;
+    }, [sounds]);
     useEffect(() => {
         if (lastResult?.operation !== 1 || lastResult.resultCode !== 0 || lastResult.soundId <= 0) return;
 
@@ -55,7 +63,7 @@ export const HousekeepingSoundboardTab: FC = () => {
         [orderedIds, sounds]
     );
     const filteredSounds = useMemo(() => filterCatalogSounds(orderedSounds, query, filter), [orderedSounds, query, filter]);
-    const validation = validateCatalogDraft(draft);
+    const validation = validateCatalogDraft(draft, knownClassnames);
     const draftLocked = pendingOperation !== null;
     const orderChanged = orderedIds.length > 0 && orderedIds.some((id, index) => id !== sounds[index]?.id);
 
@@ -85,7 +93,10 @@ export const HousekeepingSoundboardTab: FC = () => {
     };
 
     const preview = (candidate: SoundboardCatalogDraft) => {
-        if (!validateCatalogDraft(candidate).valid) return;
+        if (!validateCatalogDraft(candidate, knownClassnames).valid) {
+            setPreviewFailed(true);
+            return;
+        }
 
         setPreviewFailed(false);
         void GetSoundManager()
@@ -111,7 +122,12 @@ export const HousekeepingSoundboardTab: FC = () => {
         setDraggedId(null);
     };
 
-    const resultKey = lastResult ? (RESULT_KEYS[lastResult.resultCode] ?? 'persistence_failure') : null;
+    // No answer within the timeout is its own case: nothing says the database failed.
+    const resultKey = !lastResult
+        ? null
+        : lastResult.resultCode === SOUNDBOARD_CATALOG_NO_ANSWER_CODE
+            ? 'no_answer'
+            : (RESULT_KEYS[lastResult.resultCode] ?? 'persistence_failure');
 
     return (
         <NativeTextTree>

@@ -10,7 +10,6 @@ import { PurseView } from '../purse/PurseView';
 import { PurseNoticesView } from '../purse/views/PurseNoticesView';
 import { MysteryBoxExtensionView } from '../room/widgets/mysterybox/MysteryBoxExtensionView';
 import { RoomPromotesWidgetView } from '../room/widgets/room-promotes/RoomPromotesWidgetView';
-import { SoundboardFeedView } from '../soundboard/SoundboardFeedView';
 
 export const RightSideView: FC<{}> = (props) => {
     const isHandheld = useIsHandheld();
@@ -41,7 +40,6 @@ export const RightSideView: FC<{}> = (props) => {
                         widgets
                     )}
                     <NotificationCenterView />
-                    <SoundboardFeedView />
                 </Column>
             </div>
         </NativeTextTree>

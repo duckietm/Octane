@@ -2,7 +2,9 @@ import {
     GetEventDispatcher,
     GetRoomSessionManager,
     GetSessionDataManager,
+    GetSoundManager,
     IRoomSessionSnapshot,
+    ISoundVolumesSnapshot,
     IRoomUserData,
     IUserDataSnapshot,
     OctaneEventType
@@ -89,6 +91,18 @@ export const useUserDataSnapshot = (): Readonly<IUserDataSnapshot> =>
 
         // A manager that answers nothing (a stub, a renderer before its first user object) reads as the default too.
         return manager.getUserDataSnapshot() ?? DEFAULT_USER_DATA;
+    });
+
+const DEFAULT_VOLUMES: Readonly<ISoundVolumesSnapshot> = Object.freeze({ system: 1, furni: 1, trax: 1, soundboard: 0.8 });
+
+/** The sound manager's volumes (fractions 0..1), re-read when one of them changes. */
+export const useSoundVolumesSnapshot = (): Readonly<ISoundVolumesSnapshot> =>
+    useExternalSnapshot(subscribeTo(OctaneEventType.SOUND_VOLUMES_UPDATED), () => {
+        const manager = GetSoundManager();
+
+        if (!manager || typeof manager.getVolumesSnapshot !== 'function') return DEFAULT_VOLUMES;
+
+        return manager.getVolumesSnapshot() ?? DEFAULT_VOLUMES;
     });
 
 export const useActiveRoomSessionSnapshot = (): Readonly<IRoomSessionSnapshot> | null =>

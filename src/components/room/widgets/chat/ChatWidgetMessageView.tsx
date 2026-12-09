@@ -189,7 +189,7 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
                 <div className="absolute -top-px left-px w-[30px] h-[calc(100%-0.5px)] rounded-[7px] z-1" style={{ backgroundColor: chat.color }} />
             )}
             <div
-                className={`chat-bubble bubble-${chat.styleId} type-${chat.type} ${getBubbleWidth} relative z-1 wrap-break-word min-h-[26px]`}
+                className={`chat-bubble bubble-${chat.styleId}${chat.soundboard ? ' is-soundboard' : ''} type-${chat.type} ${getBubbleWidth} relative z-1 wrap-break-word min-h-[26px]`}
             >
                 <div className="user-container flex items-center justify-center h-full max-h-[24px] overflow-hidden">
                     {chat.imageUrl && chat.imageUrl.length > 0 && (

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { getRemainingCooldownSeconds, shouldStartOwnCooldown } from './soundboardUi.helpers';
+import { formatSoundboardSeconds, getRemainingCooldownSeconds, remainingPadCooldowns, shouldStartOwnCooldown } from './soundboardUi.helpers';
 
 describe('soundboard UI helpers', () => {
     it('does not duplicate the external snapshot inside the singleton source', () => {
@@ -28,5 +28,23 @@ describe('soundboard UI helpers', () => {
 
     it('does not start a zero-second cooldown', () => {
         expect(shouldStartOwnCooldown(42, 42, 0)).toBe(false);
+    });
+});
+
+describe('remainingPadCooldowns', () => {
+    it('reports the seconds left per pad and forgets the pads whose wait ended', () => {
+        const until = new Map([
+            [7, 10_500],
+            [8, 2_000]
+        ]);
+
+        expect(remainingPadCooldowns(until, 3_000)).toEqual({ 7: 8 });
+        expect([...until.keys()]).toEqual([7]);
+    });
+
+    it('formats the time left of a pad', () => {
+        expect(formatSoundboardSeconds(5)).toBe('0:05');
+        expect(formatSoundboardSeconds(65)).toBe('1:05');
+        expect(formatSoundboardSeconds(3_600)).toBe('1:00:00');
     });
 });

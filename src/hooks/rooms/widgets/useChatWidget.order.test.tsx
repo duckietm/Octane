@@ -40,6 +40,7 @@ vi.mock('@octane/renderer', async (importOriginal) => ({
 }));
 vi.mock('../../events', () => ({
     useMessageEvent: () => undefined,
+    useUiEvent: () => undefined,
     useOctaneEvent: (type: string, handler: (event: unknown) => void) => h.handlers.set(type, handler)
 }));
 vi.mock('../../chat-history', () => ({ useChatHistory: () => ({ addChatEntry: h.addChatEntry, updateChatEntry: h.updateChatEntry }) }));

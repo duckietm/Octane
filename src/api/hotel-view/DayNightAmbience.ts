@@ -22,6 +22,8 @@ export interface DayNightAmbience
     sun: (DayNightPoint & { tone: DayNightSunTone }) | null;
     /** Fireflies drift through the gardens. */
     fireflies: boolean;
+    /** A ghost drifts past the hotel once in a while: only in the dead of night. */
+    ghost: boolean;
 }
 
 const lerp = (from: number, to: number, step: number, steps: number) => Math.round(from + (((to - from) * step) / steps));
@@ -62,7 +64,8 @@ export const getDayNightAmbience = (slot: number): DayNightAmbience =>
         shootingStars: stars === 1,
         moon: night ? { x: slot >= 40 ? 960 : 1010, y: slot >= 40 ? 250 : 200 } : null,
         sun: getSun(slot),
-        fireflies: night || slot === 38 || slot === 39
+        fireflies: night || slot === 38 || slot === 39,
+        ghost: night
     };
 };
 

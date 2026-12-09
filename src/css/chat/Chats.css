@@ -45,6 +45,11 @@
         &.bubble-1 {
             border-image-source: url('@/assets/images/chat/chatbubbles/bubble_1.png');
 
+            /* A soundboard play: the same system bubble with a gold badge and a green speaker instead of the "!". */
+            &.is-soundboard {
+                border-image-source: url('@/assets/images/chat/chatbubbles/bubble_soundboard.png');
+            }
+
             border-image-slice: 18 6 6 29 fill;
             border-image-width: 18px 6px 6px 29px;
             border-image-outset: 3px 0px 0px 0px;

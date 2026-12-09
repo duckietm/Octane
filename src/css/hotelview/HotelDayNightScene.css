@@ -281,7 +281,43 @@
     100% { opacity: 0; transform: translate(var(--daynight-drift-x, 12px), var(--daynight-drift-y, -10px)); }
 }
 
+/* The ghost of the night: unseen most of the time, then it drifts from the park at the right past the hotel and fades
+   away over the sea. The outer element flies, the picture in it bobs. */
+.octane-daynight-ghost {
+    position: absolute;
+    top: 300px;
+    left: 2160px;
+    opacity: 0;
+    pointer-events: none;
+    animation: octane-daynight-ghost-fly 70s linear infinite;
+    animation-delay: 12s;
+}
+
+.octane-daynight-ghost > img {
+    display: block;
+    width: 60px;
+    height: 66px;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 6px rgb(170 200 255 / 0.55));
+    animation: octane-daynight-ghost-bob 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes octane-daynight-ghost-fly {
+    0% { opacity: 0; transform: translate(0, 0); }
+    2% { opacity: 0.88; }
+    20% { opacity: 0.88; }
+    23% { opacity: 0; transform: translate(-1300px, -90px); }
+    100% { opacity: 0; transform: translate(-1300px, -90px); }
+}
+
+@keyframes octane-daynight-ghost-bob {
+    from { transform: translateY(-8px) scale(min(var(--daynight-detail, 1), 1.8)); }
+    to { transform: translateY(8px) scale(min(var(--daynight-detail, 1), 1.8)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+    .octane-daynight-ghost { display: none; }
+
     .octane-daynight-stack.is-leaving { display: none; }
 
     .octane-daynight-stars > i,

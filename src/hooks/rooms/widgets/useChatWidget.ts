@@ -22,6 +22,7 @@ import {
     ChatBubbleUtilities,
     ChatEntryType,
     ChatHistoryCurrentDate,
+    EscapeHtml,
     GetConfigurationRecord,
     GetConfigurationValue,
     GetRoomObjectScreenLocation,
@@ -35,7 +36,8 @@ import {
 import { getStoredChatTextSize } from '../../../components/room/widgets/chat-input/chatTextSize';
 import { useChatHistory } from './../../chat-history';
 import { ChatBubblePacer, createChatBubblePacer } from './chatBubblePacer';
-import { useMessageEvent, useOctaneEvent } from '../../events';
+import { SoundboardRoomMessageEvent } from '../../../events';
+import { useMessageEvent, useOctaneEvent, useUiEvent } from '../../events';
 import { useUserDataSnapshot } from '../../session/useSessionSnapshots';
 import { useTranslation } from '../../translation';
 import { useRoom } from '../useRoom';
@@ -387,6 +389,51 @@ const useChatWidgetState = () => {
                 translation.detectedLanguage,
                 translation.targetLanguage
             );
+        });
+    });
+
+    // A soundboard play is told in room chat, like the hotel's own notices: a system bubble over the player who played
+    // it ("Life ha riprodotto NU BELL ZUPPON"), with the soundboard badge instead of the "!". The chat history keeps it
+    // as a room notice. useSoundboard sends it only for plays that were heard (not from a muted player).
+    useUiEvent<SoundboardRoomMessageEvent>(SoundboardRoomMessageEvent.ROOM_MESSAGE, (event) => {
+        if (!roomSession || !pacerRef.current) return;
+
+        const roomObject = event.actorRoomIndex >= 0 ? GetRoomEngine().getRoomObject(roomSession.roomId, event.actorRoomIndex, RoomObjectCategory.UNIT) : null;
+        const location = roomObject
+            ? GetRoomObjectScreenLocation(roomSession.roomId, roomObject.id, RoomObjectCategory.UNIT)
+            : { x: Math.round(window.innerWidth / 2), y: 0 };
+        const text = LocalizeText('soundboard.room.played', ['user', 'sound'], [event.username, event.soundName]);
+        const formattedText = LocalizeText('soundboard.room.played', ['user', 'sound'], [`<b>${EscapeHtml(event.username)}</b>`, `<b>${EscapeHtml(event.soundName)}</b>`]);
+        const chatMessage = new ChatBubbleMessage(
+            roomObject ? event.actorRoomIndex : -1,
+            RoomObjectCategory.UNIT,
+            roomSession.roomId,
+            text,
+            formattedText,
+            event.username,
+            { x: location?.x ?? 0, y: location?.y ?? 0 },
+            RoomSessionChatEvent.CHAT_TYPE_SPEAK,
+            SystemChatStyleEnum.GENERIC,
+            null,
+            null
+        );
+
+        chatMessage.textSize = getStoredChatTextSize();
+        chatMessage.hideUsername = true;
+        chatMessage.soundboard = true;
+        pacerRef.current.push(chatMessage);
+
+        // In the chat history as a room notice, like the respect and pet lines.
+        addChatEntry({
+            id: -1,
+            webId: event.actorUserId,
+            entityId: chatMessage.senderId,
+            name: event.username,
+            message: formattedText,
+            text,
+            timestamp: ChatHistoryCurrentDate(),
+            type: ChatEntryType.TYPE_ROOM_INFO,
+            roomId: roomSession.roomId
         });
     });
 

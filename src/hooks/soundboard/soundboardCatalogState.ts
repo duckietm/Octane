@@ -23,12 +23,15 @@ export interface SoundboardCatalogDraft {
 
 export const MAX_PAD_COOLDOWN_SECONDS = 3600;
 
+/** The result code a catalog operation gets when the server never answered it (see useSoundboardCatalog). */
+export const SOUNDBOARD_CATALOG_NO_ANSWER_CODE = -1;
+
 export interface SoundboardCatalogValidation {
     valid: boolean;
     errors: Partial<
         Record<
             'name' | 'url' | 'minRank' | 'cooldownSeconds',
-            'invalid_name' | 'invalid_url' | 'invalid_rank' | 'invalid_cooldown'
+            'invalid_name' | 'invalid_url' | 'unknown_classname' | 'invalid_rank' | 'invalid_cooldown'
         >
     >;
 }
@@ -66,7 +69,11 @@ const isAllowedCatalogUrl = (value: string): boolean => {
     }
 };
 
-export const validateCatalogDraft = (draft: SoundboardCatalogDraft): SoundboardCatalogValidation => {
+/**
+ * `knownClassnames` is the asset manifest's list; when it is known and not empty, a classname
+ * outside it is refused, since that pad would fail to play in every room.
+ */
+export const validateCatalogDraft = (draft: SoundboardCatalogDraft, knownClassnames: readonly string[] = []): SoundboardCatalogValidation => {
     const errors: SoundboardCatalogValidation['errors'] = {};
     const name = draft.name?.trim() ?? '';
 
@@ -80,6 +87,8 @@ export const validateCatalogDraft = (draft: SoundboardCatalogDraft): SoundboardC
 
     if (classname ? !isAllowedCatalogClassname(classname) : !isAllowedCatalogUrl(url)) {
         errors.url = 'invalid_url';
+    } else if (classname && knownClassnames.length && !knownClassnames.includes(classname.toLowerCase())) {
+        errors.url = 'unknown_classname';
     }
     if (!Number.isInteger(draft.minRank) || draft.minRank < 1) errors.minRank = 'invalid_rank';
     if (!Number.isInteger(draft.cooldownSeconds) || draft.cooldownSeconds < 0 || draft.cooldownSeconds > MAX_PAD_COOLDOWN_SECONDS) {
@@ -101,4 +110,20 @@ export const reorderCatalog = (ids: number[], movedId: number, targetId: number)
     result.splice(result.indexOf(targetId), 0, movedId);
 
     return result;
+};
+
+/**
+ * The order shown after the server sent the catalog again. An order the staff member has
+ * not saved yet survives: pads still there keep their place, new ones go to the end.
+ * Otherwise the server's order is taken as it is.
+ */
+export const mergeCatalogOrder = (current: number[], previousServer: number[], nextServer: number[]): number[] => {
+    const unsaved = current.length > 0 && current.some((id, index) => id !== previousServer[index]);
+    if (!unsaved) return [...nextServer];
+
+    const available = new Set(nextServer);
+    const kept = current.filter((id) => available.has(id));
+    const keptSet = new Set(kept);
+
+    return [...kept, ...nextServer.filter((id) => !keptSet.has(id))];
 };
