@@ -126,6 +126,29 @@
     // Divisor of the camera glide speed; higher is slower and smoother.
     "room.camera.move.speed": 12,
 
+    // Second look of the hotel view: the hotel in the light of the time of day (sunrise, day, sunset, night) with animated rooms, in place of the scene's background and side pictures. Needs the pictures at hotelview.daynight.assets.url. On phones it is the picture above the cards, the whole hotel in view. On the desktop a player can pick the time of day with the button at the bottom right.
+    "hotelview.daynight.enabled": false,
+
+    // Shows the player's avatar in the day and night hotel view; off: no avatar there (the normal hotel view always shows it).
+    "hotelview.daynight.avatar.enabled": false,
+
+    // Living details of the day and night hotel view: twinkling stars, shooting stars and a moon at night, a sun with slow rays by day, fireflies after dark and a soft fade when the time of day changes. Off: only the pictures.
+    "hotelview.daynight.effects.enabled": true,
+
+    // Folder with the day and night pictures (stretch/, hours/, common/, hotelview-orange.png): upload the repository's gamedata/hotelview folder there.
+    "hotelview.daynight.assets.url": "${asset.url}/hotelview",
+
+    // Room each part of the day and night hotel opens when clicked (room id); 0: that part is not clickable.
+    "hotelview.daynight.rooms": {
+        "rooftop": 0,
+        "rooftopPool": 0,
+        "pool": 0,
+        "picnic": 0,
+        "peaceful": 0,
+        "infobus": 0,
+        "lobby": 0
+    },
+
     // Room category the daily quest widget's go-to-room button forwards to; empty: no forward.
     "landing.view.roomcategory": "random_friending_room",
 

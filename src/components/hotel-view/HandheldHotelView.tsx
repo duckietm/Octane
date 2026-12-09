@@ -32,6 +32,8 @@ export interface HandheldHotelViewProps {
     scene: HandheldHotelViewScene;
     figure: string;
     gender: string;
+    /** Whether the player stands in the scene; off for the day and night hotel unless the hotel asks for it. */
+    showAvatar?: boolean;
     cards: HandheldHotelViewCard[];
     /** The Hall of Fame of the scene; empty when it is off or has nobody. */
     hallOfFameUsers: IHotelViewHallOfFameUser[];
@@ -42,6 +44,8 @@ export interface HandheldHotelViewProps {
     editor: ReactNode;
     editorTitle: string;
     onCloseEditor: () => void;
+    /** A scene drawn by the hotel view itself (the day and night hotel): it stands in for the background and side art. */
+    sceneArt?: ReactNode;
     /** Buttons the hotel adds to the home screen (the free cursed dragon), shown above the cards. */
     extras?: ReactNode;
 }
@@ -61,25 +65,31 @@ const Pencil: FC = () => (
  * every card and one for the scene; the editors are a sheet.
  */
 export const HandheldHotelView: FC<HandheldHotelViewProps> = (props) => {
-    const { scene, figure, gender, cards, hallOfFameUsers, canEdit, onEditSlot, onEditScene, editor, editorTitle, onCloseEditor, extras = null } = props;
+    const { scene, figure, gender, showAvatar = true, cards, hallOfFameUsers, canEdit, onEditSlot, onEditScene, editor, editorTitle, onCloseEditor, sceneArt = null, extras = null } = props;
     const { navigatorData } = useNavigatorData();
     const homeRoomId = navigatorData?.homeRoomId ?? 0;
     const hallOfFameTitle = localizeWithFallback('octane.hotel_view.hall_of_fame', 'Hall of Fame');
 
     return (
         <NativeTextTree>
-            <div className="octane-handheld-hotel" data-testid="handheld-hotel-view">
-                <div aria-hidden="true" className="octane-handheld-hotel__scene">
-                    <div
-                        className="octane-handheld-hotel__backdrop"
-                        style={scene.backgroundUrl ? { backgroundImage: `url("${scene.backgroundUrl}")` } : undefined}
-                    />
+            <div className="octane-handheld-hotel" data-scene-art={sceneArt ? '' : undefined} data-testid="handheld-hotel-view">
+                {/* The plain art is decoration; a scene of the hotel view's own can hold buttons (the rooms). */}
+                <div aria-hidden={sceneArt ? undefined : 'true'} className="octane-handheld-hotel__scene">
+                    {sceneArt}
+                    {!sceneArt && (
+                        <div
+                            className="octane-handheld-hotel__backdrop"
+                            style={scene.backgroundUrl ? { backgroundImage: `url("${scene.backgroundUrl}")` } : undefined}
+                        />
+                    )}
                     {scene.drapeUrl && <img alt="" className="octane-handheld-hotel__art is-drape" draggable={false} src={scene.drapeUrl} />}
-                    {scene.rightUrl && <img alt="" className="octane-handheld-hotel__art is-right" draggable={false} src={scene.rightUrl} />}
-                    {scene.leftUrl && <img alt="" className="octane-handheld-hotel__art is-left" draggable={false} src={scene.leftUrl} />}
-                    <div className="octane-handheld-hotel__avatar">
-                        <LayoutAvatarImageView classNames={['octane-handheld-hotel__figure']} direction={2} figure={figure} gender={gender} />
-                    </div>
+                    {!sceneArt && scene.rightUrl && <img alt="" className="octane-handheld-hotel__art is-right" draggable={false} src={scene.rightUrl} />}
+                    {!sceneArt && scene.leftUrl && <img alt="" className="octane-handheld-hotel__art is-left" draggable={false} src={scene.leftUrl} />}
+                    {showAvatar && (
+                        <div className="octane-handheld-hotel__avatar">
+                            <LayoutAvatarImageView classNames={['octane-handheld-hotel__figure']} direction={2} figure={figure} gender={gender} />
+                        </div>
+                    )}
                 </div>
                 <div className="octane-handheld-hotel__feed" data-testid="handheld-hotel-feed">
                     <div className="octane-handheld-hotel__actions">

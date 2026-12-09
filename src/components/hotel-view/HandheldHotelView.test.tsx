@@ -3,9 +3,11 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DESKTOP_LAYOUT } from '../../api/handheld/handheldLayout';
+import { getDayNightSlot } from '../../api/hotel-view/DayNightScene';
 import { useHandheldStore } from '../../state/handheldStore';
+import { DAY_NIGHT_MOMENT_STORAGE_KEY, useHotelDayNightMomentStore } from './hotelDayNightMomentStore';
 
-const landing = vi.hoisted(() => ({ handler: null as ((event: unknown) => void) | null, homeRoomId: 0 }));
+const landing = vi.hoisted(() => ({ handler: null as ((event: unknown) => void) | null, homeRoomId: 0, config: {} as Record<string, unknown> }));
 
 // The landing packets: plain constructors that keep their arguments, so a test can see what was sent.
 vi.mock('@octane/renderer', async (importOriginal) => {
@@ -36,8 +38,8 @@ vi.mock('../../api', async () => {
     return {
         ...actual,
         SendMessageComposer: vi.fn(),
-        GetConfigurationValue: (_key: string, fallback: unknown) => fallback,
-        GetOptionalConfigurationValue: (_key: string, fallback: unknown) => fallback,
+        GetConfigurationValue: (key: string, fallback: unknown) => (key in landing.config ? landing.config[key] : fallback),
+        GetOptionalConfigurationValue: (key: string, fallback: unknown) => (key in landing.config ? landing.config[key] : fallback),
         localizeWithFallback: (_key: string, fallback: string, params: string[] = [], values: string[] = []) =>
             (params ?? []).reduce((text, param, index) => text.replace(`%${param}%`, values[index]), fallback)
     };
@@ -145,6 +147,7 @@ const phone = (orientation: 'portrait' | 'landscape' = 'portrait') => act(() => 
 
 beforeEach(() => {
     landing.homeRoomId = 0;
+    landing.config = {};
     vi.mocked(SendMessageComposer).mockClear();
     vi.mocked(CreateLinkEvent).mockClear();
 });
@@ -336,5 +339,103 @@ describe('HotelView and the signed-in player', () => {
             vi.mocked(GetEventDispatcher).mockImplementation(originalDispatcher);
             vi.mocked(GetSessionDataManager).mockImplementation(originalManager);
         }
+    });
+});
+
+describe('HotelView as the day and night hotel', () => {
+    const dayNight = (extra: Record<string, unknown> = {}) => {
+        landing.config = { 'hotelview.daynight.enabled': true, 'hotelview.daynight.assets.url': 'https://cdn.example/hotelview', ...extra };
+    };
+
+    it('leaves the avatar and the side artwork out on the desktop', () => {
+        dayNight();
+
+        const { container } = render(<HotelView />);
+
+        sendLanding(false);
+
+        expect(screen.getByTestId('hotelview-daynight-scene')).toBeInTheDocument();
+        expect(container.querySelector('.hotelview-avatar-figure')).toBeNull();
+        expect(container.querySelector('.hotelview-edge-left')).toBeNull();
+    });
+
+    it('shows the avatar again when the hotel asks for it', () => {
+        dayNight({ 'hotelview.daynight.avatar.enabled': true });
+
+        const { container } = render(<HotelView />);
+
+        sendLanding(false);
+
+        expect(container.querySelector('.hotelview-avatar-figure')).not.toBeNull();
+    });
+
+    it('lets the player pick the time of day on the desktop, over the clock', () => {
+        dayNight();
+        act(() => useHotelDayNightMomentStore.getState().setMoment(null));
+
+        render(<HotelView />);
+
+        sendLanding(false);
+
+        const scene = () => screen.getByTestId('hotelview-daynight-scene');
+
+        fireEvent.click(screen.getByRole('button', { name: /^Time of day/ }));
+        fireEvent.click(screen.getByRole('button', { name: 'Night' }));
+
+        expect(scene().dataset.slot).toBe('2');
+        expect(scene().dataset.look).toBe('night');
+        expect(window.localStorage.getItem(DAY_NIGHT_MOMENT_STORAGE_KEY)).toBe('night');
+        expect(screen.getByRole('button', { name: 'Night' })).toHaveAttribute('aria-pressed', 'true');
+
+        fireEvent.click(screen.getByRole('button', { name: 'Day' }));
+
+        expect(scene().dataset.slot).toBe('26');
+
+        fireEvent.click(screen.getByRole('button', { name: 'Auto' }));
+
+        expect(window.localStorage.getItem(DAY_NIGHT_MOMENT_STORAGE_KEY)).toBeNull();
+    });
+
+    it('offers no picker on a phone, which follows the clock', () => {
+        dayNight();
+        act(() => useHotelDayNightMomentStore.getState().setMoment('night'));
+        phone();
+
+        render(<HotelView />);
+
+        sendLanding(false);
+
+        expect(screen.queryByTestId('hotelview-daynight-picker')).toBeNull();
+        expect(screen.getByTestId('hotelview-daynight-scene').dataset.slot).toBe(String(getDayNightSlot(new Date())));
+
+        act(() => useHotelDayNightMomentStore.getState().setMoment(null));
+    });
+
+    it('is the picture of the phone hotel view, without the avatar', () => {
+        dayNight();
+        phone();
+
+        const { container } = render(<HotelView />);
+
+        sendLanding(false);
+
+        expect(screen.getByTestId('hotelview-daynight-scene').className).toContain('is-fitted');
+        expect(container.querySelector('.octane-handheld-hotel__avatar')).toBeNull();
+        expect(container.querySelector('.octane-handheld-hotel__backdrop')).toBeNull();
+        // The scene can hold the rooms' buttons, so it is not hidden from assistive tech and the list lets taps through.
+        expect(container.querySelector('.octane-handheld-hotel__scene')).not.toHaveAttribute('aria-hidden');
+        expect(screen.getByTestId('handheld-hotel-view')).toHaveAttribute('data-scene-art');
+    });
+
+    it('keeps the avatar in the normal hotel view', () => {
+        phone();
+
+        const { container } = render(<HotelView />);
+
+        sendLanding(false);
+
+        expect(container.querySelector('.octane-handheld-hotel__avatar')).not.toBeNull();
+        expect(container.querySelector('.octane-handheld-hotel__scene')).toHaveAttribute('aria-hidden', 'true');
+        expect(screen.getByTestId('handheld-hotel-view')).not.toHaveAttribute('data-scene-art');
     });
 });

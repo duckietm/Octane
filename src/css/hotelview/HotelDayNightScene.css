@@ -1,0 +1,403 @@
+/* The day and night hotel view (hotelview.daynight.enabled): HotelDayNightSceneView. Everything on the stage is placed
+   in the pixels of the hotel artwork (3000 x 1185); the stage itself hangs on the bottom of the window. */
+.octane-daynight-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    /* The tint pictures blend with the scene only, never with what is behind the hotel view. */
+    isolation: isolate;
+    background: #000;
+}
+
+.octane-daynight-stage {
+    --daynight-hotel-left: 15vw;
+    position: absolute;
+    /* The hotel's entrance stands 1005 px into the artwork and 310 px of its foot hang below the view. */
+    left: calc(var(--daynight-hotel-left) - 1005px);
+    bottom: calc(var(--hotel-view-scene-bottom, 55px) - 310px);
+    width: 3000px;
+    height: 1185px;
+    animation: octane-daynight-rise 1s ease-out 1;
+}
+
+/* Wider windows show the hotel further in, so it stays near the middle. */
+@media (min-width: 1700px) {
+    .octane-daynight-stage { --daynight-hotel-left: 18vw; }
+}
+
+@media (min-width: 2000px) {
+    .octane-daynight-stage { --daynight-hotel-left: 23vw; }
+}
+
+@media (min-width: 2500px) {
+    .octane-daynight-stage { --daynight-hotel-left: 28vw; }
+}
+
+@keyframes octane-daynight-rise {
+    from { transform: translateY(120px); }
+    to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .octane-daynight-stage { animation: none; }
+}
+
+.octane-daynight-layer,
+.octane-daynight-room > img {
+    position: absolute;
+    max-width: none;
+    image-rendering: pixelated;
+    pointer-events: none;
+    user-select: none;
+}
+
+.octane-daynight-room {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.octane-daynight-room > img {
+    top: 0;
+    left: 0;
+}
+
+.octane-daynight-room.is-link {
+    cursor: pointer;
+}
+
+.octane-daynight-room.is-link:hover,
+.octane-daynight-room.is-link:focus-visible {
+    outline: none;
+    filter: drop-shadow(1px 3px 20px #000);
+}
+
+.octane-daynight-room-arrow {
+    position: absolute;
+    top: 8px;
+    left: calc(50% - 15px);
+    display: none;
+    width: 30px;
+    height: 42px;
+    background: url('@/assets/images/hotelview/arrow_down.png') no-repeat center;
+    animation: octane-daynight-arrow 1.7s linear infinite;
+    pointer-events: none;
+}
+
+.octane-daynight-room.is-link:hover > .octane-daynight-room-arrow,
+.octane-daynight-room.is-link:focus-visible > .octane-daynight-room-arrow {
+    display: block;
+}
+
+@keyframes octane-daynight-arrow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(9px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .octane-daynight-room-arrow { animation: none; }
+}
+
+/* Fitted (the phone's hotel view): the stage is scaled into the box by the view, the whole hotel in sight. Scaled-down
+   pixel art is smoothed, or thin lines would drop out. */
+.octane-daynight-scene.is-fitted .octane-daynight-stage {
+    top: 0;
+    bottom: auto;
+    left: 0;
+    transform-origin: 0 0;
+    animation: none;
+}
+
+.octane-daynight-scene.is-fitted :is(.octane-daynight-layer, .octane-daynight-room > img),
+:root[data-handheld] .octane-handheld-hotel .octane-daynight-scene.is-fitted img {
+    image-rendering: auto;
+}
+
+/* One time of day: all its pictures and living details. When the time of day changes, the old one lies on top of
+   the new one and fades away. */
+.octane-daynight-stack {
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+}
+
+.octane-daynight-stack.is-leaving {
+    pointer-events: none;
+    animation: octane-daynight-leave 1.6s ease-in-out forwards;
+}
+
+@keyframes octane-daynight-leave {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* ---- the sky's living details (hotelview.daynight.effects.enabled); all behind the hotel, which cuts them off ---- */
+
+.octane-daynight-stars,
+.octane-daynight-fireflies {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+/* Every star is a shadow of one of three 2 px dots; each dot twinkles at its own pace. On a scaled-down scene (phone)
+   the view sets --daynight-detail, so stars and fireflies keep about their size on screen. */
+.octane-daynight-stars > i {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(2px * var(--daynight-detail, 1));
+    height: calc(2px * var(--daynight-detail, 1));
+    animation: octane-daynight-twinkle 3.1s ease-in-out infinite alternate;
+}
+
+.octane-daynight-stars > i[data-group='1'] {
+    width: calc(3px * var(--daynight-detail, 1));
+    height: calc(3px * var(--daynight-detail, 1));
+    animation-duration: 4.3s;
+    animation-delay: -1.7s;
+}
+
+.octane-daynight-stars > i[data-group='2'] {
+    animation-duration: 5.9s;
+    animation-delay: -3.2s;
+}
+
+@keyframes octane-daynight-twinkle {
+    from { opacity: 1; }
+    to { opacity: 0.25; }
+}
+
+/* A streak that crosses the sky left of the hotel once in a while and is unseen the rest of the time. */
+.octane-daynight-shooting-star {
+    position: absolute;
+    top: 60px;
+    left: 1300px;
+    width: 110px;
+    height: calc(2px * var(--daynight-detail, 1));
+    border-radius: 2px;
+    background: linear-gradient(90deg, #fff, rgb(255 255 255 / 0));
+    opacity: 0;
+    transform: rotate(-24deg);
+    animation: octane-daynight-shoot 13s linear infinite;
+    animation-delay: 4s;
+}
+
+@keyframes octane-daynight-shoot {
+    0% { opacity: 0; transform: translate(0, 0) rotate(-24deg); }
+    1% { opacity: 1; }
+    6% { opacity: 1; }
+    8% { opacity: 0; transform: translate(-430px, 190px) rotate(-24deg); }
+    100% { opacity: 0; transform: translate(-430px, 190px) rotate(-24deg); }
+}
+
+.octane-daynight-moon,
+.octane-daynight-sun {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    /* A little larger on a scaled-down scene, or sun and moon would be dots. */
+    transform: translate(-50%, -50%) scale(min(var(--daynight-detail, 1), 1.6));
+}
+
+.octane-daynight-moon {
+    width: 62px;
+    height: 62px;
+    background:
+        radial-gradient(circle at 34% 30%, rgb(196 205 228 / 0.9) 0 7px, transparent 8px),
+        radial-gradient(circle at 64% 58%, rgb(196 205 228 / 0.8) 0 10px, transparent 11px),
+        radial-gradient(circle at 36% 70%, rgb(196 205 228 / 0.7) 0 5px, transparent 6px),
+        radial-gradient(circle at 40% 36%, #fbfcff, #dfe6f7 70%);
+    box-shadow: 0 0 22px 6px rgb(190 210 255 / 0.45), 0 0 90px 40px rgb(150 180 255 / 0.18);
+    animation: octane-daynight-glow 6s ease-in-out infinite alternate;
+}
+
+.octane-daynight-sun {
+    --daynight-sun: #ffe680;
+    --daynight-sun-glow: rgb(255 236 150 / 0.55);
+    width: 74px;
+    height: 74px;
+    background: radial-gradient(circle, #fff 0 30%, var(--daynight-sun) 72%);
+    box-shadow: 0 0 34px 14px var(--daynight-sun-glow), 0 0 150px 70px var(--daynight-sun-glow);
+    animation: octane-daynight-glow 5s ease-in-out infinite alternate;
+}
+
+.octane-daynight-sun[data-tone='sunrise'] {
+    --daynight-sun: #ffc46b;
+    --daynight-sun-glow: rgb(255 190 120 / 0.5);
+}
+
+.octane-daynight-sun[data-tone='sunset'] {
+    --daynight-sun: #ff8a3c;
+    --daynight-sun-glow: rgb(255 120 50 / 0.55);
+}
+
+/* Slow rays turning around the sun. */
+.octane-daynight-sun::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 520px;
+    height: 520px;
+    margin: -260px 0 0 -260px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(from 0deg, var(--daynight-sun-glow) 0deg 7deg, transparent 7deg 24deg);
+    -webkit-mask-image: radial-gradient(circle, #000 12%, transparent 68%);
+    mask-image: radial-gradient(circle, #000 12%, transparent 68%);
+    opacity: 0.45;
+    animation: octane-daynight-rays 90s linear infinite;
+}
+
+@keyframes octane-daynight-glow {
+    from { filter: brightness(1); }
+    to { filter: brightness(1.12); }
+}
+
+@keyframes octane-daynight-rays {
+    to { transform: rotate(360deg); }
+}
+
+/* Fireflies: small lights that wander and fade in the gardens, over the night's tint so they really glow. */
+.octane-daynight-fireflies > i {
+    position: absolute;
+    width: calc(4px * var(--daynight-detail, 1));
+    height: calc(4px * var(--daynight-detail, 1));
+    border-radius: 50%;
+    background: #f2ff9a;
+    box-shadow: 0 0 calc(8px * var(--daynight-detail, 1)) calc(3px * var(--daynight-detail, 1)) rgb(226 255 110 / 0.75);
+    animation: octane-daynight-firefly 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes octane-daynight-firefly {
+    0% { opacity: 0; transform: translate(0, 0); }
+    25% { opacity: 1; }
+    60% { opacity: 0.35; }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--daynight-drift-x, 12px), var(--daynight-drift-y, -10px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .octane-daynight-stack.is-leaving { display: none; }
+
+    .octane-daynight-stars > i,
+    .octane-daynight-moon,
+    .octane-daynight-sun,
+    .octane-daynight-sun::before { animation: none; }
+
+    .octane-daynight-shooting-star { display: none; }
+
+    .octane-daynight-fireflies > i {
+        opacity: 0.8;
+        animation: none;
+    }
+}
+
+/* A room's tap area on a phone: see-through, over the picture and its tints. */
+.octane-daynight-tap {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    cursor: pointer;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.octane-daynight-tap:active {
+    background: rgb(255 255 255 / 0.25);
+}
+
+/* The phone's picture takes no taps of its own and its card list lies over it: with the day and night hotel the list
+   lets a tap through wherever it shows no card, so the rooms under it can be tapped. A card still scrolls the list. */
+:root[data-handheld] .octane-handheld-hotel[data-scene-art] .octane-handheld-hotel__feed {
+    pointer-events: none;
+}
+
+:root[data-handheld] .octane-handheld-hotel[data-scene-art] .octane-handheld-hotel__feed > * {
+    pointer-events: auto;
+}
+
+/* The time-of-day picker (desktop): a small glass capsule at the bottom right, above the toolbar; its choices open to
+   its left. */
+.octane-daynight-picker {
+    position: absolute;
+    right: 12px;
+    bottom: calc(var(--hotel-view-scene-bottom, 55px) + 12px);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    border-radius: 999px;
+    background: rgb(18 26 40 / 0.72);
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.35);
+    color: #fff;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.octane-daynight-picker-options {
+    display: flex;
+    gap: 2px;
+}
+
+.octane-daynight-picker-toggle,
+.octane-daynight-picker-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    margin: 0;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.octane-daynight-picker-toggle:hover,
+.octane-daynight-picker-option:hover {
+    background: rgb(255 255 255 / 0.14);
+}
+
+.octane-daynight-picker-toggle:focus-visible,
+.octane-daynight-picker-option:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 1px;
+}
+
+.octane-daynight-picker-option[data-pressed] {
+    background: #ffd24a;
+    color: #1b2233;
+    font-weight: 700;
+}
+
+.octane-daynight-picker-icon {
+    width: 18px;
+    height: 18px;
+    flex: none;
+}
+
+/* The landing view's own layers lie over the scene: they let clicks through to the rooms, except on what they show. */
+.octane-hotel-view.is-daynight {
+    background-image: none;
+}
+
+.octane-hotel-view.is-daynight .hotelview-frame {
+    pointer-events: none;
+}
+
+.octane-hotel-view.is-daynight .hotelview-frame :is(.hotelview-slot, .hotelview-hall-of-fame, .hotelview-editor, button) {
+    pointer-events: auto;
+}

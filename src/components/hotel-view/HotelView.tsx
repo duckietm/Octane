@@ -21,6 +21,10 @@ import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { WidgetErrorBoundary } from '../../common/error-boundary/WidgetErrorBoundary';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldHotelView } from './HandheldHotelView';
+import { getDayNightMomentSlot } from '../../api/hotel-view/DayNightScene';
+import { HotelDayNightMomentPicker } from './HotelDayNightMomentPicker';
+import { HotelDayNightSceneView } from './HotelDayNightSceneView';
+import { useHotelDayNightMomentStore } from './hotelDayNightMomentStore';
 import { HotelViewDragonAdoptionButton } from './widgets/HotelViewDragonAdoptionButton';
 import { HotelViewLiveSlotView } from './widgets/HotelViewLiveSlotView';
 
@@ -284,6 +288,14 @@ export const HotelView: FC = () => {
     }, [scale]);
 
     const scene = landingData.scene ?? EMPTY_SCENE;
+    // The second look of the hotel view: the hotel in the light of the time of day, in place of the scene's background and
+    // side artwork. Slots, drape, avatar and Hall of Fame stay as they are.
+    const isDayNight = GetOptionalConfigurationValue<boolean>('hotelview.daynight.enabled', false) === true;
+    // The time of day the player picked on the desktop (the picker at the bottom right); phones follow the clock.
+    const pickedMoment = useHotelDayNightMomentStore((state) => state.moment);
+    // The day and night hotel is a view from far off: the player's avatar would stand in it as a giant, so it is left out
+    // unless the hotel asks for it.
+    const showAvatar = !isDayNight || GetOptionalConfigurationValue<boolean>('hotelview.daynight.avatar.enabled', false) === true;
     const backgroundImage = scene.backgroundUrl ? `url("${resolveImageUrl(scene.backgroundUrl, imageLibraryUrl, assetUrl)}")` : 'none';
     const stageStyle = {
         '--hotel-view-scale': scale,
@@ -730,6 +742,7 @@ export const HotelView: FC = () => {
                 scene={{ backgroundUrl: art(scene.backgroundUrl), leftUrl: art(scene.leftUrl), rightUrl: art(scene.rightUrl), drapeUrl: art(scene.drapeUrl) }}
                 figure={figure}
                 gender={gender}
+                showAvatar={showAvatar}
                 cards={visibleSlots.map((slot) => ({
                     id: slot.id,
                     type: slot.type,
@@ -737,6 +750,7 @@ export const HotelView: FC = () => {
                     imageUrl: slot.imageUrl ? art(slot.imageUrl) : slot.type === 'nextlimitedrarecountdown' ? LTD_COUNTDOWN_ICON : '',
                     content: slot.enabled ? renderSlotContent(slot) : null
                 }))}
+                sceneArt={isDayNight ? <WidgetErrorBoundary name="HotelDayNightScene"><HotelDayNightSceneView fitted /></WidgetErrorBoundary> : null}
                 hallOfFameUsers={scene.hallOfFameEnabled ? scene.hallOfFameUsers : []}
                 canEdit={landingData.canEdit}
                 onEditSlot={(slotId) => {
@@ -761,13 +775,14 @@ export const HotelView: FC = () => {
         <>
         {/* The view ends on top of the toolbar: a solid strip stands behind the see-through bar instead of the picture. */}
         {sceneEndsAboveToolbar && <div className="hotelview-toolbar-backdrop" data-testid="hotelview-toolbar-backdrop" />}
-        <div className={`octane-hotel-view block fixed w-full h-full${toolbarOpaque ? ' is-toolbar-opaque' : ''}`} style={containerStyle}>
+        <div className={`octane-hotel-view block fixed w-full h-full${toolbarOpaque ? ' is-toolbar-opaque' : ''}${isDayNight ? ' is-daynight' : ''}`} style={containerStyle}>
+            {isDayNight && <WidgetErrorBoundary name="HotelDayNightScene"><HotelDayNightSceneView slot={pickedMoment ? getDayNightMomentSlot(pickedMoment) : undefined} /><HotelDayNightMomentPicker /></WidgetErrorBoundary>}
             {/* The left and right artwork stand on the bottom of the window, behind the see-through toolbar, as in AIR. */}
-            {scene.leftUrl && <div className="hotelview-edge hotelview-edge-left"><img src={resolveImageUrl(scene.leftUrl, imageLibraryUrl, assetUrl)} alt="" />{renderSceneAvatar('hotelview-avatar')}</div>}
-            {scene.rightUrl && <div className="hotelview-edge hotelview-edge-right"><img src={resolveImageUrl(scene.rightUrl, imageLibraryUrl, assetUrl)} alt="" /></div>}
+            {!isDayNight && scene.leftUrl && <div className="hotelview-edge hotelview-edge-left"><img src={resolveImageUrl(scene.leftUrl, imageLibraryUrl, assetUrl)} alt="" />{renderSceneAvatar('hotelview-avatar')}</div>}
+            {!isDayNight && scene.rightUrl && <div className="hotelview-edge hotelview-edge-right"><img src={resolveImageUrl(scene.rightUrl, imageLibraryUrl, assetUrl)} alt="" /></div>}
             <WidgetErrorBoundary name="HotelViewDragonAdoptionButton"><HotelViewDragonAdoptionButton /></WidgetErrorBoundary>
             <div ref={containerRef} className="hotelview-frame">
-                {!scene.leftUrl && renderSceneAvatar('hotelview-avatar hotelview-avatar-fallback')}
+                {(isDayNight ? showAvatar : !scene.leftUrl) && renderSceneAvatar('hotelview-avatar hotelview-avatar-fallback')}
                 {scene.drapeUrl && <div className="hotelview-edge hotelview-edge-drape" style={getScenePositionStyle('drape')}><img src={resolveImageUrl(scene.drapeUrl, imageLibraryUrl, assetUrl)} alt="" />{landingData.canEdit && <Hint content={localizeWithFallback('octane.hotel_view.drag_drape', 'Drag drape')}>
                     <BaseButton aria-label={localizeWithFallback('octane.hotel_view.drag_drape', 'Drag drape')} type="button" className="hotelview-scene-drag-handle" onPointerDown={(event) => startSceneDrag(event, 'drape')} onPointerMove={moveSceneDrag} onPointerUp={finishSceneDrag} onPointerCancel={finishSceneDrag}>↕</BaseButton>
                 </Hint>}</div>}

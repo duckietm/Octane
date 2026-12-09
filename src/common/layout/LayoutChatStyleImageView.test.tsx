@@ -2,7 +2,7 @@
 
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { chatStylePictureUrl, LayoutChatStyleImageView } from './LayoutChatStyleImageView';
+import { chatStylePictureSize, chatStylePictureUrl, LayoutChatStyleImageView } from './LayoutChatStyleImageView';
 
 describe('chatStylePictureUrl', () => {
     it('reads the address out of a computed border-image-source', () => {
@@ -16,6 +16,22 @@ describe('chatStylePictureUrl', () => {
         expect(chatStylePictureUrl('')).toBe('');
         expect(chatStylePictureUrl(null)).toBe('');
         expect(chatStylePictureUrl('linear-gradient(red, blue)')).toBe('');
+    });
+});
+
+describe('chatStylePictureSize', () => {
+    it('doubles the picture for the big preview', () => {
+        expect(chatStylePictureSize(47, 32, true)).toEqual({ width: 94, height: 64, exact: true });
+    });
+
+    it('fits a picture bigger than the tile into it, keeping its shape', () => {
+        expect(chatStylePictureSize(47, 32, false)).toEqual({ width: 37, height: 25, exact: false });
+        expect(chatStylePictureSize(63, 22, false)).toEqual({ width: 41, height: 14, exact: false });
+        expect(chatStylePictureSize(51, 24, false)).toEqual({ width: 41, height: 19, exact: false });
+    });
+
+    it('leaves a picture that fits the tile at its own size', () => {
+        expect(chatStylePictureSize(38, 20, false)).toEqual({ width: 38, height: 20, exact: true });
     });
 });
 
@@ -35,12 +51,23 @@ describe('LayoutChatStyleImageView', () => {
         });
     };
 
-    it('draws the small picture as an empty bubble of the style', () => {
-        const { container } = render(<LayoutChatStyleImageView styleId="1028" />);
+    it('draws a tile as the one bubble picture, fitted into the tile', () => {
+        withPicture('url("/assets/bubble_1028.png")');
 
-        expect(container.querySelector('.chat-bubble.bubble-1028')).not.toBeNull();
-        expect(container.querySelector('img')).toBeNull();
+        const { container } = render(<LayoutChatStyleImageView styleId="1028" />);
+        const picture = container.querySelector('img.octane-chat-style-picture') as HTMLImageElement;
+
+        expect(container.querySelector('.octane-chat-style-image.is-picture')).not.toBeNull();
         expect(container.querySelector('.is-large')).toBeNull();
+        expect(picture.getAttribute('src')).toBe('/assets/bubble_1028.png');
+
+        Object.defineProperty(picture, 'naturalWidth', { value: 47 });
+        Object.defineProperty(picture, 'naturalHeight', { value: 32 });
+        fireEvent.load(picture);
+
+        expect(picture.style.width).toBe('37px');
+        expect(picture.style.height).toBe('25px');
+        expect(picture.style.imageRendering).toBe('auto');
     });
 
     it('draws the big preview as the one bubble picture at twice its size', () => {
@@ -62,13 +89,14 @@ describe('LayoutChatStyleImageView', () => {
         expect(picture.style.visibility).toBe('');
     });
 
-    it('keeps the bubble for a big preview whose style has no picture', () => {
+    it('keeps the bubble for a style that has no picture', () => {
         withPicture('none');
 
         const { container } = render(<LayoutChatStyleImageView large styleId={5} />);
 
         expect(container.querySelector('img')).toBeNull();
         expect(container.querySelector('.is-large')).toBeNull();
+        expect(container.querySelector('.is-picture')).toBeNull();
         expect(container.querySelector('.chat-bubble.bubble-5')).not.toBeNull();
     });
 
