@@ -657,7 +657,7 @@ See `docs/ARCHITECTURE.md` "Recently fixed" for fix shapes.
   `slot`, over the clock. Phones have no picker and follow the clock.
   Living details (`hotelview.daynight.effects.enabled`, default on; `src/api/hotel-view/DayNightAmbience.ts` says what each half
   hour has): stars as box-shadows of three twinkling dots, a shooting star, moon, sun with turning rays (rises and sinks at the
-  left), fireflies over the tints; all plain elements inside the half hour's `.octane-daynight-stack`. When the half hour changes
+  left), fireflies over the tints, a ghost that drifts past now and then in the night (pixels in `DayNightGhost.ts`, one inline SVG, no asset file); all plain elements inside the half hour's `.octane-daynight-stack`. When the half hour changes
   to another look, the old stack stays on top and fades out (`useLeavingSlot`). Reduced motion turns the movement off.
 - Phone hotel view (`src/css/handheld/HandheldHotelView.css`): `HotelView` hands the scene, the slot content
   (`renderSlotContent`) and its editor forms to `hotel-view/HandheldHotelView.tsx`: the art as a picture across the top with the

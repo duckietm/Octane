@@ -12,6 +12,7 @@ describe('getDayNightAmbience', () =>
             expect(ambience.stars).toBe(1);
             expect(ambience.shootingStars).toBe(true);
             expect(ambience.moon).not.toBeNull();
+            expect(ambience.ghost).toBe(true);
             expect(ambience.sun).toBeNull();
             expect(ambience.fireflies).toBe(true);
         }
@@ -25,6 +26,7 @@ describe('getDayNightAmbience', () =>
 
             expect(ambience.stars).toBe(0);
             expect(ambience.moon).toBeNull();
+            expect(ambience.ghost).toBe(false);
             expect(ambience.fireflies).toBe(false);
             expect(ambience.sun?.tone).toBe('day');
         }

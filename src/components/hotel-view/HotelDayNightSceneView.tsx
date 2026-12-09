@@ -1,5 +1,6 @@
 import { CSSProperties, FC, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { CreateLinkEvent, GetConfigurationValue, localizeWithFallback } from '../../api';
+import { DAY_NIGHT_GHOST_IMAGE } from '../../api/hotel-view/DayNightGhost';
 import { DAY_NIGHT_FIREFLIES, DAY_NIGHT_STARS, getDayNightAmbience } from '../../api/hotel-view/DayNightAmbience';
 import { DAY_NIGHT_ROOMS, DayNightLayer, DayNightFit, DayNightRoomId, getDayNightAssetUrl, getDayNightDetailScale, getDayNightFit, getDayNightRoomTarget, getDayNightSceneOfSlot, getDayNightSlot, getDayNightTapAreas, getMsUntilNextDayNightSlot } from '../../api/hotel-view/DayNightScene';
 import { BaseButton } from '../../common';
@@ -190,6 +191,11 @@ export const HotelDayNightSceneView: FC<HotelDayNightSceneViewProps> = ({ fitted
                         {DAY_NIGHT_FIREFLIES.map((fly, index) => (
                             <i key={index} style={{ left: fly.x, top: fly.y, animationDelay: `-${fly.delay}s`, '--daynight-drift-x': `${fly.driftX}px`, '--daynight-drift-y': `${fly.driftY}px` } as CSSProperties} />
                         ))}
+                    </div>
+                )}
+                {ambience?.ghost && !isLeaving && (
+                    <div className="octane-daynight-ghost" aria-hidden="true">
+                        <img src={DAY_NIGHT_GHOST_IMAGE} alt="" draggable={false} />
                     </div>
                 )}
             </div>

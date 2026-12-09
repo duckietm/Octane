@@ -107,6 +107,7 @@ describe('HotelDayNightSceneView', () =>
         expect(container.querySelector('.octane-daynight-moon')).not.toBeNull();
         expect(container.querySelector('.octane-daynight-sun')).toBeNull();
         expect(container.querySelectorAll('.octane-daynight-fireflies > i').length).toBeGreaterThan(10);
+        expect(container.querySelector('.octane-daynight-ghost > img')?.getAttribute('src')).toMatch(/^data:image\/svg\+xml,/);
     });
 
     it('shows the sun by day, in the tone of the hour', () =>
@@ -116,6 +117,7 @@ describe('HotelDayNightSceneView', () =>
         expect(container.querySelector('.octane-daynight-sun')?.getAttribute('data-tone')).toBe('day');
         expect(container.querySelector('.octane-daynight-stars')).toBeNull();
         expect(container.querySelector('.octane-daynight-fireflies')).toBeNull();
+        expect(container.querySelector('.octane-daynight-ghost')).toBeNull();
 
         rerender(<HotelDayNightSceneView slot={36} />);
 
@@ -128,7 +130,7 @@ describe('HotelDayNightSceneView', () =>
 
         const { container } = render(<HotelDayNightSceneView slot={2} />);
 
-        expect(container.querySelector('.octane-daynight-stars, .octane-daynight-moon, .octane-daynight-fireflies')).toBeNull();
+        expect(container.querySelector('.octane-daynight-stars, .octane-daynight-moon, .octane-daynight-fireflies, .octane-daynight-ghost')).toBeNull();
         expect(sources(container)).toContain('https://cdn.example/daynight/common/night/hotelview-night.png');
 
         delete config['hotelview.daynight.effects.enabled'];
