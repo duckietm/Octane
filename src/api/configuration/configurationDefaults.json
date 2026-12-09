@@ -283,8 +283,6 @@
     "wired.webapi.hotels": null,
     "radio_ui.enabled": false,
     "radio.stations.url": "",
-    "soundboard.layout.url": "configuration/soundboard-layout.jsonc",
-    "soundboard.sounds.url": "",
     "housekeeping.enabled": false,
     "housekeeping.telemetry.enabled": false,
     "housekeeping.audit.poll_interval_ms": 30000,

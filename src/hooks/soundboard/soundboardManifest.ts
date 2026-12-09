@@ -19,6 +19,8 @@ export interface SoundboardManifestEntry {
     group: string;
     /** Level relative to the player's soundboard volume, above 0 and at most 1. */
     gain: number;
+    /** Where this entry's file lives, `%file%` standing for it; absent means `soundboard.asset.url`. */
+    fileTemplate?: string;
 }
 
 export interface SoundboardManifest {
@@ -50,6 +52,30 @@ const readGain = (value: unknown): number => (typeof value === 'number' && value
 const CLASSNAME_PATTERN = /^[a-z0-9_-]{1,64}$/;
 const GROUP_PATTERN = /^[a-z0-9_-]{1,32}$/;
 
+/**
+ * The hotel's manifest first; the one bundled with the client fills in what it lacks,
+ * so a pad of the default catalog still plays on a hotel that never installed the assets.
+ */
+export const mergeSoundboardManifests = (primary: SoundboardManifest, fallback: SoundboardManifest): SoundboardManifest => {
+    const categoryIds = new Set(primary.categories.map((category) => category.id));
+    const byClassname = new Map(primary.byClassname);
+
+    for (const [classname, entry] of fallback.byClassname) {
+        if (!byClassname.has(classname)) byClassname.set(classname, entry);
+    }
+
+    return {
+        categories: [...primary.categories, ...fallback.categories.filter((category) => !categoryIds.has(category.id))],
+        byClassname
+    };
+};
+
+/** Gives every entry of a manifest the same file location. */
+export const withFileTemplate = (manifest: SoundboardManifest, fileTemplate: string): SoundboardManifest => ({
+    categories: manifest.categories,
+    byClassname: new Map([...manifest.byClassname].map(([classname, entry]) => [classname, { ...entry, fileTemplate }]))
+});
+
 export const normalizeSoundboardManifest = (input: unknown): SoundboardManifest => {
     if (!isRecord(input)) return EMPTY_SOUNDBOARD_MANIFEST;
 
@@ -63,8 +89,8 @@ export const normalizeSoundboardManifest = (input: unknown): SoundboardManifest 
             const id = candidate.id.trim();
             const label = candidate.label.trim();
 
-            // `all` and `recent` are the two built-in tabs; a manifest may not shadow them.
-            if (!id || !label || id === 'all' || id === 'recent' || categoryIds.has(id)) continue;
+            // `all`, `recent` and `favorites` are the built-in tabs; a manifest may not shadow them.
+            if (!id || !label || id === 'all' || id === 'recent' || id === 'favorites' || categoryIds.has(id)) continue;
 
             categoryIds.add(id);
             categories.push({ id, label });
@@ -101,4 +127,22 @@ export const normalizeSoundboardManifest = (input: unknown): SoundboardManifest 
     }
 
     return { categories, byClassname };
+};
+
+/** Classnames of server pads that play through the manifest but are not in it (sorted, once each). */
+export const missingManifestClassnames = (
+    sounds: ReadonlyArray<{ classname?: string | null; url?: string | null }>,
+    manifest: SoundboardManifest
+): string[] => {
+    const missing = new Set<string>();
+
+    for (const sound of sounds) {
+        const classname = sound.classname?.trim().toLowerCase() ?? '';
+
+        if (!classname || sound.url?.trim() || manifest.byClassname.has(classname)) continue;
+
+        missing.add(classname);
+    }
+
+    return [...missing].sort();
 };

@@ -1088,57 +1088,6 @@
     background: var(--hh-on-dark);
 }
 
-/* The feed in the right column: the AIR notification bubble of the column (its skin is NotificationCenterView.css'),
-   wider for a name and a sound on one line, at a readable size, with a 44 px silence button. */
-:root[data-handheld] .octane-right-side .soundboard-feed {
-    gap: 6px;
-}
-
-:root[data-handheld] .octane-right-side .soundboard-feed .soundboard-feed__item {
-    box-sizing: border-box;
-    width: auto;
-    max-width: min(300px, calc(100vw - 72px));
-    min-height: var(--hh-touch);
-    gap: var(--hh-space-2);
-    transition: opacity var(--hh-fast) var(--hh-ease);
-}
-
-:root[data-handheld] .octane-right-side .soundboard-feed :is(.soundboard-feed__user, .soundboard-feed__sound) {
-    font-size: var(--hh-size-m);
-    line-height: 17px;
-}
-
-:root[data-handheld] .octane-right-side .soundboard-feed .soundboard-feed__user {
-    font-family: var(--hh-font-bold);
-}
-
-:root[data-handheld] .octane-right-side .soundboard-feed .soundboard-feed__icon {
-    width: 16px;
-    height: 16px;
-    color: var(--hh-air-select);
-}
-
-:root[data-handheld] .octane-right-side .soundboard-feed .soundboard-feed__silence {
-    position: relative;
-    width: 36px;
-    height: 36px;
-    min-height: 36px;
-    padding: 0;
-    font-size: var(--hh-size-l);
-    opacity: 1;
-}
-
-:root[data-handheld] .octane-right-side .soundboard-feed .soundboard-feed__silence::after {
-    content: "";
-    position: absolute;
-    inset: -4px;
-}
-
-:root[data-handheld] .octane-right-side .soundboard-feed .soundboard-feed__timer {
-    border-radius: var(--hh-radius-pill);
-    background: var(--hh-air-select);
-}
-
 /* ---------------------------------------------------------------- rare values */
 
 :root[data-handheld] .octane-handheld-rx-rares__list {
@@ -2525,4 +2474,122 @@
     :root[data-handheld] .octane-handheld-rx-raid__status[data-active] .octane-handheld-rx-raid__status-dot {
         animation: none;
     }
+}
+
+/* A pad held by its own cooldown: its time left over the tile. */
+:root[data-handheld] .octane-handheld-rx-sb__pad-held {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--hh-radius-m);
+    background: rgba(23, 56, 75, 0.6);
+    color: var(--hh-on-dark);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+}
+
+/* Listen alone: a round button in the tile's lower corner, 40 px for the finger. */
+:root[data-handheld] .octane-handheld-rx-sb__preview {
+    position: absolute;
+    top: 6px;
+    left: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--hh-radius-pill);
+    background: transparent;
+    color: var(--hh-air-text-muted);
+    cursor: pointer;
+}
+
+:root[data-handheld] .octane-handheld-rx-sb__preview::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+}
+
+:root[data-handheld] .octane-handheld-rx-sb__preview svg {
+    width: 15px;
+    height: 15px;
+}
+
+:root[data-handheld] .octane-handheld-rx-sb__cooldown-text {
+    margin: 0;
+}
+
+/* Activity and room tabs: the desktop views, reflowed for the finger. */
+:root[data-handheld] .octane-handheld-rx-sb__page {
+    padding-top: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-rx-sb__page .soundboard-activity__list,
+:root[data-handheld] .octane-handheld-rx-sb__page .soundboard-activity__silenced-list {
+    max-height: none;
+    overflow: visible;
+}
+
+:root[data-handheld] .octane-handheld-rx-sb__page .soundboard-activity__row,
+:root[data-handheld] .octane-handheld-rx-sb__page .soundboard-activity__silenced-row,
+:root[data-handheld] .octane-handheld-rx-sb__page .soundboard-room__option {
+    min-height: var(--hh-touch);
+    border-color: var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-m);
+}
+
+:root[data-handheld] .octane-handheld-rx-sb__page .soundboard-activity__action {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--hh-radius-pill);
+    font-size: var(--hh-size-s);
+}
+
+:root[data-handheld] .octane-handheld-rx-sb__page .soundboard-link {
+    min-height: var(--hh-touch);
+    font-size: var(--hh-size-m);
+}
+
+/* The mixer at the bottom of the sheet: 44 px buttons, a slider for the thumb. */
+:root[data-handheld] .octane-handheld-rx-sb__footer {
+    flex: none;
+    padding-top: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-rx-sb__footer .soundboard-mixer {
+    gap: var(--hh-space-2);
+    padding: var(--hh-space-1) var(--hh-space-2);
+    border-color: var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+}
+
+:root[data-handheld] .octane-handheld-rx-sb__footer .soundboard-mixer__mute,
+:root[data-handheld] .octane-handheld-rx-sb__footer .soundboard-mixer__stop {
+    width: var(--hh-touch);
+    height: var(--hh-touch);
+    border-radius: var(--hh-radius-pill);
+    font-size: var(--hh-size-l);
+}
+
+:root[data-handheld] .octane-handheld-rx-sb__footer .soundboard-mixer__control {
+    height: var(--hh-touch);
+}
+
+:root[data-handheld] .octane-handheld-rx-sb__footer .soundboard-mixer__thumb {
+    width: 22px;
+    height: 22px;
+}
+
+:root[data-handheld] .octane-handheld-rx-sb__footer .soundboard-mixer__value {
+    font-size: var(--hh-size-m);
 }

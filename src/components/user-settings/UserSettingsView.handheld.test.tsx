@@ -79,6 +79,7 @@ vi.mock('../../hooks', () => ({
     useChatWindow: () => [false, () => undefined],
     useKeyboardMovement: () => [false, () => undefined],
     useMessageEvent: (type: unknown, handler: (event: unknown) => void) => mocks.handlers.set(type, handler),
+    useUiEvent: () => undefined,
     useWiredToolsActions: () => ({ updateWiredWhisperDisabled: () => undefined }),
     useCustomWordFilter: () => ({ words: [], isFull: false, lastFailed: false, addWord: () => true, removeWord: () => undefined }),
     CUSTOM_FILTER_MAX_WORD_LENGTH: 32

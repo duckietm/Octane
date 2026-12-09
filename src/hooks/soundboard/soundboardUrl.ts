@@ -21,6 +21,10 @@ const applyBase = (url: string): string => {
  * is, and `soundboard.asset.url` says where that folder lives — the same
  * split furniture uses (`furni.asset.url` + `FurnitureData.json`).
  *
+ * A manifest file resolves exactly as the manifest itself does: an absolute
+ * template is used as it is, a relative one against the page. `asset.url` is
+ * not put in front, or the clip and its manifest would come from two places.
+ *
  * The explicit `url` is the fallback, kept for clips hosted outside the asset
  * tree and for servers that predate asset-backed sounds.
  */
@@ -32,9 +36,9 @@ export const resolveSoundboardSoundUrl = (
     const entry = classname ? manifest.byClassname.get(classname) : null;
 
     if (entry) {
-        const template = GetConfigurationValue<string>('soundboard.asset.url') || DEFAULT_ASSET_TEMPLATE;
+        const template = entry.fileTemplate || GetConfigurationValue<string>('soundboard.asset.url') || DEFAULT_ASSET_TEMPLATE;
 
-        return applyBase(template.replace('%file%', entry.file));
+        return template.replace('%file%', entry.file);
     }
 
     return applyBase(sound.url ?? '');

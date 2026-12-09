@@ -16,7 +16,8 @@ vi.mock('../../api', () => ({
         'soundboard.category.all': 'All',
         'soundboard.category.recent': 'Recent',
         'soundboard.category.favorites': 'Favourites',
-        'soundboard.pagination.page': 'Page',
+        'soundboard.pagination.next': 'Next page',
+        'soundboard.pagination.previous': 'Previous page',
         'soundboard.empty': 'No sounds available'
     } as Record<string, string>)[key] || key) + (values?.length ? ` ${values.join(' ')}` : '')
 }));
@@ -44,7 +45,8 @@ const renderContent = (recentSoundIds = [11, 2], extra: Partial<Parameters<typeo
     />
 );
 
-const padNames = () => within(screen.getByTestId('soundboard-grid')).getAllByRole('button').map((pad) => pad.getAttribute('aria-label'));
+const padButtons = () => Array.from(screen.getByTestId('soundboard-grid').querySelectorAll<HTMLElement>('[data-pad-play]'));
+const padNames = () => padButtons().map((pad) => pad.getAttribute('aria-label'));
 
 describe('SoundboardContentView', () => {
     afterEach(cleanup);
@@ -94,13 +96,15 @@ describe('SoundboardContentView', () => {
         const grid = screen.getByTestId('soundboard-grid');
 
         expect(within(grid).getAllByRole('button')).toHaveLength(10);
-        expect(screen.getByRole('button', { name: 'Page 2' })).toBeInTheDocument();
+        expect(screen.getByText('1 / 2')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Previous page' })).toHaveAttribute('aria-disabled', 'true');
         expect(container.textContent).not.toContain('Played by');
         expect(container.textContent).not.toContain('Pronto');
 
-        fireEvent.click(screen.getByRole('button', { name: 'Page 2' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
         expect(within(grid).getAllByRole('button')).toHaveLength(1);
         expect(within(grid).getByRole('button', { name: 'Sound 11' })).toBeInTheDocument();
+        expect(screen.getByText('2 / 2')).toBeInTheDocument();
     });
 
     test('filters by accent-insensitive search and category', () => {
@@ -121,7 +125,7 @@ describe('SoundboardContentView', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Recent' }));
 
         expect(padNames()).toEqual(['Sound 11', 'Applauso']);
-        expect(screen.queryByRole('button', { name: 'Page 2' })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Next page' })).not.toBeInTheDocument();
     });
 
     test('offers a favourites category only when there are favourites, in pinned order', () => {
@@ -170,5 +174,23 @@ describe('SoundboardContentView', () => {
         renderContent([]);
 
         expect(screen.queryByRole('button', { name: 'soundboard.silenced.restore' })).toBeNull();
+    });
+
+    test('a pad held by its own cooldown neither plays on click nor on its key', () => {
+        const onPlay = vi.fn();
+        renderContent([], { onPlay, padCooldownSeconds: { 1: 12 } });
+
+        fireEvent.keyDown(window, { key: '1' });
+        fireEvent.click(padButtons()[0]);
+        expect(onPlay).not.toHaveBeenCalled();
+
+        fireEvent.keyDown(window, { key: '2' });
+        expect(onPlay.mock.calls.map(([sound]) => sound.id)).toEqual([2]);
+    });
+
+    test('shows the seconds left while cooling down', () => {
+        renderContent([], { isCoolingDown: true, cooldownRemainingSeconds: 3, cooldownTotalSeconds: 4 });
+
+        expect(screen.getByText('soundboard.cooldown.seconds 3')).toBeInTheDocument();
     });
 });

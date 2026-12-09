@@ -17,6 +17,7 @@ import {
 } from '@octane/renderer';
 import { FC, ReactNode, useEffect, useState } from 'react';
 import { useUserChatPreferencesStore } from '@/state/userChatPreferences';
+import { SoundboardVolumeRequestEvent } from '../../events';
 import { DispatchMainEvent, DispatchUiEvent, getAccessToken, localizeWithFallback, SendMessageComposer } from '../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { DraggableWindow } from '../../common';
@@ -34,6 +35,7 @@ import {
     useChatWindow,
     useKeyboardMovement,
     useMessageEvent,
+    useUiEvent,
     useWiredToolsActions
 } from '../../hooks';
 import { useFriendOnlineNotificationStore } from '../../hooks/friends/friendOnlineNotificationStore';
@@ -215,6 +217,14 @@ export const UserSettingsView: FC<{}> = () => {
             )
         );
     };
+
+    // The soundboard panel sets its volume through here, so this window, the sound manager and the server agree.
+    useUiEvent<SoundboardVolumeRequestEvent>(SoundboardVolumeRequestEvent.REQUEST, (event) => {
+        if (!userSettings) return;
+
+        processAction('soundboard_volume', event.volume);
+        if (event.commit) saveVolume('soundboard_volume', event.volume);
+    });
 
     const friendOnlinePreference = useFriendOnlineNotificationStore((state) => state.preference);
     const setFriendOnlinePreference = useFriendOnlineNotificationStore((state) => state.setPreference);
