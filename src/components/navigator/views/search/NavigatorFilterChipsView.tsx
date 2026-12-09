@@ -1,5 +1,5 @@
 import { FC, useRef, useState } from 'react';
-import { LocalizeText, SearchFilterOptions } from '../../../../api';
+import { getSearchFilterLabel, LocalizeText, SearchFilterOptions } from '../../../../api';
 import magnifierIcon from '../../../../assets/images/navigator/air/magnifier.png';
 import dropmenuArrow from '../../../../assets/images/habbo-skin/slices/dropmenu-default-arrow.png';
 import { ListSelect } from '../../../../common/ListSelect';
@@ -25,7 +25,7 @@ export const NavigatorFilterChipsView: FC<NavigatorFilterChipsViewProps> = (prop
                     aria-label={LocalizeText('navigator.filter.anything')}
                     container={rootRef}
                     itemClassName={handheld ? 'octane-handheld-nav__filter-option' : 'octane-navigator-air__filter-option'}
-                    options={SearchFilterOptions.map((filter, index) => ({ value: String(index), label: LocalizeText('navigator.filter.' + filter.name) }))}
+                    options={SearchFilterOptions.map((filter, index) => ({ value: String(index), label: getSearchFilterLabel(filter) }))}
                     popupClassName={handheld ? 'octane-handheld-nav__filter-list' : 'octane-navigator-air__filter-list'}
                     sideOffset={handheld ? 4 : -1}
                     triggerClassName={handheld ? 'octane-handheld-nav__filter-button' : 'octane-navigator-air__filter-button'}

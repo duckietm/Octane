@@ -78,7 +78,7 @@ export const CatalogLayoutDefaultView: FC<CatalogLayoutProps> = (props) => {
                                 {currentOffer.product.productType === ProductTypeEnum.BADGE && <CatalogAddOnBadgeWidgetView className="scale-200" />}
                                 {currentOffer.product.productType === ProductTypeEnum.CHAT_STYLE && (
                                     <>
-                                        <LayoutChatStyleImageView className="octane-catalog-chat-style-preview" styleId={currentOffer.product.extraParam} />
+                                        <LayoutChatStyleImageView large className="octane-catalog-chat-style-preview" styleId={currentOffer.product.extraParam} />
                                         <CatalogAddOnBadgeWidgetView className="bg-muted rounded bottom-1 right-1 absolute" />
                                     </>
                                 )}

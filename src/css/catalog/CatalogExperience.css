@@ -55,8 +55,8 @@
 /* standard switches both fields to solid white whenever the 3D room canvas is
    visible. Keep explicit specificity here so generic muted-text utilities
    cannot make the description disappear over the black preview stage. */
-.octane-catalog-offer-preview:not(.is-badge) .octane-catalog-product-details-name,
-.octane-catalog-offer-preview:not(.is-badge) .octane-catalog-product-details-description {
+.octane-catalog-offer-preview:not(.is-badge):not(.is-chat-style) .octane-catalog-product-details-name,
+.octane-catalog-offer-preview:not(.is-badge):not(.is-chat-style) .octane-catalog-product-details-description {
     color: #fff !important;
     opacity: 1 !important;
     text-shadow: none !important;
@@ -1246,6 +1246,51 @@
 
 .octane-catalog-offer-preview.is-chat-style .octane-catalog-chat-style-preview {
     transform: scale(2);
+}
+
+/* The style's bubble picture as one image (LayoutChatStyleImageView): the nine-piece bubble showed hairlines between
+   its pieces when squeezed or enlarged. The bubble stays in the page, unseen, as the place the picture's address is
+   read from. The big preview is the picture at twice its size, so the 2x transform above is not for it. */
+.octane-chat-style-image.is-picture > .chat-bubble {
+    position: absolute;
+    visibility: hidden;
+}
+
+.octane-chat-style-image.is-large {
+    width: auto;
+    height: auto;
+    transform: none !important;
+}
+
+.octane-chat-style-picture {
+    display: block;
+    flex: none;
+    max-width: none;
+    max-height: none;
+    image-rendering: var(--octane-pixel-art, pixelated);
+}
+
+/* A chat style is no room scene: a white stage with dark texts instead of the black 3D-preview stage. */
+.octane-catalog-offer-preview.is-chat-style {
+    background: #fff;
+}
+
+.octane-catalog-offer-preview.is-chat-style .octane-catalog-preview-title {
+    color: #33332e !important;
+    text-shadow: none;
+}
+
+.octane-catalog-offer-preview.is-chat-style .octane-catalog-preview-details {
+    color: var(--catalog-standard-text, #222);
+    background: none;
+    text-shadow: none;
+}
+
+.octane-catalog-offer-preview.is-chat-style .octane-catalog-product-details-name,
+.octane-catalog-offer-preview.is-chat-style .octane-catalog-product-details-description {
+    color: #222 !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
 }
 
 /* HabboCatalogUtils.showExtraOnProduct(CHAT_STYLE): 60x42 catalogue_chatstyle_background. */

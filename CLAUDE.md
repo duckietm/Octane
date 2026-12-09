@@ -642,6 +642,23 @@ See `docs/ARCHITECTURE.md` "Recently fixed" for fix shapes.
   `CameraWidgetCheckoutView` hand their state to `HandheldCamera*View` twins. The viewfinder is a full-screen layer whose only
   clear part is the unscaled 320 px viewfinder on whole pixels (the capture area is read from its place on screen); a finger
   inside it pans the room. Editor and checkout are frame sheets; "Clear all" is the editor's `clear_effects` action.
+- Day and night hotel view (`hotelview.daynight.enabled`, default off; `src/css/hotelview/HotelDayNightScene.css`): `HotelView`
+  draws `hotel-view/HotelDayNightSceneView.tsx` in place of the scene's background and side artwork (slots, drape and
+  Hall of Fame stay; the avatar is left out unless `hotelview.daynight.avatar.enabled`). `src/api/hotel-view/DayNightScene.ts` is the whole schedule: one stack of pictures per half hour (sky, back
+  tints, hotel, door, front / light tints with blend mode and opacity) in the pixels of the 3000 x 1185 artwork, plus the
+  clickable rooms (`hotelview.daynight.rooms`, room ids). The pictures are not in the client: they live in the
+  repository's `gamedata/hotelview/` folder, are uploaded to the asset server and load from `hotelview.daynight.assets.url`
+  (`${asset.url}/hotelview`). On phones `HandheldHotelView` gets it as `sceneArt` in place of its backdrop and side art:
+  the view's `fitted` mode scales the stage into its box (`getDayNightFit`: the focus area whole, centred, on the bottom) and
+  lays a finger-sized tap area over each configured room (`getDayNightTapAreas`); the card list lets taps through
+  where it shows no card (`data-scene-art`).
+  On the desktop `HotelDayNightMomentPicker` (bottom right) lets a player pick the time of day (`DAY_NIGHT_MOMENTS`, one
+  half hour each); the choice is kept per device in `hotelDayNightMomentStore` (localStorage) and handed to the scene as
+  `slot`, over the clock. Phones have no picker and follow the clock.
+  Living details (`hotelview.daynight.effects.enabled`, default on; `src/api/hotel-view/DayNightAmbience.ts` says what each half
+  hour has): stars as box-shadows of three twinkling dots, a shooting star, moon, sun with turning rays (rises and sinks at the
+  left), fireflies over the tints; all plain elements inside the half hour's `.octane-daynight-stack`. When the half hour changes
+  to another look, the old stack stays on top and fades out (`useLeavingSlot`). Reduced motion turns the movement off.
 - Phone hotel view (`src/css/handheld/HandheldHotelView.css`): `HotelView` hands the scene, the slot content
   (`renderSlotContent`) and its editor forms to `hotel-view/HandheldHotelView.tsx`: the art as a picture across the top with the
   slots as glass cards scrolling over it (on its side scene left, cards right), a green home-room button, staff pencils opening

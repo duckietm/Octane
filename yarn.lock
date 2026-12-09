@@ -3482,6 +3482,7 @@ __metadata:
     react-dom: "npm:^19.3.1"
     react-error-boundary: "npm:^6.1.6"
     react-icons: "npm:^5.7.0"
+    rolldown: "npm:~1.3.4"
     rollup-plugin-visualizer: "npm:^7.3.0"
     sirv: "npm:^3.0.2"
     strip-json-comments: "npm:^5.1.0"

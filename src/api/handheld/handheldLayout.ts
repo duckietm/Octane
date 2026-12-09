@@ -19,6 +19,11 @@ export interface HandheldEnvironment {
     readonly coarsePointer: boolean;
     /** `(any-pointer: fine)`: a mouse or trackpad is attached as well. */
     readonly finePointerAttached: boolean;
+    /**
+     * The browser says it is a phone (user agent). Phone simulators draw the page in a phone frame with a phone's
+     * user agent but leave the computer's mouse as the pointer; they get the phone layout through this.
+     */
+    readonly mobileUserAgent?: boolean;
     /** The `ui.handheld.enabled` configuration key. */
     readonly enabled: boolean;
     /** A forced choice (`?handheld=on|off`, remembered per browser), or null for automatic. */
@@ -37,8 +42,8 @@ export const DESKTOP_LAYOUT: HandheldLayout = Object.freeze({ active: false, ori
 export const orientationOf = (width: number, height: number): HandheldOrientation => (height > width ? 'portrait' : 'landscape');
 
 /**
- * The phone layout is used when it is enabled, the primary pointer is a finger, no mouse is attached and
- * the screen is phone sized in either orientation. A forced choice wins over the measurement, but the
+ * The phone layout is used when it is enabled, the screen is phone sized in either orientation and either the
+ * primary pointer is a finger with no mouse attached, or the browser says it is a phone (a phone simulator). A forced choice wins over the measurement, but the
  * configuration key still switches the mode off for the whole hotel.
  */
 export const resolveHandheldLayout = (environment: HandheldEnvironment): HandheldLayout => {
@@ -53,7 +58,16 @@ export const resolveHandheldLayout = (environment: HandheldEnvironment): Handhel
     const longEdge = Math.max(width, height);
     const phoneSized = shortEdge > 0 && shortEdge <= HANDHELD_MAX_SHORT_EDGE && longEdge <= HANDHELD_MAX_LONG_EDGE;
 
-    return { active: environment.coarsePointer && !environment.finePointerAttached && phoneSized, orientation };
+    const fingerOnly = environment.coarsePointer && !environment.finePointerAttached;
+
+    return { active: phoneSized && (fingerOnly || environment.mobileUserAgent === true), orientation };
+};
+
+/** Whether a user agent is a phone's: the client hint when the browser has it, else the usual words in the string. */
+export const isMobileUserAgent = (userAgent: string | null | undefined, hintMobile?: boolean | null): boolean => {
+    if (hintMobile === true) return true;
+
+    return /\b(Mobi|Android|iPhone|iPod|Windows Phone)/i.test(userAgent ?? '');
 };
 
 export const sameHandheldLayout = (a: HandheldLayout, b: HandheldLayout): boolean => a.active === b.active && a.orientation === b.orientation;

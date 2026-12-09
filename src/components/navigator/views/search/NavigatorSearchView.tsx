@@ -1,6 +1,6 @@
 import { NavigatorSearchComposer, NavigatorSearchResultSet } from '@octane/renderer';
 import { FC, FormEvent, KeyboardEvent, useEffect, useState } from 'react';
-import { INavigatorSearchFilter, LocalizeText, SearchFilterOptions, SendMessageComposer } from '../../../../api';
+import { getSearchFilterLabel, INavigatorSearchFilter, LocalizeText, SearchFilterOptions, SendMessageComposer } from '../../../../api';
 import refreshIcon from '../../../../assets/images/navigator/air/refresh-search.png';
 import searchCloseIcon from '../../../../assets/images/navigator/air/search-close.png';
 import searchPenIcon from '../../../../assets/images/navigator/air/search-pen.png';
@@ -101,7 +101,7 @@ export const NavigatorSearchView: FC<NavigatorSearchViewProps> = (props) => {
 
     // Phone layout: one tall box, the filter chooser behind its magnifier, the pen (or clear) button at its end.
     if (isHandheld) {
-        const filterName = SearchFilterOptions[searchFilterIndex]?.name;
+        const activeFilter = SearchFilterOptions[searchFilterIndex];
 
         return (
             <NativeTextTree>
@@ -115,7 +115,7 @@ export const NavigatorSearchView: FC<NavigatorSearchViewProps> = (props) => {
                         className="octane-handheld-nav__search-input"
                         enterKeyHint="search"
                         name="q"
-                        placeholder={searchFilterIndex > 0 && filterName ? LocalizeText('navigator.filter.' + filterName) : placeholder}
+                        placeholder={searchFilterIndex > 0 && activeFilter ? getSearchFilterLabel(activeFilter) : placeholder}
                         type="text"
                         value={inputText}
                         onChange={(event) => setInputText(event.target.value)}
