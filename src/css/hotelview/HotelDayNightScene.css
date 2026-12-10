@@ -281,42 +281,72 @@
     100% { opacity: 0; transform: translate(var(--daynight-drift-x, 12px), var(--daynight-drift-y, -10px)); }
 }
 
-/* The ghost of the night: unseen most of the time, then it drifts from the park at the right past the hotel and fades
-   away over the sea. The outer element flies, the picture in it bobs. */
+/* The ghost of the night: unseen most of the time. Then it rises out of the peaceful park (small and faint at first,
+   as if it comes up through the ground), hangs there a moment, drifts past the hotel and fades away over the sea.
+   The outer element is a point that travels; the picture stands on it. */
 .octane-daynight-ghost {
     position: absolute;
-    top: 300px;
-    left: 2160px;
+    top: 530px;
+    left: 1930px;
+    width: 0;
+    height: 0;
     opacity: 0;
     pointer-events: none;
-    animation: octane-daynight-ghost-fly 70s linear infinite;
-    animation-delay: 12s;
+    animation: octane-daynight-ghost-fly 75s linear infinite;
+    animation-delay: 10s;
 }
 
+/* Our own pixel ghost (DayNightGhost.ts): it stands on the travelling point and bobs. */
 .octane-daynight-ghost > img {
+    position: absolute;
+    bottom: 0;
+    left: -30px;
     display: block;
     width: 60px;
-    height: 66px;
+    height: 62px;
+    /* The point it stands on has no width, and Tailwind's base rule (img { max-width: 100% }) would make it 0 wide. */
+    max-width: none;
+    transform-origin: 50% 100%;
     image-rendering: pixelated;
-    filter: drop-shadow(0 0 6px rgb(170 200 255 / 0.55));
+    filter: drop-shadow(0 0 6px rgb(170 200 255 / 0.6));
     animation: octane-daynight-ghost-bob 2.6s ease-in-out infinite alternate;
 }
 
 @keyframes octane-daynight-ghost-fly {
-    0% { opacity: 0; transform: translate(0, 0); }
-    2% { opacity: 0.88; }
-    20% { opacity: 0.88; }
-    23% { opacity: 0; transform: translate(-1300px, -90px); }
-    100% { opacity: 0; transform: translate(-1300px, -90px); }
+    0% { opacity: 0; transform: translate(0, 0) scale(0.3); animation-timing-function: ease-out; }
+    1% { opacity: 0.7; }
+    4% { opacity: 0.9; transform: translate(-6px, -90px) scale(1); animation-timing-function: ease-in-out; }
+    6% { opacity: 0.9; transform: translate(-20px, -102px) scale(1); animation-timing-function: ease-in; }
+    21% { opacity: 0.9; transform: translate(-960px, -230px) scale(1); animation-timing-function: linear; }
+    24% { opacity: 0; transform: translate(-1120px, -260px) scale(1); }
+    100% { opacity: 0; transform: translate(-1120px, -260px) scale(1); }
 }
 
 @keyframes octane-daynight-ghost-bob {
-    from { transform: translateY(-8px) scale(min(var(--daynight-detail, 1), 1.8)); }
-    to { transform: translateY(8px) scale(min(var(--daynight-detail, 1), 1.8)); }
+    from { transform: translateY(-7px) scale(min(var(--daynight-detail, 1), 1.8)); }
+    to { transform: translateY(7px) scale(min(var(--daynight-detail, 1), 1.8)); }
+}
+
+/* Reduced motion (also what a remote desktop asks for): the ghost does not travel. It only fades in above the park,
+   hangs there and fades out again. */
+@keyframes octane-daynight-ghost-haunt {
+    0% { opacity: 0; }
+    3% { opacity: 0.9; }
+    18% { opacity: 0.9; }
+    22% { opacity: 0; }
+    100% { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .octane-daynight-ghost { display: none; }
+    .octane-daynight-ghost {
+        transform: translate(-20px, -102px);
+        animation-name: octane-daynight-ghost-haunt;
+    }
+
+    .octane-daynight-ghost > img {
+        transform: scale(min(var(--daynight-detail, 1), 1.8));
+        animation: none;
+    }
 
     .octane-daynight-stack.is-leaving { display: none; }
 

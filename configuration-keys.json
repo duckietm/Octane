@@ -156,7 +156,7 @@
         {"key":"room.camera.move.speed","comment":"Divisor of the camera glide speed; higher is slower and smoother.","value":12,"runtime":true},
         {"key":"hotelview.daynight.enabled","comment":"Second look of the hotel view: the hotel in the light of the time of day (sunrise, day, sunset, night) with animated rooms, in place of the scene's background and side pictures. Needs the pictures at hotelview.daynight.assets.url. On phones it is the picture above the cards, the whole hotel in view. On the desktop a player can pick the time of day with the button at the bottom right.","value":false,"runtime":true},
         {"key":"hotelview.daynight.avatar.enabled","comment":"Shows the player's avatar in the day and night hotel view; off: no avatar there (the normal hotel view always shows it).","value":false,"runtime":true},
-        {"key":"hotelview.daynight.effects.enabled","comment":"Living details of the day and night hotel view: twinkling stars, shooting stars and a moon at night, a sun with slow rays by day, fireflies after dark and a soft fade when the time of day changes. Off: only the pictures.","value":true,"runtime":true},
+        {"key":"hotelview.daynight.effects.enabled","comment":"Living details of the day and night hotel view: twinkling stars, shooting stars and a moon at night, a sun with slow rays by day, fireflies after dark, in the night (0:00 - 6:00) now and then a ghost that rises out of the peaceful park and drifts past the hotel, and a soft fade when the time of day changes. Off: only the pictures.","value":true,"runtime":true},
         {"key":"hotelview.daynight.assets.url","comment":"Folder with the day and night pictures (stretch/, hours/, common/, hotelview-orange.png): upload the repository's gamedata/hotelview folder there.","value":"${asset.url}/hotelview","runtime":true},
         {"key":"hotelview.daynight.rooms","comment":"Room each part of the day and night hotel opens when clicked (room id); 0: that part is not clickable.","value":{"rooftop":0,"rooftopPool":0,"pool":0,"picnic":0,"peaceful":0,"infobus":0,"lobby":0},"runtime":true},
         {"key":"landing.view.roomcategory","comment":"Room category the daily quest widget's go-to-room button forwards to; empty: no forward.","value":"random_friending_room","runtime":true},
@@ -343,11 +343,13 @@
     ],
     "audio": [
         {"title":"Radio and soundboard","about":"Radio stations and the soundboard."},
-        {"key":"soundboard.asset.url","comment":"Soundboard clip address, %file% is the file; empty: nitro-assets/sounds/soundboard/%file%. A relative address is read from the page, like the manifest; asset.url is not put in front.","value":""},
-        {"key":"soundboard.manifest.url","comment":"Address of the sound manifest; empty: nitro-assets/gamedata/SoundData.json. The client also carries sounds/soundboard/SoundData.json, which fills in any pad this one lacks.","value":""},
+        {"key":"soundboard.asset.url","comment":"Soundboard clip address, %file% is the file; empty: nitro-assets/sounds/soundboard/%file%.","value":""},
+        {"key":"soundboard.manifest.url","comment":"Address of the sound manifest; empty: nitro-assets/gamedata/SoundData.json.","value":""},
         {"key":"radio_ui.enabled","comment":"Shows the radio player (not on touch devices).","value":false,"runtime":true},
         {"key":"radio.stations.url","comment":"Address of the radio station list; empty: the list bundled with the client.","value":"","replaces":[{"key":"radio.url"}],"runtime":true},
-        {"key":"soundboard.url.prefix","comment":"Base for a pad given by a relative url instead of a classname; empty uses asset.url.","value":""}
+        {"key":"soundboard.layout.url","comment":"Address of the soundboard pad layout.","value":"configuration/soundboard-layout.jsonc","runtime":true},
+        {"key":"soundboard.sounds.url","comment":"Address of the older soundboard sound list; empty: the list bundled with the client.","value":"","replaces":[{"key":"soundboard.url"}],"runtime":true},
+        {"key":"soundboard.url.prefix","comment":"Base for relative soundboard clip addresses; empty uses asset.url.","value":""}
     ],
     "staff": [
         {"title":"Staff tools","about":"Moderation tools and housekeeping."},

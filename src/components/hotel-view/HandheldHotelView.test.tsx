@@ -387,9 +387,13 @@ describe('HotelView as the day and night hotel', () => {
         expect(window.localStorage.getItem(DAY_NIGHT_MOMENT_STORAGE_KEY)).toBe('night');
         expect(screen.getByRole('button', { name: 'Night' })).toHaveAttribute('aria-pressed', 'true');
 
+        // At night a ghost haunts the hotel; by day there is none.
+        expect(document.querySelector('.octane-daynight-ghost')).not.toBeNull();
+
         fireEvent.click(screen.getByRole('button', { name: 'Day' }));
 
         expect(scene().dataset.slot).toBe('26');
+        expect(document.querySelector('.octane-daynight-stack:not(.is-leaving) .octane-daynight-ghost')).toBeNull();
 
         fireEvent.click(screen.getByRole('button', { name: 'Auto' }));
 

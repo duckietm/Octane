@@ -22,7 +22,7 @@ export interface DayNightAmbience
     sun: (DayNightPoint & { tone: DayNightSunTone }) | null;
     /** Fireflies drift through the gardens. */
     fireflies: boolean;
-    /** A ghost drifts past the hotel once in a while: only in the dead of night. */
+    /** A ghost rises out of the peaceful park once in a while: only in the night itself (0:00 - 6:00), not the evening. */
     ghost: boolean;
 }
 
@@ -65,7 +65,7 @@ export const getDayNightAmbience = (slot: number): DayNightAmbience =>
         moon: night ? { x: slot >= 40 ? 960 : 1010, y: slot >= 40 ? 250 : 200 } : null,
         sun: getSun(slot),
         fireflies: night || slot === 38 || slot === 39,
-        ghost: night
+        ghost: slot <= 11
     };
 };
 
