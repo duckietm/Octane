@@ -132,7 +132,7 @@
     // Shows the player's avatar in the day and night hotel view; off: no avatar there (the normal hotel view always shows it).
     "hotelview.daynight.avatar.enabled": false,
 
-    // Living details of the day and night hotel view: twinkling stars, shooting stars and a moon at night, a sun with slow rays by day, fireflies after dark, a ghost that drifts past the hotel now and then in the night and a soft fade when the time of day changes. Off: only the pictures.
+    // Living details of the day and night hotel view: twinkling stars, shooting stars and a moon at night, a sun with slow rays by day, fireflies after dark, in the night (0:00 - 6:00) now and then a ghost that rises out of the peaceful park and drifts past the hotel, and a soft fade when the time of day changes. Off: only the pictures.
     "hotelview.daynight.effects.enabled": true,
 
     // Folder with the day and night pictures (stretch/, hours/, common/, hotelview-orange.png): upload the repository's gamedata/hotelview folder there.

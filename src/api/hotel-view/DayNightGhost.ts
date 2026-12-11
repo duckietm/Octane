@@ -1,44 +1,58 @@
 /**
  * The ghost that drifts past the day and night hotel in the dead of night. It is drawn here, pixel by pixel, in the
- * hotel's own style (dark outline, flat colours, a shaded side) and handed to the view as one small SVG picture, so
+ * hotel's own style (dark outline, flat colours, a shaded side): a round sheet ghost with two small arms and a tail
+ * that trails behind it and handed to the view as one small SVG picture, so
  * it needs no file on the asset server.
  */
 
 /** One pixel per character: `.` nothing, the others a colour of DAY_NIGHT_GHOST_COLORS. It looks left, the way it flies. */
 export const DAY_NIGHT_GHOST_PIXELS: ReadonlyArray<string> = [
-    '......oooooooo......',
-    '....oohhwwwwwwoo....',
-    '...ohhwwwwwwwwwso...',
-    '..ohwwwwwwwwwwwsso..',
-    '.ohwwwwwwwwwwwwwsso.',
-    '.owwwwwwwwwwwwwwssdo',
-    'owweewwweewwwwwwssdo',
-    'oweeeewweeeewwwwssdo',
-    'oweeeewweeeewwwwssdo',
-    'owweewwweewwwwwwssdo',
-    'owwwwwwwwwwwwwwwssdo',
-    'owwwwmmmmwwwwwwwssdo',
-    'owwwwmppmwwwwwwwssdo',
-    'owwwwwmmwwwwwwwwssdo',
-    'owwwwwwwwwwwwwwwssdo',
-    'owwwwwwwwwwwwwwwssdo',
-    'owwwwwwwwwwwwwwsssdo',
-    'owwwwwwwwwwwwwwsssdo',
-    'owwwwwwwwwwwwwwsssdo',
-    'owwwowwwwowwwwosssdo',
-    'owwo.owwo.owwo.ossdo',
-    '.oo...oo...oo...ooo.'
+    '............oooooo............',
+    '..........oohhwssdoo..........',
+    '........oohhhhwwwssdoo........',
+    '.......ohhhhwwwwwwwssdo.......',
+    '.......ohhwwwwwwwwwssdo.......',
+    '......ohhwwwwwwwwwwwssdo......',
+    '.....ohhwwwwwwwwwwwwwssdo.....',
+    '.....ohhwwwwwwwwwwwwwssdo.....',
+    '.....ohhwewwwwwwewwwwssdo.....',
+    '....owwwegewwwwegewwwwssdo....',
+    '....owwweeewwwweeewwwwssdo....',
+    '....owwweeewwwweeewwwwssdo....',
+    '...oowwwwewwwwwwewwwwwssdo....',
+    '.oowwwwwwwwwwwwwwwwwwwssdo....',
+    'owwwwwbbwwwwwwwwwwbbwwssdoo...',
+    'osswwwwwwwwwmmmwwwwwwwwwssdo..',
+    'odssswwwwwwwmpmwwwwwwwsssssdo.',
+    '.oodswwwwwwwwwwwwwwwwwsssssddo',
+    '...oowwwwwwwwwwwwwwwwwssddddo.',
+    '....osswwwwwwwwwwwwwwsssdooo..',
+    '....odsswwwwwwwwwwwwwsssdo....',
+    '.....oossswwwwwwwwwwwwsddo....',
+    '.......odsswwwwwwwwwwssdo.....',
+    '........oossswwwwwwwwssdo.....',
+    '..........odssswwwwwwwssdo....',
+    '...........oodsssswwwwssdo....',
+    '.............ooddssswwssdo....',
+    '...............ooodssssssdo...',
+    '..................ooddsssdo...',
+    '....................ooodddo...',
+    '.......................ooo....'
 ];
 
 export const DAY_NIGHT_GHOST_COLORS: Readonly<Record<string, string>> = {
-    o: '#1c2740',
+    // Outline, then the sheet from its lit top left to its shaded right side.
+    o: '#141c31',
     h: '#ffffff',
     w: '#eef4ff',
     s: '#c3d2ee',
     d: '#97abd3',
+    // Eyes with a glint, mouth with a tongue, blushing cheeks.
     e: '#101624',
+    g: '#ffffff',
     m: '#27314f',
-    p: '#e2788f'
+    p: '#e2788f',
+    b: '#f6b9c8'
 };
 
 export const DAY_NIGHT_GHOST_SIZE = { width: DAY_NIGHT_GHOST_PIXELS[0].length, height: DAY_NIGHT_GHOST_PIXELS.length } as const;

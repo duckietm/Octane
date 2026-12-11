@@ -98,6 +98,19 @@ describe('HotelDayNightSceneView', () =>
         expect(createLinkEvent).toHaveBeenCalledWith('navigator/goto/42');
     });
 
+    it('lets the ghost out in the night only, not in the evening', () =>
+    {
+        const { container, rerender } = render(<HotelDayNightSceneView slot={2} />);
+
+        expect(container.querySelector('.octane-daynight-ghost > img')).not.toBeNull();
+
+        // 21:00 is the evening: stars and moon, no ghost yet.
+        rerender(<HotelDayNightSceneView slot={42} />);
+
+        expect(container.querySelector('.octane-daynight-stack:not(.is-leaving) .octane-daynight-moon')).not.toBeNull();
+        expect(container.querySelector('.octane-daynight-stack:not(.is-leaving) .octane-daynight-ghost')).toBeNull();
+    });
+
     it('fills the night sky and the gardens with life', () =>
     {
         const { container } = render(<HotelDayNightSceneView slot={2} />);

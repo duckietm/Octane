@@ -12,7 +12,7 @@ describe('getDayNightAmbience', () =>
             expect(ambience.stars).toBe(1);
             expect(ambience.shootingStars).toBe(true);
             expect(ambience.moon).not.toBeNull();
-            expect(ambience.ghost).toBe(true);
+            expect(ambience.ghost).toBe(slot <= 11);
             expect(ambience.sun).toBeNull();
             expect(ambience.fireflies).toBe(true);
         }
