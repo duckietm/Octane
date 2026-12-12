@@ -5,6 +5,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const sendProfileCustomization = vi.hoisted(() => vi.fn());
 const removeProfileImage = vi.hoisted(() => vi.fn(() => Promise.resolve(true)));
+const loadProfileLibrary = vi.hoisted(() => vi.fn((_kind: string) => Promise.resolve([] as { id: number; file: string }[])));
+const forgetProfileImage = vi.hoisted(() =>
+    vi.fn((_kind: string, _id: number) => Promise.resolve({ ok: true } as { ok: true } | { ok: false; message: string }))
+);
 
 vi.mock('../../api', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
@@ -13,6 +17,8 @@ vi.mock('../../api', async (importOriginal) => ({
     resolveProfileBannerUrl: (image: string) => `https://assets/${image}`,
     profileImageUrl: (file: string) => `https://assets/profile-images/${file}`,
     removeProfileImage,
+    loadProfileLibrary,
+    forgetProfileImage,
     uploadProfileImage: vi.fn(),
     sendProfileCustomization
 }));
@@ -28,6 +34,35 @@ describe('ProfileCustomizeView', () => {
         cleanup();
         sendProfileCustomization.mockClear();
         removeProfileImage.mockClear();
+        loadProfileLibrary.mockClear();
+        forgetProfileImage.mockClear();
+    });
+
+    it('keeps a library picture listed when the server refuses to delete it', async () => {
+        loadProfileLibrary.mockImplementation((kind: string) => Promise.resolve(kind === 'banner' ? [{ id: 5, file: '9_banner_aaaaaaaaaaaaaaaa.jpg' }] : []));
+        forgetProfileImage.mockResolvedValueOnce({ ok: false, message: 'The picture could not be removed.' });
+
+        render(<ProfileCustomizeView userProfile={profile as never} onClose={() => undefined} />);
+
+        fireEvent.click(await screen.findByRole('button', { name: 'Delete this picture' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Click again to delete it for good' }));
+
+        expect(await screen.findByText('The picture could not be removed.')).toBeInTheDocument();
+        expect(forgetProfileImage).toHaveBeenCalledWith('banner', 5);
+        expect(screen.getByRole('button', { name: 'Delete this picture' })).toBeInTheDocument();
+        loadProfileLibrary.mockImplementation(() => Promise.resolve([]));
+    });
+
+    it('removes a library picture the server deleted', async () => {
+        loadProfileLibrary.mockImplementation((kind: string) => Promise.resolve(kind === 'banner' ? [{ id: 5, file: '9_banner_aaaaaaaaaaaaaaaa.jpg' }] : []));
+
+        render(<ProfileCustomizeView userProfile={profile as never} onClose={() => undefined} />);
+
+        fireEvent.click(await screen.findByRole('button', { name: 'Delete this picture' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Click again to delete it for good' }));
+
+        await vi.waitFor(() => expect(screen.queryByRole('button', { name: /delete/i })).not.toBeInTheDocument());
+        loadProfileLibrary.mockImplementation(() => Promise.resolve([]));
     });
 
     it('removes the uploaded banner before a gallery banner replaces it', async () => {
