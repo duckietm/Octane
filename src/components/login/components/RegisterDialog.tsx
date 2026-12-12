@@ -504,12 +504,17 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
                     turnstileToken,
                     templateId: selectedTemplateId
                 },
-                resetWidget
+                () => {
+                    resetWidget();
+                    // The security check lives on the avatar step: a failed finish spends the token, so go back
+                    // there to solve a new one instead of staying where no check can be done.
+                    if (turnstileEnabled) setStep('avatar');
+                }
             );
 
             return null;
         },
-        [onSubmit, username, email, password, selection, gender, turnstileToken, selectedTemplateId, resetWidget]
+        [onSubmit, username, email, password, selection, gender, turnstileToken, selectedTemplateId, resetWidget, turnstileEnabled]
     );
 
     const [, submitRoomAction, isRoomPending] = useActionState<null, FormData>(roomAction, null);
