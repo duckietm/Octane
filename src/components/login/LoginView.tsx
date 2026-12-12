@@ -1,6 +1,6 @@
 import { FC, useActionState, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useFormStatus } from 'react-dom';
-import { clearPendingPasswordResetToken, ClearRememberLogin, GetConfigurationValue, getPendingPasswordResetToken, GetOptionalConfigurationValue, GetRememberLogin, isRememberCookieMode, persistAccessTokenFromPayload, StoreRememberLoginFromPayload, localizeServerMessage } from '../../api';
+import { clearPendingPasswordResetToken, ClearRememberLogin, GetConfigurationValue, getPendingPasswordResetToken, GetOptionalConfigurationValue, isDeadPasswordResetLink, GetRememberLogin, isRememberCookieMode, persistAccessTokenFromPayload, StoreRememberLoginFromPayload, localizeServerMessage } from '../../api';
 import { applyTextTranslationLocale } from '../../hooks/translation/useTranslation';
 import { LoginWidgetSlot } from './components/LoginWidgetSlot';
 import { NewsWindow } from './components/NewsWindow';
@@ -610,8 +610,9 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
         [turnstileEnabled, forgotUrl, postJson]
     );
 
-    // The second half of a reset: the token from the mail and the new password. The link works once, so whatever
-    // the answer, a rejected token is dropped and the player is sent back to ask for a new mail.
+    // The second half of a reset: the token from the mail and the new password. The link works once: when the server
+    // says the token is dead, it is dropped and the player is sent back to ask for a new mail; a refused password
+    // keeps it, so the player can try another.
     const handleResetSubmit = useCallback(
         async (body: { newPassword: string; confirmPassword: string; turnstileToken: string }, onDialogReset: () => void) => {
             if (turnstileEnabled && !body.turnstileToken) {
@@ -643,6 +644,13 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
                     clearPendingPasswordResetToken();
                     setInfo(tOrServer('nitro.login.reset.success', payload.message, 'Your password has been changed. You can now log in with it.'));
                     setMode('login');
+                    return;
+                }
+
+                if (isDeadPasswordResetLink(payload)) {
+                    clearPendingPasswordResetToken();
+                    setError(t('nitro.login.reset.invalid', 'This reset link is invalid or has expired. Request a new one.'));
+                    setMode('forgot');
                     return;
                 }
 

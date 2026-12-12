@@ -1,5 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { clearPendingPasswordResetToken, getPendingPasswordResetToken, takePasswordResetTokenFromUrl } from './passwordReset';
+import { clearPendingPasswordResetToken, getPendingPasswordResetToken, isDeadPasswordResetLink, takePasswordResetTokenFromUrl } from './passwordReset';
+
+describe('isDeadPasswordResetLink', () => {
+    it('drops the token only when the server says the link itself is dead', () => {
+        expect(isDeadPasswordResetLink({ error: 'This reset link is invalid or has expired. Request a new one.', code: 'reset_link_invalid' })).toBe(true);
+        expect(isDeadPasswordResetLink({ error: 'This reset link is invalid or has expired. Request a new one.' })).toBe(true);
+        expect(isDeadPasswordResetLink({ error: 'Password must be at least 8 characters.' })).toBe(false);
+        expect(isDeadPasswordResetLink({ error: 'Too many requests. Try again in 30s.' })).toBe(false);
+        expect(isDeadPasswordResetLink({})).toBe(false);
+    });
+});
 
 const TOKEN = 'AbCdEfGhIjKlMnOpQrStUvWxYz012345_-abcdefghi';
 
