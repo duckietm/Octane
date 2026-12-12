@@ -295,8 +295,11 @@ export const ProfileCustomizeView: FC<ProfileCustomizeViewProps> = ({ userProfil
 
         setArmedDelete(null);
         setBusy(true);
-        report(await forgetProfileImage(kind, picture.id));
-        setLibrary((current) => ({ ...current, [kind]: current[kind].filter((entry) => entry.id !== picture.id) }));
+        const result = await forgetProfileImage(kind, picture.id);
+
+        report(result);
+        // A delete the server refused keeps the picture listed: it is still there and would come back on reload.
+        if (result.ok) setLibrary((current) => ({ ...current, [kind]: current[kind].filter((entry) => entry.id !== picture.id) }));
         setBusy(false);
     };
 
