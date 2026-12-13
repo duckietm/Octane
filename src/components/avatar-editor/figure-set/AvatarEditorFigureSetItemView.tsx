@@ -1,6 +1,6 @@
 import { OctaneEventType } from '@octane/renderer';
 import { FC, MouseEventHandler, useEffect, useRef, useState } from 'react';
-import { AvatarEditorThumbnailsHelper, GetClubMemberLevel, GetConfigurationValue, IAvatarEditorCategoryPartItem } from '../../../api';
+import { AvatarEditorThumbnailsHelper, GetClubMemberLevel, GetRenamedSwitch, IAvatarEditorCategoryPartItem } from '../../../api';
 import hcSmallSrc from '../../../assets/images/avatareditor/air/hc-small.png';
 import { LayoutCurrencyIcon } from '../../../common';
 import { useAvatarEditor } from '../../../hooks';
@@ -27,7 +27,7 @@ export const AvatarEditorFigureSetItemView: FC<
     const isHandheld = useIsHandheld();
 
     const clubLevel = partItem.partSet?.clubLevel ?? 0;
-    const isHC = !GetConfigurationValue<boolean>('hc.disabled', false) && clubLevel > 0;
+    const isHC = GetRenamedSwitch('hc.enabled', 'hc.disabled') && clubLevel > 0;
     const isSellableNotOwned = partItem.isSellableNotOwned ?? false;
     const isHead = setType === 'hd';
     const isPartLocked = (isHC && GetClubMemberLevel() < clubLevel) || isSellableNotOwned;
@@ -77,7 +77,7 @@ export const AvatarEditorFigureSetItemView: FC<
 
         const loadImage = async () => {
             const partClubLevel = partItem.partSet?.clubLevel ?? 0;
-            const partIsHC = !GetConfigurationValue<boolean>('hc.disabled', false) && partClubLevel > 0;
+            const partIsHC = GetRenamedSwitch('hc.enabled', 'hc.disabled') && partClubLevel > 0;
             const partIsLocked = partIsHC && GetClubMemberLevel() < partClubLevel;
 
             let url: string = null;

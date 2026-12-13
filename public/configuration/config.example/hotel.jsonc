@@ -330,8 +330,9 @@
     // Older name, still read: toolbar.buildersclub.enabled.
     "buildersclub.enabled": true,
 
-    // On: everyone counts as VIP, so club-only clothes, colours and room limits are unlocked for all.
-    "hc.disabled": false,
+    // Off: everyone counts as VIP, so club-only clothes, colours and room limits are unlocked for all.
+    // Older name, still read: hc.disabled (inverted).
+    "hc.enabled": true,
 
     // Shows the club extension offer under the purse.
     // Older name, still read: club.membership.extend.promotion.enabled.
@@ -390,8 +391,9 @@
     // Shows the quantity spinner for offers that allow buying several at once.
     "catalog.multiple.purchase.enabled": true,
 
-    // On: the catalog no longer opens on the new additions page when there are new items.
-    "catalog.new.additions.page.open.disabled": false,
+    // Opens the catalog on the new additions page when there are new items.
+    // Older name, still read: catalog.new.additions.page.open.disabled (inverted).
+    "catalog.new.additions.page.open.enabled": true,
 
     // Gift card image name under image.library.url/Giftcards/; empty uses the built-in blank card.
     "catalog.gift_wrapping_new.gift_card": "",
@@ -479,7 +481,8 @@
     "chat.viewer.height.percentage": 0.25,
 
     // Chat bubble style ids hidden from the style picker.
-    "chat.styles.disabled": [],
+    // Older name, still read: chat.styles.disabled.
+    "chat.styles.excluded": [],
 
     // @mentions: the toolbar button, the mentions window, highlighted names and mention toasts.
     "mentions_ui.enabled": true,
@@ -550,8 +553,9 @@
     // ==== Quests, games, talents and help ====
     // Quests and daily tasks, achievements, talents and citizenship, the game center, guides and help, new users.
 
-    // Hides the quests entry of the toolbar progression menu.
-    "toolbar.hide.quests": true,
+    // Shows the quests entry of the toolbar progression menu.
+    // Older name, still read: toolbar.hide.quests (inverted).
+    "toolbar.quests.enabled": false,
 
     // Shows the game center button on the toolbar.
     "game.center.enabled": false,
@@ -583,8 +587,9 @@
     // Number of pages in the Way guide before the quiz page.
     "help.habboway.page.count": 6,
 
-    // On: the safety booklet ends with a thank-you page instead of the safety quiz.
-    "safety_quiz.disabled": false,
+    // Off: the safety booklet ends with a thank-you page instead of the safety quiz.
+    // Older name, still read: safety_quiz.disabled (inverted).
+    "safety.quiz.enabled": true,
 
     // Offers new players a lobby room to join.
     "nux.lobbies.enabled": false,

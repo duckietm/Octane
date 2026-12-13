@@ -28,6 +28,7 @@ vi.mock('@octane/renderer', () => ({
 vi.mock('../../../../api', () => ({
     GetClubMemberLevel: () => 0,
     GetConfigurationValue: (_key: string, fallback: unknown) => fallback,
+    GetRenamedConfigurationValue: (_key: string, _oldKey: string, fallback: unknown) => fallback,
     HasSessionPermission: () => false,
     resolveServerLength: (_settings: unknown, _key: string, fallback: number) => fallback,
     LocalizeText: (key: string) => ({ 'widgets.chatinput.mode.whisper': ':whisper', 'widgets.chatinput.mode.shout': ':shout', 'widgets.chatinput.mode.speak': ':speak', 'widgets.chatinput.default': 'Click here to chat...' })[key] ?? key,

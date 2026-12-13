@@ -1,6 +1,6 @@
 import { IPartColor } from '@octane/renderer';
 import { ButtonHTMLAttributes, CSSProperties, FC } from 'react';
-import { ColorUtils, GetClubMemberLevel, GetConfigurationValue } from '../../../api';
+import { ColorUtils, GetClubMemberLevel, GetRenamedSwitch } from '../../../api';
 import hcSmallSrc from '../../../assets/images/avatareditor/air/hc-small.png';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../../common/ToggleButton';
@@ -15,7 +15,7 @@ export const AvatarEditorPaletteSetItem: FC<
 
     if (!partColor) return null;
 
-    const isHC = !GetConfigurationValue<boolean>('hc.disabled', false) && partColor.clubLevel > 0;
+    const isHC = GetRenamedSwitch('hc.enabled', 'hc.disabled') && partColor.clubLevel > 0;
     const isLocked = isHC && GetClubMemberLevel() < partColor.clubLevel;
 
     return (

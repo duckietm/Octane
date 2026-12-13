@@ -1,6 +1,6 @@
 import { CreateLinkEvent, RewardTrackData } from '@octane/renderer';
 import { Dispatch, FC, SetStateAction, useEffect, useRef } from 'react';
-import { GetConfigurationValue, getRewardTrackClaimableCount, localizeWithFallback } from '../../api';
+import { GetConfigurationValue, GetRenamedSwitch, getRewardTrackClaimableCount, localizeWithFallback } from '../../api';
 import { Flex, LayoutItemCountView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
@@ -36,7 +36,7 @@ export const ToolbarProgressionView: FC<{
     const introductionCount = getRewardTrackClaimableCount(rewardTracks, 'introduction');
     const extraTracks = rewardTracks.filter((track) => track.id !== 'introduction');
     // The official menu hides quests with toolbar.hide.quests and daily tasks with dailytasks.enabled.
-    const showQuests = !GetConfigurationValue<boolean>('toolbar.hide.quests', false);
+    const showQuests = GetRenamedSwitch('toolbar.quests.enabled', 'toolbar.hide.quests');
     const showDailyTasks = GetConfigurationValue<boolean>('dailytasks.enabled', true) !== false;
 
     useEffect(() => {

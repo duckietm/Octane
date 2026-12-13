@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { GetConfigurationValue, localizeWithFallback, SAFETY_BOOKLET_FINAL_PAGE, SAFETY_QUIZ_CODE } from '../../../api';
+import { GetConfigurationValue, GetRenamedSwitch, localizeWithFallback, SAFETY_BOOKLET_FINAL_PAGE, SAFETY_QUIZ_CODE } from '../../../api';
 import infoIcon from '../../../assets/images/help/habboway/common_info_icon_grey.png';
 import { AirModalDialog } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
@@ -21,7 +21,7 @@ interface SafetyBookletViewProps {
  */
 export const SafetyBookletView: FC<SafetyBookletViewProps> = ({ page, setPage, startQuiz }) => {
     const library = GetConfigurationValue<string>('image.library.url', '');
-    const quizDisabled = GetConfigurationValue<boolean>('safety_quiz.disabled', false);
+    const quizDisabled = !GetRenamedSwitch('safety.quiz.enabled', 'safety_quiz.disabled');
     const isFinal = page >= SAFETY_BOOKLET_FINAL_PAGE;
     const back = () => setPage(Math.max(0, page - 1));
     const isHandheld = useIsHandheld();
