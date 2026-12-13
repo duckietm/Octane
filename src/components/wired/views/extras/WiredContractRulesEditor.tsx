@@ -1,13 +1,8 @@
 import { FC } from 'react';
-import { Button, Text } from '../../../../common';
-import {
-    CONTRACT_MAX_NODES,
-    CONTRACT_MAX_RULES,
-    ContractTermRow,
-    emptyRow,
-} from './contractTermWire';
-import { WiredContractTermRow } from './WiredContractTermRow';
 import { localizeWithFallback } from '../../../../api';
+import { Button, Text } from '../../../../common';
+import { CONTRACT_MAX_NODES, CONTRACT_MAX_RULES, ContractTermRow, emptyRow } from './contractTermWire';
+import { WiredContractTermRow } from './WiredContractTermRow';
 
 interface WiredContractRulesEditorProps {
     /** Alternatives: satisfying any one of them satisfies the contract. */
@@ -23,19 +18,13 @@ interface WiredContractRulesEditorProps {
  * are joined by "or". It is the same shape the player's requirements bubble renders, so what an
  * owner builds here is literally what a visitor reads.
  */
-export const WiredContractRulesEditor: FC<WiredContractRulesEditorProps> = ({
-    rules,
-    direction,
-    allowAlternatives = true,
-    onChange,
-}) => {
-    const replaceRule = (index: number, rule: ContractTermRow[]) =>
-        onChange(rules.map((existing, position) => (position === index ? rule : existing)));
+export const WiredContractRulesEditor: FC<WiredContractRulesEditorProps> = ({ rules, direction, allowAlternatives = true, onChange }) => {
+    const replaceRule = (index: number, rule: ContractTermRow[]) => onChange(rules.map((existing, position) => (position === index ? rule : existing)));
 
     const patchRow = (ruleIndex: number, rowIndex: number, patch: Partial<ContractTermRow>) =>
         replaceRule(
             ruleIndex,
-            rules[ruleIndex].map((row, position) => (position === rowIndex ? { ...row, ...patch } : row)),
+            rules[ruleIndex].map((row, position) => (position === rowIndex ? { ...row, ...patch } : row))
         );
 
     const addRow = (ruleIndex: number) => replaceRule(ruleIndex, [...rules[ruleIndex], emptyRow(direction)]);
@@ -43,7 +32,7 @@ export const WiredContractRulesEditor: FC<WiredContractRulesEditorProps> = ({
     const removeRow = (ruleIndex: number, rowIndex: number) =>
         replaceRule(
             ruleIndex,
-            rules[ruleIndex].filter((unused, position) => position !== rowIndex),
+            rules[ruleIndex].filter((unused, position) => position !== rowIndex)
         );
 
     const addRule = () => onChange([...rules, [emptyRow(direction)]]);
@@ -69,7 +58,11 @@ export const WiredContractRulesEditor: FC<WiredContractRulesEditorProps> = ({
 
                         {rule.map((row, rowIndex) => (
                             <div key={rowIndex} className="flex flex-col gap-1">
-                                {rowIndex > 0 && <Text small bold>{localizeWithFallback('octane.wired.and', 'and')}</Text>}
+                                {rowIndex > 0 && (
+                                    <Text small bold>
+                                        {localizeWithFallback('octane.wired.and', 'and')}
+                                    </Text>
+                                )}
                                 <WiredContractTermRow row={row} onChange={(patch) => patchRow(ruleIndex, rowIndex, patch)} />
                                 <div className="flex justify-end">
                                     <Button variant="danger" onClick={() => removeRow(ruleIndex, rowIndex)}>

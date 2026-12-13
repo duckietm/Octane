@@ -17,7 +17,14 @@ describe('HasSessionPermission', () => {
     });
 
     it('works on an older renderer from the permissions snapshot', () => {
-        useManager({ getPermissionsSnapshot: () => new Map([['acc_anyroomowner', 1], ['acc_debug', 2]]), hasSecurity: () => true });
+        useManager({
+            getPermissionsSnapshot: () =>
+                new Map([
+                    ['acc_anyroomowner', 1],
+                    ['acc_debug', 2]
+                ]),
+            hasSecurity: () => true
+        });
 
         expect(IsAnyRoomController()).toBe(true);
         expect(HasSessionPermission('acc_debug', 0)).toBe(false);

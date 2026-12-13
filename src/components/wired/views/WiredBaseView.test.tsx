@@ -67,23 +67,23 @@ vi.mock('../../../api', async () => {
     const style = await vi.importActual<typeof import('../../../api/wired/WiredStyle')>('../../../api/wired/WiredStyle');
 
     return {
-    ...header,
-    ...style,
-    CreateLinkEvent: (link: string) => mocks.links.push(link),
-    GetConfigurationValue: () => '',
-    NotificationBubbleType: { INFO: 'info' },
-    OpenUrl: vi.fn(),
-    SendMessageComposer: (composer: unknown) => mocks.sent.push(composer),
-    LocalizeText: (key: string) => key,
-    localizeWithFallback: (key: string, fallback: string) => fallback,
-    WiredFurniType: { STUFF_SELECTION_OPTION_NONE: 0 },
-    WiredSelectionVisualizer: {
-        clearAllSelectionShaders: vi.fn(),
-        clearSelectionShaderFromFurni: vi.fn(),
-        applySelectionShaderToFurni: vi.fn(),
-        highlightActiveWired: (id: number) => mocks.activeWired.push(id),
-        unhighlightActiveWired: (id: number) => mocks.activeWired.splice(mocks.activeWired.indexOf(id), 1)
-    }
+        ...header,
+        ...style,
+        CreateLinkEvent: (link: string) => mocks.links.push(link),
+        GetConfigurationValue: () => '',
+        NotificationBubbleType: { INFO: 'info' },
+        OpenUrl: vi.fn(),
+        SendMessageComposer: (composer: unknown) => mocks.sent.push(composer),
+        LocalizeText: (key: string) => key,
+        localizeWithFallback: (key: string, fallback: string) => fallback,
+        WiredFurniType: { STUFF_SELECTION_OPTION_NONE: 0 },
+        WiredSelectionVisualizer: {
+            clearAllSelectionShaders: vi.fn(),
+            clearSelectionShaderFromFurni: vi.fn(),
+            applySelectionShaderToFurni: vi.fn(),
+            highlightActiveWired: (id: number) => mocks.activeWired.push(id),
+            unhighlightActiveWired: (id: number) => mocks.activeWired.splice(mocks.activeWired.indexOf(id), 1)
+        }
     };
 });
 
@@ -92,7 +92,12 @@ vi.mock('../../../assets/images/wired/wired_bg_right.png', () => ({ default: 'ri
 vi.mock('../../../assets/images/wired/type/icon_action.png', () => ({ default: 'icon_action.png' }));
 
 vi.mock('../../../common', () => ({
-    Button: ({ children, fullWidth: _fullWidth, classNames: _classNames, ...props }: PropsWithChildren<ButtonHTMLAttributes<HTMLButtonElement> & { fullWidth?: boolean; classNames?: string[] }>) => (
+    Button: ({
+        children,
+        fullWidth: _fullWidth,
+        classNames: _classNames,
+        ...props
+    }: PropsWithChildren<ButtonHTMLAttributes<HTMLButtonElement> & { fullWidth?: boolean; classNames?: string[] }>) => (
         <button type="button" {...props}>
             {children}
         </button>
@@ -121,8 +126,8 @@ vi.mock('../../../hooks', () => ({
 vi.mock('./WiredFurniSelectorView', () => ({ WiredFurniSelectorView: () => null }));
 
 import { TriggerDefinition, WiredActionDefinition, WiredVariableDefinition } from '@octane/renderer';
-import { WiredBaseView } from './WiredBaseView';
 import { useHandheldStore } from '../../../state/handheldStore';
+import { WiredBaseView } from './WiredBaseView';
 
 const openMenu = () => {
     const toggle = screen.getByRole('button', { name: 'Menu' });
@@ -136,7 +141,8 @@ const openMenu = () => {
 
 describe('WiredBaseView quick menu', () => {
     beforeEach(() => {
-        for (const value of Object.values(mocks.wired)) if (typeof value === 'function' && 'mockReset' in value) (value as ReturnType<typeof vi.fn>).mockReset();
+        for (const value of Object.values(mocks.wired))
+            if (typeof value === 'function' && 'mockReset' in value) (value as ReturnType<typeof vi.fn>).mockReset();
         mocks.wired.clipboardEntry = null;
         mocks.wired.furniIds = [];
         mocks.roomSettings.canModify = true;
@@ -367,7 +373,8 @@ describe('WiredBaseView active box', () => {
 
 describe('WiredBaseView on a phone', () => {
     beforeEach(() => {
-        for (const value of Object.values(mocks.wired)) if (typeof value === 'function' && 'mockReset' in value) (value as ReturnType<typeof vi.fn>).mockReset();
+        for (const value of Object.values(mocks.wired))
+            if (typeof value === 'function' && 'mockReset' in value) (value as ReturnType<typeof vi.fn>).mockReset();
         mocks.wired.clipboardEntry = null;
         mocks.wired.furniIds = [];
         mocks.wired.pasteIntoMode = false;

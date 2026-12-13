@@ -8,16 +8,16 @@ import {
 } from '@octane/renderer';
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CameraEditorTabs, CameraPicture, CameraPictureThumbnail, LocalizeText } from '../../../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { OctaneCardView, Slider } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { TabBar, TabBarTab } from '../../../../common/TabBar';
+import { ToggleButton } from '../../../../common/ToggleButton';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { CAMERA_BOX_COLOR, CameraCenteredText, CameraNativeText } from '../CameraNativeText';
 import { CameraSkinButton } from '../CameraSkinButton';
 import { CameraWidgetEffectListView } from './effect-list';
-import { BaseButton } from '../../../../common/BaseButton';
-import { ToggleButton } from '../../../../common/ToggleButton';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
-import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldCameraEditorView } from './HandheldCameraEditorView';
 
 export interface CameraWidgetEditorViewProps {
@@ -279,7 +279,14 @@ export const CameraWidgetEditorView: FC<CameraWidgetEditorViewProps> = (props) =
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} uniqueKey="camera-editor" className="octane-camera-editor" frameStyle={3} isResizable={false} style={{ resize: 'none' }}>
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                uniqueKey="camera-editor"
+                className="octane-camera-editor"
+                frameStyle={3}
+                isResizable={false}
+                style={{ resize: 'none' }}
+            >
                 <div className="octane-card-header-shell">
                     <span className="octane-card-title">
                         <CameraCenteredText
@@ -290,8 +297,18 @@ export const CameraWidgetEditorView: FC<CameraWidgetEditorViewProps> = (props) =
                             width={584}
                         />
                     </span>
-                    <BaseButton aria-label={LocalizeText('generic.help')} className="octane-camera-editor__help" type="button" onClick={() => CreateLinkEvent('habbopages/camera')} />
-                    <BaseButton aria-label={LocalizeText('generic.close')} className="octane-card-close-button" type="button" onClick={() => processAction('close')} />
+                    <BaseButton
+                        aria-label={LocalizeText('generic.help')}
+                        className="octane-camera-editor__help"
+                        type="button"
+                        onClick={() => CreateLinkEvent('habbopages/camera')}
+                    />
+                    <BaseButton
+                        aria-label={LocalizeText('generic.close')}
+                        className="octane-card-close-button"
+                        type="button"
+                        onClick={() => processAction('close')}
+                    />
                 </div>
                 <div className="octane-camera-editor__layout">
                     <TabBar className="octane-camera-editor__effect-tabs" value={currentTab}>
@@ -350,7 +367,14 @@ export const CameraWidgetEditorView: FC<CameraWidgetEditorViewProps> = (props) =
 
                     <BaseButton type="button" className="octane-camera-editor__tool octane-camera-editor__tool--save" onClick={() => processAction('download')}>
                         <span className="octane-camera-editor__tool-icon" aria-hidden="true" />
-                        <CameraNativeText background={CAMERA_BOX_COLOR} color={0x000000} size={11} text={LocalizeText('floor.plan.editor.save')} textStyle="u_button_tab" underline />
+                        <CameraNativeText
+                            background={CAMERA_BOX_COLOR}
+                            color={0x000000}
+                            size={11}
+                            text={LocalizeText('floor.plan.editor.save')}
+                            textStyle="u_button_tab"
+                            underline
+                        />
                     </BaseButton>
                     <ToggleButton
                         type="button"
@@ -359,11 +383,24 @@ export const CameraWidgetEditorView: FC<CameraWidgetEditorViewProps> = (props) =
                         onClick={() => processAction('zoom')}
                     >
                         <span className="octane-camera-editor__tool-icon" aria-hidden="true" />
-                        <CameraNativeText background={CAMERA_BOX_COLOR} color={0x000000} size={11} text={LocalizeText('room.zoom.button.text')} textStyle="u_button_tab" underline />
+                        <CameraNativeText
+                            background={CAMERA_BOX_COLOR}
+                            color={0x000000}
+                            size={11}
+                            text={LocalizeText('room.zoom.button.text')}
+                            textStyle="u_button_tab"
+                            underline
+                        />
                     </ToggleButton>
 
                     <div className="octane-camera-editor__button-separator" />
-                    <CameraSkinButton className="octane-camera-editor__cancel" label={LocalizeText('catalog.purchase_confirmation.cancel')} labelWidth={152} variant="gray-dark" onClick={() => processAction('cancel')} />
+                    <CameraSkinButton
+                        className="octane-camera-editor__cancel"
+                        label={LocalizeText('catalog.purchase_confirmation.cancel')}
+                        labelWidth={152}
+                        variant="gray-dark"
+                        onClick={() => processAction('cancel')}
+                    />
                     <CameraSkinButton
                         className="octane-camera-editor__purchase"
                         disabled={isRendering || !currentPictureUrl}

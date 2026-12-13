@@ -40,13 +40,12 @@ export const toRaidProtectionSettings = (snapshot: RaidProtectionSettingsSnapsho
 });
 
 /** navigator/raidprotection/&lt;roomId&gt; (AIR HabboNavigator.linkReceived): ask for the room's settings. */
-export const requestRaidProtectionSettings = (rawRoomId: string | null, enteredRoomId: number): boolean =>
-{
+export const requestRaidProtectionSettings = (rawRoomId: string | null, enteredRoomId: number): boolean => {
     const roomId = parseRaidProtectionLinkRoomId(rawRoomId);
 
-    if(roomId === null || !isRaidProtectionFeatureEnabled()) return false;
+    if (roomId === null || !isRaidProtectionFeatureEnabled()) return false;
 
-    if(!useRaidProtectionStore.getState().request(roomId, isCurrentRaidProtectionRoom(roomId, enteredRoomId))) return false;
+    if (!useRaidProtectionStore.getState().request(roomId, isCurrentRaidProtectionRoom(roomId, enteredRoomId))) return false;
 
     SendMessageComposer(new GetRaidProtectionSettingsComposer(roomId));
 
@@ -54,21 +53,23 @@ export const requestRaidProtectionSettings = (rawRoomId: string | null, enteredR
 };
 
 /** AIR sendSave: the nine values, the last one saying the owner confirmed switching protection on. */
-export const sendRaidProtectionSave = (settings: IRaidProtectionEditable, confirmed: boolean): boolean =>
-{
-    if(!isValidRaidProtectionSettings(settings)) return false;
+export const sendRaidProtectionSave = (settings: IRaidProtectionEditable, confirmed: boolean): boolean => {
+    if (!isValidRaidProtectionSettings(settings)) return false;
 
     useRaidProtectionStore.getState().beginSave(settings.roomId);
-    SendMessageComposer(new SaveRaidProtectionSettingsComposer(
-        settings.roomId,
-        settings.enabled,
-        settings.sensitivity,
-        settings.actionType,
-        settings.banDurationSeconds,
-        settings.guardEnabled,
-        settings.guardDurationSeconds,
-        settings.guardSensitivity,
-        confirmed));
+    SendMessageComposer(
+        new SaveRaidProtectionSettingsComposer(
+            settings.roomId,
+            settings.enabled,
+            settings.sensitivity,
+            settings.actionType,
+            settings.banDurationSeconds,
+            settings.guardEnabled,
+            settings.guardDurationSeconds,
+            settings.guardSensitivity,
+            confirmed
+        )
+    );
 
     return true;
 };
@@ -77,55 +78,53 @@ export const sendRaidProtectionSave = (settings: IRaidProtectionEditable, confir
  * AIR RaidProtectionSettingsController's listeners, mounted once with the window. Calls
  * {@code onSaveResult} with the result code of a save this window sent.
  */
-export const useRaidProtectionController = (onSaveResult: (resultCode: number) => void) =>
-{
+export const useRaidProtectionController = (onSaveResult: (resultCode: number) => void) => {
     const { navigatorData } = useNavigatorData();
     const enteredRoomIdRef = useRef(0);
 
     enteredRoomIdRef.current = navigatorData?.enteredGuestRoom?.roomId ?? 0;
 
-    useMessageEvent<RaidProtectionCapabilityEvent>(RaidProtectionCapabilityEvent, (event) =>
-    {
+    useMessageEvent<RaidProtectionCapabilityEvent>(RaidProtectionCapabilityEvent, (event) => {
         const parser = event.getParser();
 
-        if(!parser || !isRaidProtectionFeatureEnabled()) return;
+        if (!parser || !isRaidProtectionFeatureEnabled()) return;
 
         // AIR checks the session only: the capability arrives while the room is still loading.
-        if((GetRoomSession()?.roomId ?? 0) !== parser.roomId) return;
+        if ((GetRoomSession()?.roomId ?? 0) !== parser.roomId) return;
 
         useRaidProtectionStore.getState().receiveCapability(parser.roomId, parser.canManage);
     });
 
-    useMessageEvent<RaidProtectionSettingsEvent>(RaidProtectionSettingsEvent, (event) =>
-    {
+    useMessageEvent<RaidProtectionSettingsEvent>(RaidProtectionSettingsEvent, (event) => {
         const parser = event.getParser();
 
-        if(!parser || !isRaidProtectionFeatureEnabled()) return;
+        if (!parser || !isRaidProtectionFeatureEnabled()) return;
 
         const settings = toRaidProtectionSettings(parser.settings);
 
         useRaidProtectionStore.getState().receiveSettings(settings, isCurrentRaidProtectionRoom(settings.roomId, enteredRoomIdRef.current));
     });
 
-    useMessageEvent<RaidProtectionSaveResultEvent>(RaidProtectionSaveResultEvent, (event) =>
-    {
+    useMessageEvent<RaidProtectionSaveResultEvent>(RaidProtectionSaveResultEvent, (event) => {
         const parser = event.getParser();
 
-        if(!parser || !isRaidProtectionFeatureEnabled()) return;
+        if (!parser || !isRaidProtectionFeatureEnabled()) return;
 
         const settings = toRaidProtectionSettings(parser.settings);
 
-        if(useRaidProtectionStore.getState().receiveSaveResult(parser.resultCode, settings, isCurrentRaidProtectionRoom(settings.roomId, enteredRoomIdRef.current)))
-        {
+        if (
+            useRaidProtectionStore
+                .getState()
+                .receiveSaveResult(parser.resultCode, settings, isCurrentRaidProtectionRoom(settings.roomId, enteredRoomIdRef.current))
+        ) {
             onSaveResult(parser.resultCode);
         }
     });
 
-    useOctaneEvent<RoomSessionEvent>([ RoomSessionEvent.CREATED, RoomSessionEvent.STARTED, RoomSessionEvent.ENDED ], (event) =>
-    {
+    useOctaneEvent<RoomSessionEvent>([RoomSessionEvent.CREATED, RoomSessionEvent.STARTED, RoomSessionEvent.ENDED], (event) => {
         const roomId = event.session?.roomId ?? 0;
 
-        if(event.type === RoomSessionEvent.ENDED) useRaidProtectionStore.getState().clearRoom(roomId);
+        if (event.type === RoomSessionEvent.ENDED) useRaidProtectionStore.getState().clearRoom(roomId);
         else useRaidProtectionStore.getState().sessionChanged(roomId);
     });
 };

@@ -108,7 +108,11 @@ export const InfoStandWidgetRentableBotView: FC<InfoStandWidgetRentableBotViewPr
                             >
                                 {LocalizeText('infostand.button.move')}
                             </HandheldDrawerAction>
-                            <HandheldDrawerAction data-action="rotate" icon={<FaSyncAlt />} onClick={() => arrangeBot(RoomObjectOperationType.OBJECT_ROTATE_POSITIVE)}>
+                            <HandheldDrawerAction
+                                data-action="rotate"
+                                icon={<FaSyncAlt />}
+                                onClick={() => arrangeBot(RoomObjectOperationType.OBJECT_ROTATE_POSITIVE)}
+                            >
                                 {LocalizeText('infostand.button.rotate')}
                             </HandheldDrawerAction>
                         </>,

@@ -5,8 +5,11 @@ import furniVariableIcon from '../../../../assets/images/wired/var/icon_source_f
 import globalVariableIcon from '../../../../assets/images/wired/var/icon_source_global.png';
 import userVariableIcon from '../../../../assets/images/wired/var/icon_source_user.png';
 import { Text } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
+import { fromWiredVariableId, toWiredVariableId, wiredVariableIdTarget } from '../WiredVariableIds';
 import { WiredVariablePicker } from '../WiredVariablePicker';
 import {
     buildWiredVariablePickerEntries,
@@ -17,10 +20,7 @@ import {
     getCustomVariableItemId,
     IWiredVariablePickerEntry
 } from '../WiredVariablePickerData';
-import { fromWiredVariableId, toWiredVariableId, wiredVariableIdTarget } from '../WiredVariableIds';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
-import { BaseButton } from '../../../../common/BaseButton';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const MAX_NAME_LENGTH = 40;
 
@@ -96,7 +96,11 @@ export const readEchoEditor = (
         try {
             const legacy = JSON.parse(stringData) as { variableName?: string; sourceTargetType?: number; sourceVariableToken?: string };
 
-            return { name: legacy.variableName ?? '', target: LEGACY_TARGETS[legacy.sourceTargetType ?? 0] ?? 'user', token: (legacy.sourceVariableToken ?? '').trim() };
+            return {
+                name: legacy.variableName ?? '',
+                target: LEGACY_TARGETS[legacy.sourceTargetType ?? 0] ?? 'user',
+                token: (legacy.sourceVariableToken ?? '').trim()
+            };
         } catch {
             return { name: '', target: 'user', token: '' };
         }
@@ -106,7 +110,8 @@ export const readEchoEditor = (
     const token = fromWiredVariableId(id);
     const named = wiredVariableIdTarget(id);
 
-    if (token.startsWith('internal:')) return { name: stringData ?? '', target: named ?? 'user', token: createInternalVariableToken(token.slice('internal:'.length)) };
+    if (token.startsWith('internal:'))
+        return { name: stringData ?? '', target: named ?? 'user', token: createInternalVariableToken(token.slice('internal:'.length)) };
 
     // Our earlier editors sent a box's variable as its bare id: it is listed under the target whose definitions hold it.
     const itemId = getCustomVariableItemId(token);
@@ -121,18 +126,18 @@ export const readEchoEditor = (
  * context list. The name follows the chosen variable while it was empty or still the previous variable's name.
  */
 export const WiredExtraVariableEchoView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setVariableIds'
-    );
-    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools(
-        'userVariableDefinitions',
-        'furniVariableDefinitions',
-        'roomVariableDefinitions',
-        'contextVariableDefinitions'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setVariableIds = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setVariableIds');
+    const {
+        userVariableDefinitions = [],
+        furniVariableDefinitions = [],
+        roomVariableDefinitions = [],
+        contextVariableDefinitions = []
+    } = useWiredTools('userVariableDefinitions', 'furniVariableDefinitions', 'roomVariableDefinitions', 'contextVariableDefinitions');
     const [variableName, setVariableName] = useState('');
     const [sourceTargetType, setSourceTargetType] = useState<EchoSourceTarget>('user');
     const [sourceVariableToken, setSourceVariableToken] = useState('');

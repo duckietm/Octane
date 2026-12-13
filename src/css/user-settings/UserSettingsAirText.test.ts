@@ -33,7 +33,8 @@ describe('account settings text (Octane extra, AIR conventions)', () => {
     });
 
     it('turns the account settings buttons grey instead of the green buy skin', () => {
-        expect(css).toMatch(/\.user-account-settings__content :where\(\.habbo-btn-primary, \.habbo-btn-secondary\) \{[^}]*border-image-source: var\(--habbo-skin-shiny\) !important;[^}]*color: #000000 !important;/);
+        expect(css).toMatch(
+            /\.user-account-settings__content :where\(\.habbo-btn-primary, \.habbo-btn-secondary\) \{[^}]*border-image-source: var\(--habbo-skin-shiny\) !important;[^}]*color: #000000 !important;/
+        );
     });
 });
-

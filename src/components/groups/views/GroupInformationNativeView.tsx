@@ -15,14 +15,14 @@ import decorateIcon from '../../../assets/images/groups/native/group_decorate_ic
 import adminIcon from '../../../assets/images/groups/native/group_icon_big_admin.png';
 import memberIcon from '../../../assets/images/groups/native/group_icon_big_member.png';
 import ownerIcon from '../../../assets/images/groups/native/group_icon_big_owner.png';
-import typeIconRegular from '../../../assets/images/groups/native/grouptype_icon_5.png';
 import typeIconExclusive from '../../../assets/images/groups/native/grouptype_icon_1.png';
 import typeIconPrivate from '../../../assets/images/groups/native/grouptype_icon_2.png';
+import typeIconRegular from '../../../assets/images/groups/native/grouptype_icon_5.png';
 import { LayoutBadgeImageView } from '../../../common';
-import { useGroupLeave, useNotificationActions } from '../../../hooks';
-import { flatText, GroupBox, GroupButton, GroupText } from './GroupNativeLayout';
 import { Hint } from '../../../common/Tooltip';
+import { useGroupLeave, useNotificationActions } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { flatText, GroupBox, GroupButton, GroupText } from './GroupNativeLayout';
 import { HandheldGroupInformationView } from './handheld/HandheldGroupInformationView';
 
 const TYPE_ICONS: string[] = [typeIconRegular, typeIconExclusive, typeIconPrivate];
@@ -127,11 +127,35 @@ export const GroupInformationNativeView: FC<GroupInformationNativeViewProps> = (
             <div className="octane-group-info__badge" style={{ left: BASE_X + 11, top: BASE_Y + 14 }}>
                 <LayoutBadgeImageView badgeCode={groupInformation.badge} isGroup={true} scale={2} />
             </div>
-            <Hint content={LocalizeText(`group.edit.settings.type.${TYPE_HELP[groupInformation.type]}.help`)}><img alt={LocalizeText(`group.edit.settings.type.${TYPE_HELP[groupInformation.type]}.help`)} className="octane-group-info__icon" draggable={false} src={TYPE_ICONS[groupInformation.type]} style={{ left: BASE_X + 107, top: BASE_Y + 10 }} /></Hint>
+            <Hint content={LocalizeText(`group.edit.settings.type.${TYPE_HELP[groupInformation.type]}.help`)}>
+                <img
+                    alt={LocalizeText(`group.edit.settings.type.${TYPE_HELP[groupInformation.type]}.help`)}
+                    className="octane-group-info__icon"
+                    draggable={false}
+                    src={TYPE_ICONS[groupInformation.type]}
+                    style={{ left: BASE_X + 107, top: BASE_Y + 10 }}
+                />
+            </Hint>
             {groupInformation.canMembersDecorate && (
-                <Hint content={LocalizeText('group.memberscandecorate')}><img alt={LocalizeText('group.memberscandecorate')} className="octane-group-info__icon" draggable={false} src={decorateIcon} style={{ left: BASE_X + 125, top: BASE_Y + 10 }} /></Hint>
+                <Hint content={LocalizeText('group.memberscandecorate')}>
+                    <img
+                        alt={LocalizeText('group.memberscandecorate')}
+                        className="octane-group-info__icon"
+                        draggable={false}
+                        src={decorateIcon}
+                        style={{ left: BASE_X + 125, top: BASE_Y + 10 }}
+                    />
+                </Hint>
             )}
-            <GroupText background={0xcccccc} height={17} overrides={flatText(12, { bold: true })} text={groupInformation.title} width={206} x={nameX} y={BASE_Y + 9} />
+            <GroupText
+                background={0xcccccc}
+                height={17}
+                overrides={flatText(12, { bold: true })}
+                text={groupInformation.title}
+                width={206}
+                x={nameX}
+                y={BASE_Y + 9}
+            />
             <GroupText
                 background={0xcccccc}
                 text={LocalizeText('group.created', ['date', 'owner'], [groupInformation.createdAt, groupInformation.ownerName])}
@@ -139,7 +163,16 @@ export const GroupInformationNativeView: FC<GroupInformationNativeViewProps> = (
                 x={BASE_X + 103}
                 y={BASE_Y + 27}
             />
-            <GroupText background={0xcccccc} height={55} overrides={flatText(12)} text={groupInformation.description} width={215} wrap x={BASE_X + 103} y={BASE_Y + 42} />
+            <GroupText
+                background={0xcccccc}
+                height={55}
+                overrides={flatText(12)}
+                text={groupInformation.description}
+                width={215}
+                wrap
+                x={BASE_X + 103}
+                y={BASE_Y + 42}
+            />
             <GroupText
                 align="center"
                 background={0xcccccc}
@@ -165,17 +198,69 @@ export const GroupInformationNativeView: FC<GroupInformationNativeViewProps> = (
                     onClick={() => handleAction('members_pending')}
                 />
             )}
-            <GroupText background={0xcccccc} className="is-link" overrides={flatText(12, { underline: true })} text={LocalizeText('group.linktobase')} x={BASE_X + 103} y={BASE_Y + 103} onClick={() => handleAction('homeroom')} />
-            <GroupText background={0xcccccc} className="is-link" overrides={flatText(12, { underline: true })} text={LocalizeText('group.buyfurni')} x={BASE_X + 103} y={BASE_Y + 121} onClick={() => handleAction('furniture')} />
-            <GroupText background={0xcccccc} className="is-link" overrides={flatText(12, { underline: true })} text={LocalizeText('group.showgroups')} x={BASE_X + 103} y={BASE_Y + 139} onClick={() => handleAction('popular_groups')} />
+            <GroupText
+                background={0xcccccc}
+                className="is-link"
+                overrides={flatText(12, { underline: true })}
+                text={LocalizeText('group.linktobase')}
+                x={BASE_X + 103}
+                y={BASE_Y + 103}
+                onClick={() => handleAction('homeroom')}
+            />
+            <GroupText
+                background={0xcccccc}
+                className="is-link"
+                overrides={flatText(12, { underline: true })}
+                text={LocalizeText('group.buyfurni')}
+                x={BASE_X + 103}
+                y={BASE_Y + 121}
+                onClick={() => handleAction('furniture')}
+            />
+            <GroupText
+                background={0xcccccc}
+                className="is-link"
+                overrides={flatText(12, { underline: true })}
+                text={LocalizeText('group.showgroups')}
+                x={BASE_X + 103}
+                y={BASE_Y + 139}
+                onClick={() => handleAction('popular_groups')}
+            />
             {groupInformation.hasForum && (
-                <GroupText background={0xcccccc} className="is-link" overrides={flatText(12, { underline: true })} text={LocalizeText('group.showforum')} x={BASE_X + 103} y={BASE_Y + 157} onClick={() => handleAction('forum')} />
+                <GroupText
+                    background={0xcccccc}
+                    className="is-link"
+                    overrides={flatText(12, { underline: true })}
+                    text={LocalizeText('group.showforum')}
+                    x={BASE_X + 103}
+                    y={BASE_Y + 157}
+                    onClick={() => handleAction('forum')}
+                />
             )}
             {groupInformation.isOwner && (
-                <GroupText align="center" background={0xcccccc} className="is-link" overrides={flatText(12, { underline: true })} text={LocalizeText('group.manage')} width={97} x={BASE_X - 1} y={BASE_Y + leftLinksY} onClick={() => handleAction('manage')} />
+                <GroupText
+                    align="center"
+                    background={0xcccccc}
+                    className="is-link"
+                    overrides={flatText(12, { underline: true })}
+                    text={LocalizeText('group.manage')}
+                    width={97}
+                    x={BASE_X - 1}
+                    y={BASE_Y + leftLinksY}
+                    onClick={() => handleAction('manage')}
+                />
             )}
             {canDelete && (
-                <GroupText align="center" background={0xcccccc} className="is-link" overrides={flatText(12, { underline: true })} text={LocalizeText('group.delete')} width={97} x={BASE_X - 1} y={BASE_Y + leftLinksY + (groupInformation.isOwner ? 16 : 0)} onClick={deleteGroup} />
+                <GroupText
+                    align="center"
+                    background={0xcccccc}
+                    className="is-link"
+                    overrides={flatText(12, { underline: true })}
+                    text={LocalizeText('group.delete')}
+                    width={97}
+                    x={BASE_X - 1}
+                    y={BASE_Y + leftLinksY + (groupInformation.isOwner ? 16 : 0)}
+                    onClick={deleteGroup}
+                />
             )}
             {isMember && !isRealOwner && (
                 <>
@@ -191,16 +276,46 @@ export const GroupInformationNativeView: FC<GroupInformationNativeViewProps> = (
                 </>
             )}
             {isRealOwner && (
-                <Hint content={LocalizeText('group.youareowner')}><img alt={LocalizeText('group.youareowner')} className="octane-group-info__icon" draggable={false} src={ownerIcon} style={{ left: BASE_X + 40, top: BASE_Y + 183 }} /></Hint>
+                <Hint content={LocalizeText('group.youareowner')}>
+                    <img
+                        alt={LocalizeText('group.youareowner')}
+                        className="octane-group-info__icon"
+                        draggable={false}
+                        src={ownerIcon}
+                        style={{ left: BASE_X + 40, top: BASE_Y + 183 }}
+                    />
+                </Hint>
             )}
             {isNotMember && groupInformation.type === GroupType.REGULAR && (
-                <GroupButton height={29} label={LocalizeText('group.join')} width={160} x={BASE_X + 99} y={BASE_Y + 179} onClick={() => TryJoinGroup(groupInformation.id)} />
+                <GroupButton
+                    height={29}
+                    label={LocalizeText('group.join')}
+                    width={160}
+                    x={BASE_X + 99}
+                    y={BASE_Y + 179}
+                    onClick={() => TryJoinGroup(groupInformation.id)}
+                />
             )}
             {isNotMember && groupInformation.type === GroupType.EXCLUSIVE && (
-                <GroupButton height={29} label={LocalizeText('group.requestmembership')} width={260} x={BASE_X + 49} y={BASE_Y + 179} onClick={() => TryJoinGroup(groupInformation.id)} />
+                <GroupButton
+                    height={29}
+                    label={LocalizeText('group.requestmembership')}
+                    width={260}
+                    x={BASE_X + 49}
+                    y={BASE_Y + 179}
+                    onClick={() => TryJoinGroup(groupInformation.id)}
+                />
             )}
             {isPending && (
-                <GroupText align="center" background={0xcccccc} overrides={flatText(13, { bold: true })} text={LocalizeText('group.membershippending')} width={175} x={BASE_X + 84} y={BASE_Y + 184} />
+                <GroupText
+                    align="center"
+                    background={0xcccccc}
+                    overrides={flatText(13, { bold: true })}
+                    text={LocalizeText('group.membershippending')}
+                    width={175}
+                    x={BASE_X + 84}
+                    y={BASE_Y + 184}
+                />
             )}
         </>
     );

@@ -1,16 +1,21 @@
-import { GetRoomVisitsMessageComposer, RoomVisitsEvent, RoomVisitsData } from '@octane/renderer';
+import { GetRoomVisitsMessageComposer, RoomVisitsData, RoomVisitsEvent } from '@octane/renderer';
 import { FC, useEffect, useMemo, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../../api';
-import { useMessageEvent } from '../../../hooks';
 import roomVisitsXml from '../../../assets/mod-tools/xml/roomvisits_frame.xml?raw';
-import { NativeWindowShell } from '../native/NativeWindowShell';
-import { findNativeNode, nativeCaption, nativeNumber, nativeScaledRect, NativeNode, parseNativeLayout } from '../native/NativeLayout';
-import { Native0Frame, Native0Rows, Native0Scrollbar, Native0Text } from '../native/NativeWindow0';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { useMessageEvent } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldModRoomVisitsView } from '../handheld/HandheldModListsView';
+import { findNativeNode, NativeNode, nativeCaption, nativeNumber, nativeScaledRect, parseNativeLayout } from '../native/NativeLayout';
+import { Native0Frame, Native0Rows, Native0Scrollbar, Native0Text } from '../native/NativeWindow0';
+import { NativeWindowShell } from '../native/NativeWindowShell';
 
-const rectOf = (node: NativeNode) => ({ x: nativeNumber(node, 'x'), y: nativeNumber(node, 'y'), width: nativeNumber(node, 'width'), height: nativeNumber(node, 'height') });
+const rectOf = (node: NativeNode) => ({
+    x: nativeNumber(node, 'x'),
+    y: nativeNumber(node, 'y'),
+    width: nativeNumber(node, 'width'),
+    height: nativeNumber(node, 'height')
+});
 const SHADE = 0xa2d6ea;
 const pad = (value: number) => (value < 10 ? `0${value}` : `${value}`);
 
@@ -63,7 +68,16 @@ export const RoomVisitsView: FC<RoomVisitsProps> = ({ userId, x, y, width, heigh
                 enterLabel={enterCaption}
                 roomToolLabel={localizeWithFallback('octane.mod_tools.room_tool', 'Room tool')}
                 title={data ? `Room visits: ${data.userName} (${data.rooms.length})` : nativeCaption(root)}
-                visits={data ? data.rooms.map((room, index) => ({ key: `${index}`, time: `${pad(room.enterHour)}:${pad(room.enterMinute)}`, roomId: room.roomId, roomName: room.roomName })) : null}
+                visits={
+                    data
+                        ? data.rooms.map((room, index) => ({
+                              key: `${index}`,
+                              time: `${pad(room.enterHour)}:${pad(room.enterMinute)}`,
+                              roomId: room.roomId,
+                              roomName: room.roomName
+                          }))
+                        : null
+                }
                 onClose={onClose}
                 onEnterRoom={onEnterRoom}
                 onOpenRoomTool={onOpenRoomTool}
@@ -89,20 +103,65 @@ export const RoomVisitsView: FC<RoomVisitsProps> = ({ userId, x, y, width, heigh
     return (
         <NativeTextTree>
             <NativeWindowShell type="roomVisits" windowKey={`${userId}`} x={x} y={y}>
-                <Native0Frame caption={`Room visits: ${data.userName} (${data.rooms.length})`} height={height} width={width} onClose={onClose} onResize={onResize}>
-                    <div className="native0-list" style={{ left: 0, top: 0, width: listWidth, height: viewHeight }} onWheel={(event) => setOffset(Math.max(0, Math.min(Math.max(0, contentHeight - viewHeight), clamped + event.deltaY * 0.75)))}>
+                <Native0Frame
+                    caption={`Room visits: ${data.userName} (${data.rooms.length})`}
+                    height={height}
+                    width={width}
+                    onClose={onClose}
+                    onResize={onResize}
+                >
+                    <div
+                        className="native0-list"
+                        style={{ left: 0, top: 0, width: listWidth, height: viewHeight }}
+                        onWheel={(event) => setOffset(Math.max(0, Math.min(Math.max(0, contentHeight - viewHeight), clamped + event.deltaY * 0.75)))}
+                    >
                         <div style={{ position: 'absolute', left: 0, top: -clamped, width: listWidth, height: contentHeight }}>
                             <Native0Rows colors={rowColors} height={contentHeight} rowHeight={row.height} width={listWidth} />
                             {data.rooms.map((room, index) => (
                                 <div key={index} style={{ position: 'absolute', left: 0, top: index * row.height, width: listWidth, height: row.height }}>
-                                    <Native0Text bold clip height={row.height} text={room.roomName} underline width={name.width} x={name.x} y={0} onClick={() => onOpenRoomTool(room.roomId)} />
-                                    <Native0Text height={row.height} text={`${pad(room.enterHour)}:${pad(room.enterMinute)}`} width={time.width} x={time.x} y={0} />
-                                    <Native0Text bold height={row.height} text={enterCaption} underline width={enter.width} x={enter.x} y={0} onClick={() => onEnterRoom(room.roomId)} />
+                                    <Native0Text
+                                        bold
+                                        clip
+                                        height={row.height}
+                                        text={room.roomName}
+                                        underline
+                                        width={name.width}
+                                        x={name.x}
+                                        y={0}
+                                        onClick={() => onOpenRoomTool(room.roomId)}
+                                    />
+                                    <Native0Text
+                                        height={row.height}
+                                        text={`${pad(room.enterHour)}:${pad(room.enterMinute)}`}
+                                        width={time.width}
+                                        x={time.x}
+                                        y={0}
+                                    />
+                                    <Native0Text
+                                        bold
+                                        height={row.height}
+                                        text={enterCaption}
+                                        underline
+                                        width={enter.width}
+                                        x={enter.x}
+                                        y={0}
+                                        onClick={() => onEnterRoom(room.roomId)}
+                                    />
                                 </div>
                             ))}
                         </div>
                     </div>
-                    {overflow && <Native0Scrollbar contentHeight={contentHeight} height={viewHeight} offset={clamped} viewHeight={viewHeight} x={clientWidth - 17} y={0} onOffset={setOffset} />}
+                    {overflow && (
+                        <Native0Scrollbar
+                            contentHeight={contentHeight}
+                            height={viewHeight}
+                            offset={clamped}
+                            viewHeight={viewHeight}
+                            x={clientWidth - 17}
+                            y={0}
+                            onOffset={setOffset}
+                        />
+                    )}
                 </Native0Frame>
             </NativeWindowShell>
         </NativeTextTree>

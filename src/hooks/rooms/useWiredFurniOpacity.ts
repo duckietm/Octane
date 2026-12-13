@@ -47,7 +47,12 @@ export const useWiredFurniOpacity = (roomId: number): void => {
         controllerRef.current.setRoom(roomId);
 
         if (roomId > 0) {
-            SendMessageComposer(new WiredFeatureCapabilitiesComposer(WIRED_FEATURE_PROTOCOL_VERSION, WIRED_FEATURE_OPACITY | WIRED_FEATURE_MOVE_STYLE | WIRED_FEATURE_TRAJECTORY));
+            SendMessageComposer(
+                new WiredFeatureCapabilitiesComposer(
+                    WIRED_FEATURE_PROTOCOL_VERSION,
+                    WIRED_FEATURE_OPACITY | WIRED_FEATURE_MOVE_STYLE | WIRED_FEATURE_TRAJECTORY
+                )
+            );
         }
     }, [roomId]);
 

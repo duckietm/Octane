@@ -29,11 +29,8 @@ export const hasWebApiBox = (objectIds: number[], category: number = RoomObjectC
  * whose furnidata is not in the warehouse (`bc="1"`) asks `room.confirm.not_in_warehouse` first, while the Builders
  * Club catalogue is enabled. Picking it up deletes it; the warehouse could not place it again.
  */
-export const needsWarehouseConfirm = (
-    objectId: number,
-    availableForBuildersClub: boolean | undefined,
-    buildersClubEnabled: boolean
-): boolean => buildersClubEnabled && IsBuildersClubFurniId(objectId) && !availableForBuildersClub;
+export const needsWarehouseConfirm = (objectId: number, availableForBuildersClub: boolean | undefined, buildersClubEnabled: boolean): boolean =>
+    buildersClubEnabled && IsBuildersClubFurniId(objectId) && !availableForBuildersClub;
 
 /** Picking up a web api box first asks (`wiredfurni.web_api.pickup.*`); everything else goes straight through. */
 export const useFurniPickupGuard = () => {
@@ -49,7 +46,10 @@ export const useFurniPickupGuard = () => {
             showConfirm(
                 localizeText(
                     'wiredfurni.web_api.pickup.body',
-                    localizeWithFallback('octane.rooms.are_you_sure_you_want_to', 'Are you sure you want to pick up this add-on? The Web API will stop working for this room, and the keys will be different when placing it again.')
+                    localizeWithFallback(
+                        'octane.rooms.are_you_sure_you_want_to',
+                        'Are you sure you want to pick up this add-on? The Web API will stop working for this room, and the keys will be different when placing it again.'
+                    )
                 ),
                 proceed,
                 null,
@@ -63,8 +63,7 @@ export const useFurniPickupGuard = () => {
 
     const pickupRoomObject = useCallback(
         (objectId: number, category: number, operation: string = RoomObjectOperationType.OBJECT_PICKUP) => {
-            const pickup = () =>
-                confirmIfWebApiBox([objectId], category, () => ProcessRoomObjectOperation(objectId, category, operation));
+            const pickup = () => confirmIfWebApiBox([objectId], category, () => ProcessRoomObjectOperation(objectId, category, operation));
             const roomId = GetRoomSession()?.roomId;
             const furniData = roomId ? GetFurnitureDataForRoomObject(roomId, objectId, category) : null;
 
@@ -80,7 +79,10 @@ export const useFurniPickupGuard = () => {
             showConfirm(
                 localizeText(
                     'room.confirm.not_in_warehouse',
-                    localizeWithFallback('octane.rooms.this_furni_is_not_in_the', 'This furni is not in the Builders Club warehouse. If you pick it up you cannot place it again. Continue?')
+                    localizeWithFallback(
+                        'octane.rooms.this_furni_is_not_in_the',
+                        'This furni is not in the Builders Club warehouse. If you pick it up you cannot place it again. Continue?'
+                    )
                 ),
                 pickup,
                 null,

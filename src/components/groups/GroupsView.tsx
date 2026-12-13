@@ -10,15 +10,16 @@ import {
 import { FC, useEffect, useState } from 'react';
 import {
     GetGroupInformation,
+    GetRoomSession,
     getGroupFailureFallback,
     getGroupFailureTextKey,
     getGroupFailureTitleKey,
-    GetRoomSession,
     localizeWithFallback,
     parsePositiveId,
     SendMessageComposer,
     TryVisitRoom
 } from '../../api';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useGroup, useGroupMemberRemovalSink, useMessageEvent } from '../../hooks';
 import { GroupCreatedView } from './views/GroupCreatedView';
 import { GroupCreatorView } from './views/GroupCreatorView';
@@ -27,7 +28,6 @@ import { GroupInformationStandaloneView } from './views/GroupInformationStandalo
 import { GroupManagerView } from './views/GroupManagerView';
 import { GroupMembersView } from './views/GroupMembersView';
 import { GroupAlert, GroupNativeAlertView } from './views/GroupNativeAlertView';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 
 // HabboGroupsManager.onJoinFailed: reason 4 is "Habbo Club needed for more groups", which opens the HC required window.
 const JOIN_FAIL_HC_REQUIRED = 4;

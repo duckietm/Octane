@@ -12,14 +12,14 @@ import { CreateLinkEvent, GroupBadgePart, HasHabboClub, IGroupData, LocalizeText
 import creditIcon from '../../../assets/images/groups/native/gcreate_icon_credit.png';
 import vipIcon from '../../../assets/images/groups/native/icon-vip-square.png';
 import { useMessageEvent, useNotificationActions } from '../../../hooks';
-import { flatText, GroupBox, GroupButton, GroupText } from './GroupNativeLayout';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { GroupManagementWindow } from './GroupManagementWindow';
+import { flatText, GroupBox, GroupButton, GroupText } from './GroupNativeLayout';
+import { HandheldGroupManagementView } from './handheld/HandheldGroupManagementView';
 import { GroupTabBadgeView } from './tabs/GroupTabBadgeView';
 import { GroupTabColorsView } from './tabs/GroupTabColorsView';
 import { GroupTabCreatorConfirmationView } from './tabs/GroupTabCreatorConfirmationView';
 import { GroupTabIdentityView } from './tabs/GroupTabIdentityView';
-import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
-import { HandheldGroupManagementView } from './handheld/HandheldGroupManagementView';
 
 interface GroupCreatorViewProps {
     onClose: () => void;
@@ -160,7 +160,13 @@ export const GroupCreatorView: FC<GroupCreatorViewProps> = (props) => {
     const stepView = (
         <>
             {currentTab === 1 && (
-                <GroupTabIdentityView availableRooms={availableRooms} groupData={groupData} isCreator={true} setCloseAction={setCloseAction} setGroupData={setGroupData} />
+                <GroupTabIdentityView
+                    availableRooms={availableRooms}
+                    groupData={groupData}
+                    isCreator={true}
+                    setCloseAction={setCloseAction}
+                    setGroupData={setGroupData}
+                />
             )}
             {currentTab === 2 && <GroupTabBadgeView groupData={groupData} setCloseAction={setCloseAction} setGroupData={setGroupData} />}
             {currentTab === 3 && <GroupTabColorsView groupData={groupData} setCloseAction={setCloseAction} setGroupData={setGroupData} />}
@@ -208,8 +214,20 @@ export const GroupCreatorView: FC<GroupCreatorViewProps> = (props) => {
                 {currentTab === 4 && !hasClub && (
                     <GroupBox height={39} kind="red" width={248} x={126} y={364} onClick={() => CreateLinkEvent('habboUI/open/hccenter')}>
                         <img alt="" className="octane-group-native__vip-icon" draggable={false} src={vipIcon} />
-                        <GroupText background={0xcc0000} overrides={flatText(12, { bold: true, color: 0xffffff })} text={LocalizeText('group.create.confirm.viprequired')} x={38} y={4} />
-                        <GroupText background={0xcc0000} overrides={flatText(12, { color: 0xffffff })} text={LocalizeText('group.create.confirm.getvip')} x={38} y={20} />
+                        <GroupText
+                            background={0xcc0000}
+                            overrides={flatText(12, { bold: true, color: 0xffffff })}
+                            text={LocalizeText('group.create.confirm.viprequired')}
+                            x={38}
+                            y={4}
+                        />
+                        <GroupText
+                            background={0xcc0000}
+                            overrides={flatText(12, { color: 0xffffff })}
+                            text={LocalizeText('group.create.confirm.getvip')}
+                            x={38}
+                            y={20}
+                        />
                     </GroupBox>
                 )}
                 {currentTab === 4 && (

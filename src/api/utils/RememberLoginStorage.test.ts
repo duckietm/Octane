@@ -1,6 +1,13 @@
 /* @vitest-environment jsdom */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { GetRememberLogin, isRememberedLogin, isRememberRejection, rememberRequestBody, SetRememberLogin, StoreRememberLoginFromPayload } from './RememberLogin';
+import {
+    GetRememberLogin,
+    isRememberedLogin,
+    isRememberRejection,
+    rememberRequestBody,
+    SetRememberLogin,
+    StoreRememberLoginFromPayload
+} from './RememberLogin';
 
 const KEY = 'nitro.auth.remember';
 const stored = () => JSON.parse(window.localStorage.getItem(KEY) || 'null');

@@ -1,12 +1,12 @@
 import { FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { NumberInput } from '../../../../common/NumberInput';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
 import { normalizeWiredComparison, WIRED_CMP_GREATER_EQUAL, WiredComparisonOperator } from '../WiredComparisonOperator';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
-import { NumberInput } from '../../../../common/NumberInput';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const MIN_RANK = 1;
 const MAX_RANK = 1000;
@@ -46,7 +46,14 @@ export const WiredConditionUserRankView: FC<{}> = () => {
                 <div className="flex flex-col gap-2">
                     <div className="flex flex-col gap-1">
                         <Text bold>{localizeWithFallback('wiredfurni.params.rank', 'Rank')}</Text>
-                        <NumberInput min={MIN_RANK} max={MAX_RANK} className="form-control form-control-sm" style={{ maxWidth: 140 }} value={rank} onChange={(event) => setRank(clampRank(parseInt(event.target.value, 10)))} />
+                        <NumberInput
+                            min={MIN_RANK}
+                            max={MAX_RANK}
+                            className="form-control form-control-sm"
+                            style={{ maxWidth: 140 }}
+                            value={rank}
+                            onChange={(event) => setRank(clampRank(parseInt(event.target.value, 10)))}
+                        />
                     </div>
                     <WiredComparisonOperator name="wiredUserRankComparison" value={comparison} onChange={setComparison} />
                 </div>

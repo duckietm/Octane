@@ -2,14 +2,14 @@ import { RoomChatSettings } from '@octane/renderer';
 import { FC, useEffect, useState } from 'react';
 import { GetClubMemberLevel, IRoomData, LocalizeText, RoomSettingsSaveErrorResult } from '../../../../api';
 import { Column, Flex, Grid, Text } from '../../../../common';
+import { Checkbox } from '../../../../common/Checkbox';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Select } from '../../../../common/Select';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { OctaneInput } from '../../../../layout';
+import { HandheldRoomSettingsVipChatView } from './HandheldRoomSettingsTabs';
 import { NavigatorRoomSettingsFieldErrorView } from './NavigatorRoomSettingsFieldErrorView';
 import { NavigatorRoomSettingsSectionView } from './NavigatorRoomSettingsSectionView';
-import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
-import { HandheldRoomSettingsVipChatView } from './HandheldRoomSettingsTabs';
-import { Checkbox } from '../../../../common/Checkbox';
-import { Select } from '../../../../common/Select';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 interface NavigatorRoomSettingsTabViewProps {
     roomData: IRoomData;

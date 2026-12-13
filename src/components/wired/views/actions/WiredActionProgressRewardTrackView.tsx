@@ -1,15 +1,15 @@
 import { FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
-import { useWired } from '../../../../hooks';
-import { WiredSourcesSelector } from '../WiredSourcesSelector';
-import { slotUserSource } from '../WiredSourceSlots';
-import { getCustomVariableItemId } from '../WiredVariablePickerData';
-import { variableTokenFromId, WIRED_FIXED_HOLDER_SOURCE, WiredValueOrVariableField, wiredValueTargetKey } from '../WiredValueOrVariableField';
-import { readWiredVariableToken, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
-import { WiredActionBaseView } from './WiredActionBaseView';
 import { Checkbox } from '../../../../common/Checkbox';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { useWired } from '../../../../hooks';
+import { slotUserSource } from '../WiredSourceSlots';
+import { WiredSourcesSelector } from '../WiredSourcesSelector';
+import { variableTokenFromId, WIRED_FIXED_HOLDER_SOURCE, WiredValueOrVariableField, wiredValueTargetKey } from '../WiredValueOrVariableField';
+import { readWiredVariableToken, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
+import { getCustomVariableItemId } from '../WiredVariablePickerData';
+import { WiredActionBaseView } from './WiredActionBaseView';
 
 /**
  * Habbo's progress-reward-track action (`wf_act_progress_reward_track`): moves one task of a reward
@@ -38,13 +38,13 @@ export const normalizeRewardTrackId = (value: string): string => (value ?? '').r
 export const normalizeResetRewardTrackId = (value: string): string => (value ?? '').replace(/\t/g, '').slice(0, REWARD_TRACK_ID_MAX_LENGTH);
 
 export const WiredActionProgressRewardTrackView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null, setVariableIds = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setSourceTypes',
-        'setVariableIds'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setSourceTypes = null,
+        setVariableIds = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setSourceTypes', 'setVariableIds');
     const [trackId, setTrackId] = useState('');
     const [taskId, setTaskId] = useState('');
     const [addToExisting, setAddToExisting] = useState(false);

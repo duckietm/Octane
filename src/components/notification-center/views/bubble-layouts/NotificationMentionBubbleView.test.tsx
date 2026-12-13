@@ -20,7 +20,18 @@ describe('NotificationMentionBubbleView', () => {
 
     it('is laid out like the club gift notification', () => {
         const item = {
-            mention: { mentionId: 1, senderId: 7, senderUsername: 'Alice', senderFigure: 'hd-180-1', roomId: 9, roomName: 'Lobby', message: 'hi @Bob', mentionType: 0, timestamp: 1, read: false }
+            mention: {
+                mentionId: 1,
+                senderId: 7,
+                senderUsername: 'Alice',
+                senderFigure: 'hd-180-1',
+                roomId: 9,
+                roomName: 'Lobby',
+                message: 'hi @Bob',
+                mentionType: 0,
+                timestamp: 1,
+                read: false
+            }
         };
         const { container } = render(<NotificationMentionBubbleView item={item as never} onClose={() => undefined} />);
         const bubble = container.querySelector('.octane-swf-notification-bubble') as HTMLElement;

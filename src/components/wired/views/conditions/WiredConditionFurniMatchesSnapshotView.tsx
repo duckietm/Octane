@@ -1,11 +1,11 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { Checkbox } from '../../../../common/Checkbox';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
-import { Checkbox } from '../../../../common/Checkbox';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 export const WiredConditionFurniMatchesSnapshotView: FC = () => {
     const [stateFlag, setStateFlag] = useState(0);

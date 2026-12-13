@@ -51,13 +51,7 @@ export const createPageRequestState = (): WiredPageRequestState => ({ requestedP
  * Nothing within `ratelimit` ms of the last request, and, when the same-page timeout is on, not
  * the page that is already in flight within `REQUEST_SAME_PAGE_TIMEOUT`.
  */
-export const canRequestNewPage = (
-    state: WiredPageRequestState,
-    samePage: boolean,
-    now: number,
-    ratelimit: number,
-    samePageTimeout: boolean
-): boolean => {
+export const canRequestNewPage = (state: WiredPageRequestState, samePage: boolean, now: number, ratelimit: number, samePageTimeout: boolean): boolean => {
     if (state.lastRequestTime > now - ratelimit) return false;
     if (samePageTimeout && samePage && state.lastRequestTime > now - REQUEST_SAME_PAGE_TIMEOUT) return false;
 

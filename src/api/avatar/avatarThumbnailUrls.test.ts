@@ -5,8 +5,8 @@ import {
     centerCanvasIntoBox,
     fitPartThumbnailIntoBox,
     slotImageFit,
-    ThumbnailUrlCache,
     THUMBNAIL_REVOKE_GRACE_MS,
+    ThumbnailUrlCache,
     trimCanvasToOpaqueBounds
 } from './avatarThumbnailUrls';
 

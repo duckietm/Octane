@@ -15,13 +15,13 @@ import {
     snowWarSecondsRemaining
 } from '../../../../api';
 import { LayoutAvatarImageView } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useGameCenter, useSnowWar } from '../../../../hooks';
 import type { SnowWarResultPlayer } from '../../../../hooks/game-center/useSnowWar';
 import { getSnowWarFigure } from './SnowWarAvatarView';
 import { SnowWarSkillStars } from './SnowWarSkillStars';
 import { SnowWarStrokeText } from './SnowWarStrokeText';
-import { BaseButton } from '../../../../common/BaseButton';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const localizeWithFallback = (key: string, fallback: string) => {
     const text = LocalizeText(key);
@@ -40,13 +40,7 @@ const getTeamDirection = (teamReference: 1 | 2) => (teamReference === 1 ? 2 : 4)
  * games left, plus the games-left status and the leave link.
  */
 export const SnowWarResultsView: FC = () => {
-    const { results, levelData, rematchedUserIds, playAgain, exitGame } = useSnowWar(
-        'results',
-        'levelData',
-        'rematchedUserIds',
-        'playAgain',
-        'exitGame'
-    );
+    const { results, levelData, rematchedUserIds, playAgain, exitGame } = useSnowWar('results', 'levelData', 'rematchedUserIds', 'playAgain', 'exitGame');
     const { accountStatus } = useGameCenter('accountStatus');
     const [rematchRequested, setRematchRequested] = useState(false);
     const [secondsLeft, setSecondsLeft] = useState(0);
@@ -198,11 +192,21 @@ export const SnowWarResultsView: FC = () => {
                                 {localizeWithFallback(pveHeadline.textKey, pveHeadline.fallback)}
                             </span>
                         )}
-                        {!pveHeadline && <SnowWarStrokeText
-                            stroke={headline.color}
-                            text={headline.type === 'tie'
-                                ? localizeWithFallback('snowwar.result.tie', 'Game Was A Tie!')
-                                : localizeWithFallback(headline.textKey, headline.textKey === 'snowwar.team_1_wins' ? localizeWithFallback('octane.game_center.blue_team_wins', 'Blue Team wins!') : localizeWithFallback('octane.game_center.red_team_wins', 'Red Team wins!'))} />}
+                        {!pveHeadline && (
+                            <SnowWarStrokeText
+                                stroke={headline.color}
+                                text={
+                                    headline.type === 'tie'
+                                        ? localizeWithFallback('snowwar.result.tie', 'Game Was A Tie!')
+                                        : localizeWithFallback(
+                                              headline.textKey,
+                                              headline.textKey === 'snowwar.team_1_wins'
+                                                  ? localizeWithFallback('octane.game_center.blue_team_wins', 'Blue Team wins!')
+                                                  : localizeWithFallback('octane.game_center.red_team_wins', 'Red Team wins!')
+                                          )
+                                }
+                            />
+                        )}
                     </div>
 
                     <div className="snowwar-results__teams">
@@ -226,7 +230,8 @@ export const SnowWarResultsView: FC = () => {
                     {(mostHits || mostKills) && (
                         <div className="snowwar-results__spotlights">
                             {mostHits && renderSpotlight(mostHits, 'snowwar.most_hits', localizeWithFallback('octane.game_center.most_hits', 'Most Hits'))}
-                            {mostKills && renderSpotlight(mostKills, 'snowwar.most_kills', localizeWithFallback('octane.game_center.most_k_o_s', 'Most K.O.\'s'))}
+                            {mostKills &&
+                                renderSpotlight(mostKills, 'snowwar.most_kills', localizeWithFallback('octane.game_center.most_k_o_s', "Most K.O.'s"))}
                         </div>
                     )}
 
@@ -234,17 +239,19 @@ export const SnowWarResultsView: FC = () => {
                         <BaseButton type="button" className="snowwar-button" disabled={rematch.kind === 'please_wait'} onClick={onRematch}>
                             {rematch.kind === 'join_hc'
                                 ? localizeWithFallback('catalog.vip.buy.title', 'Join HC!')
-                                : localizeWithFallback(rematch.textKey, rematch.kind === 'rematch' ? localizeWithFallback('octane.game_center.rematch_seconds', 'Rematch (%seconds%)') : localizeWithFallback('octane.game_center.please_wait_seconds', 'Please wait (%seconds%)')).replace(
-                                      '%seconds%',
-                                      rematch.seconds.toString()
-                                  )}
+                                : localizeWithFallback(
+                                      rematch.textKey,
+                                      rematch.kind === 'rematch'
+                                          ? localizeWithFallback('octane.game_center.rematch_seconds', 'Rematch (%seconds%)')
+                                          : localizeWithFallback('octane.game_center.please_wait_seconds', 'Please wait (%seconds%)')
+                                  ).replace('%seconds%', rematch.seconds.toString())}
                         </BaseButton>
                         {gamesLeft.showCounter && (
                             <BaseButton type="button" className="snowwar-results__status" onClick={openClubCenter}>
                                 <span>
                                     {localizeWithFallback('snowwar.results.games_left', 'Total Games Left:')}{' '}
                                     <span className={`snowwar-results__games-left snowwar-results__games-left--${gamesLeft.counterTone}`}>
-                                        <SnowWarStrokeText stroke={(gamesLeft.counterTone === 'red') ? '#ff0000' : '#1077ac'} text={freeGamesLeft} />
+                                        <SnowWarStrokeText stroke={gamesLeft.counterTone === 'red' ? '#ff0000' : '#1077ac'} text={freeGamesLeft} />
                                     </span>
                                 </span>
                                 <span className="snowwar-results__status-vip">

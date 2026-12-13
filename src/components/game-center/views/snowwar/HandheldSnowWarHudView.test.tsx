@@ -25,7 +25,7 @@ const hud = (overrides: Partial<HandheldSnowWarHudViewProps> = {}) => {
         onSubmitChat: vi.fn(),
         onExit: vi.fn(),
         onCreateSnowball: vi.fn(),
-        ...overrides,
+        ...overrides
     };
 
     render(<HandheldSnowWarHudView {...props} />);
@@ -108,7 +108,9 @@ describe('HandheldSnowWarHudView', () => {
     });
 
     it('shows the wave and the snowman instead of team scores in the cooperative mode', () => {
-        hud({ snowman: { objectId: 1, hitPoints: 5, maxHitPoints: 25, wave: 2, totalWaves: 5, enemiesRemaining: 3 } as HandheldSnowWarHudViewProps['snowman'] });
+        hud({
+            snowman: { objectId: 1, hitPoints: 5, maxHitPoints: 25, wave: 2, totalWaves: 5, enemiesRemaining: 3 } as HandheldSnowWarHudViewProps['snowman']
+        });
 
         expect(screen.queryByLabelText('Blue Team')).toBeNull();
         expect(screen.getByText('Wave 2/5')).toBeInTheDocument();

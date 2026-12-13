@@ -1,11 +1,11 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
 import { WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
-import { Radio } from '../../../../common/Radio';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const MODE_ALL = 0;
 const MODE_AT_LEAST_ONE = 1;
@@ -38,12 +38,12 @@ const normalizeCompareValue = (value: number) => {
 };
 
 export const WiredExtraOrEvalView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setSourceTypes'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setSourceTypes = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setSourceTypes');
     const [evaluationMode, setEvaluationMode] = useState(MODE_ALL);
     const [furniSource, setFurniSource] = useState(0);
     const [compareValue, setCompareValue] = useState(DEFAULT_COMPARE_VALUE);

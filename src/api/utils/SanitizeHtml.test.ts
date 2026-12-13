@@ -109,7 +109,7 @@ describe('SanitizeHtml — no overlays, no foreign images, no page takeover', ()
         expect(parse('<span style="position:fixed;inset:0">x</span>').querySelector('span')?.hasAttribute('style')).toBe(false);
     });
 
-    it('drops classes, so the client\'s own utility classes cannot lay an overlay over it', () => {
+    it("drops classes, so the client's own utility classes cannot lay an overlay over it", () => {
         expect(parse('<div class="fixed inset-0 z-50">x</div>').querySelector('div')?.hasAttribute('class')).toBe(false);
     });
 
@@ -121,9 +121,15 @@ describe('SanitizeHtml — no overlays, no foreign images, no page takeover', ()
     });
 
     it('keeps only absolute web links', () => {
-        const hrefs = ['https://example.com/a', 'http://example.com', 'https:example.com', '/relative', '#octane-event:catalog/open', 'mailto:a@b.c', 'event:navigator/goto/1'].map(
-            (href) => parse(`<a href="${href}">x</a>`).querySelector('a')?.getAttribute('href') ?? null
-        );
+        const hrefs = [
+            'https://example.com/a',
+            'http://example.com',
+            'https:example.com',
+            '/relative',
+            '#octane-event:catalog/open',
+            'mailto:a@b.c',
+            'event:navigator/goto/1'
+        ].map((href) => parse(`<a href="${href}">x</a>`).querySelector('a')?.getAttribute('href') ?? null);
 
         expect(hrefs).toEqual(['https://example.com/a', 'http://example.com', null, null, null, null, null]);
     });
@@ -173,13 +179,16 @@ describe('names are text, not HTML', () => {
             'src/components/help/views/SelectReportedUserView.tsx'
         ];
 
-        for (const file of files) expect(readFileSync(file, 'utf8'), file).not.toMatch(/SanitizeHtml\(`?\$?\{?(nameInfo\.name|avatarInfo\.name|chat\.name|user\.username)/);
+        for (const file of files)
+            expect(readFileSync(file, 'utf8'), file).not.toMatch(/SanitizeHtml\(`?\$?\{?(nameInfo\.name|avatarInfo\.name|chat\.name|user\.username)/);
     });
 });
 
 describe('SanitizePageHtml', () => {
     it('keeps page layout but drops scripts, handlers and forms', () => {
-        const html = SanitizePageHtml('<h2>Rules</h2><table><tr><td>1</td></tr></table><img src="a.png" onerror="alert(1)"><script>alert(2)</script><form><input></form>');
+        const html = SanitizePageHtml(
+            '<h2>Rules</h2><table><tr><td>1</td></tr></table><img src="a.png" onerror="alert(1)"><script>alert(2)</script><form><input></form>'
+        );
 
         expect(html).toContain('<h2>Rules</h2>');
         expect(html).toContain('<td>1</td>');
@@ -192,7 +201,9 @@ describe('SanitizePageHtml', () => {
 describe('SanitizePageHtml — no overlay out of the page window', () => {
     it('drops fixed and sticky positioning and keeps the rest of the layout', () => {
         const div = document.createElement('div');
-        div.innerHTML = SanitizePageHtml('<div style="position:fixed;inset:0;width:200px">a</div><div style="position: sticky; top:0">b</div><div style="position:relative;left:4px">c</div>');
+        div.innerHTML = SanitizePageHtml(
+            '<div style="position:fixed;inset:0;width:200px">a</div><div style="position: sticky; top:0">b</div><div style="position:relative;left:4px">c</div>'
+        );
         const [fixed, sticky, relative] = Array.from(div.children) as HTMLElement[];
 
         expect(fixed.getAttribute('style')).toBe('inset:0; width:200px');

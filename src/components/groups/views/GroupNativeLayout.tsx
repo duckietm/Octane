@@ -1,11 +1,11 @@
-import { CSSProperties, FC, ReactNode, useEffect, useLayoutEffect, useRef, useState, ElementType } from 'react';
+import { CSSProperties, ElementType, FC, ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import guildColorBottom from '../../../assets/images/groups/native/group_guild_color_btm.png';
 import dropmenuArrow from '../../../assets/images/habbo-skin/slices/dropmenu-default-arrow.png';
-import { NativeText } from '../../../common/native-text/NativeText';
-import { NativeFontStyle } from '../../../common/native-text/NativeFont';
-import { NativeTextStyleName } from '../../../common/native-text/NativeTextStyles';
 import { BaseButton } from '../../../common/BaseButton';
 import { ListSelect } from '../../../common/ListSelect';
+import { NativeFontStyle } from '../../../common/native-text/NativeFont';
+import { NativeText } from '../../../common/native-text/NativeText';
+import { NativeTextStyleName } from '../../../common/native-text/NativeTextStyles';
 
 // groups_main_window client coordinates: the frame draws 33px of title above them.
 export const GROUP_SURFACE = 0xe9e9e1;
@@ -51,16 +51,14 @@ export const GroupText: FC<GroupTextProps> = ({
     blend,
     className = '',
     onClick
-}) =>
-{
+}) => {
     const textRef = useRef<HTMLDivElement>(null);
     const Tag: ElementType = onClick ? BaseButton : 'div';
     const [centerOffset, setCenterOffset] = useState(0);
     const isCentered = align === 'center' && width !== undefined;
 
     // auto_size center puts the field at floor((width - fieldWidth) / 2).
-    useLayoutEffect(() =>
-    {
+    useLayoutEffect(() => {
         const field = textRef.current?.firstElementChild;
 
         if (!isCentered || !field) return;
@@ -84,7 +82,13 @@ export const GroupText: FC<GroupTextProps> = ({
     };
 
     return (
-        <Tag ref={textRef} {...(onClick ? { type: 'button' } : {})} className={`octane-group-native__text${height === undefined ? '' : ' is-clipped'} ${className}`} style={style} onClick={onClick}>
+        <Tag
+            ref={textRef}
+            {...(onClick ? { type: 'button' } : {})}
+            className={`octane-group-native__text${height === undefined ? '' : ' is-clipped'} ${className}`}
+            style={style}
+            onClick={onClick}
+        >
             <NativeText
                 background={blend === 'multiply' ? 0xffffff : blend === 'screen' ? 0x000000 : background}
                 leading={leading}
@@ -116,10 +120,15 @@ export const GroupBox: FC<GroupBoxProps> = ({ kind, x, y, width, height, classNa
     const Tag: ElementType = onClick ? BaseButton : 'div';
 
     return (
-    <Tag {...(onClick ? { type: 'button' } : {})} className={`octane-group-native__box is-${kind} ${className}`} style={{ left: x, top: y, width, height }} onClick={onClick}>
-        {children}
-    </Tag>
-);
+        <Tag
+            {...(onClick ? { type: 'button' } : {})}
+            className={`octane-group-native__box is-${kind} ${className}`}
+            style={{ left: x, top: y, width, height }}
+            onClick={onClick}
+        >
+            {children}
+        </Tag>
+    );
 };
 
 interface GroupButtonProps {
@@ -176,22 +185,32 @@ interface GroupInputProps {
  * sit inside the field (overflow, unsupported glyphs), so caret, selection, scrolling and IME stay the browser's; at rest the
  * v75 raster is drawn over the input.
  */
-export const GroupInput: FC<GroupInputProps> = ({ label, value, maxLength, x, y, width, height, multiline = false, plain = false, fontSize = 13, inset = 1, onChange }) =>
-{
+export const GroupInput: FC<GroupInputProps> = ({
+    label,
+    value,
+    maxLength,
+    x,
+    y,
+    width,
+    height,
+    multiline = false,
+    plain = false,
+    fontSize = 13,
+    inset = 1,
+    onChange
+}) => {
     const overlayRef = useRef<HTMLDivElement>(null);
     const [isEditing, setIsEditing] = useState(false);
     const [rasterFits, setRasterFits] = useState(false);
 
     // The raster fits when it was drawn natively (no glyph fallback) and stays inside the bordered field.
-    useLayoutEffect(() =>
-    {
+    useLayoutEffect(() => {
         const overlay = overlayRef.current;
         const field = overlay?.firstElementChild as HTMLElement | null;
 
         if (!field) return;
 
-        const measure = () =>
-        {
+        const measure = () => {
             const isNative = field.dataset.nativeText !== 'fallback';
 
             setRasterFits(isNative && field.offsetWidth <= width - 2 && field.offsetHeight <= height - 2);
@@ -203,8 +222,7 @@ export const GroupInput: FC<GroupInputProps> = ({ label, value, maxLength, x, y,
         observer.observe(field);
         mutations.observe(field, { attributes: true, attributeFilter: ['data-native-text'] });
 
-        return () =>
-        {
+        return () => {
             observer.disconnect();
             mutations.disconnect();
         };
@@ -222,14 +240,28 @@ export const GroupInput: FC<GroupInputProps> = ({ label, value, maxLength, x, y,
     };
 
     return (
-        <div className={`octane-group-native__field${multiline ? ' is-multiline' : ''}${plain ? ' is-plain' : ''}${plain && value.length === 0 ? ' is-empty' : ''}`} style={{ left: x, top: y, width, height }}>
+        <div
+            className={`octane-group-native__field${multiline ? ' is-multiline' : ''}${plain ? ' is-plain' : ''}${plain && value.length === 0 ? ' is-empty' : ''}`}
+            style={{ left: x, top: y, width, height }}
+        >
             {multiline ? (
                 <textarea {...inputProps} onChange={(event) => onChange(event.target.value)} />
             ) : (
                 <input {...inputProps} type="text" onChange={(event) => onChange(event.target.value)} />
             )}
-            <div ref={overlayRef} aria-hidden="true" className={`octane-group-native__field-text${showRaster ? '' : ' is-hidden'}`} style={plain ? { top: 0, left: inset - 1 } : undefined}>
-                <NativeText background={null} maxWidth={multiline ? width - (plain ? 2 * (inset - 1) : 0) : undefined} overrides={flatText(fontSize)} text={value} textStyle="u_regular" />
+            <div
+                ref={overlayRef}
+                aria-hidden="true"
+                className={`octane-group-native__field-text${showRaster ? '' : ' is-hidden'}`}
+                style={plain ? { top: 0, left: inset - 1 } : undefined}
+            >
+                <NativeText
+                    background={null}
+                    maxWidth={multiline ? width - (plain ? 2 * (inset - 1) : 0) : undefined}
+                    overrides={flatText(fontSize)}
+                    text={value}
+                    textStyle="u_regular"
+                />
             </div>
         </div>
     );
@@ -267,8 +299,7 @@ interface GroupDropMenuProps {
 }
 
 /** A dropmenu (style 0): the chosen caption on the default skin; a click opens the option list under it. */
-export const GroupDropMenu: FC<GroupDropMenuProps> = ({ label, options, value, x, y, width, height, onSelect }) =>
-{
+export const GroupDropMenu: FC<GroupDropMenuProps> = ({ label, options, value, x, y, width, height, onSelect }) => {
     const selected = options.find((option) => option.value === value) ?? options[0];
 
     return (

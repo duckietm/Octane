@@ -32,7 +32,12 @@ export const AvatarEditorHotLooksView: FC<AvatarEditorHotLooksViewProps> = (prop
                     </div>
                     <div className="octane-handheld-looks__outfits">
                         {hotLooks.map((look, index) => (
-                            <BaseButton key={`${look.gender}-${index}-${look.figure}`} aria-label={chooseText} className="octane-handheld-looks__outfit" onClick={() => onSelect?.(look)}>
+                            <BaseButton
+                                key={`${look.gender}-${index}-${look.figure}`}
+                                aria-label={chooseText}
+                                className="octane-handheld-looks__outfit"
+                                onClick={() => onSelect?.(look)}
+                            >
                                 <LayoutAvatarImageView direction={4} figure={look.figure} gender={look.gender} fit small />
                             </BaseButton>
                         ))}

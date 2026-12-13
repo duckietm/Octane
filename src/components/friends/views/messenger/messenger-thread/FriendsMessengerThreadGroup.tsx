@@ -4,12 +4,12 @@ import {
     FriendlyTime,
     GetGroupChatData,
     LocalizeText,
+    localizeWithFallback,
     MessengerGroupType,
     MessengerThread,
     MessengerThreadChat,
     MessengerThreadChatGroup,
-    useHabbiconCatalog,
-    localizeWithFallback
+    useHabbiconCatalog
 } from '../../../../../api';
 import MessengerCautionIcon from '../../../../../assets/images/friends/messenger_caution.png';
 import MessengerNotificationIcon from '../../../../../assets/images/friends/messenger_notification_icon.png';

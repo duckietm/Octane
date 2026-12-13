@@ -1,8 +1,15 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { PropsWithChildren } from 'react';
-import { selectOption } from '../../../../test-utils/selectOption';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { availableTimeUtilModes, normalizeTimeUtilMask, normalizeTimeUtilMode, setTimeUtilSubVariableSelected, timeUtilPartName, timeUtilTimestampName } from './timeUtilitiesParams';
+import { selectOption } from '../../../../test-utils/selectOption';
+import {
+    availableTimeUtilModes,
+    normalizeTimeUtilMask,
+    normalizeTimeUtilMode,
+    setTimeUtilSubVariableSelected,
+    timeUtilPartName,
+    timeUtilTimestampName
+} from './timeUtilitiesParams';
 
 const setIntParams = vi.fn();
 const setStringParam = vi.fn();

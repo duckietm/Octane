@@ -10,12 +10,12 @@ import {
 } from '@octane/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { FurniCategory, GetUseProductFurniData, LocalizeText, UseProductItem } from '../../../../api';
-import { useProductRequestId } from '../../../../hooks/rooms/widgets/avatarInfo.products';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { Button, LayoutPetImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
-import { useRoom } from '../../../../hooks';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { useRoom } from '../../../../hooks';
+import { useProductRequestId } from '../../../../hooks/rooms/widgets/avatarInfo.products';
 
 interface AvatarInfoUseProductConfirmViewProps {
     item: UseProductItem;
@@ -276,11 +276,26 @@ export const AvatarInfoUseProductConfirmView: FC<AvatarInfoUseProductConfirmView
     // 130 x 30 buttons. The window has its own title and button caption per product.
     const plantCopy =
         mode === PRODUCT_PAGE_REVIVE
-            ? { title: 'useproduct.widget.title.monsterplant', text: 'useproduct.widget.text.revive_monsterplant', info: 'useproduct.widget.info.revive_monsterplant', save: 'useproduct.widget.revive' }
+            ? {
+                  title: 'useproduct.widget.title.monsterplant',
+                  text: 'useproduct.widget.text.revive_monsterplant',
+                  info: 'useproduct.widget.info.revive_monsterplant',
+                  save: 'useproduct.widget.revive'
+              }
             : mode === PRODUCT_PAGE_REBREED
-              ? { title: 'useproduct.widget.title.monsterplant_rebreed', text: 'useproduct.widget.text.rebreed_monsterplant', info: 'useproduct.widget.info.rebreed_monsterplant', save: 'useproduct.widget.rebreed' }
+              ? {
+                    title: 'useproduct.widget.title.monsterplant_rebreed',
+                    text: 'useproduct.widget.text.rebreed_monsterplant',
+                    info: 'useproduct.widget.info.rebreed_monsterplant',
+                    save: 'useproduct.widget.rebreed'
+                }
               : mode === PRODUCT_PAGE_FERTILIZE
-                ? { title: 'useproduct.widget.title.monsterplant_fertilize', text: 'useproduct.widget.text.fertilize_monsterplant', info: 'useproduct.widget.info.fertilize_monsterplant', save: 'useproduct.widget.fertilize' }
+                ? {
+                      title: 'useproduct.widget.title.monsterplant_fertilize',
+                      text: 'useproduct.widget.text.fertilize_monsterplant',
+                      info: 'useproduct.widget.info.fertilize_monsterplant',
+                      save: 'useproduct.widget.fertilize'
+                  }
                 : null;
 
     if (plantCopy) {
@@ -291,7 +306,9 @@ export const AvatarInfoUseProductConfirmView: FC<AvatarInfoUseProductConfirmView
                     <OctaneCardContentView className="octane-use-product-plant__content" overflow="hidden">
                         <div className="octane-use-product-plant__columns">
                             <div className="octane-use-product-plant__plant">
-                                <div className="octane-use-product-plant__line">{LocalizeText('useproduct.widget.monsterplant.plant.name', ['name'], [petData.name])}</div>
+                                <div className="octane-use-product-plant__line">
+                                    {LocalizeText('useproduct.widget.monsterplant.plant.name', ['name'], [petData.name])}
+                                </div>
                                 <BaseButton type="button" className="octane-use-product-plant__preview" onClick={selectRoomObject}>
                                     {getPetImage}
                                 </BaseButton>
@@ -345,7 +362,9 @@ export const AvatarInfoUseProductConfirmView: FC<AvatarInfoUseProductConfirmView
                     </BaseButton>
                     {horseCopy && (
                         <>
-                            <div className="octane-plant-seed-confirm__description">{LocalizeText(`useproduct.widget.text.${horseCopy}`, ['productName'], [productName])}</div>
+                            <div className="octane-plant-seed-confirm__description">
+                                {LocalizeText(`useproduct.widget.text.${horseCopy}`, ['productName'], [productName])}
+                            </div>
                             <div className="octane-plant-seed-confirm__info">{LocalizeText(`useproduct.widget.info.${horseCopy}`)}</div>
                         </>
                     )}

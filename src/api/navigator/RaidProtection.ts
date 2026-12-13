@@ -2,17 +2,17 @@
  * AIR navigator/raidprotection (RaidProtectionSettingsController / RaidProtectionSettingsView): the
  * value lists the window offers, AIR's validity check and the link that opens it.
  */
-export const RAID_PROTECTION_SENSITIVITIES = [ 0, 1, 2 ] as const;
-export const RAID_PROTECTION_ACTIONS = [ 0, 1 ] as const;
-export const RAID_PROTECTION_BAN_DURATIONS = [ 300, 900, 1800, 3600, 10800, 21600, 43200, 86400, 259200, 604800 ] as const;
-export const RAID_PROTECTION_GUARD_DURATIONS = [ 300, 900, 1800, 3600, 10800 ] as const;
+export const RAID_PROTECTION_SENSITIVITIES = [0, 1, 2] as const;
+export const RAID_PROTECTION_ACTIONS = [0, 1] as const;
+export const RAID_PROTECTION_BAN_DURATIONS = [300, 900, 1800, 3600, 10800, 21600, 43200, 86400, 259200, 604800] as const;
+export const RAID_PROTECTION_GUARD_DURATIONS = [300, 900, 1800, 3600, 10800] as const;
 
 export const RAID_PROTECTION_ACTION_KICK = 0;
 /** @public */
 export const RAID_PROTECTION_ACTION_TEMPORARY_BAN = 1;
 
-export const RAID_PROTECTION_SENSITIVITY_KEYS = [ 'low', 'medium', 'high' ] as const;
-export const RAID_PROTECTION_SENSITIVITY_FALLBACKS = [ 'Low', 'Medium', 'High' ] as const;
+export const RAID_PROTECTION_SENSITIVITY_KEYS = ['low', 'medium', 'high'] as const;
+export const RAID_PROTECTION_SENSITIVITY_FALLBACKS = ['Low', 'Medium', 'High'] as const;
 
 /** English fallbacks of raid.protection.settings.duration.<seconds>. */
 export const RAID_PROTECTION_DURATION_FALLBACKS: Readonly<Record<number, string>> = {
@@ -29,8 +29,7 @@ export const RAID_PROTECTION_DURATION_FALLBACKS: Readonly<Record<number, string>
 };
 
 /** The editable part of AIR's RaidProtectionSettingsData. */
-export interface IRaidProtectionEditable
-{
+export interface IRaidProtectionEditable {
     roomId: number;
     enabled: boolean;
     sensitivity: number;
@@ -41,8 +40,7 @@ export interface IRaidProtectionEditable
     guardSensitivity: number;
 }
 
-export interface IRaidProtectionSettings extends IRaidProtectionEditable
-{
+export interface IRaidProtectionSettings extends IRaidProtectionEditable {
     incidentActive: boolean;
     lastRaidAtEpochSeconds: number;
 }
@@ -74,13 +72,12 @@ export const raidProtectionMatchesEditable = (a: IRaidProtectionEditable | null,
  * The room id of a navigator/raidprotection/&lt;id&gt; link, as AIR's handler accepts it: digits only,
  * 1 up to the int maximum. Null otherwise.
  */
-export const parseRaidProtectionLinkRoomId = (value: string | null | undefined): number | null =>
-{
-    if(value === null || value === undefined || !/^\d+$/.test(value)) return null;
+export const parseRaidProtectionLinkRoomId = (value: string | null | undefined): number | null => {
+    if (value === null || value === undefined || !/^\d+$/.test(value)) return null;
 
     const roomId = Number(value);
 
-    if(roomId <= 0 || roomId > 2147483647) return null;
+    if (roomId <= 0 || roomId > 2147483647) return null;
 
     return Math.trunc(roomId);
 };
@@ -91,4 +88,4 @@ export const raidProtectionNeedsConfirmation = (stored: IRaidProtectionEditable 
 
 /** The text key of a save result: 0 saved, 1-6 raid.protection.settings.save.fail.N. */
 export const raidProtectionSaveResultKey = (resultCode: number): string =>
-    resultCode === 0 ? 'raid.protection.settings.save.success' : `raid.protection.settings.save.fail.${ resultCode }`;
+    resultCode === 0 ? 'raid.protection.settings.save.success' : `raid.protection.settings.save.fail.${resultCode}`;

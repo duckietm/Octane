@@ -1,12 +1,12 @@
 import { FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
-import { useWired } from '../../../../hooks';
-import { WiredSourcesSelector } from '../WiredSourcesSelector';
-import { slotUserSource } from '../WiredSourceSlots';
-import { normalizeResetRewardTrackId, REWARD_TRACK_ID_MAX_LENGTH } from './WiredActionProgressRewardTrackView';
-import { WiredActionBaseView } from './WiredActionBaseView';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { useWired } from '../../../../hooks';
+import { slotUserSource } from '../WiredSourceSlots';
+import { WiredSourcesSelector } from '../WiredSourcesSelector';
+import { WiredActionBaseView } from './WiredActionBaseView';
+import { normalizeResetRewardTrackId, REWARD_TRACK_ID_MAX_LENGTH } from './WiredActionProgressRewardTrackView';
 
 /**
  * Habbo's reset-reward-track action (`wf_act_reset_reward_track`): puts the chosen users' tasks of a
@@ -15,12 +15,12 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
  * user source is the official slot.
  */
 export const WiredActionResetRewardTrackView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setSourceTypes'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setSourceTypes = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setSourceTypes');
     const [trackId, setTrackId] = useState('');
     const [userSource, setUserSource] = useState(0);
 

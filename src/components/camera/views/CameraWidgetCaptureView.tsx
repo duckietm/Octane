@@ -1,17 +1,28 @@
 import { CreateLinkEvent, GetRenderer, GetRoomEngine, OctaneTexture, TextureUtils } from '@octane/renderer';
 import { FC, useEffect, useRef } from 'react';
-import { blitRoomCanvasToViewfinder, CameraPicture, CaptureCameraRenderMessage, GetCameraRenderMode, GetRoomSession, getViewfinderRoomFrame, LocalizeText, NotificationAlertType, PlaySound, SoundNames } from '../../../api';
+import {
+    blitRoomCanvasToViewfinder,
+    CameraPicture,
+    CaptureCameraRenderMessage,
+    GetCameraRenderMode,
+    GetRoomSession,
+    getViewfinderRoomFrame,
+    LocalizeText,
+    NotificationAlertType,
+    PlaySound,
+    SoundNames
+} from '../../../api';
+import { HANDHELD_PAN_ONLY_SCALE } from '../../../api/handheld/handheldWindowFit';
+import { onSessionReset } from '../../../api/octane/session/SessionLifecycle';
 import { Column, DraggableWindow } from '../../../common';
+import { BaseButton } from '../../../common/BaseButton';
+import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../common/Tooltip';
 import { useCamera, useNotificationActions, useRoom } from '../../../hooks';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { getNextEmptyCameraSlot, willFillLastCameraSlot } from '../CameraAirUtilities';
 import { CameraCenteredText, CameraNativeText } from './CameraNativeText';
-import { BaseButton } from '../../../common/BaseButton';
-import { Hint } from '../../../common/Tooltip';
-import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { HANDHELD_PAN_ONLY_SCALE } from '../../../api/handheld/handheldWindowFit';
-import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldCameraCaptureView } from './HandheldCameraCaptureView';
-import { onSessionReset } from '../../../api/octane/session/SessionLifecycle';
 
 export interface CameraWidgetCaptureViewProps {
     onClose: () => void;
@@ -289,7 +300,12 @@ export const CameraWidgetCaptureView: FC<CameraWidgetCaptureViewProps> = (props)
                                 width={340}
                             />
                         </div>
-                        <BaseButton type="button" className="octane-camera-capture__help" aria-label={LocalizeText('generic.help')} onClick={() => CreateLinkEvent('habbopages/camera')} />
+                        <BaseButton
+                            type="button"
+                            className="octane-camera-capture__help"
+                            aria-label={LocalizeText('generic.help')}
+                            onClick={() => CreateLinkEvent('habbopages/camera')}
+                        />
                         <BaseButton type="button" className="octane-camera-capture__close" aria-label={LocalizeText('generic.close')} onClick={onClose} />
                         <div className="octane-camera-viewfinder">
                             {!selectedPicture && (

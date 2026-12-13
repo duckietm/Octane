@@ -1,12 +1,12 @@
 import { FC, Fragment } from 'react';
 import { GetConfigurationValue, getTalentLevelUpImageUrl, getTalentProductImageUrl, localizeWithFallback } from '../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import vipReward from '../../assets/images/talent/talent_vip_reward.png';
 import { LayoutBadgeImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ITalentLevelUp } from '../../hooks';
 import { TalentImageView } from './TalentImageView';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 
 interface TalentLevelUpViewProps {
     levelUp: ITalentLevelUp;
@@ -45,8 +45,18 @@ export const TalentLevelUpView: FC<TalentLevelUpViewProps> = ({ levelUp, onClose
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} className="octane-talent-levelup" frameStyle={3} isResizable={false} theme="primary-slim" uniqueKey="talent-level-up">
-                <OctaneCardHeaderView headerText={localizeWithFallback('talent.track.common.levelup.caption', 'A level up on the talent track!')} onCloseClick={onClose} />
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                className="octane-talent-levelup"
+                frameStyle={3}
+                isResizable={false}
+                theme="primary-slim"
+                uniqueKey="talent-level-up"
+            >
+                <OctaneCardHeaderView
+                    headerText={localizeWithFallback('talent.track.common.levelup.caption', 'A level up on the talent track!')}
+                    onCloseClick={onClose}
+                />
                 <OctaneCardContentView className="octane-talent-levelup__content text-black" gap={1} overflow="visible">
                     <div className="octane-talent-levelup__title">{localizeWithFallback('talent.track.common.levelup.title', 'Full of talent!')}</div>
                     <div className="octane-talent-levelup__message">{localizeWithFallback(`talent.track.${track}.levelup.message`, '')}</div>
@@ -56,7 +66,9 @@ export const TalentLevelUpView: FC<TalentLevelUpViewProps> = ({ levelUp, onClose
                         {rewards.length > 0 && (
                             <div className="octane-talent-levelup__rewards">
                                 <span className="octane-talent-levelup__rule" />
-                                <div className="octane-talent-levelup__rewards-title">{localizeWithFallback('talent.track.common.levelup.rewards', 'THIS IS WHAT YOU GET:')}</div>
+                                <div className="octane-talent-levelup__rewards-title">
+                                    {localizeWithFallback('talent.track.common.levelup.rewards', 'THIS IS WHAT YOU GET:')}
+                                </div>
                                 <div className="octane-talent-levelup__reward-list">
                                     {rewards.map((reward, index) => (
                                         <Fragment key={index}>

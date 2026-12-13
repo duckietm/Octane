@@ -79,7 +79,6 @@ export const CampaignView: FC<{}> = (props) => {
                 return copy;
             });
         }
-
     });
 
     useEffect(() => {

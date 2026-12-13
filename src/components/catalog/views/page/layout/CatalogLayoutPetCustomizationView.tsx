@@ -45,7 +45,9 @@ export const CatalogLayoutPetCustomizationView: FC<CatalogLayoutProps> = ({ page
                 <div className="octane-catalog-pet-customization-grid">
                     <CatalogItemGridWidgetView columnCount={6} columnMinHeight={74} columnMinWidth={53} />
                 </div>
-                <div className="octane-catalog-pet-customization-purchase">{selectedOffer ? <CatalogPurchaseWidgetView /> : <CatalogPurchaseSelectionPrompt />}</div>
+                <div className="octane-catalog-pet-customization-purchase">
+                    {selectedOffer ? <CatalogPurchaseWidgetView /> : <CatalogPurchaseSelectionPrompt />}
+                </div>
             </div>
         </NativeTextTree>
     );

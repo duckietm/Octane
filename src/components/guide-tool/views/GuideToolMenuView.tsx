@@ -1,5 +1,5 @@
-import { FC } from 'react';
 import { CreateLinkEvent } from '@octane/renderer';
+import { FC } from 'react';
 import { GetConfigurationValue, LocalizeText, SanitizeHtml } from '../../../api';
 import { Button, Column, Flex, Text } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
@@ -99,18 +99,32 @@ export const GuideToolMenuView: FC<GuideToolMenuViewProps> = (props) => {
                     </Column>
                 </Flex>
                 <div className="flex flex-col gap-1">
-                    <Text bold className="octane-guide-tool__heading-3">{LocalizeText('guide.help.guide.tool.tickettypeselection.caption')}</Text>
+                    <Text bold className="octane-guide-tool__heading-3">
+                        {LocalizeText('guide.help.guide.tool.tickettypeselection.caption')}
+                    </Text>
                     <div className="flex items-center gap-1">
-                        <Checkbox checked={isHandlingGuideRequests} disabled={isOnDuty} onCheckedChange={(nextChecked) => setIsHandlingGuideRequests(nextChecked)} />
+                        <Checkbox
+                            checked={isHandlingGuideRequests}
+                            disabled={isOnDuty}
+                            onCheckedChange={(nextChecked) => setIsHandlingGuideRequests(nextChecked)}
+                        />
                         <Text>{LocalizeText('guide.help.guide.tool.tickettypeselection.guiderequests')}</Text>
                     </div>
                     <div className="flex items-center gap-1">
-                        <Checkbox checked={isHandlingHelpRequests} disabled={isOnDuty} onCheckedChange={(nextChecked) => setIsHandlingHelpRequests(nextChecked)} />
+                        <Checkbox
+                            checked={isHandlingHelpRequests}
+                            disabled={isOnDuty}
+                            onCheckedChange={(nextChecked) => setIsHandlingHelpRequests(nextChecked)}
+                        />
                         <Text>{LocalizeText('guide.help.guide.tool.tickettypeselection.onlyhelprequests')}</Text>
                     </div>
                     {canJudgeChatReviews && (
                         <div className="flex items-center gap-1">
-                            <Checkbox checked={isHandlingBullyReports} disabled={isOnDuty} onCheckedChange={(nextChecked) => setIsHandlingBullyReports(nextChecked)} />
+                            <Checkbox
+                                checked={isHandlingBullyReports}
+                                disabled={isOnDuty}
+                                onCheckedChange={(nextChecked) => setIsHandlingBullyReports(nextChecked)}
+                            />
                             <Text>{LocalizeText('guide.help.guide.tool.tickettypeselection.bullyreports')}</Text>
                         </div>
                     )}
@@ -119,10 +133,20 @@ export const GuideToolMenuView: FC<GuideToolMenuViewProps> = (props) => {
                 <div className="flex justify-enter items-center gap-2">
                     <div className="info-icon" />
                     <div className="flex flex-col gap-1">
-                        <div dangerouslySetInnerHTML={{ __html: SanitizeHtml(LocalizeText('guide.help.guide.tool.guidesonduty', ['amount'], [guidesOnDuty.toString()])) }} />
-                        <div dangerouslySetInnerHTML={{ __html: SanitizeHtml(LocalizeText('guide.help.guide.tool.helpersonduty', ['amount'], [helpersOnDuty.toString()])) }} />
                         <div
-                            dangerouslySetInnerHTML={{ __html: SanitizeHtml(LocalizeText('guide.help.guide.tool.guardiansonduty', ['amount'], [guardiansOnDuty.toString()])) }}
+                            dangerouslySetInnerHTML={{
+                                __html: SanitizeHtml(LocalizeText('guide.help.guide.tool.guidesonduty', ['amount'], [guidesOnDuty.toString()]))
+                            }}
+                        />
+                        <div
+                            dangerouslySetInnerHTML={{
+                                __html: SanitizeHtml(LocalizeText('guide.help.guide.tool.helpersonduty', ['amount'], [helpersOnDuty.toString()]))
+                            }}
+                        />
+                        <div
+                            dangerouslySetInnerHTML={{
+                                __html: SanitizeHtml(LocalizeText('guide.help.guide.tool.guardiansonduty', ['amount'], [guardiansOnDuty.toString()]))
+                            }}
                         />
                     </div>
                 </div>

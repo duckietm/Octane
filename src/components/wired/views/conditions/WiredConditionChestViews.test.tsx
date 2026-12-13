@@ -78,7 +78,12 @@ vi.mock('../WiredValueOrVariableField', () => ({
 }));
 
 vi.mock('./WiredConditionBaseView', () => ({
-    WiredConditionBaseView: ({ children, save, footer, requiresFurni }: PropsWithChildren<{ save: () => void; footer?: ReactNode; requiresFurni?: number }>) => (
+    WiredConditionBaseView: ({
+        children,
+        save,
+        footer,
+        requiresFurni
+    }: PropsWithChildren<{ save: () => void; footer?: ReactNode; requiresFurni?: number }>) => (
         <div data-requires-furni={(mocks.requiresFurni.push(requiresFurni ?? 0), requiresFurni)}>
             {children}
             {footer}
@@ -93,7 +98,8 @@ import { WiredConditionChestHasItemsView } from './WiredConditionChestHasItemsVi
 import { WiredConditionChestHasItemTypeView } from './WiredConditionChestHasItemTypeView';
 
 const save = () => fireEvent.click(screen.getByText('Save'));
-const field = () => mocks.field as Record<string, (value: unknown) => void> & { target: number; isVariable: boolean; literal: string; token: string; min: number; max: number };
+const field = () =>
+    mocks.field as Record<string, (value: unknown) => void> & { target: number; isVariable: boolean; literal: string; token: string; min: number; max: number };
 
 describe('chest conditions (AIR ChestHasAmount)', () => {
     beforeEach(() => {
@@ -149,7 +155,7 @@ describe('chest conditions (AIR ChestHasAmount)', () => {
         expect(mocks.setVariableIds).toHaveBeenLastCalledWith(['user:7']);
     });
 
-    it('chest has items: AIR\'s chests source slot, picks by default, saved as the official furni source', () => {
+    it("chest has items: AIR's chests source slot, picks by default, saved as the official furni source", () => {
         trigger = { intData: [5, 0, -10, 1], stringData: '', variableIds: [], selectedItems: [3] };
         render(<WiredConditionChestHasItemsView />);
 

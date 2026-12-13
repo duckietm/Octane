@@ -82,17 +82,27 @@ export const relocateLeaderboard = (start: ILeaderboardLocation, dx: number, dy:
     return { tileX, tileY, offsetX, altitude };
 };
 
-const monthName = (month: number) => localizeWithFallback(`wiredfurni.params.time.month.${month}`, [ '', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec' ][month]);
-const minutesAgo = (minutes: number) => localizeWithFallback('wiredfurni.variable_leaderboard.minutes_ago', `${ minutes }m ago`, [ 'minutes' ], [ String(minutes) ]);
+const monthName = (month: number) =>
+    localizeWithFallback(
+        `wiredfurni.params.time.month.${month}`,
+        ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][month]
+    );
+const minutesAgo = (minutes: number) => localizeWithFallback('wiredfurni.variable_leaderboard.minutes_ago', `${minutes}m ago`, ['minutes'], [String(minutes)]);
 
 const cellText = (row: IWiredLeaderboardRow, type: number, now: number): string => {
     switch (type) {
-        case LeaderboardColumnType.VALUE: return formatLeaderboardValue(row.rawValue) || '-';
-        case LeaderboardColumnType.LAST_UPDATE: return formatLeaderboardTime(row.lastUpdateTime, now, minutesAgo, monthName);
-        case LeaderboardColumnType.CREATION: return formatLeaderboardTime(row.creationTime, now, minutesAgo, monthName);
-        case LeaderboardColumnType.LEVEL: return (row.level !== null) ? formatLeaderboardValue(row.level) : '-';
-        case LeaderboardColumnType.TEXT_CONNECTION: return row.text ?? '-';
-        default: return '';
+        case LeaderboardColumnType.VALUE:
+            return formatLeaderboardValue(row.rawValue) || '-';
+        case LeaderboardColumnType.LAST_UPDATE:
+            return formatLeaderboardTime(row.lastUpdateTime, now, minutesAgo, monthName);
+        case LeaderboardColumnType.CREATION:
+            return formatLeaderboardTime(row.creationTime, now, minutesAgo, monthName);
+        case LeaderboardColumnType.LEVEL:
+            return row.level !== null ? formatLeaderboardValue(row.level) : '-';
+        case LeaderboardColumnType.TEXT_CONNECTION:
+            return row.text ?? '-';
+        default:
+            return '';
     }
 };
 
@@ -103,12 +113,28 @@ const cellText = (row: IWiredLeaderboardRow, type: number, now: number): string 
  * with the room zoom.
  */
 export const WiredLeaderboardPanelView: FC<WiredLeaderboardPanelViewProps> = (props) => {
-    const { roomId, title, description, columns, choices, pageSizeOption, location, variableId, page, total, chunks, dimmed = false, onRelocate = null, onSelectVariable = null, onMovePage = null } = props;
+    const {
+        roomId,
+        title,
+        description,
+        columns,
+        choices,
+        pageSizeOption,
+        location,
+        variableId,
+        page,
+        total,
+        chunks,
+        dimmed = false,
+        onRelocate = null,
+        onSelectVariable = null,
+        onMovePage = null
+    } = props;
     const elementRef = useRef<HTMLDivElement>(null);
     const locationRef = useRef(location);
     const scaleRef = useRef(1);
-    const [ choicesOpen, setChoicesOpen ] = useState(false);
-    const [ now, setNow ] = useState(() => Date.now());
+    const [choicesOpen, setChoicesOpen] = useState(false);
+    const [now, setNow] = useState(() => Date.now());
 
     locationRef.current = location;
 
@@ -128,15 +154,15 @@ export const WiredLeaderboardPanelView: FC<WiredLeaderboardPanelViewProps> = (pr
 
             scaleRef.current = point.scale || 1;
             element.style.visibility = 'visible';
-            element.style.left = `${ Math.round(point.x + current.offsetX * point.scale) }px`;
-            element.style.top = `${ Math.round(point.y - current.altitude * point.scale) }px`;
-            element.style.transform = `translate(-50%, -100%) scale(${ point.scale })`;
+            element.style.left = `${Math.round(point.x + current.offsetX * point.scale)}px`;
+            element.style.top = `${Math.round(point.y - current.altitude * point.scale)}px`;
+            element.style.transform = `translate(-50%, -100%) scale(${point.scale})`;
         };
 
         updatePosition();
 
         return AddAnimationTickerCallback(updatePosition);
-    }, [ roomId ]);
+    }, [roomId]);
 
     // Relative times ("5m ago") are refreshed every 30 seconds, as in AIR.
     useEffect(() => {
@@ -180,9 +206,15 @@ export const WiredLeaderboardPanelView: FC<WiredLeaderboardPanelViewProps> = (pr
 
     const entriesPerPage = LEADERBOARD_PAGE_SIZES[pageSizeOption] ?? 10;
     const firstRow = page * entriesPerPage;
-    const pages = (total !== null && total > 0) ? Math.ceil(total / entriesPerPage) : 1;
-    const lastNeeded = (total === null) ? firstRow : Math.max(firstRow, Math.min(firstRow + entriesPerPage, total) - 1);
-    const loading = !!variableId && (total === null || Array.from({ length: Math.floor(lastNeeded / LEADERBOARD_CHUNK_SIZE) - Math.floor(firstRow / LEADERBOARD_CHUNK_SIZE) + 1 }, (_, i) => Math.floor(firstRow / LEADERBOARD_CHUNK_SIZE) + i).some((index) => !chunks[index]));
+    const pages = total !== null && total > 0 ? Math.ceil(total / entriesPerPage) : 1;
+    const lastNeeded = total === null ? firstRow : Math.max(firstRow, Math.min(firstRow + entriesPerPage, total) - 1);
+    const loading =
+        !!variableId &&
+        (total === null ||
+            Array.from(
+                { length: Math.floor(lastNeeded / LEADERBOARD_CHUNK_SIZE) - Math.floor(firstRow / LEADERBOARD_CHUNK_SIZE) + 1 },
+                (_, i) => Math.floor(firstRow / LEADERBOARD_CHUNK_SIZE) + i
+            ).some((index) => !chunks[index]));
     const empty = !variableId || total === 0;
     const rows: IWiredLeaderboardRow[] = [];
 
@@ -196,35 +228,58 @@ export const WiredLeaderboardPanelView: FC<WiredLeaderboardPanelViewProps> = (pr
     }
 
     const selected = choices.find((choice) => choice.variableId === variableId);
-    const shownTitle = (choices.length > 1 && selected) ? `${ title }: ${ selected.displayName }` : title;
+    const shownTitle = choices.length > 1 && selected ? `${title}: ${selected.displayName}` : title;
     const width = leaderboardPanelWidth(columns);
 
     return (
         <NativeTextTree>
-            <div ref={elementRef} className={`octane-wired-leaderboard${ dimmed ? ' octane-wired-leaderboard--dimmed' : '' }${ onRelocate ? ' octane-wired-leaderboard--editing' : '' }`} style={{ visibility: 'hidden', width }} data-testid="leaderboard-panel">
+            <div
+                ref={elementRef}
+                className={`octane-wired-leaderboard${dimmed ? ' octane-wired-leaderboard--dimmed' : ''}${onRelocate ? ' octane-wired-leaderboard--editing' : ''}`}
+                style={{ visibility: 'hidden', width }}
+                data-testid="leaderboard-panel"
+            >
                 <div className="octane-wired-leaderboard__head" onMouseDown={startDrag}>
                     <div className="octane-wired-leaderboard__heading">
-                        <div className={`octane-wired-leaderboard__title${ shownTitle.trim().length ? '' : ' is-placeholder' }`}>
+                        <div className={`octane-wired-leaderboard__title${shownTitle.trim().length ? '' : ' is-placeholder'}`}>
                             {shownTitle.trim().length ? shownTitle : localizeWithFallback('wiredfurni.variable_leaderboard.untitled', 'Leaderboard')}
                         </div>
                         {description.length > 0 && <div className="octane-wired-leaderboard__description">{description}</div>}
                     </div>
                     {onRelocate && (
                         <Hint content={localizeWithFallback('wiredfurni.params.variable_leaderboard.location.drag_status', 'Drag to move')}>
-                            <span aria-label={localizeWithFallback('wiredfurni.params.variable_leaderboard.location.drag_status', 'Drag to move')} className="octane-wired-leaderboard__drag" role="img">✥</span>
+                            <span
+                                aria-label={localizeWithFallback('wiredfurni.params.variable_leaderboard.location.drag_status', 'Drag to move')}
+                                className="octane-wired-leaderboard__drag"
+                                role="img"
+                            >
+                                ✥
+                            </span>
                         </Hint>
                     )}
                     {choices.length > 1 && (
-                        <BaseButton type="button" className="octane-wired-leaderboard__choice-toggle" onMouseDown={(event) => event.stopPropagation()} onClick={() => setChoicesOpen((open) => !open)}>▾</BaseButton>
+                        <BaseButton
+                            type="button"
+                            className="octane-wired-leaderboard__choice-toggle"
+                            onMouseDown={(event) => event.stopPropagation()}
+                            onClick={() => setChoicesOpen((open) => !open)}
+                        >
+                            ▾
+                        </BaseButton>
                     )}
                 </div>
                 {choicesOpen && choices.length > 1 && (
                     <div className="octane-wired-leaderboard__choices">
                         {choices.map((choice) => (
-                            <BaseButton type="button" key={choice.variableId} className={`octane-wired-leaderboard__choice${ choice.variableId === variableId ? ' is-selected' : '' }`} onClick={() => {
-                                setChoicesOpen(false);
-                                onSelectVariable?.(choice.variableId);
-                            }}>
+                            <BaseButton
+                                type="button"
+                                key={choice.variableId}
+                                className={`octane-wired-leaderboard__choice${choice.variableId === variableId ? ' is-selected' : ''}`}
+                                onClick={() => {
+                                    setChoicesOpen(false);
+                                    onSelectVariable?.(choice.variableId);
+                                }}
+                            >
                                 {choice.displayName}
                             </BaseButton>
                         ))}
@@ -233,7 +288,9 @@ export const WiredLeaderboardPanelView: FC<WiredLeaderboardPanelViewProps> = (pr
                 <div className="octane-wired-leaderboard__headers">
                     <div style={{ width: LEADERBOARD_RANK_GUTTER }}>#</div>
                     {columns.map((column, index) => (
-                        <div key={index} className={columnAlign(column.type)} style={{ width: LEADERBOARD_COLUMN_PIXELS[column.width] }}>{column.label}</div>
+                        <div key={index} className={columnAlign(column.type)} style={{ width: LEADERBOARD_COLUMN_PIXELS[column.width] }}>
+                            {column.label}
+                        </div>
                     ))}
                 </div>
                 <div className="octane-wired-leaderboard__rows" style={{ height: entriesPerPage * ROW_HEIGHT }}>
@@ -245,26 +302,57 @@ export const WiredLeaderboardPanelView: FC<WiredLeaderboardPanelViewProps> = (pr
                         </div>
                     )}
                     {rows.map((row, position) => (
-                        <div key={`${ row.rank }-${ row.userId }`} className={`octane-wired-leaderboard__row${ position % 2 ? ' is-odd' : '' }`}>
-                            <div className="octane-wired-leaderboard__rank" style={{ width: LEADERBOARD_RANK_GUTTER }}>{row.rank}</div>
-                            {columns.map((column, index) => (column.type === LeaderboardColumnType.USERNAME)
-                                ? (
-                                    <BaseButton type="button" key={index} className="octane-wired-leaderboard__user" style={{ width: LEADERBOARD_COLUMN_PIXELS[column.width] }} onClick={() => GetUserProfile(row.userId)}>
-                                        <div className="octane-wired-leaderboard__face">{row.figure && <LayoutAvatarImageView figure={row.figure} headOnly compactHead compactHeadSize={18} direction={2} />}</div>
+                        <div key={`${row.rank}-${row.userId}`} className={`octane-wired-leaderboard__row${position % 2 ? ' is-odd' : ''}`}>
+                            <div className="octane-wired-leaderboard__rank" style={{ width: LEADERBOARD_RANK_GUTTER }}>
+                                {row.rank}
+                            </div>
+                            {columns.map((column, index) =>
+                                column.type === LeaderboardColumnType.USERNAME ? (
+                                    <BaseButton
+                                        type="button"
+                                        key={index}
+                                        className="octane-wired-leaderboard__user"
+                                        style={{ width: LEADERBOARD_COLUMN_PIXELS[column.width] }}
+                                        onClick={() => GetUserProfile(row.userId)}
+                                    >
+                                        <div className="octane-wired-leaderboard__face">
+                                            {row.figure && (
+                                                <LayoutAvatarImageView figure={row.figure} headOnly compactHead compactHeadSize={18} direction={2} />
+                                            )}
+                                        </div>
                                         <span>{row.username}</span>
                                     </BaseButton>
+                                ) : (
+                                    <div
+                                        key={index}
+                                        className={`octane-wired-leaderboard__cell ${columnAlign(column.type)}`}
+                                        style={{ width: LEADERBOARD_COLUMN_PIXELS[column.width] }}
+                                    >
+                                        {cellText(row, column.type, now)}
+                                    </div>
                                 )
-                                : <div key={index} className={`octane-wired-leaderboard__cell ${ columnAlign(column.type) }`} style={{ width: LEADERBOARD_COLUMN_PIXELS[column.width] }}>{cellText(row, column.type, now)}</div>)}
+                            )}
                         </div>
                     ))}
                     {Array.from({ length: Math.max(0, entriesPerPage - rows.length) }, (_, i) => (
-                        <div key={`empty-${ i }`} className={`octane-wired-leaderboard__row is-empty${ (rows.length + i) % 2 ? ' is-odd' : '' }`} />
+                        <div key={`empty-${i}`} className={`octane-wired-leaderboard__row is-empty${(rows.length + i) % 2 ? ' is-odd' : ''}`} />
                     ))}
                 </div>
                 <div className="octane-wired-leaderboard__pager">
-                    <BaseButton type="button" disabled={page <= 0} onClick={() => onMovePage?.(-1)}>‹</BaseButton>
-                    <span>{localizeWithFallback('wiredfurni.variable_leaderboard.page', `Page ${ page + 1 } / ${ pages }`, [ 'page', 'pages' ], [ String(page + 1), String(pages) ])}</span>
-                    <BaseButton type="button" disabled={page + 1 >= pages} onClick={() => onMovePage?.(1)}>›</BaseButton>
+                    <BaseButton type="button" disabled={page <= 0} onClick={() => onMovePage?.(-1)}>
+                        ‹
+                    </BaseButton>
+                    <span>
+                        {localizeWithFallback(
+                            'wiredfurni.variable_leaderboard.page',
+                            `Page ${page + 1} / ${pages}`,
+                            ['page', 'pages'],
+                            [String(page + 1), String(pages)]
+                        )}
+                    </span>
+                    <BaseButton type="button" disabled={page + 1 >= pages} onClick={() => onMovePage?.(1)}>
+                        ›
+                    </BaseButton>
                 </div>
             </div>
         </NativeTextTree>

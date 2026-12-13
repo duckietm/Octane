@@ -2,7 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../../api', () => ({
     // Only the long name has a detailed text in this hotel.
-    LocalizeText: (key: string, _names?: string[], values?: string[]) => (key === 'catalog.alert.petname.long.additionalInfo' ? `too long (max ${values?.[0]})` : key),
+    LocalizeText: (key: string, _names?: string[], values?: string[]) =>
+        key === 'catalog.alert.petname.long.additionalInfo' ? `too long (max ${values?.[0]})` : key,
     SendMessageComposer: vi.fn()
 }));
 

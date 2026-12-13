@@ -199,9 +199,7 @@ export const RareValuesView: FC<{}> = () => {
                             ))}
                             {hasMore && (
                                 <div ref={sentinelRef} className="flex items-center justify-center py-3">
-                                    <Text className="text-[11px] text-black/45">
-                                        {LocalizeText('rarevalues.loading.more')}
-                                    </Text>
+                                    <Text className="text-[11px] text-black/45">{LocalizeText('rarevalues.loading.more')}</Text>
                                 </div>
                             )}
                         </div>

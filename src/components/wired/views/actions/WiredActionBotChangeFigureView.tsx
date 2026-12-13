@@ -14,12 +14,12 @@ export const WiredActionBotChangeFigureView: FC<{}> = (props) => {
     const [botName, setBotName] = useState('');
     const [figure, setFigure] = useState('');
     const [botSource, setBotSource] = useState<number>(100);
-    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired(
-        'trigger',
-        'setStringParam',
-        'setIntParams',
-        'setSourceTypes'
-    );
+    const {
+        trigger = null,
+        setStringParam = null,
+        setIntParams = null,
+        setSourceTypes = null
+    } = useWired('trigger', 'setStringParam', 'setIntParams', 'setSourceTypes');
 
     const save = () => {
         // Official: "name\tfigure" (the name always), no int params; the bots are user slot 0.
@@ -57,7 +57,13 @@ export const WiredActionBotChangeFigureView: FC<{}> = (props) => {
             >
                 <div className="flex flex-col gap-1">
                     <Text bold>{LocalizeText('wiredfurni.params.bot.name')}</Text>
-                    <OctaneInput maxLength={32} title={LocalizeText('wiredfurni.tooltip.bot.name')} type="text" value={botName} onChange={(event) => setBotName(event.target.value)} />
+                    <OctaneInput
+                        maxLength={32}
+                        title={LocalizeText('wiredfurni.tooltip.bot.name')}
+                        type="text"
+                        value={botName}
+                        onChange={(event) => setBotName(event.target.value)}
+                    />
                 </div>
                 <Text bold>{LocalizeText('wiredfurni.params.capture.figure')}</Text>
                 <div className="flex items-center justify-center">

@@ -121,9 +121,11 @@ describe('LayoutRoomPreviewerView backdrop', () => {
 
         render(<LayoutRoomPreviewerView height={120} roomPreviewer={roomPreviewer} />, { container });
 
-        expect(previewMocks.render).toHaveBeenLastCalledWith(expect.objectContaining({
-            clearColor: [236 / 255, 234 / 255, 224 / 255, 1]
-        }));
+        expect(previewMocks.render).toHaveBeenLastCalledWith(
+            expect.objectContaining({
+                clearColor: [236 / 255, 234 / 255, 224 / 255, 1]
+            })
+        );
     });
 
     it('stays transparent over a backdrop image or translucent colour', () => {

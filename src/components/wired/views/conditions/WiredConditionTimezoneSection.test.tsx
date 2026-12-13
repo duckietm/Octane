@@ -14,7 +14,11 @@ vi.mock('../../../../api', async () => {
 
     return {
         buildTimezoneOptions,
-        GetConfigurationList: () => configuredZones.split(',').map((zone) => zone.trim()).filter(Boolean),
+        GetConfigurationList: () =>
+            configuredZones
+                .split(',')
+                .map((zone) => zone.trim())
+                .filter(Boolean),
         LocalizeText: (key: string) => key,
         localizeWithFallback: (key: string, fallback: string) => fallback,
         WiredFurniType: { STUFF_SELECTION_OPTION_NONE: 0 }

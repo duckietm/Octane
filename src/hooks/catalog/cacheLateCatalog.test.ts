@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { QueryClient } from '@tanstack/react-query';
 import { describe, expect, it } from 'vitest';
-import { cacheLateCatalogIndex, cacheLateCatalogPage, CatalogIndexData, CatalogPageData, catalogIndexKey, catalogPageKey } from './useCatalogQueries';
+import { CatalogIndexData, CatalogPageData, cacheLateCatalogIndex, cacheLateCatalogPage, catalogIndexKey, catalogPageKey } from './useCatalogQueries';
 
 const node = (pageId: number, children: unknown[] = []) => ({
     visible: true,

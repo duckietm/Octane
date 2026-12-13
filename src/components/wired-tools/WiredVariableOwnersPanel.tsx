@@ -1,16 +1,16 @@
 import { IWiredVariableHolder } from '@octane/renderer';
 import { ReactNode } from 'react';
 import { localizeWithFallback } from '../../api';
+import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { Button, DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
-import { WiredPageRequests } from '../../hooks/wired-tools/useWiredPageRequests';
-import { VariablesElementType } from './WiredCreatorTools.types';
-import { WiredPagedTable, WiredTableCell, WiredTableColumn } from './WiredPagedTable';
-import { Select } from '../../common/Select';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
+import { Select } from '../../common/Select';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { WiredPageRequests } from '../../hooks/wired-tools/useWiredPageRequests';
 import { HandheldWiredButton, HandheldWiredCard, HandheldWiredField, HandheldWiredPage, HandheldWiredPair } from './handheld/HandheldWiredParts';
+import { VariablesElementType } from './WiredCreatorTools.types';
+import { WiredPagedTable, WiredTableCell, WiredTableColumn } from './WiredPagedTable';
 
 /** The server's holder kinds (`entityType`). */
 export const HOLDER_TYPE_ROOM = 0;
@@ -204,10 +204,17 @@ export const WiredVariableOwnersPanel = (props: WiredVariableOwnersPanelProps) =
                         <p className="octane-handheld-wired__text">
                             {(
                                 infoText ??
-                                localizeWithFallback('wiredmenu.variable_management.info', 'This is a tool to manage everyone and everything that holds this variable, in the room or not.')
+                                localizeWithFallback(
+                                    'wiredmenu.variable_management.info',
+                                    'This is a tool to manage everyone and everything that holds this variable, in the room or not.'
+                                )
                             ).replace(/\\n/g, '\n')}
                         </p>
-                        <HandheldWiredPair label={localizeWithFallback('wiredmenu.variable_management.variable_name', 'Variable name:')} value={variableName} valueClassName="is-strong" />
+                        <HandheldWiredPair
+                            label={localizeWithFallback('wiredmenu.variable_management.variable_name', 'Variable name:')}
+                            value={variableName}
+                            valueClassName="is-strong"
+                        />
                         <div className="octane-handheld-wired__field-row">
                             {filters.map((filter) => (
                                 <HandheldWiredField key={filter.id} label={filter.label}>
@@ -233,7 +240,8 @@ export const WiredVariableOwnersPanel = (props: WiredVariableOwnersPanelProps) =
     // key / value line, the user type and sort menus on one line, the table (672 x 296) and the paging row.
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_MIN_FRAME_SCALE}
+            <OctaneCardView
+                handheldScale={HANDHELD_MIN_FRAME_SCALE}
                 className="octane-wired-menu octane-wired-logs octane-wired-vars"
                 theme="primary-slim"
                 uniqueKey={uniqueKey}

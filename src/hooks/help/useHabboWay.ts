@@ -18,8 +18,8 @@ import {
     LocalizeText,
     moveQuizQuestion,
     SAFETY_QUIZ_CODE,
-    selectQuizAnswer,
     SendMessageComposer,
+    selectQuizAnswer,
     showQuizAnalysis
 } from '../../api';
 import { useMessageEvent } from '../events';

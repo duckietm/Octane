@@ -2,8 +2,8 @@ import { Dispatch, FC, SetStateAction } from 'react';
 import { IGroupData, LocalizeText } from '../../../../api';
 import { LayoutBadgeImageView } from '../../../../common';
 import { useGroup } from '../../../../hooks';
-import { flatText, GroupBox, GroupSwatch, GroupText } from '../GroupNativeLayout';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { flatText, GroupBox, GroupSwatch, GroupText } from '../GroupNativeLayout';
 import { HandheldGroupConfirmView } from '../handheld/HandheldGroupTabViews';
 
 interface GroupTabCreatorConfirmationViewProps {

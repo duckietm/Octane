@@ -112,7 +112,11 @@ describe('WiredExtraVariableEchoView (AIR EchoVariable)', () => {
         expect(writeEchoSourceId('user', 'custom:12')).toBe('user:12');
         // Earlier ids keep reading.
         expect(readEchoEditor('n', ['room:@furni_count'], { user: [], furni: [], global: [], context: [] }).target).toBe('global');
-        expect(readEchoEditor('n', ['-300'], { user: [], furni: [], global: [], context: [] })).toEqual({ name: 'n', target: 'global', token: 'internal:@furni_count' });
+        expect(readEchoEditor('n', ['-300'], { user: [], furni: [], global: [], context: [] })).toEqual({
+            name: 'n',
+            target: 'global',
+            token: 'internal:@furni_count'
+        });
         expect(readEchoEditor('n', ['furni:12'], { user: [], furni: [], global: [], context: [] })).toEqual({ name: 'n', target: 'furni', token: 'custom:12' });
         expect(flatVariableName('score.level')).toBe('score_level');
     });

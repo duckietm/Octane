@@ -42,7 +42,22 @@ const keepFieldFocus = (event: MouseEvent) => event.preventDefault();
  * the parts out; the chat input view owns the text, the sending and the pickers, exactly as on desktop.
  */
 export const HandheldChatComposerView: FC<HandheldChatComposerViewProps> = (props) => {
-    const { mode, onModeChange, recipient, candidates, recipientListOpen, onRecipientListToggle, onRecipientChange, canSend, onSend, onClose, styleSelector, field, pickers, suggestions } = props;
+    const {
+        mode,
+        onModeChange,
+        recipient,
+        candidates,
+        recipientListOpen,
+        onRecipientListToggle,
+        onRecipientChange,
+        canSend,
+        onSend,
+        onClose,
+        styleSelector,
+        field,
+        pickers,
+        suggestions
+    } = props;
     const whisperTitle = localizeWithFallback('octane.handheld.chat.recipient', 'Whisper to');
 
     return (
@@ -69,7 +84,9 @@ export const HandheldChatComposerView: FC<HandheldChatComposerViewProps> = (prop
                                 ))}
                             </div>
                         ) : (
-                            <span className="octane-handheld-composer__recipients-empty">{localizeWithFallback('octane.handheld.chat.recipient_none', 'Nobody else is in the room')}</span>
+                            <span className="octane-handheld-composer__recipients-empty">
+                                {localizeWithFallback('octane.handheld.chat.recipient_none', 'Nobody else is in the room')}
+                            </span>
                         )}
                     </div>
                 )}
@@ -95,17 +112,26 @@ export const HandheldChatComposerView: FC<HandheldChatComposerViewProps> = (prop
                             type="button"
                             className="octane-handheld-composer__recipient"
                             aria-expanded={recipientListOpen}
-                            aria-label={recipient ? localizeWithFallback('octane.handheld.chat.whisper_to', 'Whisper to %name%', ['name'], [recipient]) : whisperTitle}
+                            aria-label={
+                                recipient ? localizeWithFallback('octane.handheld.chat.whisper_to', 'Whisper to %name%', ['name'], [recipient]) : whisperTitle
+                            }
                             onMouseDown={keepFieldFocus}
                             onClick={onRecipientListToggle}
                         >
-                            <span className="octane-handheld-composer__recipient-name">{recipient || localizeWithFallback('octane.handheld.chat.recipient_choose', 'Choose')}</span>
+                            <span className="octane-handheld-composer__recipient-name">
+                                {recipient || localizeWithFallback('octane.handheld.chat.recipient_choose', 'Choose')}
+                            </span>
                             <svg aria-hidden="true" viewBox="0 0 8 5">
                                 <path d="M0 5 H8 L4 0 Z" />
                             </svg>
                         </BaseButton>
                     )}
-                    <BaseButton type="button" className="octane-handheld-composer__close" aria-label={localizeWithFallback('octane.handheld.hud.chat_close', 'Close chat')} onClick={onClose}>
+                    <BaseButton
+                        type="button"
+                        className="octane-handheld-composer__close"
+                        aria-label={localizeWithFallback('octane.handheld.hud.chat_close', 'Close chat')}
+                        onClick={onClose}
+                    >
                         <svg aria-hidden="true" viewBox="0 0 12 12">
                             <path d="M2 2 L10 10 M10 2 L2 10" />
                         </svg>

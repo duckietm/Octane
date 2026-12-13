@@ -1,4 +1,11 @@
-import { GetRoomEngine, GetSessionDataManager, IFurnitureData, RoomEngineTriggerWidgetEvent, RoomObjectVariable, RoomSessionPresentEvent } from '@octane/renderer';
+import {
+    GetRoomEngine,
+    GetSessionDataManager,
+    IFurnitureData,
+    RoomEngineTriggerWidgetEvent,
+    RoomObjectVariable,
+    RoomSessionPresentEvent
+} from '@octane/renderer';
 import { useRef, useState } from 'react';
 import { GetRoomSession, IsAnyRoomController, ProductTypeEnum } from '../../../../api';
 import { useOctaneEvent } from '../../../events';

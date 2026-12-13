@@ -1,9 +1,9 @@
 import { RoomDataParser } from '@octane/renderer';
 import { FC, MouseEvent, useRef } from 'react';
 import { LocalizeText } from '../../../../api';
-import { useNavigatorRoomInfoPopupStore } from '../../../../hooks';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { useNavigatorRoomInfoPopupStore } from '../../../../hooks';
 
 interface NavigatorSearchResultItemInfoViewProps {
     roomData: RoomDataParser;

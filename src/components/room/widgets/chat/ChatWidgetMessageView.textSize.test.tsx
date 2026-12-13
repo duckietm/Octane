@@ -30,8 +30,7 @@ vi.mock('../../../../hooks/session/useSessionSnapshots', () => ({
     useUserDataSnapshot: () => ({ userName: 'Viewer' })
 }));
 
-const textSizeOf = (container: HTMLElement) =>
-    container.querySelector<HTMLElement>('[style*="--chat-text-size"]')?.style.getPropertyValue('--chat-text-size');
+const textSizeOf = (container: HTMLElement) => container.querySelector<HTMLElement>('[style*="--chat-text-size"]')?.style.getPropertyValue('--chat-text-size');
 
 describe('ChatWidgetMessageView text size', () => {
     beforeEach(() => window.localStorage.clear());

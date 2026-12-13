@@ -2,11 +2,21 @@ import { CreateLinkEvent } from '@octane/renderer';
 import { FC } from 'react';
 import { attemptItemPlacement, CatalogPageName, LocalizeText, localizeWithFallback, ProductTypeEnum } from '../../../../api';
 import { isAccountRewardPresent } from '../../../../api/inventory/PresentCurrency';
-import { Button, Column, LayoutCurrencyIcon, LayoutGiftTagView, LayoutImage, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
+import {
+    Button,
+    Column,
+    LayoutCurrencyIcon,
+    LayoutGiftTagView,
+    LayoutImage,
+    OctaneCardContentView,
+    OctaneCardHeaderView,
+    OctaneCardView,
+    Text
+} from '../../../../common';
 import { useCatalogUiState, useFurniturePresentWidget, useInventoryFurni } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsBAir.css';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldGiftOpeningView } from './handheld/HandheldGiftOpeningView';
 
@@ -77,7 +87,12 @@ export const FurnitureGiftOpeningView: FC<{}> = (props) => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} className="octane-gift-opening octane-furni-gift-opening" theme="primary-slim">
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+                className="octane-gift-opening octane-furni-gift-opening"
+                theme="primary-slim"
+            >
                 <OctaneCardHeaderView
                     headerText={LocalizeText(
                         senderName ? 'widget.furni.present.window.title_from' : 'widget.furni.present.window.title',
@@ -95,7 +110,10 @@ export const FurnitureGiftOpeningView: FC<{}> = (props) => {
                                 <span className="octane-gift-banner__text">
                                     {trustedSender
                                         ? localizeWithFallback('gift.trusted.banner.text', 'This gift was sent to you by a staff member.')
-                                        : localizeWithFallback('gift.untrusted.banner.text', 'NEVER visit websites linked from gift messages. They are almost always scam sites that steal your account.')}
+                                        : localizeWithFallback(
+                                              'gift.untrusted.banner.text',
+                                              'NEVER visit websites linked from gift messages. They are almost always scam sites that steal your account.'
+                                          )}
                                 </span>
                             </div>
                             <div className="flex justify-center items-center overflow-auto">
@@ -131,16 +149,16 @@ export const FurnitureGiftOpeningView: FC<{}> = (props) => {
                                 </Column>
                                 <Column grow gap={1}>
                                     {!accountReward && (
-                                    <div className="flex gap-1">
-                                        {placedInRoom && (
-                                            <Button fullWidth onClick={null}>
-                                                {LocalizeText('widget.furni.present.put_in_inventory')}
+                                        <div className="flex gap-1">
+                                            {placedInRoom && (
+                                                <Button fullWidth onClick={null}>
+                                                    {LocalizeText('widget.furni.present.put_in_inventory')}
+                                                </Button>
+                                            )}
+                                            <Button fullWidth variant="success" onClick={(event) => place(placedItemId)}>
+                                                {LocalizeText(placedInRoom ? 'widget.furni.present.keep_in_room' : 'widget.furni.present.place_in_room')}
                                             </Button>
-                                        )}
-                                        <Button fullWidth variant="success" onClick={(event) => place(placedItemId)}>
-                                            {LocalizeText(placedInRoom ? 'widget.furni.present.keep_in_room' : 'widget.furni.present.place_in_room')}
-                                        </Button>
-                                    </div>
+                                        </div>
                                     )}
                                     {senderName && senderName.length && (
                                         <Button fullWidth onClick={giveGiftBack}>

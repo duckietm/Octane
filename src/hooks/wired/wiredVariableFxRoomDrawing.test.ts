@@ -47,9 +47,14 @@ describe('wiredVariableFxRoomDrawing grouping', () => {
         expect(groups[0].entityId).toBe(500);
     });
 
-    it("stacks as AIR does: higher stack order lowest, then the older fx, then the config id", () => {
+    it('stacks as AIR does: higher stack order lowest, then the older fx, then the config id', () => {
         const configs = { 7: config(7, 1), 8: config(8, 1, { stack_order: '5' }), 9: config(9, 1), 10: config(10, 1, { stack_order: '-1' }) };
-        const statuses = Object.fromEntries([entry(7, true, 100, 'user:20', 300), entry(8, true, 100, 'user:20', 900), entry(9, true, 100, 'user:20', 100), entry(10, true, 100)]);
+        const statuses = Object.fromEntries([
+            entry(7, true, 100, 'user:20', 300),
+            entry(8, true, 100, 'user:20', 900),
+            entry(9, true, 100, 'user:20', 100),
+            entry(10, true, 100)
+        ]);
 
         expect(groupWiredVariableFxStatuses(configs, statuses)[0].drawn.map((drawn) => drawn.config.configId)).toEqual([8, 9, 7, 10]);
     });
@@ -57,7 +62,15 @@ describe('wiredVariableFxRoomDrawing grouping', () => {
 
 const config2 = (configId: number, overrides: Record<string, unknown> = {}) => ({ ...config(configId, 1), ...overrides });
 
-const status2 = (configId: number, userEntity: boolean, entityId: number, value: number, shownAt: number | null = null, createdAt = 0, previousValue: number | null = null) => {
+const status2 = (
+    configId: number,
+    userEntity: boolean,
+    entityId: number,
+    value: number,
+    shownAt: number | null = null,
+    createdAt = 0,
+    previousValue: number | null = null
+) => {
     const key = `${configId}|user:20|${userEntity ? 'u' : 'f'}|${entityId}`;
 
     return {
@@ -70,7 +83,8 @@ const status2 = (configId: number, userEntity: boolean, entityId: number, value:
 };
 
 const setup = () => {
-    const calls: { roomId: number; objectId: number; category: number; entries: { key: string; visible: boolean; layer: number; visualizer: unknown }[] }[] = [];
+    const calls: { roomId: number; objectId: number; category: number; entries: { key: string; visible: boolean; layer: number; visualizer: unknown }[] }[] =
+        [];
     const present = new Set<string>(['20:100', '10:500']);
     const target = {
         setRoomObjectVariableFx: vi.fn((roomId: number, objectId: number, category: number, entries) => {

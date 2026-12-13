@@ -13,12 +13,10 @@ vi.mock('../../../../hooks', () => ({
     useGameCenter: () => ({ setInstructionsOpen: mocks.setInstructionsOpen })
 }));
 
-describe('SnowWarInstructionsView', () =>
-{
+describe('SnowWarInstructionsView', () => {
     afterEach(() => cleanup());
 
-    it('pages through the five AIR pages with wrap-around and closes on Back', () =>
-    {
+    it('pages through the five AIR pages with wrap-around and closes on Back', () => {
         render(<SnowWarInstructionsView />);
 
         expect(screen.getByText('Click on empty tiles to move.')).toBeTruthy();

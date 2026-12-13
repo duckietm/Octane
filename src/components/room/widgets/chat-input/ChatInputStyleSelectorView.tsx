@@ -1,9 +1,9 @@
 import { FC, useState } from 'react';
-import { Popover, PopoverContent, PopoverTrigger } from '../../../../common/FloatingPopover';
-import { CHAT_TEXT_SIZES, ChatTextSize, getChatTextSizeLabel, getStoredChatTextSize, setStoredChatTextSize } from './chatTextSize';
-import { BaseButton } from '../../../../common/BaseButton';
 import { localizeWithFallback } from '../../../../api';
+import { BaseButton } from '../../../../common/BaseButton';
+import { Popover, PopoverContent, PopoverTrigger } from '../../../../common/FloatingPopover';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { CHAT_TEXT_SIZES, ChatTextSize, getChatTextSizeLabel, getStoredChatTextSize, setStoredChatTextSize } from './chatTextSize';
 
 interface ChatInputStyleSelectorViewProps {
     chatStyleId: number;

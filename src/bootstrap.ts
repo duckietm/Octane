@@ -1,9 +1,9 @@
 import { GetConfiguration } from '@octane/renderer';
 import { takePasswordResetTokenFromUrl } from './api/auth/passwordReset';
 import { adoptLoginTokenFromUrl, confirmSignInFromLink, positiveIdFromSearch } from './api/auth/urlToken';
-import { CONFIGURATION_BASE_FILE, resolveConfigurationFiles } from './api/configuration/configurationFiles';
 import configurationDefaults from './api/configuration/configurationDefaults.json';
-import { derivePetConfig, DerivedPetConfig, PetDefinition } from './api/octane/PetData';
+import { CONFIGURATION_BASE_FILE, resolveConfigurationFiles } from './api/configuration/configurationFiles';
+import { DerivedPetConfig, derivePetConfig, PetDefinition } from './api/octane/PetData';
 import { parseJsonDocument, UiJsonMode } from './json/JsonDocumentParser';
 import { configFileUrl, getClientMode, installSecureFetch, setRekeyEndpoints } from './secure-assets';
 

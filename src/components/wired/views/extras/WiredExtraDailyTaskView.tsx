@@ -6,6 +6,10 @@ import { WiredExtraNamedCodeVariableView } from './WiredExtraNamedCodeVariableVi
 /** AIR's daily task variable (DailyTaskVariable): the variable's name and the task's code (100 characters, "1234.."). */
 export const WiredExtraDailyTaskView: FC<{}> = () => (
     <NativeTextTree>
-        <WiredExtraNamedCodeVariableView codeTitleKey="wiredfurni.params.variables.daily_task_name" maxCodeLength={DAILY_TASK_NAME_MAX_LENGTH} placeholder="1234.." />
+        <WiredExtraNamedCodeVariableView
+            codeTitleKey="wiredfurni.params.variables.daily_task_name"
+            maxCodeLength={DAILY_TASK_NAME_MAX_LENGTH}
+            placeholder="1234.."
+        />
     </NativeTextTree>
 );

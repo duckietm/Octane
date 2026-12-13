@@ -1,13 +1,19 @@
 import { FC, useEffect, useMemo, useState } from 'react';
-import { fromOfficialVariableTarget, LocalizeText, toOfficialVariableTarget, WiredFurniType, localizeWithFallback } from '../../../../api';
+import { fromOfficialVariableTarget, LocalizeText, localizeWithFallback, toOfficialVariableTarget, WiredFurniType } from '../../../../api';
 import contextVariableIcon from '../../../../assets/images/wired/var/icon_source_context_clean.png';
 import furniVariableIcon from '../../../../assets/images/wired/var/icon_source_furni.png';
 import globalVariableIcon from '../../../../assets/images/wired/var/icon_source_global.png';
 import userVariableIcon from '../../../../assets/images/wired/var/icon_source_user.png';
 import { Text } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
+import { Select } from '../../../../common/Select';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
 import { FURNI_SOURCES, sortWiredSourceOptions, USER_SOURCES, useAvailableUserSources, WiredSourceOption } from '../WiredSourcesSelector';
+import { normalizeWiredValueTarget, variableTokenFromId, WiredValueOrVariableField, wiredValueTargetKey } from '../WiredValueOrVariableField';
+import { readWiredVariableToken, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
 import { WiredVariablePicker } from '../WiredVariablePicker';
 import {
     createFallbackVariableEntry,
@@ -15,13 +21,7 @@ import {
     IWiredVariablePickerEntry,
     normalizeVariableTokenFromWire
 } from '../WiredVariablePickerData';
-import { normalizeWiredValueTarget, variableTokenFromId, WiredValueOrVariableField, wiredValueTargetKey } from '../WiredValueOrVariableField';
-import { readWiredVariableToken, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
-import { BaseButton } from '../../../../common/BaseButton';
-import { Radio } from '../../../../common/Radio';
-import { Select } from '../../../../common/Select';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 type VariableTargetType = 'user' | 'furni' | 'global' | 'context';
 
@@ -51,7 +51,14 @@ const TARGET_BUTTONS: Array<{ key: VariableTargetType; icon: string; disabled?: 
 ];
 
 const GLOBAL_SOURCE_OPTIONS: WiredSourceOption[] = [{ value: SOURCE_TRIGGER, label: 'wiredfurni.params.sources.global' }];
-const CONTEXT_SOURCE_OPTIONS: WiredSourceOption[] = [{ value: SOURCE_TRIGGER, get label() { return localizeWithFallback('octane.wired.current_execution', 'Current execution'); } }];
+const CONTEXT_SOURCE_OPTIONS: WiredSourceOption[] = [
+    {
+        value: SOURCE_TRIGGER,
+        get label() {
+            return localizeWithFallback('octane.wired.current_execution', 'Current execution');
+        }
+    }
+];
 const COMPARE_VALUE_OPTIONS = [COMPARE_VALUE_CREATED, COMPARE_VALUE_UPDATED];
 const COMPARISON_OPTIONS = [COMPARISON_LOWER_THAN, COMPARISON_HIGHER_THAN];
 const DURATION_UNITS = [0, 1, 2, 3, 4, 5, 6, 7];
@@ -123,24 +130,24 @@ export const WiredConditionVariableAgeMatchView: FC<{}> = () => {
     // Official layout: [target, comparison, useUpdate, durationHigh, durationLow, unit, fromVariable, durationTarget],
     // "variable\tdurationVariable" in the string, the furni and users in the official slots; the quantifier is the
     // base view's.
-    const { trigger = null, furniIds = [], setFurniIds = null, setIntParams = null, setStringParam = null, setSourceTypes = null, setVariableIds = null } = useWired(
-        'trigger',
-        'furniIds',
-        'setFurniIds',
-        'setIntParams',
-        'setStringParam',
-        'setSourceTypes',
-        'setVariableIds'
-    );
+    const {
+        trigger = null,
+        furniIds = [],
+        setFurniIds = null,
+        setIntParams = null,
+        setStringParam = null,
+        setSourceTypes = null,
+        setVariableIds = null
+    } = useWired('trigger', 'furniIds', 'setFurniIds', 'setIntParams', 'setStringParam', 'setSourceTypes', 'setVariableIds');
     const [fromVariable, setFromVariable] = useState(false);
     const [durationTarget, setDurationTarget] = useState(-10);
     const [durationToken, setDurationToken] = useState('');
-    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools(
-        'userVariableDefinitions',
-        'furniVariableDefinitions',
-        'roomVariableDefinitions',
-        'contextVariableDefinitions'
-    );
+    const {
+        userVariableDefinitions = [],
+        furniVariableDefinitions = [],
+        roomVariableDefinitions = [],
+        contextVariableDefinitions = []
+    } = useWiredTools('userVariableDefinitions', 'furniVariableDefinitions', 'roomVariableDefinitions', 'contextVariableDefinitions');
     const [targetType, setTargetType] = useState<VariableTargetType>('user');
     const [variableToken, setVariableToken] = useState('');
     const [compareValue, setCompareValue] = useState(COMPARE_VALUE_CREATED);
@@ -329,7 +336,12 @@ export const WiredConditionVariableAgeMatchView: FC<{}> = () => {
                         <div className="octane-wired__give-var-section-title">{LocalizeText('wiredfurni.params.variables.compare_value')}</div>
                         {COMPARE_VALUE_OPTIONS.map((value) => (
                             <label key={value} className="flex items-center gap-1">
-                                <Radio checked={compareValue === value} disabled={targetType === 'global' && value === COMPARE_VALUE_CREATED} name="wiredConditionVariableAgeCompareValue" onCheckedChange={ () => setCompareValue(value) } />
+                                <Radio
+                                    checked={compareValue === value}
+                                    disabled={targetType === 'global' && value === COMPARE_VALUE_CREATED}
+                                    name="wiredConditionVariableAgeCompareValue"
+                                    onCheckedChange={() => setCompareValue(value)}
+                                />
                                 <Text>{LocalizeText(`wiredfurni.params.variables.compare_value.${value}`)}</Text>
                             </label>
                         ))}
@@ -341,7 +353,7 @@ export const WiredConditionVariableAgeMatchView: FC<{}> = () => {
                         <div className="octane-wired__give-var-section-title">{LocalizeText('wiredfurni.params.comparison_selection')}</div>
                         {COMPARISON_OPTIONS.map((value) => (
                             <label key={value} className="flex items-center gap-1">
-                                <Radio checked={comparison === value} name="wiredConditionVariableAgeComparison" onCheckedChange={ () => setComparison(value) } />
+                                <Radio checked={comparison === value} name="wiredConditionVariableAgeComparison" onCheckedChange={() => setComparison(value)} />
                                 <Text>{LocalizeText(`wiredfurni.params.comparison.${value}`)}</Text>
                             </label>
                         ))}

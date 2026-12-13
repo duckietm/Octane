@@ -119,7 +119,9 @@ describe('RewardTrackAnimatedColor', () => {
 
         color.update(150);
         // 0xEB->0x71, 0xA6->0xAF, 0x0C->0x24 halfway
-        expect(color.value).toBe((Math.round(0xeb + (0x71 - 0xeb) / 2) << 16) | (Math.round(0xa6 + (0xaf - 0xa6) / 2) << 8) | Math.round(0x0c + (0x24 - 0x0c) / 2));
+        expect(color.value).toBe(
+            (Math.round(0xeb + (0x71 - 0xeb) / 2) << 16) | (Math.round(0xa6 + (0xaf - 0xa6) / 2) << 8) | Math.round(0x0c + (0x24 - 0x0c) / 2)
+        );
 
         color.update(300);
         expect(color.value).toBe(REWARD_TRACK_BAR_COMPLETE_COLOR);

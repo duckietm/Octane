@@ -40,7 +40,12 @@ export const ChatInputMentionSelectorView: FC<ChatInputMentionSelectorViewProps>
                     <span className="chat-input-mention-popover-header-dot" aria-hidden />
                     <span>{localizeWithFallback('mentions.selector.title', '@ Mention')}</span>
                 </div>
-                <div ref={listRef} className="chat-input-mention-popover-list has-classic-scrollbar" role="listbox" aria-label={localizeWithFallback('mentions.selector.title', '@ Mention')}>
+                <div
+                    ref={listRef}
+                    className="chat-input-mention-popover-list has-classic-scrollbar"
+                    role="listbox"
+                    aria-label={localizeWithFallback('mentions.selector.title', '@ Mention')}
+                >
                     {suggestions.map((suggestion, index) => {
                         const isSelected = index === selectedIndex;
                         const rowClass = ['chat-input-mention-row', isSelected ? 'is-selected' : ''].filter(Boolean).join(' ');
@@ -70,7 +75,9 @@ export const ChatInputMentionSelectorView: FC<ChatInputMentionSelectorViewProps>
                                     {suggestion.description && <span className="chat-input-mention-row-desc">{suggestion.description}</span>}
                                 </div>
                                 <span className={`chat-input-mention-row-kind ${suggestion.kind === 'alias' ? 'is-alias' : ''}`}>
-                                    {suggestion.kind === 'alias' ? localizeWithFallback('mentions.selector.kind.alias', 'Broadcast') : localizeWithFallback('mentions.selector.kind.user', 'User')}
+                                    {suggestion.kind === 'alias'
+                                        ? localizeWithFallback('mentions.selector.kind.alias', 'Broadcast')
+                                        : localizeWithFallback('mentions.selector.kind.user', 'User')}
                                 </span>
                             </div>
                         );

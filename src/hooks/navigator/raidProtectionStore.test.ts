@@ -18,12 +18,10 @@ const settings = (roomId: number, patch: Partial<IRaidProtectionSettings> = {}):
 
 const store = () => useRaidProtectionStore.getState();
 
-describe('raid protection controller state (AIR RaidProtectionSettingsController)', () =>
-{
+describe('raid protection controller state (AIR RaidProtectionSettingsController)', () => {
     beforeEach(() => store().reset());
 
-    it('keeps the capability of the current room only', () =>
-    {
+    it('keeps the capability of the current room only', () => {
         store().receiveCapability(5, true);
         expect(store().manageableRoomId).toBe(5);
 
@@ -34,8 +32,7 @@ describe('raid protection controller state (AIR RaidProtectionSettingsController
         expect(store().manageableRoomId).toBe(0);
     });
 
-    it('requests once per open, and only for a manageable current room', () =>
-    {
+    it('requests once per open, and only for a manageable current room', () => {
         expect(store().request(5, true)).toBe(false);
 
         store().receiveCapability(5, true);
@@ -44,8 +41,7 @@ describe('raid protection controller state (AIR RaidProtectionSettingsController
         expect(store().request(5, true)).toBe(false);
     });
 
-    it('opens the window on the requested settings and follows later pushes', () =>
-    {
+    it('opens the window on the requested settings and follows later pushes', () => {
         store().receiveCapability(5, true);
         store().request(5, true);
         store().receiveSettings(settings(5), true);
@@ -58,14 +54,12 @@ describe('raid protection controller state (AIR RaidProtectionSettingsController
         expect(store().visibleRoomId).toBe(5);
     });
 
-    it('ignores settings of a room the viewer may not manage', () =>
-    {
+    it('ignores settings of a room the viewer may not manage', () => {
         store().receiveSettings(settings(5), true);
         expect(store().settings).toBeNull();
     });
 
-    it('closes on a saved result and stays open on a refused one', () =>
-    {
+    it('closes on a saved result and stays open on a refused one', () => {
         store().receiveCapability(5, true);
         store().request(5, true);
         store().receiveSettings(settings(5), true);
@@ -83,8 +77,7 @@ describe('raid protection controller state (AIR RaidProtectionSettingsController
         expect(store().settings?.enabled).toBe(true);
     });
 
-    it('drops a room when its session ends and hides the window when another starts', () =>
-    {
+    it('drops a room when its session ends and hides the window when another starts', () => {
         store().receiveCapability(5, true);
         store().request(5, true);
         store().receiveSettings(settings(5), true);

@@ -11,11 +11,11 @@ import {
     WiredTradeCompletedEvent,
     WiredTradeItemsEvent,
     WiredTradeOfferItemsComposer,
-    WiredTradeOpenEvent,
+    WiredTradeOpenEvent
 } from '@octane/renderer';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { localizeWithFallback, SendMessageComposer, wiredTradeInitialSecondsLeft } from '../../api';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
+import { localizeWithFallback, SendMessageComposer, wiredTradeInitialSecondsLeft } from '../../api';
 import { useMessageEvent } from '../events';
 import { useNotificationActions } from '../notification';
 import { useInventoryFurni } from './useInventoryFurni';
@@ -121,9 +121,9 @@ const useWiredTradingState = () => {
 
         // A changed table or requirements that stop being met take back an acceptance that has not been confirmed.
         if (!sameItems(offeredItems, nextOffered) || !parser.canAccept) {
-            setState((current) => (current === WIRED_TRADING_STATE_COUNTDOWN || current === WIRED_TRADING_STATE_CONFIRMING)
-                ? WIRED_TRADING_STATE_ADDING_ITEMS
-                : current);
+            setState((current) =>
+                current === WIRED_TRADING_STATE_COUNTDOWN || current === WIRED_TRADING_STATE_CONFIRMING ? WIRED_TRADING_STATE_ADDING_ITEMS : current
+            );
             setCountdown(0);
         }
 
@@ -145,14 +145,11 @@ const useWiredTradingState = () => {
         if (parser.failureId === WIRED_TRADE_FAILURE_SILENT || !simpleAlert) return;
 
         simpleAlert(
-            localizeWithFallback(
-                `wired_transactions.notification.fail.${ parser.failureId }`,
-                'The transaction could not be completed.',
-            ),
+            localizeWithFallback(`wired_transactions.notification.fail.${parser.failureId}`, 'The transaction could not be completed.'),
             null,
             null,
             null,
-            localizeWithFallback('wired_transactions.notification.fail.popup.title', 'Transaction failed'),
+            localizeWithFallback('wired_transactions.notification.fail.popup.title', 'Transaction failed')
         );
     });
 
@@ -213,17 +210,23 @@ const useWiredTradingState = () => {
         return () => window.clearTimeout(handle);
     }, [state, countdown]);
 
-    const offerItems = useCallback((itemIds: number[]) => {
-        if (!itemIds.length || state !== WIRED_TRADING_STATE_ADDING_ITEMS) return;
+    const offerItems = useCallback(
+        (itemIds: number[]) => {
+            if (!itemIds.length || state !== WIRED_TRADING_STATE_ADDING_ITEMS) return;
 
-        SendMessageComposer(new WiredTradeOfferItemsComposer(false, ...itemIds));
-    }, [state]);
+            SendMessageComposer(new WiredTradeOfferItemsComposer(false, ...itemIds));
+        },
+        [state]
+    );
 
-    const withdrawItem = useCallback((itemId: number) => {
-        if (state !== WIRED_TRADING_STATE_ADDING_ITEMS) return;
+    const withdrawItem = useCallback(
+        (itemId: number) => {
+            if (state !== WIRED_TRADING_STATE_ADDING_ITEMS) return;
 
-        SendMessageComposer(new WiredTradeOfferItemsComposer(true, itemId));
-    }, [state]);
+            SendMessageComposer(new WiredTradeOfferItemsComposer(true, itemId));
+        },
+        [state]
+    );
 
     /** Accept (609 false) while adding items, confirm (609 true) once the countdown has run out. */
     const progress = useCallback(() => {
@@ -272,7 +275,7 @@ const useWiredTradingState = () => {
         offerItems,
         withdrawItem,
         progress,
-        cancel,
+        cancel
     };
 };
 

@@ -21,7 +21,8 @@ export const AvatarEditorPaletteSetItem: FC<
     return (
         <NativeTextTree>
             <ToggleButton
-                type="button" pressed={isSelected}
+                type="button"
+                pressed={isSelected}
                 className={`avatar-editor-palette-item${isSelected ? ' is-selected' : ''}${isLocked ? ' is-locked' : ''}${className ? ` ${className}` : ''}`}
                 style={style as CSSProperties}
                 {...(rest as Record<string, unknown>)}

@@ -64,7 +64,14 @@ export const clampPlacement = (image: Size, frame: Size, placement: ProfileImage
 };
 
 /** Zooms around a frame point (the pointer, or the centre), so that point stays where it is. */
-export const zoomPlacement = (image: Size, frame: Size, placement: ProfileImagePlacement, scale: number, anchorX = frame.width / 2, anchorY = frame.height / 2): ProfileImagePlacement => {
+export const zoomPlacement = (
+    image: Size,
+    frame: Size,
+    placement: ProfileImagePlacement,
+    scale: number,
+    anchorX = frame.width / 2,
+    anchorY = frame.height / 2
+): ProfileImagePlacement => {
     const ratio = scale / placement.scale;
 
     return clampPlacement(image, frame, {
@@ -111,7 +118,14 @@ export interface DrawOptions {
  * Draws the picture into a frame-sized canvas. Where it leaves empty bands they are filled with a
  * blurred, enlarged copy of the same picture, so a small or narrow picture still looks finished.
  */
-export const drawProfileImage = (context: CanvasRenderingContext2D, image: CanvasImageSource, size: Size, frame: Size, placement: ProfileImagePlacement, options: DrawOptions): void => {
+export const drawProfileImage = (
+    context: CanvasRenderingContext2D,
+    image: CanvasImageSource,
+    size: Size,
+    frame: Size,
+    placement: ProfileImagePlacement,
+    options: DrawOptions
+): void => {
     context.save();
     context.clearRect(0, 0, frame.width, frame.height);
 

@@ -75,7 +75,10 @@ export const serializeGlobalPlaceholder = (form: IGlobalPlaceholderForm): { intP
     const name = normalizeGlobalPlaceholderName(form.name);
 
     if (form.mode === GLOBAL_PLACEHOLDER_FROM_ANOTHER_ROOM) {
-        return { intParams: [GLOBAL_PLACEHOLDER_FROM_ANOTHER_ROOM, 0, Math.max(0, form.roomId)], stringParam: `${name}\t${normalizeGlobalPlaceholderName(form.placeholderName)}` };
+        return {
+            intParams: [GLOBAL_PLACEHOLDER_FROM_ANOTHER_ROOM, 0, Math.max(0, form.roomId)],
+            stringParam: `${name}\t${normalizeGlobalPlaceholderName(form.placeholderName)}`
+        };
     }
 
     return { intParams: [GLOBAL_PLACEHOLDER_FROM_VALUE, 0, 0], stringParam: `${name}\t${normalizeGlobalPlaceholderValue(form.value)}` };

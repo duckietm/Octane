@@ -1,14 +1,14 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Slider, Text } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
 import { normalizeWiredComparison, WIRED_CMP_GREATER_EQUAL, WiredComparisonOperator } from '../WiredComparisonOperator';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 import { WiredConditionQuantifierSection } from './WiredConditionQuantifierSection';
-import { Radio } from '../../../../common/Radio';
-import { BaseButton } from '../../../../common/BaseButton';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 // 0 is the triggering user's team, as officially.
 const TEAM_OPTIONS = [0, 1, 2, 3, 4];
@@ -83,11 +83,7 @@ export const WiredConditionTeamHasScoreView: FC<WiredConditionTeamHasScoreViewPr
     };
 
     const save = () => {
-        setIntParams(
-            scoped
-                ? [team, clampScore(score, ceiling), comparison, userSource]
-                : [team, comparison, clampScore(score, ceiling), userSource]
-        );
+        setIntParams(scoped ? [team, clampScore(score, ceiling), comparison, userSource] : [team, comparison, clampScore(score, ceiling), userSource]);
     };
 
     return (
@@ -120,7 +116,12 @@ export const WiredConditionTeamHasScoreView: FC<WiredConditionTeamHasScoreViewPr
                             {TEAM_OPTIONS.map((value) => {
                                 return (
                                     <div key={value} className="flex items-center gap-1">
-                                        <Radio checked={team === value} id={`teamHasScore${value}`} name="teamHasScore" onCheckedChange={() => setTeam(value)} />
+                                        <Radio
+                                            checked={team === value}
+                                            id={`teamHasScore${value}`}
+                                            name="teamHasScore"
+                                            onCheckedChange={() => setTeam(value)}
+                                        />
                                         <Text>{LocalizeText(value === 0 ? 'wiredfurni.params.team.triggerer' : `wiredfurni.params.team.${value}`)}</Text>
                                     </div>
                                 );
@@ -131,7 +132,12 @@ export const WiredConditionTeamHasScoreView: FC<WiredConditionTeamHasScoreViewPr
                             {COMPARISON_OPTIONS.map((value) => {
                                 return (
                                     <div key={value} className="flex items-center gap-1">
-                                        <Radio checked={comparison === value} id={`teamScoreComparison${value}`} name="teamScoreComparison" onCheckedChange={() => setComparison(value)} />
+                                        <Radio
+                                            checked={comparison === value}
+                                            id={`teamScoreComparison${value}`}
+                                            name="teamScoreComparison"
+                                            onCheckedChange={() => setComparison(value)}
+                                        />
                                         <Text>{LocalizeText(`wiredfurni.params.comparison.${value}`)}</Text>
                                     </div>
                                 );

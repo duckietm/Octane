@@ -2,11 +2,11 @@ import { RoomSettingsComposer, UpdateHomeRoomMessageComposer } from '@octane/ren
 import { FC } from 'react';
 import { FriendlyTime, GetConfigurationValue, GetGroupInformation, GetUserProfile, LocalizeText, ReportType, SendMessageComposer } from '../../../../api';
 import { LayoutBadgeImageView, LayoutRoomThumbnailView, UserProfileIconView } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { InlineDialog } from '../../../../common/InlineDialog';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useHelp, useNavigatorData, useNavigatorFavourite, useNavigatorRoomInfoPopupStore, useNavigatorUiStore, useUserDataSnapshot } from '../../../../hooks';
 import { classNames } from '../../../../layout';
-import { InlineDialog } from '../../../../common/InlineDialog';
-import { BaseButton } from '../../../../common/BaseButton';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const getTradeModeText = (tradeMode: number) => {
     switch (tradeMode) {

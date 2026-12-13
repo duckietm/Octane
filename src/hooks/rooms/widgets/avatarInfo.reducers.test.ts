@@ -137,7 +137,7 @@ describe('applyUserFigureUpdate', () => {
         expect(next.borderId).toBe(6);
     });
 
-    it('carries the profile picture pose on a live update, today\'s look when the event has none', () => {
+    it("carries the profile picture pose on a live update, today's look when the event has none", () => {
         const state = buildAvatarInfoUser({ roomIndex: 3 });
 
         const posed = applyUserFigureUpdate(state, { roomIndex: 3, avatarDirection: 6, avatarOffsetX: -4, avatarOffsetY: 7 } as any) as AvatarInfoUser;

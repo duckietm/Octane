@@ -1,14 +1,12 @@
 import { FC, useMemo, useState } from 'react';
-import {
-    createVariablesWebApiClient,
-    ExplorerConnection,
-    explorerErrorMessage,
-    GetWebApiHotels,
-    localizeWithFallback,
-    WebApiVariable
-} from '../../api';
+import { createVariablesWebApiClient, ExplorerConnection, explorerErrorMessage, GetWebApiHotels, localizeWithFallback, WebApiVariable } from '../../api';
+import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { Button, DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../common';
-import { WiredVariablesTabView } from '../wired-tools/WiredVariablesTabView';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { Select } from '../../common/Select';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { WiredVariablesTabView, WiredVariablesTabViewProps } from '../wired-tools/WiredVariablesTabView';
+import { HandheldVariablesExplorerMain } from './HandheldVariablesExplorerViews';
 import {
     EXPLORER_LOOKUP_KINDS,
     EXPLORER_VARIABLE_ELEMENTS,
@@ -21,14 +19,8 @@ import {
     variableProperties
 } from './VariablesExplorer.helpers';
 import { VariablesExplorerBulkDeleteView } from './VariablesExplorerBulkDeleteView';
-import { VariablesExplorerHolderView } from './VariablesExplorerHolderView';
 import { VariablesExplorerHoldersView } from './VariablesExplorerHoldersView';
-import { Select } from '../../common/Select';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
-import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
-import { WiredVariablesTabViewProps } from '../wired-tools/WiredVariablesTabView';
-import { HandheldVariablesExplorerMain } from './HandheldVariablesExplorerViews';
+import { VariablesExplorerHolderView } from './VariablesExplorerHolderView';
 
 export interface VariablesExplorerMainViewProps {
     connection: ExplorerConnection;
@@ -203,7 +195,8 @@ export const VariablesExplorerMainView: FC<VariablesExplorerMainViewProps> = ({ 
     return (
         <NativeTextTree>
             <>
-                <OctaneCardView handheldScale={HANDHELD_MIN_FRAME_SCALE}
+                <OctaneCardView
+                    handheldScale={HANDHELD_MIN_FRAME_SCALE}
                     className="min-w-[560px] max-w-[560px] octane-variables-explorer-window"
                     theme="primary-slim"
                     uniqueKey="variables-explorer"
@@ -211,7 +204,10 @@ export const VariablesExplorerMainView: FC<VariablesExplorerMainViewProps> = ({ 
                     offsetLeft={120}
                     offsetTop={60}
                 >
-                    <OctaneCardHeaderView headerText={localizeWithFallback('wiredmenu.variables_explorer.title', 'Variables Explorer')} onCloseClick={onClose} />
+                    <OctaneCardHeaderView
+                        headerText={localizeWithFallback('wiredmenu.variables_explorer.title', 'Variables Explorer')}
+                        onCloseClick={onClose}
+                    />
                     <OctaneCardContentView className="text-black bg-[#e9e6d9]" gap={2}>
                         <div className="mx-3 mt-3 rounded border border-[#c8c2b2] bg-white px-3 py-2 flex items-center justify-between gap-3 text-[12px]">
                             <div className="flex flex-col min-w-0">

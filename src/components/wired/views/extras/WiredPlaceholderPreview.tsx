@@ -1,6 +1,6 @@
 import { FC, useEffect, useState } from 'react';
-import { Text } from '../../../../common';
 import { SanitizeHtml } from '../../../../api';
+import { Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 

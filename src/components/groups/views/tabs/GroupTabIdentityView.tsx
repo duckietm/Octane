@@ -2,9 +2,9 @@ import { CreateLinkEvent, GroupSaveInformationComposer } from '@octane/renderer'
 import { Dispatch, FC, SetStateAction, useCallback, useEffect, useState } from 'react';
 import { GetGroupMembers, IGroupData, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { LayoutBadgeImageView } from '../../../../common';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { useGroupAlert } from '../GroupNativeAlertView';
 import { flatText, GroupBox, GroupDropMenu, GroupInput, GroupText } from '../GroupNativeLayout';
-import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldGroupIdentityView } from '../handheld/HandheldGroupTabViews';
 
 interface GroupTabIdentityViewProps {
@@ -28,16 +28,15 @@ export const GroupTabIdentityView: FC<GroupTabIdentityViewProps> = (props) => {
 
     const saveIdentity = useCallback(() => {
         if (!groupData) return false;
-        if (isCreator && (!groupName.length || groupHomeroomId <= 0))
-        {
+        if (isCreator && (!groupName.length || groupHomeroomId <= 0)) {
             showAlert({ title: LocalizeText('group.edit.error.title'), message: LocalizeText('group.edit.error.no.name.or.room.selected') });
             return false;
         }
-        if (groupName.length > 30 || groupDescription.length >= 255)
-        {
-            const message = groupName.length > 30
-                ? localizeWithFallback('group.edit.error.name.length', 'Group names can contain up to 30 characters.')
-                : localizeWithFallback('group.edit.error.desc.length', 'Group descriptions can contain up to 254 characters.');
+        if (groupName.length > 30 || groupDescription.length >= 255) {
+            const message =
+                groupName.length > 30
+                    ? localizeWithFallback('group.edit.error.name.length', 'Group names can contain up to 30 characters.')
+                    : localizeWithFallback('group.edit.error.desc.length', 'Group descriptions can contain up to 254 characters.');
             showAlert({ title: LocalizeText('group.edit.error.title'), message: message });
             return false;
         }
@@ -64,7 +63,7 @@ export const GroupTabIdentityView: FC<GroupTabIdentityViewProps> = (props) => {
         }
 
         SendMessageComposer(new GroupSaveInformationComposer(groupData.groupId, groupName, groupDescription || ''));
-        setGroupData(prevValue => ({ ...prevValue, groupName, groupDescription }));
+        setGroupData((prevValue) => ({ ...prevValue, groupName, groupDescription }));
 
         return true;
     }, [groupData, groupName, groupDescription, groupHomeroomId, setGroupData, showAlert, isCreator]);
@@ -110,7 +109,11 @@ export const GroupTabIdentityView: FC<GroupTabIdentityViewProps> = (props) => {
                     <GroupBox height={94} kind="white" width={94} x={17} y={11}>
                         <GroupBox height={86} kind="tan" width={86} x={4} y={4} />
                         <div className="octane-group-native__badge" style={{ left: 27, top: 27 }}>
-                            <LayoutBadgeImageView badgeCode={groupData.groupBadgeParts.map((part) => part.previewCode || '').join('')} isGroup={true} isPreview={true} />
+                            <LayoutBadgeImageView
+                                badgeCode={groupData.groupBadgeParts.map((part) => part.previewCode || '').join('')}
+                                isGroup={true}
+                                isPreview={true}
+                            />
                         </div>
                     </GroupBox>
                     <GroupText
@@ -129,23 +132,53 @@ export const GroupTabIdentityView: FC<GroupTabIdentityViewProps> = (props) => {
                 </>
             )}
             <GroupText overrides={flatText(13, { bold: true })} text={LocalizeText('group.edit.name')} width={107} x={126} y={-8} />
-            <GroupInput height={26} label={LocalizeText('group.edit.name')} maxLength={29} value={groupName} width={247} x={126} y={14} onChange={setGroupName} />
+            <GroupInput
+                height={26}
+                label={LocalizeText('group.edit.name')}
+                maxLength={29}
+                value={groupName}
+                width={247}
+                x={126}
+                y={14}
+                onChange={setGroupName}
+            />
             <GroupText overrides={flatText(13, { bold: true })} text={LocalizeText('group.edit.desc')} width={100} x={126} y={52} />
-            <GroupInput height={80} label={LocalizeText('group.edit.desc')} maxLength={254} multiline value={groupDescription} width={247} x={126} y={74} onChange={setGroupDescription} />
+            <GroupInput
+                height={80}
+                label={LocalizeText('group.edit.desc')}
+                maxLength={254}
+                multiline
+                value={groupDescription}
+                width={247}
+                x={126}
+                y={74}
+                onChange={setGroupDescription}
+            />
             {isCreator && (
                 <>
                     <GroupText overrides={flatText(13, { bold: true })} text={LocalizeText('group.edit.base')} width={101} x={126} y={166} />
                     <GroupDropMenu
                         height={26}
                         label={LocalizeText('group.edit.base')}
-                        options={[{ value: -1, label: LocalizeText('group.edit.base.select.room') }, ...(availableRooms ?? []).map((room) => ({ value: room.id, label: room.name }))]}
+                        options={[
+                            { value: -1, label: LocalizeText('group.edit.base.select.room') },
+                            ...(availableRooms ?? []).map((room) => ({ value: room.id, label: room.name }))
+                        ]}
                         value={groupHomeroomId > 0 ? groupHomeroomId : -1}
                         width={247}
                         x={126}
                         y={188}
                         onSelect={(value) => setGroupHomeroomId(value)}
                     />
-                    <GroupText height={38} overrides={{ size: 13, italic: true }} wrap text={LocalizeText('group.edit.base.warning')} width={247} x={126} y={214} />
+                    <GroupText
+                        height={38}
+                        overrides={{ size: 13, italic: true }}
+                        wrap
+                        text={LocalizeText('group.edit.base.warning')}
+                        width={247}
+                        x={126}
+                        y={214}
+                    />
                     <GroupText
                         className="is-link"
                         height={38}

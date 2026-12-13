@@ -25,19 +25,16 @@ const OFFICIAL: Record<string, number> = {
     REMOTE_SELECTOR: 19
 };
 
-describe('WiredSelectorLayoutCode', () =>
-{
-    it('uses the official selector codes', () =>
-    {
-        for(const [ name, code ] of Object.entries(OFFICIAL)) expect((WiredSelectorLayoutCode as unknown as Record<string, number>)[name], name).toBe(code);
+describe('WiredSelectorLayoutCode', () => {
+    it('uses the official selector codes', () => {
+        for (const [name, code] of Object.entries(OFFICIAL)) expect((WiredSelectorLayoutCode as unknown as Record<string, number>)[name], name).toBe(code);
     });
 
-    it('keeps our own selectors at 1000 and up, every code once', () =>
-    {
+    it('keeps our own selectors at 1000 and up, every code once', () => {
         const codes = Object.values(WiredSelectorLayoutCode as unknown as Record<string, number>);
-        const custom = codes.filter(code => !Object.values(OFFICIAL).includes(code));
+        const custom = codes.filter((code) => !Object.values(OFFICIAL).includes(code));
 
-        expect(custom.every(code => code >= 1000)).toBe(true);
+        expect(custom.every((code) => code >= 1000)).toBe(true);
         expect(new Set(codes).size).toBe(codes.length);
     });
 });

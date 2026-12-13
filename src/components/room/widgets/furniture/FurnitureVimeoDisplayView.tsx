@@ -1,11 +1,11 @@
 import { FC, KeyboardEvent, useState } from 'react';
 import { localizeWithFallback } from '../../../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useFurnitureVimeoWidget } from '../../../../hooks';
-import { sanitizeVimeoVideoIdInput, vimeoPlayerUrl } from '../../../../hooks/rooms/widgets/furniture/useFurnitureVimeoWidget.helpers';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { sanitizeVimeoVideoIdInput, vimeoPlayerUrl } from '../../../../hooks/rooms/widgets/furniture/useFurnitureVimeoWidget.helpers';
 import { HandheldVimeoDisplayView } from './handheld/HandheldVideoViews';
 
 /**
@@ -71,7 +71,14 @@ const VimeoViewer: FC<VimeoViewerProps> = ({ videoId, canEdit, onClose, onSave }
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} classNames={['octane-vimeo-viewer']} frameStyle={3} isResizable={false} theme="primary-slim" uniqueKey="vimeo-viewer">
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                classNames={['octane-vimeo-viewer']}
+                frameStyle={3}
+                isResizable={false}
+                theme="primary-slim"
+                uniqueKey="vimeo-viewer"
+            >
                 <OctaneCardHeaderView headerText={localizeWithFallback('widget.furni.vimeo_viewer.title', 'Vimeo Display')} onCloseClick={onClose} />
                 <div className="octane-vimeo-viewer-content">
                     <div className="octane-vimeo-viewer-background" data-testid="vimeo-video-background">

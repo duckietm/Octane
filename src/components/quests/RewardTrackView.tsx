@@ -565,11 +565,7 @@ export const RewardTrackView: FC<{}> = () => {
                                     <div className="octane-reward-track-cutout">
                                         <span className="octane-reward-track-bulge" />
                                         <div className="octane-reward-track-profile">
-                                            <LayoutAvatarImageView
-                                                figure={figure}
-                                                direction={2}
-                                                className="octane-reward-track-avatar"
-                                            />
+                                            <LayoutAvatarImageView figure={figure} direction={2} className="octane-reward-track-avatar" />
                                             <div className="octane-reward-track-info">
                                                 {canCopyIds ? (
                                                     <BaseButton

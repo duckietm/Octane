@@ -20,7 +20,13 @@ export interface WiredCreatorToolsLinksOptions {
  * The links that open the Wired creator tools: our own `wired-tools/...` (show, open, hide, toggle, invalid,
  * inspection/furni|user, logs, selfdonation, tab) and the official `wiredmenu/...` ones, which are translated to ours.
  */
-export const useWiredCreatorToolsLinks = ({ canInspect, refreshSelectedFurni, refreshSelectedUser, simpleAlert, setPendingVariableName }: WiredCreatorToolsLinksOptions) => {
+export const useWiredCreatorToolsLinks = ({
+    canInspect,
+    refreshSelectedFurni,
+    refreshSelectedUser,
+    simpleAlert,
+    setPendingVariableName
+}: WiredCreatorToolsLinksOptions) => {
     const setIsVisible = useWiredCreatorToolsUiStore((s) => s.setIsVisible);
     const setActiveTab = useWiredCreatorToolsUiStore((s) => s.setActiveTab);
     const setInspectionType = useWiredCreatorToolsUiStore((s) => s.setInspectionType);

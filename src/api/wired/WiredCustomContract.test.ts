@@ -25,7 +25,11 @@ describe('WiredCustomContract (AIR class_4234)', () => {
             token: ''
         });
         // A variable amount shows the value 1 next to the variable; an element that is off shows 1 and no variable.
-        expect(readCustomContractElement([0, 0, 0, 0, 0, 1, 0, 1, 50, -10], 5, 'custom:9')).toMatchObject({ fromVariable: true, literal: '1', token: 'custom:9' });
+        expect(readCustomContractElement([0, 0, 0, 0, 0, 1, 0, 1, 50, -10], 5, 'custom:9')).toMatchObject({
+            fromVariable: true,
+            literal: '1',
+            token: 'custom:9'
+        });
         expect(readCustomContractElement([0, 0, 1, 50, -10], 0, 'custom:9')).toMatchObject({ enabled: false, fromVariable: false, literal: '1', token: '' });
     });
 

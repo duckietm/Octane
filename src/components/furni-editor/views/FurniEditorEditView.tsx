@@ -1,28 +1,41 @@
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { Button, Flex, Text } from '../../../common';
+import { BaseButton } from '../../../common/BaseButton';
+import { NumberInput } from '../../../common/NumberInput';
+import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { SuggestInput } from '../../../common/SuggestInput';
+import { TabBar, TabBarTab } from '../../../common/TabBar';
+import { ToggleButton } from '../../../common/ToggleButton';
+import { Hint } from '../../../common/Tooltip';
 import { CatalogRef, FurniDetail, FurniItem } from '../../../hooks/furni-editor';
-import { readAssetStateCount } from '../furniAssetStates';
 import { AssetPresence, AssetPresenceReport, checkAssetPresence } from '../furniAssetPresence';
+import { readAssetStateCount } from '../furniAssetStates';
 import {
-    Suggestion,
     expectationsForType,
     multiheightMismatch,
-    relateRows,
     RelatedRow,
+    relateRows,
+    Suggestion,
     spriteIdMismatch,
     suggestFromFurnidata,
     suggestFromSiblings,
     suggestInteractionType
 } from '../furniEditorSuggestions';
-import { NumberInput } from '../../../common/NumberInput';
-import { TabBar, TabBarTab } from '../../../common/TabBar';
-import { BaseButton } from '../../../common/BaseButton';
-import { SuggestInput } from '../../../common/SuggestInput';
-import { ToggleButton } from '../../../common/ToggleButton';
-import { Hint } from '../../../common/Tooltip';
-import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { editableForm, EditField, EditForm, FIELD_GROUP, FIELD_LABELS, formatPrice, formatValue, GroupId, GROUPS, JUMP_FIELD_LABELS, PERM_GROUPS, validateForm } from './FurniEditorEditForm';
+import {
+    EditField,
+    EditForm,
+    editableForm,
+    FIELD_GROUP,
+    FIELD_LABELS,
+    formatPrice,
+    formatValue,
+    GROUPS,
+    GroupId,
+    JUMP_FIELD_LABELS,
+    PERM_GROUPS,
+    validateForm
+} from './FurniEditorEditForm';
 import { ConfirmModal, CopyValue, FurniPreview, InteractionTypePicker, Section, Tip } from './FurniEditorEditParts';
 
 interface FurniEditorEditViewProps {
@@ -393,27 +406,32 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
     // "was X" next to a changed field's label: one click puts the stored value back.
     const revert = (field: EditField) =>
         isChanged(field) && (
-            <Hint content={localizeWithFallback('octane.furni_editor.put_the_stored_value_back', 'Put the stored value back')}><BaseButton
-                type="button"
-                onClick={() => setField(field, stored[field])}
-                aria-label={`Revert ${FIELD_LABELS[field]}`}
-                className="ml-auto inline-flex items-center gap-0.5 text-[9px] font-normal text-amber-600 hover:text-amber-800 transition"
-            >
-                <span aria-hidden="true">↺</span> was {formatValue(stored[field])}
-            </BaseButton></Hint>
+            <Hint content={localizeWithFallback('octane.furni_editor.put_the_stored_value_back', 'Put the stored value back')}>
+                <BaseButton
+                    type="button"
+                    onClick={() => setField(field, stored[field])}
+                    aria-label={`Revert ${FIELD_LABELS[field]}`}
+                    className="ml-auto inline-flex items-center gap-0.5 text-[9px] font-normal text-amber-600 hover:text-amber-800 transition"
+                >
+                    <span aria-hidden="true">↺</span> was {formatValue(stored[field])}
+                </BaseButton>
+            </Hint>
         );
 
     const chipClass = 'mt-1 inline-flex items-center gap-1 text-[10px] font-medium rounded-md px-2 py-0.5 transition';
     const suggestionChip = (s: Suggestion) => (
-        <Hint key={`${s.field}:${String(s.value)}`} content={s.reason}><BaseButton
-            type="button"
-            onClick={() => applySuggestion(s)}
-            aria-label={`Apply ${FIELD_LABELS[s.field]} ${formatValue(s.value)}`}
-            className={`${chipClass} text-primary bg-primary/10 border border-primary/20 hover:bg-primary/15 mr-1`}
-        >
-            <span aria-hidden="true">✦</span> {localizeWithFallback('octane.furni_editor.suggested', 'Suggested:')} <span className="font-mono">{formatValue(s.value)}</span>
-            <span className="text-primary/70 font-normal">· {s.reason}</span>
-        </BaseButton></Hint>
+        <Hint key={`${s.field}:${String(s.value)}`} content={s.reason}>
+            <BaseButton
+                type="button"
+                onClick={() => applySuggestion(s)}
+                aria-label={`Apply ${FIELD_LABELS[s.field]} ${formatValue(s.value)}`}
+                className={`${chipClass} text-primary bg-primary/10 border border-primary/20 hover:bg-primary/15 mr-1`}
+            >
+                <span aria-hidden="true">✦</span> {localizeWithFallback('octane.furni_editor.suggested', 'Suggested:')}{' '}
+                <span className="font-mono">{formatValue(s.value)}</span>
+                <span className="text-primary/70 font-normal">· {s.reason}</span>
+            </BaseButton>
+        </Hint>
     );
     const warningChip = (w: { field: EditField; message: string }) => (
         <span key={w.field} role="note" className={`${chipClass} text-amber-700 bg-amber-100 border border-amber-200`}>
@@ -430,15 +448,17 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
     const permissionChips = permissionSuggestions.length > 0 && (
         <div className="flex flex-wrap items-center gap-0.5">
             {permissionSuggestions.map((s) => (
-                <Hint key={s.field} content={s.reason}><BaseButton
-                    type="button"
-                    onClick={() => applySuggestion(s)}
-                    aria-label={`Apply ${FIELD_LABELS[s.field]} ${formatValue(s.value)}`}
-                    className={`${chipClass} mt-0 text-primary bg-primary/10 border border-primary/20 hover:bg-primary/15`}
-                >
-                    <span aria-hidden="true">✦</span> {FIELD_LABELS[s.field]} {formatValue(s.value)}
-                    <span className="text-primary/70 font-normal">· {s.reason}</span>
-                </BaseButton></Hint>
+                <Hint key={s.field} content={s.reason}>
+                    <BaseButton
+                        type="button"
+                        onClick={() => applySuggestion(s)}
+                        aria-label={`Apply ${FIELD_LABELS[s.field]} ${formatValue(s.value)}`}
+                        className={`${chipClass} mt-0 text-primary bg-primary/10 border border-primary/20 hover:bg-primary/15`}
+                    >
+                        <span aria-hidden="true">✦</span> {FIELD_LABELS[s.field]} {formatValue(s.value)}
+                        <span className="text-primary/70 font-normal">· {s.reason}</span>
+                    </BaseButton>
+                </Hint>
             ))}
         </div>
     );
@@ -528,7 +548,12 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                 <span
                                     title={`furnidata id ${furnidataIdMismatch}, sprite id ${item.spriteId}: rooms draw the furni that owns id ${furnidataIdMismatch}`}
                                 >
-                                    {localizeWithFallback('octane.furni_editor.furnidata_id_differs_from_sprite', 'Furnidata id %id% ≠ sprite', ['id'], [String(furnidataIdMismatch)])}
+                                    {localizeWithFallback(
+                                        'octane.furni_editor.furnidata_id_differs_from_sprite',
+                                        'Furnidata id %id% ≠ sprite',
+                                        ['id'],
+                                        [String(furnidataIdMismatch)]
+                                    )}
                                 </span>
                                 <BaseButton type="button" className={statusLink} onClick={() => setGroup('data')}>
                                     {localizeWithFallback('octane.furni_editor.see', 'see ›')}
@@ -537,13 +562,20 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                         )}
                         <div className={statusRow}>
                             <span className="text-slate-500">{localizeWithFallback('octane.furni_editor.assets', 'Assets')}</span>
-                            <span className="flex items-center gap-1.5" aria-label={assets ? `icon ${assets.icon}, bundle ${assets.bundle}` : 'checking assets'}>
+                            <span
+                                className="flex items-center gap-1.5"
+                                aria-label={assets ? `icon ${assets.icon}, bundle ${assets.bundle}` : 'checking assets'}
+                            >
                                 {(['icon', 'bundle'] as const).map((kind) => {
                                     const state: AssetPresence | 'checking' = assets ? assets[kind] : 'checking';
                                     const tone = state === 'present' ? 'bg-[#10b981]' : state === 'missing' ? 'bg-[#ef4444]' : 'bg-slate-300';
                                     const url = assets ? (kind === 'icon' ? assets.iconUrl : assets.bundleUrl) : '';
                                     return (
-                                        <span key={kind} className="inline-flex items-center gap-0.5" title={url ? `${kind} ${state}: ${url}` : `${kind} ${state}`}>
+                                        <span
+                                            key={kind}
+                                            className="inline-flex items-center gap-0.5"
+                                            title={url ? `${kind} ${state}: ${url}` : `${kind} ${state}`}
+                                        >
                                             <span className={`w-1.5 h-1.5 rounded-full ${tone}`} />
                                             <span className={state === 'missing' ? 'text-red-600' : 'text-slate-600'}>{kind}</span>
                                         </span>
@@ -590,7 +622,16 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                     )}
                     <div className="mt-auto flex flex-col gap-1">
                         <Button variant="success" disabled={loading || !isValid || !isDirty} onClick={handleSave} className="w-full">
-                            {loading ? 'Saving...' : isDirty ? localizeWithFallback('octane.furni_editor.save_changed_fields', 'Save (%changed_fields%)', ['changed_fields'], [String(changedFields.length)]) : 'Save'}
+                            {loading
+                                ? 'Saving...'
+                                : isDirty
+                                  ? localizeWithFallback(
+                                        'octane.furni_editor.save_changed_fields',
+                                        'Save (%changed_fields%)',
+                                        ['changed_fields'],
+                                        [String(changedFields.length)]
+                                    )
+                                  : 'Save'}
                         </Button>
                         <div className="flex gap-1">
                             {isDirty && (
@@ -603,7 +644,11 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                 disabled={loading || item.usageCount > 0}
                                 onClick={() => setShowDeleteDialog(true)}
                                 className="flex-1"
-                                title={item.usageCount > 0 ? localizeWithFallback('octane.furni_editor.placed_furni_cannot_be_deleted', 'Placed furni cannot be deleted') : undefined}
+                                title={
+                                    item.usageCount > 0
+                                        ? localizeWithFallback('octane.furni_editor.placed_furni_cannot_be_deleted', 'Placed furni cannot be deleted')
+                                        : undefined
+                                }
                             >
                                 Delete
                             </Button>
@@ -614,19 +659,28 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                 disabled={loading}
                                 onClick={undoLastSave}
                                 className="w-full"
-                                title={localizeWithFallback('octane.furni_editor.put_the_values_the_last_save', 'Put the values the last save replaced back into the form')}
+                                title={localizeWithFallback(
+                                    'octane.furni_editor.put_the_values_the_last_save',
+                                    'Put the values the last save replaced back into the form'
+                                )}
                             >
                                 Undo last save
                             </Button>
                         )}
-                        <span className="text-[9px] text-slate-400 text-center">{localizeWithFallback('octane.furni_editor.ctrl_s_saves', 'Ctrl+S saves')}</span>
+                        <span className="text-[9px] text-slate-400 text-center">
+                            {localizeWithFallback('octane.furni_editor.ctrl_s_saves', 'Ctrl+S saves')}
+                        </span>
                     </div>
                 </aside>
 
                 {/* Field groups: one at a time, chips carry a dot when a group holds unsaved changes. */}
                 <div className="min-h-0 flex flex-col gap-1">
                     <div className="flex items-center gap-2">
-                        <TabBar className="inline-flex items-center gap-0.5 rounded-lg bg-slate-100 border border-slate-200 p-0.5" aria-label={localizeWithFallback('octane.furni_editor.field_groups', 'Field groups')} value={group}>
+                        <TabBar
+                            className="inline-flex items-center gap-0.5 rounded-lg bg-slate-100 border border-slate-200 p-0.5"
+                            aria-label={localizeWithFallback('octane.furni_editor.field_groups', 'Field groups')}
+                            value={group}
+                        >
                             {GROUPS.map(({ id, label }) => {
                                 const changed = changedByGroup[id];
                                 const invalid = invalidByGroup[id];
@@ -670,7 +724,11 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                     ) : (
                                         <span className="text-[9px] font-semibold text-amber-700 bg-amber-100 rounded-md px-1.5 py-0.5">NO FURNIDATA</span>
                                     )}
-                                    {furnidataEditable && furnidataDirty && <span className="ml-auto text-[10px] text-amber-600 font-medium">{localizeWithFallback('octane.furni_editor.unsaved', 'Unsaved')}</span>}
+                                    {furnidataEditable && furnidataDirty && (
+                                        <span className="ml-auto text-[10px] text-amber-600 font-medium">
+                                            {localizeWithFallback('octane.furni_editor.unsaved', 'Unsaved')}
+                                        </span>
+                                    )}
                                 </div>
                                 {furnidataEditable || furnidataCreatable ? (
                                     <>
@@ -701,40 +759,52 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                                 disabled={furnidataEditable ? loading || !furnidataDirty : loading}
                                                 onClick={() => setConfirmFurnidata(true)}
                                             >
-                                                {furnidataEditable ? localizeWithFallback('octane.furni_editor.save_name_desc', 'Save name/desc') : localizeWithFallback('octane.furni_editor.create_entry', 'Create entry')}
+                                                {furnidataEditable
+                                                    ? localizeWithFallback('octane.furni_editor.save_name_desc', 'Save name/desc')
+                                                    : localizeWithFallback('octane.furni_editor.create_entry', 'Create entry')}
                                             </Button>
                                             {furnidataEditable && (
                                                 <>
                                                     <Button variant="secondary" disabled={loading} onClick={() => onRevertFurnidata(item.id)}>
                                                         {localizeWithFallback('octane.furni_editor.revert', 'Revert')}
                                                     </Button>
-                                                    <Hint content={localizeWithFallback('octane.furni_editor.fetch_the_official_name_description_from', 'Fetch the official name & description from Habbo')}><BaseButton
-                                                        type="button"
-                                                        disabled={loading}
-                                                        onClick={() => onImportText(item.id)}
-                                                        className="ml-auto inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1.5 rounded-lg border border-slate-300 bg-[#ffffff] text-slate-600 hover:bg-slate-50 hover:border-slate-400 disabled:opacity-50 transition"
+                                                    <Hint
+                                                        content={localizeWithFallback(
+                                                            'octane.furni_editor.fetch_the_official_name_description_from',
+                                                            'Fetch the official name & description from Habbo'
+                                                        )}
                                                     >
-                                                        <svg
-                                                            className="w-3.5 h-3.5"
-                                                            viewBox="0 0 20 20"
-                                                            fill="none"
-                                                            stroke="currentColor"
-                                                            strokeWidth="1.8"
-                                                            strokeLinecap="round"
-                                                            strokeLinejoin="round"
+                                                        <BaseButton
+                                                            type="button"
+                                                            disabled={loading}
+                                                            onClick={() => onImportText(item.id)}
+                                                            className="ml-auto inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1.5 rounded-lg border border-slate-300 bg-[#ffffff] text-slate-600 hover:bg-slate-50 hover:border-slate-400 disabled:opacity-50 transition"
                                                         >
-                                                            <path d="M10 3v9" />
-                                                            <path d="m6.5 8.5 3.5 3.5 3.5-3.5" />
-                                                            <path d="M4 16h12" />
-                                                        </svg>
-                                                        {localizeWithFallback('octane.furni_editor.import_from_habbo', 'Import from Habbo')}
-                                                    </BaseButton></Hint>
+                                                            <svg
+                                                                className="w-3.5 h-3.5"
+                                                                viewBox="0 0 20 20"
+                                                                fill="none"
+                                                                stroke="currentColor"
+                                                                strokeWidth="1.8"
+                                                                strokeLinecap="round"
+                                                                strokeLinejoin="round"
+                                                            >
+                                                                <path d="M10 3v9" />
+                                                                <path d="m6.5 8.5 3.5 3.5 3.5-3.5" />
+                                                                <path d="M4 16h12" />
+                                                            </svg>
+                                                            {localizeWithFallback('octane.furni_editor.import_from_habbo', 'Import from Habbo')}
+                                                        </BaseButton>
+                                                    </Hint>
                                                 </>
                                             )}
                                         </Flex>
                                         {furnidataCreatable && (
                                             <Text className="mt-1 text-[10px] text-emerald-600">
-                                                {localizeWithFallback('octane.furni_editor.no_furnidata_entry_yet_saving_creates', 'No furnidata entry yet — saving creates a complete one from the item data.')}
+                                                {localizeWithFallback(
+                                                    'octane.furni_editor.no_furnidata_entry_yet_saving_creates',
+                                                    'No furnidata entry yet — saving creates a complete one from the item data.'
+                                                )}
                                             </Text>
                                         )}
                                         {importNote && (
@@ -747,8 +817,9 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                     <div className="flex items-start gap-2 text-[11px] text-slate-500 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 leading-snug">
                                         <span className="text-[#f59e0b] text-sm leading-none mt-px">⚠</span>
                                         <span>
-                                            A furnidata entry resolved by id but for a <b>different classname</b> ({furnidataMissReason.replace(/_/g, ' ')}) — name
-                                            editing is locked to avoid an id collision. Clients fall back to the DB <b>{localizeWithFallback('octane.furni_editor.public_name', 'Public Name')}</b> below.
+                                            A furnidata entry resolved by id but for a <b>different classname</b> ({furnidataMissReason.replace(/_/g, ' ')}) —
+                                            name editing is locked to avoid an id collision. Clients fall back to the DB{' '}
+                                            <b>{localizeWithFallback('octane.furni_editor.public_name', 'Public Name')}</b> below.
                                         </span>
                                     </div>
                                 )}
@@ -780,24 +851,41 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                     </div>
                                     <div>
                                         <label className={labelClass}>{localizeWithFallback('octane.furni_editor.type', 'Type')}</label>
-                                        <CopyValue value={item.type === 's' ? localizeWithFallback('octane.furni_editor.floor_s', 'Floor (s)') : localizeWithFallback('octane.furni_editor.wall_i', 'Wall (i)')} />
+                                        <CopyValue
+                                            value={
+                                                item.type === 's'
+                                                    ? localizeWithFallback('octane.furni_editor.floor_s', 'Floor (s)')
+                                                    : localizeWithFallback('octane.furni_editor.wall_i', 'Wall (i)')
+                                            }
+                                        />
                                     </div>
                                 </div>
                             </Section>
                         </div>
 
                         <div className={groupClass('catalogue')}>
-                            <Section title={localizeWithFallback('octane.furni_editor.catalogue_catalog_items', 'Catalogue (%catalog_items%)', ['catalog_items'], [String(catalogItems.length)])}>
+                            <Section
+                                title={localizeWithFallback(
+                                    'octane.furni_editor.catalogue_catalog_items',
+                                    'Catalogue (%catalog_items%)',
+                                    ['catalog_items'],
+                                    [String(catalogItems.length)]
+                                )}
+                            >
                                 <div data-testid="furni-editor-catalog">
                                     {catalogItems.length === 0 ? (
-                                        <Text className="text-[11px] text-slate-400">{localizeWithFallback('octane.furni_editor.not_in_the_catalogue', 'Not in the catalogue')}</Text>
+                                        <Text className="text-[11px] text-slate-400">
+                                            {localizeWithFallback('octane.furni_editor.not_in_the_catalogue', 'Not in the catalogue')}
+                                        </Text>
                                     ) : (
                                         <table className="w-full text-[11px]">
                                             <thead>
                                                 <tr className="text-left text-[9px] uppercase tracking-wide text-slate-400">
                                                     <th className="font-semibold pb-1">{localizeWithFallback('octane.furni_editor.page', 'Page')}</th>
                                                     <th className="font-semibold pb-1">{localizeWithFallback('octane.furni_editor.offer', 'Offer')}</th>
-                                                    <th className="font-semibold pb-1 text-right">{localizeWithFallback('octane.furni_editor.price', 'Price')}</th>
+                                                    <th className="font-semibold pb-1 text-right">
+                                                        {localizeWithFallback('octane.furni_editor.price', 'Price')}
+                                                    </th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -828,14 +916,17 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                         {structureDiff.length === 0 ? (
                                             <Text className="text-[11px] text-slate-400">
                                                 {furnidataEditable
-                                                    ? localizeWithFallback('octane.furni_editor.footprint_height_and_walk_sit_lay', 'Footprint, height and walk, sit, lay flags agree with the DB.')
+                                                    ? localizeWithFallback(
+                                                          'octane.furni_editor.footprint_height_and_walk_sit_lay',
+                                                          'Footprint, height and walk, sit, lay flags agree with the DB.'
+                                                      )
                                                     : localizeWithFallback('octane.furni_editor.no_matching_entry_to_compare', 'No matching entry to compare.')}
                                             </Text>
                                         ) : (
                                             <>
                                                 <Text className="text-[10px] text-slate-400 mb-1 block">
-                                                    Where the entry disagrees with items_base. The chips under the fields take the furnidata side; this takes the DB
-                                                    side and rewrites the entry for every client.
+                                                    Where the entry disagrees with items_base. The chips under the fields take the furnidata side; this takes
+                                                    the DB side and rewrites the entry for every client.
                                                 </Text>
                                                 <div data-testid="furni-editor-structure" className="flex flex-col gap-0.5 mb-1.5">
                                                     {structureDiff.map((row) => (
@@ -853,7 +944,10 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                                     ))}
                                                 </div>
                                                 <Button variant="secondary" disabled={loading} onClick={() => setConfirmStructure(true)}>
-                                                    {localizeWithFallback('octane.furni_editor.write_db_values_into_furnidata', 'Write DB values into furnidata')}
+                                                    {localizeWithFallback(
+                                                        'octane.furni_editor.write_db_values_into_furnidata',
+                                                        'Write DB values into furnidata'
+                                                    )}
                                                 </Button>
                                             </>
                                         )}
@@ -870,10 +964,17 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                             )}
 
                             {duplicates.length > 0 && (
-                                <Section title={localizeWithFallback('octane.furni_editor.duplicates_duplicates', 'Duplicates (%duplicates%)', ['duplicates'], [String(duplicates.length)])}>
+                                <Section
+                                    title={localizeWithFallback(
+                                        'octane.furni_editor.duplicates_duplicates',
+                                        'Duplicates (%duplicates%)',
+                                        ['duplicates'],
+                                        [String(duplicates.length)]
+                                    )}
+                                >
                                     <Text className="text-[10px] text-amber-700 mb-1 block">
-                                        Other items_base rows with this classname or sprite id. Two rows for one furni usually means an import ran twice; keep the
-                                        one placed in rooms.
+                                        Other items_base rows with this classname or sprite id. Two rows for one furni usually means an import ran twice; keep
+                                        the one placed in rooms.
                                     </Text>
                                     <div data-testid="furni-editor-duplicates" className="flex flex-col gap-0.5">
                                         {duplicates.map((row) => (
@@ -893,9 +994,19 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                 </Section>
                             )}
                             {related.siblings.length > 0 && (
-                                <Section title={localizeWithFallback('octane.furni_editor.same_line_siblings', 'Same line (%siblings%)', ['siblings'], [String(related.siblings.length)])}>
+                                <Section
+                                    title={localizeWithFallback(
+                                        'octane.furni_editor.same_line_siblings',
+                                        'Same line (%siblings%)',
+                                        ['siblings'],
+                                        [String(related.siblings.length)]
+                                    )}
+                                >
                                     <Text className="text-[10px] text-slate-400 mb-1 block">
-                                        {localizeWithFallback('octane.furni_editor.furni_sharing_the_classname_prefix_when', 'Furni sharing the classname prefix. When most of them agree on a value, it is offered under the matching field.')}
+                                        {localizeWithFallback(
+                                            'octane.furni_editor.furni_sharing_the_classname_prefix_when',
+                                            'Furni sharing the classname prefix. When most of them agree on a value, it is offered under the matching field.'
+                                        )}
                                     </Text>
                                     <div data-testid="furni-editor-siblings" className="flex flex-col gap-0.5">
                                         {related.siblings.map((row) => (
@@ -949,7 +1060,13 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                         <label className={labelClass} htmlFor="furni-editor-width">
                                             Width{revert('width')}
                                         </label>
-                                        <NumberInput id="furni-editor-width" aria-label={FIELD_LABELS.width} className={inputClass('width')} value={form.width} onChange={(e) => setField('width', Number(e.target.value))} />
+                                        <NumberInput
+                                            id="furni-editor-width"
+                                            aria-label={FIELD_LABELS.width}
+                                            className={inputClass('width')}
+                                            value={form.width}
+                                            onChange={(e) => setField('width', Number(e.target.value))}
+                                        />
                                         {validation.width && <span className="text-[9px] text-red-500">{validation.width}</span>}
                                         {chipsFor('width')}
                                     </div>
@@ -957,7 +1074,13 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                         <label className={labelClass} htmlFor="furni-editor-length">
                                             Length{revert('length')}
                                         </label>
-                                        <NumberInput id="furni-editor-length" aria-label={FIELD_LABELS.length} className={inputClass('length')} value={form.length} onChange={(e) => setField('length', Number(e.target.value))} />
+                                        <NumberInput
+                                            id="furni-editor-length"
+                                            aria-label={FIELD_LABELS.length}
+                                            className={inputClass('length')}
+                                            value={form.length}
+                                            onChange={(e) => setField('length', Number(e.target.value))}
+                                        />
                                         {validation.length && <span className="text-[9px] text-red-500">{validation.length}</span>}
                                         {chipsFor('length')}
                                     </div>
@@ -967,7 +1090,14 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                             <Tip field="stackHeight" />
                                             {revert('stackHeight')}
                                         </label>
-                                        <NumberInput id="furni-editor-stackHeight" aria-label={FIELD_LABELS.stackHeight} step="0.01" className={inputClass('stackHeight')} value={form.stackHeight} onChange={(e) => setField('stackHeight', Number(e.target.value))} />
+                                        <NumberInput
+                                            id="furni-editor-stackHeight"
+                                            aria-label={FIELD_LABELS.stackHeight}
+                                            step="0.01"
+                                            className={inputClass('stackHeight')}
+                                            value={form.stackHeight}
+                                            onChange={(e) => setField('stackHeight', Number(e.target.value))}
+                                        />
                                         {validation.stackHeight && <span className="text-[9px] text-red-500">{validation.stackHeight}</span>}
                                         {chipsFor('stackHeight')}
                                     </div>
@@ -983,17 +1113,32 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                                 {group.keys.map((key) => {
                                                     const on = form[key] === true;
                                                     return (
-                                                        <Hint key={key} content={on ? localizeWithFallback('octane.furni_editor.enabled_click_to_disable', 'Enabled — click to disable') : localizeWithFallback('octane.furni_editor.disabled_click_to_enable', 'Disabled — click to enable')}><ToggleButton
-                                                            type="button"
-                                                            pressed={on}
-                                                            onClick={() => setField(key, !on)}
-                                                            className={`inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-lg border font-medium transition ${on ? 'bg-[#418db0] border-[#418db0] text-[#ffffff] shadow-sm' : 'bg-slate-100 border-slate-200 text-slate-400 hover:bg-slate-200 hover:text-slate-600'}${isChanged(key) ? ' ring-2 ring-amber-300' : ''}`}
+                                                        <Hint
+                                                            key={key}
+                                                            content={
+                                                                on
+                                                                    ? localizeWithFallback(
+                                                                          'octane.furni_editor.enabled_click_to_disable',
+                                                                          'Enabled — click to disable'
+                                                                      )
+                                                                    : localizeWithFallback(
+                                                                          'octane.furni_editor.disabled_click_to_enable',
+                                                                          'Disabled — click to enable'
+                                                                      )
+                                                            }
                                                         >
-                                                            <span
-                                                                className={`inline-block w-2 h-2 rounded-full ring-1 ${on ? 'bg-[#22c55e] ring-[#ffffff]/70' : 'bg-[#ef4444] ring-[#00000014]'}`}
-                                                            />
-                                                            {key.replace('allow', '')}
-                                                        </ToggleButton></Hint>
+                                                            <ToggleButton
+                                                                type="button"
+                                                                pressed={on}
+                                                                onClick={() => setField(key, !on)}
+                                                                className={`inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-lg border font-medium transition ${on ? 'bg-[#418db0] border-[#418db0] text-[#ffffff] shadow-sm' : 'bg-slate-100 border-slate-200 text-slate-400 hover:bg-slate-200 hover:text-slate-600'}${isChanged(key) ? ' ring-2 ring-amber-300' : ''}`}
+                                                            >
+                                                                <span
+                                                                    className={`inline-block w-2 h-2 rounded-full ring-1 ${on ? 'bg-[#22c55e] ring-[#ffffff]/70' : 'bg-[#ef4444] ring-[#00000014]'}`}
+                                                                />
+                                                                {key.replace('allow', '')}
+                                                            </ToggleButton>
+                                                        </Hint>
                                                     );
                                                 })}
                                             </div>
@@ -1020,19 +1165,25 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                             onChange={(value) => setField('interactionType', value)}
                                         />
                                         {suggestedType && (
-                                            <Hint content={suggestedType.reason}><BaseButton
-                                                type="button"
-                                                onClick={() => setField('interactionType', suggestedType.type)}
-                                                className="mt-1 inline-flex items-center gap-1 text-[10px] font-medium text-primary bg-primary/10 border border-primary/20 rounded-md px-2 py-0.5 hover:bg-primary/15 transition"
-                                            >
-                                                <span aria-hidden="true">✦</span> {localizeWithFallback('octane.furni_editor.suggested', 'Suggested:')} <span className="font-mono">{suggestedType.type}</span>
-                                                <span className="text-primary/70 font-normal">· {suggestedType.reason}</span>
-                                            </BaseButton></Hint>
+                                            <Hint content={suggestedType.reason}>
+                                                <BaseButton
+                                                    type="button"
+                                                    onClick={() => setField('interactionType', suggestedType.type)}
+                                                    className="mt-1 inline-flex items-center gap-1 text-[10px] font-medium text-primary bg-primary/10 border border-primary/20 rounded-md px-2 py-0.5 hover:bg-primary/15 transition"
+                                                >
+                                                    <span aria-hidden="true">✦</span> {localizeWithFallback('octane.furni_editor.suggested', 'Suggested:')}{' '}
+                                                    <span className="font-mono">{suggestedType.type}</span>
+                                                    <span className="text-primary/70 font-normal">· {suggestedType.reason}</span>
+                                                </BaseButton>
+                                            </Hint>
                                         )}
                                         {interactionUnregistered && (
                                             <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-medium text-amber-700 bg-amber-100 border border-amber-200 rounded-md px-2 py-0.5">
                                                 <span className="w-1.5 h-1.5 rounded-full bg-[#f59e0b]" />
-                                                {localizeWithFallback('octane.furni_editor.no_class_registered_for_this_type', 'No class registered for this type: the furni behaves as default')}
+                                                {localizeWithFallback(
+                                                    'octane.furni_editor.no_class_registered_for_this_type',
+                                                    'No class registered for this type: the furni behaves as default'
+                                                )}
                                             </span>
                                         )}
                                     </div>
@@ -1042,7 +1193,13 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                             <Tip field="interactionModesCount" />
                                             {revert('interactionModesCount')}
                                         </label>
-                                        <NumberInput id="furni-editor-interactionModesCount" aria-label={FIELD_LABELS.interactionModesCount} className={inputClass('interactionModesCount')} value={form.interactionModesCount} onChange={(e) => setField('interactionModesCount', Number(e.target.value))} />
+                                        <NumberInput
+                                            id="furni-editor-interactionModesCount"
+                                            aria-label={FIELD_LABELS.interactionModesCount}
+                                            className={inputClass('interactionModesCount')}
+                                            value={form.interactionModesCount}
+                                            onChange={(e) => setField('interactionModesCount', Number(e.target.value))}
+                                        />
                                         {fieldError('interactionModesCount')}
                                         {chipsFor('interactionModesCount')}
                                     </div>
@@ -1106,7 +1263,14 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                             <Tip field="effectIdMale" />
                                             {revert('effectIdMale')}
                                         </label>
-                                        <NumberInput id="furni-editor-effectIdMale" aria-label={FIELD_LABELS.effectIdMale} min={0} className={inputClass('effectIdMale')} value={form.effectIdMale} onChange={(e) => setField('effectIdMale', Number(e.target.value))} />
+                                        <NumberInput
+                                            id="furni-editor-effectIdMale"
+                                            aria-label={FIELD_LABELS.effectIdMale}
+                                            min={0}
+                                            className={inputClass('effectIdMale')}
+                                            value={form.effectIdMale}
+                                            onChange={(e) => setField('effectIdMale', Number(e.target.value))}
+                                        />
                                         {fieldError('effectIdMale')}
                                     </div>
                                     <div>
@@ -1115,7 +1279,14 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                             <Tip field="effectIdFemale" />
                                             {revert('effectIdFemale')}
                                         </label>
-                                        <NumberInput id="furni-editor-effectIdFemale" aria-label={FIELD_LABELS.effectIdFemale} min={0} className={inputClass('effectIdFemale')} value={form.effectIdFemale} onChange={(e) => setField('effectIdFemale', Number(e.target.value))} />
+                                        <NumberInput
+                                            id="furni-editor-effectIdFemale"
+                                            aria-label={FIELD_LABELS.effectIdFemale}
+                                            min={0}
+                                            className={inputClass('effectIdFemale')}
+                                            value={form.effectIdFemale}
+                                            onChange={(e) => setField('effectIdFemale', Number(e.target.value))}
+                                        />
                                         {fieldError('effectIdFemale')}
                                     </div>
                                     <div>
@@ -1140,7 +1311,13 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                 </div>
 
                 {confirmSave && (
-                    <ConfirmModal title={localizeWithFallback('octane.furni_editor.confirm_changes', 'Confirm changes')} confirmLabel="Confirm" confirmVariant="success" onConfirm={handleSaveConfirm} onCancel={closeSave}>
+                    <ConfirmModal
+                        title={localizeWithFallback('octane.furni_editor.confirm_changes', 'Confirm changes')}
+                        confirmLabel="Confirm"
+                        confirmVariant="success"
+                        onConfirm={handleSaveConfirm}
+                        onCancel={closeSave}
+                    >
                         <Text small className="mb-2 block text-[#666]">
                             {changedFields.length} field{changedFields.length === 1 ? '' : 's'} of <strong>{item.publicName || item.itemName}</strong> (ID:{' '}
                             {item.id}) will change. Rooms pick the new values up on their next reload.
@@ -1152,8 +1329,8 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                             >
                                 <span className="text-[#f59e0b] leading-none mt-px">⚠</span>
                                 <span>
-                                    {item.usageCount} placed furni will take the new footprint or walk rules when their room reloads. Check for overlaps and blocked
-                                    paths afterwards.
+                                    {item.usageCount} placed furni will take the new footprint or walk rules when their room reloads. Check for overlaps and
+                                    blocked paths afterwards.
                                 </span>
                             </div>
                         )}
@@ -1176,7 +1353,13 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                 )}
 
                 {confirmBack && (
-                    <ConfirmModal title={localizeWithFallback('octane.furni_editor.unsaved_changes', 'Unsaved changes')} confirmLabel="Discard" confirmVariant="danger" onConfirm={onBack} onCancel={closeBack}>
+                    <ConfirmModal
+                        title={localizeWithFallback('octane.furni_editor.unsaved_changes', 'Unsaved changes')}
+                        confirmLabel="Discard"
+                        confirmVariant="danger"
+                        onConfirm={onBack}
+                        onCancel={closeBack}
+                    >
                         <Text small className="block text-[#666]">
                             {changedFields.length} unsaved change{changedFields.length === 1 ? '' : 's'} will be lost if you go back now.
                         </Text>
@@ -1184,7 +1367,13 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                 )}
 
                 {showDeleteDialog && (
-                    <ConfirmModal title={localizeWithFallback('octane.furni_editor.delete_item', 'Delete Item?')} confirmLabel="Delete" confirmVariant="danger" onConfirm={handleDeleteConfirm} onCancel={closeDelete}>
+                    <ConfirmModal
+                        title={localizeWithFallback('octane.furni_editor.delete_item', 'Delete Item?')}
+                        confirmLabel="Delete"
+                        confirmVariant="danger"
+                        onConfirm={handleDeleteConfirm}
+                        onCancel={closeDelete}
+                    >
                         <Text small className="block text-[#666]">
                             Are you sure you want to delete <strong>{item.publicName || item.itemName}</strong> (ID: {item.id})? This action cannot be undone.
                         </Text>

@@ -1,13 +1,13 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { Checkbox } from '../../../../common/Checkbox';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
 import { normalizeWiredValueTarget, variableTokenFromId, WiredValueOrVariableField, wiredValueTargetKey } from '../WiredValueOrVariableField';
 import { readWiredVariableToken, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
 import { getCustomVariableItemId } from '../WiredVariablePickerData';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
-import { Checkbox } from '../../../../common/Checkbox';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const MIN_FILTER = 1;
 const MAX_FILTER = 1000;
@@ -24,12 +24,12 @@ const clampValue = (value: number) => {
  * [random pick]. The variable is read on the triggering holder.
  */
 export const WiredExtraFilterAmountView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setVariableIds'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setVariableIds = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setVariableIds');
     const [amount, setAmount] = useState(String(MIN_FILTER));
     const [fromVariable, setFromVariable] = useState(false);
     const [target, setTarget] = useState(TARGET_USER);
@@ -61,7 +61,13 @@ export const WiredExtraFilterAmountView: FC<{}> = () => {
 
     return (
         <NativeTextTree>
-            <WiredExtraBaseView hasSpecialInput={true} requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE} save={save} validate={validate} cardStyle={{ width: 360 }}>
+            <WiredExtraBaseView
+                hasSpecialInput={true}
+                requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE}
+                save={save}
+                validate={validate}
+                cardStyle={{ width: 360 }}
+            >
                 <div className="flex flex-col gap-2">
                     <Text bold>{LocalizeText('wiredfurni.params.setfilter')}</Text>
                     {/* AIR SelectorFilter / VariableFilter: createValueOrVariableSection(0, mergedSourceOptions(0), setfilter, 1, 1000).

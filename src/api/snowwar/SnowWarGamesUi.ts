@@ -92,7 +92,11 @@ export const getSnowWarTokenPrice = (credits: number, points: number, pointsType
     }
 
     if (points > 0) {
-        return { key: `catalog.purchase.price.activitypoints.${pointsType}`, parameters: ['activitypoints', 'pixels'], replacements: [String(points), String(points)] };
+        return {
+            key: `catalog.purchase.price.activitypoints.${pointsType}`,
+            parameters: ['activitypoints', 'pixels'],
+            replacements: [String(points), String(points)]
+        };
     }
 
     return { key: 'catalog.purchase.price.credits', parameters: ['credits'], replacements: [String(Math.max(0, credits))] };
@@ -190,20 +194,19 @@ export const getRematchButton = (freeGamesLeft: number, hasUnlimitedGames: boole
  * matches upper-case parameter names, so SnowWar texts go through this.
  * Plain `%parameter%` placeholders are filled too.
  */
-export const applySnowWarPlural = (text: string, parameter: string, value: number): string =>
-{
+export const applySnowWarPlural = (text: string, parameter: string, value: number): string => {
     if (!text) return text;
 
-    const plural = new RegExp(`%\\{${ parameter }\\|([^|]*)\\|([^|]*)\\|([^}]*)\\}`, 'i');
+    const plural = new RegExp(`%\\{${parameter}\\|([^|]*)\\|([^|]*)\\|([^}]*)\\}`, 'i');
     const count = String(value);
 
     return text
-        .replace(plural, (_match, zero: string, one: string, many: string) => ((value === 0) ? zero : (value === 1) ? one : many).replace('%%', count))
-        .split(`%${ parameter }%`).join(count);
+        .replace(plural, (_match, zero: string, one: string, many: string) => (value === 0 ? zero : value === 1 ? one : many).replace('%%', count))
+        .split(`%${parameter}%`)
+        .join(count);
 };
 
-export interface SnowWarLeaderboardView
-{
+export interface SnowWarLeaderboardView {
     weekly: boolean;
     friendsOnly: boolean;
     groups: boolean;
@@ -217,20 +220,18 @@ export type SnowWarLeaderboardAction = 'everyone' | 'friends' | 'groups' | 'this
  * link keeps the period when that category is already showing and opens its
  * weekly table otherwise; the two tabs switch the period within the category.
  */
-export const getLeaderboardTarget = (action: SnowWarLeaderboardAction, current: SnowWarLeaderboardView): SnowWarLeaderboardView =>
-{
+export const getLeaderboardTarget = (action: SnowWarLeaderboardAction, current: SnowWarLeaderboardView): SnowWarLeaderboardView => {
     const category = current.groups ? 'groups' : current.friendsOnly ? 'friends' : 'everyone';
 
-    switch (action)
-    {
+    switch (action) {
         case 'this_week':
         case 'all_time':
-            return { ...current, weekly: (action === 'this_week') };
+            return { ...current, weekly: action === 'this_week' };
         default:
             return {
-                weekly: (category === action) ? current.weekly : true,
-                friendsOnly: (action === 'friends'),
-                groups: (action === 'groups')
+                weekly: category === action ? current.weekly : true,
+                friendsOnly: action === 'friends',
+                groups: action === 'groups'
             };
     }
 };
@@ -240,19 +241,24 @@ export const getLeaderboardTarget = (action: SnowWarLeaderboardAction, current: 
  * the viewer's own row stays visible: when it is not on the page it takes
  * the last slot, with empty rows (`null`) between, as AIR pads its list.
  */
-export const getLeaderboardRows = <T extends { userId: number }>(entries: readonly T[], offset: number, pageSize: number, ownId: number, pinOwn: boolean): (T | null)[] =>
-{
+export const getLeaderboardRows = <T extends { userId: number }>(
+    entries: readonly T[],
+    offset: number,
+    pageSize: number,
+    ownId: number,
+    pinOwn: boolean
+): (T | null)[] => {
     const page = entries.slice(offset, offset + pageSize);
 
-    if (!pinOwn || (ownId <= 0) || page.some(entry => entry.userId === ownId)) return page;
+    if (!pinOwn || ownId <= 0 || page.some((entry) => entry.userId === ownId)) return page;
 
-    const own = entries.find(entry => entry.userId === ownId);
+    const own = entries.find((entry) => entry.userId === ownId);
 
     if (!own) return page;
 
     const rows: (T | null)[] = page.slice(0, pageSize - 1);
 
-    while (rows.length < (pageSize - 1)) rows.push(null);
+    while (rows.length < pageSize - 1) rows.push(null);
 
     rows.push(own);
 

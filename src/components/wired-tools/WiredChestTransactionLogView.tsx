@@ -12,19 +12,19 @@ import {
 } from '@octane/renderer';
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../api';
+import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Select } from '../../common/Select';
 import { useMessageEvent } from '../../hooks';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { useWiredPageRequests } from '../../hooks/wired-tools/useWiredPageRequests';
+import { HandheldWiredButton, HandheldWiredCard, HandheldWiredField, HandheldWiredPage, HandheldWiredPair } from './handheld/HandheldWiredParts';
 import { WiredChestTransactionDetails, WiredChestTransactionDetailsView } from './WiredChestTransactionDetailsView';
 import { chestTransactionMethodText, lastChestLogPage, summarizeChestTransaction } from './WiredChestTransactions.helpers';
 import { WiredPagedTable, WiredTableCell, WiredTableColumn } from './WiredPagedTable';
 import { NO_PAGE } from './WiredPaging.helpers';
-import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
-import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
-import { HandheldWiredButton, HandheldWiredCard, HandheldWiredField, HandheldWiredPage, HandheldWiredPair } from './handheld/HandheldWiredParts';
 
 /** Rows per page, the size the chests tab asks for too. */
 export const CHEST_LOG_PAGE_SIZE = 10;
@@ -115,7 +115,13 @@ export const WiredChestTransactionLogView: FC<WiredChestTransactionLogViewProps>
         if (!parser?.transaction || parser.transactionId !== awaitedDetails.current) return;
 
         awaitedDetails.current = 0;
-        setDetails({ transaction: parser.transaction, chestIds: parser.chestIds, withdrawn: parser.withdrawn, deposited: parser.deposited, incomplete: parser.incomplete });
+        setDetails({
+            transaction: parser.transaction,
+            chestIds: parser.chestIds,
+            withdrawn: parser.withdrawn,
+            deposited: parser.deposited,
+            incomplete: parser.incomplete
+        });
     });
 
     const openDetail = (row: IWiredChestTransactionRow) => {
@@ -184,7 +190,9 @@ export const WiredChestTransactionLogView: FC<WiredChestTransactionLogViewProps>
             <>
                 <HandheldWiredPage
                     actions={
-                        <HandheldWiredButton onClick={() => requests.refresh()}>{localizeWithFallback('wiredchests.logs.refresh', 'Refresh')}</HandheldWiredButton>
+                        <HandheldWiredButton onClick={() => requests.refresh()}>
+                            {localizeWithFallback('wiredchests.logs.refresh', 'Refresh')}
+                        </HandheldWiredButton>
                     }
                     title={localizeWithFallback('wiredchests.logs.title', 'Transaction log')}
                     uniqueKey={`chest-transaction-log-${chestId}`}
@@ -193,10 +201,18 @@ export const WiredChestTransactionLogView: FC<WiredChestTransactionLogViewProps>
                         <HandheldWiredCard>
                             <HandheldWiredPair
                                 label={localizeWithFallback('wiredchests.logs.list_type', 'List type:')}
-                                value={roomList ? localizeWithFallback('wiredchests.logs.type.1', 'Room') : localizeWithFallback('wiredchests.logs.type.0', 'Chest')}
+                                value={
+                                    roomList
+                                        ? localizeWithFallback('wiredchests.logs.type.1', 'Room')
+                                        : localizeWithFallback('wiredchests.logs.type.0', 'Chest')
+                                }
                             />
                             <HandheldWiredPair
-                                label={roomList ? localizeWithFallback('wiredchests.logs.room_id', 'Room id:') : localizeWithFallback('wiredchests.logs.chest_id', 'Chest id:')}
+                                label={
+                                    roomList
+                                        ? localizeWithFallback('wiredchests.logs.room_id', 'Room id:')
+                                        : localizeWithFallback('wiredchests.logs.chest_id', 'Chest id:')
+                                }
                                 value={listId > 0 ? listId : '-'}
                             />
                             <HandheldWiredField label={localizeWithFallback('wiredchests.logs.item_type_filter', 'Filter item type:')}>
@@ -228,7 +244,12 @@ export const WiredChestTransactionLogView: FC<WiredChestTransactionLogViewProps>
     return (
         <NativeTextTree>
             <>
-                <OctaneCardView handheldScale={HANDHELD_MIN_FRAME_SCALE} className="octane-widget-chest-log octane-chest-log" theme="primary-slim" uniqueKey={`chest-transaction-log-${chestId}`}>
+                <OctaneCardView
+                    handheldScale={HANDHELD_MIN_FRAME_SCALE}
+                    className="octane-widget-chest-log octane-chest-log"
+                    theme="primary-slim"
+                    uniqueKey={`chest-transaction-log-${chestId}`}
+                >
                     <OctaneCardHeaderView headerText={localizeWithFallback('wiredchests.logs.title', 'Transaction log')} onCloseClick={onClose} />
                     <OctaneCardContentView>
                         <div className="octane-chest-log__body">
@@ -236,10 +257,18 @@ export const WiredChestTransactionLogView: FC<WiredChestTransactionLogViewProps>
                                 <div className="octane-chest-log__pairs">
                                     <div>
                                         <b>{localizeWithFallback('wiredchests.logs.list_type', 'List type:')}</b>{' '}
-                                        <span>{roomList ? localizeWithFallback('wiredchests.logs.type.1', 'Room') : localizeWithFallback('wiredchests.logs.type.0', 'Chest')}</span>
+                                        <span>
+                                            {roomList
+                                                ? localizeWithFallback('wiredchests.logs.type.1', 'Room')
+                                                : localizeWithFallback('wiredchests.logs.type.0', 'Chest')}
+                                        </span>
                                     </div>
                                     <div>
-                                        <b>{roomList ? localizeWithFallback('wiredchests.logs.room_id', 'Room id:') : localizeWithFallback('wiredchests.logs.chest_id', 'Chest id:')}</b>{' '}
+                                        <b>
+                                            {roomList
+                                                ? localizeWithFallback('wiredchests.logs.room_id', 'Room id:')
+                                                : localizeWithFallback('wiredchests.logs.chest_id', 'Chest id:')}
+                                        </b>{' '}
                                         <span>{listId > 0 ? listId : '-'}</span>
                                     </div>
                                 </div>

@@ -1,7 +1,6 @@
 export type CatalogAdminSaveStatus = 'saved' | 'dirty' | 'saving' | 'error' | 'conflict';
 
-export interface CatalogAdminSmartSaveState<T>
-{
+export interface CatalogAdminSmartSaveState<T> {
     baseline: T;
     draft: T;
     inFlight: { operationId: string; submitted: T; closeAfter: boolean } | null;
@@ -22,26 +21,22 @@ export type CatalogAdminSmartSaveAction<T> =
     | { type: 'conflict'; operationId: string; message: string }
     | { type: 'reset' };
 
-export const isCatalogAdminFormDirty = <T extends object>(baseline: T, draft: T): boolean =>
-{
+export const isCatalogAdminFormDirty = <T extends object>(baseline: T, draft: T): boolean => {
     const baselineKeys = Object.keys(baseline).sort();
     const draftKeys = Object.keys(draft).sort();
-    if(baselineKeys.length !== draftKeys.length) return true;
-    for(let index = 0; index < baselineKeys.length; index++)
-    {
-        if(baselineKeys[index] !== draftKeys[index]) return true;
+    if (baselineKeys.length !== draftKeys.length) return true;
+    for (let index = 0; index < baselineKeys.length; index++) {
+        if (baselineKeys[index] !== draftKeys[index]) return true;
         const key = baselineKeys[index] as keyof T;
-        if(!Object.is(baseline[key], draft[key])) return true;
+        if (!Object.is(baseline[key], draft[key])) return true;
     }
     return false;
 };
 
-export const mergeCatalogAdminCommittedForm = <T extends object>(submitted: T, current: T, committed: T): T =>
-{
+export const mergeCatalogAdminCommittedForm = <T extends object>(submitted: T, current: T, committed: T): T => {
     const merged = { ...current };
-    for(const key of Object.keys(committed) as (keyof T)[])
-    {
-        if(Object.is(current[key], submitted[key])) merged[key] = committed[key];
+    for (const key of Object.keys(committed) as (keyof T)[]) {
+        if (Object.is(current[key], submitted[key])) merged[key] = committed[key];
     }
     return merged;
 };
@@ -59,19 +54,17 @@ export const createCatalogAdminSmartSaveState = <T extends object>(initial: T): 
 
 export const catalogAdminSmartSaveReducer = <T extends object>(
     state: CatalogAdminSmartSaveState<T>,
-    action: CatalogAdminSmartSaveAction<T>): CatalogAdminSmartSaveState<T> =>
-{
-    switch(action.type)
-    {
+    action: CatalogAdminSmartSaveAction<T>
+): CatalogAdminSmartSaveState<T> => {
+    switch (action.type) {
         case 'hydrate':
             return createCatalogAdminSmartSaveState(action.value);
-        case 'patch':
-        {
+        case 'patch': {
             const draft = { ...state.draft, ...action.patch };
             return {
                 ...state,
                 draft,
-                status: state.inFlight ? 'saving' : (isCatalogAdminFormDirty(state.baseline, draft) ? 'dirty' : 'saved'),
+                status: state.inFlight ? 'saving' : isCatalogAdminFormDirty(state.baseline, draft) ? 'dirty' : 'saved',
                 message: null,
                 fieldErrors: {}
             };
@@ -91,9 +84,8 @@ export const catalogAdminSmartSaveReducer = <T extends object>(
             };
         case 'queue':
             return state.inFlight ? { ...state, queued: { closeAfter: action.closeAfter } } : state;
-        case 'success':
-        {
-            if(state.inFlight?.operationId !== action.operationId) return state;
+        case 'success': {
+            if (state.inFlight?.operationId !== action.operationId) return state;
             const draft = mergeCatalogAdminCommittedForm(state.inFlight.submitted, state.draft, action.committed);
             return {
                 ...state,
@@ -107,7 +99,7 @@ export const catalogAdminSmartSaveReducer = <T extends object>(
             };
         }
         case 'failure':
-            if(state.inFlight?.operationId !== action.operationId) return state;
+            if (state.inFlight?.operationId !== action.operationId) return state;
             return {
                 ...state,
                 inFlight: null,
@@ -117,7 +109,7 @@ export const catalogAdminSmartSaveReducer = <T extends object>(
                 fieldErrors: { ...action.fieldErrors }
             };
         case 'conflict':
-            if(state.inFlight?.operationId !== action.operationId) return state;
+            if (state.inFlight?.operationId !== action.operationId) return state;
             return {
                 ...state,
                 inFlight: null,

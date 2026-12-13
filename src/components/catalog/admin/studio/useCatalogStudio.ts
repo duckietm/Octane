@@ -1,5 +1,11 @@
 import { createContext, useContext } from 'react';
-import { CatalogStudioDocumentResult, CatalogStudioHistoryGroup, CatalogStudioMutationResult, CatalogStudioSession, CatalogStudioValidationState } from './CatalogStudioTypes';
+import {
+    CatalogStudioDocumentResult,
+    CatalogStudioHistoryGroup,
+    CatalogStudioMutationResult,
+    CatalogStudioSession,
+    CatalogStudioValidationState
+} from './CatalogStudioTypes';
 
 export interface CatalogStudioContextValue {
     session: CatalogStudioSession | null;

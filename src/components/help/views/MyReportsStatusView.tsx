@@ -1,19 +1,18 @@
-import { AppealReportMessageComposer, MyReportsStatusMessageEvent, MyReportStatusData } from '@octane/renderer';
+import { AppealReportMessageComposer, MyReportStatusData, MyReportsStatusMessageEvent } from '@octane/renderer';
 import { FC, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../../api';
-import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../common';
-import { useMessageEvent } from '../../../hooks';
-import { OctaneButton } from '../../../layout';
-import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
-import { HandheldMyReportsView } from './HandheldHelpStatusViews';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
+import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../common';
+import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { useMessageEvent } from '../../../hooks';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { OctaneButton } from '../../../layout';
+import { HandheldMyReportsView } from './HandheldHelpStatusViews';
 
 const formatTime = (time: number): string => (time > 0 ? new Date(time).toLocaleString() : '-');
 
 /** The official appeal button is only enabled on a decided report without a sanction that was never appealed. */
-const canAppeal = (report: MyReportStatusData): boolean =>
-    report.closeTime > 0 && !report.sanctioned && report.appealStatus === MyReportStatusData.APPEAL_NONE;
+const canAppeal = (report: MyReportStatusData): boolean => report.closeTime > 0 && !report.sanctioned && report.appealStatus === MyReportStatusData.APPEAL_NONE;
 
 /** The state of a report and, once it is decided, what came of it: the texts of the official table. */
 const statusText = (report: MyReportStatusData): { state: string; outcome: string } => {
@@ -25,7 +24,9 @@ const statusText = (report: MyReportStatusData): { state: string; outcome: strin
 
     return {
         state: localizeWithFallback('report.status.state.decided', 'Decided'),
-        outcome: report.sanctioned ? localizeWithFallback('report.status.info.action', 'Action taken') : localizeWithFallback('report.status.info.no_action', 'No action taken')
+        outcome: report.sanctioned
+            ? localizeWithFallback('report.status.info.action', 'Action taken')
+            : localizeWithFallback('report.status.info.no_action', 'No action taken')
     };
 };
 
@@ -74,7 +75,8 @@ export const MyReportsStatusView: FC<{}> = () => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
                 className="octane-help octane-my-reports min-w-0 w-[min(538px,calc(100vw-16px))] max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]"
                 theme="primary-slim"
                 uniqueKey="help-my-reports"

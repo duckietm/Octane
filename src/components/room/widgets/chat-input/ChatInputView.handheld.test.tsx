@@ -31,19 +31,29 @@ vi.mock('../../../../api', () => ({
     GetRenamedConfigurationValue: (_key: string, _oldKey: string, fallback: unknown) => fallback,
     HasSessionPermission: () => false,
     resolveServerLength: (_settings: unknown, _key: string, fallback: number) => fallback,
-    LocalizeText: (key: string) => ({ 'widgets.chatinput.mode.whisper': ':whisper', 'widgets.chatinput.mode.shout': ':shout', 'widgets.chatinput.mode.speak': ':speak', 'widgets.chatinput.default': 'Click here to chat...' })[key] ?? key,
-    localizeWithFallback: (_key: string, fallback: string, parameters?: string[], replacements?: string[]) => (parameters ? fallback.replace(`%${parameters[0]}%`, replacements[0]) : fallback),
+    LocalizeText: (key: string) =>
+        ({
+            'widgets.chatinput.mode.whisper': ':whisper',
+            'widgets.chatinput.mode.shout': ':shout',
+            'widgets.chatinput.mode.speak': ':speak',
+            'widgets.chatinput.default': 'Click here to chat...'
+        })[key] ?? key,
+    localizeWithFallback: (_key: string, fallback: string, parameters?: string[], replacements?: string[]) =>
+        parameters ? fallback.replace(`%${parameters[0]}%`, replacements[0]) : fallback,
     ResolveChatStyleIds: () => [1, 2, 3],
     RoomWidgetUpdateChatInputContentEvent: { CHAT_INPUT_CONTENT: 'content', TEXT: 'text', WHISPER: 'whisper', SHOUT: 'shout' }
 }));
 
 vi.mock('../../../../api/utils/localizeWithFallback', () => ({
-    localizeWithFallback: (_key: string, fallback: string, parameters?: string[], replacements?: string[]) => (parameters ? fallback.replace(`%${parameters[0]}%`, replacements[0]) : fallback)
+    localizeWithFallback: (_key: string, fallback: string, parameters?: string[], replacements?: string[]) =>
+        parameters ? fallback.replace(`%${parameters[0]}%`, replacements[0]) : fallback
 }));
 
 vi.mock('../../../../common', () => ({ Text: ({ children }: { children: unknown }) => <span>{children as string}</span> }));
 
-vi.mock('../../../../state/hotelSettingsStore', () => ({ useHotelSettingsStore: (select: (state: { settings: null }) => unknown) => select({ settings: null }) }));
+vi.mock('../../../../state/hotelSettingsStore', () => ({
+    useHotelSettingsStore: (select: (state: { settings: null }) => unknown) => select({ settings: null })
+}));
 
 vi.mock('../../../../hooks', async () => {
     const chatLine = await import('../../../../hooks/handheld/useHandheldChatLine');
@@ -52,8 +62,24 @@ vi.mock('../../../../hooks', async () => {
     return {
         ...chatLine,
         useIsHandheld: layout.useIsHandheld,
-        useChatCommandSelector: () => ({ isVisible: false, filteredCommands: [], selectedIndex: 0, setSelectedIndex: vi.fn(), moveUp: vi.fn(), moveDown: vi.fn(), selectCurrent: (): null => null, close: vi.fn() }),
-        useChatInputWidget: () => ({ selectedUsername: mocks.selectedUsername, floodBlocked: false, floodBlockedSeconds: 0, setIsTyping: mocks.setIsTyping, setIsIdle: mocks.setIsIdle, sendChat: mocks.sendChat }),
+        useChatCommandSelector: () => ({
+            isVisible: false,
+            filteredCommands: [],
+            selectedIndex: 0,
+            setSelectedIndex: vi.fn(),
+            moveUp: vi.fn(),
+            moveDown: vi.fn(),
+            selectCurrent: (): null => null,
+            close: vi.fn()
+        }),
+        useChatInputWidget: () => ({
+            selectedUsername: mocks.selectedUsername,
+            floodBlocked: false,
+            floodBlockedSeconds: 0,
+            setIsTyping: mocks.setIsTyping,
+            setIsIdle: mocks.setIsIdle,
+            sendChat: mocks.sendChat
+        }),
         useChatMentions: () => ({ visible: false }),
         useNuxChatReminder: () => ({ wiggling: false, reminding: false, dismiss: vi.fn() }),
         usePurchasableChatStyles: (): number[] => [],

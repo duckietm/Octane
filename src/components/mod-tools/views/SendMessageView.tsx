@@ -1,16 +1,21 @@
 import { ModeratorInitData, ModMessageMessageComposer } from '@octane/renderer';
 import { FC, useMemo, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../../api';
-import { showModAlert } from '../../../hooks';
 import sendMessagesXml from '../../../assets/mod-tools/xml/send_msgs.xml?raw';
-import { NativeWindowShell } from '../native/NativeWindowShell';
-import { findNativeNode, nativeCaption, nativeNumber, NativeNode, parseNativeLayout } from '../native/NativeLayout';
-import { Native0Button, Native0Dropmenu, Native0Frame, Native0Input, Native0Text } from '../native/NativeWindow0';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { showModAlert } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldModSendMessageView } from '../handheld/HandheldModSanctionViews';
+import { findNativeNode, NativeNode, nativeCaption, nativeNumber, parseNativeLayout } from '../native/NativeLayout';
+import { Native0Button, Native0Dropmenu, Native0Frame, Native0Input, Native0Text } from '../native/NativeWindow0';
+import { NativeWindowShell } from '../native/NativeWindowShell';
 
-const rectOf = (node: NativeNode) => ({ x: nativeNumber(node, 'x'), y: nativeNumber(node, 'y'), width: nativeNumber(node, 'width'), height: nativeNumber(node, 'height') });
+const rectOf = (node: NativeNode) => ({
+    x: nativeNumber(node, 'x'),
+    y: nativeNumber(node, 'y'),
+    width: nativeNumber(node, 'width'),
+    height: nativeNumber(node, 'height')
+});
 /** `$pe._rfaec9bccb2e7a4`: the topic id the free message carries. */
 const SEND_MESSAGE_TOPIC = -999;
 
@@ -59,7 +64,9 @@ export const SendMessageView: FC<SendMessageProps> = ({ userId, userName, settin
     if (isHandheld) {
         return (
             <HandheldModSendMessageView
-                countText={isHint ? '' : localizeWithFallback('modtools.native.chars', `${message.trim().length} characters`, ['count'], [`${message.trim().length}`])}
+                countText={
+                    isHint ? '' : localizeWithFallback('modtools.native.chars', `${message.trim().length} characters`, ['count'], [`${message.trim().length}`])
+                }
                 message={isHint ? '' : message}
                 placeholder={nativeCaption(input)}
                 selectedTemplate={selectedTemplate}
@@ -91,7 +98,12 @@ export const SendMessageView: FC<SendMessageProps> = ({ userId, userName, settin
     return (
         <NativeTextTree>
             <NativeWindowShell type="sendMessage" windowKey={userName} x={x} y={y}>
-                <Native0Frame caption={localizeWithFallback('octane.mod_tools.msg_to_user_name', 'Msg To: %user_name%', ['user_name'], [String(userName)])} height={nativeNumber(root, 'height')} width={nativeNumber(root, 'width')} onClose={onClose}>
+                <Native0Frame
+                    caption={localizeWithFallback('octane.mod_tools.msg_to_user_name', 'Msg To: %user_name%', ['user_name'], [String(userName)])}
+                    height={nativeNumber(root, 'height')}
+                    width={nativeNumber(root, 'width')}
+                    onClose={onClose}
+                >
                     <Native0Input
                         active={inputActive}
                         height={nativeNumber(input, 'height')}
@@ -118,7 +130,14 @@ export const SendMessageView: FC<SendMessageProps> = ({ userId, userName, settin
                             y={nativeNumber(input, 'y') + nativeNumber(input, 'height') + 4}
                         />
                     )}
-                    <Native0Button height={nativeNumber(send, 'height')} label={nativeCaption(send)} width={nativeNumber(send, 'width')} x={nativeNumber(send, 'x')} y={nativeNumber(send, 'y')} onClick={onSend} />
+                    <Native0Button
+                        height={nativeNumber(send, 'height')}
+                        label={nativeCaption(send)}
+                        width={nativeNumber(send, 'width')}
+                        x={nativeNumber(send, 'x')}
+                        y={nativeNumber(send, 'y')}
+                        onClick={onSend}
+                    />
                     <Native0Dropmenu
                         caption={selectedTemplate >= 0 ? templates[selectedTemplate] : nativeCaption(findNativeNode(root, 'msgTemplatesSelect'))}
                         height={menu.height}

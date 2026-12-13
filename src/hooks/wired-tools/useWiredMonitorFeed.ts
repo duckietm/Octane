@@ -1,4 +1,12 @@
-import { IRoomSession, WiredErrorLogsEvent, WiredErrorLogsRequestComposer, WiredMonitorDataEvent, WiredMonitorRequestComposer, WiredRoomStatsEvent, WiredRoomStatsRequestComposer } from '@octane/renderer';
+import {
+    IRoomSession,
+    WiredErrorLogsEvent,
+    WiredErrorLogsRequestComposer,
+    WiredMonitorDataEvent,
+    WiredMonitorRequestComposer,
+    WiredRoomStatsEvent,
+    WiredRoomStatsRequestComposer
+} from '@octane/renderer';
 import { useCallback, useEffect, useRef } from 'react';
 import { createPacketCooldownGate, SendMessageComposer } from '../../api';
 import { WIRED_MONITOR_ACTION_FETCH, WIRED_MONITOR_POLL_MS, WIRED_MONITOR_ROOM_STATS_POLL_MS } from '../../components/wired-tools/WiredCreatorTools.constants';
@@ -11,7 +19,15 @@ import { useMessageEvent } from '../events';
  * The monitor tab's data: the monitor snapshot, the room stats and the error list land in the creator tools store,
  * and while the tab is open the client asks for them as AIR does (the snapshot through a cooldown gate).
  */
-export const useWiredMonitorFeed = ({ roomSession, isVisible, activeTab }: { roomSession: IRoomSession | null; isVisible: boolean; activeTab: WiredToolsTab }) => {
+export const useWiredMonitorFeed = ({
+    roomSession,
+    isVisible,
+    activeTab
+}: {
+    roomSession: IRoomSession | null;
+    isVisible: boolean;
+    activeTab: WiredToolsTab;
+}) => {
     const setMonitorSnapshot = useWiredCreatorToolsUiStore((s) => s.setMonitorSnapshot);
     const setMonitorRoomStats = useWiredCreatorToolsUiStore((s) => s.setMonitorRoomStats);
     const setMonitorErrorLogs = useWiredCreatorToolsUiStore((s) => s.setMonitorErrorLogs);

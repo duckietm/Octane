@@ -1,5 +1,12 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { BadgeRarityTier, clearBadgeRarityFromPacket, getBadgeRarityFromPacket, isBadgeRarityTierId, rememberBadgeRarityFromPacket, rememberReceivedBadgeRarity } from './badgeRarity';
+import {
+    BadgeRarityTier,
+    clearBadgeRarityFromPacket,
+    getBadgeRarityFromPacket,
+    isBadgeRarityTierId,
+    rememberBadgeRarityFromPacket,
+    rememberReceivedBadgeRarity
+} from './badgeRarity';
 
 describe('badge rarity from the UserCurrentBadges packet', () => {
     afterEach(() => clearBadgeRarityFromPacket());

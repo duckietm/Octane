@@ -59,7 +59,19 @@ describe('ToolbarMeView (me_menu_new_view)', () => {
 
         const labels = Array.from(document.querySelectorAll('.octane-toolbar-me-label')).map((label) => label.textContent);
 
-        expect(labels).toEqual(['Achievements', 'Quests', 'Daily rewards', 'Reward track', 'Talents', 'Profile', 'Rooms', 'Clothes', 'Badges', 'Settings', 'Forums']);
+        expect(labels).toEqual([
+            'Achievements',
+            'Quests',
+            'Daily rewards',
+            'Reward track',
+            'Talents',
+            'Profile',
+            'Rooms',
+            'Clothes',
+            'Badges',
+            'Settings',
+            'Forums'
+        ]);
         for (const button of screen.getAllByRole('button')) {
             expect(button.querySelector('.octane-toolbar-me-icon')).not.toBeNull();
         }

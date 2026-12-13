@@ -3,8 +3,8 @@ import { GetConfigurationValue, localizeWithFallback } from '../../../../api';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { ROOM_QUEUE_TARGET_SPECTATOR, useRoomQueueWidget } from '../../../../hooks';
 import '../../../../css/room/RoomWidgetsSweepAir.css';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const positionKey = (target: number, isClubQueue: boolean): string => {
     const base = target === ROOM_QUEUE_TARGET_SPECTATOR ? 'room.queue.spectator.position' : 'room.queue.position';
@@ -13,7 +13,14 @@ const positionKey = (target: number, isClubQueue: boolean): string => {
 };
 
 const positionFallback = (target: number, position: number): string =>
-    target === ROOM_QUEUE_TARGET_SPECTATOR ? localizeWithFallback('octane.room.your_place_in_the_spectator_queue', 'Your place in the spectator queue: %position%', ['position'], [String(position)]) : localizeWithFallback('octane.room.your_place_in_the_queue_position', 'Your place in the queue: %position%', ['position'], [String(position)]);
+    target === ROOM_QUEUE_TARGET_SPECTATOR
+        ? localizeWithFallback(
+              'octane.room.your_place_in_the_spectator_queue',
+              'Your place in the spectator queue: %position%',
+              ['position'],
+              [String(position)]
+          )
+        : localizeWithFallback('octane.room.your_place_in_the_queue_position', 'Your place in the queue: %position%', ['position'], [String(position)]);
 
 /**
  * Official `RoomQueueWidget` (`room_queue` layout, 229 px): the "Queue" frame with the bold, centred
@@ -28,7 +35,12 @@ export const RoomQueueWidgetView: FC = () => {
 
     const showSpectatorSwitch = GetConfigurationValue<boolean>('room.queue.spectator.enabled', false);
     const position = status.position.toString();
-    const infoText = localizeWithFallback(positionKey(status.target, status.isClubQueue), positionFallback(status.target, status.position), ['position'], [position]);
+    const infoText = localizeWithFallback(
+        positionKey(status.target, status.isClubQueue),
+        positionFallback(status.target, status.position),
+        ['position'],
+        [position]
+    );
 
     return (
         <NativeTextTree>

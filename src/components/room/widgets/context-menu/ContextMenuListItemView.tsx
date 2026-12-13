@@ -12,7 +12,17 @@ interface ContextMenuListItemViewProps extends FlexProps {
 }
 
 export const ContextMenuListItemView: FC<ContextMenuListItemViewProps> = (props) => {
-    const { disabled = false, icon = null, tone, fullWidth = true, justifyContent = 'center', alignItems = 'center', classNames = [], onClick = null, ...rest } = props;
+    const {
+        disabled = false,
+        icon = null,
+        tone,
+        fullWidth = true,
+        justifyContent = 'center',
+        alignItems = 'center',
+        classNames = [],
+        onClick = null,
+        ...rest
+    } = props;
 
     const drawer = useHandheldDrawer();
 
@@ -23,10 +33,7 @@ export const ContextMenuListItemView: FC<ContextMenuListItemViewProps> = (props)
     };
 
     const getClassNames = useMemo(() => {
-        const newClassNames: string[] = [
-            'octane-context-menu-item',
-            'cursor-pointer'
-        ];
+        const newClassNames: string[] = ['octane-context-menu-item', 'cursor-pointer'];
 
         if (disabled) newClassNames.push('disabled');
 
@@ -37,11 +44,30 @@ export const ContextMenuListItemView: FC<ContextMenuListItemViewProps> = (props)
 
     if (drawer) {
         return (
-            <HandheldDrawerAction className={classNames.join(' ')} disabled={disabled} icon={icon} title={rest.title} tone={tone} onClick={(event) => onClick?.(event as unknown as MouseEvent<HTMLDivElement>)}>
+            <HandheldDrawerAction
+                className={classNames.join(' ')}
+                disabled={disabled}
+                icon={icon}
+                title={rest.title}
+                tone={tone}
+                onClick={(event) => onClick?.(event as unknown as MouseEvent<HTMLDivElement>)}
+            >
                 {rest.children}
             </HandheldDrawerAction>
         );
     }
 
-    return <Flex component={BaseButton} type="button" aria-disabled={disabled || undefined} alignItems={alignItems} classNames={getClassNames} fullWidth={fullWidth} justifyContent={justifyContent} onClick={handleClick} {...rest} />;
+    return (
+        <Flex
+            component={BaseButton}
+            type="button"
+            aria-disabled={disabled || undefined}
+            alignItems={alignItems}
+            classNames={getClassNames}
+            fullWidth={fullWidth}
+            justifyContent={justifyContent}
+            onClick={handleClick}
+            {...rest}
+        />
+    );
 };

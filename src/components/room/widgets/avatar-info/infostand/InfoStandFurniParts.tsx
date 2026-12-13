@@ -1,16 +1,9 @@
 import { FC, ReactNode, useEffect, useState } from 'react';
-import {
-    CopyToClipboard,
-    LocalizeText,
-    localizeWithFallback
-} from '../../../../../api';
-import {
-    PIXEL_ART_RENDERING,
-    Text
-} from '../../../../../common';
+import { CopyToClipboard, LocalizeText, localizeWithFallback } from '../../../../../api';
+import { PIXEL_ART_RENDERING, Text } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';
-import { Hint } from '../../../../../common/Tooltip';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../../../common/Tooltip';
 
 /** The furni infostand's pickup modes, stat cells and helpers (plant age, the next allowed rotation). */
 
@@ -21,7 +14,9 @@ export const PICKUP_MODE_FULL: number = 2;
 export const removeLandscapeLabel = () => {
     const localized = LocalizeText('infostand.button.remove_landscape');
 
-    return !localized || localized === 'infostand.button.remove_landscape' ? localizeWithFallback('octane.room.remove_landscape', 'Remove Landscape') : localized;
+    return !localized || localized === 'infostand.button.remove_landscape'
+        ? localizeWithFallback('octane.room.remove_landscape', 'Remove Landscape')
+        : localized;
 };
 
 // One cell of the infostand stats grid: an icon and a value. Clicking copies the
@@ -54,7 +49,12 @@ export const InfoStandStat: FC<{ icon: ReactNode; label: string; value: string |
                     onClick={() => void CopyToClipboard(String(value)).then((ok) => setCopied(ok))}
                 >
                     {icon}
-                    <Text small truncate variant="white" className={`flex-1 min-w-0 font-bold tabular-nums transition-colors duration-100 ${iconAfter ? 'text-right' : 'text-left'} ${copied ? '!text-[#7ec8e3]' : 'group-hover:!text-[#7ec8e3]'}`}>
+                    <Text
+                        small
+                        truncate
+                        variant="white"
+                        className={`flex-1 min-w-0 font-bold tabular-nums transition-colors duration-100 ${iconAfter ? 'text-right' : 'text-left'} ${copied ? '!text-[#7ec8e3]' : 'group-hover:!text-[#7ec8e3]'}`}
+                    >
                         {shown}
                     </Text>
                 </BaseButton>
@@ -65,7 +65,13 @@ export const InfoStandStat: FC<{ icon: ReactNode; label: string; value: string |
 
 export const StatIcon: FC<{ src: string }> = ({ src }) => (
     <NativeTextTree>
-        <img alt="" className="shrink-0 w-[22px] h-[22px] -my-[1px] transition-[filter] duration-100 group-hover:brightness-150 group-active:brightness-125" draggable={false} src={src} style={{ imageRendering: PIXEL_ART_RENDERING }} />
+        <img
+            alt=""
+            className="shrink-0 w-[22px] h-[22px] -my-[1px] transition-[filter] duration-100 group-hover:brightness-150 group-active:brightness-125"
+            draggable={false}
+            src={src}
+            style={{ imageRendering: PIXEL_ART_RENDERING }}
+        />
     </NativeTextTree>
 );
 

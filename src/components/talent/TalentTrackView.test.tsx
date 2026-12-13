@@ -36,7 +36,14 @@ import { getTalentTaskInstruction, getTalentTaskRatio, TalentTrackView } from '.
 
 afterEach(cleanup);
 
-const task = (id: number, badgeCode: string, state: number, currentScore = 0, totalScore = 0) => ({ id, requiredLevel: 0, badgeCode, state, currentScore, totalScore });
+const task = (id: number, badgeCode: string, state: number, currentScore = 0, totalScore = 0) => ({
+    id,
+    requiredLevel: 0,
+    badgeCode,
+    state,
+    currentScore,
+    totalScore
+});
 
 const helperTrack = {
     name: 'helper',
@@ -51,11 +58,21 @@ const helperTrack = {
         {
             level: 2,
             state: TALENT_STATE_IN_PROGRESS,
-            tasks: [task(2, 'ACH_GuideOnDutyPresence1', TALENT_STATE_IN_PROGRESS, 3, 10), task(3, 'ACH_GuideChatReviewer1', TALENT_STATE_ACHIEVED, 1, 1), task(4, '', TALENT_STATE_LOCKED)],
+            tasks: [
+                task(2, 'ACH_GuideOnDutyPresence1', TALENT_STATE_IN_PROGRESS, 3, 10),
+                task(3, 'ACH_GuideChatReviewer1', TALENT_STATE_ACHIEVED, 1, 1),
+                task(4, '', TALENT_STATE_LOCKED)
+            ],
             perks: [],
             products: [{ productCode: 'duck', vipDays: 0 }]
         },
-        { level: 3, state: TALENT_STATE_LOCKED, tasks: [task(5, 'ACH_GuideTourGiver1', TALENT_STATE_LOCKED, 0, 3)], perks: [], products: [{ productCode: '', vipDays: 31 }] }
+        {
+            level: 3,
+            state: TALENT_STATE_LOCKED,
+            tasks: [task(5, 'ACH_GuideTourGiver1', TALENT_STATE_LOCKED, 0, 3)],
+            perks: [],
+            products: [{ productCode: '', vipDays: 31 }]
+        }
     ]
 };
 
@@ -161,7 +178,9 @@ describe('TalentTrackView and the signed-in player', () => {
         const originalManager = vi.mocked(GetSessionDataManager).getMockImplementation();
 
         vi.mocked(GetEventDispatcher).mockImplementation(() => dispatcher as unknown as ReturnType<typeof GetEventDispatcher>);
-        vi.mocked(GetSessionDataManager).mockImplementation(() => ({ getUserDataSnapshot: () => userData }) as unknown as ReturnType<typeof GetSessionDataManager>);
+        vi.mocked(GetSessionDataManager).mockImplementation(
+            () => ({ getUserDataSnapshot: () => userData }) as unknown as ReturnType<typeof GetSessionDataManager>
+        );
 
         try {
             const { getAllByTestId } = renderTrack();

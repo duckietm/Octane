@@ -48,7 +48,7 @@ describe('useRewardTrackAdmin', () => {
 
         expect(result.current.pending).toBe(true);
         expect(mocks.send).toHaveBeenCalledTimes(1);
-        expect(mocks.send.mock.calls[0][0].getMessageArray()).toEqual([ 'season_1', 'talk', 'chat_with_someone', '', false, 1, 2, 2, 10, false, 4, 20, true ]);
+        expect(mocks.send.mock.calls[0][0].getMessageArray()).toEqual(['season_1', 'talk', 'chat_with_someone', '', false, 1, 2, 2, 10, false, 4, 20, true]);
     });
 
     it('keeps the server choices and tracks, and clears pending on the answer', async () => {
@@ -58,21 +58,27 @@ describe('useRewardTrackAdmin', () => {
         expect(result.current.loaded).toBe(false);
 
         await dispatch(RewardTrackAdminDataMessageEvent, {
-            actionTypes: [ 'chat_with_someone' ],
-            rewardTypes: [ 'duckets', 'badge' ],
-            tracks: [ { id: 'season_1', enabled: false, tasks: [], prizes: [] } ]
+            actionTypes: ['chat_with_someone'],
+            rewardTypes: ['duckets', 'badge'],
+            tracks: [{ id: 'season_1', enabled: false, tasks: [], prizes: [] }]
         });
 
         expect(result.current.loaded).toBe(true);
-        expect(result.current.actionTypes).toEqual([ 'chat_with_someone' ]);
-        expect(result.current.rewardTypes).toEqual([ 'duckets', 'badge' ]);
+        expect(result.current.actionTypes).toEqual(['chat_with_someone']);
+        expect(result.current.rewardTypes).toEqual(['duckets', 'badge']);
         expect(result.current.tracks[0].id).toBe('season_1');
 
         act(() => result.current.deleteEntity('prize', 'season_1', 'p1'));
         expect(result.current.pending).toBe(true);
-        expect(mocks.send.mock.calls[0][0].getMessageArray()).toEqual([ 'prize', 'season_1', 'p1' ]);
+        expect(mocks.send.mock.calls[0][0].getMessageArray()).toEqual(['prize', 'season_1', 'p1']);
 
-        await dispatch(RewardTrackAdminResultMessageEvent, { success: false, message: 'Unknown reward type: gold', entity: 'prize', trackId: 'season_1', id: 'p1' });
+        await dispatch(RewardTrackAdminResultMessageEvent, {
+            success: false,
+            message: 'Unknown reward type: gold',
+            entity: 'prize',
+            trackId: 'season_1',
+            id: 'p1'
+        });
 
         expect(result.current.pending).toBe(false);
         expect(result.current.lastResult).toMatchObject({ success: false, message: 'Unknown reward type: gold', entity: 'prize', sequence: 1 });

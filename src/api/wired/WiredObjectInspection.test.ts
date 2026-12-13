@@ -46,8 +46,20 @@ describe('WiredObjectInspection', () => {
         });
 
         it('matches a user reply on its room index and a room reply on its type', () => {
-            const user: WiredObjectInspectionData = { type: WIRED_INSPECTION_OBJECT_TYPE_USER, objectId: 0, userIndex: 5, values: new Map(), configuredInWireds: [] };
-            const room: WiredObjectInspectionData = { type: WIRED_INSPECTION_OBJECT_TYPE_GLOBAL, objectId: 0, userIndex: 0, values: new Map(), configuredInWireds: [] };
+            const user: WiredObjectInspectionData = {
+                type: WIRED_INSPECTION_OBJECT_TYPE_USER,
+                objectId: 0,
+                userIndex: 5,
+                values: new Map(),
+                configuredInWireds: []
+            };
+            const room: WiredObjectInspectionData = {
+                type: WIRED_INSPECTION_OBJECT_TYPE_GLOBAL,
+                objectId: 0,
+                userIndex: 0,
+                values: new Map(),
+                configuredInWireds: []
+            };
 
             expect(isWiredObjectInspectionFor(user, { type: 1, objectId: 5 })).toBe(true);
             expect(isWiredObjectInspectionFor(user, { type: 1, objectId: 6 })).toBe(false);

@@ -26,8 +26,7 @@ const DayNightIcon: FC = () => (
  * Lets the player pick the time of day of the day and night hotel view (desktop): "Auto" follows the clock, any other
  * choice is shown until it is changed, also after a reload.
  */
-export const HotelDayNightMomentPicker: FC = () =>
-{
+export const HotelDayNightMomentPicker: FC = () => {
     const moment = useHotelDayNightMomentStore((state) => state.moment);
     const setMoment = useHotelDayNightMomentStore((state) => state.setMoment);
     const [open, setOpen] = useState(false);
@@ -36,24 +35,35 @@ export const HotelDayNightMomentPicker: FC = () =>
 
     return (
         <NativeTextTree>
-        <div className={`octane-daynight-picker${open ? ' is-open' : ''}`} data-testid="hotelview-daynight-picker">
-            {open && (
-                <div className="octane-daynight-picker-options" role="group" aria-label={title}>
-                    <ToggleButton className="octane-daynight-picker-option" pressed={moment === null} onClick={() => setMoment(null)}>
-                        {localizeWithFallback('octane.hotel_view.daynight.moment.auto', 'Auto')}
-                    </ToggleButton>
-                    {DAY_NIGHT_MOMENTS.map((value) => (
-                        <ToggleButton key={value} className="octane-daynight-picker-option" data-moment={value} pressed={moment === value} onClick={() => setMoment(value)}>
-                            {MOMENT_NAMES[value]()}
+            <div className={`octane-daynight-picker${open ? ' is-open' : ''}`} data-testid="hotelview-daynight-picker">
+                {open && (
+                    <div className="octane-daynight-picker-options" role="group" aria-label={title}>
+                        <ToggleButton className="octane-daynight-picker-option" pressed={moment === null} onClick={() => setMoment(null)}>
+                            {localizeWithFallback('octane.hotel_view.daynight.moment.auto', 'Auto')}
                         </ToggleButton>
-                    ))}
-                </div>
-            )}
-            <BaseButton className="octane-daynight-picker-toggle" aria-expanded={open} aria-label={`${title}: ${current}`} onClick={() => setOpen((value) => !value)}>
-                <DayNightIcon />
-                <span className="octane-daynight-picker-current">{current}</span>
-            </BaseButton>
-        </div>
+                        {DAY_NIGHT_MOMENTS.map((value) => (
+                            <ToggleButton
+                                key={value}
+                                className="octane-daynight-picker-option"
+                                data-moment={value}
+                                pressed={moment === value}
+                                onClick={() => setMoment(value)}
+                            >
+                                {MOMENT_NAMES[value]()}
+                            </ToggleButton>
+                        ))}
+                    </div>
+                )}
+                <BaseButton
+                    className="octane-daynight-picker-toggle"
+                    aria-expanded={open}
+                    aria-label={`${title}: ${current}`}
+                    onClick={() => setOpen((value) => !value)}
+                >
+                    <DayNightIcon />
+                    <span className="octane-daynight-picker-current">{current}</span>
+                </BaseButton>
+            </div>
         </NativeTextTree>
     );
 };

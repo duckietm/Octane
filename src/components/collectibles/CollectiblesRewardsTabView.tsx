@@ -4,19 +4,19 @@ import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { formatCollectibleDate } from '../../hooks/collectibles/collectibles.helpers';
 import { getCollectibleProductName, useCollectibles } from '../../hooks/collectibles/useCollectibles';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { CollectibleProductImageView } from './CollectibleProductImageView';
 import { CollectiblesLoadingView } from './CollectiblesLoadingView';
-import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldCollectiblesRewardsView } from './HandheldCollectiblesRewardsView';
 
 /** `RewardClaimsTab`: the level rewards waiting to be claimed and the claim all button. */
 export const CollectiblesRewardsTabView: FC = () => {
-    const { rewardClaims = null, claimAllPending = false, claimAllRewards = null, score = null } = useCollectibles(
-        'rewardClaims',
-        'claimAllPending',
-        'claimAllRewards',
-        'score'
-    );
+    const {
+        rewardClaims = null,
+        claimAllPending = false,
+        claimAllRewards = null,
+        score = null
+    } = useCollectibles('rewardClaims', 'claimAllPending', 'claimAllRewards', 'score');
     const isHandheld = useIsHandheld();
 
     if (rewardClaims === null || claimAllPending) return <CollectiblesLoadingView />;

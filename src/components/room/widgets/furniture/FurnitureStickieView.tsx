@@ -1,11 +1,11 @@
 import { CSSProperties, FC, useEffect, useState } from 'react';
 import { ColorUtils } from '../../../../api';
 import { DraggableWindow, DraggableWindowPosition } from '../../../../common';
-import { useFurnitureStickieWidget } from '../../../../hooks';
 import { BaseButton } from '../../../../common/BaseButton';
+import { useFurnitureStickieWidget } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsAAir.css';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldStickieView } from './handheld/HandheldStickieView';
 
@@ -69,10 +69,16 @@ export const FurnitureStickieView: FC<{}> = (props) => {
 
     return (
         <NativeTextTree>
-            <DraggableWindow handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} handleSelector=".drag-handler" windowPosition={DraggableWindowPosition.TOP_LEFT}>
+            <DraggableWindow
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+                handleSelector=".drag-handler"
+                windowPosition={DraggableWindowPosition.TOP_LEFT}
+            >
                 <div
                     className={'octane-stickie ' + (isThemed ? 'octane-stickie-image stickie-' + getStickieTypeName(type) : 'stickie-plain')}
-                    style={isThemed ? undefined : ({ '--stickie-color': getStickieColor(color) } as CSSProperties)}>
+                    style={isThemed ? undefined : ({ '--stickie-color': getStickieColor(color) } as CSSProperties)}
+                >
                     <div className="flex items-center stickie-header drag-handler">
                         <div className="flex items-center grow! h-full">
                             {canModify && (
@@ -82,7 +88,8 @@ export const FurnitureStickieView: FC<{}> = (props) => {
                                         <>
                                             {STICKIE_COLORS.map((stickieColor) => {
                                                 return (
-                                                    <BaseButton type="button"
+                                                    <BaseButton
+                                                        type="button"
                                                         key={stickieColor}
                                                         className="stickie-color ms-1"
                                                         style={{ backgroundColor: ColorUtils.makeColorHex(stickieColor) }}

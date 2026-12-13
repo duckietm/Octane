@@ -4,10 +4,10 @@ import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { CopyToClipboard, localizeWithFallback } from '../../../api';
 import { Button, Flex, LayoutFurniIconImageView, LayoutFurniImageView, Text } from '../../../common';
-import { FurniDetail } from '../../../hooks/furni-editor';
 import { BaseButton } from '../../../common/BaseButton';
-import { Hint } from '../../../common/Tooltip';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../common/Tooltip';
+import { FurniDetail } from '../../../hooks/furni-editor';
 import { FIELD_LABELS, FIELD_TIPS } from './FurniEditorEditForm';
 
 /** The furni editor's small parts: the interaction type picker, the furni preview, the confirm window, sections, tips and copyable values. */
@@ -107,7 +107,9 @@ export const InteractionTypePicker: FC<InteractionTypePickerProps> = ({ id, valu
                                     )}
                                 </Autocomplete.List>
                                 <Autocomplete.Empty>
-                                    <div className="px-2 py-1 text-amber-700">{localizeWithFallback('octane.furni_editor.no_registered_type_matches', 'No registered type matches')}</div>
+                                    <div className="px-2 py-1 text-amber-700">
+                                        {localizeWithFallback('octane.furni_editor.no_registered_type_matches', 'No registered type matches')}
+                                    </div>
                                 </Autocomplete.Empty>
                             </Autocomplete.Popup>
                         </Autocomplete.Positioner>
@@ -157,7 +159,12 @@ export const FurniPreview: FC<FurniPreviewProps> = ({ item, width, length, modes
                 <div
                     className="absolute top-1 right-1 grid gap-px"
                     style={{ gridTemplateColumns: `repeat(${cols}, 6px)` }}
-                    aria-label={localizeWithFallback('octane.furni_editor.footprint_width_by_length', 'Footprint %width% by %length%', ['width', 'length'], [String(width), String(length)])}
+                    aria-label={localizeWithFallback(
+                        'octane.furni_editor.footprint_width_by_length',
+                        'Footprint %width% by %length%',
+                        ['width', 'length'],
+                        [String(width), String(length)]
+                    )}
                     title={`Footprint ${width}×${length}${clipped ? ' (clipped)' : ''}`}
                 >
                     {Array.from({ length: cols * rows }, (_, i) => (
@@ -168,23 +175,32 @@ export const FurniPreview: FC<FurniPreviewProps> = ({ item, width, length, modes
                     {width}×{length}
                 </span>
                 <div className="absolute bottom-1 left-1 flex gap-1">
-                    <Hint content={localizeWithFallback('octane.furni_editor.rotate', 'Rotate')}><BaseButton
-                        type="button"
-                        onClick={() => setDirectionIndex((prev) => prev + 1)}
-                        aria-label={localizeWithFallback('octane.furni_editor.rotate_facing_direction', 'Rotate, facing %direction%', ['direction'], [String(direction)])}
-                        className="inline-flex items-center gap-0.5 text-[9px] rounded-full border border-slate-200 bg-[#ffffff] px-1.5 py-px text-slate-600 hover:border-slate-300"
-                    >
-                        <span aria-hidden="true">⟳</span> {direction}
-                    </BaseButton></Hint>
-                    {stateCount > 1 && (
-                        <Hint content={localizeWithFallback('octane.furni_editor.next_state', 'Next state')}><BaseButton
+                    <Hint content={localizeWithFallback('octane.furni_editor.rotate', 'Rotate')}>
+                        <BaseButton
                             type="button"
-                            onClick={nextState}
-                            aria-label={`Next state, showing ${state < 0 ? 'base' : state + 1} of ${stateCount}`}
+                            onClick={() => setDirectionIndex((prev) => prev + 1)}
+                            aria-label={localizeWithFallback(
+                                'octane.furni_editor.rotate_facing_direction',
+                                'Rotate, facing %direction%',
+                                ['direction'],
+                                [String(direction)]
+                            )}
                             className="inline-flex items-center gap-0.5 text-[9px] rounded-full border border-slate-200 bg-[#ffffff] px-1.5 py-px text-slate-600 hover:border-slate-300"
                         >
-                            <span aria-hidden="true">▸</span> {state < 0 ? 'base' : `${state + 1}/${stateCount}`}
-                        </BaseButton></Hint>
+                            <span aria-hidden="true">⟳</span> {direction}
+                        </BaseButton>
+                    </Hint>
+                    {stateCount > 1 && (
+                        <Hint content={localizeWithFallback('octane.furni_editor.next_state', 'Next state')}>
+                            <BaseButton
+                                type="button"
+                                onClick={nextState}
+                                aria-label={`Next state, showing ${state < 0 ? 'base' : state + 1} of ${stateCount}`}
+                                className="inline-flex items-center gap-0.5 text-[9px] rounded-full border border-slate-200 bg-[#ffffff] px-1.5 py-px text-slate-600 hover:border-slate-300"
+                            >
+                                <span aria-hidden="true">▸</span> {state < 0 ? 'base' : `${state + 1}/${stateCount}`}
+                            </BaseButton>
+                        </Hint>
                     )}
                 </div>
             </div>
@@ -266,7 +282,10 @@ export const Section: FC<SectionProps> = ({ title, children, defaultOpen = true 
                     onClick={() => setOpen((p) => !p)}
                 >
                     <Text className="octane-furni-editor__section-title text-[14px] font-bold text-black">{title}</Text>
-                    <span className="text-[11px] text-slate-400 transition-transform duration-200" style={{ transform: open ? 'rotate(0deg)' : 'rotate(-90deg)' }}>
+                    <span
+                        className="text-[11px] text-slate-400 transition-transform duration-200"
+                        style={{ transform: open ? 'rotate(0deg)' : 'rotate(-90deg)' }}
+                    >
                         ▾
                     </span>
                 </BaseButton>
@@ -330,18 +349,20 @@ export const CopyValue: FC<{ value: string | number; compact?: boolean }> = ({ v
 
     return (
         <NativeTextTree>
-            <Hint content={localizeWithFallback('octane.furni_editor.click_to_copy', 'Click to copy')}><BaseButton
-                type="button"
-                onClick={copy}
-                className={`group relative cursor-pointer w-full text-left font-mono rounded-lg border transition ${compact ? 'px-1.5 py-0.5 text-[10px]' : 'px-3 py-1.5 text-sm'} ${copied ? 'border-primary/50 bg-primary/5 text-primary' : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:bg-slate-100'}`}
-            >
-                <span className={`block truncate ${compact ? 'pr-8' : 'pr-12'}`}>{String(value)}</span>
-                <span
-                    className={`absolute right-2 top-1/2 -translate-y-1/2 text-[9px] font-semibold uppercase tracking-wide pointer-events-none ${copied ? 'text-primary' : 'text-slate-300 group-hover:text-slate-400'}`}
+            <Hint content={localizeWithFallback('octane.furni_editor.click_to_copy', 'Click to copy')}>
+                <BaseButton
+                    type="button"
+                    onClick={copy}
+                    className={`group relative cursor-pointer w-full text-left font-mono rounded-lg border transition ${compact ? 'px-1.5 py-0.5 text-[10px]' : 'px-3 py-1.5 text-sm'} ${copied ? 'border-primary/50 bg-primary/5 text-primary' : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:bg-slate-100'}`}
                 >
-                    {copied ? 'copied!' : 'copy'}
-                </span>
-            </BaseButton></Hint>
+                    <span className={`block truncate ${compact ? 'pr-8' : 'pr-12'}`}>{String(value)}</span>
+                    <span
+                        className={`absolute right-2 top-1/2 -translate-y-1/2 text-[9px] font-semibold uppercase tracking-wide pointer-events-none ${copied ? 'text-primary' : 'text-slate-300 group-hover:text-slate-400'}`}
+                    >
+                        {copied ? 'copied!' : 'copy'}
+                    </span>
+                </BaseButton>
+            </Hint>
         </NativeTextTree>
     );
 };

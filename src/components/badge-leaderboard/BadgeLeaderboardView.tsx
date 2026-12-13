@@ -12,6 +12,7 @@ import {
     localizeWithFallback,
     parseBadgeLeaderboardLink
 } from '../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import {
     badgeEmblemAchievement,
     badgeEmblemCommon,
@@ -36,7 +37,6 @@ import {
 import { Column, DraggableWindow, DraggableWindowPosition, Flex, LayoutAvatarImageView, ListSelect, Text } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldBadgeLeaderboardView } from './HandheldBadgeLeaderboardView';
 
@@ -289,7 +289,8 @@ export const BadgeLeaderboardView: FC<{}> = (props) => {
     return (
         <NativeTextTree>
             <div className="octane-badge-leaderboard fixed inset-0 z-[100] flex items-center justify-center pointer-events-none">
-                <DraggableWindow handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                <DraggableWindow
+                    handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
                     uniqueKey="badge-leaderboard"
                     handleSelector=".octane-badge-leaderboard__drag-handle"
                     windowPosition={DraggableWindowPosition.CENTER}

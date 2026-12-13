@@ -3,7 +3,8 @@ import { ComponentProps } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../../../api/utils/localizeWithFallback', () => ({
-    localizeWithFallback: (_key: string, fallback: string, parameters?: string[], replacements?: string[]) => (parameters ? fallback.replace(`%${parameters[0]}%`, replacements[0]) : fallback)
+    localizeWithFallback: (_key: string, fallback: string, parameters?: string[], replacements?: string[]) =>
+        parameters ? fallback.replace(`%${parameters[0]}%`, replacements[0]) : fallback
 }));
 
 import { HandheldChatComposerView } from './HandheldChatComposerView';
@@ -60,7 +61,12 @@ describe('HandheldChatComposerView (phone chat composer)', () => {
 
         const pill = document.querySelector('.octane-handheld-composer__pill');
 
-        expect(Array.from(pill.children).map((child) => child.getAttribute('data-testid') ?? child.getAttribute('aria-label') ?? child.textContent)).toEqual(['style', 'field', 'pickers', 'Send']);
+        expect(Array.from(pill.children).map((child) => child.getAttribute('data-testid') ?? child.getAttribute('aria-label') ?? child.textContent)).toEqual([
+            'style',
+            'field',
+            'pickers',
+            'Send'
+        ]);
     });
 
     it('sends from the green button and closes from the red one', () => {

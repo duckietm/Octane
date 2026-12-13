@@ -5,10 +5,22 @@ const state = vi.hoisted(() => ({ sent: [] as unknown[], placements: [] as unkno
 vi.mock('../../api', () => ({ SendMessageComposer: (composer: unknown) => state.sent.push(composer) }));
 vi.mock('@octane/renderer', () => {
     class BuildersClubPlaceRoomItemMessageComposer {
-        constructor(public pageId: number, public offerId: number, public extraParam: string, public x: number, public y: number, public direction: number) {}
+        constructor(
+            public pageId: number,
+            public offerId: number,
+            public extraParam: string,
+            public x: number,
+            public y: number,
+            public direction: number
+        ) {}
     }
     class BuildersClubPlaceWallItemMessageComposer {
-        constructor(public pageId: number, public offerId: number, public extraParam: string, public wallLocation: string) {}
+        constructor(
+            public pageId: number,
+            public offerId: number,
+            public extraParam: string,
+            public wallLocation: string
+        ) {}
     }
 
     return {
@@ -42,7 +54,14 @@ describe('infostand place more', () => {
     it('is offered only for a Builders Club furni with an offer, when everything allows it', () => {
         expect(canPlaceMore(available)).toBe(true);
 
-        for (const off of [{ enabled: false }, { buildersClubEnabled: false }, { bcOfferId: -1 }, { availableForBuildersClub: false }, { placeable: false }, { playTest: true }]) {
+        for (const off of [
+            { enabled: false },
+            { buildersClubEnabled: false },
+            { bcOfferId: -1 },
+            { availableForBuildersClub: false },
+            { placeable: false },
+            { playTest: true }
+        ]) {
             expect(canPlaceMore({ ...available, ...off })).toBe(false);
         }
     });

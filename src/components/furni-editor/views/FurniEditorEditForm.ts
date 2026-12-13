@@ -74,7 +74,8 @@ export const JUMP_FIELD_LABELS = Object.values(FIELD_LABELS);
 export const validateForm = (form: EditForm): Partial<Record<EditField, string>> => {
     const errors: Partial<Record<EditField, string>> = {};
     const maxLen = (field: EditField, max: number) => {
-        if (String(form[field]).length > max) errors[field] = localizeWithFallback('octane.furni_editor.max_max_chars', 'Max %max% chars', ['max'], [String(max)]);
+        if (String(form[field]).length > max)
+            errors[field] = localizeWithFallback('octane.furni_editor.max_max_chars', 'Max %max% chars', ['max'], [String(max)]);
     };
 
     if (form.width < 1 || form.width > 64) errors.width = '1 to 64';

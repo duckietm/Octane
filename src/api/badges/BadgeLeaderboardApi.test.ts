@@ -12,7 +12,9 @@ describe('badge leaderboard cache', () => {
         viewer = 1;
         resetBadgeLeaderboardCache();
         vi.mocked(GetSessionDataManager).mockImplementation(() => ({ userId: viewer }) as any);
-        vi.mocked(GetConfiguration).mockImplementation(() => ({ getValue: (_key: string, fallback: string) => fallback, interpolate: (value: string) => value }) as any);
+        vi.mocked(GetConfiguration).mockImplementation(
+            () => ({ getValue: (_key: string, fallback: string) => fallback, interpolate: (value: string) => value }) as any
+        );
     });
 
     afterEach(() => {

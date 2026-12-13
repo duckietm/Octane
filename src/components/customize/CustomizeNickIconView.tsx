@@ -18,11 +18,11 @@ import {
     getPrefixFontStyle,
     INickIconItem,
     IPrefixItem,
+    localizeWithFallback,
     PRESET_PREFIX_EFFECTS,
     PRESET_PREFIX_FONTS,
     parsePrefixColors,
-    SendMessageComposer,
-    localizeWithFallback
+    SendMessageComposer
 } from '../../api';
 import { GetNickIconUrl } from '../../assets/images/user_custom/nick_icons';
 import {
@@ -35,14 +35,14 @@ import {
     Text,
     UserIdentityView
 } from '../../common';
+import { BaseButton } from '../../common/BaseButton';
 import { LazyEmojiPicker } from '../../common/LazyEmojiPicker';
 import { LayoutCurrencyIcon } from '../../common/layout/LayoutCurrencyIcon';
-import { useMessageEvent } from '../../hooks';
 import { Select } from '../../common/Select';
-import { BaseButton } from '../../common/BaseButton';
+import { useMessageEvent } from '../../hooks';
 import '../../css/customize/CustomizeNickIconAirText.css';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldCustomizeNickIconView } from './HandheldCustomizeNickIconView';
 
@@ -431,8 +431,16 @@ export const CustomizeNickIconView: FC<{}> = () => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} className="customize-nick-icon-window w-[680px] max-w-[95vw]" theme="primary-slim" uniqueKey="customize-nick-icons">
-                <OctaneCardHeaderView headerText={localizeWithFallback('octane.customize.customize_bubble_identity', 'Customize Bubble Identity')} onCloseClick={() => setIsVisible(false)} />
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                className="customize-nick-icon-window w-[680px] max-w-[95vw]"
+                theme="primary-slim"
+                uniqueKey="customize-nick-icons"
+            >
+                <OctaneCardHeaderView
+                    headerText={localizeWithFallback('octane.customize.customize_bubble_identity', 'Customize Bubble Identity')}
+                    onCloseClick={() => setIsVisible(false)}
+                />
                 <OctaneCardTabsView>
                     <OctaneCardTabsItemView isActive={activeTab === 'icons'} onClick={() => setActiveTab('icons')}>
                         <Text>{localizeWithFallback('octane.customize.icons', 'Icons')}</Text>
@@ -529,7 +537,10 @@ export const CustomizeNickIconView: FC<{}> = () => {
                             {activePrefixSubTab === 'library' && (
                                 <>
                                     <div className="rounded border border-black/10 bg-black/5 p-2 text-[11px] leading-4">
-                                        {localizeWithFallback('octane.customize.choose_a_preset_or_custom_prefix', 'Choose a preset or custom prefix for your bubble identity.')}
+                                        {localizeWithFallback(
+                                            'octane.customize.choose_a_preset_or_custom_prefix',
+                                            'Choose a preset or custom prefix for your bubble identity.'
+                                        )}
                                     </div>
                                     <div className="grid grid-cols-2 gap-2">
                                         {combinedPrefixes.map((item) => (
@@ -563,7 +574,11 @@ export const CustomizeNickIconView: FC<{}> = () => {
                                                         {item.points}
                                                     </span>
                                                 </div>
-                                                <Button variant={item.owned ? 'secondary' : 'success'} disabled={isLoading} onClick={() => handleCombinedPrefixAction(item)}>
+                                                <Button
+                                                    variant={item.owned ? 'secondary' : 'success'}
+                                                    disabled={isLoading}
+                                                    onClick={() => handleCombinedPrefixAction(item)}
+                                                >
                                                     {actionLabel(item.owned, item.active)}
                                                 </Button>
                                             </div>
@@ -602,11 +617,18 @@ export const CustomizeNickIconView: FC<{}> = () => {
                                             >
                                                 {customPrefixIcon || 'Emoji'}
                                             </BaseButton>
-                                            {!!customPrefixIcon && <Button variant="secondary" onClick={() => setCustomPrefixIcon('')}>{localizeWithFallback('octane.customize.clear', 'Clear')}</Button>}
+                                            {!!customPrefixIcon && (
+                                                <Button variant="secondary" onClick={() => setCustomPrefixIcon('')}>
+                                                    {localizeWithFallback('octane.customize.clear', 'Clear')}
+                                                </Button>
+                                            )}
                                         </div>
                                         <div className="rounded border border-black/10 bg-white p-2">
                                             <div className="mb-2 text-[11px] leading-4 text-black/70">
-                                                {localizeWithFallback('octane.customize.safe_colors_only_chosen_to_stay', 'Safe colors only, chosen to stay readable on both light and dark backgrounds.')}
+                                                {localizeWithFallback(
+                                                    'octane.customize.safe_colors_only_chosen_to_stay',
+                                                    'Safe colors only, chosen to stay readable on both light and dark backgrounds.'
+                                                )}
                                             </div>
                                             <div className="grid grid-cols-6 gap-2">
                                                 {PRESET_COLORS.map((color) => (
@@ -623,7 +645,9 @@ export const CustomizeNickIconView: FC<{}> = () => {
                                             </div>
                                         </div>
                                         <div className="rounded border border-black/10 bg-white p-2">
-                                            <div className="mb-2 text-[11px] leading-4 text-black/70">{localizeWithFallback('octane.customize.effect', 'Effect')}</div>
+                                            <div className="mb-2 text-[11px] leading-4 text-black/70">
+                                                {localizeWithFallback('octane.customize.effect', 'Effect')}
+                                            </div>
                                             <div className="flex items-center gap-2">
                                                 <Select
                                                     className="flex-1 rounded border border-black/10 bg-white px-2 py-2 text-[12px]"
@@ -652,7 +676,9 @@ export const CustomizeNickIconView: FC<{}> = () => {
                                             </div>
                                         </div>
                                         <div className="rounded border border-black/10 bg-white p-2">
-                                            <div className="mb-2 text-[11px] leading-4 text-black/70">{localizeWithFallback('octane.customize.font', 'Font')}</div>
+                                            <div className="mb-2 text-[11px] leading-4 text-black/70">
+                                                {localizeWithFallback('octane.customize.font', 'Font')}
+                                            </div>
                                             <div className="flex items-center gap-2">
                                                 <Select
                                                     className="flex-1 rounded border border-black/10 bg-white px-2 py-2 text-[12px]"
@@ -675,13 +701,18 @@ export const CustomizeNickIconView: FC<{}> = () => {
                                                     </optgroup>
                                                 </Select>
                                                 <div className="min-w-[130px] rounded border border-black/10 bg-black/5 px-2 py-2 text-center text-[11px] font-bold">
-                                                    <span className="customize-nick-icon-window__font-sample" style={customPrefixFontStyle}>{selectedFontOption.label}</span>
+                                                    <span className="customize-nick-icon-window__font-sample" style={customPrefixFontStyle}>
+                                                        {selectedFontOption.label}
+                                                    </span>
                                                     <div className="mt-1 text-[10px] uppercase text-black/60">{selectedFontOption.tier}</div>
                                                 </div>
                                             </div>
                                             {!!customPrefixFont && (
                                                 <div className="mt-2 text-[10px] leading-4 text-black/60">
-                                                    {localizeWithFallback('octane.customize.premium_fonts_add_an_extra_price', 'Premium fonts add an extra price on top of the custom prefix.')}
+                                                    {localizeWithFallback(
+                                                        'octane.customize.premium_fonts_add_an_extra_price',
+                                                        'Premium fonts add an extra price on top of the custom prefix.'
+                                                    )}
                                                 </div>
                                             )}
                                         </div>
@@ -706,12 +737,14 @@ export const CustomizeNickIconView: FC<{}> = () => {
                                                         {customPrefixTotalPoints}
                                                     </span>
                                                 )}
-                                                {!!customPrefixFont && customPrefixFontPointsType !== customPrefixPointsType && customPrefixFontPricePoints > 0 && (
-                                                    <span className="inline-flex items-center gap-1">
-                                                        <LayoutCurrencyIcon type={customPrefixFontPointsType} />
-                                                        {customPrefixFontPricePoints}
-                                                    </span>
-                                                )}
+                                                {!!customPrefixFont &&
+                                                    customPrefixFontPointsType !== customPrefixPointsType &&
+                                                    customPrefixFontPricePoints > 0 && (
+                                                        <span className="inline-flex items-center gap-1">
+                                                            <LayoutCurrencyIcon type={customPrefixFontPointsType} />
+                                                            {customPrefixFontPricePoints}
+                                                        </span>
+                                                    )}
                                             </div>
                                             <Button variant="success" disabled={!customPrefixIsValid || isLoading} onClick={handleCustomPrefixPurchase}>
                                                 {localizeWithFallback('octane.customize.buy_custom_prefix', 'Buy custom prefix')}
@@ -729,7 +762,13 @@ export const CustomizeNickIconView: FC<{}> = () => {
                                 <Text bold>{localizeWithFallback('octane.customize.display_order', 'Display order')}</Text>
                                 <div className="mt-2 grid grid-cols-2 gap-2">
                                     {Object.entries(ORDER_LABELS).map(([key, label]) => (
-                                        <Button key={key} variant="secondary" active={displayOrder === key} disabled={isLoading && displayOrder === key} onClick={() => handleDisplayOrderChange(key)}>
+                                        <Button
+                                            key={key}
+                                            variant="secondary"
+                                            active={displayOrder === key}
+                                            disabled={isLoading && displayOrder === key}
+                                            onClick={() => handleDisplayOrderChange(key)}
+                                        >
                                             {displayOrder === key ? '* ' : ''}
                                             {label}
                                         </Button>
@@ -744,7 +783,10 @@ export const CustomizeNickIconView: FC<{}> = () => {
                                     </Button>
                                 </div>
                                 <div className="text-[11px] leading-4 text-black/70">
-                                    {localizeWithFallback('octane.customize.use_this_tab_to_control_how', 'Use this tab to control how your icon, prefix and username are ordered in bubbles, profile and infostand.')}
+                                    {localizeWithFallback(
+                                        'octane.customize.use_this_tab_to_control_how',
+                                        'Use this tab to control how your icon, prefix and username are ordered in bubbles, profile and infostand.'
+                                    )}
                                 </div>
                             </div>
                         </div>

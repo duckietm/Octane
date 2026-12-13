@@ -20,7 +20,10 @@ export const resolvePreviewBackdropColor = (element: HTMLElement): BackdropColor
 
         if (!match) continue;
 
-        const [r, g, b, a = 1] = match[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+        const [r, g, b, a = 1] = match[1]
+            .split(/[\s,/]+/)
+            .filter(Boolean)
+            .map(Number);
 
         if (!a) continue;
         if (a < 1) return null;

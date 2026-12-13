@@ -1,13 +1,13 @@
 import { AddLinkEventTracker, GetSessionDataManager, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
 import { FC, useEffect, useMemo, useRef, useState } from 'react';
 import { ChatEntryType, IChatEntry, LocalizeText, localizeWithFallback } from '../../api';
+import { BaseButton } from '../../common/BaseButton';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { Hint } from '../../common/Tooltip';
 import { useChatHistory, useIgnoredUsersSnapshot, useNotificationActions, useUserDataSnapshot } from '../../hooks';
 import { useHandheldKeyboardInset, useHandheldLayout } from '../../hooks/handheld/useHandheldLayout';
 import { ChatHistoryBubbleView } from './ChatHistoryBubbleView';
 import { HandheldChatHistoryView } from './HandheldChatHistoryView';
-import { BaseButton } from '../../common/BaseButton';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { Hint } from '../../common/Tooltip';
 
 /**
  * AIR ChatHistoryScrollView.setIgnoreTarget: the ignore cross is offered on a line of another player who is not
@@ -127,7 +127,11 @@ export const ChatHistoryView: FC<{}> = (props) => {
                                         <ChatHistoryBubbleView entry={row} />
                                         {canIgnoreFromHistory(row, ownUserId, ignoredUserIds) && (
                                             <Hint content={ignoreLabel}>
-                                                <BaseButton aria-label={ignoreLabel} className="octane-chat-history-ignore" onClick={() => ignoreFromHistory(row)} />
+                                                <BaseButton
+                                                    aria-label={ignoreLabel}
+                                                    className="octane-chat-history-ignore"
+                                                    onClick={() => ignoreFromHistory(row)}
+                                                />
                                             </Hint>
                                         )}
                                     </div>

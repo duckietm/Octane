@@ -1,11 +1,11 @@
 import { FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText } from '../../../../api';
 import { Text } from '../../../../common';
-import { useUserGroups, useWired } from '../../../../hooks';
-import { WiredSelectorBaseView } from './WiredSelectorBaseView';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../../common/Radio';
 import { Select } from '../../../../common/Select';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { useUserGroups, useWired } from '../../../../hooks';
+import { WiredSelectorBaseView } from './WiredSelectorBaseView';
 
 const GROUP_CURRENT_ROOM = 0;
 const GROUP_SELECTED = 1;
@@ -71,7 +71,6 @@ export const WiredSelectorUsersGroupView: FC<{}> = () => {
                             ))}
                         </Select>
                     )}
-
                 </div>
             </WiredSelectorBaseView>
         </NativeTextTree>

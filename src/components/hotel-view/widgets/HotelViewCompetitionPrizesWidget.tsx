@@ -3,10 +3,10 @@ import { GetSessionDataManager } from '@octane/renderer';
 import { FC, ReactNode } from 'react';
 import { GetConfigurationValue, LocalizeBadgeName, localizeWithFallback } from '../../../api';
 import { getPrizeRankLimits, getPrizesUserRankKey } from '../../../api/hotel-view/LandingViewWidgets';
-import { BaseButton } from '../../../common/BaseButton';
 import { LayoutAvatarImageView, LayoutBadgeImageView } from '../../../common';
-import { useCommunityGoalEarnedPrizes, useCommunityGoalProgress, useUserDataSnapshot } from '../../../hooks';
+import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { useCommunityGoalEarnedPrizes, useCommunityGoalProgress, useUserDataSnapshot } from '../../../hooks';
 
 const PRIZE_LEVELS = [1, 2, 3];
 
@@ -45,7 +45,12 @@ const EarnedPrizesView: FC<{ prizes: PrizeData[]; redeeming: number; redeem: (co
                                     [String(prize.userRank), name]
                                 )}
                             </p>
-                            <BaseButton type="button" className="hotelview-widget-button" disabled={redeeming === prize.communityGoalId} onClick={() => redeem(prize.communityGoalId)}>
+                            <BaseButton
+                                type="button"
+                                className="hotelview-widget-button"
+                                disabled={redeeming === prize.communityGoalId}
+                                onClick={() => redeem(prize.communityGoalId)}
+                            >
                                 {localizeWithFallback('landing.view.competition.redeemprize.redeem', 'Claim your prize!')}
                             </BaseButton>
                         </div>
@@ -81,7 +86,11 @@ export const HotelViewCompetitionPrizesWidget: FC<{ fallback: ReactNode }> = ({ 
         localizeWithFallback(prizesKey(`${code}.${key}`), fallbackText, parameters, values);
     const rank = goal.personalContributionRank;
     const rankKey = getPrizesUserRankKey(goal.hasGoalExpired, rank);
-    const rankFallbacks = { yourfinalrank: localizeWithFallback('octane.hotel_view.your_final_rank_rank', 'Your final rank: %rank%'), yourrank: localizeWithFallback('octane.hotel_view.your_current_rank_rank', 'Your current rank: %rank%'), youarenotranked: localizeWithFallback('octane.hotel_view.you_are_not_ranked', 'You are not ranked') };
+    const rankFallbacks = {
+        yourfinalrank: localizeWithFallback('octane.hotel_view.your_final_rank_rank', 'Your final rank: %rank%'),
+        yourrank: localizeWithFallback('octane.hotel_view.your_current_rank_rank', 'Your current rank: %rank%'),
+        youarenotranked: localizeWithFallback('octane.hotel_view.you_are_not_ranked', 'You are not ranked')
+    };
 
     return (
         <NativeTextTree>
@@ -111,7 +120,14 @@ export const HotelViewCompetitionPrizesWidget: FC<{ fallback: ReactNode }> = ({ 
                                     <div key={level} className="hotelview-competition-prizes-rank">
                                         <strong>{goalText(`rank${level}`, `#${level}`)}</strong>
                                         <span>
-                                            {localizeWithFallback(prizesKey(single ? 'rank' : 'ranks'), single ? localizeWithFallback('octane.hotel_view.rank_start', 'Rank %start%') : localizeWithFallback('octane.hotel_view.ranks_start_end', 'Ranks %start%-%end%'), ['start', 'end'], [String(start), String(end)])}
+                                            {localizeWithFallback(
+                                                prizesKey(single ? 'rank' : 'ranks'),
+                                                single
+                                                    ? localizeWithFallback('octane.hotel_view.rank_start', 'Rank %start%')
+                                                    : localizeWithFallback('octane.hotel_view.ranks_start_end', 'Ranks %start%-%end%'),
+                                                ['start', 'end'],
+                                                [String(start), String(end)]
+                                            )}
                                         </span>
                                     </div>
                                 );
@@ -120,14 +136,30 @@ export const HotelViewCompetitionPrizesWidget: FC<{ fallback: ReactNode }> = ({ 
                     </div>
                     {(!goal.hasGoalExpired || rank > 0) && (
                         <div className="hotelview-competition-prizes-user">
-                            <LayoutAvatarImageView classNames={['hotelview-competition-prizes-head']} figure={userData?.figure || GetSessionDataManager()?.figure} headOnly direction={2} />
+                            <LayoutAvatarImageView
+                                classNames={['hotelview-competition-prizes-head']}
+                                figure={userData?.figure || GetSessionDataManager()?.figure}
+                                headOnly
+                                direction={2}
+                            />
                             <div>
                                 <strong>{localizeWithFallback(prizesKey(rankKey), rankFallbacks[rankKey], ['rank'], [String(rank)])}</strong>
                                 {!goal.hasGoalExpired && (
                                     <p>
                                         {rank > 0
-                                            ? goalText('yourrankinfo', localizeWithFallback('octane.hotel_view.you_are_almost_there_keep_going', 'You are almost there! Keep going!'), ['points'], [String(goal.personalContributionScore)])
-                                            : goalText('youarenotrankedinfo', localizeWithFallback('octane.hotel_view.take_part_to_get_into_the', 'Take part to get into the ranking.'))}
+                                            ? goalText(
+                                                  'yourrankinfo',
+                                                  localizeWithFallback(
+                                                      'octane.hotel_view.you_are_almost_there_keep_going',
+                                                      'You are almost there! Keep going!'
+                                                  ),
+                                                  ['points'],
+                                                  [String(goal.personalContributionScore)]
+                                              )
+                                            : goalText(
+                                                  'youarenotrankedinfo',
+                                                  localizeWithFallback('octane.hotel_view.take_part_to_get_into_the', 'Take part to get into the ranking.')
+                                              )}
                                     </p>
                                 )}
                             </div>

@@ -2,15 +2,15 @@ import { AvatarEditorFigureCategory, AvatarFigurePartType, FigureDataContainer }
 import { FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { CreateLinkEvent, GetClubMemberLevel, IAvatarEditorCategory, LocalizeText, localizeWithFallback } from '../../api';
 import { LayoutCurrencyIcon } from '../../common';
+import { BaseButton } from '../../common/BaseButton';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { ToggleButton } from '../../common/ToggleButton';
 import { useAvatarEditor } from '../../hooks';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { AvatarEditorIcon } from './AvatarEditorIcon';
 import { AvatarEditorFigureSetView } from './figure-set';
-import { AvatarEditorAdvancedColorView, AvatarEditorPaletteSetView } from './palette-set';
-import { BaseButton } from '../../common/BaseButton';
-import { ToggleButton } from '../../common/ToggleButton';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldLooksPartsView } from './HandheldLooksPartsView';
+import { AvatarEditorAdvancedColorView, AvatarEditorPaletteSetView } from './palette-set';
 
 /** What the sub-category pictures stand for (the phone names them for a screen reader); English fallbacks. */
 const HANDHELD_PART_NAMES: Record<string, string> = {
@@ -94,7 +94,12 @@ export const AvatarEditorModelView: FC<{
                 chips={
                     isGeneric
                         ? genders.map(([value, icon, label]) => (
-                              <ToggleButton key={value} className="octane-handheld-looks__chip is-gender" pressed={gender === value} onClick={() => setGender(value)}>
+                              <ToggleButton
+                                  key={value}
+                                  className="octane-handheld-looks__chip is-gender"
+                                  pressed={gender === value}
+                                  onClick={() => setGender(value)}
+                              >
                                   <AvatarEditorIcon icon={icon} selected={gender === value} />
                                   <span>{label}</span>
                               </ToggleButton>
@@ -103,7 +108,10 @@ export const AvatarEditorModelView: FC<{
                           ? categories.map((category) => (
                                 <ToggleButton
                                     key={category.setType}
-                                    aria-label={localizeWithFallback(`octane.handheld.looks.part.${category.setType}`, HANDHELD_PART_NAMES[category.setType] ?? category.setType)}
+                                    aria-label={localizeWithFallback(
+                                        `octane.handheld.looks.part.${category.setType}`,
+                                        HANDHELD_PART_NAMES[category.setType] ?? category.setType
+                                    )}
                                     className="octane-handheld-looks__chip"
                                     pressed={resolvedSetType === category.setType}
                                     onClick={() => selectSet(category.setType)}
@@ -113,7 +121,11 @@ export const AvatarEditorModelView: FC<{
                             ))
                           : null
                 }
-                chipsLabel={isGeneric ? localizeWithFallback('octane.handheld.looks.gender', 'Gender') : localizeWithFallback('octane.handheld.looks.parts', 'Clothing types')}
+                chipsLabel={
+                    isGeneric
+                        ? localizeWithFallback('octane.handheld.looks.gender', 'Gender')
+                        : localizeWithFallback('octane.handheld.looks.parts', 'Clothing types')
+                }
             />
         );
     }
@@ -139,7 +151,8 @@ export const AvatarEditorModelView: FC<{
                             <ToggleButton
                                 type="button"
                                 key={category.setType}
-                                className="category-item" pressed={resolvedSetType === category.setType}
+                                className="category-item"
+                                pressed={resolvedSetType === category.setType}
                                 onClick={() => selectSet(category.setType)}
                             >
                                 <AvatarEditorIcon icon={category.setType} selected={resolvedSetType === category.setType} />

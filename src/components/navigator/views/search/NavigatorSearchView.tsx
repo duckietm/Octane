@@ -4,11 +4,11 @@ import { getSearchFilterLabel, INavigatorSearchFilter, LocalizeText, SearchFilte
 import refreshIcon from '../../../../assets/images/navigator/air/refresh-search.png';
 import searchCloseIcon from '../../../../assets/images/navigator/air/search-close.png';
 import searchPenIcon from '../../../../assets/images/navigator/air/search-pen.png';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useNavigatorData, useNavigatorUiStore } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { NavigatorFilterChipsView } from './NavigatorFilterChipsView';
-import { BaseButton } from '../../../../common/BaseButton';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 interface NavigatorSearchViewProps {
     searchResult: NavigatorSearchResultSet | null;

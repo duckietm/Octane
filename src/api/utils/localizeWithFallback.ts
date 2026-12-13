@@ -34,12 +34,8 @@ export const fillPlaceholders = (text: string, parameters: string[] = null, repl
  * (so raw keys never surface in the UI). Optional `parameters` / `replacements`
  * fill the placeholders of the translation and of the fallback alike: a fallback used to show `%count%` as typed.
  */
-export const localizeWithFallback = (
-    key: string,
-    fallback: string,
-    parameters: string[] = null,
-    replacements: string[] = null,
-): string => resolveLocalized(LocalizeText(key, parameters, replacements), key, fillPlaceholders(fallback, parameters, replacements));
+export const localizeWithFallback = (key: string, fallback: string, parameters: string[] = null, replacements: string[] = null): string =>
+    resolveLocalized(LocalizeText(key, parameters, replacements), key, fillPlaceholders(fallback, parameters, replacements));
 
 /** The last part of a text key as a title: `navigator.flatcategory.global.TRADING` -> "Trading". */
 export const titleFromKey = (key: string): string => {

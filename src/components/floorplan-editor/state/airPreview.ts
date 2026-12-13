@@ -60,7 +60,11 @@ export const layoutAirPreview = (tiles: Tile[][], door: Door | null): AirPreview
             const right = higher(1, 0);
             const down = higher(0, 1);
 
-            let picture = (higher(-1, -1) || up || left ? 1 : 0) | (higher(1, -1) || up || right ? 2 : 0) | (higher(-1, 1) || down || left ? 4 : 0) | (higher(1, 1) || down || right ? 8 : 0);
+            let picture =
+                (higher(-1, -1) || up || left ? 1 : 0) |
+                (higher(1, -1) || up || right ? 2 : 0) |
+                (higher(-1, 1) || down || left ? 4 : 0) |
+                (higher(1, 1) || down || right ? 8 : 0);
 
             if (picture === 15) picture = 0;
             if (door && door.x === x && door.y === y) picture = AIR_PREVIEW_ENTRY;

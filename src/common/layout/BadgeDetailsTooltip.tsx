@@ -2,8 +2,8 @@ import { FC, RefObject, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { LocalizeText } from '../../api';
 import { formatBadgeOwnerCount, getBadgeRarityLabelKey, getBadgeRarityTagColor, shouldShowBadgeOwnerCount } from '../../api/badges/badgeRarity';
-import colorlessBorderXml from '../../assets/mod-tools/skins/skin-border_colorless.xml?raw';
 import blueAtlas from '../../assets/mod-tools/skins/habbo-blue-skin.png';
+import colorlessBorderXml from '../../assets/mod-tools/skins/skin-border_colorless.xml?raw';
 import { parseNativeSkin } from '../../components/mod-tools/native/NativeSkin';
 import { NativeSkinView } from '../../components/mod-tools/native/NativeSkinView';
 import { NativeText } from '../native-text/NativeText';
@@ -27,7 +27,14 @@ const TAG_SKIN = parseNativeSkin(colorlessBorderXml);
  * border, name, description, the tinted rarity tag sized to its label and the owner count, flush left of the badge and
  * vertically centred on it.
  */
-export const BadgeDetailsTooltip: FC<BadgeDetailsTooltipProps> = ({ anchor, name, description, rarityTier = null, ownerCount = 0, uncommonEnabled = false }) => {
+export const BadgeDetailsTooltip: FC<BadgeDetailsTooltipProps> = ({
+    anchor,
+    name,
+    description,
+    rarityTier = null,
+    ownerCount = 0,
+    uncommonEnabled = false
+}) => {
     const tooltipRef = useRef<HTMLDivElement>(null);
     const rarityLabelRef = useRef<HTMLSpanElement>(null);
     const [position, setPosition] = useState<{ left: number; top: number }>(null);
@@ -91,7 +98,9 @@ export const BadgeDetailsTooltip: FC<BadgeDetailsTooltipProps> = ({ anchor, name
     return createPortal(
         <div ref={tooltipRef} role="tooltip" className="octane-badge-details" style={{ ...position, visibility: position ? 'visible' : 'hidden' }}>
             <NativeText text={name} textStyle="bold" background={0xffffff} maxWidth={250} overrides={TEXT_OVERRIDES} nativeResolution />
-            {description && <NativeText text={description} textStyle="regular" background={0xffffff} maxWidth={250} overrides={TEXT_OVERRIDES} nativeResolution />}
+            {description && (
+                <NativeText text={description} textStyle="regular" background={0xffffff} maxWidth={250} overrides={TEXT_OVERRIDES} nativeResolution />
+            )}
             {hasRarity && (
                 <div className="octane-badge-details__rarity" data-rarity-tier={rarityTier}>
                     <NativeSkinView

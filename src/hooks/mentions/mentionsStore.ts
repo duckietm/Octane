@@ -19,14 +19,22 @@ interface MentionsState {
     loadingMore: boolean;
 }
 
-export const useMentionsStore = createOctaneStore<MentionsState>(() => ({ mentions: [], unreadCount: 0, status: 'idle', panelOpen: false, hasMore: false, loadingMore: false }));
+export const useMentionsStore = createOctaneStore<MentionsState>(() => ({
+    mentions: [],
+    unreadCount: 0,
+    status: 'idle',
+    panelOpen: false,
+    hasMore: false,
+    loadingMore: false
+}));
 
 const countUnread = (list: ReadonlyArray<IMentionEntry>): number => list.reduce((count, mention) => count + (mention.read ? 0 : 1), 0);
 
 // Newest first: by time, then by id, so a burst inside one second keeps the order it arrived in.
 const byNewest = (a: IMentionEntry, b: IMentionEntry): number => b.timestamp - a.timestamp || b.mentionId - a.mentionId;
 
-const keyOf = (mention: IMentionEntry): string => (mention.mentionId !== 0 ? `id:${mention.mentionId}` : `${mention.senderId}|${mention.timestamp}|${mention.message}`);
+const keyOf = (mention: IMentionEntry): string =>
+    mention.mentionId !== 0 ? `id:${mention.mentionId}` : `${mention.senderId}|${mention.timestamp}|${mention.message}`;
 
 const commit = (list: IMentionEntry[], status?: MentionsStatus): void => {
     const next = list.slice(0, MAX_MENTIONS);
@@ -112,4 +120,5 @@ export const removeMention = (mentionId: number): void => {
     commit(next);
 };
 
-export const resetMentions = (): void => useMentionsStore.setState({ mentions: [], unreadCount: 0, status: 'idle', panelOpen: false, hasMore: false, loadingMore: false });
+export const resetMentions = (): void =>
+    useMentionsStore.setState({ mentions: [], unreadCount: 0, status: 'idle', panelOpen: false, hasMore: false, loadingMore: false });

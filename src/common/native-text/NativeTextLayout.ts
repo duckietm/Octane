@@ -1,11 +1,8 @@
 /** Laying a string out in glyphs: options, line metrics and the zoned layouts. */
-import type {
-    NativeFont,
-    NativeTextLayout,
-    SwfFont
-} from './NativeTextTypes';
+
 import { isSafeInteger, roundTiesEven } from './NativeTextMath';
 import { assertSafeRun, floorToTwips, roundToQuarterPixel, swfGlyphHasInk } from './NativeTextRuns';
+import type { NativeFont, NativeTextLayout, SwfFont } from './NativeTextTypes';
 
 export var zonedLayoutCaches = new WeakMap<NativeFont, Map<string, number[]>>();
 export function layoutNormalText(font: NativeFont, text: string, size: number, useKerning = true): NativeTextLayout {

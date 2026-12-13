@@ -1,7 +1,7 @@
 import { FC } from 'react';
-import { CameraCenteredText } from './CameraNativeText';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { CameraCenteredText } from './CameraNativeText';
 
 interface CameraSkinButtonProps {
     label: string;

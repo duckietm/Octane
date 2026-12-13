@@ -4,10 +4,8 @@ import { describe, expect, it } from 'vitest';
 
 const readSource = (path: string) => readFileSync(join(process.cwd(), path), 'utf8');
 
-describe('UI CSS ownership', () =>
-{
-    it('keeps static widget styles in css files instead of React style tags', () =>
-    {
+describe('UI CSS ownership', () => {
+    it('keeps static widget styles in css files instead of React style tags', () => {
         const radioView = readSource('src/components/radio/RadioView.tsx');
         const toolbarView = readSource('src/components/toolbar/ToolbarView.tsx');
         const friendsBarView = readSource('src/components/friends/views/friends-bar/FriendsBarView.tsx');
@@ -20,7 +18,7 @@ describe('UI CSS ownership', () =>
 
         expect(radioView).not.toContain('RADIO_STYLES');
         expect(toolbarView).not.toContain('TOOLBAR_STYLES');
-        expect(toolbarView).not.toContain('backgroundPosition: \'-25px -38px\'');
+        expect(toolbarView).not.toContain("backgroundPosition: '-25px -38px'");
         expect(toolbarView).toContain('airMeMenu');
         expect(friendsBarView).not.toContain('FRIENDBAR_STYLES');
         expect(wheelWinReveal).not.toContain('<style>');
@@ -33,8 +31,7 @@ describe('UI CSS ownership', () =>
         expect(chatsCss).toContain('.octane-bubbles-hidden .newbubblehe');
     });
 
-    it('keeps the wired fx editor on its own class', () =>
-    {
+    it('keeps the wired fx editor on its own class', () => {
         // The room fx used to be drawn with .octane-wired-fx (white, shadowed, bold); the editor
         // window shared it by accident and came out bold. The room renderer draws the fx now, so
         // the css only holds the editor, under its own class.
@@ -47,8 +44,7 @@ describe('UI CSS ownership', () =>
         expect(fxCss).not.toMatch(/\.octane-wired-fx(?!-editor)/);
     });
 
-    it('keeps window-specific classes from repainting shared card chrome', () =>
-    {
+    it('keeps window-specific classes from repainting shared card chrome', () => {
         const groupCreatorView = readSource('src/components/groups/views/GroupCreatorView.tsx');
         const catalogView = readSource('src/components/catalog/CatalogView.tsx');
         const catalogAdminOfferEditView = readSource('src/components/catalog/views/admin/CatalogAdminOfferEditView.tsx');
@@ -109,9 +105,9 @@ describe('UI CSS ownership', () =>
         expect(catalogAdminOfferEditView).toContain('widthClassName="w-[500px]"');
         expect(catalogLayoutColorGroupingView).not.toContain('style={ { maxHeight: 154 } }');
         expect(catalogLayoutSoundMachineView).not.toContain('style={ { height: 140 } }');
-        expect(catalogLayoutVipBuyView).not.toContain('backgroundSize: \'contain\'');
+        expect(catalogLayoutVipBuyView).not.toContain("backgroundSize: 'contain'");
         expect(catalogLayoutMarketplaceItemView).not.toContain('style={ { width: 40, height: 40 } }');
-        expect(catalogLayoutTrophiesView).not.toContain('boxShadow: \'0 0 8px');
+        expect(catalogLayoutTrophiesView).not.toContain("boxShadow: '0 0 8px");
         expect(catalogLayoutTrophiesView).not.toContain('background: trophyText.length');
         expect(catalogLayoutTrophiesView).toContain('octane-catalog-air-trophies__inscription');
         expect(catalogAdminPageEditView).toContain('<CatalogAdminModalView');
@@ -145,8 +141,10 @@ describe('UI CSS ownership', () =>
         // Checkboxes/radios are excluded from the text-input skin: its
         // `background` shorthand would wipe the @tailwindcss/forms check glyph.
         expect(roomSettingsCss).toContain(':where(input:not([type="checkbox"]):not([type="radio"]), select, .octane-select-trigger, textarea)');
-        expect(indexCss).not.toContain('.octane-wired :where(select, input[type=\'text\'], input[type=\'number\'], .octane-number-input, textarea)');
-        expect(wiredCss).toContain('.octane-wired :where(select, .octane-select-trigger, input[type=\'text\'], input[type=\'number\'], .octane-number-input, textarea)');
+        expect(indexCss).not.toContain(".octane-wired :where(select, input[type='text'], input[type='number'], .octane-number-input, textarea)");
+        expect(wiredCss).toContain(
+            ".octane-wired :where(select, .octane-select-trigger, input[type='text'], input[type='number'], .octane-number-input, textarea)"
+        );
         expect(wiredCss).toContain('.octane-wired__variable-picker-portal');
         // The mod tools are drawn as native windows (src/css/mod-tools): the old card skin is gone from the shared sheet.
         expect(indexCss).not.toContain('.octane-mod-tools');
@@ -163,7 +161,7 @@ describe('UI CSS ownership', () =>
         expect(helpView).toContain('max-w-[calc(100vw-16px)]');
         expect(userSettingsView).toContain('max-w-[calc(100vw-16px)]');
         expect(chatHistoryView).toContain('octane-chat-history');
-        expect(chatHistoryView).not.toContain('style={{ flex: 1, overflowY: \'auto\'');
+        expect(chatHistoryView).not.toContain("style={{ flex: 1, overflowY: 'auto'");
         expect(chatHistoryCss).toContain('.octane-chat-history-scroll');
         expect(vaultCss).toContain('.octane-vault-content');
         expect(userSettingsCss).toContain('.user-settings-window');

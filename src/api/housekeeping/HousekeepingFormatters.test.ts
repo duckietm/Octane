@@ -3,12 +3,12 @@ import {
     formatCompactNumber,
     formatHousekeepingDate,
     formatHousekeepingListCell,
-    parseAuditDetail,
     formatRelativePast,
     formatUptime,
     isAuditEntryAboutRoom,
     isAuditEntryAboutUser,
     isPermanentHousekeepingBan,
+    parseAuditDetail,
     resolveHousekeepingTarget
 } from './HousekeepingFormatters';
 

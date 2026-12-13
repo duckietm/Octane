@@ -27,7 +27,9 @@ describe('reward track text (reward_track_main_xml, premium purchase confirmatio
     });
 
     it('wraps the tip inside its 265px field and cuts it there, so it never runs under Frank & Piccolo', () => {
-        expect(css).toMatch(/\.octane-reward-track-tip-text \{[^}]*width: 265px;[^}]*height: 30px;[^}]*padding: 0 2px;[^}]*overflow: hidden;[^}]*line-height: 13\.5px;/);
+        expect(css).toMatch(
+            /\.octane-reward-track-tip-text \{[^}]*width: 265px;[^}]*height: 30px;[^}]*padding: 0 2px;[^}]*overflow: hidden;[^}]*line-height: 13\.5px;/
+        );
         expect(css).toMatch(/\.octane-reward-track-tip-premium \.octane-reward-track-tip-text \{\s*width: 227px;/);
     });
 

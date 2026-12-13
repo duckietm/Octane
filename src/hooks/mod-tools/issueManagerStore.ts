@@ -34,7 +34,10 @@ export class IssueBundle {
     private _newest: TrackedIssue = null;
     private _primary: TrackedIssue = null;
 
-    constructor(public readonly id: number, first: TrackedIssue) {
+    constructor(
+        public readonly id: number,
+        first: TrackedIssue
+    ) {
         this.state = first.issue.state;
         this.pickerUserId = first.issue.pickerUserId;
         this.pickerName = first.issue.pickerUserName ?? '';
@@ -334,7 +337,8 @@ export const bundlesFor = (tab: IssueTab, userId: number): IssueBundle[] => {
 };
 
 /** The order of a browser list (`dg.update`): lowest priority first, then the lowest age. */
-export const sortBundles = (bundles: IssueBundle[]): IssueBundle[] => [...bundles].sort((a, b) => (a.priority !== b.priority ? a.priority - b.priority : a.age - b.age));
+export const sortBundles = (bundles: IssueBundle[]): IssueBundle[] =>
+    [...bundles].sort((a, b) => (a.priority !== b.priority ? a.priority - b.priority : a.age - b.age));
 
 /** Classic GI `_rb7f9385ecb510f`: asks for issues to be picked. */
 export const pickIssues = (issueIds: number[], retry: boolean, retryCount: number, reason: string, context: IssueManagerContext): void => {

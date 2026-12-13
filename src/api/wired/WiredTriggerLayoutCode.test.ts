@@ -34,18 +34,15 @@ const OFFICIAL: Record<string, number> = {
     RECEIVE_LINK_DATAFRAME: 30
 };
 
-describe('wired trigger codes', () =>
-{
-    it('match the official client', () =>
-    {
-        for(const [ name, code ] of Object.entries(OFFICIAL)) expect([ name, (WiredTriggerLayout as any)[name] ]).toEqual([ name, code ]);
+describe('wired trigger codes', () => {
+    it('match the official client', () => {
+        for (const [name, code] of Object.entries(OFFICIAL)) expect([name, (WiredTriggerLayout as any)[name]]).toEqual([name, code]);
     });
 
-    it('keep triggers the official client does not have at 1000 and up', () =>
-    {
+    it('keep triggers the official client does not have at 1000 and up', () => {
         const official = new Set(Object.keys(OFFICIAL));
-        const custom = Object.entries(WiredTriggerLayout).filter(([ name ]) => !official.has(name));
+        const custom = Object.entries(WiredTriggerLayout).filter(([name]) => !official.has(name));
 
-        for(const [ name, code ] of custom) expect([ name, code >= 1000 ]).toEqual([ name, true ]);
+        for (const [name, code] of custom) expect([name, code >= 1000]).toEqual([name, true]);
     });
 });

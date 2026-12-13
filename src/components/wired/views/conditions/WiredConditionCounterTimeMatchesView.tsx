@@ -1,11 +1,11 @@
 import { FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Slider, Text } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
-import { Radio } from '../../../../common/Radio';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const MINUTES_MIN = 0;
 const MINUTES_MAX = 99;
@@ -74,7 +74,12 @@ export const WiredConditionCounterTimeMatchesView: FC<{}> = () => {
                     {COMPARISON_OPTIONS.map((option) => {
                         return (
                             <div key={option.value} className="flex items-center gap-1">
-                                <Radio checked={comparison === option.value} id={`counterComparison${option.value}`} name="counterComparison" onCheckedChange={() => setComparison(option.value)} />
+                                <Radio
+                                    checked={comparison === option.value}
+                                    id={`counterComparison${option.value}`}
+                                    name="counterComparison"
+                                    onCheckedChange={() => setComparison(option.value)}
+                                />
                                 <Text>{LocalizeText(option.label)}</Text>
                             </div>
                         );

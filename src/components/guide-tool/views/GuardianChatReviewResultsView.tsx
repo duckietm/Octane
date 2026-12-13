@@ -10,8 +10,8 @@ import decisionWaiting1 from '../../../assets/images/guide-tool/chat-review/deci
 import decisionWaiting2 from '../../../assets/images/guide-tool/chat-review/decision-waiting-2.png';
 import { Button } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { GuardianAnimatedIcon } from './GuardianAnimatedIcon';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { GuardianAnimatedIcon } from './GuardianAnimatedIcon';
 import { HandheldGuardianResultsPage } from './HandheldGuideToolPages';
 
 /** help_chat_review_decision_<status>, the animated ones with their two frames. */

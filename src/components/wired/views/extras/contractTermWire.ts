@@ -45,7 +45,7 @@ export const emptyRow = (direction: number): ContractTermRow => ({
     currencyType: -1,
     wallItem: false,
     baseItemId: 0,
-    amount: 0,
+    amount: 0
 });
 
 const readNode = (data: number[], base: number, direction: number): ContractTermRow => {
@@ -131,7 +131,7 @@ const parseLegacy = (data: number[], stringData: string): ContractRules => {
             currencyType: data[base + 1],
             wallItem: false,
             baseItemId: 0,
-            amount: Math.max(0, data[base + 2]),
+            amount: Math.max(0, data[base + 2])
         };
 
         applyPoster(row, posters, i);
@@ -192,7 +192,7 @@ export const serializeContractRules = (rules: ContractRules): { intParams: numbe
         for (const row of rule) {
             writeNode(intParams, row);
 
-            if (row.kind === CONTRACT_KIND_FURNI && row.wallItem) posterParts.push(`${ flatIndex }=${ row.posterId ?? '' }`);
+            if (row.kind === CONTRACT_KIND_FURNI && row.wallItem) posterParts.push(`${flatIndex}=${row.posterId ?? ''}`);
 
             flatIndex++;
         }
@@ -203,7 +203,7 @@ export const serializeContractRules = (rules: ContractRules): { intParams: numbe
     for (const row of getRule) {
         writeNode(intParams, row);
 
-        if (row.kind === CONTRACT_KIND_FURNI && row.wallItem) posterParts.push(`${ flatIndex }=${ row.posterId ?? '' }`);
+        if (row.kind === CONTRACT_KIND_FURNI && row.wallItem) posterParts.push(`${flatIndex}=${row.posterId ?? ''}`);
 
         flatIndex++;
     }
@@ -214,5 +214,5 @@ export const serializeContractRules = (rules: ContractRules): { intParams: numbe
 export const CURRENCY_OPTIONS = [
     { value: -1, label: 'Credits' },
     { value: 0, label: 'Duckets' },
-    { value: 5, label: 'Diamonds' },
+    { value: 5, label: 'Diamonds' }
 ];

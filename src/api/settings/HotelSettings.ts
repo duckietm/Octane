@@ -56,4 +56,3 @@ export const GetServerMentionAliases = (): string[] | null => {
 
     return all.length ? all : null;
 };
-

@@ -9,14 +9,7 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AVATAR_EDITOR_EFFECTS_TAB, SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';
-import {
-    findNftOutfitByToken,
-    NftOutfit,
-    NftWornOutfit,
-    normalizeNftGender,
-    resolveNftTabSwitch,
-    toNftOutfits
-} from './nftWardrobe.helpers';
+import { findNftOutfitByToken, NftOutfit, NftWornOutfit, normalizeNftGender, resolveNftTabSwitch, toNftOutfits } from './nftWardrobe.helpers';
 import { useAvatarEditor } from './useAvatarEditor';
 
 interface LookSnapshot {

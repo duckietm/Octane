@@ -14,7 +14,9 @@ describe('furni editor text (AIR conventions)', () => {
         expect(view).toContain("import '../../css/furni-editor/FurniEditorAirText.css';");
         expect(view).toContain('className="octane-furni-editor ');
         expect(css).toMatch(/\.octane-furni-editor \{[^}]*--octane-card-text: #000000;[^}]*HabboAirUbuntu/);
-        expect(css).toMatch(/:where\(\.text-\\\[8px\\\], \.text-\\\[9px\\\], \.text-\\\[10px\\\]\):not\(svg, svg \*, \.cursor-help\) \{[^}]*font-size: 11px !important/);
+        expect(css).toMatch(
+            /:where\(\.text-\\\[8px\\\], \.text-\\\[9px\\\], \.text-\\\[10px\\\]\):not\(svg, svg \*, \.cursor-help\) \{[^}]*font-size: 11px !important/
+        );
         expect(css).toMatch(/:where\(\.text-sm\):not\(svg, svg \*\) \{[^}]*font-size: 12px !important/);
     });
 
@@ -24,7 +26,11 @@ describe('furni editor text (AIR conventions)', () => {
     });
 
     it('turns the green Save and the secondary buttons into the grey button_thick with black text', () => {
-        expect(css).toMatch(/:where\(\.habbo-btn-primary, \.habbo-btn-secondary\) \{[^}]*border-image-source: var\(--habbo-skin-shiny-thick\) !important;[^}]*color: #000000 !important/);
-        expect(css).toMatch(/:where\(\.habbo-btn-primary, \.habbo-btn-secondary, \.habbo-btn-danger\) \{[^}]*font-size: 12px !important;[^}]*font-weight: 700 !important/);
+        expect(css).toMatch(
+            /:where\(\.habbo-btn-primary, \.habbo-btn-secondary\) \{[^}]*border-image-source: var\(--habbo-skin-shiny-thick\) !important;[^}]*color: #000000 !important/
+        );
+        expect(css).toMatch(
+            /:where\(\.habbo-btn-primary, \.habbo-btn-secondary, \.habbo-btn-danger\) \{[^}]*font-size: 12px !important;[^}]*font-weight: 700 !important/
+        );
     });
 });

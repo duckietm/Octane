@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { useCatalogData, useCatalogDisplayPreferences, useCatalogUiState } from '../../../../../hooks';
 import { DESKTOP_LAYOUT } from '../../../../../api/handheld/handheldLayout';
+import { useCatalogData, useCatalogDisplayPreferences, useCatalogUiState } from '../../../../../hooks';
 import { useHandheldStore } from '../../../../../state/handheldStore';
 import { CatalogLayoutDefaultView } from './CatalogLayoutDefaultView';
 

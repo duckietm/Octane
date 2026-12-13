@@ -32,8 +32,8 @@ describe('catalog tab strip', () => {
         );
 
         expect(base).toContain('flex-shrink: 0');
-        expect(hook).toContain("classList.remove(CONDENSED_CLASS)");
-        expect(hook).toContain("classList.add(CONDENSED_CLASS)");
+        expect(hook).toContain('classList.remove(CONDENSED_CLASS)');
+        expect(hook).toContain('classList.add(CONDENSED_CLASS)');
     });
 
     it('lets the tabs condense only once the window cannot widen any further', () => {

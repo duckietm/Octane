@@ -1,9 +1,9 @@
 import { localizeWithFallback } from '../../api';
 import wiredMonitorImage from '../../assets/images/wiredtools/wired_monitor.png';
 import { Button, Text } from '../../common';
-import { MonitorLog, MonitorLogDetails, MonitorStat } from './WiredCreatorTools.types';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { MonitorLog, MonitorLogDetails, MonitorStat } from './WiredCreatorTools.types';
 
 export interface WiredMonitorTabViewProps {
     monitorStats: MonitorStat[];
@@ -19,7 +19,10 @@ export interface WiredMonitorTabViewProps {
     /** AIR hasWritePermission: only users who may modify the room's wired can clear the logs. */
     canClearLogs?: boolean;
     onClearMonitorLogs: () => void;
-    onOpenMonitorLogDetails: (type: string, details: Pick<MonitorLogDetails, 'errorId' | 'severity' | 'amount' | 'latest' | 'reason' | 'sourceLabel' | 'sourceId'>) => void;
+    onOpenMonitorLogDetails: (
+        type: string,
+        details: Pick<MonitorLogDetails, 'errorId' | 'severity' | 'amount' | 'latest' | 'reason' | 'sourceLabel' | 'sourceId'>
+    ) => void;
 }
 
 /**
@@ -30,7 +33,18 @@ export interface WiredMonitorTabViewProps {
  * Info, Error Info) are mounted outside the OctaneCardView by the parent.
  */
 export const WiredMonitorTabView = (props: WiredMonitorTabViewProps) => {
-    const { monitorStats, monitorLogs, monitorHistoryRows, onOpenMonitorInfo, onOpenMonitorHistory, onOpenRoomLogs, isClearCoolingDown = false, canClearLogs = true, onClearMonitorLogs, onOpenMonitorLogDetails } = props;
+    const {
+        monitorStats,
+        monitorLogs,
+        monitorHistoryRows,
+        onOpenMonitorInfo,
+        onOpenMonitorHistory,
+        onOpenRoomLogs,
+        isClearCoolingDown = false,
+        canClearLogs = true,
+        onClearMonitorLogs,
+        onOpenMonitorLogDetails
+    } = props;
 
     return (
         <NativeTextTree>
@@ -55,7 +69,11 @@ export const WiredMonitorTabView = (props: WiredMonitorTabViewProps) => {
                         ))}
                     </div>
                     <div className="min-h-[140px] flex items-center justify-center px-4">
-                        <img alt={localizeWithFallback('octane.wired_tools.monitor_preview', 'Monitor preview')} className="max-w-full max-h-[180px] object-contain" src={wiredMonitorImage} />
+                        <img
+                            alt={localizeWithFallback('octane.wired_tools.monitor_preview', 'Monitor preview')}
+                            className="max-w-full max-h-[180px] object-contain"
+                            src={wiredMonitorImage}
+                        />
                     </div>
                 </div>
                 <div className="bg-white rounded border border-[#b9b3a5] p-2 flex flex-col gap-2">
@@ -68,7 +86,9 @@ export const WiredMonitorTabView = (props: WiredMonitorTabViewProps) => {
                                     <th className="text-left px-2 py-1 w-[33%]">{localizeWithFallback('wiredmenu.monitor.column.type', 'Type')}</th>
                                     <th className="text-left px-2 py-1 w-[22%]">{localizeWithFallback('wiredmenu.monitor.column.category', 'Category')}</th>
                                     <th className="text-left px-2 py-1 w-[15%]">{localizeWithFallback('wiredmenu.monitor.column.occurrences', 'Amount')}</th>
-                                    <th className="text-left px-2 py-1 w-[30%]">{localizeWithFallback('wiredmenu.monitor.column.latest', 'Latest occurrence')}</th>
+                                    <th className="text-left px-2 py-1 w-[30%]">
+                                        {localizeWithFallback('wiredmenu.monitor.column.latest', 'Latest occurrence')}
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody>

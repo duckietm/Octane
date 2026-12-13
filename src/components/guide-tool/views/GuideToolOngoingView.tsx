@@ -10,8 +10,8 @@ import { GuideToolMessageGroup, LocalizeText, SendMessageComposer, TryVisitRoom 
 import { Button, Column, Flex, LayoutAvatarImageView, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useGuideSessionTyping, useMessageEvent, useUserDataSnapshot } from '../../../hooks';
-import { classNames, OctaneInput } from '../../../layout';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { classNames, OctaneInput } from '../../../layout';
 import { HandheldGuideOngoingPage } from './HandheldGuideToolPages';
 
 interface GuideToolOngoingViewProps {
@@ -126,7 +126,9 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
                     )}
                     {!isGuide && (
                         <Column gap={0}>
-                            <Text bold className="octane-guide-tool__heading-2">{userName}</Text>
+                            <Text bold className="octane-guide-tool__heading-2">
+                                {userName}
+                            </Text>
                             <Text>{LocalizeText('guide.help.request.user.ongoing.guide.desc')}</Text>
                         </Column>
                     )}
@@ -144,7 +146,8 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
                                     </div>
                                     <div
                                         className={
-                                            'octane-card-row text-black border-radius mb-2 py-1 px-2 messages-group-' + (isOwnChat(group.userId) ? 'right' : 'left')
+                                            'octane-card-row text-black border-radius mb-2 py-1 px-2 messages-group-' +
+                                            (isOwnChat(group.userId) ? 'right' : 'left')
                                         }
                                     >
                                         <Text bold>
@@ -154,7 +157,10 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
                                         {group.messages.map((chat, index) => (
                                             <div
                                                 key={index}
-                                                className={classNames(chat.roomId ? 'text-break text-underline' : 'text-break', chat.roomId && 'cursor-pointer')}
+                                                className={classNames(
+                                                    chat.roomId ? 'text-break text-underline' : 'text-break',
+                                                    chat.roomId && 'cursor-pointer'
+                                                )}
                                                 onClick={() => (chat.roomId ? TryVisitRoom(chat.roomId) : null)}
                                             >
                                                 {chat.message}

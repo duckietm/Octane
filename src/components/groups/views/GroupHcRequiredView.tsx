@@ -1,11 +1,11 @@
 import { FC } from 'react';
 import { CatalogPageName, CreateLinkEvent, LocalizeText } from '../../../api';
+import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import vipIcon from '../../../assets/images/groups/native/icon-vip-square.png';
 import { OctaneCardHeaderView, OctaneCardView } from '../../../common';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { flatText, GroupButton, GroupText, GroupWindowTitle } from './GroupNativeLayout';
 import { GroupRichText } from './GroupRichText';
-import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
-import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldGroupHcRequiredCard } from './handheld/HandheldGroupDialogs';
 
 /**
@@ -23,7 +23,9 @@ export const GroupHcRequiredView: FC<{ onClose: () => void }> = ({ onClose }) =>
     if (isHandheld) return <HandheldGroupHcRequiredCard onClose={onClose} onJoin={joinClub} onMoreInfo={openClubCentre} />;
 
     return (
-        <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+        <OctaneCardView
+            handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+            handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
             aria-label={LocalizeText('group.hcrequired.title')}
             className="octane-group-hc"
             frameStyle={3}
@@ -43,14 +45,7 @@ export const GroupHcRequiredView: FC<{ onClose: () => void }> = ({ onClose }) =>
                 y={86}
                 onClick={openClubCentre}
             />
-            <GroupButton
-                height={29}
-                label={LocalizeText('group.hcrequired.join')}
-                width={120}
-                x={90}
-                y={112}
-                onClick={joinClub}
-            />
+            <GroupButton height={29} label={LocalizeText('group.hcrequired.join')} width={120} x={90} y={112} onClick={joinClub} />
         </OctaneCardView>
     );
 };

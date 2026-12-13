@@ -82,7 +82,10 @@ export const ModToolsView: FC<{}> = () => {
     const issueContext = useIssueManager();
     const openIssueCount = useOpenIssueCount();
     const roomUserList = useRoomUserListSnapshot();
-    const isSelectedUserPresent = useMemo(() => !!(selectedUser && roomUserList.some((user) => user && user.webID === selectedUser.userId)), [selectedUser, roomUserList]);
+    const isSelectedUserPresent = useMemo(
+        () => !!(selectedUser && roomUserList.some((user) => user && user.webID === selectedUser.userId)),
+        [selectedUser, roomUserList]
+    );
     // the toolbar's moderator button (and anything else linking `mod-tools/show|hide|toggle`) only reaches the start panel for a moderator
     const canUseModTools = useHasPermission('acc_supporttool');
     const canUseModToolsRef = useRef(false);
@@ -130,7 +133,10 @@ export const ModToolsView: FC<{}> = () => {
         },
         [showWindow]
     );
-    const reportPageTitle = useCallback((id: string, title: string) => setPageTitles((titles) => (titles[id] === title ? titles : { ...titles, [id]: title })), []);
+    const reportPageTitle = useCallback(
+        (id: string, title: string) => setPageTitles((titles) => (titles[id] === title ? titles : { ...titles, [id]: title })),
+        []
+    );
 
     useEffect(() => {
         canUseModToolsRef.current = canUseModTools || !!settings;
@@ -252,7 +258,13 @@ export const ModToolsView: FC<{}> = () => {
                         return;
                     case 'open-room-chatlog':
                     case 'toggle-room-chatlog':
-                        show({ type: 'roomChatlog', key: parts[2], ...MOD_WINDOW_SIZE.roomChatlog, parent: parent(), toggle: parts[1] === 'toggle-room-chatlog' });
+                        show({
+                            type: 'roomChatlog',
+                            key: parts[2],
+                            ...MOD_WINDOW_SIZE.roomChatlog,
+                            parent: parent(),
+                            toggle: parts[1] === 'toggle-room-chatlog'
+                        });
                         return;
                     case 'close-room-chatlog':
                         closeWindow('roomChatlog', parts[2]);
@@ -266,7 +278,13 @@ export const ModToolsView: FC<{}> = () => {
                         return;
                     case 'open-user-chatlog':
                     case 'toggle-user-chatlog':
-                        show({ type: 'userChatlog', key: parts[2], ...MOD_WINDOW_SIZE.userChatlog, parent: parent(), toggle: parts[1] === 'toggle-user-chatlog' });
+                        show({
+                            type: 'userChatlog',
+                            key: parts[2],
+                            ...MOD_WINDOW_SIZE.userChatlog,
+                            parent: parent(),
+                            toggle: parts[1] === 'toggle-user-chatlog'
+                        });
                         return;
                     case 'close-user-chatlog':
                         closeWindow('userChatlog', parts[2]);
@@ -318,16 +336,44 @@ export const ModToolsView: FC<{}> = () => {
                     x={entry.x}
                     y={entry.y}
                     onClose={() => closeWindow('userInfo', entry.key)}
-                    onOpenChatlog={() => show({ type: 'userChatlog', key: entry.key, ...MOD_WINDOW_SIZE.userChatlog, parent: entry, below: true, toggle: true })}
+                    onOpenChatlog={() =>
+                        show({ type: 'userChatlog', key: entry.key, ...MOD_WINDOW_SIZE.userChatlog, parent: entry, below: true, toggle: true })
+                    }
                     onOpenModAction={(userName) =>
-                        show({ type: 'modAction', key: userName, ...MOD_WINDOW_SIZE.modAction, parent: entry, below: true, toggle: true, params: { userId: Number(entry.key) } })
+                        show({
+                            type: 'modAction',
+                            key: userName,
+                            ...MOD_WINDOW_SIZE.modAction,
+                            parent: entry,
+                            below: true,
+                            toggle: true,
+                            params: { userId: Number(entry.key) }
+                        })
                     }
                     onOpenRecords={(kind, userName) =>
-                        show({ type: 'userRecords', key: `${entry.key}:${kind}`, ...MOD_WINDOW_SIZE.userRecords, parent: entry, below: true, toggle: true, params: { userId: Number(entry.key), userName, kind } })
+                        show({
+                            type: 'userRecords',
+                            key: `${entry.key}:${kind}`,
+                            ...MOD_WINDOW_SIZE.userRecords,
+                            parent: entry,
+                            below: true,
+                            toggle: true,
+                            params: { userId: Number(entry.key), userName, kind }
+                        })
                     }
-                    onOpenRoomVisits={() => show({ type: 'roomVisits', key: entry.key, ...MOD_WINDOW_SIZE.roomVisits, parent: entry, below: true, toggle: true })}
+                    onOpenRoomVisits={() =>
+                        show({ type: 'roomVisits', key: entry.key, ...MOD_WINDOW_SIZE.roomVisits, parent: entry, below: true, toggle: true })
+                    }
                     onOpenSendMessage={(userName) =>
-                        show({ type: 'sendMessage', key: userName, ...MOD_WINDOW_SIZE.sendMessage, parent: entry, below: true, toggle: true, params: { userId: Number(entry.key) } })
+                        show({
+                            type: 'sendMessage',
+                            key: userName,
+                            ...MOD_WINDOW_SIZE.sendMessage,
+                            parent: entry,
+                            below: true,
+                            toggle: true,
+                            params: { userId: Number(entry.key) }
+                        })
                     }
                 />
             );
@@ -434,13 +480,24 @@ export const ModToolsView: FC<{}> = () => {
                     onClose={() => closeWindow('issueHandler', entry.key)}
                     onEnterRoom={enterRoom}
                     onOpenChatlog={(userId) => show({ type: 'userChatlog', key: `${userId}`, ...MOD_WINDOW_SIZE.userChatlog, parent: entry, toggle: true })}
-                    onOpenModAction={(userId, userName) => show({ type: 'modAction', key: userName, ...MOD_WINDOW_SIZE.modAction, parent: entry, toggle: true, params: { userId } })}
+                    onOpenModAction={(userId, userName) =>
+                        show({ type: 'modAction', key: userName, ...MOD_WINDOW_SIZE.modAction, parent: entry, toggle: true, params: { userId } })
+                    }
                     onOpenRecords={(userId, kind, userName) =>
-                        show({ type: 'userRecords', key: `${userId}:${kind}`, ...MOD_WINDOW_SIZE.userRecords, parent: entry, toggle: true, params: { userId, userName, kind } })
+                        show({
+                            type: 'userRecords',
+                            key: `${userId}:${kind}`,
+                            ...MOD_WINDOW_SIZE.userRecords,
+                            parent: entry,
+                            toggle: true,
+                            params: { userId, userName, kind }
+                        })
                     }
                     onOpenRoomTool={(roomId) => show({ type: 'roomTool', key: `${roomId}`, ...MOD_WINDOW_SIZE.roomTool, parent: null, toggle: true })}
                     onOpenRoomVisits={(userId) => show({ type: 'roomVisits', key: `${userId}`, ...MOD_WINDOW_SIZE.roomVisits, parent: entry, toggle: true })}
-                    onOpenSendMessage={(userId, userName) => show({ type: 'sendMessage', key: userName, ...MOD_WINDOW_SIZE.sendMessage, parent: entry, toggle: true, params: { userId } })}
+                    onOpenSendMessage={(userId, userName) =>
+                        show({ type: 'sendMessage', key: userName, ...MOD_WINDOW_SIZE.sendMessage, parent: entry, toggle: true, params: { userId } })
+                    }
                     onOpenUserInfo={(userId, parent) => show({ type: 'userInfo', key: `${userId}`, ...MOD_WINDOW_SIZE.userInfo, parent, toggle: true })}
                     onResize={(width, height) => resizeWindow('issueHandler', entry.key, width, height)}
                 />
@@ -448,11 +505,31 @@ export const ModToolsView: FC<{}> = () => {
         }
 
         if (entry.type === 'modAction') {
-            return <ModActionView key={key} settings={settings} userId={Number(entry.params.userId)} userName={entry.key} x={entry.x} y={entry.y} onClose={() => closeWindow('modAction', entry.key)} />;
+            return (
+                <ModActionView
+                    key={key}
+                    settings={settings}
+                    userId={Number(entry.params.userId)}
+                    userName={entry.key}
+                    x={entry.x}
+                    y={entry.y}
+                    onClose={() => closeWindow('modAction', entry.key)}
+                />
+            );
         }
 
         if (entry.type === 'sendMessage') {
-            return <SendMessageView key={key} settings={settings} userId={Number(entry.params.userId)} userName={entry.key} x={entry.x} y={entry.y} onClose={() => closeWindow('sendMessage', entry.key)} />;
+            return (
+                <SendMessageView
+                    key={key}
+                    settings={settings}
+                    userId={Number(entry.params.userId)}
+                    userName={entry.key}
+                    x={entry.x}
+                    y={entry.y}
+                    onClose={() => closeWindow('sendMessage', entry.key)}
+                />
+            );
         }
 
         return null;
@@ -515,7 +592,10 @@ export const ModToolsView: FC<{}> = () => {
                                 const id = modPageId(entry.type, entry.key);
 
                                 return (
-                                    <HandheldModPageContext.Provider key={id} value={{ id, active: id === activeId, sideBySide, onBack: goBack, reportTitle: reportPageTitle }}>
+                                    <HandheldModPageContext.Provider
+                                        key={id}
+                                        value={{ id, active: id === activeId, sideBySide, onBack: goBack, reportTitle: reportPageTitle }}
+                                    >
                                         {renderWindow(entry)}
                                     </HandheldModPageContext.Provider>
                                 );
@@ -544,7 +624,16 @@ export const ModToolsView: FC<{}> = () => {
                         searchQuery={userQuery}
                         searchResults={userResults}
                         selectedUser={selectedUser ? { ...selectedUser, present: isSelectedUserPresent } : null}
-                        userCaption={selectedUser ? localizeWithFallback('octane.mod_tools.user_info_username', 'User info: %username%', ['username'], [String(selectedUser.username)]) : localizeWithFallback('octane.mod_tools.user_info_2', 'User info:')}
+                        userCaption={
+                            selectedUser
+                                ? localizeWithFallback(
+                                      'octane.mod_tools.user_info_username',
+                                      'User info: %username%',
+                                      ['username'],
+                                      [String(selectedUser.username)]
+                                  )
+                                : localizeWithFallback('octane.mod_tools.user_info_2', 'User info:')
+                        }
                         x={startPanel.x}
                         y={startPanel.y}
                         onChatlog={() => CreateLinkEvent(`mod-tools/toggle-room-chatlog/${currentRoomId}`)}

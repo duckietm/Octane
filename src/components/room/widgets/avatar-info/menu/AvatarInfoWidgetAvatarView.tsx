@@ -12,19 +12,43 @@ import {
     TradingOpenComposer
 } from '@octane/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
-import { FaArrowLeft, FaBan, FaChevronLeft, FaChevronRight, FaCoins, FaCommentDots, FaDoorOpen, FaExchangeAlt, FaExclamationTriangle, FaFlag, FaHandHolding, FaHeart, FaHeartBroken, FaKey, FaMicrophone, FaMicrophoneSlash, FaSearch, FaShieldAlt, FaThumbsUp, FaTools, FaUserPlus, FaUserShield, FaVolumeMute, FaVolumeUp } from 'react-icons/fa';
+import {
+    FaArrowLeft,
+    FaBan,
+    FaChevronLeft,
+    FaChevronRight,
+    FaCoins,
+    FaCommentDots,
+    FaDoorOpen,
+    FaExchangeAlt,
+    FaExclamationTriangle,
+    FaFlag,
+    FaHandHolding,
+    FaHeart,
+    FaHeartBroken,
+    FaKey,
+    FaMicrophone,
+    FaMicrophoneSlash,
+    FaSearch,
+    FaShieldAlt,
+    FaThumbsUp,
+    FaTools,
+    FaUserPlus,
+    FaUserShield,
+    FaVolumeMute,
+    FaVolumeUp
+} from 'react-icons/fa';
 import {
     AMBASSADOR_MUTE_MINUTES,
     AvatarInfoUser,
     canReplenishRespect,
-    shouldShowTrade,
     DispatchUiEvent,
     GetConfigurationValue,
     GetOwnRoomObject,
     GetUserProfile,
     getMuteLabelKey,
-    isHousekeepingEnabled,
     getTradeBlockedKey,
+    isHousekeepingEnabled,
     LocalizeText,
     localizeWithFallback,
     MessengerFriend,
@@ -32,9 +56,11 @@ import {
     ReportType,
     RoomWidgetUpdateChatInputContentEvent,
     SanitizeHtml,
-    SendMessageComposer
+    SendMessageComposer,
+    shouldShowTrade
 } from '../../../../../api';
 import { Flex } from '../../../../../common';
+import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import {
     useFriends,
     useHasPermission,
@@ -51,7 +77,6 @@ import {
 import { ContextMenuHeaderView } from '../../context-menu/ContextMenuHeaderView';
 import { ContextMenuListItemView } from '../../context-menu/ContextMenuListItemView';
 import { ContextMenuView } from '../../context-menu/ContextMenuView';
-import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 
 interface AvatarInfoWidgetAvatarViewProps {
     avatarInfo: AvatarInfoUser;
@@ -347,12 +372,15 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                                 <ContextMenuListItemView
                                     disabled={!!tradeBlockedKey}
                                     title={tradeBlockedKey ? LocalizeText(tradeBlockedKey) : undefined}
-                                    icon={<FaExchangeAlt />} onClick={(event) => processAction('trade')}
+                                    icon={<FaExchangeAlt />}
+                                    onClick={(event) => processAction('trade')}
                                 >
                                     {LocalizeText('infostand.button.trade')}
                                 </ContextMenuListItemView>
                             )}
-                            <ContextMenuListItemView icon={<FaCommentDots />} onClick={(event) => processAction('whisper')}>{LocalizeText('infostand.button.whisper')}</ContextMenuListItemView>
+                            <ContextMenuListItemView icon={<FaCommentDots />} onClick={(event) => processAction('whisper')}>
+                                {LocalizeText('infostand.button.whisper')}
+                            </ContextMenuListItemView>
                             {userRespectRemaining > 0 && (
                                 <ContextMenuListItemView icon={<FaThumbsUp />} onClick={(event) => processAction('respect')}>
                                     {LocalizeText('infostand.button.respect', ['count'], [userRespectRemaining.toString()])}
@@ -379,8 +407,14 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                                     {LocalizeText('infostand.button.unignore')}
                                 </ContextMenuListItemView>
                             )}
-                            <ContextMenuListItemView icon={<FaFlag />} onClick={(event) => processAction('report')}>{LocalizeText('infostand.button.report')}</ContextMenuListItemView>
-                            {showInspectButton && <ContextMenuListItemView icon={<FaSearch />} onClick={(event) => processAction('inspect')}>{localizeWithFallback('octane.room.inspect', 'Inspect')}</ContextMenuListItemView>}
+                            <ContextMenuListItemView icon={<FaFlag />} onClick={(event) => processAction('report')}>
+                                {LocalizeText('infostand.button.report')}
+                            </ContextMenuListItemView>
+                            {showInspectButton && (
+                                <ContextMenuListItemView icon={<FaSearch />} onClick={(event) => processAction('inspect')}>
+                                    {localizeWithFallback('octane.room.inspect', 'Inspect')}
+                                </ContextMenuListItemView>
+                            )}
                             {moderateMenuHasContent && (
                                 <ContextMenuListItemView icon={<FaShieldAlt />} onClick={(event) => processAction('moderate')}>
                                     <FaChevronRight className="right fa-icon" />
@@ -407,7 +441,9 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                     )}
                     {mode === MODE_MODERATE && (
                         <>
-                            <ContextMenuListItemView icon={<FaDoorOpen />} tone="danger" onClick={(event) => processAction('kick')}>{LocalizeText('infostand.button.kick')}</ContextMenuListItemView>
+                            <ContextMenuListItemView icon={<FaDoorOpen />} tone="danger" onClick={(event) => processAction('kick')}>
+                                {LocalizeText('infostand.button.kick')}
+                            </ContextMenuListItemView>
                             <ContextMenuListItemView icon={<FaMicrophoneSlash />} onClick={(event) => processAction('mute')}>
                                 <FaChevronRight className="right fa-icon" />
                                 {LocalizeText('infostand.button.mute')}
@@ -437,7 +473,9 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                             <ContextMenuListItemView icon={<FaBan />} tone="danger" onClick={(event) => processAction('ban_hour')}>
                                 {LocalizeText('infostand.button.ban_hour')}
                             </ContextMenuListItemView>
-                            <ContextMenuListItemView icon={<FaBan />} tone="danger" onClick={(event) => processAction('ban_day')}>{LocalizeText('infostand.button.ban_day')}</ContextMenuListItemView>
+                            <ContextMenuListItemView icon={<FaBan />} tone="danger" onClick={(event) => processAction('ban_day')}>
+                                {LocalizeText('infostand.button.ban_day')}
+                            </ContextMenuListItemView>
                             <ContextMenuListItemView icon={<FaBan />} tone="danger" onClick={(event) => processAction('perm_ban')}>
                                 {LocalizeText('infostand.button.perm_ban')}
                             </ContextMenuListItemView>

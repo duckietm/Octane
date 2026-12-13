@@ -1,12 +1,20 @@
 import { CreateLinkEvent } from '@octane/renderer';
 import { FC, useEffect, useState } from 'react';
-import { getActivityPointIconType, getActivityPointName, getCampaignImageUrl, getCampaignName, getQuestCompletedText, isQuestRewardVisible, localizeWithFallback } from '../../api';
+import {
+    getActivityPointIconType,
+    getActivityPointName,
+    getCampaignImageUrl,
+    getCampaignName,
+    getQuestCompletedText,
+    isQuestRewardVisible,
+    localizeWithFallback
+} from '../../api';
 import { Button, DraggableWindowPosition } from '../../common';
-import { useQuests } from '../../hooks';
-import { OctaneCard } from '../../layout';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { useQuests } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { OctaneCard } from '../../layout';
 import { HandheldQuestCompletedView } from './HandheldQuestCompletedView';
 
 /** The official dialog waits two seconds after the completion packet before it appears. */
@@ -101,10 +109,7 @@ export const QuestCompletedView: FC<{}> = () => {
     return (
         <NativeTextTree>
             <OctaneCard className="octane-quest-completed" uniqueKey="quest-completed" windowPosition={DraggableWindowPosition.CENTER}>
-                <OctaneCard.Header
-                    headerText={title}
-                    onCloseClick={onNextQuest}
-                />
+                <OctaneCard.Header headerText={title} onCloseClick={onNextQuest} />
                 <OctaneCard.Content className="octane-quest-completed-content">
                     <div className="octane-quest-completed-banner">
                         <div className="octane-quest-completed-icon" data-campaign={lastQuestInCampaign}>

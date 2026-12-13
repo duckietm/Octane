@@ -32,12 +32,13 @@ vi.mock('../../../../hooks', () => ({
     useMessageEvent: (_type: unknown, handler: (event: unknown) => void) => {
         mocks.handler = handler;
     },
-    useRoom: () => ({ roomSession: { userDataManager: { getPetData: () => ({ name: 'Rex', figure: '0 0 ffffff' }) }, sendChatMessage: mocks.sendChatMessage } }),
+    useRoom: () => ({
+        roomSession: { userDataManager: { getPetData: () => ({ name: 'Rex', figure: '0 0 ffffff' }) }, sendChatMessage: mocks.sendChatMessage }
+    }),
     useSessionInfo: () => ({ chatStyleId: 0 })
 }));
 
-const open = (commands: number[], enabledCommands: number[]) =>
-    act(() => mocks.handler?.({ getParser: () => ({ petId: 5, commands, enabledCommands }) }));
+const open = (commands: number[], enabledCommands: number[]) => act(() => mocks.handler?.({ getParser: () => ({ petId: 5, commands, enabledCommands }) }));
 
 describe('AvatarInfoPetTrainingPanelView', () => {
     beforeEach(() => vi.useFakeTimers());

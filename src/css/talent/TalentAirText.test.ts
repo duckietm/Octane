@@ -22,7 +22,9 @@ describe('talent windows text (talent_track, task_progress_dialog, level_up)', (
     });
 
     it('cuts the one-line row texts with an ellipsis', () => {
-        expect(css).toMatch(/\.octane-talent-task__title,\s*\.octane-talent-task__description \{[^}]*overflow: hidden;[^}]*text-overflow: ellipsis;[^}]*white-space: nowrap;/);
+        expect(css).toMatch(
+            /\.octane-talent-task__title,\s*\.octane-talent-task__description \{[^}]*overflow: hidden;[^}]*text-overflow: ellipsis;[^}]*white-space: nowrap;/
+        );
         expect(css).toMatch(/\.octane-talent-level__name \{[^}]*text-overflow: ellipsis;[^}]*white-space: nowrap;/);
     });
 });

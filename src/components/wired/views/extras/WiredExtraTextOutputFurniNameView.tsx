@@ -1,13 +1,13 @@
 import { FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
 import { WiredPlaceholderPreview } from './WiredPlaceholderPreview';
-import { Radio } from '../../../../common/Radio';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const TYPE_SINGLE = 1;
 const TYPE_MULTIPLE = 2;
@@ -49,12 +49,12 @@ const splitStringData = (value: string) => {
 const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 export const WiredExtraTextOutputFurniNameView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setSourceTypes'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setSourceTypes = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setSourceTypes');
     const [placeholderName, setPlaceholderName] = useState(DEFAULT_PLACEHOLDER_NAME);
     const [placeholderType, setPlaceholderType] = useState(TYPE_SINGLE);
     const [delimiter, setDelimiter] = useState(DEFAULT_DELIMITER);
@@ -97,7 +97,9 @@ export const WiredExtraTextOutputFurniNameView: FC<{}> = () => {
                 save={save}
                 cardStyle={{ width: 400 }}
                 footerCollapsible={false}
-                footer={<WiredSourcesSelector showFurni={true} furniSource={furniSource} onChangeFurni={(value) => setFurniSource(normalizeFurniSource(value))} />}
+                footer={
+                    <WiredSourcesSelector showFurni={true} furniSource={furniSource} onChangeFurni={(value) => setFurniSource(normalizeFurniSource(value))} />
+                }
             >
                 <div className="flex flex-col gap-2">
                     <div className="flex flex-col gap-1">
@@ -113,12 +115,30 @@ export const WiredExtraTextOutputFurniNameView: FC<{}> = () => {
                     <div className="flex flex-col gap-1">
                         <Text>{LocalizeText('wiredfurni.params.texts.placeholder_type')}</Text>
                         <label className="flex items-center gap-1 cursor-pointer">
-                            <Radio checked={placeholderType === TYPE_SINGLE} name="wiredTextOutputFurniNameType" onCheckedChange={() => setPlaceholderType(TYPE_SINGLE)} />
-                            <Text>{localizeWithFallback('wiredfurni.params.texts.placeholder_type.furni.1', LocalizeText('wiredfurni.params.texts.placeholder_type.1'))}</Text>
+                            <Radio
+                                checked={placeholderType === TYPE_SINGLE}
+                                name="wiredTextOutputFurniNameType"
+                                onCheckedChange={() => setPlaceholderType(TYPE_SINGLE)}
+                            />
+                            <Text>
+                                {localizeWithFallback(
+                                    'wiredfurni.params.texts.placeholder_type.furni.1',
+                                    LocalizeText('wiredfurni.params.texts.placeholder_type.1')
+                                )}
+                            </Text>
                         </label>
                         <label className="flex items-center gap-1 cursor-pointer">
-                            <Radio checked={placeholderType === TYPE_MULTIPLE} name="wiredTextOutputFurniNameType" onCheckedChange={() => setPlaceholderType(TYPE_MULTIPLE)} />
-                            <Text>{localizeWithFallback('wiredfurni.params.texts.placeholder_type.furni.2', LocalizeText('wiredfurni.params.texts.placeholder_type.2'))}</Text>
+                            <Radio
+                                checked={placeholderType === TYPE_MULTIPLE}
+                                name="wiredTextOutputFurniNameType"
+                                onCheckedChange={() => setPlaceholderType(TYPE_MULTIPLE)}
+                            />
+                            <Text>
+                                {localizeWithFallback(
+                                    'wiredfurni.params.texts.placeholder_type.furni.2',
+                                    LocalizeText('wiredfurni.params.texts.placeholder_type.2')
+                                )}
+                            </Text>
                         </label>
                     </div>
                     {placeholderType === TYPE_MULTIPLE && (

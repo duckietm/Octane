@@ -1,8 +1,8 @@
 import { GetConfiguration, GetSessionDataManager } from '@octane/renderer';
 import { getAccessToken } from '../auth';
+import { onSessionReset } from '../octane/session/SessionLifecycle';
 import { localizeServerMessage } from '../utils/localizeServerMessage';
 import { localizeWithFallback } from '../utils/localizeWithFallback';
-import { onSessionReset } from '../octane/session/SessionLifecycle';
 
 export type BadgeRarityKey = 'common' | 'rare' | 'epic' | 'legendary' | 'mythical' | 'unique';
 
@@ -87,7 +87,10 @@ const throwOnError = async (response: Response): Promise<void> => {
     if (response.ok) return;
 
     const payload = await parseJson<{ error?: string }>(response);
-    const message = localizeServerMessage(payload?.error, localizeWithFallback('api.message.request_failed', 'Request failed (%status%).', ['status'], [String(response.status)]));
+    const message = localizeServerMessage(
+        payload?.error,
+        localizeWithFallback('api.message.request_failed', 'Request failed (%status%).', ['status'], [String(response.status)])
+    );
     const error = new Error(message) as Error & { status?: number };
 
     error.status = response.status;

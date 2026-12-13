@@ -1,12 +1,12 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
-import { useWired } from '../../../../hooks';
-import { WiredSourcesSelector } from '../WiredSourcesSelector';
-import { slotFurniSource } from '../WiredSourceSlots';
-import { WiredActionBaseView } from './WiredActionBaseView';
-import { Radio } from '../../../../common/Radio';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
+import { useWired } from '../../../../hooks';
+import { slotFurniSource } from '../WiredSourceSlots';
+import { WiredSourcesSelector } from '../WiredSourcesSelector';
+import { WiredActionBaseView } from './WiredActionBaseView';
 
 // Game timers and the football, Banzai and Freeze counters as well as the clock counter.
 
@@ -55,7 +55,12 @@ export const WiredActionControlClockView: FC<{}> = () => {
                     {CONTROL_OPTIONS.map((option) => {
                         return (
                             <div key={option.value} className="flex items-center gap-1">
-                                <Radio checked={control === option.value} id={`controlClock${option.value}`} name="controlClock" onCheckedChange={() => setControl(option.value)} />
+                                <Radio
+                                    checked={control === option.value}
+                                    id={`controlClock${option.value}`}
+                                    name="controlClock"
+                                    onCheckedChange={() => setControl(option.value)}
+                                />
                                 <Text>{LocalizeText(option.label)}</Text>
                             </div>
                         );

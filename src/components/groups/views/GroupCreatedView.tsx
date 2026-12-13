@@ -1,11 +1,11 @@
 import { FC } from 'react';
 import { LocalizeText } from '../../../api';
+import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import welcomeImage from '../../../assets/images/groups/native/group_welcome_info.png';
 import { OctaneCardHeaderView, OctaneCardView } from '../../../common';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { GroupButton, GroupWindowTitle } from './GroupNativeLayout';
 import { GroupRichText } from './GroupRichText';
-import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
-import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldGroupCreatedCard } from './handheld/HandheldGroupDialogs';
 
 // group_created_window: 358x381 frame, html text (22,10 311x150), group_welcome_info (20,140), Ok button (115,304 131x29),
@@ -16,7 +16,9 @@ export const GroupCreatedView: FC<{ onClose: () => void }> = ({ onClose }) => {
     if (isHandheld) return <HandheldGroupCreatedCard onClose={onClose} />;
 
     return (
-        <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+        <OctaneCardView
+            handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+            handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
             aria-label={LocalizeText('group.created.title')}
             className="octane-group-created"
             frameStyle={3}

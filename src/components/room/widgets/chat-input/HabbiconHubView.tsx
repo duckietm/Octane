@@ -1,15 +1,15 @@
 import { Popover } from '@base-ui/react/popover';
 import { FC, MouseEvent, useEffect, useRef, useState } from 'react';
 import { HabbiconEntry, localizeHabbiconName, localizeWithFallback, useHabbiconCatalog } from '../../../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { HabbiconFavorite, HabbiconHeaderPattern, HabbiconsLogo } from '../../../../assets/images/habbicons';
 import { DraggableWindowPosition, LayoutCurrencyIcon, LayoutHabbiconImageView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { TabBar, TabBarTab } from '../../../../common/TabBar';
+import { Hint } from '../../../../common/Tooltip';
 import { HabbiconProgressBarView } from './HabbiconProgressBarView';
 import { HabbiconPurchaseView } from './HabbiconPurchaseView';
-import { TabBar, TabBarTab } from '../../../../common/TabBar';
-import { BaseButton } from '../../../../common/BaseButton';
-import { Hint } from '../../../../common/Tooltip';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 
 export const HabbiconPrice: FC<{ priceCredits: number; priceActivityPoints: number; activityPointType: number }> = ({
     priceCredits,
@@ -65,7 +65,8 @@ export const HabbiconHubView: FC = () => {
 
     const renderTile = (entry: HabbiconEntry) => (
         <Hint key={entry.id} content={localizeHabbiconName(entry)}>
-            <BaseButton aria-label={localizeHabbiconName(entry)}
+            <BaseButton
+                aria-label={localizeHabbiconName(entry)}
                 className={`habbicon-tile air-bitmap-surface ${entry.owned ? 'owned' : 'unowned'} ${entry.claimable ? 'claimable' : ''} ${popup?.id === entry.id ? 'active' : ''}`}
                 type="button"
                 onClick={(event) => showPopup(event, entry)}
@@ -85,7 +86,8 @@ export const HabbiconHubView: FC = () => {
                         <feColorMatrix type="matrix" values=".35 0 0 0 .35294 0 .35 0 0 .33333 0 0 .35 0 .31373 0 0 0 .65 0" />
                     </filter>
                 </svg>
-                <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                <OctaneCardView
+                    handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
                     classNames={['habbicon-hub-window']}
                     frameStyle={3}
                     isResizable={false}
@@ -138,7 +140,10 @@ export const HabbiconHubView: FC = () => {
                                         setPopup(null);
                                     }}
                                 >
-                                    {localizeWithFallback(`habbicon_book.tab.${value}`, [localizeWithFallback('octane.room.all_sets', 'All sets'), 'Owned', 'Favourited'][index])}
+                                    {localizeWithFallback(
+                                        `habbicon_book.tab.${value}`,
+                                        [localizeWithFallback('octane.room.all_sets', 'All sets'), 'Owned', 'Favourited'][index]
+                                    )}
                                 </TabBarTab>
                             ))}
                         </TabBar>
@@ -187,7 +192,12 @@ export const HabbiconHubView: FC = () => {
                                             <h3>{activeSet.title}</h3>
                                             <p>{activeSet.description}</p>
                                             <div className="habbicon-hub-set-progress">
-                                                <HabbiconProgressBarView key={activeSet.id} completed={activeSet.completed} total={activeSet.total} variant="set" />
+                                                <HabbiconProgressBarView
+                                                    key={activeSet.id}
+                                                    completed={activeSet.completed}
+                                                    total={activeSet.total}
+                                                    variant="set"
+                                                />
                                                 <strong>
                                                     {activeSet.completed} / {activeSet.total}
                                                 </strong>
@@ -212,7 +222,10 @@ export const HabbiconHubView: FC = () => {
                                                             ? localizeWithFallback('octane.room.reward_claimed', 'Reward claimed.')
                                                             : activeSet.reward.claimable
                                                               ? localizeWithFallback('octane.room.reward_ready_to_claim', 'Reward ready to claim.')
-                                                              : localizeWithFallback('octane.room.complete_this_set_to_unlock_the', 'Complete this set to unlock the reward.')
+                                                              : localizeWithFallback(
+                                                                    'octane.room.complete_this_set_to_unlock_the',
+                                                                    'Complete this set to unlock the reward.'
+                                                                )
                                                     )}
                                                 </p>
                                                 <BaseButton
@@ -256,7 +269,13 @@ export const HabbiconHubView: FC = () => {
                                 <div className="habbicon-hub-tray-groups has-classic-scrollbar">
                                     {(tab === 'owned'
                                         ? ownedSets
-                                        : [{ id: 'favourites', title: localizeWithFallback('habbicons.favourites.title', 'Favourites'), entries: favoriteEntries }]
+                                        : [
+                                              {
+                                                  id: 'favourites',
+                                                  title: localizeWithFallback('habbicons.favourites.title', 'Favourites'),
+                                                  entries: favoriteEntries
+                                              }
+                                          ]
                                     ).map(
                                         (set) =>
                                             set.entries.length > 0 && (
@@ -302,7 +321,9 @@ export const HabbiconHubView: FC = () => {
                                                 >
                                                     {localizeWithFallback(
                                                         popupEntry.favorite ? 'habbicon.favourite.remove' : 'habbicon.favourite.add',
-                                                        popupEntry.favorite ? localizeWithFallback('octane.room.remove_from_favourites', 'Remove from favourites') : localizeWithFallback('octane.room.add_to_favourites', 'Add to favourites')
+                                                        popupEntry.favorite
+                                                            ? localizeWithFallback('octane.room.remove_from_favourites', 'Remove from favourites')
+                                                            : localizeWithFallback('octane.room.add_to_favourites', 'Add to favourites')
                                                     )}
                                                 </BaseButton>
                                             ) : popupEntry.claimable ? (

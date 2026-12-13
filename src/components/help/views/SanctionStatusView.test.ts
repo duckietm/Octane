@@ -1,6 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('../../../api', () => ({ CreateLinkEvent: vi.fn(), localizeWithFallback: (_key: string, fallback: string) => fallback, LocalizeText: (key: string) => key }));
+vi.mock('../../../api', () => ({
+    CreateLinkEvent: vi.fn(),
+    localizeWithFallback: (_key: string, fallback: string) => fallback,
+    LocalizeText: (key: string) => key
+}));
 vi.mock('../../../common', () => ({}));
 vi.mock('../../../hooks', () => ({ useHelp: () => ({}) }));
 

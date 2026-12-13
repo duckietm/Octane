@@ -1,6 +1,18 @@
 import { createOctaneStore } from '../../state/createOctaneStore';
 
-export type ModWindowType = 'issueHandler' | 'issueBrowser' | 'roomTool' | 'userInfo' | 'sendMessage' | 'modAction' | 'roomVisits' | 'userChatlog' | 'roomChatlog' | 'cfhChatlog' | 'userClassification' | 'userRecords';
+export type ModWindowType =
+    | 'issueHandler'
+    | 'issueBrowser'
+    | 'roomTool'
+    | 'userInfo'
+    | 'sendMessage'
+    | 'modAction'
+    | 'roomVisits'
+    | 'userChatlog'
+    | 'roomChatlog'
+    | 'cfhChatlog'
+    | 'userClassification'
+    | 'userRecords';
 
 export const MOD_WINDOW_SIZE: Record<ModWindowType, { width: number; height: number }> = {
     roomTool: { width: 240, height: 437 },
@@ -84,7 +96,9 @@ export const useModWindowTrackerStore = createOctaneStore<ModWindowTrackerState>
 
         if (existing) {
             set((state) => ({
-                windows: toggle ? state.windows.filter((entry) => entry !== existing) : state.windows.map((entry) => (entry === existing ? { ...entry, hidden: false, revision: entry.revision + 1 } : entry))
+                windows: toggle
+                    ? state.windows.filter((entry) => entry !== existing)
+                    : state.windows.map((entry) => (entry === existing ? { ...entry, hidden: false, revision: entry.revision + 1 } : entry))
             }));
 
             return;
@@ -95,15 +109,18 @@ export const useModWindowTrackerStore = createOctaneStore<ModWindowTrackerState>
         const placed = at
             ? at
             : parent
-            ? below
-                ? { x: parent.x, y: parent.y + parent.height + 5 }
-                : { x: parent.x + parent.width + 5, y: parent.y }
-            : { x: Math.floor(window.innerWidth / 2 - width / 2), y: Math.floor(window.innerHeight / 2 - height / 2) };
+              ? below
+                  ? { x: parent.x, y: parent.y + parent.height + 5 }
+                  : { x: parent.x + parent.width + 5, y: parent.y }
+              : { x: Math.floor(window.innerWidth / 2 - width / 2), y: Math.floor(window.innerHeight / 2 - height / 2) };
 
         set((state) => ({ windows: [...state.windows, { type, key, width, height, revision: 0, params, ...clampToDesktop({ ...placed, width, height }) }] }));
     },
-    hide: (type, key) => set((state) => ({ windows: state.windows.map((entry) => (entry.type === type && entry.key === key ? { ...entry, hidden: true } : entry)) })),
+    hide: (type, key) =>
+        set((state) => ({ windows: state.windows.map((entry) => (entry.type === type && entry.key === key ? { ...entry, hidden: true } : entry)) })),
     close: (type, key) => set((state) => ({ windows: state.windows.filter((entry) => entry.type !== type || entry.key !== key) })),
-    move: (type, key, x, y) => set((state) => ({ windows: state.windows.map((entry) => (entry.type === type && entry.key === key ? { ...entry, x, y } : entry)) })),
-    resize: (type, key, width, height) => set((state) => ({ windows: state.windows.map((entry) => (entry.type === type && entry.key === key ? { ...entry, width, height } : entry)) }))
+    move: (type, key, x, y) =>
+        set((state) => ({ windows: state.windows.map((entry) => (entry.type === type && entry.key === key ? { ...entry, x, y } : entry)) })),
+    resize: (type, key, width, height) =>
+        set((state) => ({ windows: state.windows.map((entry) => (entry.type === type && entry.key === key ? { ...entry, width, height } : entry)) }))
 }));

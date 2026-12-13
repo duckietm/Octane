@@ -1,13 +1,13 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
 import { WiredSliderSection } from '../WiredSliderSection';
-import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { slotUserSource } from '../WiredSourceSlots';
+import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
-import { Radio } from '../../../../common/Radio';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 /** The times slider runs 1..11; 11 is "unlimited" and goes out as 0. */
 const TIMES_UNLIMITED = 11;
@@ -63,7 +63,12 @@ export const WiredActionGiveScoreBaseView: FC<WiredActionGiveScoreBaseViewProps>
                 <WiredSliderSection
                     max={1000}
                     min={1}
-                    title={localizeWithFallback('wiredfurni.params.setpoints2', LocalizeText('wiredfurni.params.setpoints', ['points'], [points.toString()]), ['points'], [points.toString()])}
+                    title={localizeWithFallback(
+                        'wiredfurni.params.setpoints2',
+                        LocalizeText('wiredfurni.params.setpoints', ['points'], [points.toString()]),
+                        ['points'],
+                        [points.toString()]
+                    )}
                     value={points}
                     onChange={setPoints}
                 />

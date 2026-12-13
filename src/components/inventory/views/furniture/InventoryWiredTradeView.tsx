@@ -10,33 +10,24 @@ import {
     WIRED_TRADE_REQUIREMENT_ANY_FURNI,
     WIRED_TRADE_REQUIREMENT_RULES,
     WIRED_TRADE_RULES_AUTO,
-    WIRED_TRADE_RULES_MULTIPLIER,
+    WIRED_TRADE_RULES_MULTIPLIER
 } from '@octane/renderer';
 import { FC, Fragment, useEffect, useMemo, useState } from 'react';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import {
     canOfferToWiredTrade,
     FurniCategory,
-    groupWiredTradeItems,
     GroupItem,
-    isWiredTradePaymentOnly,
+    groupWiredTradeItems,
     IWiredTradeSlot,
+    isWiredTradePaymentOnly,
     LocalizeText,
     localizeWithFallback,
     ProductImageUtility,
     SanitizeHtml,
     wiredTradePaymentLayout,
-    wiredTradeTimeLeft,
+    wiredTradeTimeLeft
 } from '../../../../api';
-import { AutoGrid, BaseButton, Button, Column, Flex, LayoutGridItem } from '../../../../common';
-import { NumberInput } from '../../../../common/NumberInput';
-import { useInventoryFurni, useWiredTrading } from '../../../../hooks';
-import {
-    WIRED_TRADING_STATE_ADDING_ITEMS,
-    WIRED_TRADING_STATE_CONFIRMED,
-    WIRED_TRADING_STATE_CONFIRMING,
-    WIRED_TRADING_STATE_COUNTDOWN,
-} from '../../../../hooks/inventory/useWiredTrading';
 import arrowIcon from '../../../../assets/images/inventory/air/trading-arrow-icon.png';
 import lockedIcon from '../../../../assets/images/inventory/air/trading-locked-icon.png';
 import splitIcon from '../../../../assets/images/inventory/air/trading-split-icon.png';
@@ -46,8 +37,17 @@ import genericPayments from '../../../../assets/images/inventory/air/wired-tradi
 import requirementsIcon from '../../../../assets/images/inventory/air/wired-trading-requirements-icon.png';
 import requirementsMetIcon from '../../../../assets/images/inventory/air/wired-trading-requirements-met.png';
 import requirementsNotMetIcon from '../../../../assets/images/inventory/air/wired-trading-requirements-not-met.png';
-import { InventoryFurnitureSearchView } from './InventoryFurnitureSearchView';
+import { AutoGrid, BaseButton, Button, Column, Flex, LayoutGridItem } from '../../../../common';
+import { NumberInput } from '../../../../common/NumberInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { useInventoryFurni, useWiredTrading } from '../../../../hooks';
+import {
+    WIRED_TRADING_STATE_ADDING_ITEMS,
+    WIRED_TRADING_STATE_CONFIRMED,
+    WIRED_TRADING_STATE_CONFIRMING,
+    WIRED_TRADING_STATE_COUNTDOWN
+} from '../../../../hooks/inventory/useWiredTrading';
+import { InventoryFurnitureSearchView } from './InventoryFurnitureSearchView';
 
 /** AIR inventory_trading_wired: both grids are 3 x 3 slots of one kind each. */
 const GRID_SLOTS = 9;
@@ -61,7 +61,7 @@ const PAYMENT_IMAGES = { generic: genericPayments, games: gamesPayments };
 const ANY_REQUIREMENT_TEXTS: Record<number, [string, string]> = {
     [WIRED_TRADE_REQUIREMENT_ANY_COINS]: ['inventory.wired_trading.requirements.donation.coins', 'Any amount of credits'],
     [WIRED_TRADE_REQUIREMENT_ANY_FURNI]: ['inventory.wired_trading.requirements.donation.furni', 'Any amount of furni'],
-    [WIRED_TRADE_REQUIREMENT_ANY]: ['inventory.wired_trading.requirements.donation.all', 'Anything'],
+    [WIRED_TRADE_REQUIREMENT_ANY]: ['inventory.wired_trading.requirements.donation.all', 'Anything']
 };
 
 const furniClassName = (isWallItem: boolean, typeId: number): string =>
@@ -73,8 +73,8 @@ const tableItem = (item: ItemDataStructure) => ({
     isWallItem: item.isWallItem,
     spriteId: item.spriteId,
     isGroupable: item.isGroupable,
-    posterId: item.isWallItem && furniClassName(true, item.spriteId) === 'poster' ? item.stuffData?.getLegacyString() ?? '' : '',
-    item,
+    posterId: item.isWallItem && furniClassName(true, item.spriteId) === 'poster' ? (item.stuffData?.getLegacyString() ?? '') : '',
+    item
 });
 
 type TableItem = ReturnType<typeof tableItem>;
@@ -83,7 +83,7 @@ const tableImage = (entry: TableItem) =>
     ProductImageUtility.getProductImageUrl(
         entry.isWallItem ? FurnitureType.WALL : FurnitureType.FLOOR,
         entry.spriteId,
-        entry.isWallItem ? entry.item.stuffData?.getLegacyString() ?? '' : '',
+        entry.isWallItem ? (entry.item.stuffData?.getLegacyString() ?? '') : ''
     );
 
 /**
@@ -121,7 +121,7 @@ export const InventoryWiredTradeView: FC<{}> = () => {
         offerItems,
         withdrawItem,
         progress,
-        cancel,
+        cancel
     } = useWiredTrading();
     const { groupItems = [] } = useInventoryFurni('groupItems');
     const [filteredGroupItems, setFilteredGroupItems] = useState<GroupItem[]>([]);
@@ -143,9 +143,9 @@ export const InventoryWiredTradeView: FC<{}> = () => {
         className: furniClassName(group.isWallItem, group.type),
         isWallItem: group.isWallItem,
         typeId: group.type,
-        posterId: group.category === FurniCategory.POSTER ? group.stuffData?.getLegacyString() ?? '' : '',
+        posterId: group.category === FurniCategory.POSTER ? (group.stuffData?.getLegacyString() ?? '') : '',
         isPoster: group.category === FurniCategory.POSTER,
-        unlockedCount: group.getUnlockedCount(),
+        unlockedCount: group.getUnlockedCount()
     });
     const canOffer = (group: GroupItem) => !!group && canOfferToWiredTrade(requirementType, giveRules, candidate(group));
 
@@ -188,14 +188,14 @@ export const InventoryWiredTradeView: FC<{}> = () => {
             return localizeWithFallback('inventory.wired_trading.note.countdown', 'Counting down...');
         }
         if (state === WIRED_TRADING_STATE_CONFIRMING || state === WIRED_TRADING_STATE_CONFIRMED) {
-            return localizeWithFallback('inventory.wired_trading.note.verify', `Check that the ${ tradeTypeLower } is right.`, ['type'], [tradeTypeLower]);
+            return localizeWithFallback('inventory.wired_trading.note.verify', `Check that the ${tradeTypeLower} is right.`, ['type'], [tradeTypeLower]);
         }
-        return localizeWithFallback('inventory.wired_trading.note.add_items', `Add items to the ${ tradeTypeLower }`, ['type'], [tradeTypeLower]);
+        return localizeWithFallback('inventory.wired_trading.note.add_items', `Add items to the ${tradeTypeLower}`, ['type'], [tradeTypeLower]);
     })();
 
     const acceptCaption = (() => {
         if (state === WIRED_TRADING_STATE_COUNTDOWN) {
-            return localizeWithFallback('inventory.trading.countdown', `Wait... ${ countdown }`, ['counter'], [String(countdown)]);
+            return localizeWithFallback('inventory.trading.countdown', `Wait... ${countdown}`, ['counter'], [String(countdown)]);
         }
         if (state === WIRED_TRADING_STATE_CONFIRMING || state === WIRED_TRADING_STATE_CONFIRMED) {
             return localizeWithFallback('inventory.trading.confirm', 'Confirm');
@@ -203,21 +203,28 @@ export const InventoryWiredTradeView: FC<{}> = () => {
         return localizeWithFallback('inventory.trading.accept', 'Accept');
     })();
 
-    const acceptDisabled = state === WIRED_TRADING_STATE_COUNTDOWN
-        || state === WIRED_TRADING_STATE_CONFIRMED
-        || (state === WIRED_TRADING_STATE_ADDING_ITEMS && !canAccept);
+    const acceptDisabled =
+        state === WIRED_TRADING_STATE_COUNTDOWN || state === WIRED_TRADING_STATE_CONFIRMED || (state === WIRED_TRADING_STATE_ADDING_ITEMS && !canAccept);
 
     const timeLeft = wiredTradeTimeLeft(secondsLeft);
 
     /** AIR requirement indicator: multiplier rules count the times met, auto rules number a repeated match. */
     const indicatorText = (() => {
         if (rulesType === WIRED_TRADE_RULES_MULTIPLIER) {
-            return localizeWithFallback('inventory.wired_trading.requirements.indicator.multi', `Requirements met ${ extra }/${ multiplier } times`,
-                ['times', 'amount'], [String(multiplier), String(extra)]);
+            return localizeWithFallback(
+                'inventory.wired_trading.requirements.indicator.multi',
+                `Requirements met ${extra}/${multiplier} times`,
+                ['times', 'amount'],
+                [String(multiplier), String(extra)]
+            );
         }
         if (canAccept && rulesType === WIRED_TRADE_RULES_AUTO && extra > 1) {
-            return localizeWithFallback('inventory.wired_trading.requirements.indicator.met_numbered', `Requirements met ${ extra } times`,
-                ['amount'], [String(extra)]);
+            return localizeWithFallback(
+                'inventory.wired_trading.requirements.indicator.met_numbered',
+                `Requirements met ${extra} times`,
+                ['amount'],
+                [String(extra)]
+            );
         }
         return canAccept
             ? localizeWithFallback('inventory.wired_trading.requirements.indicator.met', 'Requirements met')
@@ -226,8 +233,8 @@ export const InventoryWiredTradeView: FC<{}> = () => {
 
     const nodeLabel = (node: IWiredTradeNode) =>
         node.type === WIRED_TRADE_NODE_FURNI
-            ? localizeWithFallback('inventory.wired_trading.node.furni', `${ node.amount }x furni`, ['amount'], [String(node.amount)])
-            : localizeWithFallback('inventory.wired_trading.node.coins', `${ node.amount }x coins`, ['amount'], [String(node.amount)]);
+            ? localizeWithFallback('inventory.wired_trading.node.furni', `${node.amount}x furni`, ['amount'], [String(node.amount)])
+            : localizeWithFallback('inventory.wired_trading.node.coins', `${node.amount}x coins`, ['amount'], [String(node.amount)]);
 
     const renderNode = (node: IWiredTradeNode, key: string) => (
         <span key={key} className="octane-wired-trade-node">
@@ -237,7 +244,7 @@ export const InventoryWiredTradeView: FC<{}> = () => {
                     src={ProductImageUtility.getProductImageUrl(
                         node.itemType.isWallItem ? FurnitureType.WALL : FurnitureType.FLOOR,
                         node.itemType.typeId,
-                        node.itemType.legacyPosterId,
+                        node.itemType.legacyPosterId
                     )}
                 />
             )}
@@ -253,7 +260,7 @@ export const InventoryWiredTradeView: FC<{}> = () => {
                 {rule.nodes.map((node, position) => (
                     <Fragment key={position}>
                         {position > 0 && <span className="octane-wired-trade-and">&amp;</span>}
-                        {renderNode(node, `${ index }-${ position }`)}
+                        {renderNode(node, `${index}-${position}`)}
                     </Fragment>
                 ))}
             </div>
@@ -276,8 +283,8 @@ export const InventoryWiredTradeView: FC<{}> = () => {
                     <BaseButton
                         key={slot.key}
                         aria-pressed={active}
-                        className={`octane-wired-trade-slot is-filled${ active ? ' is-active' : '' }`}
-                        style={{ backgroundImage: `url(${ tableImage(slot.items[0]) })` }}
+                        className={`octane-wired-trade-slot is-filled${active ? ' is-active' : ''}`}
+                        style={{ backgroundImage: `url(${tableImage(slot.items[0])})` }}
                         onClick={() => own && setOwnSlotKey(slot.key)}
                         onDoubleClick={() => own && withdrawOne(slot.key)}
                     >
@@ -302,10 +309,10 @@ export const InventoryWiredTradeView: FC<{}> = () => {
     const countTexts = (items: number, credits: number) => (
         <>
             <div className="octane-wired-trade-count is-items">
-                {localizeWithFallback('inventory.trading.info.itemcount', `${ items } items`, ['value'], [String(items)])}
+                {localizeWithFallback('inventory.trading.info.itemcount', `${items} items`, ['value'], [String(items)])}
             </div>
             <div className="octane-wired-trade-count is-credits">
-                {localizeWithFallback('inventory.trading.info.creditvalue', `${ credits } credits`, ['value'], [String(credits)])}
+                {localizeWithFallback('inventory.trading.info.creditvalue', `${credits} credits`, ['value'], [String(credits)])}
             </div>
         </>
     );
@@ -375,9 +382,9 @@ export const InventoryWiredTradeView: FC<{}> = () => {
                     <div className="octane-wired-trade-container">
                         <div className="octane-wired-trade-info">{infoText}</div>
                         <BaseButton
-                            aria-label={localizeWithFallback('inventory.wired_trading.requirements.title', `${ tradeType } requirements`, ['type'], [tradeType])}
+                            aria-label={localizeWithFallback('inventory.wired_trading.requirements.title', `${tradeType} requirements`, ['type'], [tradeType])}
                             aria-pressed={showRequirements}
-                            className={`octane-wired-trade-requirements-button${ highlighted ? ' is-highlighted' : '' }`}
+                            className={`octane-wired-trade-requirements-button${highlighted ? ' is-highlighted' : ''}`}
                             data-highlighted={highlighted ? 'true' : undefined}
                             onClick={() => setShowRequirements(!showRequirements)}
                         >
@@ -393,24 +400,22 @@ export const InventoryWiredTradeView: FC<{}> = () => {
                         <img alt="" className="octane-wired-trade-lock" src={canChangeOffer ? unlockedIcon : lockedIcon} />
                         <img alt="" className="octane-wired-trade-splitter" src={paymentOnly ? arrowIcon : splitIcon} />
 
-                        {paymentOnly
-                            ? (
-                                <div className="octane-wired-trade-offers is-payment">
-                                    <img alt="" src={PAYMENT_IMAGES[wiredTradePaymentLayout(layoutType)]} />
-                                </div>
-                            )
-                            : (
-                                <div className="octane-wired-trade-offers is-receive">
-                                    <div className="octane-wired-trade-title">{localizeWithFallback('inventory.wired_trading.receiving', 'You receive')}</div>
-                                    {renderSlots(rewardSlots, false)}
-                                    {countTexts(rewardItems.length, rewardCredits)}
-                                </div>
-                            )}
+                        {paymentOnly ? (
+                            <div className="octane-wired-trade-offers is-payment">
+                                <img alt="" src={PAYMENT_IMAGES[wiredTradePaymentLayout(layoutType)]} />
+                            </div>
+                        ) : (
+                            <div className="octane-wired-trade-offers is-receive">
+                                <div className="octane-wired-trade-title">{localizeWithFallback('inventory.wired_trading.receiving', 'You receive')}</div>
+                                {renderSlots(rewardSlots, false)}
+                                {countTexts(rewardItems.length, rewardCredits)}
+                            </div>
+                        )}
 
                         {showRequirements && (
-                            <div className={`octane-wired-trade-bubble${ highlighted ? ' is-highlighted' : '' }`} role="dialog">
+                            <div className={`octane-wired-trade-bubble${highlighted ? ' is-highlighted' : ''}`} role="dialog">
                                 <div className="octane-wired-trade-bubble-title">
-                                    {localizeWithFallback('inventory.wired_trading.requirements.title', `${ tradeType } requirements`, ['type'], [tradeType])}
+                                    {localizeWithFallback('inventory.wired_trading.requirements.title', `${tradeType} requirements`, ['type'], [tradeType])}
                                 </div>
                                 <div className="octane-wired-trade-bubble-columns">
                                     <div className="octane-wired-trade-bubble-column">
@@ -420,7 +425,9 @@ export const InventoryWiredTradeView: FC<{}> = () => {
                                         <div className="octane-wired-trade-bubble-definition">
                                             {hasRules
                                                 ? giveRules.map(renderRule)
-                                                : localizeWithFallback(...(ANY_REQUIREMENT_TEXTS[requirementType] ?? ANY_REQUIREMENT_TEXTS[WIRED_TRADE_REQUIREMENT_ANY]))}
+                                                : localizeWithFallback(
+                                                      ...(ANY_REQUIREMENT_TEXTS[requirementType] ?? ANY_REQUIREMENT_TEXTS[WIRED_TRADE_REQUIREMENT_ANY])
+                                                  )}
                                         </div>
                                     </div>
                                     {showYouGet && (
@@ -442,14 +449,21 @@ export const InventoryWiredTradeView: FC<{}> = () => {
                                     <div
                                         className="octane-wired-trade-bubble-note"
                                         dangerouslySetInnerHTML={{
-                                            __html: SanitizeHtml(localizeWithFallback(
-                                                paymentOnly
-                                                    ? 'inventory.wired_trading.requirements.auto_mode_hint_payment'
-                                                    : 'inventory.wired_trading.requirements.auto_mode_hint_trade',
-                                                localizeWithFallback('octane.inventory.you_can_keep_adding_items_to', 'You can keep adding items to run this %trade_type_lower% several times (max %auto_multiplier_max%x)', ['trade_type_lower', 'auto_multiplier_max'], [String(tradeTypeLower), String(autoMultiplierMax)]),
-                                                ['amount'],
-                                                [String(autoMultiplierMax)],
-                                            )),
+                                            __html: SanitizeHtml(
+                                                localizeWithFallback(
+                                                    paymentOnly
+                                                        ? 'inventory.wired_trading.requirements.auto_mode_hint_payment'
+                                                        : 'inventory.wired_trading.requirements.auto_mode_hint_trade',
+                                                    localizeWithFallback(
+                                                        'octane.inventory.you_can_keep_adding_items_to',
+                                                        'You can keep adding items to run this %trade_type_lower% several times (max %auto_multiplier_max%x)',
+                                                        ['trade_type_lower', 'auto_multiplier_max'],
+                                                        [String(tradeTypeLower), String(autoMultiplierMax)]
+                                                    ),
+                                                    ['amount'],
+                                                    [String(autoMultiplierMax)]
+                                                )
+                                            )
                                         }}
                                     />
                                 )}
@@ -457,12 +471,14 @@ export const InventoryWiredTradeView: FC<{}> = () => {
                                     <div
                                         className="octane-wired-trade-bubble-note is-disclaimer"
                                         dangerouslySetInnerHTML={{
-                                            __html: SanitizeHtml(localizeWithFallback(
-                                                'inventory.wired_trading.requirements.receive_text_disclaimer',
-                                                'Disclaimer: the creator can write any text in the "you receive" box.',
-                                                ['you_get_name'],
-                                                [localizeWithFallback('inventory.wired_trading.requirements.receiving', 'You receive')],
-                                            )),
+                                            __html: SanitizeHtml(
+                                                localizeWithFallback(
+                                                    'inventory.wired_trading.requirements.receive_text_disclaimer',
+                                                    'Disclaimer: the creator can write any text in the "you receive" box.',
+                                                    ['you_get_name'],
+                                                    [localizeWithFallback('inventory.wired_trading.requirements.receiving', 'You receive')]
+                                                )
+                                            )
                                         }}
                                     />
                                 )}
@@ -478,9 +494,9 @@ export const InventoryWiredTradeView: FC<{}> = () => {
                             <span className="octane-wired-trade-time">
                                 {localizeWithFallback(
                                     'inventory.wired_trading.seconds_left',
-                                    `Time left: ${ timeLeft.time }`,
+                                    `Time left: ${timeLeft.time}`,
                                     ['minutes', 'seconds', 'time'],
-                                    [timeLeft.minutes, timeLeft.seconds, timeLeft.time],
+                                    [timeLeft.minutes, timeLeft.seconds, timeLeft.time]
                                 )}
                             </span>
                         )}

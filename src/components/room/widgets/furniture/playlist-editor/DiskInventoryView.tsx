@@ -12,22 +12,19 @@ export interface DiskInventoryViewProps {
     addToPlaylist: (diskId: number, slotNumber: number) => void;
 }
 
-export const DiskInventoryView: FC<DiskInventoryViewProps> = (props) =>
-{
+export const DiskInventoryView: FC<DiskInventoryViewProps> = (props) => {
     const { diskInventory = null, addToPlaylist = null } = props;
     const [selectedItem, setSelectedItem] = useState<number>(-1);
     const [previewSongId, setPreviewSongId] = useState<number>(-1);
 
-    const previewSong = useCallback((event: MouseEvent, songId: number) =>
-    {
+    const previewSong = useCallback((event: MouseEvent, songId: number) => {
         event.stopPropagation();
 
         setPreviewSongId((prevValue) => (prevValue === songId ? -1 : songId));
     }, []);
 
     const addSong = useCallback(
-        (event: MouseEvent, diskId: number) =>
-        {
+        (event: MouseEvent, diskId: number) => {
             event.stopPropagation();
 
             addToPlaylist(diskId, GetSoundManager().musicController?.getRoomItemPlaylist()?.length);
@@ -35,40 +32,34 @@ export const DiskInventoryView: FC<DiskInventoryViewProps> = (props) =>
         [addToPlaylist]
     );
 
-    const openCatalogPage = () =>
-    {
+    const openCatalogPage = () => {
         CreateLinkEvent('catalog/open/' + CatalogPageName.TRAX_SONGS);
     };
 
     const isHandheld = useIsHandheld();
 
-    useEffect(() =>
-    {
+    useEffect(() => {
         if (previewSongId === -1) return;
 
         GetSoundManager().musicController?.playSong(previewSongId, MusicPriorities.PRIORITY_SONG_PLAY, 0, 0, 0, 0);
 
-        return () =>
-        {
+        return () => {
             GetSoundManager().musicController?.stop(MusicPriorities.PRIORITY_SONG_PLAY);
         };
     }, [previewSongId]);
 
-    useEffect(() =>
-    {
+    useEffect(() => {
         return () => setPreviewSongId(-1);
     }, []);
 
-    if (isHandheld)
-    {
+    if (isHandheld) {
         const disks = diskInventory
-            ? diskInventory.getKeys().map((key, index) =>
-            {
-                const songId = diskInventory.getWithIndex(index);
-                const songInfo = GetSoundManager().musicController?.getSongInfo(songId);
+            ? diskInventory.getKeys().map((key, index) => {
+                  const songId = diskInventory.getWithIndex(index);
+                  const songInfo = GetSoundManager().musicController?.getSongInfo(songId);
 
-                return { index, diskId: diskInventory.getKey(index), songId, name: songInfo?.name ?? '', colour: GetDiskColor(songInfo?.songData) };
-            })
+                  return { index, diskId: diskInventory.getKey(index), songId, name: songInfo?.name ?? '', colour: GetDiskColor(songInfo?.songData) };
+              })
             : [];
 
         return (
@@ -93,8 +84,7 @@ export const DiskInventoryView: FC<DiskInventoryViewProps> = (props) =>
                 <div className="h-full py-2 mt-4 overflow-y-scroll">
                     <AutoGrid columnCount={3} columnMinWidth={95} gap={1}>
                         {diskInventory &&
-                            diskInventory.getKeys().map((key, index) =>
-                            {
+                            diskInventory.getKeys().map((key, index) => {
                                 const diskId = diskInventory.getKey(index);
                                 const songId = diskInventory.getWithIndex(index);
                                 const songInfo = GetSoundManager().musicController?.getSongInfo(songId);

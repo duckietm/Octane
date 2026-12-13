@@ -2,8 +2,8 @@ import { Autocomplete } from '@base-ui/react/autocomplete';
 import {
     GetSessionDataManager,
     GiftReceiverNotFoundEvent,
-    OctaneEvent,
     NotEnoughBalanceMessageEvent,
+    OctaneEvent,
     PurchaseFromCatalogAsGiftComposer,
     SecurityLevel
 } from '@octane/renderer';
@@ -12,12 +12,12 @@ import {
     ColorUtils,
     GetConfigurationValue,
     GiftWrappingConfiguration,
+    HasSessionPermission,
     LocalizeText,
     MessengerFriend,
     OpenUrl,
     ProductTypeEnum,
-    SendMessageComposer,
-    HasSessionPermission
+    SendMessageComposer
 } from '../../../../api';
 import giftArrowLeftImage from '../../../../assets/images/catalog/air/gift/arrow-left.png';
 import giftArrowRightImage from '../../../../assets/images/catalog/air/gift/arrow-right.png';
@@ -28,6 +28,9 @@ import giftPaletteSelectionImage from '../../../../assets/images/catalog/air/gif
 import giftSmallCoinImage from '../../../../assets/images/catalog/air/gift/small-coin.png';
 import giftSmallPenImage from '../../../../assets/images/catalog/air/gift/small-pen.png';
 import { LayoutAvatarImageView, LayoutFurniImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { Checkbox } from '../../../../common/Checkbox';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import {
     CatalogEvent,
     CatalogInitGiftEvent,
@@ -37,6 +40,7 @@ import {
     CatalogPurchaseSoldOutEvent
 } from '../../../../events';
 import { useCatalogActions, useCatalogUiState, useFriends, useGiftConfiguration, useMessageEvent, useNotificationActions, useUiEvent } from '../../../../hooks';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import {
     filterGiftRecipients,
     findGiftRecipientMatchIndex,
@@ -45,10 +49,6 @@ import {
     resolveGiftWrappingSelection,
     wrapGiftSelectionIndex
 } from './CatalogGiftView.helpers';
-import { Checkbox } from '../../../../common/Checkbox';
-import { BaseButton } from '../../../../common/BaseButton';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldCatalogGiftView } from './HandheldCatalogGiftView';
 
 interface GiftPaletteColor {
@@ -643,7 +643,13 @@ export const CatalogGiftView: FC = () => {
 
                     {isModerator && (
                         <>
-                            <Checkbox aria-label={LocalizeText('catalog.gift_wrapping.show_face.title')} checked={showMyFace} className="octane-catalog-gift-show-face" id="octane-catalog-gift-show-face" onCheckedChange={(nextChecked) => setShowMyFace(nextChecked)} />
+                            <Checkbox
+                                aria-label={LocalizeText('catalog.gift_wrapping.show_face.title')}
+                                checked={showMyFace}
+                                className="octane-catalog-gift-show-face"
+                                id="octane-catalog-gift-show-face"
+                                onCheckedChange={(nextChecked) => setShowMyFace(nextChecked)}
+                            />
                             <label className="octane-catalog-gift-show-face-label" htmlFor="octane-catalog-gift-show-face">
                                 {LocalizeText('catalog.gift_wrapping.show_face.title')}
                             </label>

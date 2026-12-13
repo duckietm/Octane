@@ -42,7 +42,6 @@ export const WiredSelectorUsersTeamView: FC<{}> = () => {
                             onChange={setTeamType}
                         />
                     </div>
-
                 </div>
             </WiredSelectorBaseView>
         </NativeTextTree>

@@ -173,5 +173,4 @@ export const getTalentTaskActionKey = (track: string, badgeCode: string, suffix:
     `talent.track.task.action.${track}.${badgeCode}.${suffix}`;
 
 /** TalentPromoCtrl: the promo shows until the promoted track's top level is reached. */
-export const isTalentPromoVisible = (promotedTrack: string, level: number, maxLevel: number): boolean =>
-    !!promotedTrack && maxLevel > 0 && level < maxLevel;
+export const isTalentPromoVisible = (promotedTrack: string, level: number, maxLevel: number): boolean => !!promotedTrack && maxLevel > 0 && level < maxLevel;

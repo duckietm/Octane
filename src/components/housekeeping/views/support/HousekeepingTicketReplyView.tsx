@@ -2,10 +2,10 @@ import { CloseIssuesMessageComposer, IssueMessageData, ModMessageMessageComposer
 import { FC, useMemo, useState } from 'react';
 import { FaReply } from 'react-icons/fa';
 import { getHousekeepingTicketReplies, LocalizeText, localizeTicketReply, SendMessageComposer } from '../../../../api';
-import { HOUSEKEEPING_INPUT_CLASS, HousekeepingButton } from '../common/HousekeepingParts';
 import { Checkbox } from '../../../../common/Checkbox';
-import { Select } from '../../../../common/Select';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Select } from '../../../../common/Select';
+import { HOUSEKEEPING_INPUT_CLASS, HousekeepingButton } from '../common/HousekeepingParts';
 
 const REPLY_MAX = 500;
 

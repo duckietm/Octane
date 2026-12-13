@@ -137,7 +137,8 @@ export class WiredVariableFxRoomDrawing {
                 const visibility = wiredVariableFxVisibleUntil(drawn.config, drawn.entry.shownAt, hovered, now);
                 const visualizer = this.resolveVisualizer(drawn, !visibility.visible, now);
 
-                if (visibility.visible && visibility.until !== null && visibility.until > now) wakeAt = wakeAt === null ? visibility.until : Math.min(wakeAt, visibility.until);
+                if (visibility.visible && visibility.until !== null && visibility.until > now)
+                    wakeAt = wakeAt === null ? visibility.until : Math.min(wakeAt, visibility.until);
 
                 liveKeys.add(drawn.entry.key);
                 entries.push({

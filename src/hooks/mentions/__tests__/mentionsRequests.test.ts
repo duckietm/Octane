@@ -7,7 +7,9 @@ vi.mock('../../../api', () => ({
     SendMessageComposer: (composer: unknown) => sent.push(composer)
 }));
 
-const { deleteMention, markAllMentionsRead, markMentionRead, MENTIONS_REQUEST_TIMEOUT_MS, requestMentions, requestMoreMentions } = await import('../mentionsRequests');
+const { deleteMention, markAllMentionsRead, markMentionRead, MENTIONS_REQUEST_TIMEOUT_MS, requestMentions, requestMoreMentions } = await import(
+    '../mentionsRequests'
+);
 const { getMentionsSnapshot, getMentionsStatus, getUnreadCount, isLoadingMoreMentions, resetMentions, setMentions } = await import('../mentionsStore');
 
 const make = (id: number, read = false): IMentionEntry => ({

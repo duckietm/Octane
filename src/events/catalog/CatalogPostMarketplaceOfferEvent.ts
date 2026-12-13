@@ -11,7 +11,7 @@ export class CatalogPostMarketplaceOfferEvent extends CatalogEvent {
     constructor(item: FurnitureItem, items: FurnitureItem[] = null) {
         super(CatalogPostMarketplaceOfferEvent.POST_MARKETPLACE);
         this._item = item;
-        this._items = (items && items.length) ? items : [item];
+        this._items = items && items.length ? items : [item];
     }
 
     public get item(): FurnitureItem {

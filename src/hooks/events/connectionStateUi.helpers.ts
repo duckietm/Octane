@@ -23,7 +23,7 @@ export const getConnectionFailureAction = (
     if (!enteredDisconnected && !failed) return 'none';
 
     // The server said why it closed the session: the hotel stays on screen under its message.
-    if (isReady && (disconnectReason !== undefined) && (disconnectReason !== null)) return 'kicked';
+    if (isReady && disconnectReason !== undefined && disconnectReason !== null) return 'kicked';
 
     return isReady ? 'expired' : 'login';
 };
@@ -62,5 +62,5 @@ export const getDisconnectReasonKey = (reason: number): string => {
 export const shouldClearLoginAfterDisconnect = (reason: number): boolean => {
     const key = getDisconnectReasonKey(reason);
 
-    return (key === 'just_banned') || (key === 'still_banned');
+    return key === 'just_banned' || key === 'still_banned';
 };

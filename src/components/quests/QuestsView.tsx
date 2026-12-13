@@ -1,21 +1,15 @@
-import {
-    AddLinkEventTracker,
-    CreateLinkEvent,
-    ILinkEventTracker,
-    QuestMessageData,
-    RemoveLinkEventTracker
-} from '@octane/renderer';
+import { AddLinkEventTracker, CreateLinkEvent, ILinkEventTracker, QuestMessageData, RemoveLinkEventTracker } from '@octane/renderer';
 import { FC, useCallback, useEffect, useState } from 'react';
 import { localizeWithFallback } from '../../api';
 import { Button, DraggableWindowPosition, Text } from '../../common';
-import { useQuests, useSeasonalCalendar, useUserDataSnapshot } from '../../hooks';
-import { OctaneCard } from '../../layout';
-import { QuestEntryView } from './QuestEntryView';
 import { BaseButton } from '../../common/BaseButton';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { DraggableWindow } from '../../common/draggable-window';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { useQuests, useSeasonalCalendar, useUserDataSnapshot } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { OctaneCard } from '../../layout';
 import { HandheldQuestsView } from './HandheldQuestsView';
+import { QuestEntryView } from './QuestEntryView';
 
 /**
  * The official Quests window (512x448): one row per campaign with the current quest, plus the HC
@@ -24,14 +18,14 @@ import { HandheldQuestsView } from './HandheldQuestsView';
 export const QuestsView: FC<{}> = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [detailsQuest, setDetailsQuest] = useState<QuestMessageData>(null);
-    const { quests = [], openRequests = 0, trackedQuest = null, requestQuests = null, acceptQuest = null, rejectQuest = null } = useQuests(
-        'quests',
-        'openRequests',
-        'trackedQuest',
-        'requestQuests',
-        'acceptQuest',
-        'rejectQuest'
-    );
+    const {
+        quests = [],
+        openRequests = 0,
+        trackedQuest = null,
+        requestQuests = null,
+        acceptQuest = null,
+        rejectQuest = null
+    } = useQuests('quests', 'openRequests', 'trackedQuest', 'requestQuests', 'acceptQuest', 'rejectQuest');
     const { enabled: seasonalCalendarEnabled = false, toggle: toggleSeasonalCalendar = null } = useSeasonalCalendar();
 
     const { clubLevel } = useUserDataSnapshot();
@@ -197,7 +191,10 @@ export const QuestsView: FC<{}> = () => {
                 )}
                 {detailsQuest && (
                     <OctaneCard className="octane-quest-details" uniqueKey="quest-details" windowPosition={DraggableWindowPosition.CENTER}>
-                        <OctaneCard.Header headerText={localizeWithFallback('quests.details.caption', 'Quest details')} onCloseClick={() => setDetailsQuest(null)} />
+                        <OctaneCard.Header
+                            headerText={localizeWithFallback('quests.details.caption', 'Quest details')}
+                            onCloseClick={() => setDetailsQuest(null)}
+                        />
                         <OctaneCard.Content className="octane-quest-details-content">
                             <QuestEntryView quest={detailsQuest} showHint onAccept={onAccept} onReject={onReject} />
                             {detailsQuest.catalogPageName && detailsQuest.catalogPageName.length > 0 && (

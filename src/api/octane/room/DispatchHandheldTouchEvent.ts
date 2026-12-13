@@ -77,7 +77,11 @@ export const isRoomObjectPlacementActive = (): boolean => {
     const selected = engine?.getSelectedRoomObjectData?.(engine.activeRoomId);
     const operation = selected?.operation;
 
-    return operation === RoomObjectOperationType.OBJECT_PLACE || operation === RoomObjectOperationType.OBJECT_MOVE || operation === RoomObjectOperationType.OBJECT_MOVE_TO;
+    return (
+        operation === RoomObjectOperationType.OBJECT_PLACE ||
+        operation === RoomObjectOperationType.OBJECT_MOVE ||
+        operation === RoomObjectOperationType.OBJECT_MOVE_TO
+    );
 };
 
 const areaSelectionState = (): number | null => GetRoomEngine()?.areaSelectionManager?.areaSelectionState ?? null;

@@ -2,12 +2,12 @@ import { FC, useEffect, useState } from 'react';
 import { FaArrowDown, FaArrowLeft, FaArrowRight, FaArrowUp } from 'react-icons/fa';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Slider, Text } from '../../../../common';
-import { useWired } from '../../../../hooks';
-import { WiredSourcesSelector } from '../WiredSourcesSelector';
-import { slotFurniSource } from '../WiredSourceSlots';
-import { WiredActionBaseView } from './WiredActionBaseView';
-import { Radio } from '../../../../common/Radio';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
+import { useWired } from '../../../../hooks';
+import { slotFurniSource } from '../WiredSourceSlots';
+import { WiredSourcesSelector } from '../WiredSourcesSelector';
+import { WiredActionBaseView } from './WiredActionBaseView';
 
 const MAX_DISTANCE = 20;
 
@@ -71,7 +71,11 @@ export const WiredActionRelativeMoveView: FC<{}> = () => {
                         {HORIZONTAL_OPTIONS.map((option) => {
                             return (
                                 <label key={option.value} className="flex items-center gap-1">
-                                    <Radio checked={horizontalDirection === option.value} name="relativeMoveHorizontal" onCheckedChange={() => setHorizontalDirection(option.value)} />
+                                    <Radio
+                                        checked={horizontalDirection === option.value}
+                                        name="relativeMoveHorizontal"
+                                        onCheckedChange={() => setHorizontalDirection(option.value)}
+                                    />
                                     <Text>{option.icon}</Text>
                                 </label>
                             );
@@ -86,7 +90,11 @@ export const WiredActionRelativeMoveView: FC<{}> = () => {
                         {VERTICAL_OPTIONS.map((option) => {
                             return (
                                 <label key={option.value} className="flex items-center gap-1">
-                                    <Radio checked={verticalDirection === option.value} name="relativeMoveVertical" onCheckedChange={() => setVerticalDirection(option.value)} />
+                                    <Radio
+                                        checked={verticalDirection === option.value}
+                                        name="relativeMoveVertical"
+                                        onCheckedChange={() => setVerticalDirection(option.value)}
+                                    />
                                     <Text>{option.icon}</Text>
                                 </label>
                             );

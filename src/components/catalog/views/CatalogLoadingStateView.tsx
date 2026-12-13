@@ -20,7 +20,12 @@ export const CatalogLoadingStateView: FC<CatalogLoadingStateViewProps> = ({ erro
         return (
             <NativeTextTree>
                 <div aria-live="assertive" className="octane-catalog-loading-state is-error" role="alert">
-                    <span>{localizedOrFallback('catalog.loading.timeout', localizeWithFallback('octane.catalog.the_catalog_page_took_too_long', 'The catalog page took too long to load.'))}</span>
+                    <span>
+                        {localizedOrFallback(
+                            'catalog.loading.timeout',
+                            localizeWithFallback('octane.catalog.the_catalog_page_took_too_long', 'The catalog page took too long to load.')
+                        )}
+                    </span>
                     {!!onRetry && (
                         <BaseButton className="octane-catalog-standard-button" type="button" onClick={onRetry}>
                             {localizedOrFallback('generic.retry', 'Retry')}

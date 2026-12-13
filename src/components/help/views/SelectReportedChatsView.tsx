@@ -1,12 +1,12 @@
 import { RoomObjectType } from '@octane/renderer';
 import { FC, useMemo, useState } from 'react';
-import { ChatEntryPlainText, ChatEntryType, IChatEntry, localizeWithFallback, LocalizeText, ReportState, ReportType } from '../../../api';
+import { ChatEntryPlainText, ChatEntryType, IChatEntry, LocalizeText, localizeWithFallback, ReportState, ReportType } from '../../../api';
 import { AutoGrid, Button, Column, Flex, LayoutAvatarImageView, LayoutGridItem, Text } from '../../../common';
-import { useChatHistory, useFriendsState, useHelp, useMessenger } from '../../../hooks';
 import { BaseButton } from '../../../common/BaseButton';
+import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { useChatHistory, useFriendsState, useHelp, useMessenger } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldSelectReportedChatsView } from './HandheldHelpReportSteps';
-import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 
 export const SelectReportedChatsView: FC<{}> = (props) => {
     const [selectedChats, setSelectedChats] = useState<IChatEntry[]>([]);
@@ -105,7 +105,14 @@ export const SelectReportedChatsView: FC<{}> = (props) => {
                 {reportedUser && (
                     <div className="octane-help-selected-user">
                         <span className="octane-help-user__avatar">
-                            <LayoutAvatarImageView headOnly compactHead compactHeadSize={30} compactHeadPadding={0} direction={2} figure={reportedUser.look ?? ''} />
+                            <LayoutAvatarImageView
+                                headOnly
+                                compactHead
+                                compactHeadSize={30}
+                                compactHeadPadding={0}
+                                direction={2}
+                                figure={reportedUser.look ?? ''}
+                            />
                         </span>
                         <span className="octane-help-selected-user__text">
                             <span>{localizeWithFallback('help.cfh.selected_user.title', 'Selected user')}</span>

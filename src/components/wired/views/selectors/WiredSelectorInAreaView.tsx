@@ -92,7 +92,6 @@ export const WiredSelectorInAreaView: FC<{}> = () => {
                             {LocalizeText('wiredfurni.params.area_selection.clear')}
                         </Button>
                     </div>
-
                 </div>
             </WiredSelectorBaseView>
         </NativeTextTree>

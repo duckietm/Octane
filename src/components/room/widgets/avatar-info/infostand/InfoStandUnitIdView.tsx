@@ -20,10 +20,7 @@ export const InfoStandUnitIdView: FC<InfoStandUnitIdViewProps> = ({ id: webId, o
     const { userId: sessionUserId } = useUserDataSnapshot();
     const canSee =
         !!roomSession &&
-        (roomSession.isRoomOwner ||
-            roomSession.controllerLevel >= RoomControllerLevel.GUEST ||
-            canManageAnyRoom ||
-            (ownerId > 0 && ownerId === sessionUserId));
+        (roomSession.isRoomOwner || roomSession.controllerLevel >= RoomControllerLevel.GUEST || canManageAnyRoom || (ownerId > 0 && ownerId === sessionUserId));
 
     if (!canSee || !id) return null;
 

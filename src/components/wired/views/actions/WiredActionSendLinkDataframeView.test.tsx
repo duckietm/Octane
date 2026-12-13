@@ -80,7 +80,15 @@ const furniVariableRow = { key: 'h', mode: 1, literal: 0, text: '', target: 1, v
 
 describe('WiredActionSendLinkDataframeView second pick list (AIR "other picked furni")', () => {
     beforeEach(() => {
-        trigger = { intData: [], stringData: '', variableIds: [], selectedItems: [11], selectedItems2: [55, 56], furniSourceTypes: [100, 101], userSourceTypes: [0] };
+        trigger = {
+            intData: [],
+            stringData: '',
+            variableIds: [],
+            selectedItems: [11],
+            selectedItems2: [55, 56],
+            furniSourceTypes: [100, 101],
+            userSourceTypes: [0]
+        };
         rowsRead = [furniVariableRow];
     });
 

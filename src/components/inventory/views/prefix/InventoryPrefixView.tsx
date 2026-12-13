@@ -1,17 +1,17 @@
 import { CreateLinkEvent } from '@octane/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
-import { getPrefixEffectStyle, getPrefixFontStyle, IPrefixItem, localizeWithFallback, LocalizeText, parsePrefixColors } from '../../../../api';
+import { getPrefixEffectStyle, getPrefixFontStyle, IPrefixItem, LocalizeText, localizeWithFallback, parsePrefixColors } from '../../../../api';
 import { GetNickIconUrl } from '../../../../assets/images/user_custom/nick_icons';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { ClassicScrollAreaView } from '../../../../common/scroll-area/ClassicScrollAreaView';
+import { TabBar, TabBarTab } from '../../../../common/TabBar';
 import { useInventoryNickIcons, useInventoryPrefixes, useNotificationActions } from '../../../../hooks';
-import { OctaneButton } from '../../../../layout';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { OctaneButton } from '../../../../layout';
 import { HandheldInventorySelectionView } from '../HandheldInventorySelectionView';
 import { InventoryCategoryEmptyView } from '../InventoryCategoryEmptyView';
 import { InventoryCategoryLoadingView } from '../InventoryCategoryLoadingView';
-import { TabBar, TabBarTab } from '../../../../common/TabBar';
-import { BaseButton } from '../../../../common/BaseButton';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 type InventoryIdentityTab = 'prefixes' | 'icons';
 
@@ -85,7 +85,12 @@ export const InventoryPrefixView: FC<{}> = () => {
         if (!selectedPrefix) return;
 
         showConfirm(
-            localizeWithFallback('inventory.prefixes.delete.confirm', 'Are you sure you want to delete the prefix ${prefix}?', ['prefix'], [`{${selectedPrefix.text}}`]),
+            localizeWithFallback(
+                'inventory.prefixes.delete.confirm',
+                'Are you sure you want to delete the prefix ${prefix}?',
+                ['prefix'],
+                [`{${selectedPrefix.text}}`]
+            ),
             () => deletePrefix(selectedPrefix.id),
             null,
             null,
@@ -156,18 +161,33 @@ export const InventoryPrefixView: FC<{}> = () => {
                                             className={cellClass(selectedPrefix?.id === prefix.id, !!prefix.active)}
                                             onClick={() => setSelectedPrefix(prefix)}
                                         >
-                                            <PrefixPreview color={prefix.color} effect={prefix.effect} font={prefix.font} icon={prefix.icon} text={prefix.text} />
+                                            <PrefixPreview
+                                                color={prefix.color}
+                                                effect={prefix.effect}
+                                                font={prefix.font}
+                                                icon={prefix.icon}
+                                                text={prefix.text}
+                                            />
                                         </BaseButton>
                                     ))}
                                 </div>
                             </div>
                             {selectedPrefix && (
                                 <HandheldInventorySelectionView
-                                    actions={[{ key: 'delete', label: deleteLabel, danger: true, disabled: !!selectedPrefix.active, onClick: attemptDeletePrefix }]}
+                                    actions={[
+                                        { key: 'delete', label: deleteLabel, danger: true, disabled: !!selectedPrefix.active, onClick: attemptDeletePrefix }
+                                    ]}
                                     meta={selectedPrefix.active ? activeLabel : ''}
                                     name={`{${selectedPrefix.text}}`}
                                     preview={
-                                        <PrefixPreview className="is-large" color={selectedPrefix.color} effect={selectedPrefix.effect} font={selectedPrefix.font} icon={selectedPrefix.icon} text={selectedPrefix.text} />
+                                        <PrefixPreview
+                                            className="is-large"
+                                            color={selectedPrefix.color}
+                                            effect={selectedPrefix.effect}
+                                            font={selectedPrefix.font}
+                                            icon={selectedPrefix.icon}
+                                            text={selectedPrefix.text}
+                                        />
                                     }
                                     primary={{
                                         key: 'activate',
@@ -190,7 +210,13 @@ export const InventoryPrefixView: FC<{}> = () => {
                                                 type="button"
                                                 onClick={() => setSelectedPrefix(prefix)}
                                             >
-                                                <PrefixPreview color={prefix.color} effect={prefix.effect} font={prefix.font} icon={prefix.icon} text={prefix.text} />
+                                                <PrefixPreview
+                                                    color={prefix.color}
+                                                    effect={prefix.effect}
+                                                    font={prefix.font}
+                                                    icon={prefix.icon}
+                                                    text={prefix.text}
+                                                />
                                             </BaseButton>
                                         ))}
                                     </div>
@@ -213,7 +239,14 @@ export const InventoryPrefixView: FC<{}> = () => {
                                 <div className="octane-inventory-animal-description">
                                     {!selectedPrefix && activePrefix && (
                                         <>
-                                            {activeLabel}: <PrefixPreview color={activePrefix.color} effect={activePrefix.effect} font={activePrefix.font} icon={activePrefix.icon} text={activePrefix.text} />
+                                            {activeLabel}:{' '}
+                                            <PrefixPreview
+                                                color={activePrefix.color}
+                                                effect={activePrefix.effect}
+                                                font={activePrefix.font}
+                                                icon={activePrefix.icon}
+                                                text={activePrefix.text}
+                                            />
                                         </>
                                     )}
                                 </div>
@@ -225,7 +258,11 @@ export const InventoryPrefixView: FC<{}> = () => {
                                     >
                                         {selectedPrefix?.active ? deactivateLabel : activateLabel}
                                     </OctaneButton>
-                                    <OctaneButton className="octane-inventory-animal-place" disabled={!selectedPrefix || selectedPrefix.active} onClick={attemptDeletePrefix}>
+                                    <OctaneButton
+                                        className="octane-inventory-animal-place"
+                                        disabled={!selectedPrefix || selectedPrefix.active}
+                                        onClick={attemptDeletePrefix}
+                                    >
                                         {deleteLabel}
                                     </OctaneButton>
                                 </div>
@@ -253,7 +290,13 @@ export const InventoryPrefixView: FC<{}> = () => {
                                             className={cellClass(selectedNickIcon?.id === icon.id, !!icon.active)}
                                             onClick={() => setSelectedNickIcon(icon)}
                                         >
-                                            {GetNickIconUrl(icon.iconKey) && <img alt={icon.displayName || icon.iconKey} className="octane-inventory-identity-icon" src={GetNickIconUrl(icon.iconKey)} />}
+                                            {GetNickIconUrl(icon.iconKey) && (
+                                                <img
+                                                    alt={icon.displayName || icon.iconKey}
+                                                    className="octane-inventory-identity-icon"
+                                                    src={GetNickIconUrl(icon.iconKey)}
+                                                />
+                                            )}
                                         </BaseButton>
                                     ))}
                                 </div>
@@ -283,17 +326,29 @@ export const InventoryPrefixView: FC<{}> = () => {
                                                 type="button"
                                                 onClick={() => setSelectedNickIcon(icon)}
                                             >
-                                                {GetNickIconUrl(icon.iconKey) && <img alt={icon.displayName || icon.iconKey} className="octane-inventory-identity-icon" src={GetNickIconUrl(icon.iconKey)} />}
+                                                {GetNickIconUrl(icon.iconKey) && (
+                                                    <img
+                                                        alt={icon.displayName || icon.iconKey}
+                                                        className="octane-inventory-identity-icon"
+                                                        src={GetNickIconUrl(icon.iconKey)}
+                                                    />
+                                                )}
                                             </BaseButton>
                                         ))}
                                     </div>
                                 </ClassicScrollAreaView>
                             </div>
                             <div className="octane-inventory-animal-preview">
-                                <div className="octane-inventory-animal-name">{selectedNickIcon ? selectedNickIcon.displayName || selectedNickIcon.iconKey : ''}</div>
+                                <div className="octane-inventory-animal-name">
+                                    {selectedNickIcon ? selectedNickIcon.displayName || selectedNickIcon.iconKey : ''}
+                                </div>
                                 <div className="octane-inventory-animal-image">
                                     {selectedNickIcon && selectedIconUrl && (
-                                        <img alt={selectedNickIcon.displayName || selectedNickIcon.iconKey} className="octane-inventory-identity-icon is-large" src={selectedIconUrl} />
+                                        <img
+                                            alt={selectedNickIcon.displayName || selectedNickIcon.iconKey}
+                                            className="octane-inventory-identity-icon is-large"
+                                            src={selectedIconUrl}
+                                        />
                                     )}
                                 </div>
                                 <div className="octane-inventory-animal-description">

@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act } from 'react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CatalogPurchaseConfirmView, nextRaffleDots } from './CatalogPurchaseConfirmView';
 
 vi.mock('../../../api', async () => {
@@ -90,9 +90,14 @@ describe('catalog purchase confirmation', () => {
         vi.useFakeTimers();
 
         try {
-            const limitedOffer = { ...offer, product: { ...offer.product, isUniqueLimitedItem: true, uniqueLimitedItemsLeft: 3, uniqueLimitedItemSeriesSize: 10 } } as any;
+            const limitedOffer = {
+                ...offer,
+                product: { ...offer.product, isUniqueLimitedItem: true, uniqueLimitedItemsLeft: 3, uniqueLimitedItemSeriesSize: 10 }
+            } as any;
 
-            render(<CatalogPurchaseConfirmView isRaffling isSubmitting offer={limitedOffer} quantity={1} onCancel={() => undefined} onConfirm={() => undefined} />);
+            render(
+                <CatalogPurchaseConfirmView isRaffling isSubmitting offer={limitedOffer} quantity={1} onCancel={() => undefined} onConfirm={() => undefined} />
+            );
 
             const status = screen.getByRole('status');
 

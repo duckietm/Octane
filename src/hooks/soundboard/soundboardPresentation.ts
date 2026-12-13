@@ -23,7 +23,11 @@ export interface DisplaySoundboardSound extends ISoundboardSound {
 export const soundboardPlayOptions = (pad: { group?: string; gain?: number } | null | undefined): ISoundboardPlayOptions | undefined =>
     pad ? { group: pad.group || undefined, gain: pad.gain } : undefined;
 
-const normalizeText = (value: string): string => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const normalizeText = (value: string): string =>
+    value
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
 
 /**
  * A pad as the panel shows it: the server owns its id, name and availability,
@@ -58,12 +62,14 @@ export const filterSoundboardSounds = (
     favoriteIds: number[] = []
 ): DisplaySoundboardSound[] => {
     const normalizedQuery = normalizeText(query.trim());
-    const matchesQuery = (sound: DisplaySoundboardSound) => !normalizedQuery ||
-        normalizeText([sound.name, ...sound.keywords].join(' ')).includes(normalizedQuery);
+    const matchesQuery = (sound: DisplaySoundboardSound) =>
+        !normalizedQuery || normalizeText([sound.name, ...sound.keywords].join(' ')).includes(normalizedQuery);
 
     if (categoryId === 'recent' || categoryId === 'favorites') {
         const soundsById = new Map(sounds.map((sound) => [sound.id, sound]));
-        return (categoryId === 'recent' ? recentIds : favoriteIds).map((id) => soundsById.get(id)).filter((sound): sound is DisplaySoundboardSound => !!sound && matchesQuery(sound));
+        return (categoryId === 'recent' ? recentIds : favoriteIds)
+            .map((id) => soundsById.get(id))
+            .filter((sound): sound is DisplaySoundboardSound => !!sound && matchesQuery(sound));
     }
 
     return sounds.filter((sound) => (categoryId === 'all' || sound.categoryId === categoryId) && matchesQuery(sound));

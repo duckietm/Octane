@@ -19,7 +19,7 @@ const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((match) => ({ selec
 // then lay over the first rows and took their taps. The page is now built from parts of the flow only.
 describe('phone shop page: the grid and the product panel are parts of the flow', () => {
     it('lays the grid and the panel out one after the other, the grid taking the height that is left', () => {
-        const layout = ruleOf(":root[data-handheld] .octane-handheld-shop__layout");
+        const layout = ruleOf(':root[data-handheld] .octane-handheld-shop__layout');
 
         expect(layout).toContain('display: flex');
         expect(layout).toContain('flex-direction: column');
@@ -42,12 +42,18 @@ describe('phone shop page: the grid and the product panel are parts of the flow'
         // The stepper's parts and the preview buttons sit at fixed AIR coordinates on the desktop.
         expect(ruleOf(':root[data-handheld] .octane-handheld-shop__buy .octane-catalog-standard-spinner-button')).toMatch(/top: auto;\s*left: auto/);
         expect(css).toMatch(/\.octane-catalog-standard-spinner-input-frame \{\s*position: relative;\s*top: auto;\s*left: auto/);
-        expect(ruleOf(':root[data-handheld] .octane-handheld-shop__preview .octane-catalog-preview-controls button')).toMatch(/top: auto;\s*right: auto;\s*bottom: auto;\s*left: auto/);
-        expect(ruleOf(':root[data-handheld] .octane-handheld-shop__search .octane-catalog-search-clear')).toMatch(/top: auto;\s*right: auto;\s*bottom: auto;\s*left: auto/);
+        expect(ruleOf(':root[data-handheld] .octane-handheld-shop__preview .octane-catalog-preview-controls button')).toMatch(
+            /top: auto;\s*right: auto;\s*bottom: auto;\s*left: auto/
+        );
+        expect(ruleOf(':root[data-handheld] .octane-handheld-shop__search .octane-catalog-search-clear')).toMatch(
+            /top: auto;\s*right: auto;\s*bottom: auto;\s*left: auto/
+        );
     });
 
     it('shows the list or the page upright, and three columns on its side', () => {
-        expect(css).toMatch(/:root\[data-handheld='portrait'\] \.octane-handheld-shop__panes\[data-step='menu'\] > \.octane-handheld-shop__page,\s*:root\[data-handheld='portrait'\] \.octane-handheld-shop__panes\[data-step='page'\] > \.octane-handheld-shop__menu \{\s*display: none/);
+        expect(css).toMatch(
+            /:root\[data-handheld='portrait'\] \.octane-handheld-shop__panes\[data-step='menu'\] > \.octane-handheld-shop__page,\s*:root\[data-handheld='portrait'\] \.octane-handheld-shop__panes\[data-step='page'\] > \.octane-handheld-shop__menu \{\s*display: none/
+        );
         expect(ruleOf(":root[data-handheld='landscape'] .octane-handheld-shop__panes")).toContain('grid-template-columns: 200px minmax(0, 1fr)');
         expect(ruleOf(":root[data-handheld='landscape'] .octane-handheld-shop__layout")).toContain('grid-template-columns: minmax(0, 1fr) 252px');
     });

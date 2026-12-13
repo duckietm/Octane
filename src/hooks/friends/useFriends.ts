@@ -37,10 +37,10 @@ import {
     SendMessageComposer,
     withUpdatedFriendCategories
 } from '../../api';
-import { shouldNotifyFriendOnline, useFriendOnlineNotificationStore } from './friendOnlineNotificationStore';
 import { useMessageEvent, useOctaneEvent } from '../events';
 import { useNotificationActions } from '../notification';
 import { useUserDataSnapshot } from '../session/useSessionSnapshots';
+import { shouldNotifyFriendOnline, useFriendOnlineNotificationStore } from './friendOnlineNotificationStore';
 
 /** AcceptFriendRequestEvent refuses a count above this. */
 const MAXIMUM_BULK_REQUEST_RESPONSES = 100;
@@ -52,8 +52,7 @@ const MAXIMUM_BULK_REQUEST_RESPONSES = 100;
  * packet every 500 ms: sending one per request in a loop had the server accept the first
  * and silently drop the rest, while the client removed them all from the list.
  */
-export const bulkAcceptRequestIds = (requests: MessengerRequest[]): number[] =>
-    requests.slice(0, MAXIMUM_BULK_REQUEST_RESPONSES).map((request) => request.id);
+export const bulkAcceptRequestIds = (requests: MessengerRequest[]): number[] => requests.slice(0, MAXIMUM_BULK_REQUEST_RESPONSES).map((request) => request.id);
 
 /**
  * Internal singleton store for friend-list state + actions. Public

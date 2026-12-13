@@ -64,7 +64,8 @@ describe('configuration examples', () => {
 
     it('document every key the client reads by name', () => {
         const documented = new Set(files.flatMap(([, keys]) => Object.keys(keys)));
-        const read = /\b(?:GetConfigurationValue|GetConfigurationRecord|GetRenamedConfigurationValue|GetConfiguration\(\)\.getValue)\s*(?:<[^>]*>)?\(\s*['"]([A-Za-z0-9_.-]+)['"]/g;
+        const read =
+            /\b(?:GetConfigurationValue|GetConfigurationRecord|GetRenamedConfigurationValue|GetConfiguration\(\)\.getValue)\s*(?:<[^>]*>)?\(\s*['"]([A-Za-z0-9_.-]+)['"]/g;
         const undocumented = new Set<string>();
 
         for (const file of sourceFiles(join(process.cwd(), 'src'))) {
@@ -93,7 +94,9 @@ const literal = (text: string): { ok: boolean; value?: unknown } => {
 describe('configuration-keys.json', () => {
     type Entry = { key?: string; value?: unknown; runtime?: boolean; replaces?: { key: string }[] };
     const registry: Record<string, Entry[]> = JSON.parse(readFileSync(join(process.cwd(), 'configuration-keys.json'), 'utf8'));
-    const entries = Object.values(registry).flat().filter((entry) => entry.key);
+    const entries = Object.values(registry)
+        .flat()
+        .filter((entry) => entry.key);
     const documented = new Map(entries.map((entry) => [entry.key, entry.value]));
     const runtime = new Set(entries.filter((entry) => entry.runtime).map((entry) => entry.key));
 
@@ -102,7 +105,8 @@ describe('configuration-keys.json', () => {
     });
 
     it('holds the same fallback the client writes at each call', () => {
-        const call = /\b(?:GetConfigurationValue|GetOptionalConfigurationValue|GetConfiguration\(\)\.getValue)\s*(?:<[^>]*>)?\(\s*['"]([A-Za-z0-9_.-]+)['"]\s*,\s*((?:'[^']*'|"[^"]*"|\[[^\]]*\]|[^,()])+?)\s*\)/g;
+        const call =
+            /\b(?:GetConfigurationValue|GetOptionalConfigurationValue|GetConfiguration\(\)\.getValue)\s*(?:<[^>]*>)?\(\s*['"]([A-Za-z0-9_.-]+)['"]\s*,\s*((?:'[^']*'|"[^"]*"|\[[^\]]*\]|[^,()])+?)\s*\)/g;
         const disagreeing: string[] = [];
 
         for (const file of sourceFiles(join(process.cwd(), 'src'))) {
@@ -111,7 +115,9 @@ describe('configuration-keys.json', () => {
 
                 if (!parsed.ok || !documented.has(match[1])) continue;
                 if (JSON.stringify(parsed.value) !== JSON.stringify(documented.get(match[1]))) {
-                    disagreeing.push(`${match[1]}: ${match[2].trim()} vs ${JSON.stringify(documented.get(match[1]))} (${file.slice(process.cwd().length + 1)})`);
+                    disagreeing.push(
+                        `${match[1]}: ${match[2].trim()} vs ${JSON.stringify(documented.get(match[1]))} (${file.slice(process.cwd().length + 1)})`
+                    );
                 }
             }
         }

@@ -53,9 +53,7 @@ describe('chat bubble time', () => {
         vi.useFakeTimers();
         vi.setSystemTime(new Date(2026, 10, 15, 10, 58, 12));
 
-        const { container } = render(
-            <ChatWidgetMessageView chat={bubble()} makeRoom={vi.fn()} bubbleWidth={RoomChatSettings.CHAT_BUBBLE_WIDTH_NORMAL} />
-        );
+        const { container } = render(<ChatWidgetMessageView chat={bubble()} makeRoom={vi.fn()} bubbleWidth={RoomChatSettings.CHAT_BUBBLE_WIDTH_NORMAL} />);
 
         expect(container.querySelector('.chat-bubble-time')?.textContent).toBe('10:58:12');
     });

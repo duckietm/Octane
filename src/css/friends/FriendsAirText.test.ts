@@ -13,12 +13,16 @@ const removeView = read('src/components/friends/views/friends-list/FriendsListRe
 describe('friend windows text (habbo-friend-bar / habbo-friend-list / messenger layouts)', () => {
     it('draws the friend bar in regular Ubuntu with u_bold 12 names', () => {
         expect(friendsCss).toMatch(/\.friend-bar :where\(\*\):not\(svg, svg \*\),[^{]*\{[^}]*HabboAirUbuntu, UbuntuRegular, sans-serif !important/);
-        expect(friendsCss).toMatch(/\.friend-bar :where\(\.friend-bar-text, \.friend-bar-actions-name\) \{[^}]*font-size: 12px !important;[^}]*font-weight: 700 !important/);
+        expect(friendsCss).toMatch(
+            /\.friend-bar :where\(\.friend-bar-text, \.friend-bar-actions-name\) \{[^}]*font-size: 12px !important;[^}]*font-weight: 700 !important/
+        );
         expect(friendsCss).toMatch(/\.friend-bar \.friend-bar-find-friends-copy \{[^}]*color: #000;/);
     });
 
     it('gives the find friends button the grey shiny thick skin', () => {
-        expect(friendsCss).toMatch(/\.friend-bar \.friend-bar-find-friends \.friend-bar-find-friends-button \{[^}]*border-image-source: var\(--habbo-skin-shiny-thick\)/);
+        expect(friendsCss).toMatch(
+            /\.friend-bar \.friend-bar-find-friends \.friend-bar-find-friends-button \{[^}]*border-image-source: var\(--habbo-skin-shiny-thick\)/
+        );
     });
 
     it('sizes the friend request bubble like friend_requests_tab', () => {
@@ -29,17 +33,21 @@ describe('friend windows text (habbo-friend-bar / habbo-friend-list / messenger 
     });
 
     it('draws the style 0 invite and remove dialogs in Volter 9 with grey buttons', () => {
-        expect(friendsCss).toMatch(/\.octane-friends-remove-confirmation \.octane-card-content-shell :where\(\*\):not\(svg, svg \*\) \{[^}]*Volter, monospace !important/);
+        expect(friendsCss).toMatch(
+            /\.octane-friends-remove-confirmation \.octane-card-content-shell :where\(\*\):not\(svg, svg \*\) \{[^}]*Volter, monospace !important/
+        );
         expect(friendsCss).toMatch(/\.octane-friends-room-invite-summary \{[^}]*color: #000;[^}]*font-size: 9px;[^}]*font-weight: 400;/);
         expect(friendsCss).toMatch(/:where\(\.habbo-btn-secondary\) \{[^}]*font-size: 9px !important;/);
         expect(inviteView).not.toContain('variant="success"');
         expect(inviteView.match(/variant="secondary"/g)?.length).toBe(2);
-        expect(removeView).toMatch(/octane-friends-remove-confirmation-ok" variant="secondary"/);
+        expect(removeView).toMatch(/octane-friends-remove-confirmation-ok"\s+variant="secondary"/);
     });
 
     it('gives the category manager regular Ubuntu and grey thick buttons', () => {
         expect(friendsCss).toMatch(/\.octane-friends-category-manager \.octane-card-content-shell :where\(\*\):not\(svg, svg \*\)/);
-        expect(friendsCss).toMatch(/\.octane-friends-category-manager \.octane-card-content-shell \.habbo-btn-primary \{[^}]*--habbo-skin-shiny-thick\)[^}]*color: #000 !important;/);
+        expect(friendsCss).toMatch(
+            /\.octane-friends-category-manager \.octane-card-content-shell \.habbo-btn-primary \{[^}]*--habbo-skin-shiny-thick\)[^}]*color: #000 !important;/
+        );
     });
 
     it('draws the epic popup close button as an il_button and the habbicon sections as il_regular', () => {

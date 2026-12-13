@@ -1,5 +1,5 @@
-import { VariableFxStatusData, VariableFxVisualizer } from '@octane/renderer';
 import type { IRoomObjectVariableFxFrame, IRoomObjectVariableFxVisualizer } from '@octane/renderer';
+import { VariableFxStatusData, VariableFxVisualizer } from '@octane/renderer';
 import { IWiredVariableFxConfigLike, IWiredVariableFxStatusLike } from './WiredVariableFx';
 
 /** What paints one value: the room renderer's port of AIR's painters (VariableFxVisualizer). */
@@ -7,7 +7,12 @@ export interface IWiredVariableFxPainter extends IRoomObjectVariableFxVisualizer
     updateData(status: VariableFxStatusData, now: number): void;
 }
 
-export type WiredVariableFxPainterFactory = (config: IWiredVariableFxConfigLike, status: IWiredVariableFxStatusLike, initialize: boolean, now: number) => IWiredVariableFxPainter | null;
+export type WiredVariableFxPainterFactory = (
+    config: IWiredVariableFxConfigLike,
+    status: IWiredVariableFxStatusLike,
+    initialize: boolean,
+    now: number
+) => IWiredVariableFxPainter | null;
 
 const createRendererPainter: WiredVariableFxPainterFactory = (config, status, initialize, now) => {
     // A renderer bundle from before AIR's painters has none; nothing is drawn then.

@@ -1,19 +1,19 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WIRED_STRING_DELIMETER, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { Checkbox } from '../../../../common/Checkbox';
+import { CollapsibleSection } from '../../../../common/CollapsibleSection';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
 import { WiredMessageEditor } from '../common/WiredMessageEditor';
 import { WiredTextCounter, WiredTextFormattingHelp } from '../common/WiredTextFormattingHelp';
 import { WiredBubbleWidthSelect } from '../WiredBubbleWidthSelect';
-import { BOT_SOURCES, WiredSourcesSelector } from '../WiredSourcesSelector';
-import { slotUserSource } from '../WiredSourceSlots';
-import { WiredActionBaseView } from './WiredActionBaseView';
 import { WiredPlaceholderInsert } from '../WiredPlaceholderInsert';
-import { Checkbox } from '../../../../common/Checkbox';
-import { Radio } from '../../../../common/Radio';
-import { CollapsibleSection } from '../../../../common/CollapsibleSection';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { slotUserSource } from '../WiredSourceSlots';
+import { BOT_SOURCES, WiredSourcesSelector } from '../WiredSourcesSelector';
+import { WiredActionBaseView } from './WiredActionBaseView';
 
 const MESSAGE_MAX_LENGTH = 400;
 
@@ -40,12 +40,12 @@ export const WiredActionBotTalkBaseView: FC<WiredActionBotTalkBaseViewProps> = (
     const [userSource, setUserSource] = useState<number>(0);
     const [bubbleWidth, setBubbleWidth] = useState<number>(-1);
     const [hideBotName, setHideBotName] = useState(false);
-    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired(
-        'trigger',
-        'setStringParam',
-        'setIntParams',
-        'setSourceTypes'
-    );
+    const {
+        trigger = null,
+        setStringParam = null,
+        setIntParams = null,
+        setSourceTypes = null
+    } = useWired('trigger', 'setStringParam', 'setIntParams', 'setSourceTypes');
 
     const save = () => {
         setStringParam(botName + WIRED_STRING_DELIMETER + message);
@@ -103,7 +103,13 @@ export const WiredActionBotTalkBaseView: FC<WiredActionBotTalkBaseViewProps> = (
             >
                 <div className="flex flex-col gap-1">
                     <Text bold>{LocalizeText('wiredfurni.params.bot.name')}</Text>
-                    <OctaneInput maxLength={32} title={LocalizeText('wiredfurni.tooltip.bot.name')} type="text" value={botName} onChange={(event) => setBotName(event.target.value)} />
+                    <OctaneInput
+                        maxLength={32}
+                        title={LocalizeText('wiredfurni.tooltip.bot.name')}
+                        type="text"
+                        value={botName}
+                        onChange={(event) => setBotName(event.target.value)}
+                    />
                 </div>
                 <div className="flex flex-col gap-1">
                     <Text bold>{LocalizeText('wiredfurni.params.message')}</Text>

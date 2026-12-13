@@ -12,8 +12,15 @@ export const WiredTriggerTransactionCompleteView: FC = () => {
 
     return (
         <NativeTextTree>
-            <WiredTriggerBaseView hasSpecialInput={true} requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE} save={null} footer={hasWiredAdvancedSources(trigger) ? <WiredAdvancedSourceRows /> : null}>
-                <Text small>{localizeWithFallback('wiredfurni.params.transaction_complete.usage_info', 'Fires when a transaction of this room completes.')}</Text>
+            <WiredTriggerBaseView
+                hasSpecialInput={true}
+                requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE}
+                save={null}
+                footer={hasWiredAdvancedSources(trigger) ? <WiredAdvancedSourceRows /> : null}
+            >
+                <Text small>
+                    {localizeWithFallback('wiredfurni.params.transaction_complete.usage_info', 'Fires when a transaction of this room completes.')}
+                </Text>
             </WiredTriggerBaseView>
         </NativeTextTree>
     );

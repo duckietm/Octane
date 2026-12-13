@@ -1,16 +1,28 @@
-import { Dispatch, FC, ReactElement, PointerEvent as ReactPointerEvent, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, WheelEvent } from 'react';
+import {
+    Dispatch,
+    FC,
+    ReactElement,
+    PointerEvent as ReactPointerEvent,
+    useCallback,
+    useEffect,
+    useLayoutEffect,
+    useMemo,
+    useRef,
+    useState,
+    WheelEvent
+} from 'react';
 import { FaCrosshairs, FaExpand, FaMinus, FaPlus, FaSyncAlt } from 'react-icons/fa';
+import { localizeWithFallback } from '../../../api';
+import { BaseButton } from '../../../common/BaseButton';
+import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../common/Tooltip';
+import { useHandheldStore } from '../../../state/handheldStore';
 import { tileToScreen, usePointerToTile } from '../hooks/usePointerToTile';
 import { useTool } from '../hooks/useTool';
 import { MAX_NUM_TILE_PER_AXIS, TILE_SIZE } from '../state/constants';
+import { movePinch, PinchAnchor, PinchPoint, startPinch, TOUCH_DRAW_DELAY_MS, TOUCH_DRAW_SLOP } from '../state/pinch';
 import { FloorplanAction, FloorplanState } from '../state/types';
 import { FloorplanTile } from './FloorplanTile';
-import { BaseButton } from '../../../common/BaseButton';
-import { Hint } from '../../../common/Tooltip';
-import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { localizeWithFallback } from '../../../api';
-import { useHandheldStore } from '../../../state/handheldStore';
-import { movePinch, PinchAnchor, PinchPoint, startPinch, TOUCH_DRAW_DELAY_MS, TOUCH_DRAW_SLOP } from '../state/pinch';
 
 type Props = {
     state: FloorplanState;
@@ -407,7 +419,12 @@ export const FloorplanCanvasSVG: FC<Props> = ({ state, dispatch, panMode }) => {
                                 if (touchDown(e)) return;
                                 if (isPanGesture(e)) {
                                     e.preventDefault();
-                                    panStartRef.current = { x: e.clientX, y: e.clientY, left: scrollRef.current?.scrollLeft ?? 0, top: scrollRef.current?.scrollTop ?? 0 };
+                                    panStartRef.current = {
+                                        x: e.clientX,
+                                        y: e.clientY,
+                                        left: scrollRef.current?.scrollLeft ?? 0,
+                                        top: scrollRef.current?.scrollTop ?? 0
+                                    };
                                     setIsPanning(true);
                                     return;
                                 }
@@ -433,20 +450,43 @@ export const FloorplanCanvasSVG: FC<Props> = ({ state, dispatch, panMode }) => {
                     </div>
                 </div>
                 <div className="fp-stage-buttons">
-                    <Hint content={localizeWithFallback('octane.floorplan_editor.fit_room_to_view', 'Fit room to view')}><BaseButton aria-label={localizeWithFallback('octane.floorplan_editor.fit_room_to_view', 'Fit room to view')} type="button" data-testid="zoom-reset" className="fp-round-btn is-small" disabled={!roomBounds} onClick={resetView}>
-                        <FaExpand size={10} />
-                    </BaseButton></Hint>
-                    <Hint content={localizeWithFallback('octane.floorplan_editor.recenter_on_room_keep_zoom', 'Recenter on room (keep zoom)')}><BaseButton aria-label={localizeWithFallback('octane.floorplan_editor.recenter_on_room_keep_zoom', 'Recenter on room (keep zoom)')}
-                        type="button"
-                        data-testid="zoom-recenter"
-                        className="fp-round-btn is-small"
-                        disabled={!roomBounds}
-                        onClick={centerOnRoom}
+                    <Hint content={localizeWithFallback('octane.floorplan_editor.fit_room_to_view', 'Fit room to view')}>
+                        <BaseButton
+                            aria-label={localizeWithFallback('octane.floorplan_editor.fit_room_to_view', 'Fit room to view')}
+                            type="button"
+                            data-testid="zoom-reset"
+                            className="fp-round-btn is-small"
+                            disabled={!roomBounds}
+                            onClick={resetView}
+                        >
+                            <FaExpand size={10} />
+                        </BaseButton>
+                    </Hint>
+                    <Hint content={localizeWithFallback('octane.floorplan_editor.recenter_on_room_keep_zoom', 'Recenter on room (keep zoom)')}>
+                        <BaseButton
+                            aria-label={localizeWithFallback('octane.floorplan_editor.recenter_on_room_keep_zoom', 'Recenter on room (keep zoom)')}
+                            type="button"
+                            data-testid="zoom-recenter"
+                            className="fp-round-btn is-small"
+                            disabled={!roomBounds}
+                            onClick={centerOnRoom}
+                        >
+                            <FaCrosshairs size={10} />
+                        </BaseButton>
+                    </Hint>
+                    <Hint
+                        content={
+                            flipped
+                                ? localizeWithFallback('octane.floorplan_editor.original_view', 'Original view')
+                                : localizeWithFallback('octane.floorplan_editor.view_from_the_other_side', 'View from the other side')
+                        }
                     >
-                        <FaCrosshairs size={10} />
-                    </BaseButton></Hint>
-                    <Hint content={flipped ? localizeWithFallback('octane.floorplan_editor.original_view', 'Original view') : localizeWithFallback('octane.floorplan_editor.view_from_the_other_side', 'View from the other side')}>
-                        <BaseButton aria-label={flipped ? localizeWithFallback('octane.floorplan_editor.original_view', 'Original view') : localizeWithFallback('octane.floorplan_editor.view_from_the_other_side', 'View from the other side')}
+                        <BaseButton
+                            aria-label={
+                                flipped
+                                    ? localizeWithFallback('octane.floorplan_editor.original_view', 'Original view')
+                                    : localizeWithFallback('octane.floorplan_editor.view_from_the_other_side', 'View from the other side')
+                            }
                             type="button"
                             data-testid="zoom-flip"
                             data-active={flipped ? 'true' : 'false'}
@@ -456,12 +496,30 @@ export const FloorplanCanvasSVG: FC<Props> = ({ state, dispatch, panMode }) => {
                             <FaSyncAlt size={10} />
                         </BaseButton>
                     </Hint>
-                    <Hint content={`Zoom in (Ctrl+wheel) · ${Math.round(zoom * 100)}%`}><BaseButton aria-label={`Zoom in (Ctrl+wheel) · ${Math.round(zoom * 100)}%`} type="button" data-testid="zoom-in" className="fp-round-btn" disabled={zoom >= ZOOM_MAX - 1e-3} onClick={zoomIn}>
-                        <FaPlus size={13} />
-                    </BaseButton></Hint>
-                    <Hint content={`Zoom out (Ctrl+wheel) · ${Math.round(zoom * 100)}%`}><BaseButton aria-label={`Zoom out (Ctrl+wheel) · ${Math.round(zoom * 100)}%`} type="button" data-testid="zoom-out" className="fp-round-btn" disabled={zoom <= ZOOM_MIN + 1e-3} onClick={zoomOut}>
-                        <FaMinus size={13} />
-                    </BaseButton></Hint>
+                    <Hint content={`Zoom in (Ctrl+wheel) · ${Math.round(zoom * 100)}%`}>
+                        <BaseButton
+                            aria-label={`Zoom in (Ctrl+wheel) · ${Math.round(zoom * 100)}%`}
+                            type="button"
+                            data-testid="zoom-in"
+                            className="fp-round-btn"
+                            disabled={zoom >= ZOOM_MAX - 1e-3}
+                            onClick={zoomIn}
+                        >
+                            <FaPlus size={13} />
+                        </BaseButton>
+                    </Hint>
+                    <Hint content={`Zoom out (Ctrl+wheel) · ${Math.round(zoom * 100)}%`}>
+                        <BaseButton
+                            aria-label={`Zoom out (Ctrl+wheel) · ${Math.round(zoom * 100)}%`}
+                            type="button"
+                            data-testid="zoom-out"
+                            className="fp-round-btn"
+                            disabled={zoom <= ZOOM_MIN + 1e-3}
+                            onClick={zoomOut}
+                        >
+                            <FaMinus size={13} />
+                        </BaseButton>
+                    </Hint>
                 </div>
             </div>
         </NativeTextTree>

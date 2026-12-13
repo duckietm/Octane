@@ -163,7 +163,6 @@ describe('AIR own-avatar menu', () => {
         expect(onClose).toHaveBeenCalledTimes(3);
     });
 
-
     it('hides drop hand item while the room blocks hand items (ConfigurationItemStates)', () => {
         mocks.handItemBlocked = true;
         renderMenu();

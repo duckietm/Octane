@@ -2,12 +2,12 @@ import { CloseIssuesMessageComposer, IssueMessageData, PickIssuesMessageComposer
 import { FC } from 'react';
 import { FaCheck, FaHandPaper, FaInbox, FaTimes, FaUndo, FaUser, FaUserShield } from 'react-icons/fa';
 import { groupHousekeepingTickets, HousekeepingTabId, LocalizeText, SendMessageComposer } from '../../../../api';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useHousekeepingStore, useModTools, useUserDataSnapshot } from '../../../../hooks';
 import { HousekeepingButton, HousekeepingEmptyState, HousekeepingPill, HousekeepingSection } from '../common/HousekeepingParts';
 import { HousekeepingTicketEscalationView } from './HousekeepingTicketEscalationView';
 import { HousekeepingTicketReplyView } from './HousekeepingTicketReplyView';
-import { BaseButton } from '../../../../common/BaseButton';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 type TicketGroup = 'open' | 'mine' | 'others';
 

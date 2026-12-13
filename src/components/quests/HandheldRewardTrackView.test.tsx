@@ -1,5 +1,5 @@
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { AddLinkEventTracker, CreateLinkEvent } from '@octane/renderer';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useHandheldStore } from '../../state/handheldStore';
@@ -84,7 +84,8 @@ vi.mock('./RewardTrackAdminView', () => ({
 }));
 
 const { localize } = vi.hoisted(() => ({
-    localize: (key: string, fallback: string, params: string[] = null, values: string[] = null) => (params ?? []).reduce((text, param, index) => text.replace(`%${param}%`, values[index]), fallback || key)
+    localize: (key: string, fallback: string, params: string[] = null, values: string[] = null) =>
+        (params ?? []).reduce((text, param, index) => text.replace(`%${param}%`, values[index]), fallback || key)
 }));
 
 vi.mock('../../api/utils', () => ({ LocalizeText: (key: string) => key, localizeWithFallback: localize }));
@@ -195,7 +196,8 @@ const openTrack = (id = 'season') => {
     act(() => tracker.linkReceived(`reward_track/open/${id}`));
 };
 
-const setLayout = (active: boolean, orientation: 'portrait' | 'landscape' = 'portrait') => act(() => useHandheldStore.getState().setLayout({ active, orientation }));
+const setLayout = (active: boolean, orientation: 'portrait' | 'landscape' = 'portrait') =>
+    act(() => useHandheldStore.getState().setLayout({ active, orientation }));
 const prize = (id: string) => document.querySelector(`[data-prize="${id}"]`) as HTMLElement;
 const tab = (name: string) => screen.getByRole('tab', { name: new RegExp(name) });
 

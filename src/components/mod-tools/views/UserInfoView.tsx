@@ -1,16 +1,16 @@
 import { ModeratorInitData } from '@octane/renderer';
 import { FC, useMemo } from 'react';
+import { localizeWithFallback } from '../../../api';
 import userInfoXml from '../../../assets/mod-tools/xml/user_info.xml?raw';
 import userInfoFrameXml from '../../../assets/mod-tools/xml/user_info_frame.xml?raw';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldModPage } from '../handheld/HandheldModPage';
 import { nativeNumber, parseNativeLayout } from '../native/NativeLayout';
 import { Native0Frame } from '../native/NativeWindow0';
 import { NativeWindowShell } from '../native/NativeWindowShell';
 import { UserInfoPanel } from './UserInfoPanel';
 import { UserRecordKind } from './UserRecordsView';
-import { localizeWithFallback } from '../../../api';
-import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
-import { HandheldModPage } from '../handheld/HandheldModPage';
 
 export interface UserInfoProps {
     userId: number;
@@ -31,7 +31,18 @@ const CLIENT_BOTTOM = 6;
 
 // Classic v75 user info window (X5, user_info_frame): the frame captioned "User Info" around the user info panel. The frame grows to hold the panel's border: the
 // user_info_frame layout is 225px high, but the border it receives is 202px, which needs 233px and was cut at the bottom.
-export const UserInfoView: FC<UserInfoProps> = ({ userId, settings, x, y, onClose, onOpenChatlog, onOpenSendMessage, onOpenModAction, onOpenRoomVisits, onOpenRecords }) => {
+export const UserInfoView: FC<UserInfoProps> = ({
+    userId,
+    settings,
+    x,
+    y,
+    onClose,
+    onOpenChatlog,
+    onOpenSendMessage,
+    onOpenModAction,
+    onOpenRoomVisits,
+    onOpenRecords
+}) => {
     const root = useMemo(() => parseNativeLayout(userInfoFrameXml), []);
     const panelHeight = useMemo(() => nativeNumber(parseNativeLayout(userInfoXml), 'height'), []);
     const height = Math.max(nativeNumber(root, 'height'), CLIENT_TOP + panelHeight + CLIENT_BOTTOM);
@@ -58,8 +69,21 @@ export const UserInfoView: FC<UserInfoProps> = ({ userId, settings, x, y, onClos
     return (
         <NativeTextTree>
             <NativeWindowShell type="userInfo" windowKey={`${userId}`} x={x} y={y}>
-                <Native0Frame caption={localizeWithFallback('octane.mod_tools.user_info', 'User Info')} height={height} width={nativeNumber(root, 'width')} onClose={onClose}>
-                    <UserInfoPanel settings={settings} userId={userId} onOpenChatlog={onOpenChatlog} onOpenModAction={onOpenModAction} onOpenRecords={onOpenRecords} onOpenRoomVisits={onOpenRoomVisits} onOpenSendMessage={onOpenSendMessage} />
+                <Native0Frame
+                    caption={localizeWithFallback('octane.mod_tools.user_info', 'User Info')}
+                    height={height}
+                    width={nativeNumber(root, 'width')}
+                    onClose={onClose}
+                >
+                    <UserInfoPanel
+                        settings={settings}
+                        userId={userId}
+                        onOpenChatlog={onOpenChatlog}
+                        onOpenModAction={onOpenModAction}
+                        onOpenRecords={onOpenRecords}
+                        onOpenRoomVisits={onOpenRoomVisits}
+                        onOpenSendMessage={onOpenSendMessage}
+                    />
                 </Native0Frame>
             </NativeWindowShell>
         </NativeTextTree>

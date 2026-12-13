@@ -431,12 +431,14 @@ export const useHousekeepingActions = () => {
     const setLockdown = useCallback((enabled: boolean) => runAction(() => HousekeepingApi.setLockdown(enabled), 'setLockdown'), [runAction]);
 
     const setPermission = useCallback(
-        (permissionKey: string, rankId: number, value: number) =>
-            runAction(() => HousekeepingApi.setPermission(permissionKey, rankId, value), 'setPermission'),
+        (permissionKey: string, rankId: number, value: number) => runAction(() => HousekeepingApi.setPermission(permissionKey, rankId, value), 'setPermission'),
         [runAction]
     );
 
-    const addUserNote = useCallback((userId: number, note: string) => runAction(() => HousekeepingApi.userNote('add', userId, 0, note), 'addUserNote'), [runAction]);
+    const addUserNote = useCallback(
+        (userId: number, note: string) => runAction(() => HousekeepingApi.userNote('add', userId, 0, note), 'addUserNote'),
+        [runAction]
+    );
 
     const deleteUserNote = useCallback(
         (userId: number, noteId: number) => runAction(() => HousekeepingApi.userNote('delete', userId, noteId), 'deleteUserNote'),

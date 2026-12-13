@@ -30,7 +30,7 @@ export const ChestButton: FC<ChestButtonProps> = ({
         icon ? 'octane-chest__btn--icon' : '',
         fixed ? 'octane-chest__btn--fixed' : '',
         footer ? 'octane-chest__btn--footer' : '',
-        className,
+        className
     ]
         .filter(Boolean)
         .join(' ');

@@ -148,7 +148,9 @@ export const useRewardTrackAdmin = () => {
 
     const saveTask = useCallback(
         (input: RewardTrackAdminTaskInput) =>
-            write(new SaveRewardTrackTaskMessageComposer(input.trackId, input.id, input.actionType, input.parameter, input.premium, input.sortOrder, input.levels)),
+            write(
+                new SaveRewardTrackTaskMessageComposer(input.trackId, input.id, input.actionType, input.parameter, input.premium, input.sortOrder, input.levels)
+            ),
         [write]
     );
 
@@ -175,7 +177,10 @@ export const useRewardTrackAdmin = () => {
     /** A lookup, outside the write queue: the answer carries the query so a stale one can be told apart. */
     const searchFurni = useCallback((query: string) => SendMessageComposer(new SearchRewardTrackFurniMessageComposer(query)), []);
 
-    const deleteEntity = useCallback((entity: RewardTrackAdminEntity, trackId: string, id: string) => write(new DeleteRewardTrackEntityMessageComposer(entity, trackId, id)), [write]);
+    const deleteEntity = useCallback(
+        (entity: RewardTrackAdminEntity, trackId: string, id: string) => write(new DeleteRewardTrackEntityMessageComposer(entity, trackId, id)),
+        [write]
+    );
 
     useMessageEvent<RewardTrackAdminDataMessageEvent>(RewardTrackAdminDataMessageEvent, (event) => {
         const parser = event.getParser();
@@ -210,5 +215,20 @@ export const useRewardTrackAdmin = () => {
         sendNext();
     });
 
-    return { tracks, actionTypes, rewardTypes, loaded, pending, lastResult, furniSearch, requestData, saveTrack, saveTask, savePrize, saveTexts, deleteEntity, searchFurni };
+    return {
+        tracks,
+        actionTypes,
+        rewardTypes,
+        loaded,
+        pending,
+        lastResult,
+        furniSearch,
+        requestData,
+        saveTrack,
+        saveTask,
+        savePrize,
+        saveTexts,
+        deleteEntity,
+        searchFurni
+    };
 };

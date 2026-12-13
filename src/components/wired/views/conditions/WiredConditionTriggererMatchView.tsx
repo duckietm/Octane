@@ -1,15 +1,15 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { Checkbox } from '../../../../common/Checkbox';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
 import { WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 import { WiredConditionQuantifierSection } from './WiredConditionQuantifierSection';
-import { Checkbox } from '../../../../common/Checkbox';
-import { Radio } from '../../../../common/Radio';
-import { BaseButton } from '../../../../common/BaseButton';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const ENTITY_HABBO = 1;
 const ENTITY_PET = 2;
@@ -35,12 +35,12 @@ export const WiredConditionTriggererMatchView: FC = () => {
     const [showAdvanced, setShowAdvanced] = useState(false);
     // Official layout: [type mask (1 Habbo, 2 pet, 4 bot), our compare source], the name in the string (empty:
     // any), the users in the official source slot, the quantifier in its slot (this view's advanced block).
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setSourceTypes'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setSourceTypes = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setSourceTypes');
 
     const needsUsername = avatarMode === AVATAR_MODE_CERTAIN || compareUserSource === SOURCE_SPECIFIED_USERNAME;
 
@@ -104,7 +104,12 @@ export const WiredConditionTriggererMatchView: FC = () => {
                     {[ENTITY_HABBO, ENTITY_PET, ENTITY_BOT].map((value) => {
                         return (
                             <div key={value} className="flex items-center gap-1">
-                                <Checkbox checked={(entityType & value) !== 0} id={`triggererEntityType${value}`} name="triggererEntityType" onCheckedChange={() => setEntityType((current) => current ^ value)} />
+                                <Checkbox
+                                    checked={(entityType & value) !== 0}
+                                    id={`triggererEntityType${value}`}
+                                    name="triggererEntityType"
+                                    onCheckedChange={() => setEntityType((current) => current ^ value)}
+                                />
                                 <Text>{LocalizeText(`wiredfurni.params.usertype.${value}`)}</Text>
                             </div>
                         );
@@ -113,11 +118,21 @@ export const WiredConditionTriggererMatchView: FC = () => {
                 <div className="flex flex-col gap-1">
                     <Text bold>{LocalizeText('wiredfurni.params.picktriggerer')}</Text>
                     <div className="flex items-center gap-1">
-                        <Radio checked={avatarMode === AVATAR_MODE_ANY} id="triggererAvatarMode0" name="triggererAvatarMode" onCheckedChange={() => setAvatarMode(AVATAR_MODE_ANY)} />
+                        <Radio
+                            checked={avatarMode === AVATAR_MODE_ANY}
+                            id="triggererAvatarMode0"
+                            name="triggererAvatarMode"
+                            onCheckedChange={() => setAvatarMode(AVATAR_MODE_ANY)}
+                        />
                         <Text>{LocalizeText('wiredfurni.params.anyavatar')}</Text>
                     </div>
                     <div className="flex items-center gap-1">
-                        <Radio checked={avatarMode === AVATAR_MODE_CERTAIN} id="triggererAvatarMode1" name="triggererAvatarMode" onCheckedChange={() => setAvatarMode(AVATAR_MODE_CERTAIN)} />
+                        <Radio
+                            checked={avatarMode === AVATAR_MODE_CERTAIN}
+                            id="triggererAvatarMode1"
+                            name="triggererAvatarMode"
+                            onCheckedChange={() => setAvatarMode(AVATAR_MODE_CERTAIN)}
+                        />
                         <Text>{LocalizeText('wiredfurni.params.certainavatar')}</Text>
                     </div>
                     {needsUsername && <OctaneInput type="text" value={username} onChange={(event) => setUsername(event.target.value)} />}

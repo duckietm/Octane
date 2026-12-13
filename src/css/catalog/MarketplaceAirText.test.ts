@@ -26,7 +26,9 @@ describe('marketplace text (ctlg_marketplace, marketplace_offer_details, make_ma
 
         expect(rule(post, '.octane-marketplace-post-offer-name')).toContain('font-size: 16px');
         expect(rule(post, '.octane-marketplace-post-offer-label')).toContain('font-size: 14px');
-        expect(post).toMatch(/@layer base \{\s*\.octane-marketplace-post-offer-content :where\(\*\):not\(svg, svg \*\) \{\s*font-family: HabboAirUbuntu, UbuntuRegular, sans-serif !important;/);
+        expect(post).toMatch(
+            /@layer base \{\s*\.octane-marketplace-post-offer-content :where\(\*\):not\(svg, svg \*\) \{\s*font-family: HabboAirUbuntu, UbuntuRegular, sans-serif !important;/
+        );
         expect(read('MarketplaceTokenDialogs.css')).toMatch(
             /@layer base \{\s*\.octane-marketplace-token-dialog-content :where\(\*\):not\(svg, svg \*\) \{\s*font-family: HabboAirUbuntu, UbuntuRegular, sans-serif !important;/
         );

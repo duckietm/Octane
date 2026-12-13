@@ -1,13 +1,13 @@
 import { FC, MouseEvent, PropsWithChildren, useState } from 'react';
 import { LocalizeShortNumber, localizeWithFallback } from '../../../api';
+import creditsIcon from '../../../assets/images/purse/air/credits.png';
+import diamondIcon from '../../../assets/images/purse/air/diamond.png';
+import ducketsIcon from '../../../assets/images/purse/air/duckets.png';
 import earningsIcon from '../../../assets/images/purse-swf/icons/1747_icon_earnings_png$5e39e03f65fbbb9a85bedd0d577dc12d307477063.png';
 import earningsUnseenIcon from '../../../assets/images/purse-swf/icons/1784_unseen_indicator_png$d0b67597beeb8511b482f84737b145d2-1005700014.png';
 import hcIcon from '../../../assets/images/purse-swf/icons/1801_hc_icon_png$2f8b554609e9c5cbbdc46bcbe5764be5-210881771.png';
 import logoutIcon from '../../../assets/images/purse-swf/icons/1936_logout_icon_png$6a29fdff1e5e3cdd3c6290cec5c962b4-234470554.png';
 import settingsIcon from '../../../assets/images/purse-swf/icons/2291_settings_icon_png$c9dcf215bb7a7e35a3f128c7c60151bc1008066621.png';
-import creditsIcon from '../../../assets/images/purse/air/credits.png';
-import diamondIcon from '../../../assets/images/purse/air/diamond.png';
-import ducketsIcon from '../../../assets/images/purse/air/duckets.png';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useHandheldHudStore } from '../../../state/handheldHudStore';
@@ -97,7 +97,9 @@ export const HandheldPurseView: FC<PropsWithChildren<HandheldPurseViewProps>> = 
                     type="button"
                     className="octane-handheld-purse__toggle"
                     aria-expanded={sideOpen}
-                    aria-label={sideOpen ? localizeWithFallback('octane.handheld.hud.less', 'Show less') : localizeWithFallback('octane.handheld.hud.more', 'Show more')}
+                    aria-label={
+                        sideOpen ? localizeWithFallback('octane.handheld.hud.less', 'Show less') : localizeWithFallback('octane.handheld.hud.more', 'Show more')
+                    }
                     onClick={(event) => {
                         event.stopPropagation();
                         setSideOpen(!sideOpen);
@@ -136,7 +138,13 @@ export const HandheldPurseView: FC<PropsWithChildren<HandheldPurseViewProps>> = 
                         >
                             <img src={settingsIcon} alt="" />
                         </BaseButton>
-                        <BaseButton type="button" className="octane-handheld-purse__action" data-action="logout" aria-label={logout.label} onClick={logout.onClick}>
+                        <BaseButton
+                            type="button"
+                            className="octane-handheld-purse__action"
+                            data-action="logout"
+                            aria-label={logout.label}
+                            onClick={logout.onClick}
+                        >
                             <img src={logoutIcon} alt="" />
                         </BaseButton>
                         {settingsOpen && (

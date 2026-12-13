@@ -1,8 +1,8 @@
 import { FC, useEffect, useMemo, useState } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { Select } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../../../common/ToggleButton';
-import { CollectibleProductImageView } from '../../../collectibles/CollectibleProductImageView';
 import {
     CollectibleGroup,
     filterCollectibleGroups,
@@ -12,8 +12,8 @@ import {
     productTypeKey
 } from '../../../../hooks/collectibles/collectibles.helpers';
 import { getCollectibleProductName, useCollectibles } from '../../../../hooks/collectibles/useCollectibles';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { CollectibleProductImageView } from '../../../collectibles/CollectibleProductImageView';
 import { HandheldInventorySelectionView } from '../HandheldInventorySelectionView';
 import { InventoryCategoryLoadingView } from '../InventoryCategoryLoadingView';
 
@@ -109,35 +109,35 @@ export const InventoryCollectiblesView: FC = () => {
                         )}
                     </>
                 ) : (
-                <div className="octane-inventory-collectibles-body">
-                    <div className="octane-inventory-collectibles-grid">
-                        {shown.map((group) => (
-                            <ToggleButton
-                                key={group.productCode}
-                                aria-label={nameOf(group)}
-                                className={`octane-collectibles-item${selected?.productCode === group.productCode ? ' is-selected' : ''}`}
-                                pressed={selected?.productCode === group.productCode}
-                                onClick={() => setSelectedCode(group.productCode)}
-                            >
-                                <CollectibleProductImageView icon product={group.product} />
-                                {group.assetIds.length > 1 && <span className="octane-collectibles-item-amount">{group.assetIds.length}</span>}
-                            </ToggleButton>
-                        ))}
-                    </div>
-                    {selected && (
-                        <div className="octane-inventory-collectibles-preview">
-                            <div className="octane-inventory-collectibles-image">
-                                <CollectibleProductImageView product={selected.product} />
-                            </div>
-                            <div className="octane-inventory-collectibles-name" data-testid="inventory-collectibles-name">
-                                {nameOf(selected)}
-                            </div>
-                            <div className="octane-inventory-collectibles-type">
-                                {`${localizeWithFallback('collectibles.item.type', 'Type')}: ${typeLabel(selected.product.productTypeId)}`}
-                            </div>
+                    <div className="octane-inventory-collectibles-body">
+                        <div className="octane-inventory-collectibles-grid">
+                            {shown.map((group) => (
+                                <ToggleButton
+                                    key={group.productCode}
+                                    aria-label={nameOf(group)}
+                                    className={`octane-collectibles-item${selected?.productCode === group.productCode ? ' is-selected' : ''}`}
+                                    pressed={selected?.productCode === group.productCode}
+                                    onClick={() => setSelectedCode(group.productCode)}
+                                >
+                                    <CollectibleProductImageView icon product={group.product} />
+                                    {group.assetIds.length > 1 && <span className="octane-collectibles-item-amount">{group.assetIds.length}</span>}
+                                </ToggleButton>
+                            ))}
                         </div>
-                    )}
-                </div>
+                        {selected && (
+                            <div className="octane-inventory-collectibles-preview">
+                                <div className="octane-inventory-collectibles-image">
+                                    <CollectibleProductImageView product={selected.product} />
+                                </div>
+                                <div className="octane-inventory-collectibles-name" data-testid="inventory-collectibles-name">
+                                    {nameOf(selected)}
+                                </div>
+                                <div className="octane-inventory-collectibles-type">
+                                    {`${localizeWithFallback('collectibles.item.type', 'Type')}: ${typeLabel(selected.product.productTypeId)}`}
+                                </div>
+                            </div>
+                        )}
+                    </div>
                 )}
             </div>
         </NativeTextTree>

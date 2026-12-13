@@ -3,14 +3,14 @@ import { FC, useMemo, useState } from 'react';
 import { chooserSelectionVisualizer, localizeWithFallback, RoomObjectItem, SendMessageComposer } from '../../../../api';
 import { IsBuildersClubFurniId, IsTemporaryFurniId } from '../../../../api/utils/FurniIdBand';
 import { Button, InfiniteScroll, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
-import { useFurniPickupGuard } from '../../../../hooks';
-import { classNames, OctaneInput } from '../../../../layout';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Checkbox } from '../../../../common/Checkbox';
 import { Select } from '../../../../common/Select';
+import { useFurniPickupGuard } from '../../../../hooks';
+import { classNames, OctaneInput } from '../../../../layout';
 import '../../../../css/room/RoomWidgetsSweepAir.css';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldChooserWidgetView } from './HandheldChooserWidgetView';
 
@@ -129,7 +129,11 @@ export const ChooserWidgetView: FC<ChooserWidgetViewProps> = (props) => {
         onClose();
     };
 
-    const foundText = (isUsers ? localizeWithFallback('new_user_chooser.amount_indicator', '%amount% users found') : localizeWithFallback('new_furni_chooser.amount_indicator', '%amount% items found')).replace(/%amount%/g, String(filteredItems.length));
+    const foundText = (
+        isUsers
+            ? localizeWithFallback('new_user_chooser.amount_indicator', '%amount% users found')
+            : localizeWithFallback('new_furni_chooser.amount_indicator', '%amount% items found')
+    ).replace(/%amount%/g, String(filteredItems.length));
     const filterOptions = isUsers
         ? USER_TYPE_FILTERS.map((value) => ({ value, label: userTypeLabel(value) }))
         : ownerNames.map((name) => ({ value: OWNER_FILTER_PREFIX + name, label: name }));
@@ -171,7 +175,11 @@ export const ChooserWidgetView: FC<ChooserWidgetViewProps> = (props) => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} className={classNames('octane-chooser', isUsers ? 'w-[290px] h-[357px]' : 'w-[413px] h-[354px]')} theme="primary-slim">
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                className={classNames('octane-chooser', isUsers ? 'w-[290px] h-[357px]' : 'w-[413px] h-[354px]')}
+                theme="primary-slim"
+            >
                 <OctaneCardHeaderView headerText={title} onCloseClick={handleClose} />
                 <OctaneCardContentView overflow="hidden" gap={1}>
                     <div className="octane-chooser-bar">
@@ -194,13 +202,19 @@ export const ChooserWidgetView: FC<ChooserWidgetViewProps> = (props) => {
                             )}
                         </div>
                         <Select
-                            aria-label={isUsers ? localizeWithFallback('new_user_chooser.col.type', 'Type') : localizeWithFallback('new_furni_chooser.col.owner', 'Owner')}
+                            aria-label={
+                                isUsers
+                                    ? localizeWithFallback('new_user_chooser.col.type', 'Type')
+                                    : localizeWithFallback('new_furni_chooser.col.owner', 'Owner')
+                            }
                             className={classNames('octane-chooser-filter', !isUsers && 'octane-chooser-filter-wide')}
                             value={selectedFilter}
                             onChange={(event) => setSelectedFilter(event.target.value)}
                         >
                             <option value={FILTER_ALL}>
-                                {isUsers ? localizeWithFallback('new_user_chooser.usertype.all', 'All types') : localizeWithFallback('new_furni_chooser.owner_selector.default', 'All owners')}
+                                {isUsers
+                                    ? localizeWithFallback('new_user_chooser.usertype.all', 'All types')
+                                    : localizeWithFallback('new_furni_chooser.owner_selector.default', 'All owners')}
                             </option>
                             {filterOptions.map((option) => (
                                 <option key={option.value} value={option.value}>
@@ -212,11 +226,21 @@ export const ChooserWidgetView: FC<ChooserWidgetViewProps> = (props) => {
                     <div className="octane-chooser-table">
                         <div className="octane-chooser-row octane-chooser-head">
                             {pickallFurni && (
-                                <Checkbox checked={allChecked} aria-label={localizeWithFallback('widget.chooser.checkall', 'Select all')} onCheckedChange={ () => updateChecked(allChecked ? [] : checkableItems.map(chooserItemKey)) } />
+                                <Checkbox
+                                    checked={allChecked}
+                                    aria-label={localizeWithFallback('widget.chooser.checkall', 'Select all')}
+                                    onCheckedChange={() => updateChecked(allChecked ? [] : checkableItems.map(chooserItemKey))}
+                                />
                             )}
-                            <span className="octane-chooser-cell grow">{isUsers ? localizeWithFallback('new_user_chooser.col.name', 'Name') : localizeWithFallback('new_furni_chooser.col.name', 'Name')}</span>
+                            <span className="octane-chooser-cell grow">
+                                {isUsers
+                                    ? localizeWithFallback('new_user_chooser.col.name', 'Name')
+                                    : localizeWithFallback('new_furni_chooser.col.name', 'Name')}
+                            </span>
                             <span className={classNames('octane-chooser-cell', isUsers ? 'w-[90px]' : 'w-[120px]')}>
-                                {isUsers ? localizeWithFallback('new_user_chooser.col.type', 'Type') : localizeWithFallback('new_furni_chooser.col.owner', 'Owner')}
+                                {isUsers
+                                    ? localizeWithFallback('new_user_chooser.col.type', 'Type')
+                                    : localizeWithFallback('new_furni_chooser.col.owner', 'Owner')}
                             </span>
                             {!isUsers && <span className="octane-chooser-cell w-[90px]">{localizeWithFallback('new_furni_chooser.col.id', 'ID')}</span>}
                         </div>
@@ -231,7 +255,11 @@ export const ChooserWidgetView: FC<ChooserWidgetViewProps> = (props) => {
                                         onClick={() => choose(row)}
                                     >
                                         {pickallFurni && (
-                                            <Checkbox checked={checkedKeys.includes(chooserItemKey(row))} onClick={(event) => event.stopPropagation()} onCheckedChange={ () => toggleChecked(row) } />
+                                            <Checkbox
+                                                checked={checkedKeys.includes(chooserItemKey(row))}
+                                                onClick={(event) => event.stopPropagation()}
+                                                onCheckedChange={() => toggleChecked(row)}
+                                            />
                                         )}
                                         <span className="octane-chooser-cell grow truncate">{row.name}</span>
                                         <span className={classNames('octane-chooser-cell truncate', isUsers ? 'w-[90px]' : 'w-[120px]')}>
@@ -244,7 +272,11 @@ export const ChooserWidgetView: FC<ChooserWidgetViewProps> = (props) => {
                         </div>
                     </div>
                     {pickallFurni && (
-                        <Button variant="secondary" onClick={onClickPickAll} disabled={!checkedItems.some((item) => item.category === RoomObjectCategory.FLOOR)}>
+                        <Button
+                            variant="secondary"
+                            onClick={onClickPickAll}
+                            disabled={!checkedItems.some((item) => item.category === RoomObjectCategory.FLOOR)}
+                        >
                             {localizeWithFallback('widget.chooser.btn.pickall', 'Pick up selected')}
                         </Button>
                     )}

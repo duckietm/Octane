@@ -1,10 +1,10 @@
 import { FC, useState } from 'react';
 import { FaExclamationTriangle } from 'react-icons/fa';
 import { LocalizeText, matchesDangerConfirmation } from '../../api';
-import { useHousekeepingStore } from '../../hooks';
-import { HousekeepingButton } from './views/common/HousekeepingParts';
 import { InlineDialog } from '../../common/InlineDialog';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { useHousekeepingStore } from '../../hooks';
+import { HousekeepingButton } from './views/common/HousekeepingParts';
 
 /**
  * Second step of a dangerous action, drawn over the panel: the operator has to

@@ -7,7 +7,14 @@ import { CHAT_TEXT_SIZE_EVENT } from '../chat-input/chatTextSize';
 import { ChatWidgetMessageView } from './ChatWidgetMessageView';
 import { ChatWidgetWindowView } from './ChatWidgetWindowView';
 import { measureBubbleVisualOffsets } from './chatBubbleMetrics';
-import { createLayoutBatcher, getChatViewerHeight, layoutPassesFor, resolveFreeFlowLayout, resolveLineByLineLayout, resolveUntilSettled } from './freeFlowChatLayout';
+import {
+    createLayoutBatcher,
+    getChatViewerHeight,
+    layoutPassesFor,
+    resolveFreeFlowLayout,
+    resolveLineByLineLayout,
+    resolveUntilSettled
+} from './freeFlowChatLayout';
 
 const CHAT_MOVE_UP_PIXELS = 19;
 const CHAT_REMOVE_TOP_MARGIN = -10;

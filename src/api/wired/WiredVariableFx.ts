@@ -136,9 +136,30 @@ export const WIRED_FX_STATUS_BAR_THEMES: { icon: string; color: string | null; m
 
 /** English names of the status bar themes, in the order of their ids, for a hotel without the texts. */
 const STATUS_BAR_NAMES = [
-    'Energy', 'Shield', 'Magic', 'Food', 'Stamina', 'Poison', 'Mana', 'Health', 'Gold', 'Gems', 'Fame',
-    'Reputation', 'Cooldown', 'Time left', 'Burn', 'Freeze', 'Battery', 'Repair', 'Stealth', 'Upgrading',
-    'Star power', 'Water', 'Christmas tree', 'Snowball'
+    'Energy',
+    'Shield',
+    'Magic',
+    'Food',
+    'Stamina',
+    'Poison',
+    'Mana',
+    'Health',
+    'Gold',
+    'Gems',
+    'Fame',
+    'Reputation',
+    'Cooldown',
+    'Time left',
+    'Burn',
+    'Freeze',
+    'Battery',
+    'Repair',
+    'Stealth',
+    'Upgrading',
+    'Star power',
+    'Water',
+    'Christmas tree',
+    'Snowball'
 ];
 
 const STYLES: Record<number, IWiredVariableFxStyle[]> = {
@@ -161,7 +182,13 @@ const STYLES: Record<number, IWiredVariableFxStyle[]> = {
     ],
     // Named by the hotel texts, as every style is: `wiredfurni.params.variablefx.style.<category>.<id>`.
     [WIRED_FX_CATEGORY.STATUS_BAR]: WIRED_FX_STATUS_BAR_THEMES.map((theme, index) =>
-        style(index, `wiredfurni.params.variablefx.style.status_bar.${index}`, STATUS_BAR_NAMES[index] ?? theme.icon.replace(/_/g, ' '), WIRED_FX_RENDERER.BLOCK, theme.icon)
+        style(
+            index,
+            `wiredfurni.params.variablefx.style.status_bar.${index}`,
+            STATUS_BAR_NAMES[index] ?? theme.icon.replace(/_/g, ' '),
+            WIRED_FX_RENDERER.BLOCK,
+            theme.icon
+        )
     ),
     [WIRED_FX_CATEGORY.BOSS_BAR]: [
         style(0, 'wiredfurni.params.variablefx.style.boss_bar.0', 'Boss bar with skulls', WIRED_FX_RENDERER.BOSS),
@@ -365,7 +392,12 @@ export interface IWiredVariableFxAppearance {
     defaultWidth: number;
 }
 
-const appearance = (colors: number[], defaultColor: number, widths: number[], defaultWidth: number): IWiredVariableFxAppearance => ({ colors, defaultColor, widths, defaultWidth });
+const appearance = (colors: number[], defaultColor: number, widths: number[], defaultWidth: number): IWiredVariableFxAppearance => ({
+    colors,
+    defaultColor,
+    widths,
+    defaultWidth
+});
 
 const BAR_WIDTHS = [W.EXTRA_SMALL, W.SMALL, W.MEDIUM, W.LARGE, W.EXTRA_LARGE];
 const STATUS_BAR_APPEARANCE = appearance([WIRED_FX_COLOR_NOT_APPLICABLE], WIRED_FX_COLOR_NOT_APPLICABLE, BAR_WIDTHS, W.MEDIUM);
@@ -414,7 +446,12 @@ export const wiredVariableFxAppearance = (category: number, styleId: number): IW
 };
 
 /** The colour and width kept when they are among the style's options, the style's defaults otherwise. */
-export const sanitizeWiredVariableFxAppearance = (category: number, styleId: number, colorId: number, widthId: number): { colorId: number; widthId: number } => {
+export const sanitizeWiredVariableFxAppearance = (
+    category: number,
+    styleId: number,
+    colorId: number,
+    widthId: number
+): { colorId: number; widthId: number } => {
     const options = wiredVariableFxAppearance(category, styleId);
 
     return {
@@ -424,12 +461,29 @@ export const sanitizeWiredVariableFxAppearance = (category: number, styleId: num
 };
 
 /** The English width names, for hotels whose texts lack AIR's `wiredfurni.params.variablefx.width.<id>`. */
-export const WIRED_FX_WIDTH_NAMES: Record<number, string> = { [-1]: 'Not applicable', 0: 'Extra small', 1: 'Small', 2: 'Medium', 3: 'Large', 4: 'Extra large', 100: 'Huge' };
+export const WIRED_FX_WIDTH_NAMES: Record<number, string> = {
+    [-1]: 'Not applicable',
+    0: 'Extra small',
+    1: 'Small',
+    2: 'Medium',
+    3: 'Large',
+    4: 'Extra large',
+    100: 'Huge'
+};
 
 /** AIR's colour label: the colour's text, with the metallic or dynamic prefix. */
 export const wiredVariableFxColorLabel = (colorId: number, localize: (key: string, fallback: string) => string): string => {
     const entry = Object.entries(WIRED_FX_COLOR).find(([, id]) => id === colorId);
-    const fallback = colorId === WIRED_FX_COLOR_NOT_APPLICABLE ? 'Not applicable' : entry ? entry[0].replace(/^DYNAMIC_/, '').replace(/_/g, ' ').toLowerCase().replace(/^./, (first) => first.toUpperCase()) : String(colorId);
+    const fallback =
+        colorId === WIRED_FX_COLOR_NOT_APPLICABLE
+            ? 'Not applicable'
+            : entry
+              ? entry[0]
+                    .replace(/^DYNAMIC_/, '')
+                    .replace(/_/g, ' ')
+                    .toLowerCase()
+                    .replace(/^./, (first) => first.toUpperCase())
+              : String(colorId);
     const name = localize(`wiredfurni.params.variablefx.color.${colorId}`, fallback);
 
     if (colorId >= 1000) return `${localize('wiredfurni.params.variablefx.color.prefix.dynamic', '[Dynamic]')} ${name}`;
@@ -509,7 +563,8 @@ export const wiredVariableFxStyle = (category: number, styleId: number): IWiredV
 };
 
 /** Levels and plain numbers have no editable range. */
-export const wiredVariableFxUsesRange = (category: number) => category !== WIRED_FX_CATEGORY.LEVELLING_PROGRESS && category !== WIRED_FX_CATEGORY.NUMBER_DISPLAY;
+export const wiredVariableFxUsesRange = (category: number) =>
+    category !== WIRED_FX_CATEGORY.LEVELLING_PROGRESS && category !== WIRED_FX_CATEGORY.NUMBER_DISPLAY;
 
 /** The renderers a style can draw with, its default first: status bars offer three bars, the rest one. */
 export const wiredVariableFxRendererOptions = (category: number, styleId: number): number[] =>
@@ -538,7 +593,8 @@ export const wiredVariableFxSegmentRenderer = (category: number, styleId: number
     return rendererId;
 };
 
-const int = (values: number[], index: number, fallback: number) => (Array.isArray(values) && index < values.length && Number.isFinite(values[index]) ? Math.trunc(values[index]) : fallback);
+const int = (values: number[], index: number, fallback: number) =>
+    Array.isArray(values) && index < values.length && Number.isFinite(values[index]) ? Math.trunc(values[index]) : fallback;
 
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 
@@ -589,7 +645,8 @@ const OFFICIAL_TARGET_GLOBAL = -10;
 export const readWiredVariableFxParams = (intData: number[], category: number): IWiredVariableFxParams => {
     const defaults = defaultWiredVariableFxParams();
     const styleCount = wiredVariableFxStyles(category).length;
-    const target = (index: number) => (int(intData, index, OFFICIAL_TARGET_USER) === OFFICIAL_TARGET_GLOBAL ? WIRED_FX_OVERRIDE_TARGET.GLOBAL : WIRED_FX_OVERRIDE_TARGET.HOLDER);
+    const target = (index: number) =>
+        int(intData, index, OFFICIAL_TARGET_USER) === OFFICIAL_TARGET_GLOBAL ? WIRED_FX_OVERRIDE_TARGET.GLOBAL : WIRED_FX_OVERRIDE_TARGET.HOLDER;
 
     return {
         source: int(intData, 0, OFFICIAL_TARGET_USER) === OFFICIAL_TARGET_FURNI ? WIRED_FX_SOURCE.FURNI : WIRED_FX_SOURCE.USER,
@@ -661,7 +718,9 @@ export const readWiredVariableFxTokens = (stringData: string): IWiredVariableFxT
 };
 
 export const writeWiredVariableFxTokens = (tokens: IWiredVariableFxTokens): string =>
-    [tokens.overrideMinToken, tokens.overrideMaxToken, tokens.audienceToken, tokens.icon].map((field) => (field ?? '').replace(/\t/g, '')).join(WIRED_FX_TOKEN_SEPARATOR);
+    [tokens.overrideMinToken, tokens.overrideMaxToken, tokens.audienceToken, tokens.icon]
+        .map((field) => (field ?? '').replace(/\t/g, ''))
+        .join(WIRED_FX_TOKEN_SEPARATOR);
 
 /** What the overlay needs of a config to size and colour a value. */
 export interface IWiredVariableFxConfigLike {
@@ -710,7 +769,12 @@ export const wiredVariableFxStackOrder = (config: IWiredVariableFxConfigLike): n
  * picked (`shownAt`, null when none did). Returns the moment it hides, or null when that does not
  * happen on its own.
  */
-export const wiredVariableFxVisibleUntil = (config: IWiredVariableFxConfigLike, shownAt: number | null, hovered: boolean, now: number): { visible: boolean; until: number | null } => {
+export const wiredVariableFxVisibleUntil = (
+    config: IWiredVariableFxConfigLike,
+    shownAt: number | null,
+    hovered: boolean,
+    now: number
+): { visible: boolean; until: number | null } => {
     if (config.showMode === WIRED_FX_SHOW_MODE.ALWAYS) return { visible: true, until: null };
 
     if (config.showOnMouseHover && hovered) return { visible: true, until: null };

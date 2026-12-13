@@ -1,14 +1,6 @@
-import {
-    CatalogPageMessageEvent,
-    CatalogPagesListEvent,
-    FrontPageItem,
-    GetCatalogIndexComposer,
-    GetCatalogPageComposer,
-    NodeData
-} from '@octane/renderer';
+import { CatalogPageMessageEvent, CatalogPagesListEvent, FrontPageItem, GetCatalogIndexComposer, GetCatalogPageComposer, NodeData } from '@octane/renderer';
 import { QueryClient, UseQueryResult } from '@tanstack/react-query';
 import { useEffect } from 'react';
-import { awaitOctaneResponse, useOctaneQuery } from '../../api/octane-query';
 import {
     CatalogPage,
     CatalogType,
@@ -22,6 +14,7 @@ import {
     PageLocalization,
     Product
 } from '../../api';
+import { awaitOctaneResponse, useOctaneQuery } from '../../api/octane-query';
 import { buildCatalogNodeTree, normalizeCatalogType } from './useCatalog.helpers';
 
 export const CATALOG_QUERY_ROOT = ['octane', 'catalog'] as const;
@@ -94,7 +87,11 @@ const defaultLookups: OfferLookups = {
  */
 const PRODUCTLESS_OFFER_LAYOUTS = ['roomads'];
 
-export const buildPurchasableOffer = (offer: ParserOffer, lookups: OfferLookups = defaultLookups, allowNoProducts: boolean = false): IPurchasableOffer | null => {
+export const buildPurchasableOffer = (
+    offer: ParserOffer,
+    lookups: OfferLookups = defaultLookups,
+    allowNoProducts: boolean = false
+): IPurchasableOffer | null => {
     const products: IProduct[] = [];
     const productData = lookups.getProductData(offer.localizationId);
 

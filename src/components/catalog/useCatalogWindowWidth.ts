@@ -40,11 +40,7 @@ const measureCatalogTabStripWidth = (shell: HTMLElement) => {
     return Math.ceil(tabsWidth + paddingX);
 };
 
-export const useCatalogWindowWidth = (
-    tabsShellRef: RefObject<HTMLElement | null>,
-    enabled: boolean,
-    ...remeasureDeps: unknown[]
-) => {
+export const useCatalogWindowWidth = (tabsShellRef: RefObject<HTMLElement | null>, enabled: boolean, ...remeasureDeps: unknown[]) => {
     const [stripWidth, setStripWidth] = useState(CATALOG_WINDOW_BASE_WIDTH);
 
     useLayoutEffect(() => {

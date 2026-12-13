@@ -89,9 +89,7 @@ export const FurniAreaMenuView: FC<{}> = () => {
                         }}
                     >
                         {item.name}
-                        {item.category === RoomObjectCategory.UNIT && (
-                            <span className="octane-furni-area-menu__type"> ({userTypeLabel(item.type)})</span>
-                        )}
+                        {item.category === RoomObjectCategory.UNIT && <span className="octane-furni-area-menu__type"> ({userTypeLabel(item.type)})</span>}
                     </BaseButton>
                 ))}
             </div>

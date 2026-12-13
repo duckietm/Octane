@@ -31,9 +31,14 @@ vi.mock('../../../../../api', () => ({
 }));
 
 vi.mock('../../../../../common', () => ({
-    AutoGrid: ({ children, columnCount: _columnCount, columnMinHeight: _columnMinHeight, columnMinWidth: _columnMinWidth, overflow: _overflow, ...props }: any) => (
-        <div {...props}>{children}</div>
-    ),
+    AutoGrid: ({
+        children,
+        columnCount: _columnCount,
+        columnMinHeight: _columnMinHeight,
+        columnMinWidth: _columnMinWidth,
+        overflow: _overflow,
+        ...props
+    }: any) => <div {...props}>{children}</div>,
     ClassicScrollAreaView: ({ children, scrollStep: _scrollStep, ...props }: any) => <div {...props}>{children}</div>,
     LayoutBadgeImageView: ({ badgeCode }: any) => <span>{badgeCode}</span>,
     LayoutGridItem: ({ children, itemActive, ...props }: any) => (
@@ -125,5 +130,4 @@ describe('catalog badge selector', () => {
         expect(purchaseOptions.extraData).toBeNull();
         expect(purchaseOptions.previewStuffData).toBeNull();
     });
-
 });

@@ -33,7 +33,14 @@ export const CameraWidgetEffectListItemView: FC<CameraWidgetEffectListItemViewPr
                     .join(' ')}
                 title={title}
             >
-                <ToggleButton type="button" className="octane-camera-effect__select" disabled={isLocked} aria-label={title} pressed={isActive} onClick={selectEffect}>
+                <ToggleButton
+                    type="button"
+                    className="octane-camera-effect__select"
+                    disabled={isLocked}
+                    aria-label={title}
+                    pressed={isActive}
+                    onClick={selectEffect}
+                >
                     {!isLocked && thumbnailUrl && <img alt="" src={thumbnailUrl} />}
                     {isLocked && (
                         <span className="octane-camera-effect__lock" aria-hidden="true">
@@ -42,7 +49,12 @@ export const CameraWidgetEffectListItemView: FC<CameraWidgetEffectListItemViewPr
                     )}
                 </ToggleButton>
                 {isActive && (
-                    <BaseButton type="button" className="octane-camera-effect__remove" aria-label={LocalizeText('camera.delete.button.text')} onClick={removeEffect}>
+                    <BaseButton
+                        type="button"
+                        className="octane-camera-effect__remove"
+                        aria-label={LocalizeText('camera.delete.button.text')}
+                        onClick={removeEffect}
+                    >
                         <FaTimes aria-hidden="true" />
                     </BaseButton>
                 )}

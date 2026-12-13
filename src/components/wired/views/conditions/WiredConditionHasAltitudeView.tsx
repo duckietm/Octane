@@ -1,14 +1,13 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Slider, Text } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 import { WiredConditionQuantifierSection } from './WiredConditionQuantifierSection';
-import { Radio } from '../../../../common/Radio';
-import { BaseButton } from '../../../../common/BaseButton';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-
 
 const MIN_ALTITUDE = 0;
 const MAX_ALTITUDE = 80;
@@ -52,10 +51,7 @@ const parseAltitude = (value: string) => {
  */
 type AltitudeVariant = 'altitude' | 'userRange' | 'furniRange' | 'furniProperty';
 
-const VARIANTS: Record<
-    AltitudeVariant,
-    { counterOnly: boolean; comparison: boolean; value: 'altitude' | 'radius' | null; users: boolean }
-> = {
+const VARIANTS: Record<AltitudeVariant, { counterOnly: boolean; comparison: boolean; value: 'altitude' | 'radius' | null; users: boolean }> = {
     // Any furni has an altitude, as in the official editor.
     altitude: { counterOnly: false, comparison: true, value: 'altitude', users: false },
     userRange: { counterOnly: false, comparison: true, value: 'radius', users: true },
@@ -81,12 +77,12 @@ interface WiredConditionHasAltitudeViewProps {
 export const WiredConditionHasAltitudeView: FC<WiredConditionHasAltitudeViewProps> = ({ variant = 'altitude' }) => {
     const spec = VARIANTS[variant];
 
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setSourceTypes'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setSourceTypes = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setSourceTypes');
     // The official has-altitude box: [altitude in hundredths, comparison], the furni in the official source slot.
     // Our range / property variants keep their own layout. The quantifier goes in its slot for every variant.
     const official = variant === 'altitude';
@@ -202,7 +198,12 @@ export const WiredConditionHasAltitudeView: FC<WiredConditionHasAltitudeViewProp
                         {[0, 1, 2].map((value) => {
                             return (
                                 <div key={value} className="flex items-center gap-1">
-                                    <Radio checked={comparison === value} id={`altitudeComparison${value}`} name="altitudeComparison" onCheckedChange={() => setComparison(value)} />
+                                    <Radio
+                                        checked={comparison === value}
+                                        id={`altitudeComparison${value}`}
+                                        name="altitudeComparison"
+                                        onCheckedChange={() => setComparison(value)}
+                                    />
                                     <Text>
                                         {spec.value === 'radius'
                                             ? localizeWithFallback(RANGE_COMPARISON_LABELS[value].key, RANGE_COMPARISON_LABELS[value].fallback)
@@ -227,7 +228,13 @@ export const WiredConditionHasAltitudeView: FC<WiredConditionHasAltitudeViewProp
                             />
                         </div>
                         <div className="flex flex-col gap-1">
-                            <Slider max={MAX_ALTITUDE} min={MIN_ALTITUDE} step={ALTITUDE_STEP} value={altitude} onChange={(event) => updateAltitude(event as number)} />
+                            <Slider
+                                max={MAX_ALTITUDE}
+                                min={MIN_ALTITUDE}
+                                step={ALTITUDE_STEP}
+                                value={altitude}
+                                onChange={(event) => updateAltitude(event as number)}
+                            />
                             <Text small>{formatAltitude(altitude)}</Text>
                         </div>
                     </>

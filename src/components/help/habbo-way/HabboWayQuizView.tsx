@@ -19,16 +19,16 @@ import {
     QUIZ_PAGE_QUESTION,
     QUIZ_PAGE_SUCCESS
 } from '../../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import declineIcon from '../../../assets/images/help/habboway/help_decline_icon.png';
 import doveOn from '../../../assets/images/help/habboway/help_habboway_dove_on.png';
 import doveQuiz from '../../../assets/images/help/habboway/help_habboway_dove_quizz.png';
 import { AirModalDialog, Radio } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { HabboWayNavButtonView, LibraryImageView } from './HabboWayPagerView';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HabboWayNavButtonView, LibraryImageView } from './HabboWayPagerView';
 import { HandheldHabboWayQuizView } from './HandheldHabboWayViews';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 
 interface HabboWayQuizViewProps {
     quiz: IQuizState;
@@ -106,13 +106,18 @@ export const HabboWayQuizView: FC<HabboWayQuizViewProps> = ({ quiz, selectAnswer
                 canPrevious={current > 0}
                 caption={caption}
                 images={{ decline: declineIcon, explanation: images.explanation }}
-                indicator={showIndicator ? { text: indicator, ratio: page === QUIZ_PAGE_QUESTION ? (current + 1) / Math.max(1, questionIds.length) : null } : null}
+                indicator={
+                    showIndicator ? { text: indicator, ratio: page === QUIZ_PAGE_QUESTION ? (current + 1) / Math.max(1, questionIds.length) : null } : null
+                }
                 indicatorImage={images.indicator}
                 kind={kind}
                 labels={{
                     previous: localizeWithFallback('habbo.way.previous.button', 'Previous'),
                     next: localizeWithFallback('habbo.way.next.button', 'Show next'),
-                    review: localizeWithFallback(quizCode === HABBO_WAY_QUIZ_CODE ? 'habbo.way.quiz.review.button' : `quiz.${quizCode}.review.button`, 'Review my results'),
+                    review: localizeWithFallback(
+                        quizCode === HABBO_WAY_QUIZ_CODE ? 'habbo.way.quiz.review.button' : `quiz.${quizCode}.review.button`,
+                        'Review my results'
+                    ),
                     exit: localizeWithFallback('habbo.way.quiz.exit.button', 'Exit'),
                     wait: localizeWithFallback(waitKey, 'You can try again in 2 hours')
                 }}
@@ -132,7 +137,10 @@ export const HabboWayQuizView: FC<HabboWayQuizViewProps> = ({ quiz, selectAnswer
                         : kind === 'failure'
                           ? {
                                 title: key('failure.results', `${correct} of ${count}`, ['correct_count', 'total_count'], [correct, count]),
-                                advice: key('failure.advice', localizeWithFallback('octane.help.have_a_look_at_your_results', 'Have a look at your results and try again later.')),
+                                advice: key(
+                                    'failure.advice',
+                                    localizeWithFallback('octane.help.have_a_look_at_your_results', 'Have a look at your results and try again later.')
+                                ),
                                 image: images.failure
                             }
                           : undefined
@@ -159,7 +167,11 @@ export const HabboWayQuizView: FC<HabboWayQuizViewProps> = ({ quiz, selectAnswer
                         <div className="octane-habboway-quiz__answers">
                             {order.map((answer) => (
                                 <label key={answer} className="octane-habboway-quiz__answer">
-                                    <Radio checked={quiz.answers[current] === answer} name="habboway-quiz-answer" onCheckedChange={() => selectAnswer(answer)} />
+                                    <Radio
+                                        checked={quiz.answers[current] === answer}
+                                        name="habboway-quiz-answer"
+                                        onCheckedChange={() => selectAnswer(answer)}
+                                    />
                                     <span>{answers[answer]}</span>
                                 </label>
                             ))}
@@ -198,7 +210,12 @@ export const HabboWayQuizView: FC<HabboWayQuizViewProps> = ({ quiz, selectAnswer
                                     [getQuizCorrectCount(questionIds, quiz.wrongQuestionIds).toString(), count]
                                 )}
                             </div>
-                            <div className="octane-habboway-quiz__result-advice">{key('failure.advice', localizeWithFallback('octane.help.have_a_look_at_your_results', 'Have a look at your results and try again later.'))}</div>
+                            <div className="octane-habboway-quiz__result-advice">
+                                {key(
+                                    'failure.advice',
+                                    localizeWithFallback('octane.help.have_a_look_at_your_results', 'Have a look at your results and try again later.')
+                                )}
+                            </div>
                             <LibraryImageView className="octane-habboway-quiz__result-image" src={images.failure} />
                         </div>
                     )}
@@ -206,7 +223,9 @@ export const HabboWayQuizView: FC<HabboWayQuizViewProps> = ({ quiz, selectAnswer
                         <div className="octane-habboway-quiz__analysis">
                             {getQuizAnalysis(quiz).map(({ questionId, answer }, index, list) => (
                                 <div key={questionId} className="octane-habboway-quiz__analysis-item">
-                                    <div className="octane-habboway-quiz__analysis-question">{localizeWithFallback(getQuizQuestionKey(quizCode, questionId), '')}</div>
+                                    <div className="octane-habboway-quiz__analysis-question">
+                                        {localizeWithFallback(getQuizQuestionKey(quizCode, questionId), '')}
+                                    </div>
                                     <div className="octane-habboway-quiz__analysis-answer">
                                         <img alt="" src={declineIcon} />
                                         <span>{localizeWithFallback(getQuizAnswerKey(quizCode, questionId, answer), '')}</span>
@@ -241,7 +260,10 @@ export const HabboWayQuizView: FC<HabboWayQuizViewProps> = ({ quiz, selectAnswer
                     {page === QUIZ_PAGE_FAILURE && (
                         <div className="octane-habboway__buttons">
                             <BaseButton className="octane-habboway__action" type="button" onClick={reviewQuiz}>
-                                {localizeWithFallback(quizCode === HABBO_WAY_QUIZ_CODE ? 'habbo.way.quiz.review.button' : `quiz.${quizCode}.review.button`, 'Review my results')}
+                                {localizeWithFallback(
+                                    quizCode === HABBO_WAY_QUIZ_CODE ? 'habbo.way.quiz.review.button' : `quiz.${quizCode}.review.button`,
+                                    'Review my results'
+                                )}
                             </BaseButton>
                             <BaseButton className="octane-habboway__action" type="button" onClick={closeQuiz}>
                                 {localizeWithFallback('habbo.way.quiz.exit.button', 'Exit')}

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { EMPTY_SOUNDBOARD_MANIFEST, mergeSoundboardManifests, missingManifestClassnames, normalizeSoundboardManifest, withFileTemplate } from './soundboardManifest';
+import {
+    EMPTY_SOUNDBOARD_MANIFEST,
+    mergeSoundboardManifests,
+    missingManifestClassnames,
+    normalizeSoundboardManifest,
+    withFileTemplate
+} from './soundboardManifest';
 import { soundboardPlayOptions } from './soundboardPresentation';
 
 const manifestOf = (...pads: Record<string, unknown>[]) =>
@@ -40,7 +46,10 @@ describe('merging the hotel manifest with the bundled one', () => {
     });
     const bundled = withFileTemplate(
         normalizeSoundboardManifest({
-            categories: [{ id: 'fx', label: 'Effects' }, { id: 'reactions', label: 'Reactions' }],
+            categories: [
+                { id: 'fx', label: 'Effects' },
+                { id: 'reactions', label: 'Reactions' }
+            ],
             soundboard: [
                 { classname: 'bong', file: 'bong.ogg' },
                 { classname: 'applauso', file: 'applauso.mp3' }
@@ -70,7 +79,13 @@ describe('merging the hotel manifest with the bundled one', () => {
 
         expect(
             missingManifestClassnames(
-                [{ classname: 'Bong' }, { classname: 'new_one' }, { classname: 'new_one' }, { classname: 'hosted', url: 'https://example.org/a.mp3' }, { classname: '' }],
+                [
+                    { classname: 'Bong' },
+                    { classname: 'new_one' },
+                    { classname: 'new_one' },
+                    { classname: 'hosted', url: 'https://example.org/a.mp3' },
+                    { classname: '' }
+                ],
                 manifest
             )
         ).toEqual(['new_one']);

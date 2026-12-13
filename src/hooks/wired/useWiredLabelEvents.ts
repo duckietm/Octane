@@ -1,13 +1,6 @@
-import {
-    RoomEngineEvent,
-    RoomId,
-    RoomObjectCategory,
-    RoomSessionEvent,
-    WiredLabelsEvent,
-    WiredLabelsUpdateEvent
-} from '@octane/renderer';
-import { useFurniRemovedEvent, useObjectRollOutEvent, useObjectRollOverEvent, useObjectSelectedEvent } from '../rooms/engine';
+import { RoomEngineEvent, RoomId, RoomObjectCategory, RoomSessionEvent, WiredLabelsEvent, WiredLabelsUpdateEvent } from '@octane/renderer';
 import { useMessageEvent, useOctaneEvent } from '../events';
+import { useFurniRemovedEvent, useObjectRollOutEvent, useObjectRollOverEvent, useObjectSelectedEvent } from '../rooms/engine';
 import { useWiredLabelStore } from './wiredLabelStore';
 
 /**

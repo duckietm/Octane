@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 const config = vi.hoisted(() => ({ values: {} as Record<string, unknown> }));
 
 vi.mock('../octane/GetConfigurationValue', () => ({
-    GetConfigurationValue: (key: string, fallback: unknown) => ((key in config.values) ? config.values[key] : fallback)
+    GetConfigurationValue: (key: string, fallback: unknown) => (key in config.values ? config.values[key] : fallback)
 }));
 
 const { FinishCameraRenderMessage, GetCameraEffectDataJson, GetCameraRenderMode } = await import('./CameraServerRender');
@@ -22,13 +22,14 @@ describe('camera server render helpers', () => {
     });
 
     it('writes the effects like AIR getEffectDataJson: lab order, int(strength * 255), frames last without alpha', () => {
-        const available = [ effect('dark_sepia', 'colormatrix'), effect('hearts_hardlight_02', 'composite'), effect('frame_gold', 'frame') ];
+        const available = [effect('dark_sepia', 'colormatrix'), effect('hearts_hardlight_02', 'composite'), effect('frame_gold', 'frame')];
 
-        expect(GetCameraEffectDataJson([
-            selected('frame_gold', 'frame', 1),
-            selected('hearts_hardlight_02', 'composite', 0.999),
-            selected('dark_sepia', 'colormatrix', 0.5)
-        ], available)).toBe('[{"name":"dark_sepia","alpha":127},{"name":"hearts_hardlight_02","alpha":254},{"name":"frame_gold"}]');
+        expect(
+            GetCameraEffectDataJson(
+                [selected('frame_gold', 'frame', 1), selected('hearts_hardlight_02', 'composite', 0.999), selected('dark_sepia', 'colormatrix', 0.5)],
+                available
+            )
+        ).toBe('[{"name":"dark_sepia","alpha":127},{"name":"hearts_hardlight_02","alpha":254},{"name":"frame_gold"}]');
         expect(GetCameraEffectDataJson([], available)).toBe('[]');
     });
 

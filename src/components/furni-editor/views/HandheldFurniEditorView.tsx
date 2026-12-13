@@ -26,7 +26,16 @@ export interface HandheldFurniEditorViewProps {
  * of the last request as a strip with its dismiss button, and the page of the tab. The search is a card list of its
  * own; the editor is the desktop's (every field, suggestion, save, delete and furnidata action) in one column.
  */
-export const HandheldFurniEditorView: FC<HandheldFurniEditorViewProps> = ({ activeTab, hasSelection, error, searchView, editView, onTab, onDismissError, onClose }) => {
+export const HandheldFurniEditorView: FC<HandheldFurniEditorViewProps> = ({
+    activeTab,
+    hasSelection,
+    error,
+    searchView,
+    editView,
+    onTab,
+    onDismissError,
+    onClose
+}) => {
     const tabs = [
         { id: 'search', label: localizeWithFallback('octane.furni_editor.search', 'Search') },
         ...(hasSelection ? [{ id: 'edit', label: localizeWithFallback('octane.furni_editor.edit', 'Edit') }] : [])

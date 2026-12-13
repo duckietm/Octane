@@ -2,8 +2,8 @@ import { CreateLinkEvent, RelationshipStatusInfoMessageParser, RequestFriendComp
 import { FC, ReactNode, useEffect, useMemo, useState } from 'react';
 import {
     ensureBadgeLeaderboardLoaded,
-    formatProfileValue,
     FriendlyTime,
+    formatProfileValue,
     getBadgesRank,
     isProfileHiddenFromViewer,
     LocalizeText,
@@ -15,15 +15,15 @@ import {
 import { badgeEmblemDefault } from '../../assets/images/leaderboard_badge';
 import { block as profileBlockIcon, level as profileLevelIcon, rooms as profileRoomsIcon } from '../../assets/images/user-profile';
 import { LayoutBadgeImageView, Text, UserIdentityView } from '../../common';
+import { BaseButton } from '../../common/BaseButton';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { ToggleButton } from '../../common/ToggleButton';
+import { Hint } from '../../common/Tooltip';
+import { useUserDataSnapshot } from '../../hooks';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { ProfileAvatarFrameView } from './ProfileAvatarFrameView';
 import { ProfileChangeNameLink } from './ProfileChangeNameLink';
 import { RelationshipsContainerView } from './RelationshipsContainerView';
-import { BaseButton } from '../../common/BaseButton';
-import { ToggleButton } from '../../common/ToggleButton';
-import { Hint } from '../../common/Tooltip';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { useUserDataSnapshot } from '../../hooks';
-import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 
 interface UserContainerViewProps {
     userProfile: UserProfileParser;
@@ -42,7 +42,17 @@ interface UserContainerViewProps {
 }
 
 export const UserContainerView: FC<UserContainerViewProps> = (props) => {
-    const { userProfile = null, userBadges = [], userRelationships = null, onOpenRooms = null, onClose = null, isBlocked = false, onToggleBlock = null, onCustomize = null, banner = null } = props;
+    const {
+        userProfile = null,
+        userBadges = [],
+        userRelationships = null,
+        onOpenRooms = null,
+        onClose = null,
+        isBlocked = false,
+        onToggleBlock = null,
+        onCustomize = null,
+        banner = null
+    } = props;
     const borderId = userProfile.borderId ?? 0;
     const avatarPose = profileAvatarPose(userProfile);
 
@@ -131,7 +141,9 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                                     </p>
                                     <p className="octane-handheld-profile__meta">
                                         {metaLabel('extendedprofile.last.login')}{' '}
-                                        {formatProfileValue(userProfile.secondsSinceLastVisit, profileHidden, (seconds) => FriendlyTime.format(seconds, '.ago', 2))}
+                                        {formatProfileValue(userProfile.secondsSinceLastVisit, profileHidden, (seconds) =>
+                                            FriendlyTime.format(seconds, '.ago', 2)
+                                        )}
                                     </p>
                                     <p className="octane-handheld-profile__meta">
                                         <b>{LocalizeText('extendedprofile.achievementscore')}</b> {userProfile.achievementPoints}
@@ -154,7 +166,9 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                             <div className="octane-handheld-profile__badges">
                                 {[0, 1, 2, 3, 4].map((index) => (
                                     <BaseButton key={index} className="octane-handheld-profile__badge-slot">
-                                        {selectedBadges[index] && <LayoutBadgeImageView badgeCode={selectedBadges[index]} highlightRarity showInfo showRarityInfo />}
+                                        {selectedBadges[index] && (
+                                            <LayoutBadgeImageView badgeCode={selectedBadges[index]} highlightRarity showInfo showRarityInfo />
+                                        )}
                                     </BaseButton>
                                 ))}
                             </div>
@@ -182,7 +196,11 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                                         </BaseButton>
                                     )}
                                     {onToggleBlock && (
-                                        <ToggleButton className={`octane-handheld-profile__action is-block${isBlocked ? ' is-active' : ''}`} pressed={isBlocked} onClick={onToggleBlock}>
+                                        <ToggleButton
+                                            className={`octane-handheld-profile__action is-block${isBlocked ? ' is-active' : ''}`}
+                                            pressed={isBlocked}
+                                            onClick={onToggleBlock}
+                                        >
                                             <img src={profileBlockIcon} alt="" draggable={false} />
                                             <span>{blockLabel}</span>
                                         </ToggleButton>
@@ -214,11 +232,17 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                         <p
                             className="octane-handheld-profile__friends-count"
                             dangerouslySetInnerHTML={{
-                                __html: SanitizeHtml(LocalizeText('extendedprofile.friends.count', ['count'], [formatProfileValue(userProfile.friendsCount, profileHidden)]))
+                                __html: SanitizeHtml(
+                                    LocalizeText('extendedprofile.friends.count', ['count'], [formatProfileValue(userProfile.friendsCount, profileHidden)])
+                                )
                             }}
                         />
                         <p className="octane-handheld-profile__section-title">{LocalizeText('extendedprofile.relstatus')}</p>
-                        {profileHidden && <p className="octane-handheld-profile__note">{localizeWithFallback('profile.full_profile_hidden', 'The full profile of this user is hidden')}</p>}
+                        {profileHidden && (
+                            <p className="octane-handheld-profile__note">
+                                {localizeWithFallback('profile.full_profile_hidden', 'The full profile of this user is hidden')}
+                            </p>
+                        )}
                         {!profileHidden && userRelationships && <RelationshipsContainerView relationships={userRelationships} onClose={onClose} />}
                         {!profileHidden && !userRelationships && <p className="octane-handheld-profile__note">{LocalizeText('generic.loading')}</p>}
                     </section>
@@ -231,15 +255,28 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
         <NativeTextTree>
             <div className={`octane-extended-profile${isBlocked ? ' is-blocked' : ''}`}>
                 {!isOwnProfile && onToggleBlock && (
-                    <Hint content={isBlocked ? localizeWithFallback('extendedprofile.unblock_player.title', 'Unblock user') : localizeWithFallback('extendedprofile.block_player.title', 'Block user')}><ToggleButton aria-label={isBlocked ? localizeWithFallback('extendedprofile.unblock_player.title', 'Unblock user') : localizeWithFallback('extendedprofile.block_player.title', 'Block user')}
-                        type="button"
-                        className={`octane-extended-profile__block-button${isBlocked ? ' is-active' : ''}`}
-                        pressed={isBlocked}
-                        onClick={onToggleBlock}
+                    <Hint
+                        content={
+                            isBlocked
+                                ? localizeWithFallback('extendedprofile.unblock_player.title', 'Unblock user')
+                                : localizeWithFallback('extendedprofile.block_player.title', 'Block user')
+                        }
                     >
-                        {/* The official extended_profile_block_icon, 16x16. */}
-                        <img src={profileBlockIcon} alt="" draggable={false} />
-                    </ToggleButton></Hint>
+                        <ToggleButton
+                            aria-label={
+                                isBlocked
+                                    ? localizeWithFallback('extendedprofile.unblock_player.title', 'Unblock user')
+                                    : localizeWithFallback('extendedprofile.block_player.title', 'Block user')
+                            }
+                            type="button"
+                            className={`octane-extended-profile__block-button${isBlocked ? ' is-active' : ''}`}
+                            pressed={isBlocked}
+                            onClick={onToggleBlock}
+                        >
+                            {/* The official extended_profile_block_icon, 16x16. */}
+                            <img src={profileBlockIcon} alt="" draggable={false} />
+                        </ToggleButton>
+                    </Hint>
                 )}
                 <div className="octane-extended-profile__top">
                     <div className="octane-extended-profile__left">
@@ -275,7 +312,9 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                                 </p>
                                 <p className="octane-extended-profile__meta">
                                     <span
-                                        dangerouslySetInnerHTML={{ __html: SanitizeHtml(LocalizeText('extendedprofile.last.login').replace(/%\w+%/g, '').trim()) }}
+                                        dangerouslySetInnerHTML={{
+                                            __html: SanitizeHtml(LocalizeText('extendedprofile.last.login').replace(/%\w+%/g, '').trim())
+                                        }}
                                     />{' '}
                                     {formatProfileValue(userProfile.secondsSinceLastVisit, profileHidden, (seconds) => FriendlyTime.format(seconds, '.ago', 2))}
                                 </p>
@@ -327,7 +366,9 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                         <div className="octane-extended-profile__badges">
                             {[0, 1, 2, 3, 4].map((index) => (
                                 <BaseButton key={index} className="octane-extended-profile__badge-slot" type="button">
-                                    {selectedBadges[index] && <LayoutBadgeImageView badgeCode={selectedBadges[index]} highlightRarity showInfo showRarityInfo />}
+                                    {selectedBadges[index] && (
+                                        <LayoutBadgeImageView badgeCode={selectedBadges[index]} highlightRarity showInfo showRarityInfo />
+                                    )}
                                 </BaseButton>
                             ))}
                         </div>
@@ -339,7 +380,9 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                         <p
                             className="text-sm leading-none"
                             dangerouslySetInnerHTML={{
-                                __html: SanitizeHtml(LocalizeText('extendedprofile.friends.count', ['count'], [formatProfileValue(userProfile.friendsCount, profileHidden)]))
+                                __html: SanitizeHtml(
+                                    LocalizeText('extendedprofile.friends.count', ['count'], [formatProfileValue(userProfile.friendsCount, profileHidden)])
+                                )
                             }}
                         />
                         <p className="octane-extended-profile__relationships-label">{LocalizeText('extendedprofile.relstatus')}</p>

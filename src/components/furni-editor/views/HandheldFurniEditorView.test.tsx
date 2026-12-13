@@ -221,7 +221,10 @@ describe('HandheldFurniEditorView', () => {
 describe('the furni editor on a phone', () => {
     it('takes the phone branch of the window and of its search', async () => {
         render(<FurniEditorView />);
-        const tracker = vi.mocked(AddLinkEventTracker).mock.calls.map(([value]) => value as ILinkEventTracker).find((value) => value.eventUrlPrefix === 'furni-editor/');
+        const tracker = vi
+            .mocked(AddLinkEventTracker)
+            .mock.calls.map(([value]) => value as ILinkEventTracker)
+            .find((value) => value.eventUrlPrefix === 'furni-editor/');
 
         await act(async () => tracker?.linkReceived('furni-editor/show'));
 

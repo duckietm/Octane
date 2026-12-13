@@ -34,7 +34,11 @@ vi.mock('../../../../api', () => ({
 vi.mock('../../../../common', () => ({
     LayoutMiniCameraView: ({ isSaving, onClose, textureReceiver }: any) => (
         <div role="dialog" aria-label="room-thumbnail-camera">
-            <button type="button" disabled={isSaving} onClick={() => textureReceiver({ id: 'texture', destroy: vi.fn() }, { x: 10, y: 20, width: 110, height: 110 })}>
+            <button
+                type="button"
+                disabled={isSaving}
+                onClick={() => textureReceiver({ id: 'texture', destroy: vi.fn() }, { x: 10, y: 20, width: 110, height: 110 })}
+            >
                 navigator.thumbeditor.save
             </button>
             <button type="button" disabled={isSaving} onClick={onClose}>

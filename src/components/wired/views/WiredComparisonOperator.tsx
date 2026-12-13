@@ -35,7 +35,7 @@ const OPTIONS: { value: number; symbol: string }[] = [
     { value: WIRED_CMP_EQUAL, symbol: '=' },
     { value: WIRED_CMP_LESS_EQUAL, symbol: '≤' },
     { value: WIRED_CMP_LESS, symbol: '<' },
-    { value: WIRED_CMP_NOT_EQUAL, symbol: '≠' },
+    { value: WIRED_CMP_NOT_EQUAL, symbol: '≠' }
 ];
 
 interface WiredComparisonOperatorProps {

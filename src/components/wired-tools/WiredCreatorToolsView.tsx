@@ -11,23 +11,31 @@ import {
 import { FC, KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     AddAnimationTickerCallback,
+    canHighlightWiredBoxesFor,
+    decodeUserVariableHolder,
+    findUserVariableHolderData,
     GetRoomObjectBounds,
     GetRoomObjectScreenLocation,
+    getWiredObjectInspectionRequest,
+    getWiredObjectInspectionValues,
     IsOwnerOfFloorFurniture,
     LocalizeText,
     localizeWithFallback,
     NotificationBubbleType,
-    canHighlightWiredBoxesFor,
-    decodeUserVariableHolder,
-    findUserVariableHolderData,
-    getWiredObjectInspectionRequest,
-    getWiredObjectInspectionValues,
     SendMessageComposer,
     toWiredInspectionAssignments,
     userVariableHolderKey,
     WiredSelectionVisualizer
 } from '../../api';
+import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { NotificationConfirmItem } from '../../api/notification/NotificationConfirmItem';
+import {
+    isPersistedWiredVariable,
+    WIRED_VARIABLE_TYPE_CREATED,
+    WIRED_VARIABLE_TYPE_INTERNAL,
+    wiredVariablePickerRows
+} from '../../api/wired/WiredVariableCatalog';
+import { WIRED_OFFICIAL_TARGET_FURNI, WIRED_OFFICIAL_TARGET_USER } from '../../api/wired/WiredVariableTargets';
 import wiredGlobalPlaceholderImage from '../../assets/images/wiredtools/wired_global_placeholder.png';
 import wiredMonitorImage from '../../assets/images/wiredtools/wired_monitor.png';
 import {
@@ -42,6 +50,9 @@ import {
     OctaneCardView,
     Text
 } from '../../common';
+import { BaseButton } from '../../common/BaseButton';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { Select } from '../../common/Select';
 import {
     useInventoryTrade,
     useNotificationActions,
@@ -56,11 +67,19 @@ import {
     WIRED_PERMANENT_VARIABLE_SET,
     WIRED_VARIABLE_HOLDERS_POLL_MS
 } from '../../hooks';
-import { isPersistedWiredVariable, WIRED_VARIABLE_TYPE_CREATED, WIRED_VARIABLE_TYPE_INTERNAL, wiredVariablePickerRows } from '../../api/wired/WiredVariableCatalog';
-import { WIRED_OFFICIAL_TARGET_FURNI, WIRED_OFFICIAL_TARGET_USER } from '../../api/wired/WiredVariableTargets';
-import { VARIABLES_TYPE_TARGET, wiredVariablePropertyRows, wiredVariableToDefinition } from './WiredVariableCatalog.helpers';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { useWiredCreatorToolsLinks } from '../../hooks/wired-tools/useWiredCreatorToolsLinks';
+import { useWiredInspectionSelection } from '../../hooks/wired-tools/useWiredInspectionSelection';
+import { useWiredMonitorFeed } from '../../hooks/wired-tools/useWiredMonitorFeed';
+import type { IWiredFurniVariableDefinition, IWiredUserVariableDefinition } from '../../hooks/wired-tools/useWiredToolsStore';
+import { useVariablesExplorerStore } from '../../state/variablesExplorer';
+import { isDerivedVariableItemId } from '../wired/views/WiredVariablePickerData';
+import { HandheldWiredInspectionTab } from './handheld/HandheldWiredInspectionTab';
+import { HandheldWiredMonitorTab } from './handheld/HandheldWiredMonitorTab';
+import { HandheldWiredToolsView } from './handheld/HandheldWiredToolsView';
+import { HandheldWiredVariablesTab } from './handheld/HandheldWiredVariablesTab';
+import { WiredArrayInspectorView, wiredArrayVariableTypeOf } from './WiredArrayInspectorView';
 import { WiredChestsTabView } from './WiredChestsTabView';
-import { WiredShareTabView } from './WiredShareTabView';
 import {
     EDITABLE_FURNI_VARIABLES,
     EDITABLE_USER_VARIABLES,
@@ -95,14 +114,27 @@ import {
     VariableTextValue,
     WiredToolsTab
 } from './WiredCreatorTools.types';
-import {
-    parseWallLocation
-} from './WiredInspectionDisplay.helpers';
-import type { IWiredFurniVariableDefinition, IWiredUserVariableDefinition } from '../../hooks/wired-tools/useWiredToolsStore';
-import { useWiredInspectionSelection } from '../../hooks/wired-tools/useWiredInspectionSelection';
-import { useWiredCreatorToolsLinks } from '../../hooks/wired-tools/useWiredCreatorToolsLinks';
-import { useWiredMonitorFeed } from '../../hooks/wired-tools/useWiredMonitorFeed';
+import { parseWallLocation } from './WiredInspectionDisplay.helpers';
 import { commitInspectionVariableEdit } from './WiredInspectionEdit';
+import type { WiredInspectionTabViewProps } from './WiredInspectionTabView';
+import { WiredInspectionTabView } from './WiredInspectionTabView';
+import { buildFurniInspectionVariables, buildRoomInspectionVariables, buildUserInspectionVariables } from './WiredInspectionVariables';
+import { wiredMenuTabKey } from './WiredMenuLinks';
+import {
+    buildMonitorHistoryRows,
+    buildMonitorInfoSections,
+    buildMonitorStats,
+    filterMonitorHistoryRows,
+    resolveMonitorErrorInfo
+} from './WiredMonitorDisplay.helpers';
+import type { WiredMonitorTabViewProps } from './WiredMonitorTabView';
+import { WiredMonitorTabView } from './WiredMonitorTabView';
+import { WiredRoomLogsView } from './WiredRoomLogsView';
+import { WiredSelfDonationView } from './WiredSelfDonationView';
+import { WiredShareTabView } from './WiredShareTabView';
+import { WiredToolsSettingsTabView } from './WiredToolsSettingsTabView';
+import { VARIABLES_TYPE_TARGET, wiredVariablePropertyRows, wiredVariableToDefinition } from './WiredVariableCatalog.helpers';
+import { WiredVariableHolderPanelView } from './WiredVariableHolderPanelView';
 import {
     availableHolderDefinitions,
     buildManagedHolderVariableEntries,
@@ -112,33 +144,10 @@ import {
     managedHolderWarningText as managedHolderWarningTextOf,
     variableManageCategoryHeader as variableManageCategoryHeaderOf
 } from './WiredVariableManage.helpers';
-import { buildMonitorHistoryRows, buildMonitorInfoSections, buildMonitorStats, filterMonitorHistoryRows, resolveMonitorErrorInfo } from './WiredMonitorDisplay.helpers';
-import { buildFurniInspectionVariables, buildRoomInspectionVariables, buildUserInspectionVariables } from './WiredInspectionVariables';
-import { WiredInspectionTabView } from './WiredInspectionTabView';
-import { WiredMonitorTabView } from './WiredMonitorTabView';
-import { WiredRoomLogsView } from './WiredRoomLogsView';
-import { WiredSelfDonationView } from './WiredSelfDonationView';
-import { WiredToolsSettingsTabView } from './WiredToolsSettingsTabView';
-import { WiredArrayInspectorView, wiredArrayVariableTypeOf } from './WiredArrayInspectorView';
 import { HOLDER_TYPE_FURNI, HOLDER_TYPE_USER, WiredHolderDescription, WiredVariableOwnersView } from './WiredVariableOwnersView';
-import { useVariablesExplorerStore } from '../../state/variablesExplorer';
-import { WiredVariableHolderPanelView } from './WiredVariableHolderPanelView';
-import { WiredVariablesTabView } from './WiredVariablesTabView';
-import { wiredMenuTabKey } from './WiredMenuLinks';
-import { useWiredCreatorToolsUiStore } from './wiredCreatorToolsUiStore';
-import { Select } from '../../common/Select';
-import { BaseButton } from '../../common/BaseButton';
-import { isDerivedVariableItemId } from '../wired/views/WiredVariablePickerData';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
-import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
-import { HandheldWiredInspectionTab } from './handheld/HandheldWiredInspectionTab';
-import { HandheldWiredMonitorTab } from './handheld/HandheldWiredMonitorTab';
-import { HandheldWiredToolsView } from './handheld/HandheldWiredToolsView';
-import { HandheldWiredVariablesTab } from './handheld/HandheldWiredVariablesTab';
-import type { WiredInspectionTabViewProps } from './WiredInspectionTabView';
-import type { WiredMonitorTabViewProps } from './WiredMonitorTabView';
 import type { WiredVariablesTabViewProps } from './WiredVariablesTabView';
+import { WiredVariablesTabView } from './WiredVariablesTabView';
+import { useWiredCreatorToolsUiStore } from './wiredCreatorToolsUiStore';
 
 /** Our variable types as the official idtype (0 made with a box, 1 internal). */
 export const WiredCreatorToolsView: FC<{}> = () => {
@@ -220,11 +229,7 @@ export const WiredCreatorToolsView: FC<{}> = () => {
     const selectedVariableKeys = useWiredCreatorToolsUiStore((s) => s.selectedVariableKeys);
     const setSelectedVariableKeys = useWiredCreatorToolsUiStore((s) => s.setSelectedVariableKeys);
     const { roomSession = null } = useRoom('roomSession');
-    const { ownUser: tradeOwnUser = null, otherUser: tradeOtherUser = null, isTrading = false } = useInventoryTrade(
-        'ownUser',
-        'otherUser',
-        'isTrading'
-    );
+    const { ownUser: tradeOwnUser = null, otherUser: tradeOtherUser = null, isTrading = false } = useInventoryTrade('ownUser', 'otherUser', 'isTrading');
     const {
         roomSettings,
         clearVariableForAllHolders,
@@ -379,7 +384,6 @@ export const WiredCreatorToolsView: FC<{}> = () => {
 
     useWiredCreatorToolsLinks({ canInspect: !!roomSettings.canInspect, refreshSelectedFurni, refreshSelectedUser, simpleAlert, setPendingVariableName });
 
-
     useEffect(() => {
         if (!isVisible || !roomSession?.roomId || !roomSettings.isLoaded || roomSettings.canInspect) return;
 
@@ -430,7 +434,10 @@ export const WiredCreatorToolsView: FC<{}> = () => {
                 return localizeWithFallback('wiredmenu.table.empty', 'Nothing to display');
         }
     }, [inspectionType]);
-    const monitorStats = useMemo<MonitorStat[]>(() => buildMonitorStats(monitorSnapshot, monitorRoomStats, !!roomSession), [roomSession, monitorRoomStats, monitorSnapshot]);
+    const monitorStats = useMemo<MonitorStat[]>(
+        () => buildMonitorStats(monitorSnapshot, monitorRoomStats, !!roomSession),
+        [roomSession, monitorRoomStats, monitorSnapshot]
+    );
     // AIR's error list (15) in the server's order, with the latest detail of each row from our monitor packet (5101).
     const monitorLogs = useMemo<MonitorLog[]>(
         () => buildMonitorLogs(monitorSnapshot.errors, monitorSnapshot.logs, globalClock),
@@ -580,7 +587,15 @@ export const WiredCreatorToolsView: FC<{}> = () => {
         ]
     );
     const globalVariables = useMemo(
-        () => buildRoomInspectionVariables({ roomSession, now: globalClock, roomEnteredAt, canEditInspection, roomCustomVariableDefinitions, inspectedRoomValues }),
+        () =>
+            buildRoomInspectionVariables({
+                roomSession,
+                now: globalClock,
+                roomEnteredAt,
+                canEditInspection,
+                roomCustomVariableDefinitions,
+                inspectedRoomValues
+            }),
         [roomSession, globalClock, roomEnteredAt, roomCustomVariableDefinitions, inspectedRoomValues, canEditInspection]
     );
     const displayedVariables = inspectionType === 'user' ? userVariables : inspectionType === 'global' ? globalVariables : furniVariables;
@@ -764,7 +779,9 @@ export const WiredCreatorToolsView: FC<{}> = () => {
                       : GetSessionDataManager().getFloorItemData(typeId);
 
                 return {
-                    categoryLabel: wallObject ? localizeWithFallback('octane.wired_tools.wall_furni', 'Wall furni') : localizeWithFallback('octane.wired_tools.floor_furni', 'Floor furni'),
+                    categoryLabel: wallObject
+                        ? localizeWithFallback('octane.wired_tools.wall_furni', 'Wall furni')
+                        : localizeWithFallback('octane.wired_tools.floor_furni', 'Floor furni'),
                     entityName: furnitureData?.name || furnitureData?.className || entityName || `#${entityId}`
                 };
             }
@@ -778,7 +795,8 @@ export const WiredCreatorToolsView: FC<{}> = () => {
         !!selectedVariableDefinition?.variableId &&
         !isStackOnlyVariable(selectedVariableDefinition) &&
         selectedVariableDefinition.variableType !== WIRED_VARIABLE_TYPE_INTERNAL &&
-        (selectedVariableDefinition.variableTarget === WIRED_OFFICIAL_TARGET_USER || selectedVariableDefinition.variableTarget === WIRED_OFFICIAL_TARGET_FURNI) &&
+        (selectedVariableDefinition.variableTarget === WIRED_OFFICIAL_TARGET_USER ||
+            selectedVariableDefinition.variableTarget === WIRED_OFFICIAL_TARGET_FURNI) &&
         !!roomSession;
     // The holders come from the server (requestHolders), polled while the highlight is on.
     const variableHolders = useWiredVariableHolders(
@@ -1027,10 +1045,7 @@ export const WiredCreatorToolsView: FC<{}> = () => {
     }, [selectedManagedHolderVariableEntry, editingManagedHolderVariableId]);
     // Manage opens on a variable made with a box (AIR allows only persisted user variables; furni and global
     // variables keep the owners window here).
-    const variableManageCanOpen =
-        !!selectedVariableDefinition?.itemId &&
-        variablesType !== 'context' &&
-        !isStackOnlyVariable(selectedVariableDefinition);
+    const variableManageCanOpen = !!selectedVariableDefinition?.itemId && variablesType !== 'context' && !isStackOnlyVariable(selectedVariableDefinition);
     // Clearing reaches holders outside the room, so only the owner of the definition box gets the
     // button; the server enforces the same rule.
     const canVariableClear =
@@ -1414,15 +1429,15 @@ export const WiredCreatorToolsView: FC<{}> = () => {
         displayedVariables,
         selectedInspectionVariableKey,
         onSelectInspectionVariable: (variable) => {
-                                    setSelectedInspectionVariableKeys((prev) => ({ ...prev, [inspectionType]: variable.key }));
-                                    beginVariableEdit(variable);
-                                },
+            setSelectedInspectionVariableKeys((prev) => ({ ...prev, [inspectionType]: variable.key }));
+            beginVariableEdit(variable);
+        },
         onCancelVariableEdit: cancelVariableEdit,
         onVariableInputKeyDown,
         onBeginVariableEdit: (variable) => {
-                                    setSelectedInspectionVariableKeys((prev) => ({ ...prev, [inspectionType]: variable.key }));
-                                    beginVariableEdit(variable);
-                                },
+            setSelectedInspectionVariableKeys((prev) => ({ ...prev, [inspectionType]: variable.key }));
+            beginVariableEdit(variable);
+        },
         selectedInspectionGiveDefinition,
         onSelectGiveVariable: setInspectionGiveVariableItemId,
         availableInspectionDefinitions,
@@ -1445,10 +1460,10 @@ export const WiredCreatorToolsView: FC<{}> = () => {
         canVariableClear,
         onClearVariable: confirmClearVariable,
         onOpenManagePanel: () => {
-                                    requestUserVariables();
-                                    setSelectedManagedVariableEntry(null);
-                                    setIsVariableManageOpen(true);
-                                },
+            requestUserVariables();
+            setSelectedManagedVariableEntry(null);
+            setIsVariableManageOpen(true);
+        },
         arrayInspectorCanOpen: !!selectedVariableDefinition?.itemId,
         onOpenArrayInspector: () => setIsArrayInspectorOpen(true),
         selectedVariableProperties,
@@ -1505,12 +1520,20 @@ export const WiredCreatorToolsView: FC<{}> = () => {
                                 </>
                             )}
                             {variablesType === 'global' && (
-                                <img alt={localizeWithFallback('octane.wired_tools.global_placeholder', 'Global placeholder')} className="max-w-full max-h-full object-contain p-3" src={wiredGlobalPlaceholderImage} />
+                                <img
+                                    alt={localizeWithFallback('octane.wired_tools.global_placeholder', 'Global placeholder')}
+                                    className="max-w-full max-h-full object-contain p-3"
+                                    src={wiredGlobalPlaceholderImage}
+                                />
                             )}
                         </>
                     }
                     infoLines={managedHolderInfoLines}
-                    variablesTitle={variablesType === 'global' ? localizeWithFallback('octane.wired_tools.room_variables', 'Room variables:') : localizeWithFallback('octane.wired_tools.assigned_variables', 'Assigned variables:')}
+                    variablesTitle={
+                        variablesType === 'global'
+                            ? localizeWithFallback('octane.wired_tools.room_variables', 'Room variables:')
+                            : localizeWithFallback('octane.wired_tools.assigned_variables', 'Assigned variables:')
+                    }
                     entries={managedHolderVariableEntries.map((entry) => ({
                         id: String(entry.variableItemId),
                         name: entry.name,
@@ -1625,7 +1648,11 @@ export const WiredCreatorToolsView: FC<{}> = () => {
                                     />
                                 )}
                                 {activeTab === 'inspection' && (
-                                    <HandheldWiredInspectionTab {...inspectionTabProps} onCommitVariableEdit={commitVariableEdit} onStartPicking={startPicking} />
+                                    <HandheldWiredInspectionTab
+                                        {...inspectionTabProps}
+                                        onCommitVariableEdit={commitVariableEdit}
+                                        onStartPicking={startPicking}
+                                    />
                                 )}
                                 {activeTab === 'variables' && <HandheldWiredVariablesTab {...variablesTabProps} />}
                                 {activeTab === 'settings' && <WiredToolsSettingsTabView onOpenSelfDonation={() => setIsSelfDonationOpen(true)} />}
@@ -1666,14 +1693,18 @@ export const WiredCreatorToolsView: FC<{}> = () => {
                         ))}
                     </div>
                 )}
-                <OctaneCardView handheldScale={HANDHELD_MIN_FRAME_SCALE}
+                <OctaneCardView
+                    handheldScale={HANDHELD_MIN_FRAME_SCALE}
                     handheldPeek={{ label: localizeWithFallback('wiredmenu.title', 'Wired Creator Tools (:wired)') }}
                     className="octane-wired-menu min-w-[520px] max-w-[520px]"
                     theme="primary-slim"
                     uniqueKey="wired-creator-tools"
                     windowPosition={DraggableWindowPosition.TOP_LEFT}
                 >
-                    <OctaneCardHeaderView headerText={localizeWithFallback('wiredmenu.title', 'Wired Creator Tools (:wired)')} onCloseClick={() => setIsVisible(false)} />
+                    <OctaneCardHeaderView
+                        headerText={localizeWithFallback('wiredmenu.title', 'Wired Creator Tools (:wired)')}
+                        onCloseClick={() => setIsVisible(false)}
+                    />
                     <OctaneCardTabsView justifyContent="start">
                         {TABS.map((tab) => (
                             <OctaneCardTabsItemView key={tab.key} isActive={activeTab === tab.key} onClick={() => setActiveTab(tab.key)}>
@@ -1682,22 +1713,17 @@ export const WiredCreatorToolsView: FC<{}> = () => {
                         ))}
                     </OctaneCardTabsView>
                     <OctaneCardContentView className="text-black bg-[#e9e6d9]" gap={3}>
-                        {activeTab === 'monitor' && (
-                            <WiredMonitorTabView {...monitorTabProps} />
-                        )}
-                        {activeTab === 'inspection' && (
-                            <WiredInspectionTabView {...inspectionTabProps} />
-                        )}
-                        {activeTab === 'variables' && (
-                            <WiredVariablesTabView {...variablesTabProps} />
-                        )}
+                        {activeTab === 'monitor' && <WiredMonitorTabView {...monitorTabProps} />}
+                        {activeTab === 'inspection' && <WiredInspectionTabView {...inspectionTabProps} />}
+                        {activeTab === 'variables' && <WiredVariablesTabView {...variablesTabProps} />}
                         {activeTab === 'settings' && <WiredToolsSettingsTabView onOpenSelfDonation={() => setIsSelfDonationOpen(true)} />}
                         {activeTab === 'chests' && <WiredChestsTabView />}
                         {activeTab === 'share' && <WiredShareTabView />}
                     </OctaneCardContentView>
                 </OctaneCardView>
                 {isMonitorHistoryOpen && (
-                    <OctaneCardView handheldScale={HANDHELD_MIN_FRAME_SCALE}
+                    <OctaneCardView
+                        handheldScale={HANDHELD_MIN_FRAME_SCALE}
                         className="octane-wired-menu min-w-[760px] max-w-[760px] max-h-[520px]"
                         theme="primary-slim"
                         uniqueKey="wired-monitor-history"
@@ -1705,7 +1731,10 @@ export const WiredCreatorToolsView: FC<{}> = () => {
                         offsetLeft={560}
                         offsetTop={40}
                     >
-                        <OctaneCardHeaderView headerText={localizeWithFallback('wiredmenu.monitor.history.title', 'Wired Monitor Logs')} onCloseClick={() => setIsMonitorHistoryOpen(false)} />
+                        <OctaneCardHeaderView
+                            headerText={localizeWithFallback('wiredmenu.monitor.history.title', 'Wired Monitor Logs')}
+                            onCloseClick={() => setIsMonitorHistoryOpen(false)}
+                        />
                         <OctaneCardContentView className="text-black bg-[#f4efe3] p-3 flex flex-col gap-3" overflow="hidden">
                             <div className="flex flex-wrap items-center gap-2 text-[12px]">
                                 <span className="text-[#555]">{localizeWithFallback('octane.wired_tools.severity', 'Severity:')}</span>
@@ -1747,7 +1776,10 @@ export const WiredCreatorToolsView: FC<{}> = () => {
                                         {!filteredMonitorHistoryRows.length && (
                                             <tr>
                                                 <td className="px-2 py-3 text-center text-[#8b8678]" colSpan={5}>
-                                                    {localizeWithFallback('octane.wired_tools.no_log_history_for_the_current', 'No log history for the current filters')}
+                                                    {localizeWithFallback(
+                                                        'octane.wired_tools.no_log_history_for_the_current',
+                                                        'No log history for the current filters'
+                                                    )}
                                                 </td>
                                             </tr>
                                         )}
@@ -1779,7 +1811,8 @@ export const WiredCreatorToolsView: FC<{}> = () => {
                     </OctaneCardView>
                 )}
                 {isMonitorInfoOpen && (
-                    <OctaneCardView handheldScale={HANDHELD_MIN_FRAME_SCALE}
+                    <OctaneCardView
+                        handheldScale={HANDHELD_MIN_FRAME_SCALE}
                         className="octane-wired-menu min-w-[560px] max-w-[560px] max-h-[520px]"
                         theme="primary-slim"
                         uniqueKey="wired-monitor-info"
@@ -1787,7 +1820,10 @@ export const WiredCreatorToolsView: FC<{}> = () => {
                         offsetLeft={610}
                         offsetTop={80}
                     >
-                        <OctaneCardHeaderView headerText={localizeWithFallback('wiredmenu.monitor.info.title', 'Wired Monitor Information')} onCloseClick={() => setIsMonitorInfoOpen(false)} />
+                        <OctaneCardHeaderView
+                            headerText={localizeWithFallback('wiredmenu.monitor.info.title', 'Wired Monitor Information')}
+                            onCloseClick={() => setIsMonitorInfoOpen(false)}
+                        />
                         <OctaneCardContentView className="text-black bg-[#f4efe3] p-4 flex flex-col gap-4 overflow-y-auto">
                             {monitorInfoSections.map((section) => (
                                 <div key={section.title} className="flex flex-col gap-1">
@@ -1802,7 +1838,8 @@ export const WiredCreatorToolsView: FC<{}> = () => {
                 )}
                 {roomWindows}
                 {!!selectedMonitorErrorInfo && (
-                    <OctaneCardView handheldScale={HANDHELD_MIN_FRAME_SCALE}
+                    <OctaneCardView
+                        handheldScale={HANDHELD_MIN_FRAME_SCALE}
                         className="octane-wired-menu min-w-[470px] max-w-[470px] max-h-[500px]"
                         theme="primary-slim"
                         uniqueKey="wired-monitor-error-info"
@@ -1841,12 +1878,14 @@ export const WiredCreatorToolsView: FC<{}> = () => {
                                     )}
                                     {!!selectedMonitorLogDetails.latest && (
                                         <Text>
-                                            <b>{localizeWithFallback('octane.wired_tools.latest_occurrence', 'Latest occurrence:')}</b> {selectedMonitorLogDetails.latest}
+                                            <b>{localizeWithFallback('octane.wired_tools.latest_occurrence', 'Latest occurrence:')}</b>{' '}
+                                            {selectedMonitorLogDetails.latest}
                                         </Text>
                                     )}
                                     {!!selectedMonitorLogDetails.occurredAt && (
                                         <Text>
-                                            <b>{localizeWithFallback('octane.wired_tools.occurred_at_2', 'Occurred at:')}</b> {selectedMonitorLogDetails.occurredAt}
+                                            <b>{localizeWithFallback('octane.wired_tools.occurred_at_2', 'Occurred at:')}</b>{' '}
+                                            {selectedMonitorLogDetails.occurredAt}
                                         </Text>
                                     )}
                                 </div>

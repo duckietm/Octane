@@ -1,12 +1,12 @@
 import { FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Slider, Text } from '../../../../common';
-import { useWired } from '../../../../hooks';
-import { WiredSourcesSelector } from '../WiredSourcesSelector';
-import { slotFurniSource } from '../WiredSourceSlots';
-import { WiredActionBaseView } from './WiredActionBaseView';
-import { Radio } from '../../../../common/Radio';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
+import { useWired } from '../../../../hooks';
+import { slotFurniSource } from '../WiredSourceSlots';
+import { WiredSourcesSelector } from '../WiredSourcesSelector';
+import { WiredActionBaseView } from './WiredActionBaseView';
 
 const MIN_ALTITUDE = 0;
 /** AIR's slider runs to 80.00 (8000 hundredths); the server lets this box's moves go above the build ceiling. */
@@ -52,12 +52,12 @@ const normalizeOperator = (value: number) => {
 };
 
 export const WiredActionSetAltitudeView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setSourceTypes'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setSourceTypes = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setSourceTypes');
 
     const [operator, setOperator] = useState(2);
     const [furniSource, setFurniSource] = useState<number>(() => slotFurniSource(trigger));
@@ -128,7 +128,12 @@ export const WiredActionSetAltitudeView: FC<{}> = () => {
                     {OPERATOR_OPTIONS.map((option) => {
                         return (
                             <div key={option.value} className="flex items-center gap-1">
-                                <Radio checked={operator === option.value} id={`setAltitudeOperator${option.value}`} name="setAltitudeOperator" onCheckedChange={() => setOperator(option.value)} />
+                                <Radio
+                                    checked={operator === option.value}
+                                    id={`setAltitudeOperator${option.value}`}
+                                    name="setAltitudeOperator"
+                                    onCheckedChange={() => setOperator(option.value)}
+                                />
                                 <Text>{LocalizeText(option.label)}</Text>
                             </div>
                         );

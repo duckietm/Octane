@@ -11,7 +11,9 @@ describe('trading text (inventory_trading, inventory_trading_wired, inventory_tr
 
         expect(body).toContain('font-family: HabboAirUbuntu, UbuntuRegular, sans-serif');
         expect(body).toContain('font-size: 12px');
-        expect(css).toMatch(/@layer base \{[^@]*\.octane-inventory-body\.is-trade :where\(\*\):not\(svg, svg \*\)[^}]*font-family: HabboAirUbuntu, UbuntuRegular, sans-serif !important/);
+        expect(css).toMatch(
+            /@layer base \{[^@]*\.octane-inventory-body\.is-trade :where\(\*\):not\(svg, svg \*\)[^}]*font-family: HabboAirUbuntu, UbuntuRegular, sans-serif !important/
+        );
     });
 
     it('draws the buttons as button_shiny_regular and the user names bold', () => {
@@ -31,7 +33,9 @@ describe('trading text (inventory_trading, inventory_trading_wired, inventory_tr
     it('skins accept and cancel as the grey shiny button, the cancel never red', () => {
         const view = readFileSync(join(process.cwd(), 'src/components/inventory/views/furniture/InventoryTradeView.tsx'), 'utf8');
 
-        expect(css).toMatch(/\.octane-wired-trade-cancel\)\.habbo-btn-secondary,\s*\.octane-trade-name-scam-body \.octane-trade-button\.habbo-btn-secondary \{[^}]*border-image-source: var\(--habbo-skin-shiny\) !important;[^}]*color: #000000 !important/);
+        expect(css).toMatch(
+            /\.octane-wired-trade-cancel\)\.habbo-btn-secondary,\s*\.octane-trade-name-scam-body \.octane-trade-button\.habbo-btn-secondary \{[^}]*border-image-source: var\(--habbo-skin-shiny\) !important;[^}]*color: #000000 !important/
+        );
         expect(view).not.toMatch(/octane-trade-button" variant="danger"/);
     });
 });

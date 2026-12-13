@@ -21,7 +21,9 @@ describe('discord settings text (AIR conventions)', () => {
     });
 
     it('draws the server links as the grey button_thick with black text', () => {
-        expect(css).toMatch(/\.discord-settings-server-link \{[^}]*border-image-source: var\(--habbo-skin-shiny-thick\) !important;[^}]*color: #000000;[^}]*font-size: 12px;[^}]*font-weight: 700/);
+        expect(css).toMatch(
+            /\.discord-settings-server-link \{[^}]*border-image-source: var\(--habbo-skin-shiny-thick\) !important;[^}]*color: #000000;[^}]*font-size: 12px;[^}]*font-weight: 700/
+        );
         expect(view).not.toContain('bg-[#5865F2] px-3 py-2 text-white');
     });
 });

@@ -1,13 +1,13 @@
 import { FC } from 'react';
 import { FaArrowCircleRight } from 'react-icons/fa';
-import { CreateLinkEvent, localizeWithFallback, LocalizeText } from '../../../api';
+import { CreateLinkEvent, LocalizeText, localizeWithFallback } from '../../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../common';
-import { useHelp } from '../../../hooks';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { useHelp } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldSanctionLine, HandheldSanctionStatusView } from './HandheldHelpStatusViews';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 
 const SERVER_DATE = /^\w{3} (\w{3}) (\d{1,2}) (\d{2}:\d{2}:\d{2}) [A-Z]{2,5} (\d{4})$/;
 
@@ -59,7 +59,8 @@ export const SanctionSatusView: FC<{}> = (props) => {
 
         if (empty) lines.push({ text: LocalizeText('help.sanction.current.none'), look: 'strong' });
         else {
-            if (sanctionInfo.probationHoursLeft > 0 || sanctionInfo.isSanctionActive) lines.push({ text: LocalizeText('help.sanction.probation.reminder'), look: 'strong' });
+            if (sanctionInfo.probationHoursLeft > 0 || sanctionInfo.isSanctionActive)
+                lines.push({ text: LocalizeText('help.sanction.probation.reminder'), look: 'strong' });
             lines.push({
                 text: `${LocalizeText('help.sanction.last.sanction')} ${sanctionLocalization('current', sanctionInfo.sanctionName, sanctionInfo.sanctionLengthHours)}`,
                 look: sanctionInfo.isSanctionNew ? 'alert' : 'strong'
@@ -87,7 +88,11 @@ export const SanctionSatusView: FC<{}> = (props) => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} className="octane-help octane-sanction-info min-w-0 w-[min(450px,calc(100vw-16px))] max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]" theme="primary-slim">
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                className="octane-help octane-sanction-info min-w-0 w-[min(450px,calc(100vw-16px))] max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]"
+                theme="primary-slim"
+            >
                 <OctaneCardHeaderView headerText={LocalizeText('help.sanction.info.title')} onCloseClick={() => setSanctionInfo(null)} />
                 <OctaneCardContentView className="text-black">
                     <div className="flex min-h-[170px] flex-col">

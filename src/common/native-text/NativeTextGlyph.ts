@@ -1,4 +1,7 @@
 /** Reading a glyph (imp1), flattening its outline and deriving the pixel setup it is drawn with. */
+
+import { air32DistanceToMask, isArray, isFiniteNumber, isSafeInteger, roundTiesEven } from './NativeTextMath';
+import { rasterizeAdfDistances } from './NativeTextRaster';
 import type {
     AdvancedSetupOptions,
     AlignmentZoneAxis,
@@ -12,9 +15,6 @@ import type {
     RawNativeProfile,
     TextColor
 } from './NativeTextTypes';
-import { air32DistanceToMask, isArray, isFiniteNumber, isSafeInteger, roundTiesEven } from './NativeTextMath';
-import { rasterizeAdfDistances } from './NativeTextRaster';
-
 
 export type AdvancedPixelSetup = ReturnType<typeof deriveAdvancedPixelSetup>;
 export function reduceLcdColor(red: number, green: number, blue: number, amount = 0.5) {
@@ -46,7 +46,7 @@ export function normalizeRgb(color: TextColor): [number, number, number] {
 var float32BitsView = new DataView(new ArrayBuffer(4));
 export function float32Bits(value: number) {
     if (!isFiniteNumber(value)) throw new TypeError('value must be finite');
-    return float32BitsView.setFloat32(0, value, !0), float32BitsView.getUint32(0, !0);
+    return (float32BitsView.setFloat32(0, value, !0), float32BitsView.getUint32(0, !0));
 }
 export function air32TransformAndFlattenImp1(glyph: Imp1Glyph, matrix: readonly number[]) {
     if (!glyph || !isArray(glyph.commands)) throw new TypeError('imp1 must be a parsed IMP1 glyph');
@@ -384,7 +384,7 @@ export function setupStandardAlignmentZoneAxis({ pen, scale, normalizedEm, refer
 }
 var float32ValueView = new DataView(new ArrayBuffer(4));
 export function float32FromBits(bits: number) {
-    return float32ValueView.setUint32(0, bits >>> 0, !0), float32ValueView.getFloat32(0, !0);
+    return (float32ValueView.setUint32(0, bits >>> 0, !0), float32ValueView.getFloat32(0, !0));
 }
 export function air32GlyphRasterKey(glyphId: number, setup: AdvancedPixelSetup, extra: number[] = []) {
     if (!isSafeInteger(glyphId)) throw new TypeError('glyphId must be a safe integer');

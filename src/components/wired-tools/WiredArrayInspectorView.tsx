@@ -1,17 +1,22 @@
-import { IWiredArrayInspectionData, WiredArrayInspectionDataEvent, WiredArrayInspectionRequestComposer, WiredArrayInspectionUpdateComposer } from '@octane/renderer';
+import {
+    IWiredArrayInspectionData,
+    WiredArrayInspectionDataEvent,
+    WiredArrayInspectionRequestComposer,
+    WiredArrayInspectionUpdateComposer
+} from '@octane/renderer';
 import { useEffect, useMemo, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer, wiredArrayFieldsOf } from '../../api';
+import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { Button, DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../common';
+import { BaseButton } from '../../common/BaseButton';
+import { NumberInput } from '../../common/NumberInput';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useMessageEvent } from '../../hooks';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { useWiredPageRequests } from '../../hooks/wired-tools/useWiredPageRequests';
+import { HandheldWiredButton, HandheldWiredCard, HandheldWiredField, HandheldWiredPage, HandheldWiredPair } from './handheld/HandheldWiredParts';
 import { WiredPagedTable, WiredTableCell, WiredTableColumn } from './WiredPagedTable';
 import { NO_PAGE } from './WiredPaging.helpers';
-import { NumberInput } from '../../common/NumberInput';
-import { BaseButton } from '../../common/BaseButton';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
-import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
-import { HandheldWiredButton, HandheldWiredCard, HandheldWiredField, HandheldWiredPage, HandheldWiredPair } from './handheld/HandheldWiredParts';
 
 export const WIRED_ARRAY_INSPECTOR_PAGE_SIZE = 25;
 const REQUEST_PAGE_RATELIMIT = 300;
@@ -169,14 +174,20 @@ export const WiredArrayInspectorView = (props: WiredArrayInspectorViewProps) => 
         return (
             <HandheldWiredPage
                 actions={
-                    <HandheldWiredButton onClick={() => requests.refresh()}>{localizeWithFallback('wiredmenu.variable_management.refresh', 'Refresh')}</HandheldWiredButton>
+                    <HandheldWiredButton onClick={() => requests.refresh()}>
+                        {localizeWithFallback('wiredmenu.variable_management.refresh', 'Refresh')}
+                    </HandheldWiredButton>
                 }
                 title={localizeWithFallback('wiredmenu.arrays.title', 'Array contents')}
                 uniqueKey="wired-array-inspector"
                 onClose={onClose}
                 aside={
                     <HandheldWiredCard>
-                        <HandheldWiredPair label={localizeWithFallback('wiredmenu.variable_management.variable_name', 'Variable name:')} value={variableName} valueClassName="is-strong" />
+                        <HandheldWiredPair
+                            label={localizeWithFallback('wiredmenu.variable_management.variable_name', 'Variable name:')}
+                            value={variableName}
+                            valueClassName="is-strong"
+                        />
                         {!!data && <p className="octane-handheld-wired__text">{summary}</p>}
                         <HandheldWiredField label={localizeWithFallback('wiredmenu.arrays.owner', 'Owner id')}>
                             <div className="octane-handheld-wired__inline">
@@ -192,7 +203,9 @@ export const WiredArrayInspectorView = (props: WiredArrayInspectorViewProps) => 
                                 </HandheldWiredButton>
                             </div>
                         </HandheldWiredField>
-                        <p className="octane-handheld-wired__muted">{localizeWithFallback('wiredmenu.arrays.owner.hint', 'Room arrays ignore this. Press Enter to load.')}</p>
+                        <p className="octane-handheld-wired__muted">
+                            {localizeWithFallback('wiredmenu.arrays.owner.hint', 'Room arrays ignore this. Press Enter to load.')}
+                        </p>
                         {!!data && !data.hasArray && (
                             <p className="octane-handheld-wired__text">
                                 {localizeWithFallback('wiredmenu.arrays.not_array', 'That variable is not an array, or this owner has no value for it yet.')}
@@ -218,7 +231,8 @@ export const WiredArrayInspectorView = (props: WiredArrayInspectorViewProps) => 
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_MIN_FRAME_SCALE}
+            <OctaneCardView
+                handheldScale={HANDHELD_MIN_FRAME_SCALE}
                 className="octane-wired-menu min-w-[620px] max-w-[620px] max-h-[620px]"
                 theme="primary-slim"
                 uniqueKey="wired-array-inspector"
@@ -242,20 +256,27 @@ export const WiredArrayInspectorView = (props: WiredArrayInspectorViewProps) => 
 
                     <label className="flex items-center gap-2 text-[12px]">
                         <Text>{localizeWithFallback('wiredmenu.arrays.owner', 'Owner id')}:</Text>
-                        <NumberInput className="w-[110px] rounded border border-[#b8b2a4] bg-white px-2 py-[2px] text-[12px]" value={ownerInput} onChange={(event) => setOwnerInput(event.target.value)} onKeyDown={(event) => {
+                        <NumberInput
+                            className="w-[110px] rounded border border-[#b8b2a4] bg-white px-2 py-[2px] text-[12px]"
+                            value={ownerInput}
+                            onChange={(event) => setOwnerInput(event.target.value)}
+                            onKeyDown={(event) => {
                                 if (event.key !== 'Enter') return;
 
                                 const parsed = parseInt(ownerInput.trim(), 10);
 
                                 setOwnerId(Number.isFinite(parsed) ? parsed : 0);
-                            }} />
+                            }}
+                        />
                         <Text small className="text-black/60">
                             {localizeWithFallback('wiredmenu.arrays.owner.hint', 'Room arrays ignore this. Press Enter to load.')}
                         </Text>
                     </label>
 
                     {!!data && !data.hasArray && (
-                        <Text>{localizeWithFallback('wiredmenu.arrays.not_array', 'That variable is not an array, or this owner has no value for it yet.')}</Text>
+                        <Text>
+                            {localizeWithFallback('wiredmenu.arrays.not_array', 'That variable is not an array, or this owner has no value for it yet.')}
+                        </Text>
                     )}
 
                     <WiredPagedTable

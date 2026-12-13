@@ -4,18 +4,18 @@ import {
     filterHousekeepingPermissionRows,
     HOUSEKEEPING_PERMISSIONS_LIST,
     HousekeepingApi,
-    housekeepingFailureKey,
     HousekeepingMatrixRank,
     HousekeepingPermissionMatrix,
+    housekeepingFailureKey,
     LocalizeText,
     readHousekeepingPermissionMatrix
 } from '../../../../api';
+import { Checkbox } from '../../../../common/Checkbox';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Select } from '../../../../common/Select';
 import { useHousekeeping, useHousekeepingConfirm } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HOUSEKEEPING_INPUT_CLASS, HousekeepingButton, HousekeepingEmptyState, HousekeepingPill, HousekeepingSection } from '../common/HousekeepingParts';
-import { Checkbox } from '../../../../common/Checkbox';
-import { Select } from '../../../../common/Select';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 /**
  * Every permission against every rank. A cell saves on change and the server reloads the
@@ -141,7 +141,12 @@ export const HousekeepingPermissionsTab: FC = () => {
                                                     <span>{rank.name || `#${rank.id}`}</span>
                                                 </span>
                                                 {row.max <= 1 ? (
-                                                    <Checkbox aria-label={label} checked={value > 0} disabled={disabled} onCheckedChange={(nextChecked) => change(row.key, rank, rankIndex, value, nextChecked ? 1 : 0)} />
+                                                    <Checkbox
+                                                        aria-label={label}
+                                                        checked={value > 0}
+                                                        disabled={disabled}
+                                                        onCheckedChange={(nextChecked) => change(row.key, rank, rankIndex, value, nextChecked ? 1 : 0)}
+                                                    />
                                                 ) : (
                                                     <Select
                                                         aria-label={label}
@@ -206,7 +211,12 @@ export const HousekeepingPermissionsTab: FC = () => {
                                             return (
                                                 <td key={rank.id} className={`px-1 py-0.5 text-center ${rank.own ? 'bg-amber-50/60' : ''}`}>
                                                     {row.max <= 1 ? (
-                                                        <Checkbox aria-label={label} checked={value > 0} disabled={disabled} onCheckedChange={(nextChecked) => change(row.key, rank, rankIndex, value, nextChecked ? 1 : 0)} />
+                                                        <Checkbox
+                                                            aria-label={label}
+                                                            checked={value > 0}
+                                                            disabled={disabled}
+                                                            onCheckedChange={(nextChecked) => change(row.key, rank, rankIndex, value, nextChecked ? 1 : 0)}
+                                                        />
                                                     ) : (
                                                         <Select
                                                             aria-label={label}

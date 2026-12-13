@@ -11,13 +11,12 @@ export const POINTER_SOURCE_GLOBAL = -10;
 export const POINTER_SOURCE_CONTEXT = -20;
 
 /** The header source type selector's choices, in AIR's order. */
-export const POINTER_SOURCE_TYPES = [ POINTER_SOURCE_FURNI, POINTER_SOURCE_USER, POINTER_SOURCE_GLOBAL, POINTER_SOURCE_CONTEXT ] as const;
+export const POINTER_SOURCE_TYPES = [POINTER_SOURCE_FURNI, POINTER_SOURCE_USER, POINTER_SOURCE_GLOBAL, POINTER_SOURCE_CONTEXT] as const;
 
 export const normalizePointerSourceType = (value: number): number =>
     (POINTER_SOURCE_TYPES as readonly number[]).includes(value) ? value : POINTER_SOURCE_FURNI;
 
-export interface IPointerAccessorCandidate
-{
+export interface IPointerAccessorCandidate {
     itemId: number;
     hasValue: boolean;
     requiresExecutionContext?: boolean;
@@ -30,18 +29,21 @@ export interface IPointerAccessorCandidate
  * (so no pointer, and no array either, which holds no single box id).
  */
 export const isPointerAccessorCandidate = (definition: IPointerAccessorCandidate): boolean =>
-    !!definition && definition.itemId > 0 && !!definition.hasValue && !definition.requiresExecutionContext && definition.valueShape !== 'array' && !definition.unavailable;
+    !!definition &&
+    definition.itemId > 0 &&
+    !!definition.hasValue &&
+    !definition.requiresExecutionContext &&
+    definition.valueShape !== 'array' &&
+    !definition.unavailable;
 
-export interface IPointerEditorState
-{
+export interface IPointerEditorState {
     sourceType: number;
     name: string;
     accessorId: number;
 }
 
 /** The editor state from a definition's ints, string and variable ids. */
-export const readPointerEditor = (intData: number[], stringData: string, variableIds: string[]): IPointerEditorState =>
-{
+export const readPointerEditor = (intData: number[], stringData: string, variableIds: string[]): IPointerEditorState => {
     const accessor = parseInt((variableIds?.[0] ?? '').replace(/^custom:/, ''), 10);
 
     return {
@@ -53,7 +55,7 @@ export const readPointerEditor = (intData: number[], stringData: string, variabl
 
 /** What the editor saves: AIR's readIntParamsFromForm, readStringParamFromForm and readVariableIdsFromForm. */
 export const writePointerEditor = (state: IPointerEditorState) => ({
-    intParams: [ normalizePointerSourceType(state.sourceType) ],
+    intParams: [normalizePointerSourceType(state.sourceType)],
     stringParam: state.name ?? '',
-    variableIds: state.accessorId > 0 ? [ String(state.accessorId) ] : []
+    variableIds: state.accessorId > 0 ? [String(state.accessorId)] : []
 });

@@ -3,7 +3,12 @@ import { createPortal } from 'react-dom';
 import { BaseButton } from '../../common/BaseButton';
 
 /** A window of its own for the editor's forms, over the Reward Track window, closed by the X or a click outside. */
-export const RewardTrackAdminModalView: FC<{ title: ReactNode; width?: number; onClose: () => void; children?: ReactNode }> = ({ title, width = 560, onClose, children = null }) => {
+export const RewardTrackAdminModalView: FC<{ title: ReactNode; width?: number; onClose: () => void; children?: ReactNode }> = ({
+    title,
+    width = 560,
+    onClose,
+    children = null
+}) => {
     const onCloseMouseDown = (event: MouseEvent<HTMLElement>) => {
         event.stopPropagation();
         event.nativeEvent.stopImmediatePropagation();

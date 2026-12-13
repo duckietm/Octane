@@ -1,10 +1,10 @@
 import { FC, useCallback, useEffect, useState } from 'react';
 import { LocalizeText } from '../../../../api';
 import { Text } from '../../../../common';
-import { useWired } from '../../../../hooks';
-import { WiredSelectorBaseView } from './WiredSelectorBaseView';
 import { Checkbox } from '../../../../common/Checkbox';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { useWired } from '../../../../hooks';
+import { WiredSelectorBaseView } from './WiredSelectorBaseView';
 
 const USER_TYPES = [1, 2, 4];
 
@@ -33,12 +33,15 @@ export const WiredSelectorUsersByTypeView: FC<{}> = () => {
                         <Text bold>{LocalizeText('wiredfurni.params.usertype')}</Text>
                         {USER_TYPES.map((value) => (
                             <label key={value} className="flex items-center gap-1">
-                                <Checkbox checked={(userType & value) !== 0} name="usersByTypeSelector" onCheckedChange={() => setUserType((current) => current ^ value)} />
+                                <Checkbox
+                                    checked={(userType & value) !== 0}
+                                    name="usersByTypeSelector"
+                                    onCheckedChange={() => setUserType((current) => current ^ value)}
+                                />
                                 <Text>{LocalizeText(`wiredfurni.params.usertype.${value}`)}</Text>
                             </label>
                         ))}
                     </div>
-
                 </div>
             </WiredSelectorBaseView>
         </NativeTextTree>

@@ -10,15 +10,15 @@ import {
     LocalizeText,
     localizeWithFallback
 } from '../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useNotificationActions, useNuxDialogs } from '../../hooks';
-import { LibraryImageView } from '../help/habbo-way/HabboWayPagerView';
-import { UiHelpBubblesView } from './UiHelpBubblesView';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { LibraryImageView } from '../help/habbo-way/HabboWayPagerView';
 import { HandheldNuxView } from './HandheldNuxView';
+import { UiHelpBubblesView } from './UiHelpBubblesView';
 
 /** NuxGiftSelectionView.getProductName: the localization key, the product data or the furni name. */
 const getProductName = (product: INuxGiftProduct): string => {
@@ -87,8 +87,16 @@ export const NuxView: FC = () => {
                 <UiHelpBubblesView />
                 {oldUserOffer && (
                     // NuxOfferOldUserView (`nux_offer_old_user`, 456x220): no close box, skip or accept.
-                    <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} className="octane-nux-offer is-old-user" theme="primary-slim" uniqueKey="nux-old-user">
-                        <OctaneCardHeaderView headerText={localizeWithFallback('notification.notification.nux.popup.title', 'Welcome to Habbo')} onCloseClick={rejectOldUserOffer} />
+                    <OctaneCardView
+                        handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                        className="octane-nux-offer is-old-user"
+                        theme="primary-slim"
+                        uniqueKey="nux-old-user"
+                    >
+                        <OctaneCardHeaderView
+                            headerText={localizeWithFallback('notification.notification.nux.popup.title', 'Welcome to Habbo')}
+                            onCloseClick={rejectOldUserOffer}
+                        />
                         <OctaneCardContentView className="text-black" gap={2}>
                             <div className="octane-nux-offer__banner">
                                 <LibraryImageView src={`${library}nux/nux_cropped_frank.png`} />
@@ -138,14 +146,31 @@ export const NuxView: FC = () => {
                 )}
                 {lobbyOffer && (
                     // NuxNoobRoomOfferView (`nux_noob_room_offer`, 382x222), placed at 20,20.
-                    <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} className="octane-nux-offer is-lobby" offsetLeft={-30} offsetTop={-30} windowPosition={DraggableWindowPosition.TOP_LEFT} theme="primary-slim" uniqueKey="nux-lobby">
-                        <OctaneCardHeaderView headerText={localizeWithFallback('notification.notification.nux.popup.title', 'Welcome to Habbo')} onCloseClick={hideLobbyOffer} />
+                    <OctaneCardView
+                        handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                        className="octane-nux-offer is-lobby"
+                        offsetLeft={-30}
+                        offsetTop={-30}
+                        windowPosition={DraggableWindowPosition.TOP_LEFT}
+                        theme="primary-slim"
+                        uniqueKey="nux-lobby"
+                    >
+                        <OctaneCardHeaderView
+                            headerText={localizeWithFallback('notification.notification.nux.popup.title', 'Welcome to Habbo')}
+                            onCloseClick={hideLobbyOffer}
+                        />
                         <OctaneCardContentView className="text-black" gap={2}>
                             <LibraryImageView className="octane-nux-offer__lobby-image" src={`${library}nux/NUXroom_prompt.png`} />
-                            <div className="octane-nux-offer__text">{localizeWithFallback('nux.offer.noob.lobby.summary', 'Go to the room to meet other users.')}</div>
+                            <div className="octane-nux-offer__text">
+                                {localizeWithFallback('nux.offer.noob.lobby.summary', 'Go to the room to meet other users.')}
+                            </div>
                             <div className="octane-nux-offer__buttons">
                                 <span />
-                                <BaseButton className="octane-nux-offer__go" type="button" onClick={() => CreateLinkEvent('navigator/goto/predefined_noob_lobby')}>
+                                <BaseButton
+                                    className="octane-nux-offer__go"
+                                    type="button"
+                                    onClick={() => CreateLinkEvent('navigator/goto/predefined_noob_lobby')}
+                                >
                                     {localizeWithFallback('nux.offer.noob.lobby.button', 'Go to the room!')}
                                 </BaseButton>
                             </div>

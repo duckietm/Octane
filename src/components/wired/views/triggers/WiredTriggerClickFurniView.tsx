@@ -1,10 +1,10 @@
 import { FC, useEffect, useMemo, useState } from 'react';
 import { WiredFurniType } from '../../../../api';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
-import { WiredTriggerBaseView } from './WiredTriggerBaseView';
 import { clickTriggerFurniSources, normalizeClickTriggerFurniSource } from './clickTriggerSources';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { WiredTriggerBaseView } from './WiredTriggerBaseView';
 
 export const WiredTriggerClickFurniView: FC<{}> = () => {
     const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');

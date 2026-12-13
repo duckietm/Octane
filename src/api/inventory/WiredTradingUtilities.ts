@@ -31,8 +31,7 @@ export interface IWiredTradeCandidate {
 }
 
 /** Credit furni (the server also takes the CFC_ kind as coins). */
-export const isCreditFurniClass = (className: string): boolean =>
-    !!className && (className.startsWith('CF_') || className.startsWith('CFC_'));
+export const isCreditFurniClass = (className: string): boolean => !!className && (className.startsWith('CF_') || className.startsWith('CFC_'));
 
 /**
  * AIR TradeRequirement.isPaymentOnly: a trade that hands nothing back, which is every plain requirement (a chest
@@ -47,10 +46,7 @@ export const isWiredTradePaymentOnly = (requirementType: number, getRule: IWired
  * credit furni, which become its coins); or for rules, credit furni when a rule asks for coins and other furni of
  * a type a rule names (a poster by its poster id).
  */
-export const canOfferToWiredTrade = (
-    requirementType: number,
-    giveRules: IWiredTradeRuleLike[] | null,
-    candidate: IWiredTradeCandidate): boolean => {
+export const canOfferToWiredTrade = (requirementType: number, giveRules: IWiredTradeRuleLike[] | null, candidate: IWiredTradeCandidate): boolean => {
     if (!candidate || candidate.unlockedCount <= 0) return false;
 
     const credit = isCreditFurniClass(candidate.className);
@@ -89,7 +85,7 @@ export const wiredTradePaymentLayout = (layoutType: string): 'generic' | 'games'
  * Initiate Transaction with the timeout off sends 0), which keeps the time left hidden instead of showing 0:00.
  */
 export const wiredTradeInitialSecondsLeft = (timeoutSeconds: number): number =>
-    (Number.isFinite(timeoutSeconds) && timeoutSeconds > 0) ? Math.trunc(timeoutSeconds) : -1;
+    Number.isFinite(timeoutSeconds) && timeoutSeconds > 0 ? Math.trunc(timeoutSeconds) : -1;
 
 /**
  * AIR WiredTradingView.updateSecondsLeftUI: the time left shows only under two minutes, as minutes and two-digit
@@ -99,10 +95,10 @@ export const wiredTradeTimeLeft = (secondsLeft: number): { minutes: string; seco
     if (!(secondsLeft >= 0 && secondsLeft < 120)) return null;
 
     const minutes = Math.trunc(secondsLeft / 60);
-    const rest = secondsLeft - (minutes * 60);
-    const seconds = rest < 10 ? `0${ rest }` : String(rest);
+    const rest = secondsLeft - minutes * 60;
+    const seconds = rest < 10 ? `0${rest}` : String(rest);
 
-    return { minutes: String(minutes), seconds, time: `${ minutes }:${ seconds }` };
+    return { minutes: String(minutes), seconds, time: `${minutes}:${seconds}` };
 };
 
 /** One slot of the table: items of one kind, as AIR groups them, in the order they were put down. */
@@ -116,13 +112,12 @@ export interface IWiredTradeSlot<T> {
  * and one of its own for anything that does not stack.
  */
 export const groupWiredTradeItems = <T extends { itemId: number; isWallItem: boolean; spriteId: number; isGroupable: boolean; posterId?: string }>(
-    items: T[]): IWiredTradeSlot<T>[] => {
+    items: T[]
+): IWiredTradeSlot<T>[] => {
     const slots = new Map<string, IWiredTradeSlot<T>>();
 
     for (const item of items ?? []) {
-        const key = !item.isGroupable
-            ? `item:${ item.itemId }`
-            : `${ item.isWallItem ? 'I' : 'S' }${ item.spriteId }${ item.posterId ? `:${ item.posterId }` : '' }`;
+        const key = !item.isGroupable ? `item:${item.itemId}` : `${item.isWallItem ? 'I' : 'S'}${item.spriteId}${item.posterId ? `:${item.posterId}` : ''}`;
         const slot = slots.get(key) ?? { key, items: [] };
 
         slot.items.push(item);
@@ -146,4 +141,4 @@ export const WIRED_TRADE_ERROR_EXCEEDS_REQUIREMENTS = 5;
  * error id (`.trade_error.<id>`), shown as an info bubble with {@link WIRED_TRADE_ERROR_ICON}.
  */
 export const wiredTradeErrorMessage = (errorId: number, localize: (key: string, parameters?: string[], replacements?: string[]) => string): string =>
-    localize('wired_transactions.notification.trade_error', ['error'], [localize(`wired_transactions.notification.trade_error.${ errorId }`)]);
+    localize('wired_transactions.notification.trade_error', ['error'], [localize(`wired_transactions.notification.trade_error.${errorId}`)]);

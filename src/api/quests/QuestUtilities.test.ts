@@ -17,10 +17,10 @@ import {
     getRewardTrackLevelProgress,
     getRewardTrackMenuTarget,
     getRewardTrackPrizeState,
+    getRewardTrackTaskHintLink,
     isQuestRewardVisible,
     paginatePrizes,
     paginatePrizeTiers,
-    getRewardTrackTaskHintLink,
     resolveRewardTrackTheme,
     sortDailyTasks
 } from './QuestUtilities';

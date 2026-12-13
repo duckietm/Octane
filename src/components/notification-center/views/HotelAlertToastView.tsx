@@ -26,7 +26,7 @@ export const HotelAlertToastView: FC<{}> = () => {
         setPhase('enter');
         PlaySound(SoundNames.DUCKETS);
 
-        const holdMs = Math.min(HOLD_MAX_MS, HOLD_BASE_MS + (messageLength * HOLD_PER_CHAR_MS));
+        const holdMs = Math.min(HOLD_MAX_MS, HOLD_BASE_MS + messageLength * HOLD_PER_CHAR_MS);
         const openTimer = window.setTimeout(() => setPhase('open'), ENTER_MS);
         const closeTimer = window.setTimeout(() => setPhase('closing'), ENTER_MS + holdMs);
         const removeTimer = window.setTimeout(() => dismissToast(toastId), ENTER_MS + holdMs + CLOSE_MS);

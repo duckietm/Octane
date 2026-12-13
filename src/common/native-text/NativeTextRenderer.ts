@@ -1,4 +1,36 @@
 /** Exact retained AIR32 glyph parser, layout, rasterization and renderer graph. */
+
+import { compositeRetainedToOpaque, createRetainedBitmap, rasterizeAirLowNormalImp1, rasterizeNormalImp1 } from './NativeTextCompose';
+import { resolveTextFieldCsm } from './NativeTextCsm';
+import { air32ColorType, air32GlyphRasterKey, deriveAdvancedPixelSetup, prepareNativeProfile } from './NativeTextGlyph';
+import { layoutNormalText, resolveLineMetrics, zonedLayoutCaches } from './NativeTextLayout';
+import type { NativeContext2D } from './NativeTextMath';
+import { isArray, isFiniteNumber, isSafeInteger, premultiplyColor, quantizeAlphaMultiplier, roundRationalTiesEven, roundTiesEven } from './NativeTextMath';
+import type { CachedGlyphRaster } from './NativeTextRuns';
+import {
+    air51AdvancedItalicOverhang,
+    assertSafeRun,
+    compositeLowNormalCoverage,
+    compositeLowNormalRetainedCoverage,
+    compositeNativeGlyph,
+    compositeNormalCoverage,
+    compositeNormalRetainedCoverage,
+    compositeRetainedNativeGlyph,
+    compositeRetainedUnderline,
+    fillOpaque,
+    finiteNumber,
+    glyphRunCacheKey,
+    lowNormalItalicOverhang,
+    normalizeArgbColor,
+    normalizeOpaqueColor,
+    normalizeTextColor,
+    prepareOccurrence,
+    prepareRetainedOccurrence,
+    rasterizeOccurrence,
+    rasterizeRetainedOccurrence,
+    requireNativeGlyph,
+    swfGlyphHasInk
+} from './NativeTextRuns';
 import type {
     BytePixels,
     ColorChannels,
@@ -15,21 +47,32 @@ import type {
     RawNativeProfile,
     SwfFont
 } from './NativeTextTypes';
-import { isArray, isFiniteNumber, isSafeInteger, premultiplyColor, quantizeAlphaMultiplier, roundRationalTiesEven, roundTiesEven } from './NativeTextMath';
-import type { NativeContext2D } from './NativeTextMath';
-import { resolveTextFieldCsm } from './NativeTextCsm';
-import { air32ColorType, air32GlyphRasterKey, deriveAdvancedPixelSetup, prepareNativeProfile } from './NativeTextGlyph';
-import { compositeRetainedToOpaque, createRetainedBitmap, rasterizeAirLowNormalImp1, rasterizeNormalImp1 } from './NativeTextCompose';
-import { air51AdvancedItalicOverhang, assertSafeRun, compositeLowNormalCoverage, compositeLowNormalRetainedCoverage, compositeNativeGlyph, compositeNormalCoverage, compositeNormalRetainedCoverage, compositeRetainedNativeGlyph, compositeRetainedUnderline, fillOpaque, finiteNumber, glyphRunCacheKey, lowNormalItalicOverhang, normalizeArgbColor, normalizeOpaqueColor, normalizeTextColor, prepareOccurrence, prepareRetainedOccurrence, rasterizeOccurrence, rasterizeRetainedOccurrence, requireNativeGlyph, swfGlyphHasInk } from './NativeTextRuns';
-import type { CachedGlyphRaster } from './NativeTextRuns';
-import { layoutNormalText, resolveLineMetrics, zonedLayoutCaches } from './NativeTextLayout';
 
-export { roundTiesEven, roundRationalTiesEven, quantizeAlphaMultiplier, premultiplyColor, blendComponent, clampByte, normalizeColor, air32DistanceToMask, normalSampleCountToDensity, roundTiesEvenInteger } from './NativeTextMath';
-export { interpolateCsmTable, applyTextFieldControlsToCutoffs, resolveTextFieldCsm } from './NativeTextCsm';
-export { reduceLcdColor, float32Bits, flattenQuadratic, midpoint, pointLineSquaredDistance, float32FromBits, decodeBase64 } from './NativeTextGlyph';
-export { createRetainedBitmap, compositeRetainedCoverage, setNormalRetainedCoverage, compositeRetainedToOpaque } from './NativeTextCompose';
-export { swfGlyphHasInk, normalizeTextColor, normalizeArgbColor, normalizeOpaqueColor, floorToTwips, roundToQuarterPixel, finiteNumber } from './NativeTextRuns';
+export { compositeRetainedCoverage, compositeRetainedToOpaque, createRetainedBitmap, setNormalRetainedCoverage } from './NativeTextCompose';
+export { applyTextFieldControlsToCutoffs, interpolateCsmTable, resolveTextFieldCsm } from './NativeTextCsm';
+export { decodeBase64, flattenQuadratic, float32Bits, float32FromBits, midpoint, pointLineSquaredDistance, reduceLcdColor } from './NativeTextGlyph';
 export { layoutNormalText, resolveLineMetrics } from './NativeTextLayout';
+export {
+    air32DistanceToMask,
+    blendComponent,
+    clampByte,
+    normalizeColor,
+    normalSampleCountToDensity,
+    premultiplyColor,
+    quantizeAlphaMultiplier,
+    roundRationalTiesEven,
+    roundTiesEven,
+    roundTiesEvenInteger
+} from './NativeTextMath';
+export {
+    finiteNumber,
+    floorToTwips,
+    normalizeArgbColor,
+    normalizeOpaqueColor,
+    normalizeTextColor,
+    roundToQuarterPixel,
+    swfGlyphHasInk
+} from './NativeTextRuns';
 
 type ResolvedNativeOptions = ReturnType<typeof resolveOptions>;
 var defaultOptions = Object.freeze({
@@ -111,13 +154,7 @@ export class NativeTextRenderer {
             }
         else {
             let colorType = air32ColorType(resolved.color, resolved.color[3]!),
-                cutoffs = resolveTextFieldCsm(
-                    size,
-                    resolved.thickness,
-                    resolved.sharpness,
-                    colorType,
-                    this.font.swfFont.alignmentZones?.csmTableHint ?? 0
-                );
+                cutoffs = resolveTextFieldCsm(size, resolved.thickness, resolved.sharpness, colorType, this.font.swfFont.alignmentZones?.csmTableHint ?? 0);
             if (retainedPipeline)
                 resolved.etching &&
                     renderAdvancedRetainedPass(
@@ -194,7 +231,7 @@ export class NativeTextRenderer {
         if (!context?.createImageData || !context?.putImageData) throw new TypeError('context must be a Canvas 2D rendering context');
         let rendered = this.render(text, options),
             image = context.createImageData(rendered.width, rendered.height);
-        return image.data.set(rendered.pixels), context.putImageData(image, x, y), rendered;
+        return (image.data.set(rendered.pixels), context.putImageData(image, x, y), rendered);
     }
 }
 export function layoutNativeText(font: NativeFont, text: string, size: number, useKerning = true): NativeTextLayout {

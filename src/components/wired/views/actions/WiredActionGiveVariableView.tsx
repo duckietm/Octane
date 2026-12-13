@@ -5,8 +5,14 @@ import contextVariableIcon from '../../../../assets/images/wired/var/icon_source
 import furniVariableIcon from '../../../../assets/images/wired/var/icon_source_furni.png';
 import userVariableIcon from '../../../../assets/images/wired/var/icon_source_user.png';
 import { Button, Text } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { Checkbox } from '../../../../common/Checkbox';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { CLICKED_USER_SOURCE, FURNI_SOURCES, sortWiredSourceOptions, USER_SOURCES, useAvailableUserSources } from '../WiredSourcesSelector';
+import { customVariablePickerEntries, normalizeWiredValueTarget, variableTokenFromId, WIRED_VALUE_TARGETS } from '../WiredValueOrVariableField';
+import { isWiredSameHolderEligible, WiredValueOrVariableInput } from '../WiredValueOrVariableInput';
+import { fromWiredVariableId, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
 import { WiredVariablePicker } from '../WiredVariablePicker';
 import {
     buildWiredVariablePickerEntries,
@@ -15,14 +21,8 @@ import {
     flattenWiredVariablePickerEntries,
     normalizeVariableTokenFromWire
 } from '../WiredVariablePickerData';
-import { isWiredSameHolderEligible, WiredValueOrVariableInput } from '../WiredValueOrVariableInput';
-import { customVariablePickerEntries, normalizeWiredValueTarget, variableTokenFromId, WIRED_VALUE_TARGETS } from '../WiredValueOrVariableField';
-import { fromWiredVariableId, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
 import { WiredActionBaseView } from './WiredActionBaseView';
 import { WiredActionDelaySection } from './WiredActionDelaySection';
-import { BaseButton } from '../../../../common/BaseButton';
-import { Checkbox } from '../../../../common/Checkbox';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 type VariableTargetType = 'user' | 'furni' | 'context';
 
@@ -72,23 +72,13 @@ export const WiredActionGiveVariableView: FC<{}> = () => {
         setStringParam = null,
         setSourceTypes = null,
         setVariableIds = null
-    } = useWired(
-        'trigger',
-        'furniIds',
-        'actionDelay',
-        'setActionDelay',
-        'setIntParams',
-        'setFurniIds',
-        'setStringParam',
-        'setSourceTypes',
-        'setVariableIds'
-    );
-    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools(
-        'userVariableDefinitions',
-        'furniVariableDefinitions',
-        'roomVariableDefinitions',
-        'contextVariableDefinitions'
-    );
+    } = useWired('trigger', 'furniIds', 'actionDelay', 'setActionDelay', 'setIntParams', 'setFurniIds', 'setStringParam', 'setSourceTypes', 'setVariableIds');
+    const {
+        userVariableDefinitions = [],
+        furniVariableDefinitions = [],
+        roomVariableDefinitions = [],
+        contextVariableDefinitions = []
+    } = useWiredTools('userVariableDefinitions', 'furniVariableDefinitions', 'roomVariableDefinitions', 'contextVariableDefinitions');
     const [selectedTargetType, setSelectedTargetType] = useState<VariableTargetType>('user');
     const [selectedVariableToken, setSelectedVariableToken] = useState('');
     const [overrideExisting, setOverrideExisting] = useState(false);
@@ -102,11 +92,19 @@ export const WiredActionGiveVariableView: FC<{}> = () => {
     const [initialValueValid, setInitialValueValid] = useState(true);
     const referenceTargetKey = WIRED_VALUE_TARGETS.find((entry) => entry.value === referenceTarget)?.key ?? 'global';
     const referenceEntries = useMemo(() => {
-        const definitions = { furni: furniVariableDefinitions, user: userVariableDefinitions, global: roomVariableDefinitions, context: contextVariableDefinitions }[
-            referenceTargetKey
-        ];
+        const definitions = {
+            furni: furniVariableDefinitions,
+            user: userVariableDefinitions,
+            global: roomVariableDefinitions,
+            context: contextVariableDefinitions
+        }[referenceTargetKey];
 
-        return customVariablePickerEntries(referenceTargetKey, 'change-reference', definitions.filter((definition) => definition.hasValue), referenceToken);
+        return customVariablePickerEntries(
+            referenceTargetKey,
+            'change-reference',
+            definitions.filter((definition) => definition.hasValue),
+            referenceToken
+        );
     }, [contextVariableDefinitions, furniVariableDefinitions, referenceTargetKey, referenceToken, roomVariableDefinitions, userVariableDefinitions]);
     // AIR ValueOrVariableSection.referenceVariableOnTarget: only for a variable on the destination's own furni or user holder.
     const sameHolderActive = fromVariable && sameHolder && isWiredSameHolderEligible(selectedTargetType, referenceTargetKey);
@@ -205,9 +203,20 @@ export const WiredActionGiveVariableView: FC<{}> = () => {
 
         setStringParam('');
         setVariableIds(
-            wiredVariableIdList(toWiredVariableId(selectedTargetType, selectedVariableToken), fromVariable ? toWiredVariableId(referenceTargetKey, referenceToken) : '')
+            wiredVariableIdList(
+                toWiredVariableId(selectedTargetType, selectedVariableToken),
+                fromVariable ? toWiredVariableId(referenceTargetKey, referenceToken) : ''
+            )
         );
-        setIntParams([targetValue, initialValue < 0 ? -1 : 0, initialValue, overrideExisting ? 1 : 0, fromVariable ? 1 : 0, referenceTarget, sameHolderActive ? 1 : 0]);
+        setIntParams([
+            targetValue,
+            initialValue < 0 ? -1 : 0,
+            initialValue,
+            overrideExisting ? 1 : 0,
+            fromVariable ? 1 : 0,
+            referenceTarget,
+            sameHolderActive ? 1 : 0
+        ]);
         setSourceTypes({ furni: [furniSource], users: [userSource] });
         setFurniIds(selectedTargetType === 'furni' && furniSource === SOURCE_SELECTED ? [...furniIds] : []);
     };
@@ -249,7 +258,14 @@ export const WiredActionGiveVariableView: FC<{}> = () => {
 
     return (
         <NativeTextTree>
-            <WiredActionBaseView hasSpecialInput={true} requiresFurni={requiresFurni} save={save} validate={validate} cardStyle={{ width: 244 }} hideDelay={true}>
+            <WiredActionBaseView
+                hasSpecialInput={true}
+                requiresFurni={requiresFurni}
+                save={save}
+                validate={validate}
+                cardStyle={{ width: 244 }}
+                hideDelay={true}
+            >
                 <div className="octane-wired__give-var">
                     <div className="octane-wired__give-var-heading">
                         <Text>{LocalizeText('wiredfurni.params.variables.variable_selection')}</Text>
@@ -278,14 +294,16 @@ export const WiredActionGiveVariableView: FC<{}> = () => {
                         {!targetDefinitions.length && <Text small>{missingVariablesText}</Text>}
 
                         <label className="octane-wired__give-var-checkbox">
-                            <Checkbox checked={overrideExisting} onCheckedChange={ nextChecked => setOverrideExisting(nextChecked) } />
+                            <Checkbox checked={overrideExisting} onCheckedChange={(nextChecked) => setOverrideExisting(nextChecked)} />
                             <Text>{LocalizeText('wiredfurni.params.variables.value_settings.override_existing')}</Text>
                         </label>
 
                         <div className="octane-wired__divider" />
 
                         <div className="octane-wired__give-var-section">
-                            <div className="octane-wired__give-var-section-title">{LocalizeText('wiredfurni.params.variables.value_settings.initial_value')}</div>
+                            <div className="octane-wired__give-var-section-title">
+                                {LocalizeText('wiredfurni.params.variables.value_settings.initial_value')}
+                            </div>
                             {/* AIR GiveVariable: the initial value is a value-or-variable section (createValueOrVariableSection). */}
                             <WiredValueOrVariableInput
                                 disabled={!selectedVariableDefinition?.hasValue}
@@ -316,7 +334,9 @@ export const WiredActionGiveVariableView: FC<{}> = () => {
                                 <div className="octane-wired__divider" />
 
                                 <div className="octane-wired__give-var-section">
-                                    <div className="octane-wired__give-var-section-title">{localizeWithFallback('wiredfurni.params.sources.merged.title.variables_destination', 'Destinazione variabile:')}</div>
+                                    <div className="octane-wired__give-var-section-title">
+                                        {localizeWithFallback('wiredfurni.params.sources.merged.title.variables_destination', 'Destinazione variabile:')}
+                                    </div>
                                     <div className="flex items-center gap-1">
                                         <Button
                                             disabled={resolvedSourceOptions.length <= 1}

@@ -1,9 +1,9 @@
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { GetConfigurationValue, LocalizeText } from '../../../../../api';
 import { LayoutBadgeImageView, Popover, PopoverContent } from '../../../../../common';
-import { useInventoryBadges } from '../../../../../hooks';
 import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
+import { useInventoryBadges } from '../../../../../hooks';
 
 interface InfoStandBadgeSlotProps {
     slotIndex: number;
@@ -42,7 +42,8 @@ const BadgeMiniPicker: FC<{
                 ) : (
                     <div className="grid grid-cols-4 gap-1 max-h-[160px] overflow-y-auto">
                         {filtered.slice(0, 40).map((code) => (
-                            <BaseButton type="button"
+                            <BaseButton
+                                type="button"
                                 key={code}
                                 className="flex items-center justify-center w-[36px] h-[36px] cursor-pointer rounded border border-transparent hover:border-white/40 hover:bg-white/10 transition-all"
                                 onClick={() => onSelect(code)}
@@ -61,13 +62,13 @@ const BadgeMiniPicker: FC<{
 };
 
 export const InfoStandBadgeSlotView: FC<InfoStandBadgeSlotProps> = ({ slotIndex, badgeCode: badgeCodeFromProps, isOwnUser }) => {
-    const { activeBadgeCodes = [], setBadgeAtSlot = null, swapBadges = null, removeBadge = null, requestBadges = null } = useInventoryBadges(
-        'activeBadgeCodes',
-        'setBadgeAtSlot',
-        'swapBadges',
-        'removeBadge',
-        'requestBadges'
-    );
+    const {
+        activeBadgeCodes = [],
+        setBadgeAtSlot = null,
+        swapBadges = null,
+        removeBadge = null,
+        requestBadges = null
+    } = useInventoryBadges('activeBadgeCodes', 'setBadgeAtSlot', 'swapBadges', 'removeBadge', 'requestBadges');
     const [isDragOver, setIsDragOver] = useState(false);
     const [isDragging, setIsDragging] = useState(false);
     const [justDropped, setJustDropped] = useState(false);

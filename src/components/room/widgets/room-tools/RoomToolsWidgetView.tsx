@@ -1,18 +1,28 @@
-import { AddLinkEventTracker, CreateLinkEvent, GetGuestRoomResultEvent, ILinkEventTracker, GetRoomEngine, RateFlatMessageComposer, RemoveLinkEventTracker, RoomEngineEvent, RoomGeometry } from '@octane/renderer';
+import {
+    AddLinkEventTracker,
+    CreateLinkEvent,
+    GetGuestRoomResultEvent,
+    GetRoomEngine,
+    ILinkEventTracker,
+    RateFlatMessageComposer,
+    RemoveLinkEventTracker,
+    RoomEngineEvent,
+    RoomGeometry
+} from '@octane/renderer';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FC, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { GetConfigurationValue, LocalizeText, SendMessageComposer, SetLocalStorage, TryVisitRoom } from '../../../../api';
-import { Text } from '../../../../common';
 import { localizeWithFallback } from '../../../../api/utils/localizeWithFallback';
+import { Text } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../../common/Tooltip';
 import { useAchievements, useMessageEvent, useNavigatorData, useOctaneEvent, useRoom, useRoomEnterOnce, useRoomUserListSnapshot } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { classNames } from '../../../../layout';
 import { getRegisteredPlugins, IOctanePlugin, subscribePlugins } from '../../../plugins/OctanePluginApi';
 import { HandheldRoomChipView } from './HandheldRoomChipView';
 import { applyRoomZoom } from './roomZoom.helpers';
-import { BaseButton } from '../../../../common/BaseButton';
-import { Hint } from '../../../../common/Tooltip';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 interface RoomHistoryEntry {
     roomId: number;
@@ -284,10 +294,14 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
     });
 
     const tools = [
-        ...(hasWiredAchievements ? [{ action: 'achievements', icon: 'icon-room-achievements', label: localizeWithFallback('room.achievements.button.text', 'Achievements') }] : []),
+        ...(hasWiredAchievements
+            ? [{ action: 'achievements', icon: 'icon-room-achievements', label: localizeWithFallback('room.achievements.button.text', 'Achievements') }]
+            : []),
         { action: 'settings', icon: 'icon-cog', label: LocalizeText('room.settings.button.text') },
         { action: 'chat_history', icon: 'icon-chat-history', label: LocalizeText('room.chathistory.button.text') },
-        ...(navigatorData.canRate || hasLikedRoom ? [{ action: 'like_room', icon: 'icon-like-room', label: LocalizeText('room.like.button.text'), disabled: hasLikedRoom }] : []),
+        ...(navigatorData.canRate || hasLikedRoom
+            ? [{ action: 'like_room', icon: 'icon-like-room', label: LocalizeText('room.like.button.text'), disabled: hasLikedRoom }]
+            : []),
         { action: 'toggle_room_link', icon: 'icon-room-link', label: LocalizeText('navigator.embed.caption') }
     ];
 
@@ -322,44 +336,84 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
                     <div className="octane-room-tools">
                         <div className="room-tools-zoom-row">
                             <span>{LocalizeText('room.zoom.text', ['zoom_level'], [getZoomText(zoomScale)])}</span>
-                            <Hint content={LocalizeText('room.zoom.zoom_in.tooltip')}><BaseButton aria-label={LocalizeText('room.zoom.zoom_in.tooltip')} className="room-tools-zoom-button is-zoom-in" type="button" disabled={!canZoomIn} onClick={() => handleToolClick('zoom_in')} /></Hint>
-                            <Hint content={LocalizeText('room.zoom.zoom_out.tooltip')}><BaseButton aria-label={LocalizeText('room.zoom.zoom_out.tooltip')} className="room-tools-zoom-button is-zoom-out" type="button" disabled={!canZoomOut} onClick={() => handleToolClick('zoom_out')} /></Hint>
+                            <Hint content={LocalizeText('room.zoom.zoom_in.tooltip')}>
+                                <BaseButton
+                                    aria-label={LocalizeText('room.zoom.zoom_in.tooltip')}
+                                    className="room-tools-zoom-button is-zoom-in"
+                                    type="button"
+                                    disabled={!canZoomIn}
+                                    onClick={() => handleToolClick('zoom_in')}
+                                />
+                            </Hint>
+                            <Hint content={LocalizeText('room.zoom.zoom_out.tooltip')}>
+                                <BaseButton
+                                    aria-label={LocalizeText('room.zoom.zoom_out.tooltip')}
+                                    className="room-tools-zoom-button is-zoom-out"
+                                    type="button"
+                                    disabled={!canZoomOut}
+                                    onClick={() => handleToolClick('zoom_out')}
+                                />
+                            </Hint>
                         </div>
                         {tools.map((tool) => (
-                            <Hint key={tool.action} content={tool.label}><BaseButton aria-label={tool.label} type="button"
-                                className={classNames('room-tool-row', tool.disabled && 'is-disabled')}
-                                aria-disabled={tool.disabled || undefined}
-                                onClick={() => !tool.disabled && handleToolClick(tool.action)}
-                            >
-                                <div className={classNames('octane-icon', tool.icon)} />
-                                <span className="room-tool-label">{tool.label}</span>
-                            </BaseButton></Hint>
+                            <Hint key={tool.action} content={tool.label}>
+                                <BaseButton
+                                    aria-label={tool.label}
+                                    type="button"
+                                    className={classNames('room-tool-row', tool.disabled && 'is-disabled')}
+                                    aria-disabled={tool.disabled || undefined}
+                                    onClick={() => !tool.disabled && handleToolClick(tool.action)}
+                                >
+                                    <div className={classNames('octane-icon', tool.icon)} />
+                                    <span className="room-tool-label">{tool.label}</span>
+                                </BaseButton>
+                            </Hint>
                         ))}
                         {plugins.map((plugin) => (
-                            <Hint key={plugin.name} content={plugin.label}><BaseButton aria-label={plugin.label} type="button"
-                                className="room-tool-row"
-                                onClick={() => plugin.onOpen()}
-                            >
-                                <div className={classNames('octane-icon', plugin.icon || 'icon-cog')} />
-                                <span className="room-tool-label">{plugin.label}</span>
-                            </BaseButton></Hint>
+                            <Hint key={plugin.name} content={plugin.label}>
+                                <BaseButton aria-label={plugin.label} type="button" className="room-tool-row" onClick={() => plugin.onOpen()}>
+                                    <div className={classNames('octane-icon', plugin.icon || 'icon-cog')} />
+                                    <span className="room-tool-label">{plugin.label}</span>
+                                </BaseButton>
+                            </Hint>
                         ))}
                         <div className="room-history-controls">
-                            <Hint content={LocalizeText('room.history.button.back.tooltip')}><BaseButton aria-label={LocalizeText('room.history.button.back.tooltip')} type="button"
-                                className={classNames('octane-icon', canGoBack ? 'cursor-pointer icon-room-history-back-enabled' : 'icon-room-history-back-disabled')}
-                                aria-disabled={!canGoBack}
-                                onClick={() => canGoBack && handleToolClick('room_history_back')}
-                            /></Hint>
-                            <Hint content={LocalizeText('room.history.button.tooltip')}><BaseButton aria-label={LocalizeText('room.history.button.tooltip')} type="button"
-                                className={classNames('octane-icon', hasHistory ? 'cursor-pointer icon-room-history-enabled' : 'icon-room-history-disabled')}
-                                aria-disabled={!hasHistory}
-                                onClick={() => hasHistory && handleToolClick('room_history')}
-                            /></Hint>
-                            <Hint content={LocalizeText('room.history.button.forward.tooltip')}><BaseButton aria-label={LocalizeText('room.history.button.forward.tooltip')} type="button"
-                                className={classNames('octane-icon', canGoNext ? 'cursor-pointer icon-room-history-next-enabled' : 'icon-room-history-next-disabled')}
-                                aria-disabled={!canGoNext}
-                                onClick={() => canGoNext && handleToolClick('room_history_next')}
-                            /></Hint>
+                            <Hint content={LocalizeText('room.history.button.back.tooltip')}>
+                                <BaseButton
+                                    aria-label={LocalizeText('room.history.button.back.tooltip')}
+                                    type="button"
+                                    className={classNames(
+                                        'octane-icon',
+                                        canGoBack ? 'cursor-pointer icon-room-history-back-enabled' : 'icon-room-history-back-disabled'
+                                    )}
+                                    aria-disabled={!canGoBack}
+                                    onClick={() => canGoBack && handleToolClick('room_history_back')}
+                                />
+                            </Hint>
+                            <Hint content={LocalizeText('room.history.button.tooltip')}>
+                                <BaseButton
+                                    aria-label={LocalizeText('room.history.button.tooltip')}
+                                    type="button"
+                                    className={classNames(
+                                        'octane-icon',
+                                        hasHistory ? 'cursor-pointer icon-room-history-enabled' : 'icon-room-history-disabled'
+                                    )}
+                                    aria-disabled={!hasHistory}
+                                    onClick={() => hasHistory && handleToolClick('room_history')}
+                                />
+                            </Hint>
+                            <Hint content={LocalizeText('room.history.button.forward.tooltip')}>
+                                <BaseButton
+                                    aria-label={LocalizeText('room.history.button.forward.tooltip')}
+                                    type="button"
+                                    className={classNames(
+                                        'octane-icon',
+                                        canGoNext ? 'cursor-pointer icon-room-history-next-enabled' : 'icon-room-history-next-disabled'
+                                    )}
+                                    aria-disabled={!canGoNext}
+                                    onClick={() => canGoNext && handleToolClick('room_history_next')}
+                                />
+                            </Hint>
                         </div>
                     </div>
                 )}
@@ -377,8 +431,12 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
                             onMouseLeave={() => setIsRoomInfoHovered(false)}
                         >
                             {/* AIR room_tools_info: the name on its own line, the owner under it, then up to two tags. */}
-                            <Text truncate className="octane-room-tools-info__name">{roomEnterInfo.roomName}</Text>
-                            <Text truncate className="octane-room-tools-info__owner">{roomEnterInfo.ownerLine}</Text>
+                            <Text truncate className="octane-room-tools-info__name">
+                                {roomEnterInfo.roomName}
+                            </Text>
+                            <Text truncate className="octane-room-tools-info__owner">
+                                {roomEnterInfo.ownerLine}
+                            </Text>
                             {roomEnterInfo.tags.length > 0 && (
                                 <div className="octane-room-tools-info__tags">
                                     {roomEnterInfo.tags.map((tag) => (
@@ -410,7 +468,9 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
                         >
                             <div className="flex flex-col px-3 py-2 rounded octane-room-history">
                                 {roomHistory.map((history) => (
-                                    <Text component={BaseButton} type="button"
+                                    <Text
+                                        component={BaseButton}
+                                        type="button"
                                         key={history.roomId}
                                         bold={history.roomId === navigatorData.currentRoomId}
                                         variant="white"

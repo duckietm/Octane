@@ -9,7 +9,14 @@ const INLINE_MERGED_SELECTIONS: Record<string, Record<number, Array<[number, num
     // Give / change variable [1,1], chest rewards [1,1], init transaction [2,1], progress achievement [0,1], place furni [2,1],
     // progress reward track [0,1], and the twelve dataframe rows of the link dataframe sender [i+1,i].
     action: {
-        39: [[1, 1]], 41: [[1, 1]], 45: [[1, 1]], 46: [[1, 1]], 47: [[2, 1]], 51: [[0, 1]], 55: [[2, 1]], 58: [[0, 1]],
+        39: [[1, 1]],
+        41: [[1, 1]],
+        45: [[1, 1]],
+        46: [[1, 1]],
+        47: [[2, 1]],
+        51: [[0, 1]],
+        55: [[2, 1]],
+        58: [[0, 1]],
         64: Array.from({ length: 12 }, (_, index): [number, number] => [index + 1, index])
     },
     // Variable value / age [1,1], chest has amount [1,0], chest has item type [2,0].
@@ -18,7 +25,22 @@ const INLINE_MERGED_SELECTIONS: Record<string, Record<number, Array<[number, num
     selector: { 17: [[0, 0]], 18: [[0, 0]] },
     // Selector / variable filters [0,0], custom contract [2,0] and [3,1], projectile [1,0] and [2,2], movement curve [0,0],
     // leaderboard [0,0].
-    extra: { 10: [[0, 0]], 11: [[0, 0]], 12: [[0, 0]], 13: [[0, 0]], 20: [[2, 0], [3, 1]], 21: [[1, 0], [2, 2]], 22: [[0, 0]], 1005: [[0, 0]] }
+    extra: {
+        10: [[0, 0]],
+        11: [[0, 0]],
+        12: [[0, 0]],
+        13: [[0, 0]],
+        20: [
+            [2, 0],
+            [3, 1]
+        ],
+        21: [
+            [1, 0],
+            [2, 2]
+        ],
+        22: [[0, 0]],
+        1005: [[0, 0]]
+    }
 };
 
 const differs = (values: number[], defaults: number[], skip: Set<number>) =>

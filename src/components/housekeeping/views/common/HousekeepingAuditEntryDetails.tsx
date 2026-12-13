@@ -4,13 +4,13 @@ import {
     formatHousekeepingDateTime,
     HousekeepingTabId,
     IHousekeepingActionLogEntry,
-    localizeHousekeepingAction,
     LocalizeText,
+    localizeHousekeepingAction,
     parseAuditDetail,
     resolveHousekeepingTarget
 } from '../../../../api';
-import { useHousekeepingStore } from '../../../../hooks';
 import { BaseButton } from '../../../../common/BaseButton';
+import { useHousekeepingStore } from '../../../../hooks';
 
 /** The full record behind one audit row, with a jump to the user or room it acted on. */
 export const HousekeepingAuditEntryDetails: FC<{ entry: IHousekeepingActionLogEntry }> = ({ entry }) => {

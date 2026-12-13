@@ -1,5 +1,11 @@
 import { FC, useEffect, useState } from 'react';
-import { formatWiredNumber, restrictWiredNumberInput, validateWiredNumberInput, WiredNumberInputError, wiredNumberInputMessage } from '../../../api/wired/WiredNumberInput';
+import {
+    formatWiredNumber,
+    restrictWiredNumberInput,
+    validateWiredNumberInput,
+    WiredNumberInputError,
+    wiredNumberInputMessage
+} from '../../../api/wired/WiredNumberInput';
 import { Slider, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 

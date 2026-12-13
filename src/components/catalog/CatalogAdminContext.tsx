@@ -16,7 +16,7 @@ import {
     CatalogAdminSetPageVisibleComposer
 } from '@octane/renderer';
 import { createContext, FC, ReactNode, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { ICatalogNode, IPurchasableOffer, NotificationAlertType, SendMessageComposer, localizeWithFallback } from '../../api';
+import { ICatalogNode, IPurchasableOffer, localizeWithFallback, NotificationAlertType, SendMessageComposer } from '../../api';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useCatalogActions, useCatalogUiState, useMessageEvent, useNotificationActions } from '../../hooks';
 import { nextCatalogStudioOperationId } from './admin/studio/CatalogStudioOperationId';
@@ -229,15 +229,12 @@ export const CatalogAdminProvider: FC<{ children: ReactNode }> = ({ children }) 
         return operationId;
     }, []);
 
-    const setEditingOffer = useCallback(
-        (offer: IPurchasableOffer | null) => {
-            setEditingOfferState(offer);
-            setEditingOfferDetails(null);
-            requestedOfferKeyRef.current = null;
-            setLastError(null);
-        },
-        []
-    );
+    const setEditingOffer = useCallback((offer: IPurchasableOffer | null) => {
+        setEditingOfferState(offer);
+        setEditingOfferDetails(null);
+        requestedOfferKeyRef.current = null;
+        setLastError(null);
+    }, []);
 
     useEffect(() => {
         if (!editingOffer || editingOffer.offerId === -1) return;
@@ -252,8 +249,7 @@ export const CatalogAdminProvider: FC<{ children: ReactNode }> = ({ children }) 
         requestedOfferKeyRef.current = requestKey;
 
         const catalogType = toStudioCatalogType(currentType);
-        const snapshot = studio.session.offers.find((offer) =>
-            offer.offerId === editingOffer.offerId && offer.catalogType === catalogType);
+        const snapshot = studio.session.offers.find((offer) => offer.offerId === editingOffer.offerId && offer.catalogType === catalogType);
         if (snapshot) {
             setEditingOfferDetails({
                 offerId: snapshot.offerId,
@@ -277,12 +273,7 @@ export const CatalogAdminProvider: FC<{ children: ReactNode }> = ({ children }) 
         }
 
         setLastError(null);
-        SendMessageComposer(new CatalogAdminLoadOfferComposer(
-            editingOffer.offerId,
-            currentType,
-            studio.session.draftVersionId,
-            studio.revision
-        ));
+        SendMessageComposer(new CatalogAdminLoadOfferComposer(editingOffer.offerId, currentType, studio.session.draftVersionId, studio.revision));
     }, [currentType, editingOffer, studio.refresh, studio.revision, studio.session]);
 
     useMessageEvent(CatalogAdminOfferDetailsEvent, (event: CatalogAdminOfferDetailsEvent) => {
@@ -349,17 +340,11 @@ export const CatalogAdminProvider: FC<{ children: ReactNode }> = ({ children }) 
             }
 
             const catalogType = toStudioCatalogType(currentType);
-            const snapshot = studio.session.pages.find((page) =>
-                page.pageId === pageId && page.catalogType === catalogType);
+            const snapshot = studio.session.pages.find((page) => page.pageId === pageId && page.catalogType === catalogType);
             if (snapshot) setEditingPageDetails(createCatalogAdminPageDetailsFromSnapshot(snapshot));
 
             setLastError(null);
-            SendMessageComposer(new CatalogAdminLoadPageComposer(
-                pageId,
-                currentType,
-                studio.session.draftVersionId,
-                studio.revision
-            ));
+            SendMessageComposer(new CatalogAdminLoadPageComposer(pageId, currentType, studio.session.draftVersionId, studio.revision));
         },
         [currentType, studio.session, studio.revision]
     );
@@ -398,8 +383,7 @@ export const CatalogAdminProvider: FC<{ children: ReactNode }> = ({ children }) 
             if (!pending || pending.action !== smartSaveResult.action) return;
 
             pendingSmartSaveRef.current.delete(smartSaveResult.operationId);
-            pendingSmartSaveOrderRef.current = pendingSmartSaveOrderRef.current
-                .filter(operationId => operationId !== smartSaveResult.operationId);
+            pendingSmartSaveOrderRef.current = pendingSmartSaveOrderRef.current.filter((operationId) => operationId !== smartSaveResult.operationId);
             setLoading(pendingSmartSaveRef.current.size > 0 || !!pendingActionRef.current);
 
             const mutationResult: CatalogAdminMutationResult = {
@@ -433,11 +417,10 @@ export const CatalogAdminProvider: FC<{ children: ReactNode }> = ({ children }) 
                 historyGroup: smartSaveResult.historyGroup
             });
             if (smartSaveResult.entityType === 'PAGE') {
-                setEditingPageDetails(createCatalogAdminPageDetailsFromSnapshot(
-                    smartSaveResult.entity as CatalogStudioPageSnapshot));
+                setEditingPageDetails(createCatalogAdminPageDetailsFromSnapshot(smartSaveResult.entity as CatalogStudioPageSnapshot));
             } else {
                 const offer = smartSaveResult.entity as CatalogStudioOfferSnapshot;
-                setEditingOfferDetails(current => ({
+                setEditingOfferDetails((current) => ({
                     offerId: offer.offerId,
                     pageId: offer.pageId,
                     itemIds: offer.itemIds,
@@ -482,7 +465,13 @@ export const CatalogAdminProvider: FC<{ children: ReactNode }> = ({ children }) 
             setLastError(parser.message || 'Operation failed');
 
             if (simpleAlert) {
-                simpleAlert(parser.message || 'Operation failed', NotificationAlertType.ALERT, null, null, localizeWithFallback('octane.catalog.admin_error', 'Admin Error'));
+                simpleAlert(
+                    parser.message || 'Operation failed',
+                    NotificationAlertType.ALERT,
+                    null,
+                    null,
+                    localizeWithFallback('octane.catalog.admin_error', 'Admin Error')
+                );
             }
         } else {
             setLastError(null);
@@ -681,8 +670,18 @@ export const CatalogAdminProvider: FC<{ children: ReactNode }> = ({ children }) 
             }
             const operationId = beginAdminAction('deleteOffer', effectiveSummary);
             if (!operationId) return;
-            SendMessageComposer(instantiateCompatibleComposer(CatalogAdminDeleteOfferComposer,
-                offerId, currentType, studio.session.draftVersionId, studio.revision, '', effectiveSummary, operationId));
+            SendMessageComposer(
+                instantiateCompatibleComposer(
+                    CatalogAdminDeleteOfferComposer,
+                    offerId,
+                    currentType,
+                    studio.session.draftVersionId,
+                    studio.revision,
+                    '',
+                    effectiveSummary,
+                    operationId
+                )
+            );
         },
         [currentType, beginAdminAction, studio]
     );
@@ -697,8 +696,18 @@ export const CatalogAdminProvider: FC<{ children: ReactNode }> = ({ children }) 
             }
             const operationId = beginAdminAction('reorder', effectiveSummary);
             if (!operationId) return;
-            SendMessageComposer(instantiateCompatibleComposer(CatalogAdminReorderOffersComposer,
-                orders, currentType, studio.session.draftVersionId, studio.revision, '', effectiveSummary, operationId));
+            SendMessageComposer(
+                instantiateCompatibleComposer(
+                    CatalogAdminReorderOffersComposer,
+                    orders,
+                    currentType,
+                    studio.session.draftVersionId,
+                    studio.revision,
+                    '',
+                    effectiveSummary,
+                    operationId
+                )
+            );
         },
         [currentType, beginAdminAction, studio]
     );
@@ -713,33 +722,77 @@ export const CatalogAdminProvider: FC<{ children: ReactNode }> = ({ children }) 
             }
 
             const operationId = beginAdminAction(
-                mutation.kind === 'delete' ? 'deletePage' :
-                    mutation.kind === 'move' ? 'movePage' :
-                        mutation.kind === 'toggleEnabled' ? 'toggleEnabled' : 'toggleVisible',
+                mutation.kind === 'delete'
+                    ? 'deletePage'
+                    : mutation.kind === 'move'
+                      ? 'movePage'
+                      : mutation.kind === 'toggleEnabled'
+                        ? 'toggleEnabled'
+                        : 'toggleVisible',
                 mutation.summary
             );
             if (!operationId) return;
 
             switch (mutation.kind) {
                 case 'delete':
-                    SendMessageComposer(instantiateCompatibleComposer(CatalogAdminDeletePageComposer,
-                        mutation.pageId, mutation.catalogType, studio.session.draftVersionId,
-                        studio.revision, '', mutation.summary, operationId));
+                    SendMessageComposer(
+                        instantiateCompatibleComposer(
+                            CatalogAdminDeletePageComposer,
+                            mutation.pageId,
+                            mutation.catalogType,
+                            studio.session.draftVersionId,
+                            studio.revision,
+                            '',
+                            mutation.summary,
+                            operationId
+                        )
+                    );
                     break;
                 case 'move':
-                    SendMessageComposer(instantiateCompatibleComposer(CatalogAdminMovePageComposer,
-                        mutation.pageId, mutation.newParentId, mutation.newIndex, mutation.catalogType,
-                        studio.session.draftVersionId, studio.revision, '', mutation.summary, operationId));
+                    SendMessageComposer(
+                        instantiateCompatibleComposer(
+                            CatalogAdminMovePageComposer,
+                            mutation.pageId,
+                            mutation.newParentId,
+                            mutation.newIndex,
+                            mutation.catalogType,
+                            studio.session.draftVersionId,
+                            studio.revision,
+                            '',
+                            mutation.summary,
+                            operationId
+                        )
+                    );
                     break;
                 case 'toggleEnabled':
-                    SendMessageComposer(instantiateCompatibleComposer(CatalogAdminSetPageEnabledComposer,
-                        mutation.pageId, mutation.enabled, mutation.catalogType, studio.session.draftVersionId,
-                        studio.revision, '', mutation.summary, operationId));
+                    SendMessageComposer(
+                        instantiateCompatibleComposer(
+                            CatalogAdminSetPageEnabledComposer,
+                            mutation.pageId,
+                            mutation.enabled,
+                            mutation.catalogType,
+                            studio.session.draftVersionId,
+                            studio.revision,
+                            '',
+                            mutation.summary,
+                            operationId
+                        )
+                    );
                     break;
                 case 'toggleVisible':
-                    SendMessageComposer(instantiateCompatibleComposer(CatalogAdminSetPageVisibleComposer,
-                        mutation.pageId, mutation.visible, mutation.catalogType, studio.session.draftVersionId,
-                        studio.revision, '', mutation.summary, operationId));
+                    SendMessageComposer(
+                        instantiateCompatibleComposer(
+                            CatalogAdminSetPageVisibleComposer,
+                            mutation.pageId,
+                            mutation.visible,
+                            mutation.catalogType,
+                            studio.session.draftVersionId,
+                            studio.revision,
+                            '',
+                            mutation.summary,
+                            operationId
+                        )
+                    );
                     break;
             }
         },
@@ -806,7 +859,6 @@ export const CatalogAdminProvider: FC<{ children: ReactNode }> = ({ children }) 
         [currentType, performPageMutation]
     );
 
-
     return (
         <NativeTextTree>
             <CatalogAdminContext
@@ -839,7 +891,7 @@ export const CatalogAdminProvider: FC<{ children: ReactNode }> = ({ children }) 
                     reorderOffers,
                     reorderPage,
                     togglePageEnabled,
-                    togglePageVisible,
+                    togglePageVisible
                 }}
             >
                 {children}

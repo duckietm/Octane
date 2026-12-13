@@ -42,7 +42,13 @@ describe('phone HUD stylesheet', () => {
         const imports = [...read('src/index.tsx').matchAll(/import '([^']+\.css)'/g)].map((match) => match[1]);
         const sheet = imports.indexOf('./css/handheld/HandheldHud.css');
 
-        for (const earlier of ['./css/handheld/Handheld.css', './css/handheld/HandheldRoomHud.css', './css/toolbar/ToolBar.css', './css/purse/PurseView.css', './css/room/RoomWidgets.css']) {
+        for (const earlier of [
+            './css/handheld/Handheld.css',
+            './css/handheld/HandheldRoomHud.css',
+            './css/toolbar/ToolBar.css',
+            './css/purse/PurseView.css',
+            './css/room/RoomWidgets.css'
+        ]) {
             expect(imports.indexOf(earlier), earlier).toBeGreaterThanOrEqual(0);
             expect(sheet).toBeGreaterThan(imports.indexOf(earlier));
         }
@@ -133,8 +139,8 @@ describe('phone chat composer frame', () => {
         const toolbar = read('src/components/toolbar/ToolbarView.tsx');
 
         expect(toolbar).toContain('const handheldChatOpen = useHandheldChatLine(isInRoom);');
-        expect(toolbar).toContain("data-handheld-chat={ handheldChatOpen ? 'open' : undefined }");
-        expect(toolbar).toContain('composerOpen={ handheldChatOpen }');
+        expect(toolbar).toContain("data-handheld-chat={handheldChatOpen ? 'open' : undefined}");
+        expect(toolbar).toContain('composerOpen={handheldChatOpen}');
     });
 
     it('has no chat button left under the room chip', () => {
@@ -174,17 +180,19 @@ describe('desktop stays as it is', () => {
     it('only mounts the phone dock in the phone layout and keeps the touch bar for tablets', () => {
         const toolbar = read('src/components/toolbar/ToolbarView.tsx');
 
-        expect(toolbar).toMatch(/\{ isHandheld &&\s*<HandheldToolbarView/);
-        expect(toolbar).toContain("const mobileOnlyClasses = (touchLayout && !isHandheld) ? '' : 'hidden';");
+        expect(toolbar).toMatch(/\{\s*isHandheld &&\s*\(?\s*<HandheldToolbarView/);
+        expect(toolbar).toContain("const mobileOnlyClasses = touchLayout && !isHandheld ? '' : 'hidden';");
         expect(toolbar).toContain("const desktopBlockClasses = touchLayout ? 'hidden' : 'block';");
-        expect(toolbar).toContain('if(isHandheld)');
+        expect(toolbar).toContain('if (isHandheld)');
     });
 
     it('keeps the right column and the purse as they were outside the phone layout', () => {
         const side = read('src/components/right-side/RightSideView.tsx');
         const purse = read('src/components/purse/PurseView.tsx');
 
-        expect(side).toMatch(/\{isHandheld \? \(\s*<div className="octane-handheld-side-widgets" hidden=\{!sideOpen\}>\s*\{widgets\}\s*<\/div>\s*\) : \(\s*widgets\s*\)\}/);
+        expect(side).toMatch(
+            /\{isHandheld \? \(\s*<div className="octane-handheld-side-widgets" hidden=\{!sideOpen\}>\s*\{widgets\}\s*<\/div>\s*\) : \(\s*widgets\s*\)\}/
+        );
         expect(purse).toContain('if (isHandheld) {');
         expect(purse).toContain('<Column alignItems="end" className="octane-purse-container" gap={0}>');
     });

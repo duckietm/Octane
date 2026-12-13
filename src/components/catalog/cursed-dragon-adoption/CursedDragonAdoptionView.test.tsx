@@ -20,7 +20,9 @@ vi.mock('../../../common/draggable-window', async (importOriginal) => ({
 }));
 vi.mock('../../../common', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
-    LayoutPetImageView: (props: { paletteId: number; typeId: number; posture: string }) => <i data-testid={`pet-${props.paletteId}`} data-posture={props.posture} data-type={props.typeId} />
+    LayoutPetImageView: (props: { paletteId: number; typeId: number; posture: string }) => (
+        <i data-testid={`pet-${props.paletteId}`} data-posture={props.posture} data-type={props.typeId} />
+    )
 }));
 
 describe('CursedDragonAdoptionView', () => {

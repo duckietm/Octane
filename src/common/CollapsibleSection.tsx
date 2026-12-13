@@ -22,7 +22,9 @@ export const CollapsibleSection: FC<CollapsibleSectionProps> = (props) => {
 
     return (
         <Collapsible.Root className={className} defaultOpen={defaultOpen}>
-            <Collapsible.Trigger className={triggerClassName ? `octane-collapsible-trigger ${triggerClassName}` : 'octane-collapsible-trigger'}>{title}</Collapsible.Trigger>
+            <Collapsible.Trigger className={triggerClassName ? `octane-collapsible-trigger ${triggerClassName}` : 'octane-collapsible-trigger'}>
+                {title}
+            </Collapsible.Trigger>
             <Collapsible.Panel keepMounted className="octane-collapsible-panel">
                 {children}
             </Collapsible.Panel>

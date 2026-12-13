@@ -26,27 +26,16 @@ export const getRecyclerInventoryChoices = (groups: readonly GroupItem[], select
  * inventory by the recycler itself (AIR RecyclerModel.lockSelectedFurni), which must not make them leave their slot.
  */
 export const getRecyclerEligibleItemIds = (groups: readonly GroupItem[], ownIds: ReadonlySet<number> = new Set()) =>
-    new Set(
-        groups.flatMap((group) =>
-            group.items.filter((item) => item.recyclable && (!item.locked || ownIds.has(item.id))).map((item) => item.id)
-        )
-    );
+    new Set(groups.flatMap((group) => group.items.filter((item) => item.recyclable && (!item.locked || ownIds.has(item.id))).map((item) => item.id)));
 
 /** The inventory refs of the furni in the slots: what the inventory locks while they are in the recycler. */
 export const getRecyclerLockedRefs = (groups: readonly GroupItem[], ownIds: ReadonlySet<number>): number[] =>
     groups.flatMap((group) => group.items.filter((item) => ownIds.has(item.id)).map((item) => item.ref));
 
-export const reconcileRecyclerSlots = (
-    slots: readonly RecyclerInventoryChoice[],
-    eligibleIds: ReadonlySet<number>
-) => slots.filter((slot, index) => eligibleIds.has(slot.itemId) && slots.findIndex((item) => item.itemId === slot.itemId) === index);
+export const reconcileRecyclerSlots = (slots: readonly RecyclerInventoryChoice[], eligibleIds: ReadonlySet<number>) =>
+    slots.filter((slot, index) => eligibleIds.has(slot.itemId) && slots.findIndex((item) => item.itemId === slot.itemId) === index);
 
-export const addRecyclerSlot = (
-    slots: RecyclerInventoryChoice[],
-    choice: RecyclerInventoryChoice,
-    slotCount: number,
-    eligibleIds: ReadonlySet<number>
-) => {
+export const addRecyclerSlot = (slots: RecyclerInventoryChoice[], choice: RecyclerInventoryChoice, slotCount: number, eligibleIds: ReadonlySet<number>) => {
     if (slots.length >= slotCount || !eligibleIds.has(choice.itemId) || slots.some((slot) => slot.itemId === choice.itemId)) {
         return slots;
     }

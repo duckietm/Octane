@@ -33,5 +33,5 @@ export const countFriendsByCategory = (friends: MessengerFriend[]): Map<number, 
 export const withUpdatedFriendCategories = (settings: MessengerSettings, categories: FriendCategoryData[]): MessengerSettings => {
     if (!settings) return settings;
 
-    return new MessengerSettings(settings.userFriendLimit, settings.normalFriendLimit, settings.extendedFriendLimit, [ ...(categories ?? []) ]);
+    return new MessengerSettings(settings.userFriendLimit, settings.normalFriendLimit, settings.extendedFriendLimit, [...(categories ?? [])]);
 };

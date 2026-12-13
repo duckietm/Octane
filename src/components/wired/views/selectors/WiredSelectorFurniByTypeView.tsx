@@ -1,12 +1,11 @@
 import { FC, useCallback, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { Checkbox } from '../../../../common/Checkbox';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
 import { hasWiredAdvancedSources, WiredAdvancedSourceRows } from '../WiredAdvancedSourceRows';
 import { WiredSelectorBaseView } from './WiredSelectorBaseView';
-import { Checkbox } from '../../../../common/Checkbox';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-
 
 export const WiredSelectorFurniByTypeView: FC<{}> = () => {
     const [matchState, setMatchState] = useState(false);
@@ -48,7 +47,6 @@ export const WiredSelectorFurniByTypeView: FC<{}> = () => {
                         <Checkbox checked={matchState} onCheckedChange={(nextChecked) => setMatchState(nextChecked)} />
                         <Text small>{LocalizeText('wiredfurni.params.state_match')}</Text>
                     </label>
-
                 </div>
             </WiredSelectorBaseView>
         </NativeTextTree>

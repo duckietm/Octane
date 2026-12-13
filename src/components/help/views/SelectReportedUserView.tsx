@@ -31,12 +31,7 @@ export const SelectReportedUserView: FC<{}> = (props) => {
         const users: Map<number, IReportedUser> = new Map();
 
         chatHistory.forEach((chat) => {
-            if (
-                chat.type === ChatEntryType.TYPE_CHAT &&
-                chat.entityType === RoomObjectType.USER &&
-                chat.webId !== ownUserId &&
-                !users.has(chat.webId)
-            )
+            if (chat.type === ChatEntryType.TYPE_CHAT && chat.entityType === RoomObjectType.USER && chat.webId !== ownUserId && !users.has(chat.webId))
                 users.set(chat.webId, { id: chat.webId, username: chat.name, look: chat.look });
         });
 
@@ -93,7 +88,9 @@ export const SelectReportedUserView: FC<{}> = (props) => {
             <>
                 <div className="flex flex-col gap-1">
                     <Text fontSize={4}>{isGuardianReport ? guardianText('help.bully.subtitle') : LocalizeText('help.emergency.main.step.two.title')}</Text>
-                    {availableUsers.length > 0 && <Text>{isGuardianReport ? guardianText('help.bully.description') : LocalizeText('report.user.pick.user')}</Text>}
+                    {availableUsers.length > 0 && (
+                        <Text>{isGuardianReport ? guardianText('help.bully.description') : LocalizeText('report.user.pick.user')}</Text>
+                    )}
                 </div>
                 <Column gap={1} overflow="hidden">
                     {!!!availableUsers.length && <Text>{LocalizeText('report.user.error.nolist')}</Text>}
@@ -104,7 +101,14 @@ export const SelectReportedUserView: FC<{}> = (props) => {
                                     <LayoutGridItem key={user.id} itemActive={selectedUserId === user.id} onClick={(event) => selectUser(user.id)}>
                                         <span className="octane-help-user">
                                             <span className="octane-help-user__avatar">
-                                                <LayoutAvatarImageView headOnly compactHead compactHeadSize={30} compactHeadPadding={0} direction={2} figure={user.look ?? ''} />
+                                                <LayoutAvatarImageView
+                                                    headOnly
+                                                    compactHead
+                                                    compactHeadSize={30}
+                                                    compactHeadPadding={0}
+                                                    direction={2}
+                                                    figure={user.look ?? ''}
+                                                />
                                             </span>
                                             <span className="octane-help-user__name">{user.username}</span>
                                         </span>

@@ -64,17 +64,7 @@ export const WiredActionInitTransactionView: FC<{}> = () => {
         setVariableIds,
         setSourceTypes,
         setAllowsFurni
-    } = useWired(
-        'trigger',
-        'furniIds',
-        'setFurniIds',
-        'setFurniIds2',
-        'setIntParams',
-        'setStringParam',
-        'setVariableIds',
-        'setSourceTypes',
-        'setAllowsFurni'
-    );
+    } = useWired('trigger', 'furniIds', 'setFurniIds', 'setFurniIds2', 'setIntParams', 'setStringParam', 'setVariableIds', 'setSourceTypes', 'setAllowsFurni');
     const [mode, setMode] = useState(TRANSACTION_MODE_NORMAL);
     const [multiplier, setMultiplier] = useState('1');
     const [isVariable, setIsVariable] = useState(false);

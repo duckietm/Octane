@@ -70,7 +70,10 @@ const throwOnError = async (response: Response): Promise<void> => {
     // A 401 here no longer clears the token every other API shares: one refused call used to sign the whole client
     // out of its HTTP features until the next login.
     const payload = await parseJson<CustomBadgeError>(response);
-    const message = localizeServerMessage(payload?.error, localizeWithFallback('api.message.request_failed', 'Request failed (%status%).', ['status'], [String(response.status)]));
+    const message = localizeServerMessage(
+        payload?.error,
+        localizeWithFallback('api.message.request_failed', 'Request failed (%status%).', ['status'], [String(response.status)])
+    );
     const err = new Error(message) as Error & { status: number; code?: string };
     err.status = response.status;
     if (payload?.code) err.code = payload.code;

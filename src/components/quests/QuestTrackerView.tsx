@@ -2,9 +2,9 @@ import { CreateLinkEvent } from '@octane/renderer';
 import { FC, useEffect, useState } from 'react';
 import { getQuestDescription, getQuestImageUrl, getQuestName, getQuestProgressPercent, getQuestWaitSecondsLeft, localizeWithFallback } from '../../api';
 import { LayoutProgressBar } from '../../common';
-import { useQuests } from '../../hooks';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { useQuests } from '../../hooks';
 
 /** The official check animation: 13 frames over success_pic_1..6, then a 1 s close wait. */
 const COMPLETION_FRAMES = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 4];
@@ -17,14 +17,14 @@ const NEXT_QUEST_TIMEOUT_MS = 600;
  * accepted: quest name, image, description, progress bar and the "more info" link (in room only).
  */
 export const QuestTrackerView: FC<{}> = () => {
-    const { trackedQuest = null, completion = null, isInRoom = false, requestNextQuest = null, clearTrackedQuest = null, questClock = 0 } = useQuests(
-        'trackedQuest',
-        'completion',
-        'isInRoom',
-        'requestNextQuest',
-        'clearTrackedQuest',
-        'questClock'
-    );
+    const {
+        trackedQuest = null,
+        completion = null,
+        isInRoom = false,
+        requestNextQuest = null,
+        clearTrackedQuest = null,
+        questClock = 0
+    } = useQuests('trackedQuest', 'completion', 'isInRoom', 'requestNextQuest', 'clearTrackedQuest', 'questClock');
     const [frame, setFrame] = useState(-1);
 
     const completing = completion && trackedQuest && completion.quest.id === trackedQuest.id;

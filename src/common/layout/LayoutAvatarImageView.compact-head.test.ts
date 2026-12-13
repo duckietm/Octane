@@ -10,13 +10,13 @@ describe('LayoutAvatarImageView compact heads', () => {
         expect(source).toMatch(/compactHeadPadding\?:\s*number/);
         expect(source).toMatch(/cropTransparentImageUrl\(imageUrl,\s*compactHeadSize,\s*compactHeadPadding\)/);
         expect(source).toMatch(
-            /figureKey\s*=\s*\[figure, gender, direction, headOnly, compactHead, compactHeadSize, compactHeadPadding, fit, small, airMeMenu, nativeCroppedHead\]/
+            /figureKey\s*=\s*\[\s*figure,\s*gender,\s*direction,\s*headOnly,\s*compactHead,\s*compactHeadSize,\s*compactHeadPadding,\s*fit,\s*small,\s*airMeMenu,\s*nativeCroppedHead,?\s*\]/
         );
     });
 
     it('paints the me-menu face as a 50px image instead of the 90x130 background box', () => {
         expect(source).toContain("newClassNames = ['tb-memenu-face pointer-events-none']");
         expect(source).toContain('tb-memenu-face-img');
-        expect(source).not.toContain("headOnly || airMeMenu");
+        expect(source).not.toContain('headOnly || airMeMenu');
     });
 });

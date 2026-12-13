@@ -23,42 +23,50 @@ vi.mock('@octane/renderer', () => ({
         }
     }
 }));
-vi.mock('./GetUserProfile',() => ({ GetUserProfile: (id: number) => profileRequests.push(id) }));
+vi.mock('./GetUserProfile', () => ({ GetUserProfile: (id: number) => profileRequests.push(id) }));
 
 import {
+    clampProfileAvatarOffset,
     customProfileAccentId,
-    figureUnderOverlay,
     DEFAULT_PROFILE_BANNERS,
+    figureUnderOverlay,
     findProfileBannerUrl,
     formatProfileBackgroundStyle,
     getProfileAccentColor,
     hasProfileFeature,
     isLightProfileAccent,
-    parseProfileBackgroundStyle,
-    parseProfileCustomizationData,
-    PROFILE_FEATURE_BANNER,
-    PROFILE_FEATURE_THEME,
-    profileBackgroundStyleCss,
-    resolveProfileBannerUrl,
-    sendProfileCustomization,
-    clampProfileAvatarOffset,
     normalizeProfileAvatarDirection,
     PROFILE_AVATAR_MAX_OFFSET,
+    PROFILE_FEATURE_BANNER,
+    PROFILE_FEATURE_THEME,
+    parseProfileBackgroundStyle,
+    parseProfileCustomizationData,
     profileAvatarOffsetStyle,
     profileAvatarPose,
+    profileBackgroundStyleCss,
     profileOverlayOffsetStyle,
-    rotateProfileAvatarDirection
+    resolveProfileBannerUrl,
+    rotateProfileAvatarDirection,
+    sendProfileCustomization
 } from './profileCustomization';
 
 describe('parseProfileCustomizationData', () => {
     it('reads the banners, cards and borders the hotel lists', () => {
         const data = parseProfileCustomizationData({
-            'banners.data': [{ bannerId: 3, image: 'reception/nl.png' }, { bannerId: 0, image: 'x.png' }, { bannerId: 4 }, { bannerId: 5, image: 'b.png', position: 'center' }],
+            'banners.data': [
+                { bannerId: 3, image: 'reception/nl.png' },
+                { bannerId: 0, image: 'x.png' },
+                { bannerId: 4 },
+                { bannerId: 5, image: 'b.png', position: 'center' }
+            ],
             'cards.data': [{ backgroundId: 0 }, { backgroundId: 7 }],
             'borders.data': [1, { borderId: 17 }]
         });
 
-        expect(data.banners).toEqual([{ id: 3, image: 'reception/nl.png' }, { id: 5, image: 'b.png', position: 'center' }]);
+        expect(data.banners).toEqual([
+            { id: 3, image: 'reception/nl.png' },
+            { id: 5, image: 'b.png', position: 'center' }
+        ]);
         expect(data.cards).toEqual([0, 7]);
         expect(data.borders).toEqual([1, 17]);
     });
@@ -188,7 +196,7 @@ describe('profile avatar pose', () => {
         expect(normalizeProfileAvatarDirection(undefined)).toBe(2);
     });
 
-    it('reads the pose of a profile, today\'s look when the server sends none', () => {
+    it("reads the pose of a profile, today's look when the server sends none", () => {
         expect(profileAvatarPose({})).toEqual({ direction: 2, offsetX: 0, offsetY: 0 });
         expect(profileAvatarPose(null)).toEqual({ direction: 2, offsetX: 0, offsetY: 0 });
         expect(profileAvatarPose({ avatarDirection: 6, avatarOffsetX: -20, avatarOffsetY: 5 })).toEqual({ direction: 6, offsetX: -16, offsetY: 5 });

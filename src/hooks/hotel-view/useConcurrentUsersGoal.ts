@@ -1,4 +1,8 @@
-import { ConcurrentUsersGoalProgressMessageEvent, GetConcurrentUsersGoalProgressMessageComposer, GetConcurrentUsersRewardMessageComposer } from '@octane/renderer';
+import {
+    ConcurrentUsersGoalProgressMessageEvent,
+    GetConcurrentUsersGoalProgressMessageComposer,
+    GetConcurrentUsersRewardMessageComposer
+} from '@octane/renderer';
 import { useCallback, useEffect, useState } from 'react';
 import { SendMessageComposer } from '../../api';
 import { CONCURRENT_USERS_POLL_MS, getConcurrentUsersView } from '../../api/hotel-view/LandingViewWidgets';

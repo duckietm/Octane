@@ -5,8 +5,7 @@ const state = vi.hoisted(() => ({ sent: [] as any[], handlers: new Map<unknown, 
 
 vi.mock('../../api', async (importOriginal) => ({
     ...(await importOriginal<typeof import('../../api')>()),
-    localizeWithFallback: (key: string, _fallback: string, params?: string[], values?: string[]) =>
-        params ? `${key}:${values.join('/')}` : key,
+    localizeWithFallback: (key: string, _fallback: string, params?: string[], values?: string[]) => (params ? `${key}:${values.join('/')}` : key),
     SendMessageComposer: (composer: unknown) => state.sent.push(composer)
 }));
 

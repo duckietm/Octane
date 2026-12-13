@@ -24,7 +24,9 @@ describe('tOrServer', () => {
     it('prefers the hotel translation to the server message', () => {
         texts['nitro.login.register.success'] = 'Bienvenue à bord, %username% !';
 
-        expect(tOrServer('nitro.login.register.success', 'Welcome aboard, Kim!', 'Welcome, %username%!', ['username'], ['Kim'])).toBe('Bienvenue à bord, Kim !');
+        expect(tOrServer('nitro.login.register.success', 'Welcome aboard, Kim!', 'Welcome, %username%!', ['username'], ['Kim'])).toBe(
+            'Bienvenue à bord, Kim !'
+        );
     });
 
     it('uses the server message when the hotel has no text', () => {

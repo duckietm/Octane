@@ -169,7 +169,8 @@ export const useTalentTrack = () => {
     useOctaneEvent<RoomSessionEvent>(RoomSessionEvent.CREATED, () => {
         if (citizenshipShownRef.current || !isTalentTrackEnabled() || !isCitizenshipEnabled()) return;
         // The session sets new.identity only for a new user, so it is absent for everyone else.
-        if (GetOptionalConfigurationValue<number>('new.identity', 0) <= 0 || !GetConfigurationValue<boolean>('new.user.citizenship.popup.enabled', false)) return;
+        if (GetOptionalConfigurationValue<number>('new.identity', 0) <= 0 || !GetConfigurationValue<boolean>('new.user.citizenship.popup.enabled', false))
+            return;
 
         citizenshipShownRef.current = true;
         citizenshipTimerRef.current = setTimeout(() => {

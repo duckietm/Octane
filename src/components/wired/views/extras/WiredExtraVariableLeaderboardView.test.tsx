@@ -20,7 +20,9 @@ vi.mock('../../../../api', () => ({
 }));
 vi.mock('../../../../common', () => ({ Text: ({ children }: PropsWithChildren) => <span>{children}</span> }));
 vi.mock('../../../../common/Checkbox', () => ({
-    Checkbox: (props: { checked?: boolean; 'data-testid'?: string }) => <input type="checkbox" readOnly checked={!!props.checked} data-testid={props['data-testid']} />
+    Checkbox: (props: { checked?: boolean; 'data-testid'?: string }) => (
+        <input type="checkbox" readOnly checked={!!props.checked} data-testid={props['data-testid']} />
+    )
 }));
 vi.mock('../../../../common/Select', () => ({
     Select: (props: PropsWithChildren<{ value?: string | number; 'data-testid'?: string }>) => (
@@ -107,7 +109,12 @@ describe('leaderboard editor sends the variable list ids (AIR VariableLeaderboar
     });
 
     it('a pasted copy reads back as the same box', () => {
-        trigger = { intData: INTS, stringData: TEXT.join('\t'), variableIds: ['user:77', 'n', 'user:1200', 'user:900'], leaderboardContext: context('user:900') };
+        trigger = {
+            intData: INTS,
+            stringData: TEXT.join('\t'),
+            variableIds: ['user:77', 'n', 'user:1200', 'user:900'],
+            leaderboardContext: context('user:900')
+        };
         render(<WiredExtraVariableLeaderboardView />);
         baseProps.save();
         const copied = { intData: setIntParams.mock.lastCall[0], stringData: setStringParam.mock.lastCall[0], variableIds: setVariableIds.mock.lastCall[0] };

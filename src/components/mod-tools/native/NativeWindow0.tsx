@@ -1,25 +1,25 @@
-import { CSSProperties, FC, Fragment, ReactNode, useEffect, useLayoutEffect, useRef, useState, ElementType } from 'react';
+import { CSSProperties, ElementType, FC, Fragment, ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { NativeTextStyleName } from '../../../common/native-text/NativeTextStyles';
 import '../../../css/mod-tools/NativeWindow0.css';
+import { localizeWithFallback } from '../../../api';
 import blueAtlas from '../../../assets/mod-tools/skins/habbo-blue-skin.png';
+import ubuntuAtlas from '../../../assets/mod-tools/skins/habbo-ubuntu-skin.png';
 import borderWhiteXml from '../../../assets/mod-tools/skins/skin-border_white.xml?raw';
-import buttonXml from '../../../assets/mod-tools/skins/skin-button_default.xml?raw';
 import checkboxXml from '../../../assets/mod-tools/skins/skin-button_checkbox.xml?raw';
 import closeXml from '../../../assets/mod-tools/skins/skin-button_close.xml?raw';
+import buttonXml from '../../../assets/mod-tools/skins/skin-button_default.xml?raw';
+import tabXml from '../../../assets/mod-tools/skins/skin-button_tab.xml?raw';
 import dropmenuXml from '../../../assets/mod-tools/skins/skin-dropmenu.xml?raw';
 import frameXml from '../../../assets/mod-tools/skins/skin-frame.xml?raw';
+import headerXml from '../../../assets/mod-tools/skins/skin-header.xml?raw';
 import scalerXml from '../../../assets/mod-tools/skins/skin-scaler.xml?raw';
 import scrollbarXml from '../../../assets/mod-tools/skins/skin-scrollbar.xml?raw';
 import scrollbar3Xml from '../../../assets/mod-tools/skins/skin-scrollbar_3.xml?raw';
-import ubuntuAtlas from '../../../assets/mod-tools/skins/habbo-ubuntu-skin.png';
-import tabXml from '../../../assets/mod-tools/skins/skin-button_tab.xml?raw';
-import headerXml from '../../../assets/mod-tools/skins/skin-header.xml?raw';
-import { NativeSkin, parseNativeSkin } from './NativeSkin';
-import { NativeSkinView } from './NativeSkinView';
 import { BaseButton } from '../../../common/BaseButton';
 import { ListSelect } from '../../../common/ListSelect';
 import { ToggleButton } from '../../../common/ToggleButton';
-import { localizeWithFallback } from '../../../api';
+import { NativeSkin, parseNativeSkin } from './NativeSkin';
+import { NativeSkinView } from './NativeSkinView';
 
 // Legacy window-manager style 0 (habbo_element_description_xml): blue frame 0xff418db0, white border, default button, checkbox, dropmenu, close button.
 const SKINS = {
@@ -39,7 +39,10 @@ const SKINS = {
 // The open dropmenu list is the dropmenu frame without its arrow; a fixed (non-resizable) window draws no scaler.
 const withoutEntities = (skin: NativeSkin, layoutName: string, keep: (name: string) => boolean): NativeSkin => ({
     ...skin,
-    layouts: { ...skin.layouts, [layoutName]: { ...skin.layouts[layoutName], entities: skin.layouts[layoutName].entities.filter((entity) => keep(entity.name)) } }
+    layouts: {
+        ...skin.layouts,
+        [layoutName]: { ...skin.layouts[layoutName], entities: skin.layouts[layoutName].entities.filter((entity) => keep(entity.name)) }
+    }
 });
 const DROPMENU_LIST = withoutEntities(SKINS.dropmenu, 'dropmenu_frame', (name) => name !== 'arrow');
 
@@ -76,7 +79,24 @@ interface Native0TextProps {
  * A `text` window set in Volter: the field's own 2px gutter puts the first glyph at (2, 2) and a line is 10px high, so a field is `lines * 10 + 4` high
  * (AS textHeight + 5, which `onSize` reports). The shared NativeText raster smears Volter glyphs across pixels, so the Volter web font draws the pixel glyphs.
  */
-export const Native0Text: FC<Native0TextProps> = ({ text, x, y, width, height, bold, color = 0, underline, wrap, background, glow, clip, textStyle, onClick, style, onSize }) => {
+export const Native0Text: FC<Native0TextProps> = ({
+    text,
+    x,
+    y,
+    width,
+    height,
+    bold,
+    color = 0,
+    underline,
+    wrap,
+    background,
+    glow,
+    clip,
+    textStyle,
+    onClick,
+    style,
+    onSize
+}) => {
     const ref = useRef<HTMLDivElement>(null);
     const Tag: ElementType = onClick ? BaseButton : 'div';
     const white = textStyle === 'frame_title';
@@ -118,13 +138,26 @@ export const Native0Text: FC<Native0TextProps> = ({ text, x, y, width, height, b
         <>
             {background !== undefined && (
                 // drawn apart from the text: text on an opaque background is set with LCD subpixel fringes
-                <div className="native0-text__background" style={{ left: x, top: y, width, height: height ?? 13, backgroundColor: `#${background.toString(16).padStart(6, '0')}` }} />
+                <div
+                    className="native0-text__background"
+                    style={{ left: x, top: y, width, height: height ?? 13, backgroundColor: `#${background.toString(16).padStart(6, '0')}` }}
+                />
             )}
             <Tag
                 ref={ref}
                 className="native0-text"
                 {...(onClick ? { type: 'button' } : {})}
-                style={{ left: x, top: y, width: wrap || clip ? width : undefined, height: height === undefined ? undefined : height, overflow: clip ? 'hidden' : undefined, cursor: onClick ? 'pointer' : undefined, color: `#${(white ? 0xffffff : color).toString(16).padStart(6, '0')}`, ...(glow === undefined ? {} : { ['--native0-glow' as string]: glow }), ...style }}
+                style={{
+                    left: x,
+                    top: y,
+                    width: wrap || clip ? width : undefined,
+                    height: height === undefined ? undefined : height,
+                    overflow: clip ? 'hidden' : undefined,
+                    cursor: onClick ? 'pointer' : undefined,
+                    color: `#${(white ? 0xffffff : color).toString(16).padStart(6, '0')}`,
+                    ...(glow === undefined ? {} : { ['--native0-glow' as string]: glow }),
+                    ...style
+                }}
                 onClick={onClick}
             >
                 <span
@@ -136,7 +169,14 @@ export const Native0Text: FC<Native0TextProps> = ({ text, x, y, width, height, b
                         ? words.map((word, index) => (
                               <Fragment key={index}>
                                   {index > 0 && ' '}
-                                  <span data-word style={LEADING_ONE_OR_FOUR.test(word) && (index === 0 || lineStarts.split(',').includes(`${index}`)) ? { marginLeft: -1 } : undefined}>
+                                  <span
+                                      data-word
+                                      style={
+                                          LEADING_ONE_OR_FOUR.test(word) && (index === 0 || lineStarts.split(',').includes(`${index}`))
+                                              ? { marginLeft: -1 }
+                                              : undefined
+                                      }
+                                  >
                                       {word}
                                   </span>
                               </Fragment>
@@ -206,7 +246,10 @@ export const Native0Button: FC<Native0ButtonProps> = ({ x: boxX, y, width: boxWi
 
             setLabelWidth(element.offsetWidth);
             onFitRef.current?.(fitted);
-            setLabelOffset({ left: element.offsetWidth > fitted - 20 ? 10 : Math.ceil((fitted - element.offsetWidth) / 2), top: Math.ceil((height - 13) / 2) + 2 });
+            setLabelOffset({
+                left: element.offsetWidth > fitted - 20 ? 10 : Math.ceil((fitted - element.offsetWidth) / 2),
+                top: Math.ceil((height - 13) / 2) + 2
+            });
         };
 
         place();
@@ -221,7 +264,8 @@ export const Native0Button: FC<Native0ButtonProps> = ({ x: boxX, y, width: boxWi
     }, [label, boxWidth, height, fit]);
 
     return (
-        <BaseButton type="button"
+        <BaseButton
+            type="button"
             className="native0-box native0-button"
             data-native-name={name}
             data-native-enabled={enabled}
@@ -237,7 +281,17 @@ export const Native0Button: FC<Native0ButtonProps> = ({ x: boxX, y, width: boxWi
         >
             <NativeSkinView atlas={blueAtlas} color={color} height={height} layout="button" skin={SKINS.button} state={state} width={width} />
             <div className="native0-button__label" style={{ width, height, color: enabled ? '#000' : '#808080' }}>
-                <span ref={labelRef} className="native0-text__line" style={{ display: 'block', position: 'absolute', whiteSpace: 'nowrap', left: labelOffset.left + 1 + (LEADING_ONE_OR_FOUR.test(label) ? -1 : 0), top: labelOffset.top }}>
+                <span
+                    ref={labelRef}
+                    className="native0-text__line"
+                    style={{
+                        display: 'block',
+                        position: 'absolute',
+                        whiteSpace: 'nowrap',
+                        left: labelOffset.left + 1 + (LEADING_ONE_OR_FOUR.test(label) ? -1 : 0),
+                        top: labelOffset.top
+                    }}
+                >
                     {label}
                 </span>
             </div>
@@ -245,8 +299,23 @@ export const Native0Button: FC<Native0ButtonProps> = ({ x: boxX, y, width: boxWi
     );
 };
 
-export const Native0Checkbox: FC<{ x: number; y: number; checked: boolean; enabled?: boolean; onToggle: () => void; name?: string }> = ({ x, y, checked, enabled = true, onToggle, name }) => (
-    <ToggleButton type="button" pressed={checked} className="native0-box native0-checkbox" data-native-name={name} data-native-enabled={enabled} style={rect(x, y, 16, 16)} onClick={enabled ? onToggle : undefined}>
+export const Native0Checkbox: FC<{ x: number; y: number; checked: boolean; enabled?: boolean; onToggle: () => void; name?: string }> = ({
+    x,
+    y,
+    checked,
+    enabled = true,
+    onToggle,
+    name
+}) => (
+    <ToggleButton
+        type="button"
+        pressed={checked}
+        className="native0-box native0-checkbox"
+        data-native-name={name}
+        data-native-enabled={enabled}
+        style={rect(x, y, 16, 16)}
+        onClick={enabled ? onToggle : undefined}
+    >
         <NativeSkinView atlas={blueAtlas} height={16} layout="button_checkbox" skin={SKINS.checkbox} state={checked ? 'selected' : 'default'} width={16} />
     </ToggleButton>
 );
@@ -339,7 +408,18 @@ interface Native0FrameProps {
 }
 
 /** Frame style 0: blue skin, header (6,6) with tiled centre and shine, centred frame_title caption, 15x15 close button; content sits at (6,25). */
-export const Native0Frame: FC<Native0FrameProps> = ({ width, height, caption, onClose, children, className = '', onResize, minWidth = 150, minHeight = 100, glow }) => {
+export const Native0Frame: FC<Native0FrameProps> = ({
+    width,
+    height,
+    caption,
+    onClose,
+    children,
+    className = '',
+    onResize,
+    minWidth = 150,
+    minHeight = 100,
+    glow
+}) => {
     const headerWidth = width - 12;
     const [closeState, setCloseState] = useState<'default' | 'hovering' | 'pressed'>('default');
     const captionRef = useRef<HTMLDivElement>(null);
@@ -368,8 +448,20 @@ export const Native0Frame: FC<Native0FrameProps> = ({ width, height, caption, on
             <NativeSkinView atlas={blueAtlas} color={FRAME_COLOR} height={height} layout="frame" skin={SKINS.frame} width={width} />
             <div className="native0-header" style={rect(6, 6, headerWidth, 15)}>
                 <NativeSkinView atlas={blueAtlas} color={FRAME_COLOR} height={15} layout="header" skin={SKINS.header} width={headerWidth} />
-                <div className="native0-header__caption-bg" style={{ left: Math.floor((headerWidth - captionWidth) / 2), top: 0, width: captionWidth, height: 15 }} />
-                <div ref={captionRef} className="native0-header__caption" style={{ left: Math.floor((headerWidth - captionWidth) / 2), top: 0, height: 15, ...(glow === undefined ? {} : { ['--native0-glow' as string]: glow }) }}>
+                <div
+                    className="native0-header__caption-bg"
+                    style={{ left: Math.floor((headerWidth - captionWidth) / 2), top: 0, width: captionWidth, height: 15 }}
+                />
+                <div
+                    ref={captionRef}
+                    className="native0-header__caption"
+                    style={{
+                        left: Math.floor((headerWidth - captionWidth) / 2),
+                        top: 0,
+                        height: 15,
+                        ...(glow === undefined ? {} : { ['--native0-glow' as string]: glow })
+                    }}
+                >
                     <span className="native0-text__line is-bold">{caption}</span>
                 </div>
                 <BaseButton
@@ -457,7 +549,8 @@ export const Native0Tab: FC<Native0TabProps> = ({ x, y, width, height, label, se
 
         if (!element) return;
 
-        const place = () => setOffset({ left: 8 + Math.floor((width - 16 - element.offsetWidth) / 2) + 2, top: 2 + Math.floor((height - 6 - element.offsetHeight) / 2) + 1 });
+        const place = () =>
+            setOffset({ left: 8 + Math.floor((width - 16 - element.offsetWidth) / 2) + 2, top: 2 + Math.floor((height - 6 - element.offsetHeight) / 2) + 1 });
 
         place();
 
@@ -471,7 +564,15 @@ export const Native0Tab: FC<Native0TabProps> = ({ x, y, width, height, label, se
     }, [label, width, height]);
 
     return (
-        <ToggleButton type="button" pressed={selected} className="native0-box native0-tab" style={rect(x, y, width, height)} onClick={onClick} onPointerEnter={() => setOver(true)} onPointerLeave={() => setOver(false)}>
+        <ToggleButton
+            type="button"
+            pressed={selected}
+            className="native0-box native0-tab"
+            style={rect(x, y, width, height)}
+            onClick={onClick}
+            onPointerEnter={() => setOver(true)}
+            onPointerLeave={() => setOver(false)}
+        >
             <NativeSkinView atlas={blueAtlas} height={height} layout="button_tab" skin={SKINS.tab} state={state} width={width} />
             <span ref={labelRef} className="native0-text__line native0-tab__label" style={offset}>
                 {label}
@@ -542,7 +643,18 @@ const SCROLL_WHEEL = 0.75;
  * The style 0 vertical scrollbar (habbo_skin_scrollbar): a 17px column with a 16px arrow button at each end, a track between them and a lift whose height is the track
  * times view / content (at least 12px). The arrows scroll 15px (repeating while held), the track a page less 16px, the wheel 75px per notch (deltaY 100).
  */
-export const Native0Scrollbar: FC<Native0ScrollbarProps> = ({ x, y, height, viewHeight, contentHeight, offset, onOffset, variant = 0, blend, arrowsOpaque = false }) => {
+export const Native0Scrollbar: FC<Native0ScrollbarProps> = ({
+    x,
+    y,
+    height,
+    viewHeight,
+    contentHeight,
+    offset,
+    onOffset,
+    variant = 0,
+    blend,
+    arrowsOpaque = false
+}) => {
     const [pressed, setPressed] = useState<'up' | 'down' | 'lift' | null>(null);
     const [hover, setHover] = useState<'up' | 'down' | 'lift' | null>(null);
     const skin = variant === 3 ? SKINS.scrollbar3 : SKINS.scrollbar;
@@ -593,51 +705,93 @@ export const Native0Scrollbar: FC<Native0ScrollbarProps> = ({ x, y, height, view
     };
 
     return (
-        <div className="native0-box native0-scrollbar" style={{ ...rect(x, y, 17, height), opacity: arrowsOpaque ? undefined : blend }} onWheel={(event) => onOffset(clamp(offset + event.deltaY * SCROLL_WHEEL))}>
+        <div
+            className="native0-box native0-scrollbar"
+            style={{ ...rect(x, y, 17, height), opacity: arrowsOpaque ? undefined : blend }}
+            onWheel={(event) => onOffset(clamp(offset + event.deltaY * SCROLL_WHEEL))}
+        >
             <div style={{ position: 'absolute', left: 0, top: 0, width: 17, height, opacity: arrowsOpaque ? blend : undefined }}>
                 <NativeSkinView atlas={atlas} height={height} layout={`scrollbar_vertical${suffix}`} skin={skin} width={17} />
             </div>
-            <div className="native0-scrollbar__part" style={rect(0, 0, 17, 16)} onPointerDown={() => hold(-1, 'up')} onPointerEnter={() => setHover('up')} onPointerLeave={() => setHover(null)}>
-                <NativeSkinView atlas={atlas} height={16} layout={`scrollbar_button_up${suffix}`} skin={skin} state={range === 0 ? 'disabled' : stateOf('up', 'default')} width={17} />
+            <div
+                className="native0-scrollbar__part"
+                style={rect(0, 0, 17, 16)}
+                onPointerDown={() => hold(-1, 'up')}
+                onPointerEnter={() => setHover('up')}
+                onPointerLeave={() => setHover(null)}
+            >
+                <NativeSkinView
+                    atlas={atlas}
+                    height={16}
+                    layout={`scrollbar_button_up${suffix}`}
+                    skin={skin}
+                    state={range === 0 ? 'disabled' : stateOf('up', 'default')}
+                    width={17}
+                />
             </div>
-            <div className="native0-scrollbar__part" style={{ ...rect(0, 16, 17, track), opacity: arrowsOpaque ? blend : undefined }} onPointerDown={(event) => {
-                const bounds = event.currentTarget.getBoundingClientRect();
-                const at = event.clientY - bounds.top;
+            <div
+                className="native0-scrollbar__part"
+                style={{ ...rect(0, 16, 17, track), opacity: arrowsOpaque ? blend : undefined }}
+                onPointerDown={(event) => {
+                    const bounds = event.currentTarget.getBoundingClientRect();
+                    const at = event.clientY - bounds.top;
 
-                if (at < liftTop) onOffset(clamp(offset - (viewHeight - 16)));
-                else if (at >= liftTop + liftHeight) onOffset(clamp(offset + (viewHeight - 16)));
-            }}>
+                    if (at < liftTop) onOffset(clamp(offset - (viewHeight - 16)));
+                    else if (at >= liftTop + liftHeight) onOffset(clamp(offset + (viewHeight - 16)));
+                }}
+            >
                 <NativeSkinView atlas={atlas} height={track} layout={`scrollbar_track_vertical${suffix}`} skin={skin} width={17} />
                 {range > 0 && (
-                <div
-                    className="native0-scrollbar__part"
-                    style={rect(0, liftTop, 17, liftHeight)}
-                    onPointerEnter={() => setHover('lift')}
-                    onPointerLeave={() => setHover(null)}
-                    onPointerDown={(event) => {
-                        const startY = event.clientY;
-                        const startOffset = offset;
-                        const move = (moveEvent: PointerEvent) => onOffset(clamp(startOffset + ((moveEvent.clientY - startY) * range) / Math.max(1, track - liftHeight)));
-                        const up = () => {
-                            window.removeEventListener('pointermove', move);
-                            window.removeEventListener('pointerup', up);
-                            window.removeEventListener('pointercancel', up);
-                            setPressed(null);
-                        };
+                    <div
+                        className="native0-scrollbar__part"
+                        style={rect(0, liftTop, 17, liftHeight)}
+                        onPointerEnter={() => setHover('lift')}
+                        onPointerLeave={() => setHover(null)}
+                        onPointerDown={(event) => {
+                            const startY = event.clientY;
+                            const startOffset = offset;
+                            const move = (moveEvent: PointerEvent) =>
+                                onOffset(clamp(startOffset + ((moveEvent.clientY - startY) * range) / Math.max(1, track - liftHeight)));
+                            const up = () => {
+                                window.removeEventListener('pointermove', move);
+                                window.removeEventListener('pointerup', up);
+                                window.removeEventListener('pointercancel', up);
+                                setPressed(null);
+                            };
 
-                        event.stopPropagation();
-                        setPressed('lift');
-                        window.addEventListener('pointermove', move);
-                        window.addEventListener('pointerup', up);
-                        window.addEventListener('pointercancel', up);
-                    }}
-                >
-                    <NativeSkinView atlas={atlas} height={liftHeight} layout={`scrollbar_lift_vertical${suffix}`} skin={skin} state={stateOf('lift', 'default')} width={17} />
-                </div>
+                            event.stopPropagation();
+                            setPressed('lift');
+                            window.addEventListener('pointermove', move);
+                            window.addEventListener('pointerup', up);
+                            window.addEventListener('pointercancel', up);
+                        }}
+                    >
+                        <NativeSkinView
+                            atlas={atlas}
+                            height={liftHeight}
+                            layout={`scrollbar_lift_vertical${suffix}`}
+                            skin={skin}
+                            state={stateOf('lift', 'default')}
+                            width={17}
+                        />
+                    </div>
                 )}
             </div>
-            <div className="native0-scrollbar__part" style={rect(0, height - 16, 17, 16)} onPointerDown={() => hold(1, 'down')} onPointerEnter={() => setHover('down')} onPointerLeave={() => setHover(null)}>
-                <NativeSkinView atlas={atlas} height={16} layout={`scrollbar_button_down${suffix}`} skin={skin} state={range === 0 ? 'disabled' : stateOf('down', 'default')} width={17} />
+            <div
+                className="native0-scrollbar__part"
+                style={rect(0, height - 16, 17, 16)}
+                onPointerDown={() => hold(1, 'down')}
+                onPointerEnter={() => setHover('down')}
+                onPointerLeave={() => setHover(null)}
+            >
+                <NativeSkinView
+                    atlas={atlas}
+                    height={16}
+                    layout={`scrollbar_button_down${suffix}`}
+                    skin={skin}
+                    state={range === 0 ? 'disabled' : stateOf('down', 'default')}
+                    width={17}
+                />
             </div>
         </div>
     );

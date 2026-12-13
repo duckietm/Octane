@@ -1,9 +1,9 @@
 import { FC, useEffect, useRef } from 'react';
 import { CalendarItemState, getCalendarRewardImageUrl, ICalendarItem, localizeWithFallback } from '../../api';
-import adventIcon from '../../assets/images/campaign/icon_advent.png';
 import dayActivated from '../../assets/images/campaign/day_generic_activated.png';
 import dayButton from '../../assets/images/campaign/day_generic_button.png';
 import lockIcon from '../../assets/images/campaign/generic_lock.png';
+import adventIcon from '../../assets/images/campaign/icon_advent.png';
 import { BaseButton } from '../../common/BaseButton';
 import { DraggableWindow } from '../../common/draggable-window';
 import { HandheldActionBar, HandheldChevron, HandheldPageButton } from '../../common/handheld/HandheldPageParts';
@@ -98,7 +98,12 @@ export const HandheldCalendarView: FC<HandheldCalendarViewProps> = (props) => {
                                 <p className="octane-handheld-calendar__body">{body}</p>
                             </div>
                             <div className="octane-handheld-calendar__steps">
-                                <BaseButton aria-label="previous" className="octane-handheld-calendar__step" disabled={selectedDay <= 0} onClick={() => onSelect(selectedDay - 1)}>
+                                <BaseButton
+                                    aria-label="previous"
+                                    className="octane-handheld-calendar__step"
+                                    disabled={selectedDay <= 0}
+                                    onClick={() => onSelect(selectedDay - 1)}
+                                >
                                     <HandheldChevron back />
                                 </BaseButton>
                                 <BaseButton
@@ -119,7 +124,12 @@ export const HandheldCalendarView: FC<HandheldCalendarViewProps> = (props) => {
                     </div>
                     <HandheldActionBar>
                         {isModerator && (
-                            <HandheldPageButton disabled={selectedState === CalendarItemState.STATE_UNLOCKED} testId="calendar-force-open" tone="danger" onClick={onForceOpen}>
+                            <HandheldPageButton
+                                disabled={selectedState === CalendarItemState.STATE_UNLOCKED}
+                                testId="calendar-force-open"
+                                tone="danger"
+                                onClick={onForceOpen}
+                            >
                                 Force open
                             </HandheldPageButton>
                         )}

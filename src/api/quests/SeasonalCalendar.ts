@@ -96,8 +96,7 @@ export const getInitialSeasonalOffset = (highestDay: number, maximumEntities: nu
 /** The arrows: back while not at the start, forward while days are left and not past today. */
 export const getSeasonalScrollLimits = (offset: number, entityCount: number, maximumEntities: number, highestDay: number) => ({
     canScrollBack: offset > 0,
-    canScrollForward:
-        offset < Math.min(entityCount - SEASONAL_SCROLL_MARGIN - 1, maximumEntities - SEASONAL_VISIBLE_ENTITIES) && offset < highestDay - 1
+    canScrollForward: offset < Math.min(entityCount - SEASONAL_SCROLL_MARGIN - 1, maximumEntities - SEASONAL_VISIBLE_ENTITIES) && offset < highestDay - 1
 });
 
 /** The day image: `day<n>_uncomplete` or `day<n>_completed`. */

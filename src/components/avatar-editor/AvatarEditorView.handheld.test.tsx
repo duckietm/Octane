@@ -20,7 +20,17 @@ vi.mock('@octane/renderer', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
     AddLinkEventTracker: (tracker: { linkReceived: (url: string) => void }) => (mocks.tracker = tracker),
     RemoveLinkEventTracker: () => undefined,
-    AvatarEditorFigureCategory: { GENERIC: 'hd', HEAD: 'head', TORSO: 'torso', LEGS: 'legs', PETS: 'pets', MISC: 'misc', HOTLOOKS: 'hotlooks', NFT: 'nft', WARDROBE: 'wardrobe' },
+    AvatarEditorFigureCategory: {
+        GENERIC: 'hd',
+        HEAD: 'head',
+        TORSO: 'torso',
+        LEGS: 'legs',
+        PETS: 'pets',
+        MISC: 'misc',
+        HOTLOOKS: 'hotlooks',
+        NFT: 'nft',
+        WARDROBE: 'wardrobe'
+    },
     AvatarFigurePartType: { MALE: 'M', FEMALE: 'F', PET: 'pt', MISC: 'mc' },
     FigureDataContainer: { MALE: 'M', FEMALE: 'F' },
     HabboClubLevelEnum: { NO_CLUB: 0, CLUB: 1, VIP: 2 },
@@ -81,7 +91,9 @@ vi.mock('../../layout', async (importOriginal) => {
 
 vi.mock('../../common', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
-    LayoutAvatarImageView: ({ figure, direction }: { figure: string; direction: number }) => <div className="avatar-image" data-direction={direction} data-figure={figure} />,
+    LayoutAvatarImageView: ({ figure, direction }: { figure: string; direction: number }) => (
+        <div className="avatar-image" data-direction={direction} data-figure={figure} />
+    ),
     LayoutCurrencyIcon: () => <i className="octane-currency-icon" />
 }));
 vi.mock('../avatar-effects/AvatarEffectPreviewView', () => ({ AvatarEffectPreviewView: () => <div className="effect-preview" /> }));
@@ -151,12 +163,23 @@ describe('AvatarEditorView on a phone', () => {
         expect(document.querySelector('.octane-avatar-editor')).toBeNull();
         expect(sheet).not.toBeNull();
         expect(within(sheet as HTMLElement).getByText('avatareditor.title')).toBeInTheDocument();
-        expect(screen.getAllByRole('tab').map((tab) => tab.getAttribute('aria-label'))).toEqual(['Body', 'Head', 'Tops', 'Popular looks', 'Effects', 'Companions']);
+        expect(screen.getAllByRole('tab').map((tab) => tab.getAttribute('aria-label'))).toEqual([
+            'Body',
+            'Head',
+            'Tops',
+            'Popular looks',
+            'Effects',
+            'Companions'
+        ]);
         expect(screen.getByRole('tab', { name: 'Body' }).querySelector('img')).not.toBeNull();
 
         const layout = document.querySelector('.octane-handheld-looks__layout');
 
-        expect([...layout.children].map((child) => child.className)).toEqual(['octane-handheld-looks__stage', 'octane-handheld-looks__editor', 'octane-handheld-looks__save']);
+        expect([...layout.children].map((child) => child.className)).toEqual([
+            'octane-handheld-looks__stage',
+            'octane-handheld-looks__editor',
+            'octane-handheld-looks__save'
+        ]);
         expect(within(layout as HTMLElement).getByText('DeployCheck')).toBeInTheDocument();
     });
 

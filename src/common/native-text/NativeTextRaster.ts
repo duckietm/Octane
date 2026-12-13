@@ -1,13 +1,7 @@
 /** Distance-field and polygon rasterization of glyph outlines. */
-import type {
-    DistanceSetup,
-    RasterEdgePoint,
-    RasterGrid,
-    RasterLine,
-    RasterPoint,
-    RasterVertex
-} from './NativeTextTypes';
+
 import { isArray, isFiniteNumber } from './NativeTextMath';
+import type { DistanceSetup, RasterEdgePoint, RasterGrid, RasterLine, RasterPoint, RasterVertex } from './NativeTextTypes';
 
 var float32 = Math.fround,
     outsideDistanceSentinel = -1e3,
@@ -35,7 +29,7 @@ export function rasterizeAdfDistancesAtScale(lines: RasterLine[], setup: Distanc
         for (let line of lines) rasterizeLineRectangle(line, cutoff, grid);
         for (let line of lines) rasterizeEndpoint(line.to, cutoff, grid);
     }
-    return applyWindingSigns(lines, grid), { width: width, height: height, values: values };
+    return (applyWindingSigns(lines, grid), { width: width, height: height, values: values });
 }
 export function rasterizeLineRectangle(line: RasterLine, cutoff: number, grid: RasterGrid) {
     let { from: from, to: to } = line,
@@ -192,7 +186,7 @@ export function rasterizeWindingLine(line: RasterLine, windings: Int8Array, grid
 export function biasScanY(value: number) {
     let integer = Math.trunc(value),
         difference = integer - value;
-    return difference < 0 && (difference = -integer - value), float32(difference) <= scanlineEpsilon ? float32(value - scanlineBias) : value;
+    return (difference < 0 && (difference = -integer - value), float32(difference) <= scanlineEpsilon ? float32(value - scanlineBias) : value);
 }
 export function validate(lines: RasterLine[], setup: DistanceSetup) {
     if (

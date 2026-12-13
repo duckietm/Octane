@@ -1,5 +1,5 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { AddLinkEventTracker, CreateLinkEvent } from '@octane/renderer';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RewardTrackView } from './RewardTrackView';
@@ -420,11 +420,7 @@ describe('RewardTrackView', () => {
 
         openTrack();
 
-        expect([...container.querySelectorAll('.octane-reward-track-level-count')].map((node) => node.textContent)).toEqual([
-            '5 / 5',
-            '25 / 25',
-            '66 / 100'
-        ]);
+        expect([...container.querySelectorAll('.octane-reward-track-level-count')].map((node) => node.textContent)).toEqual(['5 / 5', '25 / 25', '66 / 100']);
         expect(container.querySelector('.octane-reward-track-task-count').textContent).toBe('66 / 100');
         expect(container.querySelectorAll('.octane-reward-track-level-check').length).toBe(2);
     });

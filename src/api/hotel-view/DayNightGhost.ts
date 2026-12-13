@@ -58,24 +58,21 @@ export const DAY_NIGHT_GHOST_COLORS: Readonly<Record<string, string>> = {
 export const DAY_NIGHT_GHOST_SIZE = { width: DAY_NIGHT_GHOST_PIXELS[0].length, height: DAY_NIGHT_GHOST_PIXELS.length } as const;
 
 /** The ghost as an SVG document: one rectangle per run of pixels of one colour, edges kept crisp. */
-export const getDayNightGhostSvg = (): string =>
-{
+export const getDayNightGhostSvg = (): string => {
     const rects: string[] = [];
 
-    DAY_NIGHT_GHOST_PIXELS.forEach((row, y) =>
-    {
+    DAY_NIGHT_GHOST_PIXELS.forEach((row, y) => {
         let x = 0;
 
-        while(x < row.length)
-        {
+        while (x < row.length) {
             const pixel = row[x];
             let end = x + 1;
 
-            while(end < row.length && row[end] === pixel) end++;
+            while (end < row.length && row[end] === pixel) end++;
 
             const color = DAY_NIGHT_GHOST_COLORS[pixel];
 
-            if(color) rects.push(`<rect x="${x}" y="${y}" width="${end - x}" height="1" fill="${color}"/>`);
+            if (color) rects.push(`<rect x="${x}" y="${y}" width="${end - x}" height="1" fill="${color}"/>`);
 
             x = end;
         }

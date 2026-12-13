@@ -8,7 +8,9 @@ const rule = (selector: string) => css.match(new RegExp(`(?:^|\\}|\\*/)\\s*${sel
 describe('game center text (games_main, snowwar_ending, snowwar_leaderboard)', () => {
     it('is regular Ubuntu everywhere but keeps the outlined captions on their own faces', () => {
         expect(css).not.toMatch(/font-family: Ubuntu,/);
-        expect(css).toMatch(/:is\(\.game-center-main, \.snowwar-overlay, \.snowwar-leaderboard-overlay, \.snowwar-toast\) :where\(\*\):not\(svg, svg \*, \.snowwar-stroke\) \{[^}]*HabboAirUbuntu/);
+        expect(css).toMatch(
+            /:is\(\.game-center-main, \.snowwar-overlay, \.snowwar-leaderboard-overlay, \.snowwar-toast\) :where\(\*\):not\(svg, svg \*, \.snowwar-stroke\) \{[^}]*HabboAirUbuntu/
+        );
         expect(rule('.snowwar-stroke')).toContain('font-family: SnowWarUbuntuBold');
     });
 
@@ -35,8 +37,11 @@ describe('game center text (games_main, snowwar_ending, snowwar_leaderboard)', (
     });
 
     it('draws the play button and the snowwar_ending buttons on the green shiny thick skin', () => {
-        expect(css).toMatch(/\.game-tile__actions \.game-tile__play,\s*\.snowwar-results__buttons \.snowwar-button \{[^}]*border-image-source: var\(--habbo-skin-shiny-thick-green\);[^}]*border-radius: 0;[^}]*background: transparent;/);
-        expect(css).toMatch(/\.game-tile__play\.game-tile__play--blocked,\s*\.snowwar-results__buttons \.snowwar-button:disabled \{[^}]*--habbo-skin-shiny-thick-disabled/);
+        expect(css).toMatch(
+            /\.game-tile__actions \.game-tile__play,\s*\.snowwar-results__buttons \.snowwar-button \{[^}]*border-image-source: var\(--habbo-skin-shiny-thick-green\);[^}]*border-radius: 0;[^}]*background: transparent;/
+        );
+        expect(css).toMatch(
+            /\.game-tile__play\.game-tile__play--blocked,\s*\.snowwar-results__buttons \.snowwar-button:disabled \{[^}]*--habbo-skin-shiny-thick-disabled/
+        );
     });
 });
-

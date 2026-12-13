@@ -4,11 +4,11 @@ import { FriendRequestDialogView } from './FriendRequestDialogView';
 
 export const FriendRequestWidgetView: FC<{}> = (props) => {
     const { displayedRequests = [], hideFriendRequest = null } = useFriendRequestWidget();
-    const { requestResponse = null, isFriendListFull = null, showFriendListFullAlert = null } = useFriends(
-        'requestResponse',
-        'isFriendListFull',
-        'showFriendListFullAlert'
-    );
+    const {
+        requestResponse = null,
+        isFriendListFull = null,
+        showFriendListFullAlert = null
+    } = useFriends('requestResponse', 'isFriendListFull', 'showFriendListFullAlert');
 
     if (!displayedRequests.length) return null;
 

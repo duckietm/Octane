@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { fromWiredVariableId, readWiredVariableToken, toWiredVariableId, toWiredVariableIdOnTarget, WIRED_VARIABLE_ID_NONE, wiredVariableIdList, wiredVariableIdTarget } from './WiredVariableIds';
+import {
+    fromWiredVariableId,
+    readWiredVariableToken,
+    toWiredVariableId,
+    toWiredVariableIdOnTarget,
+    WIRED_VARIABLE_ID_NONE,
+    wiredVariableIdList,
+    wiredVariableIdTarget
+} from './WiredVariableIds';
 
 describe('WiredVariableIds', () => {
     it('sends a box variable under the id the variable list gives it', () => {

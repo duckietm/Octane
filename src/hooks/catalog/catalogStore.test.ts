@@ -245,7 +245,9 @@ describe('catalogStore page override and search', () => {
         const page = new CatalogPage(5, 'default_3x3', new PageLocalization([], []), [], false, 1);
 
         useCatalogStore.setState({ searchResult: null, pageOverride: page });
-        useCatalogStore.getState().replaceSearchResultOffer(new Offer(7, 'window', false, 25, 0, 0, true, 0, [new Product('i', 3001, '', 1, null, null)], false));
+        useCatalogStore
+            .getState()
+            .replaceSearchResultOffer(new Offer(7, 'window', false, 25, 0, 0, true, 0, [new Product('i', 3001, '', 1, null, null)], false));
 
         expect(useCatalogStore.getState().pageOverride).toBe(page);
     });

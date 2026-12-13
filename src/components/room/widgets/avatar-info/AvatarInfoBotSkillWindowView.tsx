@@ -1,11 +1,11 @@
 import { FC, ReactNode, useMemo } from 'react';
 import { GetBotSkillWindowPosition, GetRoomObjectBounds, GetRoomSession } from '../../../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { DraggableWindow, DraggableWindowPosition } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
+import { HandheldInfoDrawer } from '../../../../common/handheld/HandheldInfoDrawer';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../../common/Tooltip';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
-import { HandheldInfoDrawer } from '../../../../common/handheld/HandheldInfoDrawer';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 
 export const BOT_SKILL_WINDOW_SIZES = {
@@ -56,14 +56,26 @@ export const AvatarInfoBotSkillWindowView: FC<AvatarInfoBotSkillWindowViewProps>
     if (isHandheld && onClose) {
         return (
             <NativeTextTree>
-                <HandheldInfoDrawer details={<div className={`octane-handheld-drawer__form octane-handheld-drawer__form--${layout}`}>{children}</div>} isPage={true} label={title} title={title} onBack={onBack} onClose={onClose} />
+                <HandheldInfoDrawer
+                    details={<div className={`octane-handheld-drawer__form octane-handheld-drawer__form--${layout}`}>{children}</div>}
+                    isPage={true}
+                    label={title}
+                    title={title}
+                    onBack={onBack}
+                    onClose={onClose}
+                />
             </NativeTextTree>
         );
     }
 
     return (
         <NativeTextTree>
-            <DraggableWindow handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handleSelector=".air-bot-skill-window-title" initialPosition={initialPosition} windowPosition={DraggableWindowPosition.NOTHING}>
+            <DraggableWindow
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                handleSelector=".air-bot-skill-window-title"
+                initialPosition={initialPosition}
+                windowPosition={DraggableWindowPosition.NOTHING}
+            >
                 <div className={`air-bot-skill-window air-bot-skill-window--${layout}`}>
                     <div className="air-bot-skill-window-title">
                         <span>{title}</span>

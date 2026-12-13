@@ -140,7 +140,17 @@ describe('useCatalogEffects', () => {
                 priceActivityPointsType: 0,
                 giftable: false,
                 clubLevel: 0,
-                products: [{ productType: 's', furniClassId: 10, extraParam: '', productCount: 1, uniqueLimitedItem: false, uniqueLimitedSeriesSize: 0, uniqueLimitedItemsLeft: 0 }],
+                products: [
+                    {
+                        productType: 's',
+                        furniClassId: 10,
+                        extraParam: '',
+                        productCount: 1,
+                        uniqueLimitedItem: false,
+                        uniqueLimitedSeriesSize: 0,
+                        uniqueLimitedItemsLeft: 0
+                    }
+                ],
                 bundlePurchaseAllowed: false,
                 itemIds: '',
                 haveOffer: false

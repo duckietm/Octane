@@ -1,7 +1,14 @@
 import { RoomObjectCategory, RoomObjectType } from '@octane/renderer';
 import { describe, expect, it } from 'vitest';
 import { FurniCategory } from '../../../api/inventory/FurniCategory';
-import { collectUseProductBubbles, isInventoryPetProduct, isUseProductFromInventory, UseProductCandidate, UseProductUnit, useProductRequestId } from './avatarInfo.products';
+import {
+    collectUseProductBubbles,
+    isInventoryPetProduct,
+    isUseProductFromInventory,
+    UseProductCandidate,
+    UseProductUnit,
+    useProductRequestId
+} from './avatarInfo.products';
 
 const OWNER = 5;
 const PRODUCT_OBJECT = 900;
@@ -75,7 +82,13 @@ describe('pet products used from the inventory (AIR ROSM_USE_PRODUCT_FROM_INVENT
     it('keeps the furni type and the inventory item in the bubble and asks the server with the item', () => {
         const FURNI_TYPE = 4012;
         const INVENTORY_ITEM = 77001;
-        const [bubble] = collectUseProductBubbles({ customParams: '1', specialType: FurniCategory.PET_SADDLE }, OWNER, FURNI_TYPE, [unit(11, pet())], INVENTORY_ITEM);
+        const [bubble] = collectUseProductBubbles(
+            { customParams: '1', specialType: FurniCategory.PET_SADDLE },
+            OWNER,
+            FURNI_TYPE,
+            [unit(11, pet())],
+            INVENTORY_ITEM
+        );
 
         expect(bubble.requestRoomObjectId).toBe(FURNI_TYPE);
         expect(bubble.requestInventoryStripId).toBe(INVENTORY_ITEM);
@@ -92,7 +105,13 @@ describe('pet products used from the inventory (AIR ROSM_USE_PRODUCT_FROM_INVENT
     });
 
     it('offers Use for the pet products AIR offers it for', () => {
-        for (const category of [FurniCategory.PET_SHAMPOO, FurniCategory.PET_CUSTOM_PART, FurniCategory.PET_CUSTOM_PART_SHAMPOO, FurniCategory.PET_SADDLE, FurniCategory.MONSTERPLANT_REVIVAL]) {
+        for (const category of [
+            FurniCategory.PET_SHAMPOO,
+            FurniCategory.PET_CUSTOM_PART,
+            FurniCategory.PET_CUSTOM_PART_SHAMPOO,
+            FurniCategory.PET_SADDLE,
+            FurniCategory.MONSTERPLANT_REVIVAL
+        ]) {
             expect(isInventoryPetProduct(category)).toBe(true);
         }
 
@@ -101,4 +120,3 @@ describe('pet products used from the inventory (AIR ROSM_USE_PRODUCT_FROM_INVENT
         expect(isInventoryPetProduct(1)).toBe(false);
     });
 });
-

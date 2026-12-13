@@ -115,7 +115,7 @@ export const useChatCommandSelector = (chatValue: string) => {
             byKey.set(clientCmd.key, { key: clientCmd.key, description: LocalizeText(clientCmd.descriptionKey) });
         }
 
-        return [ ...byKey.values() ].sort((a, b) => a.key.localeCompare(b.key));
+        return [...byKey.values()].sort((a, b) => a.key.localeCompare(b.key));
     }, [serverCommands]);
 
     const filterText = useMemo(() => {

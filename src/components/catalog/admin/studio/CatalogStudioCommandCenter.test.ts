@@ -43,6 +43,6 @@ describe('Catalog Manager command center state', () => {
     });
 
     it('exposes only the three essential workspace areas', () => {
-        expect(getCatalogStudioWorkspaceTabs()).toEqual([ 'catalog', 'sql', 'history' ]);
+        expect(getCatalogStudioWorkspaceTabs()).toEqual(['catalog', 'sql', 'history']);
     });
 });

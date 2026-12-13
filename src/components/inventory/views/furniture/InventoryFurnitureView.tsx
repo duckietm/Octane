@@ -7,8 +7,8 @@ import {
     DispatchMainEvent,
     DispatchUiEvent,
     FurniCategory,
-    getGroupItemKey,
     GroupItem,
+    getGroupItemKey,
     isCollectiblesMarketplaceEnabled,
     isMarketplaceCollectibleItem,
     LocalizeText,
@@ -16,18 +16,18 @@ import {
     UnseenItemCategory
 } from '../../../../api';
 import { LayoutLimitedEditionCompactPlateView, LayoutRarityLevelView, LayoutRoomPreviewerView } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../../common/Tooltip';
 import { CatalogPostMarketplaceOfferEvent, DeleteItemConfirmEvent } from '../../../../events';
 import { useInventoryFurni, useInventoryUnseenTracker, useMarketplaceConfiguration, usePlayTestRestricted } from '../../../../hooks';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { isInventoryPetProduct } from '../../../../hooks/rooms/widgets/avatarInfo.products';
 import { OctaneButton } from '../../../../layout';
+import { HandheldInventoryAction, HandheldInventorySelectionView } from '../HandheldInventorySelectionView';
 import { InventoryCategoryEmptyView } from '../InventoryCategoryEmptyView';
 import { InventoryCategoryLoadingView } from '../InventoryCategoryLoadingView';
-import { isInventoryPetProduct } from '../../../../hooks/rooms/widgets/avatarInfo.products';
-import { HandheldInventoryAction, HandheldInventorySelectionView } from '../HandheldInventorySelectionView';
 import { InventoryFurnitureItemView } from './InventoryFurnitureItemView';
-import { BaseButton } from '../../../../common/BaseButton';
-import { Hint } from '../../../../common/Tooltip';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 
 const attemptPlaceMarketplaceOffer = (groupItem: GroupItem, collectible = false) => {
     const item = groupItem.getLastItem();
@@ -58,14 +58,14 @@ export const InventoryFurnitureView: FC<{
 }> = (props) => {
     const { roomSession = null, roomPreviewer = null, filteredGroupItems = [], sectionGroupItems = null } = props;
     const [isVisible, setIsVisible] = useState(false);
-    const { groupItems = [], isLoaded = false, selectedItem = null, setSelectedItem = null, activate = null, deactivate = null } = useInventoryFurni(
-        'groupItems',
-        'isLoaded',
-        'selectedItem',
-        'setSelectedItem',
-        'activate',
-        'deactivate'
-    );
+    const {
+        groupItems = [],
+        isLoaded = false,
+        selectedItem = null,
+        setSelectedItem = null,
+        activate = null,
+        deactivate = null
+    } = useInventoryFurni('groupItems', 'isLoaded', 'selectedItem', 'setSelectedItem', 'activate', 'deactivate');
     const tabItems = sectionGroupItems ?? groupItems;
     // Phone layout: a finger on the preview looks at the furni (and may scroll past it); it does not pick it up as a
     // mouse press does. The place button is the way into the room there.
@@ -191,7 +191,11 @@ export const InventoryFurnitureView: FC<{
             }
 
             if (selectedItem.isSellable || selectedCollectible) {
-                actions.push({ key: 'sell', label: LocalizeText('inventory.marketplace.sell'), onClick: () => attemptPlaceMarketplaceOffer(selectedItem, selectedCollectible) });
+                actions.push({
+                    key: 'sell',
+                    label: LocalizeText('inventory.marketplace.sell'),
+                    onClick: () => attemptPlaceMarketplaceOffer(selectedItem, selectedCollectible)
+                });
             }
 
             actions.push({ key: 'delete', label: LocalizeText('generic.delete'), danger: true, onClick: () => attemptDeleteItem(selectedItem) });
@@ -252,7 +256,11 @@ export const InventoryFurnitureView: FC<{
                                         />
                                     )}
                                     {selectedItem.stuffData.rarityLevel > -1 && (
-                                        <LayoutRarityLevelView className="octane-handheld-inv__plate" level={selectedItem.stuffData.rarityLevel} position="absolute" />
+                                        <LayoutRarityLevelView
+                                            className="octane-handheld-inv__plate"
+                                            level={selectedItem.stuffData.rarityLevel}
+                                            position="absolute"
+                                        />
                                     )}
                                 </>
                             }
@@ -313,7 +321,11 @@ export const InventoryFurnitureView: FC<{
                         {selectedItem && (
                             // AIR tradeable_info_region / recyclable_info_region: they only carry a tooltip, and a click on
                             // them is theirs, so it does not pick the furni up as a click on the preview does.
-                            <div className="octane-inventory-furni-status" onClick={(event) => event.stopPropagation()} onPointerDown={(event) => event.stopPropagation()}>
+                            <div
+                                className="octane-inventory-furni-status"
+                                onClick={(event) => event.stopPropagation()}
+                                onPointerDown={(event) => event.stopPropagation()}
+                            >
                                 <div
                                     className={`octane-inventory-furni-status-icon ${tradeableCount > 0 ? 'is-trade' : 'is-no-trade'}`}
                                     title={
@@ -325,9 +337,9 @@ export const InventoryFurnitureView: FC<{
                                 </div>
                                 <div
                                     className={`octane-inventory-furni-status-icon ${recyclableCount > 0 ? 'is-recycle' : 'is-no-recycle'}`}
-                                    title={
-                                        LocalizeText(recyclableCount > 0 ? 'inventory.furni.preview.recyclable_amount' : 'inventory.furni.preview.not_recyclable')
-                                    }
+                                    title={LocalizeText(
+                                        recyclableCount > 0 ? 'inventory.furni.preview.recyclable_amount' : 'inventory.furni.preview.not_recyclable'
+                                    )}
                                 >
                                     {recyclableCount > 0 && <span className="octane-inventory-furni-status-count is-recycle-count">{recyclableCount}</span>}
                                 </div>
@@ -384,7 +396,14 @@ export const InventoryFurnitureView: FC<{
                                             if (!item) return;
 
                                             DispatchMainEvent(
-                                                new RoomEngineUseProductEvent(RoomEngineUseProductEvent.USE_PRODUCT_FROM_INVENTORY, roomSession.roomId, -1, -1, item.ref, item.type)
+                                                new RoomEngineUseProductEvent(
+                                                    RoomEngineUseProductEvent.USE_PRODUCT_FROM_INVENTORY,
+                                                    roomSession.roomId,
+                                                    -1,
+                                                    -1,
+                                                    item.ref,
+                                                    item.type
+                                                )
                                             );
                                         }}
                                     >

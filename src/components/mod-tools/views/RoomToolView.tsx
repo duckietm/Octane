@@ -10,16 +10,21 @@ import {
 } from '@octane/renderer';
 import { FC, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { isHousekeepingEnabled, localizeWithFallback, OpenUrl, SendMessageComposer, TryVisitRoom } from '../../../api';
-import { showModAlert, useHasPermission, useMessageEvent, useModWindowTrackerStore } from '../../../hooks';
 import roomToolXml from '../../../assets/mod-tools/xml/roomtool_frame.xml?raw';
-import { NativeWindowShell } from '../native/NativeWindowShell';
-import { findNativeNode, nativeCaption, nativeNumber, NativeNode, parseNativeLayout } from '../native/NativeLayout';
-import { Native0Border, Native0Button, Native0Checkbox, Native0Dropmenu, Native0Frame, Native0Input, Native0Text } from '../native/NativeWindow0';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { showModAlert, useHasPermission, useMessageEvent, useModWindowTrackerStore } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldModRoomToolView } from '../handheld/HandheldModRoomToolView';
+import { findNativeNode, NativeNode, nativeCaption, nativeNumber, parseNativeLayout } from '../native/NativeLayout';
+import { Native0Border, Native0Button, Native0Checkbox, Native0Dropmenu, Native0Frame, Native0Input, Native0Text } from '../native/NativeWindow0';
+import { NativeWindowShell } from '../native/NativeWindowShell';
 
-const rectOf = (node: NativeNode) => ({ x: nativeNumber(node, 'x'), y: nativeNumber(node, 'y'), width: nativeNumber(node, 'width'), height: nativeNumber(node, 'height') });
+const rectOf = (node: NativeNode) => ({
+    x: nativeNumber(node, 'x'),
+    y: nativeNumber(node, 'y'),
+    width: nativeNumber(node, 'width'),
+    height: nativeNumber(node, 'height')
+});
 const SPACING = 5;
 
 export interface RoomToolProps {
@@ -200,7 +205,13 @@ export const RoomToolView: FC<RoomToolProps> = ({ roomId, x, y, settings, curren
                 canAct={!!data && eligible}
                 chatlogEnabled={settings.chatlogsPermission}
                 checks={[
-                    { id: 'kick', label: nativeCaption(act.children[3]), checked: kick, enabled: settings.roomKickPermission, onToggle: () => setKick((value) => !value) },
+                    {
+                        id: 'kick',
+                        label: nativeCaption(act.children[3]),
+                        checked: kick,
+                        enabled: settings.roomKickPermission,
+                        onToggle: () => setKick((value) => !value)
+                    },
                     { id: 'lock', label: nativeCaption(act.children[4]), checked: lock, enabled: true, onToggle: () => setLock((value) => !value) },
                     { id: 'name', label: nativeCaption(act.children[5]), checked: changeName, enabled: true, onToggle: () => setChangeName((value) => !value) }
                 ]}
@@ -256,11 +267,29 @@ export const RoomToolView: FC<RoomToolProps> = ({ roomId, x, y, settings, curren
                                 {data && exists && (
                                     <div style={{ position: 'absolute', left: roomData.x, top: roomData.y, width: roomData.width, height: stackHeight }}>
                                         <Native0Text bold text={data.room.name} wrap width={220} x={0} y={0} onSize={(size) => setNameHeight(size.height)} />
-                                        {hasDesc && <Native0Text color={0x808080} text={data.room.desc} wrap width={220} x={0} y={nameHeight} onSize={(size) => setDescHeight(size.height)} />}
+                                        {hasDesc && (
+                                            <Native0Text
+                                                color={0x808080}
+                                                text={data.room.desc}
+                                                wrap
+                                                width={220}
+                                                x={0}
+                                                y={nameHeight}
+                                                onSize={(size) => setDescHeight(size.height)}
+                                            />
+                                        )}
                                         {tags.length > 0 && (
                                             <div style={{ position: 'absolute', left: 0, top: nameHeight + (hasDesc ? descHeight : 0) }}>
                                                 <Native0Text bold text={localizeWithFallback('octane.mod_tools.tags', 'Tags:')} width={40} x={0} y={0} />
-                                                <Native0Text bold text={tags.join(', ')} wrap width={178} x={39} y={0} onSize={(size) => setTagsHeight(size.height)} />
+                                                <Native0Text
+                                                    bold
+                                                    text={tags.join(', ')}
+                                                    wrap
+                                                    width={178}
+                                                    x={39}
+                                                    y={0}
+                                                    onSize={(size) => setTagsHeight(size.height)}
+                                                />
                                             </div>
                                         )}
                                     </div>
@@ -272,12 +301,34 @@ export const RoomToolView: FC<RoomToolProps> = ({ roomId, x, y, settings, curren
                             <Native0Text bold text={localizeWithFallback('octane.mod_tools.users_in_room', 'Users in room:')} width={90} x={5} y={15} />
                             <Native0Text bold text={localizeWithFallback('octane.mod_tools.owner_in_room', 'Owner in room:')} width={90} x={5} y={28} />
                             <Native0Text bold text={localizeWithFallback('octane.mod_tools.has_event', 'Has event:')} width={90} x={5} y={41} />
-                            <Native0Text text={data ? data.ownerName : 'sulka'} underline width={71} x={85} y={2} onClick={data ? () => onOpenUserInfo(data.ownerId) : undefined} />
+                            <Native0Text
+                                text={data ? data.ownerName : 'sulka'}
+                                underline
+                                width={71}
+                                x={85}
+                                y={2}
+                                onClick={data ? () => onOpenUserInfo(data.ownerId) : undefined}
+                            />
                             <Native0Text text={data ? `${data.userCount}` : '18'} width={40} x={100} y={15} />
                             <Native0Text text={data ? (data.ownerInRoom ? 'Yes' : 'No') : 'yes'} width={40} x={100} y={28} />
                             <Native0Text text="no" width={40} x={100} y={41} />
-                            <Native0Button height={21} label={localizeWithFallback('octane.mod_tools.enter_room', 'Enter room')} width={70} x={155} y={4} onClick={() => data && TryVisitRoom(data.flatId)} />
-                            <Native0Button enabled={settings.chatlogsPermission} height={21} label={localizeWithFallback('octane.mod_tools.chatlog', 'Chatlog')} width={70} x={155} y={26} onClick={() => data && onOpenChatlog(data.flatId)} />
+                            <Native0Button
+                                height={21}
+                                label={localizeWithFallback('octane.mod_tools.enter_room', 'Enter room')}
+                                width={70}
+                                x={155}
+                                y={4}
+                                onClick={() => data && TryVisitRoom(data.flatId)}
+                            />
+                            <Native0Button
+                                enabled={settings.chatlogsPermission}
+                                height={21}
+                                label={localizeWithFallback('octane.mod_tools.chatlog', 'Chatlog')}
+                                width={70}
+                                x={155}
+                                y={26}
+                                onClick={() => data && onOpenChatlog(data.flatId)}
+                            />
                             <Native0Button
                                 enabled={!!roomAdminUrl || canOpenHousekeepingRoom}
                                 height={21}
@@ -289,8 +340,22 @@ export const RoomToolView: FC<RoomToolProps> = ({ roomId, x, y, settings, curren
                             />
                         </Native0Border>
                         <Native0Border {...eventCont} y={row.event}>
-                            <Native0Text color={0x808080} text={localizeWithFallback('modtools.native.roomid', `Room id: ${roomId}`, ['id'], [`${roomId}`])} width={150} x={5} y={1} />
-                            <Native0Text bold text={localizeWithFallback('modtools.native.refresh', 'Refresh')} underline width={60} x={170} y={1} onClick={refresh} />
+                            <Native0Text
+                                color={0x808080}
+                                text={localizeWithFallback('modtools.native.roomid', `Room id: ${roomId}`, ['id'], [`${roomId}`])}
+                                width={150}
+                                x={5}
+                                y={1}
+                            />
+                            <Native0Text
+                                bold
+                                text={localizeWithFallback('modtools.native.refresh', 'Refresh')}
+                                underline
+                                width={60}
+                                x={170}
+                                y={1}
+                                onClick={refresh}
+                            />
                         </Native0Border>
                         <Native0Border {...actCont} y={row.act}>
                             <Native0Checkbox checked={kick} enabled={settings.roomKickPermission} x={5} y={5} onToggle={() => setKick((value) => !value)} />
@@ -319,8 +384,24 @@ export const RoomToolView: FC<RoomToolProps> = ({ roomId, x, y, settings, curren
                             }}
                         />
                         <div style={{ position: 'absolute', left: 0, top: row.footer }}>
-                            <Native0Button enabled={canAct} height={21} label={localizeWithFallback('octane.mod_tools.send_caution', 'Send Caution')} width={97} x={0} y={0} onClick={() => send(true)} />
-                            <Native0Button enabled={canAct} height={21} label={localizeWithFallback('octane.mod_tools.send_message', 'Send message')} width={97} x={131} y={0} onClick={() => send(false)} />
+                            <Native0Button
+                                enabled={canAct}
+                                height={21}
+                                label={localizeWithFallback('octane.mod_tools.send_caution', 'Send Caution')}
+                                width={97}
+                                x={0}
+                                y={0}
+                                onClick={() => send(true)}
+                            />
+                            <Native0Button
+                                enabled={canAct}
+                                height={21}
+                                label={localizeWithFallback('octane.mod_tools.send_message', 'Send message')}
+                                width={97}
+                                x={131}
+                                y={0}
+                                onClick={() => send(false)}
+                            />
                         </div>
                         <Native0Dropmenu
                             caption={selectedTemplate >= 0 ? templates[selectedTemplate] : menuCaption}

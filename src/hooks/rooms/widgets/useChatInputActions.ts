@@ -58,12 +58,12 @@ import { useRoomStatsStore } from './roomStatsStore';
  */
 export const useChatInputActions = () => {
     const { showOctaneAlert = null, showConfirm = null } = useNotificationActions();
-    const { settings, translateOutgoing, enqueueOutgoingTranslation, updateSettings = null } = useTranslation(
-        'settings',
-        'translateOutgoing',
-        'enqueueOutgoingTranslation',
-        'updateSettings'
-    );
+    const {
+        settings,
+        translateOutgoing,
+        enqueueOutgoingTranslation,
+        updateSettings = null
+    } = useTranslation('settings', 'translateOutgoing', 'enqueueOutgoingTranslation', 'updateSettings');
     const cameraAllowed = usePerkAllowed('CAMERA');
     const { roomSession = null } = useRoom('roomSession');
     // Translated lines leave in the order they were typed and only in the room they were typed in: each waits for

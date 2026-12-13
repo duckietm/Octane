@@ -26,7 +26,12 @@ export const WiredTriggeExecutePeriodicallyView: FC<{}> = () => {
                     fromDisplay={SECONDS_TO_PULSES}
                     max={120}
                     min={1}
-                    title={localizeWithFallback('wiredfurni.params.settime3', LocalizeText('wiredfurni.params.settime', ['seconds'], [seconds]), ['seconds'], [seconds])}
+                    title={localizeWithFallback(
+                        'wiredfurni.params.settime3',
+                        LocalizeText('wiredfurni.params.settime', ['seconds'], [seconds]),
+                        ['seconds'],
+                        [seconds]
+                    )}
                     toDisplay={PULSES_TO_SECONDS}
                     value={time}
                     onChange={setTime}

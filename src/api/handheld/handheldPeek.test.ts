@@ -13,7 +13,11 @@ describe('resolveHandheldPeek', () => {
     });
 
     it('hides the window while the feature asks for it; the bar then ends what it hid it for', () => {
-        expect(resolveHandheldPeek(true, { label: 'Area', forced: true, onReturn: vi.fn() }, false)).toEqual({ hidden: true, canHide: false, barAction: 'return' });
+        expect(resolveHandheldPeek(true, { label: 'Area', forced: true, onReturn: vi.fn() }, false)).toEqual({
+            hidden: true,
+            canHide: false,
+            barAction: 'return'
+        });
         expect(resolveHandheldPeek(true, { label: 'Area', forced: true }, false)).toEqual({ hidden: true, canHide: false, barAction: null });
     });
 });

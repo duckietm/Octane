@@ -1,11 +1,11 @@
 import { FC } from 'react';
 import { localizeHabbiconName, localizeWithFallback, useHabbiconCatalog } from '../../../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { DraggableWindowPosition, LayoutCurrencyIcon, LayoutHabbiconImageView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
-import { usePurse } from '../../../../hooks/purse/usePurse';
-import { HabbiconPrice } from './HabbiconHubView';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { usePurse } from '../../../../hooks/purse/usePurse';
+import { HabbiconPrice } from './HabbiconHubView';
 
 export const HabbiconPurchaseView: FC = () => {
     const catalog = useHabbiconCatalog();
@@ -38,7 +38,8 @@ export const HabbiconPurchaseView: FC = () => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
                 classNames={['habbicon-purchase-window']}
                 frameStyle={3}
                 isResizable={false}
@@ -57,7 +58,9 @@ export const HabbiconPurchaseView: FC = () => {
                             <p>
                                 {localizeWithFallback(
                                     purchase.collection ? 'habbicon_purchase.confirm.set.desc' : 'habbicon_purchase.confirm.habbicon.desc',
-                                    purchase.collection ? localizeWithFallback('octane.room.buy_the_title_set', 'Buy the %title% set?', ['title'], [String(title)]) : localizeWithFallback('octane.room.buy_this_habicon', 'Buy this Habicon?'),
+                                    purchase.collection
+                                        ? localizeWithFallback('octane.room.buy_the_title_set', 'Buy the %title% set?', ['title'], [String(title)])
+                                        : localizeWithFallback('octane.room.buy_this_habicon', 'Buy this Habicon?'),
                                     ['set_name'],
                                     [title]
                                 )}

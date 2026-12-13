@@ -37,7 +37,9 @@ export const CatalogLayoutBadgeDisplayView: FC<CatalogLayoutProps> = (props) => 
         <NativeTextTree>
             <div className="octane-catalog-badge-display-layout">
                 <CatalogFirstProductSelectorWidgetView />
-                <section className={`octane-catalog-badge-preview ${currentOffer ? '' : 'is-empty'} ${isBadgeOffer ? 'is-badge' : ''} ${isBundleOffer ? 'is-bundle' : ''}`.trim()}>
+                <section
+                    className={`octane-catalog-badge-preview ${currentOffer ? '' : 'is-empty'} ${isBadgeOffer ? 'is-badge' : ''} ${isBundleOffer ? 'is-bundle' : ''}`.trim()}
+                >
                     {!currentOffer && (
                         <div className="octane-catalog-badge-intro">
                             {!!page.localization.getImage(1) && <img alt="" src={page.localization.getImage(1)} />}

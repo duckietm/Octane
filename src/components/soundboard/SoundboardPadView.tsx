@@ -74,7 +74,9 @@ export const SoundboardPadView: FC<SoundboardPadViewProps> = ({
                 <Hint content={sound.name}>
                     <BaseButton
                         type="button"
-                        aria-label={held ? `${sound.name}, ${LocalizeText('soundboard.pad.held', ['time'], [formatSoundboardSeconds(heldSeconds)])}` : sound.name}
+                        aria-label={
+                            held ? `${sound.name}, ${LocalizeText('soundboard.pad.held', ['time'], [formatSoundboardSeconds(heldSeconds)])}` : sound.name
+                        }
                         aria-disabled={locked}
                         data-pad-play=""
                         onClick={() => !locked && onPlay(sound)}
@@ -85,8 +87,16 @@ export const SoundboardPadView: FC<SoundboardPadViewProps> = ({
                             {playing ? <SoundboardBars /> : <span className="soundboard-pad__note">♪</span>}
                         </span>
                         <span className="soundboard-pad__name">{sound.name}</span>
-                        {hotkey && <span aria-hidden="true" className="soundboard-pad__key">{hotkey}</span>}
-                        {favorite && <span aria-hidden="true" className="soundboard-pad__star">★</span>}
+                        {hotkey && (
+                            <span aria-hidden="true" className="soundboard-pad__key">
+                                {hotkey}
+                            </span>
+                        )}
+                        {favorite && (
+                            <span aria-hidden="true" className="soundboard-pad__star">
+                                ★
+                            </span>
+                        )}
                         {held && (
                             <span aria-hidden="true" className="soundboard-pad__held">
                                 {formatSoundboardSeconds(heldSeconds)}

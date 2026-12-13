@@ -36,8 +36,7 @@ vi.mock('./../../../notification', () => ({ useNotificationActions: () => ({}) }
 import { CraftingRecipeEvent } from '@octane/renderer';
 import { useFurnitureCraftingWidget } from './useFurnitureCraftingWidget';
 
-const answer = (ingredients: unknown[]) =>
-    act(() => mocks.messageHandlers.get(CraftingRecipeEvent)?.({ getParser: () => ({ ingredients }) }));
+const answer = (ingredients: unknown[]) => act(() => mocks.messageHandlers.get(CraftingRecipeEvent)?.({ getParser: () => ({ ingredients }) }));
 
 describe('useFurnitureCraftingWidget', () => {
     beforeEach(() => {

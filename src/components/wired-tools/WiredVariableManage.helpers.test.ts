@@ -15,12 +15,25 @@ beforeEach(() => {
 });
 
 const definition = (itemId: number, name: string, extra: object = {}) => ({ itemId, name, hasValue: true, availability: 0, ...extra });
-const holder = (entityId: number, categoryLabel = 'User') => ({ entityId, entityName: 'Ada', categoryLabel, manageLabel: '', createdAt: 0, updatedAt: 0, value: null });
+const holder = (entityId: number, categoryLabel = 'User') => ({
+    entityId,
+    entityName: 'Ada',
+    categoryLabel,
+    manageLabel: '',
+    createdAt: 0,
+    updatedAt: 0,
+    value: null
+});
 
 const input = {
     variablesType: 'user' as const,
     holder: holder(7),
-    userVariableAssignments: { 7: [{ variableItemId: 2, value: 5, createdAt: 10, updatedAt: 20 }, { variableItemId: 99, value: 1 }] },
+    userVariableAssignments: {
+        7: [
+            { variableItemId: 2, value: 5, createdAt: 10, updatedAt: 20 },
+            { variableItemId: 99, value: 1 }
+        ]
+    },
     userVariableDefinitionsById: new Map([
         [1, definition(1, 'zeta')],
         [2, definition(2, 'alpha', { isReadOnly: true, availability: 10 })]
@@ -38,7 +51,7 @@ describe('the Manage panel of the Variables tab', () => {
         ]);
     });
 
-    it('reads a user who is away from the server\'s permanent variables, in seconds', () => {
+    it("reads a user who is away from the server's permanent variables, in seconds", () => {
         const entries = buildManagedHolderVariableEntries({
             ...input,
             absentVariables: [{ variableId: 'user:1', value: 4, creationTime: 5_000, lastUpdateTime: 9_999 }] as never
@@ -48,8 +61,10 @@ describe('the Manage panel of the Variables tab', () => {
         expect(buildManagedHolderVariableEntries({ ...input, absentVariables: null })).toEqual([]);
     });
 
-    it('lists a furni\'s variables, every room variable (0 when unset) and nothing for a context', () => {
-        expect(buildManagedHolderVariableEntries({ ...input, variablesType: 'furni', holder: holder(3, 'Floor furni') }).map((entry) => entry.name)).toEqual(['lit']);
+    it("lists a furni's variables, every room variable (0 when unset) and nothing for a context", () => {
+        expect(buildManagedHolderVariableEntries({ ...input, variablesType: 'furni', holder: holder(3, 'Floor furni') }).map((entry) => entry.name)).toEqual([
+            'lit'
+        ]);
         expect(buildManagedHolderVariableEntries({ ...input, variablesType: 'global' }).map((entry) => [entry.name, entry.value, entry.updatedAt])).toEqual([
             ['phase', 0, 0],
             ['round', 3, 40]
@@ -59,7 +74,12 @@ describe('the Manage panel of the Variables tab', () => {
     });
 
     it('offers only unassigned, writable variables, and to a user who is away only the kept ones', () => {
-        const definitions = [definition(1, 'zeta'), definition(2, 'alpha'), definition(3, 'read only', { isReadOnly: true }), definition(4, 'kept', { availability: 11 })];
+        const definitions = [
+            definition(1, 'zeta'),
+            definition(2, 'alpha'),
+            definition(3, 'read only', { isReadOnly: true }),
+            definition(4, 'kept', { availability: 11 })
+        ];
         const entries = [{ variableItemId: 2 }] as never;
 
         expect(availableHolderDefinitions('user', holder(7), entries, definitions, false).map((entry) => entry.name)).toEqual(['kept', 'zeta']);
@@ -78,7 +98,12 @@ describe('the Manage panel of the Variables tab', () => {
         vi.mocked(GetRoomEngine).mockReturnValue({ getRoomObject: () => ({ model: { getValue: () => 'Bob' } }) } as never);
         const roomSession = { roomId: 12 } as never;
 
-        expect(managedHolderInfoLines('furni', holder(3, 'Floor furni'), roomSession)).toEqual(['Furni type: Floor furni', 'Name: Ada', 'Owner: Bob', 'Furni id: 3']);
+        expect(managedHolderInfoLines('furni', holder(3, 'Floor furni'), roomSession)).toEqual([
+            'Furni type: Floor furni',
+            'Name: Ada',
+            'Owner: Bob',
+            'Furni id: 3'
+        ]);
         expect(managedHolderInfoLines('global', holder(0, 'Room'), roomSession)).toEqual(['Scope: Room', 'Name: Room #12', 'Room id: 12']);
         expect(managedHolderInfoLines('global', holder(0), null)).toEqual([]);
     });

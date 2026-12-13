@@ -1,24 +1,24 @@
 import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
 import { FC, useEffect, useState } from 'react';
 import { getHelpReportProgress, LocalizeText, ReportState, ReportType } from '../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { Column, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { isGuardiansEnabled, useHelp } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldHelpSheet } from './HandheldHelpParts';
-import { ChatReviewReporterFeedbackView } from './views/ChatReviewReporterFeedbackView';
 import { HabboWayWindowsView } from './habbo-way/HabboWayWindowsView';
+import { ChatReviewReporterFeedbackView } from './views/ChatReviewReporterFeedbackView';
 import { DescribeReportView } from './views/DescribeReportView';
 import { HelpIndexView } from './views/HelpIndexView';
+import { MyReportsStatusView } from './views/MyReportsStatusView';
 import { NameChangeView } from './views/name-change/NameChangeView';
 import { PendingBullyReportView } from './views/PendingBullyReportView';
 import { ReportSummaryView } from './views/ReportSummaryView';
-import { MyReportsStatusView } from './views/MyReportsStatusView';
 import { SanctionSatusView } from './views/SanctionStatusView';
 import { SelectReportedChatsView } from './views/SelectReportedChatsView';
 import { SelectReportedUserView } from './views/SelectReportedUserView';
 import { SelectTopicView } from './views/SelectTopicView';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 
 export const HelpView: FC<{}> = (props) => {
     const [isVisible, setIsVisible] = useState(false);
@@ -103,7 +103,11 @@ export const HelpView: FC<{}> = (props) => {
                     <HandheldHelpSheet
                         progress={
                             isReporting
-                                ? getHelpReportProgress(activeReport.reportType, activeReport.currentStep, activeReport.reportType === ReportType.BULLY && isGuardiansEnabled())
+                                ? getHelpReportProgress(
+                                      activeReport.reportType,
+                                      activeReport.currentStep,
+                                      activeReport.reportType === ReportType.BULLY && isGuardiansEnabled()
+                                  )
                                 : null
                         }
                         title={LocalizeText('help.button.cfh')}
@@ -114,7 +118,9 @@ export const HelpView: FC<{}> = (props) => {
                     </HandheldHelpSheet>
                 )}
                 {isVisible && !isHandheld && (
-                    <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} uniqueKey="help"
+                    <OctaneCardView
+                        handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                        uniqueKey="help"
                         className={`octane-help min-w-0 ${isReporting ? 'w-[min(448px,calc(100vw-16px))]' : 'w-[min(420px,calc(100vw-16px))]'} max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]`}
                         theme="primary-slim"
                     >

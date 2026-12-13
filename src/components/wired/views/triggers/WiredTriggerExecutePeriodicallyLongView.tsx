@@ -27,7 +27,10 @@ export const WiredTriggeExecutePeriodicallyLongView: FC<{}> = () => {
                     fromDisplay={FROM_SECONDS}
                     max={120}
                     min={1}
-                    title={localizeWithFallback('wiredfurni.params.settime3', LocalizeText('wiredfurni.params.setlongtime', ['time'], [FriendlyTime.format(time * 5).toString()]))}
+                    title={localizeWithFallback(
+                        'wiredfurni.params.settime3',
+                        LocalizeText('wiredfurni.params.setlongtime', ['time'], [FriendlyTime.format(time * 5).toString()])
+                    )}
                     toDisplay={TO_SECONDS}
                     value={time}
                     onChange={setTime}

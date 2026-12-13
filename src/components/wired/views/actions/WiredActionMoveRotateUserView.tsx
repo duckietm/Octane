@@ -1,6 +1,7 @@
 import { FC, useEffect, useState } from 'react';
-import { localizeWithFallback, LocalizeText, WiredActionLayoutCode, WiredFurniType } from '../../../../api';
+import { LocalizeText, localizeWithFallback, WiredActionLayoutCode, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
 import {
@@ -11,10 +12,9 @@ import {
     WiredIconRadioGroup,
     WiredIconRadioOption
 } from '../WiredMoveIconRadios';
-import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { slotUserSource } from '../WiredSourceSlots';
+import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 // The official turn values (ours on the server are 8 and 9; the server converts).
 const ROTATION_CLOCKWISE = 9;

@@ -1,10 +1,10 @@
 import { FC, useState } from 'react';
 import { FaEye } from 'react-icons/fa';
 import { HousekeepingApi, housekeepingFailureKey, LocalizeText } from '../../../../api';
-import { useHasPermission } from '../../../../hooks';
 import { BaseButton } from '../../../../common/BaseButton';
-import { Hint } from '../../../../common/Tooltip';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../../common/Tooltip';
+import { useHasPermission } from '../../../../hooks';
 
 /**
  * The user's IP as the server sends it (masked), with a reveal for operators holding
@@ -56,14 +56,17 @@ export const HousekeepingPrivateIpView: FC<{ userId: number; masked: string }> =
                     {masked || '-'}
                 </span>
                 {canReveal && masked && (
-                    <Hint content={LocalizeText('housekeeping.user.private.reveal')}><BaseButton aria-label={LocalizeText('housekeeping.user.private.reveal')}
-                        className="shrink-0 text-zinc-400 hover:text-sky-600 disabled:opacity-40"
-                        disabled={isLoading}
-                        type="button"
-                        onClick={reveal}
-                    >
-                        <FaEye size={9} />
-                    </BaseButton></Hint>
+                    <Hint content={LocalizeText('housekeeping.user.private.reveal')}>
+                        <BaseButton
+                            aria-label={LocalizeText('housekeeping.user.private.reveal')}
+                            className="shrink-0 text-zinc-400 hover:text-sky-600 disabled:opacity-40"
+                            disabled={isLoading}
+                            type="button"
+                            onClick={reveal}
+                        >
+                            <FaEye size={9} />
+                        </BaseButton>
+                    </Hint>
                 )}
             </span>
         </NativeTextTree>

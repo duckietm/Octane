@@ -47,7 +47,7 @@ describe('SnowWar official arena artwork', () => {
     });
 
     it('uses the AIR snowball, shadow and three splash bitmaps without invented hit effects', () => {
-        expect(projectiles.match(/png\('iVB/g)).toHaveLength(5);
+        expect(projectiles.match(/png\(\s*'iVB/g)).toHaveLength(5);
         expect(arena).toContain('SNOWWAR_SNOWBALL_IMAGE');
         expect(arena).toContain('SNOWWAR_SPLASH_FRAMES');
         expect(css).toMatch(/\.snowwar-snowball__ball\s*\{[^}]*width: 14px;[^}]*height: 14px;[^}]*max-width: none;/s);

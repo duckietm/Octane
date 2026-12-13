@@ -33,7 +33,9 @@ export const HandheldNavigatorRoomRowView: FC<HandheldNavigatorRoomRowViewProps>
         <NativeTextTree>
             <div className={`octane-handheld-room${compact ? ' is-compact' : ''}`}>
                 <BaseButton aria-label={title} className="octane-handheld-room__enter" onClick={onVisit}>
-                    {!compact && <LayoutRoomThumbnailView className="octane-handheld-room__thumb" customUrl={roomData.officialRoomPicRef} roomId={roomData.roomId} />}
+                    {!compact && (
+                        <LayoutRoomThumbnailView className="octane-handheld-room__thumb" customUrl={roomData.officialRoomPicRef} roomId={roomData.roomId} />
+                    )}
                     <span className="octane-handheld-room__text">
                         <span className="octane-handheld-room__name">{title}</span>
                         {!!owner && <span className="octane-handheld-room__owner">{owner}</span>}
@@ -42,7 +44,11 @@ export const HandheldNavigatorRoomRowView: FC<HandheldNavigatorRoomRowViewProps>
                                 <i aria-hidden="true" className="octane-handheld-room__meter-dot" />
                                 <span className="octane-handheld-room__meter-count">{roomData.userCount}</span>
                                 {roomData.maxUserCount > 0 && (
-                                    <i aria-hidden="true" className="octane-handheld-room__meter-bar" style={{ '--hh-fill': `${occupancy(roomData.userCount, roomData.maxUserCount)}%` } as CSSProperties} />
+                                    <i
+                                        aria-hidden="true"
+                                        className="octane-handheld-room__meter-bar"
+                                        style={{ '--hh-fill': `${occupancy(roomData.userCount, roomData.maxUserCount)}%` } as CSSProperties}
+                                    />
                                 )}
                             </span>
                             {!!doorClassName && <i aria-hidden="true" className={doorClassName} />}

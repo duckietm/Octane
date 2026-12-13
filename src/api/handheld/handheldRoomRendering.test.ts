@@ -11,8 +11,8 @@ import {
     HANDHELD_ROOM_RESOLUTION_KEY,
     isOpaqueBackground,
     isRoomCovered,
-    readHandheldRoomMaxFps,
-    RoomDrawGate
+    RoomDrawGate,
+    readHandheldRoomMaxFps
 } from './handheldRoomRendering';
 
 const withConfig = (values: Record<string, unknown>) =>

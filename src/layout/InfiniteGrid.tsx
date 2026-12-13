@@ -1,7 +1,19 @@
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { ComponentPropsWithoutRef, CSSProperties, Fragment, ReactElement, ReactNode, Ref, RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ToggleButton } from '../common/ToggleButton';
+import {
+    ComponentPropsWithoutRef,
+    CSSProperties,
+    Fragment,
+    ReactElement,
+    ReactNode,
+    Ref,
+    RefObject,
+    useEffect,
+    useLayoutEffect,
+    useRef,
+    useState
+} from 'react';
 import { ClassicScrollAreaView } from '../common/scroll-area/ClassicScrollAreaView';
+import { ToggleButton } from '../common/ToggleButton';
 import { classNames } from './classNames';
 import { OctaneLimitedEditionStyledNumberView } from './limited-edition';
 import { styleNames } from './styleNames';

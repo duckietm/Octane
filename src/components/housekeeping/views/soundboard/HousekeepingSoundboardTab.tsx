@@ -1,23 +1,23 @@
 import { GetSoundManager, ISoundboardCatalogSound } from '@octane/renderer';
 import { DragEvent, FC, useEffect, useMemo, useRef, useState } from 'react';
 import { LocalizeText } from '../../../../api';
+import { BaseButton } from '../../../../common/BaseButton';
+import { Checkbox } from '../../../../common/Checkbox';
+import { NumberInput } from '../../../../common/NumberInput';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Select } from '../../../../common/Select';
+import { SuggestInput } from '../../../../common/SuggestInput';
 import { SOUNDBOARD_CATALOG_NO_ANSWER_CODE, useSoundboardCatalog, useSoundboardManifest } from '../../../../hooks';
 import {
     filterCatalogSounds,
-    mergeCatalogOrder,
     MAX_PAD_COOLDOWN_SECONDS,
+    mergeCatalogOrder,
     reorderCatalog,
     SoundboardCatalogDraft,
     SoundboardCatalogFilter,
     validateCatalogDraft
 } from '../../../../hooks/soundboard/soundboardCatalogState';
 import { resolveSoundboardSoundUrl } from '../../../../hooks/soundboard/soundboardUrl';
-import { Checkbox } from '../../../../common/Checkbox';
-import { Select } from '../../../../common/Select';
-import { NumberInput } from '../../../../common/NumberInput';
-import { BaseButton } from '../../../../common/BaseButton';
-import { SuggestInput } from '../../../../common/SuggestInput';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const EMPTY_DRAFT: SoundboardCatalogDraft = { id: 0, name: '', classname: '', url: '', minRank: 1, enabled: true, cooldownSeconds: 0 };
 const RESULT_KEYS = [
@@ -126,8 +126,8 @@ export const HousekeepingSoundboardTab: FC = () => {
     const resultKey = !lastResult
         ? null
         : lastResult.resultCode === SOUNDBOARD_CATALOG_NO_ANSWER_CODE
-            ? 'no_answer'
-            : (RESULT_KEYS[lastResult.resultCode] ?? 'persistence_failure');
+          ? 'no_answer'
+          : (RESULT_KEYS[lastResult.resultCode] ?? 'persistence_failure');
 
     return (
         <NativeTextTree>
@@ -208,14 +208,35 @@ export const HousekeepingSoundboardTab: FC = () => {
                     </label>
                     <label className="flex flex-col gap-0.5 text-[10px] font-semibold uppercase tracking-wide">
                         {LocalizeText('housekeeping.soundboard.min_rank')}
-                        <NumberInput min={1} step={1} aria-label={LocalizeText('housekeeping.soundboard.min_rank')} disabled={draftLocked} value={draft.minRank} onChange={(event) => setDraft((current) => ({ ...current, minRank: Number(event.target.value) }))} className="rounded border border-zinc-300 bg-white px-2 py-1 text-xs font-normal normal-case" />
+                        <NumberInput
+                            min={1}
+                            step={1}
+                            aria-label={LocalizeText('housekeeping.soundboard.min_rank')}
+                            disabled={draftLocked}
+                            value={draft.minRank}
+                            onChange={(event) => setDraft((current) => ({ ...current, minRank: Number(event.target.value) }))}
+                            className="rounded border border-zinc-300 bg-white px-2 py-1 text-xs font-normal normal-case"
+                        />
                     </label>
                     <label className="flex flex-col gap-0.5 text-[10px] font-semibold uppercase tracking-wide">
                         {LocalizeText('housekeeping.soundboard.cooldown')}
-                        <NumberInput min={0} max={MAX_PAD_COOLDOWN_SECONDS} step={1} aria-label={LocalizeText('housekeeping.soundboard.cooldown')} disabled={draftLocked} value={draft.cooldownSeconds} onChange={(event) => setDraft((current) => ({ ...current, cooldownSeconds: Number(event.target.value) }))} className="rounded border border-zinc-300 bg-white px-2 py-1 text-xs font-normal normal-case" />
+                        <NumberInput
+                            min={0}
+                            max={MAX_PAD_COOLDOWN_SECONDS}
+                            step={1}
+                            aria-label={LocalizeText('housekeeping.soundboard.cooldown')}
+                            disabled={draftLocked}
+                            value={draft.cooldownSeconds}
+                            onChange={(event) => setDraft((current) => ({ ...current, cooldownSeconds: Number(event.target.value) }))}
+                            className="rounded border border-zinc-300 bg-white px-2 py-1 text-xs font-normal normal-case"
+                        />
                     </label>
                     <label className="flex items-center gap-2 self-end py-1 text-xs font-semibold">
-                        <Checkbox checked={draft.enabled} disabled={draftLocked} onCheckedChange={(nextChecked) => setDraft((current) => ({ ...current, enabled: nextChecked }))} />
+                        <Checkbox
+                            checked={draft.enabled}
+                            disabled={draftLocked}
+                            onCheckedChange={(nextChecked) => setDraft((current) => ({ ...current, enabled: nextChecked }))}
+                        />
                         {LocalizeText('housekeeping.soundboard.enabled')}
                     </label>
                     {!validation.valid && (

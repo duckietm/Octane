@@ -21,8 +21,8 @@ export const WIRED_HIGHLIGHT_BRIGHTEN_ON = 76;
 
 /** The official palette; colour tint leaves out the first entry (white). */
 export const WIRED_HIGHLIGHT_COLORS = [
-    16777215, 16772910, 16758528, 16747008, 16734774, 16724016, 16724855, 16733627, 15741144, 12076287, 7883007, 4611327, 2395391,
-    2146303, 2156016, 1628592, 2149480, 5300272, 10546464, 16557530, 12291417
+    16777215, 16772910, 16758528, 16747008, 16734774, 16724016, 16724855, 16733627, 15741144, 12076287, 7883007, 4611327, 2395391, 2146303, 2156016, 1628592,
+    2149480, 5300272, 10546464, 16557530, 12291417
 ];
 
 export const WIRED_HIGHLIGHT_SELECTED_FURNI_SOURCE = 100;
@@ -72,7 +72,11 @@ export const wiredHighlightDarkenLevels = (configured?: string | (string | numbe
 export const wiredHighlightStrengthOptions = (highlightType: number, darkenLevels = DEFAULT_DARKEN_LEVELS): WiredHighlightStrengthOption[] => {
     if (highlightType === WIRED_HIGHLIGHT_DARKEN) return darkenLevels.map((value, index) => ({ value, level: value === 0 ? 0 : index }));
 
-    if (highlightType === WIRED_HIGHLIGHT_BRIGHTEN) return [{ value: 0, level: 0 }, { value: WIRED_HIGHLIGHT_BRIGHTEN_ON, level: -1 }];
+    if (highlightType === WIRED_HIGHLIGHT_BRIGHTEN)
+        return [
+            { value: 0, level: 0 },
+            { value: WIRED_HIGHLIGHT_BRIGHTEN_ON, level: -1 }
+        ];
 
     // Colour tint has four levels; the others are on or off.
     const step = highlightType === WIRED_HIGHLIGHT_COLOR_TINT ? 25 : 100;
@@ -121,7 +125,7 @@ export const normalizeWiredActionSetHighlight = (
         audience: intData[0] === WIRED_HIGHLIGHT_AUDIENCE_EVERYONE ? WIRED_HIGHLIGHT_AUDIENCE_EVERYONE : WIRED_HIGHLIGHT_AUDIENCE_SOURCE_USERS,
         highlightType,
         strength: snapWiredHighlightStrength(highlightType, strength, darkenLevels),
-        color: (intData[3] ?? 0xFFFFFF) & 0xFFFFFF,
+        color: (intData[3] ?? 0xffffff) & 0xffffff,
         animation,
         easing: clampInteger(intData[5] ?? 0, 0, 4),
         targetUsers: intData[6] === 1,
@@ -134,19 +138,11 @@ export const normalizeWiredActionSetHighlight = (
 export const serializeWiredActionSetHighlight = (state: WiredActionSetHighlightState) => {
     const type = state.highlightType;
     const strength = type === WIRED_HIGHLIGHT_BRIGHTEN ? Math.floor(state.strength / 2) : state.strength;
-    const color = type === WIRED_HIGHLIGHT_DARKEN ? 0 : type === WIRED_HIGHLIGHT_BRIGHTEN ? 0xFFFFFF : state.color & 0xFFFFFF;
+    const color = type === WIRED_HIGHLIGHT_DARKEN ? 0 : type === WIRED_HIGHLIGHT_BRIGHTEN ? 0xffffff : state.color & 0xffffff;
     const animation = type === WIRED_HIGHLIGHT_BRIGHTEN ? WIRED_HIGHLIGHT_ANIMATION_PULSE : state.animation;
 
     return {
-        intParams: [
-            state.audience === WIRED_HIGHLIGHT_AUDIENCE_EVERYONE ? 1 : 0,
-            type,
-            strength,
-            color,
-            animation,
-            state.easing,
-            state.targetUsers ? 1 : 0
-        ],
+        intParams: [state.audience === WIRED_HIGHLIGHT_AUDIENCE_EVERYONE ? 1 : 0, type, strength, color, animation, state.easing, state.targetUsers ? 1 : 0],
         furniSources: [state.furniSource],
         userSources: [state.userSource, state.targetUserSource]
     };

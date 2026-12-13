@@ -4,9 +4,9 @@ import { GetClubMemberLevel, GetConfigurationValue, LocalizeText, SendMessageCom
 import hcIconSrc from '../../assets/images/avatareditor/air/wardrobe-hc.png';
 import emptySlotSrc from '../../assets/images/avatareditor/wardrobe-empty-slot.png';
 import { LayoutAvatarImageView } from '../../common';
-import { useAvatarEditor } from '../../hooks';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { useAvatarEditor } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 
 const SLOTS_PER_COL = 7;
@@ -22,13 +22,13 @@ const isWardrobeSlotEnabled = (slotId: number): boolean => {
 };
 
 export const AvatarEditorWardrobeView: FC<{}> = () => {
-    const { savedFigures = [], setSavedFigures = null, loadAvatarData = null, getFigureString = null, gender = null } = useAvatarEditor(
-        'savedFigures',
-        'setSavedFigures',
-        'loadAvatarData',
-        'getFigureString',
-        'gender'
-    );
+    const {
+        savedFigures = [],
+        setSavedFigures = null,
+        loadAvatarData = null,
+        getFigureString = null,
+        gender = null
+    } = useAvatarEditor('savedFigures', 'setSavedFigures', 'loadAvatarData', 'getFigureString', 'gender');
     const maxSlots = GetConfigurationValue<number>('avatar.wardrobe.max.slots', DEFAULT_SLOT_COUNT);
 
     const slots = useMemo(() => {
@@ -106,10 +106,18 @@ export const AvatarEditorWardrobeView: FC<{}> = () => {
                                             <img src={emptySlotSrc} alt="" draggable={false} />
                                         )}
                                     </div>
-                                    <BaseButton className="octane-handheld-looks__slot-button is-wear" disabled={!enabled || !figureContainer} onClick={() => wearFigureAtIndex(index)}>
+                                    <BaseButton
+                                        className="octane-handheld-looks__slot-button is-wear"
+                                        disabled={!enabled || !figureContainer}
+                                        onClick={() => wearFigureAtIndex(index)}
+                                    >
                                         {wearLabel}
                                     </BaseButton>
-                                    <BaseButton className="octane-handheld-looks__slot-button" disabled={!enabled} onClick={() => saveFigureAtWardrobeIndex(index)}>
+                                    <BaseButton
+                                        className="octane-handheld-looks__slot-button"
+                                        disabled={!enabled}
+                                        onClick={() => saveFigureAtWardrobeIndex(index)}
+                                    >
                                         {saveLabel}
                                     </BaseButton>
                                 </div>

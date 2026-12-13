@@ -146,7 +146,9 @@ export const HousekeepingGlobalSearch: FC = () => {
                                         {LocalizeText('housekeeping.user.recent')}
                                     </div>
                                 )}
-                                {rows.length === 0 && <div className="px-2 py-1.5 text-[11px] italic text-zinc-500">{LocalizeText('housekeeping.search.no_results')}</div>}
+                                {rows.length === 0 && (
+                                    <div className="px-2 py-1.5 text-[11px] italic text-zinc-500">{LocalizeText('housekeeping.search.no_results')}</div>
+                                )}
                                 <Autocomplete.List>
                                     {(key: string) => {
                                         const row = rowByKey.get(key);
@@ -165,7 +167,9 @@ export const HousekeepingGlobalSearch: FC = () => {
                                                     <FaHome className="shrink-0 text-violet-500" size={10} />
                                                 )}
                                                 <span className="grow truncate font-medium">{row.label}</span>
-                                                {row.online !== undefined && <FaCircle className={row.online ? 'text-emerald-500' : 'text-zinc-300'} size={6} />}
+                                                {row.online !== undefined && (
+                                                    <FaCircle className={row.online ? 'text-emerald-500' : 'text-zinc-300'} size={6} />
+                                                )}
                                                 {row.hint && <span className="max-w-[80px] shrink-0 truncate text-[10px] text-zinc-500">{row.hint}</span>}
                                             </Autocomplete.Item>
                                         );

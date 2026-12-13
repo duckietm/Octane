@@ -39,7 +39,8 @@ export const getSeasonalCalendarSettings = () => ({
     enabled: readBoolean(GetConfigurationValue<unknown>('seasonalQuestCalendar.enabled', false)),
     prefix: String(GetConfigurationValue<string>('seasonalQuestCalendar.campaignPrefix', '') ?? ''),
     currency: Number(GetConfigurationValue<number | string>('seasonalQuestCalendar.currency', 0)) || 0,
-    maximumEntities: Number(GetConfigurationValue<number>('seasonalQuestCalendar.maximum.entities', SEASONAL_DEFAULT_MAXIMUM_ENTITIES)) || SEASONAL_DEFAULT_MAXIMUM_ENTITIES
+    maximumEntities:
+        Number(GetConfigurationValue<number>('seasonalQuestCalendar.maximum.entities', SEASONAL_DEFAULT_MAXIMUM_ENTITIES)) || SEASONAL_DEFAULT_MAXIMUM_ENTITIES
 });
 
 /** HabboQuestEngine.getQuestRoomIds: the rooms of the campaign live in the external texts. */

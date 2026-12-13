@@ -1,16 +1,32 @@
 import { FC, useMemo, useRef, useState } from 'react';
-import issueBrowserXml from '../../../assets/mod-tools/xml/issue_browser.xml?raw';
 import roomIcon from '../../../assets/mod-tools/images/room_icon.png';
 import userIcon from '../../../assets/mod-tools/images/user_icon.png';
-import { bundlesFor, IssueBundle, IssueManagerContext, IssueTab, pickBundle, pickNext, releaseAll, releaseBundle, sortBundles, useIssueManagerStore } from '../../../hooks';
-import { findNativeNode, nativeCaption, nativeFollow, nativeNumber, NativeNode, parseNativeLayout } from '../native/NativeLayout';
-import { Native0Border, Native0Button, Native0Frame, Native0Rows, Native0Scrollbar, Native0Tab, Native0Text } from '../native/NativeWindow0';
-import { NativeWindowShell } from '../native/NativeWindowShell';
+import issueBrowserXml from '../../../assets/mod-tools/xml/issue_browser.xml?raw';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import {
+    bundlesFor,
+    IssueBundle,
+    IssueManagerContext,
+    IssueTab,
+    pickBundle,
+    pickNext,
+    releaseAll,
+    releaseBundle,
+    sortBundles,
+    useIssueManagerStore
+} from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldModIssueBrowserView } from '../handheld/HandheldModTicketsView';
+import { findNativeNode, NativeNode, nativeCaption, nativeFollow, nativeNumber, parseNativeLayout } from '../native/NativeLayout';
+import { Native0Border, Native0Button, Native0Frame, Native0Rows, Native0Scrollbar, Native0Tab, Native0Text } from '../native/NativeWindow0';
+import { NativeWindowShell } from '../native/NativeWindowShell';
 
-const rectOf = (node: NativeNode) => ({ x: nativeNumber(node, 'x'), y: nativeNumber(node, 'y'), width: nativeNumber(node, 'width'), height: nativeNumber(node, 'height') });
+const rectOf = (node: NativeNode) => ({
+    x: nativeNumber(node, 'x'),
+    y: nativeNumber(node, 'y'),
+    width: nativeNumber(node, 'width'),
+    height: nativeNumber(node, 'height')
+});
 const SHADE = 0xb2e6fa;
 const ROW_HEIGHT = 24;
 const TABS: { tab: IssueTab; name: string }[] = [
@@ -20,10 +36,48 @@ const TABS: { tab: IssueTab; name: string }[] = [
 ];
 
 // Classic GI.Y5 text tables: the "Type" column is the issue's source, the category the topic text.
-const SOURCES: Record<number, string> = { 1: 'Normal', 2: 'Normal', 3: 'Automatic', 4: 'Automatic IM', 5: 'Guide System', 6: 'IM', 7: 'Room', 8: 'Panic', 9: 'Guardian', 10: 'Automatic Helper', 11: 'Discussion', 12: 'Selfie', 14: 'Photo', 15: 'Ambassador' };
+const SOURCES: Record<number, string> = {
+    1: 'Normal',
+    2: 'Normal',
+    3: 'Automatic',
+    4: 'Automatic IM',
+    5: 'Guide System',
+    6: 'IM',
+    7: 'Room',
+    8: 'Panic',
+    9: 'Guardian',
+    10: 'Automatic Helper',
+    11: 'Discussion',
+    12: 'Selfie',
+    14: 'Photo',
+    15: 'Ambassador'
+};
 const CATEGORIES: Record<number, string> = {
-    0: 'Automatic', 101: 'Sex', 102: 'PII', 103: 'Scam', 104: 'Bullying', 105: 'Disruption', 106: 'Other', 111: 'Sex', 112: 'Scam', 113: 'Disruption', 114: 'Other', 121: 'Sex', 122: 'PII',
-    123: 'Bullying', 124: 'Other', 130: 'Hate', 131: 'Violence', 132: 'Sex', 133: 'Illegal', 134: 'PII', 135: 'Copyright', 136: 'Spam', 1024: 'Guide', 1025: 'Bullying', 1026: 'Severe Alert'
+    0: 'Automatic',
+    101: 'Sex',
+    102: 'PII',
+    103: 'Scam',
+    104: 'Bullying',
+    105: 'Disruption',
+    106: 'Other',
+    111: 'Sex',
+    112: 'Scam',
+    113: 'Disruption',
+    114: 'Other',
+    121: 'Sex',
+    122: 'PII',
+    123: 'Bullying',
+    124: 'Other',
+    130: 'Hate',
+    131: 'Violence',
+    132: 'Sex',
+    133: 'Illegal',
+    134: 'PII',
+    135: 'Copyright',
+    136: 'Spam',
+    1024: 'Guide',
+    1025: 'Bullying',
+    1026: 'Severe Alert'
 };
 
 export interface IssueBrowserProps {
@@ -118,7 +172,13 @@ export const IssueBrowserView: FC<IssueBrowserProps> = ({ x, y, width, height, c
         return (
             <HandheldModIssueBrowserView
                 autoPickLabel={label(autoPick)}
-                columns={{ score: headerText(/score/i, 'Score'), player: headerText(/player/i, 'Player'), open: headerText(/^open$/i, 'Open'), msgs: headerText(/msgs/i, 'Msgs'), picker: headerText(/picker/i, 'Picker') }}
+                columns={{
+                    score: headerText(/score/i, 'Score'),
+                    player: headerText(/player/i, 'Player'),
+                    open: headerText(/^open$/i, 'Open'),
+                    msgs: headerText(/msgs/i, 'Msgs'),
+                    picker: headerText(/picker/i, 'Picker')
+                }}
                 handleLabel={tab === 'my' ? label(buttonOf('handle_button')) : ''}
                 items={bundles.map((bundle) => ({
                     id: bundle.id,
@@ -176,46 +236,183 @@ export const IssueBrowserView: FC<IssueBrowserProps> = ({ x, y, width, height, c
                         );
                     })}
                     {/* the tab's content is clipped by the panel's inner edge (the bottom "release all" button loses its lower border row) */}
-                    <div style={{ position: 'absolute', left: base.x, top: base.y, width: panel.x + panel.width - 1 - base.x, height: panel.y + panel.height - 1 - base.y, overflow: 'hidden' }}>
+                    <div
+                        style={{
+                            position: 'absolute',
+                            left: base.x,
+                            top: base.y,
+                            width: panel.x + panel.width - 1 - base.x,
+                            height: panel.y + panel.height - 1 - base.y,
+                            overflow: 'hidden'
+                        }}
+                    >
                         {header.children.map((node, index) => (
-                            <Native0Text key={index} bold text={label(node)} width={nativeNumber(node, 'width')} x={nativeNumber(node, 'x') + (movesRight(node) ? stretchX : 0) - (label(node) === 'Msgs' ? 1 : 0)} y={nativeNumber(node, 'y')} />
+                            <Native0Text
+                                key={index}
+                                bold
+                                text={label(node)}
+                                width={nativeNumber(node, 'width')}
+                                x={nativeNumber(node, 'x') + (movesRight(node) ? stretchX : 0) - (label(node) === 'Msgs' ? 1 : 0)}
+                                y={nativeNumber(node, 'y')}
+                            />
                         ))}
-                        <div className="native0-list" style={{ left: listRect.x, top: listRect.y, width: listRect.width, height: listRect.height }} onWheel={(event) => setOffset(Math.max(0, Math.min(Math.max(0, contentHeight - listRect.height), clamped + event.deltaY * 0.75)))}>
+                        <div
+                            className="native0-list"
+                            style={{ left: listRect.x, top: listRect.y, width: listRect.width, height: listRect.height }}
+                            onWheel={(event) => setOffset(Math.max(0, Math.min(Math.max(0, contentHeight - listRect.height), clamped + event.deltaY * 0.75)))}
+                        >
                             <div style={{ position: 'absolute', left: 0, top: -clamped, width: listRect.width, height: contentHeight }}>
                                 <Native0Rows colors={rowColors} height={contentHeight} rowHeight={ROW_HEIGHT} width={listRect.width} />
                                 {bundles.map((bundle, index) => (
-                                    <div key={bundle.id} style={{ position: 'absolute', left: 0, top: index * ROW_HEIGHT, width: listRect.width, height: ROW_HEIGHT }}>
-                                        <div style={{ position: 'absolute', left: rectOf(texts).x, top: rectOf(texts).y, width: rectOf(texts).width + (nativeFollow(texts, 'x') === 'stretch' ? stretchX : 0), height: rectOf(texts).height, overflow: 'hidden' }}>
-                                            <Native0Text clip height={17} text={`${bundle.priority}`} width={field('score').width} x={field('score').x} y={field('score').y} />
-                                            <Native0Text clip height={17} text={categoryOf(bundle)} width={field('category').width} x={field('category').x} y={field('category').y} />
-                                            <Native0Text clip height={19} text={sourceOf(bundle)} width={field('source').width} x={field('source').x} y={field('source').y} />
-                                            {(
-                                                <Native0Text clip height={19} text={bundle.primary?.issue.reportedUserId ? (bundle.primary.issue.reportedUserName ?? '') : ''} width={field('target_name').width} x={field('target_name').x} y={field('target_name').y} />
+                                    <div
+                                        key={bundle.id}
+                                        style={{ position: 'absolute', left: 0, top: index * ROW_HEIGHT, width: listRect.width, height: ROW_HEIGHT }}
+                                    >
+                                        <div
+                                            style={{
+                                                position: 'absolute',
+                                                left: rectOf(texts).x,
+                                                top: rectOf(texts).y,
+                                                width: rectOf(texts).width + (nativeFollow(texts, 'x') === 'stretch' ? stretchX : 0),
+                                                height: rectOf(texts).height,
+                                                overflow: 'hidden'
+                                            }}
+                                        >
+                                            <Native0Text
+                                                clip
+                                                height={17}
+                                                text={`${bundle.priority}`}
+                                                width={field('score').width}
+                                                x={field('score').x}
+                                                y={field('score').y}
+                                            />
+                                            <Native0Text
+                                                clip
+                                                height={17}
+                                                text={categoryOf(bundle)}
+                                                width={field('category').width}
+                                                x={field('category').x}
+                                                y={field('category').y}
+                                            />
+                                            <Native0Text
+                                                clip
+                                                height={19}
+                                                text={sourceOf(bundle)}
+                                                width={field('source').width}
+                                                x={field('source').x}
+                                                y={field('source').y}
+                                            />
+                                            {
+                                                <Native0Text
+                                                    clip
+                                                    height={19}
+                                                    text={bundle.primary?.issue.reportedUserId ? (bundle.primary.issue.reportedUserName ?? '') : ''}
+                                                    width={field('target_name').width}
+                                                    x={field('target_name').x}
+                                                    y={field('target_name').y}
+                                                />
+                                            }
+                                            <img
+                                                alt=""
+                                                src={bundle.primary?.issue.reportedUserId ? userIcon : roomIcon}
+                                                style={{
+                                                    position: 'absolute',
+                                                    left: field('target_icon').x,
+                                                    top: field('target_icon').y,
+                                                    width: 20,
+                                                    height: 20,
+                                                    imageRendering: 'pixelated'
+                                                }}
+                                            />
+                                            <Native0Text
+                                                height={19}
+                                                text={bundle.openTime()}
+                                                width={field('time').width}
+                                                x={field('time').x}
+                                                y={field('time').y}
+                                            />
+                                            {tab === 'my' && (
+                                                <Native0Text
+                                                    height={19}
+                                                    text={`${bundle.messageCount}`}
+                                                    width={field('msgs').width}
+                                                    x={field('msgs').x}
+                                                    y={field('msgs').y}
+                                                />
                                             )}
-                                            <img alt="" src={bundle.primary?.issue.reportedUserId ? userIcon : roomIcon} style={{ position: 'absolute', left: field('target_icon').x, top: field('target_icon').y, width: 20, height: 20, imageRendering: 'pixelated' }} />
-                                            <Native0Text height={19} text={bundle.openTime()} width={field('time').width} x={field('time').x} y={field('time').y} />
-                                            {tab === 'my' && <Native0Text height={19} text={`${bundle.messageCount}`} width={field('msgs').width} x={field('msgs').x} y={field('msgs').y} />}
-                                            {tab === 'picked' && <Native0Text clip height={19} text={bundle.pickerName} width={field('picker').width} x={field('picker').x} y={field('picker').y} />}
+                                            {tab === 'picked' && (
+                                                <Native0Text
+                                                    clip
+                                                    height={19}
+                                                    text={bundle.pickerName}
+                                                    width={field('picker').width}
+                                                    x={field('picker').x}
+                                                    y={field('picker').y}
+                                                />
+                                            )}
                                         </div>
                                         {tab === 'open' && (
-                                            <Native0Button height={rectOf(buttonOf('pick_button')).height} label={label(buttonOf('pick_button'))} width={60} x={rectOf(buttonOf('pick_button')).x + stretchX} y={rectOf(buttonOf('pick_button')).y} onClick={() => guardedPick(`bundle:${bundle.id}`, () => pickBundle(bundle.id, 'pick button', context))} />
+                                            <Native0Button
+                                                height={rectOf(buttonOf('pick_button')).height}
+                                                label={label(buttonOf('pick_button'))}
+                                                width={60}
+                                                x={rectOf(buttonOf('pick_button')).x + stretchX}
+                                                y={rectOf(buttonOf('pick_button')).y}
+                                                onClick={() => guardedPick(`bundle:${bundle.id}`, () => pickBundle(bundle.id, 'pick button', context))}
+                                            />
                                         )}
                                         {tab === 'my' && (
                                             <>
-                                                <Native0Button height={rectOf(buttonOf('handle_button')).height} label={label(buttonOf('handle_button'))} width={60} x={rectOf(buttonOf('handle_button')).x + stretchX} y={rectOf(buttonOf('handle_button')).y} onClick={() => context.openHandler(bundle.id)} />
-                                                <Native0Button height={rectOf(buttonOf('release_button')).height} label={label(buttonOf('release_button'))} width={60} x={rectOf(buttonOf('release_button')).x + stretchX} y={rectOf(buttonOf('release_button')).y} onClick={() => releaseBundle(bundle.id, context)} />
+                                                <Native0Button
+                                                    height={rectOf(buttonOf('handle_button')).height}
+                                                    label={label(buttonOf('handle_button'))}
+                                                    width={60}
+                                                    x={rectOf(buttonOf('handle_button')).x + stretchX}
+                                                    y={rectOf(buttonOf('handle_button')).y}
+                                                    onClick={() => context.openHandler(bundle.id)}
+                                                />
+                                                <Native0Button
+                                                    height={rectOf(buttonOf('release_button')).height}
+                                                    label={label(buttonOf('release_button'))}
+                                                    width={60}
+                                                    x={rectOf(buttonOf('release_button')).x + stretchX}
+                                                    y={rectOf(buttonOf('release_button')).y}
+                                                    onClick={() => releaseBundle(bundle.id, context)}
+                                                />
                                             </>
                                         )}
                                     </div>
                                 ))}
                             </div>
                         </div>
-                        <Native0Scrollbar contentHeight={contentHeight} height={listRect.height} offset={clamped} viewHeight={listRect.height} x={rectOf(scroller).x + stretchX} y={rectOf(scroller).y} onOffset={setOffset} />
+                        <Native0Scrollbar
+                            contentHeight={contentHeight}
+                            height={listRect.height}
+                            offset={clamped}
+                            viewHeight={listRect.height}
+                            x={rectOf(scroller).x + stretchX}
+                            y={rectOf(scroller).y}
+                            onOffset={setOffset}
+                        />
                         {tab === 'my' && releaseAllNode && (
-                            <Native0Button height={rectOf(releaseAllNode).height} label={label(releaseAllNode)} width={rectOf(releaseAllNode).width} x={rectOf(releaseAllNode).x + stretchX} y={rectOf(releaseAllNode).y + stretchY} onClick={() => releaseAll(context)} />
+                            <Native0Button
+                                height={rectOf(releaseAllNode).height}
+                                label={label(releaseAllNode)}
+                                width={rectOf(releaseAllNode).width}
+                                x={rectOf(releaseAllNode).x + stretchX}
+                                y={rectOf(releaseAllNode).y + stretchY}
+                                onClick={() => releaseAll(context)}
+                            />
                         )}
                     </div>
-                    <Native0Button height={rectOf(autoPick).height} label={label(autoPick)} width={rectOf(autoPick).width} x={rectOf(autoPick).x} y={rectOf(autoPick).y + frameChangeY} onClick={() => guardedPick('next', () => pickNext('issue browser pick next', context))} />
+                    <Native0Button
+                        height={rectOf(autoPick).height}
+                        label={label(autoPick)}
+                        width={rectOf(autoPick).width}
+                        x={rectOf(autoPick).x}
+                        y={rectOf(autoPick).y + frameChangeY}
+                        onClick={() => guardedPick('next', () => pickNext('issue browser pick next', context))}
+                    />
                 </Native0Frame>
             </NativeWindowShell>
         </NativeTextTree>

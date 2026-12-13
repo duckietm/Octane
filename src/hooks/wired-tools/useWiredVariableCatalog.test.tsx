@@ -13,8 +13,13 @@ vi.mock('@octane/renderer', () => ({
     RoomSessionEvent: { CREATED: 'RSE_CREATED', ENDED: 'RSE_ENDED' },
     WiredAllVariablesDiffEvent: class {},
     WiredAllVariablesHashEvent: class {},
-    WiredAllVariablesRequestComposer: class { kind = 'request'; },
-    WiredVariableHashesComposer: class { kind = 'hashes'; constructor(public hashes: unknown) {} }
+    WiredAllVariablesRequestComposer: class {
+        kind = 'request';
+    },
+    WiredVariableHashesComposer: class {
+        kind = 'hashes';
+        constructor(public hashes: unknown) {}
+    }
 }));
 
 vi.mock('../../api', () => ({ SendMessageComposer: (composer: unknown) => mocks.sent.push(composer) }));
@@ -54,15 +59,15 @@ describe('useWiredVariableCatalogStore', () => {
 
         act(() => result.current.refresh());
         act(() => result.current.refresh());
-        expect(kinds()).toEqual([ 'request' ]);
+        expect(kinds()).toEqual(['request']);
 
         act(() => vi.advanceTimersByTime(3000));
         act(() => result.current.refresh());
-        expect(kinds()).toEqual([ 'request' ]);
+        expect(kinds()).toEqual(['request']);
 
         act(() => vi.advanceTimersByTime(1100));
         act(() => result.current.refresh());
-        expect(kinds()).toEqual([ 'request', 'request' ]);
+        expect(kinds()).toEqual(['request', 'request']);
     });
 
     it('sends its hashes on a new hash and publishes the catalogue on the last chunk only', () => {
@@ -70,21 +75,21 @@ describe('useWiredVariableCatalogStore', () => {
 
         act(() => result.current.refresh());
         act(() => mocks.handlers.get(WiredAllVariablesHashEvent)?.(hash(7)));
-        expect(kinds()).toEqual([ 'request', 'hashes' ]);
+        expect(kinds()).toEqual(['request', 'hashes']);
 
-        act(() => mocks.handlers.get(WiredAllVariablesDiffEvent)?.(diff(7, false, [ 'user:1' ])));
+        act(() => mocks.handlers.get(WiredAllVariablesDiffEvent)?.(diff(7, false, ['user:1'])));
         expect(result.current.ready).toBe(false);
         expect(result.current.catalog.size).toBe(0);
 
-        act(() => mocks.handlers.get(WiredAllVariablesDiffEvent)?.(diff(7, true, [ 'user:2' ])));
+        act(() => mocks.handlers.get(WiredAllVariablesDiffEvent)?.(diff(7, true, ['user:2'])));
         expect(result.current.ready).toBe(true);
-        expect([ ...result.current.catalog.keys() ]).toEqual([ 'user:1', 'user:2' ]);
+        expect([...result.current.catalog.keys()]).toEqual(['user:1', 'user:2']);
 
         // The same hash again: nothing to fetch.
         act(() => vi.advanceTimersByTime(900));
         act(() => result.current.refresh());
         act(() => mocks.handlers.get(WiredAllVariablesHashEvent)?.(hash(7)));
-        expect(kinds()).toEqual([ 'request', 'hashes', 'request' ]);
+        expect(kinds()).toEqual(['request', 'hashes', 'request']);
     });
 
     it('drops the catalogue with the room', () => {
@@ -92,7 +97,7 @@ describe('useWiredVariableCatalogStore', () => {
 
         act(() => result.current.refresh());
         act(() => mocks.handlers.get(WiredAllVariablesHashEvent)?.(hash(1)));
-        act(() => mocks.handlers.get(WiredAllVariablesDiffEvent)?.(diff(1, true, [ 'user:1' ])));
+        act(() => mocks.handlers.get(WiredAllVariablesDiffEvent)?.(diff(1, true, ['user:1'])));
         expect(result.current.catalog.size).toBe(1);
 
         act(() => mocks.octaneHandlers[0]?.({}));

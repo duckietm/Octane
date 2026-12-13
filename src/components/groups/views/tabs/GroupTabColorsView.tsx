@@ -2,10 +2,10 @@ import { GroupSaveColorsComposer } from '@octane/renderer';
 import { Dispatch, FC, SetStateAction, useCallback, useEffect, useState } from 'react';
 import { IGroupData, LocalizeText, SendMessageComposer } from '../../../../api';
 import { useGroup } from '../../../../hooks';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { GroupColorChip } from '../GroupBadgeCreatorView';
 import { useGroupAlert } from '../GroupNativeAlertView';
 import { GroupBox, GroupButton, GroupSwatch, GroupText } from '../GroupNativeLayout';
-import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldGroupColorsView } from '../handheld/HandheldGroupTabViews';
 
 interface GroupTabColorsViewProps {
@@ -45,8 +45,11 @@ export const GroupTabColorsView: FC<GroupTabColorsViewProps> = (props) => {
 
     const saveColors = useCallback(() => {
         if (!groupData) return false;
-        if (!colors || !groupCustomize?.groupColorsA?.some(color => color.id === colors[0]) || !groupCustomize?.groupColorsB?.some(color => color.id === colors[1]))
-        {
+        if (
+            !colors ||
+            !groupCustomize?.groupColorsA?.some((color) => color.id === colors[0]) ||
+            !groupCustomize?.groupColorsB?.some((color) => color.id === colors[1])
+        ) {
             showAlert({ title: LocalizeText('group.edit.error.title'), message: LocalizeText('group.edit.error.no.color.selected') });
             return false;
         }
@@ -66,7 +69,7 @@ export const GroupTabColorsView: FC<GroupTabColorsViewProps> = (props) => {
         }
 
         SendMessageComposer(new GroupSaveColorsComposer(groupData.groupId, colors[0], colors[1]));
-        setGroupData(prevValue => ({ ...prevValue, groupColors: [...colors] }));
+        setGroupData((prevValue) => ({ ...prevValue, groupColors: [...colors] }));
 
         return true;
     }, [groupData, colors, setGroupData, groupCustomize, showAlert]);
@@ -120,7 +123,16 @@ export const GroupTabColorsView: FC<GroupTabColorsViewProps> = (props) => {
                     <GroupSwatch color={getGroupColor(1)} x={44} y={4} />
                 </GroupBox>
             </GroupBox>
-            {groupData.groupId > 0 && <GroupButton height={29} label={LocalizeText('group.edit.reset.color')} width={90} x={15} y={85} onClick={() => setColors([...groupData.groupColors])} />}
+            {groupData.groupId > 0 && (
+                <GroupButton
+                    height={29}
+                    label={LocalizeText('group.edit.reset.color')}
+                    width={90}
+                    x={15}
+                    y={85}
+                    onClick={() => setColors([...groupData.groupColors])}
+                />
+            )}
             <GroupText align="center" text={LocalizeText('group.edit.color.primary.color')} textStyle="u_bold" width={142} x={128} y={8} />
             <GroupText align="center" text={LocalizeText('group.edit.color.secondary.color')} textStyle="u_bold" width={100} x={280} y={8} />
             <GroupBox height={277} kind="dark" width={142} x={128} y={29}>

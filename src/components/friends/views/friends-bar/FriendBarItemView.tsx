@@ -2,22 +2,22 @@ import { CreateLinkEvent, FindNewFriendsMessageComposer, MouseEventType } from '
 import { AnimatePresence, motion } from 'framer-motion';
 import { CSSProperties, FC, useEffect, useRef, useState } from 'react';
 import { GetUserProfile, LocalizeText, localizeWithFallback, MessengerFriend, OpenMessengerChat, SendMessageComposer } from '../../../../api';
-import { FriendBarNotification, FriendNotificationType } from '../../../../hooks/friends/friendBarNotifications.helpers';
-import { useFriendBarNotificationsStore } from '../../../../hooks/friends/friendBarNotificationsStore';
+import gameIcon from '../../../../assets/images/friends/air/game_center_snowball_notification_icon.png';
 import staffChatFrankIcon from '../../../../assets/images/friends/staff-chat-frank.svg';
 import addFriendsIcon from '../../../../assets/images/friends/swf/add_friends_icon.png';
 import chatIcon from '../../../../assets/images/friends/swf/friendlist_chat.png';
 import profileIcon from '../../../../assets/images/friends/swf/friendlist_eye.png';
 import visitIcon from '../../../../assets/images/friends/swf/friendlist_go_room.png';
-import gameIcon from '../../../../assets/images/friends/air/game_center_snowball_notification_icon.png';
 import searchFriendsIcon from '../../../../assets/images/friends/swf/search_friends_icon.png';
 import { LayoutAvatarImageView, LayoutBadgeImageView } from '../../../../common';
-import { useFriends } from '../../../../hooks';
-import { isStaffChatIdentity } from '../../staffChatIdentity';
-import { StaffChatFrankIconView } from '../../StaffChatFrankIconView';
 import { BaseButton } from '../../../../common/BaseButton';
-import { FriendBarNotificationIconView, FriendBarNotificationPieceView, isGameNotification } from './FriendBarNotificationViews';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { useFriends } from '../../../../hooks';
+import { FriendBarNotification, FriendNotificationType } from '../../../../hooks/friends/friendBarNotifications.helpers';
+import { useFriendBarNotificationsStore } from '../../../../hooks/friends/friendBarNotificationsStore';
+import { StaffChatFrankIconView } from '../../StaffChatFrankIconView';
+import { isStaffChatIdentity } from '../../staffChatIdentity';
+import { FriendBarNotificationIconView, FriendBarNotificationPieceView, isGameNotification } from './FriendBarNotificationViews';
 
 const NO_NOTIFICATIONS: ReadonlyArray<FriendBarNotification> = [];
 /** `message_piece_xml` height: each open notification adds one line above the controls. */
@@ -133,7 +133,11 @@ export const FriendBarItemView: FC<{ friend: MessengerFriend }> = (props) => {
                     <div className="friend-bar-notification-icons">
                         <AnimatePresence initial={false}>
                             {notifications.map((notification) => (
-                                <FriendBarNotificationIconView key={notification.id} notification={notification} onClick={() => onNotificationIconClick(notification)} />
+                                <FriendBarNotificationIconView
+                                    key={notification.id}
+                                    notification={notification}
+                                    onClick={() => onNotificationIconClick(notification)}
+                                />
                             ))}
                         </AnimatePresence>
                     </div>
@@ -179,14 +183,14 @@ export const FriendBarItemView: FC<{ friend: MessengerFriend }> = (props) => {
                 </motion.button>
 
                 <AnimatePresence>
-                        {isVisible && (
-                            <motion.div
-                                initial={{ opacity: 0 }}
-                                animate={{ opacity: 1 }}
-                                exit={{ opacity: 0 }}
-                                transition={{ duration: 0.12 }}
-                                className="friend-bar-actions friend-bar-item find-friends-active"
-                            >
+                    {isVisible && (
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.12 }}
+                            className="friend-bar-actions friend-bar-item find-friends-active"
+                        >
                             {notifications.length > 0 && (
                                 <div className="friend-bar-notification-pieces">
                                     {notifications.map((notification) => (
@@ -203,7 +207,9 @@ export const FriendBarItemView: FC<{ friend: MessengerFriend }> = (props) => {
                                         OpenMessengerChat(friend.id);
                                         setVisible(false);
                                     }}
-                                ><img src={chatIcon} alt="" /></BaseButton>
+                                >
+                                    <img src={chatIcon} alt="" />
+                                </BaseButton>
                                 {/* AIR FriendEntityTab: a friend who is playing a game gets btn_game where btn_visit would be. */}
                                 {!isStaffChat && gameNotification && (
                                     <BaseButton
@@ -214,7 +220,9 @@ export const FriendBarItemView: FC<{ friend: MessengerFriend }> = (props) => {
                                             CreateLinkEvent('games/show');
                                             setVisible(false);
                                         }}
-                                    ><img src={gameIcon} alt="" /></BaseButton>
+                                    >
+                                        <img src={gameIcon} alt="" />
+                                    </BaseButton>
                                 )}
                                 {/* AIR NewFriendEntityTab.select: btn_visit only when the friend allows following. */}
                                 {!isStaffChat && !gameNotification && friend.online && friend.followingAllowed && (
@@ -226,7 +234,9 @@ export const FriendBarItemView: FC<{ friend: MessengerFriend }> = (props) => {
                                             followFriend(friend);
                                             setVisible(false);
                                         }}
-                                    ><img src={visitIcon} alt="" /></BaseButton>
+                                    >
+                                        <img src={visitIcon} alt="" />
+                                    </BaseButton>
                                 )}
                                 {!isStaffChat && (
                                     <BaseButton
@@ -237,7 +247,9 @@ export const FriendBarItemView: FC<{ friend: MessengerFriend }> = (props) => {
                                             GetUserProfile(friend.id);
                                             setVisible(false);
                                         }}
-                                    ><img src={profileIcon} alt="" /></BaseButton>
+                                    >
+                                        <img src={profileIcon} alt="" />
+                                    </BaseButton>
                                 )}
                             </div>
                         </motion.div>

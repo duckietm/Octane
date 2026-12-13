@@ -77,8 +77,23 @@ interface HandheldPollQuestionViewProps {
  * PollWidgetView keeps the answers, the branching and the packets.
  */
 export const HandheldPollQuestionView: FC<HandheldPollQuestionViewProps> = (props) => {
-    const { groupName, startMessage, questionText, choices, isChoice, multi, selected, text, maxLength, pageNumber, pageCount, onToggle, onText, onSubmit, onCancel } =
-        props;
+    const {
+        groupName,
+        startMessage,
+        questionText,
+        choices,
+        isChoice,
+        multi,
+        selected,
+        text,
+        maxLength,
+        pageNumber,
+        pageCount,
+        onToggle,
+        onText,
+        onSubmit,
+        onCancel
+    } = props;
 
     return (
         <HandheldCenterCard

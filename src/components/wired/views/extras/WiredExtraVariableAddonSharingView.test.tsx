@@ -22,7 +22,11 @@ vi.mock('../../../../hooks', () => ({
 
 vi.mock('../../../../common', () => ({
     Text: ({ children }: PropsWithChildren) => <span>{children}</span>,
-    Button: ({ children, disabled, onClick }: PropsWithChildren<{ disabled?: boolean; onClick?: () => void }>) => <button disabled={disabled} onClick={onClick}>{children}</button>
+    Button: ({ children, disabled, onClick }: PropsWithChildren<{ disabled?: boolean; onClick?: () => void }>) => (
+        <button disabled={disabled} onClick={onClick}>
+            {children}
+        </button>
+    )
 }));
 
 vi.mock('./WiredExtraBaseView', () => ({
@@ -47,7 +51,7 @@ describe('WiredExtraVariableAddonSharingView', () => {
 
         expect(screen.getByText('wiredfurni.params.variables.addon_import.usage_info')).toBeTruthy();
         const boxes = screen.getAllByRole('checkbox') as HTMLInputElement[];
-        expect(boxes.map(box => box.getAttribute('aria-checked') === 'true')).toEqual([true, false, true]);
+        expect(boxes.map((box) => box.getAttribute('aria-checked') === 'true')).toEqual([true, false, true]);
         expect(screen.queryByRole('button')).toBeNull();
 
         fireEvent.click(boxes[1]);

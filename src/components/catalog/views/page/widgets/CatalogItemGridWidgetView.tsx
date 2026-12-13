@@ -43,7 +43,8 @@ export const CatalogItemGridWidgetView: FC<CatalogItemGridWidgetViewProps> = (pr
     const [dragIndex, setDragIndex] = useState<number | null>(null);
     const [dropIndex, setDropIndex] = useState<number | null>(null);
     const [airColumnCount, setAirColumnCount] = useState(columnCount);
-    const baseGridClassName = columnCount > 1 && !className.split(/\s+/).includes('octane-catalog-grid') ? `${className} octane-catalog-grid`.trim() : className;
+    const baseGridClassName =
+        columnCount > 1 && !className.split(/\s+/).includes('octane-catalog-grid') ? `${className} octane-catalog-grid`.trim() : className;
     const isAirStandardDensity = className.split(/\s+/).includes('octane-catalog-grid-density-standard');
 
     const offers = currentPage?.offers ?? [];
@@ -185,7 +186,15 @@ export const CatalogItemGridWidgetView: FC<CatalogItemGridWidgetViewProps> = (pr
 
                 const orders = reordered.map((o, i) => ({ id: o.offerId, orderNumber: i }));
 
-                catalogAdmin?.reorderOffers(orders, localizeWithFallback('octane.catalog.reordered_offers_on_page_page_id', 'Reordered offers on page #%page_id%', ['page_id'], [String(currentPage.pageId)]));
+                catalogAdmin?.reorderOffers(
+                    orders,
+                    localizeWithFallback(
+                        'octane.catalog.reordered_offers_on_page_page_id',
+                        'Reordered offers on page #%page_id%',
+                        ['page_id'],
+                        [String(currentPage.pageId)]
+                    )
+                );
             }
 
             setDragIndex(null);

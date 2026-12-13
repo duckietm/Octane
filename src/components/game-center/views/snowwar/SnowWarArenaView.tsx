@@ -1,13 +1,8 @@
 import { FC, MouseEvent, PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-    getCountdownFrame,
-    getExplosionAssetName,
-    getScoreFlashFrame,
-    GetSessionDataManager,
-    SNOWWAR_EXPLOSION_OFFSETS
-} from '../../../../api';
+import { GetSessionDataManager, getCountdownFrame, getExplosionAssetName, getScoreFlashFrame, SNOWWAR_EXPLOSION_OFFSETS } from '../../../../api';
 import {
     findSnowWarOfficialBackdrop,
+    layoutSnowWarOfficialBackdrop,
     SNOWWAR_SNOWBALL_IMAGE,
     SNOWWAR_SNOWBALL_SHADOW,
     SNOWWAR_SPLASH_FRAMES,
@@ -20,35 +15,49 @@ import {
     TRAJECTORY_DEFAULT,
     TRAJECTORY_LONG_LOB,
     TRAJECTORY_QUICK,
-    layoutSnowWarOfficialBackdrop,
     tileToWorld
 } from '../../../../api/snowwar';
 import snowballPileImage from '../../../../assets/images/snowstorm/original/snst_ballpile.png';
 import { LayoutAvatarImageView, LayoutFurniImageView } from '../../../../common';
-import { useIsHandheld, useNotificationActions, useSnowWar } from '../../../../hooks';
-import { FloorplanEditorView } from '../../../floorplan-editor/FloorplanEditorView';
-import { SnowWarArenaEditorPanel, SnowWarEditorHud, SnowWarOfficialHud } from './SnowWarArenaPanels';
-import { SnowWarAvatarView } from './SnowWarAvatarView';
-import { SnowWarSnowmanView } from './SnowWarSnowmanView';
-import {
-    canPlaceSnowWarEditorItem,
-    getSnowWarEditorArea,
-    isSnowWarFloorTile,
-    SnowWarEditorTile,
-} from './SnowWarEditorTools';
 import { BaseButton } from '../../../../common/BaseButton';
-import { Hint } from '../../../../common/Tooltip';
-import { isTextEntryTarget } from '../../../../hooks/rooms/useRoomKeyboardMovement';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-
+import { Hint } from '../../../../common/Tooltip';
+import { useIsHandheld, useNotificationActions, useSnowWar } from '../../../../hooks';
+import { isTextEntryTarget } from '../../../../hooks/rooms/useRoomKeyboardMovement';
+import { FloorplanEditorView } from '../../../floorplan-editor/FloorplanEditorView';
+import { HandheldSnowWarHudView } from './HandheldSnowWarHudView';
 import { EditItem, EditorGesture, EditorWalk, findEditorPath, SNOWWAR_EDITOR_MAX_ITEMS, SNOWWAR_EDITOR_STEP_MS, tileDirection } from './SnowWarArenaEditor';
 import { getAirTrajectory, getKeyboardDirection, getTouchTrajectory, isClassicItem, isThrowInRange, SnowWarTouchThrowMode } from './SnowWarArenaInput';
-import { HandheldSnowWarHudView } from './HandheldSnowWarHudView';
-import { CAMERA_DEADZONE, CAMERA_EASE, CUSTOM_FLOOR_SIZES, DESIGN_H, DESIGN_W, drawCustomProp, getHudAssetUrl, getOfficialSnowWarAssetUrl, isFlatFloorProp, localizeWithFallback, PROP_ANCHOR_Y, PROP_BOX_W, snowballRise, SNOWWAR_FURNI_SCALE, SNOWWAR_GAME_SPRITE_SCALE, SNOWWAR_THROW_POSE_MS, TEAM_COLORS, TILE_HALF_H, TILE_HALF_W, ZOOM, formatSnowWarClock } from './SnowWarArenaScene';
+import { SnowWarArenaEditorPanel, SnowWarEditorHud, SnowWarOfficialHud } from './SnowWarArenaPanels';
+import {
+    CAMERA_DEADZONE,
+    CAMERA_EASE,
+    CUSTOM_FLOOR_SIZES,
+    DESIGN_H,
+    DESIGN_W,
+    drawCustomProp,
+    formatSnowWarClock,
+    getHudAssetUrl,
+    getOfficialSnowWarAssetUrl,
+    isFlatFloorProp,
+    localizeWithFallback,
+    PROP_ANCHOR_Y,
+    PROP_BOX_W,
+    SNOWWAR_FURNI_SCALE,
+    SNOWWAR_GAME_SPRITE_SCALE,
+    SNOWWAR_THROW_POSE_MS,
+    snowballRise,
+    TEAM_COLORS,
+    TILE_HALF_H,
+    TILE_HALF_W,
+    ZOOM
+} from './SnowWarArenaScene';
+import { SnowWarAvatarView } from './SnowWarAvatarView';
 import { SnowWarClassicPropSprite } from './SnowWarClassicPropSprite';
+import { canPlaceSnowWarEditorItem, getSnowWarEditorArea, isSnowWarFloorTile, SnowWarEditorTile } from './SnowWarEditorTools';
+import { SnowWarSnowmanView } from './SnowWarSnowmanView';
 
-export const SnowWarArenaView: FC = () =>
-{
+export const SnowWarArenaView: FC = () => {
     const {
         phase,
         levelData,
@@ -67,7 +76,7 @@ export const SnowWarArenaView: FC = () =>
         saveArena,
         stopEditing,
         sendChat,
-        requestFullStatus,
+        requestFullStatus
     } = useSnowWar(
         'phase',
         'levelData',
@@ -92,9 +101,8 @@ export const SnowWarArenaView: FC = () =>
 
     // Official client asks before leaving a running match (losing it and the
     // short block on new games are explained in the dialog).
-    const confirmExitGame = useCallback(() =>
-    {
-        if(!showConfirm) return exitGame();
+    const confirmExitGame = useCallback(() => {
+        if (!showConfirm) return exitGame();
 
         showConfirm(
             localizeWithFallback('snowwar.exit.confirmation', 'If you leave the game you lose and get no points.'),
@@ -104,7 +112,7 @@ export const SnowWarArenaView: FC = () =>
             localizeWithFallback('snowwar.exit.no', 'Cancel'),
             localizeWithFallback('snowwar.exit.title', 'Leave game?')
         );
-    }, [ showConfirm, exitGame ]);
+    }, [showConfirm, exitGame]);
 
     const canvasRef = useRef<HTMLCanvasElement>(null);
     // Classic props (trees/blocks/fences/floor tiles) draw on their own canvas
@@ -124,13 +132,11 @@ export const SnowWarArenaView: FC = () =>
     const chatInputRef = useRef<HTMLInputElement>(null);
 
     // Enter starts typing a chat line; other keys stay with the arena (movement).
-    useEffect(() =>
-    {
+    useEffect(() => {
         if (editing) return;
 
-        const onKeyDown = (event: KeyboardEvent) =>
-        {
-            if ((event.key !== 'Enter') && (event.key !== 'NumpadEnter')) return;
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key !== 'Enter' && event.key !== 'NumpadEnter') return;
 
             const target = event.target as HTMLElement | null;
 
@@ -143,7 +149,7 @@ export const SnowWarArenaView: FC = () =>
         window.addEventListener('keydown', onKeyDown);
 
         return () => window.removeEventListener('keydown', onKeyDown);
-    }, [ editing ]);
+    }, [editing]);
     const zoom = ZOOM;
     // Loaded height / width per official backdrop file, and the files whose
     // image-library copy failed (those fall back to the URL the server sent).
@@ -153,8 +159,7 @@ export const SnowWarArenaView: FC = () =>
     // Set when a throw is blocked for being out of range; shows a short hint.
     const [rangeWarningAt, setRangeWarningAt] = useState(0);
     const ownUserId = GetSessionDataManager()?.userId ?? 0;
-    const submitChat = useCallback(() =>
-    {
+    const submitChat = useCallback(() => {
         const message = chatInput.trim();
 
         if (!message) return;
@@ -197,36 +202,41 @@ export const SnowWarArenaView: FC = () =>
     // Hotel furni matching the current search - lets the editor place any
     // real furniture (like decorating a room), not just the classic SnowWar
     // props. Floor furni only; capped so the list stays usable.
-    const furniMatches = useMemo(() =>
-    {
+    const furniMatches = useMemo(() => {
         const term = furniSearch.trim().toLowerCase();
         if (term.length < 2) return [];
         const all = GetSessionDataManager()?.getAllFurnitureData?.() ?? [];
         return all
-            .filter(furni => furni.type === 'S' && (
-                furni.className?.toLowerCase().includes(term) || furni.name?.toLowerCase().includes(term)))
+            .filter((furni) => furni.type === 'S' && (furni.className?.toLowerCase().includes(term) || furni.name?.toLowerCase().includes(term)))
             .slice(0, 40);
     }, [furniSearch]);
 
     // Seed the working copy from the current level snapshot when the editor
     // opens; the game furni become editable items.
-    useEffect(() =>
-    {
+    useEffect(() => {
         if (!editing) return;
-        setEditItems((levelData?.items ?? []).map(item =>
-        {
-            // Flat floor-tile props carry a fixed footprint client-side (the
-            // server treats them as 1x1 non-blocking floor), so their selection
-            // box + walkable band match how they're drawn.
-            const classicSize = CUSTOM_FLOOR_SIZES[item.name];
-            return {
-                name: item.name, x: item.x, y: item.y, rotation: item.rotation, imageUrl: item.imageUrl, offsetZ: item.offsetZ ?? 0,
-                width: classicSize?.w ?? item.width, length: classicSize?.l ?? item.length,
-                state: item.state ?? 0, stateCount: item.stateCount,
-                // Use the server's walkable height (0 for basic/ice, 1 for water).
-                walkableHeight: item.walkableHeight,
-            };
-        }));
+        setEditItems(
+            (levelData?.items ?? []).map((item) => {
+                // Flat floor-tile props carry a fixed footprint client-side (the
+                // server treats them as 1x1 non-blocking floor), so their selection
+                // box + walkable band match how they're drawn.
+                const classicSize = CUSTOM_FLOOR_SIZES[item.name];
+                return {
+                    name: item.name,
+                    x: item.x,
+                    y: item.y,
+                    rotation: item.rotation,
+                    imageUrl: item.imageUrl,
+                    offsetZ: item.offsetZ ?? 0,
+                    width: classicSize?.w ?? item.width,
+                    length: classicSize?.l ?? item.length,
+                    state: item.state ?? 0,
+                    stateCount: item.stateCount,
+                    // Use the server's walkable height (0 for basic/ice, 1 for water).
+                    walkableHeight: item.walkableHeight
+                };
+            })
+        );
         setEditHeightmap([...(levelData?.heightmapRows ?? [])]);
         setSelectedIndex(-1);
         setPaletteSel(null);
@@ -234,7 +244,12 @@ export const SnowWarArenaView: FC = () =>
         setEditorArea(null);
         setFloorplanEditorVisible(false);
         editorGestureRef.current = null;
-        setEditorArenaName(levelData?.arenaName || (levelData ? localizeWithFallback('octane.game_center.custom_arena_map_id', 'Custom Arena %map_id%').replace('%map_id%', String(levelData.mapId)) : localizeWithFallback('octane.game_center.custom_arena', 'Custom Arena')));
+        setEditorArenaName(
+            levelData?.arenaName ||
+                (levelData
+                    ? localizeWithFallback('octane.game_center.custom_arena_map_id', 'Custom Arena %map_id%').replace('%map_id%', String(levelData.mapId))
+                    : localizeWithFallback('octane.game_center.custom_arena', 'Custom Arena'))
+        );
 
         // Drop the preview walker on the walkable tile nearest the arena centre.
         const rows = levelData?.heightmapRows ?? [];
@@ -242,13 +257,14 @@ export const SnowWarArenaView: FC = () =>
         const rowW = rows.reduce((max, row) => Math.max(max, row.length), 0);
         let start: { x: number; y: number } | null = null;
         let best = Infinity;
-        for (let y = 0; y < rowH; y++)
-        {
-            for (let x = 0; x < rows[y].length; x++)
-            {
+        for (let y = 0; y < rowH; y++) {
+            for (let x = 0; x < rows[y].length; x++) {
                 if (!isSnowWarFloorTile(rows[y].charAt(x))) continue;
-                const dist = ((x - (rowW / 2)) ** 2) + ((y - (rowH / 2)) ** 2);
-                if (dist < best) { best = dist; start = { x, y }; }
+                const dist = (x - rowW / 2) ** 2 + (y - rowH / 2) ** 2;
+                if (dist < best) {
+                    best = dist;
+                    start = { x, y };
+                }
             }
         }
         editorWalkRef.current = start ? { path: [start], startMs: 0, endDir: 4 } : null;
@@ -256,8 +272,7 @@ export const SnowWarArenaView: FC = () =>
 
     // Current walker tile (rounded) at call time - used to path from where it
     // stands right now, whether idle or mid-step.
-    const walkerTileNow = useCallback((): { x: number; y: number } | null =>
-    {
+    const walkerTileNow = useCallback((): { x: number; y: number } | null => {
         const plan = editorWalkRef.current;
         if (!plan || !plan.path.length) return null;
         if (plan.path.length === 1) return plan.path[0];
@@ -268,9 +283,8 @@ export const SnowWarArenaView: FC = () =>
         const t = stepFloat - seg;
         const a = plan.path[seg];
         const b = plan.path[seg + 1];
-        return { x: Math.round(a.x + ((b.x - a.x) * t)), y: Math.round(a.y + ((b.y - a.y) * t)) };
+        return { x: Math.round(a.x + (b.x - a.x) * t), y: Math.round(a.y + (b.y - a.y) * t) };
     }, []);
-
 
     // The arena renders the editor's working copy while editing, the live
     // level items otherwise. Both references are stable across renders.
@@ -280,11 +294,9 @@ export const SnowWarArenaView: FC = () =>
     // Lets the editor cap a freshly-placed furni's state stepper when that furni
     // type already appears in the arena (the palette/furnidata carries no state
     // count). Unknown types stay uncapped until the arena is saved and reloaded.
-    const stateCountByName = useMemo(() =>
-    {
+    const stateCountByName = useMemo(() => {
         const map = new Map<string, number>();
-        for (const item of (levelData?.items ?? []))
-        {
+        for (const item of levelData?.items ?? []) {
             if (item.stateCount && item.stateCount > 0) map.set(item.name, item.stateCount);
         }
         return map;
@@ -294,24 +306,19 @@ export const SnowWarArenaView: FC = () =>
     const mapHeight = mapRows.length;
     const mapWidth = mapHeight > 0 ? mapRows[0].length : 0;
     const walkableTileCount = useMemo(
-        () => editHeightmap.reduce(
-            (total, row) => total + Array.from(row).filter(isSnowWarFloorTile).length,
-            0),
-        [editHeightmap]);
+        () => editHeightmap.reduce((total, row) => total + Array.from(row).filter(isSnowWarFloorTile).length, 0),
+        [editHeightmap]
+    );
 
-    const floorplanOccupiedTiles = useMemo(() =>
-    {
-        const occupied = editHeightmap.map(row => Array.from({ length: row.length }, () => false));
-        for (const item of editItems)
-        {
+    const floorplanOccupiedTiles = useMemo(() => {
+        const occupied = editHeightmap.map((row) => Array.from({ length: row.length }, () => false));
+        for (const item of editItems) {
             if (item.imageUrl) continue;
             const rotated = item.rotation === 2 || item.rotation === 6;
             const width = Math.max(1, (rotated ? item.length : item.width) ?? 1);
             const length = Math.max(1, (rotated ? item.width : item.length) ?? 1);
-            for (let y = item.y; y < item.y + length; y++)
-            {
-                for (let x = item.x; x < item.x + width; x++)
-                {
+            for (let y = item.y; y < item.y + length; y++) {
+                for (let x = item.x; x < item.x + width; x++) {
                     if (occupied[y]?.[x] !== undefined) occupied[y][x] = true;
                 }
             }
@@ -319,9 +326,8 @@ export const SnowWarArenaView: FC = () =>
         return occupied;
     }, [editHeightmap, editItems]);
 
-    const applyEditorFloorPlan = useCallback((raw: string) =>
-    {
-        const rows = raw.split(/\r\n|\r|\n/).filter(row => row.length > 0);
+    const applyEditorFloorPlan = useCallback((raw: string) => {
+        const rows = raw.split(/\r\n|\r|\n/).filter((row) => row.length > 0);
         if (!rows.length) return;
         setEditHeightmap(rows);
         setPaletteSel(null);
@@ -333,62 +339,65 @@ export const SnowWarArenaView: FC = () =>
 
     // Path the preview walker to a tile (client-side only). Returns true if a
     // walk was started, so callers can tell a walk from a no-op empty click.
-    const walkPreviewTo = useCallback((tileX: number, tileY: number): boolean =>
-    {
-        const from = walkerTileNow();
-        if (!from) return false;
-        // Tiles blocked for the preview walker: any non-walkable piece
-        // (walkableHeight > 0 - water, trees, blocks, solid furni) over its whole
-        // footprint, so the walker routes around them just like in-game.
-        const blocked = new Set<number>();
-        for (const it of editItems)
-        {
-            if ((it.walkableHeight ?? 0) <= 0) continue;
-            const swap = it.rotation === 2 || it.rotation === 6;
-            const w = Math.max(1, (swap ? it.length : it.width) ?? 1);
-            const l = Math.max(1, (swap ? it.width : it.length) ?? 1);
-            for (let dx = 0; dx < w; dx++)
-            {
-                for (let dy = 0; dy < l; dy++)
-                {
-                    blocked.add(((it.y + dy) * mapWidth) + (it.x + dx));
+    const walkPreviewTo = useCallback(
+        (tileX: number, tileY: number): boolean => {
+            const from = walkerTileNow();
+            if (!from) return false;
+            // Tiles blocked for the preview walker: any non-walkable piece
+            // (walkableHeight > 0 - water, trees, blocks, solid furni) over its whole
+            // footprint, so the walker routes around them just like in-game.
+            const blocked = new Set<number>();
+            for (const it of editItems) {
+                if ((it.walkableHeight ?? 0) <= 0) continue;
+                const swap = it.rotation === 2 || it.rotation === 6;
+                const w = Math.max(1, (swap ? it.length : it.width) ?? 1);
+                const l = Math.max(1, (swap ? it.width : it.length) ?? 1);
+                for (let dx = 0; dx < w; dx++) {
+                    for (let dy = 0; dy < l; dy++) {
+                        blocked.add((it.y + dy) * mapWidth + (it.x + dx));
+                    }
                 }
             }
-        }
-        const path = findEditorPath(mapRows, from, { x: tileX, y: tileY }, mapWidth, mapHeight, blocked);
-        if (!path || path.length < 2) return false;
-        const last = path[path.length - 1];
-        const prevTile = path[path.length - 2];
-        editorWalkRef.current = { path, startMs: Date.now(), endDir: tileDirection(last.x - prevTile.x, last.y - prevTile.y) };
-        return true;
-    }, [mapRows, mapWidth, mapHeight, walkerTileNow, editItems]);
+            const path = findEditorPath(mapRows, from, { x: tileX, y: tileY }, mapWidth, mapHeight, blocked);
+            if (!path || path.length < 2) return false;
+            const last = path[path.length - 1];
+            const prevTile = path[path.length - 2];
+            editorWalkRef.current = { path, startMs: Date.now(), endDir: tileDirection(last.x - prevTile.x, last.y - prevTile.y) };
+            return true;
+        },
+        [mapRows, mapWidth, mapHeight, walkerTileNow, editItems]
+    );
 
     const originX = mapHeight * TILE_HALF_W;
     const canvasWidth = (mapWidth + mapHeight) * TILE_HALF_W;
     const canvasHeight = (mapWidth + mapHeight) * TILE_HALF_H + 40;
 
-    const toScreen = useCallback((tileX: number, tileY: number) => ({
-        x: originX + (tileX - tileY) * TILE_HALF_W,
-        y: (tileX + tileY) * TILE_HALF_H,
-    }), [originX]);
+    const toScreen = useCallback(
+        (tileX: number, tileY: number) => ({
+            x: originX + (tileX - tileY) * TILE_HALF_W,
+            y: (tileX + tileY) * TILE_HALF_H
+        }),
+        [originX]
+    );
 
-    const worldToScreen = useCallback((worldX: number, worldY: number) =>
-    {
-        // AIR/server tile t is centred on world t * 3200 (worldToTile rounds
-        // with +1600), while floor tile t is drawn from toScreen(t, t) - its
-        // top corner. Shift half a tile so a world position lands on the same
-        // tile centre the props, the clicks and the painted backdrop use.
-        const tx = (worldX / TILE_SIZE_WORLD) + 0.5;
-        const ty = (worldY / TILE_SIZE_WORLD) + 0.5;
-        return {
-            x: originX + (tx - ty) * TILE_HALF_W,
-            y: (tx + ty) * TILE_HALF_H,
-        };
-    }, [originX]);
+    const worldToScreen = useCallback(
+        (worldX: number, worldY: number) => {
+            // AIR/server tile t is centred on world t * 3200 (worldToTile rounds
+            // with +1600), while floor tile t is drawn from toScreen(t, t) - its
+            // top corner. Shift half a tile so a world position lands on the same
+            // tile centre the props, the clicks and the painted backdrop use.
+            const tx = worldX / TILE_SIZE_WORLD + 0.5;
+            const ty = worldY / TILE_SIZE_WORLD + 0.5;
+            return {
+                x: originX + (tx - ty) * TILE_HALF_W,
+                y: (tx + ty) * TILE_HALF_H
+            };
+        },
+        [originX]
+    );
 
     // Static floor: tiles + obstacles drawn once per level.
-    useEffect(() =>
-    {
+    useEffect(() => {
         const canvas = canvasRef.current;
         if (!canvas || !mapHeight) return;
 
@@ -397,10 +406,8 @@ export const SnowWarArenaView: FC = () =>
 
         context.clearRect(0, 0, canvas.width, canvas.height);
 
-        for (let y = 0; y < mapHeight; y++)
-        {
-            for (let x = 0; x < mapWidth; x++)
-            {
+        for (let y = 0; y < mapHeight; y++) {
+            for (let x = 0; x < mapWidth; x++) {
                 const char = mapRows[y]?.charAt(x);
                 if (!isSnowWarFloorTile(char)) continue;
 
@@ -411,7 +418,7 @@ export const SnowWarArenaView: FC = () =>
                 context.lineTo(sx, sy + TILE_HALF_H * 2);
                 context.lineTo(sx - TILE_HALF_W, sy + TILE_HALF_H);
                 context.closePath();
-                context.fillStyle = ((x + y) % 2) ? '#eef5fb' : '#e4eef7';
+                context.fillStyle = (x + y) % 2 ? '#eef5fb' : '#e4eef7';
                 context.fill();
                 context.strokeStyle = '#c8d8e6';
                 context.lineWidth = 1;
@@ -427,8 +434,7 @@ export const SnowWarArenaView: FC = () =>
         if (!propsContext) return;
         propsContext.clearRect(0, 0, propsCanvas.width, propsCanvas.height);
 
-        for (const item of displayItems)
-        {
+        for (const item of displayItems) {
             // Only the FLAT floor tiles (basic/ice/water) draw on this canvas -
             // they sit on the ground below the avatars. The tall props (trees,
             // snowman, fences, blocks) are DOM sprites that depth-sort with the
@@ -440,8 +446,7 @@ export const SnowWarArenaView: FC = () =>
         }
 
         // Placement preview for a flat floor tile (tall props get a DOM ghost).
-        if (editing && paletteSel && isFlatFloorProp(paletteSel) && hoverTile)
-        {
+        if (editing && paletteSel && isFlatFloorProp(paletteSel) && hoverTile) {
             const { x: sx, y: sy } = toScreen(hoverTile.x, hoverTile.y);
             propsContext.save();
             propsContext.globalAlpha = 0.55;
@@ -451,13 +456,11 @@ export const SnowWarArenaView: FC = () =>
     }, [displayItems, mapHeight, mapWidth, mapRows, toScreen, editing, paletteSel, hoverTile]);
 
     // Drive the simulation clock + re-render at display rate.
-    useEffect(() =>
-    {
+    useEffect(() => {
         let running = true;
         let rafId = 0;
 
-        const loop = (now: number) =>
-        {
+        const loop = (now: number) => {
             if (!running) return;
             simulation.update(now);
             setFrameNow(Date.now());
@@ -467,14 +470,12 @@ export const SnowWarArenaView: FC = () =>
         rafId = requestAnimationFrame(loop);
 
         // Back from a hidden tab: skip the backlog instead of replaying it.
-        const onVisibilityChange = () =>
-        {
+        const onVisibilityChange = () => {
             if (!document.hidden) simulation.catchUp();
         };
         document.addEventListener('visibilitychange', onVisibilityChange);
 
-        return () =>
-        {
+        return () => {
             running = false;
             document.removeEventListener('visibilitychange', onVisibilityChange);
             cancelAnimationFrame(rafId);
@@ -482,8 +483,7 @@ export const SnowWarArenaView: FC = () =>
     }, [simulation]);
 
     // Track the viewport size; the camera transform is computed from it.
-    useEffect(() =>
-    {
+    useEffect(() => {
         const viewport = viewportRef.current;
         if (!viewport) return;
 
@@ -495,335 +495,354 @@ export const SnowWarArenaView: FC = () =>
         return () => observer.disconnect();
     }, [levelData]);
 
-
     // Periodic authoritative resync.
-    useEffect(() =>
-    {
+    useEffect(() => {
         if (phase !== 'playing') return;
         const interval = setInterval(() => requestFullStatus(), 10000);
         return () => clearInterval(interval);
     }, [phase, requestFullStatus]);
 
-    const screenToTile = useCallback((event: { clientX: number; clientY: number }) =>
-    {
-        // Measure the floor canvas itself, NOT the viewport: the world is
-        // centered inside a scrollable viewport, so the viewport rect is
-        // offset from the isometric origin and clicks landed on the wrong
-        // tile (or outside the map) whenever the arena didn't exactly fill it.
-        const canvas = canvasRef.current;
-        if (!canvas) return { tileX: -1, tileY: -1 };
+    const screenToTile = useCallback(
+        (event: { clientX: number; clientY: number }) => {
+            // Measure the floor canvas itself, NOT the viewport: the world is
+            // centered inside a scrollable viewport, so the viewport rect is
+            // offset from the isometric origin and clicks landed on the wrong
+            // tile (or outside the map) whenever the arena didn't exactly fill it.
+            const canvas = canvasRef.current;
+            if (!canvas) return { tileX: -1, tileY: -1 };
 
-        const bounds = canvas.getBoundingClientRect();
-        const scaleX = bounds.width > 0 ? canvasWidth / bounds.width : 1;
-        const px = (event.clientX - bounds.left) * scaleX - originX;
-        const py = (event.clientY - bounds.top) * scaleX;
+            const bounds = canvas.getBoundingClientRect();
+            const scaleX = bounds.width > 0 ? canvasWidth / bounds.width : 1;
+            const px = (event.clientX - bounds.left) * scaleX - originX;
+            const py = (event.clientY - bounds.top) * scaleX;
 
-        const tileX = Math.floor(((px / TILE_HALF_W) + (py / TILE_HALF_H)) / 2);
-        const tileY = Math.floor(((py / TILE_HALF_H) - (px / TILE_HALF_W)) / 2);
-        return { tileX, tileY };
-    }, [canvasWidth, originX]);
+            const tileX = Math.floor((px / TILE_HALF_W + py / TILE_HALF_H) / 2);
+            const tileY = Math.floor((py / TILE_HALF_H - px / TILE_HALF_W) / 2);
+            return { tileX, tileY };
+        },
+        [canvasWidth, originX]
+    );
 
-    const placeEditItems = useCallback((tiles: SnowWarEditorTile[]) =>
-    {
-        if (!paletteSel || paletteSel === 'walk' || paletteSel === 'edit') return;
+    const placeEditItems = useCallback(
+        (tiles: SnowWarEditorTile[]) => {
+            if (!paletteSel || paletteSel === 'walk' || paletteSel === 'edit') return;
 
-        const fd = GetSessionDataManager()?.getFloorItemDataByName?.(paletteSel);
-        const classicSize = CUSTOM_FLOOR_SIZES[paletteSel];
-        const isBlocking = paletteSel.startsWith('block_water') || paletteSel.startsWith('sw_fence');
-        const walkable = !isBlocking && (!!(fd?.canStandOn || fd?.canLayOn) || !!classicSize);
+            const fd = GetSessionDataManager()?.getFloorItemDataByName?.(paletteSel);
+            const classicSize = CUSTOM_FLOOR_SIZES[paletteSel];
+            const isBlocking = paletteSel.startsWith('block_water') || paletteSel.startsWith('sw_fence');
+            const walkable = !isBlocking && (!!(fd?.canStandOn || fd?.canLayOn) || !!classicSize);
 
-        setEditItems(items =>
-        {
-            const next = [...items];
-            let changed = false;
+            setEditItems((items) => {
+                const next = [...items];
+                let changed = false;
 
-            for (const tile of tiles)
-            {
-                if (next.length >= SNOWWAR_EDITOR_MAX_ITEMS) break;
-                const item: EditItem = {
-                    name: paletteSel,
-                    x: tile.x,
-                    y: tile.y,
-                    rotation: 0,
-                    imageUrl: '',
-                    offsetZ: 0,
-                    state: 0,
-                    stateCount: stateCountByName.get(paletteSel),
-                    width: fd?.tileSizeX ?? classicSize?.w,
-                    length: fd?.tileSizeY ?? classicSize?.l,
-                    walkableHeight: walkable ? 0 : 1,
-                };
-                if (!canPlaceSnowWarEditorItem(next, item, mapWidth, mapHeight)) continue;
-                next.push(item);
-                changed = true;
+                for (const tile of tiles) {
+                    if (next.length >= SNOWWAR_EDITOR_MAX_ITEMS) break;
+                    const item: EditItem = {
+                        name: paletteSel,
+                        x: tile.x,
+                        y: tile.y,
+                        rotation: 0,
+                        imageUrl: '',
+                        offsetZ: 0,
+                        state: 0,
+                        stateCount: stateCountByName.get(paletteSel),
+                        width: fd?.tileSizeX ?? classicSize?.w,
+                        length: fd?.tileSizeY ?? classicSize?.l,
+                        walkableHeight: walkable ? 0 : 1
+                    };
+                    if (!canPlaceSnowWarEditorItem(next, item, mapWidth, mapHeight)) continue;
+                    next.push(item);
+                    changed = true;
+                }
+
+                return changed ? next : items;
+            });
+        },
+        [mapHeight, mapWidth, paletteSel, stateCountByName]
+    );
+
+    const applyEditClick = useCallback(
+        (tileX: number, tileY: number) => {
+            if (paletteSel === 'walk') {
+                // Stroll the client-side preview avatar to the clicked tile.
+                walkPreviewTo(tileX, tileY);
+                return;
             }
 
-            return changed ? next : items;
-        });
-    }, [mapHeight, mapWidth, paletteSel, stateCountByName]);
+            if (paletteSel && paletteSel !== 'edit') {
+                placeEditItems([{ x: tileX, y: tileY }]);
+                // Keep the palette piece armed so you can drop several in a row; it
+                // stays selected (ghost keeps following) until you pick it again to
+                // toggle it off, or choose another piece / mode.
+                return;
+            }
 
-    const applyEditClick = useCallback((tileX: number, tileY: number) =>
-    {
-        if (paletteSel === 'walk')
-        {
-            // Stroll the client-side preview avatar to the clicked tile.
-            walkPreviewTo(tileX, tileY);
-            return;
-        }
+            // Selection modes: 'edit' (paletteSel === 'edit') just picks a piece to
+            // tweak in place (rotate / state / delete); Select/Move (paletteSel ===
+            // null) additionally drops the selected piece on an empty tile. Both
+            // select the piece under the click.
+            // When a piece is already picked up for a move (Select/Move), a click
+            // should DROP it on the tile - even a tile covered by a flat floor tile
+            // (basic/ice/water) - instead of the flat tile grabbing the click and
+            // re-selecting itself. So skip flat floor tiles (and the moving piece
+            // itself) in the hit-test while relocating; solid furni still re-select.
+            const relocating = paletteSel === null && selectedIndex >= 0;
+            let hitIndex = -1;
+            for (let i = editItems.length - 1; i >= 0; i--) {
+                const it = editItems[i];
+                if (relocating && (i === selectedIndex || isFlatFloorProp(it.name))) continue;
+                // Hit-test the whole footprint (rotation swaps width/length), not
+                // just the origin tile, so clicking any tile of a 3x3 / 2x1 / ...
+                // furni selects it.
+                const swap = it.rotation === 2 || it.rotation === 6;
+                const effW = Math.max(1, (swap ? it.length : it.width) ?? 1);
+                const effL = Math.max(1, (swap ? it.width : it.length) ?? 1);
+                if (tileX >= it.x && tileX < it.x + effW && tileY >= it.y && tileY < it.y + effL) {
+                    hitIndex = i;
+                    break;
+                }
+            }
 
-        if (paletteSel && paletteSel !== 'edit')
-        {
-            placeEditItems([{ x: tileX, y: tileY }]);
-            // Keep the palette piece armed so you can drop several in a row; it
-            // stays selected (ghost keeps following) until you pick it again to
-            // toggle it off, or choose another piece / mode.
-            return;
-        }
+            if (hitIndex >= 0) {
+                setSelectedIndex(hitIndex);
+                return;
+            }
 
-        // Selection modes: 'edit' (paletteSel === 'edit') just picks a piece to
-        // tweak in place (rotate / state / delete); Select/Move (paletteSel ===
-        // null) additionally drops the selected piece on an empty tile. Both
-        // select the piece under the click.
-        // When a piece is already picked up for a move (Select/Move), a click
-        // should DROP it on the tile - even a tile covered by a flat floor tile
-        // (basic/ice/water) - instead of the flat tile grabbing the click and
-        // re-selecting itself. So skip flat floor tiles (and the moving piece
-        // itself) in the hit-test while relocating; solid furni still re-select.
-        const relocating = paletteSel === null && selectedIndex >= 0;
-        let hitIndex = -1;
-        for (let i = editItems.length - 1; i >= 0; i--)
-        {
-            const it = editItems[i];
-            if (relocating && (i === selectedIndex || isFlatFloorProp(it.name))) continue;
-            // Hit-test the whole footprint (rotation swaps width/length), not
-            // just the origin tile, so clicking any tile of a 3x3 / 2x1 / ...
-            // furni selects it.
-            const swap = it.rotation === 2 || it.rotation === 6;
-            const effW = Math.max(1, (swap ? it.length : it.width) ?? 1);
-            const effL = Math.max(1, (swap ? it.width : it.length) ?? 1);
-            if (tileX >= it.x && tileX < it.x + effW && tileY >= it.y && tileY < it.y + effL) { hitIndex = i; break; }
-        }
+            // Only Select/Move relocates on an empty-tile click; Edit leaves the
+            // piece where it is so you can't nudge it by accident while editing.
+            if (paletteSel === null && selectedIndex >= 0) {
+                const selected = editItems[selectedIndex];
+                if (!selected) return;
+                const moved = { ...selected, x: tileX, y: tileY };
+                if (!canPlaceSnowWarEditorItem(editItems, moved, mapWidth, mapHeight, selectedIndex)) return;
+                setEditItems((items) => items.map((item, index) => (index === selectedIndex ? moved : item)));
+                // Dropped at the new tile - deselect so the moved furni shows at its
+                // new spot and stops following the cursor.
+                setSelectedIndex(-1);
+                setHoverTile(null);
+                return;
+            }
 
-        if (hitIndex >= 0) { setSelectedIndex(hitIndex); return; }
-
-        // Only Select/Move relocates on an empty-tile click; Edit leaves the
-        // piece where it is so you can't nudge it by accident while editing.
-        if (paletteSel === null && selectedIndex >= 0)
-        {
-            const selected = editItems[selectedIndex];
-            if (!selected) return;
-            const moved = { ...selected, x: tileX, y: tileY };
-            if (!canPlaceSnowWarEditorItem(editItems, moved, mapWidth, mapHeight, selectedIndex)) return;
-            setEditItems(items => items.map((item, index) => index === selectedIndex ? moved : item));
-            // Dropped at the new tile - deselect so the moved furni shows at its
-            // new spot and stops following the cursor.
+            // Empty tile clicked in a selection mode with nothing to move: stroll the
+            // preview avatar there too, so walking works without switching to the
+            // dedicated Walk mode.
+            if (paletteSel === null || paletteSel === 'edit') walkPreviewTo(tileX, tileY);
             setSelectedIndex(-1);
-            setHoverTile(null);
-            return;
-        }
+        },
+        [paletteSel, editItems, selectedIndex, mapHeight, mapWidth, placeEditItems, walkPreviewTo]
+    );
 
-        // Empty tile clicked in a selection mode with nothing to move: stroll the
-        // preview avatar there too, so walking works without switching to the
-        // dedicated Walk mode.
-        if (paletteSel === null || paletteSel === 'edit') walkPreviewTo(tileX, tileY);
-        setSelectedIndex(-1);
-    }, [paletteSel, editItems, selectedIndex, mapHeight, mapWidth, placeEditItems, walkPreviewTo]);
+    const onArenaClick = useCallback(
+        (event: MouseEvent<HTMLDivElement>) => {
+            const { tileX, tileY } = screenToTile(event);
+            if (tileX < 0 || tileY < 0 || tileX >= mapWidth || tileY >= mapHeight) return;
 
-    const onArenaClick = useCallback((event: MouseEvent<HTMLDivElement>) =>
-    {
-        const { tileX, tileY } = screenToTile(event);
-        if (tileX < 0 || tileY < 0 || tileX >= mapWidth || tileY >= mapHeight) return;
-
-        if (editing)
-        {
-            event.preventDefault();
-            if (event.type === 'click' && suppressEditorClickRef.current)
-            {
-                suppressEditorClickRef.current = false;
+            if (editing) {
+                event.preventDefault();
+                if (event.type === 'click' && suppressEditorClickRef.current) {
+                    suppressEditorClickRef.current = false;
+                    return;
+                }
+                applyEditClick(tileX, tileY);
                 return;
             }
-            applyEditClick(tileX, tileY);
-            return;
-        }
 
-        if (event.type === 'contextmenu')
-        {
-            event.preventDefault();
-            // Duckie's convenient right-click gestures remain additive to AIR:
-            // right-click is quick and Shift+right-click is a long lob.
-            const trajectory = event.shiftKey ? TRAJECTORY_LONG_LOB : TRAJECTORY_QUICK;
-            const own = simulation.getAvatarByUserId(ownUserId);
-            if (own && !isThrowInRange(own.worldX, own.worldY, tileToWorld(tileX), tileToWorld(tileY), trajectory))
-            {
-                setRangeWarningAt(Date.now());
+            if (event.type === 'contextmenu') {
+                event.preventDefault();
+                // Duckie's convenient right-click gestures remain additive to AIR:
+                // right-click is quick and Shift+right-click is a long lob.
+                const trajectory = event.shiftKey ? TRAJECTORY_LONG_LOB : TRAJECTORY_QUICK;
+                const own = simulation.getAvatarByUserId(ownUserId);
+                if (own && !isThrowInRange(own.worldX, own.worldY, tileToWorld(tileX), tileToWorld(tileY), trajectory)) {
+                    setRangeWarningAt(Date.now());
+                    return;
+                }
+                throwAtLocation(tileToWorld(tileX), tileToWorld(tileY), trajectory);
                 return;
             }
-            throwAtLocation(tileToWorld(tileX), tileToWorld(tileY), trajectory);
-            return;
-        }
 
-        const trajectory = isHandheld ? getTouchTrajectory(touchThrowMode, false) : getAirTrajectory(event.altKey, event.shiftKey, false);
-        if (trajectory !== null)
-        {
-            event.preventDefault();
-            const own = simulation.getAvatarByUserId(ownUserId);
-            if (own && !isThrowInRange(own.worldX, own.worldY, tileToWorld(tileX), tileToWorld(tileY), trajectory))
-            {
-                setRangeWarningAt(Date.now());
+            const trajectory = isHandheld ? getTouchTrajectory(touchThrowMode, false) : getAirTrajectory(event.altKey, event.shiftKey, false);
+            if (trajectory !== null) {
+                event.preventDefault();
+                const own = simulation.getAvatarByUserId(ownUserId);
+                if (own && !isThrowInRange(own.worldX, own.worldY, tileToWorld(tileX), tileToWorld(tileY), trajectory)) {
+                    setRangeWarningAt(Date.now());
+                    return;
+                }
+                throwAtLocation(tileToWorld(tileX), tileToWorld(tileY), trajectory);
                 return;
             }
-            throwAtLocation(tileToWorld(tileX), tileToWorld(tileY), trajectory);
-            return;
-        }
 
-        const tile = mapRows[tileY]?.charAt(tileX);
-        if (tile === 'x' || tile === 'X') return;
-        walkTo(tileToWorld(tileX), tileToWorld(tileY));
-    }, [editing, applyEditClick, mapHeight, mapRows, mapWidth, screenToTile, simulation, ownUserId, throwAtLocation, walkTo, isHandheld, touchThrowMode]);
+            const tile = mapRows[tileY]?.charAt(tileX);
+            if (tile === 'x' || tile === 'X') return;
+            walkTo(tileToWorld(tileX), tileToWorld(tileY));
+        },
+        [editing, applyEditClick, mapHeight, mapRows, mapWidth, screenToTile, simulation, ownUserId, throwAtLocation, walkTo, isHandheld, touchThrowMode]
+    );
 
     const editorBrushActive = !!paletteSel && paletteSel !== 'edit' && paletteSel !== 'walk';
 
-    const updateEditorHover = useCallback((event: { clientX: number; clientY: number }) =>
-    {
-        const { tileX, tileY } = screenToTile(event);
-        const inBounds = tileX >= 0 && tileY >= 0 && tileX < mapWidth && tileY < mapHeight;
-        setHoverTile(previous =>
-            (previous && previous.x === tileX && previous.y === tileY) || (!previous && !inBounds)
-                ? previous
-                : (inBounds ? { x: tileX, y: tileY } : null));
-        return inBounds ? { x: tileX, y: tileY } : null;
-    }, [mapHeight, mapWidth, screenToTile]);
+    const updateEditorHover = useCallback(
+        (event: { clientX: number; clientY: number }) => {
+            const { tileX, tileY } = screenToTile(event);
+            const inBounds = tileX >= 0 && tileY >= 0 && tileX < mapWidth && tileY < mapHeight;
+            setHoverTile((previous) =>
+                (previous && previous.x === tileX && previous.y === tileY) || (!previous && !inBounds) ? previous : inBounds ? { x: tileX, y: tileY } : null
+            );
+            return inBounds ? { x: tileX, y: tileY } : null;
+        },
+        [mapHeight, mapWidth, screenToTile]
+    );
 
-    const onEditorPointerDown = useCallback((event: ReactPointerEvent<HTMLDivElement>) =>
-    {
-        if (!editing || !editorBrushActive || event.button !== 0) return;
-        const tile = updateEditorHover(event);
-        if (!tile) return;
+    const onEditorPointerDown = useCallback(
+        (event: ReactPointerEvent<HTMLDivElement>) => {
+            if (!editing || !editorBrushActive || event.button !== 0) return;
+            const tile = updateEditorHover(event);
+            if (!tile) return;
 
-        const mode = event.shiftKey ? 'area' : (event.ctrlKey || event.metaKey) ? 'paint' : null;
-        if (!mode) return;
+            const mode = event.shiftKey ? 'area' : event.ctrlKey || event.metaKey ? 'paint' : null;
+            if (!mode) return;
 
-        event.preventDefault();
-        suppressEditorClickRef.current = true;
-        try { event.currentTarget.setPointerCapture(event.pointerId); } catch {}
+            event.preventDefault();
+            suppressEditorClickRef.current = true;
+            try {
+                event.currentTarget.setPointerCapture(event.pointerId);
+            } catch {}
 
-        const gesture: EditorGesture = {
-            mode,
-            start: tile,
-            end: tile,
-        };
-        editorGestureRef.current = gesture;
+            const gesture: EditorGesture = {
+                mode,
+                start: tile,
+                end: tile
+            };
+            editorGestureRef.current = gesture;
 
-        if (mode === 'area')
-        {
-            setEditorArea({ start: tile, end: tile });
-            return;
-        }
+            if (mode === 'area') {
+                setEditorArea({ start: tile, end: tile });
+                return;
+            }
 
-        placeEditItems([tile]);
-    }, [editing, editorBrushActive, placeEditItems, updateEditorHover]);
+            placeEditItems([tile]);
+        },
+        [editing, editorBrushActive, placeEditItems, updateEditorHover]
+    );
 
-    const onEditorPointerMove = useCallback((event: ReactPointerEvent<HTMLDivElement>) =>
-    {
-        if (!editing) return;
-        const tile = updateEditorHover(event);
-        const gesture = editorGestureRef.current;
-        if (!gesture || !tile || (gesture.end.x === tile.x && gesture.end.y === tile.y)) return;
+    const onEditorPointerMove = useCallback(
+        (event: ReactPointerEvent<HTMLDivElement>) => {
+            if (!editing) return;
+            const tile = updateEditorHover(event);
+            const gesture = editorGestureRef.current;
+            if (!gesture || !tile || (gesture.end.x === tile.x && gesture.end.y === tile.y)) return;
 
-        gesture.end = tile;
-        if (gesture.mode === 'area')
-        {
-            setEditorArea({ start: gesture.start, end: tile });
-            return;
-        }
+            gesture.end = tile;
+            if (gesture.mode === 'area') {
+                setEditorArea({ start: gesture.start, end: tile });
+                return;
+            }
 
-        placeEditItems([tile]);
-    }, [editing, placeEditItems, updateEditorHover]);
+            placeEditItems([tile]);
+        },
+        [editing, placeEditItems, updateEditorHover]
+    );
 
-    const onEditorPointerUp = useCallback((event: ReactPointerEvent<HTMLDivElement>) =>
-    {
-        const gesture = editorGestureRef.current;
-        if (!gesture) return;
+    const onEditorPointerUp = useCallback(
+        (event: ReactPointerEvent<HTMLDivElement>) => {
+            const gesture = editorGestureRef.current;
+            if (!gesture) return;
 
-        editorGestureRef.current = null;
-        setEditorArea(null);
-        try { event.currentTarget.releasePointerCapture(event.pointerId); } catch {}
+            editorGestureRef.current = null;
+            setEditorArea(null);
+            try {
+                event.currentTarget.releasePointerCapture(event.pointerId);
+            } catch {}
 
-        if (gesture.mode === 'area')
-        {
-            const tiles = getSnowWarEditorArea(gesture.start, gesture.end);
-            placeEditItems(tiles);
-        }
+            if (gesture.mode === 'area') {
+                const tiles = getSnowWarEditorArea(gesture.start, gesture.end);
+                placeEditItems(tiles);
+            }
 
-        window.setTimeout(() => { suppressEditorClickRef.current = false; }, 0);
-    }, [placeEditItems]);
+            window.setTimeout(() => {
+                suppressEditorClickRef.current = false;
+            }, 0);
+        },
+        [placeEditItems]
+    );
 
-    const onEditorPointerCancel = useCallback((event: ReactPointerEvent<HTMLDivElement>) =>
-    {
+    const onEditorPointerCancel = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
         editorGestureRef.current = null;
         suppressEditorClickRef.current = false;
         setEditorArea(null);
-        try { event.currentTarget.releasePointerCapture(event.pointerId); } catch {}
+        try {
+            event.currentTarget.releasePointerCapture(event.pointerId);
+        } catch {}
     }, []);
 
-    const fireRayGun = useCallback((event: MouseEvent<HTMLButtonElement>, x: number, y: number, rotation: number, width: number, length: number) =>
-    {
-        event.stopPropagation();
-        const direction = ((rotation % 8) + 8) % 8;
-        const horizontalSize = (direction === 2 || direction === 6) ? length : width;
-        const verticalSize = (direction === 2 || direction === 6) ? width : length;
-        walkTo(
-            tileToWorld(x + (direction === 6 ? horizontalSize : direction === 2 ? -1 : 0)),
-            tileToWorld(y + (direction === 0 ? verticalSize : direction === 4 ? -1 : 0)));
-    }, [walkTo]);
+    const fireRayGun = useCallback(
+        (event: MouseEvent<HTMLButtonElement>, x: number, y: number, rotation: number, width: number, length: number) => {
+            event.stopPropagation();
+            const direction = ((rotation % 8) + 8) % 8;
+            const horizontalSize = direction === 2 || direction === 6 ? length : width;
+            const verticalSize = direction === 2 || direction === 6 ? width : length;
+            walkTo(
+                tileToWorld(x + (direction === 6 ? horizontalSize : direction === 2 ? -1 : 0)),
+                tileToWorld(y + (direction === 0 ? verticalSize : direction === 4 ? -1 : 0))
+            );
+        },
+        [walkTo]
+    );
 
-    const rotateSelected = useCallback(() =>
-        setEditItems(items => items.map((item, i) => (i === selectedIndex ? { ...item, rotation: (item.rotation + 2) % 8 } : item))),
-    [selectedIndex]);
+    const rotateSelected = useCallback(
+        () => setEditItems((items) => items.map((item, i) => (i === selectedIndex ? { ...item, rotation: (item.rotation + 2) % 8 } : item))),
+        [selectedIndex]
+    );
 
     // Multistate furni: step the state index up/down, clamped to the furni's
     // real range - [0, interaction_modes_count - 1] from items_base, sent by the
     // server. When the count is unknown (a freshly-placed furni type not yet in
     // the arena), leave the high end open until the arena is saved and reloaded.
-    const cycleState = useCallback((delta: number) =>
-        setEditItems(items => items.map((item, i) =>
-        {
-            if (i !== selectedIndex) return item;
-            const count = item.stateCount ?? stateCountByName.get(item.name);
-            const max = count && count > 0 ? count - 1 : Number.MAX_SAFE_INTEGER;
-            return { ...item, state: Math.min(max, Math.max(0, (item.state ?? 0) + delta)) };
-        })),
-    [selectedIndex, stateCountByName]);
+    const cycleState = useCallback(
+        (delta: number) =>
+            setEditItems((items) =>
+                items.map((item, i) => {
+                    if (i !== selectedIndex) return item;
+                    const count = item.stateCount ?? stateCountByName.get(item.name);
+                    const max = count && count > 0 ? count - 1 : Number.MAX_SAFE_INTEGER;
+                    return { ...item, state: Math.min(max, Math.max(0, (item.state ?? 0) + delta)) };
+                })
+            ),
+        [selectedIndex, stateCountByName]
+    );
 
-    const deleteSelected = useCallback(() =>
-    {
-        setEditItems(items => items.filter((_, i) => i !== selectedIndex));
+    const deleteSelected = useCallback(() => {
+        setEditItems((items) => items.filter((_, i) => i !== selectedIndex));
         setSelectedIndex(-1);
     }, [selectedIndex]);
 
     // The arena backdrop is a single always-full-screen ad image, edited via
     // the dedicated background control rather than by selecting a tile.
-    const setBackdropUrl = useCallback((url: string) =>
-        setEditItems(items =>
-        {
-            const trimmed = url;
-            const index = items.findIndex(item => item.imageUrl);
-            if (!trimmed) return items.filter(item => !item.imageUrl);
-            if (index >= 0) return items.map((item, i) => (i === index ? { ...item, imageUrl: trimmed } : item));
-            return [...items, { name: 'ads_background', x: 0, y: 0, rotation: 0, imageUrl: trimmed, offsetZ: 0, state: 0 }];
-        }), []);
+    const setBackdropUrl = useCallback(
+        (url: string) =>
+            setEditItems((items) => {
+                const trimmed = url;
+                const index = items.findIndex((item) => item.imageUrl);
+                if (!trimmed) return items.filter((item) => !item.imageUrl);
+                if (index >= 0) return items.map((item, i) => (i === index ? { ...item, imageUrl: trimmed } : item));
+                return [...items, { name: 'ads_background', x: 0, y: 0, rotation: 0, imageUrl: trimmed, offsetZ: 0, state: 0 }];
+            }),
+        []
+    );
 
-    const setBackdropOffsetZ = useCallback((offsetZ: number) =>
-        setEditItems(items => items.map(item => (item.imageUrl ? { ...item, offsetZ } : item))), []);
+    const setBackdropOffsetZ = useCallback(
+        (offsetZ: number) => setEditItems((items) => items.map((item) => (item.imageUrl ? { ...item, offsetZ } : item))),
+        []
+    );
 
-    const clearAllItems = useCallback(() =>
-    {
+    const clearAllItems = useCallback(() => {
         setEditItems([]);
         setSelectedIndex(-1);
     }, []);
 
-    const saveEditor = useCallback(() =>
-    {
+    const saveEditor = useCallback(() => {
         if (!levelData) return;
         // Spawns are auto-generated server-side, so none are sent from the editor.
         saveArena(levelData.mapId, editItems, [], editHeightmap, editorArenaName);
@@ -841,51 +860,42 @@ export const SnowWarArenaView: FC = () =>
     const lastOwnStatsRef = useRef<{ health: number; score: number }>(null);
     const [scoreFlash, setScoreFlash] = useState<{ plus: boolean; at: number }>(null);
 
-    useEffect(() =>
-    {
+    useEffect(() => {
         const last = lastOwnStatsRef.current;
-        lastOwnStatsRef.current = (ownHealth === null) ? null : { health: ownHealth, score: ownScore };
+        lastOwnStatsRef.current = ownHealth === null ? null : { health: ownHealth, score: ownScore };
 
-        if (!last || (ownHealth === null) || (phase !== 'playing')) return;
+        if (!last || ownHealth === null || phase !== 'playing') return;
 
-        const flash = (ownHealth < last.health) ? { plus: false, at: Date.now() } : (ownScore > last.score) ? { plus: true, at: Date.now() } : null;
+        const flash = ownHealth < last.health ? { plus: false, at: Date.now() } : ownScore > last.score ? { plus: true, at: Date.now() } : null;
 
         if (flash) setTimeout(() => setScoreFlash(flash), 0);
-    }, [ ownHealth, ownScore, phase ]);
+    }, [ownHealth, ownScore, phase]);
 
     // AIR supports arrows and the isometric QWE/AD/ZXC cluster. While a key is
     // held it sends a target two tiles away once per 300 ms game turn.
-    useEffect(() =>
-    {
+    useEffect(() => {
         if (editing || phase !== 'playing') return;
 
         const keys = new Set<string>();
         let interval: ReturnType<typeof setInterval> | null = null;
-        const movementCodes = new Set([
-            'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
-            'KeyQ', 'KeyW', 'KeyE', 'KeyA', 'KeyD', 'KeyZ', 'KeyX', 'KeyC',
-        ]);
-        const isEditableTarget = (target: EventTarget | null): boolean =>
-        {
+        const movementCodes = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyQ', 'KeyW', 'KeyE', 'KeyA', 'KeyD', 'KeyZ', 'KeyX', 'KeyC']);
+        const isEditableTarget = (target: EventTarget | null): boolean => {
             return isTextEntryTarget(target);
         };
-        const move = () =>
-        {
+        const move = () => {
             const direction = getKeyboardDirection(keys);
             const avatar = simulation.getAvatarByUserId(ownUserId);
             if (!direction || !avatar) return;
-            const targetX = Math.max(0, Math.min(mapWidth - 1, avatar.tileX + (direction.x * 2)));
-            const targetY = Math.max(0, Math.min(mapHeight - 1, avatar.tileY + (direction.y * 2)));
+            const targetX = Math.max(0, Math.min(mapWidth - 1, avatar.tileX + direction.x * 2));
+            const targetY = Math.max(0, Math.min(mapHeight - 1, avatar.tileY + direction.y * 2));
             walkTo(tileToWorld(targetX), tileToWorld(targetY));
         };
-        const stopTimerIfIdle = () =>
-        {
+        const stopTimerIfIdle = () => {
             if (getKeyboardDirection(keys) || interval === null) return;
             clearInterval(interval);
             interval = null;
         };
-        const onKeyDown = (event: KeyboardEvent) =>
-        {
+        const onKeyDown = (event: KeyboardEvent) => {
             if (!movementCodes.has(event.code) || isEditableTarget(event.target)) return;
             event.preventDefault();
             const wasMoving = getKeyboardDirection(keys) !== null;
@@ -893,14 +903,12 @@ export const SnowWarArenaView: FC = () =>
             if (!wasMoving) move();
             if (interval === null) interval = setInterval(move, 300);
         };
-        const onKeyUp = (event: KeyboardEvent) =>
-        {
+        const onKeyUp = (event: KeyboardEvent) => {
             if (!movementCodes.has(event.code)) return;
             keys.delete(event.code);
             stopTimerIfIdle();
         };
-        const onBlur = () =>
-        {
+        const onBlur = () => {
             keys.clear();
             stopTimerIfIdle();
         };
@@ -908,8 +916,7 @@ export const SnowWarArenaView: FC = () =>
         window.addEventListener('keydown', onKeyDown);
         window.addEventListener('keyup', onKeyUp);
         window.addEventListener('blur', onBlur);
-        return () =>
-        {
+        return () => {
             window.removeEventListener('keydown', onKeyDown);
             window.removeEventListener('keyup', onKeyUp);
             window.removeEventListener('blur', onBlur);
@@ -920,12 +927,10 @@ export const SnowWarArenaView: FC = () =>
     // Track newly launched balls for the throw pose and drain authoritative
     // impact positions. The server sends the post-movement x/y/z, avoiding the
     // old one-subturn-early splash and nearest-prop guessing.
-    useEffect(() =>
-    {
+    useEffect(() => {
         const prev = ballScreenRef.current;
         const next = new Map<number, { x: number; y: number; tx: number; ty: number }>();
-        for (const ball of simulation.snowballs.values())
-        {
+        for (const ball of simulation.snowballs.values()) {
             const lx = ball.prevLocH + (ball.locH - ball.prevLocH) * alpha;
             const ly = ball.prevLocV + (ball.locV - ball.prevLocV) * alpha;
             const { x, y } = worldToScreen(lx, ly);
@@ -933,8 +938,7 @@ export const SnowWarArenaView: FC = () =>
 
             // A newly-appeared ball means its thrower just threw - flash that
             // avatar into the SnowWarThrow pose for a short window.
-            if (!prev.has(ball.objectId) && ball.throwerObjectId)
-            {
+            if (!prev.has(ball.objectId) && ball.throwerObjectId) {
                 throwPoseUntilRef.current.set(ball.throwerObjectId, frameNow + SNOWWAR_THROW_POSE_MS);
             }
         }
@@ -942,17 +946,18 @@ export const SnowWarArenaView: FC = () =>
         ballScreenRef.current = next;
 
         const impacts = simulation.drainImpacts();
-        if (impacts.length)
-        {
-            setSplashes(list => [...list, ...impacts.map(impact =>
-            {
-                const point = worldToScreen(impact.worldX, impact.worldY);
-                return {
-                    id: impact.id,
-                    x: point.x,
-                    y: point.y - snowballRise(Math.max(0, impact.height)),
-                };
-            })]);
+        if (impacts.length) {
+            setSplashes((list) => [
+                ...list,
+                ...impacts.map((impact) => {
+                    const point = worldToScreen(impact.worldX, impact.worldY);
+                    return {
+                        id: impact.id,
+                        x: point.x,
+                        y: point.y - snowballRise(Math.max(0, impact.height))
+                    };
+                })
+            ]);
         }
     }, [frameNow, alpha, worldToScreen, simulation]);
 
@@ -960,22 +965,22 @@ export const SnowWarArenaView: FC = () =>
     // overlay flag: 0 = drawn behind the arena (full-screen), 1 = overlaid on
     // top of the floor tiles (hiding them, but they stay walkable) while still
     // sitting under the furni and avatars. Edit-aware so it previews live.
-    const arenaBackdrop = displayItems.find(item => item.imageUrl) ?? null;
+    const arenaBackdrop = displayItems.find((item) => item.imageUrl) ?? null;
     // An official backdrop (keyed on its file name) is fitted to the floor and is
     // never an overlay, whatever offsetZ the server sends (AIR's depth push).
     const officialBackdrop = findSnowWarOfficialBackdrop(arenaBackdrop?.imageUrl);
     const backdropOverlay = !!(arenaBackdrop && !officialBackdrop && (arenaBackdrop.offsetZ ?? 0) > 0);
-    const selectedItem = (editing && selectedIndex >= 0 && editItems[selectedIndex]) ? editItems[selectedIndex] : null;
-    const placingFurni = (editing && paletteSel && paletteSel !== 'edit' && paletteSel !== 'walk')
-        ? GetSessionDataManager()?.getFloorItemDataByName?.(paletteSel) : null;
+    const selectedItem = editing && selectedIndex >= 0 && editItems[selectedIndex] ? editItems[selectedIndex] : null;
+    const placingFurni =
+        editing && paletteSel && paletteSel !== 'edit' && paletteSel !== 'walk' ? GetSessionDataManager()?.getFloorItemDataByName?.(paletteSel) : null;
     const selectedFurni = selectedItem ? GetSessionDataManager()?.getFloorItemDataByName?.(selectedItem.name) : null;
-    const backdropItem = editing ? (editItems.find(item => item.imageUrl) ?? null) : null;
+    const backdropItem = editing ? (editItems.find((item) => item.imageUrl) ?? null) : null;
 
     // Interaction-mode count for the selected furni (items_base value from the
     // server). Known => the stepper caps at count-1 and single-state furni hide
     // it entirely; unknown => leave the stepper open (freshly-placed new type).
     const selectedStateCount = selectedItem ? (selectedItem.stateCount ?? stateCountByName.get(selectedItem.name)) : undefined;
-    const selectedStateMax = (selectedStateCount && selectedStateCount > 0) ? selectedStateCount - 1 : Number.MAX_SAFE_INTEGER;
+    const selectedStateMax = selectedStateCount && selectedStateCount > 0 ? selectedStateCount - 1 : Number.MAX_SAFE_INTEGER;
 
     // Placement ghost: the furni being placed (palette pick) or the selected
     // furni being moved, previewed at the hovered tile at 80% opacity.
@@ -990,8 +995,7 @@ export const SnowWarArenaView: FC = () =>
     // (paletteSel === 'edit') never moves, so it keeps the piece + selection box.
     const movingSelected = editing && paletteSel === null && !!selectedItem && !!hoverTile;
 
-    const editorAreaOutline = useMemo(() =>
-    {
+    const editorAreaOutline = useMemo(() => {
         if (!editorArea) return null;
         const minX = Math.min(editorArea.start.x, editorArea.end.x);
         const maxX = Math.max(editorArea.start.x, editorArea.end.x);
@@ -1004,32 +1008,30 @@ export const SnowWarArenaView: FC = () =>
         const corners = [
             top,
             { x: right.x + TILE_HALF_W, y: right.y + TILE_HALF_H },
-            { x: bottom.x, y: bottom.y + (TILE_HALF_H * 2) },
-            { x: left.x - TILE_HALF_W, y: left.y + TILE_HALF_H },
+            { x: bottom.x, y: bottom.y + TILE_HALF_H * 2 },
+            { x: left.x - TILE_HALF_W, y: left.y + TILE_HALF_H }
         ];
-        const leftPx = Math.min(...corners.map(corner => corner.x));
-        const topPx = Math.min(...corners.map(corner => corner.y));
+        const leftPx = Math.min(...corners.map((corner) => corner.x));
+        const topPx = Math.min(...corners.map((corner) => corner.y));
         return {
             left: leftPx,
             top: topPx,
-            width: Math.max(...corners.map(corner => corner.x)) - leftPx,
-            height: Math.max(...corners.map(corner => corner.y)) - topPx,
-            points: corners.map(corner => `${corner.x - leftPx},${corner.y - topPx}`).join(' '),
+            width: Math.max(...corners.map((corner) => corner.x)) - leftPx,
+            height: Math.max(...corners.map((corner) => corner.y)) - topPx,
+            points: corners.map((corner) => `${corner.x - leftPx},${corner.y - topPx}`).join(' ')
         };
     }, [editorArea, toScreen]);
 
     // Editor preview walker: current interpolated tile position + facing, derived
     // purely from the walk plan + the RAF frameNow clock (recomputed each frame).
-    const editorWalker = (() =>
-    {
+    const editorWalker = (() => {
         if (!editing) return null;
         const plan = editorWalkRef.current;
         if (!plan || !plan.path.length) return null;
         if (plan.path.length === 1) return { x: plan.path[0].x, y: plan.path[0].y, dir: plan.endDir, walking: false };
         const total = plan.path.length - 1;
         const stepFloat = Math.max(0, frameNow - plan.startMs) / SNOWWAR_EDITOR_STEP_MS;
-        if (stepFloat >= total)
-        {
+        if (stepFloat >= total) {
             const last = plan.path[total];
             return { x: last.x, y: last.y, dir: plan.endDir, walking: false };
         }
@@ -1037,9 +1039,9 @@ export const SnowWarArenaView: FC = () =>
         const t = stepFloat - seg;
         const a = plan.path[seg];
         const b = plan.path[seg + 1];
-        return { x: a.x + ((b.x - a.x) * t), y: a.y + ((b.y - a.y) * t), dir: tileDirection(b.x - a.x, b.y - a.y), walking: true };
+        return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, dir: tileDirection(b.x - a.x, b.y - a.y), walking: true };
     })();
-    const ownPlayer = levelData?.players?.find(player => player.userId === ownUserId) ?? null;
+    const ownPlayer = levelData?.players?.find((player) => player.userId === ownUserId) ?? null;
     const editorWalkerFigure = ownPlayer?.figure ?? GetSessionDataManager()?.figure ?? '';
     const editorWalkerGender = ownPlayer?.gender ?? 'M';
 
@@ -1056,8 +1058,7 @@ export const SnowWarArenaView: FC = () =>
     let floorOffsetY = (stageH - floorH) / 2;
     let officialBackdropRect: { left: number; top: number; width: number; height: number } | null = null;
 
-    if (officialBackdrop)
-    {
+    if (officialBackdrop) {
         // Stage = artwork (plus the floor, should a map ever stick out of it),
         // so the camera can never pan onto an area the artwork doesn't paint.
         const anchor = toScreen(officialBackdrop.tile.x, officialBackdrop.tile.y);
@@ -1066,7 +1067,7 @@ export const SnowWarArenaView: FC = () =>
             backdropRatios[officialBackdrop.file] ?? officialBackdrop.defaultRatio,
             { x: anchor.x * zoom, y: anchor.y * zoom },
             floorW,
-            floorH,
+            floorH
         );
         stageW = layout.stageW;
         stageH = layout.stageH;
@@ -1083,22 +1084,20 @@ export const SnowWarArenaView: FC = () =>
     let cameraX = (viewportSize.width - stageW) / 2;
     let cameraY = (viewportSize.height - stageH) / 2;
 
-    if (ownAvatar && viewportSize.width > 0)
-    {
+    if (ownAvatar && viewportSize.width > 0) {
         const followX = ownAvatar.prevWorldX + (ownAvatar.worldX - ownAvatar.prevWorldX) * alpha;
         const followY = ownAvatar.prevWorldY + (ownAvatar.worldY - ownAvatar.prevWorldY) * alpha;
         const { x, y } = worldToScreen(followX, followY);
-        const avatarStageX = floorOffsetX + (x * zoom);
-        const avatarStageY = floorOffsetY + (y * zoom);
+        const avatarStageX = floorOffsetX + x * zoom;
+        const avatarStageY = floorOffsetY + y * zoom;
 
         const followsX = stageW > viewportSize.width;
         const followsY = stageH > viewportSize.height;
-        const centeredX = Math.min(0, Math.max(viewportSize.width - stageW, (viewportSize.width / 2) - avatarStageX));
-        const centeredY = Math.min(0, Math.max(viewportSize.height - stageH, (viewportSize.height / 2) - avatarStageY));
+        const centeredX = Math.min(0, Math.max(viewportSize.width - stageW, viewportSize.width / 2 - avatarStageX));
+        const centeredY = Math.min(0, Math.max(viewportSize.height - stageH, viewportSize.height / 2 - avatarStageY));
 
         const cam = cameraRef.current;
-        if (!cam.initialized)
-        {
+        if (!cam.initialized) {
             cam.x = followsX ? centeredX : cameraX;
             cam.y = followsY ? centeredY : cameraY;
             cam.initialized = true;
@@ -1106,52 +1105,47 @@ export const SnowWarArenaView: FC = () =>
 
         // Advance the dead-zone camera at most once per animation frame; the
         // frame gate also makes a Strict-Mode double render idempotent.
-        if (cam.frame !== frameNow)
-        {
+        if (cam.frame !== frameNow) {
             cam.frame = frameNow;
 
-            if (followsX)
-            {
+            if (followsX) {
                 const screenX = avatarStageX + cam.x;
                 if (!cam.recenterX && (screenX < viewportSize.width * CAMERA_DEADZONE || screenX > viewportSize.width * (1 - CAMERA_DEADZONE)))
                     cam.recenterX = true;
-                if (cam.recenterX)
-                {
+                if (cam.recenterX) {
                     cam.x += (centeredX - cam.x) * CAMERA_EASE;
-                    if (Math.abs(centeredX - cam.x) < 0.5) { cam.x = centeredX; cam.recenterX = false; }
+                    if (Math.abs(centeredX - cam.x) < 0.5) {
+                        cam.x = centeredX;
+                        cam.recenterX = false;
+                    }
                 }
                 cam.x = Math.min(0, Math.max(viewportSize.width - stageW, cam.x));
-            }
-            else cam.x = cameraX;
+            } else cam.x = cameraX;
 
-            if (followsY)
-            {
+            if (followsY) {
                 const screenY = avatarStageY + cam.y;
                 if (!cam.recenterY && (screenY < viewportSize.height * CAMERA_DEADZONE || screenY > viewportSize.height * (1 - CAMERA_DEADZONE)))
                     cam.recenterY = true;
-                if (cam.recenterY)
-                {
+                if (cam.recenterY) {
                     cam.y += (centeredY - cam.y) * CAMERA_EASE;
-                    if (Math.abs(centeredY - cam.y) < 0.5) { cam.y = centeredY; cam.recenterY = false; }
+                    if (Math.abs(centeredY - cam.y) < 0.5) {
+                        cam.y = centeredY;
+                        cam.recenterY = false;
+                    }
                 }
                 cam.y = Math.min(0, Math.max(viewportSize.height - stageH, cam.y));
-            }
-            else cam.y = cameraY;
+            } else cam.y = cameraY;
         }
 
         cameraX = cam.x;
         cameraY = cam.y;
-    }
-    else
-    {
+    } else {
         cameraRef.current.initialized = false;
     }
 
-    const teamScores = useMemo(() =>
-    {
+    const teamScores = useMemo(() => {
         const scores = new Map<number, number>();
-        for (const avatar of simulation.avatars.values())
-        {
+        for (const avatar of simulation.avatars.values()) {
             scores.set(avatar.teamId, (scores.get(avatar.teamId) ?? 0) + avatar.score);
         }
         return [...scores.entries()].sort((a, b) => a[0] - b[0]);
@@ -1163,25 +1157,22 @@ export const SnowWarArenaView: FC = () =>
     const scoreFlashFrame = scoreFlash ? getScoreFlashFrame(frameNow - scoreFlash.at) : 0;
     const countdownFrame = getCountdownFrame(frameNow, preparingEndsAt);
     const visibleChatMessages = chatMessages
-        .filter(message => (frameNow - message.receivedAt) < 10000)
+        .filter((message) => frameNow - message.receivedAt < 10000)
         .slice(-8)
-        .flatMap(message =>
-        {
+        .flatMap((message) => {
             const avatar = simulation.avatars.get(message.objectId);
 
             return avatar ? [{ avatar, message, stackIndex: 0 }] : [];
         });
     const chatStackCounts = new Map<number, number>();
 
-    for (let index = visibleChatMessages.length - 1; index >= 0; index--)
-    {
+    for (let index = visibleChatMessages.length - 1; index >= 0; index--) {
         const entry = visibleChatMessages[index];
         entry.stackIndex = chatStackCounts.get(entry.avatar.teamId) ?? 0;
         chatStackCounts.set(entry.avatar.teamId, entry.stackIndex + 1);
     }
 
-    if (!levelData)
-    {
+    if (!levelData) {
         return (
             <NativeTextTree>
                 <div className="snowwar-arena snowwar-arena--loading">
@@ -1270,23 +1261,23 @@ export const SnowWarArenaView: FC = () =>
                             occupiedTiles: floorplanOccupiedTiles,
                             title: localizeWithFallback('snowwar.editor.floor_title', 'SnowStorm Floor Plan Editor'),
                             onClose: () => setFloorplanEditorVisible(false),
-                            onSave: applyEditorFloorPlan,
+                            onSave: applyEditorFloorPlan
                         }}
                     />
                 )}
-                {(frameNow - savedAt) < 2500 && savedAt > 0 && (
+                {frameNow - savedAt < 2500 && savedAt > 0 && (
                     <div className="snowwar-banner snowwar-banner--saved">
                         {localizeWithFallback('snowwar.editor.published', 'Custom arena published to the game pool!')}
                     </div>
                 )}
 
-                {phase === 'preparing' && !editing && (countdownFrame === 0) && (
+                {phase === 'preparing' && !editing && countdownFrame === 0 && (
                     <div className="snowwar-banner snowwar-banner--countdown">
                         {localizeWithFallback('snowwar.loading.title', 'Get ready!')} {preparingSeconds > 0 ? preparingSeconds : ''}
                     </div>
                 )}
                 {/* AIR counter: digits 5..1, then the explosion as the match starts. */}
-                {!editing && (countdownFrame > 0) && (
+                {!editing && countdownFrame > 0 && (
                     <div className="snowwar-countdown" aria-hidden="true">
                         <img
                             alt=""
@@ -1296,584 +1287,692 @@ export const SnowWarArenaView: FC = () =>
                         />
                     </div>
                 )}
-                {(frameNow - rangeWarningAt) < 2000 && rangeWarningAt > 0 && (
+                {frameNow - rangeWarningAt < 2000 && rangeWarningAt > 0 && (
                     <div className="snowwar-banner snowwar-banner--warning">
                         {localizeWithFallback('snowwar.throw.too_far', 'Too far away! Use a long throw or move closer.')}
                     </div>
                 )}
-                {phase === 'ending' && (
-                    <div className="snowwar-banner snowwar-banner--countdown">
-                        {localizeWithFallback('snowwar.time_up', 'Time is up!')}
-                    </div>
-                )}
+                {phase === 'ending' && <div className="snowwar-banner snowwar-banner--countdown">{localizeWithFallback('snowwar.time_up', 'Time is up!')}</div>}
 
                 <div className="snowwar-viewport-wrap">
-                <div
-                    ref={viewportRef}
-                    className="snowwar-viewport"
-                    onClick={onArenaClick}
-                    onContextMenu={onArenaClick}
-                    onPointerDown={editing ? onEditorPointerDown : undefined}
-                    onPointerMove={editing ? onEditorPointerMove : undefined}
-                    onPointerUp={editing ? onEditorPointerUp : undefined}
-                    onPointerCancel={editing ? onEditorPointerCancel : undefined}
-                    onMouseLeave={editing ? () => setHoverTile(null) : undefined}
-                >
                     <div
-                        className="snowwar-world"
-                        // Snap the camera translate to whole pixels. The easing keeps
-                        // running in floats (cam.x/cam.y), but a fractional translate here
-                        // makes the browser rasterise the whole arena subtree at a sub-pixel
-                        // offset, so every scaled sprite (furni at 0.375, avatars) samples
-                        // between pixels and looks blurry / shimmers while the camera moves.
-                        style={{ width: stageW, height: stageH, transform: `translate(${Math.round(cameraX)}px, ${Math.round(cameraY)}px)`, transformOrigin: '0 0' }}
+                        ref={viewportRef}
+                        className="snowwar-viewport"
+                        onClick={onArenaClick}
+                        onContextMenu={onArenaClick}
+                        onPointerDown={editing ? onEditorPointerDown : undefined}
+                        onPointerMove={editing ? onEditorPointerMove : undefined}
+                        onPointerUp={editing ? onEditorPointerUp : undefined}
+                        onPointerCancel={editing ? onEditorPointerCancel : undefined}
+                        onMouseLeave={editing ? () => setHoverTile(null) : undefined}
                     >
-                        {officialBackdrop && arenaBackdrop && (
-                            <img
-                                key={officialBackdrop.file}
-                                alt=""
-                                className="snowwar-official-backdrop"
-                                draggable={false}
-                                src={backdropLibraryFailed[officialBackdrop.file] ? arenaBackdrop.imageUrl : getOfficialSnowWarAssetUrl(officialBackdrop.file)}
-                                style={officialBackdropRect ?? undefined}
-                                onLoad={event =>
-                                {
-                                    const { naturalWidth, naturalHeight } = event.currentTarget;
-                                    const file = officialBackdrop.file;
-                                    if (naturalWidth > 0 && naturalHeight > 0) setBackdropRatios(ratios => ({ ...ratios, [file]: naturalHeight / naturalWidth }));
-                                }}
-                                onError={() =>
-                                {
-                                    const file = officialBackdrop.file;
-                                    setBackdropLibraryFailed(failed => (failed[file] ? failed : { ...failed, [file]: true }));
-                                }}
-                            />
-                        )}
-                        {arenaBackdrop && !officialBackdrop && !backdropOverlay && (
-                            <img
-                                alt=""
-                                className="snowwar-arena-bg"
-                                draggable={false}
-                                src={arenaBackdrop.imageUrl}
-                            />
-                        )}
                         <div
-                            className="snowwar-floor-layer"
-                            style={{ left: floorOffsetX, top: floorOffsetY, width: canvasWidth, height: canvasHeight, transform: `scale(${zoom})`, transformOrigin: '0 0' }}
+                            className="snowwar-world"
+                            // Snap the camera translate to whole pixels. The easing keeps
+                            // running in floats (cam.x/cam.y), but a fractional translate here
+                            // makes the browser rasterise the whole arena subtree at a sub-pixel
+                            // offset, so every scaled sprite (furni at 0.375, avatars) samples
+                            // between pixels and looks blurry / shimmers while the camera moves.
+                            style={{
+                                width: stageW,
+                                height: stageH,
+                                transform: `translate(${Math.round(cameraX)}px, ${Math.round(cameraY)}px)`,
+                                transformOrigin: '0 0'
+                            }}
                         >
-                            <canvas
-                                ref={canvasRef}
-                                width={canvasWidth}
-                                height={canvasHeight}
-                                className={`snowwar-floor${officialBackdrop ? ' snowwar-floor--official-backdrop' : ''}`}
-                            />
-
-                        {arenaBackdrop && !officialBackdrop && backdropOverlay && (
-                            <img
-                                alt=""
-                                className="snowwar-arena-bg-overlay"
-                                draggable={false}
-                                src={arenaBackdrop.imageUrl}
-                                style={{ width: canvasWidth, height: canvasHeight }}
-                            />
-                        )}
-
-                        {/* Classic props, above the overlay so they aren't hidden. */}
-                        <canvas ref={propsCanvasRef} width={canvasWidth} height={canvasHeight} className="snowwar-floor snowwar-floor--props" />
-
-                        {editorAreaOutline && (
-                            <svg
-                                aria-hidden="true"
-                                className="snowwar-edit-area"
-                                width={editorAreaOutline.width}
-                                height={editorAreaOutline.height}
-                                style={{ left: editorAreaOutline.left, top: editorAreaOutline.top }}
+                            {officialBackdrop && arenaBackdrop && (
+                                <img
+                                    key={officialBackdrop.file}
+                                    alt=""
+                                    className="snowwar-official-backdrop"
+                                    draggable={false}
+                                    src={
+                                        backdropLibraryFailed[officialBackdrop.file]
+                                            ? arenaBackdrop.imageUrl
+                                            : getOfficialSnowWarAssetUrl(officialBackdrop.file)
+                                    }
+                                    style={officialBackdropRect ?? undefined}
+                                    onLoad={(event) => {
+                                        const { naturalWidth, naturalHeight } = event.currentTarget;
+                                        const file = officialBackdrop.file;
+                                        if (naturalWidth > 0 && naturalHeight > 0)
+                                            setBackdropRatios((ratios) => ({ ...ratios, [file]: naturalHeight / naturalWidth }));
+                                    }}
+                                    onError={() => {
+                                        const file = officialBackdrop.file;
+                                        setBackdropLibraryFailed((failed) => (failed[file] ? failed : { ...failed, [file]: true }));
+                                    }}
+                                />
+                            )}
+                            {arenaBackdrop && !officialBackdrop && !backdropOverlay && (
+                                <img alt="" className="snowwar-arena-bg" draggable={false} src={arenaBackdrop.imageUrl} />
+                            )}
+                            <div
+                                className="snowwar-floor-layer"
+                                style={{
+                                    left: floorOffsetX,
+                                    top: floorOffsetY,
+                                    width: canvasWidth,
+                                    height: canvasHeight,
+                                    transform: `scale(${zoom})`,
+                                    transformOrigin: '0 0'
+                                }}
                             >
-                                <polygon points={editorAreaOutline.points} />
-                            </svg>
-                        )}
+                                <canvas
+                                    ref={canvasRef}
+                                    width={canvasWidth}
+                                    height={canvasHeight}
+                                    className={`snowwar-floor${officialBackdrop ? ' snowwar-floor--official-backdrop' : ''}`}
+                                />
 
-                        {displayItems
-                            .filter(item => !isClassicItem(item.name) && !item.imageUrl)
-                            // While a selected furni is being moved (its ghost is
-                            // following the cursor), hide its copy at the old tile so
-                            // it isn't shown twice.
-                            .filter(item => !(movingSelected && item === selectedItem))
-                            .map((item, index) =>
-                        {
-                            // A multi-tile furni occupies width x length tiles from its
-                            // origin (+x/+y, swapped for the 90/270 rotations) - the same
-                            // footprint the server blocks. Draw the sprite over the
-                            // footprint CENTRE (a 1x1 prop is unchanged) and depth-sort by
-                            // the FRONT (nearest-camera) tile, so a 3x3 prop sits on and
-                            // occludes its whole footprint instead of drawing over an
-                            // avatar standing beside or in front of it.
-                            const swap = item.rotation === 2 || item.rotation === 6;
-                            const effW = Math.max(1, (swap ? item.length : item.width) ?? 1);
-                            const effL = Math.max(1, (swap ? item.width : item.length) ?? 1);
-                            // Ground the furni at the FRONT (nearest-camera) corner of its
-                            // footprint and anchor the image by its BOTTOM-CENTRE there, so
-                            // its base rests on the floor (size-independent; a fixed % lift
-                            // floated tall props). Depth, however, sorts by the ORIGIN (back)
-                            // tile - the same rule Octane uses for a real floor furni - so an
-                            // avatar on the near sides (left/front) draws in front of the
-                            // furni and only one standing behind it is covered.
-                            const front = toScreen(item.x + effW - 1, item.y + effL - 1);
-                            // Depth anchor = origin tile CENTRE (+ TILE_HALF_H), matching how
-                            // avatars anchor (worldToScreen is tile-centre). Without the
-                            // half-tile offset the furni sorted half a tile behind where it
-                            // should, which tipped the overlay the wrong way for an avatar
-                            // standing right at a corner.
-                            // AIR stores furni altitude in 1600 world units per room
-                            // floor. Convert that to one rendered tile-height so the
-                            // stacked Arctic Island snow blocks keep their original
-                            // elevation instead of collapsing onto each other.
-                            const altitudePx = Math.max(0, item.offsetZ ?? 0) / 1600 * (TILE_HALF_H * 2);
-                            const originY = toScreen(item.x, item.y).y + TILE_HALF_H - altitudePx;
-
-                            // A walkable furni (walkableHeight 0 - a rug/floor tile you
-                            // stand ON) is flat on the ground and must NEVER occlude an
-                            // avatar. Depth-sorting the whole sprite by one tile lets its
-                            // front edge out-sort an avatar standing on it, so put flat
-                            // furni in a low band (above the floor + overlay, below the
-                            // machines at 90 and the avatars/solid furni at 100+). Solid
-                            // furni keep the shared depth band so they occlude correctly.
-                            const furniData = GetSessionDataManager()?.getFloorItemDataByName?.(item.name);
-                            // Flat = a walkable floor furni (rug / water / tile you stand
-                            // ON). Prefer the server's walkableHeight; for a freshly-placed
-                            // editor furni that doesn't carry it yet, fall back to the
-                            // furnidata "can stand on" flag so it's still drawn below the
-                            // avatar.
-                            const flat = item.walkableHeight != null
-                                ? item.walkableHeight === 0
-                                : !!(furniData?.canStandOn || furniData?.canLayOn);
-                            const zIndex = flat
-                                ? 3 + Math.min(80, Math.max(0, Math.round(originY / 8)))
-                                : 100 + Math.round(originY);
-                            const tree = simulation.trees.get(`${item.x},${item.y}`);
-                            const pile = simulation.piles.get(`${item.x},${item.y}`);
-                            const state = tree
-                                ? Math.min(tree.maximumHits - 1, tree.hits)
-                                : pile
-                                    ? pile.maxSnowballs - pile.snowballCount
-                                    : (item.state ?? 0);
-
-                            return (
-                                <div
-                                    key={`furni-${index}`}
-                                    className="snowwar-furni"
-                                    data-snowwar-item={item.name}
-                                    data-snowwar-x={item.x}
-                                    data-snowwar-y={item.y}
-                                    data-snowwar-count={pile?.snowballCount}
-                                    style={{ left: front.x, top: front.y + (TILE_HALF_H * 2) - altitudePx, zIndex }}
-                                    title={pile ? localizeWithFallback('snowwar.pile.hint', '%count% snowballs left').replace('%count%', pile.snowballCount.toString()) : undefined}
-                                    onClick={pile ? event =>
-                                    {
-                                        event.stopPropagation();
-                                        const candidates = [
-                                            { x: item.x, y: item.y - 1 },
-                                            { x: item.x + 1, y: item.y },
-                                            { x: item.x, y: item.y + 1 },
-                                            { x: item.x - 1, y: item.y },
-                                        ].filter(candidate =>
-                                        {
-                                            const tile = mapRows[candidate.y]?.charAt(candidate.x);
-                                            if (!tile || tile === 'x' || tile === 'X') return false;
-                                            if (levelData.machines.some(machine =>
-                                                candidate.y === machine.y && candidate.x >= machine.x && candidate.x <= machine.x + 2)) return false;
-                                            return !displayItems.some(other =>
-                                            {
-                                                if (other === item || (other.walkableHeight ?? 0) <= 0) return false;
-                                                const rotated = other.rotation === 2 || other.rotation === 6;
-                                                const width = Math.max(1, (rotated ? other.length : other.width) ?? 1);
-                                                const length = Math.max(1, (rotated ? other.width : other.length) ?? 1);
-                                                return candidate.x >= other.x && candidate.x < other.x + width
-                                                    && candidate.y >= other.y && candidate.y < other.y + length;
-                                            });
-                                        });
-                                        candidates.sort((a, b) =>
-                                            (Math.abs(a.x - (ownAvatar?.tileX ?? a.x)) + Math.abs(a.y - (ownAvatar?.tileY ?? a.y)))
-                                            - (Math.abs(b.x - (ownAvatar?.tileX ?? b.x)) + Math.abs(b.y - (ownAvatar?.tileY ?? b.y))));
-                                        if (candidates[0]) walkTo(tileToWorld(candidates[0].x), tileToWorld(candidates[0].y));
-                                    } : undefined}
-                                >
-                                    {item.name === 'ads_igorraygun' && !editing && (
-                                        <Hint content={localizeWithFallback('snowwar.raygun.use', 'Use Ray Gun')}>
-                                            <BaseButton
-                                                type="button"
-                                                className="snowwar-raygun-hitbox"
-                                                aria-label={localizeWithFallback('snowwar.raygun.use', 'Use Ray Gun')}
-                                                onClick={event => fireRayGun(event, item.x, item.y, item.rotation, item.width ?? 1, item.length ?? 1)}
-                                            />
-                                        </Hint>
-                                    )}
-                                    {item.name === 'snst_ballpile'
-                                        ? furniData
-                                            ? <LayoutFurniImageView
-                                                direction={item.rotation}
-                                                productClassId={furniData.id}
-                                                productType="s"
-                                                state={state}
-                                                style={{ position: 'absolute', transformOrigin: 'center bottom', transform: `translate(-50%, -100%) scale(${SNOWWAR_GAME_SPRITE_SCALE})` }}
-                                            />
-                                            : <img
-                                                alt=""
-                                                className="snowwar-official-ballpile"
-                                                draggable={false}
-                                                src={snowballPileImage}
-                                                style={{ position: 'absolute', width: 23, height: 18, maxWidth: 'none', transformOrigin: 'center bottom', transform: `translate(-50%, -100%) scale(${SNOWWAR_GAME_SPRITE_SCALE})` }}
-                                            />
-                                        : furniData
-                                        ? <LayoutFurniImageView
-                                            direction={item.rotation}
-                                            productClassId={furniData.id}
-                                            productType="s"
-                                            state={state}
-                                            style={{ position: 'absolute', transformOrigin: 'center bottom', transform: `translate(-50%, -100%) scale(${SNOWWAR_FURNI_SCALE})` }}
-                                        />
-                                        : <div className="snowwar-furni__fallback" />}
-                                </div>
-                            );
-                        })}
-
-                        {editing && ghostFurni && hoverTile && (placingFurni || movingSelected) && (() =>
-                        {
-                            const swap = ghostRotation === 2 || ghostRotation === 6;
-                            const effW = Math.max(1, (swap ? ghostFurni.tileSizeY : ghostFurni.tileSizeX) || 1);
-                            const effL = Math.max(1, (swap ? ghostFurni.tileSizeX : ghostFurni.tileSizeY) || 1);
-                            const front = toScreen(hoverTile.x + effW - 1, hoverTile.y + effL - 1);
-                            const originY = toScreen(hoverTile.x, hoverTile.y).y + TILE_HALF_H;
-                            return (
-                                <div
-                                    className="snowwar-furni snowwar-furni--ghost"
-                                    style={{ left: front.x, top: front.y + (TILE_HALF_H * 2), zIndex: 100 + Math.round(originY), opacity: 0.8, pointerEvents: 'none' }}
-                                >
-                                    <LayoutFurniImageView
-                                        direction={ghostRotation}
-                                        productClassId={ghostFurni.id}
-                                        productType="s"
-                                        state={ghostState}
-                                        style={{ position: 'absolute', transformOrigin: 'center bottom', transform: `translate(-50%, -100%) scale(${SNOWWAR_FURNI_SCALE})` }}
+                                {arenaBackdrop && !officialBackdrop && backdropOverlay && (
+                                    <img
+                                        alt=""
+                                        className="snowwar-arena-bg-overlay"
+                                        draggable={false}
+                                        src={arenaBackdrop.imageUrl}
+                                        style={{ width: canvasWidth, height: canvasHeight }}
                                     />
-                                </div>
-                            );
-                        })()}
+                                )}
 
-                        {/* Tall classic props (trees / snowman / fences / blocks) as
+                                {/* Classic props, above the overlay so they aren't hidden. */}
+                                <canvas ref={propsCanvasRef} width={canvasWidth} height={canvasHeight} className="snowwar-floor snowwar-floor--props" />
+
+                                {editorAreaOutline && (
+                                    <svg
+                                        aria-hidden="true"
+                                        className="snowwar-edit-area"
+                                        width={editorAreaOutline.width}
+                                        height={editorAreaOutline.height}
+                                        style={{ left: editorAreaOutline.left, top: editorAreaOutline.top }}
+                                    >
+                                        <polygon points={editorAreaOutline.points} />
+                                    </svg>
+                                )}
+
+                                {displayItems
+                                    .filter((item) => !isClassicItem(item.name) && !item.imageUrl)
+                                    // While a selected furni is being moved (its ghost is
+                                    // following the cursor), hide its copy at the old tile so
+                                    // it isn't shown twice.
+                                    .filter((item) => !(movingSelected && item === selectedItem))
+                                    .map((item, index) => {
+                                        // A multi-tile furni occupies width x length tiles from its
+                                        // origin (+x/+y, swapped for the 90/270 rotations) - the same
+                                        // footprint the server blocks. Draw the sprite over the
+                                        // footprint CENTRE (a 1x1 prop is unchanged) and depth-sort by
+                                        // the FRONT (nearest-camera) tile, so a 3x3 prop sits on and
+                                        // occludes its whole footprint instead of drawing over an
+                                        // avatar standing beside or in front of it.
+                                        const swap = item.rotation === 2 || item.rotation === 6;
+                                        const effW = Math.max(1, (swap ? item.length : item.width) ?? 1);
+                                        const effL = Math.max(1, (swap ? item.width : item.length) ?? 1);
+                                        // Ground the furni at the FRONT (nearest-camera) corner of its
+                                        // footprint and anchor the image by its BOTTOM-CENTRE there, so
+                                        // its base rests on the floor (size-independent; a fixed % lift
+                                        // floated tall props). Depth, however, sorts by the ORIGIN (back)
+                                        // tile - the same rule Octane uses for a real floor furni - so an
+                                        // avatar on the near sides (left/front) draws in front of the
+                                        // furni and only one standing behind it is covered.
+                                        const front = toScreen(item.x + effW - 1, item.y + effL - 1);
+                                        // Depth anchor = origin tile CENTRE (+ TILE_HALF_H), matching how
+                                        // avatars anchor (worldToScreen is tile-centre). Without the
+                                        // half-tile offset the furni sorted half a tile behind where it
+                                        // should, which tipped the overlay the wrong way for an avatar
+                                        // standing right at a corner.
+                                        // AIR stores furni altitude in 1600 world units per room
+                                        // floor. Convert that to one rendered tile-height so the
+                                        // stacked Arctic Island snow blocks keep their original
+                                        // elevation instead of collapsing onto each other.
+                                        const altitudePx = (Math.max(0, item.offsetZ ?? 0) / 1600) * (TILE_HALF_H * 2);
+                                        const originY = toScreen(item.x, item.y).y + TILE_HALF_H - altitudePx;
+
+                                        // A walkable furni (walkableHeight 0 - a rug/floor tile you
+                                        // stand ON) is flat on the ground and must NEVER occlude an
+                                        // avatar. Depth-sorting the whole sprite by one tile lets its
+                                        // front edge out-sort an avatar standing on it, so put flat
+                                        // furni in a low band (above the floor + overlay, below the
+                                        // machines at 90 and the avatars/solid furni at 100+). Solid
+                                        // furni keep the shared depth band so they occlude correctly.
+                                        const furniData = GetSessionDataManager()?.getFloorItemDataByName?.(item.name);
+                                        // Flat = a walkable floor furni (rug / water / tile you stand
+                                        // ON). Prefer the server's walkableHeight; for a freshly-placed
+                                        // editor furni that doesn't carry it yet, fall back to the
+                                        // furnidata "can stand on" flag so it's still drawn below the
+                                        // avatar.
+                                        const flat = item.walkableHeight != null ? item.walkableHeight === 0 : !!(furniData?.canStandOn || furniData?.canLayOn);
+                                        const zIndex = flat ? 3 + Math.min(80, Math.max(0, Math.round(originY / 8))) : 100 + Math.round(originY);
+                                        const tree = simulation.trees.get(`${item.x},${item.y}`);
+                                        const pile = simulation.piles.get(`${item.x},${item.y}`);
+                                        const state = tree
+                                            ? Math.min(tree.maximumHits - 1, tree.hits)
+                                            : pile
+                                              ? pile.maxSnowballs - pile.snowballCount
+                                              : (item.state ?? 0);
+
+                                        return (
+                                            <div
+                                                key={`furni-${index}`}
+                                                className="snowwar-furni"
+                                                data-snowwar-item={item.name}
+                                                data-snowwar-x={item.x}
+                                                data-snowwar-y={item.y}
+                                                data-snowwar-count={pile?.snowballCount}
+                                                style={{ left: front.x, top: front.y + TILE_HALF_H * 2 - altitudePx, zIndex }}
+                                                title={
+                                                    pile
+                                                        ? localizeWithFallback('snowwar.pile.hint', '%count% snowballs left').replace(
+                                                              '%count%',
+                                                              pile.snowballCount.toString()
+                                                          )
+                                                        : undefined
+                                                }
+                                                onClick={
+                                                    pile
+                                                        ? (event) => {
+                                                              event.stopPropagation();
+                                                              const candidates = [
+                                                                  { x: item.x, y: item.y - 1 },
+                                                                  { x: item.x + 1, y: item.y },
+                                                                  { x: item.x, y: item.y + 1 },
+                                                                  { x: item.x - 1, y: item.y }
+                                                              ].filter((candidate) => {
+                                                                  const tile = mapRows[candidate.y]?.charAt(candidate.x);
+                                                                  if (!tile || tile === 'x' || tile === 'X') return false;
+                                                                  if (
+                                                                      levelData.machines.some(
+                                                                          (machine) =>
+                                                                              candidate.y === machine.y &&
+                                                                              candidate.x >= machine.x &&
+                                                                              candidate.x <= machine.x + 2
+                                                                      )
+                                                                  )
+                                                                      return false;
+                                                                  return !displayItems.some((other) => {
+                                                                      if (other === item || (other.walkableHeight ?? 0) <= 0) return false;
+                                                                      const rotated = other.rotation === 2 || other.rotation === 6;
+                                                                      const width = Math.max(1, (rotated ? other.length : other.width) ?? 1);
+                                                                      const length = Math.max(1, (rotated ? other.width : other.length) ?? 1);
+                                                                      return (
+                                                                          candidate.x >= other.x &&
+                                                                          candidate.x < other.x + width &&
+                                                                          candidate.y >= other.y &&
+                                                                          candidate.y < other.y + length
+                                                                      );
+                                                                  });
+                                                              });
+                                                              candidates.sort(
+                                                                  (a, b) =>
+                                                                      Math.abs(a.x - (ownAvatar?.tileX ?? a.x)) +
+                                                                      Math.abs(a.y - (ownAvatar?.tileY ?? a.y)) -
+                                                                      (Math.abs(b.x - (ownAvatar?.tileX ?? b.x)) + Math.abs(b.y - (ownAvatar?.tileY ?? b.y)))
+                                                              );
+                                                              if (candidates[0]) walkTo(tileToWorld(candidates[0].x), tileToWorld(candidates[0].y));
+                                                          }
+                                                        : undefined
+                                                }
+                                            >
+                                                {item.name === 'ads_igorraygun' && !editing && (
+                                                    <Hint content={localizeWithFallback('snowwar.raygun.use', 'Use Ray Gun')}>
+                                                        <BaseButton
+                                                            type="button"
+                                                            className="snowwar-raygun-hitbox"
+                                                            aria-label={localizeWithFallback('snowwar.raygun.use', 'Use Ray Gun')}
+                                                            onClick={(event) =>
+                                                                fireRayGun(event, item.x, item.y, item.rotation, item.width ?? 1, item.length ?? 1)
+                                                            }
+                                                        />
+                                                    </Hint>
+                                                )}
+                                                {item.name === 'snst_ballpile' ? (
+                                                    furniData ? (
+                                                        <LayoutFurniImageView
+                                                            direction={item.rotation}
+                                                            productClassId={furniData.id}
+                                                            productType="s"
+                                                            state={state}
+                                                            style={{
+                                                                position: 'absolute',
+                                                                transformOrigin: 'center bottom',
+                                                                transform: `translate(-50%, -100%) scale(${SNOWWAR_GAME_SPRITE_SCALE})`
+                                                            }}
+                                                        />
+                                                    ) : (
+                                                        <img
+                                                            alt=""
+                                                            className="snowwar-official-ballpile"
+                                                            draggable={false}
+                                                            src={snowballPileImage}
+                                                            style={{
+                                                                position: 'absolute',
+                                                                width: 23,
+                                                                height: 18,
+                                                                maxWidth: 'none',
+                                                                transformOrigin: 'center bottom',
+                                                                transform: `translate(-50%, -100%) scale(${SNOWWAR_GAME_SPRITE_SCALE})`
+                                                            }}
+                                                        />
+                                                    )
+                                                ) : furniData ? (
+                                                    <LayoutFurniImageView
+                                                        direction={item.rotation}
+                                                        productClassId={furniData.id}
+                                                        productType="s"
+                                                        state={state}
+                                                        style={{
+                                                            position: 'absolute',
+                                                            transformOrigin: 'center bottom',
+                                                            transform: `translate(-50%, -100%) scale(${SNOWWAR_FURNI_SCALE})`
+                                                        }}
+                                                    />
+                                                ) : (
+                                                    <div className="snowwar-furni__fallback" />
+                                                )}
+                                            </div>
+                                        );
+                                    })}
+
+                                {editing &&
+                                    ghostFurni &&
+                                    hoverTile &&
+                                    (placingFurni || movingSelected) &&
+                                    (() => {
+                                        const swap = ghostRotation === 2 || ghostRotation === 6;
+                                        const effW = Math.max(1, (swap ? ghostFurni.tileSizeY : ghostFurni.tileSizeX) || 1);
+                                        const effL = Math.max(1, (swap ? ghostFurni.tileSizeX : ghostFurni.tileSizeY) || 1);
+                                        const front = toScreen(hoverTile.x + effW - 1, hoverTile.y + effL - 1);
+                                        const originY = toScreen(hoverTile.x, hoverTile.y).y + TILE_HALF_H;
+                                        return (
+                                            <div
+                                                className="snowwar-furni snowwar-furni--ghost"
+                                                style={{
+                                                    left: front.x,
+                                                    top: front.y + TILE_HALF_H * 2,
+                                                    zIndex: 100 + Math.round(originY),
+                                                    opacity: 0.8,
+                                                    pointerEvents: 'none'
+                                                }}
+                                            >
+                                                <LayoutFurniImageView
+                                                    direction={ghostRotation}
+                                                    productClassId={ghostFurni.id}
+                                                    productType="s"
+                                                    state={ghostState}
+                                                    style={{
+                                                        position: 'absolute',
+                                                        transformOrigin: 'center bottom',
+                                                        transform: `translate(-50%, -100%) scale(${SNOWWAR_FURNI_SCALE})`
+                                                    }}
+                                                />
+                                            </div>
+                                        );
+                                    })()}
+
+                                {/* Tall classic props (trees / snowman / fences / blocks) as
                             per-tile sprites, depth-sorted with the avatars so one
                             standing behind a prop is occluded, like hotel furni. */}
-                        {displayItems
-                            .filter(item => isClassicItem(item.name) && !isFlatFloorProp(item.name) && !item.name.startsWith('snowball_machine'))
-                            .map((item, index) =>
-                            {
-                                const { x: screenX, y: screenY } = toScreen(item.x, item.y);
-                                return (
+                                {displayItems
+                                    .filter((item) => isClassicItem(item.name) && !isFlatFloorProp(item.name) && !item.name.startsWith('snowball_machine'))
+                                    .map((item, index) => {
+                                        const { x: screenX, y: screenY } = toScreen(item.x, item.y);
+                                        return (
+                                            <div
+                                                key={`classic-${index}`}
+                                                className="snowwar-classic-prop"
+                                                data-snowwar-item={item.name}
+                                                data-snowwar-x={item.x}
+                                                data-snowwar-y={item.y}
+                                                style={{
+                                                    left: screenX - PROP_BOX_W / 2,
+                                                    top: screenY - PROP_ANCHOR_Y,
+                                                    zIndex: 100 + Math.round(screenY + TILE_HALF_H)
+                                                }}
+                                            >
+                                                <SnowWarClassicPropSprite name={item.name} rotation={item.rotation} />
+                                            </div>
+                                        );
+                                    })}
+
+                                {editing &&
+                                    paletteSel &&
+                                    isClassicItem(paletteSel) &&
+                                    !isFlatFloorProp(paletteSel) &&
+                                    !paletteSel.startsWith('snowball_machine') &&
+                                    hoverTile &&
+                                    (() => {
+                                        const { x: screenX, y: screenY } = toScreen(hoverTile.x, hoverTile.y);
+                                        return (
+                                            <div
+                                                className="snowwar-classic-prop"
+                                                style={{
+                                                    left: screenX - PROP_BOX_W / 2,
+                                                    top: screenY - PROP_ANCHOR_Y,
+                                                    zIndex: 100 + Math.round(screenY + TILE_HALF_H)
+                                                }}
+                                            >
+                                                <SnowWarClassicPropSprite name={paletteSel} rotation={0} opacity={0.55} />
+                                            </div>
+                                        );
+                                    })()}
+
+                                {!editing &&
+                                    levelData.machines.map((machine) => {
+                                        const state = simulation.machines.get(machine.objectId);
+                                        const { x, y } = toScreen(machine.x, machine.y);
+                                        const snowballCount = Math.max(0, Math.min(5, state?.snowballCount ?? 0));
+                                        const indicatorFrame = Math.floor(frameNow / 250) % 2;
+
+                                        return (
+                                            <div
+                                                key={machine.objectId}
+                                                // Depth-sort the original machine like a floor furni (origin-tile
+                                                // anchor, same formula as avatars/furni) so it draws in
+                                                // front of anyone behind it and behind anyone in front,
+                                                // and sorts correctly against normal furniture too.
+                                                className="snowwar-machine"
+                                                // Depth anchor = tile CENTRE (+ TILE_HALF_H) to match the
+                                                // avatar reference, so the machine sorts cleanly at corners.
+                                                style={{
+                                                    left: x,
+                                                    top: y + TILE_HALF_H * 2,
+                                                    zIndex: 100 + Math.round(y + TILE_HALF_H),
+                                                    transform: `scale(${SNOWWAR_GAME_SPRITE_SCALE})`
+                                                }}
+                                                title={localizeWithFallback('snowwar.machine.hint', 'Walk here to collect snowballs')}
+                                                // Clicking the machine walks you to its pickup tile (the
+                                                // tile in front of its left cell), where the server's
+                                                // auto-collect tops you up - it isn't an instant click
+                                                // grab, so give the player the one-click "go get ammo".
+                                                onClick={(event) => {
+                                                    event.stopPropagation();
+                                                    walkTo(tileToWorld(machine.x), tileToWorld(machine.y + 1));
+                                                }}
+                                            >
+                                                <img
+                                                    alt=""
+                                                    className="snowwar-machine__official-shadow"
+                                                    draggable={false}
+                                                    height={26}
+                                                    src={getOfficialSnowWarAssetUrl('s_snowball_machine_32_sd.png')}
+                                                    width={56}
+                                                />
+                                                <img
+                                                    alt=""
+                                                    className="snowwar-machine__official-body"
+                                                    draggable={false}
+                                                    height={57}
+                                                    src={getOfficialSnowWarAssetUrl(`s_snowball_machine_32_a_0_${snowballCount}.png`)}
+                                                    width={41}
+                                                />
+                                                <img
+                                                    alt=""
+                                                    className="snowwar-machine__official-indicator"
+                                                    draggable={false}
+                                                    height={38}
+                                                    src={getOfficialSnowWarAssetUrl(`s_snowball_machine_32_b_0_${indicatorFrame}.png`)}
+                                                    width={32}
+                                                />
+                                                <div className="snowwar-machine__count">{state?.snowballCount ?? 0}</div>
+                                            </div>
+                                        );
+                                    })}
+
+                                {editing &&
+                                    editItems.map((item, index) =>
+                                        item.imageUrl
+                                            ? (() => {
+                                                  const { x, y } = toScreen(item.x, item.y);
+                                                  return (
+                                                      <div
+                                                          key={`admarker-${index}`}
+                                                          className="snowwar-edit-admarker"
+                                                          style={{ left: x, top: y + TILE_HALF_H }}
+                                                      >
+                                                          🖼
+                                                      </div>
+                                                  );
+                                              })()
+                                            : null
+                                    )}
+
+                                {editing &&
+                                    selectedIndex >= 0 &&
+                                    editItems[selectedIndex] &&
+                                    !movingSelected &&
+                                    (() => {
+                                        // Hidden while the ghost is following the cursor (a move in
+                                        // progress) - the ghost is the indicator then, so the box
+                                        // isn't left floating at the old/empty tile.
+                                        // Outline the WHOLE footprint as one isometric parallelogram
+                                        // (rotation swaps width/length) so the selection follows the
+                                        // tile angle instead of a grid of axis-aligned boxes.
+                                        const sel = editItems[selectedIndex];
+                                        const swap = sel.rotation === 2 || sel.rotation === 6;
+                                        const effW = Math.max(1, (swap ? sel.length : sel.width) ?? 1);
+                                        const effL = Math.max(1, (swap ? sel.width : sel.length) ?? 1);
+                                        // The four extreme tile-diamond vertices of the footprint.
+                                        const topV = toScreen(sel.x, sel.y);
+                                        const rightV = toScreen(sel.x + effW - 1, sel.y);
+                                        const bottomV = toScreen(sel.x + effW - 1, sel.y + effL - 1);
+                                        const leftV = toScreen(sel.x, sel.y + effL - 1);
+                                        const corners = [
+                                            { x: topV.x, y: topV.y },
+                                            { x: rightV.x + TILE_HALF_W, y: rightV.y + TILE_HALF_H },
+                                            { x: bottomV.x, y: bottomV.y + TILE_HALF_H * 2 },
+                                            { x: leftV.x - TILE_HALF_W, y: leftV.y + TILE_HALF_H }
+                                        ];
+                                        const minX = Math.min(...corners.map((c) => c.x));
+                                        const minY = Math.min(...corners.map((c) => c.y));
+                                        const boxW = Math.max(...corners.map((c) => c.x)) - minX;
+                                        const boxH = Math.max(...corners.map((c) => c.y)) - minY;
+                                        const points = corners.map((c) => `${c.x - minX},${c.y - minY}`).join(' ');
+                                        return (
+                                            <svg className="snowwar-edit-selection" width={boxW} height={boxH} style={{ left: minX, top: minY }}>
+                                                <polygon points={points} />
+                                            </svg>
+                                        );
+                                    })()}
+
+                                {[...simulation.snowballs.values()].map((ball) => {
+                                    const lx = ball.prevLocH + (ball.locH - ball.prevLocH) * alpha;
+                                    const ly = ball.prevLocV + (ball.locV - ball.prevLocV) * alpha;
+                                    const lh = Math.max(0, ball.prevHeight + (ball.height - ball.prevHeight) * alpha);
+                                    const { x, y } = worldToScreen(lx, ly);
+                                    const rise = snowballRise(lh);
+                                    return (
+                                        <div
+                                            key={ball.objectId}
+                                            className="snowwar-snowball"
+                                            style={{ left: x, top: y, transform: `scale(${SNOWWAR_GAME_SPRITE_SCALE})` }}
+                                        >
+                                            <img alt="" className="snowwar-snowball__shadow" src={SNOWWAR_SNOWBALL_SHADOW} />
+                                            <img
+                                                alt=""
+                                                className="snowwar-snowball__ball"
+                                                src={SNOWWAR_SNOWBALL_IMAGE}
+                                                style={{ transform: `translateY(${-rise}px)` }}
+                                            />
+                                        </div>
+                                    );
+                                })}
+
+                                {splashes.map((splash) => (
                                     <div
-                                        key={`classic-${index}`}
-                                        className="snowwar-classic-prop"
-                                        data-snowwar-item={item.name}
-                                        data-snowwar-x={item.x}
-                                        data-snowwar-y={item.y}
-                                        style={{ left: screenX - (PROP_BOX_W / 2), top: screenY - PROP_ANCHOR_Y, zIndex: 100 + Math.round(screenY + TILE_HALF_H) }}
+                                        key={splash.id}
+                                        className="snowwar-splash"
+                                        style={{ left: splash.x, top: splash.y, transform: `translate(-50%, -50%) scale(${SNOWWAR_GAME_SPRITE_SCALE})` }}
+                                        onAnimationEnd={() => setSplashes((list) => list.filter((item) => item.id !== splash.id))}
                                     >
-                                        <SnowWarClassicPropSprite name={item.name} rotation={item.rotation} />
+                                        {SNOWWAR_SPLASH_FRAMES.map((frame, index) => (
+                                            <img alt="" className={`snowwar-splash__frame snowwar-splash__frame--${index + 1}`} key={frame} src={frame} />
+                                        ))}
                                     </div>
-                                );
-                            })}
+                                ))}
 
-                        {editing && paletteSel && isClassicItem(paletteSel) && !isFlatFloorProp(paletteSel) && !paletteSel.startsWith('snowball_machine') && hoverTile && (() =>
-                        {
-                            const { x: screenX, y: screenY } = toScreen(hoverTile.x, hoverTile.y);
-                            return (
-                                <div
-                                    className="snowwar-classic-prop"
-                                    style={{ left: screenX - (PROP_BOX_W / 2), top: screenY - PROP_ANCHOR_Y, zIndex: 100 + Math.round(screenY + TILE_HALF_H) }}
-                                >
-                                    <SnowWarClassicPropSprite name={paletteSel} rotation={0} opacity={0.55} />
-                                </div>
-                            );
-                        })()}
+                                {!editing &&
+                                    simulation.snowman &&
+                                    (() => {
+                                        const { x, y } = worldToScreen(tileToWorld(simulation.snowman.tileX), tileToWorld(simulation.snowman.tileY));
+                                        return (
+                                            <SnowWarSnowmanView
+                                                label={localizeWithFallback('snowwar.pve.snowman', 'Snowman')}
+                                                snowman={simulation.snowman}
+                                                x={x}
+                                                y={y}
+                                            />
+                                        );
+                                    })()}
 
-                        {!editing && levelData.machines.map(machine =>
-                        {
-                            const state = simulation.machines.get(machine.objectId);
-                            const { x, y } = toScreen(machine.x, machine.y);
-                            const snowballCount = Math.max(0, Math.min(5, state?.snowballCount ?? 0));
-                            const indicatorFrame = Math.floor(frameNow / 250) % 2;
-
-                            return (
-                                <div
-                                    key={machine.objectId}
-                                    // Depth-sort the original machine like a floor furni (origin-tile
-                                    // anchor, same formula as avatars/furni) so it draws in
-                                    // front of anyone behind it and behind anyone in front,
-                                    // and sorts correctly against normal furniture too.
-                                    className="snowwar-machine"
-                                    // Depth anchor = tile CENTRE (+ TILE_HALF_H) to match the
-                                    // avatar reference, so the machine sorts cleanly at corners.
-                                    style={{ left: x, top: y + (TILE_HALF_H * 2), zIndex: 100 + Math.round(y + TILE_HALF_H), transform: `scale(${SNOWWAR_GAME_SPRITE_SCALE})` }}
-                                    title={localizeWithFallback('snowwar.machine.hint', 'Walk here to collect snowballs')}
-                                    // Clicking the machine walks you to its pickup tile (the
-                                    // tile in front of its left cell), where the server's
-                                    // auto-collect tops you up - it isn't an instant click
-                                    // grab, so give the player the one-click "go get ammo".
-                                    onClick={event =>
-                                    {
-                                        event.stopPropagation();
-                                        walkTo(tileToWorld(machine.x), tileToWorld(machine.y + 1));
-                                    }}
-                                >
-                                    <img
-                                        alt=""
-                                        className="snowwar-machine__official-shadow"
-                                        draggable={false}
-                                        height={26}
-                                        src={getOfficialSnowWarAssetUrl('s_snowball_machine_32_sd.png')}
-                                        width={56}
-                                    />
-                                    <img
-                                        alt=""
-                                        className="snowwar-machine__official-body"
-                                        draggable={false}
-                                        height={57}
-                                        src={getOfficialSnowWarAssetUrl(`s_snowball_machine_32_a_0_${snowballCount}.png`)}
-                                        width={41}
-                                    />
-                                    <img
-                                        alt=""
-                                        className="snowwar-machine__official-indicator"
-                                        draggable={false}
-                                        height={38}
-                                        src={getOfficialSnowWarAssetUrl(`s_snowball_machine_32_b_0_${indicatorFrame}.png`)}
-                                        width={32}
-                                    />
-                                    <div className="snowwar-machine__count">{state?.snowballCount ?? 0}</div>
-                                </div>
-                            );
-                        })}
-
-                        {editing && editItems.map((item, index) => item.imageUrl
-                            ? (() =>
-                            {
-                                const { x, y } = toScreen(item.x, item.y);
-                                return <div key={`admarker-${index}`} className="snowwar-edit-admarker" style={{ left: x, top: y + TILE_HALF_H }}>🖼</div>;
-                            })()
-                            : null)}
-
-                        {editing && selectedIndex >= 0 && editItems[selectedIndex] && !movingSelected && (() =>
-                        {
-                            // Hidden while the ghost is following the cursor (a move in
-                            // progress) - the ghost is the indicator then, so the box
-                            // isn't left floating at the old/empty tile.
-                            // Outline the WHOLE footprint as one isometric parallelogram
-                            // (rotation swaps width/length) so the selection follows the
-                            // tile angle instead of a grid of axis-aligned boxes.
-                            const sel = editItems[selectedIndex];
-                            const swap = sel.rotation === 2 || sel.rotation === 6;
-                            const effW = Math.max(1, (swap ? sel.length : sel.width) ?? 1);
-                            const effL = Math.max(1, (swap ? sel.width : sel.length) ?? 1);
-                            // The four extreme tile-diamond vertices of the footprint.
-                            const topV = toScreen(sel.x, sel.y);
-                            const rightV = toScreen(sel.x + effW - 1, sel.y);
-                            const bottomV = toScreen(sel.x + effW - 1, sel.y + effL - 1);
-                            const leftV = toScreen(sel.x, sel.y + effL - 1);
-                            const corners = [
-                                { x: topV.x, y: topV.y },
-                                { x: rightV.x + TILE_HALF_W, y: rightV.y + TILE_HALF_H },
-                                { x: bottomV.x, y: bottomV.y + (TILE_HALF_H * 2) },
-                                { x: leftV.x - TILE_HALF_W, y: leftV.y + TILE_HALF_H },
-                            ];
-                            const minX = Math.min(...corners.map(c => c.x));
-                            const minY = Math.min(...corners.map(c => c.y));
-                            const boxW = Math.max(...corners.map(c => c.x)) - minX;
-                            const boxH = Math.max(...corners.map(c => c.y)) - minY;
-                            const points = corners.map(c => `${c.x - minX},${c.y - minY}`).join(' ');
-                            return (
-                                <svg className="snowwar-edit-selection" width={boxW} height={boxH} style={{ left: minX, top: minY }}>
-                                    <polygon points={points} />
-                                </svg>
-                            );
-                        })()}
-
-                        {[...simulation.snowballs.values()].map(ball =>
-                        {
-                            const lx = ball.prevLocH + (ball.locH - ball.prevLocH) * alpha;
-                            const ly = ball.prevLocV + (ball.locV - ball.prevLocV) * alpha;
-                            const lh = Math.max(0, ball.prevHeight + (ball.height - ball.prevHeight) * alpha);
-                            const { x, y } = worldToScreen(lx, ly);
-                            const rise = snowballRise(lh);
-                            return (
-                                <div
-                                    key={ball.objectId}
-                                    className="snowwar-snowball"
-                                    style={{ left: x, top: y, transform: `scale(${SNOWWAR_GAME_SPRITE_SCALE})` }}
-                                >
-                                    <img alt="" className="snowwar-snowball__shadow" src={SNOWWAR_SNOWBALL_SHADOW} />
-                                    <img alt="" className="snowwar-snowball__ball" src={SNOWWAR_SNOWBALL_IMAGE} style={{ transform: `translateY(${-rise}px)` }} />
-                                </div>
-                            );
-                        })}
-
-                        {splashes.map(splash =>
-                            <div
-                                key={splash.id}
-                                className="snowwar-splash"
-                                style={{ left: splash.x, top: splash.y, transform: `translate(-50%, -50%) scale(${SNOWWAR_GAME_SPRITE_SCALE})` }}
-                                onAnimationEnd={() => setSplashes(list => list.filter(item => item.id !== splash.id))}
-                            >
-                                {SNOWWAR_SPLASH_FRAMES.map((frame, index) =>
-                                    <img alt="" className={`snowwar-splash__frame snowwar-splash__frame--${index + 1}`} key={frame} src={frame} />)}
-                            </div>
-                        )}
-
-                        {!editing && simulation.snowman && (() =>
-                        {
-                            const { x, y } = worldToScreen(tileToWorld(simulation.snowman.tileX), tileToWorld(simulation.snowman.tileY));
-                            return <SnowWarSnowmanView label={localizeWithFallback('snowwar.pve.snowman', 'Snowman')} snowman={simulation.snowman} x={x} y={y} />;
-                        })()}
-
-                        {!editing && [...simulation.avatars.values()].map(avatar =>
-                        {
-                            const ax = avatar.prevWorldX + (avatar.worldX - avatar.prevWorldX) * alpha;
-                            const ay = avatar.prevWorldY + (avatar.worldY - avatar.prevWorldY) * alpha;
-                            const { x, y } = worldToScreen(ax, ay);
-                            const isOwn = avatar.userId === ownUserId;
-                            const walking = (avatar.worldX !== avatar.prevWorldX) || (avatar.worldY !== avatar.prevWorldY);
-                            const throwUntil = throwPoseUntilRef.current.get(avatar.objectId) ?? 0;
-                            const throwing = frameNow < throwUntil;
-                            const throwProgress = throwing ? 1 - (throwUntil - frameNow) / SNOWWAR_THROW_POSE_MS : 0;
-                            const stunned = avatar.activityState === SNOWWAR_STATE_STUNNED;
-                            const invincible = avatar.activityState === SNOWWAR_STATE_INVINCIBLE;
-                            const throwAtOpponent = (event: MouseEvent<HTMLDivElement>, trajectory: number) =>
-                            {
-                                event.preventDefault();
-                                event.stopPropagation();
-                                if (!ownAvatar || avatar.teamId === ownAvatar.teamId) return;
-                                if (!isThrowInRange(ownAvatar.worldX, ownAvatar.worldY, avatar.worldX, avatar.worldY, trajectory))
-                                {
-                                    setRangeWarningAt(Date.now());
-                                    return;
-                                }
-                                throwAtPlayer(avatar.objectId, trajectory);
-                            };
-
-                            return (
-                                <div
-                                    key={avatar.objectId}
-                                    className={
-                                        'snowwar-avatar' +
-                                        (stunned ? ' snowwar-avatar--stunned' : '') +
-                                        (invincible ? ' snowwar-avatar--invincible' : '')
-                                    }
-                                    style={{ left: x, top: y, zIndex: 100 + Math.round(y) }}
-                                    onClick={event =>
-                                    {
-                                        if (isOwn)
-                                        {
-                                            event.stopPropagation();
-                                            createSnowball();
-                                            return;
-                                        }
-                                        throwAtOpponent(event, (isHandheld ? getTouchTrajectory(touchThrowMode, true) : getAirTrajectory(event.altKey, event.shiftKey, true)) ?? TRAJECTORY_DEFAULT);
-                                    }}
-                                    onContextMenu={event =>
-                                    {
-                                        if (isOwn)
-                                        {
+                                {!editing &&
+                                    [...simulation.avatars.values()].map((avatar) => {
+                                        const ax = avatar.prevWorldX + (avatar.worldX - avatar.prevWorldX) * alpha;
+                                        const ay = avatar.prevWorldY + (avatar.worldY - avatar.prevWorldY) * alpha;
+                                        const { x, y } = worldToScreen(ax, ay);
+                                        const isOwn = avatar.userId === ownUserId;
+                                        const walking = avatar.worldX !== avatar.prevWorldX || avatar.worldY !== avatar.prevWorldY;
+                                        const throwUntil = throwPoseUntilRef.current.get(avatar.objectId) ?? 0;
+                                        const throwing = frameNow < throwUntil;
+                                        const throwProgress = throwing ? 1 - (throwUntil - frameNow) / SNOWWAR_THROW_POSE_MS : 0;
+                                        const stunned = avatar.activityState === SNOWWAR_STATE_STUNNED;
+                                        const invincible = avatar.activityState === SNOWWAR_STATE_INVINCIBLE;
+                                        const throwAtOpponent = (event: MouseEvent<HTMLDivElement>, trajectory: number) => {
                                             event.preventDefault();
                                             event.stopPropagation();
-                                            return;
-                                        }
-                                        throwAtOpponent(event, (isHandheld ? getTouchTrajectory(touchThrowMode, true) : getAirTrajectory(event.altKey, event.shiftKey, true)) ?? TRAJECTORY_DEFAULT);
-                                    }}
-                                >
-                                    <div aria-hidden="true" className="snowwar-avatar__hitbox" />
-                                    <div
-                                        className={'snowwar-avatar__name' + (isOwn ? ' snowwar-avatar__name--own' : '')}
-                                        style={{ color: TEAM_COLORS[avatar.teamId % TEAM_COLORS.length] }}
-                                    >
-                                        {avatar.isBot ? localizeWithFallback('snowwar.pve.bot.name', 'Snow bandit') : avatar.name}
-                                    </div>
-                                    <span className="snowwar-avatar__body">
-                                        <SnowWarAvatarView
-                                            figure={avatar.figure}
-                                            gender={avatar.gender}
-                                            teamId={avatar.teamId}
-                                            direction={avatar.rotation}
-                                            walking={walking && !stunned}
-                                            stunned={stunned}
-                                            stunElapsedMs={(STUN_TIME - avatar.activityTimer) * SUBTURN_MS}
-                                            picking={avatar.activityState === SNOWWAR_STATE_CREATING}
-                                            throwing={throwing && !stunned}
-                                            throwProgress={throwProgress}
-                                            frameNow={frameNow}
-                                            scale={SNOWWAR_FURNI_SCALE}
-                                        />
-                                    </span>
-                                </div>
-                            );
-                        })}
+                                            if (!ownAvatar || avatar.teamId === ownAvatar.teamId) return;
+                                            if (!isThrowInRange(ownAvatar.worldX, ownAvatar.worldY, avatar.worldX, avatar.worldY, trajectory)) {
+                                                setRangeWarningAt(Date.now());
+                                                return;
+                                            }
+                                            throwAtPlayer(avatar.objectId, trajectory);
+                                        };
 
-                        {editorWalker && (() =>
-                        {
-                            // Client-side preview avatar shown only in the editor (the
-                            // game simulation is empty here). Anchored the same way as an
-                            // in-game avatar so it lines up with the tiles it walks.
-                            const { x, y } = toScreen(editorWalker.x + 0.5, editorWalker.y + 0.5);
-                            return (
-                                <div
-                                    className="snowwar-avatar snowwar-avatar--preview"
-                                    style={{ left: x, top: y, zIndex: 100 + Math.round(y) }}
-                                >
-                                    <span className="snowwar-avatar__body">
-                                        <SnowWarAvatarView
-                                            figure={editorWalkerFigure}
-                                            gender={editorWalkerGender}
-                                            direction={editorWalker.dir}
-                                            walking={editorWalker.walking}
-                                            throwing={false}
-                                            throwProgress={0}
-                                            frameNow={frameNow}
-                                            scale={SNOWWAR_FURNI_SCALE}
-                                        />
-                                    </span>
-                                </div>
-                            );
-                        })()}
+                                        return (
+                                            <div
+                                                key={avatar.objectId}
+                                                className={
+                                                    'snowwar-avatar' +
+                                                    (stunned ? ' snowwar-avatar--stunned' : '') +
+                                                    (invincible ? ' snowwar-avatar--invincible' : '')
+                                                }
+                                                style={{ left: x, top: y, zIndex: 100 + Math.round(y) }}
+                                                onClick={(event) => {
+                                                    if (isOwn) {
+                                                        event.stopPropagation();
+                                                        createSnowball();
+                                                        return;
+                                                    }
+                                                    throwAtOpponent(
+                                                        event,
+                                                        (isHandheld
+                                                            ? getTouchTrajectory(touchThrowMode, true)
+                                                            : getAirTrajectory(event.altKey, event.shiftKey, true)) ?? TRAJECTORY_DEFAULT
+                                                    );
+                                                }}
+                                                onContextMenu={(event) => {
+                                                    if (isOwn) {
+                                                        event.preventDefault();
+                                                        event.stopPropagation();
+                                                        return;
+                                                    }
+                                                    throwAtOpponent(
+                                                        event,
+                                                        (isHandheld
+                                                            ? getTouchTrajectory(touchThrowMode, true)
+                                                            : getAirTrajectory(event.altKey, event.shiftKey, true)) ?? TRAJECTORY_DEFAULT
+                                                    );
+                                                }}
+                                            >
+                                                <div aria-hidden="true" className="snowwar-avatar__hitbox" />
+                                                <div
+                                                    className={'snowwar-avatar__name' + (isOwn ? ' snowwar-avatar__name--own' : '')}
+                                                    style={{ color: TEAM_COLORS[avatar.teamId % TEAM_COLORS.length] }}
+                                                >
+                                                    {avatar.isBot ? localizeWithFallback('snowwar.pve.bot.name', 'Snow bandit') : avatar.name}
+                                                </div>
+                                                <span className="snowwar-avatar__body">
+                                                    <SnowWarAvatarView
+                                                        figure={avatar.figure}
+                                                        gender={avatar.gender}
+                                                        teamId={avatar.teamId}
+                                                        direction={avatar.rotation}
+                                                        walking={walking && !stunned}
+                                                        stunned={stunned}
+                                                        stunElapsedMs={(STUN_TIME - avatar.activityTimer) * SUBTURN_MS}
+                                                        picking={avatar.activityState === SNOWWAR_STATE_CREATING}
+                                                        throwing={throwing && !stunned}
+                                                        throwProgress={throwProgress}
+                                                        frameNow={frameNow}
+                                                        scale={SNOWWAR_FURNI_SCALE}
+                                                    />
+                                                </span>
+                                            </div>
+                                        );
+                                    })}
+
+                                {editorWalker &&
+                                    (() => {
+                                        // Client-side preview avatar shown only in the editor (the
+                                        // game simulation is empty here). Anchored the same way as an
+                                        // in-game avatar so it lines up with the tiles it walks.
+                                        const { x, y } = toScreen(editorWalker.x + 0.5, editorWalker.y + 0.5);
+                                        return (
+                                            <div className="snowwar-avatar snowwar-avatar--preview" style={{ left: x, top: y, zIndex: 100 + Math.round(y) }}>
+                                                <span className="snowwar-avatar__body">
+                                                    <SnowWarAvatarView
+                                                        figure={editorWalkerFigure}
+                                                        gender={editorWalkerGender}
+                                                        direction={editorWalker.dir}
+                                                        walking={editorWalker.walking}
+                                                        throwing={false}
+                                                        throwProgress={0}
+                                                        frameNow={frameNow}
+                                                        scale={SNOWWAR_FURNI_SCALE}
+                                                    />
+                                                </span>
+                                            </div>
+                                        );
+                                    })()}
+                            </div>
                         </div>
                     </div>
                 </div>
-                </div>
 
-                {!editing && visibleChatMessages.map(({ avatar, message, stackIndex }) => (
-                    <div
-                        key={message.id}
-                        className={`snowwar-chat-bubble snowwar-chat-bubble--${avatar.teamId === 1 ? 'blue' : 'red'}`}
-                        // A phone is narrower than the 600 px the two columns stand apart: there they sit a quarter of
-                        // the screen from the middle and stack down from under the HUD's top strip.
-                        style={isHandheld ? {
-                            left: `${avatar.teamId === 1 ? 26 : 74}%`,
-                            top: `calc(var(--octane-safe-top, 0px) + ${64 + (stackIndex * 36)}px)`,
-                        } : {
-                            left: `calc(50% + ${avatar.teamId === 1 ? -300 : 300}px)`,
-                            top: `calc(25% - ${stackIndex * 36}px)`,
-                        }}
-                    >
-                        <div className="snowwar-chat-bubble__face">
-                            <LayoutAvatarImageView
-                                compactHead
-                                compactHeadPadding={0}
-                                compactHeadSize={22}
-                                direction={2}
-                                figure={avatar.figure}
-                                gender={avatar.gender}
-                                headOnly
-                            />
+                {!editing &&
+                    visibleChatMessages.map(({ avatar, message, stackIndex }) => (
+                        <div
+                            key={message.id}
+                            className={`snowwar-chat-bubble snowwar-chat-bubble--${avatar.teamId === 1 ? 'blue' : 'red'}`}
+                            // A phone is narrower than the 600 px the two columns stand apart: there they sit a quarter of
+                            // the screen from the middle and stack down from under the HUD's top strip.
+                            style={
+                                isHandheld
+                                    ? {
+                                          left: `${avatar.teamId === 1 ? 26 : 74}%`,
+                                          top: `calc(var(--octane-safe-top, 0px) + ${64 + stackIndex * 36}px)`
+                                      }
+                                    : {
+                                          left: `calc(50% + ${avatar.teamId === 1 ? -300 : 300}px)`,
+                                          top: `calc(25% - ${stackIndex * 36}px)`
+                                      }
+                            }
+                        >
+                            <div className="snowwar-chat-bubble__face">
+                                <LayoutAvatarImageView
+                                    compactHead
+                                    compactHeadPadding={0}
+                                    compactHeadSize={22}
+                                    direction={2}
+                                    figure={avatar.figure}
+                                    gender={avatar.gender}
+                                    headOnly
+                                />
+                            </div>
+                            <span className="snowwar-chat-bubble__text">
+                                <b>{avatar.name}: </b>
+                                {message.message}
+                            </span>
                         </div>
-                        <span className="snowwar-chat-bubble__text"><b>{avatar.name}: </b>{message.message}</span>
-                    </div>
-                ))}
+                    ))}
 
                 {!editing && !isHandheld && (
                     // AIR chatinput_game_window: in a game session the chat is one plain box (border 8, white with
@@ -1889,16 +1988,12 @@ export const SnowWarArenaView: FC = () =>
                             placeholder={localizeWithFallback('widgets.chatinput.default', 'Click here to chat')}
                             type="text"
                             value={chatInput}
-                            onChange={event => setChatInput(event.target.value)}
-                            onKeyDown={event =>
-                            {
-                                if ((event.key === 'Enter') || (event.key === 'NumpadEnter'))
-                                {
+                            onChange={(event) => setChatInput(event.target.value)}
+                            onKeyDown={(event) => {
+                                if (event.key === 'Enter' || event.key === 'NumpadEnter') {
                                     event.preventDefault();
                                     submitChat();
-                                }
-                                else if (event.key === 'Escape')
-                                {
+                                } else if (event.key === 'Escape') {
                                     event.currentTarget.blur();
                                 }
                             }}
@@ -1907,11 +2002,19 @@ export const SnowWarArenaView: FC = () =>
                 )}
 
                 {/* The keys and mouse buttons it lists do not exist on a phone: the HUD's chips say what a tap does. */}
-                {(editing || !isHandheld) && <div className="snowwar-help">
-                    {editing
-                        ? localizeWithFallback('snowwar.editor.help', 'Editor: click to place • Ctrl/Cmd + drag paints • Shift + drag fills an area • one piece per occupied tile')
-                        : localizeWithFallback('snowwar.help', 'Click: walk • Enemy: adaptive throw • Shift: quick • Alt: long lob • Alt+Shift: short lob • Arrows/QWEADZXC: move • Right-click: quick')}
-                </div>}
+                {(editing || !isHandheld) && (
+                    <div className="snowwar-help">
+                        {editing
+                            ? localizeWithFallback(
+                                  'snowwar.editor.help',
+                                  'Editor: click to place • Ctrl/Cmd + drag paints • Shift + drag fills an area • one piece per occupied tile'
+                              )
+                            : localizeWithFallback(
+                                  'snowwar.help',
+                                  'Click: walk • Enemy: adaptive throw • Shift: quick • Alt: long lob • Alt+Shift: short lob • Arrows/QWEADZXC: move • Right-click: quick'
+                              )}
+                    </div>
+                )}
             </div>
         </NativeTextTree>
     );

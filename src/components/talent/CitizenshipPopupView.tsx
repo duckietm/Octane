@@ -1,10 +1,10 @@
 import { FC } from 'react';
 import { GetConfigurationValue, localizeWithFallback, TALENT_TRACK_CITIZENSHIP } from '../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { AirModalDialog } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { TalentImageView } from './TalentImageView';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 
 interface CitizenshipPopupViewProps {
     onClose: () => void;
@@ -21,7 +21,8 @@ export const CitizenshipPopupView: FC<CitizenshipPopupViewProps> = ({ onClose, o
 
     return (
         <NativeTextTree>
-            <AirModalDialog handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+            <AirModalDialog
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
                 noCloseButton
                 caption={localizeWithFallback('citizenship.promo.popup.title', 'Hi there! Nice to meet you!')}
                 className="octane-citizenship-popup"
@@ -31,10 +32,18 @@ export const CitizenshipPopupView: FC<CitizenshipPopupViewProps> = ({ onClose, o
             >
                 <div className="octane-citizenship-popup__body">
                     <div className="octane-citizenship-popup__copy">
-                        <div className="octane-citizenship-popup__subtitle">{localizeWithFallback('citizenship.promo.popup.subtitle', 'WELCOME TO HABBO!')}</div>
-                        <div className="octane-citizenship-popup__heading">{localizeWithFallback('citizenship.promo.popup.heading', 'You are entering a world of magic and wonder.')}</div>
-                        <div className="octane-citizenship-popup__text">{localizeWithFallback('citizenship.promo.popup.description.1', 'We want the hotel to be fun and safe for everyone.')}</div>
-                        <div className="octane-citizenship-popup__text">{localizeWithFallback('citizenship.promo.popup.description.2', 'It is fun, it is quick and there are prizes.')}</div>
+                        <div className="octane-citizenship-popup__subtitle">
+                            {localizeWithFallback('citizenship.promo.popup.subtitle', 'WELCOME TO HABBO!')}
+                        </div>
+                        <div className="octane-citizenship-popup__heading">
+                            {localizeWithFallback('citizenship.promo.popup.heading', 'You are entering a world of magic and wonder.')}
+                        </div>
+                        <div className="octane-citizenship-popup__text">
+                            {localizeWithFallback('citizenship.promo.popup.description.1', 'We want the hotel to be fun and safe for everyone.')}
+                        </div>
+                        <div className="octane-citizenship-popup__text">
+                            {localizeWithFallback('citizenship.promo.popup.description.2', 'It is fun, it is quick and there are prizes.')}
+                        </div>
                         <div className="octane-citizenship-popup__actions">
                             <BaseButton
                                 className="octane-talent-button"

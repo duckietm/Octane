@@ -86,7 +86,9 @@ export const QuestEntryView: FC<QuestEntryViewProps> = (props) => {
                         <div className="octane-quest-block-body">
                             {waiting && (
                                 <>
-                                    <Text className="octane-quest-delay-desc">{localizeWithFallback('quests.list.nextquestavailable', 'The next quest will be available in')}</Text>
+                                    <Text className="octane-quest-delay-desc">
+                                        {localizeWithFallback('quests.list.nextquestavailable', 'The next quest will be available in')}
+                                    </Text>
                                     <Text bold className="octane-quest-delay">
                                         {formatQuestWaitTime(waitSeconds)}
                                     </Text>

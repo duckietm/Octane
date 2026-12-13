@@ -3,10 +3,10 @@ import { FC } from 'react';
 import { LocalizeText, localizeWithFallback, MentionNotificationBubbleItem, MentionType } from '../../../../api';
 import mentionIcon from '../../../../assets/images/mentions/mentions-16.png';
 import { LayoutNotificationBubbleView, LayoutNotificationBubbleViewProps } from '../../../../common';
-import { useUserDataSnapshot } from '../../../../hooks/session/useSessionSnapshots';
-import { MentionMessageView } from '../../../mentions/MentionMessageView';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { useUserDataSnapshot } from '../../../../hooks/session/useSessionSnapshots';
+import { MentionMessageView } from '../../../mentions/MentionMessageView';
 
 export interface NotificationMentionBubbleViewProps extends LayoutNotificationBubbleViewProps {
     item: MentionNotificationBubbleItem;

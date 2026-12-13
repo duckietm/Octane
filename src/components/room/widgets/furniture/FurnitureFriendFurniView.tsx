@@ -1,11 +1,11 @@
 import { FC } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../../api';
 import { Button, DraggableWindow, LayoutAvatarImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
-import { useFurnitureFriendFurniWidget } from '../../../../hooks';
 import { BaseButton } from '../../../../common/BaseButton';
+import { useFurnitureFriendFurniWidget } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsBAir.css';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldFriendFurniConfirmView, HandheldFriendFurniEngravingView } from './handheld/HandheldFurniBoxViews';
 
@@ -33,7 +33,18 @@ const getEngravingCaption = (type: number) => {
 };
 
 export const FurnitureFriendFurniView: FC<{}> = (props) => {
-    const { objectId = -1, type = 0, stage = 0, partnerConfirmed = false, usernames = [], figures = [], date = null, onClose = null, cancelLock = null, respond = null } = useFurnitureFriendFurniWidget();
+    const {
+        objectId = -1,
+        type = 0,
+        stage = 0,
+        partnerConfirmed = false,
+        usernames = [],
+        figures = [],
+        date = null,
+        onClose = null,
+        cancelLock = null,
+        respond = null
+    } = useFurnitureFriendFurniWidget();
     const isHandheld = useIsHandheld();
 
     if (objectId === -1) return null;
@@ -54,15 +65,24 @@ export const FurnitureFriendFurniView: FC<{}> = (props) => {
 
         return (
             <NativeTextTree>
-                <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} className="octane-engraving-lock octane-furni-lock-confirm" theme="primary-slim">
+                <OctaneCardView
+                    handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                    handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+                    className="octane-engraving-lock octane-furni-lock-confirm"
+                    theme="primary-slim"
+                >
                     <OctaneCardHeaderView headerText={LocalizeText('friend.furniture.confirm.lock.caption')} onCloseClick={cancelLock ?? onClose} />
                     <OctaneCardContentView>
-                        <h5 className="octane-furni-lock-confirm__subtitle text-black text-center font-bold mt-2 mb-2">{LocalizeText('friend.furniture.confirm.lock.subtitle')}</h5>
+                        <h5 className="octane-furni-lock-confirm__subtitle text-black text-center font-bold mt-2 mb-2">
+                            {LocalizeText('friend.furniture.confirm.lock.subtitle')}
+                        </h5>
                         <div className="flex justify-center mb-2">
                             <div className={`engraving-lock-stage-${lockStage}`} />
                         </div>
                         {(stage === 2 || partnerConfirmed) && (
-                            <div className="octane-furni-lock-confirm__message text-black text-center mb-2">{LocalizeText('friend.furniture.confirm.lock.other.locked')}</div>
+                            <div className="octane-furni-lock-confirm__message text-black text-center mb-2">
+                                {LocalizeText('friend.furniture.confirm.lock.other.locked')}
+                            </div>
                         )}
                         <div className="flex gap-1">
                             <Button fullWidth onClick={() => (cancelLock ?? onClose)()}>
@@ -96,9 +116,18 @@ export const FurnitureFriendFurniView: FC<{}> = (props) => {
 
         return (
             <NativeTextTree>
-                <DraggableWindow handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} handleSelector=".octane-engraving-lock-view">
+                <DraggableWindow
+                    handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                    handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+                    handleSelector=".octane-engraving-lock-view"
+                >
                     <div className={`octane-engraving-lock-view octane-furni-lovelock ${engravingTypeClass}`.trim()}>
-                        <BaseButton type="button" className="engraving-lock-close" onClick={onClose} aria-label={localizeWithFallback('octane.room.close', 'Close')} />
+                        <BaseButton
+                            type="button"
+                            className="engraving-lock-close"
+                            onClick={onClose}
+                            aria-label={localizeWithFallback('octane.room.close', 'Close')}
+                        />
                         <div className="engraving-lock-avatar engraving-lock-avatar--left">
                             <LayoutAvatarImageView direction={2} figure={figures[0]} />
                         </div>

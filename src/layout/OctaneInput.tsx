@@ -44,7 +44,9 @@ export const OctaneInput = ({
 
     // A number box is a Base UI number field; the change event keeps `target.value` / `target.valueAsNumber`.
     if (type === 'number') {
-        return <NumberInput {...(rest as unknown as NumberInputProps)} ref={ref} autoComplete={autoComplete} className={composedClassName} disabled={disabled} />;
+        return (
+            <NumberInput {...(rest as unknown as NumberInputProps)} ref={ref} autoComplete={autoComplete} className={composedClassName} disabled={disabled} />
+        );
     }
 
     return (

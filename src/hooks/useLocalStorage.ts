@@ -133,7 +133,12 @@ interface StoredState<T> {
  * The stored state behind both hooks. `storageKey` null keeps the value in memory only. When the key changes (another
  * account logs in), the value of the new key is read and a write still waiting for the old key is dropped.
  */
-const useStoredState = <T>(storageKey: string | null, resetKey: string, initialValue: T, options: UseLocalStorageOptions<T>): [T, Dispatch<SetStateAction<T>>] => {
+const useStoredState = <T>(
+    storageKey: string | null,
+    resetKey: string,
+    initialValue: T,
+    options: UseLocalStorageOptions<T>
+): [T, Dispatch<SetStateAction<T>>] => {
     const [state, setState] = useState<StoredState<T>>(() => ({ storageKey, value: readStoredValue(storageKey, initialValue) }));
 
     // Event bursts and async callbacks can hold a setter from an earlier render. Every update is resolved

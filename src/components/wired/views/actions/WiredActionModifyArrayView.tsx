@@ -9,25 +9,25 @@ import {
     serializeWiredModifyArrayPayload,
     WIRED_ARRAY_TYPE_CONTEXT,
     WIRED_ARRAY_TYPE_ROOM,
+    WiredFurniType,
     wiredArrayFieldsOf,
     wiredArrayOperationRule,
     wiredArrayOperationsFor,
-    wiredModifyArrayIntParams,
-    WiredFurniType
+    wiredModifyArrayIntParams
 } from '../../../../api';
 import { Text } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Select } from '../../../../common/Select';
 import { useWired } from '../../../../hooks';
 import { WiredArrayDefinitionSelect } from '../arrays/WiredArrayDefinitionSelect';
 import {
-    wiredArrayAddressAsValue,
     WIRED_ARRAY_OWNER_SOURCE_FALLBACKS,
-    wiredArrayOwnerSources,
     WiredArrayValueField,
+    wiredArrayAddressAsValue,
+    wiredArrayOwnerSources,
     wiredArrayValueAsAddress
 } from '../arrays/WiredArrayValueField';
 import { WiredActionBaseView } from './WiredActionBaseView';
-import { Select } from '../../../../common/Select';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const OPERATION_FALLBACKS: Record<number, string> = {
     0: 'Add to the end',
@@ -44,12 +44,12 @@ const OPERATION_FALLBACKS: Record<number, string> = {
 };
 
 export const WiredActionModifyArrayView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setAllowsFurni = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setAllowsFurni'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setAllowsFurni = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setAllowsFurni');
     const [payload, setPayload] = useState<IWiredModifyArrayPayload>(() => parseWiredModifyArrayPayload(''));
 
     useEffect(() => {
@@ -105,7 +105,13 @@ export const WiredActionModifyArrayView: FC<{}> = () => {
 
     return (
         <NativeTextTree>
-            <WiredActionBaseView hasSpecialInput={true} requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE} save={save} validate={validate} cardStyle={{ width: 260 }}>
+            <WiredActionBaseView
+                hasSpecialInput={true}
+                requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE}
+                save={save}
+                validate={validate}
+                cardStyle={{ width: 260 }}
+            >
                 <div className="flex flex-col gap-2">
                     <WiredArrayDefinitionSelect
                         definitions={payload.variableDefinitions}

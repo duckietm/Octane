@@ -46,12 +46,12 @@ describe('countFriendsByCategory', () => {
 
 describe('withUpdatedFriendCategories', () => {
     it('preserves limits and replaces categories, including an empty server list', () => {
-        const settings = new MessengerSettings(100, 200, 300, [ { id: 1, name: 'Old' } as any ]);
-        const updated = withUpdatedFriendCategories(settings, [ { id: 2, name: 'New' } as any ]);
+        const settings = new MessengerSettings(100, 200, 300, [{ id: 1, name: 'Old' } as any]);
+        const updated = withUpdatedFriendCategories(settings, [{ id: 2, name: 'New' } as any]);
         const cleared = withUpdatedFriendCategories(updated, []);
 
         expect(updated).toMatchObject({ userFriendLimit: 100, normalFriendLimit: 200, extendedFriendLimit: 300 });
-        expect(updated.categories.map(category => category.id)).toEqual([ 2 ]);
+        expect(updated.categories.map((category) => category.id)).toEqual([2]);
         expect(cleared.categories).toEqual([]);
     });
 });

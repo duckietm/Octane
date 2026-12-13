@@ -1,10 +1,10 @@
 import { CreateLinkEvent } from '@octane/renderer';
 import { FC } from 'react';
 import { localizeWithFallback, ShowVipBenefits } from '../../../../../api';
+import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../../api/handheld/handheldWindowFit';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
-import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../../api/handheld/handheldWindowFit';
 import { useIsHandheld } from '../../../../../hooks/handheld/useHandheldLayout';
 import { HandheldVipRequiredView } from '../handheld/HandheldFurniConfirmViews';
 
@@ -53,7 +53,15 @@ export const VipRequiredView: FC<{ kind: VipRequiredKind; onClose: () => void }>
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} classNames={['octane-vip-required']} frameStyle={3} isResizable={false} theme="primary-slim" uniqueKey="vip-required">
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+                classNames={['octane-vip-required']}
+                frameStyle={3}
+                isResizable={false}
+                theme="primary-slim"
+                uniqueKey="vip-required"
+            >
                 <OctaneCardHeaderView headerText={text('viprequired.header')} onCloseClick={onClose} />
                 <OctaneCardContentView classNames={['octane-vip-required-content']} overflow="hidden">
                     <span className="octane-vip-required-title">{text(`${kind}.viprequired.title`)}</span>

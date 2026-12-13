@@ -44,7 +44,12 @@ export const getTreasureHuntUpdateText = (
 
     if (completed) return localizeOrFallback(localize, 'treasure_hunt.won.desc', ['hunt_name'], [huntName]);
 
-    return localizeOrFallback(localize, 'treasure_hunt.progress.desc', ['current', 'total', 'hunt_name'], [String(stepsCompleted), String(totalSteps), huntName]);
+    return localizeOrFallback(
+        localize,
+        'treasure_hunt.progress.desc',
+        ['current', 'total', 'hunt_name'],
+        [String(stepsCompleted), String(totalSteps), huntName]
+    );
 };
 
 /** TreasureHuntFail: the level the hunt asks for, regular and Habbo Club. */

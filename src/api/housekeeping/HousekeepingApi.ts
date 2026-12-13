@@ -16,17 +16,17 @@ import {
     HousekeepingGrantItemComposer,
     HousekeepingKickAllFromRoomComposer,
     HousekeepingKickUserComposer,
+    HousekeepingListActionLogComposer,
     HousekeepingListEvent,
     HousekeepingLockdownComposer,
     HousekeepingMaintenanceComposer,
     HousekeepingMaintenanceStatusEvent,
-    HousekeepingListActionLogComposer,
     HousekeepingMuteRoomComposer,
     HousekeepingMuteUserComposer,
     HousekeepingReloadComposer,
+    HousekeepingRemoveProfileImageComposer,
     HousekeepingRequestListComposer,
     HousekeepingResetUserPasswordComposer,
-    HousekeepingRemoveProfileImageComposer,
     HousekeepingRevokeBanComposer,
     HousekeepingRoomData,
     HousekeepingRoomDetailEvent,
@@ -374,7 +374,12 @@ const getMaintenanceStatusViaPacket = (signal?: AbortSignal): Promise<IHousekeep
 };
 
 /** Reads the maintenance status parser into a plain object; read it inside `select`, the parser is recycled. */
-export const readMaintenanceStatus = (parser: { enabled: boolean; minRank: number; message: string; countdownEndsAt: number }): IHousekeepingMaintenanceStatus => ({
+export const readMaintenanceStatus = (parser: {
+    enabled: boolean;
+    minRank: number;
+    message: string;
+    countdownEndsAt: number;
+}): IHousekeepingMaintenanceStatus => ({
     enabled: parser.enabled,
     minRank: parser.minRank,
     message: parser.message,
@@ -529,7 +534,8 @@ export const HousekeepingApi = {
 
     // -- hotel-level -----------------------------------------------
     sendHotelAlert: (message: string, recipient?: string) => sendHotelAlertViaPacket(message, recipient),
-    maintenance: (action: Exclude<HousekeepingMaintenanceAction, 'status'>, message?: string, minutes?: number) => maintenanceViaPacket(action, message, minutes),
+    maintenance: (action: Exclude<HousekeepingMaintenanceAction, 'status'>, message?: string, minutes?: number) =>
+        maintenanceViaPacket(action, message, minutes),
     getMaintenanceStatus: (signal?: AbortSignal) => getMaintenanceStatusViaPacket(signal),
     wordFilter: (action: 'add' | 'remove', word: string, replacement?: string) => wordFilterViaPacket(action, word, replacement),
     setPermission: (permissionKey: string, rankId: number, value: number) => setPermissionViaPacket(permissionKey, rankId, value),

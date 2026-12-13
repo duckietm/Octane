@@ -10,12 +10,12 @@ import {
     wiredStyleTitle
 } from '../../api';
 import { NotificationConfirmItem } from '../../api/notification/NotificationConfirmItem';
-import { Button, Text } from '../../common';
-import { useNotificationActions, useRoom, useWiredTools } from '../../hooks';
-import { Checkbox } from '../../common/Checkbox';
-import { Select } from '../../common/Select';
 import { buildTimezoneOptions } from '../../api/wired/WiredTimezones';
+import { Button, Text } from '../../common';
+import { Checkbox } from '../../common/Checkbox';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { Select } from '../../common/Select';
+import { useNotificationActions, useRoom, useWiredTools } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldWiredCheckRow, HandheldWiredSettingsTab } from './handheld/HandheldWiredRoomTabs';
 
@@ -79,17 +79,25 @@ export { buildTimezoneOptions };
 export const WiredToolsSettingsTabView: FC<WiredToolsSettingsTabViewProps> = ({ onOpenSelfDonation = null }) => {
     const { roomSession = null } = useRoom('roomSession');
     const { showConfirm = null } = useNotificationActions();
-    const { accountPreferences, roomSettings, saveRoomSettings, saveRoomTimezone, reloadRoomWired, rollbackRoomWired, setPlayTestMode, updateAccountPreferences } =
-        useWiredTools(
-            'accountPreferences',
-            'roomSettings',
-            'saveRoomSettings',
-            'saveRoomTimezone',
-            'reloadRoomWired',
-            'rollbackRoomWired',
-            'setPlayTestMode',
-            'updateAccountPreferences'
-        );
+    const {
+        accountPreferences,
+        roomSettings,
+        saveRoomSettings,
+        saveRoomTimezone,
+        reloadRoomWired,
+        rollbackRoomWired,
+        setPlayTestMode,
+        updateAccountPreferences
+    } = useWiredTools(
+        'accountPreferences',
+        'roomSettings',
+        'saveRoomSettings',
+        'saveRoomTimezone',
+        'reloadRoomWired',
+        'rollbackRoomWired',
+        'setPlayTestMode',
+        'updateAccountPreferences'
+    );
 
     const canManageSettings = roomSettings.canManageSettings;
     const canChangeRoomState = roomSettings.isLoaded && roomSettings.canModify;
@@ -218,7 +226,12 @@ export const WiredToolsSettingsTabView: FC<WiredToolsSettingsTabViewProps> = ({ 
                     value: style,
                     label:
                         style === WIRED_STYLE_DEFAULT
-                            ? localizeWithFallback('wiredmenu.settings.preferences.wired_style.default', 'Default (%name%)', ['name'], [wiredStyleTitle('illumina')])
+                            ? localizeWithFallback(
+                                  'wiredmenu.settings.preferences.wired_style.default',
+                                  'Default (%name%)',
+                                  ['name'],
+                                  [wiredStyleTitle('illumina')]
+                              )
                             : wiredStyleTitle(style)
                 }))}
                 onOpenSelfDonation={showSelfDonation ? onOpenSelfDonation : null}
@@ -270,12 +283,7 @@ export const WiredToolsSettingsTabView: FC<WiredToolsSettingsTabViewProps> = ({ 
                             {localizeWithFallback('wiredmenu.settings.room_settings.room_state', 'Room state:')}
                         </Text>
                         <div className="flex gap-2">
-                            <Button
-                                classNames={['flex-1']}
-                                disabled={!canChangeRoomState}
-                                variant="secondary"
-                                onClick={reloadRoomState}
-                            >
+                            <Button classNames={['flex-1']} disabled={!canChangeRoomState} variant="secondary" onClick={reloadRoomState}>
                                 {localizeWithFallback('wiredmenu.settings.room_state.reload', 'Reload')}
                             </Button>
                             <Button
@@ -296,19 +304,35 @@ export const WiredToolsSettingsTabView: FC<WiredToolsSettingsTabViewProps> = ({ 
                             {localizeWithFallback('wiredmenu.settings.preferences.general', 'General:')}
                         </Text>
                         <label className="flex items-center gap-2 text-[12px] text-[#222]">
-                            <Checkbox checked={accountPreferences.showToolbarButton} className="mt-0" onCheckedChange={(nextChecked) => updateAccountPreferences({ showToolbarButton: nextChecked })} />
+                            <Checkbox
+                                checked={accountPreferences.showToolbarButton}
+                                className="mt-0"
+                                onCheckedChange={(nextChecked) => updateAccountPreferences({ showToolbarButton: nextChecked })}
+                            />
                             <span>{localizeWithFallback('wiredmenu.settings.preferences.toolbar', 'Show wired menu in toolbar')}</span>
                         </label>
                         <label className="flex items-center gap-2 text-[12px] text-[#222]">
-                            <Checkbox checked={accountPreferences.showInspectButton} className="mt-0" onCheckedChange={(nextChecked) => updateAccountPreferences({ showInspectButton: nextChecked })} />
+                            <Checkbox
+                                checked={accountPreferences.showInspectButton}
+                                className="mt-0"
+                                onCheckedChange={(nextChecked) => updateAccountPreferences({ showInspectButton: nextChecked })}
+                            />
                             <span>{localizeWithFallback('wiredmenu.settings.preferences.inspect_button', 'Furni/user inspect button')}</span>
                         </label>
                         <label className="flex items-center gap-2 text-[12px] text-[#222]">
-                            <Checkbox checked={accountPreferences.playTestMode} className="mt-0" onCheckedChange={(nextChecked) => setPlayTestMode(nextChecked)} />
+                            <Checkbox
+                                checked={accountPreferences.playTestMode}
+                                className="mt-0"
+                                onCheckedChange={(nextChecked) => setPlayTestMode(nextChecked)}
+                            />
                             <span>{localizeWithFallback('wiredmenu.settings.preferences.playtest', 'Enable playtesting mode')}</span>
                         </label>
                         <label className="flex items-center gap-2 text-[12px] text-[#222]">
-                            <Checkbox checked={accountPreferences.showSystemNotifications} className="mt-0" onCheckedChange={(nextChecked) => updateAccountPreferences({ showSystemNotifications: nextChecked })} />
+                            <Checkbox
+                                checked={accountPreferences.showSystemNotifications}
+                                className="mt-0"
+                                onCheckedChange={(nextChecked) => updateAccountPreferences({ showSystemNotifications: nextChecked })}
+                            />
                             <span>{localizeWithFallback('wiredmenu.settings.preferences.show_all_errors', 'Show all system notifications')}</span>
                         </label>
                         <label className="flex items-center gap-2 text-[12px] text-[#222]">
@@ -322,7 +346,12 @@ export const WiredToolsSettingsTabView: FC<WiredToolsSettingsTabViewProps> = ({ 
                                 {[WIRED_STYLE_DEFAULT, ...WIRED_STYLE_OPTIONS].map((style) => (
                                     <option key={style || 'default'} value={style}>
                                         {style === WIRED_STYLE_DEFAULT
-                                            ? localizeWithFallback('wiredmenu.settings.preferences.wired_style.default', 'Default (%name%)', ['name'], [wiredStyleTitle('illumina')])
+                                            ? localizeWithFallback(
+                                                  'wiredmenu.settings.preferences.wired_style.default',
+                                                  'Default (%name%)',
+                                                  ['name'],
+                                                  [wiredStyleTitle('illumina')]
+                                              )
                                             : wiredStyleTitle(style)}
                                     </option>
                                 ))}
@@ -334,7 +363,12 @@ export const WiredToolsSettingsTabView: FC<WiredToolsSettingsTabViewProps> = ({ 
                     <div className="flex flex-col gap-2">
                         <Text bold>{localizeWithFallback('selfdonation.section', 'Sandbox tools:')}</Text>
                         <div className="rounded bg-[#dfddd7] p-3 flex items-center justify-between gap-3">
-                            <Text small>{localizeWithFallback('selfdonation.info', 'Give yourself furni to test wired with. Only staff with the sandbox permission can use it.')}</Text>
+                            <Text small>
+                                {localizeWithFallback(
+                                    'selfdonation.info',
+                                    'Give yourself furni to test wired with. Only staff with the sandbox permission can use it.'
+                                )}
+                            </Text>
                             <Button variant="secondary" onClick={onOpenSelfDonation}>
                                 {localizeWithFallback('selfdonation.title', 'Sandbox donation tool')}
                             </Button>

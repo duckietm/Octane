@@ -45,7 +45,9 @@ afterEach(() => {
 
 describe('the monitor feed', () => {
     it('asks for the snapshot, the room stats and the errors while the monitor tab is open', () => {
-        const { rerender } = renderHook((props) => useWiredMonitorFeed(props), { initialProps: { roomSession: room, isVisible: true, activeTab: 'inspection' as const } });
+        const { rerender } = renderHook((props) => useWiredMonitorFeed(props), {
+            initialProps: { roomSession: room, isVisible: true, activeTab: 'inspection' as const }
+        });
 
         expect(sent).toEqual([]);
 
@@ -57,7 +59,11 @@ describe('the monitor feed', () => {
     it('keeps the monitor snapshot and the room stats the server sends', () => {
         renderHook(() => useWiredMonitorFeed({ roomSession: room, isVisible: false, activeTab: 'monitor' }));
 
-        act(() => handlers.get(WiredMonitorDataEvent)({ getParser: () => ({ usageCurrentWindow: 40, usageLimitPerWindow: 100, isHeavy: true, logs: [], history: [] }) }));
+        act(() =>
+            handlers.get(WiredMonitorDataEvent)({
+                getParser: () => ({ usageCurrentWindow: 40, usageLimitPerWindow: 100, isHeavy: true, logs: [], history: [] })
+            })
+        );
         act(() => handlers.get(WiredRoomStatsEvent)({ getParser: () => ({ roomStats: { furniCount: 8 } }) }));
 
         const snapshot = useWiredCreatorToolsUiStore.getState().monitorSnapshot;

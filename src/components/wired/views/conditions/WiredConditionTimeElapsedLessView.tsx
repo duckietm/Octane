@@ -30,7 +30,12 @@ export const WiredConditionTimeElapsedLessView: FC<{}> = () => {
                     fromDisplay={SECONDS_TO_PULSES}
                     max={MAX_PULSES}
                     min={MIN_PULSES}
-                    title={localizeWithFallback('wiredfurni.params.allowbefore2', LocalizeText('wiredfurni.params.allowbefore', ['seconds'], [seconds]), ['seconds'], [seconds])}
+                    title={localizeWithFallback(
+                        'wiredfurni.params.allowbefore2',
+                        LocalizeText('wiredfurni.params.allowbefore', ['seconds'], [seconds]),
+                        ['seconds'],
+                        [seconds]
+                    )}
                     toDisplay={PULSES_TO_SECONDS}
                     value={time}
                     onChange={setTime}

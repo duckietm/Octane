@@ -14,7 +14,17 @@ export const TABS: Array<{ key: WiredToolsTab; label: string }> = [
     { key: 'share', label: 'Share' }
 ];
 
-export const MONITOR_LOG_ORDER: string[] = ['EXECUTION_CAP', 'DELAYED_EVENTS_CAP', 'EXECUTOR_OVERLOAD', 'MARKED_AS_HEAVY', 'KILLED', 'RECURSION_TIMEOUT', 'NO_TARGETS', 'UNREACHABLE', 'WIRED_LOG'];
+export const MONITOR_LOG_ORDER: string[] = [
+    'EXECUTION_CAP',
+    'DELAYED_EVENTS_CAP',
+    'EXECUTOR_OVERLOAD',
+    'MARKED_AS_HEAVY',
+    'KILLED',
+    'RECURSION_TIMEOUT',
+    'NO_TARGETS',
+    'UNREACHABLE',
+    'WIRED_LOG'
+];
 
 export const WIRED_MONITOR_ACTION_FETCH = 0;
 /** @public */

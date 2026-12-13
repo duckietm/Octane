@@ -1,7 +1,14 @@
 import { CreateLinkEvent, GetRoomEngine } from '@octane/renderer';
 import { FC, useEffect, useState } from 'react';
 import { FaCheck, FaSyncAlt } from 'react-icons/fa';
-import { cancelRoomObjectPlacement, CommitHandheldPlacement, getPlacingItemId, isRoomObjectPlacementActive, localizeWithFallback, ShowHandheldPlacementPreview } from '../../../../api';
+import {
+    CommitHandheldPlacement,
+    cancelRoomObjectPlacement,
+    getPlacingItemId,
+    isRoomObjectPlacementActive,
+    localizeWithFallback,
+    ShowHandheldPlacementPreview
+} from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld, useRoom } from '../../../../hooks';
@@ -77,13 +84,19 @@ export const HandheldPlacementBarView: FC<{}> = () => {
     return (
         <NativeTextTree>
             <div className="octane-handheld-placement" role="toolbar" aria-label={localizeWithFallback('octane.handheld.placement.title', 'Placing an item')}>
-                <p className="octane-handheld-placement__hint">{localizeWithFallback('octane.handheld.placement.hint', 'Drag or tap to move it, then place it.')}</p>
+                <p className="octane-handheld-placement__hint">
+                    {localizeWithFallback('octane.handheld.placement.hint', 'Drag or tap to move it, then place it.')}
+                </p>
                 <div className="octane-handheld-placement__actions">
                     {/* Placing goes on while more of the same item are left, so leaving it reads as "done", not as an error. */}
                     <BaseButton className="octane-handheld-placement__button is-done" onClick={cancel}>
                         {doneLabel}
                     </BaseButton>
-                    <BaseButton aria-label={rotateLabel} className="octane-handheld-placement__button is-rotate" onClick={() => GetRoomEngine().rotateActiveObjectPreview(true)}>
+                    <BaseButton
+                        aria-label={rotateLabel}
+                        className="octane-handheld-placement__button is-rotate"
+                        onClick={() => GetRoomEngine().rotateActiveObjectPreview(true)}
+                    >
                         <FaSyncAlt aria-hidden="true" />
                     </BaseButton>
                     <BaseButton aria-label={placeLabel} className="octane-handheld-placement__button is-place" onClick={place}>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resolveRoomSettingsSaveError, ROOM_SETTINGS_TAB_ACCESS, ROOM_SETTINGS_TAB_BASIC, ROOM_SETTINGS_TAB_CLUB_AND_CHAT } from './RoomSettingsSaveError';
+import { ROOM_SETTINGS_TAB_ACCESS, ROOM_SETTINGS_TAB_BASIC, ROOM_SETTINGS_TAB_CLUB_AND_CHAT, resolveRoomSettingsSaveError } from './RoomSettingsSaveError';
 
 describe('resolveRoomSettingsSaveError', () => {
     it('marks the room name when it is missing or has bad words', () => {

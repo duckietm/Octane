@@ -63,7 +63,10 @@ export const HandheldBadgeLeaderboardView: FC<HandheldBadgeLeaderboardViewProps>
                     <div className="octane-handheld-page__detail" data-testid="handheld-badge-leaderboard">
                         <div className="octane-handheld-page__scroll octane-handheld-leaderboard__scroll">
                             {state && (
-                                <div className={`octane-handheld-leaderboard__state${state.isError ? ' is-error' : ''}`} role={state.isError ? 'alert' : 'status'}>
+                                <div
+                                    className={`octane-handheld-leaderboard__state${state.isError ? ' is-error' : ''}`}
+                                    role={state.isError ? 'alert' : 'status'}
+                                >
                                     {state.text}
                                 </div>
                             )}

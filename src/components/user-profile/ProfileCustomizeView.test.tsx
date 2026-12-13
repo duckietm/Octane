@@ -157,7 +157,7 @@ describe('ProfileCustomizeView pose tab', () => {
         });
     });
 
-    it('shows the whole picture with the saved pose, today\'s look by default', async () => {
+    it("shows the whole picture with the saved pose, today's look by default", async () => {
         const preview = await openPose({ ...profile, figure: 'hd-180-1.ch-210-66', backgroundId: 4, standId: 5, overlayId: 6 });
 
         expect(preview.querySelector('.profile-background.background-4')).not.toBeNull();
@@ -209,7 +209,9 @@ describe('ProfileCustomizeView pose tab', () => {
     });
 
     it('draws the picker previews with the saved pose', async () => {
-        render(<ProfileCustomizeView userProfile={{ ...profile, avatarDirection: 4, avatarOffsetX: -5, avatarOffsetY: 3 } as never} onClose={() => undefined} />);
+        render(
+            <ProfileCustomizeView userProfile={{ ...profile, avatarDirection: 4, avatarOffsetX: -5, avatarOffsetY: 3 } as never} onClose={() => undefined} />
+        );
 
         fireEvent.click(screen.getByText('Picture'));
         await screen.findByRole('button', { name: 'Stand' });

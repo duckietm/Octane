@@ -1,10 +1,10 @@
 import { FC } from 'react';
 import { formatMentionTime, IMentionEntry, LocalizeText, localizeWithFallback, MentionType } from '../../api';
 import { LayoutAvatarImageView } from '../../common';
-import { MentionMessageView } from './MentionMessageView';
 import { BaseButton } from '../../common/BaseButton';
-import { Hint } from '../../common/Tooltip';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { Hint } from '../../common/Tooltip';
+import { MentionMessageView } from './MentionMessageView';
 
 interface MentionRowViewProps {
     mention: IMentionEntry;

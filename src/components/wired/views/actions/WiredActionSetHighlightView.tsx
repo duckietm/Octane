@@ -1,6 +1,10 @@
 import { FC, useEffect, useMemo, useRef, useState } from 'react';
 import { GetConfigurationList, LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
+import { Select } from '../../../../common/Select';
+import { ToggleButton } from '../../../../common/ToggleButton';
 import { useNotificationActions, useWired } from '../../../../hooks';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
@@ -8,37 +12,33 @@ import {
     normalizeWiredActionSetHighlight,
     serializeWiredActionSetHighlight,
     snapWiredHighlightStrength,
+    WIRED_HIGHLIGHT_ANIMATION_STEADY,
     WIRED_HIGHLIGHT_AUDIENCE_EVERYONE,
     WIRED_HIGHLIGHT_AUDIENCE_SOURCE_USERS,
     WIRED_HIGHLIGHT_COLOR_TINT,
     WIRED_HIGHLIGHT_COLORS,
     WIRED_HIGHLIGHT_SELECTED_FURNI_SOURCE,
     WIRED_HIGHLIGHT_TYPES,
-    WIRED_HIGHLIGHT_ANIMATION_STEADY,
+    WiredActionSetHighlightState,
     wiredHighlightAnimations,
     wiredHighlightDarkenLevels,
     wiredHighlightHasColor,
-    wiredHighlightStrengthOptions,
-    WiredActionSetHighlightState
+    wiredHighlightStrengthOptions
 } from './WiredActionSetHighlightState';
-import { ToggleButton } from '../../../../common/ToggleButton';
-import { Radio } from '../../../../common/Radio';
-import { Select } from '../../../../common/Select';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const TYPE_FALLBACKS = ['Outline', 'Soft glow', 'Darken', 'Colour tint', 'Brighten', 'Neon aura'];
 const EASING_FALLBACKS = ['Instant', 'Linear', 'Ease in', 'Ease out', 'Ease in and out'];
 
-const hexColor = (color: number) => `#${(color & 0xFFFFFF).toString(16).padStart(6, '0')}`;
+const hexColor = (color: number) => `#${(color & 0xffffff).toString(16).padStart(6, '0')}`;
 
 /** Official set furni highlight (62): audience, type, strength, colour, animation and easing, on furni or users. */
 export const WiredActionSetHighlightView: FC<{}> = () => {
-    const { trigger = null, setFurniIds = null, setIntParams = null, setSourceTypes = null } = useWired(
-        'trigger',
-        'setFurniIds',
-        'setIntParams',
-        'setSourceTypes'
-    );
+    const {
+        trigger = null,
+        setFurniIds = null,
+        setIntParams = null,
+        setSourceTypes = null
+    } = useWired('trigger', 'setFurniIds', 'setIntParams', 'setSourceTypes');
     const { simpleAlert = null } = useNotificationActions();
     const darkenLevels = useMemo(() => wiredHighlightDarkenLevels(GetConfigurationList('wired.furni_highlight.darken_levels')), []);
     const read = () => normalizeWiredActionSetHighlight(trigger?.intData, trigger?.furniSourceTypes, trigger?.userSourceTypes, darkenLevels);
@@ -59,7 +59,10 @@ export const WiredActionSetHighlightView: FC<{}> = () => {
         if (audience === WIRED_HIGHLIGHT_AUDIENCE_EVERYONE && !everyoneInfoShown.current && simpleAlert) {
             everyoneInfoShown.current = true;
             simpleAlert(
-                localizeWithFallback('wiredfurni.params.furni_visualization.audience.everyone_info.body', 'Stack this effect with "When a user enters the room" to keep it after re-entering.'),
+                localizeWithFallback(
+                    'wiredfurni.params.furni_visualization.audience.everyone_info.body',
+                    'Stack this effect with "When a user enters the room" to keep it after re-entering.'
+                ),
                 null,
                 null,
                 null,
@@ -107,7 +110,9 @@ export const WiredActionSetHighlightView: FC<{}> = () => {
         <NativeTextTree>
             <WiredActionBaseView
                 hasSpecialInput={true}
-                requiresFurni={state.targetUsers ? WiredFurniType.STUFF_SELECTION_OPTION_NONE : WiredFurniType.STUFF_SELECTION_OPTION_BY_ID_BY_TYPE_OR_FROM_CONTEXT}
+                requiresFurni={
+                    state.targetUsers ? WiredFurniType.STUFF_SELECTION_OPTION_NONE : WiredFurniType.STUFF_SELECTION_OPTION_BY_ID_BY_TYPE_OR_FROM_CONTEXT
+                }
                 save={save}
                 footerCollapsible={false}
                 footer={
@@ -124,7 +129,12 @@ export const WiredActionSetHighlightView: FC<{}> = () => {
                             </label>
                         </div>
                         {state.targetUsers ? (
-                            <WiredSourcesSelector showUsers={true} userSlot={1} userSource={state.targetUserSource} onChangeUsers={(targetUserSource) => update({ targetUserSource })} />
+                            <WiredSourcesSelector
+                                showUsers={true}
+                                userSlot={1}
+                                userSource={state.targetUserSource}
+                                onChangeUsers={(targetUserSource) => update({ targetUserSource })}
+                            />
                         ) : (
                             <WiredSourcesSelector showFurni={true} furniSource={state.furniSource} onChangeFurni={(furniSource) => update({ furniSource })} />
                         )}
@@ -142,26 +152,47 @@ export const WiredActionSetHighlightView: FC<{}> = () => {
                 <div className="flex flex-col gap-1">
                     <Text bold>{localizeWithFallback('wiredfurni.params.furni_visualization.audience', 'Who should see the effect?')}</Text>
                     <Select className="form-select form-select-sm" value={state.audience} onChange={(event) => changeAudience(Number(event.target.value))}>
-                        <option value={WIRED_HIGHLIGHT_AUDIENCE_SOURCE_USERS}>{localizeWithFallback('wiredfurni.params.furni_visualization.audience.selected_users', 'Selected users')}</option>
-                        <option value={WIRED_HIGHLIGHT_AUDIENCE_EVERYONE}>{localizeWithFallback('wiredfurni.params.furni_visualization.audience.everyone', 'Everyone, also users who enter later')}</option>
+                        <option value={WIRED_HIGHLIGHT_AUDIENCE_SOURCE_USERS}>
+                            {localizeWithFallback('wiredfurni.params.furni_visualization.audience.selected_users', 'Selected users')}
+                        </option>
+                        <option value={WIRED_HIGHLIGHT_AUDIENCE_EVERYONE}>
+                            {localizeWithFallback('wiredfurni.params.furni_visualization.audience.everyone', 'Everyone, also users who enter later')}
+                        </option>
                     </Select>
                 </div>
 
                 <div className="flex flex-col gap-1">
                     <Text bold>{localizeWithFallback('wiredfurni.params.set_furni_highlight.type', 'Highlight type:')}</Text>
-                    <Select aria-label={localizeWithFallback('octane.wired.highlight_type', 'highlight type')} className="form-select form-select-sm" value={state.highlightType} onChange={(event) => changeType(Number(event.target.value))}>
+                    <Select
+                        aria-label={localizeWithFallback('octane.wired.highlight_type', 'highlight type')}
+                        className="form-select form-select-sm"
+                        value={state.highlightType}
+                        onChange={(event) => changeType(Number(event.target.value))}
+                    >
                         {WIRED_HIGHLIGHT_TYPES.map((type) => (
                             <option key={type} value={type}>
                                 {localizeWithFallback(`wiredfurni.params.set_furni_highlight.type.${type}`, TYPE_FALLBACKS[type])}
                             </option>
                         ))}
                     </Select>
-                    {showWarning && <Text small variant="danger">{localizeWithFallback('wiredfurni.params.set_furni_highlight.normal_furni_warning', 'This highlight type does not work on items outside Builders Club.')}</Text>}
+                    {showWarning && (
+                        <Text small variant="danger">
+                            {localizeWithFallback(
+                                'wiredfurni.params.set_furni_highlight.normal_furni_warning',
+                                'This highlight type does not work on items outside Builders Club.'
+                            )}
+                        </Text>
+                    )}
                 </div>
 
                 <div className="flex flex-col gap-1">
                     <Text bold>{localizeWithFallback('wiredfurni.params.set_furni_highlight.strength', 'Strength:')}</Text>
-                    <Select aria-label={localizeWithFallback('octane.wired.highlight_strength', 'highlight strength')} className="form-select form-select-sm" value={state.strength} onChange={(event) => update({ strength: Number(event.target.value) })}>
+                    <Select
+                        aria-label={localizeWithFallback('octane.wired.highlight_strength', 'highlight strength')}
+                        className="form-select form-select-sm"
+                        value={state.strength}
+                        onChange={(event) => update({ strength: Number(event.target.value) })}
+                    >
                         {strengthOptions.map((option) => (
                             <option key={option.value} value={option.value}>
                                 {strengthLabel(option.level)}
@@ -189,7 +220,12 @@ export const WiredActionSetHighlightView: FC<{}> = () => {
 
                 <div className="flex flex-col gap-1">
                     <Text bold>{localizeWithFallback('wiredfurni.params.set_furni_highlight.animation', 'Animation:')}</Text>
-                    <Select aria-label={localizeWithFallback('octane.wired.highlight_animation', 'highlight animation')} className="form-select form-select-sm" value={state.animation} onChange={(event) => update({ animation: Number(event.target.value) })}>
+                    <Select
+                        aria-label={localizeWithFallback('octane.wired.highlight_animation', 'highlight animation')}
+                        className="form-select form-select-sm"
+                        value={state.animation}
+                        onChange={(event) => update({ animation: Number(event.target.value) })}
+                    >
                         {wiredHighlightAnimations(state.highlightType).map((animation) => (
                             <option key={animation} value={animation}>
                                 {localizeWithFallback(`wiredfurni.params.set_furni_highlight.animation.${animation}`, animation === 0 ? 'Steady' : 'Pulse')}
@@ -200,7 +236,12 @@ export const WiredActionSetHighlightView: FC<{}> = () => {
 
                 <div className={`flex flex-col gap-1 ${state.animation === WIRED_HIGHLIGHT_ANIMATION_STEADY ? '' : 'opacity-50 pointer-events-none'}`}>
                     <Text bold>{localizeWithFallback('wiredfurni.params.set_furni_highlight.easing', 'Transition:')}</Text>
-                    <Select aria-label={localizeWithFallback('octane.wired.highlight_easing', 'highlight easing')} className="form-select form-select-sm" value={state.easing} onChange={(event) => update({ easing: Number(event.target.value) })}>
+                    <Select
+                        aria-label={localizeWithFallback('octane.wired.highlight_easing', 'highlight easing')}
+                        className="form-select form-select-sm"
+                        value={state.easing}
+                        onChange={(event) => update({ easing: Number(event.target.value) })}
+                    >
                         {EASING_FALLBACKS.map((fallback, value) => (
                             <option key={value} value={value}>
                                 {localizeWithFallback(`wiredfurni.params.set_furni_highlight.easing.${value}`, fallback)}
