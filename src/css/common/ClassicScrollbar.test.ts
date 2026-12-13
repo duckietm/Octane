@@ -4,6 +4,9 @@ import { describe, expect, it } from 'vitest';
 
 describe('interface scrollbar theme', () => {
     const cssRoot = join(process.cwd(), 'src');
+    // The scans below read every stylesheet under src: a few hundred milliseconds alone, several seconds when the
+    // full suite keeps every worker and the disk busy, so they get more than the default 5 s.
+    const SCAN_TIMEOUT_MS = 30_000;
 
     const cssFiles = (directory: string): string[] =>
         readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -41,47 +44,55 @@ describe('interface scrollbar theme', () => {
         expect(skin).not.toContain('::-webkit-scrollbar');
     });
 
-    it('is the only stylesheet that visually themes native scrollbars', () => {
-        const themePath = join(cssRoot, 'css/common/ClassicScrollbar.css');
-        const competingFiles = cssFiles(cssRoot)
-            .filter((path) => path !== themePath)
-            .filter((path) => {
-                const css = readFileSync(path, 'utf8');
-                const webkitRules = [...css.matchAll(/::\-webkit-scrollbar[^\{]*\{([^}]*)\}/g)];
-                const hasVisibleWebkitTheme = webkitRules.some(([, declarations]) => {
-                    const normalized = declarations.replace(/\/\*[\s\S]*?\*\//g, '').trim();
+    it(
+        'is the only stylesheet that visually themes native scrollbars',
+        () => {
+            const themePath = join(cssRoot, 'css/common/ClassicScrollbar.css');
+            const competingFiles = cssFiles(cssRoot)
+                .filter((path) => path !== themePath)
+                .filter((path) => {
+                    const css = readFileSync(path, 'utf8');
+                    const webkitRules = [...css.matchAll(/::\-webkit-scrollbar[^\{]*\{([^}]*)\}/g)];
+                    const hasVisibleWebkitTheme = webkitRules.some(([, declarations]) => {
+                        const normalized = declarations.replace(/\/\*[\s\S]*?\*\//g, '').trim();
 
-                    if (/display\s*:\s*none/i.test(normalized)) return false;
-                    if (/(?:width|height)\s*:\s*0(?:px|rem|em|%)?\b/i.test(normalized)) return false;
+                        if (/display\s*:\s*none/i.test(normalized)) return false;
+                        if (/(?:width|height)\s*:\s*0(?:px|rem|em|%)?\b/i.test(normalized)) return false;
 
-                    return /(?:background|border|box-shadow|width|height)\s*:/i.test(normalized);
-                });
-                const hasVisibleFirefoxTheme = /scrollbar-color\s*:|scrollbar-width\s*:\s*(?:auto|thin)/i.test(css);
+                        return /(?:background|border|box-shadow|width|height)\s*:/i.test(normalized);
+                    });
+                    const hasVisibleFirefoxTheme = /scrollbar-color\s*:|scrollbar-width\s*:\s*(?:auto|thin)/i.test(css);
 
-                return hasVisibleWebkitTheme || hasVisibleFirefoxTheme;
-            })
-            .map((path) => path.slice(cssRoot.length + 1).replaceAll('\\', '/'));
+                    return hasVisibleWebkitTheme || hasVisibleFirefoxTheme;
+                })
+                .map((path) => path.slice(cssRoot.length + 1).replaceAll('\\', '/'));
 
-        expect(competingFiles).toEqual([]);
-    });
+            expect(competingFiles).toEqual([]);
+        },
+        SCAN_TIMEOUT_MS
+    );
 
-    it('keeps hidden-scrollbar exceptions centralized and limited to custom controls', () => {
-        const allowedFiles = new Set(['css/common/ClassicScrollbar.css', 'css/toolbar/ToolBar.css']);
-        const filesWithHiddenNativeScrollbars = cssFiles(cssRoot)
-            .filter((path) => {
-                const relativePath = path.slice(cssRoot.length + 1).replaceAll('\\', '/');
-                if (allowedFiles.has(relativePath)) return false;
+    it(
+        'keeps hidden-scrollbar exceptions centralized and limited to custom controls',
+        () => {
+            const allowedFiles = new Set(['css/common/ClassicScrollbar.css', 'css/toolbar/ToolBar.css']);
+            const filesWithHiddenNativeScrollbars = cssFiles(cssRoot)
+                .filter((path) => {
+                    const relativePath = path.slice(cssRoot.length + 1).replaceAll('\\', '/');
+                    if (allowedFiles.has(relativePath)) return false;
 
-                const css = readFileSync(path, 'utf8');
-                const hidesFirefoxScrollbar = /scrollbar-width\s*:\s*none/i.test(css);
-                const hidesWebkitScrollbar = [...css.matchAll(/::\-webkit-scrollbar[^\{]*\{([^}]*)\}/g)].some(([, declarations]) =>
-                    /display\s*:\s*none|(?:width|height)\s*:\s*0(?:px|rem|em|%)?\b/i.test(declarations)
-                );
+                    const css = readFileSync(path, 'utf8');
+                    const hidesFirefoxScrollbar = /scrollbar-width\s*:\s*none/i.test(css);
+                    const hidesWebkitScrollbar = [...css.matchAll(/::\-webkit-scrollbar[^\{]*\{([^}]*)\}/g)].some(([, declarations]) =>
+                        /display\s*:\s*none|(?:width|height)\s*:\s*0(?:px|rem|em|%)?\b/i.test(declarations)
+                    );
 
-                return hidesFirefoxScrollbar || hidesWebkitScrollbar;
-            })
-            .map((path) => path.slice(cssRoot.length + 1).replaceAll('\\', '/'));
+                    return hidesFirefoxScrollbar || hidesWebkitScrollbar;
+                })
+                .map((path) => path.slice(cssRoot.length + 1).replaceAll('\\', '/'));
 
-        expect(filesWithHiddenNativeScrollbars).toEqual([]);
-    });
+            expect(filesWithHiddenNativeScrollbars).toEqual([]);
+        },
+        SCAN_TIMEOUT_MS
+    );
 });
