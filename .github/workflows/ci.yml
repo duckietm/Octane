@@ -32,6 +32,39 @@ env:
   UPSTREAM_RENDERER_REPO: 'duckietm/Octane-Renderer'
 
 jobs:
+  # Biome only on the files a pull request changes: the rest of src/ is not formatted yet, and a one-off
+  # reformat would conflict with every open branch. A touched file is formatted, import-sorted and linted
+  # as a whole, so the clean part grows with each change. Locally:
+  #   yarn biome check --write --changed --since=origin/Dev
+  biome:
+    name: Biome (changed files)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Octane
+        uses: actions/checkout@v7
+        with:
+          # The base branch must be present for --since to find what the pull request changed.
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Install client deps
+        env:
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
+        run: corepack yarn install --immutable
+
+      - name: Biome on the changed files
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: corepack yarn biome ci --changed --since="origin/$BASE_REF" --no-errors-on-unmatched
+
   check:
     name: Type check + tests
     runs-on: ubuntu-latest
