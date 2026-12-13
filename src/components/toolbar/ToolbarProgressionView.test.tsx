@@ -21,6 +21,7 @@ vi.mock('@octane/renderer', () => ({
 
 vi.mock('../../api', () => ({
     GetConfigurationValue: (key: string, fallback: unknown) => (mocks.config.has(key) ? mocks.config.get(key) : fallback),
+    GetRenamedSwitch: (key: string, oldKey: string, fallback = true) => (mocks.config.has(key) ? mocks.config.get(key) : mocks.config.has(oldKey) ? !mocks.config.get(oldKey) : fallback),
     getRewardTrackClaimableCount: (tracks: { id: string; claimablePrizeCount: number }[], trackId: string) =>
         tracks.find((track) => track.id === trackId)?.claimablePrizeCount ?? 0,
     localizeWithFallback: (_key: string, fallback: string) => fallback
@@ -80,8 +81,8 @@ describe('ToolbarProgressionView (prog_menu_view)', () => {
         expect(setExpanded).toHaveBeenCalledWith(false);
     });
 
-    it('follows toolbar.hide.quests and dailytasks.enabled like the official menu', () => {
-        mocks.config.set('toolbar.hide.quests', true);
+    it('follows toolbar.quests.enabled and dailytasks.enabled like the official menu', () => {
+        mocks.config.set('toolbar.quests.enabled', false);
         mocks.config.set('dailytasks.enabled', false);
         renderMenu();
 

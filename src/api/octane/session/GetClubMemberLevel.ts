@@ -1,8 +1,8 @@
 import { GetSessionDataManager, HabboClubLevelEnum } from '@octane/renderer';
-import { GetConfigurationValue } from '../GetConfigurationValue';
+import { GetRenamedSwitch } from '../GetConfigurationValue';
 
 export function GetClubMemberLevel(): number {
-    if (GetConfigurationValue<boolean>('hc.disabled', false)) return HabboClubLevelEnum.VIP;
+    if (!GetRenamedSwitch('hc.enabled', 'hc.disabled')) return HabboClubLevelEnum.VIP;
 
     return GetSessionDataManager().clubLevel;
 }

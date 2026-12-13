@@ -50,6 +50,7 @@ vi.mock('../../../api', async () => {
         SendMessageComposer: (composer: { constructor: { name: string }; args: unknown[] }) => h.sent.push(composer),
         CreateLinkEvent: (link: string) => h.links.push(link),
         GetClubMemberLevel: () => 1,
+        GetRenamedSwitch: (_key: string, _oldKey: string, fallback = true) => fallback,
         GetConfigurationValue: (key: string, fallback: unknown) =>
             key === 'navigator.room.models'
                 ? [

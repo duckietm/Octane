@@ -48,6 +48,7 @@ vi.mock('../../api', async (importOriginal) => ({
     CreateLinkEvent: mocks.createLinkEvent,
     GetClubMemberLevel: () => mocks.clubLevel,
     GetConfigurationValue: (_key: string, fallback: unknown) => fallback,
+    GetRenamedSwitch: (_key: string, _oldKey: string, fallback = true) => fallback,
     LocalizeText: (key: string) => key,
     SendMessageComposer: mocks.send,
     localizeWithFallback: (_key: string, fallback: string) => fallback

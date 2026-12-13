@@ -9,12 +9,12 @@ import {
 } from '@octane/renderer';
 import { useEffect, useMemo, useState } from 'react';
 import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
-import { CloneObject, ClubStatus, GetConfigurationValue, IPurse, PlaySound, Purse, SendMessageComposer, SoundNames } from '../../api';
+import { CloneObject, ClubStatus, GetRenamedSwitch, IPurse, PlaySound, Purse, SendMessageComposer, SoundNames } from '../../api';
 import { useMessageEvent } from '../events';
 
 const usePurseState = () => {
     const [purse, setPurse] = useState<IPurse>(new Purse());
-    const hcDisabled = useMemo(() => GetConfigurationValue<boolean>('hc.disabled', false), []);
+    const hcDisabled = useMemo(() => !GetRenamedSwitch('hc.enabled', 'hc.disabled'), []);
 
     const clubStatus = useMemo(() => {
         if (hcDisabled || purse.clubDays > 0) return ClubStatus.ACTIVE;

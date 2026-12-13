@@ -34,7 +34,7 @@ vi.mock('../../../api', () => ({
     GetCameraEffectDataJson: mocks.getCameraEffectDataJson,
     GetCameraRenderMode: () => mocks.renderMode,
     GetConfigurationValue: (_key: string, fallback: unknown) => fallback,
-    GetOptionalConfigurationValue: (_key: string, fallback: unknown) => fallback,
+    GetRenamedSwitch: (_key: string, _oldKey: string, fallback = true) => fallback,
     LocalizeText: (key: string) => key,
     OpenUrl: vi.fn(),
     SendMessageComposer: mocks.sendMessageComposer

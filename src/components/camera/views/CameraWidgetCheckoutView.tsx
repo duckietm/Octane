@@ -22,7 +22,7 @@ import {
     GetCameraEffectDataJson,
     GetCameraRenderMode,
     GetConfigurationValue,
-    GetOptionalConfigurationValue,
+    GetRenamedSwitch,
     getPublishedPhotoUrl,
     LocalizeText,
     OpenUrl,
@@ -90,11 +90,7 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
     // On a phone the same state and actions are shown by HandheldCameraCheckoutView.
     const isHandheld = useIsHandheld();
 
-    const publishDisabled = useMemo(
-        // camera.publish.disabled is the older, inverted name of camera.photo.publishing.enabled.
-        () => GetOptionalConfigurationValue<boolean>('camera.publish.disabled', false) || !GetConfigurationValue<boolean>('camera.photo.publishing.enabled', true),
-        []
-    );
+    const publishDisabled = useMemo(() => !GetRenamedSwitch('camera.photo.publishing.enabled', 'camera.publish.disabled'), []);
     const competitionEnabled = useMemo(() => GetConfigurationValue<boolean>('camera.competition.enabled', false), []);
     const spendingDisclaimerEnabled = useMemo(() => GetConfigurationValue<boolean>('disclaimer.credit_spending.enabled', false), []);
     const [disclaimerAccepted, setDisclaimerAccepted] = useState(!spendingDisclaimerEnabled);

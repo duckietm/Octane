@@ -1,6 +1,6 @@
 import { CatalogPagesListEvent, MarkCatalogNewAdditionsPageOpenedComposer } from '@octane/renderer';
 import { useEffect } from 'react';
-import { CatalogType, GetConfigurationValue, SendMessageComposer } from '../../api';
+import { CatalogType, GetConfigurationValue, GetRenamedSwitch, SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';
 import { CATALOG_PAGE_NEW_ADDITIONS, resolveNewAdditionsOnOpen, useCatalogNewAdditionsStore } from './catalogNewAdditionsStore';
 import { useCatalogStore } from './catalogStore';
@@ -37,7 +37,7 @@ export const useCatalogNewAdditions = (isVisible: boolean, currentType: string, 
             available,
             hasTarget: !!catalog.pendingRequest || catalog.pageId > -1 || !!catalog.pageOverride,
             notificationEnabled: isNewAdditionsNotificationEnabled(),
-            openDisabled: GetConfigurationValue<boolean>('catalog.new.additions.page.open.disabled', false)
+            openDisabled: !GetRenamedSwitch('catalog.new.additions.page.open.enabled', 'catalog.new.additions.page.open.disabled')
         });
 
         if (!result.mark) return;

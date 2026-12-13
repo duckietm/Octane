@@ -5,6 +5,7 @@ import {
     ChatStyleConfigEntry,
     GetClubMemberLevel,
     GetConfigurationValue,
+    GetRenamedConfigurationValue,
     HasSessionPermission,
     resolveServerLength,
     LocalizeText,
@@ -322,7 +323,7 @@ export const ChatInputView: FC<{}> = (props) => {
                 // SessionDataManager.hasSecurity(rank) is securityLevel >= rank.
                 hasSecurity: (rank) => securityLevel >= rank,
                 canUseSystemStyles: HasSessionPermission('acc_anychatcolor', SecurityLevel.MODERATOR),
-                disabledStyleIds: GetConfigurationValue<number[]>('chat.styles.disabled') ?? [],
+                disabledStyleIds: GetRenamedConfigurationValue<number[]>('chat.styles.excluded', 'chat.styles.disabled') ?? [],
                 isClubMember: GetClubMemberLevel() >= HabboClubLevelEnum.CLUB,
                 isAmbassador,
                 ownedPurchasableStyleIds
