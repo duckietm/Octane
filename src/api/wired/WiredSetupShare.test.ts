@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('../utils/localizeWithFallback', () => ({
-    localizeWithFallback: (key: string, fallback: string) => (key === 'wiredmenu.share.import.reason.tile' ? 'Deze tegel bestaat niet in deze kamer.' : fallback)
+    localizeWithFallback: (key: string, fallback: string) =>
+        key === 'wiredmenu.share.import.reason.tile' ? 'Deze tegel bestaat niet in deze kamer.' : fallback
 }));
 
 import {

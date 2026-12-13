@@ -2,8 +2,8 @@ import { AddLinkEventTracker, GetSessionDataManager, ILinkEventTracker, PrivateM
 import { FC, useEffect, useState } from 'react';
 import { GetImageIconUrlForProduct, localizeWithFallback, NotificationAlertType } from '../../../../api';
 import { BaseButton, LayoutImage, Select, ToggleButton } from '../../../../common';
-import { SuggestInput } from '../../../../common/SuggestInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { SuggestInput } from '../../../../common/SuggestInput';
 import {
     PRIVATE_OFFER_FRIEND_SUGGESTIONS,
     PrivateOfferSort,

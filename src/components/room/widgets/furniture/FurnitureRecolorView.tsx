@@ -1,4 +1,12 @@
-import { ColorConverter, GetRoomEngine, GetSessionDataManager, IRoomObject, RecolorFurniComposer, RoomObjectCategory, RoomObjectVariable } from '@octane/renderer';
+import {
+    ColorConverter,
+    GetRoomEngine,
+    GetSessionDataManager,
+    IRoomObject,
+    RecolorFurniComposer,
+    RoomObjectCategory,
+    RoomObjectVariable
+} from '@octane/renderer';
 import { FC, useEffect, useState } from 'react';
 import { FaArrowRight } from 'react-icons/fa';
 import {
@@ -15,11 +23,11 @@ import {
     SendMessageComposer
 } from '../../../../api';
 import { Button, LayoutColorSwatchView, LayoutFurniImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
-import { useFurnitureRecolorWidget } from '../../../../hooks';
 import { Select } from '../../../../common/Select';
+import { useFurnitureRecolorWidget } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsCAir.css';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldRecolorView } from './handheld/HandheldFurniBoxViews';
 
@@ -27,8 +35,7 @@ const WHITE = 0xffffff;
 
 const SCOPE_FALLBACKS = ['Only this furni', 'Furni with the same color', 'Furni of the same type', 'Furni of the same type and color'];
 
-const classNameOf = (object: IRoomObject): string =>
-{
+const classNameOf = (object: IRoomObject): string => {
     const typeId = object?.model?.getValue<number>(RoomObjectVariable.FURNITURE_TYPE_ID) ?? 0;
 
     return typeId > 0 ? (GetSessionDataManager().getFloorItemData(typeId)?.className ?? null) : null;
@@ -40,16 +47,14 @@ const recolorOf = (object: IRoomObject): number => recolorOfData(object?.model?.
  * The official recolour window for recolourable Builders Club furni: the furni's palette, the colours
  * already used in the room, and which furni the colour goes to.
  */
-export const FurnitureRecolorView: FC = () =>
-{
+export const FurnitureRecolorView: FC = () => {
     const { objectId = -1, close = null } = useFurnitureRecolorWidget();
     const [, setTick] = useState(0);
     const [selected, setSelected] = useState(NO_RECOLOR);
     const [scope, setScope] = useState(RECOLOR_SCOPE_THIS);
     const isHandheld = useIsHandheld();
 
-    useEffect(() =>
-    {
+    useEffect(() => {
         setSelected(NO_RECOLOR);
 
         if (objectId === -1) return;
@@ -89,8 +94,7 @@ export const FurnitureRecolorView: FC = () =>
             />
         ));
 
-    const apply = () =>
-    {
+    const apply = () => {
         if (target === NO_RECOLOR) return;
 
         const [red, green, blue] = recolorChannels(target);
@@ -133,7 +137,12 @@ export const FurnitureRecolorView: FC = () =>
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} className="octane-furni-recolor" theme="primary-slim">
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+                className="octane-furni-recolor"
+                theme="primary-slim"
+            >
                 <OctaneCardHeaderView headerText={localizeWithFallback('furniture.recolor.title', 'Recolor furniture')} onCloseClick={close} />
                 <OctaneCardContentView gap={2}>
                     <Text bold small>

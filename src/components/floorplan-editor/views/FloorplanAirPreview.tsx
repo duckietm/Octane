@@ -14,11 +14,11 @@ import tileB from '../../../assets/images/floorplaneditor/preview/tile_preview_b
 import tileC from '../../../assets/images/floorplaneditor/preview/tile_preview_c.png';
 import tileD from '../../../assets/images/floorplaneditor/preview/tile_preview_d.png';
 import tileE from '../../../assets/images/floorplaneditor/preview/tile_preview_e.png';
-import tileF from '../../../assets/images/floorplaneditor/preview/tile_preview_f.png';
 import tileEntry from '../../../assets/images/floorplaneditor/preview/tile_preview_entry.png';
+import tileF from '../../../assets/images/floorplaneditor/preview/tile_preview_f.png';
+import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { layoutAirPreview } from '../state/airPreview';
 import { FloorplanState } from '../state/types';
-import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 
 /** AIR's preview tiles in picture order: the 16 neighbour masks, then the door. */
 const TILE_SOURCES = [tile0, tile1, tile2, tile3, tile4, tile5, tile6, tile7, tile8, tile9, tileA, tileB, tileC, tileD, tileE, tileF, tileEntry];

@@ -197,4 +197,5 @@ export const countRewardTrackUnclaimed = <T extends RewardTrackLayoutPrize>(
 };
 
 /** A task / level mini bar: `progress` width in px (rounded like RewardTrackProgressBarViewBase.render()). */
-export const getRewardTrackMiniBarWidth = (ratio: number, width: number): number => Math.max(0, Math.min(width, Math.round(width * Math.max(0, Math.min(1, ratio)))));
+export const getRewardTrackMiniBarWidth = (ratio: number, width: number): number =>
+    Math.max(0, Math.min(width, Math.round(width * Math.max(0, Math.min(1, ratio)))));

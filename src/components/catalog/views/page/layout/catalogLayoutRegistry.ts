@@ -131,5 +131,4 @@ export const isCatalogStudioLayoutCode = (value: string): value is CatalogStudio
 
 const READ_ONLY_ADMIN_LAYOUTS = new Set<string>(['recent_purchases']);
 
-export const isReadOnlyCatalogAdminLayout = (layout: string | null | undefined): boolean =>
-    typeof layout === 'string' && READ_ONLY_ADMIN_LAYOUTS.has(layout);
+export const isReadOnlyCatalogAdminLayout = (layout: string | null | undefined): boolean => typeof layout === 'string' && READ_ONLY_ADMIN_LAYOUTS.has(layout);

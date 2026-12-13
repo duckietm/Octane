@@ -1,15 +1,20 @@
-import { AddLinkEventTracker, Game2GetAccountGameStatusMessageComposer, GetGameStatusMessageComposer, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
+import {
+    AddLinkEventTracker,
+    Game2GetAccountGameStatusMessageComposer,
+    GetGameStatusMessageComposer,
+    ILinkEventTracker,
+    RemoveLinkEventTracker
+} from '@octane/renderer';
 import { useEffect } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../api';
+import { BaseButton } from '../../common/BaseButton';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useGameCenter } from '../../hooks';
 import { GameStageView } from './views/GameStageView';
 import { GameTileView } from './views/GameTileView';
 import { SnowWarInstructionsView } from './views/snowwar/SnowWarInstructionsView';
-import { BaseButton } from '../../common/BaseButton';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 
-const localizeWithFallback = (key: string, fallback: string) =>
-{
+const localizeWithFallback = (key: string, fallback: string) => {
     const text = LocalizeText(key);
     return text && text !== key ? text : fallback;
 };
@@ -64,15 +69,19 @@ export const GameCenterView = () => {
             <div className="game-center-main">
                 <div className="game-center-header">
                     <div className="game-center-header__title">{localizeWithFallback('gamecenter.game_list_title', 'Choose a game')}</div>
-                    <BaseButton className="game-center-header__close" type="button" onClick={() => setIsVisible(false)}>&times;</BaseButton>
+                    <BaseButton className="game-center-header__close" type="button" onClick={() => setIsVisible(false)}>
+                        &times;
+                    </BaseButton>
                 </div>
-                {instructionsOpen
-                    ? <SnowWarInstructionsView />
-                    : (
-                        <div className="game-tile-grid">
-                            {games.map((game) => <GameTileView key={game.gameId} game={game} />)}
-                        </div>
-                    )}
+                {instructionsOpen ? (
+                    <SnowWarInstructionsView />
+                ) : (
+                    <div className="game-tile-grid">
+                        {games.map((game) => (
+                            <GameTileView key={game.gameId} game={game} />
+                        ))}
+                    </div>
+                )}
                 <GameStageView />
             </div>
         </NativeTextTree>

@@ -3,16 +3,26 @@ import { FC, MouseEvent, PointerEvent, ReactNode, useCallback, useEffect, useLay
 import { GetDiskColor, localizeWithFallback } from '../../api';
 import { GetTraxCartridgeUrl } from '../../assets/images/trax';
 import { Button, Column, Flex, LayoutCurrencyIcon, Text } from '../../common';
-import { useNotificationActions, useOctaneEvent, usePurse, useTraxEditor, useTraxSongRequests } from '../../hooks';
-import { OctaneCard, OctaneInput } from '../../layout';
-import { CreateEmptyChannels, ITraxPlacement, ParseTraxSong, SerializeTraxSong, TRAX_CHANNEL_COUNT, TRAX_DEFAULT_UNITS, TRAX_MAX_UNITS, TRAX_MIN_UNITS, TraxChannels } from './TraxSongData';
-import { GetTraxSampleId, GetTraxSoundSetForSample, TraxSoundSets } from './TraxSoundSets';
 import { BaseButton } from '../../common/BaseButton';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../common/ToggleButton';
 import { Hint } from '../../common/Tooltip';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { useNotificationActions, useOctaneEvent, usePurse, useTraxEditor, useTraxSongRequests } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { OctaneCard, OctaneInput } from '../../layout';
 import { HANDHELD_TRAX_CELL_WIDTH, HandheldTraxEditorView } from './HandheldTraxEditorView';
+import {
+    CreateEmptyChannels,
+    ITraxPlacement,
+    ParseTraxSong,
+    SerializeTraxSong,
+    TRAX_CHANNEL_COUNT,
+    TRAX_DEFAULT_UNITS,
+    TRAX_MAX_UNITS,
+    TRAX_MIN_UNITS,
+    TraxChannels
+} from './TraxSongData';
+import { GetTraxSampleId, GetTraxSoundSetForSample, TraxSoundSets } from './TraxSoundSets';
 
 const CELL_WIDTH = 22;
 const CARTRIDGES_PER_PAGE = 8;
@@ -40,30 +50,29 @@ interface MachineButtonProps {
 
 const MachineButton: FC<MachineButtonProps> = ({ title = undefined, disabled = false, accent = undefined, onClick, children = null }) => (
     <NativeTextTree>
-        <Hint content={title}><BaseButton
-            disabled={disabled}
-            onClick={onClick}
-            className="flex h-9 w-10 shrink-0 items-center justify-center rounded-[5px] border font-bold"
-            style={{
-                cursor: disabled ? 'default' : 'pointer',
-                opacity: disabled ? 0.35 : 1,
-                color: '#ffffff',
-                fontSize: 15,
-                borderColor: 'rgba(0, 0, 0, 0.55)',
-                background: accent
-                    ? `linear-gradient(rgba(255, 255, 255, 0.22), rgba(0, 0, 0, 0.25)), ${accent}`
-                    : 'linear-gradient(#66798a, #46545e)',
-                boxShadow: 'inset 0 1px rgba(255, 255, 255, 0.35), 0 1px 2px rgba(0, 0, 0, 0.45)',
-                textShadow: '0 1px 2px rgba(0, 0, 0, 0.7)'
-            }}
-        >
-            {children}
-        </BaseButton></Hint>
+        <Hint content={title}>
+            <BaseButton
+                disabled={disabled}
+                onClick={onClick}
+                className="flex h-9 w-10 shrink-0 items-center justify-center rounded-[5px] border font-bold"
+                style={{
+                    cursor: disabled ? 'default' : 'pointer',
+                    opacity: disabled ? 0.35 : 1,
+                    color: '#ffffff',
+                    fontSize: 15,
+                    borderColor: 'rgba(0, 0, 0, 0.55)',
+                    background: accent ? `linear-gradient(rgba(255, 255, 255, 0.22), rgba(0, 0, 0, 0.25)), ${accent}` : 'linear-gradient(#66798a, #46545e)',
+                    boxShadow: 'inset 0 1px rgba(255, 255, 255, 0.35), 0 1px 2px rgba(0, 0, 0, 0.45)',
+                    textShadow: '0 1px 2px rgba(0, 0, 0, 0.7)'
+                }}
+            >
+                {children}
+            </BaseButton>
+        </Hint>
     </NativeTextTree>
 );
 
-export const TraxEditorView: FC<{}> = () =>
-{
+export const TraxEditorView: FC<{}> = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [editingSongId, setEditingSongId] = useState(-1);
     const [songName, setSongName] = useState('');
@@ -77,7 +86,8 @@ export const TraxEditorView: FC<{}> = () =>
     const [isDirty, setIsDirty] = useState(false);
     const [hoverCell, setHoverCell] = useState<{ channel: number; unit: number } | null>(null);
     const [playheadUnit, setPlayheadUnit] = useState(0);
-    const { songs, maxSongs, costCurrency, costAmount, lastError, errorCount, loaded, requestSongs, buySong, saveSong, deleteSong, clearError } = useTraxEditor();
+    const { songs, maxSongs, costCurrency, costAmount, lastError, errorCount, loaded, requestSongs, buySong, saveSong, deleteSong, clearError } =
+        useTraxEditor();
     const { getCurrencyAmount } = usePurse('getCurrencyAmount');
     const { showConfirm = null } = useNotificationActions();
 
@@ -93,33 +103,28 @@ export const TraxEditorView: FC<{}> = () =>
     const playheadUnitRef = useRef(0);
     const previewTokenRef = useRef(0);
 
-    useLayoutEffect(() =>
-    {
+    useLayoutEffect(() => {
         cellWidthRef.current = cellWidth;
     }, [cellWidth]);
 
-    const movePlayhead = useCallback((unit: number) =>
-    {
+    const movePlayhead = useCallback((unit: number) => {
         playheadUnitRef.current = unit;
         setPlayheadUnit(unit);
 
         if (playheadRef.current) playheadRef.current.style.left = `${unit * cellWidthRef.current}px`;
     }, []);
 
-    const stopPlayhead = useCallback(() =>
-    {
+    const stopPlayhead = useCallback(() => {
         cancelAnimationFrame(playheadRafRef.current);
 
         if (playheadRef.current) playheadRef.current.style.left = `${playheadUnitRef.current * cellWidthRef.current}px`;
     }, []);
 
-    const startPlayhead = useCallback((startUnit: number, totalUnits: number) =>
-    {
+    const startPlayhead = useCallback((startUnit: number, totalUnits: number) => {
         const startedAt = performance.now();
 
-        const step = () =>
-        {
-            const units = startUnit + ((performance.now() - startedAt) / 2000);
+        const step = () => {
+            const units = startUnit + (performance.now() - startedAt) / 2000;
             const node = playheadRef.current;
 
             if (node) node.style.left = `${Math.min(units, totalUnits) * cellWidthRef.current}px`;
@@ -131,13 +136,11 @@ export const TraxEditorView: FC<{}> = () =>
         playheadRafRef.current = requestAnimationFrame(step);
     }, []);
 
-    const stopAudition = useCallback(() =>
-    {
+    const stopAudition = useCallback(() => {
         GetSoundManager().musicController?.stopSamplePreview();
     }, []);
 
-    const stopPreview = useCallback(() =>
-    {
+    const stopPreview = useCallback(() => {
         previewTokenRef.current++;
 
         if (isPlayingRef.current) GetSoundManager().musicController?.stopPreview();
@@ -147,24 +150,21 @@ export const TraxEditorView: FC<{}> = () =>
         stopPlayhead();
     }, [stopPlayhead]);
 
-    const hideEditor = useCallback(() =>
-    {
+    const hideEditor = useCallback(() => {
         stopAudition();
         stopPreview();
         setIsVisible(false);
     }, [stopAudition, stopPreview]);
 
     const openSong = useCallback(
-        (song: ITraxEditorSong) =>
-        {
+        (song: ITraxEditorSong) => {
             stopPreview();
             clearError();
 
             const parsed = ParseTraxSong(song.data);
             const nextSets = [...DEFAULT_SLOT_SETS];
 
-            parsed.channels.forEach((placements, index) =>
-            {
+            parsed.channels.forEach((placements, index) => {
                 if (placements.length) nextSets[index] = GetTraxSoundSetForSample(placements[0].sampleId);
             });
 
@@ -190,16 +190,13 @@ export const TraxEditorView: FC<{}> = () =>
         onSaveRefused: () => setIsDirty(true)
     });
 
-    useEffect(() =>
-    {
+    useEffect(() => {
         const linkTracker: ILinkEventTracker = {
-            linkReceived: (url: string) =>
-            {
+            linkReceived: (url: string) => {
                 const parts = url.split('/');
                 if (parts.length < 2) return;
 
-                switch (parts[1])
-                {
+                switch (parts[1]) {
                     case 'show':
                         setIsVisible(true);
                         return;
@@ -216,71 +213,71 @@ export const TraxEditorView: FC<{}> = () =>
         return () => RemoveLinkEventTracker(linkTracker);
     }, [hideEditor]);
 
-    useEffect(() =>
-    {
+    useEffect(() => {
         if (isVisible) requestSongs();
     }, [isVisible, requestSongs]);
 
-    useEffect(() => () =>
-    {
-        cancelAnimationFrame(playheadRafRef.current);
+    useEffect(
+        () => () => {
+            cancelAnimationFrame(playheadRafRef.current);
 
-        if (isPlayingRef.current) GetSoundManager().musicController?.stopPreview();
+            if (isPlayingRef.current) GetSoundManager().musicController?.stopPreview();
 
-        GetSoundManager().musicController?.stopSamplePreview();
-    }, []);
+            GetSoundManager().musicController?.stopSamplePreview();
+        },
+        []
+    );
 
-    useOctaneEvent<SoundManagerEvent>(SoundManagerEvent.TRAX_SONG_COMPLETE, () =>
-    {
+    useOctaneEvent<SoundManagerEvent>(SoundManagerEvent.TRAX_SONG_COMPLETE, () => {
         isPlayingRef.current = false;
         setIsPlaying(false);
         stopPlayhead();
     });
 
-    const auditionSample = useCallback((sampleId: number) =>
-    {
-        void GetSoundManager().musicController?.previewSample(sampleId).catch(() =>
-        {});
+    const auditionSample = useCallback((sampleId: number) => {
+        void GetSoundManager()
+            .musicController?.previewSample(sampleId)
+            .catch(() => {});
     }, []);
 
-    const loadCartridge = useCallback((cd: number) =>
-    {
-        setSlotSets((prev) =>
-        {
-            const next = [...prev];
+    const loadCartridge = useCallback(
+        (cd: number) => {
+            setSlotSets((prev) => {
+                const next = [...prev];
 
-            next[activeSlot] = cd;
+                next[activeSlot] = cd;
 
-            return next;
-        });
-        setSlotSamples((prev) =>
-        {
-            const next = [...prev];
+                return next;
+            });
+            setSlotSamples((prev) => {
+                const next = [...prev];
 
-            next[activeSlot] = 0;
+                next[activeSlot] = 0;
 
-            return next;
-        });
-    }, [activeSlot]);
+                return next;
+            });
+        },
+        [activeSlot]
+    );
 
-    const selectSample = useCallback((slot: number, sampleIndex: number) =>
-    {
-        setActiveSlot(slot);
-        setSlotSamples((prev) =>
-        {
-            const next = [...prev];
+    const selectSample = useCallback(
+        (slot: number, sampleIndex: number) => {
+            setActiveSlot(slot);
+            setSlotSamples((prev) => {
+                const next = [...prev];
 
-            next[slot] = sampleIndex;
+                next[slot] = sampleIndex;
 
-            return next;
-        });
+                return next;
+            });
 
-        if (!isPlayingRef.current) auditionSample(GetTraxSampleId(slotSets[slot], sampleIndex));
-    }, [slotSets, auditionSample]);
+            if (!isPlayingRef.current) auditionSample(GetTraxSampleId(slotSets[slot], sampleIndex));
+        },
+        [slotSets, auditionSample]
+    );
 
     const placeSample = useCallback(
-        (channel: number, unit: number) =>
-        {
+        (channel: number, unit: number) => {
             const cd = slotSets[channel];
             const set = TraxSoundSets[cd - 1];
             const sampleIndex = slotSamples[channel];
@@ -289,8 +286,7 @@ export const TraxEditorView: FC<{}> = () =>
 
             if (unit + length > TRAX_MAX_UNITS) return;
 
-            setChannels((prev) =>
-            {
+            setChannels((prev) => {
                 const next = prev.map((placements) => [...placements]);
 
                 next[channel] = next[channel].filter((p) => p.position + p.length <= unit || p.position >= unit + length);
@@ -304,10 +300,8 @@ export const TraxEditorView: FC<{}> = () =>
         [slotSets, slotSamples]
     );
 
-    const removePlacement = useCallback((channel: number, placement: ITraxPlacement) =>
-    {
-        setChannels((prev) =>
-        {
+    const removePlacement = useCallback((channel: number, placement: ITraxPlacement) => {
+        setChannels((prev) => {
             const next = prev.map((placements) => [...placements]);
 
             next[channel] = next[channel].filter((p) => p !== placement);
@@ -317,23 +311,22 @@ export const TraxEditorView: FC<{}> = () =>
         setIsDirty(true);
     }, []);
 
-    const shiftSong = useCallback((delta: number) =>
-    {
-        setChannels((prev) => prev.map((placements) => placements
-            .map((p) => ({ ...p, position: p.position + delta }))
-            .filter((p) => (p.position >= 0) && ((p.position + p.length) <= TRAX_MAX_UNITS))));
+    const shiftSong = useCallback((delta: number) => {
+        setChannels((prev) =>
+            prev.map((placements) =>
+                placements.map((p) => ({ ...p, position: p.position + delta })).filter((p) => p.position >= 0 && p.position + p.length <= TRAX_MAX_UNITS)
+            )
+        );
         setIsDirty(true);
     }, []);
 
-    const clearSong = useCallback(() =>
-    {
+    const clearSong = useCallback(() => {
         setChannels(CreateEmptyChannels());
         setIsDirty(true);
     }, []);
 
     const onChannelClick = useCallback(
-        (event: MouseEvent<HTMLDivElement>, channel: number) =>
-        {
+        (event: MouseEvent<HTMLDivElement>, channel: number) => {
             const rect = event.currentTarget.getBoundingClientRect();
             const unit = Math.floor((event.clientX - rect.left) / cellWidthRef.current);
 
@@ -345,52 +338,48 @@ export const TraxEditorView: FC<{}> = () =>
     );
 
     const onChannelMouseMove = useCallback(
-        (event: MouseEvent<HTMLDivElement>, channel: number) =>
-        {
+        (event: MouseEvent<HTMLDivElement>, channel: number) => {
             const rect = event.currentTarget.getBoundingClientRect();
             const unit = Math.floor((event.clientX - rect.left) / cellWidthRef.current);
 
-            if (unit < 0 || unit >= songLength)
-            {
+            if (unit < 0 || unit >= songLength) {
                 setHoverCell(null);
                 return;
             }
 
-            setHoverCell((prev) => ((prev && prev.channel === channel && prev.unit === unit) ? prev : { channel, unit }));
+            setHoverCell((prev) => (prev && prev.channel === channel && prev.unit === unit ? prev : { channel, unit }));
         },
         [songLength]
     );
 
-    const startPreviewAt = useCallback((startUnit: number) =>
-    {
-        if (isPlayingRef.current) GetSoundManager().musicController?.stopPreview();
+    const startPreviewAt = useCallback(
+        (startUnit: number) => {
+            if (isPlayingRef.current) GetSoundManager().musicController?.stopPreview();
 
-        const token = ++previewTokenRef.current;
+            const token = ++previewTokenRef.current;
 
-        isPlayingRef.current = true;
-        setIsPlaying(true);
-        void GetSoundManager()
-            .musicController?.previewTraxData(SerializeTraxSong(channels, songLength), startUnit * 2)
-            .then(() =>
-            {
-                if (isPlayingRef.current && (previewTokenRef.current === token)) startPlayhead(startUnit, songLength);
-            })
-            .catch(() =>
-            {
-                if (previewTokenRef.current !== token) return;
+            isPlayingRef.current = true;
+            setIsPlaying(true);
+            void GetSoundManager()
+                .musicController?.previewTraxData(SerializeTraxSong(channels, songLength), startUnit * 2)
+                .then(() => {
+                    if (isPlayingRef.current && previewTokenRef.current === token) startPlayhead(startUnit, songLength);
+                })
+                .catch(() => {
+                    if (previewTokenRef.current !== token) return;
 
-                isPlayingRef.current = false;
-                setIsPlaying(false);
-                stopPlayhead();
-            });
-    }, [startPlayhead, stopPlayhead, channels, songLength]);
+                    isPlayingRef.current = false;
+                    setIsPlaying(false);
+                    stopPlayhead();
+                });
+        },
+        [startPlayhead, stopPlayhead, channels, songLength]
+    );
 
-    const togglePreview = useCallback(() =>
-    {
+    const togglePreview = useCallback(() => {
         stopAudition();
 
-        if (isPlaying)
-        {
+        if (isPlaying) {
             stopPreview();
             return;
         }
@@ -402,8 +391,7 @@ export const TraxEditorView: FC<{}> = () =>
     const scrubWasPlayingRef = useRef(false);
 
     const scrubToPointer = useCallback(
-        (event: PointerEvent<HTMLDivElement>) =>
-        {
+        (event: PointerEvent<HTMLDivElement>) => {
             const rect = event.currentTarget.getBoundingClientRect();
             const unit = Math.min(songLength - 1, Math.max(0, Math.floor((event.clientX - rect.left) / cellWidthRef.current)));
 
@@ -413,8 +401,7 @@ export const TraxEditorView: FC<{}> = () =>
     );
 
     const scrubPointerDown = useCallback(
-        (event: PointerEvent<HTMLDivElement>) =>
-        {
+        (event: PointerEvent<HTMLDivElement>) => {
             event.preventDefault();
             event.currentTarget.setPointerCapture(event.pointerId);
             scrubbingRef.current = true;
@@ -426,16 +413,14 @@ export const TraxEditorView: FC<{}> = () =>
     );
 
     const scrubPointerMove = useCallback(
-        (event: PointerEvent<HTMLDivElement>) =>
-        {
+        (event: PointerEvent<HTMLDivElement>) => {
             if (scrubbingRef.current) scrubToPointer(event);
         },
         [scrubToPointer]
     );
 
     const scrubPointerUp = useCallback(
-        (event: PointerEvent<HTMLDivElement>) =>
-        {
+        (event: PointerEvent<HTMLDivElement>) => {
             if (!scrubbingRef.current) return;
 
             scrubbingRef.current = false;
@@ -447,23 +432,20 @@ export const TraxEditorView: FC<{}> = () =>
         [startPreviewAt]
     );
 
-    const rewindPlayhead = useCallback(() =>
-    {
+    const rewindPlayhead = useCallback(() => {
         stopPlayhead();
         movePlayhead(0);
 
         if (isPlayingRef.current) startPreviewAt(0);
     }, [stopPlayhead, movePlayhead, startPreviewAt]);
 
-    const saveCurrentSong = useCallback(() =>
-    {
+    const saveCurrentSong = useCallback(() => {
         if (editingSongId < 0) return;
 
         if (save(editingSongId, songName, SerializeTraxSong(channels, songLength))) setIsDirty(false);
     }, [editingSongId, songName, channels, songLength, save]);
 
-    const deleteCurrentSong = useCallback(() =>
-    {
+    const deleteCurrentSong = useCallback(() => {
         if (editingSongId < 0) return;
 
         const songId = editingSongId;
@@ -471,8 +453,7 @@ export const TraxEditorView: FC<{}> = () =>
         // A paid song went with a single click on the bin.
         showConfirm(
             localizeWithFallback('trax.editor.delete.confirm', 'Delete this song? It cannot be undone.'),
-            () =>
-            {
+            () => {
                 stopPreview();
                 deleteSong(songId);
                 setEditingSongId((current) => (current === songId ? -1 : current));
@@ -484,13 +465,11 @@ export const TraxEditorView: FC<{}> = () =>
         );
     }, [editingSongId, deleteSong, stopPreview, showConfirm]);
 
-    const buyNewSong = useCallback(() =>
-    {
+    const buyNewSong = useCallback(() => {
         buy(localizeWithFallback('trax.editor.new.song.name', 'My new song'));
     }, [buy]);
 
-    const shortenSong = useCallback(() =>
-    {
+    const shortenSong = useCallback(() => {
         const nextLength = Math.max(TRAX_MIN_UNITS, songLength - 4);
 
         setSongLength(nextLength);
@@ -499,14 +478,12 @@ export const TraxEditorView: FC<{}> = () =>
         setIsDirty(true);
     }, [songLength, movePlayhead]);
 
-    const lengthenSong = useCallback(() =>
-    {
+    const lengthenSong = useCallback(() => {
         setSongLength((prev) => Math.min(TRAX_MAX_UNITS, prev + 4));
         setIsDirty(true);
     }, []);
 
-    const renameSong = useCallback((name: string) =>
-    {
+    const renameSong = useCallback((name: string) => {
         setSongName(name);
         setIsDirty(true);
     }, []);
@@ -561,22 +538,20 @@ export const TraxEditorView: FC<{}> = () =>
     return (
         <NativeTextTree>
             <OctaneCard className="w-[920px] max-w-[98vw]" uniqueKey="trax-editor">
-                <OctaneCard.Header
-                    headerText={localizeWithFallback('trax.editor.title', 'Trax Machine')}
-                    onCloseClick={hideEditor}
-                />
+                <OctaneCard.Header headerText={localizeWithFallback('trax.editor.title', 'Trax Machine')} onCloseClick={hideEditor} />
                 <OctaneCard.Content>
                     <div className="relative">
                         <Column gap={2} className="absolute inset-y-0 left-0 w-[200px] overflow-y-auto">
                             <Text bold>{localizeWithFallback('trax.editor.my.songs', 'My songs')}</Text>
                             {loaded &&
-                                songs.map((song) =>
-                                {
+                                songs.map((song) => {
                                     const isOpen = editingSongId === song.id;
                                     const diskColor = GetDiskColor(song.data);
 
                                     return (
-                                        <ToggleButton type="button" pressed={isOpen}
+                                        <ToggleButton
+                                            type="button"
+                                            pressed={isOpen}
                                             key={song.id}
                                             onClick={() => openSong(song)}
                                             className="flex w-full cursor-pointer items-center gap-2 rounded-lg border p-2 text-left"
@@ -595,10 +570,18 @@ export const TraxEditorView: FC<{}> = () =>
                                                 }}
                                             />
                                             <div className="min-w-0 flex-1">
-                                                <span className="block truncate text-[12px] font-bold" style={{ color: '#222222' }}>{song.name}</span>
-                                                <span className="block text-[10px]" style={{ color: 'rgba(0, 0, 0, 0.5)' }}>♪ {formatStamp(song.length)}</span>
+                                                <span className="block truncate text-[12px] font-bold" style={{ color: '#222222' }}>
+                                                    {song.name}
+                                                </span>
+                                                <span className="block text-[10px]" style={{ color: 'rgba(0, 0, 0, 0.5)' }}>
+                                                    ♪ {formatStamp(song.length)}
+                                                </span>
                                             </div>
-                                            {isOpen && <span className="shrink-0 text-[12px]" style={{ color: '#2e6f8a' }}>▶</span>}
+                                            {isOpen && (
+                                                <span className="shrink-0 text-[12px]" style={{ color: '#2e6f8a' }}>
+                                                    ▶
+                                                </span>
+                                            )}
                                         </ToggleButton>
                                     );
                                 })}
@@ -640,7 +623,11 @@ export const TraxEditorView: FC<{}> = () =>
                                 </Text>
                             )}
                         </Column>
-                        <Column gap={2} className="ml-[208px] min-h-[320px] min-w-0 rounded-lg p-2" style={{ background: 'linear-gradient(#55656f, #37444d)', boxShadow: 'inset 0 1px rgba(255,255,255,0.2)' }}>
+                        <Column
+                            gap={2}
+                            className="ml-[208px] min-h-[320px] min-w-0 rounded-lg p-2"
+                            style={{ background: 'linear-gradient(#55656f, #37444d)', boxShadow: 'inset 0 1px rgba(255,255,255,0.2)' }}
+                        >
                             {editingSongId < 0 && (
                                 <Flex center className="flex-1">
                                     <Text style={{ color: 'rgba(255, 255, 255, 0.6)' }}>
@@ -651,29 +638,40 @@ export const TraxEditorView: FC<{}> = () =>
                             {editingSongId >= 0 && (
                                 <>
                                     <Flex alignItems="center" gap={2}>
-                                        <MachineButton
-                                            disabled={rackPage <= 0}
-                                            onClick={() => setRackPage((prev) => Math.max(0, prev - 1))}
-                                        >
+                                        <MachineButton disabled={rackPage <= 0} onClick={() => setRackPage((prev) => Math.max(0, prev - 1))}>
                                             ◀
                                         </MachineButton>
                                         <div className="grid min-w-0 flex-1 grid-cols-4 gap-1">
                                             {rackCartridges.map((set) => (
-                                                <Hint key={set.cd} content={`${set.title} — ${set.artist}`}><BaseButton
-                                                    onClick={() => loadCartridge(set.cd)}
-                                                    className={`flex h-8 cursor-pointer items-center gap-1 rounded-[3px] border px-1 ${slotSets[activeSlot] === set.cd ? 'border-white' : 'border-black/50'}`}
-                                                    style={{
-                                                        background: 'linear-gradient(#ececec, #b5b5b5)',
-                                                        boxShadow: slotSets[activeSlot] === set.cd ? '0 0 4px rgba(255,255,255,0.8)' : 'inset 0 1px rgba(255,255,255,0.6), 0 1px rgba(0,0,0,0.35)'
-                                                    }}
-                                                >
-                                                    {GetTraxCartridgeUrl(set.cd) ? (
-                                                        <img alt="" className="h-[26px] w-[26px] shrink-0 image-rendering-pixelated" src={GetTraxCartridgeUrl(set.cd)} />
-                                                    ) : (
-                                                        <span className="h-5 w-4 shrink-0 rounded-[2px] border border-black/30" style={{ backgroundColor: set.color }} />
-                                                    )}
-                                                    <span className="truncate text-left text-[10px] font-bold leading-tight text-black/75">{set.title}</span>
-                                                </BaseButton></Hint>
+                                                <Hint key={set.cd} content={`${set.title} — ${set.artist}`}>
+                                                    <BaseButton
+                                                        onClick={() => loadCartridge(set.cd)}
+                                                        className={`flex h-8 cursor-pointer items-center gap-1 rounded-[3px] border px-1 ${slotSets[activeSlot] === set.cd ? 'border-white' : 'border-black/50'}`}
+                                                        style={{
+                                                            background: 'linear-gradient(#ececec, #b5b5b5)',
+                                                            boxShadow:
+                                                                slotSets[activeSlot] === set.cd
+                                                                    ? '0 0 4px rgba(255,255,255,0.8)'
+                                                                    : 'inset 0 1px rgba(255,255,255,0.6), 0 1px rgba(0,0,0,0.35)'
+                                                        }}
+                                                    >
+                                                        {GetTraxCartridgeUrl(set.cd) ? (
+                                                            <img
+                                                                alt=""
+                                                                className="h-[26px] w-[26px] shrink-0 image-rendering-pixelated"
+                                                                src={GetTraxCartridgeUrl(set.cd)}
+                                                            />
+                                                        ) : (
+                                                            <span
+                                                                className="h-5 w-4 shrink-0 rounded-[2px] border border-black/30"
+                                                                style={{ backgroundColor: set.color }}
+                                                            />
+                                                        )}
+                                                        <span className="truncate text-left text-[10px] font-bold leading-tight text-black/75">
+                                                            {set.title}
+                                                        </span>
+                                                    </BaseButton>
+                                                </Hint>
                                             ))}
                                         </div>
                                         <MachineButton
@@ -682,11 +680,12 @@ export const TraxEditorView: FC<{}> = () =>
                                         >
                                             ▶
                                         </MachineButton>
-                                        <span className="w-10 shrink-0 text-center text-[11px] font-bold" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>{rackPage + 1}/{RACK_PAGES}</span>
+                                        <span className="w-10 shrink-0 text-center text-[11px] font-bold" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>
+                                            {rackPage + 1}/{RACK_PAGES}
+                                        </span>
                                     </Flex>
                                     <div className="grid grid-cols-4 gap-1">
-                                        {Array.from({ length: TRAX_CHANNEL_COUNT }, (_, slot) =>
-                                        {
+                                        {Array.from({ length: TRAX_CHANNEL_COUNT }, (_, slot) => {
                                             const set = TraxSoundSets[slotSets[slot] - 1];
 
                                             return (
@@ -697,8 +696,10 @@ export const TraxEditorView: FC<{}> = () =>
                                                     style={{
                                                         borderTopWidth: 4,
                                                         borderTopColor: CHANNEL_COLORS[slot],
-                                                        background: activeSlot === slot ? 'linear-gradient(#5e7280, #46545e)' : 'linear-gradient(#46545e, #313d45)',
-                                                        boxShadow: activeSlot === slot ? `0 0 7px ${CHANNEL_COLORS[slot]}, inset 0 1px rgba(255,255,255,0.3)` : 'none'
+                                                        background:
+                                                            activeSlot === slot ? 'linear-gradient(#5e7280, #46545e)' : 'linear-gradient(#46545e, #313d45)',
+                                                        boxShadow:
+                                                            activeSlot === slot ? `0 0 7px ${CHANNEL_COLORS[slot]}, inset 0 1px rgba(255,255,255,0.3)` : 'none'
                                                     }}
                                                 >
                                                     <Flex alignItems="center" gap={1} className="mb-1 min-w-0">
@@ -708,30 +709,47 @@ export const TraxEditorView: FC<{}> = () =>
                                                         >
                                                             {slot + 1}
                                                         </span>
-                                                        {(set && GetTraxCartridgeUrl(set.cd)) ? (
-                                                            <img alt="" className="h-[18px] w-[18px] shrink-0 image-rendering-pixelated" src={GetTraxCartridgeUrl(set.cd)} />
+                                                        {set && GetTraxCartridgeUrl(set.cd) ? (
+                                                            <img
+                                                                alt=""
+                                                                className="h-[18px] w-[18px] shrink-0 image-rendering-pixelated"
+                                                                src={GetTraxCartridgeUrl(set.cd)}
+                                                            />
                                                         ) : (
-                                                            <span className="h-3 w-3 shrink-0 rounded-[2px] border border-black/40" style={{ backgroundColor: set?.color ?? '#CACACA' }} />
+                                                            <span
+                                                                className="h-3 w-3 shrink-0 rounded-[2px] border border-black/40"
+                                                                style={{ backgroundColor: set?.color ?? '#CACACA' }}
+                                                            />
                                                         )}
-                                                        <span className="truncate text-[10px] font-bold" style={{ color: 'rgba(255, 255, 255, 0.9)' }} title={`${set?.title ?? ''} — ${set?.artist ?? ''}`}>{set?.title ?? ''}</span>
+                                                        <span
+                                                            className="truncate text-[10px] font-bold"
+                                                            style={{ color: 'rgba(255, 255, 255, 0.9)' }}
+                                                            title={`${set?.title ?? ''} — ${set?.artist ?? ''}`}
+                                                        >
+                                                            {set?.title ?? ''}
+                                                        </span>
                                                     </Flex>
                                                     <div className="grid grid-cols-9 gap-0.5">
                                                         {(set?.sampleLengths ?? []).map((length, index) => (
-                                                            <Hint key={index} content={`#${index + 1} — ${length * 2}s`}><BaseButton
-                                                                onClick={(event) =>
-                                                                {
-                                                                    event.stopPropagation();
-                                                                    selectSample(slot, index);
-                                                                }}
-                                                                className={`h-6 cursor-pointer rounded-[2px] border text-[9px] font-bold text-white ${(slotSamples[slot] === index) ? 'border-white' : 'border-black/40'}`}
-                                                                style={{
-                                                                    backgroundColor: CHANNEL_COLORS[slot],
-                                                                    textShadow: '0 1px 2px rgba(0, 0, 0, 0.9)',
-                                                                    boxShadow: (slotSamples[slot] === index) ? '0 0 4px rgba(255,255,255,0.9)' : 'inset 0 1px rgba(255,255,255,0.4)'
-                                                                }}
-                                                            >
-                                                                {index + 1}
-                                                            </BaseButton></Hint>
+                                                            <Hint key={index} content={`#${index + 1} — ${length * 2}s`}>
+                                                                <BaseButton
+                                                                    onClick={(event) => {
+                                                                        event.stopPropagation();
+                                                                        selectSample(slot, index);
+                                                                    }}
+                                                                    className={`h-6 cursor-pointer rounded-[2px] border text-[9px] font-bold text-white ${slotSamples[slot] === index ? 'border-white' : 'border-black/40'}`}
+                                                                    style={{
+                                                                        backgroundColor: CHANNEL_COLORS[slot],
+                                                                        textShadow: '0 1px 2px rgba(0, 0, 0, 0.9)',
+                                                                        boxShadow:
+                                                                            slotSamples[slot] === index
+                                                                                ? '0 0 4px rgba(255,255,255,0.9)'
+                                                                                : 'inset 0 1px rgba(255,255,255,0.4)'
+                                                                    }}
+                                                                >
+                                                                    {index + 1}
+                                                                </BaseButton>
+                                                            </Hint>
                                                         ))}
                                                     </div>
                                                 </div>
@@ -739,16 +757,36 @@ export const TraxEditorView: FC<{}> = () =>
                                         })}
                                     </div>
                                     <Flex alignItems="center" gap={1}>
-                                        <MachineButton accent={isPlaying ? '#c2913f' : '#3f9e4a'} title={isPlaying ? localizeWithFallback('trax.editor.stop', 'Stop') : localizeWithFallback('trax.editor.play', 'Play')} onClick={togglePreview}>
+                                        <MachineButton
+                                            accent={isPlaying ? '#c2913f' : '#3f9e4a'}
+                                            title={
+                                                isPlaying ? localizeWithFallback('trax.editor.stop', 'Stop') : localizeWithFallback('trax.editor.play', 'Play')
+                                            }
+                                            onClick={togglePreview}
+                                        >
                                             {isPlaying ? '❚❚' : '▶'}
                                         </MachineButton>
-                                        <MachineButton accent="#c2493f" title={localizeWithFallback('trax.editor.stop', 'Stop')} disabled={!isPlaying} onClick={stopPreview}>
+                                        <MachineButton
+                                            accent="#c2493f"
+                                            title={localizeWithFallback('trax.editor.stop', 'Stop')}
+                                            disabled={!isPlaying}
+                                            onClick={stopPreview}
+                                        >
                                             ■
                                         </MachineButton>
-                                        <MachineButton title={localizeWithFallback('trax.editor.rewind', 'Back to start')} disabled={!isPlaying && playheadUnit === 0} onClick={rewindPlayhead}>
+                                        <MachineButton
+                                            title={localizeWithFallback('trax.editor.rewind', 'Back to start')}
+                                            disabled={!isPlaying && playheadUnit === 0}
+                                            onClick={rewindPlayhead}
+                                        >
                                             ⏮
                                         </MachineButton>
-                                        <MachineButton accent="#3f7fc2" title={localizeWithFallback('trax.editor.save', 'Save')} disabled={!isDirty} onClick={saveCurrentSong}>
+                                        <MachineButton
+                                            accent="#3f7fc2"
+                                            title={localizeWithFallback('trax.editor.save', 'Save')}
+                                            disabled={!isDirty}
+                                            onClick={saveCurrentSong}
+                                        >
                                             💾
                                         </MachineButton>
                                         <MachineButton accent="#c2913f" title={localizeWithFallback('trax.editor.clear', 'Clear')} onClick={clearSong}>
@@ -774,12 +812,19 @@ export const TraxEditorView: FC<{}> = () =>
                                                 onChange={(event) => renameSong(event.target.value)}
                                             />
                                         </div>
-                                        <MachineButton accent="#c2493f" title={localizeWithFallback('trax.editor.delete', 'Delete')} onClick={deleteCurrentSong}>
+                                        <MachineButton
+                                            accent="#c2493f"
+                                            title={localizeWithFallback('trax.editor.delete', 'Delete')}
+                                            onClick={deleteCurrentSong}
+                                        >
                                             🗑
                                         </MachineButton>
                                     </Flex>
                                     {/* Timeline */}
-                                    <div className="overflow-x-auto rounded border border-black/40 p-2" style={{ background: 'linear-gradient(#222f36, #1a252b)', boxShadow: 'inset 0 2px 5px rgba(0,0,0,0.5)' }}>
+                                    <div
+                                        className="overflow-x-auto rounded border border-black/40 p-2"
+                                        style={{ background: 'linear-gradient(#222f36, #1a252b)', boxShadow: 'inset 0 2px 5px rgba(0,0,0,0.5)' }}
+                                    >
                                         <div className="relative" style={{ width: songLength * CELL_WIDTH }}>
                                             <div
                                                 ref={playheadRef}
@@ -816,7 +861,7 @@ export const TraxEditorView: FC<{}> = () =>
                                                     cursor: 'col-resize',
                                                     touchAction: 'none',
                                                     background: 'rgba(255, 255, 255, 0.1)',
-                                                    backgroundImage: `repeating-linear-gradient(to right, transparent, transparent ${(CELL_WIDTH * 5) - 1}px, rgba(255, 255, 255, 0.35) ${(CELL_WIDTH * 5) - 1}px, rgba(255, 255, 255, 0.35) ${CELL_WIDTH * 5}px)`,
+                                                    backgroundImage: `repeating-linear-gradient(to right, transparent, transparent ${CELL_WIDTH * 5 - 1}px, rgba(255, 255, 255, 0.35) ${CELL_WIDTH * 5 - 1}px, rgba(255, 255, 255, 0.35) ${CELL_WIDTH * 5}px)`,
                                                     boxShadow: 'inset 0 1px 2px rgba(0, 0, 0, 0.5)'
                                                 }}
                                                 title={localizeWithFallback('trax.editor.scrub.hint', 'Click or drag to set the play position')}
@@ -836,31 +881,38 @@ export const TraxEditorView: FC<{}> = () =>
                                                         style={{
                                                             width: songLength * CELL_WIDTH,
                                                             boxShadow: `inset 3px 0 0 ${CHANNEL_COLORS[channel]}`,
-                                                            backgroundImage: 'repeating-linear-gradient(to right, transparent, transparent ' + (CELL_WIDTH - 1) + 'px, rgba(255,255,255,0.08) ' + (CELL_WIDTH - 1) + 'px, rgba(255,255,255,0.08) ' + CELL_WIDTH + 'px)'
+                                                            backgroundImage:
+                                                                'repeating-linear-gradient(to right, transparent, transparent ' +
+                                                                (CELL_WIDTH - 1) +
+                                                                'px, rgba(255,255,255,0.08) ' +
+                                                                (CELL_WIDTH - 1) +
+                                                                'px, rgba(255,255,255,0.08) ' +
+                                                                CELL_WIDTH +
+                                                                'px)'
                                                         }}
                                                     >
-                                                        {hoverCell && hoverCell.channel === channel && (() =>
-                                                        {
-                                                            const hoverSet = TraxSoundSets[slotSets[channel] - 1];
-                                                            const hoverSample = slotSamples[channel];
-                                                            const ghostLength = Math.max(1, hoverSet?.sampleLengths[hoverSample] ?? 1);
-                                                            const fits = (hoverCell.unit + ghostLength) <= TRAX_MAX_UNITS;
+                                                        {hoverCell &&
+                                                            hoverCell.channel === channel &&
+                                                            (() => {
+                                                                const hoverSet = TraxSoundSets[slotSets[channel] - 1];
+                                                                const hoverSample = slotSamples[channel];
+                                                                const ghostLength = Math.max(1, hoverSet?.sampleLengths[hoverSample] ?? 1);
+                                                                const fits = hoverCell.unit + ghostLength <= TRAX_MAX_UNITS;
 
-                                                            return (
-                                                                <div
-                                                                    className={`pointer-events-none absolute top-0 z-10 flex h-full items-center justify-center rounded border-2 border-dashed text-[11px] font-bold ${fits ? 'border-white/80 text-black/60' : 'border-[#a81a12] text-[#a81a12]'}`}
-                                                                    style={{
-                                                                        left: hoverCell.unit * CELL_WIDTH,
-                                                                        width: ghostLength * CELL_WIDTH,
-                                                                        backgroundColor: fits ? `${CHANNEL_COLORS[channel]}99` : 'rgba(168,26,18,0.25)'
-                                                                    }}
-                                                                >
-                                                                    {fits ? `#${hoverSample + 1}` : '✕'}
-                                                                </div>
-                                                            );
-                                                        })()}
-                                                        {channels[channel].map((placement) =>
-                                                        {
+                                                                return (
+                                                                    <div
+                                                                        className={`pointer-events-none absolute top-0 z-10 flex h-full items-center justify-center rounded border-2 border-dashed text-[11px] font-bold ${fits ? 'border-white/80 text-black/60' : 'border-[#a81a12] text-[#a81a12]'}`}
+                                                                        style={{
+                                                                            left: hoverCell.unit * CELL_WIDTH,
+                                                                            width: ghostLength * CELL_WIDTH,
+                                                                            backgroundColor: fits ? `${CHANNEL_COLORS[channel]}99` : 'rgba(168,26,18,0.25)'
+                                                                        }}
+                                                                    >
+                                                                        {fits ? `#${hoverSample + 1}` : '✕'}
+                                                                    </div>
+                                                                );
+                                                            })()}
+                                                        {channels[channel].map((placement) => {
                                                             const cd = GetTraxSoundSetForSample(placement.sampleId);
                                                             const sampleNumber = placement.sampleId - (cd - 1) * 9;
 
@@ -869,8 +921,7 @@ export const TraxEditorView: FC<{}> = () =>
                                                                     key={`${placement.position}-${placement.sampleId}`}
                                                                     title={`${TraxSoundSets[cd - 1]?.title ?? ''} #${sampleNumber} — ${localizeWithFallback('trax.editor.remove.hint', 'right-click to remove')}`}
                                                                     onClick={(event) => event.stopPropagation()}
-                                                                    onContextMenu={(event) =>
-                                                                    {
+                                                                    onContextMenu={(event) => {
                                                                         event.preventDefault();
                                                                         event.stopPropagation();
                                                                         removePlacement(channel, placement);
@@ -902,7 +953,7 @@ export const TraxEditorView: FC<{}> = () =>
                                                     <div
                                                         key={index}
                                                         className="absolute top-1 text-[9px] font-bold"
-                                                        style={{ left: ((index + 1) * 5 * CELL_WIDTH) - 12, color: 'rgba(255, 255, 255, 0.5)' }}
+                                                        style={{ left: (index + 1) * 5 * CELL_WIDTH - 12, color: 'rgba(255, 255, 255, 0.5)' }}
                                                     >
                                                         {formatStamp((index + 1) * 10)}
                                                     </div>
@@ -911,17 +962,13 @@ export const TraxEditorView: FC<{}> = () =>
                                         </div>
                                     </div>
                                     <Flex alignItems="center" gap={2}>
-                                        <Text small style={{ color: 'rgba(255, 255, 255, 0.8)' }}>{localizeWithFallback('trax.editor.length', 'Length')}: {formatStamp(songLength * 2)}</Text>
-                                        <MachineButton
-                                            disabled={songLength <= TRAX_MIN_UNITS}
-                                            onClick={shortenSong}
-                                        >
+                                        <Text small style={{ color: 'rgba(255, 255, 255, 0.8)' }}>
+                                            {localizeWithFallback('trax.editor.length', 'Length')}: {formatStamp(songLength * 2)}
+                                        </Text>
+                                        <MachineButton disabled={songLength <= TRAX_MIN_UNITS} onClick={shortenSong}>
                                             −
                                         </MachineButton>
-                                        <MachineButton
-                                            disabled={songLength >= TRAX_MAX_UNITS}
-                                            onClick={lengthenSong}
-                                        >
+                                        <MachineButton disabled={songLength >= TRAX_MAX_UNITS} onClick={lengthenSong}>
                                             +
                                         </MachineButton>
                                     </Flex>

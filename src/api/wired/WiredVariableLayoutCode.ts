@@ -1,8 +1,7 @@
 /**
  * Official variable codes (AIR VariableCodes, build WIN63-202610131318).
  */
-export class WiredVariableLayoutCode
-{
+export class WiredVariableLayoutCode {
     public static FURNI_VARIABLE: number = 0;
     public static USER_VARIABLE: number = 1;
     public static GLOBAL_VARIABLE: number = 2;

@@ -2,7 +2,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getPlacingItemId, isObjectMoverRequested, setObjectMoverRequested, setPlacingItemId } from '../../inventory/InventoryUtilities';
 import { consumeSnowWarReturnRoom, setSnowWarReturnRoom } from '../../snowwar/snowWarReturnRoom';
-import { clearSessionLifecycleForTests, getSessionUserId, observeSession, onSessionReset as register, resetSession, SessionResetListener } from './SessionLifecycle';
+import {
+    clearSessionLifecycleForTests,
+    getSessionUserId,
+    observeSession,
+    onSessionReset as register,
+    resetSession,
+    SessionResetListener
+} from './SessionLifecycle';
 
 const signedIn = (userId: number) => ({ phase: 'connected', authenticated: true, userId });
 

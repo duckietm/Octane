@@ -1,13 +1,13 @@
 import { FurnitureType, IWiredChestTransactionDetailItem, IWiredChestTransactionRow } from '@octane/renderer';
 import { FC, useState } from 'react';
 import { localizeWithFallback, ProductImageUtility } from '../../api';
+import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { chestTransactionMethodText } from './WiredChestTransactions.helpers';
-import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldWiredButton, HandheldWiredCard, HandheldWiredPage, HandheldWiredPair } from './handheld/HandheldWiredParts';
+import { chestTransactionMethodText } from './WiredChestTransactions.helpers';
 
 export interface WiredChestTransactionDetails {
     transaction: IWiredChestTransactionRow;
@@ -23,7 +23,13 @@ interface WiredChestTransactionDetailsViewProps {
 }
 
 /** AIR TransactionOverviewView: the coins and the furni one side of a transaction moved, or "Nothing". */
-const TransactionSide: FC<{ title: string; coins: number; furniCount: number; items: IWiredChestTransactionDetailItem[]; incomplete: boolean }> = ({ title, coins, furniCount, items, incomplete }) => (
+const TransactionSide: FC<{ title: string; coins: number; furniCount: number; items: IWiredChestTransactionDetailItem[]; incomplete: boolean }> = ({
+    title,
+    coins,
+    furniCount,
+    items,
+    incomplete
+}) => (
     <div className="octane-chest-log__side">
         <b>{title}</b>
         {coins <= 0 && furniCount <= 0 && <div>{localizeWithFallback('wiredchests.log_details.transactions.none_placeholder', 'Nothing')}</div>}
@@ -36,13 +42,20 @@ const TransactionSide: FC<{ title: string; coins: number; furniCount: number; it
                 )}
                 {items.map((item) => (
                     <div key={`${item.wallItem ? 'w' : 'f'}${item.typeId}:${item.posterId}`} className="octane-chest-log__item">
-                        <img alt="" src={ProductImageUtility.getProductImageUrl(item.wallItem ? FurnitureType.WALL : FurnitureType.FLOOR, item.typeId, item.posterId)} />
+                        <img
+                            alt=""
+                            src={ProductImageUtility.getProductImageUrl(item.wallItem ? FurnitureType.WALL : FurnitureType.FLOOR, item.typeId, item.posterId)}
+                        />
                         <span>x{item.quantity}</span>
                     </div>
                 ))}
             </div>
         )}
-        {incomplete && furniCount > 0 && <div className="octane-chest-log__incomplete">{localizeWithFallback('wiredchests.log_details.incomplete_data', 'More furni that are not shown')}</div>}
+        {incomplete && furniCount > 0 && (
+            <div className="octane-chest-log__incomplete">
+                {localizeWithFallback('wiredchests.log_details.incomplete_data', 'More furni that are not shown')}
+            </div>
+        )}
     </div>
 );
 
@@ -58,10 +71,21 @@ export const WiredChestTransactionDetailsView: FC<WiredChestTransactionDetailsVi
     // Phone: a page beside the log on its side (over it upright), the lines as a card, each side of the transaction as a card of its own.
     if (isHandheld)
         return (
-            <HandheldWiredPage side title={localizeWithFallback('wiredchests.log_details.title', 'Transaction details')} uniqueKey="chest-transaction-details" onClose={onClose}>
+            <HandheldWiredPage
+                side
+                title={localizeWithFallback('wiredchests.log_details.title', 'Transaction details')}
+                uniqueKey="chest-transaction-details"
+                onClose={onClose}
+            >
                 <HandheldWiredCard>
-                    <HandheldWiredPair label={localizeWithFallback('wiredchests.log_details.type', 'Transaction method:')} value={chestTransactionMethodText(transaction.method)} />
-                    <HandheldWiredPair label={localizeWithFallback('wiredchests.log_details.timestamp', 'Timestamp:')} value={transaction.readableTimestamp || '-'} />
+                    <HandheldWiredPair
+                        label={localizeWithFallback('wiredchests.log_details.type', 'Transaction method:')}
+                        value={chestTransactionMethodText(transaction.method)}
+                    />
+                    <HandheldWiredPair
+                        label={localizeWithFallback('wiredchests.log_details.timestamp', 'Timestamp:')}
+                        value={transaction.readableTimestamp || '-'}
+                    />
                     <HandheldWiredPair label={localizeWithFallback('wiredchests.log_details.room_id', 'Room id:')} value={transaction.roomId} />
                     <HandheldWiredPair label={localizeWithFallback('wiredchests.log_details.chest_ids', 'Chest id(s):')} value={chestIds.join(', ') || '-'} />
                     <HandheldWiredPair label={localizeWithFallback('wiredchests.log_details.username', 'Username:')} value={transaction.userName || '-'} />
@@ -71,7 +95,12 @@ export const WiredChestTransactionDetailsView: FC<WiredChestTransactionDetailsVi
                     </HandheldWiredButton>
                     {extraInfoOpen && (
                         <div className="octane-handheld-wired__note">
-                            <div>{localizeWithFallback('wiredchests.log_details.extra.desc.1', 'This can hold additional information relevant to the wired transaction.')}</div>
+                            <div>
+                                {localizeWithFallback(
+                                    'wiredchests.log_details.extra.desc.1',
+                                    'This can hold additional information relevant to the wired transaction.'
+                                )}
+                            </div>
                             <div
                                 dangerouslySetInnerHTML={{
                                     __html: localizeWithFallback(
@@ -82,7 +111,10 @@ export const WiredChestTransactionDetailsView: FC<WiredChestTransactionDetailsVi
                             />
                             <div
                                 dangerouslySetInnerHTML={{
-                                    __html: localizeWithFallback('wiredchests.log_details.extra.desc.3', '<b>2. </b>For <b>CONTRACT</b> transactions: the contract id and the multiplier used.')
+                                    __html: localizeWithFallback(
+                                        'wiredchests.log_details.extra.desc.3',
+                                        '<b>2. </b>For <b>CONTRACT</b> transactions: the contract id and the multiplier used.'
+                                    )
                                 }}
                             />
                         </div>
@@ -110,12 +142,18 @@ export const WiredChestTransactionDetailsView: FC<WiredChestTransactionDetailsVi
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_MIN_FRAME_SCALE} className="octane-widget-chest-log octane-chest-log-details" theme="primary-slim" uniqueKey="chest-transaction-details">
+            <OctaneCardView
+                handheldScale={HANDHELD_MIN_FRAME_SCALE}
+                className="octane-widget-chest-log octane-chest-log-details"
+                theme="primary-slim"
+                uniqueKey="chest-transaction-details"
+            >
                 <OctaneCardHeaderView headerText={localizeWithFallback('wiredchests.log_details.title', 'Transaction details')} onCloseClick={onClose} />
                 <OctaneCardContentView>
                     <div className="octane-chest-log__detail">
                         <div>
-                            <b>{localizeWithFallback('wiredchests.log_details.type', 'Transaction method:')}</b> <span>{chestTransactionMethodText(transaction.method)}</span>
+                            <b>{localizeWithFallback('wiredchests.log_details.type', 'Transaction method:')}</b>{' '}
+                            <span>{chestTransactionMethodText(transaction.method)}</span>
                         </div>
                         <div>
                             <b>{localizeWithFallback('wiredchests.log_details.timestamp', 'Timestamp:')}</b> <span>{transaction.readableTimestamp || '-'}</span>
@@ -136,16 +174,36 @@ export const WiredChestTransactionDetailsView: FC<WiredChestTransactionDetailsVi
                                 aria-label={localizeWithFallback('wiredchests.log_details.extra.title', 'Extra information')}
                                 className="octane-chest-log__extra-button"
                                 type="button"
-                                onClick={() => setExtraInfoOpen((open) => !open)}>
+                                onClick={() => setExtraInfoOpen((open) => !open)}
+                            >
                                 ?
                             </BaseButton>
                         </div>
                         {extraInfoOpen && (
                             <div className="octane-chest-log__extra-info">
                                 <b>{localizeWithFallback('wiredchests.log_details.extra.title', 'Extra information')}</b>
-                                <div>{localizeWithFallback('wiredchests.log_details.extra.desc.1', 'This can hold additional information relevant to the wired transaction.')}</div>
-                                <div dangerouslySetInnerHTML={{ __html: localizeWithFallback('wiredchests.log_details.extra.desc.2', '<b>1. </b>For <b>WIRED</b> transactions: the furni id of the wired action and the amount of items / currency.') }} />
-                                <div dangerouslySetInnerHTML={{ __html: localizeWithFallback('wiredchests.log_details.extra.desc.3', '<b>2. </b>For <b>CONTRACT</b> transactions: the contract id and the multiplier used.') }} />
+                                <div>
+                                    {localizeWithFallback(
+                                        'wiredchests.log_details.extra.desc.1',
+                                        'This can hold additional information relevant to the wired transaction.'
+                                    )}
+                                </div>
+                                <div
+                                    dangerouslySetInnerHTML={{
+                                        __html: localizeWithFallback(
+                                            'wiredchests.log_details.extra.desc.2',
+                                            '<b>1. </b>For <b>WIRED</b> transactions: the furni id of the wired action and the amount of items / currency.'
+                                        )
+                                    }}
+                                />
+                                <div
+                                    dangerouslySetInnerHTML={{
+                                        __html: localizeWithFallback(
+                                            'wiredchests.log_details.extra.desc.3',
+                                            '<b>2. </b>For <b>CONTRACT</b> transactions: the contract id and the multiplier used.'
+                                        )
+                                    }}
+                                />
                             </div>
                         )}
                         <b>{localizeWithFallback('wiredchests.log_details.transactions', 'Transactions:')}</b>

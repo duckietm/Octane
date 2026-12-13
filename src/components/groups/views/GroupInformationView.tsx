@@ -12,10 +12,10 @@ import {
     TryVisitRoom
 } from '../../../api';
 import { Button, LayoutBadgeImageView, Text } from '../../../common';
-import { useGroupLeave, useNotificationActions, useUserDataSnapshot } from '../../../hooks';
 import { BaseButton } from '../../../common/BaseButton';
-import { Hint } from '../../../common/Tooltip';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../common/Tooltip';
+import { useGroupLeave, useNotificationActions, useUserDataSnapshot } from '../../../hooks';
 
 const STATES: string[] = ['regular', 'exclusive', 'private'];
 
@@ -61,11 +61,25 @@ export const GroupInformationView: FC<GroupInformationViewProps> = (props) => {
         if (groupInformation.membershipType === GroupMembershipType.NOT_MEMBER || groupInformation.membershipType === GroupMembershipType.REQUEST_PENDING)
             return null;
 
-        if (isRealOwner) return <Hint content={LocalizeText('group.youareowner')}><i aria-label={LocalizeText('group.youareowner')} className="octane-icon icon-group-owner" role="img" /></Hint>;
+        if (isRealOwner)
+            return (
+                <Hint content={LocalizeText('group.youareowner')}>
+                    <i aria-label={LocalizeText('group.youareowner')} className="octane-icon icon-group-owner" role="img" />
+                </Hint>
+            );
 
-        if (groupInformation.isAdmin) return <Hint content={LocalizeText('group.youareadmin')}><i aria-label={LocalizeText('group.youareadmin')} className="octane-icon icon-group-admin" role="img" /></Hint>;
+        if (groupInformation.isAdmin)
+            return (
+                <Hint content={LocalizeText('group.youareadmin')}>
+                    <i aria-label={LocalizeText('group.youareadmin')} className="octane-icon icon-group-admin" role="img" />
+                </Hint>
+            );
 
-        return <Hint content={LocalizeText('group.youaremember')}><i aria-label={LocalizeText('group.youaremember')} className="octane-icon icon-group-member" role="img" /></Hint>;
+        return (
+            <Hint content={LocalizeText('group.youaremember')}>
+                <i aria-label={LocalizeText('group.youaremember')} className="octane-icon icon-group-member" role="img" />
+            </Hint>
+        );
     };
 
     const getButtonText = () => {
@@ -135,7 +149,10 @@ export const GroupInformationView: FC<GroupInformationViewProps> = (props) => {
                             className="octane-extended-profile-group-info__member-link"
                             type="button"
                             onMouseDown={(event) => event.stopPropagation()}
-                            onClick={(event) => { event.stopPropagation(); handleAction('members'); }}
+                            onClick={(event) => {
+                                event.stopPropagation();
+                                handleAction('members');
+                            }}
                         >
                             {LocalizeText('group.membercount', ['totalMembers'], [groupInformation.membersCount.toString()])}
                         </BaseButton>
@@ -144,13 +161,18 @@ export const GroupInformationView: FC<GroupInformationViewProps> = (props) => {
                                 className="octane-extended-profile-group-info__member-link"
                                 type="button"
                                 onMouseDown={(event) => event.stopPropagation()}
-                                onClick={(event) => { event.stopPropagation(); handleAction('members_pending'); }}
+                                onClick={(event) => {
+                                    event.stopPropagation();
+                                    handleAction('members_pending');
+                                }}
                             >
                                 {LocalizeText('group.pendingmembercount', ['amount'], [groupInformation.pendingRequestsCount.toString()])}
                             </BaseButton>
                         )}
                     </div>
-                    <div className="octane-extended-profile-group-info__role" aria-hidden="true">{getRoleIcon()}</div>
+                    <div className="octane-extended-profile-group-info__role" aria-hidden="true">
+                        {getRoleIcon()}
+                    </div>
                 </div>
                 <div className="octane-extended-profile-group-info__content">
                     <div className="octane-extended-profile-group-info__header-copy">
@@ -162,7 +184,9 @@ export const GroupInformationView: FC<GroupInformationViewProps> = (props) => {
                                     title={LocalizeText(`group.edit.settings.type.${STATES[groupInformation.type]}.help`)}
                                 />
                                 {groupInformation.canMembersDecorate && (
-                                    <Hint content={LocalizeText('group.memberscandecorate')}><i aria-label={LocalizeText('group.memberscandecorate')} className="octane-icon icon-group-decorate" role="img" /></Hint>
+                                    <Hint content={LocalizeText('group.memberscandecorate')}>
+                                        <i aria-label={LocalizeText('group.memberscandecorate')} className="octane-icon icon-group-decorate" role="img" />
+                                    </Hint>
                                 )}
                             </div>
                         </div>

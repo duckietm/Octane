@@ -1,16 +1,9 @@
 import { FC, useEffect, useState } from 'react';
-import { WiredFurniType, localizeWithFallback } from '../../../../api';
+import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
-import {
-    CONTRACT_DIR_PAY,
-    CONTRACT_DIR_RECEIVE,
-    ContractTermRow,
-    emptyRow,
-    parseContractRules,
-    serializeContractRules,
-} from './contractTermWire';
+import { CONTRACT_DIR_PAY, CONTRACT_DIR_RECEIVE, ContractTermRow, emptyRow, parseContractRules, serializeContractRules } from './contractTermWire';
 import { WiredContractRulesEditor } from './WiredContractRulesEditor';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
 
@@ -48,7 +41,9 @@ export const WiredCustomContractFreeFormView: FC<{}> = () => {
                         rules={[getRule]}
                         onChange={(rules) => setGetRule(rules[0] ?? [])}
                     />
-                    <Text small>{localizeWithFallback('octane.wired.leave_the_receive_side_empty_for', 'Leave the receive side empty for a contract that only takes.')}</Text>
+                    <Text small>
+                        {localizeWithFallback('octane.wired.leave_the_receive_side_empty_for', 'Leave the receive side empty for a contract that only takes.')}
+                    </Text>
                 </div>
             </WiredExtraBaseView>
         </NativeTextTree>

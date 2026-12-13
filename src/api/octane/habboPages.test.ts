@@ -20,7 +20,14 @@ describe('normalizeHabboPagePath', () => {
 
 describe('habboPageCandidates', () => {
     it('tries the player language, the hotel language, English, then the older places', () => {
-        expect(habboPageCandidates('forums', 'de', 'nl')).toEqual(['de/forums.html', 'nl/forums.html', 'en/forums.html', 'forums.html', 'forums/index.html', 'forums']);
+        expect(habboPageCandidates('forums', 'de', 'nl')).toEqual([
+            'de/forums.html',
+            'nl/forums.html',
+            'en/forums.html',
+            'forums.html',
+            'forums/index.html',
+            'forums'
+        ]);
     });
 
     it('does not repeat a language', () => {

@@ -46,7 +46,14 @@ vi.mock('../rooms/engine/useObjectSelectedEvent', () => ({
     }
 }));
 
-import { FurnitureFloorAddEvent, FurnitureFloorUpdateEvent, GetRoomEngine, RoomObjectCategory, RoomUnitDanceEvent, WiredFurniRuntimeStateEvent } from '@octane/renderer';
+import {
+    FurnitureFloorAddEvent,
+    FurnitureFloorUpdateEvent,
+    GetRoomEngine,
+    RoomObjectCategory,
+    RoomUnitDanceEvent,
+    WiredFurniRuntimeStateEvent
+} from '@octane/renderer';
 import { useWiredCreatorToolsUiStore } from '../../components/wired-tools/wiredCreatorToolsUiStore';
 import { useWiredInspectionSelection } from './useWiredInspectionSelection';
 
@@ -55,7 +62,13 @@ const roomObject = { getLocation: () => ({ x: 3, y: 4, z: 0.5 }), getDirection: 
 const dispatch = (type: unknown, event: object) => {
     for (const handler of handlers.get(type)?.values() ?? []) handler(event);
 };
-const options = { roomSession: { roomId: 9, userDataManager: { getUserDataByIndex: () => null } } as never, isVisible: true, activeTab: 'inspection' as const, inspectionType: 'furni' as const, keepSelected: false };
+const options = {
+    roomSession: { roomId: 9, userDataManager: { getUserDataByIndex: () => null } } as never,
+    isVisible: true,
+    activeTab: 'inspection' as const,
+    inspectionType: 'furni' as const,
+    keepSelected: false
+};
 
 beforeEach(() => {
     vi.mocked(GetRoomEngine).mockReturnValue({ getRoomObject: () => roomObject } as never);

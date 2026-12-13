@@ -2,9 +2,9 @@ import { CatalogGroupsComposer, CreateLinkEvent, GetSessionDataManager, HabboGro
 import { FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../../api';
 import { Button, Flex } from '../../../../../common';
-import { useCatalogData, useCatalogUiState, useUserGroups } from '../../../../../hooks';
-import { Select } from '../../../../../common/Select';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
+import { Select } from '../../../../../common/Select';
+import { useCatalogData, useCatalogUiState, useUserGroups } from '../../../../../hooks';
 
 interface CatalogGuildSelectorWidgetViewProps {
     /** GuildForumSelectorCatalogWidget: the selector of the group forum page (layout guild_forum). */

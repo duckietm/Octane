@@ -2,8 +2,8 @@
 
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { NavigatorRoomSettingsBasicTabView } from './NavigatorRoomSettingsBasicTabView';
 import { selectOption } from '../../../../test-utils/selectOption';
+import { NavigatorRoomSettingsBasicTabView } from './NavigatorRoomSettingsBasicTabView';
 
 const sendMessageComposer = vi.fn();
 const setSoundboardRoomMode = vi.fn();
@@ -22,11 +22,12 @@ vi.mock('../../../../api', () => ({
     CreateLinkEvent: vi.fn(),
     GetMaxVisitorsList: [25, 50],
     getYoutubeRoomEnabled: () => false,
-    LocalizeText: (key: string) => ({
-        'widget.room.youtube.shared': 'YouTube is being shared',
-        'soundboard.room.allow': 'Allow Soundboard use in this room',
-        'soundboard.room.mode.rights': 'Only people with rights'
-    })[key] || key,
+    LocalizeText: (key: string) =>
+        ({
+            'widget.room.youtube.shared': 'YouTube is being shared',
+            'soundboard.room.allow': 'Allow Soundboard use in this room',
+            'soundboard.room.mode.rights': 'Only people with rights'
+        })[key] || key,
     SendMessageComposer: (composer: unknown) => sendMessageComposer(composer),
     setYoutubeRoomEnabled: vi.fn()
 }));

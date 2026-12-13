@@ -38,8 +38,11 @@ vi.mock('@octane/renderer', () => {
         GetSessionDataManager: () => ({ userId: 1 })
     };
 });
-vi.mock('@/state/useSharedHook', () => ({ createSharedFieldsHook: (hook: () => unknown) => () => hook(),
-    registerSharedHook: vi.fn(), useSharedHook: (hook: () => unknown) => hook() }));
+vi.mock('@/state/useSharedHook', () => ({
+    createSharedFieldsHook: (hook: () => unknown) => () => hook(),
+    registerSharedHook: vi.fn(),
+    useSharedHook: (hook: () => unknown) => hook()
+}));
 vi.mock('../../api', async () => {
     const { TradeState } = await import('../../api/inventory/TradeState');
     const { CloneObject } = await import('../../api/utils/CloneObject');
@@ -72,7 +75,17 @@ vi.mock('./useInventoryFurni', () => ({ useInventoryFurni: () => ({ groupItems: 
 import { TradingListItemEvent, TradingOpenEvent } from '@octane/renderer';
 import { useInventoryTrade } from './useInventoryTrade';
 
-const listItems = { getParser: () => ({ firstUserID: 1, firstUserItemArray: [], firstUserNumCredits: 0, firstUserNumItems: 0, secondUserItemArray: [], secondUserNumCredits: 0, secondUserNumItems: 0 }) };
+const listItems = {
+    getParser: () => ({
+        firstUserID: 1,
+        firstUserItemArray: [],
+        firstUserNumCredits: 0,
+        firstUserNumItems: 0,
+        secondUserItemArray: [],
+        secondUserNumCredits: 0,
+        secondUserNumItems: 0
+    })
+};
 
 describe('useInventoryTrade', () => {
     it('ignores an item list that arrives with no trade open', () => {

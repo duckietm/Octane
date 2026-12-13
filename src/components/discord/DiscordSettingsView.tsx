@@ -8,8 +8,8 @@ import { Checkbox } from '../../common/Checkbox';
 import { DiscordPreferences, useDiscordSettings } from '../../hooks';
 import '../../css/discord/DiscordSettingsAirText.css';
 import { HANDHELD_PAN_ONLY_SCALE } from '../../api/handheld/handheldWindowFit';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { DraggableWindow } from '../../common/draggable-window';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldDiscordSettingsView } from './HandheldDiscordSettingsView';
 

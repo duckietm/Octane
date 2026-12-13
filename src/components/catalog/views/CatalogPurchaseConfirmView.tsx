@@ -1,21 +1,21 @@
 import { IObjectData } from '@octane/renderer';
 import { FC, MutableRefObject, useEffect, useState } from 'react';
 import { GetConfigurationValue, IPurchasableOffer, LocalizeText, ProductTypeEnum } from '../../../api';
-import { localizeWithFallback } from '../../../api/utils/localizeWithFallback';
 import { getCatalogBundlePrice, ICatalogBundleDiscountRuleset } from '../../../api/catalog/CatalogBundleDiscount';
+import { localizeWithFallback } from '../../../api/utils/localizeWithFallback';
 import {
     LayoutAvatarImageView,
-    LayoutHabbiconImageView,
     LayoutChatStyleImageView,
     LayoutCurrencyIcon,
     LayoutFurniImageView,
+    LayoutHabbiconImageView,
     OctaneCardContentView,
     OctaneCardHeaderView,
     OctaneCardView
 } from '../../../common';
+import { BaseButton } from '../../../common/BaseButton';
 import { Checkbox } from '../../../common/Checkbox';
 import { InlineDialog } from '../../../common/InlineDialog';
-import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldCatalogPurchaseConfirmView } from './handheld/HandheldShopConfirmViews';
@@ -63,7 +63,17 @@ const CatalogPurchaseRaffleText: FC = () => {
 };
 
 export const CatalogPurchaseConfirmView: FC<CatalogPurchaseConfirmViewProps> = (props) => {
-    const { offer = null, quantity = 1, bundleDiscountRuleset = null, isGift = false, isSubmitting = false, isRaffling = false, previewStuffData = null, onConfirm = null, onCancel = null } = props;
+    const {
+        offer = null,
+        quantity = 1,
+        bundleDiscountRuleset = null,
+        isGift = false,
+        isSubmitting = false,
+        isRaffling = false,
+        previewStuffData = null,
+        onConfirm = null,
+        onCancel = null
+    } = props;
     const spendingDisclaimerEnabled = GetConfigurationValue<boolean>('disclaimer.credit_spending.enabled', false) === true;
     const [spendingDisclaimerAccepted, setSpendingDisclaimerAccepted] = useState(!spendingDisclaimerEnabled);
     const isHandheld = useIsHandheld();
@@ -142,7 +152,14 @@ export const CatalogPurchaseConfirmView: FC<CatalogPurchaseConfirmViewProps> = (
                 aria-modal="true"
                 modal="trap-focus"
                 render={({ ref, ...popupProps }) => (
-                    <OctaneCardView {...popupProps} innerRef={ref as MutableRefObject<HTMLDivElement>} classNames={['octane-catalog-purchase-confirm']} frameStyle={3} isResizable={false} theme="primary-slim" />
+                    <OctaneCardView
+                        {...popupProps}
+                        innerRef={ref as MutableRefObject<HTMLDivElement>}
+                        classNames={['octane-catalog-purchase-confirm']}
+                        frameStyle={3}
+                        isResizable={false}
+                        theme="primary-slim"
+                    />
                 )}
                 onClose={onCancel}
             >

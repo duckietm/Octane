@@ -157,9 +157,7 @@ describe('explorer data helpers', () => {
     });
 
     it("explains Habbo's error codes", () => {
-        expect(explorerErrorMessage(new VariablesWebApiError(429, 'wired.variables.too_many_requests', 'x', 12))).toBe(
-            'Too many requests. Try again in 12 s.'
-        );
+        expect(explorerErrorMessage(new VariablesWebApiError(429, 'wired.variables.too_many_requests', 'x', 12))).toBe('Too many requests. Try again in 12 s.');
         expect(explorerErrorMessage(new VariablesWebApiError(403, 'wired.variables.key_invalid', 'x'))).toBe('The key was not accepted.');
         expect(explorerErrorMessage(new VariablesWebApiError(403, 'wired.variables.bulk_delete_not_enabled', 'x'))).toBe(
             'This write key may not bulk delete. Allow mass deletion in the Web API add-on first.'

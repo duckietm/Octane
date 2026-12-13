@@ -36,7 +36,9 @@ export const PopoverContent: FC<PopoverContentProps> = (props) => {
                 side={side}
                 sideOffset={sideOffset}
             >
-                <BasePopover.Popup className={className} initialFocus={initialFocus}>{children}</BasePopover.Popup>
+                <BasePopover.Popup className={className} initialFocus={initialFocus}>
+                    {children}
+                </BasePopover.Popup>
             </BasePopover.Positioner>
         </BasePopover.Portal>
     );

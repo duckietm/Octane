@@ -51,7 +51,7 @@ export const sanitizeAvatarFigure = (figure: string, structure: IStructureData, 
         const colors = colorTexts.map((text) => {
             const color = palette?.getColor(parseInt(text));
 
-            return (color && color.clubLevel > options.clubLevel && firstColor) ? firstColor.id.toString() : text;
+            return color && color.clubLevel > options.clubLevel && firstColor ? firstColor.id.toString() : text;
         });
 
         seenTypes.add(type);

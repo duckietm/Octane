@@ -10,7 +10,14 @@ import { WiredVariablePicker } from './WiredVariablePicker';
 import { buildWiredVariablePickerEntries, IWiredVariablePickerEntry } from './WiredVariablePickerData';
 import { clearWiredVariablePickerHistory, finalizeWiredVariablePickers } from './WiredVariablePickerHistory';
 
-const variable = (itemId: number, name: string, variableType = 0, hasValue = true) => ({ itemId, name, variableType, availability: 0, hasValue, isReadOnly: false });
+const variable = (itemId: number, name: string, variableType = 0, hasValue = true) => ({
+    itemId,
+    name,
+    variableType,
+    availability: 0,
+    hasValue,
+    isReadOnly: false
+});
 const entries = buildWiredVariablePickerEntries('context', 'change-reference', [
     variable(1, 'event.transaction_complete.deposit.furni_count', 1),
     variable(2, 'event.transaction_complete.deposit.credits', 1),
@@ -97,7 +104,10 @@ describe('Wired variable picker', () => {
     });
 
     it('hides invisible variables unless they are the stored selection', () => {
-        const hidden: IWiredVariablePickerEntry[] = [...entries.slice(3, 5), { ...entries[3], id: 'custom:9', token: 'custom:9', label: 'secret', displayLabel: 'secret', isInvisible: true }];
+        const hidden: IWiredVariablePickerEntry[] = [
+            ...entries.slice(3, 5),
+            { ...entries[3], id: 'custom:9', token: 'custom:9', label: 'secret', displayLabel: 'secret', isInvisible: true }
+        ];
 
         render(<WiredVariablePicker entries={hidden} selectedToken="" onSelect={vi.fn()} />);
         open();

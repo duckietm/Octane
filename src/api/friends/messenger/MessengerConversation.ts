@@ -1,5 +1,4 @@
-export interface MessengerConversation
-{
+export interface MessengerConversation {
     id: number;
     type: number;
     participantId: number;
@@ -9,8 +8,7 @@ export interface MessengerConversation
     updatedAt: number;
 }
 
-export interface MessengerHistoryState
-{
+export interface MessengerHistoryState {
     loading: boolean;
     loaded: boolean;
     hasMore: boolean;

@@ -4,8 +4,8 @@ import {
     GetSessionDataManager,
     GetSoundManager,
     IRoomSessionSnapshot,
-    ISoundVolumesSnapshot,
     IRoomUserData,
+    ISoundVolumesSnapshot,
     IUserDataSnapshot,
     OctaneEventType
 } from '@octane/renderer';

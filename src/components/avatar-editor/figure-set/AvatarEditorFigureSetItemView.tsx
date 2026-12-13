@@ -9,14 +9,12 @@ import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { InfiniteGrid } from '../../../layout';
 import { AvatarEditorIcon } from '../AvatarEditorIcon';
 
-export const AvatarEditorFigureSetItemView: FC<
-    {
-        setType: string;
-        partItem: IAvatarEditorCategoryPartItem;
-        isSelected: boolean;
-        onClick?: MouseEventHandler<HTMLButtonElement>;
-    }
-> = (props) => {
+export const AvatarEditorFigureSetItemView: FC<{
+    setType: string;
+    partItem: IAvatarEditorCategoryPartItem;
+    isSelected: boolean;
+    onClick?: MouseEventHandler<HTMLButtonElement>;
+}> = (props) => {
     const { setType = null, partItem = null, isSelected = false, ...rest } = props;
     const partKey = `${setType}:${partItem?.id ?? -1}`;
     const [thumbnail, setThumbnail] = useState<{ partKey: string; url: string }>(null);

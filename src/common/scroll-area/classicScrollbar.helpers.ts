@@ -4,7 +4,13 @@ export interface ClassicScrollbarMetrics {
     thumbOffset: number;
 }
 
-export const getClassicScrollbarMetrics = (scrollHeight: number, clientHeight: number, trackHeight: number, scrollTop: number, minThumbSize = 12): ClassicScrollbarMetrics => {
+export const getClassicScrollbarMetrics = (
+    scrollHeight: number,
+    clientHeight: number,
+    trackHeight: number,
+    scrollTop: number,
+    minThumbSize = 12
+): ClassicScrollbarMetrics => {
     if (scrollHeight <= clientHeight || clientHeight <= 0 || trackHeight <= 0) {
         return { overflow: false, thumbSize: Math.max(0, trackHeight), thumbOffset: 0 };
     }

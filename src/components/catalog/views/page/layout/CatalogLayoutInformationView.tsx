@@ -30,7 +30,9 @@ export const CatalogLayoutInformationView: FC<CatalogLayoutProps> = ({ page, hid
         <article className="octane-catalog-information-layout">
             {!!images.length && (
                 <div className="octane-catalog-information-images">
-                    {images.map((image, index) => <img key={`${image}-${index}`} alt="" src={image} />)}
+                    {images.map((image, index) => (
+                        <img key={`${image}-${index}`} alt="" src={image} />
+                    ))}
                 </div>
             )}
             <div className="octane-catalog-information-copy">

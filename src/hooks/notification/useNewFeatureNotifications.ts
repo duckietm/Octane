@@ -1,8 +1,5 @@
 import { CreateLinkEvent, GetSecondsUntilMessageComposer, SecondsUntilMessageEvent } from '@octane/renderer';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { GetConfigurationValue } from '../../api/octane/GetConfigurationValue';
-import { OpenUrl } from '../../api/octane/OpenUrl';
-import { SendMessageComposer } from '../../api/octane/SendMessageComposer';
 import {
     getActiveNewFeatureKeys,
     getNewFeatureConditionState,
@@ -16,6 +13,9 @@ import {
     NewFeaturePropertyReader,
     readNewFeatureConfig
 } from '../../api/notification/NewFeatureNotification';
+import { GetConfigurationValue } from '../../api/octane/GetConfigurationValue';
+import { OpenUrl } from '../../api/octane/OpenUrl';
+import { SendMessageComposer } from '../../api/octane/SendMessageComposer';
 import { useMessageEvent } from '../events';
 import { useRewardTracks } from '../quests/useRewardTracks';
 
@@ -173,21 +173,24 @@ export const useNewFeatureNotifications = (property: NewFeaturePropertyReader = 
     const dismiss = useCallback((key: string) => setEntries((previous) => previous.filter((entry) => entry.config.key !== key)), []);
 
     /** open_button / main_region: the internal link, else the external one; the cancel link shows from then on. */
-    const open = useCallback((key: string) => {
-        setEntries((previous) => previous.map((entry) => (entry.config.key === key && !entry.cancelVisible ? { ...entry, cancelVisible: true } : entry)));
+    const open = useCallback(
+        (key: string) => {
+            setEntries((previous) => previous.map((entry) => (entry.config.key === key && !entry.cancelVisible ? { ...entry, cancelVisible: true } : entry)));
 
-        const internalLink = property(`notifications.new_feature.internal_link.${key}`);
+            const internalLink = property(`notifications.new_feature.internal_link.${key}`);
 
-        if (internalLink !== '') {
-            CreateLinkEvent(internalLink);
+            if (internalLink !== '') {
+                CreateLinkEvent(internalLink);
 
-            return;
-        }
+                return;
+            }
 
-        const externalLink = property(`notifications.new_feature.external_link.${key}`);
+            const externalLink = property(`notifications.new_feature.external_link.${key}`);
 
-        if (externalLink !== '') OpenUrl(externalLink);
-    }, [property]);
+            if (externalLink !== '') OpenUrl(externalLink);
+        },
+        [property]
+    );
 
     const visible = entries.filter((entry) => !entry.expiryPending && !entry.countdownPending);
 

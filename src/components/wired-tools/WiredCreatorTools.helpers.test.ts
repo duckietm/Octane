@@ -1,25 +1,25 @@
 import { describe, expect, it } from 'vitest';
 import {
-    clampWiredVariableValue,
-    parseWiredVariableValue,
     buildMonitorLogs,
-    exceedsVariableHighlightLimit,
-    wiredSourceTypeLabelKey,
-    monitorDiagnosticType,
-    resolveMonitorErrorDescription,
-    toMonitorErrorLogs,
+    clampWiredVariableValue,
     createEmptyMonitorSnapshot,
+    exceedsVariableHighlightLimit,
     formatMonitorHistoryOccurrence,
     formatMonitorLatestOccurrence,
     formatMonitorSource,
     formatVariableTimestamp,
     isStackOnlyVariable,
+    monitorDiagnosticType,
     normalizeMonitorReason,
+    parseWiredVariableValue,
+    resolveMonitorErrorDescription,
     resolveMonitorRoomCounters,
     splitMonitorStatLine,
+    toMonitorErrorLogs,
     WIRED_MONITOR_DEFAULT_PERMANENT_FURNI_VARIABLES_LIMIT,
     WIRED_MONITOR_THRESHOLDS,
-    wiredMonitorColor
+    wiredMonitorColor,
+    wiredSourceTypeLabelKey
 } from './WiredCreatorTools.helpers';
 
 describe('WiredCreatorTools helpers', () => {
@@ -229,7 +229,7 @@ describe('WiredCreatorTools helpers', () => {
             expect(monitorDiagnosticType('KILLED')).toBe('KILLED');
         });
 
-        it('uses AIR\'s info text split on its line breaks, or ours without it', () => {
+        it("uses AIR's info text split on its line breaks, or ours without it", () => {
             expect(resolveMonitorErrorDescription('First.\\nSecond.', ['ours'])).toEqual(['First.', 'Second.']);
             expect(resolveMonitorErrorDescription('', ['ours'])).toEqual(['ours']);
         });

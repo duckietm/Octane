@@ -25,12 +25,12 @@ export const WiredTriggerBotReachedStuffView: FC<{}> = (props) => {
     const [botName, setBotName] = useState('');
     const [furniSource, setFurniSource] = useState(100);
     const [botSource, setBotSource] = useState(100);
-    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired(
-        'trigger',
-        'setStringParam',
-        'setIntParams',
-        'setSourceTypes'
-    );
+    const {
+        trigger = null,
+        setStringParam = null,
+        setIntParams = null,
+        setSourceTypes = null
+    } = useWired('trigger', 'setStringParam', 'setIntParams', 'setSourceTypes');
 
     const save = () => {
         // Official: the bot name, no int params; the furni and bot sources in the official slots.
@@ -67,7 +67,13 @@ export const WiredTriggerBotReachedStuffView: FC<{}> = (props) => {
             >
                 <div className="flex flex-col gap-1">
                     <Text bold>{LocalizeText('wiredfurni.params.bot.name')}</Text>
-                    <OctaneInput maxLength={32} title={LocalizeText('wiredfurni.tooltip.botname')} type="text" value={botName} onChange={(event) => setBotName(event.target.value)} />
+                    <OctaneInput
+                        maxLength={32}
+                        title={LocalizeText('wiredfurni.tooltip.botname')}
+                        type="text"
+                        value={botName}
+                        onChange={(event) => setBotName(event.target.value)}
+                    />
                 </div>
             </WiredTriggerBaseView>
         </NativeTextTree>

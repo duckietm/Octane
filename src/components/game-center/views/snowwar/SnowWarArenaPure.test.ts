@@ -52,7 +52,10 @@ describe('the editor walker', () => {
         expect(path.at(-1)).toEqual({ x: 2, y: 2 });
         expect(path.some((tile) => tile.x === 1 && tile.y === 1)).toBe(false);
 
-        expect(findEditorPath(['00', '00'], { x: 0, y: 0 }, { x: 1, y: 1 }, 2, 2)).toEqual([{ x: 0, y: 0 }, { x: 1, y: 1 }]);
+        expect(findEditorPath(['00', '00'], { x: 0, y: 0 }, { x: 1, y: 1 }, 2, 2)).toEqual([
+            { x: 0, y: 0 },
+            { x: 1, y: 1 }
+        ]);
         expect(findEditorPath(rows, { x: 0, y: 0 }, { x: 1, y: 1 }, 3, 3)).toBeNull();
         expect(findEditorPath(['00', '00'], { x: 0, y: 0 }, { x: 1, y: 1 }, 2, 2, new Set([1, 2, 3]))).toBeNull();
     });

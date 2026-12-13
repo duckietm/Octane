@@ -14,13 +14,13 @@ import {
     FaUsers,
     FaVolumeMute
 } from 'react-icons/fa';
-import { formatHousekeepingDate, FriendlyTime, IHousekeepingUser, LocalizeText } from '../../../../api';
+import { FriendlyTime, formatHousekeepingDate, IHousekeepingUser, LocalizeText } from '../../../../api';
 import { LayoutAvatarImageView, LayoutBadgeImageView, LayoutCurrencyIcon } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../../common/Tooltip';
 import { HousekeepingFact, HousekeepingPill } from '../common/HousekeepingParts';
 import { HousekeepingPrivateIpView } from './HousekeepingPrivateIpView';
-import { BaseButton } from '../../../../common/BaseButton';
-import { Hint } from '../../../../common/Tooltip';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const CURRENCIES: { type: number; key: string; field: 'creditsBalance' | 'ducketsBalance' | 'diamondsBalance'; tone: string }[] = [
     { type: -1, key: 'housekeeping.user.credits', field: 'creditsBalance', tone: 'border-amber-200 bg-amber-50 text-amber-800' },
@@ -94,7 +94,11 @@ export const HousekeepingUserCard: FC<{ user: IHousekeepingUser; onClear: () => 
                         </div>
                     </div>
                     <Hint content={LocalizeText('housekeeping.user.clear')}>
-                        <BaseButton aria-label={LocalizeText('housekeeping.user.clear')} className="p-1 text-zinc-400 transition-colors hover:text-rose-600" onClick={onClear}>
+                        <BaseButton
+                            aria-label={LocalizeText('housekeeping.user.clear')}
+                            className="p-1 text-zinc-400 transition-colors hover:text-rose-600"
+                            onClick={onClear}
+                        >
                             <FaTimes size={12} />
                         </BaseButton>
                     </Hint>

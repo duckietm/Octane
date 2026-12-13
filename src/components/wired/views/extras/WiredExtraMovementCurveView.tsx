@@ -5,11 +5,15 @@ import furniVariableIcon from '../../../../assets/images/wired/var/icon_source_f
 import globalVariableIcon from '../../../../assets/images/wired/var/icon_source_global.png';
 import userVariableIcon from '../../../../assets/images/wired/var/icon_source_user.png';
 import { Slider, Text } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
+import { Select } from '../../../../common/Select';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
-import { toEditorPickSource, toWirePickSource, VARIABLE_PICK_SOURCE } from '../WiredVariablePickSource';
 import { sortWiredSourceOptions, USER_SOURCES, useAvailableUserSources, WiredSourceOption } from '../WiredSourcesSelector';
+import { readWiredVariableToken, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
 import { WiredVariablePicker } from '../WiredVariablePicker';
 import {
     buildWiredVariablePickerEntries,
@@ -18,12 +22,8 @@ import {
     normalizeVariableTokenFromWire,
     WiredVariablePickerTarget
 } from '../WiredVariablePickerData';
-import { readWiredVariableToken, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
+import { toEditorPickSource, toWirePickSource, VARIABLE_PICK_SOURCE } from '../WiredVariablePickSource';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
-import { Radio } from '../../../../common/Radio';
-import { Select } from '../../../../common/Select';
-import { BaseButton } from '../../../../common/BaseButton';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 /**
  * Habbo's "movement curve" (wf_xtra_mov_curve): how high the furni the stack moves jump, typed or
@@ -37,9 +37,24 @@ type VariableTarget = 'user' | 'furni' | 'global' | 'context';
 const CURVE_OPTIONS: { value: number; label: string }[] = [
     { value: 7, label: 'Jump' },
     { value: 0, label: 'Linear' },
-    { value: 1, get label() { return localizeWithFallback('octane.wired.ease_in', 'Ease in'); } },
-    { value: 2, get label() { return localizeWithFallback('octane.wired.ease_out', 'Ease out'); } },
-    { value: 3, get label() { return localizeWithFallback('octane.wired.ease_in_out', 'Ease in / out'); } },
+    {
+        value: 1,
+        get label() {
+            return localizeWithFallback('octane.wired.ease_in', 'Ease in');
+        }
+    },
+    {
+        value: 2,
+        get label() {
+            return localizeWithFallback('octane.wired.ease_out', 'Ease out');
+        }
+    },
+    {
+        value: 3,
+        get label() {
+            return localizeWithFallback('octane.wired.ease_in_out', 'Ease in / out');
+        }
+    },
     { value: 4, label: 'Bounce' },
     { value: 5, label: 'Elastic' },
     { value: 6, label: 'Drop' }
@@ -72,26 +87,27 @@ const FURNI_SOURCES: WiredSourceOption[] = sortWiredSourceOptions(
 const GLOBAL_SOURCES: WiredSourceOption[] = [{ value: SOURCE_TRIGGER, label: 'wiredfurni.params.sources.global' }];
 const CONTEXT_SOURCES: WiredSourceOption[] = [{ value: SOURCE_TRIGGER, label: localizeWithFallback('wiredfurni.params.sources.context', 'Context variables') }];
 
-const clamp = (value: number, min: number, max: number, fallback: number) => (Number.isFinite(value) ? Math.max(min, Math.min(max, Math.round(value))) : fallback);
+const clamp = (value: number, min: number, max: number, fallback: number) =>
+    Number.isFinite(value) ? Math.max(min, Math.min(max, Math.round(value))) : fallback;
 const targetOf = (value: number): VariableTarget => TARGETS.find((target) => target.value === value)?.key ?? 'user';
 const targetValue = (key: VariableTarget) => TARGETS.find((target) => target.key === key)?.value ?? 1;
 
 export const WiredExtraMovementCurveView: FC<{}> = () => {
-    const { trigger = null, furniIds = [], setFurniIds = null, setIntParams = null, setStringParam = null, setSourceTypes = null, setVariableIds = null } = useWired(
-        'trigger',
-        'furniIds',
-        'setFurniIds',
-        'setIntParams',
-        'setStringParam',
-        'setSourceTypes',
-        'setVariableIds'
-    );
-    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools(
-        'userVariableDefinitions',
-        'furniVariableDefinitions',
-        'roomVariableDefinitions',
-        'contextVariableDefinitions'
-    );
+    const {
+        trigger = null,
+        furniIds = [],
+        setFurniIds = null,
+        setIntParams = null,
+        setStringParam = null,
+        setSourceTypes = null,
+        setVariableIds = null
+    } = useWired('trigger', 'furniIds', 'setFurniIds', 'setIntParams', 'setStringParam', 'setSourceTypes', 'setVariableIds');
+    const {
+        userVariableDefinitions = [],
+        furniVariableDefinitions = [],
+        roomVariableDefinitions = [],
+        contextVariableDefinitions = []
+    } = useWiredTools('userVariableDefinitions', 'furniVariableDefinitions', 'roomVariableDefinitions', 'contextVariableDefinitions');
     const [curveType, setCurveType] = useState(CURVE_JUMP);
     const [intensity, setIntensity] = useState(INTENSITY_DEFAULT);
     const [strengthInput, setStrengthInput] = useState(String(STRENGTH_DEFAULT));
@@ -167,7 +183,11 @@ export const WiredExtraMovementCurveView: FC<{}> = () => {
         <div className="flex flex-col gap-2">
             <div className="flex flex-col gap-1">
                 <Text bold>{localizeWithFallback('wiredfurni.params.movement_curve.style', 'Curve style')}</Text>
-                <Select className="form-select form-select-sm" value={curveType} onChange={(event) => setCurveType(clamp(parseInt(event.target.value, 10), 0, CURVE_MAX, CURVE_JUMP))}>
+                <Select
+                    className="form-select form-select-sm"
+                    value={curveType}
+                    onChange={(event) => setCurveType(clamp(parseInt(event.target.value, 10), 0, CURVE_MAX, CURVE_JUMP))}
+                >
                     {CURVE_OPTIONS.map((option) => (
                         <option key={option.value} value={option.value}>
                             {localizeWithFallback(`wiredfurni.params.movement_curve.style.${option.value}`, option.label)}
@@ -180,7 +200,13 @@ export const WiredExtraMovementCurveView: FC<{}> = () => {
                     <Text bold>
                         {localizeWithFallback('wiredfurni.params.movement_curve.intensity', 'Intensity')} ({intensity}%)
                     </Text>
-                    <Slider max={100} min={0} step={1} value={intensity} onChange={(value) => setIntensity(clamp(value as number, 0, 100, INTENSITY_DEFAULT))} />
+                    <Slider
+                        max={100}
+                        min={0}
+                        step={1}
+                        value={intensity}
+                        onChange={(value) => setIntensity(clamp(value as number, 0, 100, INTENSITY_DEFAULT))}
+                    />
                 </div>
             )}
         </div>
@@ -197,7 +223,9 @@ export const WiredExtraMovementCurveView: FC<{}> = () => {
             >
                 <div className="octane-wired__give-var">
                     <div className={`octane-wired__give-var-section ${isJump ? '' : 'opacity-50 pointer-events-none'}`}>
-                        <div className="octane-wired__give-var-section-title">{localizeWithFallback('wiredfurni.params.movement_curve', 'Movement curve:')}</div>
+                        <div className="octane-wired__give-var-section-title">
+                            {localizeWithFallback('wiredfurni.params.movement_curve', 'Movement curve:')}
+                        </div>
                         <label className="octane-wired__change-var-radio">
                             <Radio checked={!fromVariable} onCheckedChange={() => setFromVariable(false)} />
                             <Text>{LocalizeText('wiredfurni.params.variables.reference_value.set_value')}</Text>

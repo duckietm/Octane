@@ -3,9 +3,9 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 describe('RoomToolsWidgetView AIR toolbar', () => {
-const source = readFileSync(join(process.cwd(), 'src/components/room/widgets/room-tools/RoomToolsWidgetView.tsx'), 'utf8');
-const helpers = readFileSync(join(process.cwd(), 'src/components/room/widgets/room-tools/roomZoom.helpers.ts'), 'utf8');
-const css = readFileSync(join(process.cwd(), 'src/css/room/RoomWidgets.css'), 'utf8');
+    const source = readFileSync(join(process.cwd(), 'src/components/room/widgets/room-tools/RoomToolsWidgetView.tsx'), 'utf8');
+    const helpers = readFileSync(join(process.cwd(), 'src/components/room/widgets/room-tools/roomZoom.helpers.ts'), 'utf8');
+    const css = readFileSync(join(process.cwd(), 'src/css/room/RoomWidgets.css'), 'utf8');
 
     it('renders level controls and a collapsible side rail', () => {
         expect(source).toContain('room-tools-zoom-row');
@@ -48,7 +48,7 @@ const css = readFileSync(join(process.cwd(), 'src/css/room/RoomWidgets.css'), 'u
         const toolbar = readFileSync(join(process.cwd(), 'src/components/toolbar/ToolbarView.tsx'), 'utf8');
 
         expect(toolbarItem).toContain("CreateLinkEvent('room-tools/collapse')");
-        expect(toolbar).toMatch(/if\(isMeExpanded \|\| isProgressionExpanded\) CreateLinkEvent\('room-tools\/collapse'\);/);
+        expect(toolbar).toMatch(/if \(isMeExpanded \|\| isProgressionExpanded\) CreateLinkEvent\('room-tools\/collapse'\);/);
         expect(source).toMatch(/action === 'collapse'\)\s*\{\s*setIsToolsOpen\(false\);/);
     });
 

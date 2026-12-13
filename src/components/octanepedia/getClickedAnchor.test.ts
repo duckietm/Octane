@@ -2,10 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import { getClickedAnchor } from './getClickedAnchor';
 
-describe('getClickedAnchor', () =>
-{
-    it('finds the link when the click lands on an element inside it', () =>
-    {
+describe('getClickedAnchor', () => {
+    it('finds the link when the click lands on an element inside it', () => {
         document.body.innerHTML = '<a href="https://example.test/page"><b id="inside">text</b></a><p id="outside">no link</p>';
 
         const anchor = document.querySelector('a');

@@ -1,12 +1,12 @@
 import { MouseEventType } from '@octane/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
-import addFriendsIcon from '../../../../assets/images/friends/swf/add_friends_icon.png';
 import { GetUserProfile, LocalizeText, MessengerRequest } from '../../../../api';
+import addFriendsIcon from '../../../../assets/images/friends/swf/add_friends_icon.png';
 import { LayoutAvatarImageView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useFriends } from '../../../../hooks';
 import { resolveAvatarFigure } from '../friends-list/resolveAvatarFigure';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 /**
  * The friend requests tab of the friend bar, as AIR HabboFriendBarView: one request gets the requester's own tab
@@ -62,7 +62,14 @@ export const FriendBarRequestsView: FC = () => {
     };
 
     const head = (request: MessengerRequest, size: number) => (
-        <LayoutAvatarImageView figure={resolveAvatarFigure(request.figureString, 0)} headOnly compactHead compactHeadSize={size} compactHeadPadding={0} direction={2} />
+        <LayoutAvatarImageView
+            figure={resolveAvatarFigure(request.figureString, 0)}
+            headOnly
+            compactHead
+            compactHeadSize={size}
+            compactHeadPadding={0}
+            direction={2}
+        />
     );
 
     const single = requests.length === 1 ? requests[0] : null;
@@ -87,7 +94,12 @@ export const FriendBarRequestsView: FC = () => {
                 {isOpen && single && (
                     <div className="friend-bar-requests-bubble is-single">
                         <div className="friend-bar-requests-title">{LocalizeText('friendbar.request.title')}</div>
-                        <BaseButton type="button" aria-label={LocalizeText('generic.close')} className="friend-bar-requests-close" onClick={() => setIsOpen(false)} />
+                        <BaseButton
+                            type="button"
+                            aria-label={LocalizeText('generic.close')}
+                            className="friend-bar-requests-close"
+                            onClick={() => setIsOpen(false)}
+                        />
                         <BaseButton type="button" className="friend-bar-requests-shiny" onClick={() => accept(single)}>
                             <span aria-hidden="true" className="friend-bar-requests-accept-icon" />
                             {LocalizeText('friendbar.request.accept')}
@@ -104,7 +116,12 @@ export const FriendBarRequestsView: FC = () => {
                 {isOpen && !single && (
                     <div className="friend-bar-requests-bubble is-list">
                         <div className="friend-bar-requests-title">{LocalizeText('friendbar.requests.title')}</div>
-                        <BaseButton type="button" aria-label={LocalizeText('generic.close')} className="friend-bar-requests-close" onClick={() => setIsOpen(false)} />
+                        <BaseButton
+                            type="button"
+                            aria-label={LocalizeText('generic.close')}
+                            className="friend-bar-requests-close"
+                            onClick={() => setIsOpen(false)}
+                        />
                         <div className="friend-bar-requests-list">
                             {requests.map((request) => (
                                 <div key={request.id} className="friend-bar-requests-row">

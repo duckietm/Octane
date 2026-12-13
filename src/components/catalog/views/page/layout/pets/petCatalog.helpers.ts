@@ -64,10 +64,7 @@ export const buildNewPetPaletteChoices = <TPalette extends PetPaletteLike>(
         if (!result) continue;
 
         choices.push({
-            colors:
-                result.primaryColor === result.secondaryColor
-                    ? [result.primaryColor]
-                    : [result.primaryColor, result.secondaryColor],
+            colors: result.primaryColor === result.secondaryColor ? [result.primaryColor] : [result.primaryColor, result.secondaryColor],
             palette
         });
 

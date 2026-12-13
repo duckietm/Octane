@@ -6,7 +6,7 @@ const reward = (openByDefault: boolean, text = '') => ({
     hasRewardContents: true,
     rewardRule: { nodes: [{ type: 0 as const, amount: 10, itemType: null }] },
     rewardText: text,
-    openByDefault,
+    openByDefault
 });
 
 beforeEach(() => useWiredRewardStore.setState({ receipts: {}, open: [], nextId: 1 }));

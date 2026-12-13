@@ -1,10 +1,10 @@
 import { NavigatorDeleteSavedSearchComposer, NavigatorSavedSearch } from '@octane/renderer';
 import { FC, MouseEvent } from 'react';
 import { LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
-import { useNavigatorUiStore } from '../../../../hooks';
 import { BaseButton } from '../../../../common/BaseButton';
-import { Hint } from '../../../../common/Tooltip';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../../common/Tooltip';
+import { useNavigatorUiStore } from '../../../../hooks';
 
 export interface NavigatorSearchSavesResultItemViewProps {
     search: NavigatorSavedSearch;
@@ -38,9 +38,16 @@ export const NavigatorSearchSavesResultItemView: FC<NavigatorSearchSavesResultIt
     return (
         <NativeTextTree>
             <div className="saved-search-row">
-                <Hint content={LocalizeText('navigator.tooltip.open.saved.search')}><BaseButton aria-label={LocalizeText('navigator.tooltip.open.saved.search')} type="button" className="saved-search-row__open" onClick={openSearch}>
-                    <span className="saved-search-row__label">{title}</span>
-                </BaseButton></Hint>
+                <Hint content={LocalizeText('navigator.tooltip.open.saved.search')}>
+                    <BaseButton
+                        aria-label={LocalizeText('navigator.tooltip.open.saved.search')}
+                        type="button"
+                        className="saved-search-row__open"
+                        onClick={openSearch}
+                    >
+                        <span className="saved-search-row__label">{title}</span>
+                    </BaseButton>
+                </Hint>
                 <Hint content={LocalizeText('navigator.tooltip.remove.saved.search')}>
                     <BaseButton
                         type="button"

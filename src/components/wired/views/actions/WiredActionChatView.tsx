@@ -1,19 +1,19 @@
 import { FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredActionLayoutCode, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { CollapsibleSection } from '../../../../common/CollapsibleSection';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
+import { Select } from '../../../../common/Select';
 import { useWired } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
 import { WiredMessageEditor } from '../common/WiredMessageEditor';
 import { WiredTextCounter, WiredTextFormattingHelp } from '../common/WiredTextFormattingHelp';
 import { WiredBubbleWidthSelect } from '../WiredBubbleWidthSelect';
-import { WiredSourcesSelector } from '../WiredSourcesSelector';
-import { slotUserSource } from '../WiredSourceSlots';
-import { WiredActionBaseView } from './WiredActionBaseView';
 import { WiredPlaceholderInsert } from '../WiredPlaceholderInsert';
-import { Radio } from '../../../../common/Radio';
-import { Select } from '../../../../common/Select';
-import { CollapsibleSection } from '../../../../common/CollapsibleSection';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { slotUserSource } from '../WiredSourceSlots';
+import { WiredSourcesSelector } from '../WiredSourcesSelector';
+import { WiredActionBaseView } from './WiredActionBaseView';
 
 const SHOW_MESSAGE_STYLE_IDS = [34, 200, 201, 202, 210, 211, 212, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 250, 251, 252];
 const DEFAULT_SHOW_MESSAGE_STYLE_ID = 34;
@@ -50,12 +50,12 @@ export const WiredActionChatView: FC<{}> = (props) => {
     const [visibilitySelection, setVisibilitySelection] = useState<number>(0);
     const [bubbleStyle, setBubbleStyle] = useState<number>(DEFAULT_SHOW_MESSAGE_STYLE_ID);
     const [bubbleWidth, setBubbleWidth] = useState<number>(-1);
-    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired(
-        'trigger',
-        'setStringParam',
-        'setIntParams',
-        'setSourceTypes'
-    );
+    const {
+        trigger = null,
+        setStringParam = null,
+        setIntParams = null,
+        setSourceTypes = null
+    } = useWired('trigger', 'setStringParam', 'setIntParams', 'setSourceTypes');
     const [userSource, setUserSource] = useState<number>(() => slotUserSource(trigger));
     const bubbleStyleIds = useMemo(() => SHOW_MESSAGE_STYLE_IDS, []);
     /** Undefined for the three chat effects, which keep the composer as it is. */
@@ -106,7 +106,9 @@ export const WiredActionChatView: FC<{}> = (props) => {
                                 onChange={setMessage}
                             />
                             <WiredTextCounter maxLength={maxMessageLength} value={message} />
-                            {isChat && <WiredPlaceholderInsert trigger={trigger} onInsert={(token) => setMessage((current) => clampShowMessage(current + token))} />}
+                            {isChat && (
+                                <WiredPlaceholderInsert trigger={trigger} onInsert={(token) => setMessage((current) => clampShowMessage(current + token))} />
+                            )}
                             {isChat && <WiredTextFormattingHelp />}
                         </>
                     ) : (
@@ -120,22 +122,40 @@ export const WiredActionChatView: FC<{}> = (props) => {
                 </div>
                 {isChat && (
                     <>
-                        <CollapsibleSection className="flex flex-col gap-1" title={<Text bold>{LocalizeText('wiredfurni.params.show_message.visibility_selection.title')}</Text>}>
+                        <CollapsibleSection
+                            className="flex flex-col gap-1"
+                            title={<Text bold>{LocalizeText('wiredfurni.params.show_message.visibility_selection.title')}</Text>}
+                        >
                             <div className="flex items-center gap-1">
-                                <Radio checked={visibilitySelection === 0} name="showMessageVisibilitySelection" onCheckedChange={() => setVisibilitySelection(0)} />
+                                <Radio
+                                    checked={visibilitySelection === 0}
+                                    name="showMessageVisibilitySelection"
+                                    onCheckedChange={() => setVisibilitySelection(0)}
+                                />
                                 <Text>{LocalizeText('wiredfurni.params.show_message.visibility_selection.0')}</Text>
                             </div>
                             <div className="flex items-center gap-1">
-                                <Radio checked={visibilitySelection === 1} name="showMessageVisibilitySelection" onCheckedChange={() => setVisibilitySelection(1)} />
+                                <Radio
+                                    checked={visibilitySelection === 1}
+                                    name="showMessageVisibilitySelection"
+                                    onCheckedChange={() => setVisibilitySelection(1)}
+                                />
                                 <Text>{LocalizeText('wiredfurni.params.show_message.visibility_selection.1')}</Text>
                             </div>
                         </CollapsibleSection>
-                        <CollapsibleSection className="flex flex-col gap-1" title={<Text bold>{LocalizeText('wiredfurni.params.show_message.style_selection.title')}</Text>}>
+                        <CollapsibleSection
+                            className="flex flex-col gap-1"
+                            title={<Text bold>{LocalizeText('wiredfurni.params.show_message.style_selection.title')}</Text>}
+                        >
                             <div className="flex items-center gap-2">
                                 <div className="bubble-container relative w-[50px] shrink-0">
                                     <div className={`relative min-h-[26px] chat-bubble bubble-${bubbleStyle}`} />
                                 </div>
-                                <Select className="form-select form-select-sm" value={bubbleStyle} onChange={(event) => setBubbleStyle(Number(event.target.value))}>
+                                <Select
+                                    className="form-select form-select-sm"
+                                    value={bubbleStyle}
+                                    onChange={(event) => setBubbleStyle(Number(event.target.value))}
+                                >
                                     {bubbleStyleIds.map((styleId) => (
                                         <option key={styleId} value={styleId}>
                                             {LocalizeText(`wiredfurni.params.show_message.style_selection.${styleId}`)}

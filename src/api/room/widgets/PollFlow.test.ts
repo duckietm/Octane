@@ -46,7 +46,10 @@ describe('PollFlow', () => {
     });
 
     it('sends choice values for selections and the trimmed line for text', () => {
-        const choices = [{ value: 'a', choiceText: 'A', choiceType: 0 }, { value: 'b', choiceText: 'B', choiceType: 1 }];
+        const choices = [
+            { value: 'a', choiceText: 'A', choiceType: 0 },
+            { value: 'b', choiceText: 'B', choiceType: 1 }
+        ];
 
         expect(buildPollAnswers(question(1, 2, { questionChoices: choices }), [1, 0, 7], '')).toEqual(['b', 'a']);
         expect(buildPollAnswers(question(2, 3), [], '  hi  ')).toEqual(['hi']);

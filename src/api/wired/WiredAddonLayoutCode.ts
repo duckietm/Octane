@@ -2,8 +2,7 @@
  * Official addon codes (AIR AddonCodes, build WIN63-202610131318). Official codes run 0..22,
  * 1000..1005, 1200..1205 and 2000..2003; our own addons start at 3000.
  */
-export class WiredAddonLayoutCode
-{
+export class WiredAddonLayoutCode {
     public static CONDITION_EVALUATION: number = 0;
     public static RANDOM: number = 1;
     public static UNSEEN: number = 2;

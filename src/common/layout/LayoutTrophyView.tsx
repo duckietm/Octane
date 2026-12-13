@@ -1,11 +1,11 @@
 import { FC } from 'react';
 import { LocalizeText } from '../../api';
+import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { Base } from '../Base';
 import { Column } from '../Column';
 import { DraggableWindow } from '../draggable-window';
 import { Flex } from '../Flex';
 import { Text } from '../Text';
-import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 
 interface LayoutTrophyViewProps {
     color: string;

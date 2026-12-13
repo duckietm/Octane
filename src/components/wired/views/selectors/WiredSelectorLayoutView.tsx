@@ -21,10 +21,8 @@ import { WiredSelectorUsersTeamView } from './WiredSelectorUsersTeamView';
 import { WiredSelectorUsersWithVariableView } from './WiredSelectorUsersWithVariableView';
 
 /** The editor of a selector, by its official selector code. */
-export const WiredSelectorLayoutView = (code: number) =>
-{
-    switch(code)
-    {
+export const WiredSelectorLayoutView = (code: number) => {
+    switch (code) {
         case WiredSelectorLayoutCode.FURNI_BY_TYPE:
             return <WiredSelectorFurniByTypeView />;
         case WiredSelectorLayoutCode.FURNI_PICKS:

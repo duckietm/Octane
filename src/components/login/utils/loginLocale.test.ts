@@ -8,14 +8,23 @@ vi.mock('../../../api', async (importOriginal) => ({
     GetConfigurationValue: (key: string, fallback: unknown) => (key in config.values ? config.values[key] : fallback)
 }));
 
-const { applyLocaleSelection, CHAT_TRANSLATION_SETTINGS_KEY, getDefaultLoginImages, getLoginLocales, normalizeLanguageCode, readCachedLocale, resolveAuthApiUrl, resolveLoginLocale } = await import('./loginLocale');
+const {
+    applyLocaleSelection,
+    CHAT_TRANSLATION_SETTINGS_KEY,
+    getDefaultLoginImages,
+    getLoginLocales,
+    normalizeLanguageCode,
+    readCachedLocale,
+    resolveAuthApiUrl,
+    resolveLoginLocale
+} = await import('./loginLocale');
 
 afterEach(() => {
     config.values = {};
     localStorage.clear();
 });
 
-describe('the login screen\'s languages', () => {
+describe("the login screen's languages", () => {
     it('normalises a language code to lower-case language and upper-case region', () => {
         expect(normalizeLanguageCode('NL')).toBe('nl');
         expect(normalizeLanguageCode('pt_br')).toBe('pt-BR');
@@ -56,7 +65,10 @@ describe('the login screen\'s languages', () => {
 describe('the login configuration', () => {
     it('uses the configured auth url, else the path under api.url', () => {
         config.values['login.forgot.endpoint'] = 'https://hotel.example/forgot';
-        expect(resolveAuthApiUrl('login.forgot.endpoint', '/api/auth/forgot', '/api/auth/login')).toEqual({ url: 'https://hotel.example/forgot', source: 'login.forgot.endpoint' });
+        expect(resolveAuthApiUrl('login.forgot.endpoint', '/api/auth/forgot', '/api/auth/login')).toEqual({
+            url: 'https://hotel.example/forgot',
+            source: 'login.forgot.endpoint'
+        });
 
         config.values = { 'api.url': 'https://api.example/' };
         expect(resolveAuthApiUrl('login.forgot.endpoint', '/api/auth/forgot', '/api/auth/login')?.url).toBe('https://api.example/api/auth/forgot');

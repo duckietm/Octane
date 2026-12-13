@@ -1,8 +1,4 @@
-import {
-    CatalogProductMetadataComposer,
-    CatalogProductMetadataEntry,
-    CatalogProductMetadataEvent
-} from '@octane/renderer';
+import { CatalogProductMetadataComposer, CatalogProductMetadataEntry, CatalogProductMetadataEvent } from '@octane/renderer';
 import { useEffect, useRef, useState } from 'react';
 import { SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';
@@ -17,12 +13,7 @@ export const useCatalogProductMetadata = (pageId: number, catalogMode: string) =
     useMessageEvent<CatalogProductMetadataEvent>(CatalogProductMetadataEvent, (event) => {
         const parser = event.getParser();
 
-        if (
-            !activeRequestRef.current ||
-            parser.protocolVersion !== 1 ||
-            parser.requestId !== activeRequestRef.current ||
-            parser.pageId !== pageId
-        ) {
+        if (!activeRequestRef.current || parser.protocolVersion !== 1 || parser.requestId !== activeRequestRef.current || parser.pageId !== pageId) {
             return;
         }
 

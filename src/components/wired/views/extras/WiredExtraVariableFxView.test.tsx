@@ -1,9 +1,9 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { PropsWithChildren } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { WIRED_FX_CATEGORY } from '../../../../api';
 import { chooseHierarchicalOption } from '../../../../test-utils/chooseHierarchicalOption';
 import { selectOption } from '../../../../test-utils/selectOption';
-import { WIRED_FX_CATEGORY } from '../../../../api';
 
 const setIntParams = vi.fn();
 const setStringParam = vi.fn();
@@ -12,7 +12,31 @@ const official = (l: number[], updateMask = 0, renderer = 0) => {
     const holder = l[0] === 1 ? 0 : 1;
     const word = (value: number) => (value < 0 ? -1 : 0);
 
-    return [holder, l[1], l[2], updateMask, 0, l[3], l[4], l[5], l[6], renderer, word(l[8]), l[8], word(l[9]), l[9], l[10], l[11], l[12] === 1 ? -10 : holder, l[13] === 1 ? -10 : holder, word(l[14]), l[14], l[7], l[15], 0];
+    return [
+        holder,
+        l[1],
+        l[2],
+        updateMask,
+        0,
+        l[3],
+        l[4],
+        l[5],
+        l[6],
+        renderer,
+        word(l[8]),
+        l[8],
+        word(l[9]),
+        l[9],
+        l[10],
+        l[11],
+        l[12] === 1 ? -10 : holder,
+        l[13] === 1 ? -10 : holder,
+        word(l[14]),
+        l[14],
+        l[7],
+        l[15],
+        0
+    ];
 };
 
 let trigger: { stringData: string; intData: number[] } | null = null;
@@ -39,13 +63,20 @@ vi.mock('./WiredExtraBaseView', () => ({
 }));
 
 vi.mock('../WiredVariablePicker', () => ({
-    WiredVariablePicker: (props: { entries: { token: string; children?: { token: string }[] }[]; selectedToken: string; onSelect: (entry: { token: string }) => void; recentScope: string }) => (
+    WiredVariablePicker: (props: {
+        entries: { token: string; children?: { token: string }[] }[];
+        selectedToken: string;
+        onSelect: (entry: { token: string }) => void;
+        recentScope: string;
+    }) => (
         <div data-testid={`picker-${props.recentScope}`} data-selected={props.selectedToken}>
-            {props.entries.flatMap((entry) => (entry.children?.length ? entry.children : [entry])).map((entry) => (
-                <button key={entry.token} type="button" onClick={() => props.onSelect(entry)}>
-                    {entry.token}
-                </button>
-            ))}
+            {props.entries
+                .flatMap((entry) => (entry.children?.length ? entry.children : [entry]))
+                .map((entry) => (
+                    <button key={entry.token} type="button" onClick={() => props.onSelect(entry)}>
+                        {entry.token}
+                    </button>
+                ))}
         </div>
     )
 }));

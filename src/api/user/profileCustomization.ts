@@ -1,8 +1,8 @@
 import { KEEP_PROFILE_AVATAR_POSE, KEEP_PROFILE_CUSTOMIZATION, RoomUnitBackgroundComposer, UserProfileParser } from '@octane/renderer';
 import type { CSSProperties } from 'react';
 import { configFileUrl } from '../../secure-assets';
-import { parseCssColors, toneOf } from '../utils/backgroundTone';
 import { GetConfigurationValue, GetOptionalConfigurationValue, SendMessageComposer } from '../octane';
+import { parseCssColors, toneOf } from '../utils/backgroundTone';
 import { GetUserProfile } from './GetUserProfile';
 
 /**

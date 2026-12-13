@@ -408,8 +408,16 @@ export const MarketplacePostOfferView: FC<{}> = () => {
     if (isHandheld) {
         const statRows = stats
             ? [
-                  { name: 'average', price: stats.averagePrice, text: statText('inventory.marketplace.make_offer.average_price', stats.averagePrice, averageDays) },
-                  { name: 'lowest', price: stats.lowestCurrentPrice, text: statText('inventory.marketplace.make_offer.lowest_price', stats.lowestCurrentPrice) },
+                  {
+                      name: 'average',
+                      price: stats.averagePrice,
+                      text: statText('inventory.marketplace.make_offer.average_price', stats.averagePrice, averageDays)
+                  },
+                  {
+                      name: 'lowest',
+                      price: stats.lowestCurrentPrice,
+                      text: statText('inventory.marketplace.make_offer.lowest_price', stats.lowestCurrentPrice)
+                  },
                   { name: 'suggested', price: stats.suggestedPrice, text: statText('inventory.marketplace.make_offer.suggested_price', stats.suggestedPrice) }
               ].filter((row) => isMarketplacePriceStatVisible(row.price))
             : [];
@@ -419,7 +427,12 @@ export const MarketplacePostOfferView: FC<{}> = () => {
                 amount={
                     isNft
                         ? null
-                        : { label: text('sellinmarketplace.amount', ['max_amount'], [String(maxAmount)]), value: amountText, max: maxAmount, onChange: onAmountChange }
+                        : {
+                              label: text('sellinmarketplace.amount', ['max_amount'], [String(maxAmount)]),
+                              value: amountText,
+                              max: maxAmount,
+                              onChange: onAmountChange
+                          }
                 }
                 cancelLabel={text('inventory.marketplace.make_offer.cancel')}
                 copyLabel={showCopySuggested ? text('inventory.marketplace.make_offer.copy_suggested_price') : null}
@@ -433,7 +446,9 @@ export const MarketplacePostOfferView: FC<{}> = () => {
                 rarity={(item.stuffData?.rarityLevel ?? -1) >= 0 ? <LayoutRarityLevelView level={item.stuffData.rarityLevel} /> : null}
                 stats={statRows.map(({ name, text: line }) => ({ name, text: line }))}
                 title={text('inventory.marketplace.make_offer.title')}
-                unique={uniqueNumber > 0 ? <LayoutLimitedEditionCompactPlateView uniqueNumber={uniqueNumber} uniqueSeries={item.stuffData.uniqueSeries} /> : null}
+                unique={
+                    uniqueNumber > 0 ? <LayoutLimitedEditionCompactPlateView uniqueNumber={uniqueNumber} uniqueSeries={item.stuffData.uniqueSeries} /> : null
+                }
                 onClose={close}
                 onCopySuggested={copySuggestedPrice}
                 onPost={postOffer}

@@ -1,4 +1,5 @@
 export * from './catalogNewAdditionsStore';
+export * from './recolorableColorStore';
 export * from './useCatalog';
 export * from './useCatalogBundleDiscountRuleset';
 export * from './useCatalogDisplayPreferences';
@@ -11,7 +12,6 @@ export * from './useGiftConfiguration';
 export * from './useMarketplaceConfiguration';
 export * from './useMarketplaceItemStats';
 export * from './useNftMarketplaceItemStats';
-export * from './useSellablePetPalette';
-export * from './useScrollWindow';
-export * from './recolorableColorStore';
 export * from './usePrivateMarketplace';
+export * from './useScrollWindow';
+export * from './useSellablePetPalette';

@@ -68,14 +68,7 @@ export const normalizeWiredActionChangeOpacity = (
 export const serializeWiredActionChangeOpacity = (state: WiredActionChangeOpacityState) => {
     const opacity = clampInteger(state.opacity, WIRED_OPACITY_MINIMUM, WIRED_OPACITY_MAXIMUM);
     const normalized = normalizeWiredActionChangeOpacity(
-        [
-            state.visibility,
-            WIRED_OPACITY_MAXIMUM - opacity,
-            state.clickThrough ? 1 : 0,
-            state.easing,
-            state.targetUsers ? 1 : 0,
-            state.duration
-        ],
+        [state.visibility, WIRED_OPACITY_MAXIMUM - opacity, state.clickThrough ? 1 : 0, state.easing, state.targetUsers ? 1 : 0, state.duration],
         [state.furniSource],
         [state.userSource, state.targetUserSource]
     );

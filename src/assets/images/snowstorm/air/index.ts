@@ -5,8 +5,7 @@
 const rawSnowWarAirAssets = import.meta.glob('./*.png', { eager: true, import: 'default' });
 
 export const SNOWWAR_AIR_ASSETS: Record<string, string> = Object.entries(rawSnowWarAirAssets).reduce(
-    (accumulator, [path, url]) =>
-    {
+    (accumulator, [path, url]) => {
         const stem = (path.split('/').pop() || '').replace(/\.png$/i, '');
 
         if (stem) accumulator[stem] = url as string;

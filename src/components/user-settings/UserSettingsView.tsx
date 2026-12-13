@@ -17,7 +17,6 @@ import {
 } from '@octane/renderer';
 import { FC, ReactNode, useEffect, useState } from 'react';
 import { useUserChatPreferencesStore } from '@/state/userChatPreferences';
-import { SoundboardVolumeRequestEvent } from '../../events';
 import { DispatchMainEvent, DispatchUiEvent, getAccessToken, localizeWithFallback, SendMessageComposer } from '../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { DraggableWindow } from '../../common';
@@ -27,6 +26,7 @@ import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Radio } from '../../common/Radio';
 import { Select } from '../../common/Select';
+import { SoundboardVolumeRequestEvent } from '../../events';
 import {
     useAvatarClickThrough,
     useCatalogDisplayPreferences,
@@ -117,12 +117,12 @@ export const UserSettingsView: FC<{}> = () => {
     const [catalogPlaceMultipleObjects, setCatalogPlaceMultipleObjects] = useCatalogPlaceMultipleItems();
     const [avatarClickThrough, setAvatarClickThrough] = useAvatarClickThrough();
     const [catalogSkipPurchaseConfirmation, setCatalogSkipPurchaseConfirmation] = useCatalogSkipPurchaseConfirmation();
-    const { density: catalogGridDensity, setDensity: setCatalogGridDensity, showTilePrices, setShowTilePrices } = useCatalogDisplayPreferences(
-        'density',
-        'setDensity',
-        'showTilePrices',
-        'setShowTilePrices'
-    );
+    const {
+        density: catalogGridDensity,
+        setDensity: setCatalogGridDensity,
+        showTilePrices,
+        setShowTilePrices
+    } = useCatalogDisplayPreferences('density', 'setDensity', 'showTilePrices', 'setShowTilePrices');
     const [chatWindowEnabled, setChatWindowEnabled] = useChatWindow();
     const [keyboardMovement, setKeyboardMovement] = useKeyboardMovement();
     const { updateWiredWhisperDisabled } = useWiredToolsActions();

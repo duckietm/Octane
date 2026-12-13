@@ -1,6 +1,6 @@
 import { IFurnitureData, RoomObjectCategory } from '@octane/renderer';
-import { GetSessionDataManager } from './GetSessionDataManager';
 import { GetFurnitureDataForRoomObject } from './GetFurnitureDataForRoomObject';
+import { GetSessionDataManager } from './GetSessionDataManager';
 
 /**
  * The furni data of a product a pet is about to get: of the room object, or, for a product used from the inventory

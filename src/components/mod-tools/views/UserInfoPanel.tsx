@@ -8,17 +8,22 @@ import {
 } from '@octane/renderer';
 import { FC, useEffect, useMemo, useRef, useState } from 'react';
 import { isHousekeepingEnabled, localizeWithFallback, OpenUrl, SendMessageComposer } from '../../../api';
-import { useHasPermission, useMessageEvent, useRoomUserListSnapshot } from '../../../hooks';
 import userInfoXml from '../../../assets/mod-tools/xml/user_info.xml?raw';
-import { findNativeNode, nativeCaption, nativeNumber, NativeNode, parseNativeLayout } from '../native/NativeLayout';
-import { Native0Border, Native0Button, Native0Text } from '../native/NativeWindow0';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { USER_RECORD_KIND, UserRecordKind } from './UserRecordsView';
+import { useHasPermission, useMessageEvent, useRoomUserListSnapshot } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldModFact } from '../handheld/HandheldModPage';
 import { HandheldModUserInfoPanel } from '../handheld/HandheldModUserInfoView';
+import { findNativeNode, NativeNode, nativeCaption, nativeNumber, parseNativeLayout } from '../native/NativeLayout';
+import { Native0Border, Native0Button, Native0Text } from '../native/NativeWindow0';
+import { USER_RECORD_KIND, UserRecordKind } from './UserRecordsView';
 
-const rectOf = (node: NativeNode) => ({ x: nativeNumber(node, 'x'), y: nativeNumber(node, 'y'), width: nativeNumber(node, 'width'), height: nativeNumber(node, 'height') });
+const rectOf = (node: NativeNode) => ({
+    x: nativeNumber(node, 'x'),
+    y: nativeNumber(node, 'y'),
+    width: nativeNumber(node, 'width'),
+    height: nativeNumber(node, 'height')
+});
 const SHADE = 0xa2d6ea;
 
 // Classic UserInfoCtrl (og) time format: seconds below two minutes, minutes below two hours, hours below two days, days below two years, then years.
@@ -47,7 +52,16 @@ export interface UserInfoPanelProps {
 // Classic v75 UserInfoCtrl (og): the user_info border with its fields and buttons. It is the content of the user info window (X5) and of the caller / reported panels of the issue handler: GetModeratorUserInfo(userId) goes out when the window opens, the fields stay hidden behind "Loading..."
 // until the answer for this user arrives; the sanction counts show a "view" link when they are above zero, which opens the records window of that kind. Kept from the earlier user info: "Online" also says when the
 // user is in the moderator's room, and the free space under the buttons holds a refresh button.
-export const UserInfoPanel: FC<UserInfoPanelProps> = ({ userId, settings, onOpenChatlog, onOpenSendMessage, onOpenModAction, onOpenRoomVisits, onOpenRecords, handheldPageTitle = false }) => {
+export const UserInfoPanel: FC<UserInfoPanelProps> = ({
+    userId,
+    settings,
+    onOpenChatlog,
+    onOpenSendMessage,
+    onOpenModAction,
+    onOpenRoomVisits,
+    onOpenRecords,
+    handheldPageTitle = false
+}) => {
     const isHandheld = useIsHandheld();
     const frame = useMemo(() => parseNativeLayout(userInfoXml), []);
     const fields = useMemo(() => findNativeNode(frame, 'fields'), [frame]);
@@ -105,7 +119,19 @@ export const UserInfoPanel: FC<UserInfoPanelProps> = ({ userId, settings, onOpen
     const countRow = (name: string, value: number, linkName?: string, onLink?: () => void, linkBackground = SHADE) => (
         <>
             <Native0Text text={`${value}`} width={at(name).width} x={at(name).x} y={at(name).y} />
-            {linkName && value > 0 && <Native0Text background={linkBackground} bold text="view" underline width={30} height={13} x={at(linkName).x} y={at(linkName).y} onClick={onLink} />}
+            {linkName && value > 0 && (
+                <Native0Text
+                    background={linkBackground}
+                    bold
+                    text="view"
+                    underline
+                    width={30}
+                    height={13}
+                    x={at(linkName).x}
+                    y={at(linkName).y}
+                    onClick={onLink}
+                />
+            )}
         </>
     );
 
@@ -113,27 +139,45 @@ export const UserInfoPanel: FC<UserInfoPanelProps> = ({ userId, settings, onOpen
         // the same fields, buttons and rules as the panel below, as rows and finger-sized buttons; the labels are the panel's own
         const labelOf = (name: string, fallback: string) => {
             const y = at(name).y;
-            const label = fields.children.find((node) => node.tag === 'text' && !node.attrs.name && nativeNumber(node, 'y') === y && nativeNumber(node, 'x') === 0);
+            const label = fields.children.find(
+                (node) => node.tag === 'text' && !node.attrs.name && nativeNumber(node, 'y') === y && nativeNumber(node, 'x') === 0
+            );
 
             return label ? text(label) : fallback;
         };
         const viewLabel = caption('view_caution_count_txt');
-        const view = (count: number, kind: UserRecordKind) => (data && count > 0 ? { label: viewLabel, onClick: () => onOpenRecords(kind, data.userName) } : undefined);
+        const view = (count: number, kind: UserRecordKind) =>
+            data && count > 0 ? { label: viewLabel, onClick: () => onOpenRecords(kind, data.userName) } : undefined;
         const facts: HandheldModFact[] = data
             ? [
                   { label: labelOf('name_txt', 'Name'), value: data.userName },
                   { label: labelOf('cfh_count_txt', 'CFHs'), value: `${data.cfhCount}` },
                   { label: labelOf('abusive_cfh_count_txt', 'Abusive CFHs'), value: `${data.abusiveCfhCount}` },
-                  { label: labelOf('caution_count_txt', 'Cautions'), value: `${data.cautionCount}`, action: view(data.cautionCount, USER_RECORD_KIND.cautions) },
+                  {
+                      label: labelOf('caution_count_txt', 'Cautions'),
+                      value: `${data.cautionCount}`,
+                      action: view(data.cautionCount, USER_RECORD_KIND.cautions)
+                  },
                   { label: labelOf('ban_count_txt', 'Bans'), value: `${data.banCount}`, action: view(data.banCount, USER_RECORD_KIND.bans) },
                   { label: labelOf('last_sanction_time_txt', 'Last sanction'), value: data.lastSanctionTime || '-', tone: sanctionColor ? 'alert' : undefined },
-                  { label: labelOf('trading_lock_count_txt', 'Trade locks'), value: `${data.tradingLockCount}`, action: view(data.tradingLockCount, USER_RECORD_KIND.tradeLocks) },
+                  {
+                      label: labelOf('trading_lock_count_txt', 'Trade locks'),
+                      value: `${data.tradingLockCount}`,
+                      action: view(data.tradingLockCount, USER_RECORD_KIND.tradeLocks)
+                  },
                   { label: labelOf('trading_lock_expiry_txt', 'Lock Expires'), value: data.tradingExpiryDate || caption('trading_lock_expiry_txt') },
                   { label: labelOf('last_login_txt', 'Last Login'), value: formatTime(data.minutesSinceLastLogin * 60) },
-                  { label: labelOf('online_txt', 'Online'), value: roomUser ? localizeWithFallback('octane.mod_tools.yes_in_room', 'Yes (in room)') : data.online ? 'Yes' : 'No' },
+                  {
+                      label: labelOf('online_txt', 'Online'),
+                      value: roomUser ? localizeWithFallback('octane.mod_tools.yes_in_room', 'Yes (in room)') : data.online ? 'Yes' : 'No'
+                  },
                   { label: labelOf('last_purchase_txt', 'Purchase'), value: data.lastPurchaseDate || 'No purchases' },
                   { label: localizeWithFallback('octane.handheld.mod_tools.email', 'Email'), value: data.primaryEmailAddress || 'No email found' },
-                  { label: labelOf('id_bans_txt', 'Banned Accs.'), value: `${data.identityRelatedBanCount}`, action: view(data.identityRelatedBanCount, USER_RECORD_KIND.bannedAccounts) },
+                  {
+                      label: labelOf('id_bans_txt', 'Banned Accs.'),
+                      value: `${data.identityRelatedBanCount}`,
+                      action: view(data.identityRelatedBanCount, USER_RECORD_KIND.bannedAccounts)
+                  },
                   { label: labelOf('registered_txt', 'Registered'), value: formatTime(data.registrationAgeInMinutes * 60) },
                   { label: localizeWithFallback('octane.handheld.mod_tools.classification', 'Class'), value: data.userClassification || '-' }
               ]
@@ -147,9 +191,20 @@ export const UserInfoPanel: FC<UserInfoPanelProps> = ({ userId, settings, onOpen
                         ? [
                               { id: 'chatlog', label: label('chatlog_but'), enabled: settings.chatlogsPermission, onClick: onOpenChatlog },
                               { id: 'message', label: label('message_but'), enabled: canMessage, onClick: () => onOpenSendMessage(data.userName) },
-                              { id: 'modaction', label: label('modaction_but'), enabled: canModAction, tone: 'danger', onClick: () => onOpenModAction(data.userName) },
+                              {
+                                  id: 'modaction',
+                                  label: label('modaction_but'),
+                                  enabled: canModAction,
+                                  tone: 'danger',
+                                  onClick: () => onOpenModAction(data.userName)
+                              },
                               { id: 'roomvisits', label: label('roomvisits_but'), enabled: true, onClick: onOpenRoomVisits },
-                              { id: 'habboinfo', label: label('habboinfotool_but'), enabled: !!habboInfoToolUrl || canOpenHousekeepingUser, onClick: openHabboInfo },
+                              {
+                                  id: 'habboinfo',
+                                  label: label('habboinfotool_but'),
+                                  enabled: !!habboInfoToolUrl || canOpenHousekeepingUser,
+                                  onClick: openHabboInfo
+                              },
                               { id: 'refresh', label: localizeWithFallback('modtools.native.refresh', 'Refresh'), enabled: true, onClick: refresh }
                           ]
                         : []
@@ -165,52 +220,151 @@ export const UserInfoPanel: FC<UserInfoPanelProps> = ({ userId, settings, onOpen
 
     return (
         <NativeTextTree>
-                <Native0Border {...box} x={0} y={0}>
-                    {!data && <Native0Text background={0xffffff} bold text={nativeCaption(findNativeNode(frame, 'loading_txt'))} width={70} x={120} y={45} />}
-                    {data && (
-                        <div style={{ position: 'absolute', left: fieldsAt.x, top: fieldsAt.y, width: fieldsAt.width, height: fieldsAt.height, overflow: 'hidden' }}>
-                            {[0, 26, 52, 78, 104, 130, 156, 182].map((top) => (
-                                <div key={top} style={{ position: 'absolute', left: 0, top, width: 187, height: 13, backgroundColor: `#${SHADE.toString(16)}` }} />
+            <Native0Border {...box} x={0} y={0}>
+                {!data && <Native0Text background={0xffffff} bold text={nativeCaption(findNativeNode(frame, 'loading_txt'))} width={70} x={120} y={45} />}
+                {data && (
+                    <div
+                        style={{ position: 'absolute', left: fieldsAt.x, top: fieldsAt.y, width: fieldsAt.width, height: fieldsAt.height, overflow: 'hidden' }}
+                    >
+                        {[0, 26, 52, 78, 104, 130, 156, 182].map((top) => (
+                            <div key={top} style={{ position: 'absolute', left: 0, top, width: 187, height: 13, backgroundColor: `#${SHADE.toString(16)}` }} />
+                        ))}
+                        {fields.children
+                            .filter((node) => node.tag === 'text' && !node.attrs.name)
+                            .map((node, index) => (
+                                <Native0Text key={index} text={text(node)} width={rectOf(node).width} x={rectOf(node).x} y={rectOf(node).y} />
                             ))}
-                            {fields.children
-                                .filter((node) => node.tag === 'text' && !node.attrs.name)
-                                .map((node, index) => (
-                                    <Native0Text key={index} text={text(node)} width={rectOf(node).width} x={rectOf(node).x} y={rectOf(node).y} />
-                                ))}
-                            <Native0Text text={data.userName} width={at('name_txt').width} x={at('name_txt').x} y={at('name_txt').y} />
-                            <Native0Text text={formatTime(data.registrationAgeInMinutes * 60)} width={at('registered_txt').width} x={at('registered_txt').x} y={at('registered_txt').y} />
-                            {countRow('cfh_count_txt', data.cfhCount)}
-                            {countRow('abusive_cfh_count_txt', data.abusiveCfhCount)}
-                            {countRow('caution_count_txt', data.cautionCount, 'view_caution_count_txt', () => onOpenRecords(USER_RECORD_KIND.cautions, data.userName), 0xffffff)}
-                            {countRow('ban_count_txt', data.banCount, 'view_ban_count_txt', () => onOpenRecords(USER_RECORD_KIND.bans, data.userName))}
-                            <Native0Text color={sanctionColor} text={data.lastSanctionTime} width={at('last_sanction_time_txt').width} x={at('last_sanction_time_txt').x} y={at('last_sanction_time_txt').y} />
-                            {countRow('trading_lock_count_txt', data.tradingLockCount, 'view_trading_lock_count_txt', () => onOpenRecords(USER_RECORD_KIND.tradeLocks, data.userName))}
-                            <Native0Text text={data.tradingExpiryDate || caption('trading_lock_expiry_txt')} width={at('trading_lock_expiry_txt').width} x={at('trading_lock_expiry_txt').x} y={at('trading_lock_expiry_txt').y} />
-                            <Native0Text text={formatTime(data.minutesSinceLastLogin * 60)} width={at('last_login_txt').width} x={at('last_login_txt').x} y={at('last_login_txt').y} />
-                            <Native0Text text={roomUser ? localizeWithFallback('octane.mod_tools.yes_in_room', 'Yes (in room)') : data.online ? 'Yes' : 'No'} width={at('online_txt').width + 30} x={at('online_txt').x} y={at('online_txt').y} />
-                            <Native0Text text={data.lastPurchaseDate || 'No purchases'} width={at('last_purchase_txt').width} x={at('last_purchase_txt').x} y={at('last_purchase_txt').y} />
-                            <Native0Text text={data.primaryEmailAddress || 'No email found'} width={at('email_address_txt').width} x={at('email_address_txt').x} y={at('email_address_txt').y} />
-                            {countRow('id_bans_txt', data.identityRelatedBanCount, 'view_id_bans_txt', () => onOpenRecords(USER_RECORD_KIND.bannedAccounts, data.userName))}
-                            <Native0Text text={data.userClassification || '-'} width={at('user_class_txt').width} x={at('user_class_txt').x} y={at('user_class_txt').y} />
-                            <div style={{ position: 'absolute', left: rectOf(buttons).x, top: rectOf(buttons).y, width: rectOf(buttons).width, height: rectOf(buttons).height }}>
-                                <Native0Button enabled={settings.chatlogsPermission} height={21} label={text(findNativeNode(buttons, 'chatlog_but'))} width={80} x={button('chatlog_but').x} y={button('chatlog_but').y} onClick={onOpenChatlog} />
-                                <Native0Button enabled={canMessage} height={21} label={text(findNativeNode(buttons, 'message_but'))} width={80} x={button('message_but').x} y={button('message_but').y} onClick={() => onOpenSendMessage(data.userName)} />
-                                <Native0Button height={21} label={text(findNativeNode(buttons, 'roomvisits_but'))} width={80} x={button('roomvisits_but').x} y={button('roomvisits_but').y} onClick={onOpenRoomVisits} />
-                                <Native0Button
-                                    enabled={!!habboInfoToolUrl || canOpenHousekeepingUser}
-                                    height={21}
-                                    label={text(findNativeNode(buttons, 'habboinfotool_but'))}
-                                    width={80}
-                                    x={button('habboinfotool_but').x}
-                                    y={button('habboinfotool_but').y}
-                                    onClick={openHabboInfo}
-                                />
-                                <Native0Button enabled={canModAction} height={21} label={text(findNativeNode(buttons, 'modaction_but'))} width={80} x={button('modaction_but').x} y={button('modaction_but').y} onClick={() => onOpenModAction(data.userName)} />
-                                <Native0Button height={21} label={localizeWithFallback('modtools.native.refresh', 'Refresh')} width={80} x={button('modaction_but').x} y={button('modaction_but').y + 22} onClick={refresh} />
-                            </div>
+                        <Native0Text text={data.userName} width={at('name_txt').width} x={at('name_txt').x} y={at('name_txt').y} />
+                        <Native0Text
+                            text={formatTime(data.registrationAgeInMinutes * 60)}
+                            width={at('registered_txt').width}
+                            x={at('registered_txt').x}
+                            y={at('registered_txt').y}
+                        />
+                        {countRow('cfh_count_txt', data.cfhCount)}
+                        {countRow('abusive_cfh_count_txt', data.abusiveCfhCount)}
+                        {countRow(
+                            'caution_count_txt',
+                            data.cautionCount,
+                            'view_caution_count_txt',
+                            () => onOpenRecords(USER_RECORD_KIND.cautions, data.userName),
+                            0xffffff
+                        )}
+                        {countRow('ban_count_txt', data.banCount, 'view_ban_count_txt', () => onOpenRecords(USER_RECORD_KIND.bans, data.userName))}
+                        <Native0Text
+                            color={sanctionColor}
+                            text={data.lastSanctionTime}
+                            width={at('last_sanction_time_txt').width}
+                            x={at('last_sanction_time_txt').x}
+                            y={at('last_sanction_time_txt').y}
+                        />
+                        {countRow('trading_lock_count_txt', data.tradingLockCount, 'view_trading_lock_count_txt', () =>
+                            onOpenRecords(USER_RECORD_KIND.tradeLocks, data.userName)
+                        )}
+                        <Native0Text
+                            text={data.tradingExpiryDate || caption('trading_lock_expiry_txt')}
+                            width={at('trading_lock_expiry_txt').width}
+                            x={at('trading_lock_expiry_txt').x}
+                            y={at('trading_lock_expiry_txt').y}
+                        />
+                        <Native0Text
+                            text={formatTime(data.minutesSinceLastLogin * 60)}
+                            width={at('last_login_txt').width}
+                            x={at('last_login_txt').x}
+                            y={at('last_login_txt').y}
+                        />
+                        <Native0Text
+                            text={roomUser ? localizeWithFallback('octane.mod_tools.yes_in_room', 'Yes (in room)') : data.online ? 'Yes' : 'No'}
+                            width={at('online_txt').width + 30}
+                            x={at('online_txt').x}
+                            y={at('online_txt').y}
+                        />
+                        <Native0Text
+                            text={data.lastPurchaseDate || 'No purchases'}
+                            width={at('last_purchase_txt').width}
+                            x={at('last_purchase_txt').x}
+                            y={at('last_purchase_txt').y}
+                        />
+                        <Native0Text
+                            text={data.primaryEmailAddress || 'No email found'}
+                            width={at('email_address_txt').width}
+                            x={at('email_address_txt').x}
+                            y={at('email_address_txt').y}
+                        />
+                        {countRow('id_bans_txt', data.identityRelatedBanCount, 'view_id_bans_txt', () =>
+                            onOpenRecords(USER_RECORD_KIND.bannedAccounts, data.userName)
+                        )}
+                        <Native0Text
+                            text={data.userClassification || '-'}
+                            width={at('user_class_txt').width}
+                            x={at('user_class_txt').x}
+                            y={at('user_class_txt').y}
+                        />
+                        <div
+                            style={{
+                                position: 'absolute',
+                                left: rectOf(buttons).x,
+                                top: rectOf(buttons).y,
+                                width: rectOf(buttons).width,
+                                height: rectOf(buttons).height
+                            }}
+                        >
+                            <Native0Button
+                                enabled={settings.chatlogsPermission}
+                                height={21}
+                                label={text(findNativeNode(buttons, 'chatlog_but'))}
+                                width={80}
+                                x={button('chatlog_but').x}
+                                y={button('chatlog_but').y}
+                                onClick={onOpenChatlog}
+                            />
+                            <Native0Button
+                                enabled={canMessage}
+                                height={21}
+                                label={text(findNativeNode(buttons, 'message_but'))}
+                                width={80}
+                                x={button('message_but').x}
+                                y={button('message_but').y}
+                                onClick={() => onOpenSendMessage(data.userName)}
+                            />
+                            <Native0Button
+                                height={21}
+                                label={text(findNativeNode(buttons, 'roomvisits_but'))}
+                                width={80}
+                                x={button('roomvisits_but').x}
+                                y={button('roomvisits_but').y}
+                                onClick={onOpenRoomVisits}
+                            />
+                            <Native0Button
+                                enabled={!!habboInfoToolUrl || canOpenHousekeepingUser}
+                                height={21}
+                                label={text(findNativeNode(buttons, 'habboinfotool_but'))}
+                                width={80}
+                                x={button('habboinfotool_but').x}
+                                y={button('habboinfotool_but').y}
+                                onClick={openHabboInfo}
+                            />
+                            <Native0Button
+                                enabled={canModAction}
+                                height={21}
+                                label={text(findNativeNode(buttons, 'modaction_but'))}
+                                width={80}
+                                x={button('modaction_but').x}
+                                y={button('modaction_but').y}
+                                onClick={() => onOpenModAction(data.userName)}
+                            />
+                            <Native0Button
+                                height={21}
+                                label={localizeWithFallback('modtools.native.refresh', 'Refresh')}
+                                width={80}
+                                x={button('modaction_but').x}
+                                y={button('modaction_but').y + 22}
+                                onClick={refresh}
+                            />
                         </div>
-                    )}
-                </Native0Border>
+                    </div>
+                )}
+            </Native0Border>
         </NativeTextTree>
     );
 };

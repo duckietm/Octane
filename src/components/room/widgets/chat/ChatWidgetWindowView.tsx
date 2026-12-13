@@ -1,13 +1,13 @@
 import { GetSessionDataManager, RoomObjectType } from '@octane/renderer';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { FC, UIEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ChatEntryType, LocalizeText, SanitizeHtml, localizeWithFallback } from '../../../../api';
+import { ChatEntryType, LocalizeText, localizeWithFallback, SanitizeHtml } from '../../../../api';
 import { DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
-import { useChatHistory, useChatWindow, useOnClickChat } from '../../../../hooks';
-import { useRoom } from '../../../../hooks/rooms';
-import { Checkbox } from '../../../../common/Checkbox';
 import { BaseButton } from '../../../../common/BaseButton';
+import { Checkbox } from '../../../../common/Checkbox';
+import { useChatHistory, useChatWindow, useOnClickChat } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { useRoom } from '../../../../hooks/rooms';
 import { HandheldChatWidgetWindowView } from './HandheldChatWidgetWindowView';
 
 const BOTTOM_SCROLL_THRESHOLD = 20;

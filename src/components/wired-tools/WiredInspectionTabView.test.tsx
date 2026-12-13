@@ -119,7 +119,12 @@ describe('WiredInspectionTabView', () => {
         vi.useFakeTimers();
 
         try {
-            renderTab({ displayedVariables: [{ key: '@position', value: '3600', editable: false }, { key: '@id', value: '7', editable: false }] });
+            renderTab({
+                displayedVariables: [
+                    { key: '@position', value: '3600', editable: false },
+                    { key: '@id', value: '7', editable: false }
+                ]
+            });
 
             fireEvent.mouseEnter(screen.getByText('@position'));
             act(() => {

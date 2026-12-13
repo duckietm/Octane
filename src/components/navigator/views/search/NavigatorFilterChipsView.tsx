@@ -1,7 +1,7 @@
 import { FC, useRef, useState } from 'react';
 import { getSearchFilterLabel, LocalizeText, SearchFilterOptions } from '../../../../api';
-import magnifierIcon from '../../../../assets/images/navigator/air/magnifier.png';
 import dropmenuArrow from '../../../../assets/images/habbo-skin/slices/dropmenu-default-arrow.png';
+import magnifierIcon from '../../../../assets/images/navigator/air/magnifier.png';
 import { ListSelect } from '../../../../common/ListSelect';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
@@ -34,10 +34,10 @@ export const NavigatorFilterChipsView: FC<NavigatorFilterChipsViewProps> = (prop
                         handheld ? (
                             <img src={magnifierIcon} alt="" width={13} height={22} />
                         ) : (
-                        <>
-                            <span>{current?.label}</span>
-                            <img src={dropmenuArrow} alt="" width={16} height={16} />
-                        </>
+                            <>
+                                <span>{current?.label}</span>
+                                <img src={dropmenuArrow} alt="" width={16} height={16} />
+                            </>
                         )
                     }
                     onOpenChange={setOpen}

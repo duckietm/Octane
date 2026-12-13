@@ -66,7 +66,6 @@ describe('resolveFreeFlowLayout', () => {
     });
 
     it('keeps a taller new message below the shorter older one it spawns behind', () => {
-
         const result = resolveFreeFlowLayout([
             { id: 1, left: 0, top: 180, width: 240, height: 20, anchorX: 120 },
             { id: 2, left: 0, top: 160, width: 240, height: 40, anchorX: 120 }
@@ -147,13 +146,22 @@ describe('resolveLineByLineLayout', () => {
 // A crowd: 250 bubbles from 8 avatars near the bottom, from a fixed seed.
 const crowd = () => {
     let seed = 42;
-    const random = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+    const random = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
 
     return Array.from({ length: 250 }, (_, index) => {
         const width = 60 + Math.floor(random() * 200);
         const anchorX = 200 + 120 * Math.floor(random() * 8);
 
-        return { id: index + 1, left: anchorX - width / 2, top: 500 - Math.floor(random() * 40), width, height: 23, anchorX, overflowTop: 0, overflowBottom: 0 };
+        return {
+            id: index + 1,
+            left: anchorX - width / 2,
+            top: 500 - Math.floor(random() * 40),
+            width,
+            height: 23,
+            anchorX,
+            overflowTop: 0,
+            overflowBottom: 0
+        };
     });
 };
 
@@ -173,7 +181,7 @@ const chained = (bubbles: ReturnType<typeof crowd>, passes: number) => {
 
 describe('resolveUntilSettled', () => {
     it('gives what that many chained layout passes give, in a crowd', () => {
-        for (const passes of [ 1, 5, 20 ]) {
+        for (const passes of [1, 5, 20]) {
             const { positions, passes: run } = resolveUntilSettled(crowd(), resolveFreeFlowLayout, passes);
 
             expect(positions).toEqual(chained(crowd(), passes));
@@ -189,7 +197,10 @@ describe('resolveUntilSettled', () => {
         const { positions, passes } = resolveUntilSettled(bubbles, resolveLineByLineLayout, 10);
 
         expect(passes).toBe(1);
-        expect(positions.map(({ id, left, top }) => ({ id, left, top }))).toEqual([ { id: 1, left: 0, top: 0 }, { id: 2, left: 0, top: 100 } ]);
+        expect(positions.map(({ id, left, top }) => ({ id, left, top }))).toEqual([
+            { id: 1, left: 0, top: 0 },
+            { id: 2, left: 0, top: 100 }
+        ]);
     });
 });
 
@@ -205,7 +216,7 @@ describe('createLayoutBatcher', () => {
             },
             cancel: (handle: number) => callbacks.delete(handle),
             runAll: () => {
-                const pending = [ ...callbacks.values() ];
+                const pending = [...callbacks.values()];
 
                 callbacks.clear();
                 pending.forEach((callback) => callback());

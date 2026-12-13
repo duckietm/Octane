@@ -9,12 +9,12 @@ import {
 import { FC, useEffect, useState } from 'react';
 import { IRoomData, LocalizeText, SendMessageComposer } from '../../../../api';
 import { BaseButton, Button, Column, Flex, Grid, Text, UserProfileIconView } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Select } from '../../../../common/Select';
 import { useMessageEvent } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldRoomSettingsModView } from './HandheldRoomSettingsTabs';
 import { NavigatorRoomSettingsSectionView } from './NavigatorRoomSettingsSectionView';
-import { Select } from '../../../../common/Select';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 interface NavigatorRoomSettingsTabViewProps {
     roomData: IRoomData;

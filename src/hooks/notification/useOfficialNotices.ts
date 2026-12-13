@@ -6,8 +6,8 @@ import {
     RoomMessageNotificationMessageEvent,
     WiredClickSettingsEvent,
     WiredMenuErrorEvent,
-    WiredPermanentVariableResultEvent,
-    WiredMenuErrorParser
+    WiredMenuErrorParser,
+    WiredPermanentVariableResultEvent
 } from '@octane/renderer';
 import { NotificationAlertType, NotificationBubbleType } from '../../api';
 import { localizeWithFallback } from '../../api/utils/localizeWithFallback';

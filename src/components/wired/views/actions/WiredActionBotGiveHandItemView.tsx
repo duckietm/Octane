@@ -1,14 +1,14 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { Checkbox } from '../../../../common/Checkbox';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
 import { WiredHandItemField } from '../WiredHandItemField';
-import { CLICKED_USER_SOURCE_VALUE, REACHED_USER_SOURCE_VALUE, WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
 import { slotUserSource } from '../WiredSourceSlots';
+import { CLICKED_USER_SOURCE_VALUE, REACHED_USER_SOURCE_VALUE, WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
-import { Checkbox } from '../../../../common/Checkbox';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const USER_SOURCE_OPTIONS: WiredSourceOption[] = [
     { value: 0, label: 'wiredfurni.params.sources.users.0' },
@@ -32,12 +32,12 @@ const BOT_EXTRA_HAND_ITEM_IDS = [1126, 1127, 1128];
 export const WiredActionBotGiveHandItemView: FC<{}> = (props) => {
     const [botName, setBotName] = useState('');
     const [handItemId, setHandItemId] = useState(-1);
-    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired(
-        'trigger',
-        'setStringParam',
-        'setIntParams',
-        'setSourceTypes'
-    );
+    const {
+        trigger = null,
+        setStringParam = null,
+        setIntParams = null,
+        setSourceTypes = null
+    } = useWired('trigger', 'setStringParam', 'setIntParams', 'setSourceTypes');
     const [userSource, setUserSource] = useState<number>(0);
     const [botSource, setBotSource] = useState<number>(100);
     // Official: "use the bot name" is checked when a name is stored, and only then is it sent.
@@ -69,7 +69,13 @@ export const WiredActionBotGiveHandItemView: FC<{}> = (props) => {
                 save={save}
                 footer={
                     <div className="flex flex-col gap-2">
-                        <WiredSourcesSelector showUsers={true} userSlot={1} userSource={userSource} userSources={USER_SOURCE_OPTIONS} onChangeUsers={setUserSource} />
+                        <WiredSourcesSelector
+                            showUsers={true}
+                            userSlot={1}
+                            userSource={userSource}
+                            userSources={USER_SOURCE_OPTIONS}
+                            onChangeUsers={setUserSource}
+                        />
                         <hr className="m-0 bg-dark" />
                         <WiredSourcesSelector
                             showUsers={true}

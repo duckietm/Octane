@@ -2,13 +2,19 @@ import { ClubOfferExtendData, HabboClubExtendOfferMessageEvent, PurchaseVipMembe
 import { FC, useState } from 'react';
 import { LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../api';
 import { Button, LayoutCurrencyIcon, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../common';
-import { useMessageEvent, usePurse } from '../../../hooks';
 import { BaseButton } from '../../../common/BaseButton';
+import { useMessageEvent, usePurse } from '../../../hooks';
 import '../../../css/purse/ClubExtendView.css';
-import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 
-const PriceRow: FC<{ label: string; credits: number; points: number; pointsType: number; bold?: boolean }> = ({ label, credits, points, pointsType, bold = false }) => (
+const PriceRow: FC<{ label: string; credits: number; points: number; pointsType: number; bold?: boolean }> = ({
+    label,
+    credits,
+    points,
+    pointsType,
+    bold = false
+}) => (
     <NativeTextTree>
         <div className="flex items-center justify-between gap-2">
             <Text bold={bold}>{label}</Text>
@@ -52,7 +58,13 @@ export const ClubExtendView: FC = () => {
         const notEnoughPoints = offer.priceActivityPoints > 0 && getCurrencyAmount(offer.priceActivityPointsType) < offer.priceActivityPoints;
 
         if (notEnoughCredits || notEnoughPoints) {
-            setError(LocalizeText(notEnoughCredits ? 'catalog.alert.notenough.credits.description' : `catalog.alert.notenough.activitypoints.description.${offer.priceActivityPointsType}`));
+            setError(
+                LocalizeText(
+                    notEnoughCredits
+                        ? 'catalog.alert.notenough.credits.description'
+                        : `catalog.alert.notenough.activitypoints.description.${offer.priceActivityPointsType}`
+                )
+            );
 
             return;
         }
@@ -67,7 +79,10 @@ export const ClubExtendView: FC = () => {
     return (
         <NativeTextTree>
             <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} className="octane-club-extend" theme="primary-slim">
-                <OctaneCardHeaderView headerText={localizeWithFallback('catalog.club.extend.confirm.caption', 'Extend your HC subscription')} onCloseClick={() => setOffer(null)} />
+                <OctaneCardHeaderView
+                    headerText={localizeWithFallback('catalog.club.extend.confirm.caption', 'Extend your HC subscription')}
+                    onCloseClick={() => setOffer(null)}
+                />
                 <OctaneCardContentView gap={2}>
                     <Text bold>{localizeWithFallback('catalog.club.extend.confirm.title', 'Extend your HC subscription')}</Text>
                     <PriceRow
@@ -76,7 +91,9 @@ export const ClubExtendView: FC = () => {
                         points={offer.originalActivityPointPrice}
                         pointsType={offer.originalActivityPointType}
                     />
-                    {saving > 0 && <PriceRow label={localizeWithFallback('catalog.club.extend.save.label', 'You will save')} credits={saving} points={0} pointsType={0} />}
+                    {saving > 0 && (
+                        <PriceRow label={localizeWithFallback('catalog.club.extend.save.label', 'You will save')} credits={saving} points={0} pointsType={0} />
+                    )}
                     <PriceRow
                         bold
                         label={localizeWithFallback('catalog.club.extend.price.label', 'Your price')}
@@ -86,10 +103,19 @@ export const ClubExtendView: FC = () => {
                     />
                     <Text small variant="muted">
                         {daysLeft > 0
-                            ? localizeWithFallback('catalog.club.extend.expiration_days_left', `The offer is only available for ${daysLeft} days`, ['day'], [daysLeft.toString()])
+                            ? localizeWithFallback(
+                                  'catalog.club.extend.expiration_days_left',
+                                  `The offer is only available for ${daysLeft} days`,
+                                  ['day'],
+                                  [daysLeft.toString()]
+                              )
                             : localizeWithFallback('catalog.club.extend.expires_today', 'This offer ends today!')}
                     </Text>
-                    {error && <Text small className="text-[#a81a12]">{error}</Text>}
+                    {error && (
+                        <Text small className="text-[#a81a12]">
+                            {error}
+                        </Text>
+                    )}
                     <div className="flex items-center justify-between mt-auto">
                         <Text component={BaseButton} pointer small underline onClick={() => setOffer(null)}>
                             {localizeWithFallback('catalog.club.extend.later.link', 'Ask Later')}

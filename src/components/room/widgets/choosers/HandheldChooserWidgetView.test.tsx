@@ -70,7 +70,15 @@ describe('ChooserWidgetView on a phone', () => {
         const onClose = vi.fn();
 
         phone();
-        render(<ChooserWidgetView items={[user(1, 'Alice'), user(2, 'Rover', '2'), user(3, 'Robo', '4')]} onClose={onClose} selectItem={() => undefined} title="Users" type="users" />);
+        render(
+            <ChooserWidgetView
+                items={[user(1, 'Alice'), user(2, 'Rover', '2'), user(3, 'Robo', '4')]}
+                onClose={onClose}
+                selectItem={() => undefined}
+                title="Users"
+                type="users"
+            />
+        );
 
         expect(screen.getByTestId('handheld-chooser').getAttribute('data-kind')).toBe('users');
         expect(document.querySelector('.octane-chooser')).toBeNull();

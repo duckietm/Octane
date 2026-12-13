@@ -29,4 +29,3 @@ describe('avatar editor effects texts (avatarEditorContent)', () => {
         expect(rule('.octane-avatar-editor .gender-category-item > span')).toContain('color: #000000 !important');
     });
 });
-

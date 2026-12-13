@@ -56,7 +56,11 @@ describe('the arena workshop panel', () => {
     });
 
     it('steps the state of the selected furni within its range', () => {
-        const props = panel({ selectedItem: { name: 'lamp', x: 0, y: 0, rotation: 2, imageUrl: '', offsetZ: 0, state: 2 }, selectedStateCount: 3, selectedStateMax: 2 });
+        const props = panel({
+            selectedItem: { name: 'lamp', x: 0, y: 0, rotation: 2, imageUrl: '', offsetZ: 0, state: 2 },
+            selectedStateCount: 3,
+            selectedStateMax: 2
+        });
 
         expect(screen.getByText('2 / 2')).toBeTruthy();
         expect((screen.getByText('+') as HTMLButtonElement).disabled).toBe(true);

@@ -12,11 +12,11 @@ import {
     parseRoomTags,
     validateRoomSettings
 } from '../../../../api';
-import { useNavigatorData } from '../../../../hooks';
-import { HOUSEKEEPING_INPUT_CLASS, HousekeepingButton, HousekeepingField, HousekeepingSection } from '../common/HousekeepingParts';
-import { Select } from '../../../../common/Select';
 import { NumberInput } from '../../../../common/NumberInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Select } from '../../../../common/Select';
+import { useNavigatorData } from '../../../../hooks';
+import { HOUSEKEEPING_INPUT_CLASS, HousekeepingButton, HousekeepingField, HousekeepingSection } from '../common/HousekeepingParts';
 
 interface HousekeepingRoomSettingsFormProps {
     room: IHousekeepingRoom;
@@ -104,7 +104,13 @@ export const HousekeepingRoomSettingsForm: FC<HousekeepingRoomSettingsFormProps>
                         </Select>
                     </HousekeepingField>
                     <HousekeepingField hint={`${HK_ROOM_MIN_USERS}-${HK_ROOM_MAX_USERS}`} label={LocalizeText('navigator.maxvisitors')}>
-                        <NumberInput className={`${HOUSEKEEPING_INPUT_CLASS} tabular-nums`} max={HK_ROOM_MAX_USERS} min={HK_ROOM_MIN_USERS} value={draft.maxUsers || ''} onChange={(event) => update('maxUsers', parseInt(event.target.value) || 0)} />
+                        <NumberInput
+                            className={`${HOUSEKEEPING_INPUT_CLASS} tabular-nums`}
+                            max={HK_ROOM_MAX_USERS}
+                            min={HK_ROOM_MIN_USERS}
+                            value={draft.maxUsers || ''}
+                            onChange={(event) => update('maxUsers', parseInt(event.target.value) || 0)}
+                        />
                     </HousekeepingField>
                     <HousekeepingField label={LocalizeText('navigator.tradesettings')}>
                         <Select

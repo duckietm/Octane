@@ -35,7 +35,8 @@ export const HotelViewPromoArticleWidget: FC<{ fallback: ReactNode }> = ({ fallb
     };
 
     const open = () => {
-        if (article.linkType === PROMO_LINK_URL && /^https?:\/\//i.test(article.linkContent ?? '')) window.open(article.linkContent, '_blank', 'noopener,noreferrer');
+        if (article.linkType === PROMO_LINK_URL && /^https?:\/\//i.test(article.linkContent ?? ''))
+            window.open(article.linkContent, '_blank', 'noopener,noreferrer');
         else if (article.linkType === PROMO_LINK_INTERNAL && article.linkContent) CreateLinkEvent(article.linkContent);
     };
 
@@ -57,7 +58,9 @@ export const HotelViewPromoArticleWidget: FC<{ fallback: ReactNode }> = ({ fallb
                     </div>
                 </div>
                 <div className={`hotelview-promo-article-body${fading ? ' hotelview-promo-article-fading' : ''}`}>
-                    {article.imageUrl && <img className="hotelview-promo-article-image" src={`${imageLibraryUrl}${article.imageUrl}`} alt="" draggable={false} />}
+                    {article.imageUrl && (
+                        <img className="hotelview-promo-article-image" src={`${imageLibraryUrl}${article.imageUrl}`} alt="" draggable={false} />
+                    )}
                     <div className="hotelview-promo-article-copy">
                         <h2>{article.title}</h2>
                         <p>{article.bodyText}</p>

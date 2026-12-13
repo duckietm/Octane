@@ -41,7 +41,14 @@ const filtersOf = (object: ReturnType<typeof addObject>) => object.visualization
 
 describe('isDualFurniPickingMode', () => {
     it('is on when one furni slot takes the first picks (or the snapshot) and one the second', () => {
-        expect(isDualFurniPickingMode({ furniAllowed: [[0, 100], [0, 101]] })).toBe(true);
+        expect(
+            isDualFurniPickingMode({
+                furniAllowed: [
+                    [0, 100],
+                    [0, 101]
+                ]
+            })
+        ).toBe(true);
         expect(isDualFurniPickingMode({ furniAllowed: [[110], [101]] })).toBe(true);
         expect(isDualFurniPickingMode({ furniAllowed: [[0, 100, 101]] })).toBe(true);
     });

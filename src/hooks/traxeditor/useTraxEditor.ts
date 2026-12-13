@@ -1,11 +1,18 @@
-import { GetTraxEditorSongsComposer, ITraxEditorSong, TraxEditorBuySongComposer, TraxEditorDeleteSongComposer, TraxEditorErrorEvent, TraxEditorSaveSongComposer, TraxEditorSongsEvent } from '@octane/renderer';
+import {
+    GetTraxEditorSongsComposer,
+    ITraxEditorSong,
+    TraxEditorBuySongComposer,
+    TraxEditorDeleteSongComposer,
+    TraxEditorErrorEvent,
+    TraxEditorSaveSongComposer,
+    TraxEditorSongsEvent
+} from '@octane/renderer';
 import { useCallback, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';
 
-const useTraxEditorState = () =>
-{
+const useTraxEditorState = () => {
     const [songs, setSongs] = useState<ITraxEditorSong[]>([]);
     const [maxSongs, setMaxSongs] = useState(0);
     const [costCurrency, setCostCurrency] = useState(-1);
@@ -15,8 +22,7 @@ const useTraxEditorState = () =>
     const [errorCount, setErrorCount] = useState(0);
     const [loaded, setLoaded] = useState(false);
 
-    useMessageEvent<TraxEditorSongsEvent>(TraxEditorSongsEvent, (event) =>
-    {
+    useMessageEvent<TraxEditorSongsEvent>(TraxEditorSongsEvent, (event) => {
         const parser = event.getParser();
 
         setMaxSongs(parser.maxSongs);
@@ -27,8 +33,7 @@ const useTraxEditorState = () =>
         setLoaded(true);
     });
 
-    useMessageEvent<TraxEditorErrorEvent>(TraxEditorErrorEvent, (event) =>
-    {
+    useMessageEvent<TraxEditorErrorEvent>(TraxEditorErrorEvent, (event) => {
         setLastError(event.getParser().errorCode);
         setErrorCount((count) => count + 1);
     });

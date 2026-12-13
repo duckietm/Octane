@@ -1,12 +1,12 @@
 import { FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { Checkbox } from '../../../../common/Checkbox';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Select } from '../../../../common/Select';
 import { useWired } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
-import { Checkbox } from '../../../../common/Checkbox';
-import { Select } from '../../../../common/Select';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const MAX_NAME_LENGTH = 40;
 /** AIR wired context SHARED_VARIABLE_LIST: the shared variables of the owner's other rooms. */
@@ -108,12 +108,12 @@ const groupByRoom = (shared: IReferenceSharedVariable[]): IReferenceRoom[] => {
  * empty or still the previous variable's name.
  */
 export const WiredExtraVariableReferenceView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setVariableIds'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setVariableIds = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setVariableIds');
     const [variableName, setVariableName] = useState('');
     const [readOnly, setReadOnly] = useState(true);
     const [variableId, setVariableId] = useState('');

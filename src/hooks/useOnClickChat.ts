@@ -1,6 +1,6 @@
-import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { HabboWebTools } from '@octane/renderer';
 import { useEffect } from 'react';
+import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { isSafeExternalUrl, LocalizeText } from '../api';
 import { useNotificationActions } from './notification';
 

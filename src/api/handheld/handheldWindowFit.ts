@@ -37,7 +37,12 @@ const HANDHELD_MAX_ENLARGE = 2;
 const ZERO_INSETS: HandheldInsets = { top: 0, right: 0, bottom: 0, left: 0 };
 
 /** The part of the viewport a window may use: inside the safe area, above the toolbar. */
-export const handheldUsableArea = (viewportWidth: number, viewportHeight: number, insets: HandheldInsets = ZERO_INSETS, toolbarReserve = HANDHELD_TOOLBAR_RESERVE): HandheldArea => {
+export const handheldUsableArea = (
+    viewportWidth: number,
+    viewportHeight: number,
+    insets: HandheldInsets = ZERO_INSETS,
+    toolbarReserve = HANDHELD_TOOLBAR_RESERVE
+): HandheldArea => {
     const left = Math.max(0, insets.left);
     const top = Math.max(0, insets.top);
     const width = Math.max(0, viewportWidth - left - Math.max(0, insets.right));
@@ -119,7 +124,14 @@ export interface HandheldFrameFit {
  * and buttons are then drawn bigger instead of staying desktop-sized on a phone. A grown scale is rounded down to twentieths, so a
  * small change of the screen does not draw every label of the window again.
  */
-export const fitHandheldFrame = (width: number, height: number, area: HandheldArea, minScale: number, margin = HANDHELD_WINDOW_MARGIN, maxScale = 1): HandheldFrameFit => {
+export const fitHandheldFrame = (
+    width: number,
+    height: number,
+    area: HandheldArea,
+    minScale: number,
+    margin = HANDHELD_WINDOW_MARGIN,
+    maxScale = 1
+): HandheldFrameFit => {
     const room = { width: Math.max(1, area.width - margin * 2), height: Math.max(1, area.height - margin * 2) };
     const floor = Math.min(1, Math.max(0.1, minScale || 0));
     const ceiling = Math.min(HANDHELD_MAX_ENLARGE, Math.max(1, Number.isFinite(maxScale) ? maxScale : 1));

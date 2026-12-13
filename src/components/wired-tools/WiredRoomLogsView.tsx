@@ -1,17 +1,17 @@
 import { IWiredLogEntry, WiredLogPageEvent, WiredRoomLogsPageComposer } from '@octane/renderer';
 import { useEffect, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../api';
+import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
+import { Checkbox } from '../../common/Checkbox';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { Select } from '../../common/Select';
 import { useMessageEvent } from '../../hooks';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { useWiredPageRequests } from '../../hooks/wired-tools/useWiredPageRequests';
+import { HandheldWiredButton, HandheldWiredCard, HandheldWiredField, HandheldWiredPage } from './handheld/HandheldWiredParts';
 import { WiredPagedTable, WiredTableCell, WiredTableColumn } from './WiredPagedTable';
 import { calculateLastPage, NO_PAGE } from './WiredPaging.helpers';
-import { Checkbox } from '../../common/Checkbox';
-import { Select } from '../../common/Select';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
-import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
-import { HandheldWiredButton, HandheldWiredCard, HandheldWiredField, HandheldWiredPage } from './handheld/HandheldWiredParts';
 
 /** Rows per page, as the official log list shows them. */
 export const WIRED_ROOM_LOGS_PAGE_SIZE = 50;
@@ -291,7 +291,8 @@ export const WiredRoomLogsView = ({ onClose }: WiredRoomLogsViewProps) => {
     // the page is asked for again by a filter, a page button or the auto refresh.
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_MIN_FRAME_SCALE}
+            <OctaneCardView
+                handheldScale={HANDHELD_MIN_FRAME_SCALE}
                 className="octane-wired-menu octane-wired-logs"
                 theme="primary-slim"
                 uniqueKey="wired-room-logs"

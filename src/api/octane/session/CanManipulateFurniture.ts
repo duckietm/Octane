@@ -1,6 +1,6 @@
 import { GetRoomEngine, GetSessionDataManager, IRoomSession, RoomControllerLevel } from '@octane/renderer';
-import { IsOwnerOfFurniture } from './IsOwnerOfFurniture';
 import { IsAnyRoomController } from './HasSessionPermission';
+import { IsOwnerOfFurniture } from './IsOwnerOfFurniture';
 
 /** AIR `RoomDesktop.checkFurniManipulationRights`, plus room owners; the room's free furni movements mode lets anyone. */
 export function CanManipulateFurniture(roomSession: IRoomSession, objectId: number, category: number): boolean {

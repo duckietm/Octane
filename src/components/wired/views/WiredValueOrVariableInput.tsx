@@ -7,12 +7,12 @@ import globalVariableIcon from '../../../assets/images/wired/var/icon_source_glo
 import userVariableIcon from '../../../assets/images/wired/var/icon_source_user.png';
 import variableReferenceIcon from '../../../assets/images/wired/var/icon_variable_reference.png';
 import { Text } from '../../../common';
-import { WiredVariablePicker } from './WiredVariablePicker';
-import { flattenWiredVariablePickerEntries, IWiredVariablePickerEntry, WiredVariablePickerTarget } from './WiredVariablePickerData';
 import { BaseButton } from '../../../common/BaseButton';
 import { Checkbox } from '../../../common/Checkbox';
-import { Hint } from '../../../common/Tooltip';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../common/Tooltip';
+import { WiredVariablePicker } from './WiredVariablePicker';
+import { flattenWiredVariablePickerEntries, IWiredVariablePickerEntry, WiredVariablePickerTarget } from './WiredVariablePickerData';
 
 /*
  * AIR WIN63-202610131318-860371703, roomevents/wired_setup/uibuilder/presets:
@@ -71,7 +71,9 @@ export const readWiredValueText = (text: string, eligible: IWiredVariablePickerE
     const lower = text.toLowerCase();
     const matches = eligible.filter((entry) => entry.displayLabel.toLowerCase() === lower);
 
-    return matches.length === 1 ? { kind: 'variable', valid: true, ambiguous: false, entry: matches[0] } : { kind: 'variable', valid: false, ambiguous: matches.length > 1 };
+    return matches.length === 1
+        ? { kind: 'variable', valid: true, ambiguous: false, entry: matches[0] }
+        : { kind: 'variable', valid: false, ambiguous: matches.length > 1 };
 };
 
 /** The holder type buttons (AIR SourceTypeSelectorPreset). */
@@ -261,7 +263,8 @@ export const WiredValueOrVariableInput: FC<WiredValueOrVariableInputProps> = (pr
         onTokenChange('');
     };
 
-    const typeSelector = targets.length > 1 ? <WiredVariableTargetButtons targets={targets} value={target} disabled={sourceLocked} onChange={changeTarget} /> : null;
+    const typeSelector =
+        targets.length > 1 ? <WiredVariableTargetButtons targets={targets} value={target} disabled={sourceLocked} onChange={changeTarget} /> : null;
     const errorText = ambiguous
         ? localizeWithFallback('wiredfurni.params.variables.reference_value.ambiguous', 'More than one variable has this name.')
         : localizeWithFallback('wiredfurni.params.variables.reference_value.invalid', 'Enter a valid whole number or variable name.');
@@ -272,10 +275,22 @@ export const WiredValueOrVariableInput: FC<WiredValueOrVariableInputProps> = (pr
         <NativeTextTree>
             <div className="octane-wired__value-field">
                 <div ref={anchorRef} className={`octane-wired__value-input ${showError ? 'is-invalid' : ''} ${disabled ? 'is-disabled' : ''}`}>
-                    <input aria-label={label} aria-invalid={showError} disabled={disabled} type="text" value={text} onChange={(event) => onChangeText(event.target.value)} />
+                    <input
+                        aria-label={label}
+                        aria-invalid={showError}
+                        disabled={disabled}
+                        type="text"
+                        value={text}
+                        onChange={(event) => onChangeText(event.target.value)}
+                    />
                     {showTargetIndicator && (
                         <span className="octane-wired__value-input-target" title={LocalizeText(`wiredfurni.params.sourcetype.${TARGET_TYPE_NAMES[target]}`)}>
-                            <img alt={target} draggable={false} src={WIRED_VALUE_TARGET_ICONS[target]} style={{ filter: `drop-shadow(0 0 2px ${TARGET_GLOW_COLORS[target]})` }} />
+                            <img
+                                alt={target}
+                                draggable={false}
+                                src={WIRED_VALUE_TARGET_ICONS[target]}
+                                style={{ filter: `drop-shadow(0 0 2px ${TARGET_GLOW_COLORS[target]})` }}
+                            />
                         </span>
                     )}
                     <Hint content={LocalizeText('wiredfurni.params.variables.reference_value.popup')}>
@@ -317,7 +332,12 @@ export const WiredValueOrVariableInput: FC<WiredValueOrVariableInputProps> = (pr
                                         typeSelector && (
                                             // Without a claimed source the type selector is a section of its own, with no splitter (L396-412).
                                             <div className="octane-wired__value-popup-source octane-wired__value-popup-target">
-                                                <Text>{localizeWithFallback('wiredfurni.params.variables.reference_value.target', LocalizeText('wiredfurni.params.sources.merged.title.variables'))}</Text>
+                                                <Text>
+                                                    {localizeWithFallback(
+                                                        'wiredfurni.params.variables.reference_value.target',
+                                                        LocalizeText('wiredfurni.params.sources.merged.title.variables')
+                                                    )}
+                                                </Text>
                                                 {typeSelector}
                                             </div>
                                         )
@@ -325,11 +345,15 @@ export const WiredValueOrVariableInput: FC<WiredValueOrVariableInputProps> = (pr
                                     {onSameHolderChange && (
                                         <>
                                             <label className={`octane-wired__value-popup-same-holder ${sameHolderEligible ? '' : 'is-disabled'}`}>
-                                                <Checkbox checked={sameHolder} disabled={!sameHolderEligible} onCheckedChange={ nextChecked => {
+                                                <Checkbox
+                                                    checked={sameHolder}
+                                                    disabled={!sameHolderEligible}
+                                                    onCheckedChange={(nextChecked) => {
                                                         onSameHolderChange(nextChecked);
                                                         // onReferenceVariableOnTargetChanged -> onPopupVariableChanged(selected, checked) (L443-451, 421-424).
                                                         if (nextChecked) onIsVariableChange(true);
-                                                    } } />
+                                                    }}
+                                                />
                                                 <Text>{LocalizeText('wiredfurni.params.variables.reference_value.same_holder')}</Text>
                                             </label>
                                             <div className="octane-wired__divider" />

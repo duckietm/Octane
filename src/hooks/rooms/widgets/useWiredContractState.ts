@@ -36,20 +36,18 @@ export type WiredContractActions = {
 
 const INITIAL_STATE: WiredContractState = { requestedId: -1, contents: null, generation: 0, saving: false, errorKey: null };
 
-export const useWiredContractStore = createOctaneStore<WiredContractState & WiredContractActions>()(set => ({
+export const useWiredContractStore = createOctaneStore<WiredContractState & WiredContractActions>()((set) => ({
     ...INITIAL_STATE,
 
     // AIR onOpenContract: remember the id and ask for the contents; the open frames stay until those arrive.
-    open: contractId => set({ requestedId: contractId }),
+    open: (contractId) => set({ requestedId: contractId }),
 
     // AIR onContractContents: only the contract that was asked for opens, and it replaces whatever was open.
-    applyContents: contents =>
-    {
+    applyContents: (contents) => {
         let applied = false;
 
-        set(state =>
-        {
-            if(contents.contractId !== state.requestedId || !canShowWiredContract(contents)) return state;
+        set((state) => {
+            if (contents.contractId !== state.requestedId || !canShowWiredContract(contents)) return state;
 
             applied = true;
 
@@ -60,63 +58,58 @@ export const useWiredContractStore = createOctaneStore<WiredContractState & Wire
     },
 
     // AIR onContractUpdateResult: success closes the frames, a failure shows the fail code.
-    applyResult: (contractId, success, failCode) => set(state =>
-    {
-        if(!state.contents || state.contents.contractId !== contractId) return state;
-        if(success) return { ...INITIAL_STATE, generation: state.generation };
+    applyResult: (contractId, success, failCode) =>
+        set((state) => {
+            if (!state.contents || state.contents.contractId !== contractId) return state;
+            if (success) return { ...INITIAL_STATE, generation: state.generation };
 
-        return { saving: false, errorKey: `wiredcontracts.error.${ failCode || 'invalid_rules' }` };
-    }),
+            return { saving: false, errorKey: `wiredcontracts.error.${failCode || 'invalid_rules'}` };
+        }),
 
     startSave: () => set({ saving: true, errorKey: null }),
 
     clearError: () => set({ errorKey: null }),
 
-    close: () => set(state => ({ ...INITIAL_STATE, generation: state.generation }))
+    close: () => set((state) => ({ ...INITIAL_STATE, generation: state.generation }))
 }));
 
 /** Sends the editor's draft (AIR WiredContractController.saveContract). */
-export const saveWiredContract = (draft: IWiredContractContents): void =>
-{
+export const saveWiredContract = (draft: IWiredContractContents): void => {
     const state = useWiredContractStore.getState();
 
-    if(state.saving || !state.contents || draft.contractId !== state.contents.contractId) return;
+    if (state.saving || !state.contents || draft.contractId !== state.contents.contractId) return;
 
     state.startSave();
     SendMessageComposer(new UpdateWiredContractComposer(finalizeWiredContract(draft)));
 };
 
 /** Feeds the store from the three contract packets and closes the editor with the room. */
-export const useWiredContractEvents = () =>
-{
-    useMessageEvent<WiredContractOpenEvent>(WiredContractOpenEvent, event =>
-    {
+export const useWiredContractEvents = () => {
+    useMessageEvent<WiredContractOpenEvent>(WiredContractOpenEvent, (event) => {
         const parser = event.getParser();
 
-        if(!parser || parser.contractId === 0) return;
+        if (!parser || parser.contractId === 0) return;
 
         useWiredContractStore.getState().open(parser.contractId);
         SendMessageComposer(new GetWiredContractContentsComposer(parser.contractId));
     });
 
-    useMessageEvent<WiredContractContentsEvent>(WiredContractContentsEvent, event =>
-    {
+    useMessageEvent<WiredContractContentsEvent>(WiredContractContentsEvent, (event) => {
         const parser = event.getParser();
 
-        if(!parser) return;
+        if (!parser) return;
 
         useWiredContractStore.getState().applyContents(parser);
     });
 
-    useMessageEvent<WiredContractUpdateResultEvent>(WiredContractUpdateResultEvent, event =>
-    {
+    useMessageEvent<WiredContractUpdateResultEvent>(WiredContractUpdateResultEvent, (event) => {
         const parser = event.getParser();
 
-        if(!parser) return;
+        if (!parser) return;
 
         useWiredContractStore.getState().applyResult(parser.contractId, parser.isSuccess, parser.failCode);
     });
 
-    useOctaneEvent<RoomSessionEvent>([ RoomSessionEvent.STARTED, RoomSessionEvent.ENDED ], () => useWiredContractStore.getState().close());
+    useOctaneEvent<RoomSessionEvent>([RoomSessionEvent.STARTED, RoomSessionEvent.ENDED], () => useWiredContractStore.getState().close());
     useOctaneEvent<RoomEngineEvent>(RoomEngineEvent.DISPOSED, () => useWiredContractStore.getState().close());
 };

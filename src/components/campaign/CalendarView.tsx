@@ -15,8 +15,8 @@ import { BaseButton } from '../../common/BaseButton';
 import { useHasPermission } from '../../hooks';
 import { CalendarItemView } from './CalendarItemView';
 import '../../css/campaign/CampaignCalendarView.css';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldCalendarView } from './HandheldCalendarView';
 
@@ -128,7 +128,13 @@ export const CalendarView: FC<CalendarViewProps> = (props) => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} uniqueKey="campaign-calendar" className="octane-campaign-calendar" theme="primary-slim" style={{ width: spinnerWidth }}>
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                uniqueKey="campaign-calendar"
+                className="octane-campaign-calendar"
+                theme="primary-slim"
+                style={{ width: spinnerWidth }}
+            >
                 <OctaneCardHeaderView
                     headerText={localizeWithFallback(`campaign.calendar.${campaignName}.title`, localizeWithFallback('campaign.calendar.title', 'Calendar'))}
                     onCloseClick={onClose}

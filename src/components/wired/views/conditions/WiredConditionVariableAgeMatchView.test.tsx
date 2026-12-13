@@ -8,7 +8,14 @@ const setSourceTypes = vi.fn();
 const setFurniIds = vi.fn();
 const setVariableIds = vi.fn();
 const noFurni: number[] = [];
-let trigger: { stringData: string; intData: number[]; variableIds?: string[]; selectedItems?: number[]; userSourceTypes?: number[]; furniSourceTypes?: number[] } | null = null;
+let trigger: {
+    stringData: string;
+    intData: number[];
+    variableIds?: string[];
+    selectedItems?: number[];
+    userSourceTypes?: number[];
+    furniSourceTypes?: number[];
+} | null = null;
 let baseProps: { save: () => void; validate?: () => boolean } | null = null;
 const variable = (itemId: number, name: string, hasValue = true) => ({ itemId, name, availability: 0, hasValue, isReadOnly: false, variableType: 0 });
 const tools = {

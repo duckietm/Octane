@@ -18,4 +18,5 @@ export const GetWebApiHotels = (): WebApiHotel[] => {
 };
 
 /** `wired.webapi.docs_url` (older name `wired.api.docs.link`), default `<api base>/api/public/api-docs/`. */
-export const GetWebApiDocsUrl = (): string => resolveWebApiDocsUrl(GetRenamedConfigurationValue<string>('wired.webapi.docs_url', 'wired.api.docs.link', ''), GetDefaultWebApiBaseUrl());
+export const GetWebApiDocsUrl = (): string =>
+    resolveWebApiDocsUrl(GetRenamedConfigurationValue<string>('wired.webapi.docs_url', 'wired.api.docs.link', ''), GetDefaultWebApiBaseUrl());

@@ -11,8 +11,8 @@ export const getTradeOfferSummary = (user: ITradeOfferTotals): { items: string; 
     const credits = String(user?.creditsCount ?? 0);
 
     return {
-        items: localizeWithFallback('inventory.trading.info.itemcount', `${ items } items`, ['value'], [items]),
-        credits: localizeWithFallback('inventory.trading.info.creditvalue', `${ credits } credits`, ['value'], [credits])
+        items: localizeWithFallback('inventory.trading.info.itemcount', `${items} items`, ['value'], [items]),
+        credits: localizeWithFallback('inventory.trading.info.creditvalue', `${credits} credits`, ['value'], [credits])
     };
 };
 

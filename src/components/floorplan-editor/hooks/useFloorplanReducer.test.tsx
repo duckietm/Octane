@@ -41,7 +41,13 @@ describe('useFloorplanReducer — undo keeps furniture-occupied tiles', () => {
         const { result } = renderHook(() => useFloorplanReducer());
         act(() => {
             result.current.loadFromServer({ tilemap: '00\r00', entryPoint: [0, 0], entryPointDir: 2, thicknessWall: 1, thicknessFloor: 1, wallHeight: 0 });
-            result.current.dispatch({ type: 'SET_OCCUPIED_TILES', map: [[false, true], [false, false]] });
+            result.current.dispatch({
+                type: 'SET_OCCUPIED_TILES',
+                map: [
+                    [false, true],
+                    [false, false]
+                ]
+            });
         });
         act(() => {
             result.current.dispatch({ type: 'PAINT_TILE', row: 1, col: 1, h: 4, source: 'local' });

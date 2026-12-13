@@ -10,28 +10,31 @@ import { Hint } from '../../../../common/Tooltip';
  * left, team 2 (red) from the right. The `title` carries the AIR score
  * tooltip (`totalScore/scoreToNextLevel`).
  */
-export const SnowWarSkillStars: FC<{ skillLevel: number; teamReference?: 1 | 2; title?: string }> = ({ skillLevel, teamReference = 1, title }) =>
-{
+export const SnowWarSkillStars: FC<{ skillLevel: number; teamReference?: 1 | 2; title?: string }> = ({ skillLevel, teamReference = 1, title }) => {
     const stars = getSkillLevelStars(skillLevel);
-    const filledAsset = SNOWWAR_AIR_ASSETS[`star_filled_${ stars.tier }`];
+    const filledAsset = SNOWWAR_AIR_ASSETS[`star_filled_${stars.tier}`];
 
     const element = (
-        <div aria-label={ title } className={ `snowwar-stars snowwar-stars--${ stars.tier }${ (teamReference === 2) ? ' snowwar-stars--reverse' : '' }` } role={ title ? 'img' : undefined }>
-            { Array.from({ length: stars.total }, (_, index) =>
-            {
-                const filled = (index < stars.filled) && !!filledAsset;
+        <div
+            aria-label={title}
+            className={`snowwar-stars snowwar-stars--${stars.tier}${teamReference === 2 ? ' snowwar-stars--reverse' : ''}`}
+            role={title ? 'img' : undefined}
+        >
+            {Array.from({ length: stars.total }, (_, index) => {
+                const filled = index < stars.filled && !!filledAsset;
 
                 return (
                     <img
-                        key={ index }
+                        key={index}
                         alt=""
-                        className={ `snowwar-stars__star${ filled ? ' snowwar-stars__star--filled' : '' }` }
-                        draggable={ false }
-                        src={ filled ? filledAsset : SNOWWAR_AIR_ASSETS.star_empty } />
+                        className={`snowwar-stars__star${filled ? ' snowwar-stars__star--filled' : ''}`}
+                        draggable={false}
+                        src={filled ? filledAsset : SNOWWAR_AIR_ASSETS.star_empty}
+                    />
                 );
-            }) }
+            })}
         </div>
     );
 
-    return title ? <Hint content={ title }>{ element }</Hint> : element;
+    return title ? <Hint content={title}>{element}</Hint> : element;
 };

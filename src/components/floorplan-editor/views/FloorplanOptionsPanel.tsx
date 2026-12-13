@@ -1,13 +1,13 @@
 import { Dispatch, FC } from 'react';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import { LocalizeText, localizeWithFallback } from '../../../api';
-import { localizeOr } from '../state/localize';
 import { Base, LayoutAvatarImageView } from '../../../common';
-import { useUserDataSnapshot } from '../../../hooks/session/useSessionSnapshots';
-import { EntryDir, FloorplanAction, FloorplanState, ThicknessLevel } from '../state/types';
 import { BaseButton } from '../../../common/BaseButton';
-import { Hint } from '../../../common/Tooltip';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../common/Tooltip';
+import { useUserDataSnapshot } from '../../../hooks/session/useSessionSnapshots';
+import { localizeOr } from '../state/localize';
+import { EntryDir, FloorplanAction, FloorplanState, ThicknessLevel } from '../state/types';
 
 type Props = {
     state: FloorplanState;
@@ -38,29 +38,64 @@ export const FloorplanOptionsPanel: FC<Props> = ({ state, dispatch }) => {
                     {/* AIR enterdirection_container: left turns the ghost avatar one step up (entryPointDir++), right one
                         step back; the avatar in the middle faces the door direction. */}
                     <div className="fp-orientation">
-                        <Base component={BaseButton} type="button" data-testid="entry-dir-prev" pointer title={localizeWithFallback('octane.floorplan_editor.rotate_left', 'Rotate left')} className="fp-orientation-step" onClick={() => setDir(rotateDir(state.door.dir, 1))}>
+                        <Base
+                            component={BaseButton}
+                            type="button"
+                            data-testid="entry-dir-prev"
+                            pointer
+                            title={localizeWithFallback('octane.floorplan_editor.rotate_left', 'Rotate left')}
+                            className="fp-orientation-step"
+                            onClick={() => setDir(rotateDir(state.door.dir, 1))}
+                        >
                             <FaChevronLeft size={11} />
                         </Base>
-                        <Base component={BaseButton} type="button"
+                        <Base
+                            component={BaseButton}
+                            type="button"
                             data-testid="entry-dir"
                             data-dir={state.door.dir}
                             pointer
-                            title={localizeWithFallback('octane.floorplan_editor.direction_dir_7_click_to_rotate', 'Direction %dir%/7 (click to rotate)', ['dir'], [String(state.door.dir)])}
+                            title={localizeWithFallback(
+                                'octane.floorplan_editor.direction_dir_7_click_to_rotate',
+                                'Direction %dir%/7 (click to rotate)',
+                                ['dir'],
+                                [String(state.door.dir)]
+                            )}
                             className="fp-orientation-avatar"
                             onClick={() => setDir(rotateDir(state.door.dir, 1))}
                         >
                             <LayoutAvatarImageView figure={figure || GHOST_FIGURE} gender={gender || 'M'} direction={state.door.dir} fit small />
                         </Base>
-                        <Base component={BaseButton} type="button" data-testid="entry-dir-next" pointer title={localizeWithFallback('octane.floorplan_editor.rotate_right', 'Rotate right')} className="fp-orientation-step" onClick={() => setDir(rotateDir(state.door.dir, -1))}>
+                        <Base
+                            component={BaseButton}
+                            type="button"
+                            data-testid="entry-dir-next"
+                            pointer
+                            title={localizeWithFallback('octane.floorplan_editor.rotate_right', 'Rotate right')}
+                            className="fp-orientation-step"
+                            onClick={() => setDir(rotateDir(state.door.dir, -1))}
+                        >
                             <FaChevronRight size={11} />
                         </Base>
                     </div>
                 </div>
 
                 <div className="fp-control-group is-centered is-right" data-testid="floorplan-appearance">
-                    <div className="fp-group-label">{localizeOr('floor.plan.editor.room.options', localizeOr('floor.plan.editor.appearance', 'Appearance'))}</div>
-                    <ThicknessStepper value={state.thickness.wall} onChange={setWall} testIdPrefix="wall-thickness" labelKeyPrefix="navigator.roomsettings.wall_thickness" />
-                    <ThicknessStepper value={state.thickness.floor} onChange={setFloor} testIdPrefix="floor-thickness" labelKeyPrefix="navigator.roomsettings.floor_thickness" />
+                    <div className="fp-group-label">
+                        {localizeOr('floor.plan.editor.room.options', localizeOr('floor.plan.editor.appearance', 'Appearance'))}
+                    </div>
+                    <ThicknessStepper
+                        value={state.thickness.wall}
+                        onChange={setWall}
+                        testIdPrefix="wall-thickness"
+                        labelKeyPrefix="navigator.roomsettings.wall_thickness"
+                    />
+                    <ThicknessStepper
+                        value={state.thickness.floor}
+                        onChange={setFloor}
+                        testIdPrefix="floor-thickness"
+                        labelKeyPrefix="navigator.roomsettings.floor_thickness"
+                    />
                 </div>
             </>
         </NativeTextTree>
@@ -84,26 +119,35 @@ const ThicknessStepper: FC<StepperProps> = ({ value, onChange, testIdPrefix, lab
     return (
         <NativeTextTree>
             <div className="fp-select" data-testid={testIdPrefix} data-value={value} title={label}>
-                <BaseButton className="cursor-pointer" data-testid={`${testIdPrefix}-label`} type="button" onClick={() => onChange(thicker ?? THICKNESS_LEVELS[0])}>
+                <BaseButton
+                    className="cursor-pointer"
+                    data-testid={`${testIdPrefix}-label`}
+                    type="button"
+                    onClick={() => onChange(thicker ?? THICKNESS_LEVELS[0])}
+                >
                     {label}
                 </BaseButton>
                 <div className="fp-select-arrows">
-                    <Hint content={localizeWithFallback('octane.floorplan_editor.thicker', 'Thicker')}><BaseButton
-                        aria-disabled={thicker === null}
-                        aria-label={localizeWithFallback('octane.floorplan_editor.thicker', 'Thicker')}
-                        data-testid={`${testIdPrefix}-up`}
-                        className={`fp-select-arrow is-up ${thicker === null ? 'is-disabled' : ''}`}
-                        type="button"
-                        onClick={() => thicker !== null && onChange(thicker)}
-                    /></Hint>
-                    <Hint content={localizeWithFallback('octane.floorplan_editor.thinner', 'Thinner')}><BaseButton
-                        aria-disabled={thinner === null}
-                        aria-label={localizeWithFallback('octane.floorplan_editor.thinner', 'Thinner')}
-                        data-testid={`${testIdPrefix}-down`}
-                        className={`fp-select-arrow is-down ${thinner === null ? 'is-disabled' : ''}`}
-                        type="button"
-                        onClick={() => thinner !== null && onChange(thinner)}
-                    /></Hint>
+                    <Hint content={localizeWithFallback('octane.floorplan_editor.thicker', 'Thicker')}>
+                        <BaseButton
+                            aria-disabled={thicker === null}
+                            aria-label={localizeWithFallback('octane.floorplan_editor.thicker', 'Thicker')}
+                            data-testid={`${testIdPrefix}-up`}
+                            className={`fp-select-arrow is-up ${thicker === null ? 'is-disabled' : ''}`}
+                            type="button"
+                            onClick={() => thicker !== null && onChange(thicker)}
+                        />
+                    </Hint>
+                    <Hint content={localizeWithFallback('octane.floorplan_editor.thinner', 'Thinner')}>
+                        <BaseButton
+                            aria-disabled={thinner === null}
+                            aria-label={localizeWithFallback('octane.floorplan_editor.thinner', 'Thinner')}
+                            data-testid={`${testIdPrefix}-down`}
+                            className={`fp-select-arrow is-down ${thinner === null ? 'is-disabled' : ''}`}
+                            type="button"
+                            onClick={() => thinner !== null && onChange(thinner)}
+                        />
+                    </Hint>
                 </div>
             </div>
         </NativeTextTree>

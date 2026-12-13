@@ -1,15 +1,15 @@
 import { FC } from 'react';
 import { HousekeepingTabId, LocalizeText } from '../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, WidgetErrorBoundary } from '../../common';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { HandheldHousekeepingView } from './HandheldHousekeepingView';
 import { HousekeepingDangerConfirmView } from './HousekeepingDangerConfirmView';
 import { HousekeepingPasswordReveal } from './HousekeepingPasswordReveal';
 import { HousekeepingStatusBanner } from './HousekeepingStatusBanner';
 import { HousekeepingNavGroup, HousekeepingSidebar } from './views/shell/HousekeepingSidebar';
 import { HousekeepingTabContent } from './views/shell/HousekeepingTabContent';
-import { HandheldHousekeepingView } from './HandheldHousekeepingView';
-import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 
 export interface HousekeepingPanelProps {
     activeTab: HousekeepingTabId;
@@ -42,7 +42,8 @@ export const HousekeepingPanel: FC<HousekeepingPanelProps> = ({ activeTab, navGr
     return (
         <NativeTextTree>
             <WidgetErrorBoundary name="HousekeepingView">
-                <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                <OctaneCardView
+                    handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
                     className={`octane-housekeeping w-[860px] h-[620px] max-h-[92vh] max-w-[96vw]`}
                     theme="primary-slim"
                     uniqueKey="housekeeping"

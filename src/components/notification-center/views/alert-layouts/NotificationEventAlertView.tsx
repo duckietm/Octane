@@ -49,18 +49,10 @@ export const NotificationEventAlertView: FC<NotificationEventAlertViewProps> = (
 
     return (
         <NativeTextTree>
-            <LayoutNotificationAlertView
-                title={title}
-                onClose={onClose}
-                classNames={['octane-alert-hotel-event', ...classNames]}
-                {...rest}
-                type="hotel-event"
-            >
+            <LayoutNotificationAlertView title={title} onClose={onClose} classNames={['octane-alert-hotel-event', ...classNames]} {...rest} type="hotel-event">
                 <div className="hotel-event-body">
                     <div className="hotel-event-figure shrink-0">
-                        {showImage && (
-                            <img alt={details.roomName} className="hotel-event-promo" src={item.imageUrl} onError={() => setImageFailed(true)} />
-                        )}
+                        {showImage && <img alt={details.roomName} className="hotel-event-promo" src={item.imageUrl} onError={() => setImageFailed(true)} />}
                         {/* No promo image configured: the host the server sent stands in for it. */}
                         {!showImage && details.look.length > 0 && (
                             <>
@@ -72,8 +64,7 @@ export const NotificationEventAlertView: FC<NotificationEventAlertViewProps> = (
                     <div className="hotel-event-details">
                         <div className="hotel-event-headline">{LocalizeText(prefix + '.headline')}</div>
                         <div className="hotel-event-intro">
-                            <span className="hotel-event-host">{details.username}</span>{' '}
-                            {LocalizeText(prefix + '.intro')}
+                            <span className="hotel-event-host">{details.username}</span> {LocalizeText(prefix + '.intro')}
                         </div>
                         {details.roomName.length > 0 && (
                             <div className="hotel-event-room">
@@ -87,9 +78,7 @@ export const NotificationEventAlertView: FC<NotificationEventAlertViewProps> = (
                         <div className="hotel-event-footer">
                             {/* The host is already named in the line above, so the signature
                                 carries the time instead of repeating it. */}
-                            {details.time.length > 0 && (
-                                <span className="hotel-event-at">{LocalizeText(prefix + '.at', ['TIME'], [details.time])}</span>
-                            )}
+                            {details.time.length > 0 && <span className="hotel-event-at">{LocalizeText(prefix + '.at', ['TIME'], [details.time])}</span>}
                             <span className="hotel-event-moderated">{LocalizeText('notification.hotel.event.moderated')}</span>
                         </div>
                     </div>

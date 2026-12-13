@@ -1,8 +1,8 @@
 import { FC, useMemo } from 'react';
-import { getOctaneAboutText, NotificationAlertItem, NotificationAlertType, octaneVersions, OpenUrl } from '../../../../api';
+import { getOctaneAboutText, NotificationAlertItem, NotificationAlertType, OpenUrl, octaneVersions } from '../../../../api';
+import { LayoutNotificationAlertViewProps } from '../../../../common';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldOctaneAboutAlertView } from './HandheldOctaneAboutAlertView';
-import { LayoutNotificationAlertViewProps } from '../../../../common';
 import { NotificationDefaultAlertView } from './NotificationDefaultAlertView';
 
 interface NotificationDefaultAlertViewProps extends LayoutNotificationAlertViewProps {
@@ -17,7 +17,9 @@ export const OctaneSystemAlertView: FC<NotificationDefaultAlertViewProps> = (pro
     if (isHandheld) {
         const { client, renderer } = octaneVersions();
 
-        return <HandheldOctaneAboutAlertView clientVersion={client} rendererVersion={renderer} title={title} onClose={() => rest.onClose?.()} onLink={OpenUrl} />;
+        return (
+            <HandheldOctaneAboutAlertView clientVersion={client} rendererVersion={renderer} title={title} onClose={() => rest.onClose?.()} onLink={OpenUrl} />
+        );
     }
 
     return <NotificationDefaultAlertView {...rest} item={aboutItem} title={title} />;

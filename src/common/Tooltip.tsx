@@ -151,10 +151,12 @@ export const Tooltip: FC<TooltipProps> = (props) => {
 
 type HintHandler = (event: never) => void;
 
-const chain = (own: HintHandler | undefined, extra: HintHandler): HintHandler => (event) => {
-    own?.(event);
-    extra(event);
-};
+const chain =
+    (own: HintHandler | undefined, extra: HintHandler): HintHandler =>
+    (event) => {
+        own?.(event);
+        extra(event);
+    };
 
 /**
  * The tooltip of a single control, without a wrapper element: the hover and

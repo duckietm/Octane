@@ -1,14 +1,26 @@
 import { FC, useEffect, useMemo, useState } from 'react';
-import { fromOfficialComparison, fromOfficialVariableTarget, LocalizeText, localizeWithFallback, toOfficialComparison, toOfficialVariableTarget, WiredFurniType } from '../../../../api';
+import {
+    fromOfficialComparison,
+    fromOfficialVariableTarget,
+    LocalizeText,
+    localizeWithFallback,
+    toOfficialComparison,
+    toOfficialVariableTarget,
+    WiredFurniType
+} from '../../../../api';
 import contextVariableIcon from '../../../../assets/images/wired/var/icon_source_context_clean.png';
 import furniVariableIcon from '../../../../assets/images/wired/var/icon_source_furni.png';
 import globalVariableIcon from '../../../../assets/images/wired/var/icon_source_global.png';
 import userVariableIcon from '../../../../assets/images/wired/var/icon_source_user.png';
 import { Text } from '../../../../common';
+import { Checkbox } from '../../../../common/Checkbox';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
 import { CLICKED_USER_SOURCE, FURNI_SOURCES, sortWiredSourceOptions, USER_SOURCES, useAvailableUserSources, WiredSourceOption } from '../WiredSourcesSelector';
 import { isWiredSameHolderEligible, WiredValueOrVariableInput } from '../WiredValueOrVariableInput';
+import { readWiredVariableToken, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
 import { WiredVariablePicker } from '../WiredVariablePicker';
 import {
     buildWiredVariablePickerEntries,
@@ -17,11 +29,7 @@ import {
     normalizeVariableTokenFromWire,
     WiredVariablePickerTarget
 } from '../WiredVariablePickerData';
-import { readWiredVariableToken, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
 import { WiredSelectorBaseView } from './WiredSelectorBaseView';
-import { Checkbox } from '../../../../common/Checkbox';
-import { Radio } from '../../../../common/Radio';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 type VariableTargetType = 'user' | 'furni' | 'global' | 'context';
 type ReferenceMode = 'constant' | 'variable';
@@ -73,7 +81,9 @@ const SECONDARY_FURNI_SOURCES: WiredSourceOption[] = sortWiredSourceOptions(
 );
 
 const GLOBAL_SOURCE_OPTIONS: WiredSourceOption[] = [{ value: SOURCE_TRIGGER, label: 'wiredfurni.params.sources.global' }];
-const CONTEXT_SOURCE_OPTIONS: WiredSourceOption[] = [{ value: SOURCE_TRIGGER, label: localizeWithFallback('wiredfurni.params.sources.context', 'Current execution') }];
+const CONTEXT_SOURCE_OPTIONS: WiredSourceOption[] = [
+    { value: SOURCE_TRIGGER, label: localizeWithFallback('wiredfurni.params.sources.context', 'Current execution') }
+];
 
 const parseStringData = (value: string) => (value?.length ? value.split('\t', -1) : []);
 
@@ -135,22 +145,22 @@ export const WiredSelectorWithVariableView: FC<WiredSelectorWithVariableViewProp
     // Official layout: [comparison, reference (0 none, 1 value, 2 variable), value high, value low, reference
     // target, same holder]; the reference is read on the official source slots, filter / invert are the
     // official selector fields.
-    const { trigger = null, furniIds = [], setFurniIds = null, setIntParams = null, setStringParam = null, setSourceTypes = null, setVariableIds = null } = useWired(
-        'trigger',
-        'furniIds',
-        'setFurniIds',
-        'setIntParams',
-        'setStringParam',
-        'setSourceTypes',
-        'setVariableIds'
-    );
+    const {
+        trigger = null,
+        furniIds = [],
+        setFurniIds = null,
+        setIntParams = null,
+        setStringParam = null,
+        setSourceTypes = null,
+        setVariableIds = null
+    } = useWired('trigger', 'furniIds', 'setFurniIds', 'setIntParams', 'setStringParam', 'setSourceTypes', 'setVariableIds');
     const [sameHolder, setSameHolder] = useState(false);
-    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools(
-        'userVariableDefinitions',
-        'furniVariableDefinitions',
-        'roomVariableDefinitions',
-        'contextVariableDefinitions'
-    );
+    const {
+        userVariableDefinitions = [],
+        furniVariableDefinitions = [],
+        roomVariableDefinitions = [],
+        contextVariableDefinitions = []
+    } = useWiredTools('userVariableDefinitions', 'furniVariableDefinitions', 'roomVariableDefinitions', 'contextVariableDefinitions');
     const [variableToken, setVariableToken] = useState('');
     const [selectByValue, setSelectByValue] = useState(false);
     const [comparison, setComparison] = useState(2);
@@ -319,7 +329,14 @@ export const WiredSelectorWithVariableView: FC<WiredSelectorWithVariableViewProp
 
     return (
         <NativeTextTree>
-            <WiredSelectorBaseView hasSpecialInput={true} requiresFurni={requiresFurni} save={save} validate={validate} hideDelay={true} cardStyle={{ width: 260 }}>
+            <WiredSelectorBaseView
+                hasSpecialInput={true}
+                requiresFurni={requiresFurni}
+                save={save}
+                validate={validate}
+                hideDelay={true}
+                cardStyle={{ width: 260 }}
+            >
                 <div className="octane-wired__give-var">
                     <div className="flex flex-col gap-1">
                         <Text>{LocalizeText('wiredfurni.params.variables.variable_selection')}</Text>
@@ -334,7 +351,7 @@ export const WiredSelectorWithVariableView: FC<WiredSelectorWithVariableViewProp
                     <div className="octane-wired__divider" />
 
                     <label className="flex items-center gap-2">
-                        <Checkbox checked={selectByValue} disabled={!canSelectByValue} onCheckedChange={ nextChecked => setSelectByValue(nextChecked) } />
+                        <Checkbox checked={selectByValue} disabled={!canSelectByValue} onCheckedChange={(nextChecked) => setSelectByValue(nextChecked)} />
                         <Text small>{LocalizeText('wiredfurni.params.variables.value_settings.select_by_value')}</Text>
                     </label>
 
@@ -345,7 +362,11 @@ export const WiredSelectorWithVariableView: FC<WiredSelectorWithVariableViewProp
                             <div className="flex flex-wrap items-center gap-2">
                                 {COMPARISON_OPTIONS.map((option) => (
                                     <label key={option.value} className="flex items-center gap-1">
-                                        <Radio checked={comparison === option.value} disabled={valueSelectionDisabled} onCheckedChange={ () => setComparison(option.value) } />
+                                        <Radio
+                                            checked={comparison === option.value}
+                                            disabled={valueSelectionDisabled}
+                                            onCheckedChange={() => setComparison(option.value)}
+                                        />
                                         <Text>{option.label}</Text>
                                     </label>
                                 ))}
@@ -404,7 +425,6 @@ export const WiredSelectorWithVariableView: FC<WiredSelectorWithVariableViewProp
                             />
                         </div>
                     </div>
-
                 </div>
             </WiredSelectorBaseView>
         </NativeTextTree>

@@ -50,7 +50,12 @@ vi.mock('../../api/utils/localizeWithFallback', () => ({
 }));
 
 vi.mock('../../common', () => ({
-    Button: ({ children, classNames: _classNames, variant: _variant, ...props }: PropsWithChildren<ButtonHTMLAttributes<HTMLButtonElement> & { classNames?: string[]; variant?: string }>) => (
+    Button: ({
+        children,
+        classNames: _classNames,
+        variant: _variant,
+        ...props
+    }: PropsWithChildren<ButtonHTMLAttributes<HTMLButtonElement> & { classNames?: string[]; variant?: string }>) => (
         <button type="button" {...props}>
             {children}
         </button>
@@ -65,8 +70,8 @@ vi.mock('../../hooks', () => ({
     useWiredTools: () => ({ roomSettings: { isLoaded: true, canModify: mocks.canModify } })
 }));
 
-import { act } from 'react';
 import { WiredSetupExportResultEvent, WiredSetupImportResultEvent } from '@octane/renderer';
+import { act } from 'react';
 import { WiredShareTabView } from './WiredShareTabView';
 
 const emit = (type: unknown, parser: unknown) => act(() => mocks.handlers.get(type)?.({ getParser: () => parser }));

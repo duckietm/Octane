@@ -1,6 +1,13 @@
 /* @vitest-environment jsdom */
 import { describe, expect, it } from 'vitest';
-import { explorerHolderDescription, holderInfoLines, lookupTarget, resolvedEntityId, toVariableDefinition, variableProperties } from './VariablesExplorer.helpers';
+import {
+    explorerHolderDescription,
+    holderInfoLines,
+    lookupTarget,
+    resolvedEntityId,
+    toVariableDefinition,
+    variableProperties
+} from './VariablesExplorer.helpers';
 
 describe('VariablesExplorer helpers', () => {
     it('reads the lookup field by kind', () => {

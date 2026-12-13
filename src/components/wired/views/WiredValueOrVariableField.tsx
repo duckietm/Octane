@@ -74,7 +74,12 @@ const customOnly = (entries: IWiredVariablePickerEntry[]): IWiredVariablePickerE
     });
 
 /** Picker entries of the room's own variables, keeping a saved one that is gone. */
-export const customVariablePickerEntries = (target: WiredVariablePickerTarget, usage: WiredVariablePickerUsage, definitions: IWiredVariableDefinitionLike[], token: string) => {
+export const customVariablePickerEntries = (
+    target: WiredVariablePickerTarget,
+    usage: WiredVariablePickerUsage,
+    definitions: IWiredVariableDefinitionLike[],
+    token: string
+) => {
     const entries = customOnly(buildWiredVariablePickerEntries(target, usage, definitions));
 
     if (!token || flattenWiredVariablePickerEntries(entries).some((entry) => entry.token === token)) return entries;
@@ -95,17 +100,27 @@ export const variableTokenFromId = (text: string) => {
 
 /** The room's own variables with a value on one holder type: what a value section can read. */
 export const useWiredValueVariableEntries = (target: WiredVariablePickerTarget, token: string) => {
-    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools(
-        'userVariableDefinitions',
-        'furniVariableDefinitions',
-        'roomVariableDefinitions',
-        'contextVariableDefinitions'
-    );
+    const {
+        userVariableDefinitions = [],
+        furniVariableDefinitions = [],
+        roomVariableDefinitions = [],
+        contextVariableDefinitions = []
+    } = useWiredTools('userVariableDefinitions', 'furniVariableDefinitions', 'roomVariableDefinitions', 'contextVariableDefinitions');
 
     return useMemo(() => {
-        const definitions = { furni: furniVariableDefinitions, user: userVariableDefinitions, global: roomVariableDefinitions, context: contextVariableDefinitions }[target];
+        const definitions = {
+            furni: furniVariableDefinitions,
+            user: userVariableDefinitions,
+            global: roomVariableDefinitions,
+            context: contextVariableDefinitions
+        }[target];
 
-        return customVariablePickerEntries(target, 'change-reference', definitions.filter((definition) => definition.hasValue), token);
+        return customVariablePickerEntries(
+            target,
+            'change-reference',
+            definitions.filter((definition) => definition.hasValue),
+            token
+        );
     }, [contextVariableDefinitions, furniVariableDefinitions, roomVariableDefinitions, target, token, userVariableDefinitions]);
 };
 
@@ -118,7 +133,12 @@ export interface IWiredValueHolderSource {
 }
 
 /** The holder source of a box that offers only room and context variables: one fixed row per type. */
-export const WIRED_FIXED_HOLDER_SOURCE: IWiredValueHolderSource = { furniSource: 0, userSource: 0, onFurniSourceChange: () => undefined, onUserSourceChange: () => undefined };
+export const WIRED_FIXED_HOLDER_SOURCE: IWiredValueHolderSource = {
+    furniSource: 0,
+    userSource: 0,
+    onFurniSourceChange: () => undefined,
+    onUserSourceChange: () => undefined
+};
 
 interface WiredValueOrVariableFieldProps {
     /** The field's accessible name, usually the section title. */
@@ -157,7 +177,14 @@ export const WiredValueOrVariableField: FC<WiredValueOrVariableFieldProps> = (pr
     const targetKeys = useMemo(() => WIRED_VALUE_TARGETS.filter((entry) => !targets || targets.includes(entry.value)).map((entry) => entry.key), [targets]);
     const entries = useWiredValueVariableEntries(targetKey, token);
 
-    const sourceOptions = targetKey === 'furni' ? VALUE_FURNI_SOURCES : targetKey === 'user' ? availableUserSources : targetKey === 'global' ? WIRED_GLOBAL_HOLDER_SOURCES : WIRED_CONTEXT_HOLDER_SOURCES;
+    const sourceOptions =
+        targetKey === 'furni'
+            ? VALUE_FURNI_SOURCES
+            : targetKey === 'user'
+              ? availableUserSources
+              : targetKey === 'global'
+                ? WIRED_GLOBAL_HOLDER_SOURCES
+                : WIRED_CONTEXT_HOLDER_SOURCES;
     const sourceValue = !holderSource ? 0 : targetKey === 'furni' ? holderSource.furniSource : targetKey === 'user' ? holderSource.userSource : 0;
 
     return (

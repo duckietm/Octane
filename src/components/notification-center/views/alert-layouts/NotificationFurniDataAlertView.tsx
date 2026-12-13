@@ -1,6 +1,6 @@
 import { FC, useMemo, useState } from 'react';
 import { FaCheck, FaCopy } from 'react-icons/fa';
-import { LocalizeText, NotificationAlertItem, localizeWithFallback } from '../../../../api';
+import { LocalizeText, localizeWithFallback, NotificationAlertItem } from '../../../../api';
 import { Button, Column, LayoutNotificationAlertView, LayoutNotificationAlertViewProps } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -50,7 +50,7 @@ const copyTextToClipboard = async (text: string): Promise<boolean> => {
         try {
             await navigator.clipboard.writeText(text);
             return true;
-        } catch { }
+        } catch {}
     }
 
     try {

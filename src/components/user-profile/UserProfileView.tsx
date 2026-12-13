@@ -17,19 +17,19 @@ import {
     applyUserAccent,
     CreateLinkEvent,
     findProfileBanner,
-    getProfileAccentColor,
     GetRoomSession,
     GetUserProfile,
+    getProfileAccentColor,
     hasProfileFeature,
     isLightProfileAccent,
     isProfileHiddenFromViewer,
-    loadProfileCustomizationData,
     LocalizeText,
+    loadProfileCustomizationData,
     localizeWithFallback,
-    parseProfileBackgroundStyle,
     PROFILE_FEATURE_BANNER,
-    profileBackgroundStyleCss,
     ProfileBannerEntry,
+    parseProfileBackgroundStyle,
+    profileBackgroundStyleCss,
     profileImageUrl,
     restoreUserAccent,
     SanitizeHtml,
@@ -37,15 +37,15 @@ import {
 } from '../../api';
 import pencilIcon from '../../assets/images/infostand/pencil-icon.png';
 import { frankStop } from '../../assets/images/user-profile';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { useProfileCustomizeStore } from '../../state/profileCustomizeStore';
-import { useBackgroundTone, useIsUserBlocked, useMessageEvent, useNotificationActions, useOctaneEvent, useUserDataSnapshot } from '../../hooks';
-import { OctaneCard } from '../../layout';
 import { BaseButton } from '../../common/BaseButton';
 import { DraggableWindow } from '../../common/draggable-window/DraggableWindow';
 import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
-import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Hint } from '../../common/Tooltip';
+import { useBackgroundTone, useIsUserBlocked, useMessageEvent, useNotificationActions, useOctaneEvent, useUserDataSnapshot } from '../../hooks';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { OctaneCard } from '../../layout';
+import { useProfileCustomizeStore } from '../../state/profileCustomizeStore';
 import { GroupsContainerView } from './GroupsContainerView';
 import { ProfileBannerMoveButton } from './ProfileBannerMoveButton';
 import { ProfileBannerView } from './ProfileBannerView';
@@ -245,10 +245,16 @@ export const UserProfileView: FC<{}> = () => {
     const accentStyle = accentColor ? ({ '--profile-accent': accentColor } as CSSProperties) : undefined;
     const customizeLabel = localizeWithFallback('extendedprofile.customize.title', 'Customise profile');
     const customizeView = isOwnProfile && isCustomizing && (
-        <ProfileCustomizeView userProfile={userProfile} moveBannerRequest={moveBannerRequest} onClose={() => (customizeOnly ? onClose() : setIsCustomizing(false))} />
+        <ProfileCustomizeView
+            userProfile={userProfile}
+            moveBannerRequest={moveBannerRequest}
+            onClose={() => (customizeOnly ? onClose() : setIsCustomizing(false))}
+        />
     );
     const groupsContent = isProfileHiddenFromViewer(userProfile, viewerUserId) ? (
-        <p className="octane-extended-profile__hidden-notice">{localizeWithFallback('profile.full_profile_hidden', 'The full profile of this user is hidden')}</p>
+        <p className="octane-extended-profile__hidden-notice">
+            {localizeWithFallback('profile.full_profile_hidden', 'The full profile of this user is hidden')}
+        </p>
     ) : (
         <GroupsContainerView fullWidth groups={userProfile.groups} itsMe={userProfile.id === viewerUserId} onLeaveGroup={onLeaveGroup} />
     );
@@ -300,7 +306,13 @@ export const UserProfileView: FC<{}> = () => {
                             onTab={(tab) => setHandheldTab(tab === 'groups' ? 'groups' : 'profile')}
                         >
                             {/* The user's own window background (uploaded picture, own style or a gallery card), behind the cards. */}
-                            <div ref={contentRef} aria-hidden="true" className={`octane-handheld-profile__backdrop ${cardBackgroundClass}`} data-testid="profile-backdrop" style={contentStyle}>
+                            <div
+                                ref={contentRef}
+                                aria-hidden="true"
+                                className={`octane-handheld-profile__backdrop ${cardBackgroundClass}`}
+                                data-testid="profile-backdrop"
+                                style={contentStyle}
+                            >
                                 {ownStyle && ownStyle.pattern > 0 && (
                                     <span className={`octane-extended-profile__style-pattern profile-card-background card-background-${ownStyle.pattern}`} />
                                 )}
@@ -312,7 +324,11 @@ export const UserProfileView: FC<{}> = () => {
                                             hasBanner && (
                                                 <ProfileBannerView userProfile={userProfile} banners={banners} placeholder>
                                                     {isOwnProfile && (
-                                                        <BaseButton aria-label={customizeLabel} className="octane-handheld-profile__customize" onClick={() => setIsCustomizing(true)}>
+                                                        <BaseButton
+                                                            aria-label={customizeLabel}
+                                                            className="octane-handheld-profile__customize"
+                                                            onClick={() => setIsCustomizing(true)}
+                                                        >
                                                             <img src={pencilIcon} alt="" draggable={false} />
                                                         </BaseButton>
                                                     )}
@@ -393,9 +409,7 @@ export const UserProfileView: FC<{}> = () => {
                             />
                         </div>
                         <div className="octane-extended-profile-window__body octane-extended-profile-window__body--groups flex-1 overflow-hidden px-[10px] pb-[10px] pt-[6px]">
-                            <div className="octane-extended-profile-window__panel h-full p-2">
-                                {groupsContent}
-                            </div>
+                            <div className="octane-extended-profile-window__panel h-full p-2">{groupsContent}</div>
                         </div>
                     </OctaneCard.Content>
                 </OctaneCard>

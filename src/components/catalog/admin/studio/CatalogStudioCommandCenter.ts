@@ -14,11 +14,9 @@ export interface CatalogStudioCommandState {
 
 export type CatalogStudioWorkspaceTab = 'catalog' | 'sql' | 'history';
 
-export const getCatalogStudioWorkspaceTabs = (): CatalogStudioWorkspaceTab[] =>
-    [ 'catalog', 'sql', 'history' ];
+export const getCatalogStudioWorkspaceTabs = (): CatalogStudioWorkspaceTab[] => ['catalog', 'sql', 'history'];
 
-const quantity = (count: number, singular: string, plural: string) =>
-    `${count} ${count === 1 ? singular : plural}`;
+const quantity = (count: number, singular: string, plural: string) => `${count} ${count === 1 ? singular : plural}`;
 
 export const getCatalogStudioCommandState = (input: CatalogStudioCommandInput): CatalogStudioCommandState => {
     const hasIssues = input.validationIssueCount > 0;
@@ -36,6 +34,8 @@ export const getCatalogStudioCommandState = (input: CatalogStudioCommandInput): 
         canValidate,
         validationLabel: hasIssues
             ? quantity(input.validationIssueCount, 'live problem', 'live problems')
-            : input.validationCurrent ? localizeWithFallback('octane.catalog.live_catalog_healthy', 'Live catalog healthy') : localizeWithFallback('octane.catalog.health_check_available', 'Health check available')
+            : input.validationCurrent
+              ? localizeWithFallback('octane.catalog.live_catalog_healthy', 'Live catalog healthy')
+              : localizeWithFallback('octane.catalog.health_check_available', 'Health check available')
     };
 };

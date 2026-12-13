@@ -1,13 +1,7 @@
 /** The retained bitmap and the compositing of coverage onto it. */
-import type {
-    BytePixels,
-    ColorChannels,
-    Imp1Glyph,
-    LowNormalSetup,
-    NormalRasterLine,
-    NormalSampleSetup
-} from './NativeTextTypes';
+
 import { blendComponent, isArray, isFiniteNumber, isSafeInteger, premultiplyColor } from './NativeTextMath';
+import type { BytePixels, ColorChannels, Imp1Glyph, LowNormalSetup, NormalRasterLine, NormalSampleSetup } from './NativeTextTypes';
 
 var normalSampleOffsets = Object.freeze([0.125, 0.375, 0.625, 0.875]);
 export function rasterizeNormalImp1(glyph: Imp1Glyph, { sampleMasks, width, height, originX, baselineY, size, emSquare }: NormalSampleSetup) {

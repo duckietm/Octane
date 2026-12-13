@@ -2,13 +2,13 @@ import { IWheelAdminPrize, IWheelAdminPrizeEdit } from '@octane/renderer';
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText } from '../../api';
 import { Button, Column, Flex, Text } from '../../common';
-import { useFortuneWheel } from '../../hooks';
-import { OctaneCard } from '../../layout';
-import { Select } from '../../common/Select';
 import { NumberInput } from '../../common/NumberInput';
-import { Hint } from '../../common/Tooltip';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { Select } from '../../common/Select';
+import { Hint } from '../../common/Tooltip';
+import { useFortuneWheel } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { OctaneCard } from '../../layout';
 import { HandheldFortuneWheelSettingsView } from './HandheldFortuneWheelSettingsView';
 
 export interface EditRow {
@@ -156,8 +156,17 @@ export const FortuneWheelSettingsView: FC<FortuneWheelSettingsViewProps> = ({ on
                                             </option>
                                         ))}
                                     </Select>
-                                    <NumberInput value={row.num} disabled={row.category === 'nothing'} onChange={(event) => updateRow(row.id, { num: parseInt(event.target.value) || 0 })} className="w-16 rounded border border-black/20 bg-white px-1 py-0.5 text-sm text-[#1f2d34] disabled:opacity-40" />
-                                    <NumberInput value={row.weight} onChange={(event) => updateRow(row.id, { weight: parseInt(event.target.value) || 0 })} className="w-12 rounded border border-black/20 bg-white px-1 py-0.5 text-sm text-[#1f2d34]" />
+                                    <NumberInput
+                                        value={row.num}
+                                        disabled={row.category === 'nothing'}
+                                        onChange={(event) => updateRow(row.id, { num: parseInt(event.target.value) || 0 })}
+                                        className="w-16 rounded border border-black/20 bg-white px-1 py-0.5 text-sm text-[#1f2d34] disabled:opacity-40"
+                                    />
+                                    <NumberInput
+                                        value={row.weight}
+                                        onChange={(event) => updateRow(row.id, { weight: parseInt(event.target.value) || 0 })}
+                                        className="w-12 rounded border border-black/20 bg-white px-1 py-0.5 text-sm text-[#1f2d34]"
+                                    />
                                     <input
                                         type="text"
                                         value={row.label}
@@ -165,7 +174,12 @@ export const FortuneWheelSettingsView: FC<FortuneWheelSettingsViewProps> = ({ on
                                         className="min-w-0 grow rounded border border-black/20 bg-white px-1 py-0.5 text-sm text-[#1f2d34]"
                                     />
                                     <Hint content={LocalizeText('rarevalues.editor.remove')}>
-                                        <Button variant="danger" aria-label={LocalizeText('rarevalues.editor.remove')} onClick={() => removeRow(row.id)} classNames={['w-6 shrink-0 px-0!']}>
+                                        <Button
+                                            variant="danger"
+                                            aria-label={LocalizeText('rarevalues.editor.remove')}
+                                            onClick={() => removeRow(row.id)}
+                                            classNames={['w-6 shrink-0 px-0!']}
+                                        >
                                             X
                                         </Button>
                                     </Hint>

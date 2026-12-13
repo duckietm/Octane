@@ -67,7 +67,7 @@ export const readWiredChestStuffData = (data: StuffMap): IWiredChestStuffData =>
     notifySomeoneWithdraws: flag(data, 'notification_someone_withdraws'),
     notifyChestEmpty: flag(data, 'notification_chest_empty'),
     notifyWiredTransaction: flag(data, 'notification_wired_transaction'),
-    notifyMode: int(data, 'notify_mode', 0),
+    notifyMode: int(data, 'notify_mode', 0)
 });
 
 /**
@@ -76,10 +76,11 @@ export const readWiredChestStuffData = (data: StuffMap): IWiredChestStuffData =>
  */
 export const getWiredChestOptions = (
     data: IWiredChestStuffData,
-    next: { locked?: boolean; autoLock?: boolean; capacity?: number }): { locked: boolean; autoLock: boolean; capacity: number } => ({
+    next: { locked?: boolean; autoLock?: boolean; capacity?: number }
+): { locked: boolean; autoLock: boolean; capacity: number } => ({
     locked: next.locked ?? data.locked,
     autoLock: next.autoLock ?? data.autoLock,
-    capacity: next.capacity ?? data.capacity,
+    capacity: next.capacity ?? data.capacity
 });
 
 export const isStarterChest = (className: string): boolean => !!className && className.includes('_starter');
@@ -92,16 +93,17 @@ export const getWiredChestMaxCapacity = (
     kind: WiredChestKind,
     starter: boolean,
     capacityLevel: number,
-    config: (key: string) => number | null = () => null): number => {
-    const prefix = `wired.${ kind }_chest.`;
+    config: (key: string) => number | null = () => null
+): number => {
+    const prefix = `wired.${kind}_chest.`;
 
-    if (starter) return config(`${ prefix }starter_capacity`) ?? WIRED_CHEST_STARTER_CAPACITY;
+    if (starter) return config(`${prefix}starter_capacity`) ?? WIRED_CHEST_STARTER_CAPACITY;
 
     const step = kind === WIRED_CHEST_KIND_COINS ? WIRED_CHEST_COINS_CAPACITY_STEP : WIRED_CHEST_FURNI_CAPACITY_STEP;
-    const initial = config(`${ prefix }initial_capacity`) ?? step;
-    const upgrade = config(`${ prefix }upgrade_capacity`) ?? step;
+    const initial = config(`${prefix}initial_capacity`) ?? step;
+    const upgrade = config(`${prefix}upgrade_capacity`) ?? step;
 
-    return initial + (upgrade * Math.max(0, capacityLevel));
+    return initial + upgrade * Math.max(0, capacityLevel);
 };
 
 export interface IWiredChestRights {
@@ -135,7 +137,7 @@ export const getWiredChestRights = (input: {
         canEdit,
         canWithdraw: !empty && canEdit && (!data.locked || owner),
         canDeposit: !(!data.everyoneCanDonate && (!canEdit || (data.locked && !owner))),
-        canToggleLock: owner || (roomOwner && !data.locked),
+        canToggleLock: owner || (roomOwner && !data.locked)
     };
 };
 
@@ -151,7 +153,8 @@ export interface IWiredChestLayout {
 }
 
 /** AIR onCapacityChange: a capacity typed above the chest's maximum snaps to the maximum while typing. */
-export const snapChestCapacityDraft = (digits: string, maxCapacity: number): string => (digits.length && parseInt(digits, 10) > maxCapacity ? String(maxCapacity) : digits);
+export const snapChestCapacityDraft = (digits: string, maxCapacity: number): string =>
+    digits.length && parseInt(digits, 10) > maxCapacity ? String(maxCapacity) : digits;
 
 /** AIR WiredChestWrapperView.updateLayout. */
 export const getWiredChestLayout = (canRead: boolean, wiredEnabled: boolean, kind: WiredChestKind): IWiredChestLayout => {
@@ -166,7 +169,7 @@ export const getWiredChestLayout = (canRead: boolean, wiredEnabled: boolean, kin
             showCapacityOptions: false,
             showLogs: false,
             showWithdrawAll: false,
-            depositKey: 'wiredchests.donate',
+            depositKey: 'wiredchests.donate'
         };
     }
 
@@ -177,6 +180,6 @@ export const getWiredChestLayout = (canRead: boolean, wiredEnabled: boolean, kin
         showCapacityOptions: true,
         showLogs: true,
         showWithdrawAll: true,
-        depositKey,
+        depositKey
     };
 };

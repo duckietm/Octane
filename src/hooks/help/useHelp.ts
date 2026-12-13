@@ -24,13 +24,13 @@ import {
     GetConfigurationValue,
     IHelpReport,
     LocalizeText,
+    localizeWithFallback,
     NotificationAlertType,
     ReportState,
     ReportType,
     reportingStatusCode,
     resolutionCode,
-    SendMessageComposer,
-    localizeWithFallback
+    SendMessageComposer
 } from '../../api';
 import { useMessageEvent } from '../events';
 import { useNotificationActions } from '../notification';

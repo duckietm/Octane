@@ -136,7 +136,12 @@ export const HandheldChooserWidgetView: FC<HandheldChooserWidgetViewProps> = (pr
                                     </BaseButton>
                                 )}
                             </div>
-                            <Select aria-label={filterLabel} className="octane-handheld-chooser__filter" value={filter} onChange={(event) => onFilter(event.target.value)}>
+                            <Select
+                                aria-label={filterLabel}
+                                className="octane-handheld-chooser__filter"
+                                value={filter}
+                                onChange={(event) => onFilter(event.target.value)}
+                            >
                                 <option value={filterAll}>
                                     {isUsers
                                         ? localizeWithFallback('new_user_chooser.usertype.all', 'All types')

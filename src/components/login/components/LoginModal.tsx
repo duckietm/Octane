@@ -1,6 +1,6 @@
 import { FC, MouseEvent, PropsWithChildren } from 'react';
-import { InlineDialog } from '../../../common/InlineDialog';
 import { BaseButton } from '../../../common/BaseButton';
+import { InlineDialog } from '../../../common/InlineDialog';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 
 interface LoginModalProps extends PropsWithChildren {

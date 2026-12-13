@@ -35,4 +35,3 @@ describe('mentions panel text (AIR conventions, no AIR layout)', () => {
         expect(css).not.toContain('var(--habbo-skin-button)');
     });
 });
-

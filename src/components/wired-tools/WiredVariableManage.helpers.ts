@@ -1,6 +1,6 @@
 import { GetRoomEngine, IRoomSession, IWiredPermanentVariable, RoomObjectCategory, RoomObjectType, RoomObjectVariable } from '@octane/renderer';
-import { decodeUserVariableHolder, findUserVariableHolderData } from '../../api/wired/WiredUserVariableHolders';
 import { localizeWithFallback } from '../../api/utils/localizeWithFallback';
+import { decodeUserVariableHolder, findUserVariableHolderData } from '../../api/wired/WiredUserVariableHolders';
 import { permanentVariableItemId } from '../../hooks/wired-tools/useWiredPermanentVariables';
 import { isDerivedVariableItemId } from '../wired/views/WiredVariablePickerData';
 import type { ManagedHolderVariableEntry, VariableManageEntry, VariablesElementType } from './WiredCreatorTools.types';
@@ -216,8 +216,9 @@ export const managedHolderInfoLines = (variablesType: VariablesElementType, hold
 
     if (variablesType === 'furni') {
         const owner =
-            GetRoomEngine().getRoomObject(roomSession.roomId, holder.entityId, managedHolderFurniCategory(holder))?.model?.getValue<string>(RoomObjectVariable.FURNITURE_OWNER_NAME) ||
-            '';
+            GetRoomEngine()
+                .getRoomObject(roomSession.roomId, holder.entityId, managedHolderFurniCategory(holder))
+                ?.model?.getValue<string>(RoomObjectVariable.FURNITURE_OWNER_NAME) || '';
 
         return [
             `${header}: ${holder.categoryLabel}`,

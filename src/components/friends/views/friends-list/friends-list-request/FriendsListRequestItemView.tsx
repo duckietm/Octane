@@ -37,10 +37,20 @@ export const FriendsListRequestItemView: FC<FriendsListRequestItemViewProps> = (
                 {state === 'open' ? (
                     <div className="hfl-request-actions">
                         <Hint content={LocalizeText('friendlist.request_accept')}>
-                            <BaseButton aria-label={LocalizeText('friendlist.request_accept')} type="button" className="accept" onClick={() => onAccept(request)} />
+                            <BaseButton
+                                aria-label={LocalizeText('friendlist.request_accept')}
+                                type="button"
+                                className="accept"
+                                onClick={() => onAccept(request)}
+                            />
                         </Hint>
                         <Hint content={LocalizeText('friendlist.request_decline')}>
-                            <BaseButton aria-label={LocalizeText('friendlist.request_decline')} type="button" className="decline" onClick={() => onDecline(request)} />
+                            <BaseButton
+                                aria-label={LocalizeText('friendlist.request_decline')}
+                                type="button"
+                                className="decline"
+                                onClick={() => onDecline(request)}
+                            />
                         </Hint>
                     </div>
                 ) : (

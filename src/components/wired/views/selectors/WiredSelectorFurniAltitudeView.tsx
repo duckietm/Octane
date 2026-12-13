@@ -1,10 +1,10 @@
 import { FC, useCallback, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Slider, Text } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
 import { WiredSelectorBaseView } from './WiredSelectorBaseView';
-import { Radio } from '../../../../common/Radio';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const MIN_ALTITUDE = 0;
 const MAX_ALTITUDE = 80;
@@ -111,10 +111,15 @@ export const WiredSelectorFurniAltitudeView: FC<{}> = () => {
                     </div>
 
                     <div className="flex flex-col gap-1">
-                        <Slider max={MAX_ALTITUDE} min={MIN_ALTITUDE} step={ALTITUDE_STEP} value={altitude} onChange={(event) => updateAltitude(event as number)} />
+                        <Slider
+                            max={MAX_ALTITUDE}
+                            min={MIN_ALTITUDE}
+                            step={ALTITUDE_STEP}
+                            value={altitude}
+                            onChange={(event) => updateAltitude(event as number)}
+                        />
                         <Text small>{formatAltitude(altitude)}</Text>
                     </div>
-
                 </div>
             </WiredSelectorBaseView>
         </NativeTextTree>

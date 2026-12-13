@@ -1,13 +1,12 @@
 import { FC, useEffect, useState } from 'react';
-import { LocalizeText, readWiredUserAction, WiredFurniType, wiredUserActionExtra, WiredUserActionChoice } from '../../../../api';
+import { LocalizeText, readWiredUserAction, WiredFurniType, WiredUserActionChoice, wiredUserActionExtra } from '../../../../api';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
 import { WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredUserActionSection } from '../WiredUserActionSection';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 import { WiredConditionQuantifierSection } from './WiredConditionQuantifierSection';
-import { BaseButton } from '../../../../common/BaseButton';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-
 
 const USER_ACTION_SOURCES: WiredSourceOption[] = [
     { value: 0, label: 'wiredfurni.params.sources.users.0' },
@@ -21,12 +20,12 @@ export const WiredConditionUserPerformsActionView: FC = () => {
     const [showAdvanced, setShowAdvanced] = useState(false);
     // Official layout: [action], the extra in the string, the users in the official source slot, the quantifier
     // in its slot (this view's advanced block).
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setSourceTypes'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setSourceTypes = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setSourceTypes');
 
     const save = () => {
         setIntParams([choice.action]);
@@ -56,7 +55,12 @@ export const WiredConditionUserPerformsActionView: FC = () => {
                         {showAdvanced && (
                             <>
                                 <WiredConditionQuantifierSection />
-                                <WiredSourcesSelector showUsers={true} userSource={userSource} userSources={USER_ACTION_SOURCES} onChangeUsers={setUserSource} />
+                                <WiredSourcesSelector
+                                    showUsers={true}
+                                    userSource={userSource}
+                                    userSources={USER_ACTION_SOURCES}
+                                    onChangeUsers={setUserSource}
+                                />
                             </>
                         )}
                     </div>

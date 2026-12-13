@@ -1,10 +1,10 @@
 import { FC, useEffect, useState } from 'react';
 import { FaCheck, FaCopy, FaKey, FaTimes } from 'react-icons/fa';
 import { LocalizeText } from '../../api';
-import { useHousekeepingStore } from '../../hooks';
 import { BaseButton } from '../../common/BaseButton';
-import { Hint } from '../../common/Tooltip';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { Hint } from '../../common/Tooltip';
+import { useHousekeepingStore } from '../../hooks';
 
 const COPY_CONFIRM_MS = 1600;
 
@@ -130,14 +130,16 @@ export const HousekeepingPasswordReveal: FC = () => {
                         onFocus={(event) => event.currentTarget.select()}
                         aria-label={LocalizeText('housekeeping.password.value_label')}
                     />
-                    <Hint content={copyLabel}><BaseButton
-                        className={`inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-semibold border transition-colors ${copyState === 'ok' ? 'bg-emerald-100 border-emerald-300 text-emerald-800' : copyState === 'fail' ? 'bg-rose-100 border-rose-300 text-rose-800' : 'bg-amber-100 border-amber-300 text-amber-900 hover:bg-amber-200'}`}
-                        onClick={copyPassword}
-                        aria-label={copyLabel}
-                    >
-                        {copyIcon}
-                        <span>{copyLabel}</span>
-                    </BaseButton></Hint>
+                    <Hint content={copyLabel}>
+                        <BaseButton
+                            className={`inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-semibold border transition-colors ${copyState === 'ok' ? 'bg-emerald-100 border-emerald-300 text-emerald-800' : copyState === 'fail' ? 'bg-rose-100 border-rose-300 text-rose-800' : 'bg-amber-100 border-amber-300 text-amber-900 hover:bg-amber-200'}`}
+                            onClick={copyPassword}
+                            aria-label={copyLabel}
+                        >
+                            {copyIcon}
+                            <span>{copyLabel}</span>
+                        </BaseButton>
+                    </Hint>
                 </div>
 
                 <p className="text-[10px] text-amber-700/80 leading-snug">{LocalizeText('housekeeping.password.hint')}</p>

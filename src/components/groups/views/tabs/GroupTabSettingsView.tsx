@@ -4,11 +4,11 @@ import { IGroupData, LocalizeText, localizeWithFallback, SendMessageComposer } f
 import groupTypeIcon0 from '../../../../assets/images/groups/native/grouptype_icon_0.png';
 import groupTypeIcon1 from '../../../../assets/images/groups/native/grouptype_icon_1.png';
 import groupTypeIcon2 from '../../../../assets/images/groups/native/grouptype_icon_2.png';
+import { BaseButton } from '../../../../common/BaseButton';
 import { useNotificationActions } from '../../../../hooks';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { GroupBox, GroupText } from '../GroupNativeLayout';
 import { GroupRichText } from '../GroupRichText';
-import { BaseButton } from '../../../../common/BaseButton';
-import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldGroupSettingsView } from '../handheld/HandheldGroupTabViews';
 
 const STATES: string[] = ['regular', 'exclusive', 'private'];
@@ -24,7 +24,14 @@ interface GroupTabSettingsViewProps {
 const STEP_Y = 111;
 
 const Check: FC<{ checked: boolean; kind: 'radio' | 'checkbox'; x: number; y: number; onSelect: () => void }> = ({ checked, kind, x, y, onSelect }) => (
-    <BaseButton aria-checked={checked} className={`octane-group-native__check is-${kind}${checked ? ' is-checked' : ''}`} role={kind} style={{ left: x, top: y }} type="button" onClick={onSelect} />
+    <BaseButton
+        aria-checked={checked}
+        className={`octane-group-native__check is-${kind}${checked ? ' is-checked' : ''}`}
+        role={kind}
+        style={{ left: x, top: y }}
+        type="button"
+        onClick={onSelect}
+    />
 );
 
 export const GroupTabSettingsView: FC<GroupTabSettingsViewProps> = (props) => {
@@ -39,7 +46,7 @@ export const GroupTabSettingsView: FC<GroupTabSettingsViewProps> = (props) => {
         if (groupForum) {
             // Disabling forum - show confirmation
             showConfirm(
-                localizeWithFallback('group.forum.disable.confirm', 'Disable this group\'s forum?'),
+                localizeWithFallback('group.forum.disable.confirm', "Disable this group's forum?"),
                 () => {
                     setGroupForum(false);
                 },
@@ -71,7 +78,7 @@ export const GroupTabSettingsView: FC<GroupTabSettingsViewProps> = (props) => {
         }
 
         SendMessageComposer(new GroupSavePreferencesComposer(groupData.groupId, groupState, groupDecorate ? 0 : 1, groupForum));
-        setGroupData(prevValue => ({ ...prevValue, groupState, groupCanMembersDecorate: groupDecorate, groupHasForum: groupForum }));
+        setGroupData((prevValue) => ({ ...prevValue, groupState, groupCanMembersDecorate: groupDecorate, groupHasForum: groupForum }));
 
         return true;
     }, [groupData, groupState, groupDecorate, groupForum, setGroupData]);
@@ -109,7 +116,13 @@ export const GroupTabSettingsView: FC<GroupTabSettingsViewProps> = (props) => {
                         <div key={state}>
                             <Check checked={groupState === index} kind="radio" x={5} y={7 + index * 60} onSelect={() => setGroupState(index)} />
                             <GroupText text={LocalizeText(`group.edit.settings.type.${state}.label`)} textStyle="u_bold" x={25} y={5 + index * 60} />
-                            <img alt="" className="octane-group-native__type-icon" draggable={false} src={TYPE_ICONS[index]} style={{ left: 5, top: 27 + index * 60 }} />
+                            <img
+                                alt=""
+                                className="octane-group-native__type-icon"
+                                draggable={false}
+                                src={TYPE_ICONS[index]}
+                                style={{ left: 5, top: 27 + index * 60 }}
+                            />
                             <GroupRichText html={LocalizeText(`group.edit.settings.type.${state}.help`)} width={132} x={25} y={20 + index * 60} />
                         </div>
                     ))}
@@ -127,7 +140,12 @@ export const GroupTabSettingsView: FC<GroupTabSettingsViewProps> = (props) => {
                 <GroupBox height={78} kind="tan" width={162} x={4} y={4}>
                     <Check checked={groupForum} kind="checkbox" x={5} y={5} onSelect={handleForumToggle} />
                     <GroupText text={localizeWithFallback('group.forum.enable.caption', 'Enable / Disable group forum')} textStyle="u_bold" x={25} y={5} />
-                    <GroupRichText html={localizeWithFallback('group.forum.enable.help', 'Members can open the group forum while this option is enabled.')} width={152} x={5} y={25} />
+                    <GroupRichText
+                        html={localizeWithFallback('group.forum.enable.help', 'Members can open the group forum while this option is enabled.')}
+                        width={152}
+                        x={5}
+                        y={25}
+                    />
                 </GroupBox>
             </GroupBox>
         </div>

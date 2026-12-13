@@ -26,11 +26,11 @@ import {
     OctaneCardView,
     Text
 } from '../../common';
-import { useInventoryBadges, useMessageEvent, usePurse, useSessionInfo } from '../../hooks';
 import { BaseButton } from '../../common/BaseButton';
+import { useInventoryBadges, useMessageEvent, usePurse, useSessionInfo } from '../../hooks';
 import '../../css/hc-center/HcCenterView.css';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldHcCenterView } from './HandheldHcCenterView';
 
@@ -187,7 +187,8 @@ export const HcCenterView: FC<{}> = (props) => {
                     ]
                 )}
             </div>
-            <BaseButton type="button"
+            <BaseButton
+                type="button"
                 className="btn btn-link text-primary p-0"
                 onClick={() => CreateLinkEvent('habbopages/' + GetConfigurationRecord('hc.center')['payday.habbopage'])}
             >
@@ -198,12 +199,21 @@ export const HcCenterView: FC<{}> = (props) => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} uniqueKey="hc-center" className="octane-hc-center-window min-w-0 w-[min(430px,calc(100vw-16px))] max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)] resize-none" theme="primary-slim">
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                uniqueKey="hc-center"
+                className="octane-hc-center-window min-w-0 w-[min(430px,calc(100vw-16px))] max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)] resize-none"
+                theme="primary-slim"
+            >
                 <OctaneCardHeaderView headerText={LocalizeText('generic.hccenter')} onCloseClick={() => setIsVisible(false)} />
                 <Flex className="bg-muted/50 p-3" position="relative">
                     <Column gap={2}>
                         <div className="w-[213px] h-[37px] bg-contain bg-no-repeat" style={{ backgroundImage: `url(${hcLogo})` }} />
-                        <Button variant="success" className="octane-hc-center__buy" onClick={(event) => CreateLinkEvent('catalog/open/' + GetConfigurationRecord('catalog.links')['hc.buy_hc'])}>
+                        <Button
+                            variant="success"
+                            className="octane-hc-center__buy"
+                            onClick={(event) => CreateLinkEvent('catalog/open/' + GetConfigurationRecord('catalog.links')['hc.buy_hc'])}
+                        >
                             {LocalizeText(clubStatus === ClubStatus.ACTIVE ? 'hccenter.btn.extend' : 'hccenter.btn.buy')}
                         </Button>
                     </Column>
@@ -215,7 +225,9 @@ export const HcCenterView: FC<{}> = (props) => {
                     <Flex gap={2} alignItems="center" className="p-2 rounded bg-card-grid-item/30">
                         <LayoutBadgeImageView badgeCode={badgeCode} className="shrink-0" />
                         <Column gap={0} className="min-h-[48px] leading-4">
-                            <Text bold className="octane-hc-center__status-title">{LocalizeText('hccenter.status.' + clubStatus)}</Text>
+                            <Text bold className="octane-hc-center__status-title">
+                                {LocalizeText('hccenter.status.' + clubStatus)}
+                            </Text>
                             <Text className="octane-hc-center__status-info" dangerouslySetInnerHTML={{ __html: SanitizeHtml(getInfoText()) }} />
                         </Column>
                     </Flex>
@@ -229,7 +241,8 @@ export const HcCenterView: FC<{}> = (props) => {
                                     {LocalizeText('hccenter.special.info')}
                                 </Text>
                                 <div className="mt-auto">
-                                    <BaseButton type="button"
+                                    <BaseButton
+                                        type="button"
                                         className="octane-hc-center__link octane-hc-center__link--white cursor-pointer"
                                         onClick={() => CreateLinkEvent('habbopages/' + GetConfigurationRecord('hc.center')['payday.habbopage'])}
                                     >
@@ -247,7 +260,9 @@ export const HcCenterView: FC<{}> = (props) => {
                                 </Text>
                                 <Flex gap={1} alignItems="center">
                                     <div className="w-5 h-5 shrink-0 bg-contain bg-no-repeat bg-center" style={{ backgroundImage: `url(${clockIcon})` }} />
-                                    <Text variant={null} className="octane-hc-center__postit-content">{getHcPaydayTime()}</Text>
+                                    <Text variant={null} className="octane-hc-center__postit-content">
+                                        {getHcPaydayTime()}
+                                    </Text>
                                 </Flex>
                                 {clubStatus === ClubStatus.ACTIVE && (
                                     <Column gap={0} className="mt-1">
@@ -257,7 +272,8 @@ export const HcCenterView: FC<{}> = (props) => {
                                         <Text variant={null} className="octane-hc-center__postit-content text-center">
                                             {getHcPaydayAmount()}
                                         </Text>
-                                        <BaseButton type="button"
+                                        <BaseButton
+                                            type="button"
                                             className="octane-hc-center__link octane-hc-center__link--blue cursor-pointer self-end"
                                             onClick={() => CreateLinkEvent('habbopages/' + GetConfigurationRecord('hc.center')['payday.habbopage'])}
                                         >
@@ -304,8 +320,12 @@ export const HcCenterView: FC<{}> = (props) => {
                             <Text bold variant={null} className="octane-hc-center__title octane-hc-center__title--blue">
                                 {LocalizeText('hccenter.general.title')}
                             </Text>
-                            <Text className="octane-hc-center__info" dangerouslySetInnerHTML={{ __html: SanitizeHtml(LocalizeText('hccenter.general.info')) }} />
-                            <BaseButton type="button"
+                            <Text
+                                className="octane-hc-center__info"
+                                dangerouslySetInnerHTML={{ __html: SanitizeHtml(LocalizeText('hccenter.general.info')) }}
+                            />
+                            <BaseButton
+                                type="button"
                                 className="octane-hc-center__link octane-hc-center__link--blue cursor-pointer mt-1"
                                 onClick={() => CreateLinkEvent('habbopages/' + GetConfigurationRecord('hc.center')['benefits.habbopage'])}
                             >

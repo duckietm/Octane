@@ -27,20 +27,45 @@ vi.mock('../../../../../api', async (importOriginal) => ({
 }));
 
 vi.mock('../../../../../hooks/catalog/useCatalogQueries', () => ({
-    readCatalogIndex: () => ({ offersToNodes: new Map([[42, [state.rootNode.children[0]]], [50, [state.rootNode.children[0]]]]) }),
+    readCatalogIndex: () => ({
+        offersToNodes: new Map([
+            [42, [state.rootNode.children[0]]],
+            [50, [state.rootNode.children[0]]]
+        ])
+    }),
     readCachedCatalogOffer: (_type: string, offerId: number) => state.cachedOffers?.get(offerId) ?? null
 }));
 
 const buildRoot = () => {
-    const root = new CatalogNode({ visible: true, icon: 0, pageId: -1, parentId: -1, pageName: 'root', localization: 'root', children: [], offerIds: [] } as any, 0, null);
-    const page = new CatalogNode({ visible: true, icon: 0, pageId: 7, parentId: -1, pageName: 'chairs', localization: 'Chairs', children: [], offerIds: [42] } as any, 1, root);
+    const root = new CatalogNode(
+        { visible: true, icon: 0, pageId: -1, parentId: -1, pageName: 'root', localization: 'root', children: [], offerIds: [] } as any,
+        0,
+        null
+    );
+    const page = new CatalogNode(
+        { visible: true, icon: 0, pageId: 7, parentId: -1, pageName: 'chairs', localization: 'Chairs', children: [], offerIds: [42] } as any,
+        1,
+        root
+    );
 
     root.addChild(page);
 
     return root;
 };
 
-const chair = { type: 's', id: 1, name: 'Royal Chair', className: 'chair_royal', fullName: 'chair_royal', purchaseOfferId: 42, rentOfferId: 43, bcOfferId: 50, availableForBuildersClub: true, excludeDynamic: false, furniLine: '' };
+const chair = {
+    type: 's',
+    id: 1,
+    name: 'Royal Chair',
+    className: 'chair_royal',
+    fullName: 'chair_royal',
+    purchaseOfferId: 42,
+    rentOfferId: 43,
+    bcOfferId: 50,
+    availableForBuildersClub: true,
+    excludeDynamic: false,
+    furniLine: ''
+};
 
 const input = () => screen.getByRole('textbox', { name: 'catalog.search' });
 

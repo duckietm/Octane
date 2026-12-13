@@ -2,8 +2,8 @@
 import { GetLocalizationManager, GetRoomEngine, GetSessionDataManager } from '@octane/renderer';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
-    getDayOfYear,
     getDanceDisplayName,
+    getDayOfYear,
     getIsoWeekOfYear,
     getMondayBasedWeekday,
     getRoomEntryMethodNumericValue,

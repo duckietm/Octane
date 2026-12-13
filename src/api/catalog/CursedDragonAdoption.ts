@@ -104,7 +104,9 @@ export const CURSED_DRAGON_POSTURE_LOOP_MS = 24000;
  * purple one two seconds after the blue one.
  */
 export const cursedDragonPosture = (choice: CursedDragonChoiceValue, elapsedMs: number): string => {
-    const time = (((elapsedMs % CURSED_DRAGON_POSTURE_LOOP_MS) + CURSED_DRAGON_POSTURE_LOOP_MS) % CURSED_DRAGON_POSTURE_LOOP_MS) - (choice === CursedDragonChoice.PURPLE ? 2000 : 0);
+    const time =
+        (((elapsedMs % CURSED_DRAGON_POSTURE_LOOP_MS) + CURSED_DRAGON_POSTURE_LOOP_MS) % CURSED_DRAGON_POSTURE_LOOP_MS) -
+        (choice === CursedDragonChoice.PURPLE ? 2000 : 0);
 
     if (time >= 3000 && time < 7000) return 'flm';
     if (time >= 11000 && time < 17000) return 'eat';

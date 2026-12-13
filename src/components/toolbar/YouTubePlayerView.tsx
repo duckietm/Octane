@@ -8,15 +8,23 @@ import {
     YouTubeRoomWatchingComposer
 } from '@octane/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
-import { CopyToClipboard, GetRoomSession, getYoutubeRoomEnabled, LocalizeText, SendMessageComposer, YoutubeVideoPlaybackStateEnum, localizeWithFallback } from '../../api';
+import {
+    CopyToClipboard,
+    GetRoomSession,
+    getYoutubeRoomEnabled,
+    LocalizeText,
+    localizeWithFallback,
+    SendMessageComposer,
+    YoutubeVideoPlaybackStateEnum
+} from '../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { LayoutAvatarImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
-import { useFurnitureYoutubeWidget, useHasPermission, useMessageEvent, useOctaneEvent } from '../../hooks';
-import ReactPlayer from '../youtube/YoutubeReactPlayer';
+import { BaseButton } from '../../common/BaseButton';
 import { Checkbox } from '../../common/Checkbox';
 import { Slider } from '../../common/Slider';
-import { BaseButton } from '../../common/BaseButton';
 import { Hint } from '../../common/Tooltip';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
+import { useFurnitureYoutubeWidget, useHasPermission, useMessageEvent, useOctaneEvent } from '../../hooks';
+import ReactPlayer from '../youtube/YoutubeReactPlayer';
 
 const CONTROL_COMMAND_PREVIOUS_VIDEO = 0;
 const CONTROL_COMMAND_NEXT_VIDEO = 1;
@@ -260,7 +268,11 @@ export const YouTubePlayerView: FC<{}> = () => {
     );
 
     return (
-        <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} uniqueKey="youtube-player" className={`youtube-player-modal ${isFullscreen ? '!fixed inset-0 w-full h-full z-[9999] rounded-none' : 'w-[550px]'}`}>
+        <OctaneCardView
+            handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+            uniqueKey="youtube-player"
+            className={`youtube-player-modal ${isFullscreen ? '!fixed inset-0 w-full h-full z-[9999] rounded-none' : 'w-[550px]'}`}
+        >
             <OctaneCardHeaderView headerText={isRoomMode ? '📺 YouTube TV' : '▶ YouTube'} onCloseClick={() => setIsOpen(false)} />
             <OctaneCardContentView>
                 <div className="flex gap-1 mb-3 border-b border-gray-700 pb-2 flex-wrap">
@@ -311,7 +323,9 @@ export const YouTubePlayerView: FC<{}> = () => {
                     <>
                         {isRoomMode && (
                             <div className="mb-2 p-2 bg-blue-900/50 rounded flex justify-between text-sm">
-                                <span className="text-blue-300">{localizeWithFallback('octane.toolbar.connected_with_youtube_tv', '📺 Connected with YouTube TV')}</span>
+                                <span className="text-blue-300">
+                                    {localizeWithFallback('octane.toolbar.connected_with_youtube_tv', '📺 Connected with YouTube TV')}
+                                </span>
                                 <div className="flex gap-2">
                                     {isPlaying && <span className="text-green-400">▶ {LocalizeText('connection.login.play')}</span>}
                                     {isPaused && <span className="text-yellow-400">⏸ {LocalizeText('wiredfurni.params.clock_control.3')}</span>}
@@ -348,7 +362,10 @@ export const YouTubePlayerView: FC<{}> = () => {
                                 <BaseButton onClick={handlePrev} className="px-3 py-1 bg-gray-700 rounded text-white text-sm">
                                     ◀◀
                                 </BaseButton>
-                                <BaseButton onClick={isPlaying ? handlePause : handlePlay} className="px-4 py-1 bg-amber-600 rounded text-white font-bold text-sm">
+                                <BaseButton
+                                    onClick={isPlaying ? handlePause : handlePlay}
+                                    className="px-4 py-1 bg-amber-600 rounded text-white font-bold text-sm"
+                                >
                                     {isPlaying ? '⏸' : '▶'}
                                 </BaseButton>
                                 <BaseButton onClick={handleNext} className="px-3 py-1 bg-gray-700 rounded text-white text-sm">
@@ -388,16 +405,20 @@ export const YouTubePlayerView: FC<{}> = () => {
                                 placeholder={localizeWithFallback('octane.toolbar.youtube_url_video_id', 'YouTube URL / video ID')}
                             />
                             {isMyRoom && youtubeEnabled && videoId && (
-                                <Hint content={localizeWithFallback('octane.toolbar.play_this_video_for_everyone_in', 'Play this video for everyone in the room')}><BaseButton
-                                    onClick={() => {
-                                        try {
-                                            SendMessageComposer(new YouTubeRoomPlayComposer(videoId, playlist));
-                                        } catch (e) {}
-                                    }}
-                                    className="px-3 bg-purple-600 rounded text-white text-sm whitespace-nowrap"
+                                <Hint
+                                    content={localizeWithFallback('octane.toolbar.play_this_video_for_everyone_in', 'Play this video for everyone in the room')}
                                 >
-                                    📡 {LocalizeText('wiredchests.logs.type.1')}
-                                </BaseButton></Hint>
+                                    <BaseButton
+                                        onClick={() => {
+                                            try {
+                                                SendMessageComposer(new YouTubeRoomPlayComposer(videoId, playlist));
+                                            } catch (e) {}
+                                        }}
+                                        className="px-3 bg-purple-600 rounded text-white text-sm whitespace-nowrap"
+                                    >
+                                        📡 {LocalizeText('wiredchests.logs.type.1')}
+                                    </BaseButton>
+                                </Hint>
                             )}
                         </div>
                     </>
@@ -427,7 +448,9 @@ export const YouTubePlayerView: FC<{}> = () => {
                             </BaseButton>
                         </div>
                         {playlist.length === 0 ? (
-                            <div className="p-4 text-center text-gray-500 text-sm">{localizeWithFallback('octane.toolbar.playlist_is_empty', 'Playlist is empty')}</div>
+                            <div className="p-4 text-center text-gray-500 text-sm">
+                                {localizeWithFallback('octane.toolbar.playlist_is_empty', 'Playlist is empty')}
+                            </div>
                         ) : (
                             <div className="max-h-[250px] overflow-y-auto space-y-1">
                                 {playlist.map((id, i) => (
@@ -466,7 +489,9 @@ export const YouTubePlayerView: FC<{}> = () => {
                             </BaseButton>
                         </div>
                         {history.length === 0 ? (
-                            <div className="p-4 text-center text-gray-500 text-sm">{localizeWithFallback('octane.toolbar.no_videos_watched_yet', 'No videos watched yet')}</div>
+                            <div className="p-4 text-center text-gray-500 text-sm">
+                                {localizeWithFallback('octane.toolbar.no_videos_watched_yet', 'No videos watched yet')}
+                            </div>
                         ) : (
                             <div className="max-h-[300px] overflow-y-auto space-y-1">
                                 {history.map((id, i) => (
@@ -510,7 +535,9 @@ export const YouTubePlayerView: FC<{}> = () => {
                                     </div>
                                 </div>
                             ) : (
-                                <div className="text-gray-500 text-sm text-center py-4">{localizeWithFallback('octane.toolbar.select_a_video_first_to_share', 'Select a video first to share')}</div>
+                                <div className="text-gray-500 text-sm text-center py-4">
+                                    {localizeWithFallback('octane.toolbar.select_a_video_first_to_share', 'Select a video first to share')}
+                                </div>
                             )}
                         </div>
                         <div className="p-3 bg-gray-800 rounded">
@@ -556,7 +583,9 @@ export const YouTubePlayerView: FC<{}> = () => {
                                     </BaseButton>
                                 </div>
                                 {watchers.length === 0 ? (
-                                    <div className="text-gray-500 text-sm text-center py-4">{localizeWithFallback('octane.toolbar.no_one_is_watching', 'No one is watching')}</div>
+                                    <div className="text-gray-500 text-sm text-center py-4">
+                                        {localizeWithFallback('octane.toolbar.no_one_is_watching', 'No one is watching')}
+                                    </div>
                                 ) : (
                                     <div className="max-h-[200px] overflow-y-auto space-y-1">
                                         {watchers.map((user) => (
@@ -613,10 +642,12 @@ export const YouTubePlayerView: FC<{}> = () => {
 
                         <div className="flex flex-wrap gap-3">
                             <label className="flex items-center gap-2 text-white text-sm cursor-pointer">
-                                <Checkbox checked={isMuted} onCheckedChange={(nextChecked) => setIsMuted(nextChecked)} className="w-4 h-4" />{localizeWithFallback('octane.toolbar.mute', '🔇 Mute')}
+                                <Checkbox checked={isMuted} onCheckedChange={(nextChecked) => setIsMuted(nextChecked)} className="w-4 h-4" />
+                                {localizeWithFallback('octane.toolbar.mute', '🔇 Mute')}
                             </label>
                             <label className="flex items-center gap-2 text-white text-sm cursor-pointer">
-                                <Checkbox checked={isLooping} onCheckedChange={(nextChecked) => setIsLooping(nextChecked)} className="w-4 h-4" />{localizeWithFallback('octane.toolbar.loop', '🔁 Loop')}
+                                <Checkbox checked={isLooping} onCheckedChange={(nextChecked) => setIsLooping(nextChecked)} className="w-4 h-4" />
+                                {localizeWithFallback('octane.toolbar.loop', '🔁 Loop')}
                             </label>
                             <label className="flex items-center gap-2 text-white text-sm cursor-pointer">
                                 <Checkbox checked={isFullscreen} onCheckedChange={(nextChecked) => setIsFullscreen(nextChecked)} className="w-4 h-4" />
@@ -636,7 +667,11 @@ export const YouTubePlayerView: FC<{}> = () => {
                             </div>
                             <div>
                                 🎮 Controle:{' '}
-                                {isMyRoom ? <span className="text-green-400">{localizeWithFallback('octane.toolbar.you_are_the_owner', '✓ You are the owner')}</span> : <span className="text-gray-500">{localizeWithFallback('octane.toolbar.viewing_only', '✕ Viewing only')}</span>}
+                                {isMyRoom ? (
+                                    <span className="text-green-400">{localizeWithFallback('octane.toolbar.you_are_the_owner', '✓ You are the owner')}</span>
+                                ) : (
+                                    <span className="text-gray-500">{localizeWithFallback('octane.toolbar.viewing_only', '✕ Viewing only')}</span>
+                                )}
                             </div>
                             <div>
                                 {localizeWithFallback('octane.toolbar.viewers', '👁️ Viewers:')} <span className="text-amber-400">{watcherIds.size}</span>

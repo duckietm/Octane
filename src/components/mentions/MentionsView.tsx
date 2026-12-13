@@ -1,17 +1,17 @@
 import { FC, useEffect, useMemo, useState } from 'react';
 import { FaSearch } from 'react-icons/fa';
 import { getMentionDateGroup, IMentionEntry, LocalizeText, localizeWithFallback, MentionDateGroup, MentionType } from '../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
+import { BaseButton } from '../../common/BaseButton';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { ToggleButton } from '../../common/ToggleButton';
 import { requestMentions, requestMoreMentions, useMentionActions, useMentionsSnapshot } from '../../hooks';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { setMentionsPanelOpen } from '../../hooks/mentions/mentionsStore';
 import { useUserDataSnapshot } from '../../hooks/session/useSessionSnapshots';
 import { HandheldMentionsView } from './HandheldMentionsView';
 import { MentionRowView } from './MentionRowView';
-import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
-import { BaseButton } from '../../common/BaseButton';
-import { ToggleButton } from '../../common/ToggleButton';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 
 interface MentionsViewProps {
     onClose: () => void;
@@ -176,7 +176,8 @@ export const MentionsView: FC<MentionsViewProps> = (props) => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
                 className="mentions-window min-w-0 w-[min(360px,calc(100vw-16px))] max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)] has-classic-scrollbar"
                 theme="primary-slim"
                 uniqueKey="mentions"
@@ -200,7 +201,13 @@ export const MentionsView: FC<MentionsViewProps> = (props) => {
                                 const showCount = key === 'unread' && unreadCount > 0;
 
                                 return (
-                                    <ToggleButton key={key} type="button" pressed={active} className={`mentions-filter ${active ? 'is-active' : ''}`} onClick={() => setFilter(key)}>
+                                    <ToggleButton
+                                        key={key}
+                                        type="button"
+                                        pressed={active}
+                                        className={`mentions-filter ${active ? 'is-active' : ''}`}
+                                        onClick={() => setFilter(key)}
+                                    >
                                         {LocalizeText(label)}
                                         {showCount ? ` ${unreadCount}` : ''}
                                     </ToggleButton>
@@ -223,14 +230,23 @@ export const MentionsView: FC<MentionsViewProps> = (props) => {
                                 <div key={group.key} className="mentions-group">
                                     <div className="mentions-group-label">{LocalizeText(GROUP_LABEL[group.key])}</div>
                                     {group.items.map((mention) => (
-                                        <MentionRowView key={`${mention.mentionId}-${mention.timestamp}`} mention={mention} onGoto={goto} onOpen={open} onRemove={remove} ownUsername={ownUsername} />
+                                        <MentionRowView
+                                            key={`${mention.mentionId}-${mention.timestamp}`}
+                                            mention={mention}
+                                            onGoto={goto}
+                                            onOpen={open}
+                                            onRemove={remove}
+                                            ownUsername={ownUsername}
+                                        />
                                     ))}
                                 </div>
                             ))}
                     </div>
                     {hasMore && (
                         <BaseButton type="button" className="mentions-refresh" disabled={loadingMore} aria-busy={loadingMore} onClick={requestMoreMentions}>
-                            {loadingMore ? localizeWithFallback('mentions.window.loadingmore', 'Loading...') : localizeWithFallback('mentions.window.loadmore', 'Load older mentions')}
+                            {loadingMore
+                                ? localizeWithFallback('mentions.window.loadingmore', 'Loading...')
+                                : localizeWithFallback('mentions.window.loadmore', 'Load older mentions')}
                         </BaseButton>
                     )}
                     {unreadCount > 0 && (

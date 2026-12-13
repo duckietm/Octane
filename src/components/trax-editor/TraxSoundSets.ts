@@ -1,4 +1,3 @@
-
 export interface ITraxSoundSet {
     cd: number;
     title: string;
@@ -7,13 +6,13 @@ export interface ITraxSoundSet {
     sampleLengths: number[];
 }
 
-export const GetTraxSampleId = (cd: number, sampleIndex: number): number => ((cd - 1) * 9) + sampleIndex + 1;
+export const GetTraxSampleId = (cd: number, sampleIndex: number): number => (cd - 1) * 9 + sampleIndex + 1;
 
-export const GetTraxSoundSetForSample = (sampleId: number): number => (Math.floor((sampleId - 1) / 9) + 1);
+export const GetTraxSoundSetForSample = (sampleId: number): number => Math.floor((sampleId - 1) / 9) + 1;
 
 export const TraxSoundSets: ITraxSoundSet[] = [
-    { cd: 1, title: 'DJ Fuse\'s Duck Funk', artist: 'Sulake', color: '#CACACA', sampleLengths: [1, 2, 2, 4, 2, 1, 2, 1, 2] },
-    { cd: 2, title: 'DJ Fuse\'s Habbo Theme', artist: 'Sulake', color: '#CACACA', sampleLengths: [2, 2, 2, 2, 4, 1, 1, 1, 2] },
+    { cd: 1, title: "DJ Fuse's Duck Funk", artist: 'Sulake', color: '#CACACA', sampleLengths: [1, 2, 2, 4, 2, 1, 2, 1, 2] },
+    { cd: 2, title: "DJ Fuse's Habbo Theme", artist: 'Sulake', color: '#CACACA', sampleLengths: [2, 2, 2, 2, 4, 1, 1, 1, 2] },
     { cd: 3, title: 'SnowStorm Theme', artist: 'Sulake', color: '#CACACA', sampleLengths: [2, 1, 1, 2, 4, 1, 1, 1, 2] },
     { cd: 4, title: 'Sunset Adverture(s)', artist: 'Sulake', color: '#CACACA', sampleLengths: [4, 2, 4, 2, 2, 1, 2, 2, 2] },
     { cd: 5, title: 'Dark Skies', artist: 'Sulake', color: '#868686', sampleLengths: [4, 1, 2, 2, 2, 5, 1, 2, 1] },
@@ -25,7 +24,7 @@ export const TraxSoundSets: ITraxSoundSet[] = [
     { cd: 11, title: 'Spicey Donna', artist: 'Sulake', color: '#CACACA', sampleLengths: [2, 1, 4, 2, 2, 2, 2, 2, 2] },
     { cd: 12, title: 'Abe Normal', artist: 'Sulake', color: '#42A842', sampleLengths: [1, 1, 4, 1, 1, 2, 2, 4, 2] },
     { cd: 13, title: 'Cafe Muzzakh', artist: 'Sulake', color: '#D7D740', sampleLengths: [1, 4, 1, 2, 2, 2, 2, 2, 4] },
-    { cd: 14, title: 'Cameron\'s Ex', artist: 'Sulake', color: '#4275A8', sampleLengths: [1, 4, 2, 2, 2, 2, 1, 1, 2] },
+    { cd: 14, title: "Cameron's Ex", artist: 'Sulake', color: '#4275A8', sampleLengths: [1, 4, 2, 2, 2, 2, 1, 1, 2] },
     { cd: 15, title: 'El Generico', artist: 'Sulake', color: '#DBA80F', sampleLengths: [4, 4, 2, 2, 1, 2, 1, 4, 4] },
     { cd: 16, title: 'Ferry Nultado', artist: 'Sulake', color: '#DB7575', sampleLengths: [2, 2, 2, 2, 2, 2, 2, 4, 2] },
     { cd: 17, title: 'Jive Sideburns', artist: 'Sulake', color: '#DBA80F', sampleLengths: [4, 1, 1, 1, 1, 2, 2, 4, 4] },
@@ -38,14 +37,14 @@ export const TraxSoundSets: ITraxSoundSet[] = [
     { cd: 24, title: 'Compu FX', artist: 'Sulake', color: '#CACACA', sampleLengths: [1, 2, 2, 2, 2, 4, 2, 1, 2] },
     { cd: 25, title: 'Party Pack', artist: 'Sulake', color: '#DB7575', sampleLengths: [1, 4, 4, 1, 4, 1, 1, 4, 4] },
     { cd: 26, title: 'Bhangra Mangra', artist: 'Sulake', color: '#DB7575', sampleLengths: [2, 2, 1, 4, 1, 1, 1, 1, 1] },
-    { cd: 27, title: 'Rasta Santa\'s Pack', artist: 'Sulake', color: '#A8750F', sampleLengths: [2, 2, 2, 1, 1, 2, 2, 2, 2] },
+    { cd: 27, title: "Rasta Santa's Pack", artist: 'Sulake', color: '#A8750F', sampleLengths: [2, 2, 2, 1, 1, 2, 2, 2, 2] },
     { cd: 28, title: 'Moshy Metal', artist: 'Sulake', color: '#757575', sampleLengths: [2, 4, 4, 4, 4, 2, 4, 4, 4] },
     { cd: 29, title: 'Dancefloor Burners', artist: 'Sulake', color: '#757575', sampleLengths: [1, 2, 2, 1, 1, 2, 2, 1, 2] },
     { cd: 30, title: 'Double Peaks', artist: 'Sulake', color: '#DB7575', sampleLengths: [2, 4, 2, 4, 4, 4, 4, 4, 4] },
     { cd: 31, title: 'House Loops', artist: 'Sulake', color: '#4275A8', sampleLengths: [4, 4, 1, 4, 4, 4, 1, 1, 1] },
     { cd: 32, title: 'Pianissimo', artist: 'Sulake', color: '#CACACA', sampleLengths: [4, 4, 4, 4, 4, 4, 4, 4, 4] },
     { cd: 33, title: 'Yngvie Van Halen', artist: 'Sulake', color: '#757575', sampleLengths: [2, 2, 2, 4, 2, 2, 2, 2, 2] },
-    { cd: 34, title: 'Rockin\' Riffs', artist: 'Sulake', color: '#757575', sampleLengths: [2, 2, 2, 2, 2, 2, 2, 2, 2] },
+    { cd: 34, title: "Rockin' Riffs", artist: 'Sulake', color: '#757575', sampleLengths: [2, 2, 2, 2, 2, 2, 2, 2, 2] },
     { cd: 35, title: 'Supa Funk', artist: 'Sulake', color: '#75A842', sampleLengths: [1, 1, 1, 1, 1, 1, 1, 1, 1] },
     { cd: 36, title: 'Bossa Nueva', artist: 'Sulake', color: '#DB7575', sampleLengths: [2, 2, 2, 2, 2, 2, 2, 2, 2] },
     { cd: 37, title: 'Habbowood', artist: 'Sulake', color: '#CACACA', sampleLengths: [4, 2, 2, 2, 2, 2, 2, 4, 4] },
@@ -59,13 +58,13 @@ export const TraxSoundSets: ITraxSoundSet[] = [
     { cd: 45, title: 'Berlin Connection', artist: 'Sulake', color: '#CACACA', sampleLengths: [1, 1, 2, 2, 2, 2, 2, 1, 4] },
     { cd: 46, title: 'Club Sounds III', artist: 'Sulake', color: '#4275DB', sampleLengths: [2, 1, 1, 1, 2, 2, 2, 2, 4] },
     { cd: 47, title: 'Loco Electro', artist: 'Sulake', color: '#CACACA', sampleLengths: [2, 1, 2, 2, 1, 1, 2, 2, 1] },
-    { cd: 48, title: 'Jackin\' Chicago', artist: 'Sulake', color: '#A8750F', sampleLengths: [1, 2, 2, 2, 1, 2, 2, 4, 1] },
+    { cd: 48, title: "Jackin' Chicago", artist: 'Sulake', color: '#A8750F', sampleLengths: [1, 2, 2, 2, 1, 2, 2, 4, 1] },
     { cd: 49, title: 'Maximum Minimal', artist: 'Sulake', color: '#75A842', sampleLengths: [2, 2, 2, 2, 2, 2, 4, 4, 2] },
     { cd: 50, title: 'Nu Skool Breakz', artist: 'Sulake', color: '#A8750F', sampleLengths: [1, 2, 1, 1, 1, 2, 1, 2, 2] },
     { cd: 51, title: 'NYC Beat', artist: 'Sulake', color: '#CACACA', sampleLengths: [2, 4, 4, 2, 2, 2, 2, 2, 1] },
     { cd: 52, title: 'State of Trancehouse', artist: 'Sulake', color: '#757575', sampleLengths: [2, 2, 2, 2, 1, 2, 2, 2, 2] },
     { cd: 53, title: 'Jingle Beats', artist: 'Sulake', color: '#A8FFFF', sampleLengths: [2, 4, 4, 2, 4, 4, 4, 4, 2] },
-    { cd: 54, title: 'Rudolph\'s Loops', artist: 'Sulake', color: '#DB0F0F', sampleLengths: [4, 2, 4, 4, 4, 2, 4, 4, 2] },
+    { cd: 54, title: "Rudolph's Loops", artist: 'Sulake', color: '#DB0F0F', sampleLengths: [4, 2, 4, 4, 4, 2, 4, 4, 2] },
     { cd: 55, title: 'RnB Grooves 1', artist: 'Sulake', color: '#75420F', sampleLengths: [2, 2, 2, 2, 2, 2, 4, 2, 2] },
     { cd: 56, title: 'RnB Grooves 2', artist: 'Sulake', color: '#75420F', sampleLengths: [2, 4, 2, 4, 4, 2, 4, 2, 1] },
     { cd: 57, title: 'RnB Grooves 3', artist: 'Sulake', color: '#75420F', sampleLengths: [4, 4, 2, 4, 2, 2, 2, 2, 1] },
@@ -83,5 +82,5 @@ export const TraxSoundSets: ITraxSoundSet[] = [
     { cd: 69, title: 'EC 2', artist: 'Sulake', color: '#A8FF42', sampleLengths: [4, 2, 1, 2, 4, 2, 2, 1, 2] },
     { cd: 70, title: 'EC 3', artist: 'Sulake', color: '#A8FF42', sampleLengths: [4, 2, 2, 2, 2, 2, 2, 4, 4] },
     { cd: 71, title: 'Icy Trax', artist: 'Sulake', color: '#CDF9FF', sampleLengths: [4, 4, 4, 4, 4, 4, 4, 4, 4] },
-    { cd: 72, title: 'Country sounds', artist: 'Sulake', color: '#B89875', sampleLengths: [4, 4, 4, 4, 4, 4, 4, 1, 1] },
+    { cd: 72, title: 'Country sounds', artist: 'Sulake', color: '#B89875', sampleLengths: [4, 4, 4, 4, 4, 4, 4, 1, 1] }
 ];

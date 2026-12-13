@@ -27,22 +27,19 @@ export const DISCORD_PREFERENCES_DEFAULT: DiscordPreferences = {
     showHabbo: true,
     shareActivity: true,
     hideInHiddenRooms: true,
-    allowJoining: true,
+    allowJoining: true
 };
 
 const STORAGE_KEY = 'nitro.discord.preferences';
 
 export const useDiscordSettings = () => {
-    const [preferences, setPreferences] = useLocalStorage<DiscordPreferences>(
-        STORAGE_KEY,
-        DISCORD_PREFERENCES_DEFAULT,
-    );
+    const [preferences, setPreferences] = useLocalStorage<DiscordPreferences>(STORAGE_KEY, DISCORD_PREFERENCES_DEFAULT);
 
     const updatePreferences = useCallback(
         (partial: Partial<DiscordPreferences>) => {
             setPreferences((prev) => ({ ...prev, ...partial }));
         },
-        [setPreferences],
+        [setPreferences]
     );
 
     const resetPreferences = useCallback(() => {

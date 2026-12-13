@@ -1,6 +1,11 @@
 import { FC, useEffect, useRef, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Slider, Text } from '../../../../common';
+import { Checkbox } from '../../../../common/Checkbox';
+import { NumberInput } from '../../../../common/NumberInput';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
+import { Select } from '../../../../common/Select';
 import { useNotificationActions, useWired } from '../../../../hooks';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
@@ -17,11 +22,6 @@ import {
     WIRED_OPACITY_VISIBILITY_SOURCE_USERS,
     WiredActionChangeOpacityState
 } from './WiredActionChangeOpacityState';
-import { Checkbox } from '../../../../common/Checkbox';
-import { Radio } from '../../../../common/Radio';
-import { Select } from '../../../../common/Select';
-import { NumberInput } from '../../../../common/NumberInput';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const EASING_FALLBACKS = ['Instant', 'Linear', 'Ease in', 'Ease out', 'Ease in and out'];
 
@@ -35,12 +35,12 @@ const visibilityChoice = (opacity: number): VisibilityChoice =>
  * Ours on top: an in-between transparency and the transition seconds.
  */
 export const WiredActionChangeOpacityView: FC<{}> = () => {
-    const { trigger = null, setFurniIds = null, setIntParams = null, setSourceTypes = null } = useWired(
-        'trigger',
-        'setFurniIds',
-        'setIntParams',
-        'setSourceTypes'
-    );
+    const {
+        trigger = null,
+        setFurniIds = null,
+        setIntParams = null,
+        setSourceTypes = null
+    } = useWired('trigger', 'setFurniIds', 'setIntParams', 'setSourceTypes');
     const { simpleAlert = null } = useNotificationActions();
     const read = () => normalizeWiredActionChangeOpacity(trigger?.intData, trigger?.furniSourceTypes, trigger?.userSourceTypes);
     const [state, setState] = useState<WiredActionChangeOpacityState>(read);
@@ -57,7 +57,10 @@ export const WiredActionChangeOpacityView: FC<{}> = () => {
         if (visibility === WIRED_OPACITY_VISIBILITY_EVERYONE && !everyoneInfoShown.current && simpleAlert) {
             everyoneInfoShown.current = true;
             simpleAlert(
-                localizeWithFallback('wiredfurni.params.furni_visualization.audience.everyone_info.body', 'Stack this effect with "When a user enters the room" to keep it after re-entering.'),
+                localizeWithFallback(
+                    'wiredfurni.params.furni_visualization.audience.everyone_info.body',
+                    'Stack this effect with "When a user enters the room" to keep it after re-entering.'
+                ),
                 null,
                 null,
                 null,
@@ -94,7 +97,9 @@ export const WiredActionChangeOpacityView: FC<{}> = () => {
         <NativeTextTree>
             <WiredActionBaseView
                 hasSpecialInput={true}
-                requiresFurni={state.targetUsers ? WiredFurniType.STUFF_SELECTION_OPTION_NONE : WiredFurniType.STUFF_SELECTION_OPTION_BY_ID_BY_TYPE_OR_FROM_CONTEXT}
+                requiresFurni={
+                    state.targetUsers ? WiredFurniType.STUFF_SELECTION_OPTION_NONE : WiredFurniType.STUFF_SELECTION_OPTION_BY_ID_BY_TYPE_OR_FROM_CONTEXT
+                }
                 save={save}
                 footerCollapsible={false}
                 footer={
@@ -111,7 +116,12 @@ export const WiredActionChangeOpacityView: FC<{}> = () => {
                             </label>
                         </div>
                         {state.targetUsers ? (
-                            <WiredSourcesSelector showUsers={true} userSlot={1} userSource={state.targetUserSource} onChangeUsers={(targetUserSource) => update({ targetUserSource })} />
+                            <WiredSourcesSelector
+                                showUsers={true}
+                                userSlot={1}
+                                userSource={state.targetUserSource}
+                                onChangeUsers={(targetUserSource) => update({ targetUserSource })}
+                            />
                         ) : (
                             <WiredSourcesSelector showFurni={true} furniSource={state.furniSource} onChangeFurni={(furniSource) => update({ furniSource })} />
                         )}
@@ -129,8 +139,12 @@ export const WiredActionChangeOpacityView: FC<{}> = () => {
                 <div className="flex flex-col gap-1">
                     <Text bold>{localizeWithFallback('wiredfurni.params.furni_visualization.audience', 'Who should see the effect?')}</Text>
                     <Select className="form-select form-select-sm" value={state.visibility} onChange={(event) => changeAudience(Number(event.target.value))}>
-                        <option value={WIRED_OPACITY_VISIBILITY_SOURCE_USERS}>{localizeWithFallback('wiredfurni.params.furni_visualization.audience.selected_users', 'Selected users')}</option>
-                        <option value={WIRED_OPACITY_VISIBILITY_EVERYONE}>{localizeWithFallback('wiredfurni.params.furni_visualization.audience.everyone', 'Everyone, also users who enter later')}</option>
+                        <option value={WIRED_OPACITY_VISIBILITY_SOURCE_USERS}>
+                            {localizeWithFallback('wiredfurni.params.furni_visualization.audience.selected_users', 'Selected users')}
+                        </option>
+                        <option value={WIRED_OPACITY_VISIBILITY_EVERYONE}>
+                            {localizeWithFallback('wiredfurni.params.furni_visualization.audience.everyone', 'Everyone, also users who enter later')}
+                        </option>
                     </Select>
                 </div>
 
@@ -173,7 +187,17 @@ export const WiredActionChangeOpacityView: FC<{}> = () => {
                     {state.easing !== WIRED_OPACITY_EASING_INSTANT && (
                         <label className="flex items-center justify-between gap-2">
                             <Text>{localizeWithFallback('wiredfurni.params.variables.duration', 'Duration (seconds, 0 = default)')}</Text>
-                            <NumberInput aria-label={localizeWithFallback('octane.wired.transition_duration_in_seconds_0_uses', 'Transition duration in seconds, 0 uses the default transition')} className="form-control form-control-sm max-w-[80px]" max={WIRED_OPACITY_MAXIMUM_DURATION} min={WIRED_OPACITY_DEFAULT_DURATION} value={state.duration} onChange={(event) => update({ duration: Number(event.target.value) })} />
+                            <NumberInput
+                                aria-label={localizeWithFallback(
+                                    'octane.wired.transition_duration_in_seconds_0_uses',
+                                    'Transition duration in seconds, 0 uses the default transition'
+                                )}
+                                className="form-control form-control-sm max-w-[80px]"
+                                max={WIRED_OPACITY_MAXIMUM_DURATION}
+                                min={WIRED_OPACITY_DEFAULT_DURATION}
+                                value={state.duration}
+                                onChange={(event) => update({ duration: Number(event.target.value) })}
+                            />
                         </label>
                     )}
                 </div>

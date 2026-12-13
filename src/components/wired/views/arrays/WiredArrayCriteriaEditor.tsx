@@ -10,10 +10,10 @@ import {
     wiredArrayFieldsOf
 } from '../../../../api';
 import { Text } from '../../../../common';
-import { WiredArrayValueField } from './WiredArrayValueField';
-import { Select } from '../../../../common/Select';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Select } from '../../../../common/Select';
+import { WiredArrayValueField } from './WiredArrayValueField';
 
 interface WiredArrayCriteriaEditorProps {
     criteria: IWiredArrayCriterion[];
@@ -69,7 +69,11 @@ export const WiredArrayCriteriaEditor: FC<WiredArrayCriteriaEditorProps> = (prop
                                     ))}
                                 </Select>
                             </div>
-                            <BaseButton className="btn btn-sm btn-danger" type="button" onClick={() => onChange(criteria.filter((_, position) => position !== index))}>
+                            <BaseButton
+                                className="btn btn-sm btn-danger"
+                                type="button"
+                                onClick={() => onChange(criteria.filter((_, position) => position !== index))}
+                            >
                                 {localizeWithFallback('wiredfurni.params.arrays.criteria.remove', 'Remove')}
                             </BaseButton>
                         </div>

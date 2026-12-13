@@ -86,7 +86,7 @@ const offer = (offerId: number, name: string) => {
         priceInActivityPoints: 0,
         activityPointType: 0,
         product,
-        products: [ product ]
+        products: [product]
     };
 };
 
@@ -112,10 +112,10 @@ describe('CatalogAdminManagerView selection synchronization', () => {
         offerTwo = offer(102, 'Offer Two');
         pageOne = pageNode(1, 'Page One');
         pageTwo = pageNode(2, 'Page Two');
-        mocks.rootNode = { ...pageNode(-1, 'Root'), children: [ pageOne, pageTwo ] };
+        mocks.rootNode = { ...pageNode(-1, 'Root'), children: [pageOne, pageTwo] };
         pageOne.parent = mocks.rootNode;
         pageTwo.parent = mocks.rootNode;
-        mocks.currentPage = { pageId: 1, offers: [ offerOne, offerTwo ] };
+        mocks.currentPage = { pageId: 1, offers: [offerOne, offerTwo] };
         mocks.currentOffer = offerOne;
         mocks.catalogAdmin = {
             adminMode: true,

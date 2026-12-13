@@ -85,8 +85,13 @@ const useDailyTasksState = () => {
 
         if (previousStatus === parser.status) return;
 
-        if (parser.status === DailyTaskData.STATUS_COMPLETED) notify('dailytasks.completed.caption', localizeWithFallback('octane.quests.daily_task_completed_claim_your_reward', 'Daily task completed - claim your reward!'));
-        else if (parser.status === DailyTaskData.STATUS_CLAIMED) notify('dailytasks.claimed.caption', localizeWithFallback('octane.quests.daily_task_reward_claimed', 'Daily task reward claimed!'));
+        if (parser.status === DailyTaskData.STATUS_COMPLETED)
+            notify(
+                'dailytasks.completed.caption',
+                localizeWithFallback('octane.quests.daily_task_completed_claim_your_reward', 'Daily task completed - claim your reward!')
+            );
+        else if (parser.status === DailyTaskData.STATUS_CLAIMED)
+            notify('dailytasks.claimed.caption', localizeWithFallback('octane.quests.daily_task_reward_claimed', 'Daily task reward claimed!'));
     });
 
     const unseenCount = useMemo(() => tasks.filter((task) => task.status === DailyTaskData.STATUS_COMPLETED).length, [tasks]);

@@ -1,15 +1,15 @@
 import { FC, useMemo, useState } from 'react';
 import { LocalizeText } from '../../../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
+import { HandheldCenterCard } from '../../../../common/handheld/HandheldCenterCard';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HelpNameChangeEvent } from '../../../../events';
 import { useUiEvent } from '../../../../hooks';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { NameChangeConfirmationView } from './NameChangeConfirmationView';
 import { NameChangeInitView } from './NameChangeInitView';
 import { NameChangeInputView } from './NameChangeInputView';
-import { HandheldCenterCard } from '../../../../common/handheld/HandheldCenterCard';
-import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 
 const INIT: string = 'INIT';
 const INPUT: string = 'INPUT';
@@ -65,7 +65,12 @@ export const NameChangeView: FC<{}> = (props) => {
 
     if (isHandheld) {
         return (
-            <HandheldCenterCard className="octane-handheld-help-card is-name" testId="help-name-change" title={LocalizeText(titleKey)} onClose={() => onAction('close')}>
+            <HandheldCenterCard
+                className="octane-handheld-help-card is-name"
+                testId="help-name-change"
+                title={LocalizeText(titleKey)}
+                onClose={() => onAction('close')}
+            >
                 {content}
             </HandheldCenterCard>
         );

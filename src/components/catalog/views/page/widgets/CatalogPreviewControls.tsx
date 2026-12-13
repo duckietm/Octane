@@ -1,6 +1,6 @@
 import { RoomPreviewer } from '@octane/renderer';
 import { FC, MouseEvent, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
-import { ProductTypeEnum, localizeWithFallback } from '../../../../../api';
+import { localizeWithFallback, ProductTypeEnum } from '../../../../../api';
 import previewArrowLeft from '../../../../../assets/images/catalog/air/preview-arrow-left.png';
 import previewArrowRight from '../../../../../assets/images/catalog/air/preview-arrow-right.png';
 import { BaseButton } from '../../../../../common/BaseButton';
@@ -116,7 +116,11 @@ const CatalogPreviewControlsContent: FC<Required<CatalogPreviewControlsProps>> =
 
     return (
         <NativeTextTree>
-            <div className={`octane-catalog-preview-controls is-${capabilities.mode}`} role="toolbar" aria-label={localizeWithFallback('octane.catalog.product_preview', 'Product preview')}>
+            <div
+                className={`octane-catalog-preview-controls is-${capabilities.mode}`}
+                role="toolbar"
+                aria-label={localizeWithFallback('octane.catalog.product_preview', 'Product preview')}
+            >
                 {showRotationControls && (
                     <>
                         <BaseButton
@@ -141,7 +145,8 @@ const CatalogPreviewControlsContent: FC<Required<CatalogPreviewControlsProps>> =
                 )}
                 {canToggleZoom && (
                     <ToggleButton
-                        aria-label={localizeWithFallback('octane.catalog.toggle_zoom', 'Toggle zoom')} pressed={avatarZoomed}
+                        aria-label={localizeWithFallback('octane.catalog.toggle_zoom', 'Toggle zoom')}
+                        pressed={avatarZoomed}
                         className="octane-catalog-preview-region octane-catalog-preview-zoom-btn"
                         type="button"
                         onClick={(event) => runPreviewAction(event, () => setAvatarZoomed((value) => !value))}

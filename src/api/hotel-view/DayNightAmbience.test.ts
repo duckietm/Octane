@@ -1,12 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { DAY_NIGHT_FIREFLIES, DAY_NIGHT_STARS, getDayNightAmbience } from './DayNightAmbience';
 
-describe('getDayNightAmbience', () =>
-{
-    it('fills the night with stars, shooting stars, a moon and fireflies', () =>
-    {
-        for(const slot of [0, 5, 11, 40, 47])
-        {
+describe('getDayNightAmbience', () => {
+    it('fills the night with stars, shooting stars, a moon and fireflies', () => {
+        for (const slot of [0, 5, 11, 40, 47]) {
             const ambience = getDayNightAmbience(slot);
 
             expect(ambience.stars).toBe(1);
@@ -18,10 +15,8 @@ describe('getDayNightAmbience', () =>
         }
     });
 
-    it('has only the sun by day', () =>
-    {
-        for(let slot = 20; slot <= 31; slot++)
-        {
+    it('has only the sun by day', () => {
+        for (let slot = 20; slot <= 31; slot++) {
             const ambience = getDayNightAmbience(slot);
 
             expect(ambience.stars).toBe(0);
@@ -32,8 +27,7 @@ describe('getDayNightAmbience', () =>
         }
     });
 
-    it('lets the sun climb through the sunrise and sink through the sunset', () =>
-    {
+    it('lets the sun climb through the sunrise and sink through the sunset', () => {
         const heights = (slots: number[]) => slots.map((slot) => getDayNightAmbience(slot).sun.y);
         const rising = heights([13, 14, 15, 16, 17, 18, 19]);
         const sinking = heights([32, 33, 34, 35, 36, 37]);
@@ -47,8 +41,7 @@ describe('getDayNightAmbience', () =>
         expect(getDayNightAmbience(31).sun.y).toBe(getDayNightAmbience(32).sun.y);
     });
 
-    it('fades the stars in after sunset and out before sunrise', () =>
-    {
+    it('fades the stars in after sunset and out before sunrise', () => {
         const stars = (slot: number) => getDayNightAmbience(slot).stars;
 
         expect(stars(37)).toBe(0);
@@ -61,18 +54,15 @@ describe('getDayNightAmbience', () =>
     });
 });
 
-describe('stars and fireflies', () =>
-{
-    it('are the same on every visit', () =>
-    {
+describe('stars and fireflies', () => {
+    it('are the same on every visit', () => {
         expect(DAY_NIGHT_STARS).toHaveLength(420);
         expect(DAY_NIGHT_STARS[0]).toEqual(DAY_NIGHT_STARS[0]);
         expect(DAY_NIGHT_STARS.every((star) => star.x >= 0 && star.x <= 3000 && star.y >= -950 && star.y <= 550)).toBe(true);
         expect(new Set(DAY_NIGHT_STARS.map((star) => star.group)).size).toBe(3);
     });
 
-    it('keep the fireflies inside the hotel artwork', () =>
-    {
+    it('keep the fireflies inside the hotel artwork', () => {
         expect(DAY_NIGHT_FIREFLIES).toHaveLength(19);
         expect(DAY_NIGHT_FIREFLIES.every((fly) => fly.x > 900 && fly.x < 2100 && fly.y > 400 && fly.y < 920)).toBe(true);
     });

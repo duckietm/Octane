@@ -23,13 +23,22 @@ import {
     Text,
     UserProfileIconView
 } from '../../../common';
-import { RoomWidgetThumbnailEvent } from '../../../events';
-import { isRaidProtectionFeatureEnabled, useHasPermission, useHelp, useNavigatorData, useNavigatorFavourite, useRaidProtectionStore, useRoom, useUserDataSnapshot } from '../../../hooks';
-import { classNames } from '../../../layout';
 import { BaseButton } from '../../../common/BaseButton';
-import { Hint } from '../../../common/Tooltip';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../common/Tooltip';
+import { RoomWidgetThumbnailEvent } from '../../../events';
+import {
+    isRaidProtectionFeatureEnabled,
+    useHasPermission,
+    useHelp,
+    useNavigatorData,
+    useNavigatorFavourite,
+    useRaidProtectionStore,
+    useRoom,
+    useUserDataSnapshot
+} from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { classNames } from '../../../layout';
 import { HandheldRoomInfoView } from './HandheldRoomInfoView';
 
 export interface NavigatorRoomInfoViewProps {
@@ -52,7 +61,8 @@ export const NavigatorRoomInfoView: FC<NavigatorRoomInfoViewProps> = (props) => 
 
     const enteredRoomId = navigatorData?.enteredGuestRoom?.roomId ?? 0;
     // AIR refreshRaidProtectionButton: the room's capability packet says whether the viewer may manage it.
-    const canManageRaidProtection = useRaidProtectionStore((state) => state.manageableRoomId > 0 && state.manageableRoomId === enteredRoomId) && isRaidProtectionFeatureEnabled();
+    const canManageRaidProtection =
+        useRaidProtectionStore((state) => state.manageableRoomId > 0 && state.manageableRoomId === enteredRoomId) && isRaidProtectionFeatureEnabled();
     const { isFavourite: isRoomInFavouritesList, toggle: toggleFavourite } = useNavigatorFavourite(enteredRoomId);
 
     useEffect(() => {
@@ -176,16 +186,20 @@ export const NavigatorRoomInfoView: FC<NavigatorRoomInfoViewProps> = (props) => 
 
     return (
         <NativeTextTree>
-            <OctaneCardView uniqueKey="navigator-room-info"
+            <OctaneCardView
+                uniqueKey="navigator-room-info"
                 className="octane-room-info min-w-0 w-[min(236px,calc(100vw-16px))] max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]"
                 isResizable={false}
             >
                 <OctaneCardHeaderView headerText={LocalizeText('navigator.roomsettings.roominfo')} onCloseClick={() => processAction('close')} />
                 <OctaneCardContentView className="octane-room-info__content text-black max-h-[calc(100vh-72px)]" overflow="auto">
                     <div className="octane-room-info__heading">
-                        <Text bold className="octane-room-info__name">{navigatorData.enteredGuestRoom.roomName}</Text>
+                        <Text bold className="octane-room-info__name">
+                            {navigatorData.enteredGuestRoom.roomName}
+                        </Text>
                         <Hint content={LocalizeText('navigator.room.popup.room.info.home')}>
-                            <BaseButton aria-label={LocalizeText('navigator.room.popup.room.info.home')}
+                            <BaseButton
+                                aria-label={LocalizeText('navigator.room.popup.room.info.home')}
                                 type="button"
                                 className={classNames(
                                     'octane-room-info__home shrink-0',
@@ -197,13 +211,17 @@ export const NavigatorRoomInfoView: FC<NavigatorRoomInfoViewProps> = (props) => 
                     </div>
                     {navigatorData.enteredGuestRoom.showOwner && (
                         <Flex alignItems="center" gap={1} className="octane-room-info__meta">
-                            <Text bold className="octane-room-info__caption">{LocalizeText('navigator.roomownercaption')}</Text>
+                            <Text bold className="octane-room-info__caption">
+                                {LocalizeText('navigator.roomownercaption')}
+                            </Text>
                             <UserProfileIconView userId={navigatorData.enteredGuestRoom.ownerId} />
                             <Text>{navigatorData.enteredGuestRoom.ownerName}</Text>
                         </Flex>
                     )}
                     <Flex alignItems="center" gap={1} className="octane-room-info__meta">
-                        <Text bold className="octane-room-info__caption">{LocalizeText('navigator.roomrating')}</Text>
+                        <Text bold className="octane-room-info__caption">
+                            {LocalizeText('navigator.roomrating')}
+                        </Text>
                         <Text>{navigatorData.currentRoomRating}</Text>
                     </Flex>
                     <Text className="octane-room-info__description">{navigatorData.enteredGuestRoom.description}</Text>
@@ -229,7 +247,10 @@ export const NavigatorRoomInfoView: FC<NavigatorRoomInfoViewProps> = (props) => 
                                 <BaseButton
                                     aria-label={LocalizeText('navigator.room.popup.room.info.favorite')}
                                     aria-pressed={isRoomInFavouritesList}
-                                    className={classNames('octane-icon cursor-pointer border-0 bg-transparent p-0', isRoomInFavouritesList ? 'icon-group-favorite' : 'icon-group-not-favorite')}
+                                    className={classNames(
+                                        'octane-icon cursor-pointer border-0 bg-transparent p-0',
+                                        isRoomInFavouritesList ? 'icon-group-favorite' : 'icon-group-not-favorite'
+                                    )}
                                     type="button"
                                     onClick={() => processAction('room_favourite')}
                                 />
@@ -237,7 +258,8 @@ export const NavigatorRoomInfoView: FC<NavigatorRoomInfoViewProps> = (props) => 
                         )}
                         {hasPermission('guest') && (
                             <Hint content={LocalizeText('navigator.roominfo.removerights.tooltip')}>
-                                <BaseButton aria-label={LocalizeText('navigator.roominfo.removerights.tooltip')}
+                                <BaseButton
+                                    aria-label={LocalizeText('navigator.roominfo.removerights.tooltip')}
                                     type="button"
                                     className="border-0 bg-transparent p-0 cursor-pointer"
                                     onClick={() => processAction('remove_rights')}
@@ -247,19 +269,37 @@ export const NavigatorRoomInfoView: FC<NavigatorRoomInfoViewProps> = (props) => 
                             </Hint>
                         )}
                     </Flex>
-                    <Flex pointer alignItems="center" component={BaseButton} gap={1} className="octane-room-info__room-link border-0 bg-transparent p-0 text-left" onClick={() => processAction('toggle_room_link')}>
+                    <Flex
+                        pointer
+                        alignItems="center"
+                        component={BaseButton}
+                        gap={1}
+                        className="octane-room-info__room-link border-0 bg-transparent p-0 text-left"
+                        onClick={() => processAction('toggle_room_link')}
+                    >
                         <img src={weblinkIcon} alt="" />
                         <Text underline>{LocalizeText('navigator.embed.caption')}</Text>
                     </Flex>
                     {navigatorData.enteredGuestRoom.habboGroupId > 0 && (
-                        <Flex pointer alignItems="center" component={BaseButton} gap={1} className="octane-room-info__group border-0 bg-transparent p-0 text-left" onClick={() => processAction('open_group_info')}>
+                        <Flex
+                            pointer
+                            alignItems="center"
+                            component={BaseButton}
+                            gap={1}
+                            className="octane-room-info__group border-0 bg-transparent p-0 text-left"
+                            onClick={() => processAction('open_group_info')}
+                        >
                             <LayoutBadgeImageView badgeCode={navigatorData.enteredGuestRoom.groupBadgeCode} className="flex-none" isGroup={true} />
                             <Text underline>{LocalizeText('navigator.guildbase', ['groupName'], [navigatorData.enteredGuestRoom.groupName])}</Text>
                         </Flex>
                     )}
                     <div className="octane-room-info__actions">
                         {hasPermission('settings') && (
-                            <BaseButton type="button" className="octane-room-info__action habbo-btn-primary" onClick={() => processAction('open_room_settings')}>
+                            <BaseButton
+                                type="button"
+                                className="octane-room-info__action habbo-btn-primary"
+                                onClick={() => processAction('open_room_settings')}
+                            >
                                 {LocalizeText('navigator.roomsettings')}
                             </BaseButton>
                         )}
@@ -274,7 +314,11 @@ export const NavigatorRoomInfoView: FC<NavigatorRoomInfoViewProps> = (props) => 
                             </BaseButton>
                         )}
                         {(hasPermission('settings') || hasPermission('floor')) && (
-                            <BaseButton type="button" className="octane-room-info__action habbo-btn-primary" onClick={() => processAction('open_floorplan_editor')}>
+                            <BaseButton
+                                type="button"
+                                className="octane-room-info__action habbo-btn-primary"
+                                onClick={() => processAction('open_floorplan_editor')}
+                            >
                                 {LocalizeText('open.floor.plan.editor')}
                             </BaseButton>
                         )}
@@ -292,7 +336,11 @@ export const NavigatorRoomInfoView: FC<NavigatorRoomInfoViewProps> = (props) => 
                             </BaseButton>
                         )}
                         {canOpenHousekeeping && enteredRoomId > 0 && (
-                            <BaseButton type="button" className="octane-room-info__action habbo-btn-primary" onClick={() => CreateLinkEvent(`housekeeping/room/${enteredRoomId}`)}>
+                            <BaseButton
+                                type="button"
+                                className="octane-room-info__action habbo-btn-primary"
+                                onClick={() => CreateLinkEvent(`housekeeping/room/${enteredRoomId}`)}
+                            >
                                 {LocalizeText('housekeeping.menu.open_room')}
                             </BaseButton>
                         )}

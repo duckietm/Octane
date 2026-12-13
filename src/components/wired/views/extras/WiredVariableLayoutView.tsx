@@ -11,10 +11,8 @@ import { WiredExtraVariableEchoView } from './WiredExtraVariableEchoView';
 import { WiredExtraVariableReferenceView } from './WiredExtraVariableReferenceView';
 
 /** The editor of a variable, by its official variable code. */
-export const WiredVariableLayoutView = (code: number) =>
-{
-    switch(code)
-    {
+export const WiredVariableLayoutView = (code: number) => {
+    switch (code) {
         case WiredVariableLayoutCode.FURNI_VARIABLE:
             return <WiredExtraFurniVariableView />;
         case WiredVariableLayoutCode.USER_VARIABLE:

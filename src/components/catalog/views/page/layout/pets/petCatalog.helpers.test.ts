@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { buildNewPetPaletteChoices, buildPalettelessPetChoices, buildPetPurchaseExtraData, derivePetPalettes, filterPetPalettes, getPetNameMaxLength, isLegacyPetType, petProductCode } from './petCatalog.helpers';
+import {
+    buildNewPetPaletteChoices,
+    buildPalettelessPetChoices,
+    buildPetPurchaseExtraData,
+    derivePetPalettes,
+    filterPetPalettes,
+    getPetNameMaxLength,
+    isLegacyPetType,
+    petProductCode
+} from './petCatalog.helpers';
 
 const palette = (type: number, paletteId: number, sellable = true, breedId = paletteId) => ({
     breedId,

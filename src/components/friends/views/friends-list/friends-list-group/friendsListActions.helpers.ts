@@ -6,7 +6,5 @@ export const canFollowFriendListEntry = (friend: Pick<MessengerFriend, 'id' | 'n
     friend.online && friend.followingAllowed && friend.id > 0 && !isStaffChatIdentity(friend);
 
 /** AIR refreshFriendEntry: chat shows for an online friend, or an offline one who can get stored messages. */
-export const canChatWithFriendListEntry = (
-    friend: Pick<MessengerFriend, 'online' | 'persistedMessageUser' | 'pocketHabboUser'>,
-    messagesPersisted: boolean
-) => friend.online || (messagesPersisted && (friend.persistedMessageUser || friend.pocketHabboUser));
+export const canChatWithFriendListEntry = (friend: Pick<MessengerFriend, 'online' | 'persistedMessageUser' | 'pocketHabboUser'>, messagesPersisted: boolean) =>
+    friend.online || (messagesPersisted && (friend.persistedMessageUser || friend.pocketHabboUser));

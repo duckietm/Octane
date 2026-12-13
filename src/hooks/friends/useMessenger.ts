@@ -22,6 +22,7 @@ import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import {
     GetConfigurationValue,
     getInstantMessageErrorTextKey,
+    getMessengerIconState,
     LocalizeText,
     localizeWithFallback,
     MessengerIconState,
@@ -31,15 +32,14 @@ import {
     PlaySound,
     SendMessageComposer,
     SoundNames,
-    selectMessages,
-    getMessengerIconState
+    selectMessages
 } from '../../api';
 import { useMessageEvent } from '../events';
 import { useNotificationActions } from '../notification';
 import { IResolvedTranslation, useTranslation } from '../translation';
-import { useMessengerHistory, useMessengerRealtime } from './messenger';
 import { FriendNotificationType } from './friendBarNotifications.helpers';
 import { useFriendBarNotificationsStore } from './friendBarNotificationsStore';
+import { useMessengerHistory, useMessengerRealtime } from './messenger';
 import { useFriends } from './useFriends';
 
 const useMessengerState = () => {

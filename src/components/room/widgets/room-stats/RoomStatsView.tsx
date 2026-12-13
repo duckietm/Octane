@@ -16,8 +16,10 @@ const RoomStatsReadout: FC = () => {
     const pingRef = useRef({ ms: -1, requestId: 0, sentAt: 0 });
     // Not part of the official readout: only there after `:directplanes`, to tell the two measurements apart.
     const planeMode = useRoomStatsStore((state) => state.planeMode);
-    const modes = planeMode ? `
-planes: ${planeMode}` : '';
+    const modes = planeMode
+        ? `
+planes: ${planeMode}`
+        : '';
 
     useMessageEvent<LatencyPingResponseEvent>(LatencyPingResponseEvent, (event) => {
         const ping = pingRef.current;

@@ -17,7 +17,9 @@ describe('WiredSliderSection number input', () => {
     afterEach(cleanup);
 
     const renderPulses = (onChange = vi.fn()) => {
-        render(<WiredSliderSection title="Time" value={4} min={1} max={120} toDisplay={PULSES_TO_SECONDS} fromDisplay={SECONDS_TO_PULSES} onChange={onChange} />);
+        render(
+            <WiredSliderSection title="Time" value={4} min={1} max={120} toDisplay={PULSES_TO_SECONDS} fromDisplay={SECONDS_TO_PULSES} onChange={onChange} />
+        );
 
         return { onChange, input: screen.getByRole('textbox') as HTMLInputElement };
     };

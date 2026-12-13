@@ -8,10 +8,10 @@ import {
 } from '@octane/renderer';
 import { FC, useEffect, useState } from 'react';
 import { BuildPurchasableClothingFigure, GetFurnitureDataForRoomObject, LocalizeText, SendMessageComposer } from '../../../../../api';
+import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../../api/handheld/handheldWindowFit';
 import { Button, Column, LayoutAvatarImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useRoom } from '../../../../../hooks';
-import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../../api/handheld/handheldWindowFit';
 import { useIsHandheld } from '../../../../../hooks/handheld/useHandheldLayout';
 import { HandheldPurchasableClothingConfirmView } from '../handheld/HandheldFurniConfirmViews';
 
@@ -91,7 +91,11 @@ export const PurchasableClothingConfirmView: FC<PurchasableClothingConfirmViewPr
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} className="octane-use-product-confirmation">
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+                className="octane-use-product-confirmation"
+            >
                 <OctaneCardHeaderView headerText={LocalizeText('useproduct.widget.title.bind_clothing')} onCloseClick={onClose} />
                 <OctaneCardContentView center>
                     <div className="octane-bind-clothing flex gap-2">

@@ -73,11 +73,26 @@ vi.mock('@octane/renderer', () => {
     class WiredSelectorDefinition extends Triggerable {}
     class WiredVariableDefinition extends Triggerable {}
 
-    return { Triggerable, WiredActionDefinition, TriggerDefinition, ConditionDefinition, WiredAddonDefinition, WiredSelectorDefinition, WiredVariableDefinition };
+    return {
+        Triggerable,
+        WiredActionDefinition,
+        TriggerDefinition,
+        ConditionDefinition,
+        WiredAddonDefinition,
+        WiredSelectorDefinition,
+        WiredVariableDefinition
+    };
 });
 
 import { ConditionDefinition, TriggerDefinition, WiredActionDefinition } from '@octane/renderer';
-import { pasteTriggerableData, removeFurniFromWiredPicks, resetTriggerableData, wiredClipboardKeyOf, withServerDefaultIntParams, withTriggerableData } from './WiredClipboard';
+import {
+    pasteTriggerableData,
+    removeFurniFromWiredPicks,
+    resetTriggerableData,
+    wiredClipboardKeyOf,
+    withServerDefaultIntParams,
+    withTriggerableData
+} from './WiredClipboard';
 
 const action = (code: number) => {
     const box = new (WiredActionDefinition as any)() as any;
@@ -136,7 +151,15 @@ describe('WiredClipboard', () => {
         box._userSourceTypes = [11];
         box._quantifierCode = 1;
         box._defaultIntParams = [10, 0, 1];
-        box._inputSourcesConf = { furniAllowed: [[0, 100], [0, 100]], userAllowed: [[0]], furniDefaults: [0, 100], userDefaults: [0] };
+        box._inputSourcesConf = {
+            furniAllowed: [
+                [0, 100],
+                [0, 100]
+            ],
+            userAllowed: [[0]],
+            furniDefaults: [0, 100],
+            userDefaults: [0]
+        };
 
         const fresh = resetTriggerableData(box) as any;
 

@@ -15,14 +15,26 @@ vi.mock('@octane/renderer', async (importOriginal) => {
     const stubs = new Map<string, unknown>();
     // Classes the shared mock leaves out: only their identity matters here.
     const stub = (name: string) => {
-        if (!stubs.has(name)) stubs.set(name, class { static readonly stubName = name; });
+        if (!stubs.has(name))
+            stubs.set(
+                name,
+                class {
+                    static readonly stubName = name;
+                }
+            );
         return stubs.get(name);
     };
-    return new Proxy(real, { get: (target, prop: string) => (prop in target || prop === 'then' ? target[prop] : stub(prop)), has: (_, prop) => prop !== 'then' });
+    return new Proxy(real, {
+        get: (target, prop: string) => (prop in target || prop === 'then' ? target[prop] : stub(prop)),
+        has: (_, prop) => prop !== 'then'
+    });
 });
 // The hook itself, without the shared host: one consumer is all this test needs.
-vi.mock('@/state/useSharedHook', () => ({ createSharedFieldsHook: (hook: () => unknown) => () => hook(),
-    useSharedHook: (hook: () => unknown) => hook(), registerSharedHook: () => {} }));
+vi.mock('@/state/useSharedHook', () => ({
+    createSharedFieldsHook: (hook: () => unknown) => () => hook(),
+    useSharedHook: (hook: () => unknown) => hook(),
+    registerSharedHook: () => {}
+}));
 vi.mock('../events', () => ({ useMessageEvent: on, useOctaneEvent: on }));
 vi.mock('../notification', () => ({ useNotificationActions: () => ({ simpleAlert: () => {}, showConfirm: () => {} }) }));
 vi.mock('../../api', async (importOriginal) => ({

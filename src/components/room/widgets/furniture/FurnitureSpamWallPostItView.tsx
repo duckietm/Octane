@@ -1,13 +1,13 @@
 import { CSSProperties, FC } from 'react';
 import { ColorUtils } from '../../../../api';
 import { DraggableWindow, DraggableWindowPosition } from '../../../../common';
-import { useFurnitureSpamWallPostItWidget } from '../../../../hooks';
 import { BaseButton } from '../../../../common/BaseButton';
+import { useFurnitureSpamWallPostItWidget } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsAAir.css';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
-import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { localizeWithFallback } from '../../../../api/utils/localizeWithFallback';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldStickieView } from './handheld/HandheldStickieView';
 
 // Must match PostItColor on the gameserver — YELLOW is the server-side default.
@@ -45,7 +45,12 @@ export const FurnitureSpamWallPostItView: FC<{}> = (props) => {
 
     return (
         <NativeTextTree>
-            <DraggableWindow handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} handleSelector=".drag-handler" windowPosition={DraggableWindowPosition.TOP_LEFT}>
+            <DraggableWindow
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+                handleSelector=".drag-handler"
+                windowPosition={DraggableWindowPosition.TOP_LEFT}
+            >
                 <div className="octane-stickie stickie-plain" style={{ '--stickie-color': getStickieColor(color) } as CSSProperties}>
                     <div className="flex items-center stickie-header drag-handler">
                         <div className="flex items-center grow! h-full">
@@ -54,7 +59,8 @@ export const FurnitureSpamWallPostItView: FC<{}> = (props) => {
                                     <BaseButton type="button" className="octane-stickie-image stickie-trash header-trash" onClick={onClose}></BaseButton>
                                     {STICKIE_COLORS.map((stickieColor) => {
                                         return (
-                                            <BaseButton type="button"
+                                            <BaseButton
+                                                type="button"
                                                 key={stickieColor}
                                                 className="stickie-color ms-1"
                                                 style={{ backgroundColor: ColorUtils.makeColorHex(stickieColor) }}

@@ -2,12 +2,12 @@ import { UpdateRoomFilterMessageComposer } from '@octane/renderer';
 import { FC, useState } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../../api';
 import { Button, Column, Flex, Grid, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
 import { useFilterWordsWidget, useNavigatorData } from '../../../../hooks';
 import { classNames, OctaneInput } from '../../../../layout';
-import { BaseButton } from '../../../../common/BaseButton';
 import '../../../../css/room/RoomWidgetsSweepAir.css';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldRoomFilterWordsView } from './HandheldRoomFilterWordsView';
 
@@ -72,7 +72,9 @@ export const RoomFilterWordsWidgetView: FC<{}> = (props) => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} uniqueKey="room-filter-words"
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                uniqueKey="room-filter-words"
                 isResizable={false}
                 className="octane-room-filter-words min-w-0 w-[min(340px,calc(100vw-16px))] max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]"
                 theme="primary-slim"
@@ -81,7 +83,9 @@ export const RoomFilterWordsWidgetView: FC<{}> = (props) => {
                 <OctaneCardContentView className="text-black">
                     <Grid className="flex items-center gap-2 justify-end">
                         <OctaneInput maxLength={MAX_WORD_LENGTH} type="text" value={word} onChange={(event) => onTyping(event.target.value)} />
-                        <Button variant="secondary" onClick={() => processAction(true)}>{LocalizeText('navigator.roomsettings.roomfilter.addword')}</Button>
+                        <Button variant="secondary" onClick={() => processAction(true)}>
+                            {LocalizeText('navigator.roomsettings.roomfilter.addword')}
+                        </Button>
                     </Grid>
                     <Column
                         className="min-h-[calc(1.5em+ .5rem+2px)] px-[.5rem] py-[.25rem] rounded-[.2rem] form-control-sm"
@@ -93,7 +97,9 @@ export const RoomFilterWordsWidgetView: FC<{}> = (props) => {
                             wordsFilter.length > 0 &&
                             wordsFilter.map((word, index) => {
                                 return (
-                                    <Flex component={BaseButton} type="button"
+                                    <Flex
+                                        component={BaseButton}
+                                        type="button"
                                         key={index}
                                         pointer
                                         alignItems="center"

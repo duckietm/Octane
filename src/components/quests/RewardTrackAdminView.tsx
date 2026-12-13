@@ -1,16 +1,23 @@
 import { Collapsible } from '@base-ui/react/collapsible';
 import { RewardTrackAdminPrize, RewardTrackAdminTask, RewardTrackAdminTrack } from '@octane/renderer';
 import { FC, ReactNode, useEffect, useMemo, useRef, useState } from 'react';
-import { localizeWithFallback, reorderRewardTrackEntries, RewardTrackFieldErrors, validateRewardTrackInput, validateRewardTrackPrizeInput, validateRewardTrackTaskInput } from '../../api';
+import {
+    localizeWithFallback,
+    RewardTrackFieldErrors,
+    reorderRewardTrackEntries,
+    validateRewardTrackInput,
+    validateRewardTrackPrizeInput,
+    validateRewardTrackTaskInput
+} from '../../api';
 import { Button, LayoutFurniIconImageView } from '../../common';
+import { BaseButton } from '../../common/BaseButton';
+import { Checkbox } from '../../common/Checkbox';
+import { NumberInput } from '../../common/NumberInput';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { Select } from '../../common/Select';
+import { Hint } from '../../common/Tooltip';
 import { RewardTrackAdminEntity, RewardTrackAdminPrizeInput, RewardTrackAdminTaskInput, RewardTrackAdminTrackInput, useRewardTrackAdmin } from '../../hooks';
 import { RewardTrackAdminModalView } from './RewardTrackAdminModalView';
-import { Checkbox } from '../../common/Checkbox';
-import { Select } from '../../common/Select';
-import { NumberInput } from '../../common/NumberInput';
-import { BaseButton } from '../../common/BaseButton';
-import { Hint } from '../../common/Tooltip';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 
 const text = (key: string, fallback: string) => localizeWithFallback(`reward_track.admin.${key}`, fallback);
 
@@ -36,7 +43,10 @@ export const localInputToUnix = (value: string): number => {
 export type RewardTrackAdminFilter = 'all' | 'active' | 'scheduled' | 'expired' | 'off';
 
 /** Where a track stands now: off, not started yet, over, or running. */
-export const getRewardTrackAdminState = (track: { enabled: boolean; startsAt: number; endsAt: number }, now = Math.floor(Date.now() / 1000)): Exclude<RewardTrackAdminFilter, 'all'> => {
+export const getRewardTrackAdminState = (
+    track: { enabled: boolean; startsAt: number; endsAt: number },
+    now = Math.floor(Date.now() / 1000)
+): Exclude<RewardTrackAdminFilter, 'all'> => {
     if (!track.enabled) return 'off';
     if (track.startsAt > 0 && track.startsAt > now) return 'scheduled';
     if (track.endsAt > 0 && track.endsAt <= now) return 'expired';
@@ -161,7 +171,13 @@ const BTN = ['octane-reward-track-admin-btn'];
 /** A delete button that asks once: the first click arms it, the second one deletes. */
 const DeleteButton: FC<{ armed: boolean; disabled?: boolean; onArm: () => void; onConfirm: () => void }> = ({ armed, disabled = false, onArm, onConfirm }) => (
     <NativeTextTree>
-        <Button variant={armed ? 'danger' : 'secondary'} classNames={BTN} disabled={disabled} onClick={armed ? onConfirm : onArm} data-testid={armed ? 'rt-admin-delete-confirm' : 'rt-admin-delete'}>
+        <Button
+            variant={armed ? 'danger' : 'secondary'}
+            classNames={BTN}
+            disabled={disabled}
+            onClick={armed ? onConfirm : onArm}
+            data-testid={armed ? 'rt-admin-delete-confirm' : 'rt-admin-delete'}
+        >
             {armed ? text('delete.confirm', 'Confirm') : text('delete', 'Delete')}
         </Button>
     </NativeTextTree>
@@ -186,7 +202,9 @@ const Toggle: FC<{ label: string; checked: boolean; onChange: (checked: boolean)
     </NativeTextTree>
 );
 
-const Tag: FC<{ kind?: 'premium' | 'off' | 'on' | 'info' | 'scheduled' | 'expired'; children: ReactNode }> = ({ kind = 'info', children }) => <span className={`octane-reward-track-admin-tag is-${kind}`}>{children}</span>;
+const Tag: FC<{ kind?: 'premium' | 'off' | 'on' | 'info' | 'scheduled' | 'expired'; children: ReactNode }> = ({ kind = 'info', children }) => (
+    <span className={`octane-reward-track-admin-tag is-${kind}`}>{children}</span>
+);
 
 const StateTag: FC<{ state: Exclude<RewardTrackAdminFilter, 'all'> }> = ({ state }) => {
     switch (state) {
@@ -223,7 +241,11 @@ const Panel: FC<{ title: ReactNode; summary?: ReactNode; actions?: ReactNode; ch
                 <header
                     className={`octane-reward-track-admin-panel-head${collapseKey ? ' is-toggle' : ''}`}
                     // The whole head folds the panel; the chevron is the Collapsible trigger, so its own click is not counted twice.
-                    onClick={collapseKey ? (event) => !(event.target as HTMLElement).closest('.octane-reward-track-admin-chevron') && setCollapsed((value) => !value) : undefined}
+                    onClick={
+                        collapseKey
+                            ? (event) => !(event.target as HTMLElement).closest('.octane-reward-track-admin-chevron') && setCollapsed((value) => !value)
+                            : undefined
+                    }
                 >
                     {collapseKey && (
                         <Collapsible.Trigger className="octane-reward-track-admin-chevron" data-testid={`rt-admin-collapse-${collapseKey}`}>
@@ -244,14 +266,22 @@ const Panel: FC<{ title: ReactNode; summary?: ReactNode; actions?: ReactNode; ch
     );
 };
 
-const SaveCancel: FC<{ disabled: boolean; errorCount: number; onSave: () => void; onCancel: () => void; before?: ReactNode }> = ({ disabled, errorCount, onSave, onCancel, before = null }) => (
+const SaveCancel: FC<{ disabled: boolean; errorCount: number; onSave: () => void; onCancel: () => void; before?: ReactNode }> = ({
+    disabled,
+    errorCount,
+    onSave,
+    onCancel,
+    before = null
+}) => (
     <NativeTextTree>
         <div className="octane-reward-track-admin-actions">
             {before}
             <span className="octane-reward-track-admin-spacer" />
             {errorCount > 0 && (
                 <span className="octane-reward-track-admin-form-problems" data-testid="rt-admin-form-problems">
-                    {errorCount === 1 ? text('form.problem', '1 field to fix') : text('form.problems', '%count% fields to fix').replace('%count%', String(errorCount))}
+                    {errorCount === 1
+                        ? text('form.problem', '1 field to fix')
+                        : text('form.problems', '%count% fields to fix').replace('%count%', String(errorCount))}
                 </span>
             )}
             <Button variant="success" classNames={BTN} disabled={disabled || errorCount > 0} onClick={() => !disabled && errorCount === 0 && onSave()}>
@@ -269,12 +299,12 @@ const hasErrors = (errors: RewardTrackFieldErrors) => Object.keys(errors).length
 const FURNI_SEARCH_DELAY_MS = 300;
 
 /** The furni picker of the prize form: a debounced search on the server, the matches with their icon. */
-const FurniPicker: FC<{ value: string; results: { query: string; matches: { name: string; spriteId: number; typeCode: string }[] } | null; onSearch: (query: string) => void; onPick: (name: string) => void }> = ({
-    value,
-    results,
-    onSearch,
-    onPick
-}) => {
+const FurniPicker: FC<{
+    value: string;
+    results: { query: string; matches: { name: string; spriteId: number; typeCode: string }[] } | null;
+    onSearch: (query: string) => void;
+    onPick: (name: string) => void;
+}> = ({ value, results, onSearch, onPick }) => {
     const [query, setQuery] = useState(value);
     const timer = useRef<ReturnType<typeof setTimeout>>(null);
 
@@ -295,18 +325,35 @@ const FurniPicker: FC<{ value: string; results: { query: string; matches: { name
     return (
         <NativeTextTree>
             <div className="octane-reward-track-admin-furni-picker" data-testid="rt-admin-furni-picker">
-                <input value={query} placeholder={text('furni.search', 'Search a furni by name...')} onChange={(e) => change(e.target.value)} data-testid="rt-admin-furni-query" />
+                <input
+                    value={query}
+                    placeholder={text('furni.search', 'Search a furni by name...')}
+                    onChange={(e) => change(e.target.value)}
+                    data-testid="rt-admin-furni-query"
+                />
                 {matches.length > 0 && (
                     <div className="octane-reward-track-admin-furni-results">
                         {matches.map((match) => (
-                            <BaseButton key={match.name} type="button" className={`octane-reward-track-admin-furni-match${match.name === value ? ' is-picked' : ''}`} onClick={() => onPick(match.name)} data-testid="rt-admin-furni-match">
-                                <LayoutFurniIconImageView productType={match.typeCode} productClassId={match.spriteId} className="octane-reward-track-admin-furni-icon" />
+                            <BaseButton
+                                key={match.name}
+                                type="button"
+                                className={`octane-reward-track-admin-furni-match${match.name === value ? ' is-picked' : ''}`}
+                                onClick={() => onPick(match.name)}
+                                data-testid="rt-admin-furni-match"
+                            >
+                                <LayoutFurniIconImageView
+                                    productType={match.typeCode}
+                                    productClassId={match.spriteId}
+                                    className="octane-reward-track-admin-furni-icon"
+                                />
                                 <span>{match.name}</span>
                             </BaseButton>
                         ))}
                     </div>
                 )}
-                {results && results.query === query.trim() && !matches.length && query.trim().length >= 2 && <span className="octane-reward-track-admin-muted">{text('furni.none', 'No furni with that name.')}</span>}
+                {results && results.query === query.trim() && !matches.length && query.trim().length >= 2 && (
+                    <span className="octane-reward-track-admin-muted">{text('furni.none', 'No furni with that name.')}</span>
+                )}
             </div>
         </NativeTextTree>
     );
@@ -459,7 +506,12 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                     >
                         <div className="octane-reward-track-admin-filters" data-testid="rt-admin-filters">
                             {FILTERS.map((entry) => (
-                                <BaseButton key={entry} type="button" className={`octane-reward-track-admin-filter${filter === entry ? ' is-active' : ''}`} onClick={() => setFilter(entry)}>
+                                <BaseButton
+                                    key={entry}
+                                    type="button"
+                                    className={`octane-reward-track-admin-filter${filter === entry ? ' is-active' : ''}`}
+                                    onClick={() => setFilter(entry)}
+                                >
                                     {text(`filter.${entry}`, entry)}
                                 </BaseButton>
                             ))}
@@ -467,7 +519,9 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                         <div className="octane-reward-track-admin-track-list">
                             {!loaded && <span className="octane-reward-track-admin-muted">{text('loading', 'Loading...')}</span>}
                             {loaded && !tracks.length && <span className="octane-reward-track-admin-muted">{text('empty', 'No reward track yet.')}</span>}
-                            {loaded && tracks.length > 0 && !visibleTracks.length && <span className="octane-reward-track-admin-muted">{text('filter.empty', 'No track in this state.')}</span>}
+                            {loaded && tracks.length > 0 && !visibleTracks.length && (
+                                <span className="octane-reward-track-admin-muted">{text('filter.empty', 'No track in this state.')}</span>
+                            )}
                             {visibleTracks.map((track) => (
                                 <BaseButton
                                     key={track.id}
@@ -478,7 +532,9 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                 >
                                     <span className="octane-reward-track-admin-track-swatch" data-theme={track.theme} />
                                     <span className="octane-reward-track-admin-track-texts">
-                                        <span className="octane-reward-track-admin-track-id">{track.texts?.name ? `${track.texts.name} (${track.id})` : track.id}</span>
+                                        <span className="octane-reward-track-admin-track-id">
+                                            {track.texts?.name ? `${track.texts.name} (${track.id})` : track.id}
+                                        </span>
                                         <span className="octane-reward-track-admin-muted">
                                             {track.tasks.length} {text('tasks.short', 'tasks')} · {track.prizes.length} {text('prizes.short', 'prizes')}
                                         </span>
@@ -492,14 +548,23 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                     <div className="octane-reward-track-admin-detail">
                         {trackForm && (
                             <RewardTrackAdminModalView
-                                title={duplicateFrom ? `${text('track.duplicate', 'Duplicate track')} · ${duplicateFrom.id}` : isNewTrack ? text('track.create', 'New track') : `${text('track.edit', 'Edit track')} · ${trackForm.id}`}
+                                title={
+                                    duplicateFrom
+                                        ? `${text('track.duplicate', 'Duplicate track')} · ${duplicateFrom.id}`
+                                        : isNewTrack
+                                          ? text('track.create', 'New track')
+                                          : `${text('track.edit', 'Edit track')} · ${trackForm.id}`
+                                }
                                 width={620}
                                 onClose={() => openTrackForm(null)}
                             >
                                 <div className="octane-reward-track-admin-form" data-testid="rt-admin-track-form">
                                     {duplicateFrom && (
                                         <span className="octane-reward-track-admin-note">
-                                            {text('track.duplicate.note', 'The %count% tasks, %prizes% prizes and the texts of %source% are copied under the new id.')
+                                            {text(
+                                                'track.duplicate.note',
+                                                'The %count% tasks, %prizes% prizes and the texts of %source% are copied under the new id.'
+                                            )
                                                 .replace('%count%', String(duplicateFrom.tasks.length))
                                                 .replace('%prizes%', String(duplicateFrom.prizes.length))
                                                 .replace('%source%', duplicateFrom.id)}
@@ -507,45 +572,96 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                     )}
                                     <div className="octane-reward-track-admin-grid is-3">
                                         <Field label={text('track.id', 'Id')} error={trackErrors.id}>
-                                            <input value={trackForm.id} maxLength={64} placeholder="season_1" disabled={!isNewTrack} onChange={(e) => setTrackForm({ ...trackForm, id: e.target.value })} />
+                                            <input
+                                                value={trackForm.id}
+                                                maxLength={64}
+                                                placeholder="season_1"
+                                                disabled={!isNewTrack}
+                                                onChange={(e) => setTrackForm({ ...trackForm, id: e.target.value })}
+                                            />
                                         </Field>
                                         <Field label={text('track.theme', 'Theme')} error={trackErrors.theme}>
-                                            <input value={trackForm.theme} maxLength={64} placeholder="blue" onChange={(e) => setTrackForm({ ...trackForm, theme: e.target.value })} />
+                                            <input
+                                                value={trackForm.theme}
+                                                maxLength={64}
+                                                placeholder="blue"
+                                                onChange={(e) => setTrackForm({ ...trackForm, theme: e.target.value })}
+                                            />
                                         </Field>
                                         <Field label={text('sort', 'Sort order')}>
-                                            <NumberInput value={trackForm.sortOrder} onChange={(e) => setTrackForm({ ...trackForm, sortOrder: toInt(e.target.value) })} />
+                                            <NumberInput
+                                                value={trackForm.sortOrder}
+                                                onChange={(e) => setTrackForm({ ...trackForm, sortOrder: toInt(e.target.value) })}
+                                            />
                                         </Field>
                                         <Field label={text('track.starts', 'Starts')}>
-                                            <input type="datetime-local" value={unixToLocalInput(trackForm.startsAt)} onChange={(e) => setTrackForm({ ...trackForm, startsAt: localInputToUnix(e.target.value) })} />
+                                            <input
+                                                type="datetime-local"
+                                                value={unixToLocalInput(trackForm.startsAt)}
+                                                onChange={(e) => setTrackForm({ ...trackForm, startsAt: localInputToUnix(e.target.value) })}
+                                            />
                                         </Field>
                                         <Field label={text('track.ends', 'Ends')} error={trackErrors.endsAt}>
-                                            <input type="datetime-local" value={unixToLocalInput(trackForm.endsAt)} onChange={(e) => setTrackForm({ ...trackForm, endsAt: localInputToUnix(e.target.value) })} />
+                                            <input
+                                                type="datetime-local"
+                                                value={unixToLocalInput(trackForm.endsAt)}
+                                                onChange={(e) => setTrackForm({ ...trackForm, endsAt: localInputToUnix(e.target.value) })}
+                                            />
                                         </Field>
                                     </div>
                                     <div className="octane-reward-track-admin-toggles">
-                                        <Toggle label={text('track.enabled', 'Enabled: the hotel shows it')} checked={trackForm.enabled} onChange={(enabled) => setTrackForm({ ...trackForm, enabled })} />
-                                        <Toggle label={text('track.premium', 'Premium pass on sale')} checked={trackForm.hasPremium} onChange={(hasPremium) => setTrackForm({ ...trackForm, hasPremium })} />
+                                        <Toggle
+                                            label={text('track.enabled', 'Enabled: the hotel shows it')}
+                                            checked={trackForm.enabled}
+                                            onChange={(enabled) => setTrackForm({ ...trackForm, enabled })}
+                                        />
+                                        <Toggle
+                                            label={text('track.premium', 'Premium pass on sale')}
+                                            checked={trackForm.hasPremium}
+                                            onChange={(hasPremium) => setTrackForm({ ...trackForm, hasPremium })}
+                                        />
                                     </div>
                                     {trackForm.hasPremium && (
                                         <>
                                             <div className="octane-reward-track-admin-subtitle">{text('track.premium.section', 'Premium pass')}</div>
                                             <div className="octane-reward-track-admin-grid">
                                                 <Field label={text('track.boost', 'Task points boost (%)')} error={trackErrors.premiumBoostPercent}>
-                                                    <NumberInput min={0} value={trackForm.premiumBoostPercent} onChange={(e) => setTrackForm({ ...trackForm, premiumBoostPercent: toInt(e.target.value) })} />
+                                                    <NumberInput
+                                                        min={0}
+                                                        value={trackForm.premiumBoostPercent}
+                                                        onChange={(e) => setTrackForm({ ...trackForm, premiumBoostPercent: toInt(e.target.value) })}
+                                                    />
                                                 </Field>
                                                 <Field label={text('track.instant', 'Instant points')} error={trackErrors.premiumInstantPoints}>
-                                                    <NumberInput min={0} value={trackForm.premiumInstantPoints} onChange={(e) => setTrackForm({ ...trackForm, premiumInstantPoints: toInt(e.target.value) })} />
+                                                    <NumberInput
+                                                        min={0}
+                                                        value={trackForm.premiumInstantPoints}
+                                                        onChange={(e) => setTrackForm({ ...trackForm, premiumInstantPoints: toInt(e.target.value) })}
+                                                    />
                                                 </Field>
                                                 <Field label={text('track.diamonds', 'Cost in diamonds')} error={trackErrors.premiumCostDiamonds}>
-                                                    <NumberInput min={0} value={trackForm.premiumCostDiamonds} onChange={(e) => setTrackForm({ ...trackForm, premiumCostDiamonds: toInt(e.target.value) })} />
+                                                    <NumberInput
+                                                        min={0}
+                                                        value={trackForm.premiumCostDiamonds}
+                                                        onChange={(e) => setTrackForm({ ...trackForm, premiumCostDiamonds: toInt(e.target.value) })}
+                                                    />
                                                 </Field>
                                                 <Field label={text('track.credits', 'Cost in credits')} error={trackErrors.premiumCostCredits}>
-                                                    <NumberInput min={0} value={trackForm.premiumCostCredits} onChange={(e) => setTrackForm({ ...trackForm, premiumCostCredits: toInt(e.target.value) })} />
+                                                    <NumberInput
+                                                        min={0}
+                                                        value={trackForm.premiumCostCredits}
+                                                        onChange={(e) => setTrackForm({ ...trackForm, premiumCostCredits: toInt(e.target.value) })}
+                                                    />
                                                 </Field>
                                             </div>
                                         </>
                                     )}
-                                    <SaveCancel disabled={pending} errorCount={hasErrors(trackErrors)} onSave={submitTrack} onCancel={() => openTrackForm(null)} />
+                                    <SaveCancel
+                                        disabled={pending}
+                                        errorCount={hasErrors(trackErrors)}
+                                        onSave={submitTrack}
+                                        onCancel={() => openTrackForm(null)}
+                                    />
                                 </div>
                             </RewardTrackAdminModalView>
                         )}
@@ -558,14 +674,34 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                     actions={
                                         <>
                                             {onPreview && (
-                                                <Button variant="secondary" classNames={BTN} onClick={() => onPreview(selectedTrack.id)} data-testid="rt-admin-preview">
+                                                <Button
+                                                    variant="secondary"
+                                                    classNames={BTN}
+                                                    onClick={() => onPreview(selectedTrack.id)}
+                                                    data-testid="rt-admin-preview"
+                                                >
                                                     {text('preview', 'Preview')}
                                                 </Button>
                                             )}
-                                            <Button variant="secondary" classNames={BTN} onClick={() => openTrackForm({ ...trackToInput(selectedTrack), id: `${selectedTrack.id}_copy`, enabled: false }, selectedTrack)} data-testid="rt-admin-duplicate-track">
+                                            <Button
+                                                variant="secondary"
+                                                classNames={BTN}
+                                                onClick={() =>
+                                                    openTrackForm(
+                                                        { ...trackToInput(selectedTrack), id: `${selectedTrack.id}_copy`, enabled: false },
+                                                        selectedTrack
+                                                    )
+                                                }
+                                                data-testid="rt-admin-duplicate-track"
+                                            >
                                                 {text('duplicate', 'Duplicate')}
                                             </Button>
-                                            <Button variant="secondary" classNames={BTN} onClick={() => setTextsForm({ ...(selectedTrack.texts ?? {}) })} data-testid="rt-admin-texts">
+                                            <Button
+                                                variant="secondary"
+                                                classNames={BTN}
+                                                onClick={() => setTextsForm({ ...(selectedTrack.texts ?? {}) })}
+                                                data-testid="rt-admin-texts"
+                                            >
                                                 {text('texts', 'Texts')} ({filledTexts}/{textKeys.length})
                                             </Button>
                                             <Button variant="primary" classNames={BTN} onClick={() => openTrackForm(trackToInput(selectedTrack))}>
@@ -598,8 +734,9 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                         </span>
                                         {selectedTrack.hasPremium ? (
                                             <span>
-                                                <Tag kind="premium">{text('premium', 'premium')}</Tag> ×{(selectedTrack.premiumBoostPercent / 100).toFixed(2)} · +{selectedTrack.premiumInstantPoints} {text('prize.points', 'pts')} ·{' '}
-                                                {selectedTrack.premiumCostDiamonds} {text('diamonds', 'diamonds')}
+                                                <Tag kind="premium">{text('premium', 'premium')}</Tag> ×{(selectedTrack.premiumBoostPercent / 100).toFixed(2)} ·
+                                                +{selectedTrack.premiumInstantPoints} {text('prize.points', 'pts')} · {selectedTrack.premiumCostDiamonds}{' '}
+                                                {text('diamonds', 'diamonds')}
                                                 {selectedTrack.premiumCostCredits > 0 && ` / ${selectedTrack.premiumCostCredits} ${text('credits', 'credits')}`}
                                             </span>
                                         ) : (
@@ -609,10 +746,17 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                 </Panel>
 
                                 {textsForm && (
-                                    <RewardTrackAdminModalView title={`${text('texts.edit', 'Texts')} · ${selectedTrack.id}`} width={640} onClose={() => setTextsForm(null)}>
+                                    <RewardTrackAdminModalView
+                                        title={`${text('texts.edit', 'Texts')} · ${selectedTrack.id}`}
+                                        width={640}
+                                        onClose={() => setTextsForm(null)}
+                                    >
                                         <div className="octane-reward-track-admin-form" data-testid="rt-admin-texts-form">
                                             <span className="octane-reward-track-admin-note">
-                                                {text('texts.note', 'What players read in the window. An empty field falls back to the client texts (reward_track.%track%.*).').replace('%track%', selectedTrack.id)}
+                                                {text(
+                                                    'texts.note',
+                                                    'What players read in the window. An empty field falls back to the client texts (reward_track.%track%.*).'
+                                                ).replace('%track%', selectedTrack.id)}
                                             </span>
                                             <div className="octane-reward-track-admin-text-rows">
                                                 {textKeys.map(({ key, label }) => (
@@ -620,7 +764,12 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                                         <span className="octane-reward-track-admin-label" title={`reward_track.${selectedTrack.id}.${key}`}>
                                                             {label}
                                                         </span>
-                                                        <input value={textsForm[key] ?? ''} maxLength={1000} data-testid={`rt-admin-text-${key}`} onChange={(e) => setTextsForm({ ...textsForm, [key]: e.target.value })} />
+                                                        <input
+                                                            value={textsForm[key] ?? ''}
+                                                            maxLength={1000}
+                                                            data-testid={`rt-admin-text-${key}`}
+                                                            onChange={(e) => setTextsForm({ ...textsForm, [key]: e.target.value })}
+                                                        />
                                                     </label>
                                                 ))}
                                             </div>
@@ -634,7 +783,11 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                     title={`${text('tasks', 'Tasks')} (${selectedTrack.tasks.length})`}
                                     summary={selectedTrack.tasks.map((task) => task.id).join(' · ')}
                                     actions={
-                                        <Button variant="primary" classNames={BTN} onClick={() => setTaskForm(emptyTask(selectedTrack.id, actionTypes[0] ?? '', nextSortOrder(selectedTrack.tasks)))}>
+                                        <Button
+                                            variant="primary"
+                                            classNames={BTN}
+                                            onClick={() => setTaskForm(emptyTask(selectedTrack.id, actionTypes[0] ?? '', nextSortOrder(selectedTrack.tasks)))}
+                                        >
                                             {text('task.new', 'New task')}
                                         </Button>
                                     }
@@ -654,22 +807,39 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                                 {selectedTrack.tasks.map((task, index) => (
                                                     <tr key={task.id} data-testid="rt-admin-task-row">
                                                         <td className="octane-reward-track-admin-order">
-                                                            <Hint content={text('move.up', 'Move up')}><BaseButton aria-label={text('move.up', 'Move up')} type="button" className="octane-reward-track-admin-arrow" disabled={pending || index === 0} data-testid="rt-admin-task-up" onClick={() => moveTask(index, -1)}>
-                                                                ▲
-                                                            </BaseButton></Hint>
-                                                            <Hint content={text('move.down', 'Move down')}><BaseButton aria-label={text('move.down', 'Move down')}
-                                                                type="button"
-                                                                className="octane-reward-track-admin-arrow"
-                                                                disabled={pending || index === selectedTrack.tasks.length - 1}
-                                                                data-testid="rt-admin-task-down"
-                                                                onClick={() => moveTask(index, 1)}
-                                                            >
-                                                                ▼
-                                                            </BaseButton></Hint>
+                                                            <Hint content={text('move.up', 'Move up')}>
+                                                                <BaseButton
+                                                                    aria-label={text('move.up', 'Move up')}
+                                                                    type="button"
+                                                                    className="octane-reward-track-admin-arrow"
+                                                                    disabled={pending || index === 0}
+                                                                    data-testid="rt-admin-task-up"
+                                                                    onClick={() => moveTask(index, -1)}
+                                                                >
+                                                                    ▲
+                                                                </BaseButton>
+                                                            </Hint>
+                                                            <Hint content={text('move.down', 'Move down')}>
+                                                                <BaseButton
+                                                                    aria-label={text('move.down', 'Move down')}
+                                                                    type="button"
+                                                                    className="octane-reward-track-admin-arrow"
+                                                                    disabled={pending || index === selectedTrack.tasks.length - 1}
+                                                                    data-testid="rt-admin-task-down"
+                                                                    onClick={() => moveTask(index, 1)}
+                                                                >
+                                                                    ▼
+                                                                </BaseButton>
+                                                            </Hint>
                                                         </td>
                                                         <td>
                                                             <b>{task.id}</b>
-                                                            {selectedTrack.texts?.[`task.${task.id}.name`] && <span className="octane-reward-track-admin-muted"> {selectedTrack.texts[`task.${task.id}.name`]}</span>}
+                                                            {selectedTrack.texts?.[`task.${task.id}.name`] && (
+                                                                <span className="octane-reward-track-admin-muted">
+                                                                    {' '}
+                                                                    {selectedTrack.texts[`task.${task.id}.name`]}
+                                                                </span>
+                                                            )}
                                                             {task.premium && <Tag kind="premium">{text('premium', 'premium')}</Tag>}
                                                         </td>
                                                         <td>
@@ -678,13 +848,20 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                                         </td>
                                                         <td className="octane-reward-track-admin-chips">
                                                             {task.levels.map((level, levelIndex) => (
-                                                                <span key={levelIndex} className={`octane-reward-track-admin-chip${level.premium ? ' is-premium' : ''}`}>
+                                                                <span
+                                                                    key={levelIndex}
+                                                                    className={`octane-reward-track-admin-chip${level.premium ? ' is-premium' : ''}`}
+                                                                >
                                                                     {level.requiredCount} → {level.pointsReward}
                                                                 </span>
                                                             ))}
                                                         </td>
                                                         <td className="octane-reward-track-admin-row-actions">
-                                                            <Button variant="secondary" classNames={BTN} onClick={() => setTaskForm(taskToInput(selectedTrack.id, task))}>
+                                                            <Button
+                                                                variant="secondary"
+                                                                classNames={BTN}
+                                                                onClick={() => setTaskForm(taskToInput(selectedTrack.id, task))}
+                                                            >
                                                                 {text('edit', 'Edit')}
                                                             </Button>
                                                             <DeleteButton
@@ -703,17 +880,29 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
 
                                 {taskForm && (
                                     <RewardTrackAdminModalView
-                                        title={taskForm.id && selectedTrack.tasks.some((task) => task.id === taskForm.id) ? `${text('task.edit', 'Edit task')} · ${taskForm.id}` : text('task.create', 'New task')}
+                                        title={
+                                            taskForm.id && selectedTrack.tasks.some((task) => task.id === taskForm.id)
+                                                ? `${text('task.edit', 'Edit task')} · ${taskForm.id}`
+                                                : text('task.create', 'New task')
+                                        }
                                         width={620}
                                         onClose={() => setTaskForm(null)}
                                     >
                                         <div className="octane-reward-track-admin-form" data-testid="rt-admin-task-form">
                                             <div className="octane-reward-track-admin-grid">
                                                 <Field label={text('task.id', 'Id')} error={taskErrors.id}>
-                                                    <input value={taskForm.id} maxLength={64} placeholder="talk" onChange={(e) => setTaskForm({ ...taskForm, id: e.target.value })} />
+                                                    <input
+                                                        value={taskForm.id}
+                                                        maxLength={64}
+                                                        placeholder="talk"
+                                                        onChange={(e) => setTaskForm({ ...taskForm, id: e.target.value })}
+                                                    />
                                                 </Field>
                                                 <Field label={text('task.action', 'Action')} error={taskErrors.actionType}>
-                                                    <Select value={taskForm.actionType} onChange={(e) => setTaskForm({ ...taskForm, actionType: e.target.value })}>
+                                                    <Select
+                                                        value={taskForm.actionType}
+                                                        onChange={(e) => setTaskForm({ ...taskForm, actionType: e.target.value })}
+                                                    >
                                                         {actionTypes.map((actionType) => (
                                                             <option key={actionType} value={actionType}>
                                                                 {actionType}
@@ -722,14 +911,25 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                                     </Select>
                                                 </Field>
                                                 <Field label={text('task.parameter', 'Parameter')} error={taskErrors.parameter}>
-                                                    <input value={taskForm.parameter} maxLength={255} onChange={(e) => setTaskForm({ ...taskForm, parameter: e.target.value })} />
+                                                    <input
+                                                        value={taskForm.parameter}
+                                                        maxLength={255}
+                                                        onChange={(e) => setTaskForm({ ...taskForm, parameter: e.target.value })}
+                                                    />
                                                 </Field>
                                                 <Field label={text('sort', 'Sort order')}>
-                                                    <NumberInput value={taskForm.sortOrder} onChange={(e) => setTaskForm({ ...taskForm, sortOrder: toInt(e.target.value) })} />
+                                                    <NumberInput
+                                                        value={taskForm.sortOrder}
+                                                        onChange={(e) => setTaskForm({ ...taskForm, sortOrder: toInt(e.target.value) })}
+                                                    />
                                                 </Field>
                                             </div>
                                             <div className="octane-reward-track-admin-toggles">
-                                                <Toggle label={text('task.premium', 'Premium pass holders only')} checked={taskForm.premium} onChange={(premium) => setTaskForm({ ...taskForm, premium })} />
+                                                <Toggle
+                                                    label={text('task.premium', 'Premium pass holders only')}
+                                                    checked={taskForm.premium}
+                                                    onChange={(premium) => setTaskForm({ ...taskForm, premium })}
+                                                />
                                             </div>
                                             <div className="octane-reward-track-admin-subtitle">
                                                 {text('task.levels.section', 'Levels')}
@@ -750,22 +950,46 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                                         <tr key={index} data-testid="rt-admin-level-row">
                                                             <td className="octane-reward-track-admin-muted">{index + 1}</td>
                                                             <td>
-                                                                <NumberInput min={1} value={level.requiredCount} aria-invalid={!!taskErrors[`level.${index}.requiredCount`]} title={taskErrors[`level.${index}.requiredCount`]} onChange={(e) => updateLevel(index, { requiredCount: toInt(e.target.value, 1) })} />
-                                                                {taskErrors[`level.${index}.requiredCount`] && <span className="octane-reward-track-admin-field-error">{taskErrors[`level.${index}.requiredCount`]}</span>}
+                                                                <NumberInput
+                                                                    min={1}
+                                                                    value={level.requiredCount}
+                                                                    aria-invalid={!!taskErrors[`level.${index}.requiredCount`]}
+                                                                    title={taskErrors[`level.${index}.requiredCount`]}
+                                                                    onChange={(e) => updateLevel(index, { requiredCount: toInt(e.target.value, 1) })}
+                                                                />
+                                                                {taskErrors[`level.${index}.requiredCount`] && (
+                                                                    <span className="octane-reward-track-admin-field-error">
+                                                                        {taskErrors[`level.${index}.requiredCount`]}
+                                                                    </span>
+                                                                )}
                                                             </td>
                                                             <td>
-                                                                <NumberInput min={0} value={level.pointsReward} aria-invalid={!!taskErrors[`level.${index}.pointsReward`]} onChange={(e) => updateLevel(index, { pointsReward: toInt(e.target.value) })} />
-                                                                {taskErrors[`level.${index}.pointsReward`] && <span className="octane-reward-track-admin-field-error">{taskErrors[`level.${index}.pointsReward`]}</span>}
+                                                                <NumberInput
+                                                                    min={0}
+                                                                    value={level.pointsReward}
+                                                                    aria-invalid={!!taskErrors[`level.${index}.pointsReward`]}
+                                                                    onChange={(e) => updateLevel(index, { pointsReward: toInt(e.target.value) })}
+                                                                />
+                                                                {taskErrors[`level.${index}.pointsReward`] && (
+                                                                    <span className="octane-reward-track-admin-field-error">
+                                                                        {taskErrors[`level.${index}.pointsReward`]}
+                                                                    </span>
+                                                                )}
                                                             </td>
                                                             <td>
-                                                                <Checkbox checked={level.premium} onCheckedChange={(nextChecked) => updateLevel(index, { premium: nextChecked })} />
+                                                                <Checkbox
+                                                                    checked={level.premium}
+                                                                    onCheckedChange={(nextChecked) => updateLevel(index, { premium: nextChecked })}
+                                                                />
                                                             </td>
                                                             <td className="octane-reward-track-admin-row-actions">
                                                                 <Button
                                                                     variant="secondary"
                                                                     classNames={BTN}
                                                                     disabled={taskForm.levels.length <= 1}
-                                                                    onClick={() => setTaskForm({ ...taskForm, levels: taskForm.levels.filter((_, i) => i !== index) })}
+                                                                    onClick={() =>
+                                                                        setTaskForm({ ...taskForm, levels: taskForm.levels.filter((_, i) => i !== index) })
+                                                                    }
                                                                 >
                                                                     {text('level.remove', 'Remove')}
                                                                 </Button>
@@ -786,7 +1010,17 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                                         onClick={() => {
                                                             const last = taskForm.levels[taskForm.levels.length - 1];
 
-                                                            setTaskForm({ ...taskForm, levels: [...taskForm.levels, { requiredCount: (last?.requiredCount ?? 0) + 1, pointsReward: last?.pointsReward ?? 10, premium: false }] });
+                                                            setTaskForm({
+                                                                ...taskForm,
+                                                                levels: [
+                                                                    ...taskForm.levels,
+                                                                    {
+                                                                        requiredCount: (last?.requiredCount ?? 0) + 1,
+                                                                        pointsReward: last?.pointsReward ?? 10,
+                                                                        premium: false
+                                                                    }
+                                                                ]
+                                                            });
                                                         }}
                                                     >
                                                         {text('level.add', 'Add level')}
@@ -802,7 +1036,13 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                     title={`${text('prizes', 'Prizes')} (${selectedTrack.prizes.length})`}
                                     summary={`${selectedTrack.prizes.filter((prize) => !prize.premium).length} ${text('free', 'free')} · ${selectedTrack.prizes.filter((prize) => prize.premium).length} ${text('premium', 'premium')}`}
                                     actions={
-                                        <Button variant="primary" classNames={BTN} onClick={() => setPrizeForm(emptyPrize(selectedTrack.id, rewardTypes[0] ?? '', nextSortOrder(selectedTrack.prizes)))}>
+                                        <Button
+                                            variant="primary"
+                                            classNames={BTN}
+                                            onClick={() =>
+                                                setPrizeForm(emptyPrize(selectedTrack.id, rewardTypes[0] ?? '', nextSortOrder(selectedTrack.prizes)))
+                                            }
+                                        >
                                             {text('prize.new', 'New prize')}
                                         </Button>
                                     }
@@ -828,15 +1068,33 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                                         <td>{prize.requiredPoints}</td>
                                                         <td>
                                                             {prize.rewardAmount} {prize.rewardType}
-                                                            {prize.extraParams && <span className="octane-reward-track-admin-muted"> ({prize.extraParams})</span>}
+                                                            {prize.extraParams && (
+                                                                <span className="octane-reward-track-admin-muted"> ({prize.extraParams})</span>
+                                                            )}
                                                         </td>
-                                                        <td>{prize.premium ? <Tag kind="premium">{text('premium', 'premium')}</Tag> : <Tag>{text('free', 'free')}</Tag>}</td>
+                                                        <td>
+                                                            {prize.premium ? (
+                                                                <Tag kind="premium">{text('premium', 'premium')}</Tag>
+                                                            ) : (
+                                                                <Tag>{text('free', 'free')}</Tag>
+                                                            )}
+                                                        </td>
                                                         <td data-testid="rt-admin-prize-claimed">{prize.claimedCount ?? 0}</td>
                                                         <td className="octane-reward-track-admin-row-actions">
-                                                            <Button variant="secondary" classNames={BTN} title={text('prize.twin.title', 'A copy on the other row, 20 points apart')} onClick={() => setPrizeForm(prizeTwin(selectedTrack.id, prize))} data-testid="rt-admin-prize-twin">
+                                                            <Button
+                                                                variant="secondary"
+                                                                classNames={BTN}
+                                                                title={text('prize.twin.title', 'A copy on the other row, 20 points apart')}
+                                                                onClick={() => setPrizeForm(prizeTwin(selectedTrack.id, prize))}
+                                                                data-testid="rt-admin-prize-twin"
+                                                            >
                                                                 {text('prize.twin', 'Twin')}
                                                             </Button>
-                                                            <Button variant="secondary" classNames={BTN} onClick={() => setPrizeForm(prizeToInput(selectedTrack.id, prize))}>
+                                                            <Button
+                                                                variant="secondary"
+                                                                classNames={BTN}
+                                                                onClick={() => setPrizeForm(prizeToInput(selectedTrack.id, prize))}
+                                                            >
                                                                 {text('edit', 'Edit')}
                                                             </Button>
                                                             <DeleteButton
@@ -855,20 +1113,36 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
 
                                 {prizeForm && (
                                     <RewardTrackAdminModalView
-                                        title={prizeForm.id && selectedTrack.prizes.some((prize) => prize.id === prizeForm.id) ? `${text('prize.edit', 'Edit prize')} · ${prizeForm.id}` : text('prize.create', 'New prize')}
+                                        title={
+                                            prizeForm.id && selectedTrack.prizes.some((prize) => prize.id === prizeForm.id)
+                                                ? `${text('prize.edit', 'Edit prize')} · ${prizeForm.id}`
+                                                : text('prize.create', 'New prize')
+                                        }
                                         width={620}
                                         onClose={() => setPrizeForm(null)}
                                     >
                                         <div className="octane-reward-track-admin-form" data-testid="rt-admin-prize-form">
                                             <div className="octane-reward-track-admin-grid">
                                                 <Field label={text('prize.id', 'Id')} error={prizeErrors.id}>
-                                                    <input value={prizeForm.id} maxLength={64} placeholder="p1" onChange={(e) => setPrizeForm({ ...prizeForm, id: e.target.value })} />
+                                                    <input
+                                                        value={prizeForm.id}
+                                                        maxLength={64}
+                                                        placeholder="p1"
+                                                        onChange={(e) => setPrizeForm({ ...prizeForm, id: e.target.value })}
+                                                    />
                                                 </Field>
                                                 <Field label={text('prize.required', 'Required points')} error={prizeErrors.requiredPoints}>
-                                                    <NumberInput min={0} value={prizeForm.requiredPoints} onChange={(e) => setPrizeForm({ ...prizeForm, requiredPoints: toInt(e.target.value) })} />
+                                                    <NumberInput
+                                                        min={0}
+                                                        value={prizeForm.requiredPoints}
+                                                        onChange={(e) => setPrizeForm({ ...prizeForm, requiredPoints: toInt(e.target.value) })}
+                                                    />
                                                 </Field>
                                                 <Field label={text('prize.type', 'Reward type')} error={prizeErrors.rewardType}>
-                                                    <Select value={prizeForm.rewardType} onChange={(e) => setPrizeForm({ ...prizeForm, rewardType: e.target.value })}>
+                                                    <Select
+                                                        value={prizeForm.rewardType}
+                                                        onChange={(e) => setPrizeForm({ ...prizeForm, rewardType: e.target.value })}
+                                                    >
                                                         {rewardTypes.map((rewardType) => (
                                                             <option key={rewardType} value={rewardType}>
                                                                 {rewardType}
@@ -877,7 +1151,11 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                                     </Select>
                                                 </Field>
                                                 <Field label={text('prize.amount', 'Amount')} error={prizeErrors.rewardAmount}>
-                                                    <NumberInput min={0} value={prizeForm.rewardAmount} onChange={(e) => setPrizeForm({ ...prizeForm, rewardAmount: toInt(e.target.value) })} />
+                                                    <NumberInput
+                                                        min={0}
+                                                        value={prizeForm.rewardAmount}
+                                                        onChange={(e) => setPrizeForm({ ...prizeForm, rewardAmount: toInt(e.target.value) })}
+                                                    />
                                                 </Field>
                                                 <Field
                                                     label={
@@ -886,7 +1164,10 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                                             : prizeForm.rewardType === 'bot'
                                                               ? text('prize.extra.bot', 'Bot (<ai type>;name:..;figure:..;gender:M;motto:..)')
                                                               : prizeForm.rewardType === 'pet'
-                                                                ? text('prize.extra.pet', 'Pet (<type> <race> <colour> [name]; without a name the winner names it)')
+                                                                ? text(
+                                                                      'prize.extra.pet',
+                                                                      'Pet (<type> <race> <colour> [name]; without a name the winner names it)'
+                                                                  )
                                                                 : text('prize.extra', 'Extra (badge code)')
                                                     }
                                                     error={prizeErrors.extraParams}
@@ -900,19 +1181,41 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                                     />
                                                 </Field>
                                                 <Field label={text('prize.product', 'Product type id')} error={prizeErrors.productItemTypeId}>
-                                                    <NumberInput min={0} max={32767} value={prizeForm.productItemTypeId} onChange={(e) => setPrizeForm({ ...prizeForm, productItemTypeId: toInt(e.target.value) })} />
+                                                    <NumberInput
+                                                        min={0}
+                                                        max={32767}
+                                                        value={prizeForm.productItemTypeId}
+                                                        onChange={(e) => setPrizeForm({ ...prizeForm, productItemTypeId: toInt(e.target.value) })}
+                                                    />
                                                 </Field>
                                                 <Field label={text('sort', 'Sort order')}>
-                                                    <NumberInput value={prizeForm.sortOrder} onChange={(e) => setPrizeForm({ ...prizeForm, sortOrder: toInt(e.target.value) })} />
+                                                    <NumberInput
+                                                        value={prizeForm.sortOrder}
+                                                        onChange={(e) => setPrizeForm({ ...prizeForm, sortOrder: toInt(e.target.value) })}
+                                                    />
                                                 </Field>
                                             </div>
                                             {prizeForm.rewardType === 'furni' && searchFurni && (
-                                                <FurniPicker value={prizeForm.extraParams} results={furniSearch} onSearch={searchFurni} onPick={(name) => setPrizeForm({ ...prizeForm, extraParams: name })} />
+                                                <FurniPicker
+                                                    value={prizeForm.extraParams}
+                                                    results={furniSearch}
+                                                    onSearch={searchFurni}
+                                                    onPick={(name) => setPrizeForm({ ...prizeForm, extraParams: name })}
+                                                />
                                             )}
                                             <div className="octane-reward-track-admin-toggles">
-                                                <Toggle label={text('prize.premium', 'On the premium row')} checked={prizeForm.premium} onChange={(premium) => setPrizeForm({ ...prizeForm, premium })} />
+                                                <Toggle
+                                                    label={text('prize.premium', 'On the premium row')}
+                                                    checked={prizeForm.premium}
+                                                    onChange={(premium) => setPrizeForm({ ...prizeForm, premium })}
+                                                />
                                             </div>
-                                            <SaveCancel disabled={pending} errorCount={hasErrors(prizeErrors)} onSave={() => savePrize && savePrize(prizeForm)} onCancel={() => setPrizeForm(null)} />
+                                            <SaveCancel
+                                                disabled={pending}
+                                                errorCount={hasErrors(prizeErrors)}
+                                                onSave={() => savePrize && savePrize(prizeForm)}
+                                                onCancel={() => setPrizeForm(null)}
+                                            />
                                         </div>
                                     </RewardTrackAdminModalView>
                                 )}

@@ -19,18 +19,26 @@ vi.mock('../../../../common', () => ({
 
 vi.mock('../../../../hooks', () => ({ useSnowWar: () => mocks.snowWar }));
 
-const entry = (userId: number, rank: number, gender = 'M') => ({ userId, rank, score: 1000 - rank, name: `name${ userId }`, figure: 'hd', gender });
+const entry = (userId: number, rank: number, gender = 'M') => ({ userId, rank, score: 1000 - rank, name: `name${userId}`, figure: 'hd', gender });
 
-describe('SnowWarLeaderboardView (AIR LeaderboardViewController)', () =>
-{
-    beforeEach(() =>
-    {
+describe('SnowWarLeaderboardView (AIR LeaderboardViewController)', () => {
+    beforeEach(() => {
         mocks.profile.mockReset();
         mocks.snowWar = {
             leaderboard: {
-                isOpen: true, weekly: true, friendsOnly: false, groups: false, favouriteGroupId: -1, loading: false,
-                year: 2026, week: 42, maxOffset: 2, currentOffset: 0, minutesUntilReset: 60, totalListSize: 3,
-                entries: [ entry(1, 1), entry(2, 2), entry(42, 9) ]
+                isOpen: true,
+                weekly: true,
+                friendsOnly: false,
+                groups: false,
+                favouriteGroupId: -1,
+                loading: false,
+                year: 2026,
+                week: 42,
+                maxOffset: 2,
+                currentOffset: 0,
+                minutesUntilReset: 60,
+                totalListSize: 3,
+                entries: [entry(1, 1), entry(2, 2), entry(42, 9)]
             },
             requestLeaderboard: vi.fn(),
             closeLeaderboard: vi.fn()
@@ -39,8 +47,7 @@ describe('SnowWarLeaderboardView (AIR LeaderboardViewController)', () =>
 
     afterEach(() => cleanup());
 
-    it('switches category and period the AIR way', () =>
-    {
+    it('switches category and period the AIR way', () => {
         render(<SnowWarLeaderboardView />);
 
         fireEvent.click(screen.getByText('Friends Scores'));
@@ -53,8 +60,7 @@ describe('SnowWarLeaderboardView (AIR LeaderboardViewController)', () =>
         expect(mocks.snowWar.requestLeaderboard).toHaveBeenLastCalledWith(true, false, 0, true);
     });
 
-    it('goes back a week with the left arrow and shows no forward arrow on the current week', () =>
-    {
+    it('goes back a week with the left arrow and shows no forward arrow on the current week', () => {
         render(<SnowWarLeaderboardView />);
 
         expect(screen.queryByLabelText('Next week')).toBeNull();
@@ -62,8 +68,7 @@ describe('SnowWarLeaderboardView (AIR LeaderboardViewController)', () =>
         expect(mocks.snowWar.requestLeaderboard).toHaveBeenLastCalledWith(true, false, 1, false);
     });
 
-    it('highlights the own row and opens a profile from a head', () =>
-    {
+    it('highlights the own row and opens a profile from a head', () => {
         const { container } = render(<SnowWarLeaderboardView />);
 
         expect(container.querySelector('.snowwar-leaderboard__row.is-own')?.textContent).toContain('name42');
@@ -71,9 +76,8 @@ describe('SnowWarLeaderboardView (AIR LeaderboardViewController)', () =>
         expect(mocks.profile).toHaveBeenCalledWith(1);
     });
 
-    it('opens a group from a group row', () =>
-    {
-        mocks.snowWar.leaderboard = { ...mocks.snowWar.leaderboard, groups: true, favouriteGroupId: 7, entries: [ entry(7, 1, 'g') ] };
+    it('opens a group from a group row', () => {
+        mocks.snowWar.leaderboard = { ...mocks.snowWar.leaderboard, groups: true, favouriteGroupId: 7, entries: [entry(7, 1, 'g')] };
         const { container } = render(<SnowWarLeaderboardView />);
 
         expect(container.querySelector('.snowwar-leaderboard__row.is-own')).not.toBeNull();

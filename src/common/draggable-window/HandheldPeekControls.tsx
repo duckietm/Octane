@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import { createPortal } from 'react-dom';
-import { localizeWithFallback } from '../../api/utils/localizeWithFallback';
 import { HandheldPeekOptions, HandheldPeekState } from '../../api/handheld/handheldPeek';
+import { localizeWithFallback } from '../../api/utils/localizeWithFallback';
 import { BaseButton } from '../BaseButton';
 
 interface HandheldPeekControlsProps {

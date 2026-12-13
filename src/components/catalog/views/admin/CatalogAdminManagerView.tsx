@@ -15,21 +15,25 @@ import {
     FaSearch,
     FaSitemap,
     FaTrash,
-    FaWrench,
+    FaWrench
 } from 'react-icons/fa';
-import { GetConfigurationValue, ICatalogNode, IPurchasableOffer, LocalizeText, ProductTypeEnum, localizeWithFallback } from '../../../../api';
+import { GetConfigurationValue, ICatalogNode, IPurchasableOffer, LocalizeText, localizeWithFallback, ProductTypeEnum } from '../../../../api';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { TabBar, TabBarTab } from '../../../../common/TabBar';
+import { Hint } from '../../../../common/Tooltip';
 import { useCatalogActions, useCatalogData, useCatalogUiState } from '../../../../hooks';
 import { replaceCatalogPageOffers } from '../../../../hooks/catalog/useCatalog.helpers';
 import { getCatalogStudioCommandState, getCatalogStudioWorkspaceTabs } from '../../admin/studio/CatalogStudioCommandCenter';
 import { CatalogStudioProblemsHistoryPanel } from '../../admin/studio/CatalogStudioProblemsHistoryPanel';
-import { CatalogStudioValidationIssue } from '../../admin/studio/CatalogStudioTypes';
 import { CatalogStudioTransferPanel } from '../../admin/studio/CatalogStudioTransferPanel';
+import { CatalogStudioValidationIssue } from '../../admin/studio/CatalogStudioTypes';
 import { useCatalogStudio } from '../../admin/studio/useCatalogStudio';
 import { useCatalogAdmin } from '../../CatalogAdminContext';
 import { parseCatalogTabLabel } from '../../useCatalogWindowWidth';
-import { isReadOnlyCatalogAdminLayout } from '../page/layout/catalogLayoutRegistry';
 import { CatalogIconView } from '../catalog-icon/CatalogIconView';
+import { isReadOnlyCatalogAdminLayout } from '../page/layout/catalogLayoutRegistry';
 import {
     buildCatalogAdminDraftTree,
     CatalogAdminPageDropPosition,
@@ -37,10 +41,6 @@ import {
     resolveCatalogAdminPageDropPosition
 } from './CatalogAdminDraftTree';
 import { CatalogAdminOfferPriceView } from './CatalogAdminOfferPriceView';
-import { TabBar, TabBarTab } from '../../../../common/TabBar';
-import { BaseButton } from '../../../../common/BaseButton';
-import { Hint } from '../../../../common/Tooltip';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 type CatalogAdminOffer = Parameters<NonNullable<ReturnType<typeof useCatalogAdmin>>['setEditingOffer']>[0];
 type ManagerTab = 'catalog' | 'sql' | 'history';
@@ -120,7 +120,7 @@ export const CatalogAdminManagerView: FC<{}> = () => {
     const categoryCount = managerRootNode?.children.length ?? 0;
     const validationCurrent = studio.validation
         ? studio.validation.current && studio.validation.revision === studio.revision
-        : studio.session?.validationCurrent ?? false;
+        : (studio.session?.validationCurrent ?? false);
     const validationIssueCount = studio.validation?.issues.length ?? studio.session?.validationIssueCount ?? 0;
     const commandState = getCatalogStudioCommandState({
         sessionReady: !!studio.session,
@@ -189,14 +189,8 @@ export const CatalogAdminManagerView: FC<{}> = () => {
                 if (position === 'inside') {
                     setExpanded((current) => new Set(current).add(node.pageId));
                 }
-                catalogAdmin.reorderPage(
-                    plan.pageId,
-                    plan.newParentId,
-                    plan.newIndex,
-                    `Moved page #${plan.pageId} ${position} ${nodeName(node)}`
-                );
-            } catch {
-            }
+                catalogAdmin.reorderPage(plan.pageId, plan.newParentId, plan.newIndex, `Moved page #${plan.pageId} ${position} ${nodeName(node)}`);
+            } catch {}
         },
         [catalogAdmin, managerRootNode]
     );
@@ -209,21 +203,33 @@ export const CatalogAdminManagerView: FC<{}> = () => {
         setRootDropActive(true);
     }, []);
 
-    const handleRootDrop = useCallback((event: React.DragEvent) => {
-        event.preventDefault();
-        event.stopPropagation();
-        setRootDropActive(false);
-        if (!catalogAdmin || !managerRootNode) return;
+    const handleRootDrop = useCallback(
+        (event: React.DragEvent) => {
+            event.preventDefault();
+            event.stopPropagation();
+            setRootDropActive(false);
+            if (!catalogAdmin || !managerRootNode) return;
 
-        try {
-            const data = JSON.parse(event.dataTransfer.getData('text/plain'));
-            const dragged = findNodeByPageId(managerRootNode, Number(data.pageId));
-            const plan = planCatalogAdminPageDrop(dragged, null, 'root', managerRootNode);
-            if (!plan) return;
-            catalogAdmin.reorderPage(plan.pageId, plan.newParentId, plan.newIndex, localizeWithFallback('octane.catalog.moved_page_page_id_to_catalog', 'Moved page #%page_id% to catalog root', ['page_id'], [String(plan.pageId)]));
-        } catch {
-        }
-    }, [catalogAdmin, managerRootNode]);
+            try {
+                const data = JSON.parse(event.dataTransfer.getData('text/plain'));
+                const dragged = findNodeByPageId(managerRootNode, Number(data.pageId));
+                const plan = planCatalogAdminPageDrop(dragged, null, 'root', managerRootNode);
+                if (!plan) return;
+                catalogAdmin.reorderPage(
+                    plan.pageId,
+                    plan.newParentId,
+                    plan.newIndex,
+                    localizeWithFallback(
+                        'octane.catalog.moved_page_page_id_to_catalog',
+                        'Moved page #%page_id% to catalog root',
+                        ['page_id'],
+                        [String(plan.pageId)]
+                    )
+                );
+            } catch {}
+        },
+        [catalogAdmin, managerRootNode]
+    );
 
     const reorderOffersToIndex = useCallback(
         (fromIndex: number, toIndex: number) => {
@@ -239,22 +245,30 @@ export const CatalogAdminManagerView: FC<{}> = () => {
             const pageLabel = selectedNode ? nodeName(selectedNode) : 'page';
             catalogAdmin.reorderOffers(
                 reordered.map((offer, i) => ({ id: offer.offerId, orderNumber: i })),
-                localizeWithFallback('octane.catalog.reordered_offers_on_page_label', 'Reordered offers on "%page_label%"', ['page_label'], [String(pageLabel)]),
+                localizeWithFallback(
+                    'octane.catalog.reordered_offers_on_page_label',
+                    'Reordered offers on "%page_label%"',
+                    ['page_label'],
+                    [String(pageLabel)]
+                ),
                 currentPage.pageId
             );
         },
         [catalogAdmin, currentPage, isReadOnlyPage, offers, selectedNode, setCurrentPage]
     );
 
-    const handleOfferDragStart = useCallback((event: React.DragEvent, index: number) => {
-        if (isReadOnlyPage) {
-            event.preventDefault();
-            return;
-        }
-        event.stopPropagation();
-        event.dataTransfer.setData('application/x-catalog-admin-offer', JSON.stringify({ index }));
-        event.dataTransfer.effectAllowed = 'move';
-    }, [isReadOnlyPage]);
+    const handleOfferDragStart = useCallback(
+        (event: React.DragEvent, index: number) => {
+            if (isReadOnlyPage) {
+                event.preventDefault();
+                return;
+            }
+            event.stopPropagation();
+            event.dataTransfer.setData('application/x-catalog-admin-offer', JSON.stringify({ index }));
+            event.dataTransfer.effectAllowed = 'move';
+        },
+        [isReadOnlyPage]
+    );
 
     const handleOfferDragOver = useCallback((event: React.DragEvent, index: number) => {
         event.preventDefault();
@@ -278,8 +292,7 @@ export const CatalogAdminManagerView: FC<{}> = () => {
                 if (typeof data.index !== 'number') return;
 
                 reorderOffersToIndex(data.index, dropIndex);
-            } catch {
-            }
+            } catch {}
         },
         [reorderOffersToIndex]
     );
@@ -350,7 +363,11 @@ export const CatalogAdminManagerView: FC<{}> = () => {
         if (isReadOnlyPage) return;
 
         const label = offer.localizationName || `#${offer.offerId}`;
-        if (confirm(localizeWithFallback('octane.catalog.delete_offer_label', 'Delete offer "%label%"?', ['label'], [String(label)]))) catalogAdmin.deleteOffer(offer.offerId, localizeWithFallback('octane.catalog.deleted_offer_label', 'Deleted offer: %label%', ['label'], [String(label)]));
+        if (confirm(localizeWithFallback('octane.catalog.delete_offer_label', 'Delete offer "%label%"?', ['label'], [String(label)])))
+            catalogAdmin.deleteOffer(
+                offer.offerId,
+                localizeWithFallback('octane.catalog.deleted_offer_label', 'Deleted offer: %label%', ['label'], [String(label)])
+            );
     };
 
     const moveOffer = (index: number, direction: -1 | 1) => {
@@ -391,7 +408,10 @@ export const CatalogAdminManagerView: FC<{}> = () => {
                     }}
                     onDrop={(event) => handlePageDrop(event, node)}
                 >
-                    <FaArrowsAlt className="octane-catalog-admin-tree-drag" title={localizeWithFallback('octane.catalog.drag_to_reorder_or_reparent', 'Drag to reorder or reparent')} />
+                    <FaArrowsAlt
+                        className="octane-catalog-admin-tree-drag"
+                        title={localizeWithFallback('octane.catalog.drag_to_reorder_or_reparent', 'Drag to reorder or reparent')}
+                    />
                     <span className="octane-catalog-admin-tree-caret">
                         {hasChildren ? (
                             <BaseButton
@@ -413,14 +433,20 @@ export const CatalogAdminManagerView: FC<{}> = () => {
                     <span className="octane-catalog-admin-tree-label">{nodeName(node)}</span>
                     <span className="octane-catalog-admin-tree-count">{node.pageId}</span>
                 </div>
-                {isOpen && hasChildren && <div className="octane-catalog-admin-tree-children">{node.children.map((child) => renderNode(child, depth + 1))}</div>}
+                {isOpen && hasChildren && (
+                    <div className="octane-catalog-admin-tree-children">{node.children.map((child) => renderNode(child, depth + 1))}</div>
+                )}
             </div>
         );
     };
 
     const renderDetail = () => {
         if (!selectedNode) {
-            return <div className="octane-catalog-admin-placeholder">{localizeWithFallback('octane.catalog.select_a_page_from_the_tree', 'Select a page from the tree to edit')}</div>;
+            return (
+                <div className="octane-catalog-admin-placeholder">
+                    {localizeWithFallback('octane.catalog.select_a_page_from_the_tree', 'Select a page from the tree to edit')}
+                </div>
+            );
         }
 
         const siblings = selectedNode.parent?.children ?? [];
@@ -432,7 +458,11 @@ export const CatalogAdminManagerView: FC<{}> = () => {
                 <div className="octane-catalog-admin-detail-inner">
                     <div className="octane-catalog-admin-detail-head">
                         <span className="octane-catalog-admin-detail-icon">
-                            {selectedNode.iconId > 0 ? <CatalogIconView icon={selectedNode.iconId} /> : <span className="octane-catalog-admin-tree-icon-empty" />}
+                            {selectedNode.iconId > 0 ? (
+                                <CatalogIconView icon={selectedNode.iconId} />
+                            ) : (
+                                <span className="octane-catalog-admin-tree-icon-empty" />
+                            )}
                         </span>
                         <div className="octane-catalog-admin-detail-titles">
                             <span className="octane-catalog-admin-detail-title">{nodeName(selectedNode)}</span>
@@ -452,7 +482,11 @@ export const CatalogAdminManagerView: FC<{}> = () => {
                         <BaseButton
                             className="octane-catalog-admin-btn"
                             onClick={() =>
-                                catalogAdmin.togglePageVisible(selectedNode.pageId, isHidden, `${isHidden ? 'Showed' : 'Hidden'} page: ${nodeName(selectedNode)}`)
+                                catalogAdmin.togglePageVisible(
+                                    selectedNode.pageId,
+                                    isHidden,
+                                    `${isHidden ? 'Showed' : 'Hidden'} page: ${nodeName(selectedNode)}`
+                                )
                             }
                         >
                             {isHidden ? <FaEye /> : <FaEyeSlash />} <span>{isHidden ? 'Show' : 'Hide'}</span>
@@ -460,7 +494,11 @@ export const CatalogAdminManagerView: FC<{}> = () => {
                         <BaseButton className="octane-catalog-admin-btn" disabled={index <= 0} onClick={() => movePage(selectedNode, -1)}>
                             <FaArrowUp /> <span>{localizeWithFallback('octane.catalog.move_up', 'Move up')}</span>
                         </BaseButton>
-                        <BaseButton className="octane-catalog-admin-btn" disabled={index < 0 || index >= siblings.length - 1} onClick={() => movePage(selectedNode, 1)}>
+                        <BaseButton
+                            className="octane-catalog-admin-btn"
+                            disabled={index < 0 || index >= siblings.length - 1}
+                            onClick={() => movePage(selectedNode, 1)}
+                        >
                             <FaArrowDown /> <span>{localizeWithFallback('octane.catalog.move_down', 'Move down')}</span>
                         </BaseButton>
                         <BaseButton className="octane-catalog-admin-btn is-danger" onClick={() => deletePage(selectedNode)}>
@@ -471,117 +509,172 @@ export const CatalogAdminManagerView: FC<{}> = () => {
                     <div className="octane-catalog-admin-offers">
                         {isReadOnlyPage ? (
                             <div className="octane-catalog-admin-placeholder is-small">
-                                {localizeWithFallback('octane.catalog.page_lists_recent_purchases', 'This page lists each user\'s own recent purchases (%layout%), so it has no editable offers. You can still edit the page settings.', ['layout'], [String(selectedPageLayout)])}
+                                {localizeWithFallback(
+                                    'octane.catalog.page_lists_recent_purchases',
+                                    "This page lists each user's own recent purchases (%layout%), so it has no editable offers. You can still edit the page settings.",
+                                    ['layout'],
+                                    [String(selectedPageLayout)]
+                                )}
                             </div>
                         ) : (
-                        <>
-                        <div className="octane-catalog-admin-offers-head">
-                            <span className="octane-catalog-admin-offers-title">Offers ({offers.length})</span>
-                            <BaseButton className="octane-catalog-admin-btn is-primary" disabled={!currentPage} onClick={newOffer}>
-                                <FaPlus /> <span>{localizeWithFallback('octane.catalog.new_offer', 'New offer')}</span>
-                            </BaseButton>
-                        </div>
-                        <div className="octane-catalog-admin-offers-list">
-                            {!currentPage && <div className="octane-catalog-admin-placeholder is-small">{localizeWithFallback('octane.catalog.loading_offers', 'Loading offers…')}</div>}
-                            {currentPage && offers.length === 0 && <div className="octane-catalog-admin-placeholder is-small">{localizeWithFallback('octane.catalog.no_offers_on_this_page', 'No offers on this page')}</div>}
-                            {offers.map((offer, index) => {
-                                const iconUrl = getOfferIconUrl(offer);
-                                const isSelected = currentOffer?.offerId === offer.offerId;
-                                const editableProducts = (offer.products?.length ? offer.products : [ offer.product ]).filter(
-                                    (product) =>
-                                        product?.productClassId > 0 &&
-                                        (product.productType === ProductTypeEnum.FLOOR || product.productType === ProductTypeEnum.WALL)
-                                );
-
-                                return (
-                                    <div
-                                        key={offer.offerId}
-                                        className={`octane-catalog-admin-offer-row ${isSelected ? 'is-selected' : ''} ${dragOverOfferIndex === index ? 'is-drag-over' : ''}`}
-                                        draggable
-                                        role="option"
-                                        tabIndex={0}
-                                        aria-selected={isSelected}
-                                        onClick={() => setCurrentOffer(offer)}
-                                        onKeyDown={(event) => {
-                                            if (event.key !== 'Enter' && event.key !== ' ') return;
-                                            event.preventDefault();
-                                            setCurrentOffer(offer);
-                                        }}
-                                        onDragLeave={handleOfferDragLeave}
-                                        onDragOver={(event) => handleOfferDragOver(event, index)}
-                                        onDragStart={(event) => handleOfferDragStart(event, index)}
-                                        onDrop={(event) => handleOfferDrop(event, index)}
-                                    >
-                                        <Hint content={localizeWithFallback('octane.catalog.drag_to_reorder', 'Drag to reorder')}>
-                                            <span aria-label={localizeWithFallback('octane.catalog.drag_to_reorder', 'Drag to reorder')} className="octane-catalog-admin-offer-drag" role="img">
-                                                <FaArrowsAlt />
-                                            </span>
-                                        </Hint>
-                                        <div className="octane-catalog-admin-manager-reorder">
-                                            <Hint content={localizeWithFallback('octane.catalog.move_up', 'Move up')}><BaseButton aria-label={localizeWithFallback('octane.catalog.move_up', 'Move up')} disabled={index === 0} onClick={() => moveOffer(index, -1)}>
-                                                <FaArrowUp />
-                                            </BaseButton></Hint>
-                                            <Hint content={localizeWithFallback('octane.catalog.move_down', 'Move down')}><BaseButton aria-label={localizeWithFallback('octane.catalog.move_down', 'Move down')} disabled={index === offers.length - 1} onClick={() => moveOffer(index, 1)}>
-                                                <FaArrowDown />
-                                            </BaseButton></Hint>
+                            <>
+                                <div className="octane-catalog-admin-offers-head">
+                                    <span className="octane-catalog-admin-offers-title">Offers ({offers.length})</span>
+                                    <BaseButton className="octane-catalog-admin-btn is-primary" disabled={!currentPage} onClick={newOffer}>
+                                        <FaPlus /> <span>{localizeWithFallback('octane.catalog.new_offer', 'New offer')}</span>
+                                    </BaseButton>
+                                </div>
+                                <div className="octane-catalog-admin-offers-list">
+                                    {!currentPage && (
+                                        <div className="octane-catalog-admin-placeholder is-small">
+                                            {localizeWithFallback('octane.catalog.loading_offers', 'Loading offers…')}
                                         </div>
-                                        <span className="octane-catalog-admin-offer-icon">
-                                            {iconUrl ? (
-                                                <img
-                                                    alt=""
-                                                    draggable={false}
-                                                    src={iconUrl}
-                                                    onError={(event) => {
-                                                        const fallback = offer.product?.getIconUrl(offer);
-                                                        if (fallback && event.currentTarget.src !== fallback) event.currentTarget.src = fallback;
-                                                        else event.currentTarget.style.visibility = 'hidden';
-                                                    }}
+                                    )}
+                                    {currentPage && offers.length === 0 && (
+                                        <div className="octane-catalog-admin-placeholder is-small">
+                                            {localizeWithFallback('octane.catalog.no_offers_on_this_page', 'No offers on this page')}
+                                        </div>
+                                    )}
+                                    {offers.map((offer, index) => {
+                                        const iconUrl = getOfferIconUrl(offer);
+                                        const isSelected = currentOffer?.offerId === offer.offerId;
+                                        const editableProducts = (offer.products?.length ? offer.products : [offer.product]).filter(
+                                            (product) =>
+                                                product?.productClassId > 0 &&
+                                                (product.productType === ProductTypeEnum.FLOOR || product.productType === ProductTypeEnum.WALL)
+                                        );
+
+                                        return (
+                                            <div
+                                                key={offer.offerId}
+                                                className={`octane-catalog-admin-offer-row ${isSelected ? 'is-selected' : ''} ${dragOverOfferIndex === index ? 'is-drag-over' : ''}`}
+                                                draggable
+                                                role="option"
+                                                tabIndex={0}
+                                                aria-selected={isSelected}
+                                                onClick={() => setCurrentOffer(offer)}
+                                                onKeyDown={(event) => {
+                                                    if (event.key !== 'Enter' && event.key !== ' ') return;
+                                                    event.preventDefault();
+                                                    setCurrentOffer(offer);
+                                                }}
+                                                onDragLeave={handleOfferDragLeave}
+                                                onDragOver={(event) => handleOfferDragOver(event, index)}
+                                                onDragStart={(event) => handleOfferDragStart(event, index)}
+                                                onDrop={(event) => handleOfferDrop(event, index)}
+                                            >
+                                                <Hint content={localizeWithFallback('octane.catalog.drag_to_reorder', 'Drag to reorder')}>
+                                                    <span
+                                                        aria-label={localizeWithFallback('octane.catalog.drag_to_reorder', 'Drag to reorder')}
+                                                        className="octane-catalog-admin-offer-drag"
+                                                        role="img"
+                                                    >
+                                                        <FaArrowsAlt />
+                                                    </span>
+                                                </Hint>
+                                                <div className="octane-catalog-admin-manager-reorder">
+                                                    <Hint content={localizeWithFallback('octane.catalog.move_up', 'Move up')}>
+                                                        <BaseButton
+                                                            aria-label={localizeWithFallback('octane.catalog.move_up', 'Move up')}
+                                                            disabled={index === 0}
+                                                            onClick={() => moveOffer(index, -1)}
+                                                        >
+                                                            <FaArrowUp />
+                                                        </BaseButton>
+                                                    </Hint>
+                                                    <Hint content={localizeWithFallback('octane.catalog.move_down', 'Move down')}>
+                                                        <BaseButton
+                                                            aria-label={localizeWithFallback('octane.catalog.move_down', 'Move down')}
+                                                            disabled={index === offers.length - 1}
+                                                            onClick={() => moveOffer(index, 1)}
+                                                        >
+                                                            <FaArrowDown />
+                                                        </BaseButton>
+                                                    </Hint>
+                                                </div>
+                                                <span className="octane-catalog-admin-offer-icon">
+                                                    {iconUrl ? (
+                                                        <img
+                                                            alt=""
+                                                            draggable={false}
+                                                            src={iconUrl}
+                                                            onError={(event) => {
+                                                                const fallback = offer.product?.getIconUrl(offer);
+                                                                if (fallback && event.currentTarget.src !== fallback) event.currentTarget.src = fallback;
+                                                                else event.currentTarget.style.visibility = 'hidden';
+                                                            }}
+                                                        />
+                                                    ) : (
+                                                        <span className="octane-catalog-admin-offer-icon-empty" />
+                                                    )}
+                                                </span>
+                                                <span className="octane-catalog-admin-offer-name" title={offer.localizationName}>
+                                                    {offer.localizationName || `#${offer.offerId}`}
+                                                </span>
+                                                <CatalogAdminOfferPriceView
+                                                    credits={offer.priceInCredits}
+                                                    points={offer.priceInActivityPoints}
+                                                    pointsType={offer.activityPointType}
                                                 />
-                                            ) : (
-                                                <span className="octane-catalog-admin-offer-icon-empty" />
-                                            )}
-                                        </span>
-                                        <span className="octane-catalog-admin-offer-name" title={offer.localizationName}>
-                                            {offer.localizationName || `#${offer.offerId}`}
-                                        </span>
-                                        <CatalogAdminOfferPriceView
-                                            credits={offer.priceInCredits}
-                                            points={offer.priceInActivityPoints}
-                                            pointsType={offer.activityPointType}
-                                        />
-                                        <div className="octane-catalog-admin-manager-controls">
-                                            {editableProducts.map((product, productIndex) => {
-                                                const productLabel = product.furnitureData?.className || `#${product.productClassId}`;
+                                                <div className="octane-catalog-admin-manager-controls">
+                                                    {editableProducts.map((product, productIndex) => {
+                                                        const productLabel = product.furnitureData?.className || `#${product.productClassId}`;
 
-                                                return <Hint key={`${product.productType}-${product.productClassId}-${productIndex}`} content={localizeWithFallback('octane.catalog.edit_furni_product_label', 'Edit Furni: %product_label%', ['product_label'], [String(productLabel)])}>
-                                                    <BaseButton
-                                                                                                    aria-label={localizeWithFallback('octane.catalog.edit_furni_product_label_2', 'Edit Furni %product_label%', ['product_label'], [String(productLabel)])}
-                                                                                                    onClick={() => window.dispatchEvent(new CustomEvent('furni-editor:open', {
-                                                                                                        detail: { spriteId: product.productClassId }
-                                                                                                    }))}
-                                                                                                >
-                                                                                                    <FaWrench />
-                                                                                                </BaseButton>
-                                                </Hint>;
-                                            })}
-                                            <Hint content={localizeWithFallback('octane.catalog.edit_offer', 'Edit offer')}>
-                                                <BaseButton aria-label={localizeWithFallback('octane.catalog.edit_offer', 'Edit offer')} onClick={() => {
-                                                    catalogAdmin.setEditingOffer(offer);
-                                                }}>
-                                                    <FaEdit />
-                                                </BaseButton>
-                                            </Hint>
-                                            <Hint content={localizeWithFallback('octane.catalog.delete_offer', 'Delete offer')}>
-                                                <BaseButton aria-label={localizeWithFallback('octane.catalog.delete_offer', 'Delete offer')} className="danger" onClick={() => deleteOffer(offer)}>
-                                                    <FaTrash />
-                                                </BaseButton>
-                                            </Hint>
-                                        </div>
-                                    </div>
-                                );
-                            })}
-                        </div>
-                        </>
+                                                        return (
+                                                            <Hint
+                                                                key={`${product.productType}-${product.productClassId}-${productIndex}`}
+                                                                content={localizeWithFallback(
+                                                                    'octane.catalog.edit_furni_product_label',
+                                                                    'Edit Furni: %product_label%',
+                                                                    ['product_label'],
+                                                                    [String(productLabel)]
+                                                                )}
+                                                            >
+                                                                <BaseButton
+                                                                    aria-label={localizeWithFallback(
+                                                                        'octane.catalog.edit_furni_product_label_2',
+                                                                        'Edit Furni %product_label%',
+                                                                        ['product_label'],
+                                                                        [String(productLabel)]
+                                                                    )}
+                                                                    onClick={() =>
+                                                                        window.dispatchEvent(
+                                                                            new CustomEvent('furni-editor:open', {
+                                                                                detail: { spriteId: product.productClassId }
+                                                                            })
+                                                                        )
+                                                                    }
+                                                                >
+                                                                    <FaWrench />
+                                                                </BaseButton>
+                                                            </Hint>
+                                                        );
+                                                    })}
+                                                    <Hint content={localizeWithFallback('octane.catalog.edit_offer', 'Edit offer')}>
+                                                        <BaseButton
+                                                            aria-label={localizeWithFallback('octane.catalog.edit_offer', 'Edit offer')}
+                                                            onClick={() => {
+                                                                catalogAdmin.setEditingOffer(offer);
+                                                            }}
+                                                        >
+                                                            <FaEdit />
+                                                        </BaseButton>
+                                                    </Hint>
+                                                    <Hint content={localizeWithFallback('octane.catalog.delete_offer', 'Delete offer')}>
+                                                        <BaseButton
+                                                            aria-label={localizeWithFallback('octane.catalog.delete_offer', 'Delete offer')}
+                                                            className="danger"
+                                                            onClick={() => deleteOffer(offer)}
+                                                        >
+                                                            <FaTrash />
+                                                        </BaseButton>
+                                                    </Hint>
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            </>
                         )}
                     </div>
                 </div>
@@ -591,7 +684,13 @@ export const CatalogAdminManagerView: FC<{}> = () => {
 
     const renderInspector = () => {
         if (!selectedNode) {
-            return <aside className="octane-catalog-admin-inspector"><div className="octane-catalog-admin-placeholder is-small">{localizeWithFallback('octane.catalog.no_page_selected', 'No page selected')}</div></aside>;
+            return (
+                <aside className="octane-catalog-admin-inspector">
+                    <div className="octane-catalog-admin-placeholder is-small">
+                        {localizeWithFallback('octane.catalog.no_page_selected', 'No page selected')}
+                    </div>
+                </aside>
+            );
         }
 
         return (
@@ -602,11 +701,26 @@ export const CatalogAdminManagerView: FC<{}> = () => {
                         <span>Page #{selectedNode.pageId}</span>
                     </div>
                     <dl className="octane-catalog-admin-inspector-data">
-                        <div><dt>{localizeWithFallback('octane.catalog.name', 'Name')}</dt><dd title={nodeName(selectedNode)}>{nodeName(selectedNode)}</dd></div>
-                        <div><dt>{localizeWithFallback('octane.catalog.sub_pages', 'Sub-pages')}</dt><dd>{selectedNode.children.length}</dd></div>
-                        <div><dt>{localizeWithFallback('octane.catalog.offers', 'Offers')}</dt><dd>{offers.length}</dd></div>
-                        <div><dt>{localizeWithFallback('octane.catalog.visibility', 'Visibility')}</dt><dd className={selectedNode.isVisible ? 'is-positive' : 'is-muted'}>{selectedNode.isVisible ? 'Visible' : 'Hidden'}</dd></div>
-                        <div><dt>{localizeWithFallback('octane.catalog.revision', 'Revision')}</dt><dd>{studio.revision}</dd></div>
+                        <div>
+                            <dt>{localizeWithFallback('octane.catalog.name', 'Name')}</dt>
+                            <dd title={nodeName(selectedNode)}>{nodeName(selectedNode)}</dd>
+                        </div>
+                        <div>
+                            <dt>{localizeWithFallback('octane.catalog.sub_pages', 'Sub-pages')}</dt>
+                            <dd>{selectedNode.children.length}</dd>
+                        </div>
+                        <div>
+                            <dt>{localizeWithFallback('octane.catalog.offers', 'Offers')}</dt>
+                            <dd>{offers.length}</dd>
+                        </div>
+                        <div>
+                            <dt>{localizeWithFallback('octane.catalog.visibility', 'Visibility')}</dt>
+                            <dd className={selectedNode.isVisible ? 'is-positive' : 'is-muted'}>{selectedNode.isVisible ? 'Visible' : 'Hidden'}</dd>
+                        </div>
+                        <div>
+                            <dt>{localizeWithFallback('octane.catalog.revision', 'Revision')}</dt>
+                            <dd>{studio.revision}</dd>
+                        </div>
                     </dl>
                     <div className="octane-catalog-admin-inspector-actions">
                         <BaseButton className="octane-catalog-admin-btn is-primary" onClick={() => editPage(selectedNode, false)}>
@@ -630,15 +744,23 @@ export const CatalogAdminManagerView: FC<{}> = () => {
                 <div className="octane-catalog-admin-search-row">
                     <span className="octane-catalog-admin-search">
                         <FaSearch />
-                        <input aria-label={localizeWithFallback('octane.catalog.search_catalog_pages', 'Search catalog pages')} placeholder={localizeWithFallback('octane.catalog.search_pages', 'Search pages...')} value={search} onChange={(event) => setSearch(event.target.value)} />
+                        <input
+                            aria-label={localizeWithFallback('octane.catalog.search_catalog_pages', 'Search catalog pages')}
+                            placeholder={localizeWithFallback('octane.catalog.search_pages', 'Search pages...')}
+                            value={search}
+                            onChange={(event) => setSearch(event.target.value)}
+                        />
                     </span>
-                    <Hint content={localizeWithFallback('octane.catalog.new_root_category', 'New root category')}><BaseButton aria-label={localizeWithFallback('octane.catalog.new_root_category', 'New root category')}
-                        className="octane-catalog-admin-add"
-                        disabled={!managerRootNode}
-                        onClick={() => managerRootNode && createCategory(managerRootNode)}
-                    >
-                        <FaPlus />
-                    </BaseButton></Hint>
+                    <Hint content={localizeWithFallback('octane.catalog.new_root_category', 'New root category')}>
+                        <BaseButton
+                            aria-label={localizeWithFallback('octane.catalog.new_root_category', 'New root category')}
+                            className="octane-catalog-admin-add"
+                            disabled={!managerRootNode}
+                            onClick={() => managerRootNode && createCategory(managerRootNode)}
+                        >
+                            <FaPlus />
+                        </BaseButton>
+                    </Hint>
                 </div>
                 <div className="octane-catalog-admin-tree" role="tree" aria-label={localizeWithFallback('octane.catalog.catalog_pages', 'Catalog pages')}>
                     <div
@@ -681,12 +803,15 @@ export const CatalogAdminManagerView: FC<{}> = () => {
         sql: { label: 'SQL tools', icon: <FaEdit />, count: 0 },
         history: { label: localizeWithFallback('octane.catalog.problems_history', 'Problems & History'), icon: <FaHistory />, count: validationIssueCount }
     };
-    const tabs = getCatalogStudioWorkspaceTabs().map(id => ({ id, ...tabPresentation[id] }));
+    const tabs = getCatalogStudioWorkspaceTabs().map((id) => ({ id, ...tabPresentation[id] }));
 
     return (
         <NativeTextTree>
             <OctaneCardView handheldSheet classNames={['octane-catalog-admin-manager']} uniqueKey="catalog-admin-manager">
-                <OctaneCardHeaderView headerText={localizeWithFallback('octane.catalog.catalog_admin_editor', 'Catalog Admin Editor')} onCloseClick={() => catalogAdmin.setAdminMode(false)} />
+                <OctaneCardHeaderView
+                    headerText={localizeWithFallback('octane.catalog.catalog_admin_editor', 'Catalog Admin Editor')}
+                    onCloseClick={() => catalogAdmin.setAdminMode(false)}
+                />
                 <OctaneCardContentView classNames={['octane-catalog-admin-manager-body']}>
                     <div aria-live="polite" className={`octane-catalog-admin-command-bar is-${commandState.phase}`}>
                         <div className="octane-catalog-admin-command-title">
@@ -706,7 +831,11 @@ export const CatalogAdminManagerView: FC<{}> = () => {
                             <span>{catalogAdmin.lastError}</span>
                         </div>
                     )}
-                    <TabBar className="octane-catalog-admin-tabs" aria-label={localizeWithFallback('octane.catalog.catalog_studio_sections', 'Catalog Studio sections')} value={activeTab}>
+                    <TabBar
+                        className="octane-catalog-admin-tabs"
+                        aria-label={localizeWithFallback('octane.catalog.catalog_studio_sections', 'Catalog Studio sections')}
+                        value={activeTab}
+                    >
                         {tabs.map((tab) => (
                             <TabBarTab
                                 key={tab.id}
@@ -723,7 +852,12 @@ export const CatalogAdminManagerView: FC<{}> = () => {
                         ))}
                     </TabBar>
 
-                    <div id="catalog-studio-active-panel" className="octane-catalog-admin-panel" role="tabpanel" aria-labelledby={`catalog-studio-tab-${activeTab}`}>
+                    <div
+                        id="catalog-studio-active-panel"
+                        className="octane-catalog-admin-panel"
+                        role="tabpanel"
+                        aria-labelledby={`catalog-studio-tab-${activeTab}`}
+                    >
                         {activeTab === 'catalog' && renderPagesTab()}
                         {activeTab === 'sql' && <CatalogStudioTransferPanel />}
                         {activeTab === 'history' && renderHistoryTab()}

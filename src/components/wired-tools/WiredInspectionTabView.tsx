@@ -2,16 +2,16 @@ import { KeyboardEvent } from 'react';
 import { GetConfigurationValue, LocalizeText, localizeWithFallback } from '../../api';
 import wiredGlobalPlaceholderImage from '../../assets/images/wiredtools/wired_global_placeholder.png';
 import { Button, LayoutAvatarImageView, LayoutPetImageView, LayoutRoomObjectImageView, Text } from '../../common';
-import { INSPECTION_ELEMENTS, PACKED_WIRED_VARIABLE_KEYS } from './WiredCreatorTools.constants';
-import { InspectionFurniSelection, InspectionUserSelection, InspectionVariable } from './WiredCreatorTools.types';
-import { wiredSourceTypeLabelKey } from './WiredCreatorTools.helpers';
-import { useWiredCreatorToolsUiStore } from './wiredCreatorToolsUiStore';
-import { Checkbox } from '../../common/Checkbox';
-import { Select } from '../../common/Select';
-import { NumberInput } from '../../common/NumberInput';
 import { BaseButton } from '../../common/BaseButton';
-import { Hint } from '../../common/Tooltip';
+import { Checkbox } from '../../common/Checkbox';
+import { NumberInput } from '../../common/NumberInput';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { Select } from '../../common/Select';
+import { Hint } from '../../common/Tooltip';
+import { INSPECTION_ELEMENTS, PACKED_WIRED_VARIABLE_KEYS } from './WiredCreatorTools.constants';
+import { wiredSourceTypeLabelKey } from './WiredCreatorTools.helpers';
+import { InspectionFurniSelection, InspectionUserSelection, InspectionVariable } from './WiredCreatorTools.types';
+import { useWiredCreatorToolsUiStore } from './wiredCreatorToolsUiStore';
 
 /**
  * Structural shape we need from the renderer's variable-definition
@@ -122,7 +122,8 @@ export const WiredInspectionTabView = (props: WiredInspectionTabViewProps) => {
                         <div className="flex gap-1">
                             {INSPECTION_ELEMENTS.map((element) => (
                                 <Hint key={element.key} content={localizeWithFallback(wiredSourceTypeLabelKey(element.key), element.label)}>
-                                    <BaseButton aria-label={localizeWithFallback(wiredSourceTypeLabelKey(element.key), element.label)}
+                                    <BaseButton
+                                        aria-label={localizeWithFallback(wiredSourceTypeLabelKey(element.key), element.label)}
                                         type="button"
                                         className={`w-[42px] h-[38px] rounded border flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,.7)] ${inspectionType === element.key ? 'border-[#222] bg-[#d9d6cf]' : 'border-[#7f7f7f] bg-[#ece9e1]'}`}
                                         onClick={() => setInspectionType(element.key)}
@@ -157,10 +158,16 @@ export const WiredInspectionTabView = (props: WiredInspectionTabViewProps) => {
                             )}
                             {inspectionType === 'global' && (
                                 <div className="absolute inset-0 flex items-center justify-center p-3">
-                                    <img alt={localizeWithFallback('octane.wired_tools.global_placeholder', 'Global placeholder')} className="max-w-full max-h-full object-contain" src={wiredGlobalPlaceholderImage} />
+                                    <img
+                                        alt={localizeWithFallback('octane.wired_tools.global_placeholder', 'Global placeholder')}
+                                        className="max-w-full max-h-full object-contain"
+                                        src={wiredGlobalPlaceholderImage}
+                                    />
                                 </div>
                             )}
-                            {((inspectionType === 'furni' && !selectedFurni) || (inspectionType === 'user' && !selectedUser) || inspectionType === 'global') && (
+                            {((inspectionType === 'furni' && !selectedFurni) ||
+                                (inspectionType === 'user' && !selectedUser) ||
+                                inspectionType === 'global') && (
                                 <div
                                     className={`absolute inset-0 flex items-center justify-center px-3 text-center text-[#666] text-[12px] ${inspectionType === 'global' ? 'hidden' : ''}`}
                                 >
@@ -245,12 +252,21 @@ export const WiredInspectionTabView = (props: WiredInspectionTabViewProps) => {
                                                             />
                                                         )}
                                                         {editingVariable !== variable.key && isFlashRestrictedValue(variable.value) && (
-                                                            <Hint content={localizeWithFallback('wiredmenu.inspection.flash_restriction.desc', 'The classic client can not inspect this value, it is too large')}>
-                                                                <span className="text-[#ff5733]">{localizeWithFallback('wiredmenu.inspection.flash_restriction.text', 'Hidden')}</span>
+                                                            <Hint
+                                                                content={localizeWithFallback(
+                                                                    'wiredmenu.inspection.flash_restriction.desc',
+                                                                    'The classic client can not inspect this value, it is too large'
+                                                                )}
+                                                            >
+                                                                <span className="text-[#ff5733]">
+                                                                    {localizeWithFallback('wiredmenu.inspection.flash_restriction.text', 'Hidden')}
+                                                                </span>
                                                             </Hint>
                                                         )}
                                                         {editingVariable !== variable.key && !isFlashRestrictedValue(variable.value) && !variable.editable && (
-                                                            <span className={variable.valueClassName}>{variable.label ? `${variable.value} (${variable.label})` : variable.value}</span>
+                                                            <span className={variable.valueClassName}>
+                                                                {variable.label ? `${variable.value} (${variable.label})` : variable.value}
+                                                            </span>
                                                         )}
                                                         {editingVariable !== variable.key && !isFlashRestrictedValue(variable.value) && variable.editable && (
                                                             <BaseButton
@@ -292,7 +308,12 @@ export const WiredInspectionTabView = (props: WiredInspectionTabViewProps) => {
                                     ))}
                                 </Select>
                                 <Text bold>{localizeWithFallback('wiredmenu.inspection.select_value', 'Value:')}</Text>
-                                <NumberInput className="w-[96px] rounded border border-[#b8b2a4] bg-white px-2 py-[3px] text-[12px] disabled:opacity-60" disabled={!selectedInspectionGiveDefinition?.hasValue} value={inspectionGiveValue} onChange={(event) => onInspectionGiveValueChange(event.target.value)} />
+                                <NumberInput
+                                    className="w-[96px] rounded border border-[#b8b2a4] bg-white px-2 py-[3px] text-[12px] disabled:opacity-60"
+                                    disabled={!selectedInspectionGiveDefinition?.hasValue}
+                                    value={inspectionGiveValue}
+                                    onChange={(event) => onInspectionGiveValueChange(event.target.value)}
+                                />
                                 <Button disabled={!canGiveInspectionVariable} variant="secondary" onClick={onGiveInspectionVariable}>
                                     {localizeWithFallback('wiredmenu.inspection.create', 'Create')}
                                 </Button>

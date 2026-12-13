@@ -8,7 +8,7 @@ const furni = (direction: number, allowed: number[] | null, type = 'furni') => (
 });
 
 describe('the furni infostand helpers', () => {
-    it('shows a plant\'s age in its two largest units', () => {
+    it("shows a plant's age in its two largest units", () => {
         expect(formatPlantDuration(3 * 3600 + 25 * 60 + 9)).toBe('3h 25m');
         expect(formatPlantDuration(125)).toBe('2m 5s');
         expect(formatPlantDuration(-4)).toBe('0s');
@@ -24,7 +24,7 @@ describe('the furni infostand helpers', () => {
         expect(getValidRoomObjectDirection(furni(45, [0, 90]), true)).toBe(0);
     });
 
-    it('reads a monster plant\'s own directions, and keeps the direction without a list', () => {
+    it("reads a monster plant's own directions, and keeps the direction without a list", () => {
         expect(getValidRoomObjectDirection(furni(2, [2, 4], 'monster_plant'), true)).toBe(4);
         expect(getValidRoomObjectDirection(furni(135, null), true)).toBe(135);
         expect(getValidRoomObjectDirection(null, true)).toBe(0);

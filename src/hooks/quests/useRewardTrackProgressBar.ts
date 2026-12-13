@@ -29,7 +29,14 @@ const frameOf = (stepper: RewardTrackProgressBarStepper): RewardTrackProgressBar
  * at once (the views are built with `setRatio(r, false)`), later values animate with the accelerated mover
  * on requestAnimationFrame frames, and a change of `snapKey` (or `animate` false) jumps.
  */
-export const useRewardTrackProgressBar = ({ ratio, maxWidth, animate, snapKey, task = false, levelIndex = -1 }: RewardTrackProgressBarOptions): RewardTrackProgressBarFrame => {
+export const useRewardTrackProgressBar = ({
+    ratio,
+    maxWidth,
+    animate,
+    snapKey,
+    task = false,
+    levelIndex = -1
+}: RewardTrackProgressBarOptions): RewardTrackProgressBarFrame => {
     const [stepper] = useState<RewardTrackProgressBarStepper>(() => {
         const created = task ? new RewardTrackTaskProgressBarStepper(maxWidth) : new RewardTrackProgressBarStepper(maxWidth);
 
@@ -50,7 +57,8 @@ export const useRewardTrackProgressBar = ({ ratio, maxWidth, animate, snapKey, t
 
         const shouldAnimate = animate && last.snapKey === snapKey;
 
-        if (stepper instanceof RewardTrackTaskProgressBarStepper) stepper.setTaskRatio(ratio, shouldAnimate, last.levelIndex !== -1 && last.levelIndex !== levelIndex);
+        if (stepper instanceof RewardTrackTaskProgressBarStepper)
+            stepper.setTaskRatio(ratio, shouldAnimate, last.levelIndex !== -1 && last.levelIndex !== levelIndex);
         else stepper.setRatio(ratio, shouldAnimate);
 
         setFrame(frameOf(stepper));

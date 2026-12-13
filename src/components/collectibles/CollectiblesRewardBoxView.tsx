@@ -1,13 +1,13 @@
 import { FC } from 'react';
 import { localizeWithFallback } from '../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { OctaneCardHeaderView, OctaneCardView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { rarityColor, toHexColor } from '../../hooks/collectibles/collectibles.helpers';
 import { getCollectibleProductName, useCollectibles } from '../../hooks/collectibles/useCollectibles';
-import { CollectibleProductImageView } from './CollectibleProductImageView';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { CollectibleProductImageView } from './CollectibleProductImageView';
 import { HandheldCollectiblesRewardBoxView } from './HandheldCollectiblesRewardBoxView';
 
 /**
@@ -29,7 +29,13 @@ export const CollectiblesRewardBoxView: FC = () => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} classNames={['octane-collectibles-reward-box']} frameStyle={3} isResizable={false} uniqueKey="collectibles-reward-box">
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                classNames={['octane-collectibles-reward-box']}
+                frameStyle={3}
+                isResizable={false}
+                uniqueKey="collectibles-reward-box"
+            >
                 <OctaneCardHeaderView
                     headerText={localizeWithFallback('collectibles.reward_box.notif.title', 'Reward box opened!')}
                     onCloseClick={() => dismissReward?.()}
@@ -37,7 +43,9 @@ export const CollectiblesRewardBoxView: FC = () => {
                 <div className="octane-collectibles-reward-box-content" data-testid="collectibles-reward-box" style={{ backgroundColor: color }}>
                     <div className="octane-collectibles-reward-box-top">
                         <div className="octane-collectibles-reward-box-gradient" />
-                        <div className="octane-collectibles-reward-box-title">{localizeWithFallback('collectibles.reward_box.contains', 'Your reward box contains:')}</div>
+                        <div className="octane-collectibles-reward-box-title">
+                            {localizeWithFallback('collectibles.reward_box.contains', 'Your reward box contains:')}
+                        </div>
                         <div className="octane-collectibles-reward-box-name" data-testid="collectibles-reward-box-name">
                             {getCollectibleProductName(reward)}
                         </div>

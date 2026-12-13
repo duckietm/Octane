@@ -7,28 +7,24 @@ const withChooserDisabled = (disabled: boolean) =>
 
 const session = (controllerLevel: number) => ({ controllerLevel }) as IRoomSession;
 
-describe('CanOpenUserChooser (AIR :chooser disabler)', () =>
-{
+describe('CanOpenUserChooser (AIR :chooser disabler)', () => {
     afterEach(() => vi.mocked(GetRoomEngine).mockReset());
 
-    it('opens for everyone while the room allows the chooser', () =>
-    {
+    it('opens for everyone while the room allows the chooser', () => {
         withChooserDisabled(false);
 
         expect(CanOpenUserChooser(session(0))).toBe(true);
         expect(CanOpenUserChooser(null)).toBe(true);
     });
 
-    it('stays closed for visitors without rights while the room disables it', () =>
-    {
+    it('stays closed for visitors without rights while the room disables it', () => {
         withChooserDisabled(true);
 
         expect(CanOpenUserChooser(session(0))).toBe(false);
         expect(CanOpenUserChooser(null)).toBe(false);
     });
 
-    it('still opens for controller level 1 and up while the room disables it', () =>
-    {
+    it('still opens for controller level 1 and up while the room disables it', () => {
         withChooserDisabled(true);
 
         expect(CanOpenUserChooser(session(1))).toBe(true);

@@ -14,7 +14,11 @@ vi.mock('../../../common', () => ({
     OctaneCardContentView: (props: { children: unknown }) => <div>{props.children as never}</div>,
     OctaneCardHeaderView: (props: { headerText: string }) => <h1>{props.headerText}</h1>
 }));
-vi.mock('../../../hooks', () => ({ useMessageEvent: (_type: unknown, callback: (event: unknown) => void) => { handler = callback; } }));
+vi.mock('../../../hooks', () => ({
+    useMessageEvent: (_type: unknown, callback: (event: unknown) => void) => {
+        handler = callback;
+    }
+}));
 vi.mock('../../../layout', () => ({ OctaneButton: (props: { children: unknown }) => <button>{props.children as never}</button> }));
 
 const { MyReportsStatusView } = await import('./MyReportsStatusView');
@@ -26,7 +30,11 @@ describe('MyReportsStatusView', () => {
         render(<MyReportsStatusView />);
         act(() =>
             handler({
-                getParser: () => ({ reports: [{ id: 1, creationTime: 0, closeTime: 5, sanctioned: false, appealStatus: 0, reportedAccountName: 'tester', userMessage: 'g'.repeat(80) }] })
+                getParser: () => ({
+                    reports: [
+                        { id: 1, creationTime: 0, closeTime: 5, sanctioned: false, appealStatus: 0, reportedAccountName: 'tester', userMessage: 'g'.repeat(80) }
+                    ]
+                })
             })
         );
 

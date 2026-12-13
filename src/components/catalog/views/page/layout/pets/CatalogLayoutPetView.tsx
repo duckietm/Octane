@@ -10,25 +10,45 @@ import {
 } from '@octane/renderer';
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FaCheck, FaLock, FaTimes } from 'react-icons/fa';
-import { DispatchUiEvent, GetPetAvailableColors, GetPetIndexFromLocalization, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../../../api';
-import { LayoutPetImageView } from '../../../../../../common';
 import {
-    CatalogPurchasedEvent,
-    CatalogPurchaseFailureEvent,
-    CatalogPurchaseNotAllowedEvent,
-    CatalogPurchaseSoldOutEvent
-} from '../../../../../../events';
-import { useCatalogData, useCatalogUiState, useMessageEvent, useOctaneEvent, useSellablePetPalette, useUiEvent, useUserDataSnapshot } from '../../../../../../hooks';
+    DispatchUiEvent,
+    GetPetAvailableColors,
+    GetPetIndexFromLocalization,
+    LocalizeText,
+    localizeWithFallback,
+    SendMessageComposer
+} from '../../../../../../api';
+import { LayoutPetImageView } from '../../../../../../common';
+import { BaseButton } from '../../../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../../../common/native-text/NativeTextTree';
+import { Select } from '../../../../../../common/Select';
+import { ToggleButton } from '../../../../../../common/ToggleButton';
+import { Hint } from '../../../../../../common/Tooltip';
+import { CatalogPurchasedEvent, CatalogPurchaseFailureEvent, CatalogPurchaseNotAllowedEvent, CatalogPurchaseSoldOutEvent } from '../../../../../../events';
+import {
+    useCatalogData,
+    useCatalogUiState,
+    useMessageEvent,
+    useOctaneEvent,
+    useSellablePetPalette,
+    useUiEvent,
+    useUserDataSnapshot
+} from '../../../../../../hooks';
 import { CatalogScrollAreaView } from '../../common/CatalogScrollAreaView';
 import { CatalogAddOnBadgeWidgetView } from '../../widgets/CatalogAddOnBadgeWidgetView';
 import { CatalogTotalPriceWidget } from '../../widgets/CatalogTotalPriceWidget';
 import { CatalogLayoutProps } from '../CatalogLayout.types';
-import { buildNewPetPaletteChoices, buildPalettelessPetChoices, buildPetPurchaseExtraData, derivePetPalettes, filterPetPalettes, getPetNameMaxLength, isLegacyPetType, PetPaletteLike, petProductCode } from './petCatalog.helpers';
-import { Select } from '../../../../../../common/Select';
-import { BaseButton } from '../../../../../../common/BaseButton';
-import { ToggleButton } from '../../../../../../common/ToggleButton';
-import { Hint } from '../../../../../../common/Tooltip';
-import { NativeTextTree } from '../../../../../../common/native-text/NativeTextTree';
+import {
+    buildNewPetPaletteChoices,
+    buildPalettelessPetChoices,
+    buildPetPurchaseExtraData,
+    derivePetPalettes,
+    filterPetPalettes,
+    getPetNameMaxLength,
+    isLegacyPetType,
+    PetPaletteLike,
+    petProductCode
+} from './petCatalog.helpers';
 
 interface PendingPetPurchase {
     extraData: string;
@@ -62,10 +82,7 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
     const [petAssetRefreshKey, setPetAssetRefreshKey] = useState(0);
     const petTypeName = petIndex >= 0 ? (GetRoomContentLoader().getPetNameForType(petIndex) ?? null) : null;
 
-    const sellablePalettes = useMemo(
-        () => filterPetPalettes(petIndex, petPalette?.palettes ?? []),
-        [petIndex, petPalette]
-    );
+    const sellablePalettes = useMemo(() => filterPetPalettes(petIndex, petPalette?.palettes ?? []), [petIndex, petPalette]);
 
     const legacyBreeds = useMemo(() => {
         if (!legacyPet) return [];
@@ -73,9 +90,7 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
         // re-run once the pet asset finishes downloading and its palettes are known
         void petAssetRefreshKey;
 
-        const existing = sellablePalettes.filter(
-            (palette) => !!GetRoomEngine().getPetColorResult(petIndex, palette.paletteId)
-        );
+        const existing = sellablePalettes.filter((palette) => !!GetRoomEngine().getPetColorResult(petIndex, palette.paletteId));
 
         if (existing.length) return existing;
         if (sellablePalettes.length) return sellablePalettes;
@@ -132,9 +147,7 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
     );
 
     const selectedPalette = selectedPaletteIndex >= 0 ? selectablePalettes[selectedPaletteIndex] : null;
-    const selectedColor = legacyPet
-        ? (legacyColors[selectedColorIndex]?.[0] ?? 0xffffff)
-        : (newPetChoices[selectedPaletteIndex]?.colors[0] ?? 0xffffff);
+    const selectedColor = legacyPet ? (legacyColors[selectedColorIndex]?.[0] ?? 0xffffff) : (newPetChoices[selectedPaletteIndex]?.colors[0] ?? 0xffffff);
 
     const purchaseExtraData = useMemo(() => {
         if (!petName || !selectedPalette) return '';
@@ -189,9 +202,7 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
         if (parser.result === 0) {
             purchasePendingRef.current = true;
             setPurchasePending(true);
-            SendMessageComposer(
-                new PurchaseFromCatalogComposer(pendingPurchase.pageId, pendingPurchase.offerId, pendingPurchase.extraData, 1)
-            );
+            SendMessageComposer(new PurchaseFromCatalogComposer(pendingPurchase.pageId, pendingPurchase.offerId, pendingPurchase.extraData, 1));
         } else {
             DispatchUiEvent(new CatalogPurchaseFailureEvent(-1));
         }
@@ -249,9 +260,7 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
 
     return (
         <NativeTextTree>
-            <div
-                className={`octane-catalog-pet-layout ${legacyPet ? 'octane-catalog-pet-layout--legacy' : 'octane-catalog-pet-layout--new'}`}
-            >
+            <div className={`octane-catalog-pet-layout ${legacyPet ? 'octane-catalog-pet-layout--legacy' : 'octane-catalog-pet-layout--new'}`}>
                 <div className="octane-catalog-pet-preview relative h-[240px] min-h-[240px] overflow-hidden">
                     {selectedPalette && (
                         <div className="octane-catalog-pet-preview-image">
@@ -284,7 +293,8 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
                                     {legacyColors.map((colors, index) => (
                                         <ToggleButton
                                             key={`${colors[0]}-${index}`}
-                                            aria-label={`${colorLabel} ${index + 1}`} pressed={selectedColorIndex === index}
+                                            aria-label={`${colorLabel} ${index + 1}`}
+                                            pressed={selectedColorIndex === index}
                                             className="octane-catalog-pet-color-swatch"
                                             disabled={controlsDisabled}
                                             style={{ backgroundColor: ColorConverter.int2rgb(colors[0]) }}
@@ -328,24 +338,24 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
                                 {newPetChoices.map((choice, index) => {
                                     const colors = choice.colors.map((color) => ColorConverter.int2rgb(color));
                                     const style = {
-                                        background:
-                                            colors.length > 1
-                                                ? `linear-gradient(135deg, ${colors[0]} 0 50%, ${colors[1]} 50% 100%)`
-                                                : colors[0]
+                                        background: colors.length > 1 ? `linear-gradient(135deg, ${colors[0]} 0 50%, ${colors[1]} 50% 100%)` : colors[0]
                                     };
                                     const locked = isBreedLocked(choice.palette);
 
                                     return (
-                                        <Hint key={choice.palette.paletteId} content={locked ? hcOnlyLabel : undefined}><ToggleButton
-                                            aria-label={locked ? `${colorLabel} ${index + 1} — ${hcOnlyLabel}` : `${colorLabel} ${index + 1}`} pressed={selectedPaletteIndex === index}
-                                            className={`octane-catalog-pet-color-swatch${locked ? ' octane-catalog-pet-color-swatch--locked' : ''}`}
-                                            disabled={controlsDisabled || locked}
-                                            style={style}
-                                            type="button"
-                                            onClick={() => setSelectedPaletteIndex(index)}
-                                        >
-                                            {locked && <FaLock className="octane-catalog-pet-swatch-lock" />}
-                                        </ToggleButton></Hint>
+                                        <Hint key={choice.palette.paletteId} content={locked ? hcOnlyLabel : undefined}>
+                                            <ToggleButton
+                                                aria-label={locked ? `${colorLabel} ${index + 1} — ${hcOnlyLabel}` : `${colorLabel} ${index + 1}`}
+                                                pressed={selectedPaletteIndex === index}
+                                                className={`octane-catalog-pet-color-swatch${locked ? ' octane-catalog-pet-color-swatch--locked' : ''}`}
+                                                disabled={controlsDisabled || locked}
+                                                style={style}
+                                                type="button"
+                                                onClick={() => setSelectedPaletteIndex(index)}
+                                            >
+                                                {locked && <FaLock className="octane-catalog-pet-swatch-lock" />}
+                                            </ToggleButton>
+                                        </Hint>
                                     );
                                 })}
                             </CatalogScrollAreaView>

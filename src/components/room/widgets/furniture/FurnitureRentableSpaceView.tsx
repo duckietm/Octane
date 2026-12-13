@@ -3,8 +3,8 @@ import { formatQuestWaitTime, localizeWithFallback } from '../../../../api';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { RENTABLE_SPACE_ERROR_TEXTS, useFurnitureRentableSpaceWidget } from '../../../../hooks';
 import '../../../../css/room/RoomWidgetsSweepAir.css';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldRentableSpaceView } from './handheld/HandheldFurniCardViews';
 
@@ -53,13 +53,21 @@ export const FurnitureRentableSpaceView: FC<{}> = () => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} className="octane-widget-rentablespace" theme="primary-slim" uniqueKey="rentablespace">
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+                className="octane-widget-rentablespace"
+                theme="primary-slim"
+                uniqueKey="rentablespace"
+            >
                 <OctaneCardHeaderView headerText={localizeWithFallback('rentablespace.widget.title', 'For rent')} onCloseClick={onClose} />
                 <OctaneCardContentView>
                     {errorCode > 0 && (
                         <div className="rentablespace-error-view">
                             <Text className="rentablespace-error-message">{errorText(errorCode)}</Text>
-                            <Button variant="secondary" onClick={onClose}>{localizeWithFallback('rentablespace.widget.close', 'Close')}</Button>
+                            <Button variant="secondary" onClick={onClose}>
+                                {localizeWithFallback('rentablespace.widget.close', 'Close')}
+                            </Button>
                         </div>
                     )}
                     {errorCode === 0 && !status.rented && (

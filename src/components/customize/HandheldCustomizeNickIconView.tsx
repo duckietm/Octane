@@ -6,8 +6,8 @@ import { BaseButton } from '../../common/BaseButton';
 import { DraggableWindow } from '../../common/draggable-window';
 import { HandheldCenterCard } from '../../common/handheld/HandheldCenterCard';
 import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
-import { LayoutCurrencyIcon } from '../../common/layout/LayoutCurrencyIcon';
 import { LazyEmojiPicker } from '../../common/LazyEmojiPicker';
+import { LayoutCurrencyIcon } from '../../common/layout/LayoutCurrencyIcon';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Select } from '../../common/Select';
 import { ToggleButton } from '../../common/ToggleButton';
@@ -141,7 +141,9 @@ export const HandheldCustomizeNickIconView: FC<HandheldCustomizeNickIconViewProp
                 >
                     <div className="octane-handheld-customize__scroll" data-testid="handheld-customize">
                         <section className="octane-handheld-customize__preview">
-                            <h3 className="octane-handheld-customize__section-title">{localizeWithFallback('octane.customize.live_preview', 'Live preview')}</h3>
+                            <h3 className="octane-handheld-customize__section-title">
+                                {localizeWithFallback('octane.customize.live_preview', 'Live preview')}
+                            </h3>
                             <div className="octane-handheld-customize__stage">
                                 <UserIdentityView
                                     displayOrder={displayOrder}
@@ -196,10 +198,18 @@ export const HandheldCustomizeNickIconView: FC<HandheldCustomizeNickIconViewProp
                         {activeTab === 'prefix' && (
                             <>
                                 <div aria-label={localizeWithFallback('octane.customize.prefix', 'Prefix')} className="octane-handheld-rx__chips" role="group">
-                                    <ToggleButton className="octane-handheld-rx__chip" pressed={prefixSubTab === 'library'} onClick={() => onPrefixSubTab('library')}>
+                                    <ToggleButton
+                                        className="octane-handheld-rx__chip"
+                                        pressed={prefixSubTab === 'library'}
+                                        onClick={() => onPrefixSubTab('library')}
+                                    >
                                         {localizeWithFallback('octane.customize.library', 'Library')}
                                     </ToggleButton>
-                                    <ToggleButton className="octane-handheld-rx__chip" pressed={prefixSubTab === 'custom'} onClick={() => onPrefixSubTab('custom')}>
+                                    <ToggleButton
+                                        className="octane-handheld-rx__chip"
+                                        pressed={prefixSubTab === 'custom'}
+                                        onClick={() => onPrefixSubTab('custom')}
+                                    >
                                         {customLabel}
                                     </ToggleButton>
                                 </div>
@@ -239,7 +249,8 @@ export const HandheldCustomizeNickIconView: FC<HandheldCustomizeNickIconViewProp
                                                             <div className="octane-handheld-customize__facts">
                                                                 <span className="octane-handheld-customize__name">{name}</span>
                                                                 <span className="octane-handheld-customize__status">
-                                                                    {ownershipLabel(item.owned, item.active)} · <Price points={item.points} pointsType={item.pointsType} />
+                                                                    {ownershipLabel(item.owned, item.active)} ·{' '}
+                                                                    <Price points={item.points} pointsType={item.pointsType} />
                                                                 </span>
                                                             </div>
                                                             <BaseButton
@@ -316,7 +327,9 @@ export const HandheldCustomizeNickIconView: FC<HandheldCustomizeNickIconViewProp
                                             </div>
                                         </div>
                                         <div className="octane-handheld-customize__group">
-                                            <span className="octane-handheld-customize__label">{localizeWithFallback('octane.customize.effect', 'Effect')}</span>
+                                            <span className="octane-handheld-customize__label">
+                                                {localizeWithFallback('octane.customize.effect', 'Effect')}
+                                            </span>
                                             <Select
                                                 aria-label={localizeWithFallback('octane.customize.effect', 'Effect')}
                                                 className="octane-handheld-rx__select"
@@ -455,7 +468,12 @@ export const HandheldCustomizeNickIconView: FC<HandheldCustomizeNickIconViewProp
                 </HandheldSheetFrame>
             </DraggableWindow>
             {emojiOpen && (
-                <HandheldCenterCard className="octane-handheld-customize-emoji" testId="handheld-customize-emoji" title="Emoji" onClose={() => onEmojiOpen(false)}>
+                <HandheldCenterCard
+                    className="octane-handheld-customize-emoji"
+                    testId="handheld-customize-emoji"
+                    title="Emoji"
+                    onClose={() => onEmojiOpen(false)}
+                >
                     <LazyEmojiPicker
                         locale="en"
                         onEmojiSelect={(emoji: { native: string }) => {

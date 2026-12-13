@@ -15,9 +15,20 @@ import {
 
 describe('set furni highlight editor', () => {
     it('reads the official int params and sources', () => {
-        const state = normalizeWiredActionSetHighlight([1, WIRED_HIGHLIGHT_OUTLINE, 100, 0x2146FF, 0, 3, 1], [200], [201, 0]);
+        const state = normalizeWiredActionSetHighlight([1, WIRED_HIGHLIGHT_OUTLINE, 100, 0x2146ff, 0, 3, 1], [200], [201, 0]);
 
-        expect(state).toMatchObject({ audience: 1, highlightType: 0, strength: 100, color: 0x2146FF, animation: 0, easing: 3, targetUsers: true, furniSource: 200, userSource: 201, targetUserSource: 0 });
+        expect(state).toMatchObject({
+            audience: 1,
+            highlightType: 0,
+            strength: 100,
+            color: 0x2146ff,
+            animation: 0,
+            easing: 3,
+            targetUsers: true,
+            furniSource: 200,
+            userSource: 201,
+            targetUserSource: 0
+        });
     });
 
     it('shows a saved brighten at double strength and saves half of it, always pulsing and white', () => {
@@ -25,12 +36,12 @@ describe('set furni highlight editor', () => {
 
         expect(state.strength).toBe(76);
         expect(state.animation).toBe(1);
-        expect(serializeWiredActionSetHighlight(state).intParams).toEqual([0, WIRED_HIGHLIGHT_BRIGHTEN, 38, 0xFFFFFF, 1, 2, 0]);
+        expect(serializeWiredActionSetHighlight(state).intParams).toEqual([0, WIRED_HIGHLIGHT_BRIGHTEN, 38, 0xffffff, 1, 2, 0]);
         expect(wiredHighlightAnimations(WIRED_HIGHLIGHT_BRIGHTEN)).toEqual([1]);
     });
 
     it('saves darken without a colour', () => {
-        const state = normalizeWiredActionSetHighlight([0, WIRED_HIGHLIGHT_DARKEN, 40, 0xFF0000, 0, 0, 0]);
+        const state = normalizeWiredActionSetHighlight([0, WIRED_HIGHLIGHT_DARKEN, 40, 0xff0000, 0, 0, 0]);
 
         expect(serializeWiredActionSetHighlight(state).intParams[3]).toBe(0);
     });

@@ -22,8 +22,24 @@ describe('AIR earnings unseen indicator', () => {
 
 describe('AIR earnings ducket soft limit', () => {
     const entries = [
-        { categoryKey: 'daily_gift', enabled: true, claimable: true, rewards: [{ type: 'pixels', amount: 50 }, { type: 'credits', amount: 10 }] },
-        { categoryKey: 'games', enabled: true, claimable: true, rewards: [{ type: 'points', amount: 30, pointsType: 0 }, { type: 'points', amount: 5, pointsType: 5 }] },
+        {
+            categoryKey: 'daily_gift',
+            enabled: true,
+            claimable: true,
+            rewards: [
+                { type: 'pixels', amount: 50 },
+                { type: 'credits', amount: 10 }
+            ]
+        },
+        {
+            categoryKey: 'games',
+            enabled: true,
+            claimable: true,
+            rewards: [
+                { type: 'points', amount: 30, pointsType: 0 },
+                { type: 'points', amount: 5, pointsType: 5 }
+            ]
+        },
         { categoryKey: 'hc_payday', enabled: true, claimable: false, rewards: [{ type: 'pixels', amount: 500 }] },
         { categoryKey: 'donations', enabled: false, claimable: true, rewards: [{ type: 'pixels', amount: 500 }] }
     ];

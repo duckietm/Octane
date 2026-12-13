@@ -9,7 +9,10 @@ const { trackers, sendMessage } = vi.hoisted(() => ({
 vi.mock('@octane/renderer', () => ({
     AddLinkEventTracker: (tracker: { linkReceived: (url: string) => void; eventUrlPrefix: string }) => trackers.push(tracker),
     GroupInformationComposer: class {
-        constructor(public groupId: number, public flag: boolean) {}
+        constructor(
+            public groupId: number,
+            public flag: boolean
+        ) {}
     },
     GroupPurchasedEvent: class {},
     GroupSettingsComposer: class {

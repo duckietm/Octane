@@ -28,10 +28,7 @@ const applyBase = (url: string): string => {
  * The explicit `url` is the fallback, kept for clips hosted outside the asset
  * tree and for servers that predate asset-backed sounds.
  */
-export const resolveSoundboardSoundUrl = (
-    sound: { classname?: string; url?: string },
-    manifest: SoundboardManifest
-): string => {
+export const resolveSoundboardSoundUrl = (sound: { classname?: string; url?: string }, manifest: SoundboardManifest): string => {
     const classname = sound.classname?.trim().toLowerCase();
     const entry = classname ? manifest.byClassname.get(classname) : null;
 

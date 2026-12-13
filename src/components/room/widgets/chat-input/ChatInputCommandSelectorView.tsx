@@ -33,7 +33,14 @@ export const ChatInputCommandSelectorView: FC<ChatInputCommandSelectorViewProps>
                         const rowClass = ['chat-input-command-row', isSelected ? 'is-selected' : ''].filter(Boolean).join(' ');
 
                         return (
-                            <div key={cmd.key} aria-selected={isSelected} className={rowClass} role="option" onClick={() => onSelect(cmd)} onMouseEnter={() => onHover(index)}>
+                            <div
+                                key={cmd.key}
+                                aria-selected={isSelected}
+                                className={rowClass}
+                                role="option"
+                                onClick={() => onSelect(cmd)}
+                                onMouseEnter={() => onHover(index)}
+                            >
                                 <div className="chat-input-command-row-body">
                                     <span className="chat-input-command-row-name">:{cmd.key}</span>
                                     {cmd.description && <span className="chat-input-command-row-desc">{cmd.description}</span>}

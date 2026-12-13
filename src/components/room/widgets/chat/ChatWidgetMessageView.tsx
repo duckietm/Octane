@@ -201,7 +201,9 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
                 </div>
                 <div className="chat-content py-[5px] px-[6px] ml-[27px] leading-none min-h-[25px]">
                     {!chat.showTranslation && (
-                        <ChatNativeContent measureKey={`${chat.username}|${chat.hideUsername}|${chat.type}|${chat.styleId}|${chatTextSize}|${bubbleWidth}|${formattedText}`}>
+                        <ChatNativeContent
+                            measureKey={`${chat.username}|${chat.hideUsername}|${chat.type}|${chat.styleId}|${chatTextSize}|${bubbleWidth}|${formattedText}`}
+                        >
                             {!chat.hideUsername && (
                                 <UserIdentityView
                                     className="mr-1 align-middle"
@@ -257,10 +259,7 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
                     )}
                 </div>
                 {showPointer && (
-                    <div
-                        className="pointer absolute translate-x-[-50%] w-[9px] h-[6px] bottom-[-5px]"
-                        style={{ left: 'var(--chat-pointer-x, 50%)' }}
-                    />
+                    <div className="pointer absolute translate-x-[-50%] w-[9px] h-[6px] bottom-[-5px]" style={{ left: 'var(--chat-pointer-x, 50%)' }} />
                 )}
             </div>
             {!inHistory && <span className="chat-bubble-time">{formatChatTime(chat.receivedAt)}</span>}

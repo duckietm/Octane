@@ -1,4 +1,10 @@
-import { BuildersClubPlaceRoomItemMessageComposer, BuildersClubPlaceWallItemMessageComposer, GetRoomEngine, RoomObjectCategory, RoomObjectPlacementSource } from '@octane/renderer';
+import {
+    BuildersClubPlaceRoomItemMessageComposer,
+    BuildersClubPlaceWallItemMessageComposer,
+    GetRoomEngine,
+    RoomObjectCategory,
+    RoomObjectPlacementSource
+} from '@octane/renderer';
 import { SendMessageComposer } from '../../api';
 import { createOctaneStore } from '../../state/createOctaneStore';
 
@@ -61,7 +67,13 @@ export const canPlaceMore = ({ enabled, buildersClubEnabled, bcOfferId, availabl
 /** Puts the furni on the cursor; the placement itself is finished by {@link finishPlaceMore}. */
 export const requestPlaceMore = (request: PlaceMoreRequest): boolean => {
     const category = request.wall ? RoomObjectCategory.WALL : RoomObjectCategory.FLOOR;
-    const started = GetRoomEngine().processRoomObjectPlacement(RoomObjectPlacementSource.CATALOG, -request.offerId, category, request.classId, request.extraParam);
+    const started = GetRoomEngine().processRoomObjectPlacement(
+        RoomObjectPlacementSource.CATALOG,
+        -request.offerId,
+        category,
+        request.classId,
+        request.extraParam
+    );
 
     useBuildersClubPlaceMoreStore.getState().setPending(started ? request : null);
 

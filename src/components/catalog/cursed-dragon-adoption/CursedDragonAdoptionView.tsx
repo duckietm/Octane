@@ -63,7 +63,12 @@ export const CursedDragonAdoptionView: FC<{}> = () => {
         const colour = localizeWithFallback(`cursed_dragon_adoption.${choice === CursedDragonChoice.BLUE ? 'blue' : 'purple'}.name`, fallbackName);
 
         showConfirm(
-            localizeWithFallback('cursed_dragon_adoption.confirm.desc', 'Adopt the %colour% dragon? You can adopt only one, and the choice cannot be changed.', ['colour'], [colour]),
+            localizeWithFallback(
+                'cursed_dragon_adoption.confirm.desc',
+                'Adopt the %colour% dragon? You can adopt only one, and the choice cannot be changed.',
+                ['colour'],
+                [colour]
+            ),
             () => makeClaim(choice),
             null,
             null,
@@ -110,8 +115,12 @@ export const CursedDragonAdoptionView: FC<{}> = () => {
                 <OctaneCardContentView className="octane-cursed-dragon__content" overflow="hidden">
                     <div className="octane-cursed-dragon__scene">
                         <div className="octane-cursed-dragon__intro">
-                            <div className="octane-cursed-dragon__eyebrow">{localizeWithFallback('cursed_dragon_adoption.eyebrow', 'A CURSE FROM THE CAVES')}</div>
-                            <div className="octane-cursed-dragon__intro-title">{localizeWithFallback('cursed_dragon_adoption.intro.title', 'Two dragons need a home')}</div>
+                            <div className="octane-cursed-dragon__eyebrow">
+                                {localizeWithFallback('cursed_dragon_adoption.eyebrow', 'A CURSE FROM THE CAVES')}
+                            </div>
+                            <div className="octane-cursed-dragon__intro-title">
+                                {localizeWithFallback('cursed_dragon_adoption.intro.title', 'Two dragons need a home')}
+                            </div>
                             <div className="octane-cursed-dragon__intro-body">
                                 {localizeWithFallback(
                                     'cursed_dragon_adoption.intro.body',
@@ -120,16 +129,28 @@ export const CursedDragonAdoptionView: FC<{}> = () => {
                             </div>
                             <div className="octane-cursed-dragon__frank" />
                         </div>
-                        <div className="octane-cursed-dragon__hint">{localizeWithFallback('cursed_dragon_adoption.choose', 'Choose the dragon you want to adopt')}</div>
+                        <div className="octane-cursed-dragon__hint">
+                            {localizeWithFallback('cursed_dragon_adoption.choose', 'Choose the dragon you want to adopt')}
+                        </div>
                         {CHOICES.map(({ choice, side, direction, fallbackTitle, fallbackName }) => (
                             <div key={side} className={`octane-cursed-dragon__side octane-cursed-dragon__side--${side}`}>
                                 <div className="octane-cursed-dragon__package" />
                                 <div className="octane-cursed-dragon__pet">
-                                    <LayoutPetImageView direction={direction} paletteId={choice} posture={cursedDragonPosture(choice, elapsed)} scale={2} typeId={petType} />
+                                    <LayoutPetImageView
+                                        direction={direction}
+                                        paletteId={choice}
+                                        posture={cursedDragonPosture(choice, elapsed)}
+                                        scale={2}
+                                        typeId={petType}
+                                    />
                                 </div>
                                 <div className="octane-cursed-dragon__choice">
                                     <div className="octane-cursed-dragon__name">{localizeWithFallback(`cursed_dragon_adoption.${side}`, fallbackTitle)}</div>
-                                    <BaseButton className="octane-cursed-dragon__adopt" disabled={buttonsDisabled} onClick={() => confirmAdoption(choice, fallbackName)}>
+                                    <BaseButton
+                                        className="octane-cursed-dragon__adopt"
+                                        disabled={buttonsDisabled}
+                                        onClick={() => confirmAdoption(choice, fallbackName)}
+                                    >
                                         {adoptLabel}
                                     </BaseButton>
                                 </div>

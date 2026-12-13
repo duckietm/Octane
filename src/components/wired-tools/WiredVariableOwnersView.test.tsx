@@ -46,10 +46,23 @@ const holder = (entityType: number, entityId: number, entityName: string, value:
     entityType,
     entityId,
     entityName,
-    storage: { value, creationTime: 1_700_000_000_000, creationTimeStr: '14/11/2023 22:13:20', lastUpdateTime: 1_700_000_500_000, lastUpdateTimeStr: '14/11/2023 22:21:40' }
+    storage: {
+        value,
+        creationTime: 1_700_000_000_000,
+        creationTimeStr: '14/11/2023 22:13:20',
+        lastUpdateTime: 1_700_000_500_000,
+        lastUpdateTimeStr: '14/11/2023 22:21:40'
+    }
 });
 
-const deliverPage = (page: { variableId?: string; totalEntries: number; currentPage: number; elements: any[]; userTypeFilter?: number; sortTypeFilter?: number }) => {
+const deliverPage = (page: {
+    variableId?: string;
+    totalEntries: number;
+    currentPage: number;
+    elements: any[];
+    userTypeFilter?: number;
+    sortTypeFilter?: number;
+}) => {
     const parser = { variableId: 'user:42', userTypeFilter: -1, sortTypeFilter: 0, ...page };
 
     act(() => {

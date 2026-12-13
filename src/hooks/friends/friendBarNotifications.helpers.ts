@@ -63,7 +63,14 @@ export const receiveFriendNotification = (state: FriendBarNotificationsState, fr
     if (type === FriendNotificationType.FINISHED_GAME) {
         if (!current.some((entry) => entry.type === FriendNotificationType.PLAYING_GAME)) return state;
 
-        return { ...state, byFriend: withFriend(state, friendId, current.filter((entry) => entry.type !== FriendNotificationType.PLAYING_GAME)) };
+        return {
+            ...state,
+            byFriend: withFriend(
+                state,
+                friendId,
+                current.filter((entry) => entry.type !== FriendNotificationType.PLAYING_GAME)
+            )
+        };
     }
 
     if (!TOKEN_TYPES.includes(type)) return state;
@@ -74,7 +81,14 @@ export const receiveFriendNotification = (state: FriendBarNotificationsState, fr
     if (existing && type === FriendNotificationType.PLAYING_GAME) {
         if (existing.message === text) return state;
 
-        return { ...state, byFriend: withFriend(state, friendId, current.map((entry) => (entry === existing ? { ...entry, message: text } : entry))) };
+        return {
+            ...state,
+            byFriend: withFriend(
+                state,
+                friendId,
+                current.map((entry) => (entry === existing ? { ...entry, message: text } : entry))
+            )
+        };
     }
 
     // AIR HabboFriendBarData.onNewConsoleMessage: an unread message stays on the tab until the chat is opened, and
@@ -103,7 +117,14 @@ export const removeFriendNotificationType = (state: FriendBarNotificationsState,
 
     if (!current || !current.some((entry) => entry.type === type)) return state;
 
-    return { ...state, byFriend: withFriend(state, friendId, current.filter((entry) => entry.type !== type)) };
+    return {
+        ...state,
+        byFriend: withFriend(
+            state,
+            friendId,
+            current.filter((entry) => entry.type !== type)
+        )
+    };
 };
 
 /** AIR entity `deselect`: closing an open tab drops the notifications that are shown once. */
@@ -112,13 +133,22 @@ export const dismissViewedNotifications = (state: FriendBarNotificationsState, f
 
     if (!current || !current.some((entry) => entry.viewOnce)) return state;
 
-    return { ...state, byFriend: withFriend(state, friendId, current.filter((entry) => !entry.viewOnce)) };
+    return {
+        ...state,
+        byFriend: withFriend(
+            state,
+            friendId,
+            current.filter((entry) => !entry.viewOnce)
+        )
+    };
 };
 
 /** A friend who leaves the bar (went offline, removed) loses their notifications, as AIR recycles the entity. */
 export const pruneFriendNotifications = (state: FriendBarNotificationsState, onlineIds: ReadonlyArray<number>): FriendBarNotificationsState => {
     const online = new Set(onlineIds);
-    const gone = Object.keys(state.byFriend).map(Number).filter((id) => !online.has(id));
+    const gone = Object.keys(state.byFriend)
+        .map(Number)
+        .filter((id) => !online.has(id));
     const order = state.order.filter((id) => online.has(id));
 
     if (!gone.length && order.length === state.order.length) return state;

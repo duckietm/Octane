@@ -138,7 +138,6 @@ interface WiredCreatorToolsUiState {
     setMonitorHistorySeverityFilter: (next: MonitorSeverityFilter) => void;
     setMonitorHistoryTypeFilter: (next: string) => void;
 
-
     setMonitorSnapshot: (next: MonitorSnapshot) => void;
     /** AIR's room stats packet (1891) arrives on its own; it replaces only `monitorSnapshot.roomStats`. */
     setMonitorRoomStats: (next: MonitorSnapshot['roomStats']) => void;
@@ -233,7 +232,6 @@ export const useWiredCreatorToolsUiStore = createOctaneStore<WiredCreatorToolsUi
 
     setMonitorHistorySeverityFilter: (next) => set({ monitorHistorySeverityFilter: next }),
     setMonitorHistoryTypeFilter: (next) => set({ monitorHistoryTypeFilter: next }),
-
 
     // The monitor packet (5101) carries neither the room stats nor the error list, so a new snapshot keeps the last ones.
     setMonitorSnapshot: (next) =>

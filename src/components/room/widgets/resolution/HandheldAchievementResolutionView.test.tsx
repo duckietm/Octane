@@ -76,7 +76,17 @@ describe('handheld resolution twins', () => {
         const onPick = vi.fn();
         const onClose = vi.fn();
 
-        render(<HandheldResolutionPickerView achievements={ACHIEVEMENTS} canPick selectedId={1} timeLeft="60s" onClose={onClose} onPick={onPick} onSelect={onSelect} />);
+        render(
+            <HandheldResolutionPickerView
+                achievements={ACHIEVEMENTS}
+                canPick
+                selectedId={1}
+                timeLeft="60s"
+                onClose={onClose}
+                onPick={onPick}
+                onSelect={onSelect}
+            />
+        );
 
         expect(screen.getByRole('button', { name: 'name:ACH_A1' })).toHaveAttribute('aria-pressed', 'true');
         expect(screen.getByTestId('handheld-resolution-detail')).toHaveTextContent('Target level');
@@ -92,7 +102,17 @@ describe('handheld resolution twins', () => {
     });
 
     it('picker: cannot make a resolution without a selectable choice', () => {
-        render(<HandheldResolutionPickerView achievements={ACHIEVEMENTS} canPick={false} selectedId={-1} timeLeft="1s" onClose={vi.fn()} onPick={vi.fn()} onSelect={vi.fn()} />);
+        render(
+            <HandheldResolutionPickerView
+                achievements={ACHIEVEMENTS}
+                canPick={false}
+                selectedId={-1}
+                timeLeft="1s"
+                onClose={vi.fn()}
+                onPick={vi.fn()}
+                onSelect={vi.fn()}
+            />
+        );
 
         expect(screen.getByRole('button', { name: 'Make the resolution!' })).toBeDisabled();
         expect(screen.queryByTestId('handheld-resolution-detail')).toBeNull();

@@ -11,12 +11,12 @@ import {
 } from '@octane/renderer';
 import { FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { CameraPicture, GetConfigurationValue, LocalizeText } from '../../api';
-import { useAchievements, useCamera, useOctaneEvent, useNotificationActions, useRoom } from '../../hooks';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { useAchievements, useCamera, useNotificationActions, useOctaneEvent, useRoom } from '../../hooks';
 import { getCameraAchievementLevel } from './CameraAirUtilities';
 import { CameraWidgetCaptureView } from './views/CameraWidgetCaptureView';
 import { CameraWidgetCheckoutView } from './views/CameraWidgetCheckoutView';
 import { CameraWidgetEditorView } from './views/editor/CameraWidgetEditorView';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 
 const MODE_NONE: number = 0;
 const MODE_CAPTURE: number = 1;

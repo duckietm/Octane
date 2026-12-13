@@ -14,7 +14,7 @@ describe('SnowWar chat', () => {
         expect(arena).not.toContain('swf-chat-input');
         expect(arena).toContain('maxLength={100}');
         expect(arena).toContain("avatar.teamId === 1 ? 'blue' : 'red'");
-        expect(arena).toContain('<b>{avatar.name}: </b>{message.message}');
+        expect(arena).toMatch(/<b>\{avatar\.name\}: <\/b>\s*\{message\.message\}/);
         expect(arena).not.toContain('snowwar-chat__log');
         expect(arena).not.toContain('snowwar-avatar__chat');
         expect(css).toContain('width: clamp(90px, calc(100% - 20px), 260px);');

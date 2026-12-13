@@ -97,4 +97,3 @@ export const HandheldHelpPage: FC<HandheldHelpPageProps> = ({ title = null, lead
         </div>
     </NativeTextTree>
 );
-

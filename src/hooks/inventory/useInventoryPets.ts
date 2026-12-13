@@ -2,10 +2,10 @@ import { PetAddedToInventoryEvent, PetData, PetInventoryEvent, PetRemovedFromInv
 import { useEffect, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { addSinglePetItem, IPetItem, mergePetFragments, processPetFragment, removePetItemById, SendMessageComposer, UnseenItemCategory } from '../../api';
+import { onSessionReset } from '../../api/octane/session/SessionLifecycle';
 import { useMessageEvent } from '../events';
 import { useSharedVisibility } from '../useSharedVisibility';
 import { useInventoryUnseenTracker } from './useInventoryUnseenTracker';
-import { onSessionReset } from '../../api/octane/session/SessionLifecycle';
 
 let petMsgFragments: Map<number, PetData>[] = null;
 

@@ -79,7 +79,13 @@ vi.mock('../WiredVariablePicker', () => ({
 }));
 
 vi.mock('./WiredExtraBaseView', () => ({
-    WiredExtraBaseView: ({ children, save, validate, footer, showSelection }: PropsWithChildren<{ save: () => void; validate: () => boolean; footer: ReactNode; showSelection: boolean }>) => {
+    WiredExtraBaseView: ({
+        children,
+        save,
+        validate,
+        footer,
+        showSelection
+    }: PropsWithChildren<{ save: () => void; validate: () => boolean; footer: ReactNode; showSelection: boolean }>) => {
         mocks.save = save;
         mocks.validate = validate;
         mocks.showSelection = showSelection;

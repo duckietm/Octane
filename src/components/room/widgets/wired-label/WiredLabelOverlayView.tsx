@@ -37,7 +37,8 @@ export const WiredLabelOverlayView: FC<{}> = () => {
                             open={openIds.includes(label.furnitureId)}
                             hovered={hoveredId === label.furnitureId}
                             canModify={canModify}
-                            onClose={() => close(label.furnitureId)} />
+                            onClose={() => close(label.furnitureId)}
+                        />
                     ))}
                 </div>
                 {settingsLabel && canModify && <WiredLabelSettingsView label={settingsLabel} onClose={closeSettings} />}

@@ -33,7 +33,14 @@ vi.mock('../../api', () => ({
     GetConfigurationList: (key: string) => {
         const value = mocks.config[key];
 
-        return Array.isArray(value) ? value : typeof value === 'string' ? value.split(',').map((entry) => entry.trim()).filter(Boolean) : [];
+        return Array.isArray(value)
+            ? value
+            : typeof value === 'string'
+              ? value
+                    .split(',')
+                    .map((entry) => entry.trim())
+                    .filter(Boolean)
+              : [];
     },
     LocalizeText: (key: string) => key,
     localizeWithFallback: (key: string, fallback: string) => fallback,

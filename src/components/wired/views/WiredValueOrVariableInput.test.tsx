@@ -13,7 +13,12 @@ const { readWiredValueText, isWiredSameHolderEligible, WiredValueOrVariableInput
 const { buildWiredVariablePickerEntries } = await import('./WiredVariablePickerData');
 
 const variable = (itemId: number, name: string, hasValue = true) => ({ itemId, name, variableType: 0, availability: 0, hasValue, isReadOnly: false });
-const entries = buildWiredVariablePickerEntries('user', 'change-reference', [variable(1, 'score'), variable(2, 'Score'), variable(3, 'coins'), variable(4, 'flag', false)]);
+const entries = buildWiredVariablePickerEntries('user', 'change-reference', [
+    variable(1, 'score'),
+    variable(2, 'Score'),
+    variable(3, 'coins'),
+    variable(4, 'flag', false)
+]);
 const coins = entries.find((entry) => entry.displayLabel === 'coins');
 
 afterEach(cleanup);
@@ -140,7 +145,9 @@ describe('WiredValueOrVariableInput popup (AIR ValueOrVariablePopupPreset)', () 
         const text = popup.textContent;
 
         expect(within(popup).getByTestId('source')).toHaveAttribute('data-locked', 'false');
-        expect(text.indexOf('wiredfurni.params.sources.merged.title.variables')).toBeLessThan(text.indexOf('wiredfurni.params.variables.reference_value.same_holder'));
+        expect(text.indexOf('wiredfurni.params.sources.merged.title.variables')).toBeLessThan(
+            text.indexOf('wiredfurni.params.variables.reference_value.same_holder')
+        );
         // The checkbox group comes before the picker's tab row.
         const checkbox = within(popup).getByRole('checkbox');
         const firstTab = within(popup).getByRole('button', { name: 'wiredfurni.variable_picker.tab.all' });

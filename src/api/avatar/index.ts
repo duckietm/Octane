@@ -1,9 +1,10 @@
-export * from './avatarThumbnailUrls';
-export * from './AvatarEditorPartSetVisibility';
 export * from './AvatarEditorAction';
 export * from './AvatarEditorColorSorter';
+export * from './AvatarEditorEffects';
+export * from './AvatarEditorPartSetVisibility';
 export * from './AvatarEditorPartSorter';
 export * from './AvatarEditorThumbnailsHelper';
+export * from './avatarThumbnailUrls';
 export * from './BuildPurchasableClothingFigure';
 export * from './dedupeBadges';
 export * from './FootballGateLook';
@@ -11,4 +12,3 @@ export * from './IAvatarEditorCategory';
 export * from './IAvatarEditorCategoryPartItem';
 export * from './IsNftAvatarPartSet';
 export * from './SanitizeAvatarFigure';
-export * from './AvatarEditorEffects';

@@ -46,7 +46,7 @@ describe('WiredActionWriteToLogsView', () => {
         expect(screen.getByRole('combobox')).toHaveTextContent('INFO');
     });
 
-    it('offers AIR\'s levels in AIR\'s numbering', () => {
+    it("offers AIR's levels in AIR's numbering", () => {
         expect(WRITE_TO_LOGS_LEVELS.map((entry) => `${entry.value}:${entry.fallback}`)).toEqual(['0:INFO', '1:WARN', '2:ERROR', '3:DEBUG']);
     });
 

@@ -91,7 +91,7 @@ describe('NativeLabel', () => {
         act(() => resized());
         expect(screen.getByTestId('native')).toHaveAttribute('data-max-width', '304');
 
-vi.unstubAllGlobals();
+        vi.unstubAllGlobals();
     });
 
     it('waits for a hidden panel instead of taking its text for one line', () => {
@@ -128,7 +128,7 @@ vi.unstubAllGlobals();
         act(() => resized());
         expect(screen.getByTestId('native')).toHaveAttribute('data-max-width', '304');
 
-                vi.unstubAllGlobals();
+        vi.unstubAllGlobals();
     });
 
     it('stays browser text for a font the native renderer lacks', () => {

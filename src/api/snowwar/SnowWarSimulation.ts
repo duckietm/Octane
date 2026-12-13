@@ -14,7 +14,7 @@ import {
     SUBTURNS_PER_TICK,
     TILE_SIZE_WORLD,
     tileToWorld,
-    worldToTile,
+    worldToTile
 } from './SnowWarMath';
 
 /**
@@ -215,8 +215,7 @@ const MAX_PATHFIND_ITERATIONS = 50;
 // The custom Polaris full-status shape predates AIR's planar-velocity field.
 // Live launch events carry enough data for the exact value; a mid-flight
 // snapshot uses AIR's nominal coefficient until the next authoritative update.
-const nominalPlanarVelocity = (trajectory: number): number =>
-{
+const nominalPlanarVelocity = (trajectory: number): number => {
     if (trajectory === 0) return 2000;
     if (trajectory === 1) return 1788;
     return 1414;
@@ -225,15 +224,27 @@ const nominalPlanarVelocity = (trajectory: number): number =>
 // Same order as the server's SnowWarPathfinder.DIAGONAL_MOVE_POINTS - the
 // greedy step tie-breaks by this order via stable sort on both sides.
 const DIAGONAL_MOVE_POINTS: [number, number][] = [
-    [0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1],
+    [0, -1],
+    [1, -1],
+    [1, 0],
+    [1, 1],
+    [0, 1],
+    [-1, 1],
+    [-1, 0],
+    [-1, -1]
 ];
 
 const RAY_GUN_SPREAD: [number, number][] = [
-    [0, 0], [0, 1], [1, 0], [-1, 1], [-1, -1], [1, -1], [1, 1],
+    [0, 0],
+    [0, 1],
+    [1, 0],
+    [-1, 1],
+    [-1, -1],
+    [1, -1],
+    [1, 1]
 ];
 
-export class SnowWarSimulation
-{
+export class SnowWarSimulation {
     public readonly avatars: Map<number, SnowWarAvatarState> = new Map();
     public readonly snowballs: Map<number, SnowWarSnowballState> = new Map();
     public readonly machines: Map<number, SnowWarMachineState> = new Map();
@@ -271,8 +282,7 @@ export class SnowWarSimulation
     // is drained synchronously rather than replayed late.
     private static readonly MAX_BUFFERED_SUBTURNS = 18;
 
-    public get subturnCount(): number
-    {
+    public get subturnCount(): number {
         return this._subturnCount;
     }
 
@@ -281,13 +291,11 @@ export class SnowWarSimulation
      * normal playback; allowed up to MAX_EXTRAPOLATION_ALPHA while starved so
      * brief jitter reads as continued motion instead of a freeze.
      */
-    public get interpolationAlpha(): number
-    {
+    public get interpolationAlpha(): number {
         return Math.min(SnowWarSimulation.MAX_EXTRAPOLATION_ALPHA, this._subturnClock / SUBTURN_MS);
     }
 
-    public reset(): void
-    {
+    public reset(): void {
         this.avatars.clear();
         this.snowballs.clear();
         this.machines.clear();
@@ -314,38 +322,31 @@ export class SnowWarSimulation
     public setLevel(
         heightmapRows: string[],
         items: { x: number; y: number; rotation?: number; walkableHeight?: number; width?: number; length?: number }[],
-        machines: { x: number; y: number }[]): void
-    {
+        machines: { x: number; y: number }[]
+    ): void {
         this._mapHeight = heightmapRows.length;
         this._mapWidth = this._mapHeight > 0 ? heightmapRows[0].length : 0;
-        this._blockedTiles = heightmapRows.map(row =>
-        {
+        this._blockedTiles = heightmapRows.map((row) => {
             const cells: boolean[] = [];
-            for (let x = 0; x < this._mapWidth; x++)
-            {
+            for (let x = 0; x < this._mapWidth; x++) {
                 const tile = x < row.length ? row.charAt(x) : 'x';
                 cells.push(tile === 'x' || tile === 'X');
             }
             return cells;
         });
 
-        const block = (x: number, y: number) =>
-        {
+        const block = (x: number, y: number) => {
             if (x >= 0 && y >= 0 && x < this._mapWidth && y < this._mapHeight) this._blockedTiles[y][x] = true;
         };
 
-        for (const item of items)
-        {
+        for (const item of items) {
             if ((item.walkableHeight ?? 3) <= 0) continue;
             const swap = item.rotation === 2 || item.rotation === 6;
             const effW = Math.max(1, (swap ? item.length : item.width) ?? 1);
             const effL = Math.max(1, (swap ? item.width : item.length) ?? 1);
-            for (let dx = 0; dx < effW; dx++)
-                for (let dy = 0; dy < effL; dy++)
-                    block(item.x + dx, item.y + dy);
+            for (let dx = 0; dx < effW; dx++) for (let dy = 0; dy < effL; dy++) block(item.x + dx, item.y + dy);
         }
-        for (const machine of machines)
-        {
+        for (const machine of machines) {
             block(machine.x, machine.y);
             block(machine.x + 1, machine.y);
             block(machine.x + 2, machine.y);
@@ -353,8 +354,7 @@ export class SnowWarSimulation
     }
 
     /** Rebuild the whole world from a FullGameStatus snapshot. */
-    public applyFullStatus(objects: FullStatusObject[]): void
-    {
+    public applyFullStatus(objects: FullStatusObject[]): void {
         this.avatars.clear();
         this.snowballs.clear();
         this.machines.clear();
@@ -365,10 +365,8 @@ export class SnowWarSimulation
         this._pendingSubturns = [];
         this._pendingRemovals = [];
 
-        for (const object of objects)
-        {
-            switch (object.objectType)
-            {
+        for (const object of objects) {
+            switch (object.objectType) {
                 case SNOWWAR_OBJECT_AVATAR:
                     this.avatars.set(object.objectId, {
                         objectId: object.objectId,
@@ -394,7 +392,7 @@ export class SnowWarSimulation
                         nextGoalX: null,
                         nextGoalY: null,
                         pathfindIterations: 0,
-                        isBot: object.isBot === 1,
+                        isBot: object.isBot === 1
                     });
                     break;
                 case SNOWWAR_OBJECT_SNOWMAN:
@@ -408,7 +406,7 @@ export class SnowWarSimulation
                         wave: object.wave ?? 0,
                         totalWaves: object.totalWaves ?? 0,
                         enemiesRemaining: object.enemiesRemaining ?? 0,
-                        outcome: object.outcome ?? SNOWWAR_PVE_RUNNING,
+                        outcome: object.outcome ?? SNOWWAR_PVE_RUNNING
                     };
                     break;
                 case SNOWWAR_OBJECT_SNOWBALL:
@@ -425,7 +423,7 @@ export class SnowWarSimulation
                         trajectory: object.trajectory ?? 1,
                         timeToLive: object.timeToLive ?? 0,
                         parabolaOffset: object.parabolaOffset ?? 0,
-                        planarVelocity: nominalPlanarVelocity(object.trajectory ?? 1),
+                        planarVelocity: nominalPlanarVelocity(object.trajectory ?? 1)
                     });
                     break;
                 case SNOWWAR_OBJECT_MACHINE:
@@ -433,7 +431,7 @@ export class SnowWarSimulation
                         objectId: object.objectId,
                         tileX: worldToTile(object.worldX ?? 0),
                         tileY: worldToTile(object.worldY ?? 0),
-                        snowballCount: object.snowballCount ?? 0,
+                        snowballCount: object.snowballCount ?? 0
                     });
                     break;
                 case SNOWWAR_OBJECT_TREE: {
@@ -444,7 +442,7 @@ export class SnowWarSimulation
                         tileX,
                         tileY,
                         maximumHits: object.maximumHits ?? 3,
-                        hits: object.hits ?? 0,
+                        hits: object.hits ?? 0
                     });
                     break;
                 }
@@ -456,7 +454,7 @@ export class SnowWarSimulation
                         tileX,
                         tileY,
                         maxSnowballs: object.maxSnowballs ?? 12,
-                        snowballCount: object.snowballCount ?? 0,
+                        snowballCount: object.snowballCount ?? 0
                     });
                     break;
                 }
@@ -465,8 +463,7 @@ export class SnowWarSimulation
     }
 
     /** Queue one server tick worth of subturn event lists. */
-    public queueGameStatus(subturns: SnowWarSimEvent[][]): void
-    {
+    public queueGameStatus(subturns: SnowWarSimEvent[][]): void {
         for (const subturn of subturns) this._pendingSubturns.push(subturn);
 
         // Empty/movement-only backlog can be collapsed safely, but never
@@ -479,22 +476,20 @@ export class SnowWarSimulation
         // once it is shown again.
         const hidden = this.isPageHidden();
 
-        while (this._pendingSubturns.length > SnowWarSimulation.MAX_BUFFERED_SUBTURNS)
-        {
+        while (this._pendingSubturns.length > SnowWarSimulation.MAX_BUFFERED_SUBTURNS) {
             if (!hidden && (this.snowballs.size > 0 || this.nextSubturnTouchesProjectile())) break;
             this.advanceSubturn();
         }
     }
 
     /** Overridable for tests. */
-    public isPageHidden: () => boolean = () => (typeof document !== 'undefined') && !!document.hidden;
+    public isPageHidden: () => boolean = () => typeof document !== 'undefined' && !!document.hidden;
 
     /**
      * Back from a hidden tab: drop the buffered backlog down to the normal
      * target at once, and the splashes queued while nothing was painted.
      */
-    public catchUp(): void
-    {
+    public catchUp(): void {
         while (this._pendingSubturns.length > SnowWarSimulation.TARGET_BUFFER_SUBTURNS) this.advanceSubturn();
 
         this._impacts = [];
@@ -506,10 +501,8 @@ export class SnowWarSimulation
      * buffered (which still carry their last moves, throws and hits) have
      * played, instead of at once.
      */
-    public removeAvatarAfterBuffer(objectId: number): void
-    {
-        if (this._pendingSubturns.length === 0)
-        {
+    public removeAvatarAfterBuffer(objectId: number): void {
+        if (this._pendingSubturns.length === 0) {
             this.avatars.delete(objectId);
             return;
         }
@@ -518,10 +511,8 @@ export class SnowWarSimulation
     }
 
     /** Advance real time; processes queued subturns at the AIR 50ms cadence. */
-    public update(nowMs: number): void
-    {
-        if (this._lastAdvanceAt === null)
-        {
+    public update(nowMs: number): void {
+        if (this._lastAdvanceAt === null) {
             this._lastAdvanceAt = nowMs;
             return;
         }
@@ -532,22 +523,19 @@ export class SnowWarSimulation
         const buffered = this._pendingSubturns.length;
         const presentingProjectile = this.snowballs.size > 0 || this.nextSubturnTouchesProjectile();
         let rate = 1;
-        if (!presentingProjectile)
-        {
+        if (!presentingProjectile) {
             if (buffered < SnowWarSimulation.TARGET_BUFFER_SUBTURNS) rate = 0.92;
             else if (buffered > SnowWarSimulation.CATCHUP_BUFFER_SUBTURNS) rate = SnowWarSimulation.CATCHUP_RATE;
             else if (buffered > SnowWarSimulation.TARGET_BUFFER_SUBTURNS + 3) rate = 1.08;
         }
         this._subturnClock += delta * rate;
 
-        while (this._subturnClock >= SUBTURN_MS && this._pendingSubturns.length > 0)
-        {
+        while (this._subturnClock >= SUBTURN_MS && this._pendingSubturns.length > 0) {
             this._subturnClock -= SUBTURN_MS;
             const projectileSubturn = this.snowballs.size > 0 || this.nextSubturnTouchesProjectile();
             this.advanceSubturn();
 
-            if (projectileSubturn || this.snowballs.size > 0)
-            {
+            if (projectileSubturn || this.snowballs.size > 0) {
                 // A browser frame must be allowed to paint each projectile
                 // step. Discard catch-up credit for this frame so the next
                 // AIR subturn is presented after another real 50 ms instead
@@ -558,8 +546,7 @@ export class SnowWarSimulation
         }
 
         const maxClock = SUBTURN_MS * SnowWarSimulation.MAX_EXTRAPOLATION_ALPHA;
-        if (this._pendingSubturns.length === 0 && this._subturnClock > maxClock)
-        {
+        if (this._pendingSubturns.length === 0 && this._subturnClock > maxClock) {
             this._subturnClock = maxClock;
         }
     }
@@ -571,24 +558,20 @@ export class SnowWarSimulation
      */
     public onEventApplied: ((event: SnowWarSimEvent) => void) | null = null;
 
-    private nextSubturnTouchesProjectile(): boolean
-    {
+    private nextSubturnTouchesProjectile(): boolean {
         const next = this._pendingSubturns[0];
         if (!next) return false;
 
-        return next.some(event =>
-            event.type === SNOWWAR_EVENT_LAUNCH_SNOWBALL
-            || event.type === SNOWWAR_EVENT_RAY_GUN_BURST
-            || event.type === SNOWWAR_EVENT_DELETE_OBJECT);
+        return next.some(
+            (event) => event.type === SNOWWAR_EVENT_LAUNCH_SNOWBALL || event.type === SNOWWAR_EVENT_RAY_GUN_BURST || event.type === SNOWWAR_EVENT_DELETE_OBJECT
+        );
     }
 
-    private advanceSubturn(): void
-    {
+    private advanceSubturn(): void {
         const events = this._pendingSubturns.shift() ?? [];
         this._subturnCount++;
 
-        for (const event of events)
-        {
+        for (const event of events) {
             this.applyEvent(event);
             this.onEventApplied?.(event);
         }
@@ -596,10 +579,8 @@ export class SnowWarSimulation
         for (const avatar of this.avatars.values()) this.stepAvatar(avatar);
         for (const ball of [...this.snowballs.values()]) this.stepSnowball(ball);
 
-        if (this._pendingRemovals.length)
-        {
-            this._pendingRemovals = this._pendingRemovals.filter(removal =>
-            {
+        if (this._pendingRemovals.length) {
+            this._pendingRemovals = this._pendingRemovals.filter((removal) => {
                 if (removal.atSubturn > this._subturnCount) return true;
                 this.avatars.delete(removal.objectId);
                 return false;
@@ -607,22 +588,18 @@ export class SnowWarSimulation
         }
     }
 
-    private applyEvent(event: SnowWarSimEvent): void
-    {
-        switch (event.type)
-        {
+    private applyEvent(event: SnowWarSimEvent): void {
+        switch (event.type) {
             case SNOWWAR_EVENT_MOVE: {
                 const avatar = this.avatars.get(event.p1);
                 if (!avatar) return;
-                if (avatar.activityState === SNOWWAR_STATE_CREATING)
-                {
+                if (avatar.activityState === SNOWWAR_STATE_CREATING) {
                     avatar.activityState = SNOWWAR_STATE_NORMAL;
                     avatar.activityTimer = 0;
                 }
                 const goalTileX = worldToTile(event.p2);
                 const goalTileY = worldToTile(event.p3);
-                if (avatar.walkGoalX !== goalTileX || avatar.walkGoalY !== goalTileY)
-                {
+                if (avatar.walkGoalX !== goalTileX || avatar.walkGoalY !== goalTileY) {
                     avatar.walkGoalX = goalTileX;
                     avatar.walkGoalY = goalTileY;
                     avatar.pathfindIterations = 0;
@@ -642,21 +619,23 @@ export class SnowWarSimulation
                 return;
             }
             case SNOWWAR_EVENT_RAY_GUN_BURST: {
-                RAY_GUN_SPREAD.forEach(([dx, dy], index) => this.launchSnowball(
-                    event.p1 + index,
-                    event.p2,
-                    event.p3 + (dx * TILE_SIZE_WORLD),
-                    event.p4 + (dy * TILE_SIZE_WORLD),
-                    event.p5,
-                    index === 0,
-                    false));
+                RAY_GUN_SPREAD.forEach(([dx, dy], index) =>
+                    this.launchSnowball(
+                        event.p1 + index,
+                        event.p2,
+                        event.p3 + dx * TILE_SIZE_WORLD,
+                        event.p4 + dy * TILE_SIZE_WORLD,
+                        event.p5,
+                        index === 0,
+                        false
+                    )
+                );
                 return;
             }
             case SNOWWAR_EVENT_HIT: {
                 const target = this.avatars.get(event.p2);
                 const thrower = this.avatars.get(event.p1);
-                if (target)
-                {
+                if (target) {
                     target.health = Math.max(0, target.health - 1);
                 }
                 if (thrower) thrower.score += 1;
@@ -670,7 +649,7 @@ export class SnowWarSimulation
             case SNOWWAR_EVENT_MACHINE_TRANSFER: {
                 const avatar = this.avatars.get(event.p1);
                 const machine = this.machines.get(event.p2);
-                const pile = [...this.piles.values()].find(candidate => candidate.objectId === event.p2);
+                const pile = [...this.piles.values()].find((candidate) => candidate.objectId === event.p2);
                 if (machine) machine.snowballCount = Math.max(0, machine.snowballCount - 1);
                 if (pile) pile.snowballCount = Math.max(0, pile.snowballCount - 1);
                 if (avatar) avatar.snowballCount = Math.min(5, avatar.snowballCount + 1);
@@ -683,15 +662,14 @@ export class SnowWarSimulation
                     worldX: event.p2,
                     worldY: event.p3,
                     height: event.p4,
-                    trajectory: event.p5,
+                    trajectory: event.p5
                 });
                 return;
             }
             case SNOWWAR_EVENT_STUN: {
                 const target = this.avatars.get(event.p1);
                 const thrower = this.avatars.get(event.p2);
-                if (target)
-                {
+                if (target) {
                     target.activityState = SNOWWAR_STATE_STUNNED;
                     target.activityTimer = STUN_TIME;
                     target.health = 0;
@@ -743,7 +721,7 @@ export class SnowWarSimulation
                     nextGoalX: null,
                     nextGoalY: null,
                     pathfindIterations: 0,
-                    isBot: true,
+                    isBot: true
                 });
                 return;
             }
@@ -754,8 +732,7 @@ export class SnowWarSimulation
         }
     }
 
-    public drainImpacts(): SnowWarImpactState[]
-    {
+    public drainImpacts(): SnowWarImpactState[] {
         return this._impacts.splice(0);
     }
 
@@ -766,23 +743,21 @@ export class SnowWarSimulation
         targetY: number,
         trajectory: number,
         turnsThrower: boolean,
-        consumeAmmo: boolean): void
-    {
+        consumeAmmo: boolean
+    ): void {
         const thrower = this.avatars.get(throwerObjectId);
         const startX = thrower ? thrower.worldX : targetX;
         const startY = thrower ? thrower.worldY : targetY;
         const flight = calculateFlightPathWorld(startX, startY, targetX, targetY, trajectory);
 
-        if (thrower && turnsThrower)
-        {
+        if (thrower && turnsThrower) {
             thrower.rotation = direction360To8(getAngleFromComponents(targetX - thrower.worldX, targetY - thrower.worldY));
             this.stopAvatarWalk(thrower);
         }
 
         // Only hand throws spend carried snowballs; the server never charges
         // ammo for ray gun bursts, so the replica must not either.
-        if (thrower && consumeAmmo)
-        {
+        if (thrower && consumeAmmo) {
             thrower.snowballCount = Math.max(0, thrower.snowballCount - 1);
         }
 
@@ -799,23 +774,19 @@ export class SnowWarSimulation
             trajectory: flight.trajectory,
             timeToLive: flight.timeToLive,
             parabolaOffset: flight.parabolaOffset,
-            planarVelocity: flight.planarVelocity,
+            planarVelocity: flight.planarVelocity
         });
     }
 
-    private stepAvatar(avatar: SnowWarAvatarState): void
-    {
+    private stepAvatar(avatar: SnowWarAvatarState): void {
         avatar.prevWorldX = avatar.worldX;
         avatar.prevWorldY = avatar.worldY;
 
-        if (avatar.activityTimer > 0)
-        {
+        if (avatar.activityTimer > 0) {
             avatar.activityTimer--;
 
-            if (avatar.activityTimer === 0)
-            {
-                switch (avatar.activityState)
-                {
+            if (avatar.activityTimer === 0) {
+                switch (avatar.activityState) {
                     case SNOWWAR_STATE_CREATING:
                         avatar.activityState = SNOWWAR_STATE_NORMAL;
                         avatar.snowballCount = Math.min(5, avatar.snowballCount + 1);
@@ -838,32 +809,27 @@ export class SnowWarSimulation
         const targetWorldX = tileToWorld(avatar.walkGoalX);
         const targetWorldY = tileToWorld(avatar.walkGoalY);
 
-        if (avatar.worldX === targetWorldX && avatar.worldY === targetWorldY)
-        {
+        if (avatar.worldX === targetWorldX && avatar.worldY === targetWorldY) {
             this.stopAvatarWalk(avatar);
             return;
         }
 
-        if (avatar.nextGoalX === null || avatar.nextGoalY === null)
-        {
+        if (avatar.nextGoalX === null || avatar.nextGoalY === null) {
             avatar.pathfindIterations++;
-            if (avatar.pathfindIterations > MAX_PATHFIND_ITERATIONS)
-            {
+            if (avatar.pathfindIterations > MAX_PATHFIND_ITERATIONS) {
                 this.stopAvatarWalk(avatar);
                 return;
             }
 
             const next = this.getNextDirection(avatar);
-            if (!next)
-            {
+            if (!next) {
                 this.stopAvatarWalk(avatar);
                 return;
             }
 
             avatar.nextGoalX = next.x;
             avatar.nextGoalY = next.y;
-            avatar.rotation = direction360To8(getAngleFromComponents(
-                tileToWorld(next.x) - avatar.worldX, tileToWorld(next.y) - avatar.worldY));
+            avatar.rotation = direction360To8(getAngleFromComponents(tileToWorld(next.x) - avatar.worldX, tileToWorld(next.y) - avatar.worldY));
         }
 
         const nextWorldX = tileToWorld(avatar.nextGoalX);
@@ -875,20 +841,17 @@ export class SnowWarSimulation
         avatar.tileX = worldToTile(avatar.worldX);
         avatar.tileY = worldToTile(avatar.worldY);
 
-        if (avatar.worldX === nextWorldX && avatar.worldY === nextWorldY)
-        {
+        if (avatar.worldX === nextWorldX && avatar.worldY === nextWorldY) {
             avatar.nextGoalX = null;
             avatar.nextGoalY = null;
         }
 
-        if (avatar.worldX === targetWorldX && avatar.worldY === targetWorldY)
-        {
+        if (avatar.worldX === targetWorldX && avatar.worldY === targetWorldY) {
             this.stopAvatarWalk(avatar);
         }
     }
 
-    private stopAvatarWalk(avatar: SnowWarAvatarState): void
-    {
+    private stopAvatarWalk(avatar: SnowWarAvatarState): void {
         avatar.walkGoalX = null;
         avatar.walkGoalY = null;
         avatar.nextGoalX = null;
@@ -896,19 +859,21 @@ export class SnowWarSimulation
     }
 
     /** Mirror of the server's SnowWarPathfinder.getNextDirection. */
-    private getNextDirection(avatar: SnowWarAvatarState): { x: number; y: number } | null
-    {
+    private getNextDirection(avatar: SnowWarAvatarState): { x: number; y: number } | null {
         if (avatar.walkGoalX === null || avatar.walkGoalY === null) return null;
 
         const positions: { x: number; y: number }[] = [];
 
-        for (const [dx, dy] of DIAGONAL_MOVE_POINTS)
-        {
+        for (const [dx, dy] of DIAGONAL_MOVE_POINTS) {
             const x = avatar.tileX + dx;
             const y = avatar.tileY + dy;
-            if (dx !== 0 && dy !== 0
-                && !this.isValidStep(avatar, avatar.tileX + dx, avatar.tileY)
-                && !this.isValidStep(avatar, avatar.tileX, avatar.tileY + dy)) continue;
+            if (
+                dx !== 0 &&
+                dy !== 0 &&
+                !this.isValidStep(avatar, avatar.tileX + dx, avatar.tileY) &&
+                !this.isValidStep(avatar, avatar.tileX, avatar.tileY + dy)
+            )
+                continue;
             if (this.isValidStep(avatar, x, y)) positions.push({ x, y });
         }
 
@@ -916,8 +881,7 @@ export class SnowWarSimulation
 
         const goalX = avatar.walkGoalX;
         const goalY = avatar.walkGoalY;
-        const distanceSquared = (p: { x: number; y: number }) =>
-            ((p.x - goalX) * (p.x - goalX)) + ((p.y - goalY) * (p.y - goalY));
+        const distanceSquared = (p: { x: number; y: number }) => (p.x - goalX) * (p.x - goalX) + (p.y - goalY) * (p.y - goalY);
 
         positions.sort((a, b) => distanceSquared(a) - distanceSquared(b));
 
@@ -927,20 +891,15 @@ export class SnowWarSimulation
     }
 
     /** Mirror of the server's SnowWarPathfinder.isValidTile. */
-    private isValidStep(avatar: SnowWarAvatarState, x: number, y: number): boolean
-    {
+    private isValidStep(avatar: SnowWarAvatarState, x: number, y: number): boolean {
         if (!this.isTileWalkable(x, y)) return false;
 
-        for (const other of this.avatars.values())
-        {
+        for (const other of this.avatars.values()) {
             if (other.objectId === avatar.objectId) continue;
 
-            if (other.nextGoalX !== null && other.nextGoalY !== null)
-            {
+            if (other.nextGoalX !== null && other.nextGoalY !== null) {
                 if (other.nextGoalX === x && other.nextGoalY === y) return false;
-            }
-            else if (other.tileX === x && other.tileY === y)
-            {
+            } else if (other.tileX === x && other.tileY === y) {
                 return false;
             }
         }
@@ -948,8 +907,7 @@ export class SnowWarSimulation
         return true;
     }
 
-    private isTileWalkable(x: number, y: number): boolean
-    {
+    private isTileWalkable(x: number, y: number): boolean {
         if (!this._mapHeight) return true;
         if (x < 0 || y < 0 || x >= this._mapWidth || y >= this._mapHeight) return false;
         // The snowman of the cooperative mode stands in the way, as on the server.
@@ -957,8 +915,7 @@ export class SnowWarSimulation
         return !this._blockedTiles[y][x];
     }
 
-    private stepSnowball(ball: SnowWarSnowballState): void
-    {
+    private stepSnowball(ball: SnowWarSnowballState): void {
         ball.prevLocH = ball.locH;
         ball.prevLocV = ball.locV;
         ball.prevHeight = ball.height;
@@ -970,8 +927,7 @@ export class SnowWarSimulation
 
         let distanceFromPeak = ball.timeToLive - ball.parabolaOffset;
         let heightMultiplier: number;
-        switch (ball.trajectory)
-        {
+        switch (ball.trajectory) {
             case 0:
                 if (ball.timeToLive > 3) distanceFromPeak = 3 - ball.parabolaOffset;
                 heightMultiplier = 10;
@@ -984,17 +940,14 @@ export class SnowWarSimulation
                 break;
         }
 
-        ball.height = (3000 + heightMultiplier
-            * ((ball.parabolaOffset * ball.parabolaOffset) - (distanceFromPeak * distanceFromPeak))) | 0;
+        ball.height = (3000 + heightMultiplier * (ball.parabolaOffset * ball.parabolaOffset - distanceFromPeak * distanceFromPeak)) | 0;
         if (ball.trajectory === 0) ball.height = Math.min(ball.height, 3000);
 
         if (ball.height < 0) this.snowballs.delete(ball.objectId);
     }
 
-    public getAvatarByUserId(userId: number): SnowWarAvatarState | null
-    {
-        for (const avatar of this.avatars.values())
-        {
+    public getAvatarByUserId(userId: number): SnowWarAvatarState | null {
+        for (const avatar of this.avatars.values()) {
             if (avatar.userId === userId) return avatar;
         }
         return null;

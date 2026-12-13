@@ -22,6 +22,7 @@ import {
 import { FC, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { FaBan, FaChevronLeft, FaChevronRight, FaUndo } from 'react-icons/fa';
 import { GetConfigurationValue, GetUserProfile, LocalizeText, localizeWithFallback, SendMessageComposer, TrailingThrottle } from '../../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import {
     Button,
     Column,
@@ -34,15 +35,14 @@ import {
     OctaneCardView,
     Text
 } from '../../../common';
-import { useGroupMemberRemoval, useMessageEvent, useNotificationActions, useUserDataSnapshot } from '../../../hooks';
-import { classNames } from '../../../layout';
-import { Select } from '../../../common/Select';
-import { NumberInput } from '../../../common/NumberInput';
 import { BaseButton } from '../../../common/BaseButton';
-import { Hint } from '../../../common/Tooltip';
+import { NumberInput } from '../../../common/NumberInput';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
+import { Select } from '../../../common/Select';
+import { Hint } from '../../../common/Tooltip';
+import { useGroupMemberRemoval, useMessageEvent, useNotificationActions, useUserDataSnapshot } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { classNames } from '../../../layout';
 import { HandheldGroupMembersView } from './handheld/HandheldGroupMembersView';
 
 const MEMBERS_REQUEST_INTERVAL_MS = 550;
@@ -76,7 +76,8 @@ export const GroupMembersView: FC<{}> = (props) => {
     });
 
     const askRemoval = (member: GroupMemberParser, block: boolean) => {
-        if (requestMemberRemoval(membersData.groupId, member.id)) pendingRemovalRef.current = { groupId: membersData.groupId, userId: member.id, name: member.name, block };
+        if (requestMemberRemoval(membersData.groupId, member.id))
+            pendingRemovalRef.current = { groupId: membersData.groupId, userId: member.id, name: member.name, block };
     };
 
     const getRankDescription = (member: GroupMemberParser) => {
@@ -213,16 +214,23 @@ export const GroupMembersView: FC<{}> = (props) => {
         const block = pending.block;
         const amount = parser.furnitureCount.toString();
         const name = pending.name ?? '';
-        let text = LocalizeText(
-            parser.furnitureCount > 0 ? 'group.kickconfirm.desc' : 'group.kickconfirm_nofurni.desc',
-            ['user', 'amount'],
-            [name, amount]
-        );
+        let text = LocalizeText(parser.furnitureCount > 0 ? 'group.kickconfirm.desc' : 'group.kickconfirm_nofurni.desc', ['user', 'amount'], [name, amount]);
 
         if (block) {
-            text = (parser.furnitureCount > 0)
-                ? localizeWithFallback('group.blockconfirm.desc', `${name} has ${amount} furni in the group home room. Block ${name} from the group?`, ['user', 'amount'], [name, amount])
-                : localizeWithFallback('group.blockconfirm_nofurni.desc', `Block ${name} from the group? They can't request membership again until unblocked.`, ['user', 'amount'], [name, amount]);
+            text =
+                parser.furnitureCount > 0
+                    ? localizeWithFallback(
+                          'group.blockconfirm.desc',
+                          `${name} has ${amount} furni in the group home room. Block ${name} from the group?`,
+                          ['user', 'amount'],
+                          [name, amount]
+                      )
+                    : localizeWithFallback(
+                          'group.blockconfirm_nofurni.desc',
+                          `Block ${name} from the group? They can't request membership again until unblocked.`,
+                          ['user', 'amount'],
+                          [name, amount]
+                      );
         }
 
         let isSent = false;
@@ -327,7 +335,13 @@ export const GroupMembersView: FC<{}> = (props) => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} uniqueKey="group-members" className="octane-groups-window octane-group-members" theme="primary-slim" isResizable={false}>
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                uniqueKey="group-members"
+                className="octane-groups-window octane-group-members"
+                theme="primary-slim"
+                isResizable={false}
+            >
                 <OctaneCardHeaderView
                     headerText={LocalizeText('group.members.title', ['groupName'], [membersData ? membersData.groupTitle : ''])}
                     onCloseClick={(event) => setGroupId(-1)}
@@ -345,11 +359,17 @@ export const GroupMembersView: FC<{}> = (props) => {
                                 value={searchText}
                                 onChange={(event) => setSearchText(event.target.value)}
                             />
-                            <Select className="octane-groups-select form-select form-select-sm w-full" value={levelId} onChange={(event) => setLevelId(parseInt(event.target.value))}>
+                            <Select
+                                className="octane-groups-select form-select form-select-sm w-full"
+                                value={levelId}
+                                onChange={(event) => setLevelId(parseInt(event.target.value))}
+                            >
                                 <option value="0">{LocalizeText('group.members.search.all')}</option>
                                 <option value="1">{LocalizeText('group.members.search.admins')}</option>
                                 {membersData.admin && <option value="2">{LocalizeText('group.members.search.pending')}</option>}
-                                {membersData.admin && blockingEnabled && <option value="3">{localizeWithFallback('group.members.search.blocked', 'Show blocked users')}</option>}
+                                {membersData.admin && blockingEnabled && (
+                                    <option value="3">{localizeWithFallback('group.members.search.blocked', 'Show blocked users')}</option>
+                                )}
                             </Select>
                         </Column>
                     </div>
@@ -361,7 +381,11 @@ export const GroupMembersView: FC<{}> = (props) => {
 
                             return (
                                 <Flex key={index} alignItems="center" className="octane-group-member-row" gap={0} overflow="hidden">
-                                    <BaseButton type="button" className="octane-group-member-row__avatar cursor-pointer" onClick={() => GetUserProfile(member.id)}>
+                                    <BaseButton
+                                        type="button"
+                                        className="octane-group-member-row__avatar cursor-pointer"
+                                        onClick={() => GetUserProfile(member.id)}
+                                    >
                                         <LayoutAvatarImageView
                                             className="octane-group-member-row__head"
                                             direction={2}
@@ -373,7 +397,15 @@ export const GroupMembersView: FC<{}> = (props) => {
                                         />
                                     </BaseButton>
                                     <Column className="octane-group-member-row__copy" grow gap={0}>
-                                        <Text component={BaseButton} type="button" bold pointer small className="octane-group-member-row__name" onClick={(event) => GetUserProfile(member.id)}>
+                                        <Text
+                                            component={BaseButton}
+                                            type="button"
+                                            bold
+                                            pointer
+                                            small
+                                            className="octane-group-member-row__name"
+                                            onClick={(event) => GetUserProfile(member.id)}
+                                        >
                                             {member.name}
                                         </Text>
                                         {member.rank !== GroupRank.REQUESTED && (
@@ -385,53 +417,83 @@ export const GroupMembersView: FC<{}> = (props) => {
                                     <div className="octane-group-member-row__actions">
                                         {showRankIcon && (
                                             <div className="flex items-center justify-center">
-                                                <Hint content={LocalizeText(getRankDescription(member))}><BaseButton type="button" aria-label={LocalizeText(getRankDescription(member))}
-                                                    className={classNames(
-                                                        `octane-icon icon-group-small-${member.rank === GroupRank.OWNER ? 'owner' : member.rank === GroupRank.ADMIN ? 'admin' : membersData.admin && member.rank === GroupRank.MEMBER ? 'not-admin' : ''}`,
-                                                        membersData.admin && 'cursor-pointer'
-                                                    )}
-                                                    onClick={(event) => toggleAdmin(member)}
-                                                /></Hint>
+                                                <Hint content={LocalizeText(getRankDescription(member))}>
+                                                    <BaseButton
+                                                        type="button"
+                                                        aria-label={LocalizeText(getRankDescription(member))}
+                                                        className={classNames(
+                                                            `octane-icon icon-group-small-${member.rank === GroupRank.OWNER ? 'owner' : member.rank === GroupRank.ADMIN ? 'admin' : membersData.admin && member.rank === GroupRank.MEMBER ? 'not-admin' : ''}`,
+                                                            membersData.admin && 'cursor-pointer'
+                                                        )}
+                                                        onClick={(event) => toggleAdmin(member)}
+                                                    />
+                                                </Hint>
                                             </div>
                                         )}
                                         {membersData.admin && member.rank === GroupRank.REQUESTED && (
                                             <Flex alignItems="center">
-                                                <Hint content={LocalizeText('group.members.accept')}><BaseButton type="button" aria-label={LocalizeText('group.members.accept')}
-                                                    className="cursor-pointer octane-friends-spritesheet icon-accept"
-                                                    onClick={(event) => acceptMembership(member)}
-                                                /></Hint>
+                                                <Hint content={LocalizeText('group.members.accept')}>
+                                                    <BaseButton
+                                                        type="button"
+                                                        aria-label={LocalizeText('group.members.accept')}
+                                                        className="cursor-pointer octane-friends-spritesheet icon-accept"
+                                                        onClick={(event) => acceptMembership(member)}
+                                                    />
+                                                </Hint>
                                             </Flex>
                                         )}
                                         {membersData.admin && member.rank === GroupRank.BLOCKED && (
                                             <Flex alignItems="center">
-                                                <Hint content={localizeWithFallback('group.members.unblock', 'Unblock')}><BaseButton aria-label={localizeWithFallback('group.members.unblock', 'Unblock')}
-                                                    className="octane-group-member-row__action cursor-pointer text-[#1e7295] hover:text-[#0d4a63]"
-                                                    type="button"
-                                                    onClick={() => unblockMember(member)}
-                                                >
-                                                    <FaUndo size={11} />
-                                                </BaseButton></Hint>
+                                                <Hint content={localizeWithFallback('group.members.unblock', 'Unblock')}>
+                                                    <BaseButton
+                                                        aria-label={localizeWithFallback('group.members.unblock', 'Unblock')}
+                                                        className="octane-group-member-row__action cursor-pointer text-[#1e7295] hover:text-[#0d4a63]"
+                                                        type="button"
+                                                        onClick={() => unblockMember(member)}
+                                                    >
+                                                        <FaUndo size={11} />
+                                                    </BaseButton>
+                                                </Hint>
                                             </Flex>
                                         )}
-                                        {membersData.admin && blockingEnabled && (member.rank === GroupRank.MEMBER || member.rank === GroupRank.ADMIN) && member.id !== ownUserId && (
-                                            <Flex alignItems="center">
-                                                <Hint content={localizeWithFallback('group.members.block', 'Block from group')}><BaseButton aria-label={localizeWithFallback('group.members.block', 'Block from group')}
-                                                    className="octane-group-member-row__action cursor-pointer text-[#a81a12] hover:text-[#6f0f0a]"
-                                                    type="button"
-                                                    onClick={() => blockMember(member)}
-                                                >
-                                                    <FaBan size={11} />
-                                                </BaseButton></Hint>
-                                            </Flex>
-                                        )}
-                                        {membersData.admin && member.rank !== GroupRank.OWNER && member.rank !== GroupRank.BLOCKED && member.id !== ownUserId && (
-                                            <Flex alignItems="center">
-                                                <Hint content={LocalizeText(member.rank === GroupRank.REQUESTED ? 'group.members.reject' : 'group.members.kick')}><BaseButton type="button" aria-label={LocalizeText(member.rank === GroupRank.REQUESTED ? 'group.members.reject' : 'group.members.kick')}
-                                                    className="cursor-pointer octane-friends-spritesheet icon-deny"
-                                                    onClick={(event) => removeMemberOrDeclineMembership(member)}
-                                                /></Hint>
-                                            </Flex>
-                                        )}
+                                        {membersData.admin &&
+                                            blockingEnabled &&
+                                            (member.rank === GroupRank.MEMBER || member.rank === GroupRank.ADMIN) &&
+                                            member.id !== ownUserId && (
+                                                <Flex alignItems="center">
+                                                    <Hint content={localizeWithFallback('group.members.block', 'Block from group')}>
+                                                        <BaseButton
+                                                            aria-label={localizeWithFallback('group.members.block', 'Block from group')}
+                                                            className="octane-group-member-row__action cursor-pointer text-[#a81a12] hover:text-[#6f0f0a]"
+                                                            type="button"
+                                                            onClick={() => blockMember(member)}
+                                                        >
+                                                            <FaBan size={11} />
+                                                        </BaseButton>
+                                                    </Hint>
+                                                </Flex>
+                                            )}
+                                        {membersData.admin &&
+                                            member.rank !== GroupRank.OWNER &&
+                                            member.rank !== GroupRank.BLOCKED &&
+                                            member.id !== ownUserId && (
+                                                <Flex alignItems="center">
+                                                    <Hint
+                                                        content={LocalizeText(
+                                                            member.rank === GroupRank.REQUESTED ? 'group.members.reject' : 'group.members.kick'
+                                                        )}
+                                                    >
+                                                        <BaseButton
+                                                            type="button"
+                                                            aria-label={LocalizeText(
+                                                                member.rank === GroupRank.REQUESTED ? 'group.members.reject' : 'group.members.kick'
+                                                            )}
+                                                            className="cursor-pointer octane-friends-spritesheet icon-deny"
+                                                            onClick={(event) => removeMemberOrDeclineMembership(member)}
+                                                        />
+                                                    </Hint>
+                                                </Flex>
+                                            )}
                                     </div>
                                 </Flex>
                             );
@@ -443,12 +505,21 @@ export const GroupMembersView: FC<{}> = (props) => {
                         </Button>
                     )}
                     <Flex alignItems="center" gap={1} justifyContent="between" className="octane-groups-footer octane-group-members-footer">
-                        <Button className="octane-groups-button octane-groups-button--pager" disabled={pageId <= 0} onClick={(event) => setPageId((prevValue) => Math.max(0, prevValue - 1))}>
+                        <Button
+                            className="octane-groups-button octane-groups-button--pager"
+                            disabled={pageId <= 0}
+                            onClick={(event) => setPageId((prevValue) => Math.max(0, prevValue - 1))}
+                        >
                             <FaChevronLeft className="fa-icon" />
                         </Button>
                         <div className="octane-group-members-footer__page">
                             <Text small className="octane-group-members-footer__label">
-                                {localizeWithFallback('group.members.members', `Members (${membersData.totalMembersCount})`, ['count'], [membersData.totalMembersCount.toString()])}
+                                {localizeWithFallback(
+                                    'group.members.members',
+                                    `Members (${membersData.totalMembersCount})`,
+                                    ['count'],
+                                    [membersData.totalMembersCount.toString()]
+                                )}
                             </Text>
                             <NumberInput
                                 className="octane-group-members-footer__input"

@@ -1,9 +1,4 @@
-import {
-    CreateLinkEvent,
-    FurnitureListAddOrUpdateEvent,
-    FurnitureListItemParser,
-    FurnitureListRemovedEvent
-} from '@octane/renderer';
+import { CreateLinkEvent, FurnitureListAddOrUpdateEvent, FurnitureListItemParser, FurnitureListRemovedEvent } from '@octane/renderer';
 import {
     addFurnitureItem,
     attemptItemPlacement,

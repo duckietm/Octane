@@ -7,9 +7,9 @@ import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import '../../../../css/room/FurniWindowsBAir.css';
 import '../../../../css/room/PetPackageWidget.css';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { usePetPackageWidget } from '../../../../hooks';
 import { PetPackageFigure } from '../../../../hooks/rooms/widgets/usePetPackageWidget';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 
 /** The pet in the packages that do not say what they hold: the picture AIR gets from the package's figure. */
 const PET_PACKAGE_PREVIEW: Record<string, PetPackageFigure> = {
@@ -32,7 +32,15 @@ const PET_PACKAGE_PREVIEW: Record<string, PetPackageFigure> = {
  * package box. Both name the pet with "pick this name" and an underlined cancel.
  */
 export const PetPackageWidgetView: FC<{}> = () => {
-    const { isVisible = false, petName = '', objectType = null, figure = null, onChangePetName = null, onConfirm = null, onClose = null } = usePetPackageWidget();
+    const {
+        isVisible = false,
+        petName = '',
+        objectType = null,
+        figure = null,
+        onChangePetName = null,
+        onConfirm = null,
+        onClose = null
+    } = usePetPackageWidget();
     const [boxImageFailed, setBoxImageFailed] = useState(false);
 
     const pet = figure ?? (objectType ? (PET_PACKAGE_PREVIEW[objectType] ?? null) : null);
@@ -76,7 +84,8 @@ export const PetPackageWidgetView: FC<{}> = () => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
                 isResizable={false}
                 className={`octane-pet-package octane-furni-petpackage ${pet ? 'octane-pet-package--compact' : 'octane-pet-package--large'}`}
                 theme="primary-slim"

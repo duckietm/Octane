@@ -2,16 +2,16 @@ import { AddLinkEventTracker, ILinkEventTracker, IWheelPrize, RemoveLinkEventTra
 import { FC, TransitionEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../api';
 import { Button, LayoutAvatarImageView, LayoutCurrencyIcon } from '../../common';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useFortuneWheel, useHasPermission } from '../../hooks';
+import { useHandheldLayout } from '../../hooks/handheld/useHandheldLayout';
 import { OctaneCard } from '../../layout';
 import { FortuneWheelSettingsView } from './FortuneWheelSettingsView';
+import { HandheldFortuneWheelView } from './HandheldFortuneWheelView';
 import { WheelWinReveal } from './WheelWinReveal';
 import { renderPrizeIcon } from './wheelPrizeIcon';
 import { getWinCurrencyType, getWinLabel } from './wheelPrizeLabel';
 import { getSliceColorIndexes, sliceColor } from './wheelSliceColors';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { useHandheldLayout } from '../../hooks/handheld/useHandheldLayout';
-import { HandheldFortuneWheelView } from './HandheldFortuneWheelView';
 
 const WHEEL_SIZE = 360;
 const DISC_INSET = 22;
@@ -277,7 +277,10 @@ export const FortuneWheelView: FC<{}> = () => {
                                 style={{ transform: `rotate(${centerAngle}deg) translateY(-${ICON_RADIUS}px) rotate(-${centerAngle}deg)` }}
                             >
                                 {/* Turned back by the wheel's own angle, on the same curve, so the prizes stay upright while it spins. */}
-                                <div className="wheel-slice-plate" style={{ transform: `translate(-50%, -50%) rotate(${-rotation}deg)`, transition: wheelTransition }}>
+                                <div
+                                    className="wheel-slice-plate"
+                                    style={{ transform: `translate(-50%, -50%) rotate(${-rotation}deg)`, transition: wheelTransition }}
+                                >
                                     {renderPrizeIcon(prize)}
                                 </div>
                             </div>
@@ -366,7 +369,12 @@ export const FortuneWheelView: FC<{}> = () => {
                                             return (
                                                 <div key={i} className="wheel-winner">
                                                     <div className="wheel-winner-avatar">
-                                                        <LayoutAvatarImageView figure={win.look} headOnly direction={2} style={{ backgroundSize: 'auto', backgroundPosition: '-22px -32px' }} />
+                                                        <LayoutAvatarImageView
+                                                            figure={win.look}
+                                                            headOnly
+                                                            direction={2}
+                                                            style={{ backgroundSize: 'auto', backgroundPosition: '-22px -32px' }}
+                                                        />
                                                     </div>
                                                     <div className="wheel-winner-copy">
                                                         <span className="wheel-winner-name">{win.username}</span>

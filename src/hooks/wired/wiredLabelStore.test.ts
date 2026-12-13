@@ -9,21 +9,21 @@ describe('wiredLabelStore', () => {
     it('replaces the list and keeps only open labels that still exist', () => {
         const store = useWiredLabelStore.getState();
 
-        store.replace([ label(1), label(2) ]);
+        store.replace([label(1), label(2)]);
         store.toggle(1);
         store.toggle(2);
-        store.replace([ label(2) ]);
+        store.replace([label(2)]);
 
-        expect(Object.keys(useWiredLabelStore.getState().labels)).toEqual([ '2' ]);
-        expect(useWiredLabelStore.getState().openIds).toEqual([ 2 ]);
+        expect(Object.keys(useWiredLabelStore.getState().labels)).toEqual(['2']);
+        expect(useWiredLabelStore.getState().openIds).toEqual([2]);
     });
 
     it('applies changes and removals', () => {
         const store = useWiredLabelStore.getState();
 
-        store.replace([ label(1), label(2) ]);
+        store.replace([label(1), label(2)]);
         store.openSettings(2);
-        store.update([ label(1, 'changed') ], [ 2 ]);
+        store.update([label(1, 'changed')], [2]);
 
         expect(useWiredLabelStore.getState().labels[1].text).toBe('changed');
         expect(useWiredLabelStore.getState().labels[2]).toBeUndefined();
@@ -33,7 +33,7 @@ describe('wiredLabelStore', () => {
     it('only opens, hovers and configures furni that have a label', () => {
         const store = useWiredLabelStore.getState();
 
-        store.replace([ label(1) ]);
+        store.replace([label(1)]);
         store.toggle(9);
         store.setHovered(9, true);
         store.openSettings(9);

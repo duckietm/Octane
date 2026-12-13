@@ -8,22 +8,22 @@ import recentIcon from '../../../assets/images/wired/var/var_picker_recent.png';
 import searchIcon from '../../../assets/images/wired/var/var_picker_search.png';
 import smartIcon from '../../../assets/images/wired/var/var_picker_smart.png';
 import userMadeIcon from '../../../assets/images/wired/var/var_picker_usermade.png';
+import { BaseButton } from '../../../common/BaseButton';
+import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../common/Tooltip';
 import {
     buildWiredVariableNodes,
     canSelectWiredVariableNode,
     flattenWiredVariablePickerEntries,
-    isWiredVariableNodeDisabled,
     IWiredVariableNode,
     IWiredVariablePickerEntry,
+    isWiredVariableNodeDisabled,
     WIRED_VARIABLE_TYPE_DYNAMIC,
     WIRED_VARIABLE_TYPE_INTERNAL,
     WIRED_VARIABLE_TYPE_USER,
     WIRED_VARIABLE_TYPE_USER_DERIVED
 } from './WiredVariablePickerData';
 import { addWiredVariablePickerHistory, getWiredVariablePickerHistory, registerWiredVariablePickerFinalizer } from './WiredVariablePickerHistory';
-import { BaseButton } from '../../../common/BaseButton';
-import { Hint } from '../../../common/Tooltip';
-import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 
 /*
  * Port of the AIR variable picker, build WIN63-202610131318-860371703, under
@@ -104,8 +104,11 @@ const SUBLIST_EXTRA_HEIGHT = 6;
 const SUBLIST_EXTRA_WIDTH = 2;
 
 const isUserCreated = (entry: IWiredVariablePickerEntry) =>
-    entry.variableType === undefined ? entry.kind === 'custom' : entry.variableType === WIRED_VARIABLE_TYPE_USER || entry.variableType === WIRED_VARIABLE_TYPE_USER_DERIVED;
-const isInternal = (entry: IWiredVariablePickerEntry) => (entry.variableType === undefined ? entry.kind === 'internal' : entry.variableType === WIRED_VARIABLE_TYPE_INTERNAL);
+    entry.variableType === undefined
+        ? entry.kind === 'custom'
+        : entry.variableType === WIRED_VARIABLE_TYPE_USER || entry.variableType === WIRED_VARIABLE_TYPE_USER_DERIVED;
+const isInternal = (entry: IWiredVariablePickerEntry) =>
+    entry.variableType === undefined ? entry.kind === 'internal' : entry.variableType === WIRED_VARIABLE_TYPE_INTERNAL;
 const isDynamic = (entry: IWiredVariablePickerEntry) => entry.variableType === WIRED_VARIABLE_TYPE_DYNAMIC;
 
 /** TabButtonConfigs.as:122-209: each tab's filter over the picker's variables. */
@@ -252,7 +255,11 @@ const WiredVariableNodeList: FC<INodeListProps> = ({ nodes, width, isRoot, posit
                                     {node.name}
                                 </span>
                                 {node.children.size > 0 && (
-                                    <span aria-hidden="true" className="octane-wired__vpicker-node-arrow" style={{ opacity: disabled ? NODE_DISABLED_BLEND : 1 }} />
+                                    <span
+                                        aria-hidden="true"
+                                        className="octane-wired__vpicker-node-arrow"
+                                        style={{ opacity: disabled ? NODE_DISABLED_BLEND : 1 }}
+                                    />
                                 )}
                             </div>
                         );

@@ -111,7 +111,15 @@ describe('HandheldPollQuestionView', () => {
         const onSubmit = vi.fn();
 
         render(
-            <HandheldPollQuestionView {...questionProps} choices={[]} isChoice={false} onCancel={vi.fn()} onSubmit={onSubmit} onText={onText} onToggle={vi.fn()} />
+            <HandheldPollQuestionView
+                {...questionProps}
+                choices={[]}
+                isChoice={false}
+                onCancel={vi.fn()}
+                onSubmit={onSubmit}
+                onText={onText}
+                onToggle={vi.fn()}
+            />
         );
 
         const field = screen.getByRole('textbox', { name: 'Which colour?' });
@@ -153,7 +161,16 @@ describe('PollWidgetView on a phone', () => {
                 endMessage: '',
                 npsPoll: false,
                 questionArray: [
-                    { questionId: 11, questionType: 1, questionText: 'Pick one', questionChoices: [{ value: 'a', choiceText: 'A', choiceType: 0 }, { value: 'b', choiceText: 'B', choiceType: 0 }], children: [] }
+                    {
+                        questionId: 11,
+                        questionType: 1,
+                        questionText: 'Pick one',
+                        questionChoices: [
+                            { value: 'a', choiceText: 'A', choiceType: 0 },
+                            { value: 'b', choiceText: 'B', choiceType: 0 }
+                        ],
+                        children: []
+                    }
                 ]
             })
         );

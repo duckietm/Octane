@@ -74,7 +74,12 @@ export const HandheldHcCenterView: FC<HandheldHcCenterViewProps> = (props) => {
 
     return (
         <DraggableWindow handheldSheet uniqueKey="hc-center">
-            <HandheldSheetFrame className="octane-handheld-page octane-handheld-club" icon="icon-catalogue-hc_small" title={LocalizeText('generic.hccenter')} onClose={onClose}>
+            <HandheldSheetFrame
+                className="octane-handheld-page octane-handheld-club"
+                icon="icon-catalogue-hc_small"
+                title={LocalizeText('generic.hccenter')}
+                onClose={onClose}
+            >
                 <div className="octane-handheld-page__detail">
                     <div className="octane-handheld-page__scroll octane-handheld-club__cards">
                         <section aria-label={statusTitle} className="octane-handheld-page__card octane-handheld-club__hero" data-testid="hc-center-status">

@@ -7,7 +7,7 @@ import {
     CONTRACT_RULES_FORMAT,
     ContractTermRow,
     parseContractRules,
-    serializeContractRules,
+    serializeContractRules
 } from './contractTermWire';
 
 const row = (patch: Partial<ContractTermRow>): ContractTermRow => ({
@@ -17,7 +17,7 @@ const row = (patch: Partial<ContractTermRow>): ContractTermRow => ({
     wallItem: false,
     baseItemId: 0,
     amount: 1,
-    ...patch,
+    ...patch
 });
 
 describe('contract requirement wire', () => {
@@ -28,17 +28,37 @@ describe('contract requirement wire', () => {
         const { intParams } = serializeContractRules({
             giveRules: [
                 [row({ kind: CONTRACT_KIND_FURNI, baseItemId: 1389, amount: 2 }), row({ currencyType: -1, amount: 5 })],
-                [row({ kind: CONTRACT_KIND_FURNI, baseItemId: 4242, amount: 1 })],
+                [row({ kind: CONTRACT_KIND_FURNI, baseItemId: 4242, amount: 1 })]
             ],
-            getRule: [row({ direction: CONTRACT_DIR_RECEIVE, currencyType: 0, amount: 9 })],
+            getRule: [row({ direction: CONTRACT_DIR_RECEIVE, currencyType: 0, amount: 9 })]
         });
 
         expect(intParams).toEqual([
             CONTRACT_RULES_FORMAT,
             2,
-            2, CONTRACT_KIND_FURNI, 0, 0, 1389, 2, CONTRACT_KIND_CURRENCY, -1, 0, 0, 5,
-            1, CONTRACT_KIND_FURNI, 0, 0, 4242, 1,
-            1, CONTRACT_KIND_CURRENCY, 0, 0, 0, 9,
+            2,
+            CONTRACT_KIND_FURNI,
+            0,
+            0,
+            1389,
+            2,
+            CONTRACT_KIND_CURRENCY,
+            -1,
+            0,
+            0,
+            5,
+            1,
+            CONTRACT_KIND_FURNI,
+            0,
+            0,
+            4242,
+            1,
+            1,
+            CONTRACT_KIND_CURRENCY,
+            0,
+            0,
+            0,
+            9
         ]);
     });
 
@@ -46,9 +66,9 @@ describe('contract requirement wire', () => {
         const original = {
             giveRules: [
                 [row({ kind: CONTRACT_KIND_FURNI, baseItemId: 1389, amount: 2 }), row({ amount: 5 })],
-                [row({ kind: CONTRACT_KIND_FURNI, baseItemId: 4242, amount: 1 })],
+                [row({ kind: CONTRACT_KIND_FURNI, baseItemId: 4242, amount: 1 })]
             ],
-            getRule: [row({ direction: CONTRACT_DIR_RECEIVE, currencyType: 0, amount: 9 })],
+            getRule: [row({ direction: CONTRACT_DIR_RECEIVE, currencyType: 0, amount: 9 })]
         };
 
         const { intParams, stringParam } = serializeContractRules(original);
@@ -80,7 +100,7 @@ describe('contract requirement wire', () => {
     it('drops rows that ask for nothing rather than sending them', () => {
         const { intParams } = serializeContractRules({
             giveRules: [[row({ amount: 0 }), row({ amount: 4 })]],
-            getRule: [],
+            getRule: []
         });
 
         expect(intParams).toEqual([CONTRACT_RULES_FORMAT, 1, 1, CONTRACT_KIND_CURRENCY, -1, 0, 0, 4, 0]);
@@ -90,9 +110,9 @@ describe('contract requirement wire', () => {
         const { intParams, stringParam } = serializeContractRules({
             giveRules: [
                 [row({ kind: CONTRACT_KIND_FURNI, wallItem: true, baseItemId: 77, posterId: 'a', amount: 1 })],
-                [row({ kind: CONTRACT_KIND_FURNI, wallItem: true, baseItemId: 88, posterId: 'b', amount: 1 })],
+                [row({ kind: CONTRACT_KIND_FURNI, wallItem: true, baseItemId: 88, posterId: 'b', amount: 1 })]
             ],
-            getRule: [],
+            getRule: []
         });
 
         const parsed = parseContractRules(intParams, stringParam);

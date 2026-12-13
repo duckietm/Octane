@@ -9,13 +9,12 @@ import {
     ReleaseIssuesMessageComposer
 } from '@octane/renderer';
 import { useEffect, useMemo } from 'react';
-import { PlaySound, SendMessageComposer, SoundNames, localizeWithFallback } from '../../api';
+import { localizeWithFallback, PlaySound, SendMessageComposer, SoundNames } from '../../api';
 import { useMessageEvent } from '../events';
-import { showModAlert } from './modAlertStore';
 import {
     bundlesFor,
-    IssueManagerContext,
     ISSUE_STATE_OPEN,
+    IssueManagerContext,
     onIssueDeleted,
     onIssueInfo,
     pickNext,
@@ -23,6 +22,7 @@ import {
     resetTrackedIssues,
     useIssueManagerStore
 } from './issueManagerStore';
+import { showModAlert } from './modAlertStore';
 import { MOD_WINDOW_SIZE, useModWindowTrackerStore } from './modWindowTrackerStore';
 
 /** Classic GI.update: the browser re-reads its lists every 15 seconds (`_rd13dc7dad9d4b9`). */
@@ -44,7 +44,13 @@ export const useIssueManager = (): IssueManagerContext => {
             openHandler: (bundleId) => {
                 const { preferences } = useIssueManagerStore.getState();
 
-                useModWindowTrackerStore.getState().show({ type: 'issueHandler', key: `${bundleId}`, ...MOD_WINDOW_SIZE.issueHandler, parent: null, at: { x: preferences.x, y: preferences.y } });
+                useModWindowTrackerStore.getState().show({
+                    type: 'issueHandler',
+                    key: `${bundleId}`,
+                    ...MOD_WINDOW_SIZE.issueHandler,
+                    parent: null,
+                    at: { x: preferences.x, y: preferences.y }
+                });
             },
             closeHandler: (bundleId) => useModWindowTrackerStore.getState().close('issueHandler', `${bundleId}`),
             refreshHandler: () => undefined,
@@ -67,7 +73,8 @@ export const useIssueManager = (): IssueManagerContext => {
     useMessageEvent<ModeratorToolPreferencesEvent>(ModeratorToolPreferencesEvent, (event) => {
         const parser = event.getParser();
 
-        if (parser) useIssueManagerStore.setState({ preferences: { x: parser.windowX, y: parser.windowY, width: parser.windowWidth, height: parser.windowHeight } });
+        if (parser)
+            useIssueManagerStore.setState({ preferences: { x: parser.windowX, y: parser.windowY, width: parser.windowWidth, height: parser.windowHeight } });
     });
 
     useMessageEvent<IssueInfoMessageEvent>(IssueInfoMessageEvent, (event) => {
@@ -115,6 +122,5 @@ export const useIssueManager = (): IssueManagerContext => {
     return context;
 };
 
-export { bundlesFor };
 /** @public */
-export { ISSUE_STATE_OPEN };
+export { bundlesFor, ISSUE_STATE_OPEN };

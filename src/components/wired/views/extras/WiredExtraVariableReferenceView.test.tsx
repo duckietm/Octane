@@ -77,7 +77,9 @@ describe('WiredExtraVariableReferenceView (AIR ReferenceVariable)', () => {
     });
 
     it('reads the JSON string of the earlier editor', () => {
-        const state = readReferenceEditor({ stringData: '{"variableName":"g","sourceRoomId":3,"sourceVariableItemId":11,"sourceTargetType":3,"readOnly":false}' });
+        const state = readReferenceEditor({
+            stringData: '{"variableName":"g","sourceRoomId":3,"sourceVariableItemId":11,"sourceTargetType":3,"readOnly":false}'
+        });
 
         expect(state).toMatchObject({ name: 'g', readOnly: false, variableId: 'room:11' });
     });

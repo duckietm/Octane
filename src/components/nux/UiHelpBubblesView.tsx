@@ -113,7 +113,10 @@ export const UiHelpBubblesView: FC = () => {
                 <>
                     <div className="octane-help-bubbles__dim" style={{ left: 0, top: 0, right: 0, height: Math.max(0, hole.top) }} />
                     <div className="octane-help-bubbles__dim" style={{ left: 0, top: hole.bottom, right: 0, bottom: 0 }} />
-                    <div className="octane-help-bubbles__dim" style={{ left: 0, top: hole.top, width: Math.max(0, hole.left), height: hole.bottom - hole.top }} />
+                    <div
+                        className="octane-help-bubbles__dim"
+                        style={{ left: 0, top: hole.top, width: Math.max(0, hole.left), height: hole.bottom - hole.top }}
+                    />
                     <div className="octane-help-bubbles__dim" style={{ left: hole.right, top: hole.top, right: 0, height: hole.bottom - hole.top }} />
                 </>
             )}

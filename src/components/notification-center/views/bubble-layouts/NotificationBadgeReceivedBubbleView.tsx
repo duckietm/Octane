@@ -1,6 +1,19 @@
 import { FC } from 'react';
-import { AchievementNotificationBubbleItem, CreateLinkEvent, GetConfigurationValue, LocalizeText, localizeWithFallback, NotificationBubbleItem } from '../../../../api';
-import { badgeRarityColorToCss, getBadgeRarityDisplayColor, getBadgeRarityFromPacket, getBadgeRarityLocalizationKey, isBadgeRarityStandaloneTier } from '../../../../api/badges/badgeRarity';
+import {
+    AchievementNotificationBubbleItem,
+    CreateLinkEvent,
+    GetConfigurationValue,
+    LocalizeText,
+    localizeWithFallback,
+    NotificationBubbleItem
+} from '../../../../api';
+import {
+    badgeRarityColorToCss,
+    getBadgeRarityDisplayColor,
+    getBadgeRarityFromPacket,
+    getBadgeRarityLocalizationKey,
+    isBadgeRarityStandaloneTier
+} from '../../../../api/badges/badgeRarity';
 import { LayoutNotificationBubbleViewProps } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { NotificationItemLayoutView } from './NotificationItemLayoutView';
@@ -33,7 +46,10 @@ export const NotificationBadgeReceivedBubbleView: FC<NotificationBadgeReceivedBu
             <NotificationItemLayoutView iconUrl={item.iconUrl} onClick={openLink} onClose={onClose} {...rest}>
                 <span>{text}</span>
                 {showRarity && (
-                    <span className="octane-notification-item__rarity" style={{ color: badgeRarityColorToCss(getBadgeRarityDisplayColor(rarity.tier, uncommonEnabled)) }}>
+                    <span
+                        className="octane-notification-item__rarity"
+                        style={{ color: badgeRarityColorToCss(getBadgeRarityDisplayColor(rarity.tier, uncommonEnabled)) }}
+                    >
                         {LocalizeText(getBadgeRarityLocalizationKey(rarity.tier, uncommonEnabled))}
                     </span>
                 )}

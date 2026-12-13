@@ -6,17 +6,17 @@ import {
     formatUptime,
     HousekeepingApi,
     HousekeepingTabId,
-    localizeHousekeepingAction,
     LocalizeText,
+    localizeHousekeepingAction,
     NotificationBubbleType,
     resolveHousekeepingTarget
 } from '../../../../api';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../../common/Tooltip';
 import { useHousekeepingStore, useNotificationActions } from '../../../../hooks';
 import { HousekeepingButton } from '../common/HousekeepingParts';
 import { HousekeepingStatsView } from './HousekeepingStatsView';
-import { BaseButton } from '../../../../common/BaseButton';
-import { Hint } from '../../../../common/Tooltip';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const AUTO_REFRESH_MS = 30_000;
 const STALE_AFTER_MS = 60_000;
@@ -279,9 +279,7 @@ export const HousekeepingDashboardTab: FC = () => {
 
                 {recentSanctions.length > 0 && (
                     <div className="flex flex-col gap-1">
-                        <h4 className="m-0 text-xs font-bold text-black pt-1">
-                            {LocalizeText('housekeeping.dashboard.recent_sanctions')}
-                        </h4>
+                        <h4 className="m-0 text-xs font-bold text-black pt-1">{LocalizeText('housekeeping.dashboard.recent_sanctions')}</h4>
                         <ul className="flex flex-col gap-0.5 rounded-lg border bg-white/50 divide-y divide-zinc-100">
                             {recentSanctions.map((entry) => (
                                 <li key={entry.id} className="flex items-center gap-2 text-[11px] px-2 py-1 hover:bg-zinc-50">
@@ -293,7 +291,10 @@ export const HousekeepingDashboardTab: FC = () => {
                                     <span className="truncate" title={entry.detail}>
                                         {resolveHousekeepingTarget(entry)}
                                     </span>
-                                    <span className="ml-auto px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 font-medium shrink-0 text-[10px]" title={entry.action}>
+                                    <span
+                                        className="ml-auto px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 font-medium shrink-0 text-[10px]"
+                                        title={entry.action}
+                                    >
                                         {localizeHousekeepingAction(entry.action)}
                                     </span>
                                 </li>
@@ -304,19 +305,19 @@ export const HousekeepingDashboardTab: FC = () => {
 
                 {recentLookups.length > 0 && (
                     <div className="flex flex-col gap-1">
-                        <h4 className="m-0 text-xs font-bold text-black pt-1">
-                            {LocalizeText('housekeeping.dashboard.recent_lookups')}
-                        </h4>
+                        <h4 className="m-0 text-xs font-bold text-black pt-1">{LocalizeText('housekeeping.dashboard.recent_lookups')}</h4>
                         <div className="flex flex-wrap gap-1">
                             {recentLookups.map((entry, index) => (
-                                <Hint key={`${entry.kind}-${entry.id}-${index}`} content={`${entry.kind} #${entry.id}`}><BaseButton
-                                    type="button"
-                                    onClick={() => onRecentClick(entry)}
-                                    className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] border transition-colors ${entry.kind === 'user' ? 'bg-sky-50 border-sky-200 text-sky-700 hover:bg-sky-100' : 'bg-violet-50 border-violet-200 text-violet-700 hover:bg-violet-100'}`}
-                                >
-                                    <span className="opacity-60 font-bold">{entry.kind === 'user' ? 'U' : 'R'}</span>
-                                    <span className="font-medium">{entry.label}</span>
-                                </BaseButton></Hint>
+                                <Hint key={`${entry.kind}-${entry.id}-${index}`} content={`${entry.kind} #${entry.id}`}>
+                                    <BaseButton
+                                        type="button"
+                                        onClick={() => onRecentClick(entry)}
+                                        className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] border transition-colors ${entry.kind === 'user' ? 'bg-sky-50 border-sky-200 text-sky-700 hover:bg-sky-100' : 'bg-violet-50 border-violet-200 text-violet-700 hover:bg-violet-100'}`}
+                                    >
+                                        <span className="opacity-60 font-bold">{entry.kind === 'user' ? 'U' : 'R'}</span>
+                                        <span className="font-medium">{entry.label}</span>
+                                    </BaseButton>
+                                </Hint>
                             ))}
                         </div>
                     </div>

@@ -1,14 +1,14 @@
 import { CreateLinkEvent } from '@octane/renderer';
 import { FC, useState } from 'react';
 import { localizeWithFallback } from '../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { LayoutAvatarImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Radio } from '../../common/Radio';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { useFirstLoginSetup } from '../../hooks/session/useFirstLoginSetup';
 import { useUserDataSnapshot } from '../../hooks/session/useSessionSnapshots';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
-import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldFirstLoginSetupView } from './HandheldFirstLoginSetupView';
 
 /**

@@ -63,13 +63,34 @@ vi.mock('../../../hooks', async () => {
 import { HandheldNavigatorView, HandheldNavigatorViewProps } from './HandheldNavigatorView';
 
 const room = (roomId: number, roomName: string, ownerName: string, userCount: number, extra: object = {}) =>
-    ({ description: '', doorMode: 0, habboGroupId: 0, maxUserCount: 25, officialRoomPicRef: '', ownerId: 3, ownerName, roomId, roomName, showOwner: true, tags: [], userCount, ...extra }) as any;
+    ({
+        description: '',
+        doorMode: 0,
+        habboGroupId: 0,
+        maxUserCount: 25,
+        officialRoomPicRef: '',
+        ownerId: 3,
+        ownerName,
+        roomId,
+        roomName,
+        showOwner: true,
+        tags: [],
+        userCount,
+        ...extra
+    }) as any;
 
 const searchResult = {
     code: 'official_view',
     data: '',
     results: [
-        { code: 'official-root', data: 'Public rooms', action: 0, closed: false, mode: 0, rooms: [room(1, 'Welcome', 'dennis', 0), room(2, 'Picnic', 'frank', 12)] },
+        {
+            code: 'official-root',
+            data: 'Public rooms',
+            action: 0,
+            closed: false,
+            mode: 0,
+            rooms: [room(1, 'Welcome', 'dennis', 0), room(2, 'Picnic', 'frank', 12)]
+        },
         { code: 'popular', data: 'Popular rooms', action: 1, closed: false, mode: 0, rooms: [room(3, 'Rooftop', 'ann', 25, { doorMode: 1 })] }
     ]
 } as any;
@@ -96,7 +117,13 @@ const view = (overrides: Partial<HandheldNavigatorViewProps> = {}) => (
 
 beforeEach(() => {
     act(() => useHandheldStore.setState({ layout: { active: true, orientation: 'portrait' } }));
-    useNavigatorUiStore.setState({ collapsedResultCodes: [], expandedResultCodes: [], resultViewModes: {}, currentTabCode: 'official_view', currentFilter: '' });
+    useNavigatorUiStore.setState({
+        collapsedResultCodes: [],
+        expandedResultCodes: [],
+        resultViewModes: {},
+        currentTabCode: 'official_view',
+        currentFilter: ''
+    });
 });
 
 afterEach(() => {

@@ -5,8 +5,8 @@ import {
     HOUSEKEEPING_HOUR,
     HOUSEKEEPING_STATS_LIST,
     HousekeepingApi,
-    housekeepingFailureKey,
     HousekeepingStatPoint,
+    housekeepingFailureKey,
     IHousekeepingList,
     LocalizeText,
     readHousekeepingStatSeries

@@ -26,7 +26,7 @@ vi.mock('@octane/renderer', async (importOriginal) => {
 });
 
 describe('LayoutFurniImageView', () => {
-    it('renders the image from the result\'s shared extraction instead of regenerating it from the texture', async () => {
+    it("renders the image from the result's shared extraction instead of regenerating it from the texture", async () => {
         const { container } = render(<LayoutFurniImageView productClassId={1} productType="s" />);
 
         await waitFor(() => expect((container.firstElementChild as HTMLElement).style.backgroundImage).toContain('data:x'));

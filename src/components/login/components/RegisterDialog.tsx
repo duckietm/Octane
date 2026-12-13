@@ -2,18 +2,18 @@ import { GetConfiguration } from '@octane/renderer';
 import { FC, useActionState, useCallback, useEffect, useMemo, useState } from 'react';
 import { FaDice } from 'react-icons/fa';
 import { GetConfigurationValue } from '../../../api';
+import { BaseButton } from '../../../common/BaseButton';
+import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../common/Radio';
+import { Hint } from '../../../common/Tooltip';
 import { configFileUrl } from '../../../secure-assets';
-import { LoginModal } from './LoginModal';
-import { RegistrationAvatarWardrobe } from './RegistrationAvatarWardrobe';
 import { TurnstileWidget } from '../TurnstileWidget';
 import { t } from '../utils/i18n';
-import { clearRegistrationDraft, loadRegistrationDraft, saveRegistrationDraft } from '../utils/registrationDraft';
-import { Radio } from '../../../common/Radio';
-import { BaseButton } from '../../../common/BaseButton';
-import { Hint } from '../../../common/Tooltip';
-import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import type { DialogSharedProps } from './LoginDialogShared';
 import { interpolate } from '../utils/loginLocale';
+import { clearRegistrationDraft, loadRegistrationDraft, saveRegistrationDraft } from '../utils/registrationDraft';
+import type { DialogSharedProps } from './LoginDialogShared';
+import { LoginModal } from './LoginModal';
+import { RegistrationAvatarWardrobe } from './RegistrationAvatarWardrobe';
 
 /** Registration: credentials, then the avatar (figure data, wardrobe, random look), then the first room. */
 
@@ -682,28 +682,29 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
                         />
 
                         <div className="hot-looks-row">
-                            <Hint content={
+                            <Hint
+                                content={
                                     hotLooks.length
                                         ? t('nitro.login.register.hotlooks.count', '%count% looks available', ['count'], [String(hotLooks.length)])
                                         : t('nitro.login.register.hotlooks.none', 'No hot looks loaded')
-                                }><BaseButton
-                                type="button"
-                                className="ok-button hot-looks-button"
-                                onClick={cycleHotLook}
-                                disabled={!hotLooks.length || busy}
+                                }
                             >
-                                {t('nitro.login.register.hotlooks', 'Hot Looks')}
-                                {hotLookIndex >= 0 && hotLooks.length ? ` (${hotLookIndex + 1}/${hotLooks.length})` : ''}
-                            </BaseButton></Hint>
-                            <Hint content={t('nitro.login.register.randomlook.title', 'Generate a random look')}><BaseButton
-                                type="button"
-                                className="ok-button back-button hot-looks-button random-look-button"
-                                onClick={randomizeLook}
-                                disabled={!canRandomizeLook || busy}
-                            >
-                                <FaDice aria-hidden="true" />
-                                {t('nitro.login.register.randomlook', 'Random Look')}
-                            </BaseButton></Hint>
+                                <BaseButton type="button" className="ok-button hot-looks-button" onClick={cycleHotLook} disabled={!hotLooks.length || busy}>
+                                    {t('nitro.login.register.hotlooks', 'Hot Looks')}
+                                    {hotLookIndex >= 0 && hotLooks.length ? ` (${hotLookIndex + 1}/${hotLooks.length})` : ''}
+                                </BaseButton>
+                            </Hint>
+                            <Hint content={t('nitro.login.register.randomlook.title', 'Generate a random look')}>
+                                <BaseButton
+                                    type="button"
+                                    className="ok-button back-button hot-looks-button random-look-button"
+                                    onClick={randomizeLook}
+                                    disabled={!canRandomizeLook || busy}
+                                >
+                                    <FaDice aria-hidden="true" />
+                                    {t('nitro.login.register.randomlook', 'Random Look')}
+                                </BaseButton>
+                            </Hint>
                         </div>
 
                         {turnstileEnabled && (
@@ -755,9 +756,15 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
 
                         <div className="room-templates-list">
                             <label className={`room-template-option room-template-skip ${selectedTemplateId === null ? 'selected' : ''}`}>
-                                <Radio name="register-room-template" checked={selectedTemplateId === null} onCheckedChange={() => setSelectedTemplateId(null)} />
+                                <Radio
+                                    name="register-room-template"
+                                    checked={selectedTemplateId === null}
+                                    onCheckedChange={() => setSelectedTemplateId(null)}
+                                />
                                 <div className="room-template-body">
-                                    <div className="room-template-title">{t('nitro.login.register.room.skip.title', "I'm okay — I'll create my own rooms")}</div>
+                                    <div className="room-template-title">
+                                        {t('nitro.login.register.room.skip.title', "I'm okay — I'll create my own rooms")}
+                                    </div>
                                     <div className="room-template-description">
                                         {t('nitro.login.register.room.skip.description', 'Skip for now and start with an empty hotel inventory.')}
                                     </div>
@@ -772,7 +779,11 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
                                         key={template.templateId}
                                         className={`room-template-option ${selectedTemplateId === template.templateId ? 'selected' : ''}`}
                                     >
-                                        <Radio name="register-room-template" checked={selectedTemplateId === template.templateId} onCheckedChange={() => setSelectedTemplateId(template.templateId)} />
+                                        <Radio
+                                            name="register-room-template"
+                                            checked={selectedTemplateId === template.templateId}
+                                            onCheckedChange={() => setSelectedTemplateId(template.templateId)}
+                                        />
                                         {template.thumbnail && (
                                             <img
                                                 className="room-template-thumb"

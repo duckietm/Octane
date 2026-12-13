@@ -1,8 +1,8 @@
 import { CSSProperties, FC, useState } from 'react';
-import { ListSelect } from '../../../common/ListSelect';
-import { NativeText } from '../../../common/native-text/NativeText';
 import illuminaAtlas from '../../../assets/mod-tools/skins/habbo-illumina-light-skin.png';
 import dropmenuXml from '../../../assets/mod-tools/skins/skin-illumina-dropmenu.xml?raw';
+import { ListSelect } from '../../../common/ListSelect';
+import { NativeText } from '../../../common/native-text/NativeText';
 import { NativeSkin, parseNativeSkin } from './NativeSkin';
 import { NativeSkinView } from './NativeSkinView';
 
@@ -10,7 +10,13 @@ const SKIN = parseNativeSkin(dropmenuXml);
 // the open list is the dropmenu frame without its arrow
 const LIST_SKIN: NativeSkin = {
     ...SKIN,
-    layouts: { ...SKIN.layouts, illumina_light_dropmenu_frame: { ...SKIN.layouts.illumina_light_dropmenu_frame, entities: SKIN.layouts.illumina_light_dropmenu_frame.entities.filter((entity) => entity.name !== 'arrow') } }
+    layouts: {
+        ...SKIN.layouts,
+        illumina_light_dropmenu_frame: {
+            ...SKIN.layouts.illumina_light_dropmenu_frame,
+            entities: SKIN.layouts.illumina_light_dropmenu_frame.entities.filter((entity) => entity.name !== 'arrow')
+        }
+    }
 };
 
 const ITEM_HEIGHT = 19;
@@ -45,13 +51,27 @@ export const Native100Dropmenu: FC<Native100DropmenuProps> = ({ x, y, width, hei
                     label: (
                         <span className="native100-dropmenu__face" style={{ left: 0, width: width - 12, height: ITEM_HEIGHT }}>
                             <span className="native100-dropmenu__state" data-state="base">
-                                <NativeSkinView atlas={illuminaAtlas} height={ITEM_HEIGHT} layout="illumina_light_dropmenu_item" skin={SKIN} state={selectedIndex === index ? 'selected' : 'default'} width={width - 12} />
+                                <NativeSkinView
+                                    atlas={illuminaAtlas}
+                                    height={ITEM_HEIGHT}
+                                    layout="illumina_light_dropmenu_item"
+                                    skin={SKIN}
+                                    state={selectedIndex === index ? 'selected' : 'default'}
+                                    width={width - 12}
+                                />
                                 <span className="native100-dropmenu__text" style={{ left: 4, top: 1, width: width - 20, height: ITEM_HEIGHT - 1 }}>
                                     <NativeText background={selectedIndex === index ? 0xdddddd : 0xffffff} text={item} textStyle="il_regular" />
                                 </span>
                             </span>
                             <span className="native100-dropmenu__state" data-state="hover">
-                                <NativeSkinView atlas={illuminaAtlas} height={ITEM_HEIGHT} layout="illumina_light_dropmenu_item" skin={SKIN} state="hovering" width={width - 12} />
+                                <NativeSkinView
+                                    atlas={illuminaAtlas}
+                                    height={ITEM_HEIGHT}
+                                    layout="illumina_light_dropmenu_item"
+                                    skin={SKIN}
+                                    state="hovering"
+                                    width={width - 12}
+                                />
                                 <span className="native100-dropmenu__text" style={{ left: 4, top: 1, width: width - 20, height: ITEM_HEIGHT - 1 }}>
                                     <NativeText background={0xebebeb} text={item} textStyle="il_regular" />
                                 </span>
@@ -60,12 +80,21 @@ export const Native100Dropmenu: FC<Native100DropmenuProps> = ({ x, y, width, hei
                     )
                 }))}
                 popupClassName="native100-dropmenu__list"
-                popupDecoration={<NativeSkinView atlas={illuminaAtlas} height={listHeight} layout="illumina_light_dropmenu_frame" skin={LIST_SKIN} width={width} />}
+                popupDecoration={
+                    <NativeSkinView atlas={illuminaAtlas} height={listHeight} layout="illumina_light_dropmenu_frame" skin={LIST_SKIN} width={width} />
+                }
                 popupStyle={{ width, height: listHeight }}
                 positionerClassName="native100-dropmenu__positioner"
                 renderTrigger={() => (
                     <>
-                        <NativeSkinView atlas={illuminaAtlas} height={height} layout="illumina_light_dropmenu_frame" skin={SKIN} state={over ? 'hovering' : 'default'} width={width} />
+                        <NativeSkinView
+                            atlas={illuminaAtlas}
+                            height={height}
+                            layout="illumina_light_dropmenu_frame"
+                            skin={SKIN}
+                            state={over ? 'hovering' : 'default'}
+                            width={width}
+                        />
                         <span className="native100-dropmenu__caption" style={{ left: 10, top: 3, width: width - 40, height: 14 }}>
                             <NativeText background={0xffffff} text={caption} textStyle="il_regular" />
                         </span>

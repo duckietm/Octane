@@ -6,8 +6,8 @@ import {
     GetHotelSettings,
     LocalizeText,
     localizeWithFallback,
-    resolveServerLength,
     RoomWidgetUpdateRentableBotTextSkillEvent,
+    resolveServerLength,
     SendMessageComposer
 } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -47,7 +47,9 @@ export const AvatarInfoRentableBotTextSkillView: FC<AvatarInfoRentableBotTextSki
                 }
             >
                 <div className="air-bot-skill-label air-bot-skill-label--name">
-                    {isMotto ? localizeWithFallback('bot.skill.name.configuration.new.motto', 'Choose a motto:') : LocalizeText('bot.skill.name.configuration.new.name')}
+                    {isMotto
+                        ? localizeWithFallback('bot.skill.name.configuration.new.motto', 'Choose a motto:')
+                        : LocalizeText('bot.skill.name.configuration.new.name')}
                 </div>
                 <input
                     autoFocus

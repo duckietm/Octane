@@ -33,7 +33,17 @@ describe('OpenUrl', () => {
     });
 
     it('ignores scripts, data and other schemes', () => {
-        for (const url of ['javascript:alert(1)', 'JavaScript:alert(1)', 'data:text/html,<script>x</script>', 'vbscript:x', 'file:///etc/passwd', 'http:evil', 'event:', '']) OpenUrl(url);
+        for (const url of [
+            'javascript:alert(1)',
+            'JavaScript:alert(1)',
+            'data:text/html,<script>x</script>',
+            'vbscript:x',
+            'file:///etc/passwd',
+            'http:evil',
+            'event:',
+            ''
+        ])
+            OpenUrl(url);
 
         expect(open).not.toHaveBeenCalled();
         expect(CreateLinkEvent).not.toHaveBeenCalled();

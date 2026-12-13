@@ -29,7 +29,9 @@ export const HotelViewNextLimitedRareWidget: FC<{ fallback: ReactNode; title: st
     if (mode === 'hidden') return <>{fallback}</>;
 
     const countdown = getCountdownParts(seconds);
-    const productName = rare.productType ? (GetSessionDataManager().getProductData(rare.productType)?.name ?? GetSessionDataManager().getFloorItemDataByName(rare.productType)?.name ?? '') : '';
+    const productName = rare.productType
+        ? (GetSessionDataManager().getProductData(rare.productType)?.name ?? GetSessionDataManager().getFloorItemDataByName(rare.productType)?.name ?? '')
+        : '';
 
     const open = () => {
         if (rare.offerId > 0) CreateLinkEvent(`catalog/open/offerId/${rare.offerId}`);

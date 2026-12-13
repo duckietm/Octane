@@ -36,7 +36,8 @@ vi.mock('./WiredConditionBaseView', () => ({
 
 import { dateRangeParams, WiredConditionDateRangeView } from './WiredConditionDateRangeView';
 
-const seconds = (year: number, month: number, day: number, hours: number, minutes: number) => Math.floor(new Date(year, month - 1, day, hours, minutes).getTime() / 1000);
+const seconds = (year: number, month: number, day: number, hours: number, minutes: number) =>
+    Math.floor(new Date(year, month - 1, day, hours, minutes).getTime() / 1000);
 const start = () => screen.getByRole('textbox', { name: 'wiredfurni.params.startdate' });
 const end = () => screen.getByRole('textbox', { name: 'wiredfurni.params.enddate' });
 

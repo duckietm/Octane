@@ -15,20 +15,20 @@ import {
     FaVolumeMute
 } from 'react-icons/fa';
 import { HousekeepingUserSection, isAuditEntryAboutUser, LocalizeText } from '../../../../api';
+import { BaseButton } from '../../../../common/BaseButton';
+import { Checkbox } from '../../../../common/Checkbox';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../../common/Tooltip';
 import { useHasPermission, useHousekeeping, useHousekeepingDangerConfirm, useRoomUserListSnapshot } from '../../../../hooks';
 import { HousekeepingHistoryView } from '../common/HousekeepingHistoryView';
 import { HousekeepingListChoice, HousekeepingListView } from '../common/HousekeepingListView';
 import { HousekeepingButton, HousekeepingEmptyState } from '../common/HousekeepingParts';
 import { HousekeepingSubTab, HousekeepingSubTabs } from '../common/HousekeepingSubTabs';
 import { HousekeepingUserAccountView } from './HousekeepingUserAccountView';
-import { HousekeepingUserNotesView } from './HousekeepingUserNotesView';
 import { HousekeepingUserCard } from './HousekeepingUserCard';
 import { HousekeepingUserEconomyView } from './HousekeepingUserEconomyView';
+import { HousekeepingUserNotesView } from './HousekeepingUserNotesView';
 import { DEFAULT_SANCTION_DRAFT, HousekeepingSanctionDraft, HousekeepingUserSanctionsView, sanctionReason } from './HousekeepingUserSanctionsView';
-import { Checkbox } from '../../../../common/Checkbox';
-import { BaseButton } from '../../../../common/BaseButton';
-import { Hint } from '../../../../common/Tooltip';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const BULK_CONFIRM_THRESHOLD = 5;
 
@@ -178,7 +178,12 @@ export const HousekeepingUsersTab: FC = () => {
                                               className="flex w-full items-center gap-2 border-b border-zinc-100 px-2 py-1 text-xs last:border-b-0 hover:bg-sky-50"
                                               onMouseDown={(event) => event.preventDefault()}
                                           >
-                                              <Checkbox checked={isChecked} className="shrink-0" title={isChecked ? LocalizeText('housekeeping.bulk.clear') : LocalizeText('housekeeping.bulk.apply')} onCheckedChange={() => toggleUserSelection(entry.id)} />
+                                              <Checkbox
+                                                  checked={isChecked}
+                                                  className="shrink-0"
+                                                  title={isChecked ? LocalizeText('housekeeping.bulk.clear') : LocalizeText('housekeeping.bulk.apply')}
+                                                  onCheckedChange={() => toggleUserSelection(entry.id)}
+                                              />
                                               <BaseButton
                                                   className="flex grow items-center gap-2 text-left"
                                                   onClick={() => {
@@ -260,7 +265,8 @@ export const HousekeepingUsersTab: FC = () => {
                             <span>{LocalizeText('housekeeping.action.kick')}</span>
                         </HousekeepingButton>
                         <Hint content={LocalizeText('housekeeping.bulk.clear')}>
-                            <BaseButton aria-label={LocalizeText('housekeeping.bulk.clear')}
+                            <BaseButton
+                                aria-label={LocalizeText('housekeeping.bulk.clear')}
                                 className="ml-auto px-1 text-zinc-500 hover:text-rose-600"
                                 onClick={clearUserSelection}
                             >

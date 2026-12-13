@@ -57,7 +57,7 @@ import { WiredExtraPointerVariableView } from './WiredExtraPointerVariableView';
 
 describe('WiredExtraPointerVariableView', () => {
     beforeEach(() => {
-        trigger = { intData: [ -10 ], stringData: 'ptr', variableIds: [ '5' ] };
+        trigger = { intData: [-10], stringData: 'ptr', variableIds: ['5'] };
         contextVariableDefinitions = [
             { itemId: 5, name: 'target', hasValue: true, availability: 0, isTextConnected: false },
             { itemId: 6, name: 'flag', hasValue: false, availability: 0, isTextConnected: false },
@@ -73,21 +73,21 @@ describe('WiredExtraPointerVariableView', () => {
     it('offers only context variables with a value that need no running stack as accessor', () => {
         render(<WiredExtraPointerVariableView />);
 
-        expect(mocks.pickerEntries.map((entry) => entry.label)).toEqual([ 'target' ]);
+        expect(mocks.pickerEntries.map((entry) => entry.label)).toEqual(['target']);
         expect(screen.getByText('wiredfurni.params.variables.pointer.accessor')).toBeTruthy();
         expect(screen.getByText('wiredfurni.params.variables.pointer.usage_info')).toBeTruthy();
     });
 
-    it('opens on the stored layout and saves AIR\'s ints, name and variable ids', () => {
+    it("opens on the stored layout and saves AIR's ints, name and variable ids", () => {
         render(<WiredExtraPointerVariableView />);
 
         expect(screen.getByRole('radio', { name: 'global' }).getAttribute('aria-checked')).toBe('true');
         fireEvent.click(screen.getByRole('radio', { name: 'context' }));
         mocks.save();
 
-        expect(mocks.setIntParams).toHaveBeenCalledWith([ -20 ]);
+        expect(mocks.setIntParams).toHaveBeenCalledWith([-20]);
         expect(mocks.setStringParam).toHaveBeenCalledWith('ptr');
-        expect(mocks.setVariableIds).toHaveBeenCalledWith([ '5' ]);
+        expect(mocks.setVariableIds).toHaveBeenCalledWith(['5']);
     });
 
     it('needs a name and an accessor before it saves', () => {

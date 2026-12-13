@@ -10,7 +10,7 @@ export const OCTANE_REPORT_ISSUES_URL = 'https://github.com/duckietm/Octane/issu
 
 export const OCTANE_ABOUT = {
     intro: 'Octane is the web client for Polaris Emulator.',
-    about: 'Octane is a fork of Nitro. We have fixed a lot ourselves, made sure the UI matches the Habbo AIR UI and kept the hotel\'s own features inside the official layouts.',
+    about: "Octane is a fork of Nitro. We have fixed a lot ourselves, made sure the UI matches the Habbo AIR UI and kept the hotel's own features inside the official layouts.",
     team: ['DuckieTM', 'simoleo89', 'Medievalshell', 'Lorenzo', 'Remco'],
     credits: 'Thanks to Billsonnn and the Nitro team for the Nitro React and Nitro Renderer work that Octane is built on.',
     links: [
@@ -27,7 +27,7 @@ export const getOctaneAboutText = (): string => {
 
     return [
         OCTANE_ABOUT.intro,
-        `Client v${ client } · Renderer v${ renderer }`,
+        `Client v${client} · Renderer v${renderer}`,
         '',
         '<b>About</b>',
         OCTANE_ABOUT.about,
@@ -38,7 +38,7 @@ export const getOctaneAboutText = (): string => {
         '<b>Credits</b>',
         OCTANE_ABOUT.credits,
         '',
-        OCTANE_ABOUT.links.map((link) => `<a href="${ link.url }" target="_blank" rel="noopener noreferrer">${ link.label }</a>`).join(' · ')
+        OCTANE_ABOUT.links.map((link) => `<a href="${link.url}" target="_blank" rel="noopener noreferrer">${link.label}</a>`).join(' · ')
     ].join('\n');
 };
 

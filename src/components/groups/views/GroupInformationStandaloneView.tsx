@@ -1,12 +1,12 @@
 import { GroupInformationEvent, GroupInformationParser, HabboGroupDeactivatedMessageEvent } from '@octane/renderer';
 import { FC, useState } from 'react';
 import { LocalizeText } from '../../../api';
+import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import { OctaneCardHeaderView, OctaneCardView } from '../../../common';
 import { useMessageEvent } from '../../../hooks';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { GroupInformationNativeView } from './GroupInformationNativeView';
 import { GroupWindowTitle } from './GroupNativeLayout';
-import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
-import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldGroupSheet } from './handheld/HandheldGroupParts';
 
 export const GroupInformationStandaloneView: FC<{}> = (props) => {
@@ -28,13 +28,20 @@ export const GroupInformationStandaloneView: FC<{}> = (props) => {
 
     if (isHandheld)
         return (
-            <HandheldGroupSheet className="octane-handheld-groups-info" title={LocalizeText('group.window.title')} uniqueKey="group-information" onClose={() => setGroupInformation(null)}>
+            <HandheldGroupSheet
+                className="octane-handheld-groups-info"
+                title={LocalizeText('group.window.title')}
+                uniqueKey="group-information"
+                onClose={() => setGroupInformation(null)}
+            >
                 <GroupInformationNativeView groupInformation={groupInformation} />
             </HandheldGroupSheet>
         );
 
     return (
-        <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+        <OctaneCardView
+            handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+            handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
             aria-label={LocalizeText('group.window.title')}
             className="octane-group-info"
             frameStyle={3}

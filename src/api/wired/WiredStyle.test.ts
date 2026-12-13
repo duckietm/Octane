@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { normalizeWiredStyle, resolveWiredStyle, WIRED_STYLE_OPTIONS, WIRED_STYLE_TOKENS, wiredStyleClassName, wiredStyleTitle, wiredStyleVariables } from './WiredStyle';
+import {
+    normalizeWiredStyle,
+    resolveWiredStyle,
+    WIRED_STYLE_OPTIONS,
+    WIRED_STYLE_TOKENS,
+    wiredStyleClassName,
+    wiredStyleTitle,
+    wiredStyleVariables
+} from './WiredStyle';
 
 describe('wired window styles', () => {
     it('offers the official picker: illumina and volter, with "" as the default', () => {
@@ -35,7 +43,11 @@ describe('wired window styles', () => {
         expect(wiredStyleClassName('illumina')).toBe('octane-wired--style-illumina');
         expect(wiredStyleClassName('volter')).toBe('octane-wired--style-volter octane-wired--volter');
         expect(wiredStyleClassName('volter_blue')).toBe('octane-wired--style-volter_blue octane-wired--volter octane-wired--inner-border');
-        expect(wiredStyleVariables('volter_green')).toMatchObject({ '--wired-frame': '#78b090', '--wired-background': '#bfd6c9', '--wired-header-name-size': '9px' });
+        expect(wiredStyleVariables('volter_green')).toMatchObject({
+            '--wired-frame': '#78b090',
+            '--wired-background': '#bfd6c9',
+            '--wired-header-name-size': '9px'
+        });
     });
 
     it('shows a style name the way the official picker does', () => {

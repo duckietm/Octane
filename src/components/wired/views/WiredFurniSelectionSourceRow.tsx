@@ -2,9 +2,9 @@ import { FC, ReactNode } from 'react';
 import { FaChevronLeft, FaChevronRight, FaMousePointer } from 'react-icons/fa';
 import { LocalizeText } from '../../../api';
 import { Button, Text } from '../../../common';
-import { WiredSourceOption } from './WiredSourcesSelector';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { WiredSourceOption } from './WiredSourcesSelector';
 
 /**
  * AIR WiredInputSourcePicker.refreshContainer + InputSourceControlPreset.updateUI: a room or context holder
@@ -84,7 +84,13 @@ export const WiredFurniSelectionSourceRow: FC<WiredFurniSelectionSourceRowProps>
                     )}
                 </div>
                 <div className="flex items-center gap-1">
-                    <Button variant="primary" classNames={['octane-wired__picker-button']} className="px-2 py-1" disabled={holderRow} onClick={() => cycleValue(-1)}>
+                    <Button
+                        variant="primary"
+                        classNames={['octane-wired__picker-button']}
+                        className="px-2 py-1"
+                        disabled={holderRow}
+                        onClick={() => cycleValue(-1)}
+                    >
                         <FaChevronLeft />
                     </Button>
                     <div className="flex min-w-0 flex-1 items-center justify-center octane-wired__picker-label">
@@ -92,7 +98,13 @@ export const WiredFurniSelectionSourceRow: FC<WiredFurniSelectionSourceRowProps>
                             {displayText}
                         </Text>
                     </div>
-                    <Button variant="primary" classNames={['octane-wired__picker-button']} className="px-2 py-1" disabled={holderRow} onClick={() => cycleValue(1)}>
+                    <Button
+                        variant="primary"
+                        classNames={['octane-wired__picker-button']}
+                        className="px-2 py-1"
+                        disabled={holderRow}
+                        onClick={() => cycleValue(1)}
+                    >
                         <FaChevronRight />
                     </Button>
                 </div>

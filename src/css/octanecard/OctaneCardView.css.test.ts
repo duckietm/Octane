@@ -48,7 +48,9 @@ describe('OctaneCardView.css', () => {
         expect(catalogCss).not.toMatch(/\.octane-catalog-window\s+\.octane-card-(?:header|header-shell|title|close-button)/);
         expect(catalogCss).not.toMatch(/\.octane-catalog-tabs-shell\s+\.octane-card-tab-item:hover/);
         expect(catalogCss).not.toMatch(/\.octane-catalog-tabs-shell\s+\.octane-card-tab-item-active/);
-        expect(catalogCss).not.toMatch(/\.octane-catalog-tabs-shell\s+\.octane-card-tab-item\s*\{[^}]*\b(?:background|border|box-shadow|color|text-shadow)\s*:/s);
+        expect(catalogCss).not.toMatch(
+            /\.octane-catalog-tabs-shell\s+\.octane-card-tab-item\s*\{[^}]*\b(?:background|border|box-shadow|color|text-shadow)\s*:/s
+        );
         expect(userProfileCss).not.toMatch(/\.octane-extended-profile-window\s+\.octane-card-(?:header-shell|title|close-button)/);
         expect(helpCss).not.toContain('.octane-card.octane-help');
         expect(vaultView).not.toContain('.octane-card.octane-vault');

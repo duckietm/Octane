@@ -25,7 +25,7 @@ export const WiredLeaderboardOverlayView: FC<{}> = () => {
     if (!roomId) return null;
 
     const editingPublished = !!draft && editOverlayId > 0 && order.includes(editOverlayId);
-    const relocate = (location: { tileX: number, tileY: number, offsetX: number, altitude: number }) => updateDraft(location);
+    const relocate = (location: { tileX: number; tileY: number; offsetX: number; altitude: number }) => updateDraft(location);
 
     return (
         <NativeTextTree>
@@ -56,7 +56,8 @@ export const WiredLeaderboardOverlayView: FC<{}> = () => {
                             dimmed={!!draft && !edited}
                             onRelocate={edited ? relocate : null}
                             onSelectVariable={(variableId) => selectVariable(overlayId, variableId)}
-                            onMovePage={(delta) => movePage(overlayId, delta)} />
+                            onMovePage={(delta) => movePage(overlayId, delta)}
+                        />
                     );
                 })}
                 {draft && !editingPublished && (
@@ -72,7 +73,8 @@ export const WiredLeaderboardOverlayView: FC<{}> = () => {
                         page={0}
                         total={0}
                         chunks={{}}
-                        onRelocate={relocate} />
+                        onRelocate={relocate}
+                    />
                 )}
             </div>
         </NativeTextTree>

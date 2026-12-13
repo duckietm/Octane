@@ -2,9 +2,9 @@ import { FindNewFriendsMessageComposer, RelationshipStatusEnum, RelationshipStat
 import { FC } from 'react';
 import { GetUserProfile, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../api';
 import { Flex, LayoutAvatarImageView } from '../../common';
-import { useNotificationActions } from '../../hooks';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { useNotificationActions } from '../../hooks';
 
 interface RelationshipsContainerViewProps {
     relationships: RelationshipStatusInfoMessageParser;
@@ -53,9 +53,7 @@ export const RelationshipsContainerView: FC<RelationshipsContainerViewProps> = (
                             <BaseButton
                                 className="octane-extended-profile__relationship-name"
                                 onClick={(event) =>
-                                    relationshipInfo && relationshipInfo.randomFriendId >= 1
-                                        ? GetUserProfile(relationshipInfo.randomFriendId)
-                                        : findFriends()
+                                    relationshipInfo && relationshipInfo.randomFriendId >= 1 ? GetUserProfile(relationshipInfo.randomFriendId) : findFriends()
                                 }
                             >
                                 {(!relationshipInfo || relationshipInfo.friendCount === 0) && LocalizeText('extendedprofile.add.friends')}
@@ -72,7 +70,11 @@ export const RelationshipsContainerView: FC<RelationshipsContainerViewProps> = (
                             {(!relationshipInfo || relationshipInfo.friendCount === 0) && LocalizeText('extendedprofile.no.friends.in.this.category')}
                             {relationshipInfo &&
                                 relationshipInfo.friendCount > 1 &&
-                                LocalizeText(`extendedprofile.relstatus.others.${relationshipName}`, ['count'], [(relationshipInfo.friendCount - 1).toString()])}
+                                LocalizeText(
+                                    `extendedprofile.relstatus.others.${relationshipName}`,
+                                    ['count'],
+                                    [(relationshipInfo.friendCount - 1).toString()]
+                                )}
                             &nbsp;
                         </p>
                     </div>

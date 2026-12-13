@@ -1,13 +1,13 @@
 import { FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
-import { useWired } from '../../../../hooks';
-import { WiredSourcesSelector } from '../WiredSourcesSelector';
-import { slotUserSource } from '../WiredSourceSlots';
-import { WiredActionBaseView } from './WiredActionBaseView';
-import { Radio } from '../../../../common/Radio';
 import { NumberInput } from '../../../../common/NumberInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
+import { useWired } from '../../../../hooks';
+import { slotUserSource } from '../WiredSourceSlots';
+import { WiredSourcesSelector } from '../WiredSourcesSelector';
+import { WiredActionBaseView } from './WiredActionBaseView';
 
 export const GIVE_EFFECT_MAX_ID = 10000;
 const DEFAULT_EFFECT_ID = 13;
@@ -21,12 +21,12 @@ const clamp = (value: number, min: number, max: number) => (Number.isFinite(valu
  * A box saved before the official layout kept its effect id as text.
  */
 export const WiredActionGiveEffectView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setSourceTypes'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setSourceTypes = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setSourceTypes');
     const [effectId, setEffectId] = useState(String(DEFAULT_EFFECT_ID));
     const [priority, setPriority] = useState(String(DEFAULT_PRIORITY));
     const [effectType, setEffectType] = useState(0);
@@ -53,7 +53,15 @@ export const WiredActionGiveEffectView: FC<{}> = () => {
     const numberSection = (label: string, fallback: string, value: string, max: number, onChange: (value: string) => void) => (
         <div className="flex flex-col gap-1">
             <Text bold>{localizeWithFallback(label, fallback)}</Text>
-            <NumberInput aria-label={fallback} className="form-control form-control-sm" max={max} min={0} style={{ maxWidth: 110 }} value={value} onChange={(event) => onChange(event.target.value)} />
+            <NumberInput
+                aria-label={fallback}
+                className="form-control form-control-sm"
+                max={max}
+                min={0}
+                style={{ maxWidth: 110 }}
+                value={value}
+                onChange={(event) => onChange(event.target.value)}
+            />
         </div>
     );
 
@@ -65,7 +73,13 @@ export const WiredActionGiveEffectView: FC<{}> = () => {
                 save={save}
                 footer={<WiredSourcesSelector showUsers={true} userSource={userSource} onChangeUsers={setUserSource} />}
             >
-                {numberSection('wiredfurni.params.give_effect.id', localizeWithFallback('octane.wired.effect_id', 'Effect id'), effectId, GIVE_EFFECT_MAX_ID, setEffectId)}
+                {numberSection(
+                    'wiredfurni.params.give_effect.id',
+                    localizeWithFallback('octane.wired.effect_id', 'Effect id'),
+                    effectId,
+                    GIVE_EFFECT_MAX_ID,
+                    setEffectId
+                )}
                 {numberSection('wiredfurni.params.give_effect.priority', 'Priority', priority, 2, setPriority)}
                 <div className="flex flex-col gap-1">
                     <Text bold>{localizeWithFallback('wiredfurni.params.give_effect.type', 'Type')}</Text>

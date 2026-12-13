@@ -81,7 +81,10 @@ const usePetPackageWidgetState = () => {
 
         pendingRef.current = false;
         const figureData = event.figureData;
-        const figure = figureData && Number.isFinite(figureData.typeId) && figureData.typeId >= 0 ? { typeId: figureData.typeId, paletteId: figureData.paletteId, color: figureData.color } : null;
+        const figure =
+            figureData && Number.isFinite(figureData.typeId) && figureData.typeId >= 0
+                ? { typeId: figureData.typeId, paletteId: figureData.paletteId, color: figureData.color }
+                : null;
 
         dispatch({ type: 'open', objectId: event.objectId, objectType: roomObject.type, figure });
     });

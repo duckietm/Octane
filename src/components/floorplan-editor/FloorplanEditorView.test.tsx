@@ -235,7 +235,10 @@ describe('FloorplanEditorView container', () => {
             <FloorplanEditorView
                 externalSession={{
                     tilemap: '00\r0x',
-                    occupiedTiles: [[false, true], [false, false]],
+                    occupiedTiles: [
+                        [false, true],
+                        [false, false]
+                    ],
                     title: 'SnowStorm Floor Plan Editor',
                     onClose,
                     onSave

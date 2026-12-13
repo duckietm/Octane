@@ -1,7 +1,7 @@
 import { FC, useMemo } from 'react';
 import { AvatarInfoName, MessengerFriend } from '../../../../../api';
-import { useUserDataSnapshot } from '../../../../../hooks';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
+import { useUserDataSnapshot } from '../../../../../hooks';
 import { ContextMenuView } from '../../context-menu/ContextMenuView';
 
 interface AvatarInfoWidgetNameViewProps {

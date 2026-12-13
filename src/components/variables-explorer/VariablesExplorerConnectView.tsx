@@ -12,13 +12,13 @@ import {
     validateExplorerConnect,
     WebApiVariable
 } from '../../api';
-import { Button, DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../common';
-import { VariablesExplorerPrefill } from '../../state/variablesExplorer';
-import { Checkbox } from '../../common/Checkbox';
-import { Select } from '../../common/Select';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
+import { Button, DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../common';
+import { Checkbox } from '../../common/Checkbox';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { Select } from '../../common/Select';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { VariablesExplorerPrefill } from '../../state/variablesExplorer';
 import { HandheldVariablesExplorerConnect } from './HandheldVariablesExplorerViews';
 
 export interface VariablesExplorerConnectViewProps {
@@ -111,7 +111,8 @@ export const VariablesExplorerConnectView: FC<VariablesExplorerConnectViewProps>
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_MIN_FRAME_SCALE}
+            <OctaneCardView
+                handheldScale={HANDHELD_MIN_FRAME_SCALE}
                 className="min-w-[380px] max-w-[380px] octane-variables-explorer-window"
                 theme="primary-slim"
                 uniqueKey="variables-explorer"

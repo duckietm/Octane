@@ -1,12 +1,12 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { NumberInput } from '../../../../common/NumberInput';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 import { resolveConditionTimezone, useWiredRoomTimezone, WiredConditionTimezoneSection } from './WiredConditionTimezoneSection';
-import { Radio } from '../../../../common/Radio';
-import { NumberInput } from '../../../../common/NumberInput';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const MODE_SKIP = 0;
 const MODE_EXACT = 1;
@@ -14,7 +14,6 @@ const MODE_RANGE = 2;
 const MODE_OPTIONS = [MODE_SKIP, MODE_EXACT, MODE_RANGE];
 /** An official "use" flag and range as the editor's mode: off, a single value, or a range. */
 const toMode = (use: boolean, from: number, to: number) => (!use ? MODE_SKIP : from === to ? MODE_EXACT : MODE_RANGE);
-
 
 const clampValue = (value: number, min: number, max: number) => {
     if (isNaN(value)) return min;
@@ -44,7 +43,14 @@ const InlineNumberInput: FC<{ value: number; min: number; max: number; onChange:
 
     return (
         <NativeTextTree>
-            <NumberInput className="form-control form-control-sm text-center" max={max} min={min} style={{ width: 56 }} value={value} onChange={(event) => onChange(parseInputValue(event, min, max))} />
+            <NumberInput
+                className="form-control form-control-sm text-center"
+                max={max}
+                min={min}
+                style={{ width: 56 }}
+                value={value}
+                onChange={(event) => onChange(parseInputValue(event, min, max))}
+            />
         </NativeTextTree>
     );
 };

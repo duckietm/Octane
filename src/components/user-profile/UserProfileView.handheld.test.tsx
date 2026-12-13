@@ -40,7 +40,8 @@ vi.mock('../../api', async (importOriginal) => ({
     ensureBadgeLeaderboardLoaded: () => Promise.resolve({}),
     getBadgesRank: () => 52,
     GetUserProfile: vi.fn(),
-    loadProfileCustomizationData: () => Promise.resolve({ banners: [{ id: 1, image: 'reception/nl.png' }], cards: [], borders: [], backgrounds: [], stands: [], overlays: [] }),
+    loadProfileCustomizationData: () =>
+        Promise.resolve({ banners: [{ id: 1, image: 'reception/nl.png' }], cards: [], borders: [], backgrounds: [], stands: [], overlays: [] }),
     LocalizeText: (key: string) => key,
     localizeWithFallback: (_key: string, fallback: string) => fallback,
     profileImageUrl: (file: string) => `https://assets/profile-images/${file}`,
@@ -72,7 +73,14 @@ vi.mock('../groups/views/GroupInformationView', () => ({
 }));
 vi.mock('./ProfileCustomizeView', () => ({ ProfileCustomizeView: () => <div className="customize-stub" /> }));
 
-import { GetEventDispatcher, GroupInformationEvent, OctaneEventType, RelationshipStatusInfoEvent, UserCurrentBadgesEvent, UserProfileEvent } from '@octane/renderer';
+import {
+    GetEventDispatcher,
+    GroupInformationEvent,
+    OctaneEventType,
+    RelationshipStatusInfoEvent,
+    UserCurrentBadgesEvent,
+    UserProfileEvent
+} from '@octane/renderer';
 import { UserProfileView } from './UserProfileView';
 
 const profile = (overrides: object = {}) => ({
@@ -120,7 +128,10 @@ const show = async (overrides: object = {}) => {
 
     fire(UserProfileEvent, data);
     fire(UserCurrentBadgesEvent, { userId: data.id, badges: ['ACH_1', 'ACH_2'] });
-    fire(RelationshipStatusInfoEvent, relationships(data.id, { 1: { friendCount: 2, randomFriendId: 9, randomFriendName: 'Frank', randomFriendFigure: 'hd-1' } }));
+    fire(
+        RelationshipStatusInfoEvent,
+        relationships(data.id, { 1: { friendCount: 2, randomFriendId: 9, randomFriendName: 'Frank', randomFriendFigure: 'hd-1' } })
+    );
     // The banner gallery and the badge rank arrive a tick later.
     await act(async () => undefined);
 
@@ -233,7 +244,12 @@ describe('UserProfileView on a phone, own profile', () => {
     });
 
     it('shows the groups with our group details on their own tab', async () => {
-        await show({ groups: [{ groupId: 31, badgeCode: 'b1', favourite: true }, { groupId: 32, badgeCode: 'b2', favourite: false }] });
+        await show({
+            groups: [
+                { groupId: 31, badgeCode: 'b1', favourite: true },
+                { groupId: 32, badgeCode: 'b2', favourite: false }
+            ]
+        });
 
         fireEvent.click(screen.getByRole('tab', { name: 'Groups' }));
 

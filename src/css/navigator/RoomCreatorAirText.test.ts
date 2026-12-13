@@ -25,11 +25,7 @@ describe('room creator text (AIR roc_create_room / roc_room_thumbnail / roc_vip_
     });
 
     it('uses regular Volter 9 for the style 0 inputs, drop menus and thumbnails', () => {
-        for (const selector of [
-            '.octane-room-creator-air__input',
-            '.octane-room-creator-air__dropmenu-button',
-            '.octane-room-creator-air__thumbnail-tiles'
-        ]) {
+        for (const selector of ['.octane-room-creator-air__input', '.octane-room-creator-air__dropmenu-button', '.octane-room-creator-air__thumbnail-tiles']) {
             const body = rule(selector);
 
             expect(body).toContain('font-family: Volter, monospace');

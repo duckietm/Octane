@@ -1,25 +1,25 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
-import { BOT_SOURCES, WiredSourcesSelector } from '../WiredSourcesSelector';
 import { slotUserSource } from '../WiredSourceSlots';
+import { BOT_SOURCES, WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
-import { Radio } from '../../../../common/Radio';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const normalizeBotSource = (value: number, hasBotName = false) => (BOT_SOURCES.some((option) => option.value === value) ? value : hasBotName ? 100 : 0);
 
 export const WiredActionBotFollowAvatarView: FC<{}> = (props) => {
     const [botName, setBotName] = useState('');
     const [followMode, setFollowMode] = useState(1);
-    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired(
-        'trigger',
-        'setStringParam',
-        'setIntParams',
-        'setSourceTypes'
-    );
+    const {
+        trigger = null,
+        setStringParam = null,
+        setIntParams = null,
+        setSourceTypes = null
+    } = useWired('trigger', 'setStringParam', 'setIntParams', 'setSourceTypes');
     const [botSource, setBotSource] = useState<number>(100);
     const [userSource, setUserSource] = useState<number>(() => slotUserSource(trigger, 1));
 
@@ -62,7 +62,13 @@ export const WiredActionBotFollowAvatarView: FC<{}> = (props) => {
             >
                 <div className="flex flex-col gap-1">
                     <Text bold>{LocalizeText('wiredfurni.params.bot.name')}</Text>
-                    <OctaneInput maxLength={32} title={LocalizeText('wiredfurni.tooltip.bot.name')} type="text" value={botName} onChange={(event) => setBotName(event.target.value)} />
+                    <OctaneInput
+                        maxLength={32}
+                        title={LocalizeText('wiredfurni.tooltip.bot.name')}
+                        type="text"
+                        value={botName}
+                        onChange={(event) => setBotName(event.target.value)}
+                    />
                     <div className="flex items-center gap-1">
                         <Radio checked={followMode === 1} id="followMode1" name="followMode" onCheckedChange={() => setFollowMode(1)} />
                         <Text>{LocalizeText('wiredfurni.params.start.following')}</Text>

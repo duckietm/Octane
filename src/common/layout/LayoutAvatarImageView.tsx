@@ -96,7 +96,19 @@ export const LayoutAvatarImageView: FC<LayoutAvatarImageViewProps> = (props) => 
         if (!isReady) return;
 
         const requestId = ++requestIdRef.current;
-        const figureKey = [figure, gender, direction, headOnly, compactHead, compactHeadSize, compactHeadPadding, fit, small, airMeMenu, nativeCroppedHead].join('-');
+        const figureKey = [
+            figure,
+            gender,
+            direction,
+            headOnly,
+            compactHead,
+            compactHeadSize,
+            compactHeadPadding,
+            fit,
+            small,
+            airMeMenu,
+            nativeCroppedHead
+        ].join('-');
 
         const applyImage = (image: Blob | string) => {
             if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
@@ -126,7 +138,12 @@ export const LayoutAvatarImageView: FC<LayoutAvatarImageViewProps> = (props) => 
         const resetFigure = async (_figure: string) => {
             if (listener.disposed || isDisposed.current || requestIdRef.current !== requestId) return;
 
-            const avatarImage = GetAvatarRenderManager().createAvatarImage(_figure, (small && fit) ? AvatarScaleType.SMALL : AvatarScaleType.LARGE, gender, listener);
+            const avatarImage = GetAvatarRenderManager().createAvatarImage(
+                _figure,
+                small && fit ? AvatarScaleType.SMALL : AvatarScaleType.LARGE,
+                gender,
+                listener
+            );
 
             if (!avatarImage) return;
 
@@ -197,9 +214,7 @@ export const LayoutAvatarImageView: FC<LayoutAvatarImageViewProps> = (props) => 
 
     return (
         <Base classNames={getClassNames} style={getStyle} {...rest}>
-            {airMeMenu && avatarUrl && avatarUrl.length > 0 && (
-                <img src={avatarUrl} alt="" draggable={false} className="tb-memenu-face-img" />
-            )}
+            {airMeMenu && avatarUrl && avatarUrl.length > 0 && <img src={avatarUrl} alt="" draggable={false} className="tb-memenu-face-img" />}
             {nativeCroppedHead && avatarUrl && avatarUrl.length > 0 && (
                 <img
                     src={avatarUrl}

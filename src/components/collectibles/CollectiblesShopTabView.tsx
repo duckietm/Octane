@@ -1,16 +1,16 @@
 import { CollectibleShopOfferData } from '@octane/renderer';
 import { FC, useMemo, useState } from 'react';
 import { localizeWithFallback } from '../../api';
+import emeraldIcon from '../../assets/images/collectibles/pursearea_tiny_emerald_icon.png';
 import { BaseButton } from '../../common/BaseButton';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../common/ToggleButton';
 import { groupShopOffers, PRODUCT_TYPE_FALLBACKS, productTypeKey, SHOP_CATEGORY_FALLBACKS } from '../../hooks/collectibles/collectibles.helpers';
 import { getCollectibleProductName, useCollectibles } from '../../hooks/collectibles/useCollectibles';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { useNotificationActions } from '../../hooks/notification';
-import emeraldIcon from '../../assets/images/collectibles/pursearea_tiny_emerald_icon.png';
 import { CollectibleProductImageView } from './CollectibleProductImageView';
 import { CollectiblesLoadingView } from './CollectiblesLoadingView';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldCollectiblesShopView } from './HandheldCollectiblesShopView';
 
 /** An offer still has mints left (or no limit). */
@@ -18,12 +18,12 @@ const isAvailable = (offer: CollectibleShopOfferData): boolean => offer.mintLimi
 
 /** `ShopTab`: the shop's categories, the offers of the picked one, and the picked offer's preview and price. */
 export const CollectiblesShopTabView: FC = () => {
-    const { shopOffers = null, emeralds = 0, purchase = null, purchasePending = false } = useCollectibles(
-        'shopOffers',
-        'emeralds',
-        'purchase',
-        'purchasePending'
-    );
+    const {
+        shopOffers = null,
+        emeralds = 0,
+        purchase = null,
+        purchasePending = false
+    } = useCollectibles('shopOffers', 'emeralds', 'purchase', 'purchasePending');
     const { simpleAlert = null, showConfirm = null } = useNotificationActions();
     const [categoryKey, setCategoryKey] = useState<string>(null);
     const [selectedCode, setSelectedCode] = useState<string>(null);
@@ -56,7 +56,12 @@ export const CollectiblesShopTabView: FC = () => {
         const name = getCollectibleProductName(offer.product);
 
         showConfirm?.(
-            localizeWithFallback('collectibles.shop.confirm', `Buy ${name} for ${offer.emeraldPrice} emeralds?`, ['name', 'price'], [name, String(offer.emeraldPrice)]),
+            localizeWithFallback(
+                'collectibles.shop.confirm',
+                `Buy ${name} for ${offer.emeraldPrice} emeralds?`,
+                ['name', 'price'],
+                [name, String(offer.emeraldPrice)]
+            ),
             () => purchase?.(offer),
             null,
             localizeWithFallback('generic.buy', 'Buy'),

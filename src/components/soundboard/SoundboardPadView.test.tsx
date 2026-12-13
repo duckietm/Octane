@@ -6,13 +6,15 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 vi.mock('../../api', () => ({
     LocalizeText: (key: string, _keys?: string[], values?: string[]) => (values?.length ? `${key} ${values.join(' ')}` : key)
 }));
+
 import { DisplaySoundboardSound } from '../../hooks/soundboard/soundboardPresentation';
 import { SoundboardPadView } from './SoundboardPadView';
 
 const sound: DisplaySoundboardSound = {
     id: 1,
     name: 'Campanella',
-    url: '/sounds/campanella.mp3', classname: '',
+    url: '/sounds/campanella.mp3',
+    classname: '',
     categoryId: 'effects',
     tone: 'gold',
     keywords: []

@@ -14,7 +14,12 @@ export const encodeNames = (text: string) => text.replace(/\r\n|\r|\n/g, '\t');
 export const decodeNames = (stored: string) => (stored ?? '').replace(/\t/g, '\n');
 
 /** Caps what was typed as the official text area does: 1000 characters, 20 lines. */
-export const limitNamesText = (text: string) => text.slice(0, MAX_NAMES_LENGTH).split(/\r\n|\r|\n/).slice(0, MAX_NAMES_LINES).join('\n');
+export const limitNamesText = (text: string) =>
+    text
+        .slice(0, MAX_NAMES_LENGTH)
+        .split(/\r\n|\r|\n/)
+        .slice(0, MAX_NAMES_LINES)
+        .join('\n');
 
 export const WiredSelectorUsersByNameView: FC<{}> = () => {
     const [namesText, setNamesText] = useState('');
@@ -44,7 +49,6 @@ export const WiredSelectorUsersByNameView: FC<{}> = () => {
                             onChange={(event) => setNamesText(limitNamesText(event.target.value))}
                         />
                     </div>
-
                 </div>
             </WiredSelectorBaseView>
         </NativeTextTree>

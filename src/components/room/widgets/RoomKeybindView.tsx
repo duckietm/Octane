@@ -18,18 +18,14 @@ import { isTextEntryTarget } from '../../../hooks/rooms/useRoomKeyboardMovement'
  * chat once it focuses. Best paired with non-printable keys; if you want a printable key, consider
  * gating on a modifier (Ctrl/Alt) here after testing. See docs/plans/press-keybind-implementation-plan.md.
  */
-export const RoomKeybindView: FC<{}> = () =>
-{
-    useEffect(() =>
-    {
-        const onKeyDown = (event: KeyboardEvent) =>
-        {
+export const RoomKeybindView: FC<{}> = () => {
+    useEffect(() => {
+        const onKeyDown = (event: KeyboardEvent) => {
             if (event.repeat) return;
 
             if (isTextEntryTarget(document.activeElement)) return;
 
-            switch (event.key)
-            {
+            switch (event.key) {
                 case 'Shift':
                 case 'Control':
                 case 'Alt':

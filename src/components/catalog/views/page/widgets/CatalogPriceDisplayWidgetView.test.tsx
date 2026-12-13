@@ -16,11 +16,7 @@ afterEach(cleanup);
 
 describe('catalog price display', () => {
     it('identifies the credits price so its catalog frame can use the dedicated currency artwork', () => {
-        const { container } = render(
-            <CatalogPriceDisplayWidgetView
-                offer={{ activityPointType: 0, priceInActivityPoints: 0, priceInCredits: 3 } as any}
-            />
-        );
+        const { container } = render(<CatalogPriceDisplayWidgetView offer={{ activityPointType: 0, priceInActivityPoints: 0, priceInCredits: 3 } as any} />);
 
         expect(container.querySelector('.octane-catalog-standard-price-pill.is-credits')).toBeInTheDocument();
     });

@@ -1,13 +1,13 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { Checkbox } from '../../../../common/Checkbox';
+import { NumberInput } from '../../../../common/NumberInput';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 import { resolveConditionTimezone, useWiredRoomTimezone, WiredConditionTimezoneSection } from './WiredConditionTimezoneSection';
-import { Checkbox } from '../../../../common/Checkbox';
-import { Radio } from '../../../../common/Radio';
-import { NumberInput } from '../../../../common/NumberInput';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const MODE_SKIP = 0;
 const MODE_EXACT = 1;
@@ -44,7 +44,14 @@ const InlineNumberInput: FC<{ value: number; min: number; max: number; onChange:
 
     return (
         <NativeTextTree>
-            <NumberInput className="form-control form-control-sm text-center" max={max} min={min} style={{ width: 72 }} value={value} onChange={(event) => onChange(parseInputValue(event, min, max))} />
+            <NumberInput
+                className="form-control form-control-sm text-center"
+                max={max}
+                min={min}
+                style={{ width: 72 }}
+                value={value}
+                onChange={(event) => onChange(parseInputValue(event, min, max))}
+            />
         </NativeTextTree>
     );
 };
@@ -163,7 +170,10 @@ export const WiredConditionMatchDateView: FC<{}> = () => {
 
                                 return (
                                     <label key={value} className="flex items-center gap-1">
-                                        <Checkbox checked={checked} onCheckedChange={(nextChecked) => setWeekdayMask(toggleMaskValue(weekdayMask, value, nextChecked))} />
+                                        <Checkbox
+                                            checked={checked}
+                                            onCheckedChange={(nextChecked) => setWeekdayMask(toggleMaskValue(weekdayMask, value, nextChecked))}
+                                        />
                                         <Text>{LocalizeText(`wiredfurni.params.time.weekday.${value}`)}</Text>
                                     </label>
                                 );
@@ -190,7 +200,10 @@ export const WiredConditionMatchDateView: FC<{}> = () => {
 
                                 return (
                                     <label key={value} className="flex items-center gap-1">
-                                        <Checkbox checked={checked} onCheckedChange={(nextChecked) => setMonthMask(toggleMaskValue(monthMask, value, nextChecked))} />
+                                        <Checkbox
+                                            checked={checked}
+                                            onCheckedChange={(nextChecked) => setMonthMask(toggleMaskValue(monthMask, value, nextChecked))}
+                                        />
                                         <Text>{LocalizeText(`wiredfurni.params.time.month.${value}`)}</Text>
                                     </label>
                                 );

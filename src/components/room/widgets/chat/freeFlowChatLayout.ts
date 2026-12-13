@@ -224,10 +224,11 @@ export const createLayoutBatcher = (
         request: () => {
             pending++;
 
-            if (handle === null) handle = schedule(() => {
-                handle = null;
-                run();
-            });
+            if (handle === null)
+                handle = schedule(() => {
+                    handle = null;
+                    run();
+                });
         },
         /** Flushes now what is pending, so a pass that follows starts from the settled layout. */
         flushNow: run,

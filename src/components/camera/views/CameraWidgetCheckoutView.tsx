@@ -28,18 +28,18 @@ import {
     OpenUrl,
     SendMessageComposer
 } from '../../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import creditIcon from '../../../assets/images/camera/checkout/credit.png';
 import ducketIcon from '../../../assets/images/camera/checkout/ducket.png';
 import { OctaneCardView } from '../../../common';
+import { BaseButton } from '../../../common/BaseButton';
+import { Checkbox } from '../../../common/Checkbox';
+import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useMessageEvent, useNotificationActions, usePurse } from '../../../hooks';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { joinCameraPhotoUrl } from '../CameraAirUtilities';
 import { CAMERA_BOX_COLOR, CAMERA_COMPETITION_COLOR, CameraCenteredText, CameraNativeText } from './CameraNativeText';
 import { CameraSkinButton } from './CameraSkinButton';
-import { Checkbox } from '../../../common/Checkbox';
-import { BaseButton } from '../../../common/BaseButton';
-import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
-import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldCameraCheckoutView } from './HandheldCameraCheckoutView';
 
 export interface CameraWidgetCheckoutViewProps {
@@ -125,9 +125,12 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
         }, 30000);
     };
 
-    useEffect(() => () => {
-        if (pendingTimerRef.current !== null) window.clearTimeout(pendingTimerRef.current);
-    }, []);
+    useEffect(
+        () => () => {
+            if (pendingTimerRef.current !== null) window.clearTimeout(pendingTimerRef.current);
+        },
+        []
+    );
 
     const reportRenderingFailure = useCallback(() => {
         setPictureUrl(null);
@@ -385,7 +388,11 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
                 competitionDisabled={competitionDisabled}
                 competitionEnabled={competitionEnabled}
                 competitionHeader={LocalizeText(
-                    competitionState === 'submitted' ? 'camera.competition.submitted.info' : competitionState === 'limit' ? 'camera.competition.limit.info' : 'camera.competition.header'
+                    competitionState === 'submitted'
+                        ? 'camera.competition.submitted.info'
+                        : competitionState === 'limit'
+                          ? 'camera.competition.limit.info'
+                          : 'camera.competition.header'
                 )}
                 disclaimerAccepted={disclaimerAccepted}
                 hasRenderingFailed={hasRenderingFailed}
@@ -416,12 +423,29 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} className="octane-camera-checkout" frameStyle={3} isResizable={false} theme="primary-slim">
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                className="octane-camera-checkout"
+                frameStyle={3}
+                isResizable={false}
+                theme="primary-slim"
+            >
                 <div className="octane-card-header-shell">
                     <span className="octane-card-title">
-                        <CameraCenteredText background={0x484949} color={0xffffff} text={LocalizeText('camera.confirm_phase.title')} textStyle="u_frame_title" width={340} />
+                        <CameraCenteredText
+                            background={0x484949}
+                            color={0xffffff}
+                            text={LocalizeText('camera.confirm_phase.title')}
+                            textStyle="u_frame_title"
+                            width={340}
+                        />
                     </span>
-                    <BaseButton aria-label={LocalizeText('generic.close')} className="octane-card-close-button" type="button" onClick={() => processAction('close')} />
+                    <BaseButton
+                        aria-label={LocalizeText('generic.close')}
+                        className="octane-card-close-button"
+                        type="button"
+                        onClick={() => processAction('close')}
+                    />
                 </div>
                 <div className="octane-camera-checkout__list">
                     <div ref={productImageContainerRef} className={`octane-camera-checkout__image${hasRenderingFailed ? ' is-failed' : ''}`}>
@@ -464,9 +488,16 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
                                 />
                             </div>
                             <div className="octane-camera-checkout__competition-info">
-                                <CameraNativeText background={CAMERA_COMPETITION_COLOR} color={0xffffff} maxWidth={190} text={LocalizeText('camera.competition.info')} />
+                                <CameraNativeText
+                                    background={CAMERA_COMPETITION_COLOR}
+                                    color={0xffffff}
+                                    maxWidth={190}
+                                    text={LocalizeText('camera.competition.info')}
+                                />
                             </div>
-                            {renderButton('competition', 'is-competition-button', LocalizeText('generic.submit'), competitionDisabled, 'green', () => processAction('competition'))}
+                            {renderButton('competition', 'is-competition-button', LocalizeText('generic.submit'), competitionDisabled, 'green', () =>
+                                processAction('competition')
+                            )}
                         </section>
                     )}
 
@@ -487,7 +518,12 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
                         </div>
                         {picturesBought > 0 && (
                             <div className="octane-camera-checkout__inventory-row">
-                                <CameraNativeText background={CAMERA_BOX_COLOR} size={14} text={LocalizeText('camera.purchase.count.info')} textStyle="u_bold" />
+                                <CameraNativeText
+                                    background={CAMERA_BOX_COLOR}
+                                    size={14}
+                                    text={LocalizeText('camera.purchase.count.info')}
+                                    textStyle="u_bold"
+                                />
                                 <CameraNativeText background={CAMERA_BOX_COLOR} size={14} text={String(picturesBought)} />
                                 <BaseButton className="octane-camera-checkout__link" type="button" onClick={() => CreateLinkEvent('inventory/show/furni')}>
                                     <CameraNativeText background={CAMERA_BOX_COLOR} text={LocalizeText('camera.open.inventory')} underline />
@@ -535,7 +571,9 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
                                 </a>
                             )}
                             {!wasPicturePublished &&
-                                renderButton('publish', 'is-publish-button', LocalizeText('camera.publish.button.text'), publishButtonDisabled, 'green', () => processAction('publish'))}
+                                renderButton('publish', 'is-publish-button', LocalizeText('camera.publish.button.text'), publishButtonDisabled, 'green', () =>
+                                    processAction('publish')
+                                )}
                         </section>
                     )}
 
@@ -553,14 +591,7 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
                     )}
 
                     <div className="octane-camera-checkout__buttons">
-                        {renderButton(
-                            'cancel',
-                            'is-cancel-button',
-                            cancelLabel,
-                            false,
-                            'gray',
-                            () => processAction('cancel')
-                        )}
+                        {renderButton('cancel', 'is-cancel-button', cancelLabel, false, 'gray', () => processAction('cancel'))}
                     </div>
                 </div>
             </OctaneCardView>

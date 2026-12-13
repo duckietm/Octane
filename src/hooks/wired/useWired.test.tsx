@@ -97,8 +97,11 @@ vi.mock('../notification', () => ({
 
 vi.mock('../wired-tools/useWiredTools', () => ({ useWiredTools: () => ({ requestUserVariables: null, roomSettings: null }) }));
 
-vi.mock('@/state/useSharedHook', () => ({ createSharedFieldsHook: (hook: () => unknown) => () => hook(),
-    registerSharedHook: vi.fn(), useSharedHook: vi.fn() }));
+vi.mock('@/state/useSharedHook', () => ({
+    createSharedFieldsHook: (hook: () => unknown) => () => hook(),
+    registerSharedHook: vi.fn(),
+    useSharedHook: vi.fn()
+}));
 
 import { TriggerDefinition, WiredSaveSuccessEvent } from '@octane/renderer';
 import { useWiredState } from './useWired';

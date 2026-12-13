@@ -35,25 +35,24 @@ export const useWiredRewardStore = createOctaneStore<WiredRewardState & WiredRew
     open: [],
     nextId: 1,
 
-    add: (nodes, text) =>
-    {
+    add: (nodes, text) => {
         const id = get().nextId;
 
-        set(state => ({ receipts: { ...state.receipts, [id]: { id, nodes: [ ...(nodes ?? []) ], text: text ?? '' } }, nextId: id + 1 }));
+        set((state) => ({ receipts: { ...state.receipts, [id]: { id, nodes: [...(nodes ?? [])], text: text ?? '' } }, nextId: id + 1 }));
 
         return id;
     },
 
-    openReward: id => set(state =>
-    {
-        if(!state.receipts[id] || state.open.includes(id)) return state;
+    openReward: (id) =>
+        set((state) => {
+            if (!state.receipts[id] || state.open.includes(id)) return state;
 
-        const open = [ ...state.open, id ];
+            const open = [...state.open, id];
 
-        return { open: open.slice(Math.max(0, open.length - WIRED_REWARD_MAX_OPEN)) };
-    }),
+            return { open: open.slice(Math.max(0, open.length - WIRED_REWARD_MAX_OPEN)) };
+        }),
 
-    closeReward: id => set(state => ({ open: state.open.filter(value => value !== id) })),
+    closeReward: (id) => set((state) => ({ open: state.open.filter((value) => value !== id) })),
 
     clear: () => set({ receipts: {}, open: [] })
 }));
@@ -72,19 +71,17 @@ export interface IWiredRewardSuccess {
  * opens its window when it opens by default. Answers the link the success notification opens the reward with (its
  * click-to-popup text), or null when there is nothing to open from the notification.
  */
-export const receiveWiredReward = (success: IWiredRewardSuccess): string | null =>
-{
-    if(!success || success.successType !== WIRED_TRANSACTION_SUCCESS_REWARD || !success.hasRewardContents || !success.rewardRule) return null;
+export const receiveWiredReward = (success: IWiredRewardSuccess): string | null => {
+    if (!success || success.successType !== WIRED_TRANSACTION_SUCCESS_REWARD || !success.hasRewardContents || !success.rewardRule) return null;
 
     const store = useWiredRewardStore.getState();
     const id = store.add(success.rewardRule.nodes, success.rewardText);
 
-    if(success.openByDefault)
-    {
+    if (success.openByDefault) {
         store.openReward(id);
 
         return null;
     }
 
-    return `${ WIRED_CHEST_REWARD_LINK }/${ id }`;
+    return `${WIRED_CHEST_REWARD_LINK}/${id}`;
 };

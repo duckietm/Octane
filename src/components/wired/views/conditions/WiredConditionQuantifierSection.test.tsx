@@ -86,13 +86,17 @@ describe('the condition quantifier section (AIR createAdvancedSections)', () => 
         );
 
         const footer = screen.getByTestId('footer');
-        expect(footer.textContent).toBe('wiredfurni.params.quantifier_selectionwiredfurni.params.quantifier.users.0wiredfurni.params.quantifier.users.1sources');
+        expect(footer.textContent).toBe(
+            'wiredfurni.params.quantifier_selectionwiredfurni.params.quantifier.users.0wiredfurni.params.quantifier.users.1sources'
+        );
         expect(screen.getByTestId('body').textContent).toBe('body');
     });
 
     it('leaves the section to a view that places it itself, and adds none without a quantifier', () => {
         trigger = { quantifierType: 2, quantifierCode: 0, isInvert: false };
-        const { unmount } = render(<WiredConditionBaseView hasSpecialInput={true} requiresFurni={0} save={() => null} showQuantifier={false} footer={<span>own</span>} />);
+        const { unmount } = render(
+            <WiredConditionBaseView hasSpecialInput={true} requiresFurni={0} save={() => null} showQuantifier={false} footer={<span>own</span>} />
+        );
         expect(screen.getByTestId('footer').textContent).toBe('own');
         unmount();
 

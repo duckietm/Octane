@@ -2,17 +2,16 @@ import { IWiredVariableHolder, WiredVariableHoldersPageComposer, WiredVariableHo
 import { useEffect, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../api';
 import { GetUserProfile } from '../../api/user/GetUserProfile';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useMessageEvent } from '../../hooks';
 import { useWiredPageRequests } from '../../hooks/wired-tools/useWiredPageRequests';
 import { VariableManageEntry, VariablesElementType } from './WiredCreatorTools.types';
 import { calculateLastPage, NO_PAGE } from './WiredPaging.helpers';
 import { HOLDER_TYPE_FURNI, HOLDER_TYPE_ROOM, HOLDER_TYPE_USER, WiredHolderDescription, WiredVariableOwnersPanel } from './WiredVariableOwnersPanel';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 
-export { HOLDER_TYPE_FURNI, HOLDER_TYPE_USER };
-/** @public */
-export { HOLDER_TYPE_ROOM };
 export type { WiredHolderDescription };
+/** @public */
+export { HOLDER_TYPE_FURNI, HOLDER_TYPE_ROOM, HOLDER_TYPE_USER };
 
 /** Holders per page, as the official overview shows them. */
 export const WIRED_VARIABLE_OWNERS_PAGE_SIZE = 50;

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { getTreasureHuntFailText, getTreasureHuntName, getTreasureHuntUpdateText, getTreasureHuntWinnerText, TreasureHuntLocalizer } from './TreasureHuntNotifications';
+import {
+    getTreasureHuntFailText,
+    getTreasureHuntName,
+    getTreasureHuntUpdateText,
+    getTreasureHuntWinnerText,
+    TreasureHuntLocalizer
+} from './TreasureHuntNotifications';
 
 const fill = (text: string, parameters: string[] = [], replacements: string[] = []) =>
     parameters.reduce((value, parameter, index) => value.split(`%${parameter}%`).join(replacements[index]), text);
@@ -28,7 +34,9 @@ describe('treasure hunt notification texts', () => {
     });
 
     it('lists both level thresholds when the find is refused', () => {
-        expect(getTreasureHuntFailText(10, 5, dutch)).toBe('Je moet minimaal bij level 10 zijn om deze speurtocht te voltooien of level 5 voor betalende habbo´s');
+        expect(getTreasureHuntFailText(10, 5, dutch)).toBe(
+            'Je moet minimaal bij level 10 zijn om deze speurtocht te voltooien of level 5 voor betalende habbo´s'
+        );
     });
 
     it('names the first winner', () => {

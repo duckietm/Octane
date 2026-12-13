@@ -24,7 +24,18 @@ describe('server input sources per slot', () => {
     });
 
     it('reads the requested user slot and leaves the clicked user source to the stack check', () => {
-        const sources = getServerSlotSources(trigger([], [[0, 200, 201], [0, 11, 101]]), 'users', 1, USER_SOURCES);
+        const sources = getServerSlotSources(
+            trigger(
+                [],
+                [
+                    [0, 200, 201],
+                    [0, 11, 101]
+                ]
+            ),
+            'users',
+            1,
+            USER_SOURCES
+        );
 
         expect(sources.map((source) => source.value)).toEqual([0, 101]);
         expect(sources[1].label).toBe('wiredfurni.params.sources.users.101');

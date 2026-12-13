@@ -3,8 +3,8 @@ import { FC, RefObject } from 'react';
 import { CreateLinkEvent, INavigatorLiftedRoom, LocalizeText, localizeWithFallback, NAVIGATOR_LIFTED_VIEW_CODE } from '../../../api';
 import { WidgetErrorBoundary } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
-import { TabBar, TabBarTab } from '../../../common/TabBar';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { TabBar, TabBarTab } from '../../../common/TabBar';
 import { useNavigatorRoomInfoPopupStore, useNavigatorUiStore } from '../../../hooks';
 import { NavigatorRoomCreatorView } from './NavigatorRoomCreatorView';
 import { NavigatorEmptyStateView } from './search/NavigatorEmptyStateView';
@@ -35,7 +35,20 @@ export interface HandheldNavigatorViewProps {
  * portrait and puts search and buttons in a column left of the rooms in landscape.
  */
 export const HandheldNavigatorView: FC<HandheldNavigatorViewProps> = (props) => {
-    const { title, tabs, activeTabCode, searchResult, liftedRooms, isFetching, isCreatorOpen, showPromote, resultsRef, onCreateRoom, onRandomRoom, onPromoteRoom } = props;
+    const {
+        title,
+        tabs,
+        activeTabCode,
+        searchResult,
+        liftedRooms,
+        isFetching,
+        isCreatorOpen,
+        showPromote,
+        resultsRef,
+        onCreateRoom,
+        onRandomRoom,
+        onPromoteRoom
+    } = props;
     const hasBlocks = !!searchResult?.results && searchResult.results.length > 0;
 
     return (

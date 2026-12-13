@@ -24,10 +24,10 @@ import {
     wiredShareFileName
 } from '../../api';
 import { Button, Text } from '../../common';
-import { useMessageEvent, useNotificationActions, useRoom, useWiredTools } from '../../hooks';
 import { Checkbox } from '../../common/Checkbox';
-import { Radio } from '../../common/Radio';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { Radio } from '../../common/Radio';
+import { useMessageEvent, useNotificationActions, useRoom, useWiredTools } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldWiredShareTab } from './handheld/HandheldWiredRoomTabs';
 
@@ -94,7 +94,7 @@ export const WiredShareTabView: FC<{}> = () => {
     const downloadCode = () => {
         if (!exportCode || typeof URL === 'undefined' || !URL.createObjectURL) return;
 
-        const url = URL.createObjectURL(new Blob([ exportCode ], { type: 'text/plain' }));
+        const url = URL.createObjectURL(new Blob([exportCode], { type: 'text/plain' }));
         const link = document.createElement('a');
 
         link.href = url;
@@ -131,10 +131,7 @@ export const WiredShareTabView: FC<{}> = () => {
         }
 
         showConfirm(
-            localizeWithFallback(
-                'wiredmenu.share.import.confirm.warning',
-                'Import this wired? The settings of the boxes it finds are overwritten.'
-            ),
+            localizeWithFallback('wiredmenu.share.import.confirm.warning', 'Import this wired? The settings of the boxes it finds are overwritten.'),
             () => sendImport(true),
             null,
             LocalizeText('generic.ok'),
@@ -143,8 +140,8 @@ export const WiredShareTabView: FC<{}> = () => {
         );
     };
 
-    const counts = report ? [ String(report.configured), String(report.placed), String(report.missing), String(report.refused) ] : [];
-    const countKeys = [ 'configured', 'placed', 'missing', 'refused' ];
+    const counts = report ? [String(report.configured), String(report.placed), String(report.missing), String(report.refused)] : [];
+    const countKeys = ['configured', 'placed', 'missing', 'refused'];
     const codeIsValid = isWiredShareCode(importCode);
 
     if (isHandheld) {
@@ -157,7 +154,11 @@ export const WiredShareTabView: FC<{}> = () => {
                 canModify={canModify}
                 canPreview={canModify && !importBusy && codeIsValid}
                 copied={copied}
-                describeEntry={(entry) => ({ box: furniName(entry.type), status: wiredImportEntryText(entry.status), reason: entry.reason ? wiredImportReasonText(entry.reason) : '' })}
+                describeEntry={(entry) => ({
+                    box: furniName(entry.type),
+                    status: wiredImportEntryText(entry.status),
+                    reason: entry.reason ? wiredImportReasonText(entry.reason) : ''
+                })}
                 exportBusy={exportBusy}
                 exportCode={exportCode}
                 exportCount={exportCount}
@@ -178,7 +179,12 @@ export const WiredShareTabView: FC<{}> = () => {
                                 countKeys,
                                 counts
                             )
-                          : localizeWithFallback('wiredmenu.share.import.summary', '%configured% to configure, %placed% to place, %missing% missing, %refused% not possible.', countKeys, counts)
+                          : localizeWithFallback(
+                                'wiredmenu.share.import.summary',
+                                '%configured% to configure, %placed% to place, %missing% missing, %refused% not possible.',
+                                countKeys,
+                                counts
+                            )
                 }
                 onAnchorAvatar={() => {
                     setAnchorMode(WIRED_SHARE_ANCHOR_AVATAR);
@@ -224,16 +230,24 @@ export const WiredShareTabView: FC<{}> = () => {
                             {localizeWithFallback('wiredmenu.share.export.create', 'Make code')}
                         </Button>
                         <Button disabled={!exportCode} variant="secondary" onClick={copyCode}>
-                            {copied ? localizeWithFallback('wiredmenu.share.export.copied', 'Code copied') : localizeWithFallback('wiredmenu.share.export.copy', 'Copy')}
+                            {copied
+                                ? localizeWithFallback('wiredmenu.share.export.copied', 'Code copied')
+                                : localizeWithFallback('wiredmenu.share.export.copy', 'Copy')}
                         </Button>
                         <Button disabled={!exportCode} variant="secondary" onClick={downloadCode}>
                             {localizeWithFallback('wiredmenu.share.export.download', 'Save as file')}
                         </Button>
                     </div>
-                    {exportError !== WIRED_SHARE_STATUS_OK && <Text small className="text-[#a40000]">{wiredShareErrorText(exportError)}</Text>}
+                    {exportError !== WIRED_SHARE_STATUS_OK && (
+                        <Text small className="text-[#a40000]">
+                            {wiredShareErrorText(exportError)}
+                        </Text>
+                    )}
                     {exportCode && (
                         <>
-                            <Text small>{localizeWithFallback('wiredmenu.share.export.count', '%count% wired boxes in this code.', [ 'count' ], [ String(exportCount) ])}</Text>
+                            <Text small>
+                                {localizeWithFallback('wiredmenu.share.export.count', '%count% wired boxes in this code.', ['count'], [String(exportCount)])}
+                            </Text>
                             <textarea
                                 readOnly
                                 aria-label={localizeWithFallback('octane.wired_tools.wired_code', 'Wired code')}
@@ -274,24 +288,35 @@ export const WiredShareTabView: FC<{}> = () => {
                     <div className="flex flex-col gap-1 text-[12px] text-[#222]">
                         <span>{localizeWithFallback('wiredmenu.share.import.anchor', 'Position:')}</span>
                         <label className="flex items-center gap-2">
-                            <Radio checked={anchorMode === WIRED_SHARE_ANCHOR_AVATAR} name="wired-share-anchor" onCheckedChange={ () => {
+                            <Radio
+                                checked={anchorMode === WIRED_SHARE_ANCHOR_AVATAR}
+                                name="wired-share-anchor"
+                                onCheckedChange={() => {
                                     setAnchorMode(WIRED_SHARE_ANCHOR_AVATAR);
                                     setReport(null);
-                                } } />
+                                }}
+                            />
                             <span>{localizeWithFallback('wiredmenu.share.import.anchor.avatar', 'From the tile I am standing on')}</span>
                         </label>
                         <label className="flex items-center gap-2">
-                            <Radio checked={anchorMode === WIRED_SHARE_ANCHOR_ORIGINAL} name="wired-share-anchor" onCheckedChange={ () => {
+                            <Radio
+                                checked={anchorMode === WIRED_SHARE_ANCHOR_ORIGINAL}
+                                name="wired-share-anchor"
+                                onCheckedChange={() => {
                                     setAnchorMode(WIRED_SHARE_ANCHOR_ORIGINAL);
                                     setReport(null);
-                                } } />
+                                }}
+                            />
                             <span>{localizeWithFallback('wiredmenu.share.import.anchor.original', 'On the same tiles as in the original room')}</span>
                         </label>
                         <label className="flex items-center gap-2">
-                            <Checkbox checked={placeFromInventory} onCheckedChange={ nextChecked => {
+                            <Checkbox
+                                checked={placeFromInventory}
+                                onCheckedChange={(nextChecked) => {
                                     setPlaceFromInventory(nextChecked);
                                     setReport(null);
-                                } } />
+                                }}
+                            />
                             <span>{localizeWithFallback('wiredmenu.share.import.place_from_inventory', 'Place missing boxes from my inventory')}</span>
                         </label>
                     </div>
@@ -307,7 +332,11 @@ export const WiredShareTabView: FC<{}> = () => {
                             {localizeWithFallback('wiredmenu.share.import.confirm', 'Import')}
                         </Button>
                     </div>
-                    {report && report.status !== WIRED_SHARE_STATUS_OK && <Text small className="text-[#a40000]">{wiredShareErrorText(report.status)}</Text>}
+                    {report && report.status !== WIRED_SHARE_STATUS_OK && (
+                        <Text small className="text-[#a40000]">
+                            {wiredShareErrorText(report.status)}
+                        </Text>
+                    )}
                     {report && report.status === WIRED_SHARE_STATUS_OK && (
                         <>
                             <Text small bold>

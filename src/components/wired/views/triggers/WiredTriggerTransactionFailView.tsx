@@ -15,7 +15,12 @@ export const WiredTriggerTransactionFailView: FC = () => {
 
     return (
         <NativeTextTree>
-            <WiredTriggerBaseView hasSpecialInput={true} requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE} save={null} footer={hasWiredAdvancedSources(trigger) ? <WiredAdvancedSourceRows /> : null}>
+            <WiredTriggerBaseView
+                hasSpecialInput={true}
+                requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE}
+                save={null}
+                footer={hasWiredAdvancedSources(trigger) ? <WiredAdvancedSourceRows /> : null}
+            >
                 <div className="flex flex-col gap-2">
                     <Text small>{localizeWithFallback('wiredfurni.params.transaction_failed.usage_info', 'Fires when a transaction of this room fails.')}</Text>
                     <div className="flex justify-center">

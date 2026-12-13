@@ -34,7 +34,14 @@ const isRecord = (value: unknown): value is Record<string, unknown> => !!value &
 
 const readKeywords = (value: unknown): string[] =>
     Array.isArray(value)
-        ? [...new Set(value.filter((keyword): keyword is string => typeof keyword === 'string').map((keyword) => keyword.trim()).filter(Boolean))]
+        ? [
+              ...new Set(
+                  value
+                      .filter((keyword): keyword is string => typeof keyword === 'string')
+                      .map((keyword) => keyword.trim())
+                      .filter(Boolean)
+              )
+          ]
         : [];
 
 const readGroup = (value: unknown): string => {
@@ -109,9 +116,10 @@ export const normalizeSoundboardManifest = (input: unknown): SoundboardManifest 
             if (!CLASSNAME_PATTERN.test(classname) || !file || file.includes('/') || file.includes('\\') || byClassname.has(classname)) continue;
 
             const rawCategory = typeof candidate.category === 'string' ? candidate.category.trim() : '';
-            const tone = typeof candidate.tone === 'string' && (SOUNDBOARD_TONES as readonly string[]).includes(candidate.tone)
-                ? (candidate.tone as SoundboardTone)
-                : 'blue';
+            const tone =
+                typeof candidate.tone === 'string' && (SOUNDBOARD_TONES as readonly string[]).includes(candidate.tone)
+                    ? (candidate.tone as SoundboardTone)
+                    : 'blue';
 
             byClassname.set(classname, {
                 classname,

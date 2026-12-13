@@ -47,53 +47,72 @@ const avatar = (overrides: Record<string, number> = {}) => ({
 });
 
 const hudImages = (container: HTMLElement) =>
-    [ ...container.querySelectorAll('.snowwar-official-hud img, .snowwar-countdown img') ].map(img => img.getAttribute('src') ?? '');
+    [...container.querySelectorAll('.snowwar-official-hud img, .snowwar-countdown img')].map((img) => img.getAttribute('src') ?? '');
 
-describe('SnowWarArenaView HUD animations (AIR SnowWarUI)', () =>
-{
+describe('SnowWarArenaView HUD animations (AIR SnowWarUI)', () => {
     let simulation: SnowWarSimulation;
 
-    beforeEach(() =>
-    {
+    beforeEach(() => {
         vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
         // Deterministic clock: Date, timers and animation frames all advance by hand.
-        vi.useFakeTimers({ toFake: [ 'Date', 'setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'requestAnimationFrame', 'cancelAnimationFrame', 'performance' ] });
+        vi.useFakeTimers({
+            toFake: ['Date', 'setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'requestAnimationFrame', 'cancelAnimationFrame', 'performance']
+        });
         simulation = new SnowWarSimulation();
-        simulation.setLevel([ 'xxxxx', 'x000x', 'x000x', 'x000x', 'xxxxx' ].map(row => row.replace(/x/g, 'x')), [], []);
-        simulation.applyFullStatus([ avatar() ]);
+        simulation.setLevel(
+            ['xxxxx', 'x000x', 'x000x', 'x000x', 'xxxxx'].map((row) => row.replace(/x/g, 'x')),
+            [],
+            []
+        );
+        simulation.applyFullStatus([avatar()]);
         mocks.snowWar = {
             phase: 'playing',
-            levelData: { gameLengthSeconds: 120, canEditRoom: false, arenaName: '', mapId: 1, teamCount: 2, heightmapRows: [ '00000', '00000', '00000', '00000', '00000' ], items: [], machines: [], players: [] },
+            levelData: {
+                gameLengthSeconds: 120,
+                canEditRoom: false,
+                arenaName: '',
+                mapId: 1,
+                teamCount: 2,
+                heightmapRows: ['00000', '00000', '00000', '00000', '00000'],
+                items: [],
+                machines: [],
+                players: []
+            },
             secondsLeft: 100,
             preparingSeconds: 0,
             preparingEndsAt: 0,
             chatMessages: [],
             simulation,
             editing: false,
-            walkTo: vi.fn(), throwAtLocation: vi.fn(), throwAtPlayer: vi.fn(), createSnowball: vi.fn(), exitGame: vi.fn(),
-            startEditing: vi.fn(), saveArena: vi.fn(), stopEditing: vi.fn(), sendChat: vi.fn(), requestFullStatus: vi.fn()
+            walkTo: vi.fn(),
+            throwAtLocation: vi.fn(),
+            throwAtPlayer: vi.fn(),
+            createSnowball: vi.fn(),
+            exitGame: vi.fn(),
+            startEditing: vi.fn(),
+            saveArena: vi.fn(),
+            stopEditing: vi.fn(),
+            sendChat: vi.fn(),
+            requestFullStatus: vi.fn()
         };
     });
 
-    afterEach(() =>
-    {
+    afterEach(() => {
         cleanup();
         mocks.handheld = false;
         vi.restoreAllMocks();
         vi.useRealTimers();
     });
 
-    it('uses the bundled HUD bitmaps', () =>
-    {
+    it('uses the bundled HUD bitmaps', () => {
         const { container } = render(<SnowWarArenaView />);
 
         const images = hudImages(container);
-        expect(images.some(src => src.includes('ui_me_health_5'))).toBe(true);
-        expect(images.every(src => !src.includes('snowstorm_client/official'))).toBe(true);
+        expect(images.some((src) => src.includes('ui_me_health_5'))).toBe(true);
+        expect(images.every((src) => !src.includes('snowstorm_client/official'))).toBe(true);
     });
 
-    it('shows no snowman and no defence panel in a team match', () =>
-    {
+    it('shows no snowman and no defence panel in a team match', () => {
         const { container } = render(<SnowWarArenaView />);
 
         expect(container.querySelector('.snowwar-snowman')).toBeNull();
@@ -101,8 +120,7 @@ describe('SnowWarArenaView HUD animations (AIR SnowWarUI)', () =>
         expect(container.querySelectorAll('.snowwar-official-hud__score').length).toBe(2);
     });
 
-    it('draws its own HUD on a phone, where a chip chooses what a tap in the arena does', () =>
-    {
+    it('draws its own HUD on a phone, where a chip chooses what a tap in the arena does', () => {
         mocks.handheld = true;
 
         const { container, getByRole } = render(<SnowWarArenaView />);
@@ -119,11 +137,22 @@ describe('SnowWarArenaView HUD animations (AIR SnowWarUI)', () =>
         expect(getByRole('button', { name: 'Walk' })).toHaveAttribute('aria-pressed', 'false');
     });
 
-    it('shows the snowman, its health, the wave and the enemies left in the cooperative mode', () =>
-    {
+    it('shows the snowman, its health, the wave and the enemies left in the cooperative mode', () => {
         simulation.applyFullStatus([
             avatar(),
-            { objectType: SNOWWAR_OBJECT_SNOWMAN, objectId: 70, worldX: tileToWorld(1), worldY: tileToWorld(1), rotation: 4, maxHitPoints: 20, hitPoints: 5, wave: 2, totalWaves: 5, enemiesRemaining: 3, outcome: 0 }
+            {
+                objectType: SNOWWAR_OBJECT_SNOWMAN,
+                objectId: 70,
+                worldX: tileToWorld(1),
+                worldY: tileToWorld(1),
+                rotation: 4,
+                maxHitPoints: 20,
+                hitPoints: 5,
+                wave: 2,
+                totalWaves: 5,
+                enemiesRemaining: 3,
+                outcome: 0
+            }
         ]);
         const { container } = render(<SnowWarArenaView />);
 
@@ -140,48 +169,53 @@ describe('SnowWarArenaView HUD animations (AIR SnowWarUI)', () =>
         expect(panel?.textContent).toContain('5/20');
     });
 
-    it('flashes the empty-ammo warning with no snowballs', () =>
-    {
+    it('flashes the empty-ammo warning with no snowballs', () => {
         simulation.avatars.get(1).snowballCount = 0;
         const { container } = render(<SnowWarArenaView />);
 
-        expect(hudImages(container).some(src => src.includes('ui_no_balls_'))).toBe(true);
+        expect(hudImages(container).some((src) => src.includes('ui_no_balls_'))).toBe(true);
     });
 
-    it('flashes minus when hit and plus when scoring', async () =>
-    {
+    it('flashes minus when hit and plus when scoring', async () => {
         const { container, rerender } = render(<SnowWarArenaView />);
 
         simulation.avatars.get(1).health = 4;
-        await act(async () =>
-        {
+        await act(async () => {
             rerender(<SnowWarArenaView />);
             vi.advanceTimersByTime(5);
         });
         // frameNow advances on animation frames; the flash frame shows within 200 ms of the hit.
-        await act(async () => { vi.advanceTimersByTime(40); });
-        expect(hudImages(container).some(src => src.includes('ui_me_minus_'))).toBe(true);
+        await act(async () => {
+            vi.advanceTimersByTime(40);
+        });
+        expect(hudImages(container).some((src) => src.includes('ui_me_minus_'))).toBe(true);
 
         // Let the minus flash run out (200 ms), then score.
-        await act(async () => { vi.advanceTimersByTime(250); });
+        await act(async () => {
+            vi.advanceTimersByTime(250);
+        });
         simulation.avatars.get(1).score = 1;
-        await act(async () => { rerender(<SnowWarArenaView />); });
-        await act(async () => { vi.advanceTimersByTime(60); });
-        expect(hudImages(container).some(src => src.includes('ui_me_plus_'))).toBe(true);
+        await act(async () => {
+            rerender(<SnowWarArenaView />);
+        });
+        await act(async () => {
+            vi.advanceTimersByTime(60);
+        });
+        expect(hudImages(container).some((src) => src.includes('ui_me_plus_'))).toBe(true);
     });
 
-    it('shows the AIR counter digits in the last preparing seconds', async () =>
-    {
+    it('shows the AIR counter digits in the last preparing seconds', async () => {
         mocks.snowWar.phase = 'preparing';
         mocks.snowWar.preparingEndsAt = Date.now() + 2_500;
         const { container } = render(<SnowWarArenaView />);
-        await act(async () => { vi.advanceTimersByTime(40); });
+        await act(async () => {
+            vi.advanceTimersByTime(40);
+        });
 
-        expect(hudImages(container).some(src => src.includes('explosion0003'))).toBe(true);
+        expect(hudImages(container).some((src) => src.includes('explosion0003'))).toBe(true);
     });
 
-    it('focuses the chat bar on Enter, leaves movement keys alone and sends on Enter', () =>
-    {
+    it('focuses the chat bar on Enter, leaves movement keys alone and sends on Enter', () => {
         const { container } = render(<SnowWarArenaView />);
         const input = container.querySelector('.snowwar-chat-input input') as HTMLInputElement;
 

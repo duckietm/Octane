@@ -1,61 +1,61 @@
 import { UserProfileParser } from '@octane/renderer';
 import { ChangeEvent, CSSProperties, FC, ReactNode, useEffect, useRef, useState } from 'react';
+import { FaArrowDown, FaArrowLeft, FaArrowRight, FaArrowUp, FaLock, FaRedo, FaTimes, FaUndo } from 'react-icons/fa';
 import {
+    clampProfileAvatarOffset,
     customProfileAccentId,
     findProfileBanner,
     forgetProfileImage,
     formatProfileBackgroundStyle,
+    getProfileAccentColor,
     hasProfileFeature,
     isCustomProfileAccent,
+    isLightProfileAccent,
+    loadProfileCustomizationData,
     loadProfileLibrary,
-    parseProfileBackgroundStyle,
+    loadProfileOptions,
+    localizeWithFallback,
+    PROFILE_ACCENTS,
+    PROFILE_AVATAR_MAX_OFFSET,
     PROFILE_BACKGROUND_ANGLES,
     PROFILE_FEATURE_BANNER,
     PROFILE_FEATURE_THEME,
     PROFILE_FEATURE_UPLOAD,
-    ProfileBackgroundStyle,
-    profileBackgroundStyleCss,
-    ProfileLibraryPicture,
-    saveProfileBackgroundStyle,
-    selectProfileImage,
-    getProfileAccentColor,
-    isLightProfileAccent,
-    loadProfileCustomizationData,
-    loadProfileOptions,
-    localizeWithFallback,
-    PROFILE_ACCENTS,
     PROFILE_IMAGE_ACCEPT,
     PROFILE_IMAGE_MAX_BYTES,
     PROFILE_IMAGE_MAX_SOURCE_BYTES,
+    ProfileAvatarPose,
+    ProfileBackgroundStyle,
     ProfileCustomizationChange,
     ProfileCustomizationData,
-    ProfileAvatarPose,
-    PROFILE_AVATAR_MAX_OFFSET,
-    clampProfileAvatarOffset,
-    profileAvatarPose,
-    rotateProfileAvatarDirection,
-    sameProfileAvatarPose,
     ProfileImageKind,
     ProfileImagePlacement,
-    profileOptionState,
+    ProfileLibraryPicture,
     ProfileOptions,
+    parseProfileBackgroundStyle,
+    profileAvatarPose,
+    profileBackgroundStyleCss,
     profileGalleryBannerStyle,
     profileImageUrl,
+    profileOptionState,
     removeProfileImage,
     resolveProfileBannerUrl,
+    rotateProfileAvatarDirection,
+    sameProfileAvatarPose,
+    saveProfileBackgroundStyle,
+    selectProfileImage,
     sendProfileCustomization,
     uploadProfileImage
 } from '../../api';
+import { Button, Grid, OctaneCardContentView, OctaneCardHeaderView, OctaneCardTabsItemView, OctaneCardTabsView, OctaneCardView, Text } from '../../common';
+import { BaseButton } from '../../common/BaseButton';
 import { DraggableWindow } from '../../common/draggable-window/DraggableWindow';
 import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
-import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
-import { Button, Grid, OctaneCardContentView, OctaneCardHeaderView, OctaneCardTabsItemView, OctaneCardTabsView, OctaneCardView, Text } from '../../common';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Slider } from '../../common/Slider';
 import { ToggleButton } from '../../common/ToggleButton';
 import { Hint } from '../../common/Tooltip';
-import { FaArrowDown, FaArrowLeft, FaArrowRight, FaArrowUp, FaLock, FaRedo, FaTimes, FaUndo } from 'react-icons/fa';
-import { BaseButton } from '../../common/BaseButton';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { ProfilePreviewView } from '../backgrounds/ProfilePreviewView';
 import { ProfileAvatarFrameView } from './ProfileAvatarFrameView';
 import { ProfileCustomizePreviewView } from './ProfileCustomizePreviewView';

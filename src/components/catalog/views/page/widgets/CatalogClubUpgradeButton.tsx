@@ -13,9 +13,7 @@ interface CatalogClubUpgradeButtonProps {
 export const CatalogClubUpgradeButton: FC<CatalogClubUpgradeButtonProps> = ({ onOpenClubCenter = () => CreateLinkEvent('habboUI/open/hccenter') }) => (
     <NativeTextTree>
         <div className="octane-catalog-club-upgrade flex min-w-0 grow items-center justify-end gap-2">
-            <span className="octane-catalog-club-upgrade-caption min-w-0 truncate">
-                {LocalizeText('catalog.buy.widget.get.vip.to.unlock.this.product')}
-            </span>
+            <span className="octane-catalog-club-upgrade-caption min-w-0 truncate">{LocalizeText('catalog.buy.widget.get.vip.to.unlock.this.product')}</span>
             <BaseButton className="octane-catalog-standard-button octane-catalog-club-upgrade-button shrink-0" type="button" onClick={onOpenClubCenter}>
                 {LocalizeText('catalog.buy.widget.get.vip.button')}
             </BaseButton>

@@ -1,4 +1,11 @@
-import { GetRoomEngine, GoToBreedingNestFailureEvent, GoToBreedingNestFailureParser, PetLevelNotificationEvent, PetReceivedMessageEvent, Vector3d } from '@octane/renderer';
+import {
+    GetRoomEngine,
+    GoToBreedingNestFailureEvent,
+    GoToBreedingNestFailureParser,
+    PetLevelNotificationEvent,
+    PetReceivedMessageEvent,
+    Vector3d
+} from '@octane/renderer';
 import { GetConfigurationValue, LocalizeText, NotificationAlertType, NotificationBubbleType } from '../../api';
 import { useMessageEvent } from '../events';
 

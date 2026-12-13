@@ -37,9 +37,7 @@ export const OfferView = () => {
 
     const setOpen = (open: boolean) => {
         setOpened(open);
-        SendMessageComposer(
-            new SetTargetedOfferStateComposer(offer.id, open ? TargetedOfferTrackingState.MAXIMIZED : TargetedOfferTrackingState.MINIMIZED)
-        );
+        SendMessageComposer(new SetTargetedOfferStateComposer(offer.id, open ? TargetedOfferTrackingState.MAXIMIZED : TargetedOfferTrackingState.MINIMIZED));
     };
 
     return isOpen ? (

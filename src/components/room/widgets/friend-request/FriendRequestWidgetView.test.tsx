@@ -7,7 +7,10 @@ const state = vi.hoisted(() => ({ full: false, respond: vi.fn(), alert: vi.fn() 
 vi.mock('../../../../api', () => ({ GetUserProfile: vi.fn(), LocalizeText: (key: string) => key }));
 vi.mock('../object-location/ObjectLocationView', () => ({ ObjectLocationView: (props: { children: ReactNode }) => <div>{props.children}</div> }));
 vi.mock('../../../../hooks', () => ({
-    useFriendRequestWidget: () => ({ displayedRequests: [{ request: { id: 3, requesterUserId: 7, name: 'Alice' }, roomIndex: 1 }], hideFriendRequest: vi.fn() }),
+    useFriendRequestWidget: () => ({
+        displayedRequests: [{ request: { id: 3, requesterUserId: 7, name: 'Alice' }, roomIndex: 1 }],
+        hideFriendRequest: vi.fn()
+    }),
     useFriends: () => ({ requestResponse: state.respond, isFriendListFull: () => state.full, showFriendListFullAlert: state.alert })
 }));
 

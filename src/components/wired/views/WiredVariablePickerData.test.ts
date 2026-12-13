@@ -3,10 +3,10 @@ import {
     buildWiredVariableNodes,
     buildWiredVariablePickerEntries,
     flattenWiredVariablePickerEntries,
+    IWiredVariableNode,
     isDerivedVariableItemId,
     isSmartVariableKey,
     isWiredVariableNodeDisabled,
-    IWiredVariableNode,
     normalizeInternalVariableKey,
     WIRED_VARIABLE_TYPE_DYNAMIC,
     WIRED_VARIABLE_TYPE_INTERNAL,
@@ -99,7 +99,11 @@ describe('Wired variable picker tree', () => {
     });
 
     it('greys a branch only when nothing below it can be selected', () => {
-        const references = buildWiredVariablePickerEntries('context', 'change-reference', [variable(20, 'a.b', false), variable(21, 'a.c', true), variable(22, 'd.e', false)]);
+        const references = buildWiredVariablePickerEntries('context', 'change-reference', [
+            variable(20, 'a.b', false),
+            variable(21, 'a.c', true),
+            variable(22, 'd.e', false)
+        ]);
         const root = buildWiredVariableNodes(references.slice(0, 3));
 
         expect(isWiredVariableNodeDisabled(child(root, 'a'))).toBe(false);
@@ -110,7 +114,11 @@ describe('Wired variable picker tree', () => {
 
 describe('Wired variable picker echo filter', () => {
     it('offers any variable that exists outside a running stack', () => {
-        const user = buildWiredVariablePickerEntries('user', 'echo', [variable(1, 'score'), variable(2, 'level.xp'), { ...variable(3, 'temp'), requiresExecutionContext: true }]);
+        const user = buildWiredVariablePickerEntries('user', 'echo', [
+            variable(1, 'score'),
+            variable(2, 'level.xp'),
+            { ...variable(3, 'temp'), requiresExecutionContext: true }
+        ]);
         const context = buildWiredVariablePickerEntries('context', 'echo', [variable(4, 'turn')]);
 
         expect(user.find((entry) => entry.label === 'score')?.selectable).toBe(true);
@@ -152,11 +160,14 @@ describe('Wired variable picker sub-variables', () => {
             { itemId: 2, name: 'ptr', hasValue: true, availability: 0, requiresExecutionContext: true }
         ];
 
-        expect(withoutExecutionContextVariables(definitions).map((definition) => definition.name)).toEqual([ 'hp' ]);
+        expect(withoutExecutionContextVariables(definitions).map((definition) => definition.name)).toEqual(['hp']);
         expect(withoutExecutionContextVariables(null)).toEqual([]);
 
         const echo = buildWiredVariablePickerEntries('user', 'echo', definitions).filter((entry) => entry.kind === 'custom');
-        expect(echo.map((entry) => [ entry.label, entry.selectable ])).toEqual([ [ 'hp', true ], [ 'ptr', false ] ]);
+        expect(echo.map((entry) => [entry.label, entry.selectable])).toEqual([
+            ['hp', true],
+            ['ptr', false]
+        ]);
 
         // Every box that runs in a stack can pick a pointer like any other variable.
         const give = buildWiredVariablePickerEntries('user', 'give', definitions).filter((entry) => entry.kind === 'custom');
@@ -202,7 +213,9 @@ describe('Wired variable picker: AIR internal and smart variables', () => {
 
     it('offers the habbicon to write and the transaction parts to read', () => {
         expect(labels('user', 'change-destination')).toContain('@habbicon');
-        expect(labels('user', 'change-reference')).toEqual(expect.arrayContaining(['@transaction.in_trade', '@transaction.state', '@transaction.current_multiplier']));
+        expect(labels('user', 'change-reference')).toEqual(
+            expect.arrayContaining(['@transaction.in_trade', '@transaction.state', '@transaction.current_multiplier'])
+        );
         expect(labels('user', 'change-destination')).not.toContain('@transaction.state');
     });
 

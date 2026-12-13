@@ -31,7 +31,7 @@ const useBuildHeightState = () => {
         SendMessageComposer(new SetBuildHeightComposer(true, Math.round(value * HEIGHT_SCALE)));
     }, []);
 
-    useMessageEvent<BuildHeightAvailableEvent>(BuildHeightAvailableEvent, event => {
+    useMessageEvent<BuildHeightAvailableEvent>(BuildHeightAvailableEvent, (event) => {
         const parser = event.getParser();
 
         setAvailable(parser.available);
@@ -44,21 +44,24 @@ const useBuildHeightState = () => {
         setUnderpass(false);
     });
 
-    const applyHeight = useCallback((value: number) => {
-        setHeight(value);
-        cancelTrailing();
+    const applyHeight = useCallback(
+        (value: number) => {
+            setHeight(value);
+            cancelTrailing();
 
-        const elapsed = Date.now() - lastSentRef.current;
+            const elapsed = Date.now() - lastSentRef.current;
 
-        if (elapsed >= THROTTLE_MS) {
-            sendHeight(value);
-        } else {
-            trailingRef.current = window.setTimeout(() => {
-                trailingRef.current = null;
+            if (elapsed >= THROTTLE_MS) {
                 sendHeight(value);
-            }, THROTTLE_MS - elapsed);
-        }
-    }, [cancelTrailing, sendHeight]);
+            } else {
+                trailingRef.current = window.setTimeout(() => {
+                    trailingRef.current = null;
+                    sendHeight(value);
+                }, THROTTLE_MS - elapsed);
+            }
+        },
+        [cancelTrailing, sendHeight]
+    );
 
     const open = useCallback(() => setIsOpen(true), []);
 

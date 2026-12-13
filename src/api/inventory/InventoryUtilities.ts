@@ -9,11 +9,11 @@ import {
     RoomObjectType
 } from '@octane/renderer';
 import { IsPlayTestRestricted, SendMessageComposer } from '../octane';
+import { onSessionReset } from '../octane/session/SessionLifecycle';
 import { FurniCategory } from './FurniCategory';
 import { GroupItem } from './GroupItem';
 import { IBotItem } from './IBotItem';
 import { IPetItem } from './IPetItem';
-import { onSessionReset } from '../octane/session/SessionLifecycle';
 
 let objectMoverRequested = false;
 let itemIdInPlacing = -1;

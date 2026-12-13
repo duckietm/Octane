@@ -17,7 +17,13 @@ describe('useConnectionState', () => {
             closeCode: null,
             closeReason: ''
         };
-        vi.mocked(GetCommunication).mockReturnValue({ connection: { get connectionState() { return snapshot; } } } as never);
+        vi.mocked(GetCommunication).mockReturnValue({
+            connection: {
+                get connectionState() {
+                    return snapshot;
+                }
+            }
+        } as never);
     });
 
     it('rereads the authoritative snapshot when the renderer notifies a change', () => {

@@ -48,7 +48,11 @@ export const useGroupLeave = (shownGroupId: number, onLeft: () => void = null) =
 
         confirmOpenRef.current = true;
         showConfirm(
-            LocalizeText(parser.furnitureCount > 0 ? 'group.leaveconfirm.desc' : 'group.leaveconfirm_nofurni.desc', ['amount'], [parser.furnitureCount.toString()]),
+            LocalizeText(
+                parser.furnitureCount > 0 ? 'group.leaveconfirm.desc' : 'group.leaveconfirm_nofurni.desc',
+                ['amount'],
+                [parser.furnitureCount.toString()]
+            ),
             () => {
                 confirmOpenRef.current = false;
 

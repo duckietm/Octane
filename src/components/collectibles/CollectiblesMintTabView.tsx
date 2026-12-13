@@ -1,25 +1,28 @@
 import { CollectibleMintableData, GetSessionDataManager } from '@octane/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { FriendlyTime, localizeWithFallback, ProductTypeEnum } from '../../api';
+import lockClosed from '../../assets/images/collectibles/collectables_lock_closed.png';
+import lockOpen from '../../assets/images/collectibles/collectables_lock_open.png';
+import tokenLarge from '../../assets/images/collectibles/minting_token_large.png';
+import tokenSmall from '../../assets/images/collectibles/minting_token_small.png';
+import silverIcon from '../../assets/images/collectibles/pursearea_mid_silver_icon.png';
 import { LayoutFurniIconImageView, LayoutFurniImageView, Select } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../common/ToggleButton';
 import { canMint } from '../../hooks/collectibles/collectibles.helpers';
 import { useCollectibles } from '../../hooks/collectibles/useCollectibles';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { useInventoryFurni } from '../../hooks/inventory/useInventoryFurni';
 import { useNotificationActions } from '../../hooks/notification';
-import lockClosed from '../../assets/images/collectibles/collectables_lock_closed.png';
-import lockOpen from '../../assets/images/collectibles/collectables_lock_open.png';
-import silverIcon from '../../assets/images/collectibles/pursearea_mid_silver_icon.png';
-import tokenLarge from '../../assets/images/collectibles/minting_token_large.png';
-import tokenSmall from '../../assets/images/collectibles/minting_token_small.png';
 import { CollectiblesLoadingView } from './CollectiblesLoadingView';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldCollectiblesMintView } from './HandheldCollectiblesMintView';
 
 const furniName = (mintable: CollectibleMintableData): string => {
-    const data = mintable.itemType === 'i' ? GetSessionDataManager().getWallItemData(mintable.itemTypeId) : GetSessionDataManager().getFloorItemData(mintable.itemTypeId);
+    const data =
+        mintable.itemType === 'i'
+            ? GetSessionDataManager().getWallItemData(mintable.itemTypeId)
+            : GetSessionDataManager().getFloorItemData(mintable.itemTypeId);
 
     return data?.name ?? `${mintable.itemTypeId}`;
 };

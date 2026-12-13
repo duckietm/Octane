@@ -21,7 +21,8 @@ vi.mock('@octane/renderer', () => ({
 
 vi.mock('../../api', () => ({
     GetConfigurationValue: (key: string, fallback: unknown) => (mocks.config.has(key) ? mocks.config.get(key) : fallback),
-    GetRenamedSwitch: (key: string, oldKey: string, fallback = true) => (mocks.config.has(key) ? mocks.config.get(key) : mocks.config.has(oldKey) ? !mocks.config.get(oldKey) : fallback),
+    GetRenamedSwitch: (key: string, oldKey: string, fallback = true) =>
+        mocks.config.has(key) ? mocks.config.get(key) : mocks.config.has(oldKey) ? !mocks.config.get(oldKey) : fallback,
     getRewardTrackClaimableCount: (tracks: { id: string; claimablePrizeCount: number }[], trackId: string) =>
         tracks.find((track) => track.id === trackId)?.claimablePrizeCount ?? 0,
     localizeWithFallback: (_key: string, fallback: string) => fallback
@@ -65,16 +66,31 @@ describe('ToolbarProgressionView (prog_menu_view)', () => {
     });
 
     it('badges the Introduction entry with the claimable rewards of the introduction track only', () => {
-        renderMenu({ tracks: [{ id: 'introduction', claimablePrizeCount: 0 }, { id: 'habboween2026', claimablePrizeCount: 3 }] });
+        renderMenu({
+            tracks: [
+                { id: 'introduction', claimablePrizeCount: 0 },
+                { id: 'habboween2026', claimablePrizeCount: 3 }
+            ]
+        });
 
         expect(screen.getByRole('button', { name: 'Introduction' }).querySelector('.octane-toolbar-count')).toBeNull();
         expect(screen.getByRole('button', { name: 'habboween2026' })).toHaveTextContent('3');
     });
 
     it('gives every other track its own entry that opens it', () => {
-        const setExpanded = renderMenu({ tracks: [{ id: 'introduction', claimablePrizeCount: 2 }, { id: 'habboween2026', claimablePrizeCount: 0 }] });
+        const setExpanded = renderMenu({
+            tracks: [
+                { id: 'introduction', claimablePrizeCount: 2 },
+                { id: 'habboween2026', claimablePrizeCount: 0 }
+            ]
+        });
 
-        expect(screen.getAllByRole('button').map((button) => button.getAttribute('data-name')).slice(-2)).toEqual(['introduction', 'rewardtrack-habboween2026']);
+        expect(
+            screen
+                .getAllByRole('button')
+                .map((button) => button.getAttribute('data-name'))
+                .slice(-2)
+        ).toEqual(['introduction', 'rewardtrack-habboween2026']);
         expect(screen.getByRole('button', { name: 'Introduction' })).toHaveTextContent('2');
         fireEvent.click(screen.getByRole('button', { name: 'habboween2026' }));
         expect(mocks.createLinkEvent).toHaveBeenCalledWith('reward_track/open/habboween2026');
@@ -95,8 +111,8 @@ describe('ToolbarProgressionView (prog_menu_view)', () => {
         const source = readFileSync(resolve(process.cwd(), 'src/components/toolbar/ToolbarView.tsx'), 'utf8');
 
         expect(source).toContain('<ToolbarProgressionView');
-        expect(source).toContain('setProgressionExpanded(value => !value)');
-        expect(source).toContain('<LayoutItemCountView count={ unseenProgMenuCount }');
-        expect(source).not.toContain('icon="progression" onClick={ () => CreateLinkEvent(\'achievements/toggle\') }');
+        expect(source).toContain('setProgressionExpanded((value) => !value)');
+        expect(source).toMatch(/<LayoutItemCountView\s+count=\{unseenProgMenuCount\}/);
+        expect(source).not.toMatch(/icon="progression"\s+onClick=\{\s*\(\)\s*=>\s*CreateLinkEvent\('achievements\/toggle'\)/);
     });
 });

@@ -23,7 +23,8 @@ export const timeUtilPartName = (mode: number, partName: string) => `${TIME_UTIL
  * A timestamp mode also lists the timestamp itself after the variable's name (`joined.creation_time`,
  * `joined.last_update_time`), whatever parts are ticked; the value mode lists nothing extra.
  */
-export const timeUtilTimestampName = (mode: number) => (mode === TIME_UTIL_MODE_CREATION_TIME || mode === TIME_UTIL_MODE_LAST_UPDATE_TIME ? TIME_UTIL_MODE_KEYS[mode] : null);
+export const timeUtilTimestampName = (mode: number) =>
+    mode === TIME_UTIL_MODE_CREATION_TIME || mode === TIME_UTIL_MODE_LAST_UPDATE_TIME ? TIME_UTIL_MODE_KEYS[mode] : null;
 
 /** Value-mode parts can be written (the variable moves by the difference); timestamp parts are read-only. */
 export const isTimeUtilModeWritable = (mode: number) => mode === TIME_UTIL_MODE_VALUE;
@@ -35,15 +36,69 @@ export interface ITimeUtilSubVariable {
 }
 
 export const TIME_UTIL_SUB_VARIABLES: ITimeUtilSubVariable[] = [
-    { id: 1, name: 'milliseconds_of_seconds', get label() { return localizeWithFallback('octane.wired.millisecond_of_the_second', 'Millisecond of the second'); } },
-    { id: 2, name: 'seconds_of_minute', get label() { return localizeWithFallback('octane.wired.second_of_the_minute', 'Second of the minute'); } },
-    { id: 3, name: 'minute_of_hour', get label() { return localizeWithFallback('octane.wired.minute_of_the_hour', 'Minute of the hour'); } },
-    { id: 4, name: 'hour_of_day', get label() { return localizeWithFallback('octane.wired.hour_of_the_day', 'Hour of the day'); } },
-    { id: 5, name: 'day_of_week', get label() { return localizeWithFallback('octane.wired.day_of_the_week', 'Day of the week'); } },
-    { id: 6, name: 'day_of_month', get label() { return localizeWithFallback('octane.wired.day_of_the_month', 'Day of the month'); } },
-    { id: 7, name: 'day_of_year', get label() { return localizeWithFallback('octane.wired.day_of_the_year', 'Day of the year'); } },
-    { id: 8, name: 'week_of_year', get label() { return localizeWithFallback('octane.wired.week_of_the_year', 'Week of the year'); } },
-    { id: 9, name: 'month_of_year', get label() { return localizeWithFallback('octane.wired.month_of_the_year', 'Month of the year'); } },
+    {
+        id: 1,
+        name: 'milliseconds_of_seconds',
+        get label() {
+            return localizeWithFallback('octane.wired.millisecond_of_the_second', 'Millisecond of the second');
+        }
+    },
+    {
+        id: 2,
+        name: 'seconds_of_minute',
+        get label() {
+            return localizeWithFallback('octane.wired.second_of_the_minute', 'Second of the minute');
+        }
+    },
+    {
+        id: 3,
+        name: 'minute_of_hour',
+        get label() {
+            return localizeWithFallback('octane.wired.minute_of_the_hour', 'Minute of the hour');
+        }
+    },
+    {
+        id: 4,
+        name: 'hour_of_day',
+        get label() {
+            return localizeWithFallback('octane.wired.hour_of_the_day', 'Hour of the day');
+        }
+    },
+    {
+        id: 5,
+        name: 'day_of_week',
+        get label() {
+            return localizeWithFallback('octane.wired.day_of_the_week', 'Day of the week');
+        }
+    },
+    {
+        id: 6,
+        name: 'day_of_month',
+        get label() {
+            return localizeWithFallback('octane.wired.day_of_the_month', 'Day of the month');
+        }
+    },
+    {
+        id: 7,
+        name: 'day_of_year',
+        get label() {
+            return localizeWithFallback('octane.wired.day_of_the_year', 'Day of the year');
+        }
+    },
+    {
+        id: 8,
+        name: 'week_of_year',
+        get label() {
+            return localizeWithFallback('octane.wired.week_of_the_year', 'Week of the year');
+        }
+    },
+    {
+        id: 9,
+        name: 'month_of_year',
+        get label() {
+            return localizeWithFallback('octane.wired.month_of_the_year', 'Month of the year');
+        }
+    },
     { id: 10, name: 'year', label: 'Year' }
 ];
 

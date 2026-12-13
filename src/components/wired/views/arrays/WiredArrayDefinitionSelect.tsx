@@ -1,10 +1,10 @@
 import { FC, useMemo } from 'react';
 import { IWiredArrayEditorDefinition, localizeWithFallback, wiredArrayDefinitionsOfType } from '../../../../api';
 import { Text } from '../../../../common';
-import { WIRED_ARRAY_TARGETS } from './WiredArrayValueField';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../../common/Radio';
 import { Select } from '../../../../common/Select';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { WIRED_ARRAY_TARGETS } from './WiredArrayValueField';
 
 const FALLBACK_TARGET_LABELS: Record<number, string> = {
     0: 'Furni',
@@ -38,11 +38,7 @@ export const WiredArrayDefinitionSelect: FC<WiredArrayDefinitionSelectProps> = (
                         </label>
                     ))}
                 </div>
-                <Select
-                    className="form-select form-select-sm"
-                    value={itemId}
-                    onChange={(event) => onChange(variableType, parseInt(event.target.value, 10))}
-                >
+                <Select className="form-select form-select-sm" value={itemId} onChange={(event) => onChange(variableType, parseInt(event.target.value, 10))}>
                     <option value={0}>{localizeWithFallback('wiredfurni.params.arrays.variable.none', 'Choose an array…')}</option>
                     {available.map((definition) => (
                         <option key={definition.itemId} value={definition.itemId}>
@@ -60,7 +56,10 @@ export const WiredArrayDefinitionSelect: FC<WiredArrayDefinitionSelectProps> = (
                 )}
                 {requiresWritable && selected && !selected.writable && (
                     <Text small className="text-black/60">
-                        {localizeWithFallback('wiredfurni.params.arrays.variable.readonly', 'This array is read-only, so the box will not be able to change it.')}
+                        {localizeWithFallback(
+                            'wiredfurni.params.arrays.variable.readonly',
+                            'This array is read-only, so the box will not be able to change it.'
+                        )}
                     </Text>
                 )}
             </div>

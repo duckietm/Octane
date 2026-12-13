@@ -16,7 +16,13 @@ const config = () => ({
     extra: {} as Record<string, string>
 });
 
-const status = (value: number, initialize = false) => ({ value, initialize, overrideMinValue: null, overrideMaxValue: null, extra: {} as Record<string, string> });
+const status = (value: number, initialize = false) => ({
+    value,
+    initialize,
+    overrideMinValue: null,
+    overrideMaxValue: null,
+    extra: {} as Record<string, string>
+});
 
 const fakePainter = (): IWiredVariableFxPainter => ({
     frame: { source: null, width: 61, height: 13, anchorX: 0, anchorY: 0, updateId: 1 },

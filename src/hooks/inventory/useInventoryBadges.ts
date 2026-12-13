@@ -4,8 +4,8 @@ import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHoo
 import { GetConfigurationValue, SendMessageComposer, UnseenItemCategory } from '../../api';
 import { rememberBadgeRarityFromPacket, rememberReceivedBadgeRarity } from '../../api/badges/badgeRarity';
 import { useMessageEvent } from '../events';
-import { createTrailingSender } from './badgeWearSender';
 import { useSharedVisibility } from '../useSharedVisibility';
+import { createTrailingSender } from './badgeWearSender';
 import { useInventoryUnseenTracker } from './useInventoryUnseenTracker';
 
 const useInventoryBadgesState = () => {

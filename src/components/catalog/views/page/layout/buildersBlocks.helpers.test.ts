@@ -18,26 +18,22 @@ const offer = (className: string, colorIndex: number, colors: number[] = [0xffff
         }
     }) as unknown as IPurchasableOffer;
 
-describe('Builders Club building blocks', () =>
-{
-    it('groups colour variants by shape in page order, colours lowest first', () =>
-    {
+describe('Builders Club building blocks', () => {
+    it('groups colour variants by shape in page order, colours lowest first', () => {
         const families = groupBlockFamilies([offer('bc_cone', 3), offer('bc_cube', 1), offer('bc_cone', 1), offer('plain', 0)]);
 
         expect(families.map((family) => family.className)).toEqual(['bc_cone', 'bc_cube']);
         expect(families[0].colorIndexes).toEqual([1, 3]);
     });
 
-    it('does not reorder the page offers', () =>
-    {
+    it('does not reorder the page offers', () => {
         const offers = [offer('bc_cone', 3), offer('bc_cone', 1)];
         groupBlockFamilies(offers);
 
         expect(offers.map((entry) => entry.offerId)).toEqual([3, 1]);
     });
 
-    it('keeps the chosen colour when another shape has it, else takes its first', () =>
-    {
+    it('keeps the chosen colour when another shape has it, else takes its first', () => {
         const [cone] = groupBlockFamilies([offer('bc_cone', 2), offer('bc_cone', 5)]);
 
         expect(pickVariant(cone, 5).offerId).toBe(5);
@@ -45,14 +41,12 @@ describe('Builders Club building blocks', () =>
         expect(pickVariant(null, 1)).toBeNull();
     });
 
-    it('takes the last part colour that is not white as the swatch', () =>
-    {
+    it('takes the last part colour that is not white as the swatch', () => {
         expect(swatchColor(offer('bc_cone', 1, [0xffffff, 0xaa0000, 0xffffff]))).toBe(0xaa0000);
         expect(swatchColor(offer('bc_cone', 1, [0xffffff]))).toBe(0xffffff);
     });
 
-    it('gives a colour to the picked shape only, or to every shape', () =>
-    {
+    it('gives a colour to the picked shape only, or to every shape', () => {
         const coneRed = pickBlockColor(NO_BLOCK_COLORS, 'bc_cone', 4, false);
 
         expect(blockColorOf(coneRed, 'bc_cone')).toBe(4);
@@ -69,8 +63,7 @@ describe('Builders Club building blocks', () =>
         expect(blockColorOf(cubeGreen, 'bc_cube')).toBe(2);
     });
 
-    it('counts the colours of every block of the page in the room, matched by colour', () =>
-    {
+    it('counts the colours of every block of the page in the room, matched by colour', () => {
         const families = groupBlockFamilies([
             offer('bc_c', 1, [0xffffff, 0xaa0000]),
             offer('bc_c', 2, [0xffffff, 0x0000aa]),

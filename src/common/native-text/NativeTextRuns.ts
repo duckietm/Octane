@@ -1,4 +1,25 @@
 /** Rasterizing a run of glyphs, normal and advanced, and compositing the glyphs of a line. */
+
+import { compositeRetainedCoverage, normalSampleMaskCount, setNormalRetainedCoverage } from './NativeTextCompose';
+import type { AdvancedPixelSetup } from './NativeTextGlyph';
+import {
+    air32FlattenedPathToLines,
+    air32TransformAndFlattenImp1,
+    deriveAdvancedPixelSetup,
+    deriveAdvancedRetainedSetup,
+    float32Bits,
+    rasterizeImp1
+} from './NativeTextGlyph';
+import {
+    blendComponent,
+    isArray,
+    isFiniteNumber,
+    isSafeInteger,
+    normalSampleCountToDensity,
+    premultiplyColor,
+    quantizeAlphaMultiplier
+} from './NativeTextMath';
+import { rasterizeGrayscaleAdfDistances } from './NativeTextRaster';
 import type {
     BytePixels,
     ColorChannels,
@@ -11,11 +32,6 @@ import type {
     SwfGlyph,
     TextColor
 } from './NativeTextTypes';
-import { blendComponent, isArray, isFiniteNumber, isSafeInteger, normalSampleCountToDensity, premultiplyColor, quantizeAlphaMultiplier } from './NativeTextMath';
-import { rasterizeGrayscaleAdfDistances } from './NativeTextRaster';
-import { air32FlattenedPathToLines, air32TransformAndFlattenImp1, deriveAdvancedPixelSetup, deriveAdvancedRetainedSetup, float32Bits, rasterizeImp1 } from './NativeTextGlyph';
-import type { AdvancedPixelSetup } from './NativeTextGlyph';
-import { compositeRetainedCoverage, normalSampleMaskCount, setNormalRetainedCoverage } from './NativeTextCompose';
 
 type NativeGlyphRaster = ReturnType<typeof rasterizeOccurrence>;
 export type CachedGlyphRaster = NativeGlyphRaster & { originOffsetX: number; originOffsetY: number };

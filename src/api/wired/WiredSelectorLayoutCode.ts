@@ -2,8 +2,7 @@
  * Official selector codes (AIR SelectorCodes, build WIN63-202610131318). Selectors have their own
  * holder and code space.
  */
-export class WiredSelectorLayoutCode
-{
+export class WiredSelectorLayoutCode {
     public static FURNI_BY_TYPE: number = 0;
     public static FURNI_PICKS: number = 1;
     public static USERS_BY_TYPE: number = 2;

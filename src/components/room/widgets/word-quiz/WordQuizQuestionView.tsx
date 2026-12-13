@@ -22,13 +22,17 @@ export const WordQuizQuestionView: FC<WordQuizQuestionViewProps> = (props) => {
                 {!canVote && (
                     <div className="flex w-full items-center gap-2">
                         <div className="flex items-center justify-center cursor-pointer bg-danger rounded p-2">
-                            <Text className="wordquiz-question__count" variant="white">{noVotes}</Text>
+                            <Text className="wordquiz-question__count" variant="white">
+                                {noVotes}
+                            </Text>
                         </div>
                         <Text center textBreak className="wordquiz-question__topic" variant="white">
                             {question}
                         </Text>
                         <div className="flex items-center justify-center cursor-pointer bg-success rounded p-2">
-                            <Text className="wordquiz-question__count" variant="white">{yesVotes}</Text>
+                            <Text className="wordquiz-question__count" variant="white">
+                                {yesVotes}
+                            </Text>
                         </div>
                     </div>
                 )}
@@ -38,10 +42,24 @@ export const WordQuizQuestionView: FC<WordQuizQuestionViewProps> = (props) => {
                             {question}
                         </Text>
                         <div className="flex w-full gap-1 justify-center">
-                            <Flex component={BaseButton} type="button" center pointer className="bg-danger rounded p-1" onClick={(event) => vote(VALUE_KEY_DISLIKE)}>
+                            <Flex
+                                component={BaseButton}
+                                type="button"
+                                center
+                                pointer
+                                className="bg-danger rounded p-1"
+                                onClick={(event) => vote(VALUE_KEY_DISLIKE)}
+                            >
                                 <div className="word-quiz-dislike" />
                             </Flex>
-                            <Flex component={BaseButton} type="button" center pointer className="bg-success rounded p-1" onClick={(event) => vote(VALUE_KEY_LIKE)}>
+                            <Flex
+                                component={BaseButton}
+                                type="button"
+                                center
+                                pointer
+                                className="bg-success rounded p-1"
+                                onClick={(event) => vote(VALUE_KEY_LIKE)}
+                            >
                                 <div className="word-quiz-like" />
                             </Flex>
                         </div>

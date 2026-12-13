@@ -62,8 +62,8 @@ vi.mock('../../hooks', async () => ({
     }
 }));
 
-import { PRESET_PREFIX_EFFECTS, PRESET_PREFIX_FONTS } from '../../api';
 import { UserNickIconsEvent } from '@octane/renderer';
+import { PRESET_PREFIX_EFFECTS, PRESET_PREFIX_FONTS } from '../../api';
 import { CustomizeNickIconView } from './CustomizeNickIconView';
 import { HandheldCustomizeNickIconView } from './HandheldCustomizeNickIconView';
 

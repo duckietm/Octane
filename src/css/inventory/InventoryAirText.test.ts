@@ -15,14 +15,18 @@ describe('inventory text (AIR inventory layout)', () => {
     it('writes the grey button_shiny_regular captions in black, the empty-shop one regular', () => {
         const css = read('InventoryView.css');
 
-        expect(css).toMatch(/\.octane-inventory-animal-place, \.octane-inventory-btn-wear, \.octane-inventory-empty-shop\):not\(:disabled\) \{\s*color: #000000 !important;/);
+        expect(css).toMatch(
+            /\.octane-inventory-animal-place, \.octane-inventory-btn-wear, \.octane-inventory-empty-shop\):not\(:disabled\) \{\s*color: #000000 !important;/
+        );
         expect(rule(css, '.octane-inventory-window .octane-inventory-empty-shop')).toContain('font-weight: 400 !important');
     });
 
     it('skins every other grey inventory button with the shiny picture', () => {
         const css = read('InventoryView.css');
 
-        expect(css).toMatch(/@layer base \{\s*\.octane-inventory-window \.habbo-btn-secondary:not\(\.octane-inventory-empty-shop\) \{[^}]*border-image-source: var\(--habbo-skin-shiny\) !important/);
+        expect(css).toMatch(
+            /@layer base \{\s*\.octane-inventory-window \.habbo-btn-secondary:not\(\.octane-inventory-empty-shop\) \{[^}]*border-image-source: var\(--habbo-skin-shiny\) !important/
+        );
         expect(rule(css, '.octane-inventory-window .octane-inventory-btn-delete')).toContain('var(--habbo-skin-shiny)');
         expect(rule(read('InventoryBadges.css'), '.octane-inventory-badges-polaris-row button')).toContain('border-image-source: var(--habbo-skin-shiny)');
     });

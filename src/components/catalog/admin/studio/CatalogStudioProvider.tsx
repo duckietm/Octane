@@ -17,7 +17,13 @@ import { SendMessageComposer } from '../../../../api';
 import { useConnectionState, useMessageEvent } from '../../../../hooks';
 import { applyCatalogStudioMutation } from './CatalogStudioMutationState';
 import { nextCatalogStudioOperationId } from './CatalogStudioOperationId';
-import { CatalogStudioDocumentResult, CatalogStudioHistoryGroup, CatalogStudioMutationResult, CatalogStudioSession, CatalogStudioValidationState } from './CatalogStudioTypes';
+import {
+    CatalogStudioDocumentResult,
+    CatalogStudioHistoryGroup,
+    CatalogStudioMutationResult,
+    CatalogStudioSession,
+    CatalogStudioValidationState
+} from './CatalogStudioTypes';
 import { CatalogStudioContext, CatalogStudioContextValue } from './useCatalogStudio';
 
 export const CatalogStudioProvider: FC<{ active: boolean; children: ReactNode }> = ({ active, children }) => {
@@ -79,18 +85,21 @@ export const CatalogStudioProvider: FC<{ active: boolean; children: ReactNode }>
         setLastError(null);
     });
 
-    const handleOperation = useCallback((event: CatalogStudioUndoEvent) => {
-        const parser = event.getParser();
-        updateRevision(parser.revision);
-        setLoading(false);
-        if (!parser.success) {
-            setLastError(parser.message || parser.code);
-            if (parser.code === 'STALE_REVISION') refresh();
-            return;
-        }
-        setLastError(null);
-        refresh();
-    }, [refresh, updateRevision]);
+    const handleOperation = useCallback(
+        (event: CatalogStudioUndoEvent) => {
+            const parser = event.getParser();
+            updateRevision(parser.revision);
+            setLoading(false);
+            if (!parser.success) {
+                setLastError(parser.message || parser.code);
+                if (parser.code === 'STALE_REVISION') refresh();
+                return;
+            }
+            setLastError(null);
+            refresh();
+        },
+        [refresh, updateRevision]
+    );
 
     useMessageEvent<CatalogStudioUndoEvent>(CatalogStudioUndoEvent, (event) => {
         handleOperation(event);
@@ -101,7 +110,7 @@ export const CatalogStudioProvider: FC<{ active: boolean; children: ReactNode }>
         const parser = event.getParser();
         updateRevision(parser.revision);
         const nextHistory = parser.groups.map((group) => ({ ...group, entries: group.entries.map((entry) => ({ ...entry })) }));
-        historyGroupIdsRef.current = new Set(nextHistory.map(group => group.id));
+        historyGroupIdsRef.current = new Set(nextHistory.map((group) => group.id));
         setHistory(nextHistory);
         setHistoryTotalCount(parser.totalCount);
         setLoading(false);
@@ -138,12 +147,12 @@ export const CatalogStudioProvider: FC<{ active: boolean; children: ReactNode }>
             document: parser.document,
             fingerprint: parser.fingerprint,
             changedEntities: parser.changedEntities,
-            changes: changes.map(change => ({ ...change, fields: [ ...change.fields ] }))
+            changes: changes.map((change) => ({ ...change, fields: [...change.fields] }))
         };
         setDocumentResult(result);
         setLoading(false);
         setLastError(result.success ? null : result.message || result.code);
-        if(result.code === 'APPLIED' || result.code === 'ALREADY_APPLIED') {
+        if (result.code === 'APPLIED' || result.code === 'ALREADY_APPLIED') {
             refresh();
             refreshHistory();
         }
@@ -170,8 +179,7 @@ export const CatalogStudioProvider: FC<{ active: boolean; children: ReactNode }>
         const current = sessionRef.current;
         if (!current) return;
         setLoading(true);
-        SendMessageComposer(new CatalogStudioValidateComposer(
-            nextCatalogStudioOperationId('validate'), current.draftVersionId, current.revision));
+        SendMessageComposer(new CatalogStudioValidateComposer(nextCatalogStudioOperationId('validate'), current.draftVersionId, current.revision));
     }, []);
 
     const undo = useCallback((groupId: number) => {
@@ -183,65 +191,90 @@ export const CatalogStudioProvider: FC<{ active: boolean; children: ReactNode }>
 
     const exportDocument = useCallback((format: 'SQL') => {
         const current = sessionRef.current;
-        if(!current) return;
+        if (!current) return;
         setLoading(true);
-        SendMessageComposer(new CatalogStudioExportComposer(
-            nextCatalogStudioOperationId('export'), current.draftVersionId, current.revision, format
-        ));
+        SendMessageComposer(new CatalogStudioExportComposer(nextCatalogStudioOperationId('export'), current.draftVersionId, current.revision, format));
     }, []);
 
     const dryRunDocument = useCallback((format: 'SQL', document: string) => {
         const current = sessionRef.current;
-        if(!current) return;
+        if (!current) return;
         setLoading(true);
-        SendMessageComposer(new CatalogStudioDocumentDryRunComposer(
-            nextCatalogStudioOperationId('dry-run'), current.draftVersionId, current.revision, format, document
-        ));
+        SendMessageComposer(
+            new CatalogStudioDocumentDryRunComposer(nextCatalogStudioOperationId('dry-run'), current.draftVersionId, current.revision, format, document)
+        );
     }, []);
 
     const applyDocument = useCallback((format: 'SQL', document: string, fingerprint: string, summary: string) => {
         const current = sessionRef.current;
-        if(!current) return;
+        if (!current) return;
         setLoading(true);
-        SendMessageComposer(new CatalogStudioDocumentApplyComposer(
-            nextCatalogStudioOperationId('apply'), current.draftVersionId, current.revision, '',
-            format, document, fingerprint, summary
-        ));
+        SendMessageComposer(
+            new CatalogStudioDocumentApplyComposer(
+                nextCatalogStudioOperationId('apply'),
+                current.draftVersionId,
+                current.revision,
+                '',
+                format,
+                document,
+                fingerprint,
+                summary
+            )
+        );
     }, []);
 
     const applyMutation = useCallback((mutation: CatalogStudioMutationResult) => {
-        setSession(current => {
-            if(!current) return current;
+        setSession((current) => {
+            if (!current) return current;
             const next = applyCatalogStudioMutation(current, mutation);
             sessionRef.current = next;
             return next;
         });
-        if(!historyGroupIdsRef.current.has(mutation.historyGroup.id)) {
+        if (!historyGroupIdsRef.current.has(mutation.historyGroup.id)) {
             historyGroupIdsRef.current.add(mutation.historyGroup.id);
-            setHistory(current => [ mutation.historyGroup, ...current ].slice(0, 50));
-            setHistoryTotalCount(current => current + 1);
+            setHistory((current) => [mutation.historyGroup, ...current].slice(0, 50));
+            setHistoryTotalCount((current) => current + 1);
         }
     }, []);
 
-    const value = useMemo<CatalogStudioContextValue>(() => ({
-        session,
-        revision: session?.revision ?? 0,
-        pendingCount: session?.pendingCount ?? 0,
-        history,
-        historyTotalCount,
-        validation,
-        documentResult,
-        loading,
-        lastError,
-        refresh,
-        loadHistory,
-        undo,
-        validate,
-        exportDocument,
-        dryRunDocument,
-        applyDocument,
-        applyMutation
-    }), [session, history, historyTotalCount, validation, documentResult, loading, lastError, refresh, loadHistory, undo, validate, exportDocument, dryRunDocument, applyDocument, applyMutation]);
+    const value = useMemo<CatalogStudioContextValue>(
+        () => ({
+            session,
+            revision: session?.revision ?? 0,
+            pendingCount: session?.pendingCount ?? 0,
+            history,
+            historyTotalCount,
+            validation,
+            documentResult,
+            loading,
+            lastError,
+            refresh,
+            loadHistory,
+            undo,
+            validate,
+            exportDocument,
+            dryRunDocument,
+            applyDocument,
+            applyMutation
+        }),
+        [
+            session,
+            history,
+            historyTotalCount,
+            validation,
+            documentResult,
+            loading,
+            lastError,
+            refresh,
+            loadHistory,
+            undo,
+            validate,
+            exportDocument,
+            dryRunDocument,
+            applyDocument,
+            applyMutation
+        ]
+    );
 
     return <CatalogStudioContext value={value}>{children}</CatalogStudioContext>;
 };

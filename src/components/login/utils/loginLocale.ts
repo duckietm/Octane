@@ -1,12 +1,12 @@
 import { GetConfiguration } from '@octane/renderer';
 import { GetConfigurationValue } from '../../../api';
+import flagAr from '../../../assets/images/flag_icon/flag_icon_ar.png';
+import flagDe from '../../../assets/images/flag_icon/flag_icon_de.png';
 import flagEn from '../../../assets/images/flag_icon/flag_icon_en.png';
 import flagEs from '../../../assets/images/flag_icon/flag_icon_es.png';
 import flagFr from '../../../assets/images/flag_icon/flag_icon_fr.png';
 import flagIt from '../../../assets/images/flag_icon/flag_icon_it.png';
 import flagNl from '../../../assets/images/flag_icon/flag_icon_nl.png';
-import flagDe from '../../../assets/images/flag_icon/flag_icon_de.png';
-import flagAr from '../../../assets/images/flag_icon/flag_icon_ar.png';
 import flagTr from '../../../assets/images/flag_icon/flag_icon_tr.png';
 
 /** The login screen's languages (flags, browser and cached choice) and the auth API urls and default images from the configuration. */

@@ -54,7 +54,7 @@ describe('useRewardTracks claim result', () => {
         const track = fakeTrack();
         const { result } = renderHook(() => useRewardTracks(), { wrapper: StrictMode });
 
-        await dispatch(RewardTracksMessageEvent, { disabled: false, reload: false, tracks: [ track ] });
+        await dispatch(RewardTracksMessageEvent, { disabled: false, reload: false, tracks: [track] });
         expect(result.current.unseenCount).toBe(1);
 
         mocks.bubble.mockClear();

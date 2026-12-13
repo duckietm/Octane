@@ -2,7 +2,7 @@ import { CreateLinkEvent, GetRoomEngine, PetRespectComposer, PetType, RoomObject
 import { FC, ReactNode, useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { FaArrowsAlt, FaBoxOpen, FaCookieBite, FaGraduationCap, FaPaw, FaRecycle, FaShoppingBasket, FaSyncAlt } from 'react-icons/fa';
-import { confirmCompostPlant, ConvertSeconds, GetConfigurationRecord, IsAnyRoomController, LocalizeText, SendMessageComposer } from '../../../../../api';
+import { ConvertSeconds, confirmCompostPlant, GetConfigurationRecord, IsAnyRoomController, LocalizeText, SendMessageComposer } from '../../../../../api';
 import { Button, Column, Flex, LayoutCounterTimeView, LayoutPetImageView, LayoutRarityLevelView, Text, UserProfileIconView } from '../../../../../common';
 import { HandheldDrawerAction, useHandheldDrawer } from '../../../../../common/handheld/HandheldInfoDrawer';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
@@ -265,7 +265,11 @@ export const InfoStandWidgetPetView: FC<InfoStandWidgetPetViewProps> = ({ avatar
                         GetRoomEngine().processRoomObjectOperation(avatarInfo.roomIndex, RoomObjectCategory.UNIT, RoomObjectOperationType.OBJECT_MOVE);
                         break;
                     case 'rotate':
-                        GetRoomEngine().processRoomObjectOperation(avatarInfo.roomIndex, RoomObjectCategory.UNIT, RoomObjectOperationType.OBJECT_ROTATE_POSITIVE);
+                        GetRoomEngine().processRoomObjectOperation(
+                            avatarInfo.roomIndex,
+                            RoomObjectCategory.UNIT,
+                            RoomObjectOperationType.OBJECT_ROTATE_POSITIVE
+                        );
                         hideMenu = false;
                         break;
                 }
@@ -329,7 +333,8 @@ export const InfoStandWidgetPetView: FC<InfoStandWidgetPetViewProps> = ({ avatar
         }
     ];
 
-    const inDrawerMenu = (action: string) => MENU_ACTIONS.includes(action) || (MENU_ACTIONS_UNLESS_RIDDEN.includes(action) && !(avatarInfo as { rider?: boolean }).rider);
+    const inDrawerMenu = (action: string) =>
+        MENU_ACTIONS.includes(action) || (MENU_ACTIONS_UNLESS_RIDDEN.includes(action) && !(avatarInfo as { rider?: boolean }).rider);
 
     if (!avatarInfo) return <Text variant="white">{LocalizeText('generic.loading')}</Text>;
 

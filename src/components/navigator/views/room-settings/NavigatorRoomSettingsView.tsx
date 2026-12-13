@@ -7,8 +7,9 @@ import {
     SaveRoomSettingsComposer
 } from '@octane/renderer';
 import { FC, useRef, useState } from 'react';
-import { CreateLinkEvent, IRoomData, LocalizeText, resolveRoomSettingsSaveError, RoomSettingsSaveErrorResult, SendMessageComposer } from '../../../../api';
+import { CreateLinkEvent, IRoomData, LocalizeText, RoomSettingsSaveErrorResult, resolveRoomSettingsSaveError, SendMessageComposer } from '../../../../api';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardTabsItemView, OctaneCardTabsView, OctaneCardView } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useMessageEvent } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldRoomSettingsView, RoomSettingsSaveState } from './HandheldRoomSettingsView';
@@ -17,7 +18,6 @@ import { NavigatorRoomSettingsBasicTabView } from './NavigatorRoomSettingsBasicT
 import { NavigatorRoomSettingsModTabView } from './NavigatorRoomSettingsModTabView';
 import { NavigatorRoomSettingsRightsTabView } from './NavigatorRoomSettingsRightsTabView';
 import { NavigatorRoomSettingsVipChatTabView } from './NavigatorRoomSettingsVipChatTabView';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const TABS: string[] = [
     'navigator.roomsettings.tab.1',
@@ -306,7 +306,8 @@ export const NavigatorRoomSettingsView: FC<{}> = (props) => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldSheet
+            <OctaneCardView
+                handheldSheet
                 className="octane-room-settings min-w-0 w-[min(341px,calc(100vw-16px))] h-[min(520px,calc(100vh-16px))] max-w-[calc(100vw-16px)]"
                 isResizable={false}
                 uniqueKey="octane-room-settings"

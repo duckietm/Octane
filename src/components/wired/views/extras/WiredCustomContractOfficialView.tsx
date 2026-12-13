@@ -14,15 +14,15 @@ import {
 } from '../../../../api/wired/WiredCustomContract';
 import { Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
 import { FURNI_SOURCES, sortWiredSourceOptions, WiredSourceOption } from '../WiredSourcesSelector';
-import { getCustomVariableItemId } from '../WiredVariablePickerData';
 import { variableTokenFromId, WIRED_FIXED_HOLDER_SOURCE, WiredValueOrVariableField } from '../WiredValueOrVariableField';
 import { toWiredVariableIdOnTarget, wiredVariableIdList } from '../WiredVariableIds';
+import { getCustomVariableItemId } from '../WiredVariablePickerData';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const SOURCE_SELECTED = 100;
 const SOURCE_SECONDARY_SELECTED = 101;
@@ -80,7 +80,9 @@ const ElementSection: FC<ElementSectionProps> = ({ half, element, onChange, onVa
                                         checked={element.type === type}
                                         onCheckedChange={() => onChange({ ...element, type })}
                                     />
-                                    <Text>{localizeWithFallback(`wiredfurni.params.custom_contract.element_type_selection.${type}`, ELEMENT_TYPE_LABELS[type])}</Text>
+                                    <Text>
+                                        {localizeWithFallback(`wiredfurni.params.custom_contract.element_type_selection.${type}`, ELEMENT_TYPE_LABELS[type])}
+                                    </Text>
                                 </label>
                             ))}
                         </div>
@@ -117,17 +119,17 @@ const ElementSection: FC<ElementSectionProps> = ({ half, element, onChange, onVa
  * slot 1 the reward furni (second picks), each usable only while its element is on and furni.
  */
 export const WiredCustomContractOfficialView: FC<{}> = () => {
-    const { trigger = null, furniIds = [], setFurniIds, setFurniIds2, setIntParams, setStringParam, setVariableIds, setSourceTypes, setAllowsFurni } = useWired(
-        'trigger',
-        'furniIds',
-        'setFurniIds',
-        'setFurniIds2',
-        'setIntParams',
-        'setStringParam',
-        'setVariableIds',
-        'setSourceTypes',
-        'setAllowsFurni'
-    );
+    const {
+        trigger = null,
+        furniIds = [],
+        setFurniIds,
+        setFurniIds2,
+        setIntParams,
+        setStringParam,
+        setVariableIds,
+        setSourceTypes,
+        setAllowsFurni
+    } = useWired('trigger', 'furniIds', 'setFurniIds', 'setFurniIds2', 'setIntParams', 'setStringParam', 'setVariableIds', 'setSourceTypes', 'setAllowsFurni');
     const [payment, setPayment] = useState<CustomContractElement>(emptyCustomContractElement);
     const [reward, setReward] = useState<CustomContractElement>(emptyCustomContractElement);
     const [paymentValid, setPaymentValid] = useState(true);
@@ -246,10 +248,12 @@ export const WiredCustomContractOfficialView: FC<{}> = () => {
         setIntParams([...writeCustomContractElement(payment, paymentVariable), ...writeCustomContractElement(reward, rewardVariable)]);
         setStringParam('');
         // The variable list's ids (room:12 / ctx:12), as AIR sends them.
-        setVariableIds(wiredVariableIdList(
-            paymentVariable > 0 ? toWiredVariableIdOnTarget(payment.target, payment.token) : '',
-            rewardVariable > 0 ? toWiredVariableIdOnTarget(reward.target, reward.token) : ''
-        ));
+        setVariableIds(
+            wiredVariableIdList(
+                paymentVariable > 0 ? toWiredVariableIdOnTarget(payment.target, payment.token) : '',
+                rewardVariable > 0 ? toWiredVariableIdOnTarget(reward.target, reward.token) : ''
+            )
+        );
         setSourceTypes({ furni: [paymentSource, rewardSource], users: [] });
         setFurniIds2(rewardSource === SOURCE_SECONDARY_SELECTED ? nextRewardIds.filter((id) => id > 0) : []);
     };
@@ -305,7 +309,9 @@ export const WiredCustomContractOfficialView: FC<{}> = () => {
                 }
             >
                 <div className="flex flex-col gap-2">
-                    <Text small className="whitespace-pre-line">{LocalizeText('wiredfurni.params.custom_contract.usage_warning').replace(/\\n/g, '\n')}</Text>
+                    <Text small className="whitespace-pre-line">
+                        {LocalizeText('wiredfurni.params.custom_contract.usage_warning').replace(/\\n/g, '\n')}
+                    </Text>
                     <ElementSection half="payment" element={payment} onChange={setPayment} onValidityChange={setPaymentValid} />
                     <ElementSection half="reward" element={reward} onChange={setReward} onValidityChange={setRewardValid} />
                 </div>

@@ -1,6 +1,12 @@
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { FaLanguage, FaSave, FaSpinner, FaTrash, FaUndo } from 'react-icons/fa';
 import { CatalogType, LocalizeText, localizeWithFallback } from '../../../../api';
+import { BaseButton } from '../../../../common/BaseButton';
+import { Checkbox } from '../../../../common/Checkbox';
+import { NumberInput } from '../../../../common/NumberInput';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Select } from '../../../../common/Select';
+import { Hint } from '../../../../common/Tooltip';
 import { useCatalogData, useCatalogUiState, useTranslationActions, useTranslationState } from '../../../../hooks';
 import { useCatalogStudio } from '../../admin/studio/useCatalogStudio';
 import { IEditingPageDetails, IPageEditData, useCatalogAdmin } from '../../CatalogAdminContext';
@@ -11,12 +17,6 @@ import { claimCatalogAdminHydration } from './CatalogAdminFormHydration';
 import { CatalogAdminModalView } from './CatalogAdminModalView';
 import { createCatalogAdminPageDetailsFromSnapshot } from './CatalogAdminPageState';
 import { useCatalogAdminSmartSave } from './useCatalogAdminSmartSave';
-import { Checkbox } from '../../../../common/Checkbox';
-import { Select } from '../../../../common/Select';
-import { NumberInput } from '../../../../common/NumberInput';
-import { BaseButton } from '../../../../common/BaseButton';
-import { Hint } from '../../../../common/Tooltip';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const MODE_OPTIONS = [
     { value: 'NORMAL', label: 'Normal' },
@@ -40,9 +40,14 @@ export const resolveCatalogAdminPageInteraction = (
     error: string | null
 ) => {
     if (error) return { canSave: false, message: error };
-    if (!sessionReady) return { canSave: false, message: localizeWithFallback('octane.catalog.connecting_to_catalog_studio', 'Connecting to Catalog Studio...') };
+    if (!sessionReady)
+        return { canSave: false, message: localizeWithFallback('octane.catalog.connecting_to_catalog_studio', 'Connecting to Catalog Studio...') };
     if (!detailsReady) return { canSave: false, message: localizeWithFallback('octane.catalog.loading_page_details', 'Loading page details...') };
-    if (!editReady) return { canSave: false, message: localizeWithFallback('octane.catalog.waiting_for_the_live_catalog_revision', 'Waiting for the live catalog revision...') };
+    if (!editReady)
+        return {
+            canSave: false,
+            message: localizeWithFallback('octane.catalog.waiting_for_the_live_catalog_revision', 'Waiting for the live catalog revision...')
+        };
     if (loading) return { canSave: false, message: localizeWithFallback('octane.catalog.saving_page', 'Saving page...') };
     return { canSave: true, message: null };
 };
@@ -103,7 +108,8 @@ export const validateCatalogAdminPageForm = (data: IPageEditData): string | null
     if (!data.caption.trim()) return localizeWithFallback('octane.catalog.page_caption_is_required', 'Page caption is required.');
     if (!isCatalogStudioLayoutCode(data.pageLayout)) return localizeWithFallback('octane.catalog.select_a_valid_page_layout', 'Select a valid page layout.');
     if (data.minRank < 1) return localizeWithFallback('octane.catalog.minimum_rank_must_be_at_least', 'Minimum rank must be at least 1.');
-    if (data.iconImage < 0 || data.iconColor < 0) return localizeWithFallback('octane.catalog.icon_values_cannot_be_negative', 'Icon values cannot be negative.');
+    if (data.iconImage < 0 || data.iconColor < 0)
+        return localizeWithFallback('octane.catalog.icon_values_cannot_be_negative', 'Icon values cannot be negative.');
     if (data.parentId < -1) return localizeWithFallback('octane.catalog.parent_page_id_is_invalid', 'Parent page ID is invalid.');
     if ((data.roomId || 0) < 0) return localizeWithFallback('octane.catalog.room_id_cannot_be_negative', 'Room ID cannot be negative.');
 
@@ -320,7 +326,12 @@ export const CatalogAdminPageEditView: FC<{}> = () => {
                 : smartSave.status === 'error'
                   ? smartSave.message || 'Save failed'
                   : smartSave.lastSavedAt
-                    ? localizeWithFallback('octane.catalog.saved_at', 'Saved · %time%', ['time'], [new Date(smartSave.lastSavedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })])
+                    ? localizeWithFallback(
+                          'octane.catalog.saved_at',
+                          'Saved · %time%',
+                          ['time'],
+                          [new Date(smartSave.lastSavedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })]
+                      )
                     : 'Saved';
     const canSubmit = interaction.canSave && !validationError && (smartSave.isDirty || !!smartSave.inFlight);
 
@@ -408,7 +419,9 @@ export const CatalogAdminPageEditView: FC<{}> = () => {
                             )}
 
                             <section className="octane-catalog-admin-form-section">
-                                <div className="octane-catalog-admin-section-title">{localizeWithFallback('catalog.admin.page.section.identity', 'Identity')}</div>
+                                <div className="octane-catalog-admin-section-title">
+                                    {localizeWithFallback('catalog.admin.page.section.identity', 'Identity')}
+                                </div>
                                 <div className="octane-catalog-admin-form-grid is-2col">
                                     <div className="octane-catalog-admin-form-field is-span-2">
                                         <label className="octane-catalog-admin-label is-field">
@@ -421,7 +434,9 @@ export const CatalogAdminPageEditView: FC<{}> = () => {
                                             value={caption}
                                             onChange={(e) => setCaption(e.target.value)}
                                         />
-                                        {smartSave.fieldErrors.caption && <span className="octane-catalog-admin-field-error">{smartSave.fieldErrors.caption}</span>}
+                                        {smartSave.fieldErrors.caption && (
+                                            <span className="octane-catalog-admin-field-error">{smartSave.fieldErrors.caption}</span>
+                                        )}
                                     </div>
                                     <div className="octane-catalog-admin-form-field is-span-2">
                                         <label className="octane-catalog-admin-label is-field">
@@ -433,25 +448,42 @@ export const CatalogAdminPageEditView: FC<{}> = () => {
                                         <label className="octane-catalog-admin-label is-field">
                                             {localizeWithFallback('catalog.admin.page.min.rank', 'Min rank')}
                                         </label>
-                                        <NumberInput className={inputClass} min={1} value={minRank} onChange={(e) => setMinRank(parseInt(e.target.value) || 1)} />
+                                        <NumberInput
+                                            className={inputClass}
+                                            min={1}
+                                            value={minRank}
+                                            onChange={(e) => setMinRank(parseInt(e.target.value) || 1)}
+                                        />
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
                                         <label className="octane-catalog-admin-label is-field">
                                             {localizeWithFallback('catalog.admin.page.icon.image', 'Icon image')}
                                         </label>
-                                        <NumberInput className={inputClass} min={0} value={iconImage} onChange={(e) => setIconImage(parseInt(e.target.value) || 0)} />
+                                        <NumberInput
+                                            className={inputClass}
+                                            min={0}
+                                            value={iconImage}
+                                            onChange={(e) => setIconImage(parseInt(e.target.value) || 0)}
+                                        />
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
                                         <label className="octane-catalog-admin-label is-field">
                                             {localizeWithFallback('catalog.admin.page.icon.color', 'Icon color')}
                                         </label>
-                                        <NumberInput className={inputClass} min={0} value={iconColor} onChange={(e) => setIconColor(parseInt(e.target.value) || 0)} />
+                                        <NumberInput
+                                            className={inputClass}
+                                            min={0}
+                                            value={iconColor}
+                                            onChange={(e) => setIconColor(parseInt(e.target.value) || 0)}
+                                        />
                                     </div>
                                 </div>
                             </section>
 
                             <section className="octane-catalog-admin-form-section">
-                                <div className="octane-catalog-admin-section-title">{localizeWithFallback('catalog.admin.page.section.display', 'Display')}</div>
+                                <div className="octane-catalog-admin-section-title">
+                                    {localizeWithFallback('catalog.admin.page.section.display', 'Display')}
+                                </div>
                                 <div className="octane-catalog-admin-form-grid is-3col">
                                     <div className="octane-catalog-admin-form-field">
                                         <label className="octane-catalog-admin-label is-field">{localizeWithFallback('catalog.admin.page.mode', 'Mode')}</label>
@@ -464,7 +496,9 @@ export const CatalogAdminPageEditView: FC<{}> = () => {
                                         </Select>
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
-                                        <label className="octane-catalog-admin-label is-field">{localizeWithFallback('catalog.admin.page.layout', 'Layout')}</label>
+                                        <label className="octane-catalog-admin-label is-field">
+                                            {localizeWithFallback('catalog.admin.page.layout', 'Layout')}
+                                        </label>
                                         <Select className={inputClass} value={pageLayout} onChange={(e) => setPageLayout(e.target.value)}>
                                             {CATALOG_STUDIO_LAYOUT_CODES.map((l) => (
                                                 <option key={l} value={l}>
@@ -481,7 +515,12 @@ export const CatalogAdminPageEditView: FC<{}> = () => {
                                         <label className="octane-catalog-admin-label is-field">
                                             {localizeWithFallback('catalog.admin.page.parent.id', 'Parent ID')}
                                         </label>
-                                        <NumberInput className={inputClass} disabled={isRoot} value={parentId} onChange={(e) => setParentId(parseInt(e.target.value) || -1)} />
+                                        <NumberInput
+                                            className={inputClass}
+                                            disabled={isRoot}
+                                            value={parentId}
+                                            onChange={(e) => setParentId(parseInt(e.target.value) || -1)}
+                                        />
                                     </div>
                                     <div className="octane-catalog-admin-form-field is-span-2">
                                         <label className="octane-catalog-admin-label is-field">
@@ -522,7 +561,9 @@ export const CatalogAdminPageEditView: FC<{}> = () => {
                             </section>
 
                             <section className="octane-catalog-admin-form-section">
-                                <div className="octane-catalog-admin-section-title">{localizeWithFallback('catalog.admin.page.section.content', 'Content')}</div>
+                                <div className="octane-catalog-admin-section-title">
+                                    {localizeWithFallback('catalog.admin.page.section.content', 'Content')}
+                                </div>
                                 <div className="octane-catalog-admin-form-grid is-2col">
                                     <div className="octane-catalog-admin-form-field">
                                         <label className="octane-catalog-admin-label is-field">
@@ -548,15 +589,17 @@ export const CatalogAdminPageEditView: FC<{}> = () => {
                                         <label className="octane-catalog-admin-label is-field">
                                             {localizeWithFallback('catalog.admin.page.text.1', 'Page text')}
                                         </label>
-                                        <Hint content={localizeWithFallback('catalog.admin.translate.title', 'Translate via Google Translate')}><BaseButton
-                                            className="octane-catalog-admin-button is-ghost is-compact"
-                                            disabled={isTranslating || !pageText1.trim().length}
-                                            type="button"
-                                            onClick={openTranslate}
-                                        >
-                                            {isTranslating ? <FaSpinner className="text-[8px] animate-spin" /> : <FaLanguage className="text-[10px]" />}
-                                            {localizeWithFallback('catalog.admin.translate.action', 'Translate')}
-                                        </BaseButton></Hint>
+                                        <Hint content={localizeWithFallback('catalog.admin.translate.title', 'Translate via Google Translate')}>
+                                            <BaseButton
+                                                className="octane-catalog-admin-button is-ghost is-compact"
+                                                disabled={isTranslating || !pageText1.trim().length}
+                                                type="button"
+                                                onClick={openTranslate}
+                                            >
+                                                {isTranslating ? <FaSpinner className="text-[8px] animate-spin" /> : <FaLanguage className="text-[10px]" />}
+                                                {localizeWithFallback('catalog.admin.translate.action', 'Translate')}
+                                            </BaseButton>
+                                        </Hint>
                                     </div>
                                     {showTranslate && (
                                         <div className="octane-catalog-admin-translate-bar">
@@ -603,13 +646,21 @@ export const CatalogAdminPageEditView: FC<{}> = () => {
                                         </div>
                                     )}
                                     {translateError && <span className="octane-catalog-admin-translate-error">{translateError}</span>}
-                                    <textarea className={`${inputClass} min-h-[80px] resize-y`} value={pageText1} onChange={(e) => setPageText1(e.target.value)} />
+                                    <textarea
+                                        className={`${inputClass} min-h-[80px] resize-y`}
+                                        value={pageText1}
+                                        onChange={(e) => setPageText1(e.target.value)}
+                                    />
                                 </div>
                                 <div className="octane-catalog-admin-form-field">
                                     <label className="octane-catalog-admin-label is-field">
                                         {localizeWithFallback('catalog.admin.page.text.2', 'Secondary text')}
                                     </label>
-                                    <textarea className={`${inputClass} min-h-[70px] resize-y`} value={pageText2} onChange={(e) => setPageText2(e.target.value)} />
+                                    <textarea
+                                        className={`${inputClass} min-h-[70px] resize-y`}
+                                        value={pageText2}
+                                        onChange={(e) => setPageText2(e.target.value)}
+                                    />
                                 </div>
                                 <div className="octane-catalog-admin-form-field">
                                     <label className="octane-catalog-admin-label is-field">
@@ -653,10 +704,20 @@ export const CatalogAdminPageEditView: FC<{}> = () => {
                                 >
                                     <FaUndo className="text-[8px]" /> {localizeWithFallback('octane.catalog.reset', 'Reset')}
                                 </BaseButton>
-                                <BaseButton className="octane-catalog-admin-button is-muted" disabled={!canSubmit} type="button" onClick={() => handleSave(true)}>
+                                <BaseButton
+                                    className="octane-catalog-admin-button is-muted"
+                                    disabled={!canSubmit}
+                                    type="button"
+                                    onClick={() => handleSave(true)}
+                                >
                                     {localizeWithFallback('octane.catalog.save_and_close', 'Save and close')}
                                 </BaseButton>
-                                <BaseButton className="octane-catalog-admin-button is-primary" disabled={!canSubmit} type="button" onClick={() => handleSave(false)}>
+                                <BaseButton
+                                    className="octane-catalog-admin-button is-primary"
+                                    disabled={!canSubmit}
+                                    type="button"
+                                    onClick={() => handleSave(false)}
+                                >
                                     {smartSave.status === 'saving' ? <FaSpinner className="text-[8px] animate-spin" /> : <FaSave className="text-[8px]" />}{' '}
                                     {isNewPage ? LocalizeText('catalog.admin.create') : LocalizeText('catalog.admin.save')}
                                 </BaseButton>

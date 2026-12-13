@@ -1,13 +1,22 @@
 import { GetAvatarRenderManager, GetSessionDataManager, HabboClubLevelEnum, RoomControllerLevel } from '@octane/renderer';
 import { FC, useEffect, useState } from 'react';
 import { GetClubMemberLevel, GetRoomSession, LocalizeText, MannequinUtilities } from '../../../../api';
-import { Button, Column, LayoutAvatarImageView, LayoutCurrencyIcon, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
+import {
+    Button,
+    Column,
+    LayoutAvatarImageView,
+    LayoutCurrencyIcon,
+    OctaneCardContentView,
+    OctaneCardHeaderView,
+    OctaneCardView,
+    Text
+} from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
 import { useFurnitureMannequinWidget, useHasPermission } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
-import { BaseButton } from '../../../../common/BaseButton';
 import '../../../../css/room/FurniWindowsAAir.css';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldMannequinMode, HandheldMannequinView } from './handheld/HandheldFurniCardViews';
 
@@ -122,7 +131,12 @@ export const FurnitureMannequinView: FC<{}> = (props) => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} className="octane-mannequin no-resize" theme="primary-slim">
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+                className="octane-mannequin no-resize"
+                theme="primary-slim"
+            >
                 <OctaneCardHeaderView headerText={LocalizeText('mannequin.widget.title')} onCloseClick={onClose} />
                 <OctaneCardContentView center>
                     <div className="flex w-full gap-2 overflow-hidden">
@@ -135,7 +149,13 @@ export const FurnitureMannequinView: FC<{}> = (props) => {
                         <Column grow justifyContent="between" overflow="auto">
                             {mode === MODE_CONTROLLER && (
                                 <>
-                                    <OctaneInput className="octane-mannequin__name-input" type="text" value={name} onBlur={saveName} onChange={(event) => setName(event.target.value)} />
+                                    <OctaneInput
+                                        className="octane-mannequin__name-input"
+                                        type="text"
+                                        value={name}
+                                        onBlur={saveName}
+                                        onChange={(event) => setName(event.target.value)}
+                                    />
                                     <div className="flex flex-col gap-1">
                                         <Button variant="success" onClick={(event) => setMode(MODE_UPDATE)}>
                                             {LocalizeText('mannequin.widget.style')}
@@ -157,7 +177,14 @@ export const FurnitureMannequinView: FC<{}> = (props) => {
                                         </Text>
                                     </div>
                                     <div className="flex items-center justify-between">
-                                        <Text component={BaseButton} type="button" pointer underline className="octane-mannequin__back" onClick={(event) => setMode(MODE_CONTROLLER)}>
+                                        <Text
+                                            component={BaseButton}
+                                            type="button"
+                                            pointer
+                                            underline
+                                            className="octane-mannequin__back"
+                                            onClick={(event) => setMode(MODE_CONTROLLER)}
+                                        >
                                             {LocalizeText('mannequin.widget.back')}
                                         </Text>
                                         <Button variant="success" onClick={saveFigure}>

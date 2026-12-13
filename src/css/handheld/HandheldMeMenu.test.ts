@@ -17,15 +17,20 @@ const leftovers = strip(read('src/css/handheld/HandheldLeftovers.css'));
 
 /** The windows behind the toolbar's Me menu, as a phone shows them. */
 describe('phone layout of the Me menu windows', () => {
-    it.each(['HandheldFrames.css', 'HandheldWindows.css', 'HandheldProgress.css', 'HandheldSettings.css', 'HandheldBadgeCreator.css', 'HandheldTalent.css', 'HandheldLeftovers.css'])(
-        '%s only styles the phone layout',
-        (sheet) => {
-            const selectors = selectorsOf(read(`src/css/handheld/${sheet}`));
+    it.each([
+        'HandheldFrames.css',
+        'HandheldWindows.css',
+        'HandheldProgress.css',
+        'HandheldSettings.css',
+        'HandheldBadgeCreator.css',
+        'HandheldTalent.css',
+        'HandheldLeftovers.css'
+    ])('%s only styles the phone layout', (sheet) => {
+        const selectors = selectorsOf(read(`src/css/handheld/${sheet}`));
 
-            expect(selectors.length).toBeGreaterThan(5);
-            expect(selectors.filter((selector) => !selector.startsWith(':root[data-handheld'))).toEqual([]);
-        }
-    );
+        expect(selectors.length).toBeGreaterThan(5);
+        expect(selectors.filter((selector) => !selector.startsWith(':root[data-handheld'))).toEqual([]);
+    });
 
     it('loads the new sheets after the frame they sit in', () => {
         const imports = [...read('src/index.tsx').matchAll(/import '([^']+\.css)'/g)].map((match) => match[1]);

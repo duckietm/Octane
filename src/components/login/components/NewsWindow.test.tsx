@@ -29,7 +29,10 @@ const renderNews = async () => {
 describe('NewsWindow dragging', () => {
     beforeEach(() => {
         window.localStorage.clear();
-        vi.stubGlobal('fetch', vi.fn(async () => newsResponse()));
+        vi.stubGlobal(
+            'fetch',
+            vi.fn(async () => newsResponse())
+        );
     });
 
     afterEach(() => {

@@ -4,8 +4,7 @@ import { createMessengerActionsController } from './messengerControllers';
 import { useMessengerStore } from './useMessengerStore';
 
 /** @public */
-export const useMessengerActions = () =>
-{
+export const useMessengerActions = () => {
     const { getState, dispatch } = useMessengerStore();
     return createMessengerActionsController(getState, dispatch, SendPacket, () => GetSessionDataManager().userId);
 };

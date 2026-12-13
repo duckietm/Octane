@@ -1,5 +1,6 @@
 import { FC } from 'react';
 import { getTalentTaskAction, getTalentTaskActionKey, hasTaskProgressDisplay, ITalentTask, localizeWithFallback } from '../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import frankTips from '../../assets/images/reward-track/frank-tips.png';
 import frankGreeting from '../../assets/images/talent/help_frank_greeting.png';
 import { AirModalDialog, LayoutBadgeImageView } from '../../common';
@@ -7,7 +8,6 @@ import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { RewardTrackMiniBar } from '../quests/RewardTrackMiniBar';
 import { getTalentTaskInstruction, getTalentTaskRatio, getTalentTaskTitle } from './TalentTrackView';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 
 /** The dialog's bar spans its 354px content (378 frame, 3px frame sides, 9px padding). */
 const DIALOG_BAR_WIDTH = 354;
@@ -31,7 +31,8 @@ export const TalentTaskDialogView: FC<TalentTaskDialogViewProps> = ({ trackName,
 
     return (
         <NativeTextTree>
-            <AirModalDialog handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+            <AirModalDialog
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
                 caption={localizeWithFallback('talent.track.task.progress.dialog.title', 'Your next goal')}
                 className="octane-talent-dialog"
                 frameStyle={3}
@@ -82,7 +83,8 @@ export const TalentTaskDialogView: FC<TalentTaskDialogViewProps> = ({ trackName,
 /** Official `tour_task_progress_dialog`: the guide advertisement task offers a guided tour. */
 export const TalentTourDialogView: FC<{ onClose: () => void; onTakeTour: () => void }> = ({ onClose, onTakeTour }) => (
     <NativeTextTree>
-        <AirModalDialog handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+        <AirModalDialog
+            handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
             caption={localizeWithFallback('talent.track.task.progress.dialog.title', 'Your next goal')}
             className="octane-talent-dialog"
             frameStyle={3}
@@ -95,9 +97,14 @@ export const TalentTourDialogView: FC<{ onClose: () => void; onTakeTour: () => v
                 <div className="octane-talent-dialog__tour">
                     <img alt="" draggable={false} src={frankGreeting} />
                     <div className="octane-talent-dialog__tour-copy">
-                        <div className="octane-talent-dialog__hint-title">{localizeWithFallback('talent.track.progress.tour.info.caption', 'How about a personal tour?')}</div>
+                        <div className="octane-talent-dialog__hint-title">
+                            {localizeWithFallback('talent.track.progress.tour.info.caption', 'How about a personal tour?')}
+                        </div>
                         <div className="octane-talent-dialog__hint-text">
-                            {localizeWithFallback('talent.track.progress.tour.info.body', 'Get a tour, discover the coolest rooms and ask our guides anything.')}
+                            {localizeWithFallback(
+                                'talent.track.progress.tour.info.body',
+                                'Get a tour, discover the coolest rooms and ask our guides anything.'
+                            )}
                         </div>
                         <BaseButton className="octane-talent-button" type="button" onClick={onTakeTour}>
                             {localizeWithFallback('talent.track.progress.tour.accept', 'Ask for a tour')}

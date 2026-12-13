@@ -1,8 +1,8 @@
 import { CSSProperties, FC, useMemo } from 'react';
+import { localizeWithFallback } from '../../../api';
 import { Slider } from '../../../common/Slider';
 import { HEIGHT_BRUSH_MAX, HEIGHT_BRUSH_MIN } from '../state/constants';
 import { tileFill } from '../state/selectors';
-import { localizeWithFallback } from '../../../api';
 
 type Props = {
     selectedH: number;

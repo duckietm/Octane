@@ -12,7 +12,7 @@ type ShowSingleBubble = (message: string, type: string, imageUrl?: string, inter
 export const useWiredTransactionNotifications = (simpleAlert: SimpleAlert, showSingleBubble: ShowSingleBubble) => {
     // WiredTransactionFail: AIR shows `wired_transactions.notification.fail` with the failure reason's own text as %reason%.
     useMessageEvent<WiredTransactionFailEvent>(WiredTransactionFailEvent, (event) => {
-        const reasonText = LocalizeText(`wired_transactions.notification.fail.${ event.getParser().failureReason }`);
+        const reasonText = LocalizeText(`wired_transactions.notification.fail.${event.getParser().failureReason}`);
         const message = LocalizeText('wired_transactions.notification.fail', ['reason'], [reasonText]);
 
         showSingleBubble(message, NotificationBubbleType.INFO);
@@ -31,9 +31,9 @@ export const useWiredTransactionNotifications = (simpleAlert: SimpleAlert, showS
     useMessageEvent<WiredTransactionSuccessEvent>(WiredTransactionSuccessEvent, (event) => {
         const parser = event.getParser();
         const rewardLink = receiveWiredReward(parser);
-        const key = `wired_transactions.notification.success.${ parser.successType }`;
+        const key = `wired_transactions.notification.success.${parser.successType}`;
 
-        showSingleBubble(LocalizeText(rewardLink ? `${ key }.click_to_popup` : key), NotificationBubbleType.INFO, null, rewardLink);
+        showSingleBubble(LocalizeText(rewardLink ? `${key}.click_to_popup` : key), NotificationBubbleType.INFO, null, rewardLink);
     });
 
     useMessageEvent<WiredRewardResultMessageEvent>(WiredRewardResultMessageEvent, (event) => {

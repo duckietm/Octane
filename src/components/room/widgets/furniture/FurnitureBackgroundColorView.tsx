@@ -4,9 +4,9 @@ import { ColorUtils, LocalizeText } from '../../../../api';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Slider, Text } from '../../../../common';
 import { useFurnitureBackgroundColorWidget } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsAAir.css';
+import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { HexColorField } from '../../../../common/HexColorField';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldBackgroundTonerView } from './handheld/HandheldBackgroundTonerView';
 
@@ -66,7 +66,13 @@ export const FurnitureBackgroundColorView: FC<{}> = (props) => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldPeek={{ label: LocalizeText('widget.backgroundcolour.title') }} handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} className="octane-room-widget-background-color" theme="primary-slim">
+            <OctaneCardView
+                handheldPeek={{ label: LocalizeText('widget.backgroundcolour.title') }}
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+                className="octane-room-widget-background-color"
+                theme="primary-slim"
+            >
                 <OctaneCardHeaderView headerText={LocalizeText('widget.backgroundcolour.title')} onCloseClick={onClose} />
                 <OctaneCardContentView classNames={['bgcolor-widget-content']} overflow="hidden">
                     <div className="bgcolor-widget-panel">

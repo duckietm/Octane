@@ -6,7 +6,7 @@ import {
     CallForHelpMessageComposer
 } from '@octane/renderer';
 import { FC } from 'react';
-import { ChatEntryPlainText, GoToDesktop, localizeWithFallback, LocalizeText, ReportType, SendMessageComposer } from '../../../api';
+import { ChatEntryPlainText, GoToDesktop, LocalizeText, localizeWithFallback, ReportType, SendMessageComposer } from '../../../api';
 import { Button, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useHelp, useModTools } from '../../../hooks';
@@ -90,7 +90,9 @@ export const ReportSummaryView: FC<{}> = (props) => {
                     [
                         localizeWithFallback('octane.handheld.help.summary.topic', 'Topic'),
                         activeReport.cfhTopic >= 0
-                            ? [category ? LocalizeText(`help.cfh.reason.${category.name}`) : '', LocalizeText(`help.cfh.topic.${activeReport.cfhTopic}`)].filter(Boolean).join(' · ')
+                            ? [category ? LocalizeText(`help.cfh.reason.${category.name}`) : '', LocalizeText(`help.cfh.topic.${activeReport.cfhTopic}`)]
+                                  .filter(Boolean)
+                                  .join(' · ')
                             : ''
                     ],
                     [localizeWithFallback('octane.handheld.help.summary.message', 'In your words'), activeReport.message ?? '']

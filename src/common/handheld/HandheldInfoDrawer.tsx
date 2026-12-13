@@ -1,7 +1,7 @@
 import { ComponentProps, createContext, FC, MouseEvent, PointerEvent, ReactNode, useContext, useMemo, useRef, useState } from 'react';
 import { FaChevronDown, FaChevronLeft, FaChevronUp, FaTimes } from 'react-icons/fa';
-import { localizeWithFallback } from '../../api/utils/localizeWithFallback';
 import { sheetDragIntent, sheetPullDistance } from '../../api/handheld/handheldSheet';
+import { localizeWithFallback } from '../../api/utils/localizeWithFallback';
 import { useHandheldLayout } from '../../hooks/handheld/useHandheldLayout';
 import { BaseButton } from '../BaseButton';
 import { NativeTextTree } from '../native-text/NativeTextTree';
@@ -53,9 +53,7 @@ export const HandheldDrawerAction: FC<HandheldDrawerActionProps> = ({ icon = nul
 );
 
 /** A heading over a group of actions; only the open drawer shows it. */
-export const HandheldDrawerSection: FC<{ children: ReactNode }> = ({ children }) => (
-    <h3 className="octane-handheld-drawer__section">{children}</h3>
-);
+export const HandheldDrawerSection: FC<{ children: ReactNode }> = ({ children }) => <h3 className="octane-handheld-drawer__section">{children}</h3>;
 
 interface HandheldInfoDrawerProps {
     /** Names the drawer for assistive technology. */
@@ -168,7 +166,9 @@ export const HandheldInfoDrawer: FC<HandheldInfoDrawerProps> = ({
     };
 
     const closeLabel = localizeWithFallback('octane.handheld.drawer.close', 'Close');
-    const foldLabel = expanded ? localizeWithFallback('octane.handheld.drawer.less', 'Show less') : localizeWithFallback('octane.handheld.drawer.more', 'Show everything');
+    const foldLabel = expanded
+        ? localizeWithFallback('octane.handheld.drawer.less', 'Show less')
+        : localizeWithFallback('octane.handheld.drawer.more', 'Show everything');
 
     return (
         <NativeTextTree>
@@ -183,10 +183,20 @@ export const HandheldInfoDrawer: FC<HandheldInfoDrawerProps> = ({
                 style={pulled > 0 ? { transform: `translateY(${pulled}px)` } : undefined}
             >
                 <HandheldDrawerContext value={slots}>
-                    <div className="octane-handheld-drawer__head" onPointerCancel={onDragUp} onPointerDown={onDragDown} onPointerMove={onDragMove} onPointerUp={onDragUp}>
+                    <div
+                        className="octane-handheld-drawer__head"
+                        onPointerCancel={onDragUp}
+                        onPointerDown={onDragDown}
+                        onPointerMove={onDragMove}
+                        onPointerUp={onDragUp}
+                    >
                         {foldable && <span aria-hidden="true" className="octane-handheld-drawer__grip" />}
                         {onBack && (
-                            <BaseButton aria-label={localizeWithFallback('octane.handheld.drawer.back', 'Back')} className="octane-handheld-drawer__round" onClick={onBack}>
+                            <BaseButton
+                                aria-label={localizeWithFallback('octane.handheld.drawer.back', 'Back')}
+                                className="octane-handheld-drawer__round"
+                                onClick={onBack}
+                            >
                                 <FaChevronLeft aria-hidden="true" />
                             </BaseButton>
                         )}
@@ -196,7 +206,12 @@ export const HandheldInfoDrawer: FC<HandheldInfoDrawerProps> = ({
                             {subtitle && <p className="octane-handheld-drawer__subtitle">{subtitle}</p>}
                         </div>
                         {foldable && (
-                            <BaseButton aria-expanded={expanded} aria-label={foldLabel} className="octane-handheld-drawer__round" onClick={() => onExpandedChange(!expanded)}>
+                            <BaseButton
+                                aria-expanded={expanded}
+                                aria-label={foldLabel}
+                                className="octane-handheld-drawer__round"
+                                onClick={() => onExpandedChange(!expanded)}
+                            >
                                 {expanded ? <FaChevronDown aria-hidden="true" /> : <FaChevronUp aria-hidden="true" />}
                             </BaseButton>
                         )}

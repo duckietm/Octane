@@ -14,8 +14,15 @@ describe('fetchHabboPage', () => {
     });
 
     it('falls back to the bundled page on a missing file, a server index page or a network error', async () => {
-        for (const first of [async () => reply('', false), async () => reply('<!DOCTYPE html><html></html>'), async () => Promise.reject(new Error('offline'))]) {
-            const fetcher = vi.fn().mockImplementationOnce(first).mockImplementationOnce(async () => reply('Title\n<p>bundled</p>'));
+        for (const first of [
+            async () => reply('', false),
+            async () => reply('<!DOCTYPE html><html></html>'),
+            async () => Promise.reject(new Error('offline'))
+        ]) {
+            const fetcher = vi
+                .fn()
+                .mockImplementationOnce(first)
+                .mockImplementationOnce(async () => reply('Title\n<p>bundled</p>'));
 
             expect(await fetchHabboPage(['hotel', 'bundled'], signal(), fetcher as unknown as typeof fetch)).toContain('bundled');
         }

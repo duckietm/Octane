@@ -51,7 +51,10 @@ describe('WiredConditionFurniHasAvatarOnView', () => {
         trigger = { intData: [], stringData: '' };
         render(<WiredConditionFurniHasAvatarOnView />);
 
-        expect(screen.getAllByText(/requireall\.[23]/).map((node) => node.textContent)).toEqual(['wiredfurni.params.requireall.2', 'wiredfurni.params.requireall.3']);
+        expect(screen.getAllByText(/requireall\.[23]/).map((node) => node.textContent)).toEqual([
+            'wiredfurni.params.requireall.2',
+            'wiredfurni.params.requireall.3'
+        ]);
         fireEvent.click(radios()[1]);
         fireEvent.click(screen.getByText('Save'));
         expect(setIntParams).toHaveBeenLastCalledWith([1]);

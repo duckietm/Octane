@@ -24,7 +24,9 @@ describe('furni window text (AIR)', () => {
     });
 
     it('draws the style 0 dimmer in Volter 9 px with regular buttons', () => {
-        expect(css).toMatch(/\.octane-room-widget-dimmer :is\(\.octane-card-tabs-shell, \.octane-card-content-shell\) \{[^}]*font-family: Volter[^}]*font-size: 9px/);
+        expect(css).toMatch(
+            /\.octane-room-widget-dimmer :is\(\.octane-card-tabs-shell, \.octane-card-content-shell\) \{[^}]*font-family: Volter[^}]*font-size: 9px/
+        );
         expect(css).toMatch(/\.octane-room-widget-dimmer \.octane-card-content-shell :where\(button\) \{[^}]*font-weight: 400/);
         expect(css).toMatch(/@layer base \{\s*\.octane-room-widget-dimmer :is\([^)]*\) :where\(\*\):not\(svg, svg \*\) \{[^}]*Volter, monospace !important/);
     });
@@ -57,7 +59,9 @@ describe('furni window text (AIR)', () => {
 
     it('sets the stack height window in il_regular 11 px with il_button 10 px buttons', () => {
         expect(css).toMatch(/\.octane-widget-custom-stack-height \.octane-card-content-shell \{[^}]*font-size: 11px/);
-        expect(css).toMatch(/\.octane-widget-custom-stack-height :where\(\.habbo-btn-primary[^)]*\) \{[^}]*font-size: 10px !important;[^}]*font-weight: 700 !important/);
+        expect(css).toMatch(
+            /\.octane-widget-custom-stack-height :where\(\.habbo-btn-primary[^)]*\) \{[^}]*font-size: 10px !important;[^}]*font-weight: 700 !important/
+        );
     });
 
     it('keeps the photo viewer on id_regular, regular Ubuntu 11 px', () => {

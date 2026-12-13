@@ -2,10 +2,10 @@ import { CreateLinkEvent, ForumData } from '@octane/renderer';
 import { FC } from 'react';
 import { GetGroupInformation, LocalizeText } from '../../../../api';
 import { ClassicScrollAreaView, LayoutBadgeImageView } from '../../../../common';
-import { flatText, GroupText } from '../GroupNativeLayout';
-import { FORUM_PAGE_SIZE, FORUM_SURFACE, stripTags, ForumButton, forumAge, ForumPager } from './GroupForumLayout';
 import { BaseButton } from '../../../../common/BaseButton';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { flatText, GroupText } from '../GroupNativeLayout';
+import { FORUM_PAGE_SIZE, FORUM_SURFACE, ForumButton, ForumPager, forumAge, stripTags } from './GroupForumLayout';
 import { HandheldGroupForumListView } from './HandheldGroupForumListView';
 
 const ROW_WIDTH = 532;
@@ -57,7 +57,15 @@ export const GroupForumListView: FC<GroupForumListViewProps> = ({ list, onMarkAs
 
     return (
         <>
-            <GroupText background={FORUM_SURFACE} height={25} overrides={flatText(16, { bold: true, color: 0xa6a6a2 })} text={LocalizeText(`groupforum.view.forums_list.${listCode}`)} width={541} x={0} y={115} />
+            <GroupText
+                background={FORUM_SURFACE}
+                height={25}
+                overrides={flatText(16, { bold: true, color: 0xa6a6a2 })}
+                text={LocalizeText(`groupforum.view.forums_list.${listCode}`)}
+                width={541}
+                x={0}
+                y={115}
+            />
             <div className="octane-forum__list">
                 <ClassicScrollAreaView className="octane-forum__scroll" contentClassName="octane-forum__scroll-content" minThumbSize={26} scrollStep={42}>
                     {forums.map((forum, rowIndex) => {
@@ -75,7 +83,12 @@ export const GroupForumListView: FC<GroupForumListViewProps> = ({ list, onMarkAs
                         return (
                             <div key={forum.groupId} className="octane-forum__forum">
                                 {/* group_icon: a group badge widget, its click asks for the group details (GetHabboGroupDetails, open). */}
-                                <BaseButton type="button" className="octane-forum__forum-badge" style={{ background: rowColor }} onClick={() => GetGroupInformation(forum.groupId)}>
+                                <BaseButton
+                                    type="button"
+                                    className="octane-forum__forum-badge"
+                                    style={{ background: rowColor }}
+                                    onClick={() => GetGroupInformation(forum.groupId)}
+                                >
                                     <LayoutBadgeImageView badgeCode={forum.icon} isGroup={true} />
                                 </BaseButton>
                                 <div className="octane-forum__forum-body" style={{ left: 42, width: ROW_WIDTH - 42 - 1 - 100, background: rowColor }}>
@@ -85,18 +98,31 @@ export const GroupForumListView: FC<GroupForumListViewProps> = ({ list, onMarkAs
                                     <BaseButton className="octane-forum__forum-header" type="button" onClick={() => onOpenForum(forum.groupId)} />
                                 </div>
                                 {/* unread_region: the message counts open the forum too. */}
-                                <BaseButton className="octane-forum__forum-counts" type="button" style={{ left: ROW_WIDTH - 100, background: rowColor }} onClick={() => onOpenForum(forum.groupId)}>
+                                <BaseButton
+                                    className="octane-forum__forum-counts"
+                                    type="button"
+                                    style={{ left: ROW_WIDTH - 100, background: rowColor }}
+                                    onClick={() => onOpenForum(forum.groupId)}
+                                >
                                     <GroupText
                                         background={background}
                                         overrides={flatText(10, { bold: isUnread })}
-                                        text={LocalizeText('groupforum.view.thread_details1', ['TOTAL_MESSAGES', 'total_messages'], [String(forum.totalMessages), String(forum.totalMessages)])}
+                                        text={LocalizeText(
+                                            'groupforum.view.thread_details1',
+                                            ['TOTAL_MESSAGES', 'total_messages'],
+                                            [String(forum.totalMessages), String(forum.totalMessages)]
+                                        )}
                                         x={0}
                                         y={0}
                                     />
                                     <GroupText
                                         background={background}
                                         overrides={flatText(10, { bold: isUnread })}
-                                        text={LocalizeText('groupforum.view.thread_details2', ['NEW_MESSAGES', 'new_messages'], [String(forum.unreadMessages), String(forum.unreadMessages)])}
+                                        text={LocalizeText(
+                                            'groupforum.view.thread_details2',
+                                            ['NEW_MESSAGES', 'new_messages'],
+                                            [String(forum.unreadMessages), String(forum.unreadMessages)]
+                                        )}
                                         x={0}
                                         y={15}
                                     />
@@ -113,7 +139,15 @@ export const GroupForumListView: FC<GroupForumListViewProps> = ({ list, onMarkAs
             <div className="octane-forum__status is-list">
                 <GroupText background={FORUM_SURFACE} className="is-static" overrides={flatText(11)} text={before} x={0} y={0} />
                 {linkText && (
-                    <GroupText background={FORUM_SURFACE} className="is-static is-link" overrides={flatText(11, { underline: true })} text={linkText} x={0} y={0} onClick={() => CreateLinkEvent('catalog/open/guild_forum')} />
+                    <GroupText
+                        background={FORUM_SURFACE}
+                        className="is-static is-link"
+                        overrides={flatText(11, { underline: true })}
+                        text={linkText}
+                        x={0}
+                        y={0}
+                        onClick={() => CreateLinkEvent('catalog/open/guild_forum')}
+                    />
                 )}
                 {after && <GroupText background={FORUM_SURFACE} className="is-static" overrides={flatText(11)} text={after} x={0} y={0} />}
             </div>

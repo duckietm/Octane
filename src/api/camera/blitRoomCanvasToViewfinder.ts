@@ -29,12 +29,10 @@ interface ViewfinderState {
 
 const viewfinderStates = new WeakMap<HTMLCanvasElement, ViewfinderState>();
 
-const getViewfinderState = (target: HTMLCanvasElement): ViewfinderState =>
-{
+const getViewfinderState = (target: HTMLCanvasElement): ViewfinderState => {
     let state = viewfinderStates.get(target);
 
-    if(!state)
-    {
+    if (!state) {
         state = { dirty: true, frameKey: '', lastBlitAt: -Infinity };
         viewfinderStates.set(target, state);
     }
@@ -42,12 +40,14 @@ const getViewfinderState = (target: HTMLCanvasElement): ViewfinderState =>
     return state;
 };
 
-const toMasterLocal = (master: { worldTransform?: { applyInverse?: (point: { x: number; y: number }) => { x: number; y: number } } }, screenX: number, screenY: number): { x: number; y: number } =>
-{
+const toMasterLocal = (
+    master: { worldTransform?: { applyInverse?: (point: { x: number; y: number }) => { x: number; y: number } } },
+    screenX: number,
+    screenY: number
+): { x: number; y: number } => {
     const inverse = master?.worldTransform?.applyInverse;
 
-    if(typeof inverse === 'function')
-    {
+    if (typeof inverse === 'function') {
         const point = inverse.call(master.worldTransform, { x: screenX, y: screenY });
 
         return { x: point.x, y: point.y };
@@ -56,28 +56,26 @@ const toMasterLocal = (master: { worldTransform?: { applyInverse?: (point: { x: 
     return { x: screenX, y: screenY };
 };
 
-export const getViewfinderRoomFrame = (target: HTMLCanvasElement | null, width?: number, height?: number): InstanceType<typeof OctaneRectangle> | null =>
-{
-    if(!target) return null;
+export const getViewfinderRoomFrame = (target: HTMLCanvasElement | null, width?: number, height?: number): InstanceType<typeof OctaneRectangle> | null => {
+    if (!target) return null;
 
-    try
-    {
+    try {
         const master = GetRoomEngine()?.getActiveRoomInstanceRenderingCanvas?.()?.master;
         const renderer = GetRenderer();
         const source = renderer?.canvas as HTMLCanvasElement | undefined;
 
-        if(!master || !source) return null;
+        if (!master || !source) return null;
 
         const srcRect = source.getBoundingClientRect();
         const dstRect = target.getBoundingClientRect();
 
-        if(srcRect.width <= 0 || srcRect.height <= 0 || dstRect.width <= 0 || dstRect.height <= 0) return null;
+        if (srcRect.width <= 0 || srcRect.height <= 0 || dstRect.width <= 0 || dstRect.height <= 0) return null;
 
         const bufferWidth = width ?? Math.max(1, Math.round(dstRect.width));
         const bufferHeight = height ?? Math.max(1, Math.round(dstRect.height));
         const resolution = Number(renderer?.resolution) || 1;
-        const logicalWidth = (source.width > 0) ? (source.width / resolution) : srcRect.width;
-        const logicalHeight = (source.height > 0) ? (source.height / resolution) : srcRect.height;
+        const logicalWidth = source.width > 0 ? source.width / resolution : srcRect.width;
+        const logicalHeight = source.height > 0 ? source.height / resolution : srcRect.height;
         const scaleX = logicalWidth / srcRect.width;
         const scaleY = logicalHeight / srcRect.height;
         const screenX = (dstRect.left - srcRect.left) * scaleX;
@@ -92,43 +90,45 @@ export const getViewfinderRoomFrame = (target: HTMLCanvasElement | null, width?:
         const frameHeight = Math.max(1, Math.round(Math.abs(bottomRight.y - topLeft.y)));
 
         return new OctaneRectangle(x, y, frameWidth, frameHeight);
-    }
-    catch
-    {
+    } catch {
         return null;
     }
 };
 
-export const blitRoomCanvasToViewfinder = (target: HTMLCanvasElement | null, width?: number, height?: number, minIntervalMs: number = 0, now: number = performance.now()): boolean =>
-{
-    if(!target) return false;
-    if((typeof document !== 'undefined') && document.hidden) return false;
+export const blitRoomCanvasToViewfinder = (
+    target: HTMLCanvasElement | null,
+    width?: number,
+    height?: number,
+    minIntervalMs: number = 0,
+    now: number = performance.now()
+): boolean => {
+    if (!target) return false;
+    if (typeof document !== 'undefined' && document.hidden) return false;
 
-    try
-    {
+    try {
         const roomCanvas = GetRoomEngine()?.getActiveRoomInstanceRenderingCanvas?.();
         const master = roomCanvas?.master;
 
-        if(!master) return false;
+        if (!master) return false;
 
         const state = getViewfinderState(target);
 
-        if(roomCanvas.canvasUpdated) state.dirty = true;
+        if (roomCanvas.canvasUpdated) state.dirty = true;
 
-        if((now - state.lastBlitAt) < minIntervalMs) return false;
+        if (now - state.lastBlitAt < minIntervalMs) return false;
 
         const frame = getViewfinderRoomFrame(target, width, height);
 
-        if(!frame) return false;
+        if (!frame) return false;
 
         const bufferWidth = width ?? frame.width;
         const bufferHeight = height ?? frame.height;
-        const frameKey = `${ frame.x },${ frame.y },${ frame.width },${ frame.height },${ bufferWidth },${ bufferHeight }`;
+        const frameKey = `${frame.x},${frame.y},${frame.width},${frame.height},${bufferWidth},${bufferHeight}`;
 
-        if(!state.dirty && (frameKey === state.frameKey)) return false;
+        if (!state.dirty && frameKey === state.frameKey) return false;
 
-        if(target.width !== bufferWidth) target.width = bufferWidth;
-        if(target.height !== bufferHeight) target.height = bufferHeight;
+        if (target.width !== bufferWidth) target.width = bufferWidth;
+        if (target.height !== bufferHeight) target.height = bufferHeight;
 
         const snapshot = TextureUtils.generateTexture({
             target: master,
@@ -136,7 +136,7 @@ export const blitRoomCanvasToViewfinder = (target: HTMLCanvasElement | null, wid
             resolution: 1
         });
 
-        if(!snapshot) return false;
+        if (!snapshot) return false;
 
         const extracted = TextureUtils.generateCanvas(snapshot) as CanvasImageSource | undefined;
 
@@ -144,7 +144,7 @@ export const blitRoomCanvasToViewfinder = (target: HTMLCanvasElement | null, wid
 
         const context = target.getContext('2d');
 
-        if(!context || !extracted) return false;
+        if (!context || !extracted) return false;
 
         context.imageSmoothingEnabled = false;
         context.fillStyle = '#000000';
@@ -156,9 +156,7 @@ export const blitRoomCanvasToViewfinder = (target: HTMLCanvasElement | null, wid
         state.lastBlitAt = now;
 
         return true;
-    }
-    catch
-    {
+    } catch {
         return false;
     }
 };

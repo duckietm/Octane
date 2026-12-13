@@ -13,14 +13,14 @@ import { WiredExtraExecuteInOrderView } from './WiredExtraExecuteInOrderView';
 import { WiredExtraExecutionLimitView } from './WiredExtraExecutionLimitView';
 import { WiredExtraFilterFurniByVariableView } from './WiredExtraFilterFurniByVariableView';
 import { WiredExtraFilterFurniView } from './WiredExtraFilterFurniView';
-import { WiredExtraFilterUserView } from './WiredExtraFilterUserView';
 import { WiredExtraFilterUsersByVariableView } from './WiredExtraFilterUsersByVariableView';
+import { WiredExtraFilterUserView } from './WiredExtraFilterUserView';
 import { WiredExtraGlobalPlaceholderView } from './WiredExtraGlobalPlaceholderView';
+import { WiredExtraLinkSpeakerView } from './WiredExtraLinkSpeakerView';
 import { WiredExtraMoveCarryUsersView } from './WiredExtraMoveCarryUsersView';
+import { WiredExtraMovementCurveView } from './WiredExtraMovementCurveView';
 import { WiredExtraMoveNoAnimationView } from './WiredExtraMoveNoAnimationView';
 import { WiredExtraMovePhysicsView } from './WiredExtraMovePhysicsView';
-import { WiredExtraLinkSpeakerView } from './WiredExtraLinkSpeakerView';
-import { WiredExtraMovementCurveView } from './WiredExtraMovementCurveView';
 import { WiredExtraOrEvalView } from './WiredExtraOrEvalView';
 import { WiredExtraProjectileView } from './WiredExtraProjectileView';
 import { WiredExtraRandomView } from './WiredExtraRandomView';
@@ -38,10 +38,8 @@ import { WiredExtraVariableTextConnectorView } from './WiredExtraVariableTextCon
 import { WiredExtraVariableWebApiView } from './WiredExtraVariableWebApiView';
 
 /** The editor of an addon, by its official addon code. */
-export const WiredAddonLayoutView = (code: number) =>
-{
-    switch(code)
-    {
+export const WiredAddonLayoutView = (code: number) => {
+    switch (code) {
         case WiredAddonLayoutCode.CONDITION_EVALUATION:
             return <WiredExtraOrEvalView />;
         case WiredAddonLayoutCode.RANDOM:

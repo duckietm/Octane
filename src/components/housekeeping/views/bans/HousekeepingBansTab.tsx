@@ -3,17 +3,17 @@ import { FaBan, FaExternalLinkAlt, FaEye, FaEyeSlash, FaInfinity, FaSync, FaUndo
 import {
     formatHousekeepingListCell,
     HousekeepingApi,
-    housekeepingFailureKey,
     HousekeepingTabId,
+    housekeepingFailureKey,
     IHousekeepingList,
     isPermanentHousekeepingBan,
     LocalizeText
 } from '../../../../api';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../../common/Tooltip';
 import { useHasPermission, useHousekeeping, useHousekeepingConfirm } from '../../../../hooks';
 import { HousekeepingButton, HousekeepingEmptyState, HousekeepingPill } from '../common/HousekeepingParts';
-import { BaseButton } from '../../../../common/BaseButton';
-import { Hint } from '../../../../common/Tooltip';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const BANS_LIST = 'hotel.bans';
 
@@ -145,7 +145,8 @@ export const HousekeepingBansTab: FC = () => {
                                     <div className="ml-auto flex items-center gap-1">
                                         {userId > 0 && (
                                             <Hint content={LocalizeText('housekeeping.audit.detail.open_user')}>
-                                                <BaseButton aria-label={LocalizeText('housekeeping.audit.detail.open_user')}
+                                                <BaseButton
+                                                    aria-label={LocalizeText('housekeeping.audit.detail.open_user')}
                                                     className="p-0.5 text-zinc-400 hover:text-sky-600"
                                                     type="button"
                                                     onClick={() => openUser(userId)}

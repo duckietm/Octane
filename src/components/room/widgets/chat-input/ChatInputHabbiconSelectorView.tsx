@@ -13,9 +13,9 @@ import {
 import { UseHabbiconIcon } from '../../../../assets/images/habbicons';
 import { LayoutHabbiconImageView, LayoutItemCountView, Popover, PopoverContent, PopoverTrigger } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
-import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../../common/Tooltip';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 
 type SelectorSection = {
     id: string;
@@ -130,7 +130,9 @@ export const ChatInputHabbiconSelectorView: FC = () => {
                             <div className="habbicon-selector-search">
                                 <input maxLength={24} value={search} onChange={(event) => setSearch(event.target.value)} />
                                 {!search && <span>{localizeWithFallback('generic.search', 'Search')}</span>}
-                                {search && <BaseButton aria-label={localizeWithFallback('octane.room.clear', 'Clear')} type="button" onClick={() => setSearch('')} />}
+                                {search && (
+                                    <BaseButton aria-label={localizeWithFallback('octane.room.clear', 'Clear')} type="button" onClick={() => setSearch('')} />
+                                )}
                             </div>
                             <BaseButton
                                 className="habbicon-selector-book-button"
@@ -152,7 +154,8 @@ export const ChatInputHabbiconSelectorView: FC = () => {
                                             {padHabbiconRow(section.entries).map((entry, index) =>
                                                 entry ? (
                                                     <Hint key={entry.id} content={localizeHabbiconName(entry)}>
-                                                        <BaseButton aria-label={localizeHabbiconName(entry)}
+                                                        <BaseButton
+                                                            aria-label={localizeHabbiconName(entry)}
                                                             className="habbicon-selector-item filled"
                                                             type="button"
                                                             onClick={(event) => void applyHabbicon(entry.id, event.shiftKey)}

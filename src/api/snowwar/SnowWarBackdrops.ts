@@ -17,8 +17,7 @@
 // The server's offsetZ (10000 / 9920 / 9950) is a depth push in AIR, not our
 // editor's overlay flag, so an official backdrop is never drawn over the floor.
 
-export interface SnowWarOfficialBackdrop
-{
+export interface SnowWarOfficialBackdrop {
     file: string;
     drawWidth: number;
     defaultRatio: number;
@@ -32,38 +31,36 @@ export const SNOWWAR_OFFICIAL_BACKDROPS: readonly SnowWarOfficialBackdrop[] = [
         drawWidth: 2000,
         defaultRatio: 1222 / 2000,
         art: { fx: 1011 / 2000, fy: 647 / 1222 },
-        tile: { x: 26.5, y: 25 },
+        tile: { x: 26.5, y: 25 }
     },
     {
         file: 'snst_bg_2_big.png',
         drawWidth: 2000,
         defaultRatio: 1222 / 2000,
         art: { fx: 992 / 2000, fy: 626 / 1222 },
-        tile: { x: 25.5, y: 25.5 },
+        tile: { x: 25.5, y: 25.5 }
     },
     {
         file: 'snst_bg_3_noscale.png',
         drawWidth: 1800,
         defaultRatio: 1100 / 1800,
         art: { fx: 899 / 1800, fy: 607 / 1100 },
-        tile: { x: 25.5, y: 25.5 },
-    },
+        tile: { x: 25.5, y: 25.5 }
+    }
 ];
 
 /** The official backdrop an arena image URL names, keyed on the file name (any host, any query string). */
-export const findSnowWarOfficialBackdrop = (imageUrl: string | null | undefined): SnowWarOfficialBackdrop | null =>
-{
+export const findSnowWarOfficialBackdrop = (imageUrl: string | null | undefined): SnowWarOfficialBackdrop | null => {
     if (!imageUrl) return null;
 
     const path = imageUrl.split(/[?#]/)[0];
     const fileName = path.substring(path.lastIndexOf('/') + 1);
     const baseName = fileName.replace(/\.[a-z0-9]+$/i, '');
 
-    return SNOWWAR_OFFICIAL_BACKDROPS.find(backdrop => backdrop.file.replace(/\.png$/, '') === baseName) ?? null;
+    return SNOWWAR_OFFICIAL_BACKDROPS.find((backdrop) => backdrop.file.replace(/\.png$/, '') === baseName) ?? null;
 };
 
-export interface SnowWarBackdropLayout
-{
+export interface SnowWarBackdropLayout {
     stageW: number;
     stageH: number;
     floorOffsetX: number;
@@ -81,14 +78,13 @@ export const layoutSnowWarOfficialBackdrop = (
     ratio: number,
     anchor: { x: number; y: number },
     floorW: number,
-    floorH: number,
-): SnowWarBackdropLayout =>
-{
+    floorH: number
+): SnowWarBackdropLayout => {
     const width = backdrop.drawWidth;
     const height = backdrop.drawWidth * ratio;
     // Whole pixels, so neither the artwork nor the floor lands on a half pixel.
-    const left = Math.round(anchor.x - (backdrop.art.fx * width));
-    const top = Math.round(anchor.y - (backdrop.art.fy * height));
+    const left = Math.round(anchor.x - backdrop.art.fx * width);
+    const top = Math.round(anchor.y - backdrop.art.fy * height);
     const minX = Math.min(0, left);
     const minY = Math.min(0, top);
 
@@ -97,6 +93,6 @@ export const layoutSnowWarOfficialBackdrop = (
         stageH: Math.max(floorH, top + height) - minY,
         floorOffsetX: -minX,
         floorOffsetY: -minY,
-        rect: { left: left - minX, top: top - minY, width, height },
+        rect: { left: left - minX, top: top - minY, width, height }
     };
 };

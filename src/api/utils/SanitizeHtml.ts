@@ -23,7 +23,10 @@ export const pageStyle = (style: string): string =>
             if (colon <= 0) return false;
 
             const property = declaration.slice(0, colon).trim().toLowerCase();
-            const value = declaration.slice(colon + 1).trim().toLowerCase();
+            const value = declaration
+                .slice(colon + 1)
+                .trim()
+                .toLowerCase();
 
             return !(property === 'position' && /^(fixed|sticky)\b/.test(value));
         })

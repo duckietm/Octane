@@ -5,7 +5,9 @@ import { CatalogProductDetailsView } from './CatalogProductDetailsView';
 
 vi.mock('../../../../../api', async () => ({
     CatalogType: { BUILDER: 'BUILDERS_CLUB' },
-    getAvatarEffectDurationText: (await vi.importActual<typeof import('../../../../../api/avatar/AvatarEditorEffects')>('../../../../../api/avatar/AvatarEditorEffects')).getAvatarEffectDurationText,
+    getAvatarEffectDurationText: (
+        await vi.importActual<typeof import('../../../../../api/avatar/AvatarEditorEffects')>('../../../../../api/avatar/AvatarEditorEffects')
+    ).getAvatarEffectDurationText,
     LocalizeText: (key: string) => key,
     localizeWithFallback: (key: string, fallback: string) => fallback,
     ProductTypeEnum: { FLOOR: 's', WALL: 'i', EFFECT: 'e' }
@@ -71,13 +73,14 @@ describe('catalog product details', () => {
     });
 
     it('shows how long an effect offer lasts', () => {
-        const offer = (extraParam: string) => ({
-            localizationDescription: '',
-            localizationName: 'Fx',
-            offerId: 72,
-            page: { pageId: 17 },
-            product: { extraParam, productType: 'e' }
-        }) as any;
+        const offer = (extraParam: string) =>
+            ({
+                localizationDescription: '',
+                localizationName: 'Fx',
+                offerId: 72,
+                page: { pageId: 17 },
+                product: { extraParam, productType: 'e' }
+            }) as any;
 
         const { rerender } = render(<CatalogProductDetailsView offer={offer('0')} />);
 

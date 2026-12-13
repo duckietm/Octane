@@ -54,9 +54,14 @@ export const parseNativeSkin = (xml: string): NativeSkin => {
     const document = new DOMParser().parseFromString(xml, 'application/xml');
     const variables: Record<string, string> = {};
 
-    for (const variable of Array.from(document.querySelectorAll('skin > variables > variable'))) variables[variable.getAttribute('key')] = variable.getAttribute('value');
+    for (const variable of Array.from(document.querySelectorAll('skin > variables > variable')))
+        variables[variable.getAttribute('key')] = variable.getAttribute('value');
 
-    const states = Array.from(document.querySelectorAll('skin > states > state')).map((state) => ({ name: state.getAttribute('name'), layout: state.getAttribute('layout'), template: state.getAttribute('template') }));
+    const states = Array.from(document.querySelectorAll('skin > states > state')).map((state) => ({
+        name: state.getAttribute('name'),
+        layout: state.getAttribute('layout'),
+        template: state.getAttribute('template')
+    }));
     const templates: Record<string, NativeSkinTemplate> = {};
 
     for (const template of Array.from(document.querySelectorAll('skin > templates > template'))) {
@@ -103,9 +108,17 @@ export interface NativeSkinDraw {
 }
 
 /** The pieces BitmapSkinRenderer.draw puts down for a window of `width` x `height` in the given state. */
-export const planNativeSkin = (skin: NativeSkin, layoutName: string, stateName: string, width: number, height: number): { asset: string; draws: NativeSkinDraw[] } => {
+export const planNativeSkin = (
+    skin: NativeSkin,
+    layoutName: string,
+    stateName: string,
+    width: number,
+    height: number
+): { asset: string; draws: NativeSkinDraw[] } => {
     const layout = skin.layouts[layoutName];
-    const state = skin.states.find((candidate) => candidate.layout === layoutName && candidate.name === stateName) ?? skin.states.find((candidate) => candidate.layout === layoutName && candidate.name === 'default');
+    const state =
+        skin.states.find((candidate) => candidate.layout === layoutName && candidate.name === stateName) ??
+        skin.states.find((candidate) => candidate.layout === layoutName && candidate.name === 'default');
     const template = skin.templates[state.template];
     const draws: NativeSkinDraw[] = [];
     const extraX = width - layout.width;

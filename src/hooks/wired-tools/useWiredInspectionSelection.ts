@@ -21,7 +21,12 @@ import {
 import { useCallback, useEffect, useState } from 'react';
 import { AvatarInfoUtilities } from '../../api';
 import { WIRED_INSPECTION_REFRESH_MS } from '../../components/wired-tools/WiredCreatorTools.constants';
-import type { InspectionElementType, InspectionFurniLiveState, InspectionUserLiveState, WiredToolsTab } from '../../components/wired-tools/WiredCreatorTools.types';
+import type {
+    InspectionElementType,
+    InspectionFurniLiveState,
+    InspectionUserLiveState,
+    WiredToolsTab
+} from '../../components/wired-tools/WiredCreatorTools.types';
 import { useWiredCreatorToolsUiStore } from '../../components/wired-tools/wiredCreatorToolsUiStore';
 import { useMessageEvent } from '../events';
 import { useObjectSelectedEvent } from '../rooms/engine/useObjectSelectedEvent';

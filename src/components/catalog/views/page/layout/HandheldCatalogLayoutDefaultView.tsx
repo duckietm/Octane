@@ -4,8 +4,8 @@ import { getCatalogBundlePrice } from '../../../../../api/catalog/CatalogBundleD
 import { LayoutChatStyleImageView, LayoutCurrencyIcon } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../../../../common/ToggleButton';
-import { useHandheldLayout } from '../../../../../hooks/handheld/useHandheldLayout';
 import { useCatalogBundleDiscountRuleset, useCatalogData, useCatalogDisplayPreferences, useCatalogUiState } from '../../../../../hooks';
+import { useHandheldLayout } from '../../../../../hooks/handheld/useHandheldLayout';
 import { HandheldCatalogStripView } from '../../handheld/HandheldCatalogStripView';
 import { CatalogAddOnBadgeWidgetView } from '../widgets/CatalogAddOnBadgeWidgetView';
 import { CatalogAddOnChatStyleWidgetView } from '../widgets/CatalogAddOnChatStyleWidgetView';

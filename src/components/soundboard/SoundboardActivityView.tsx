@@ -100,7 +100,9 @@ export const SoundboardActivityView: FC<SoundboardActivityViewProps> = ({
                 {!!silencedUserIds.length && (
                     <section className="soundboard-activity__silenced" aria-label={LocalizeText('soundboard.silenced.title')}>
                         <div className="soundboard-activity__silenced-head">
-                            <span className="soundboard-section-label">{LocalizeText('soundboard.silenced.count', ['count'], [String(silencedUserIds.length)])}</span>
+                            <span className="soundboard-section-label">
+                                {LocalizeText('soundboard.silenced.count', ['count'], [String(silencedUserIds.length)])}
+                            </span>
                             <Button variant="secondary" onClick={onRestoreAll}>
                                 {LocalizeText('soundboard.silenced.restore')}
                             </Button>

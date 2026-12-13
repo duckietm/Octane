@@ -47,10 +47,6 @@ export const findUserVariableHolderData = <T>(source: HolderUserDataSource<T> | 
     if (holder.kind === 'pet') return source.getPetData(holder.id) ?? null;
 
     return (
-        source.getBotData(-holder.id) ??
-        source.getRentableBotData(-holder.id) ??
-        source.getBotData(holder.id) ??
-        source.getRentableBotData(holder.id) ??
-        null
+        source.getBotData(-holder.id) ?? source.getRentableBotData(-holder.id) ?? source.getBotData(holder.id) ?? source.getRentableBotData(holder.id) ?? null
     );
 };

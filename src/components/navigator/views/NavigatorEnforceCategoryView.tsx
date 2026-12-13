@@ -2,11 +2,11 @@ import { FlatCreatedEvent, RoomSettingsDataEvent, ShowEnforceRoomCategoryDialogE
 import { FC, useMemo, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../../api';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../common';
-import { useMessageEvent, useNavigatorData, useUserDataSnapshot, useUserPermissions } from '../../../hooks';
-import { OctaneButton } from '../../../layout';
-import { Select } from '../../../common/Select';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { Select } from '../../../common/Select';
+import { useMessageEvent, useNavigatorData, useUserDataSnapshot, useUserPermissions } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { OctaneButton } from '../../../layout';
 import { HandheldEnforceCategoryView } from './HandheldEnforceCategoryView';
 
 /** Selection types of RoomCategorySelectionEnforcement: after creating a room, after saving its settings. */
@@ -79,8 +79,14 @@ export const NavigatorEnforceCategoryView: FC<{}> = () => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView className="octane-navigator-enforce-category min-w-0 w-[min(320px,calc(100vw-16px))] max-w-[calc(100vw-16px)]" uniqueKey="navigator-enforce-category">
-                <OctaneCardHeaderView headerText={localizeWithFallback('navigator.enforcecategory.title', 'Choose a category')} onCloseClick={() => setRoomId(0)} />
+            <OctaneCardView
+                className="octane-navigator-enforce-category min-w-0 w-[min(320px,calc(100vw-16px))] max-w-[calc(100vw-16px)]"
+                uniqueKey="navigator-enforce-category"
+            >
+                <OctaneCardHeaderView
+                    headerText={localizeWithFallback('navigator.enforcecategory.title', 'Choose a category')}
+                    onCloseClick={() => setRoomId(0)}
+                />
                 <OctaneCardContentView className="text-black" gap={2}>
                     <p className="m-0 text-sm">
                         {localizeWithFallback('navigator.enforcecategory.info', 'Your room needs a category before others can find it. Pick one below.')}

@@ -11,9 +11,9 @@ import {
     SendMessageComposer
 } from '../../../../api';
 import { Button, Column, Flex, LayoutCurrencyIcon, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
-import { usePurse } from '../../../../hooks';
 import { NumberInput } from '../../../../common/NumberInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { usePurse } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldOfferWindowView } from '../handheld/HandheldShopSheetViews';
 
@@ -86,7 +86,9 @@ export const OfferWindowView = (props: { offer: TargetedOfferData; secondsLeft: 
                 ]}
                 priceLabel={LocalizeText('targeted.offer.price.label')}
                 quantity={
-                    offer.purchaseLimit > 1 ? { label: LocalizeText('catalog.bundlewidget.quantity'), value: amount, max: offer.purchaseLimit, onChange: setAmount } : null
+                    offer.purchaseLimit > 1
+                        ? { label: LocalizeText('catalog.bundlewidget.quantity'), value: amount, max: offer.purchaseLimit, onChange: setAmount }
+                        : null
                 }
                 timeLeft={secondsLeft !== null ? LocalizeText('targeted.offer.timeleft', ['timeleft'], [FriendlyTime.format(secondsLeft)]) : null}
                 title={LocalizeText(offer.title)}
@@ -116,10 +118,20 @@ export const OfferWindowView = (props: { offer: TargetedOfferData; secondsLeft: 
                                 {offer.purchaseLimit > 1 && (
                                     <div className="flex gap-1">
                                         <Text variant="muted">{LocalizeText('catalog.bundlewidget.quantity')}</Text>
-                                        <NumberInput max={offer.purchaseLimit} min={1} value={amount} onChange={(evt) => setAmount(parseInt(evt.target.value))} />
+                                        <NumberInput
+                                            max={offer.purchaseLimit}
+                                            min={1}
+                                            value={amount}
+                                            onChange={(evt) => setAmount(parseInt(evt.target.value))}
+                                        />
                                     </div>
                                 )}
-                                <Button className="octane-targeted-offer__buy" disabled={buying || purchaseBlock !== null} variant="primary" onClick={() => buyOffer()}>
+                                <Button
+                                    className="octane-targeted-offer__buy"
+                                    disabled={buying || purchaseBlock !== null}
+                                    variant="primary"
+                                    onClick={() => buyOffer()}
+                                >
                                     {LocalizeText('targeted.offer.button.buy')}
                                 </Button>
                             </Flex>

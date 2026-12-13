@@ -1,9 +1,9 @@
 import { createContext, FC, useContext } from 'react';
-import { OctaneCardHeaderView, OctaneCardView } from '../../../common';
-import { GroupText, GroupWindowTitle } from './GroupNativeLayout';
-import { BaseButton } from '../../../common/BaseButton';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
+import { OctaneCardHeaderView, OctaneCardView } from '../../../common';
+import { BaseButton } from '../../../common/BaseButton';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { GroupText, GroupWindowTitle } from './GroupNativeLayout';
 import { HandheldGroupAlertCard } from './handheld/HandheldGroupDialogs';
 
 export interface GroupAlert {
@@ -24,7 +24,9 @@ export const GroupNativeAlertView: FC<{ alert: GroupAlert; onClose: () => void }
     if (isHandheld) return <HandheldGroupAlertCard message={alert.message} title={alert.title} onClose={onClose} />;
 
     return (
-        <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+        <OctaneCardView
+            handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+            handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
             aria-label={alert.title}
             className="octane-group-alert"
             frameStyle={3}

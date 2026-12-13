@@ -1,12 +1,12 @@
 import { GetRoomEngine, RoomControllerLevel, RoomObjectCategory, RoomObjectVariable } from '@octane/renderer';
 import { FC, useState } from 'react';
 import { formatCameraPhotoDate, GetAllowedCameraPhotoUrl, GetUserProfile, LocalizeText, ReportType } from '../../../../api';
-import { DraggableWindow } from '../../../../common';
-import { getPhotoCreator, useFurnitureExternalImageWidget, useHelp, useNotificationActions, useRoom } from '../../../../hooks';
-import { BaseButton } from '../../../../common/BaseButton';
-import { Hint } from '../../../../common/Tooltip';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { DraggableWindow } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../../common/Tooltip';
+import { getPhotoCreator, useFurnitureExternalImageWidget, useHelp, useNotificationActions, useRoom } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldExternalImageView } from './handheld/HandheldExternalImageView';
 
@@ -96,15 +96,26 @@ export const FurnitureExternalImageView: FC<{}> = (props) => {
 
     return (
         <NativeTextTree>
-            <DraggableWindow handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} uniqueKey="photo-viewer" handleSelector=".octane-photo-viewer__panel">
+            <DraggableWindow
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+                uniqueKey="photo-viewer"
+                handleSelector=".octane-photo-viewer__panel"
+            >
                 <div className="octane-photo-viewer">
                     <div className="octane-photo-viewer__panel" />
                     <div className="octane-photo-viewer__photo">
-                        {photoUrl && photoUrl !== failedUrl && <img key={photoUrl} alt="" src={photoUrl} draggable={false} onError={() => setFailedUrl(photoUrl)} />}
+                        {photoUrl && photoUrl !== failedUrl && (
+                            <img key={photoUrl} alt="" src={photoUrl} draggable={false} onError={() => setFailedUrl(photoUrl)} />
+                        )}
                     </div>
                     {canBrowse && (
                         <>
-                            <BaseButton type="button" className="octane-photo-viewer__browse octane-photo-viewer__browse--previous" onClick={() => browse(-1)} />
+                            <BaseButton
+                                type="button"
+                                className="octane-photo-viewer__browse octane-photo-viewer__browse--previous"
+                                onClick={() => browse(-1)}
+                            />
                             <BaseButton type="button" className="octane-photo-viewer__browse octane-photo-viewer__browse--next" onClick={() => browse(1)} />
                         </>
                     )}
@@ -121,7 +132,8 @@ export const FurnitureExternalImageView: FC<{}> = (props) => {
                     )}
                     <div className="octane-photo-viewer__buttons">
                         <Hint content={LocalizeText('help.report.photo.button')}>
-                            <BaseButton aria-label={LocalizeText('help.report.photo.button')}
+                            <BaseButton
+                                aria-label={LocalizeText('help.report.photo.button')}
                                 type="button"
                                 className="octane-photo-viewer__button octane-photo-viewer__button--report"
                                 onClick={onReport}
@@ -129,7 +141,8 @@ export const FurnitureExternalImageView: FC<{}> = (props) => {
                         </Hint>
                         {canRemove && (
                             <Hint content={LocalizeText('inventory.remove.external_image_wallitem_delete')}>
-                                <BaseButton aria-label={LocalizeText('inventory.remove.external_image_wallitem_delete')}
+                                <BaseButton
+                                    aria-label={LocalizeText('inventory.remove.external_image_wallitem_delete')}
                                     type="button"
                                     className="octane-photo-viewer__button octane-photo-viewer__button--remove"
                                     onClick={onRemove}

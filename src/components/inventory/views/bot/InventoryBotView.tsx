@@ -4,11 +4,11 @@ import { attemptBotPlacement, LocalizeText, UnseenItemCategory } from '../../../
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { ClassicScrollAreaView } from '../../../../common/scroll-area/ClassicScrollAreaView';
 import { useInventoryBots, useInventoryUnseenTracker, usePlayTestRestricted } from '../../../../hooks';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { OctaneButton } from '../../../../layout';
+import { HandheldInventorySelectionView } from '../HandheldInventorySelectionView';
 import { InventoryCategoryEmptyView } from '../InventoryCategoryEmptyView';
 import { InventoryCategoryLoadingView } from '../InventoryCategoryLoadingView';
-import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
-import { HandheldInventorySelectionView } from '../HandheldInventorySelectionView';
 import { InventoryBotImageView } from './InventoryBotImageView';
 import { InventoryBotItemView } from './InventoryBotItemView';
 

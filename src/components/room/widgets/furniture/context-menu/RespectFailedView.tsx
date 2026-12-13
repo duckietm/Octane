@@ -1,11 +1,11 @@
 import { FC } from 'react';
 import { GetConfigurationValue, localizeWithFallback } from '../../../../../api';
+import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../../api/handheld/handheldWindowFit';
 import audiencePicture from '../../../../../assets/images/notifications/habbo_talent_show_audience.png';
 import stagePicture from '../../../../../assets/images/notifications/habbo_talent_show_stage.png';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
-import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../../api/handheld/handheldWindowFit';
 import { useIsHandheld } from '../../../../../hooks/handheld/useHandheldLayout';
 import { HandheldRespectFailedView } from '../handheld/HandheldFurniConfirmViews';
 
@@ -54,7 +54,15 @@ export const RespectFailedView: FC<{ kind: RespectFailedKind; onClose: () => voi
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} classNames={['octane-respect-failed']} frameStyle={3} isResizable={false} theme="primary-slim" uniqueKey="respect-failed">
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+                classNames={['octane-respect-failed']}
+                frameStyle={3}
+                isResizable={false}
+                theme="primary-slim"
+                uniqueKey="respect-failed"
+            >
                 <OctaneCardHeaderView
                     headerText={localizeWithFallback('respect.giving.failed.title', FALLBACKS['respect.giving.failed.title'])}
                     onCloseClick={onClose}
