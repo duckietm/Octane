@@ -6,14 +6,12 @@
 
 export type DayNightSunTone = 'sunrise' | 'day' | 'sunset';
 
-export interface DayNightPoint
-{
+export interface DayNightPoint {
     x: number;
     y: number;
 }
 
-export interface DayNightAmbience
-{
+export interface DayNightAmbience {
     /** How bright the stars are: 0 (none) to 1 (deep night). */
     stars: number;
     /** A shooting star crosses the sky now and then. */
@@ -26,36 +24,32 @@ export interface DayNightAmbience
     ghost: boolean;
 }
 
-const lerp = (from: number, to: number, step: number, steps: number) => Math.round(from + (((to - from) * step) / steps));
+const lerp = (from: number, to: number, step: number, steps: number) => Math.round(from + ((to - from) * step) / steps);
 
 /** The sun climbs out of the sea at the left (6:30 - 9:30), crosses the sky above it and sinks back (16:00 - 18:30). */
-const getSun = (slot: number): DayNightAmbience['sun'] =>
-{
-    if(slot >= 13 && slot <= 19) return { x: 960, y: lerp(520, 230, slot - 13, 6), tone: 'sunrise' };
+const getSun = (slot: number): DayNightAmbience['sun'] => {
+    if (slot >= 13 && slot <= 19) return { x: 960, y: lerp(520, 230, slot - 13, 6), tone: 'sunrise' };
 
-    if(slot >= 20 && slot <= 31)
-    {
+    if (slot >= 20 && slot <= 31) {
         const step = slot - 20;
 
         // A flat arc: highest around midday.
         return { x: lerp(960, 1150, step, 11), y: 230 - Math.round(Math.sin((step / 11) * Math.PI) * 50), tone: 'day' };
     }
 
-    if(slot >= 32 && slot <= 37) return { x: lerp(1150, 1000, slot - 32, 5), y: lerp(230, 540, slot - 32, 5), tone: 'sunset' };
+    if (slot >= 32 && slot <= 37) return { x: lerp(1150, 1000, slot - 32, 5), y: lerp(230, 540, slot - 32, 5), tone: 'sunset' };
 
     return null;
 };
 
-const getStars = (slot: number): number =>
-{
-    if(slot <= 11 || slot >= 40) return 1;
+const getStars = (slot: number): number => {
+    if (slot <= 11 || slot >= 40) return 1;
 
     return { 12: 0.7, 13: 0.35, 14: 0.15, 38: 0.45, 39: 0.75 }[slot] ?? 0;
 };
 
 /** What moves in the scene of a half hour of the day (0 - 47). */
-export const getDayNightAmbience = (slot: number): DayNightAmbience =>
-{
+export const getDayNightAmbience = (slot: number): DayNightAmbience => {
     const stars = getStars(slot);
     const night = slot <= 11 || slot >= 40;
 
@@ -70,8 +64,7 @@ export const getDayNightAmbience = (slot: number): DayNightAmbience =>
 };
 
 /** A small repeatable random source, so the sky looks the same on every visit and in every test. */
-const createRandom = (seed: number) => () =>
-{
+const createRandom = (seed: number) => () => {
     seed = (seed + 0x6d2b79f5) | 0;
 
     let value = Math.imul(seed ^ (seed >>> 15), 1 | seed);
@@ -81,26 +74,23 @@ const createRandom = (seed: number) => () =>
     return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
 };
 
-export interface DayNightStar extends DayNightPoint
-{
+export interface DayNightStar extends DayNightPoint {
     /** Stars twinkle in three groups, each at its own pace. */
     group: 0 | 1 | 2;
 }
 
 /** The stars: spread over the sky behind and above the hotel. */
-export const DAY_NIGHT_STARS: ReadonlyArray<DayNightStar> = (() =>
-{
+export const DAY_NIGHT_STARS: ReadonlyArray<DayNightStar> = (() => {
     const random = createRandom(1972);
 
     return Array.from({ length: 420 }, (_, index) => ({
         x: Math.round(random() * 3000),
-        y: Math.round((random() * 1500) - 950),
+        y: Math.round(random() * 1500 - 950),
         group: (index % 3) as 0 | 1 | 2
     }));
 })();
 
-export interface DayNightFirefly extends DayNightPoint
-{
+export interface DayNightFirefly extends DayNightPoint {
     /** Seconds into its loop a firefly starts at, so they do not move as one. */
     delay: number;
     /** How far it wanders, in pixels. */
@@ -115,15 +105,16 @@ const FIREFLY_GARDENS = [
     { x: 1500, y: 780, width: 260, height: 120, count: 4 }
 ] as const;
 
-export const DAY_NIGHT_FIREFLIES: ReadonlyArray<DayNightFirefly> = (() =>
-{
+export const DAY_NIGHT_FIREFLIES: ReadonlyArray<DayNightFirefly> = (() => {
     const random = createRandom(7);
 
-    return FIREFLY_GARDENS.flatMap((garden) => Array.from({ length: garden.count }, () => ({
-        x: Math.round(garden.x + (random() * garden.width)),
-        y: Math.round(garden.y + (random() * garden.height)),
-        delay: Math.round(random() * 60) / 10,
-        driftX: Math.round((random() * 50) - 25),
-        driftY: Math.round((random() * 30) - 24)
-    })));
+    return FIREFLY_GARDENS.flatMap((garden) =>
+        Array.from({ length: garden.count }, () => ({
+            x: Math.round(garden.x + random() * garden.width),
+            y: Math.round(garden.y + random() * garden.height),
+            delay: Math.round(random() * 60) / 10,
+            driftX: Math.round(random() * 50 - 25),
+            driftY: Math.round(random() * 30 - 24)
+        }))
+    );
 })();

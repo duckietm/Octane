@@ -17,7 +17,6 @@ import {
 } from '@octane/renderer';
 import { FC, ReactNode, useEffect, useState } from 'react';
 import { useUserChatPreferencesStore } from '@/state/userChatPreferences';
-import { SoundboardVolumeRequestEvent } from '../../events';
 import { DispatchMainEvent, DispatchUiEvent, getAccessToken, localizeWithFallback, SendMessageComposer } from '../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { DraggableWindow } from '../../common';
@@ -27,6 +26,7 @@ import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Radio } from '../../common/Radio';
 import { Select } from '../../common/Select';
+import { SoundboardVolumeRequestEvent } from '../../events';
 import {
     useAvatarClickThrough,
     useCatalogDisplayPreferences,
@@ -35,6 +35,7 @@ import {
     useChatWindow,
     useKeyboardMovement,
     useMessageEvent,
+    useRoomWheelZoom,
     useUiEvent,
     useWiredToolsActions
 } from '../../hooks';
@@ -116,13 +117,14 @@ export const UserSettingsView: FC<{}> = () => {
     const [userSettings, setUserSettings] = useState<OctaneSettingsEvent>(null);
     const [catalogPlaceMultipleObjects, setCatalogPlaceMultipleObjects] = useCatalogPlaceMultipleItems();
     const [avatarClickThrough, setAvatarClickThrough] = useAvatarClickThrough();
+    const [roomWheelZoom, setRoomWheelZoom] = useRoomWheelZoom();
     const [catalogSkipPurchaseConfirmation, setCatalogSkipPurchaseConfirmation] = useCatalogSkipPurchaseConfirmation();
-    const { density: catalogGridDensity, setDensity: setCatalogGridDensity, showTilePrices, setShowTilePrices } = useCatalogDisplayPreferences(
-        'density',
-        'setDensity',
-        'showTilePrices',
-        'setShowTilePrices'
-    );
+    const {
+        density: catalogGridDensity,
+        setDensity: setCatalogGridDensity,
+        showTilePrices,
+        setShowTilePrices
+    } = useCatalogDisplayPreferences('density', 'setDensity', 'showTilePrices', 'setShowTilePrices');
     const [chatWindowEnabled, setChatWindowEnabled] = useChatWindow();
     const [keyboardMovement, setKeyboardMovement] = useKeyboardMovement();
     const { updateWiredWhisperDisabled } = useWiredToolsActions();
@@ -482,7 +484,7 @@ export const UserSettingsView: FC<{}> = () => {
                                     {localizeWithFallback('toolbar.chat.settings.room_default', 'Room default')}
                                 </option>
                                 <option value={RoomChatSettings.CHAT_MODE_LINE_BY_LINE}>
-                                    {localizeWithFallback('navigator.roomsettings.chat.mode.line.by.line', 'Line-by-Line Mode')}
+                                    {localizeWithFallback('navigator.roomsettings.chat.mode.line.by.line', 'Line by line')}
                                 </option>
                             </Select>
                         </label>
@@ -497,10 +499,10 @@ export const UserSettingsView: FC<{}> = () => {
                                     {localizeWithFallback('toolbar.chat.settings.room_default', 'Room default')}
                                 </option>
                                 <option value={RoomChatSettings.CHAT_BUBBLE_WIDTH_THIN}>
-                                    {localizeWithFallback('navigator.roomsettings.chat.bubbles.width.thin', 'Thin')}
+                                    {localizeWithFallback('navigator.roomsettings.chat.bubbles.width.thin', 'Thin chat bubbles')}
                                 </option>
                                 <option value={RoomChatSettings.CHAT_BUBBLE_WIDTH_WIDE}>
-                                    {localizeWithFallback('navigator.roomsettings.chat.bubbles.width.wide', 'Wide')}
+                                    {localizeWithFallback('navigator.roomsettings.chat.bubbles.width.wide', 'Wide chat bubbles')}
                                 </option>
                             </Select>
                         </label>
@@ -515,10 +517,10 @@ export const UserSettingsView: FC<{}> = () => {
                                     {localizeWithFallback('toolbar.chat.settings.room_default', 'Room default')}
                                 </option>
                                 <option value={RoomChatSettings.CHAT_SCROLL_SPEED_SLOW}>
-                                    {localizeWithFallback('navigator.roomsettings.chat.speed.slow', 'Slow')}
+                                    {localizeWithFallback('navigator.roomsettings.chat.speed.slow', 'Scroll up slowly')}
                                 </option>
                                 <option value={RoomChatSettings.CHAT_SCROLL_SPEED_FAST}>
-                                    {localizeWithFallback('navigator.roomsettings.chat.speed.fast', 'Fast')}
+                                    {localizeWithFallback('navigator.roomsettings.chat.speed.fast', 'Scroll up fast')}
                                 </option>
                             </Select>
                         </label>
@@ -608,6 +610,14 @@ export const UserSettingsView: FC<{}> = () => {
                                 onCheckedChange={(nextChecked) => setAvatarClickThrough(nextChecked)}
                             />
                             <span>{localizeWithFallback('memenu.settings.other.avatar.clickthrough', 'Click through avatars')}</span>
+                        </label>
+                        <label className="air-settings-check-row">
+                            <Checkbox
+                                checked={roomWheelZoom}
+                                className="air-settings-checkbox"
+                                onCheckedChange={(nextChecked) => setRoomWheelZoom(nextChecked)}
+                            />
+                            <span>{localizeWithFallback('memenu.settings.other.room.wheel.zoom', 'Zoom the room with the mouse wheel')}</span>
                         </label>
                         <label className="air-settings-check-row">
                             <Checkbox

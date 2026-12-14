@@ -80,7 +80,9 @@ export const HandheldOctaneInfoAlertView: FC<HandheldOctaneInfoAlertViewProps> =
                     )}
                 </section>
             ))}
-            <p className="octane-handheld-about__note">{localizeWithFallback('octane.notification_center.found_a_bug_help_us_improve', 'Found a bug? Help us improve!')}</p>
+            <p className="octane-handheld-about__note">
+                {localizeWithFallback('octane.notification_center.found_a_bug_help_us_improve', 'Found a bug? Help us improve!')}
+            </p>
         </HandheldCenterCard>
     );
 };

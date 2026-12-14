@@ -15,7 +15,12 @@ export const getWiredTextLineCount = (value: string) => {
 /** Our text counter (the official editor has none): "N lines - n/max characters", or with a line limit "N/max lines - ...". */
 export const formatWiredTextCounter = (lines: number, count: number, limit: number, maxLines: number | null = null) =>
     maxLines === null
-        ? localizeWithFallback('wiredfurni.params.text_counter', `${lines} lines - ${count}/${limit} characters`, ['lines', 'count', 'limit'], [String(lines), String(count), String(limit)])
+        ? localizeWithFallback(
+              'wiredfurni.params.text_counter',
+              `${lines} lines - ${count}/${limit} characters`,
+              ['lines', 'count', 'limit'],
+              [String(lines), String(count), String(limit)]
+          )
         : localizeWithFallback(
               'wiredfurni.params.text_counter.lines_limit',
               `${lines}/${maxLines} lines - ${count}/${limit} characters`,

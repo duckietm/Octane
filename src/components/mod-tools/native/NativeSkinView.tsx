@@ -109,9 +109,29 @@ export const NativeSkinView: FC<NativeSkinViewProps> = ({ skin, layout, state = 
 
                     for (let ty = 0; ty < h; ty += source.height)
                         for (let tx = 0; tx < w; tx += source.width)
-                            context.drawImage(surface, sx, sy, Math.min(source.width, w - tx), Math.min(source.height, h - ty), x + tx, y + ty, Math.min(source.width, w - tx), Math.min(source.height, h - ty));
+                            context.drawImage(
+                                surface,
+                                sx,
+                                sy,
+                                Math.min(source.width, w - tx),
+                                Math.min(source.height, h - ty),
+                                x + tx,
+                                y + ty,
+                                Math.min(source.width, w - tx),
+                                Math.min(source.height, h - ty)
+                            );
                 } else {
-                    context.drawImage(surface, sx, sy, source.width, source.height, x, y, Math.max(1, Math.floor(destination.width)), Math.max(1, Math.floor(destination.height)));
+                    context.drawImage(
+                        surface,
+                        sx,
+                        sy,
+                        source.width,
+                        source.height,
+                        x,
+                        y,
+                        Math.max(1, Math.floor(destination.width)),
+                        Math.max(1, Math.floor(destination.height))
+                    );
                 }
             }
         });
@@ -121,5 +141,14 @@ export const NativeSkinView: FC<NativeSkinViewProps> = ({ skin, layout, state = 
         };
     }, [skin, layout, state, atlas, width, height, color, fill]);
 
-    return <canvas ref={canvasRef} aria-hidden="true" className={`native-skin ${className}`.trim()} height={height} style={{ imageRendering: 'pixelated', ...style }} width={width} />;
+    return (
+        <canvas
+            ref={canvasRef}
+            aria-hidden="true"
+            className={`native-skin ${className}`.trim()}
+            height={height}
+            style={{ imageRendering: 'pixelated', ...style }}
+            width={width}
+        />
+    );
 };

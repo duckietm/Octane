@@ -3,8 +3,8 @@ import { FC, useEffect, useMemo, useState } from 'react';
 import { AIR_SPLASH_BG, AIR_SPLASH_TOP, AIR_USER_PHOTOS } from '@/assets/images/loading/air';
 import octaneLogo from '@/assets/images/loading/octane-logo.png';
 import '@/css/loading/LoadingView.css';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { localizeWithFallback } from '../../api';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 
 interface LoadingViewProps {
     isError?: boolean;
@@ -71,7 +71,9 @@ export const LoadingView: FC<LoadingViewProps> = (props) => {
     }, [isError, messages.length]);
 
     const clampedProgress = typeof progress === 'number' && Number.isFinite(progress) ? Math.max(0, Math.min(100, Math.round(progress))) : null;
-    const headline = isError ? configString('client.loading.failed', localizeWithFallback('octane.loading.loading_failed', 'Loading failed')) : (messages[messageIndex] ?? message);
+    const headline = isError
+        ? configString('client.loading.failed', localizeWithFallback('octane.loading.loading_failed', 'Loading failed'))
+        : (messages[messageIndex] ?? message);
 
     return (
         <NativeTextTree>

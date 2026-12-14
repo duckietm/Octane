@@ -1,4 +1,4 @@
-import { NativeTextRenderer, layoutNativeText, layoutNormalText, prepareNativeBundle, swfGlyphHasInk } from './NativeTextRenderer';
+import { layoutNativeText, layoutNormalText, NativeTextRenderer, prepareNativeBundle, swfGlyphHasInk } from './NativeTextRenderer';
 import { NativeBundle, NativeFont, RasterCache } from './NativeTextTypes';
 
 const fontAssets = {

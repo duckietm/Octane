@@ -15,8 +15,7 @@ export const isRecolorableFurniKey = (key: string) => RECOLORABLE_FURNI_KEYS.inc
 export const formatRgb = (rgb: number) => `#${(rgb & 0xffffff).toString(16).padStart(6, '0').toUpperCase()}`;
 
 /** The colour rows of a colour variant, as Habbo's inspection shows them; none for other furni. */
-export const recolorableFurniVariables = (data: IFurnitureData, editable: boolean): InspectionVariable[] =>
-{
+export const recolorableFurniVariables = (data: IFurnitureData, editable: boolean): InspectionVariable[] => {
     if (!data?.hasIndexedColor) return [];
 
     const rgb = recolorSwatch(data);
@@ -30,12 +29,10 @@ export const recolorableFurniVariables = (data: IFurnitureData, editable: boolea
 };
 
 /** A typed colour: #RRGGBB (or a number) for the colour, 0-255 for a part; null when it is not valid. */
-export const parseRecolorableFurniValue = (key: string, text: string): number | null =>
-{
+export const parseRecolorableFurniValue = (key: string, text: string): number | null => {
     const value = (text ?? '').trim();
 
-    if (key === RECOLORABLE_FURNI_RGB)
-    {
+    if (key === RECOLORABLE_FURNI_RGB) {
         const hex = value.startsWith('#') ? value.slice(1) : null;
         const parsed = hex !== null ? (/^[0-9a-f]{6}$/i.test(hex) ? parseInt(hex, 16) : NaN) : /^\d+$/.test(value) ? Number(value) : NaN;
 

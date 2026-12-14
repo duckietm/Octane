@@ -41,9 +41,15 @@ import {
     WiredFurniType
 } from '../../../../api';
 import { Slider, Text } from '../../../../common';
+import { Checkbox as BaseCheckbox } from '../../../../common/Checkbox';
+import { NumberInput } from '../../../../common/NumberInput';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
+import { Select } from '../../../../common/Select';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { WiredFurniSelectorView } from '../WiredFurniSelectorView';
 import { sortWiredSourceOptions, USER_SOURCES, useAvailableUserSources, WiredSourceOption } from '../WiredSourcesSelector';
+import { readWiredVariableToken, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
 import { WiredVariablePicker } from '../WiredVariablePicker';
 import {
     buildWiredVariablePickerEntries,
@@ -52,14 +58,8 @@ import {
     normalizeVariableTokenFromWire,
     WiredVariablePickerTarget
 } from '../WiredVariablePickerData';
-import { readWiredVariableToken, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
 import { WiredProjectileDirectionGrid } from './WiredProjectileDirectionGrid';
-import { Checkbox as BaseCheckbox } from '../../../../common/Checkbox';
-import { Radio } from '../../../../common/Radio';
-import { Select } from '../../../../common/Select';
-import { NumberInput } from '../../../../common/NumberInput';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const DIRECTIONAL_SYSTEMS: Array<{ fallback: string; value: number }> = [
     { fallback: '8 directions, straight', value: 0 },
@@ -149,16 +149,31 @@ const Checkbox: FC<{ checked: boolean; disabled?: boolean; label: string; onChan
     );
 };
 
-const NumberField: FC<{ disabled?: boolean; label: string; value: number; onChange: (value: number) => void }> = ({ disabled = false, label, value, onChange }) => (
+const NumberField: FC<{ disabled?: boolean; label: string; value: number; onChange: (value: number) => void }> = ({
+    disabled = false,
+    label,
+    value,
+    onChange
+}) => (
     <NativeTextTree>
         <label className={`flex items-center justify-between gap-2 ${disabled ? 'opacity-50' : ''}`}>
             <Text small>{label}</Text>
-            <NumberInput className="form-control form-control-sm octane-wired__projectile-number" disabled={disabled} value={value} onChange={(event) => onChange(parseInt(event.target.value, 10))} />
+            <NumberInput
+                className="form-control form-control-sm octane-wired__projectile-number"
+                disabled={disabled}
+                value={value}
+                onChange={(event) => onChange(parseInt(event.target.value, 10))}
+            />
         </label>
     </NativeTextTree>
 );
 
-const SourceSelect: FC<{ label: string; options: WiredSourceOption[]; value: number; onChange: (value: number) => void }> = ({ label, options, value, onChange }) => (
+const SourceSelect: FC<{ label: string; options: WiredSourceOption[]; value: number; onChange: (value: number) => void }> = ({
+    label,
+    options,
+    value,
+    onChange
+}) => (
     <NativeTextTree>
         <label className="flex items-center justify-between gap-2">
             <Text small>{label}</Text>
@@ -194,12 +209,12 @@ interface ValueOrVariableProps {
 /** Habbo's "set value / from variable" pair, as the time per tile and the distance use it. */
 const ValueOrVariable: FC<ValueOrVariableProps> = (props) => {
     const { name, label, value, fromVariable, target, token, userSource, furniSource, userSources } = props;
-    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools(
-        'userVariableDefinitions',
-        'furniVariableDefinitions',
-        'roomVariableDefinitions',
-        'contextVariableDefinitions'
-    );
+    const {
+        userVariableDefinitions = [],
+        furniVariableDefinitions = [],
+        roomVariableDefinitions = [],
+        contextVariableDefinitions = []
+    } = useWiredTools('userVariableDefinitions', 'furniVariableDefinitions', 'roomVariableDefinitions', 'contextVariableDefinitions');
     const targetKey = targetKeyOf(target);
 
     const entries = useMemo(() => {
@@ -226,7 +241,13 @@ const ValueOrVariable: FC<ValueOrVariableProps> = (props) => {
                 <label className="flex items-center gap-1 cursor-pointer">
                     <Radio checked={!fromVariable} name={name} onCheckedChange={() => props.onFromVariable(false)} />
                     <Text small>{label}</Text>
-                    <NumberInput aria-label={label} className="form-control form-control-sm octane-wired__projectile-number ms-auto" disabled={fromVariable} value={value} onChange={(event) => props.onValue(parseInt(event.target.value, 10))} />
+                    <NumberInput
+                        aria-label={label}
+                        className="form-control form-control-sm octane-wired__projectile-number ms-auto"
+                        disabled={fromVariable}
+                        value={value}
+                        onChange={(event) => props.onValue(parseInt(event.target.value, 10))}
+                    />
                 </label>
                 <label className="flex items-center gap-1 cursor-pointer">
                     <Radio checked={fromVariable} name={name} onCheckedChange={() => props.onFromVariable(true)} />
@@ -249,12 +270,27 @@ const ValueOrVariable: FC<ValueOrVariableProps> = (props) => {
                                 </option>
                             ))}
                         </Select>
-                        <WiredVariablePicker entries={entries} recentScope="projectile-reference" selectedToken={token} onSelect={(entry) => props.onToken(entry.token)} />
+                        <WiredVariablePicker
+                            entries={entries}
+                            recentScope="projectile-reference"
+                            selectedToken={token}
+                            onSelect={(entry) => props.onToken(entry.token)}
+                        />
                         {targetKey === 'user' && (
-                            <SourceSelect label={text('variable_source', 'Read it from:')} options={userSources} value={userSource} onChange={props.onUserSource} />
+                            <SourceSelect
+                                label={text('variable_source', 'Read it from:')}
+                                options={userSources}
+                                value={userSource}
+                                onChange={props.onUserSource}
+                            />
                         )}
                         {targetKey === 'furni' && (
-                            <SourceSelect label={text('variable_source', 'Read it from:')} options={FURNI_SOURCES} value={furniSource} onChange={props.onFurniSource} />
+                            <SourceSelect
+                                label={text('variable_source', 'Read it from:')}
+                                options={FURNI_SOURCES}
+                                value={furniSource}
+                                onChange={props.onFurniSource}
+                            />
                         )}
                     </div>
                 )}
@@ -264,12 +300,12 @@ const ValueOrVariable: FC<ValueOrVariableProps> = (props) => {
 };
 
 export const WiredExtraProjectileView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setVariableIds'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setVariableIds = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setVariableIds');
     const [params, setParams] = useState<number[]>(defaultProjectileParams);
     const [timeToken, setTimeToken] = useState('');
     const [distanceToken, setDistanceToken] = useState('');
@@ -320,7 +356,9 @@ export const WiredExtraProjectileView: FC<{}> = () => {
                 requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_BY_ID}
                 save={save}
                 showSelection={false}
-                validate={() => !(scalesTime && timeFromVariable && !timeToken) && !(distanceMode !== PROJECTILE_DISTANCE_NORMAL && distanceFromVariable && !distanceToken)}
+                validate={() =>
+                    !(scalesTime && timeFromVariable && !timeToken) && !(distanceMode !== PROJECTILE_DISTANCE_NORMAL && distanceFromVariable && !distanceToken)
+                }
             >
                 <div className="octane-wired__projectile">
                     <ProjectileSection first open={openSections.info} title={text('info', 'Usage info:')} onToggle={() => toggleSection('info')}>
@@ -332,7 +370,11 @@ export const WiredExtraProjectileView: FC<{}> = () => {
                         </Text>
                     </ProjectileSection>
 
-                    <ProjectileSection open={openSections.direction} title={text('direction', 'Projectile direction:')} onToggle={() => toggleSection('direction')}>
+                    <ProjectileSection
+                        open={openSections.direction}
+                        title={text('direction', 'Projectile direction:')}
+                        onToggle={() => toggleSection('direction')}
+                    >
                         <Checkbox
                             checked={rotates}
                             label={text('rotate', 'Rotate the projectile in the moving direction')}
@@ -378,11 +420,19 @@ export const WiredExtraProjectileView: FC<{}> = () => {
                         </div>
                     </ProjectileSection>
 
-                    <ProjectileSection open={openSections.trajectory} title={text('trajectory', 'Animation trajectory:')} onToggle={() => toggleSection('trajectory')}>
+                    <ProjectileSection
+                        open={openSections.trajectory}
+                        title={text('trajectory', 'Animation trajectory:')}
+                        onToggle={() => toggleSection('trajectory')}
+                    >
                         <div className="flex flex-col gap-1">
                             {DISTANCE_MODES.map((mode) => (
                                 <label key={mode.value} className="flex items-center gap-1 cursor-pointer">
-                                    <Radio checked={distanceMode === mode.value} name="projectileDistanceMode" onCheckedChange={() => setParam(PROJECTILE_PARAM_DISTANCE_MODE, mode.value)} />
+                                    <Radio
+                                        checked={distanceMode === mode.value}
+                                        name="projectileDistanceMode"
+                                        onCheckedChange={() => setParam(PROJECTILE_PARAM_DISTANCE_MODE, mode.value)}
+                                    />
                                     <Text small>{text(`distance.${mode.key}`, mode.fallback)}</Text>
                                 </label>
                             ))}
@@ -472,13 +522,26 @@ export const WiredExtraProjectileView: FC<{}> = () => {
 
                     <ProjectileSection
                         open={openSections.rotation}
-                        title={text('rotation_offset', 'Shift the rotation by %value%', ['value'], [String(rotationOffset)]).replace('%value%', String(rotationOffset))}
+                        title={text('rotation_offset', 'Shift the rotation by %value%', ['value'], [String(rotationOffset)]).replace(
+                            '%value%',
+                            String(rotationOffset)
+                        )}
                         onToggle={() => toggleSection('rotation')}
                     >
-                        <Slider max={7} min={0} step={1} value={rotationOffset} onChange={(value) => setParam(PROJECTILE_PARAM_ROTATION_OFFSET, value as number)} />
+                        <Slider
+                            max={7}
+                            min={0}
+                            step={1}
+                            value={rotationOffset}
+                            onChange={(value) => setParam(PROJECTILE_PARAM_ROTATION_OFFSET, value as number)}
+                        />
                     </ProjectileSection>
 
-                    <ProjectileSection open={openSections.variables} title={text('variables', 'Projectile internal variables:')} onToggle={() => toggleSection('variables')}>
+                    <ProjectileSection
+                        open={openSections.variables}
+                        title={text('variables', 'Projectile internal variables:')}
+                        onToggle={() => toggleSection('variables')}
+                    >
                         {PROJECTILE_INTERNAL_VARIABLES.map((variable, bit) => (
                             <Checkbox
                                 key={variable}

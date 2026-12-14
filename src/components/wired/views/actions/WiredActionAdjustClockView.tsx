@@ -1,12 +1,12 @@
 import { FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Slider, Text } from '../../../../common';
-import { useWired } from '../../../../hooks';
-import { WiredSourcesSelector } from '../WiredSourcesSelector';
-import { slotFurniSource } from '../WiredSourceSlots';
-import { WiredActionBaseView } from './WiredActionBaseView';
-import { Radio } from '../../../../common/Radio';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
+import { useWired } from '../../../../hooks';
+import { slotFurniSource } from '../WiredSourceSlots';
+import { WiredSourcesSelector } from '../WiredSourcesSelector';
+import { WiredActionBaseView } from './WiredActionBaseView';
 
 const MINUTES_MIN = 0;
 const MINUTES_MAX = 99;
@@ -77,18 +77,37 @@ export const WiredActionAdjustClockView: FC<{}> = () => {
                     {OPERATOR_OPTIONS.map((option) => {
                         return (
                             <div key={option.value} className="flex items-center gap-1">
-                                <Radio checked={operator === option.value} id={`adjustClockOperator${option.value}`} name="adjustClockOperator" onCheckedChange={() => setOperator(option.value)} />
+                                <Radio
+                                    checked={operator === option.value}
+                                    id={`adjustClockOperator${option.value}`}
+                                    name="adjustClockOperator"
+                                    onCheckedChange={() => setOperator(option.value)}
+                                />
                                 <Text>{LocalizeText(option.label)}</Text>
                             </div>
                         );
                     })}
                 </div>
                 <div className="flex flex-col gap-1">
-                    <Text bold>{localizeWithFallback('wiredfurni.params.clock_minutes', LocalizeText('wiredfurni.params.time.minute_selection'), ['minutes'], [minutes.toString()])}</Text>
+                    <Text bold>
+                        {localizeWithFallback(
+                            'wiredfurni.params.clock_minutes',
+                            LocalizeText('wiredfurni.params.time.minute_selection'),
+                            ['minutes'],
+                            [minutes.toString()]
+                        )}
+                    </Text>
                     <Slider max={MINUTES_MAX} min={MINUTES_MIN} step={1} value={minutes} onChange={(event) => setMinutes(normalizeMinutes(event as number))} />
                 </div>
                 <div className="flex flex-col gap-1">
-                    <Text bold>{localizeWithFallback('wiredfurni.params.clock_seconds', LocalizeText('wiredfurni.params.time.second_selection'), ['seconds'], [secondsLabel])}</Text>
+                    <Text bold>
+                        {localizeWithFallback(
+                            'wiredfurni.params.clock_seconds',
+                            LocalizeText('wiredfurni.params.time.second_selection'),
+                            ['seconds'],
+                            [secondsLabel]
+                        )}
+                    </Text>
                     <Slider
                         max={HALF_SECONDS_MAX}
                         min={HALF_SECONDS_MIN}

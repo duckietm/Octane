@@ -1,14 +1,14 @@
 import { FC, useEffect } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../api';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Slider } from '../../../common';
-import { useBuildHeight } from '../../../hooks';
 import { Checkbox } from '../../../common/Checkbox';
 import { NumberInput } from '../../../common/NumberInput';
+import { useBuildHeight } from '../../../hooks';
 import '../../../css/room/RoomWidgetsSweepAir.css';
-import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { formatBuildHeight, getBuildHeightMarks, roundBuildHeight } from './buildHeightScale';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { formatBuildHeight, getBuildHeightMarks, roundBuildHeight } from './buildHeightScale';
 import { HandheldBuildHeightView } from './HandheldBuildHeightView';
 
 const STEP = 0.1;
@@ -109,7 +109,11 @@ export const BuildHeightWidgetView: FC<{}> = () => {
                         </div>
                     </div>
                     <label className={`build-height-underpass ${underpassAllowed ? '' : 'is-locked'}`}>
-                        <Checkbox checked={underpass && underpassAllowed} disabled={!underpassAllowed} onCheckedChange={(nextChecked) => toggleUnderpass(nextChecked)} />
+                        <Checkbox
+                            checked={underpass && underpassAllowed}
+                            disabled={!underpassAllowed}
+                            onCheckedChange={(nextChecked) => toggleUnderpass(nextChecked)}
+                        />
                         <span>{LocalizeText('widget.buildheight.underpass')}</span>
                     </label>
                     {!underpassAllowed && (

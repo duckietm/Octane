@@ -10,8 +10,9 @@ import { FriendsMessengerView } from './FriendsMessengerView';
 import { FriendsMessengerThreadGroup } from './messenger-thread/FriendsMessengerThreadGroup';
 
 vi.mock('../../../../hooks', async () => ({
-    useUserDataSnapshot: (await vi.importActual<typeof import('../../../../hooks/session/useSessionSnapshots')>('../../../../hooks/session/useSessionSnapshots'))
-        .useUserDataSnapshot,
+    useUserDataSnapshot: (
+        await vi.importActual<typeof import('../../../../hooks/session/useSessionSnapshots')>('../../../../hooks/session/useSessionSnapshots')
+    ).useUserDataSnapshot,
     useFriends: vi.fn(),
     useHelp: vi.fn(),
     useMessenger: vi.fn(),

@@ -2,20 +2,20 @@ import { FC, useEffect, useState } from 'react';
 import {
     AVATAR_EDITOR_NO_EFFECT,
     CreateLinkEvent,
+    GetConfigurationValue,
     getAvatarEffectIconUrl,
     getAvatarEffectTimeLeftText,
-    GetConfigurationValue,
     LocalizeText,
     localizeWithFallback
 } from '../../api';
 import effectsFxSrc from '../../assets/images/avatareditor/air/effects-fx.png';
 import removeSelectionSrc from '../../assets/images/avatareditor/air/remove-selection.png';
-import { ClassicScrollAreaView } from '../../common/scroll-area/ClassicScrollAreaView';
-import { OwnedAvatarEffect, useAvatarEffects } from '../../hooks';
 import { BaseButton } from '../../common/BaseButton';
-import { Hint } from '../../common/Tooltip';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { ClassicScrollAreaView } from '../../common/scroll-area/ClassicScrollAreaView';
 import { ToggleButton } from '../../common/ToggleButton';
+import { Hint } from '../../common/Tooltip';
+import { OwnedAvatarEffect, useAvatarEffects } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 
 const isEffectRunning = (effect: OwnedAvatarEffect) => effect.isPermanent || effect.secondsLeft > 0;
@@ -38,7 +38,10 @@ const EffectTimeLeft: FC<{ effect: OwnedAvatarEffect }> = ({ effect }) => {
     return (
         <NativeTextTree>
             <div className={isHandheld ? 'octane-handheld-looks__effect-time' : 'octane-avatar-editor-effect-time'}>
-                <div className={isHandheld ? 'octane-handheld-looks__effect-time-bar' : 'octane-avatar-editor-effect-time-bar'} style={{ width: `${progress * 100}%` }} />
+                <div
+                    className={isHandheld ? 'octane-handheld-looks__effect-time-bar' : 'octane-avatar-editor-effect-time-bar'}
+                    style={{ width: `${progress * 100}%` }}
+                />
                 <span>{text.parameter ? LocalizeText(text.key, [text.parameter], [text.value]) : LocalizeText(text.key)}</span>
             </div>
         </NativeTextTree>
@@ -162,23 +165,25 @@ export const AvatarEditorEffectsView: FC<{
                                     const iconUrl = getAvatarEffectIconUrl(effect.type);
 
                                     return (
-                                        <Hint key={effect.type} content={localizeWithFallback(`fx_${effect.type}`, `fx_${effect.type}`)}><BaseButton
-                                            type="button"
-                                            className={`avatar-parts octane-avatar-editor-effect-item${effect.type === selectedType ? ' part-selected' : ''}`}
-                                            onClick={() => onSelect(effect.type)}
-                                        >
-                                            {iconUrl && <img alt="" src={iconUrl} draggable={false} />}
-                                            {effect.inactiveCount > 1 && <span className="octane-avatar-editor-effect-amount">{effect.inactiveCount}</span>}
-                                            {isEffectRunning(effect) && (
-                                                <span className="octane-avatar-editor-effect-duration">
-                                                    <span
-                                                        style={{
-                                                            width: `${effect.isPermanent || effect.duration <= 0 ? 100 : Math.min(100, (effect.secondsLeft / effect.duration) * 100)}%`
-                                                        }}
-                                                    />
-                                                </span>
-                                            )}
-                                        </BaseButton></Hint>
+                                        <Hint key={effect.type} content={localizeWithFallback(`fx_${effect.type}`, `fx_${effect.type}`)}>
+                                            <BaseButton
+                                                type="button"
+                                                className={`avatar-parts octane-avatar-editor-effect-item${effect.type === selectedType ? ' part-selected' : ''}`}
+                                                onClick={() => onSelect(effect.type)}
+                                            >
+                                                {iconUrl && <img alt="" src={iconUrl} draggable={false} />}
+                                                {effect.inactiveCount > 1 && <span className="octane-avatar-editor-effect-amount">{effect.inactiveCount}</span>}
+                                                {isEffectRunning(effect) && (
+                                                    <span className="octane-avatar-editor-effect-duration">
+                                                        <span
+                                                            style={{
+                                                                width: `${effect.isPermanent || effect.duration <= 0 ? 100 : Math.min(100, (effect.secondsLeft / effect.duration) * 100)}%`
+                                                            }}
+                                                        />
+                                                    </span>
+                                                )}
+                                            </BaseButton>
+                                        </Hint>
                                     );
                                 })}
                             </div>

@@ -2,13 +2,13 @@ import { CSSProperties, FC, ReactNode, useState } from 'react';
 import { NativeText } from '../../../common/native-text/NativeText';
 import { NativeTextStyleName } from '../../../common/native-text/NativeTextStyles';
 import '../../../css/mod-tools/NativeLayout.css';
+import { localizeWithFallback } from '../../../api';
 import borderSunkAtlas from '../../../assets/mod-tools/skins/border-sunk.png';
 import borderSunkXml from '../../../assets/mod-tools/skins/border-sunk.xml?raw';
-import { nativeCaption, nativeNumber, NativeNode } from './NativeLayout';
+import { BaseButton } from '../../../common/BaseButton';
+import { NativeNode, nativeCaption, nativeNumber } from './NativeLayout';
 import { parseNativeSkin } from './NativeSkin';
 import { NativeSkinView } from './NativeSkinView';
-import { BaseButton } from '../../../common/BaseButton';
-import { localizeWithFallback } from '../../../api';
 
 export interface NativeNodeState {
     visible?: boolean;
@@ -36,7 +36,10 @@ interface NativeLayoutContext {
 // border style 102 = illumina_light_skin_border_sunk (window-manager habbo_element_description_xml)
 const BORDER_SUNK = parseNativeSkin(borderSunkXml);
 
-const stateOf = (context: NativeLayoutContext, name: string): NativeNodeState | undefined => ({ ...context.states[name], ...context.states[`${context.parent}/${name}`] });
+const stateOf = (context: NativeLayoutContext, name: string): NativeNodeState | undefined => ({
+    ...context.states[name],
+    ...context.states[`${context.parent}/${name}`]
+});
 
 const rectStyle = (node: NativeNode): CSSProperties => ({
     left: nativeNumber(node, 'x'),
@@ -72,7 +75,16 @@ const NativeRegion: FC<{ node: NativeNode; context: NativeLayoutContext }> = ({ 
             onPointerLeave={() => setOver(false)}
         >
             {node.children.map((child, index) => (
-                <NativeNodeView key={`${child.tag}:${child.attrs.name ?? index}`} node={child} context={{ ...context, parent: name, hover: over && enabled, states: { ...context.states, [`${name}/mouseover`]: { visible: over && enabled } } }} />
+                <NativeNodeView
+                    key={`${child.tag}:${child.attrs.name ?? index}`}
+                    node={child}
+                    context={{
+                        ...context,
+                        parent: name,
+                        hover: over && enabled,
+                        states: { ...context.states, [`${name}/mouseover`]: { visible: over && enabled } }
+                    }}
+                />
             ))}
         </div>
     );
@@ -106,7 +118,9 @@ const NativeBitmap: FC<{ node: NativeNode; context: NativeLayoutContext }> = ({ 
                     alt=""
                     draggable={false}
                     src={source}
-                    style={natural ? { left: Math.trunc((width - natural.width) / 2), top: Math.trunc((height - natural.height) / 2) } : { visibility: 'hidden' }}
+                    style={
+                        natural ? { left: Math.trunc((width - natural.width) / 2), top: Math.trunc((height - natural.height) / 2) } : { visibility: 'hidden' }
+                    }
                     onLoad={(event) => setNatural({ width: event.currentTarget.naturalWidth, height: event.currentTarget.naturalHeight })}
                 />
             )}
@@ -131,7 +145,13 @@ export const NativeNodeView: FC<{ node: NativeNode; context: NativeLayoutContext
         case 'border':
             return (
                 <div className="native-border" data-native-name={name} style={rectStyle(node)}>
-                    <NativeSkinView atlas={borderSunkAtlas} height={nativeNumber(node, 'height')} layout="illumina_light_border_sunk" skin={BORDER_SUNK} width={nativeNumber(node, 'width')} />
+                    <NativeSkinView
+                        atlas={borderSunkAtlas}
+                        height={nativeNumber(node, 'height')}
+                        layout="illumina_light_border_sunk"
+                        skin={BORDER_SUNK}
+                        width={nativeNumber(node, 'width')}
+                    />
                 </div>
             );
         case 'itemlist':
@@ -164,14 +184,26 @@ export const NativeFrameView: FC<NativeFrameProps> = ({ node, height, title, sta
     const context: NativeLayoutContext = { parent: node.attrs.name ?? '', states, handlers, images, background: 0xe2e2e2 };
 
     return (
-        <section aria-label={title ?? nativeCaption(node)} className="native-frame" data-native-name={node.attrs.name} role="dialog" style={{ width: nativeNumber(node, 'width'), height: height ?? nativeNumber(node, 'height') }}>
+        <section
+            aria-label={title ?? nativeCaption(node)}
+            className="native-frame"
+            data-native-name={node.attrs.name}
+            role="dialog"
+            style={{ width: nativeNumber(node, 'width'), height: height ?? nativeNumber(node, 'height') }}
+        >
             <div aria-hidden="true" className="native-frame__chrome" />
             <div className="native-frame__titlebar">
                 <h2 className="native-frame__title">
                     <NativeText background={context.background} text={title ?? nativeCaption(node)} textStyle="il_frame_title" />
                 </h2>
             </div>
-            <BaseButton aria-label={localizeWithFallback('octane.mod_tools.close', 'Close')} className="native-frame__close" name="header_button_close" onClick={onClose} type="button" />
+            <BaseButton
+                aria-label={localizeWithFallback('octane.mod_tools.close', 'Close')}
+                className="native-frame__close"
+                name="header_button_close"
+                onClick={onClose}
+                type="button"
+            />
             <div className="native-frame__client" style={{ left: marginLeft, top: marginTop }}>
                 <NativeChildren node={node} context={context} />
                 {children}

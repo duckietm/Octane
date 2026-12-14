@@ -32,7 +32,7 @@ const ALLOWED: Record<string, string> = {
     'src/hooks/catalog/useCatalogQueries.ts': 'the query client the catalogue is bound to (cleared on logout by useCatalogEffects)',
     'src/hooks/groups/useGroupMemberRemoval.ts': 'a removal transaction that checks the session itself (epoch and session user id)',
     'src/api/badges/CustomBadgeApi.ts': 'the custom badge texts, loaded once',
-    'src/api/user/profileCustomization.ts': 'the hotel\'s profile customisation lists (config, the same for every player)',
+    'src/api/user/profileCustomization.ts': "the hotel's profile customisation lists (config, the same for every player)",
     'src/api/auth/ssoTokenExchange.ts': 'the SSO exchange in flight (auth, cleared by its own flow)',
     'src/api/auth/passwordReset.ts': 'the password reset token of this page load',
     'src/api/auth/accessToken.ts': 'the access token (auth, replaced on every login)',

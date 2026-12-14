@@ -1,5 +1,12 @@
 // @vitest-environment jsdom
-import { FurnitureMultiStateComposer, GetRoomEngine, RoomObjectCategory, UpdateFurniturePositionComposer, WiredFurniRuntimeStateRequestComposer, WiredUserInspectMoveComposer } from '@octane/renderer';
+import {
+    FurnitureMultiStateComposer,
+    GetRoomEngine,
+    RoomObjectCategory,
+    UpdateFurniturePositionComposer,
+    WiredFurniRuntimeStateRequestComposer,
+    WiredUserInspectMoveComposer
+} from '@octane/renderer';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { commitInspectionVariableEdit, InspectionVariableEdit } from './WiredInspectionEdit';
 
@@ -52,19 +59,62 @@ describe('committing a value typed in the inspection tab', () => {
         const roomCustomVariableDefinitionMap = new Map([['score', { itemId: 40 }]]);
         const inspectedRoomValues = new Map([[40, 5]]);
 
-        expect(commitInspectionVariableEdit(edit({ inspectionType: 'global', editingVariable: 'score', editingValue: '9', roomCustomVariableDefinitionMap, inspectedRoomValues, updateRoomVariableValue, refreshObjectInspection }))).toBe(true);
+        expect(
+            commitInspectionVariableEdit(
+                edit({
+                    inspectionType: 'global',
+                    editingVariable: 'score',
+                    editingValue: '9',
+                    roomCustomVariableDefinitionMap,
+                    inspectedRoomValues,
+                    updateRoomVariableValue,
+                    refreshObjectInspection
+                })
+            )
+        ).toBe(true);
         expect(updateRoomVariableValue).toHaveBeenCalledWith(40, 9);
         expect(refreshObjectInspection).toHaveBeenCalledOnce();
 
-        expect(commitInspectionVariableEdit(edit({ inspectionType: 'global', editingVariable: 'score', editingValue: '5', roomCustomVariableDefinitionMap, inspectedRoomValues, updateRoomVariableValue }))).toBe(true);
+        expect(
+            commitInspectionVariableEdit(
+                edit({
+                    inspectionType: 'global',
+                    editingVariable: 'score',
+                    editingValue: '5',
+                    roomCustomVariableDefinitionMap,
+                    inspectedRoomValues,
+                    updateRoomVariableValue
+                })
+            )
+        ).toBe(true);
         expect(updateRoomVariableValue).toHaveBeenCalledOnce();
     });
 
     it('refuses a read-only room variable and text that is no number', () => {
         const updateRoomVariableValue = vi.fn();
 
-        expect(commitInspectionVariableEdit(edit({ inspectionType: 'global', editingVariable: 'ro', editingValue: '3', roomCustomVariableDefinitionMap: new Map([['ro', { itemId: 1, isReadOnly: true }]]), updateRoomVariableValue }))).toBe(true);
-        expect(commitInspectionVariableEdit(edit({ inspectionType: 'global', editingVariable: 'x', editingValue: 'abc', roomCustomVariableDefinitionMap: new Map([['x', { itemId: 2 }]]), updateRoomVariableValue }))).toBe(true);
+        expect(
+            commitInspectionVariableEdit(
+                edit({
+                    inspectionType: 'global',
+                    editingVariable: 'ro',
+                    editingValue: '3',
+                    roomCustomVariableDefinitionMap: new Map([['ro', { itemId: 1, isReadOnly: true }]]),
+                    updateRoomVariableValue
+                })
+            )
+        ).toBe(true);
+        expect(
+            commitInspectionVariableEdit(
+                edit({
+                    inspectionType: 'global',
+                    editingVariable: 'x',
+                    editingValue: 'abc',
+                    roomCustomVariableDefinitionMap: new Map([['x', { itemId: 2 }]]),
+                    updateRoomVariableValue
+                })
+            )
+        ).toBe(true);
         expect(updateRoomVariableValue).not.toHaveBeenCalled();
     });
 
@@ -74,14 +124,18 @@ describe('committing a value typed in the inspection tab', () => {
         const setSelectedUserLiveState = vi.fn();
         const selectedUser = { kind: 'user', roomIndex: 3 } as never;
 
-        expect(commitInspectionVariableEdit(edit({ inspectionType: 'user', selectedUser, editingVariable: '@direction', editingValue: '10', setSelectedUserLiveState }))).toBe(true);
+        expect(
+            commitInspectionVariableEdit(
+                edit({ inspectionType: 'user', selectedUser, editingVariable: '@direction', editingValue: '10', setSelectedUserLiveState })
+            )
+        ).toBe(true);
 
         expect(updateRoomObjectUserLocation).toHaveBeenCalledOnce();
         expect(sent).toEqual([new WiredUserInspectMoveComposer(3, 5, 6, 2)]);
         expect(setSelectedUserLiveState).toHaveBeenCalledWith({ ...userState, direction: 2 });
     });
 
-    it('moves a floor furni to a new tile, with its altitude in the server\'s units', () => {
+    it("moves a floor furni to a new tile, with its altitude in the server's units", () => {
         const setSelectedFurniLiveState = vi.fn();
 
         expect(commitInspectionVariableEdit(edit({ editingVariable: '@position_x', editingValue: '8', setSelectedFurniLiveState }))).toBe(true);
@@ -102,7 +156,11 @@ describe('committing a value typed in the inspection tab', () => {
         expect(sent).toEqual([]);
 
         const bumpFurniInternalRevision = vi.fn();
-        expect(commitInspectionVariableEdit(edit({ editingVariable: '@gravity', editingValue: '0', selectedFurniRuntimeState: { itemId: 11, value: 1 }, bumpFurniInternalRevision }))).toBe(true);
+        expect(
+            commitInspectionVariableEdit(
+                edit({ editingVariable: '@gravity', editingValue: '0', selectedFurniRuntimeState: { itemId: 11, value: 1 }, bumpFurniInternalRevision })
+            )
+        ).toBe(true);
         expect(sent.pop()).toEqual(new WiredFurniRuntimeStateRequestComposer(11, 1, '@gravity', 0));
     });
 

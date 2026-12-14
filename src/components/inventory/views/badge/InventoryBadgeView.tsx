@@ -6,8 +6,8 @@ import {
     ensureBadgeLeaderboardLoaded,
     ensureCustomBadgeTexts,
     fetchCustomBadges,
-    getCachedBadgeRarityStat,
     GetConfigurationValue,
+    getCachedBadgeRarityStat,
     isCustomBadgeCode,
     LocalizeBadgeDescription,
     LocalizeBadgeName,
@@ -18,14 +18,14 @@ import {
     UnseenItemCategory
 } from '../../../../api';
 import { LayoutBadgeImageView } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { ToggleButton } from '../../../../common/ToggleButton';
 import { useInventoryBadges, useInventoryUnseenTracker, useNotificationActions } from '../../../../hooks';
-import { OctaneButton } from '../../../../layout';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { OctaneButton } from '../../../../layout';
 import { HandheldInventoryAction, HandheldInventorySelectionView } from '../HandheldInventorySelectionView';
 import { InventoryBadgeItemView } from './InventoryBadgeItemView';
-import { BaseButton } from '../../../../common/BaseButton';
-import { ToggleButton } from '../../../../common/ToggleButton';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const ActiveBadgeSlot: FC<{
     slotIndex: number;
@@ -246,7 +246,12 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
 
         const ownersText =
             rarityStat && rarityStat.ownerCount > 0 && rarityStat.ownerCount < 1000
-                ? localizeWithFallback('badge.owner_count', `${rarityStat.ownerCount.toLocaleString()} owners`, ['count'], [rarityStat.ownerCount.toLocaleString()])
+                ? localizeWithFallback(
+                      'badge.owner_count',
+                      `${rarityStat.ownerCount.toLocaleString()} owners`,
+                      ['count'],
+                      [rarityStat.ownerCount.toLocaleString()]
+                  )
                 : '';
         const hasDescription = !!description && description !== selectedBadgeCode;
 
@@ -273,7 +278,11 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
                         <ToggleButton className="octane-handheld-inv__chip" pressed={customFilter === 'all'} onPressedChange={() => setCustomFilter('all')}>
                             {`${localizeWithFallback('inventory.badges.tab.all', 'All')} (${baseCodes.length})`}
                         </ToggleButton>
-                        <ToggleButton className="octane-handheld-inv__chip" pressed={customFilter === 'custom'} onPressedChange={() => setCustomFilter('custom')}>
+                        <ToggleButton
+                            className="octane-handheld-inv__chip"
+                            pressed={customFilter === 'custom'}
+                            onPressedChange={() => setCustomFilter('custom')}
+                        >
                             {`${localizeWithFallback('inventory.badges.tab.custom', 'Custom')} (${customCount})`}
                         </ToggleButton>
                         <BaseButton className="octane-handheld-inv__chip is-create" onClick={() => CreateLinkEvent('badge-creator/show')}>

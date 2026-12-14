@@ -31,14 +31,12 @@ const liveOwners = new Set<number>();
 
 const currentSessionUserId = () => GetSessionDataManager().userId;
 
-const dropForeignSession = () =>
-{
+const dropForeignSession = () => {
     if (transaction && transaction.sessionUserId !== currentSessionUserId()) transaction = null;
 };
 
 /** The outstanding transaction when the reply is for it and `owner` is the window that asked. */
-const claimOwned = (owner: number, replyUserId: number): RemovalTransaction =>
-{
+const claimOwned = (owner: number, replyUserId: number): RemovalTransaction => {
     dropForeignSession();
 
     const request = transaction;
@@ -51,8 +49,7 @@ const claimOwned = (owner: number, replyUserId: number): RemovalTransaction =>
 };
 
 /** Retires the reply for a transaction whose window is gone. The request is discarded, never handed to another window. */
-const retireOrphaned = (replyUserId: number) =>
-{
+const retireOrphaned = (replyUserId: number) => {
     dropForeignSession();
 
     if (transaction && transaction.userId === replyUserId && !liveOwners.has(transaction.owner)) transaction = null;
@@ -74,32 +71,31 @@ export interface GroupMemberRemoval {
     epoch: number;
 }
 
-export const useGroupMemberRemoval = (): GroupMemberRemovalActions =>
-{
+export const useGroupMemberRemoval = (): GroupMemberRemovalActions => {
     // One id per window for as long as it is mounted.
     const [owner] = useState<number>(() => nextOwner++);
 
-    useEffect(() =>
-    {
+    useEffect(() => {
         liveOwners.add(owner);
 
-        return () =>
-        {
+        return () => {
             liveOwners.delete(owner);
         };
     }, [owner]);
 
-    const request = useCallback((groupId: number, userId: number) =>
-    {
-        dropForeignSession();
+    const request = useCallback(
+        (groupId: number, userId: number) => {
+            dropForeignSession();
 
-        if (transaction) return false;
+            if (transaction) return false;
 
-        transaction = { owner, groupId, userId, sessionUserId: currentSessionUserId(), epoch };
-        SendMessageComposer(new GroupConfirmRemoveMemberComposer(groupId, userId));
+            transaction = { owner, groupId, userId, sessionUserId: currentSessionUserId(), epoch };
+            SendMessageComposer(new GroupConfirmRemoveMemberComposer(groupId, userId));
 
-        return true;
-    }, [owner]);
+            return true;
+        },
+        [owner]
+    );
 
     const claimReply = useCallback((userId: number) => claimOwned(owner, userId), [owner]);
     const isCurrentSession = useCallback((removal: GroupMemberRemoval) => removal.sessionUserId === currentSessionUserId() && removal.epoch === epoch, []);
@@ -108,19 +104,16 @@ export const useGroupMemberRemoval = (): GroupMemberRemovalActions =>
 };
 
 /** Mounted once for the whole client: resolves a reply whose owning window has closed, so it can neither block nor leak to another window. */
-export const useGroupMemberRemovalSink = () =>
-{
+export const useGroupMemberRemovalSink = () => {
     // The server forgets the request with the socket: nothing is answered for it on the next connection.
-    useOctaneEvent(OctaneEventType.CONNECTION_STATE_CHANGED, () =>
-    {
+    useOctaneEvent(OctaneEventType.CONNECTION_STATE_CHANGED, () => {
         if (GetCommunication().connection.connectionState.authenticated) return;
 
         epoch++;
         transaction = null;
     });
 
-    useMessageEvent<GroupConfirmMemberRemoveEvent>(GroupConfirmMemberRemoveEvent, (event) =>
-    {
+    useMessageEvent<GroupConfirmMemberRemoveEvent>(GroupConfirmMemberRemoveEvent, (event) => {
         retireOrphaned(event.getParser().userId);
     });
 };

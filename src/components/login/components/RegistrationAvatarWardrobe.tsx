@@ -6,14 +6,14 @@ import headTabIcon from '../../../assets/images/wardrobe/head.png';
 import legsTabIcon from '../../../assets/images/wardrobe/legs.png';
 import torsoTabIcon from '../../../assets/images/wardrobe/torso.png';
 import { LayoutAvatarImageView } from '../../../common';
+import { BaseButton } from '../../../common/BaseButton';
+import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { TabBar, TabBarTab } from '../../../common/TabBar';
+import { ToggleButton } from '../../../common/ToggleButton';
+import { Hint } from '../../../common/Tooltip';
 import { InfiniteGrid } from '../../../layout';
 import { AvatarEditorIcon } from '../../avatar-editor/AvatarEditorIcon';
 import { t } from '../utils/i18n';
-import { TabBar, TabBarTab } from '../../../common/TabBar';
-import { BaseButton } from '../../../common/BaseButton';
-import { ToggleButton } from '../../../common/ToggleButton';
-import { Hint } from '../../../common/Tooltip';
-import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 
 type GenderKey = 'M' | 'F';
 type FigureSelection = Record<string, { partId: number; colors: number[] }>;
@@ -175,7 +175,11 @@ export const RegistrationAvatarWardrobe: FC<RegistrationAvatarWardrobeProps> = (
     return (
         <NativeTextTree>
             <div className="registration-avatar-wardrobe">
-                <TabBar className="registration-wardrobe-tabs" aria-label={t('nitro.login.register.wardrobe.categories', 'Clothing categories')} value={activeGroup.key}>
+                <TabBar
+                    className="registration-wardrobe-tabs"
+                    aria-label={t('nitro.login.register.wardrobe.categories', 'Clothing categories')}
+                    value={activeGroup.key}
+                >
                     {WARDROBE_GROUPS.map((group) => {
                         const active = group.key === activeGroup.key;
                         const label = t(group.labelKey, group.fallback);
@@ -201,20 +205,24 @@ export const RegistrationAvatarWardrobe: FC<RegistrationAvatarWardrobeProps> = (
                             <div className="registration-avatar-shadow" />
                         </div>
                         <div className="registration-wardrobe-rotation">
-                            <Hint content={t('nitro.login.register.wardrobe.rotate_left', 'Rotate left')}><BaseButton
-                                type="button"
-                                aria-label={t('nitro.login.register.wardrobe.rotate_left', 'Rotate left')}
-                                onClick={() => rotateAvatar(1)}
-                            >
-                                <AvatarEditorIcon icon="arrow-left" />
-                            </BaseButton></Hint>
-                            <Hint content={t('nitro.login.register.wardrobe.rotate_right', 'Rotate right')}><BaseButton
-                                type="button"
-                                aria-label={t('nitro.login.register.wardrobe.rotate_right', 'Rotate right')}
-                                onClick={() => rotateAvatar(-1)}
-                            >
-                                <AvatarEditorIcon icon="arrow-right" />
-                            </BaseButton></Hint>
+                            <Hint content={t('nitro.login.register.wardrobe.rotate_left', 'Rotate left')}>
+                                <BaseButton
+                                    type="button"
+                                    aria-label={t('nitro.login.register.wardrobe.rotate_left', 'Rotate left')}
+                                    onClick={() => rotateAvatar(1)}
+                                >
+                                    <AvatarEditorIcon icon="arrow-left" />
+                                </BaseButton>
+                            </Hint>
+                            <Hint content={t('nitro.login.register.wardrobe.rotate_right', 'Rotate right')}>
+                                <BaseButton
+                                    type="button"
+                                    aria-label={t('nitro.login.register.wardrobe.rotate_right', 'Rotate right')}
+                                    onClick={() => rotateAvatar(-1)}
+                                >
+                                    <AvatarEditorIcon icon="arrow-right" />
+                                </BaseButton>
+                            </Hint>
                         </div>
                     </div>
 
@@ -274,7 +282,8 @@ export const RegistrationAvatarWardrobe: FC<RegistrationAvatarWardrobeProps> = (
                                     type="button"
                                     className={color.id === selectedColor ? 'active' : ''}
                                     style={{ backgroundColor: color.hex }}
-                                    aria-label={`${t('nitro.login.register.wardrobe.color', 'Color')} ${color.id}`} pressed={color.id === selectedColor}
+                                    aria-label={`${t('nitro.login.register.wardrobe.color', 'Color')} ${color.id}`}
+                                    pressed={color.id === selectedColor}
                                     disabled={selectedPart < 0}
                                     onClick={() => onSelectColor(activeSetType, color.id)}
                                 />

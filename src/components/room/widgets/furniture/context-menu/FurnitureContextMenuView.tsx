@@ -165,7 +165,10 @@ export const FurnitureContextMenuView: FC<{}> = (props) => {
                         )}
                         {mode === GROUP_FURNITURE && groupData && (
                             <>
-                                <ContextMenuHeaderView className="cursor-pointer octane-context-menu-header--group" onClick={() => GetGroupInformation(groupData.guildId)}>
+                                <ContextMenuHeaderView
+                                    className="cursor-pointer octane-context-menu-header--group"
+                                    onClick={() => GetGroupInformation(groupData.guildId)}
+                                >
                                     <span>{groupData.guildName}</span>
                                 </ContextMenuHeaderView>
                                 <div className="air-avatar-menu-buttons">

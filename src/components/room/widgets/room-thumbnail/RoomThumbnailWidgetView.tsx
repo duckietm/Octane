@@ -46,9 +46,9 @@ export const RoomThumbnailWidgetView: FC<{}> = (props) => {
         if (isSaving) return;
 
         // camera.render.mode "server": AIR RoomThumbnailCameraWidget sends the thumbnail scene at capture.
-        const thumbnailMessage = (GetCameraRenderMode() === 'server') ? CaptureCameraRenderMessage(frame, roomBackgroundColor, true) : null;
+        const thumbnailMessage = GetCameraRenderMode() === 'server' ? CaptureCameraRenderMessage(frame, roomBackgroundColor, true) : null;
 
-        if ((GetCameraRenderMode() === 'server') && !thumbnailMessage) {
+        if (GetCameraRenderMode() === 'server' && !thumbnailMessage) {
             texture?.destroy?.(true);
             simpleAlert(LocalizeText('camera.alert.too_much_stuff'));
             return;

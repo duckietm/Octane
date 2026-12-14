@@ -146,7 +146,7 @@ describe('reward track wired actions', () => {
         expect((screen.getByLabelText('task') as HTMLInputElement).value).toBe('games-2');
     });
 
-    it('keeps ids to what AIR\'s boxes accept', () => {
+    it("keeps ids to what AIR's boxes accept", () => {
         expect(normalizeRewardTrackId('a.b-c_d')).toBe('abc_d');
         expect(normalizeRewardTrackId('a\tb:c d\u00e9')).toBe('abcd');
         expect(normalizeRewardTrackId('x'.repeat(120))).toHaveLength(100);

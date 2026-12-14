@@ -1,6 +1,13 @@
 import { GetRecyclerPrizesMessageComposer, RecyclerPrizeLevel, RecyclerPrizesMessageEvent } from '@octane/renderer';
 import { FC, useEffect, useState } from 'react';
-import { GetFurnitureData, GetImageIconUrlForProduct, GetProductDataForLocalization, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../../../api';
+import {
+    GetFurnitureData,
+    GetImageIconUrlForProduct,
+    GetProductDataForLocalization,
+    LocalizeText,
+    localizeWithFallback,
+    SendMessageComposer
+} from '../../../../../../api';
 import { LayoutFurniImageView } from '../../../../../../common';
 import { BaseButton } from '../../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../../common/native-text/NativeTextTree';

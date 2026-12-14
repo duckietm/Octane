@@ -8,7 +8,9 @@ const view = readFileSync(join(process.cwd(), 'src/components/rare-values/RareVa
 describe('rare values text (AIR conventions, no AIR layout)', () => {
     it('is regular Ubuntu at 12 px', () => {
         expect(css).toMatch(/\.octane-rare-values-window \{[^}]*HabboAirUbuntu[^}]*font-size: 12px/);
-        expect(css).toMatch(/@layer base \{\s*\.octane-rare-values-window :where\(\*\):not\(svg, svg \*\) \{[^}]*HabboAirUbuntu, UbuntuRegular, sans-serif !important/);
+        expect(css).toMatch(
+            /@layer base \{\s*\.octane-rare-values-window :where\(\*\):not\(svg, svg \*\) \{[^}]*HabboAirUbuntu, UbuntuRegular, sans-serif !important/
+        );
         expect(view).toContain("import '../../css/rare-values/RareValuesAirText.css'");
         expect(view).toContain('octane-rare-values-window');
     });

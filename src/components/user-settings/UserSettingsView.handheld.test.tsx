@@ -10,7 +10,8 @@ const mocks = vi.hoisted(() => ({
     trackers: [] as { eventUrlPrefix: string; linkReceived: (url: string) => void }[],
     createLinkEvent: vi.fn(),
     send: vi.fn(),
-    setAvatarClickThrough: vi.fn()
+    setAvatarClickThrough: vi.fn(),
+    setRoomWheelZoom: vi.fn()
 }));
 
 vi.mock('@octane/renderer', async (importOriginal) => {
@@ -73,6 +74,7 @@ vi.mock('../../api', async (importOriginal) => ({
 
 vi.mock('../../hooks', () => ({
     useAvatarClickThrough: () => [false, mocks.setAvatarClickThrough],
+    useRoomWheelZoom: () => [false, mocks.setRoomWheelZoom],
     useCatalogDisplayPreferences: () => ({ density: 'standard', setDensity: () => undefined, showTilePrices: true, setShowTilePrices: () => undefined }),
     useCatalogPlaceMultipleItems: () => [false, () => undefined],
     useCatalogSkipPurchaseConfirmation: () => [false, () => undefined],
@@ -225,5 +227,19 @@ describe('UserSettingsView on the desktop', () => {
         fireEvent.click(box);
 
         expect(mocks.setAvatarClickThrough).toHaveBeenCalledWith(true);
+    });
+
+    it('offers zooming the room with the mouse wheel, off by default', () => {
+        openSettings();
+
+        fireEvent.click(screen.getByText('Other settings'));
+
+        const box = screen.getByRole('checkbox', { name: 'Zoom the room with the mouse wheel' });
+
+        expect(box.getAttribute('aria-checked')).toBe('false');
+
+        fireEvent.click(box);
+
+        expect(mocks.setRoomWheelZoom).toHaveBeenCalledWith(true);
     });
 });

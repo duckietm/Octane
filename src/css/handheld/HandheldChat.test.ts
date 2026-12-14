@@ -31,7 +31,12 @@ describe('phone chat composer stylesheet', () => {
         const imports = [...read('src/index.tsx').matchAll(/import '([^']+\.css)'/g)].map((match) => match[1]);
         const sheet = imports.indexOf('./css/handheld/HandheldChat.css');
 
-        for (const earlier of ['./css/room/RoomWidgets.css', './css/chat/ChatInputHabbiconSelectorView.css', './css/chat/ChatInputMentionSelectorView.css', './css/handheld/HandheldHud.css']) {
+        for (const earlier of [
+            './css/room/RoomWidgets.css',
+            './css/chat/ChatInputHabbiconSelectorView.css',
+            './css/chat/ChatInputMentionSelectorView.css',
+            './css/handheld/HandheldHud.css'
+        ]) {
             expect(imports.indexOf(earlier), earlier).toBeGreaterThanOrEqual(0);
             expect(sheet).toBeGreaterThan(imports.indexOf(earlier));
         }

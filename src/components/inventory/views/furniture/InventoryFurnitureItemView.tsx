@@ -1,9 +1,9 @@
 import { MouseEventType } from '@octane/renderer';
 import { FC, MouseEvent, useState } from 'react';
-import { attemptItemPlacement, getWiredChestOverlayColor, GroupItem } from '../../../../api';
+import { attemptItemPlacement, GroupItem, getWiredChestOverlayColor } from '../../../../api';
 import { LayoutLimitedEditionStyledNumberView } from '../../../../common';
-import { classNames, InfiniteGrid } from '../../../../layout';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { classNames, InfiniteGrid } from '../../../../layout';
 import { useRecyclerSessionStore } from '../../../../state/recyclerSessionStore';
 
 export const InventoryFurnitureItemView: FC<{
@@ -61,11 +61,9 @@ export const InventoryFurnitureItemView: FC<{
                 onMouseUp={onMouseEvent}
             >
                 {showRecyclable && <div aria-hidden className="octane-inventory-thumb-recyclable" />}
-                {chestColor && <div aria-hidden className={`octane-inventory-thumb-chest-background is-${ chestColor }`} />}
+                {chestColor && <div aria-hidden className={`octane-inventory-thumb-chest-background is-${chestColor}`} />}
                 {groupItem.stuffData.uniqueNumber <= 0 && (
-                    <div className="octane-inventory-thumb-image">
-                        {groupItem.iconUrl && <img src={groupItem.iconUrl} alt="" draggable={false} />}
-                    </div>
+                    <div className="octane-inventory-thumb-image">{groupItem.iconUrl && <img src={groupItem.iconUrl} alt="" draggable={false} />}</div>
                 )}
                 {rarityLevel >= 0 && (
                     <div aria-hidden className="octane-inventory-thumb-rarity">
@@ -75,7 +73,7 @@ export const InventoryFurnitureItemView: FC<{
                     </div>
                 )}
                 {chestColor && (
-                    <div aria-hidden className={`octane-inventory-thumb-chest is-${ chestColor }`}>
+                    <div aria-hidden className={`octane-inventory-thumb-chest is-${chestColor}`}>
                         <div className="octane-inventory-thumb-chest-count">
                             <LayoutLimitedEditionStyledNumberView value={Math.max(0, groupItem.stuffData.contentsCount ?? 0)} />
                         </div>

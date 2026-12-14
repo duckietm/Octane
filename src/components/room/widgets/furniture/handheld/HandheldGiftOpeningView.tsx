@@ -60,16 +60,16 @@ export const HandheldGiftOpeningView: FC<HandheldGiftOpeningViewProps> = (props)
             <HandheldFurniCard
                 actions={
                     accountReward ? null : (
-                    <>
-                        {placedInRoom && (
-                            <HandheldFurniButton onClick={onKeepInInventory ?? undefined}>
-                                {LocalizeText('widget.furni.present.put_in_inventory')}
+                        <>
+                            {placedInRoom && (
+                                <HandheldFurniButton onClick={onKeepInInventory ?? undefined}>
+                                    {LocalizeText('widget.furni.present.put_in_inventory')}
+                                </HandheldFurniButton>
+                            )}
+                            <HandheldFurniButton tone="primary" onClick={onPlace}>
+                                {LocalizeText(placedInRoom ? 'widget.furni.present.keep_in_room' : 'widget.furni.present.place_in_room')}
                             </HandheldFurniButton>
-                        )}
-                        <HandheldFurniButton tone="primary" onClick={onPlace}>
-                            {LocalizeText(placedInRoom ? 'widget.furni.present.keep_in_room' : 'widget.furni.present.place_in_room')}
-                        </HandheldFurniButton>
-                    </>
+                        </>
                     )
                 }
                 className="octane-handheld-fd-gift is-opened"
@@ -77,7 +77,9 @@ export const HandheldGiftOpeningView: FC<HandheldGiftOpeningViewProps> = (props)
                 title={title}
                 onClose={onClose}
             >
-                <HandheldFurniHero reveal>{icon ?? (imageUrl && <LayoutImage className="octane-handheld-fd__hero-image" imageUrl={imageUrl} />)}</HandheldFurniHero>
+                <HandheldFurniHero reveal>
+                    {icon ?? (imageUrl && <LayoutImage className="octane-handheld-fd__hero-image" imageUrl={imageUrl} />)}
+                </HandheldFurniHero>
                 <p className="octane-handheld-fd__text is-centred">{LocalizeText('widget.furni.present.message_opened')}</p>
                 <p className="octane-handheld-fd__headline is-centred">{text}</p>
                 {giveBack && (

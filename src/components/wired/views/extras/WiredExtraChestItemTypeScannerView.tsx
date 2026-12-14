@@ -1,6 +1,8 @@
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LocalizeText, WiredFurniType, WiredSelectionVisualizer } from '../../../../api';
 import { Text } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
 import { FURNI_SOURCES, sortWiredSourceOptions, WiredSourceOption } from '../WiredSourcesSelector';
@@ -9,8 +11,6 @@ import { toWiredVariableId } from '../WiredVariableIds';
 import { WiredVariablePicker } from '../WiredVariablePicker';
 import { buildWiredVariablePickerEntries, getCustomVariableItemId, IWiredVariablePickerEntry } from '../WiredVariablePickerData';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
-import { Radio } from '../../../../common/Radio';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const SOURCE_SELECTED = 100;
 const SOURCE_SECONDARY_SELECTED = 101;
@@ -54,17 +54,17 @@ export const isChestScannerVariableCandidate = (definition: IScannerVariableCand
  * variable as the first variable id; furni slot 0 the item types (first picks), slot 1 the chests (second picks).
  */
 export const WiredExtraChestItemTypeScannerView: FC<{}> = () => {
-    const { trigger = null, furniIds = [], setFurniIds, setFurniIds2, setIntParams, setStringParam, setVariableIds, setSourceTypes, setAllowsFurni } = useWired(
-        'trigger',
-        'furniIds',
-        'setFurniIds',
-        'setFurniIds2',
-        'setIntParams',
-        'setStringParam',
-        'setVariableIds',
-        'setSourceTypes',
-        'setAllowsFurni'
-    );
+    const {
+        trigger = null,
+        furniIds = [],
+        setFurniIds,
+        setFurniIds2,
+        setIntParams,
+        setStringParam,
+        setVariableIds,
+        setSourceTypes,
+        setAllowsFurni
+    } = useWired('trigger', 'furniIds', 'setFurniIds', 'setFurniIds2', 'setIntParams', 'setStringParam', 'setVariableIds', 'setSourceTypes', 'setAllowsFurni');
     const { contextVariableDefinitions = [] } = useWiredTools('contextVariableDefinitions');
     const [variableToken, setVariableToken] = useState('');
     const [mode, setMode] = useState(0);
@@ -234,7 +234,9 @@ export const WiredExtraChestItemTypeScannerView: FC<{}> = () => {
                 }
             >
                 <div className="flex flex-col gap-2">
-                    <Text small className="whitespace-pre-line">{LocalizeText('wiredfurni.params.chest_item_type_scanner.info').replace(/\\n/g, '\n')}</Text>
+                    <Text small className="whitespace-pre-line">
+                        {LocalizeText('wiredfurni.params.chest_item_type_scanner.info').replace(/\\n/g, '\n')}
+                    </Text>
                     <div className="flex flex-col gap-1">
                         <Text>{LocalizeText('wiredfurni.params.variables.variable_selection')}</Text>
                         <WiredVariablePicker
@@ -251,7 +253,7 @@ export const WiredExtraChestItemTypeScannerView: FC<{}> = () => {
                         <div className="flex flex-col gap-1 pt-1">
                             {SCAN_MODES.map((value) => (
                                 <label key={value} className="flex items-center gap-1">
-                                    <Radio name="chestItemTypeScannerMode" checked={mode === value} onCheckedChange={ () => setMode(value) } />
+                                    <Radio name="chestItemTypeScannerMode" checked={mode === value} onCheckedChange={() => setMode(value)} />
                                     <Text>{LocalizeText(`wiredfurni.params.chest_item_type_scanner.${value}`)}</Text>
                                 </label>
                             ))}

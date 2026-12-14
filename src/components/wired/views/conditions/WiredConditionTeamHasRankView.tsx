@@ -1,13 +1,13 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 import { WiredConditionQuantifierSection } from './WiredConditionQuantifierSection';
-import { Radio } from '../../../../common/Radio';
-import { BaseButton } from '../../../../common/BaseButton';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const TEAM_OPTIONS = [0, 1, 2, 3, 4];
 const PLACEMENT_OPTIONS = [1, 2, 3, 4];
@@ -78,7 +78,12 @@ export const WiredConditionTeamHasRankView: FC<{}> = () => {
                     {PLACEMENT_OPTIONS.map((value) => {
                         return (
                             <div key={value} className="flex items-center gap-1">
-                                <Radio checked={placement === value} id={`teamRankPlacement${value}`} name="teamRankPlacement" onCheckedChange={() => setPlacement(value)} />
+                                <Radio
+                                    checked={placement === value}
+                                    id={`teamRankPlacement${value}`}
+                                    name="teamRankPlacement"
+                                    onCheckedChange={() => setPlacement(value)}
+                                />
                                 <Text>{LocalizeText(`wiredfurni.params.placement.${value}`)}</Text>
                             </div>
                         );

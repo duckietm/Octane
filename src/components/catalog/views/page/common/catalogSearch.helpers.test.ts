@@ -44,7 +44,10 @@ const node = (pageId: number, pageName: string, parent: ICatalogNode, visible = 
 const nameOnly = (item: any) => [item.name];
 
 /** Every offer id sold on page 7, except the ones given. */
-const soldOnPage = (page: ICatalogNode, unsold: number[] = []) => (offerId: number) => (unsold.includes(offerId) ? null : [page]);
+const soldOnPage =
+    (page: ICatalogNode, unsold: number[] = []) =>
+    (offerId: number) =>
+        unsold.includes(offerId) ? null : [page];
 
 describe('catalog search input (AIR HabboCatalog.onSearchInputEvent)', () => {
     it('uses the AIR threshold, timer and result limit', () => {
@@ -71,7 +74,8 @@ describe('findCatalogSearchMatches (AIR HabboCatalog.performSearch)', () => {
 
     it('matches the search terms case-insensitively, not the description or class name', () => {
         const source = [furniture(), furniture({ id: 2, name: 'Lampada', className: 'mood_lamp', purchaseOfferId: 43 })];
-        const ids = (query: string) => findCatalogSearchMatches(source, query, CatalogType.NORMAL, soldOnPage(page), nameOnly).offers.map((o) => o.furniture.id);
+        const ids = (query: string) =>
+            findCatalogSearchMatches(source, query, CatalogType.NORMAL, soldOnPage(page), nameOnly).offers.map((o) => o.furniture.id);
 
         expect(ids('SEDIA')).toEqual([1]);
         expect(ids('comoda')).toEqual([]);

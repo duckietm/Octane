@@ -1,7 +1,14 @@
 import { FurnitureType, IWiredContractItemType } from '@octane/renderer';
 import { FC, useState } from 'react';
 import { LocalizeText } from '../../../../api';
-import { IWiredContractCandidate, WIRED_CONTRACT_COIN, WIRED_CONTRACT_FURNI, WIRED_CONTRACT_MAX_COINS, WIRED_CONTRACT_SEARCH_MAX, wiredContractItemKey } from '../../../../api/wired/WiredContract';
+import {
+    IWiredContractCandidate,
+    WIRED_CONTRACT_COIN,
+    WIRED_CONTRACT_FURNI,
+    WIRED_CONTRACT_MAX_COINS,
+    WIRED_CONTRACT_SEARCH_MAX,
+    wiredContractItemKey
+} from '../../../../api/wired/WiredContract';
 import { LayoutFurniIconImageView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NumberInput } from '../../../../common/NumberInput';
@@ -43,7 +50,14 @@ export const HandheldWiredContractElementEditorView: FC<HandheldWiredContractEle
     const selectedKey = wiredContractItemKey(selected);
 
     return (
-        <HandheldContractSheet className="is-element" saveDisabled={!canWrite} title={title} uniqueKey="wired-contract-element" onClose={props.onClose} onSave={props.onSave}>
+        <HandheldContractSheet
+            className="is-element"
+            saveDisabled={!canWrite}
+            title={title}
+            uniqueKey="wired-contract-element"
+            onClose={props.onClose}
+            onSave={props.onSave}
+        >
             <fieldset className="octane-handheld-staff-contract__editable" disabled={!canWrite}>
                 <div className="octane-handheld-staff-contract__element-top">
                     <HandheldContractSection title={LocalizeText('wiredcontracts.element.type')}>
@@ -69,7 +83,11 @@ export const HandheldWiredContractElementEditorView: FC<HandheldWiredContractEle
                     headerOption={
                         selected && (
                             <span className="octane-handheld-staff-contract__selected-icon">
-                                <LayoutFurniIconImageView extraData={selected.legacyPosterId} productClassId={selected.typeId} productType={selected.isWallItem ? FurnitureType.WALL : FurnitureType.FLOOR} />
+                                <LayoutFurniIconImageView
+                                    extraData={selected.legacyPosterId}
+                                    productClassId={selected.typeId}
+                                    productType={selected.isWallItem ? FurnitureType.WALL : FurnitureType.FLOOR}
+                                />
                             </span>
                         )
                     }
@@ -122,14 +140,20 @@ export const HandheldWiredContractElementEditorView: FC<HandheldWiredContractEle
                                         <span className="octane-handheld-staff-contract__item-name">{candidate.name}</span>
                                         <span className="octane-handheld-staff-contract__item-meta">
                                             <code>{candidate.code}</code>
-                                            <span>{LocalizeText(candidate.itemType.isWallItem ? 'inventory.filter.placement.wall' : 'inventory.filter.placement.floor')}</span>
+                                            <span>
+                                                {LocalizeText(
+                                                    candidate.itemType.isWallItem ? 'inventory.filter.placement.wall' : 'inventory.filter.placement.floor'
+                                                )}
+                                            </span>
                                         </span>
                                     </BaseButton>
                                 );
                             })}
                         </div>
                     </div>
-                    <div className="octane-handheld-staff-contract__count">{LocalizeText('wiredcontracts.element.show_count', ['amount'], [String(filtered.length)])}</div>
+                    <div className="octane-handheld-staff-contract__count">
+                        {LocalizeText('wiredcontracts.element.show_count', ['amount'], [String(filtered.length)])}
+                    </div>
                 </HandheldContractSection>
             </fieldset>
         </HandheldContractSheet>

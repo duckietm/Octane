@@ -224,7 +224,8 @@ export class RewardTrackAnimatedColor {
         }
 
         const progress = Math.max(0, (time - this._startTime) / this._durationMs);
-        const channel = (shift: number) => Math.round(((this._source >> shift) & 255) + (((this._target >> shift) & 255) - ((this._source >> shift) & 255)) * progress);
+        const channel = (shift: number) =>
+            Math.round(((this._source >> shift) & 255) + (((this._target >> shift) & 255) - ((this._source >> shift) & 255)) * progress);
 
         this._value = (channel(16) << 16) | (channel(8) << 8) | channel(0);
 

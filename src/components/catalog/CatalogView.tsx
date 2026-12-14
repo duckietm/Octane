@@ -296,7 +296,12 @@ const CatalogViewInner: FC<{}> = () => {
                     )}
                     <div className={`octane-catalog-standard-header ${isBuilder ? 'is-builder' : ''}`}>
                         {isBuilder && isMod && (
-                            <ToggleButton aria-label={localizeWithFallback('octane.catalog.admin', 'Admin')} className="octane-catalog-builder-admin-toggle" pressed={adminMode} onPressedChange={setAdminMode}>
+                            <ToggleButton
+                                aria-label={localizeWithFallback('octane.catalog.admin', 'Admin')}
+                                className="octane-catalog-builder-admin-toggle"
+                                pressed={adminMode}
+                                onPressedChange={setAdminMode}
+                            >
                                 {adminToggle}
                             </ToggleButton>
                         )}
@@ -350,7 +355,9 @@ const CatalogViewInner: FC<{}> = () => {
                                         <CatalogSearchView />
                                     </div>
                                     <div className="octane-catalog-navigation-shell">
-                                        {(searchResult || activeNodes?.length > 0) && <CatalogNavigationView node={activeNodes?.[0] ?? null} catalogType={currentType} />}
+                                        {(searchResult || activeNodes?.length > 0) && (
+                                            <CatalogNavigationView node={activeNodes?.[0] ?? null} catalogType={currentType} />
+                                        )}
                                     </div>
                                 </div>
                             )}

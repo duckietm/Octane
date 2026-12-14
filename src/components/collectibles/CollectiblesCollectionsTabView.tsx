@@ -1,8 +1,10 @@
 import { CollectibleCollectionData, CollectibleProductData } from '@octane/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { FriendlyTime, LocalizeText, localizeWithFallback, SanitizeHtml } from '../../api';
+import checkmarkIcon from '../../assets/images/collectibles/icon_checkmark_small.png';
 import { Select } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../common/ToggleButton';
 import {
     bonusTimer,
@@ -16,11 +18,9 @@ import {
     toHexColor
 } from '../../hooks/collectibles/collectibles.helpers';
 import { getCollectibleProductName, useCollectibles } from '../../hooks/collectibles/useCollectibles';
-import checkmarkIcon from '../../assets/images/collectibles/icon_checkmark_small.png';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { CollectibleProductImageView } from './CollectibleProductImageView';
 import { CollectiblesLoadingView } from './CollectiblesLoadingView';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldCollectiblesCollectionsView, HandheldCollectiblesCollectionView } from './HandheldCollectiblesCollectionsView';
 
 const html = (key: string, fallback: string, parameters: string[], replacements: string[]) =>
@@ -99,7 +99,12 @@ const CollectionDetailView: FC<{ collection: CollectibleCollectionData; onBack?:
                             <div className="octane-collectibles-preview-info">
                                 <div>
                                     <span>{localizeWithFallback('collectibles.item.type', 'Type')}</span>
-                                    <span>{localizeWithFallback(productTypeKey(selectedItem.productTypeId), PRODUCT_TYPE_FALLBACKS[productTypeKey(selectedItem.productTypeId)] ?? '')}</span>
+                                    <span>
+                                        {localizeWithFallback(
+                                            productTypeKey(selectedItem.productTypeId),
+                                            PRODUCT_TYPE_FALLBACKS[productTypeKey(selectedItem.productTypeId)] ?? ''
+                                        )}
+                                    </span>
                                 </div>
                                 <div>
                                     <span>{localizeWithFallback('collectibles.item.rarity', 'Rarity')}</span>
@@ -115,7 +120,9 @@ const CollectionDetailView: FC<{ collection: CollectibleCollectionData; onBack?:
                                     dangerouslySetInnerHTML={{
                                         __html: html(
                                             selectedItem.amount > 0 ? 'collectibles.preview.product.complete' : 'collectibles.preview.product.incomplete',
-                                            selectedItem.amount > 0 ? 'You earned <b>%amount%</b> XP with this item!' : 'Collect this item to get <b>%amount%</b> XP',
+                                            selectedItem.amount > 0
+                                                ? 'You earned <b>%amount%</b> XP with this item!'
+                                                : 'Collect this item to get <b>%amount%</b> XP',
                                             ['amount'],
                                             [`<font color="#FFC800">${selectedItem.score}</font>`]
                                         )
@@ -159,10 +166,12 @@ const CollectionDetailView: FC<{ collection: CollectibleCollectionData; onBack?:
                         <div className="octane-collectibles-collection-progress">
                             <span
                                 dangerouslySetInnerHTML={{
-                                    __html: html('collectibles.preview.score', 'My current XP for this set: <b>%progress% / %goal%</b>', ['progress', 'goal'], [
-                                        `<font color="#00FF12">${collection.score}</font>`,
-                                        `${collection.goal}`
-                                    ])
+                                    __html: html(
+                                        'collectibles.preview.score',
+                                        'My current XP for this set: <b>%progress% / %goal%</b>',
+                                        ['progress', 'goal'],
+                                        [`<font color="#00FF12">${collection.score}</font>`, `${collection.goal}`]
+                                    )
                                 }}
                             />
                             <div className="octane-collectibles-preview-bar">
@@ -170,7 +179,9 @@ const CollectionDetailView: FC<{ collection: CollectibleCollectionData; onBack?:
                                     dangerouslySetInnerHTML={{
                                         __html: html(
                                             complete ? 'collectibles.preview.reward_collected' : 'collectibles.preview.reward',
-                                            complete ? 'You get an extra <b>%amount%</b> XP boost for this complete set!' : 'Complete the set for an extra <b>%amount%</b> XP',
+                                            complete
+                                                ? 'You get an extra <b>%amount%</b> XP boost for this complete set!'
+                                                : 'Complete the set for an extra <b>%amount%</b> XP',
                                             ['amount'],
                                             [`<font color="#FFC800">${collection.completionXp}</font>`]
                                         )
@@ -271,9 +282,15 @@ export const CollectiblesCollectionsTabView: FC = () => {
                                     pressed={selected?.collectionId === collection.collectionId}
                                     onClick={() => setSelectedId(collection.collectionId)}
                                 >
-                                    <span className="octane-collectibles-navigation-hint" style={{ backgroundColor: toHexColor(collectionProgressColor(owned, total)) }} />
+                                    <span
+                                        className="octane-collectibles-navigation-hint"
+                                        style={{ backgroundColor: toHexColor(collectionProgressColor(owned, total)) }}
+                                    />
                                     <span className="octane-collectibles-navigation-title">{collectionTitle(collection)}</span>
-                                    <span className="octane-collectibles-progress-pill" style={{ backgroundColor: toHexColor(collectionProgressColor(owned, total)) }}>
+                                    <span
+                                        className="octane-collectibles-progress-pill"
+                                        style={{ backgroundColor: toHexColor(collectionProgressColor(owned, total)) }}
+                                    >
                                         {`${total ? Math.floor((owned * 100) / total) : 0}%`}
                                     </span>
                                 </ToggleButton>
@@ -281,7 +298,11 @@ export const CollectiblesCollectionsTabView: FC = () => {
                         })}
                     </div>
                 </div>
-                {selected ? <CollectionDetailView collection={selected} /> : <div className="octane-collectibles-empty">{localizeWithFallback('collectibles.collections.empty', 'There are no collections yet.')}</div>}
+                {selected ? (
+                    <CollectionDetailView collection={selected} />
+                ) : (
+                    <div className="octane-collectibles-empty">{localizeWithFallback('collectibles.collections.empty', 'There are no collections yet.')}</div>
+                )}
             </div>
         </NativeTextTree>
     );

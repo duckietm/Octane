@@ -42,3 +42,13 @@ export const getPendingPasswordResetToken = (): string | null => pendingToken;
 export const clearPendingPasswordResetToken = (): void => {
     pendingToken = null;
 };
+
+/** What a server without the `reset_link_invalid` code says for a token that is unknown, used or expired. */
+const DEAD_LINK_MESSAGE = 'This reset link is invalid or has expired. Request a new one.';
+
+/**
+ * Whether a refused reset says the token itself is dead, rather than that the new password was not accepted: only
+ * then is the token dropped, and the player asked to request a new mail.
+ */
+export const isDeadPasswordResetLink = (payload: Record<string, unknown>): boolean =>
+    payload.code === 'reset_link_invalid' || payload.error === DEAD_LINK_MESSAGE;

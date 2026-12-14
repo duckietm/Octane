@@ -61,9 +61,8 @@ const onlyRoom = (state: RaidProtectionState, roomId: number): Partial<RaidProte
 export const useRaidProtectionStore = createOctaneStore<RaidProtectionState & RaidProtectionActions>()((set, get) => ({
     ...INITIAL,
 
-    receiveCapability: (roomId, canManage) =>
-    {
-        if(roomId <= 0) return;
+    receiveCapability: (roomId, canManage) => {
+        if (roomId <= 0) return;
 
         const state = get();
         const next = { ...state, ...onlyRoom(state, roomId) };
@@ -71,25 +70,22 @@ export const useRaidProtectionStore = createOctaneStore<RaidProtectionState & Ra
         set(canManage ? { ...onlyRoom(state, roomId), manageableRoomId: roomId } : cleared(next, roomId));
     },
 
-    request: (roomId, isCurrentRoom) =>
-    {
+    request: (roomId, isCurrentRoom) => {
         const state = get();
 
-        if(!isCurrentRoom || state.manageableRoomId !== roomId || state.requestedRoomId === roomId) return false;
+        if (!isCurrentRoom || state.manageableRoomId !== roomId || state.requestedRoomId === roomId) return false;
 
         set({ requestedRoomId: roomId, visibleRoomId: 0 });
 
         return true;
     },
 
-    receiveSettings: (settings, isCurrentRoom) =>
-    {
+    receiveSettings: (settings, isCurrentRoom) => {
         const state = get();
 
-        if(!isCurrentRoom || state.manageableRoomId !== settings.roomId) return;
+        if (!isCurrentRoom || state.manageableRoomId !== settings.roomId) return;
 
-        if(state.requestedRoomId === settings.roomId)
-        {
+        if (state.requestedRoomId === settings.roomId) {
             set({ settings, requestedRoomId: 0, visibleRoomId: settings.roomId });
 
             return;
@@ -98,11 +94,10 @@ export const useRaidProtectionStore = createOctaneStore<RaidProtectionState & Ra
         set({ settings });
     },
 
-    receiveSaveResult: (resultCode, settings, isCurrentRoom) =>
-    {
+    receiveSaveResult: (resultCode, settings, isCurrentRoom) => {
         const state = get();
 
-        if(settings.roomId !== state.savingRoomId || !isCurrentRoom || state.manageableRoomId !== settings.roomId) return false;
+        if (settings.roomId !== state.savingRoomId || !isCurrentRoom || state.manageableRoomId !== settings.roomId) return false;
 
         // AIR closes the window on a successful save; a refused one stays open with the settings in force.
         const closes = resultCode === 0 && state.visibleRoomId === settings.roomId;

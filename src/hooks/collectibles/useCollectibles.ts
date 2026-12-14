@@ -9,12 +9,12 @@ import {
     CollectibleEmeraldBalanceEvent,
     CollectibleInventoryItemData,
     CollectibleMintableData,
+    CollectibleMintablesEvent,
     CollectibleMintingEnabledEvent,
     CollectibleMintResultEvent,
     CollectibleMintTokenOfferData,
     CollectibleMintTokenOffersEvent,
     CollectibleMintTokensEvent,
-    CollectibleMintablesEvent,
     CollectibleProductData,
     CollectiblePurchaseResultEvent,
     CollectibleRewardBoxOpenedEvent,
@@ -24,20 +24,20 @@ import {
     CollectibleShopOfferData,
     CollectibleShopOffersEvent,
     CollectibleSilverBalanceEvent,
+    CollectiblesInventoryEvent,
+    CollectiblesInventoryUpdateEvent,
     CollectibleTransferFeeEvent,
     CollectibleTransferResultEvent,
     CollectibleWalletsEvent,
-    CollectiblesInventoryEvent,
-    CollectiblesInventoryUpdateEvent,
     CollectionBonusClaimResultEvent,
     CollectionRewardClaimResultEvent,
     CollectorScoreEvent,
     GetCollectibleCollectionsComposer,
     GetCollectibleRewardClaimsComposer,
     GetCollectibleShopComposer,
+    GetCollectiblesInventoryComposer,
     GetCollectibleTransferFeeComposer,
     GetCollectibleWalletsComposer,
-    GetCollectiblesInventoryComposer,
     GetMintableItemsComposer,
     GetMintingEnabledComposer,
     GetMintTokenOffersComposer,
@@ -58,10 +58,10 @@ import {
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import { GetConfigurationValue, IsOwnerOfFurniture, LocalizeBadgeName, localizeWithFallback, NotificationBubbleType, SendMessageComposer } from '../../api';
+import curatorStampLarge from '../../assets/images/collectibles/collectables_icon_curator_stamp_large.png';
 import { useMessageEvent, useOctaneEvent } from '../events';
 import { useNotificationActions } from '../notification';
-import { applyCollectiblesUpdate, COLLECTIBLES_LINK_PREFIX, collectibleProductName, CollectiblesTab, PendingClaims, rarityColor } from './collectibles.helpers';
-import curatorStampLarge from '../../assets/images/collectibles/collectables_icon_curator_stamp_large.png';
+import { applyCollectiblesUpdate, COLLECTIBLES_LINK_PREFIX, CollectiblesTab, collectibleProductName, PendingClaims, rarityColor } from './collectibles.helpers';
 
 /** Whether the hotel runs collectibles (`collectibles.enabled`, the server needs `hotel.collectibles.enabled`). */
 export const isCollectiblesEnabled = (): boolean => GetConfigurationValue<boolean>('collectibles.enabled', false) === true;
@@ -119,10 +119,7 @@ const useCollectiblesStore = () => {
 
     const activeWallet = wallets && wallets.length ? wallets[0] : null;
 
-    const notify = useCallback(
-        (message: string) => showSingleBubble?.(message, NotificationBubbleType.INFO, curatorStampLarge),
-        [showSingleBubble]
-    );
+    const notify = useCallback((message: string) => showSingleBubble?.(message, NotificationBubbleType.INFO, curatorStampLarge), [showSingleBubble]);
 
     const requestWalletData = useCallback((wallet: string) => {
         SendMessageComposer(new SelectCollectibleWalletComposer(wallet));
@@ -194,9 +191,11 @@ const useCollectiblesStore = () => {
     });
 
     const onClaimResult = (collectionId: string, wallet: string, success: boolean) => {
-        notify(success
-            ? localizeWithFallback('collectibles.claiming.success', 'Reward claimed!')
-            : localizeWithFallback('collectibles.claiming.failed', 'Claim failed, please try again.', ['id'], ['']));
+        notify(
+            success
+                ? localizeWithFallback('collectibles.claiming.success', 'Reward claimed!')
+                : localizeWithFallback('collectibles.claiming.failed', 'Claim failed, please try again.', ['id'], [''])
+        );
 
         if (wallet && wallet === activeWallet) SendMessageComposer(new GetCollectibleCollectionsComposer(wallet));
         else setPendingClaims((current) => ({ ...current, [collectionId]: { bonus: false, reward: false } }));
@@ -251,9 +250,11 @@ const useCollectiblesStore = () => {
         const result = event.getParser().result;
 
         setTransferPending(false);
-        notify(result === 0
-            ? localizeWithFallback('collectibles.transfer.success', 'Transfer completed')
-            : localizeWithFallback('collectibles.transfer.error', `Something went wrong with the transfer. (Error: ${result})`, ['id'], [String(result)]));
+        notify(
+            result === 0
+                ? localizeWithFallback('collectibles.transfer.success', 'Transfer completed')
+                : localizeWithFallback('collectibles.transfer.error', `Something went wrong with the transfer. (Error: ${result})`, ['id'], [String(result)])
+        );
 
         if (result === 0) SendMessageComposer(new GetCollectibleTransferFeeComposer());
     });
@@ -266,9 +267,11 @@ const useCollectiblesStore = () => {
         const success = event.getParser().result === 0;
 
         setClaimAllPending(false);
-        notify(success
-            ? localizeWithFallback('collectibles.claiming.success', 'Reward claimed!')
-            : localizeWithFallback('collectibles.claiming.failed', 'Claim failed, please try again.', ['id'], [String(event.getParser().result)]));
+        notify(
+            success
+                ? localizeWithFallback('collectibles.claiming.success', 'Reward claimed!')
+                : localizeWithFallback('collectibles.claiming.failed', 'Claim failed, please try again.', ['id'], [String(event.getParser().result)])
+        );
 
         if (success) setRewardClaims([]);
     });
@@ -308,7 +311,8 @@ const useCollectiblesStore = () => {
         const result = event.getParser().result;
 
         if (result === 1) notify(localizeWithFallback('generic.error', 'Error'));
-        if (result === 2) notify(localizeWithFallback('collectibles.reward_box.wrong_wallet', 'To open this reward box, it needs to be in your Collector Wallet.'));
+        if (result === 2)
+            notify(localizeWithFallback('collectibles.reward_box.wrong_wallet', 'To open this reward box, it needs to be in your Collector Wallet.'));
     });
 
     useMessageEvent<CollectibleMintingEnabledEvent>(CollectibleMintingEnabledEvent, (event) => setMintingEnabled(event.getParser().enabled));
@@ -330,9 +334,14 @@ const useCollectiblesStore = () => {
 
         if (result === 0) return;
 
-        notify(result === 5
-            ? localizeWithFallback('notification.nft.emerald_convert.not_in_collector', 'To convert this Emerald furni, it needs to be in your Collector Wallet')
-            : localizeWithFallback('notification.nft.emerald_convert_failed', 'Converting emeralds failed'));
+        notify(
+            result === 5
+                ? localizeWithFallback(
+                      'notification.nft.emerald_convert.not_in_collector',
+                      'To convert this Emerald furni, it needs to be in your Collector Wallet'
+                  )
+                : localizeWithFallback('notification.nft.emerald_convert_failed', 'Converting emeralds failed')
+        );
     });
 
     const claimCollection = useCallback(
@@ -345,7 +354,9 @@ const useCollectiblesStore = () => {
                 return { ...current, [collectionId]: bonus ? { ...previous, bonus: true } : { ...previous, reward: true } };
             });
 
-            SendMessageComposer(bonus ? new ClaimCollectionBonusComposer(collectionId, activeWallet) : new ClaimCollectionRewardComposer(collectionId, activeWallet));
+            SendMessageComposer(
+                bonus ? new ClaimCollectionBonusComposer(collectionId, activeWallet) : new ClaimCollectionRewardComposer(collectionId, activeWallet)
+            );
         },
         [activeWallet]
     );

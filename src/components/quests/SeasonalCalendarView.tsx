@@ -1,14 +1,5 @@
 import { CreateLinkEvent, GetSessionDataManager, QuestMessageData } from '@octane/renderer';
 import { CSSProperties, FC, PointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import arrowBackActive from '../../assets/images/quests/seasonal-calendar/arrow_back_active.png';
-import arrowBackHilite from '../../assets/images/quests/seasonal-calendar/arrow_back_hilite.png';
-import arrowBackInactive from '../../assets/images/quests/seasonal-calendar/arrow_back_inactive.png';
-import arrowNextActive from '../../assets/images/quests/seasonal-calendar/arrow_next_active.png';
-import arrowNextHilite from '../../assets/images/quests/seasonal-calendar/arrow_next_hilite.png';
-import arrowNextInactive from '../../assets/images/quests/seasonal-calendar/arrow_next_inactive.png';
-import questCompleteIcon from '../../assets/images/quests/seasonal-calendar/calendar_quest_complete.png';
-import stripeMaskLeft from '../../assets/images/quests/seasonal-calendar/stripe_mask_L.png';
-import stripeMaskRight from '../../assets/images/quests/seasonal-calendar/stripe_mask_R.png';
 import {
     adjustSeasonalBrightness,
     buildSeasonalCalendarDays,
@@ -36,14 +27,23 @@ import {
     SeasonalCalendarDay,
     toCssColor
 } from '../../api';
+import arrowBackActive from '../../assets/images/quests/seasonal-calendar/arrow_back_active.png';
+import arrowBackHilite from '../../assets/images/quests/seasonal-calendar/arrow_back_hilite.png';
+import arrowBackInactive from '../../assets/images/quests/seasonal-calendar/arrow_back_inactive.png';
+import arrowNextActive from '../../assets/images/quests/seasonal-calendar/arrow_next_active.png';
+import arrowNextHilite from '../../assets/images/quests/seasonal-calendar/arrow_next_hilite.png';
+import arrowNextInactive from '../../assets/images/quests/seasonal-calendar/arrow_next_inactive.png';
+import questCompleteIcon from '../../assets/images/quests/seasonal-calendar/calendar_quest_complete.png';
+import stripeMaskLeft from '../../assets/images/quests/seasonal-calendar/stripe_mask_L.png';
+import stripeMaskRight from '../../assets/images/quests/seasonal-calendar/stripe_mask_R.png';
 import { Button, DraggableWindowPosition, LayoutCurrencyIcon, LayoutFurniImageView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { getSeasonalCalendarSettings, getSeasonalQuestRoomIds, usePurse, useQuests, useRoom, useSeasonalCalendar } from '../../hooks';
-import { OctaneCard } from '../../layout';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { OctaneCard } from '../../layout';
 import { HandheldSeasonalCalendarView } from './HandheldSeasonalCalendarView';
 import { QuestEntryView } from './QuestEntryView';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 
 /** Hold an arrow and the strip keeps moving, one day per step (Calendar.update). */
 const SCROLL_REPEAT_MS = 150;
@@ -100,7 +100,11 @@ const SeasonalArrow: FC<{ direction: 'back' | 'next'; active: boolean; onStep: (
             <BaseButton
                 type="button"
                 className={`octane-seasonal-arrow octane-seasonal-arrow-${direction}${pressed ? ' octane-seasonal-arrow-pressed' : ''}`}
-                aria-label={direction === 'back' ? localizeWithFallback('octane.quests.previous_days', 'Previous days') : localizeWithFallback('octane.quests.next_days', 'Next days')}
+                aria-label={
+                    direction === 'back'
+                        ? localizeWithFallback('octane.quests.previous_days', 'Previous days')
+                        : localizeWithFallback('octane.quests.next_days', 'Next days')
+                }
                 disabled={!active}
                 onPointerDown={onPointerDown}
                 onPointerUp={stop}
@@ -187,7 +191,10 @@ const SeasonalCatalogPromoView: FC<{ currency: number; handheld?: boolean }> = (
 
         if (!product) return '';
 
-        const furniData = productType === 'i' ? GetSessionDataManager().getWallItemData(product.furniClassId) : GetSessionDataManager().getFloorItemData(product.furniClassId);
+        const furniData =
+            productType === 'i'
+                ? GetSessionDataManager().getWallItemData(product.furniClassId)
+                : GetSessionDataManager().getFloorItemData(product.furniClassId);
 
         return furniData?.name ?? '';
     }, [offer, product, productType]);
@@ -200,7 +207,14 @@ const SeasonalCatalogPromoView: FC<{ currency: number; handheld?: boolean }> = (
         return (
             <section className="octane-handheld-rx__card octane-handheld-rx-seasonal__promo">
                 <span className="octane-handheld-rx-seasonal__promo-preview">
-                    {showFurni && <LayoutFurniImageView productType={product.productType} productClassId={product.furniClassId} extraData={product.extraParam} direction={2} />}
+                    {showFurni && (
+                        <LayoutFurniImageView
+                            productType={product.productType}
+                            productClassId={product.furniClassId}
+                            extraData={product.extraParam}
+                            direction={2}
+                        />
+                    )}
                 </span>
                 <span className="octane-handheld-rx-seasonal__promo-info">
                     <span className="octane-handheld-rx__card-title">{localizeWithFallback('quests.seasonalcalendar.promo.header', 'Offer of the day')}</span>
@@ -221,7 +235,12 @@ const SeasonalCatalogPromoView: FC<{ currency: number; handheld?: boolean }> = (
             <div className="octane-seasonal-promo">
                 <div className="octane-seasonal-promo-preview">
                     {showFurni && (
-                        <LayoutFurniImageView productType={product.productType} productClassId={product.furniClassId} extraData={product.extraParam} direction={2} />
+                        <LayoutFurniImageView
+                            productType={product.productType}
+                            productClassId={product.furniClassId}
+                            extraData={product.extraParam}
+                            direction={2}
+                        />
                     )}
                 </div>
                 <div className="octane-seasonal-promo-info">
@@ -231,12 +250,7 @@ const SeasonalCatalogPromoView: FC<{ currency: number; handheld?: boolean }> = (
                         <span>{localizeWithFallback('quests.seasonalcalendar.promo.balance', 'You have: %amount%', ['amount'], [String(balance)])}</span>
                         <LayoutCurrencyIcon type={currency} />
                     </div>
-                    <Button
-                        className="octane-seasonal-promo-buy"
-                        variant="success"
-                        disabled={!offer}
-                        onClick={openShop}
-                    >
+                    <Button className="octane-seasonal-promo-buy" variant="success" disabled={!offer} onClick={openShop}>
                         {localizeWithFallback('quests.seasonalcalendar.promo.buy', 'To the Shop')}
                     </Button>
                 </div>
@@ -268,13 +282,22 @@ const SeasonalRareTeaserView: FC<{ highestDay: number; imageHost: string; handhe
                             disabled={isLocked || !pages[index]}
                             onClick={() => pages[index] && CreateLinkEvent(`catalog/open/${pages[index]}`)}
                         >
-                            {isLocked ? <span className="octane-handheld-rx-seasonal__lock" /> : images[index] && <img src={`${imageHost}${images[index]}.png`} alt="" draggable={false} />}
+                            {isLocked ? (
+                                <span className="octane-handheld-rx-seasonal__lock" />
+                            ) : (
+                                images[index] && <img src={`${imageHost}${images[index]}.png`} alt="" draggable={false} />
+                            )}
                         </BaseButton>
                     ))}
                 </div>
                 {daysUntilNext !== -1 && (
                     <span className="octane-handheld-rx__hint">
-                        {localizeWithFallback('quests.seasonalcalendar.rareteaser.info', '%days% days until the next unlock.', ['days'], [String(daysUntilNext)])}
+                        {localizeWithFallback(
+                            'quests.seasonalcalendar.rareteaser.info',
+                            '%days% days until the next unlock.',
+                            ['days'],
+                            [String(daysUntilNext)]
+                        )}
                     </span>
                 )}
             </section>
@@ -294,13 +317,22 @@ const SeasonalRareTeaserView: FC<{ highestDay: number; imageHost: string; handhe
                             aria-label={isLocked ? 'Locked' : (pages[index] ?? '')}
                             onClick={() => pages[index] && CreateLinkEvent(`catalog/open/${pages[index]}`)}
                         >
-                            {isLocked ? <span className="octane-seasonal-teaser-lock" /> : images[index] && <img src={`${imageHost}${images[index]}.png`} alt="" draggable={false} />}
+                            {isLocked ? (
+                                <span className="octane-seasonal-teaser-lock" />
+                            ) : (
+                                images[index] && <img src={`${imageHost}${images[index]}.png`} alt="" draggable={false} />
+                            )}
                         </BaseButton>
                     ))}
                 </div>
                 {daysUntilNext !== -1 && (
                     <div className="octane-seasonal-teaser-info">
-                        {localizeWithFallback('quests.seasonalcalendar.rareteaser.info', '%days% days until the next unlock.', ['days'], [String(daysUntilNext)])}
+                        {localizeWithFallback(
+                            'quests.seasonalcalendar.rareteaser.info',
+                            '%days% days until the next unlock.',
+                            ['days'],
+                            [String(daysUntilNext)]
+                        )}
                     </div>
                 )}
             </div>
@@ -428,7 +460,14 @@ export const SeasonalCalendarView: FC<{}> = () => {
                                         />
                                     ))}
                                     {days.map((day) => (
-                                        <SeasonalDayView key={day.day} day={day} imageHost={imageHost} prefix={prefix} flashing={day.day === flashingDay} onOpen={setDetailsQuest} />
+                                        <SeasonalDayView
+                                            key={day.day}
+                                            day={day}
+                                            imageHost={imageHost}
+                                            prefix={prefix}
+                                            flashing={day.day === flashingDay}
+                                            onOpen={setDetailsQuest}
+                                        />
                                     ))}
                                 </div>
                                 <img className="octane-seasonal-stripe-mask octane-seasonal-stripe-mask-left" src={stripeMaskLeft} alt="" draggable={false} />
@@ -445,7 +484,10 @@ export const SeasonalCalendarView: FC<{}> = () => {
                 )}
                 {detailsQuest && (
                     <OctaneCard className="octane-quest-details" uniqueKey="seasonal-quest-details" windowPosition={DraggableWindowPosition.CENTER}>
-                        <OctaneCard.Header headerText={localizeWithFallback('quests.details.caption', 'Quest details')} onCloseClick={() => setDetailsQuest(null)} />
+                        <OctaneCard.Header
+                            headerText={localizeWithFallback('quests.details.caption', 'Quest details')}
+                            onCloseClick={() => setDetailsQuest(null)}
+                        />
                         <OctaneCard.Content className="octane-quest-details-content">{details}</OctaneCard.Content>
                     </OctaneCard>
                 )}

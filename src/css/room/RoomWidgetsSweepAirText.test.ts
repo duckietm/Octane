@@ -30,7 +30,9 @@ describe('room widget sweep A text (AIR)', () => {
 
     it('sets every window in regular Ubuntu, also over child faces', () => {
         expect(css).toMatch(/\.octane-image-position-editor \{\s*font-family: HabboAirUbuntu, UbuntuRegular, sans-serif;/);
-        expect(css).toMatch(/@layer base \{\s*:is\([^)]*\.octane-widget-doorbell[^)]*\)\s*\.octane-card-content-shell\s*:where\(\*\):not\(svg, svg \*\) \{[^}]*HabboAirUbuntu, UbuntuRegular, sans-serif !important/);
+        expect(css).toMatch(
+            /@layer base \{\s*:is\([^)]*\.octane-widget-doorbell[^)]*\)\s*\.octane-card-content-shell\s*:where\(\*\):not\(svg, svg \*\) \{[^}]*HabboAirUbuntu, UbuntuRegular, sans-serif !important/
+        );
     });
 
     it('no longer gives the event edit and word filter windows the Illumina guide-tool texts', () => {
@@ -52,7 +54,9 @@ describe('room widget sweep A text (AIR)', () => {
         expect(css).toMatch(/\.octane-pet-breeding__heading \{[^}]*font-size: 10px;[^}]*font-weight: 700/);
         expect(css).toMatch(/\.octane-resolution__title \{[^}]*color: #333333;[^}]*font-size: 18px/);
         expect(css).toMatch(/\.octane-resolution__disabled \{[^}]*font-size: 10px/);
-        expect(css).toMatch(/:is\(\.octane-pet-breeding, \.octane-resolution\) \.habbo-btn-secondary \{[^}]*font-size: 10px !important;[^}]*font-weight: 700 !important/);
+        expect(css).toMatch(
+            /:is\(\.octane-pet-breeding, \.octane-resolution\) \.habbo-btn-secondary \{[^}]*font-size: 10px !important;[^}]*font-weight: 700 !important/
+        );
     });
 
     it('gives the monster plant texts font_size 13 and the info lines italics', () => {
@@ -65,12 +69,18 @@ describe('room widget sweep A text (AIR)', () => {
         expect(css).toMatch(/\.octane-wired-label-settings__always-open \{[^}]*font-size: 11px/);
         expect(css).toMatch(/\.octane-wired-link__selected \{[^}]*color: #285568;[^}]*font-size: 13px/);
         expect(css).toMatch(/\.octane-wired-link__summary :where\(button\) \{[^}]*color: #365f70/);
-        expect(css).toMatch(/\.octane-wired-link__button\.btn-primary \{[^}]*border-image-source: var\(--habbo-skin-shiny\);[^}]*color: #000;[^}]*font-weight: 400/);
+        expect(css).toMatch(
+            /\.octane-wired-link__button\.btn-primary \{[^}]*border-image-source: var\(--habbo-skin-shiny\);[^}]*color: #000;[^}]*font-weight: 400/
+        );
     });
 
     it('turns the grey AIR buttons grey: shiny 12 regular, shiny thick 12 bold', () => {
-        expect(css).toMatch(/\.octane-room-queue-widget,[^{]*\.octane-widget-rentablespace\s*\)\s*\.habbo-btn-secondary \{[^}]*border-image-source: var\(--habbo-skin-shiny\) !important;[^}]*color: #000 !important;[^}]*font-size: 12px !important;[^}]*font-weight: 400 !important/);
-        expect(css).toMatch(/\.octane-image-position-editor\) \.habbo-btn-secondary,[^{]*\{[^}]*border-image-source: var\(--habbo-skin-shiny-thick\) !important;[^}]*font-weight: 700 !important/);
+        expect(css).toMatch(
+            /\.octane-room-queue-widget,[^{]*\.octane-widget-rentablespace\s*\)\s*\.habbo-btn-secondary \{[^}]*border-image-source: var\(--habbo-skin-shiny\) !important;[^}]*color: #000 !important;[^}]*font-size: 12px !important;[^}]*font-weight: 400 !important/
+        );
+        expect(css).toMatch(
+            /\.octane-image-position-editor\) \.habbo-btn-secondary,[^{]*\{[^}]*border-image-source: var\(--habbo-skin-shiny-thick\) !important;[^}]*font-weight: 700 !important/
+        );
         expect(css).not.toMatch(/border-image:\s*none/);
 
         for (const [view, count] of [

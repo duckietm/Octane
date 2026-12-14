@@ -42,7 +42,7 @@ vi.mock('../../../api', () => ({
     GetCameraEffectDataJson: vi.fn(),
     GetCameraRenderMode: () => 'upload',
     GetConfigurationValue: (key: string, fallback: unknown) => (key in mocks.config ? mocks.config[key] : fallback),
-    GetOptionalConfigurationValue: (_key: string, fallback: unknown) => fallback,
+    GetRenamedSwitch: (key: string, _oldKey: string, fallback = true) => (key in mocks.config ? mocks.config[key] : fallback),
     getPublishedPhotoUrl: (id: string) => `https://photos.example/${id}`,
     LocalizeText: (key: string) => key,
     OpenUrl: vi.fn(),

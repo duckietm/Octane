@@ -3,7 +3,8 @@ import { localizeWithFallback } from '../../api';
 const METHOD_FALLBACKS = ['MANUAL', 'WIRED', 'CONTRACT_PAYMENT', 'CONTRACT_REWARD', 'CONTRACT_TRADE', 'AUTO_WITHDRAW'];
 
 /** AIR `wired_transactions.type.N`: how the transaction came about. */
-export const chestTransactionMethodText = (method: number): string => localizeWithFallback(`wired_transactions.type.${method}`, METHOD_FALLBACKS[method] ?? String(method));
+export const chestTransactionMethodText = (method: number): string =>
+    localizeWithFallback(`wired_transactions.type.${method}`, METHOD_FALLBACKS[method] ?? String(method));
 
 /**
  * AIR TransactionTableObject.summarize: what one side of a transaction moved. "-" for nothing, else the furni,

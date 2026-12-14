@@ -3,10 +3,10 @@ import { Dispatch, FC, SetStateAction, useCallback, useEffect, useState } from '
 import { GroupBadgePart, IGroupData, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { LayoutBadgeImageView } from '../../../../common';
 import { useGroup } from '../../../../hooks';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { GroupBadgeCreatorView } from '../GroupBadgeCreatorView';
 import { useGroupAlert } from '../GroupNativeAlertView';
 import { GroupBox, GroupButton, GroupText } from '../GroupNativeLayout';
-import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldGroupBadgeView } from '../handheld/HandheldGroupTabViews';
 
 interface GroupTabBadgeViewProps {
@@ -41,7 +41,10 @@ export const GroupTabBadgeView: FC<GroupTabBadgeViewProps> = (props) => {
 
         // A badge needs its base: without one the server would read the first symbol as the base.
         if (!GroupBadgePart.serialize(badgeParts)) {
-            showAlert({ title: LocalizeText('group.edit.error.title'), message: localizeWithFallback('group.edit.error.no.badge.base', 'Choose a base for the badge.') });
+            showAlert({
+                title: LocalizeText('group.edit.error.title'),
+                message: localizeWithFallback('group.edit.error.no.badge.base', 'Choose a base for the badge.')
+            });
 
             return false;
         }
@@ -64,7 +67,7 @@ export const GroupTabBadgeView: FC<GroupTabBadgeViewProps> = (props) => {
         }
 
         SendMessageComposer(new GroupSaveBadgeComposer(groupData.groupId, badge));
-        setGroupData(prevValue => ({ ...prevValue, groupBadgeParts: badgeParts }));
+        setGroupData((prevValue) => ({ ...prevValue, groupBadgeParts: badgeParts }));
 
         return true;
     }, [groupData, badgeParts, setGroupData, showAlert]);
@@ -105,7 +108,8 @@ export const GroupTabBadgeView: FC<GroupTabBadgeViewProps> = (props) => {
         return () => setCloseAction(null);
     }, [setCloseAction, saveBadge]);
 
-    const resetBadge = () => setBadgeParts(GroupBadgePart.withPaletteColors([...groupData.groupBadgeParts], groupCustomize?.badgePartColors?.map((color) => color.id) ?? []));
+    const resetBadge = () =>
+        setBadgeParts(GroupBadgePart.withPaletteColors([...groupData.groupBadgeParts], groupCustomize?.badgePartColors?.map((color) => color.id) ?? []));
 
     if (isHandheld)
         return (
@@ -125,16 +129,7 @@ export const GroupTabBadgeView: FC<GroupTabBadgeViewProps> = (props) => {
                     <LayoutBadgeImageView badgeCode={getModifiedBadgeCode()} isGroup={true} isPreview={true} />
                 </div>
             </GroupBox>
-            {groupData.groupId > 0 && (
-                <GroupButton
-                    height={29}
-                    label={LocalizeText('group.edit.reset.badge')}
-                    width={94}
-                    x={17}
-                    y={135}
-                    onClick={resetBadge}
-                />
-            )}
+            {groupData.groupId > 0 && <GroupButton height={29} label={LocalizeText('group.edit.reset.badge')} width={94} x={17} y={135} onClick={resetBadge} />}
             <GroupBadgeCreatorView badgeParts={badgeParts} setBadgeParts={setBadgeParts} />
         </div>
     );

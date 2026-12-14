@@ -19,7 +19,9 @@ vi.mock('../../../../hooks', () => ({
 
 vi.mock('../../../../common', () => ({
     Text: ({ children }: PropsWithChildren) => <span>{children}</span>,
-    Slider: ({ value, min, max }: { value: number; min: number; max: number }) => <input aria-label="slider" type="range" readOnly min={min} max={max} value={value} />
+    Slider: ({ value, min, max }: { value: number; min: number; max: number }) => (
+        <input aria-label="slider" type="range" readOnly min={min} max={max} value={value} />
+    )
 }));
 
 vi.mock('../WiredSourcesSelector', () => ({

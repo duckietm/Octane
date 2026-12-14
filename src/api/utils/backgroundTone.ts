@@ -40,7 +40,12 @@ export const parseCssColors = (value: string): (Rgb & { a: number })[] => {
         if (match[5]) {
             const hex = match[5].length <= 4 ? [...match[5]].map((digit) => digit + digit).join('') : match[5];
 
-            colors.push({ r: parseInt(hex.slice(0, 2), 16), g: parseInt(hex.slice(2, 4), 16), b: parseInt(hex.slice(4, 6), 16), a: hex.length >= 8 ? parseInt(hex.slice(6, 8), 16) / 255 : 1 });
+            colors.push({
+                r: parseInt(hex.slice(0, 2), 16),
+                g: parseInt(hex.slice(2, 4), 16),
+                b: parseInt(hex.slice(4, 6), 16),
+                a: hex.length >= 8 ? parseInt(hex.slice(6, 8), 16) / 255 : 1
+            });
             continue;
         }
 

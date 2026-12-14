@@ -13,7 +13,7 @@ const CLEAR_TYPES = ['alltime', 'daily', 'weekly', 'monthly'];
 export const scoreToTime = (score: number, parts: number) => {
     const divisors = [60, 60, 24];
 
-    if (parts < 1 || parts > divisors.length) return `${ score }`;
+    if (parts < 1 || parts > divisors.length) return `${score}`;
 
     let remaining = score;
     let out = '';
@@ -22,15 +22,15 @@ export const scoreToTime = (score: number, parts: number) => {
         let piece: string;
 
         if (i === parts - 1) {
-            piece = `${ remaining }`;
+            piece = `${remaining}`;
         } else {
-            piece = `${ remaining % divisors[i] }`;
+            piece = `${remaining % divisors[i]}`;
             remaining = Math.floor(remaining / divisors[i]);
         }
 
-        if (piece.length < 2 && i < 2) piece = `0${ piece }`;
+        if (piece.length < 2 && i < 2) piece = `0${piece}`;
 
-        out = `${ piece }:${ out }`;
+        out = `${piece}:${out}`;
     }
 
     return out.slice(0, -1);
@@ -47,7 +47,7 @@ export const isConfigured = (scoreType: number, clearType: number) =>
 export const isTimeScore = (scoreType: number) => (SCORE_TYPES[scoreType] ?? '').includes('time');
 
 export const formatScore = (score: number, scoreType: number) => {
-    if (!isTimeScore(scoreType)) return `${ score }`;
+    if (!isTimeScore(scoreType)) return `${score}`;
 
     return scoreToTime(score, score >= 3600 ? 3 : 2);
 };

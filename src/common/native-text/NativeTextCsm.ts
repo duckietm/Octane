@@ -1,9 +1,7 @@
 /** The CSM table of a text field and the cutoffs it gives a glyph. */
-import type {
-    CsmCutoffs,
-    CsmRecord
-} from './NativeTextTypes';
+
 import { assertFinite, isArray } from './NativeTextMath';
+import type { CsmCutoffs, CsmRecord } from './NativeTextTypes';
 
 var defaultCsmTable = Object.freeze({
         dark: Object.freeze([

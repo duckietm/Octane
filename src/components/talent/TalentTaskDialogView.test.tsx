@@ -34,11 +34,20 @@ import { TalentTaskDialogView } from './TalentTaskDialogView';
 
 afterEach(cleanup);
 
-const task = (badgeCode: string, currentScore: number, totalScore: number) => ({ id: 7, requiredLevel: 0, badgeCode, state: TALENT_STATE_IN_PROGRESS, currentScore, totalScore });
+const task = (badgeCode: string, currentScore: number, totalScore: number) => ({
+    id: 7,
+    requiredLevel: 0,
+    badgeCode,
+    state: TALENT_STATE_IN_PROGRESS,
+    currentScore,
+    totalScore
+});
 
 describe('TalentTaskDialogView', () => {
     it('shows the task in the AIR frame with the hint box, the task bar and the score', () => {
-        const { container } = render(<TalentTaskDialogView task={task('ACH_GuideFeedbackGiver1', 2, 5)} trackName="helper" onAction={vi.fn()} onClose={vi.fn()} />);
+        const { container } = render(
+            <TalentTaskDialogView task={task('ACH_GuideFeedbackGiver1', 2, 5)} trackName="helper" onAction={vi.fn()} onClose={vi.fn()} />
+        );
 
         expect(container.querySelector('.octane-talent-dialog')).toHaveAttribute('data-frame', '3');
         expect(container.querySelector('.octane-talent-dialog__hint-text')?.textContent).toBe('Open the Habbo Way from the help.');

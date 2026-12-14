@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
     acceptTimingCode,
-    campaignizeAssetUri,
     CONCURRENT_USERS_ACTIVE,
     CONCURRENT_USERS_REDEEM,
     CONCURRENT_USERS_REWARDED,
+    campaignizeAssetUri,
     getBonusRareProgressPercent,
     getCommunityGoalNeedleFrame,
     getCommunityGoalVsNeedleFrame,
@@ -15,10 +15,10 @@ import {
     getSecondsLeft,
     isCommunityGoalLevelLit,
     isPromoArticleButtonVisible,
-    parseNumberArray,
     PROMO_LINK_INTERNAL,
     PROMO_LINK_NONE,
     PROMO_LINK_URL,
+    parseNumberArray,
     wrapPromoArticleIndex
 } from './LandingViewWidgets';
 

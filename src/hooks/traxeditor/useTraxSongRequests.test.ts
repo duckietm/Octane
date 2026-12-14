@@ -5,28 +5,25 @@ import { TRAX_REQUEST_TIMEOUT_MS, useTraxSongRequests } from './useTraxSongReque
 
 const song = (id: number) => ({ id, name: `song ${id}`, data: '', length: 0 }) as any;
 
-const setup = (songs: any[] = [song(1)]) =>
-{
+const setup = (songs: any[] = [song(1)]) => {
     const buySong = vi.fn();
     const saveSong = vi.fn();
     const onBought = vi.fn();
     const onSaveRefused = vi.fn();
-    const hook = renderHook((props: { songs: any[]; errorCount: number }) =>
-        useTraxSongRequests({ ...props, buySong, saveSong, onBought, onSaveRefused }), { initialProps: { songs, errorCount: 0 } });
+    const hook = renderHook((props: { songs: any[]; errorCount: number }) => useTraxSongRequests({ ...props, buySong, saveSong, onBought, onSaveRefused }), {
+        initialProps: { songs, errorCount: 0 }
+    });
 
     return { hook, buySong, saveSong, onBought, onSaveRefused };
 };
 
 afterEach(() => vi.useRealTimers());
 
-describe('useTraxSongRequests', () =>
-{
-    it('buys once however many times New song is clicked', () =>
-    {
+describe('useTraxSongRequests', () => {
+    it('buys once however many times New song is clicked', () => {
         const { hook, buySong } = setup();
 
-        act(() =>
-        {
+        act(() => {
             hook.result.current.buy('new');
             hook.result.current.buy('new');
         });
@@ -36,8 +33,7 @@ describe('useTraxSongRequests', () =>
         expect(hook.result.current.pendingAction).toBe('buy');
     });
 
-    it('opens the bought song once the list grows', () =>
-    {
+    it('opens the bought song once the list grows', () => {
         const { hook, onBought } = setup([song(1)]);
 
         act(() => void hook.result.current.buy('new'));
@@ -47,8 +43,7 @@ describe('useTraxSongRequests', () =>
         expect(hook.result.current.pendingAction).toBeNull();
     });
 
-    it('a refused buy opens nothing, even when a later list arrives', () =>
-    {
+    it('a refused buy opens nothing, even when a later list arrives', () => {
         const songs = [song(1)];
         const { hook, onBought } = setup(songs);
 
@@ -61,8 +56,7 @@ describe('useTraxSongRequests', () =>
         expect(hook.result.current.pendingAction).toBeNull();
     });
 
-    it('a refused save is reported as unsaved', () =>
-    {
+    it('a refused save is reported as unsaved', () => {
         const songs = [song(1)];
         const { hook, saveSong, onSaveRefused } = setup(songs);
 
@@ -74,8 +68,7 @@ describe('useTraxSongRequests', () =>
         expect(onSaveRefused).toHaveBeenCalledTimes(1);
     });
 
-    it('a save answered with the song list is not reported as refused', () =>
-    {
+    it('a save answered with the song list is not reported as refused', () => {
         const { hook, onSaveRefused } = setup();
 
         act(() => void hook.result.current.save(1, 'mine', 'data'));
@@ -85,8 +78,7 @@ describe('useTraxSongRequests', () =>
         expect(hook.result.current.pendingAction).toBeNull();
     });
 
-    it('releases the button when no answer comes', () =>
-    {
+    it('releases the button when no answer comes', () => {
         vi.useFakeTimers();
         const { hook } = setup();
 

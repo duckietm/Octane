@@ -11,13 +11,11 @@ onSessionReset(() => {
     previousRoomId = null;
 });
 
-export const setSnowWarReturnRoom = (roomId: number | null): void =>
-{
-    previousRoomId = (typeof roomId === 'number' && roomId > 0) ? roomId : null;
+export const setSnowWarReturnRoom = (roomId: number | null): void => {
+    previousRoomId = typeof roomId === 'number' && roomId > 0 ? roomId : null;
 };
 
-export const consumeSnowWarReturnRoom = (): number | null =>
-{
+export const consumeSnowWarReturnRoom = (): number | null => {
     const roomId = previousRoomId;
     previousRoomId = null;
     return roomId;

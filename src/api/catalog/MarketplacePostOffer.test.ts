@@ -76,15 +76,16 @@ describe('MarketplacePostOffer', () => {
 
 describe('getFurnidataText', () => {
     const lookup = {
-        getFloorItemDataByName: (name: string) => (name === 'bed_budget_one' ? { name: 'Eenpersoonsbed', description: 'Lekker slapen', className: 'bed_budget_one' } : null),
+        getFloorItemDataByName: (name: string) =>
+            name === 'bed_budget_one' ? { name: 'Eenpersoonsbed', description: 'Lekker slapen', className: 'bed_budget_one' } : null,
         getWallItemDataByName: () => null
     };
 
-    it('uses the furni\'s own furnidata text', () => {
+    it("uses the furni's own furnidata text", () => {
         expect(getFurnidataText({ name: 'Tweepersoonsbed', className: 'bed_polyfon' }, false, lookup, 'name')).toBe('Tweepersoonsbed');
     });
 
-    it('takes a colour variant\'s base furni text when its own is empty', () => {
+    it("takes a colour variant's base furni text when its own is empty", () => {
         const variant = { name: '', description: '', className: 'bed_budget_one*1' };
 
         expect(getFurnidataText(variant, false, lookup, 'name')).toBe('Eenpersoonsbed');

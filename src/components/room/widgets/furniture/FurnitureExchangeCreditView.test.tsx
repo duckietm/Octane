@@ -17,7 +17,7 @@ vi.mock('../../../../api', () => ({
     LocalizeText: (key: string, names?: string[], values?: string[]) => fill(mocks.texts.get(key) ?? key, names, values),
     localizeWithFallback: (key: string, fallback: string, names?: string[], values?: string[]) => fill(mocks.texts.get(key) ?? fallback, names, values),
     OpenUrl: mocks.openUrl,
-    getActivityPointName: (type: number) => ({ 0: 'Ducket', 5: 'Diamanti' } as Record<number, string>)[type] ?? 'Punti'
+    getActivityPointName: (type: number) => (({ 0: 'Ducket', 5: 'Diamanti' }) as Record<number, string>)[type] ?? 'Punti'
 }));
 
 vi.mock('../../../../hooks', () => ({

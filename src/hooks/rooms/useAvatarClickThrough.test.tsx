@@ -1,5 +1,5 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
 import { GetRoomEngine } from '@octane/renderer';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SharedHookRegistry } from '@/state/useSharedHook';
 import { useAvatarClickThrough } from './useAvatarClickThrough';

@@ -32,9 +32,9 @@ import {
     TradeUserData,
     TradingNotificationType
 } from '../../api';
+import { reopenedTradeState } from '../../api/inventory/TradeReopen';
 import { useMessageEvent } from '../events';
 import { useNotificationActions } from '../notification';
-import { reopenedTradeState } from '../../api/inventory/TradeReopen';
 import { useInventoryFurni } from './useInventoryFurni';
 
 /**
@@ -61,12 +61,12 @@ const useInventoryTradeState = () => {
     ownUserRef.current = ownUser;
     const [otherUser, setOtherUser] = useState<TradeUserData>(null);
     const [tradeState, setTradeState] = useState(TradeState.TRADING_STATE_READY);
-    const { groupItems = [], setGroupItems = null, activate = null, deactivate = null } = useInventoryFurni(
-        'groupItems',
-        'setGroupItems',
-        'activate',
-        'deactivate'
-    );
+    const {
+        groupItems = [],
+        setGroupItems = null,
+        activate = null,
+        deactivate = null
+    } = useInventoryFurni('groupItems', 'setGroupItems', 'activate', 'deactivate');
     const { simpleAlert = null, showTradeAlert = null } = useNotificationActions();
     const isTrading = tradeState >= TradeState.TRADING_STATE_RUNNING;
 

@@ -43,7 +43,8 @@ import { InventoryFurnitureView } from './InventoryFurnitureView';
 
 const roomSession = { isPrivateRoom: false } as any;
 
-const renderView = () => render(<InventoryFurnitureView filteredGroupItems={[chair]} roomPreviewer={null} roomSession={roomSession} sectionGroupItems={[chair]} />);
+const renderView = () =>
+    render(<InventoryFurnitureView filteredGroupItems={[chair]} roomPreviewer={null} roomSession={roomSession} sectionGroupItems={[chair]} />);
 
 beforeEach(() => placement.attemptItemPlacement.mockClear());
 

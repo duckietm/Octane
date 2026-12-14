@@ -1,17 +1,17 @@
 import { FC, useEffect, useState } from 'react';
-import { WiredFurniType, localizeWithFallback } from '../../../../api';
+import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
-import { useWired } from '../../../../hooks';
-import { WiredExtraBaseView } from './WiredExtraBaseView';
-import { Radio } from '../../../../common/Radio';
 import { NumberInput } from '../../../../common/NumberInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
+import { useWired } from '../../../../hooks';
+import { WiredExtraBaseView } from './WiredExtraBaseView';
 
 // Currency type convention (matches server InteractionWiredChestCurrency): -1 = credits, >=0 = points type.
 const CURRENCY_OPTIONS: { value: number; label: string }[] = [
     { value: -1, label: 'Credits' },
     { value: 0, label: 'Duckets' },
-    { value: 5, label: 'Diamonds' },
+    { value: 5, label: 'Diamonds' }
 ];
 
 export const WiredChestCurrencyView: FC<{}> = () => {
@@ -45,7 +45,12 @@ export const WiredChestCurrencyView: FC<{}> = () => {
                         ))}
                     </div>
                     <Text bold>{localizeWithFallback('octane.wired.amount_stored', 'Amount stored')}</Text>
-                    <NumberInput min={0} className="form-control form-control-sm" value={amount} onChange={(event) => setAmount(Math.max(0, parseInt(event.target.value, 10) || 0))} />
+                    <NumberInput
+                        min={0}
+                        className="form-control form-control-sm"
+                        value={amount}
+                        onChange={(event) => setAmount(Math.max(0, parseInt(event.target.value, 10) || 0))}
+                    />
                 </div>
             </WiredExtraBaseView>
         </NativeTextTree>

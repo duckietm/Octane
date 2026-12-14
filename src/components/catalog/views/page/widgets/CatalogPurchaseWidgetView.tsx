@@ -1,4 +1,10 @@
-import { CreateLinkEvent, LtdRaffleEnteredMessageEvent, LtdRaffleResultMessageEvent, NotEnoughBalanceMessageEvent, PurchaseFromCatalogComposer } from '@octane/renderer';
+import {
+    CreateLinkEvent,
+    LtdRaffleEnteredMessageEvent,
+    LtdRaffleResultMessageEvent,
+    NotEnoughBalanceMessageEvent,
+    PurchaseFromCatalogComposer
+} from '@octane/renderer';
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     BuilderFurniPlaceableStatus,
@@ -18,6 +24,8 @@ import { getCatalogBundlePrice } from '../../../../../api/catalog/CatalogBundleD
 import { useHabbiconCatalog } from '../../../../../api/habbicons';
 import { localizeWithFallback } from '../../../../../api/utils/localizeWithFallback';
 import { LayoutLoadingSpinnerView, Text } from '../../../../../common';
+import { BaseButton } from '../../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import {
     CatalogEvent,
     CatalogInitGiftEvent,
@@ -40,8 +48,6 @@ import {
 import { CatalogPurchaseConfirmView } from '../../CatalogPurchaseConfirmView';
 import { CatalogClubUpgradeButton } from './CatalogClubUpgradeButton';
 import { canPurchaseCatalogOffer } from './catalogPurchase.helpers';
-import { BaseButton } from '../../../../../common/BaseButton';
-import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { HandheldCatalogPlaceButtonView } from './HandheldCatalogPlaceButtonView';
 
 interface CatalogPurchaseWidgetViewProps {
@@ -83,7 +89,13 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
         setPurchaseOptions = null,
         setCatalogPlaceMultipleObjects = null
     } = useCatalogUiState();
-    const { requestOfferToMover = null, isDraggable = null, getBuilderFurniPlaceableStatus = null, getNodesByOfferId = null, resetPlacedOfferData = null } = useCatalogActions();
+    const {
+        requestOfferToMover = null,
+        isDraggable = null,
+        getBuilderFurniPlaceableStatus = null,
+        getNodesByOfferId = null,
+        resetPlacedOfferData = null
+    } = useCatalogActions();
     const { getCurrencyAmount = null } = usePurse('getCurrencyAmount');
 
     const setRaffling = useCallback((value: boolean) => {
@@ -460,7 +472,9 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
             return (
                 <NativeTextTree>
                     <BaseButton type="button" className={purchaseButtonClassNames.join(' ')} disabled>
-                        {currentOffer.isLazy ? LocalizeText('generic.loading') : LocalizeText('catalog.purchase_confirmation.' + (currentOffer.isRentOffer ? 'rent' : 'buy'))}
+                        {currentOffer.isLazy
+                            ? LocalizeText('generic.loading')
+                            : LocalizeText('catalog.purchase_confirmation.' + (currentOffer.isRentOffer ? 'rent' : 'buy'))}
                     </BaseButton>
                 </NativeTextTree>
             );
@@ -542,7 +556,9 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
         <NativeTextTree>
             <>
                 {isClubLocked && <CatalogClubUpgradeButton />}
-                {!isClubLocked && !isBuildersClubOffer && <HandheldCatalogPlaceButtonView isDraggable={isDraggable} offer={currentOffer} onPlace={requestOfferToMover} />}
+                {!isClubLocked && !isBuildersClubOffer && (
+                    <HandheldCatalogPlaceButtonView isDraggable={isDraggable} offer={currentOffer} onPlace={requestOfferToMover} />
+                )}
                 {!isClubLocked && !isBuildersClubOffer && !noGiftOption && !currentOffer.isRentOffer && (
                     <BaseButton
                         type="button"

@@ -4,8 +4,8 @@ import { LocalizeText, localizeWithFallback, SendMessageComposer } from '../../.
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import '../../../../css/room/FurniWindowsBAir.css';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldMysteryTrophyView } from './handheld/HandheldFurniConfirmViews';
 
@@ -42,7 +42,9 @@ export const FurnitureMysteryTrophyOpenDialogView: FC<FurnitureMysteryTrophyOpen
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
                 isResizable={false}
                 className="octane-mysterytrophy-dialog octane-furni-mysterytrophy min-w-0 w-[min(400px,calc(100vw-16px))] max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]"
                 theme="primary-slim"

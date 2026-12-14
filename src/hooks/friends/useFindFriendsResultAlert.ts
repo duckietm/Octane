@@ -1,5 +1,5 @@
-import { registerSharedHook } from '@/state/useSharedHook';
 import { FindFriendsProcessResultEvent } from '@octane/renderer';
+import { registerSharedHook } from '@/state/useSharedHook';
 import { localizeWithFallback } from '../../api';
 import { useMessageEvent } from '../events';
 import { useNotificationActions } from '../notification';

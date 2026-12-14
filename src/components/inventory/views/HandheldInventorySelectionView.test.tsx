@@ -12,7 +12,14 @@ const remove = vi.fn();
 const renderBar = (withDrawer = true) =>
     render(
         <HandheldInventorySelectionView
-            actions={withDrawer ? [{ key: 'sell', label: 'Sell', onClick: sell }, { key: 'delete', label: 'Delete', danger: true, onClick: remove }] : []}
+            actions={
+                withDrawer
+                    ? [
+                          { key: 'sell', label: 'Sell', onClick: sell },
+                          { key: 'delete', label: 'Delete', danger: true, onClick: remove }
+                      ]
+                    : []
+            }
             meta="4 tradable"
             name="Glowball"
             preview={withDrawer ? <div data-testid="preview" /> : null}

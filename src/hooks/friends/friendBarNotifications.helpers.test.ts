@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import {
     dismissViewedNotifications,
     emptyFriendBarNotifications,
-    FriendNotificationType as Type,
     orderFriendsForBar,
     pruneFriendNotifications,
+    receiveFriendNotification,
     removeFriendNotificationType,
-    receiveFriendNotification
+    FriendNotificationType as Type
 } from './friendBarNotifications.helpers';
 
 describe('AIR friend bar activity (HabboFriendBarData.makeNotification + friend entity tokens)', () => {

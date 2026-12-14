@@ -14,9 +14,7 @@ export const buildTimezoneOptions = (current: string, hotelZone: string, configu
     add(current);
     add(hotelZone);
 
-    const fromConfig = (Array.isArray(configured) ? configured : (configured || '').split(','))
-        .map((zone) => String(zone).trim())
-        .filter(Boolean);
+    const fromConfig = (Array.isArray(configured) ? configured : (configured || '').split(',')).map((zone) => String(zone).trim()).filter(Boolean);
 
     if (fromConfig.length) {
         fromConfig.forEach(add);

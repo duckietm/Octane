@@ -2,11 +2,11 @@ import { GetSessionDataManager } from '@octane/renderer';
 import { FC, useEffect, useState } from 'react';
 import { FaPlus, FaStickyNote, FaTrash } from 'react-icons/fa';
 import { formatHousekeepingDateTime, HousekeepingApi, housekeepingFailureKey, IHousekeepingList, IHousekeepingUser, LocalizeText } from '../../../../api';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../../common/Tooltip';
 import { useHousekeeping, useHousekeepingConfirm } from '../../../../hooks';
 import { HOUSEKEEPING_INPUT_CLASS, HousekeepingButton, HousekeepingEmptyState, HousekeepingSection } from '../common/HousekeepingParts';
-import { BaseButton } from '../../../../common/BaseButton';
-import { Hint } from '../../../../common/Tooltip';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const NOTES_LIST = 'user.notes';
 const NOTE_MAX = 500;
@@ -67,7 +67,11 @@ export const HousekeepingUserNotesView: FC<{ user: IHousekeepingUser }> = ({ use
 
     return (
         <NativeTextTree>
-            <HousekeepingSection icon={<FaStickyNote className="text-amber-500" size={9} />} title={LocalizeText('housekeeping.user.notes.label')} tone="warning">
+            <HousekeepingSection
+                icon={<FaStickyNote className="text-amber-500" size={9} />}
+                title={LocalizeText('housekeeping.user.notes.label')}
+                tone="warning"
+            >
                 <div className="text-[10px] text-zinc-500">{LocalizeText('housekeeping.user.notes.hint')}</div>
                 <textarea
                     className={`${HOUSEKEEPING_INPUT_CLASS} min-h-[60px] resize-y`}
@@ -102,14 +106,17 @@ export const HousekeepingUserNotesView: FC<{ user: IHousekeepingUser }> = ({ use
                                     <span className="font-semibold">{cell(row, 'staff') || '-'}</span>
                                     <span>{formatHousekeepingDateTime((parseInt(cell(row, 'time')) || 0) * 1000)}</span>
                                     {isOwn && (
-                                        <Hint content={LocalizeText('housekeeping.user.notes.delete')}><BaseButton aria-label={LocalizeText('housekeeping.user.notes.delete')}
-                                            className="ml-auto text-zinc-400 hover:text-rose-600 disabled:opacity-40"
-                                            disabled={isActionPending}
-                                            type="button"
-                                            onClick={() => remove(noteId)}
-                                        >
-                                            <FaTrash size={9} />
-                                        </BaseButton></Hint>
+                                        <Hint content={LocalizeText('housekeeping.user.notes.delete')}>
+                                            <BaseButton
+                                                aria-label={LocalizeText('housekeeping.user.notes.delete')}
+                                                className="ml-auto text-zinc-400 hover:text-rose-600 disabled:opacity-40"
+                                                disabled={isActionPending}
+                                                type="button"
+                                                onClick={() => remove(noteId)}
+                                            >
+                                                <FaTrash size={9} />
+                                            </BaseButton>
+                                        </Hint>
                                     )}
                                 </div>
                             </div>

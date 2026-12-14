@@ -5,15 +5,15 @@ import {
     ChatStyleConfigEntry,
     GetClubMemberLevel,
     GetConfigurationValue,
+    GetRenamedConfigurationValue,
     HasSessionPermission,
-    resolveServerLength,
     LocalizeText,
     localizeWithFallback,
     ResolveChatStyleIds,
-    RoomWidgetUpdateChatInputContentEvent
+    RoomWidgetUpdateChatInputContentEvent,
+    resolveServerLength
 } from '../../../../api';
 import { Text } from '../../../../common';
-import { useHotelSettingsStore } from '../../../../state/hotelSettingsStore';
 import { BaseButton } from '../../../../common/BaseButton';
 import {
     closeHandheldChatLine,
@@ -34,6 +34,7 @@ import {
 } from '../../../../hooks';
 import { applyComposerMode, parseChatSubmission } from '../../../../hooks/rooms/widgets/chatInputSubmission';
 import type { HandheldChatMode } from '../../../../state/handheldChatComposerStore';
+import { useHotelSettingsStore } from '../../../../state/hotelSettingsStore';
 import { ChatInputCommandSelectorView } from './ChatInputCommandSelectorView';
 import { ChatInputEmojiSelectorView } from './ChatInputEmojiSelectorView';
 import { ChatInputHabbiconSelectorView } from './ChatInputHabbiconSelectorView';
@@ -83,11 +84,17 @@ export const ChatInputView: FC<{}> = (props) => {
     const chatModeIdShout = useMemo(() => LocalizeText('widgets.chatinput.mode.shout'), []);
     const chatModeIdSpeak = useMemo(() => LocalizeText('widgets.chatinput.mode.speak'), []);
     const hotelSettings = useHotelSettingsStore((state) => state.settings);
-    const maxChatLength = useMemo(() => resolveServerLength(hotelSettings, 'chatMaxLength', GetConfigurationValue<number>('chat.input.maxlength', 100)), [hotelSettings]);
+    const maxChatLength = useMemo(
+        () => resolveServerLength(hotelSettings, 'chatMaxLength', GetConfigurationValue<number>('chat.input.maxlength', 100)),
+        [hotelSettings]
+    );
 
     const ownRoomIndex = roomSession?.ownRoomIndex ?? -1;
     const whisperCandidates = useMemo(
-        () => (isHandheld ? roomUsers.filter((user) => user.type === UNIT_TYPE_PERSON && user.roomIndex !== ownRoomIndex && !!user.name).map((user) => user.name) : []),
+        () =>
+            isHandheld
+                ? roomUsers.filter((user) => user.type === UNIT_TYPE_PERSON && user.roomIndex !== ownRoomIndex && !!user.name).map((user) => user.name)
+                : [],
         [isHandheld, roomUsers, ownRoomIndex]
     );
 
@@ -322,7 +329,7 @@ export const ChatInputView: FC<{}> = (props) => {
                 // SessionDataManager.hasSecurity(rank) is securityLevel >= rank.
                 hasSecurity: (rank) => securityLevel >= rank,
                 canUseSystemStyles: HasSessionPermission('acc_anychatcolor', SecurityLevel.MODERATOR),
-                disabledStyleIds: GetConfigurationValue<number[]>('chat.styles.disabled') ?? [],
+                disabledStyleIds: GetRenamedConfigurationValue<number[]>('chat.styles.excluded', 'chat.styles.disabled') ?? [],
                 isClubMember: GetClubMemberLevel() >= HabboClubLevelEnum.CLUB,
                 isAmbassador,
                 ownedPurchasableStyleIds
@@ -486,7 +493,9 @@ export const ChatInputView: FC<{}> = (props) => {
         // left cap via a negative margin. With justify-between, hiding an optional
         // trailing button (habbicons disabled) redistributes the slack between the
         // trigger and the bubble, exposing the cap and opening a gap.
-        <div className={`octane-chat-input-container swf-chat-input relative flex w-full items-center justify-start overflow-visible ${nuxReminder.wiggling ? 'is-nux-reminder' : ''}`}>
+        <div
+            className={`octane-chat-input-container swf-chat-input relative flex w-full items-center justify-start overflow-visible ${nuxReminder.wiggling ? 'is-nux-reminder' : ''}`}
+        >
             {nuxReminder.wiggling && <div className="octane-nux-chat-hint">{LocalizeText('widgets.chatinput.mode.remind.noobie')}</div>}
             {suggestions}
             <ChatInputStyleSelectorView chatStyleId={chatStyleId} chatStyleIds={chatStyleIds} selectChatStyleId={updateChatStyleId} />

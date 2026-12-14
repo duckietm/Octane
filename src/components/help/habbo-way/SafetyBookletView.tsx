@@ -1,13 +1,13 @@
 import { FC } from 'react';
-import { GetConfigurationValue, localizeWithFallback, SAFETY_BOOKLET_FINAL_PAGE, SAFETY_QUIZ_CODE } from '../../../api';
+import { GetConfigurationValue, GetRenamedSwitch, localizeWithFallback, SAFETY_BOOKLET_FINAL_PAGE, SAFETY_QUIZ_CODE } from '../../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import infoIcon from '../../../assets/images/help/habboway/common_info_icon_grey.png';
 import { AirModalDialog } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { HabboWayNavButtonView, HabboWayPageDotsView, LibraryImageView } from './HabboWayPagerView';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HabboWayNavButtonView, HabboWayPageDotsView, LibraryImageView } from './HabboWayPagerView';
 import { HandheldSafetyBookletView } from './HandheldHabboWayViews';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 
 interface SafetyBookletViewProps {
     page: number;
@@ -21,7 +21,7 @@ interface SafetyBookletViewProps {
  */
 export const SafetyBookletView: FC<SafetyBookletViewProps> = ({ page, setPage, startQuiz }) => {
     const library = GetConfigurationValue<string>('image.library.url', '');
-    const quizDisabled = GetConfigurationValue<boolean>('safety_quiz.disabled', false);
+    const quizDisabled = !GetRenamedSwitch('safety.quiz.enabled', 'safety_quiz.disabled');
     const isFinal = page >= SAFETY_BOOKLET_FINAL_PAGE;
     const back = () => setPage(Math.max(0, page - 1));
     const isHandheld = useIsHandheld();
@@ -47,7 +47,8 @@ export const SafetyBookletView: FC<SafetyBookletViewProps> = ({ page, setPage, s
 
     return (
         <NativeTextTree>
-            <AirModalDialog handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+            <AirModalDialog
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
                 className="octane-habboway is-safety"
                 subtitle={localizeWithFallback('safety.booklet.frame.subtitle', 'SAFETY GUIDE')}
                 title={localizeWithFallback('safety.booklet.frame.title', 'Stay safe in Habbo')}
@@ -77,7 +78,15 @@ export const SafetyBookletView: FC<SafetyBookletViewProps> = ({ page, setPage, s
                             </div>
                         </div>
                         <div className="octane-habboway__buttons">
-                            {page > 0 ? <HabboWayNavButtonView caption={localizeWithFallback('habbo.way.previous.button', 'Previous')} direction="prev" onClick={back} /> : <span />}
+                            {page > 0 ? (
+                                <HabboWayNavButtonView
+                                    caption={localizeWithFallback('habbo.way.previous.button', 'Previous')}
+                                    direction="prev"
+                                    onClick={back}
+                                />
+                            ) : (
+                                <span />
+                            )}
                             <HabboWayNavButtonView
                                 caption={localizeWithFallback('habbo.way.next.button', 'Show next')}
                                 direction="next"
@@ -102,11 +111,7 @@ export const SafetyBookletView: FC<SafetyBookletViewProps> = ({ page, setPage, s
                         <div className="octane-habboway__buttons">
                             <HabboWayNavButtonView caption={localizeWithFallback('habbo.way.back.button', 'Back')} direction="prev" onClick={back} />
                             {quizDisabled ? (
-                                <BaseButton
-                                    className="octane-habboway__action"
-                                    type="button"
-                                    onClick={readIt}
-                                >
+                                <BaseButton className="octane-habboway__action" type="button" onClick={readIt}>
                                     {localizeWithFallback('habbo.way.ok.button', 'Read it!')}
                                 </BaseButton>
                             ) : (

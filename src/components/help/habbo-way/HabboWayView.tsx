@@ -1,5 +1,6 @@
 import { FC } from 'react';
 import { GetConfigurationValue, HABBO_WAY_DEFAULT_PAGE_COUNT, HABBO_WAY_QUIZ_CODE, localizeWithFallback } from '../../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import correctIcon from '../../../assets/images/help/habboway/help_habboway_correct.png';
 import doveOff from '../../../assets/images/help/habboway/help_habboway_dove_off.png';
 import doveOn from '../../../assets/images/help/habboway/help_habboway_dove_on.png';
@@ -7,10 +8,9 @@ import wrongIcon from '../../../assets/images/help/habboway/help_habboway_wrong.
 import { AirModalDialog } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { HabboWayNavButtonView, HabboWayPageDotsView, LibraryImageView } from './HabboWayPagerView';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HabboWayNavButtonView, HabboWayPageDotsView, LibraryImageView } from './HabboWayPagerView';
 import { HandheldHabboWayView } from './HandheldHabboWayViews';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 
 interface HabboWayViewProps {
     page: number;
@@ -44,7 +44,8 @@ export const HabboWayView: FC<HabboWayViewProps> = ({ page, setPage, startQuiz }
 
     return (
         <NativeTextTree>
-            <AirModalDialog handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+            <AirModalDialog
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
                 className="octane-habboway"
                 subtitle={localizeWithFallback('habbo.way.frame.subtitle', 'WHAT IS RIGHT AND WRONG')}
                 title={localizeWithFallback('habbo.way.frame.title', 'The Habbo Way')}
@@ -76,11 +77,19 @@ export const HabboWayView: FC<HabboWayViewProps> = ({ page, setPage, startQuiz }
                         </div>
                         <div className="octane-habboway__buttons">
                             {page > 0 ? (
-                                <HabboWayNavButtonView caption={localizeWithFallback('habbo.way.previous.button', 'Previous')} direction="prev" onClick={() => setPage(page - 1)} />
+                                <HabboWayNavButtonView
+                                    caption={localizeWithFallback('habbo.way.previous.button', 'Previous')}
+                                    direction="prev"
+                                    onClick={() => setPage(page - 1)}
+                                />
                             ) : (
                                 <span />
                             )}
-                            <HabboWayNavButtonView caption={localizeWithFallback('habbo.way.next.button', 'Show next')} direction="next" onClick={() => setPage(Math.min(finalPage, page + 1))} />
+                            <HabboWayNavButtonView
+                                caption={localizeWithFallback('habbo.way.next.button', 'Show next')}
+                                direction="next"
+                                onClick={() => setPage(Math.min(finalPage, page + 1))}
+                            />
                         </div>
                     </div>
                 )}
@@ -92,7 +101,11 @@ export const HabboWayView: FC<HabboWayViewProps> = ({ page, setPage, startQuiz }
                             {localizeWithFallback('habbo.way.end.content', 'Now that you know the Habbo Way, test your knowledge.')}
                         </div>
                         <div className="octane-habboway__buttons">
-                            <HabboWayNavButtonView caption={localizeWithFallback('habbo.way.back.button', 'Back')} direction="prev" onClick={() => setPage(finalPage - 1)} />
+                            <HabboWayNavButtonView
+                                caption={localizeWithFallback('habbo.way.back.button', 'Back')}
+                                direction="prev"
+                                onClick={() => setPage(finalPage - 1)}
+                            />
                             <BaseButton className="octane-habboway__action" type="button" onClick={() => startQuiz(HABBO_WAY_QUIZ_CODE)}>
                                 {localizeWithFallback('habbo.way.quiz.button', 'Start the quiz')}
                             </BaseButton>

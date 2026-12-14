@@ -1,11 +1,11 @@
 import { FC, useActionState, useCallback, useState } from 'react';
 import { useFormStatus } from 'react-dom';
-import { LoginModal } from './LoginModal';
-import { TurnstileWidget } from '../TurnstileWidget';
-import { t } from '../utils/i18n';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { TurnstileWidget } from '../TurnstileWidget';
+import { t } from '../utils/i18n';
 import type { DialogSharedProps } from './LoginDialogShared';
+import { LoginModal } from './LoginModal';
 
 /** Asking for a password reset e-mail. */
 

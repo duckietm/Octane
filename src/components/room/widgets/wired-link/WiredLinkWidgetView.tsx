@@ -11,19 +11,17 @@ import { WiredLinkView } from './WiredLinkView';
  * The WIRED Link windows (AIR WiredLinkController): listens for the link packets so the server can open the
  * window when the owner uses their Link, then shows the networks and, on "Manage", a network's connections.
  */
-export const WiredLinkWidgetView: FC<{}> = () =>
-{
+export const WiredLinkWidgetView: FC<{}> = () => {
     useWiredLinkEvents();
 
-    const isOpen = useWiredLinkStore(state => state.isOpen);
-    const hasConnections = useWiredLinkStore(state => (state.connections !== null));
-    const showReceiveLocalInfo = useWiredLinkStore(state => state.showReceiveLocalInfo);
+    const isOpen = useWiredLinkStore((state) => state.isOpen);
+    const hasConnections = useWiredLinkStore((state) => state.connections !== null);
+    const showReceiveLocalInfo = useWiredLinkStore((state) => state.showReceiveLocalInfo);
     const { simpleAlert } = useNotificationActions();
 
     // AIR WiredLinkView.showReceiveLocalInfo: receiving locally without a network is explained once.
-    useEffect(() =>
-    {
-        if(!showReceiveLocalInfo) return;
+    useEffect(() => {
+        if (!showReceiveLocalInfo) return;
 
         useWiredLinkStore.getState().setShowReceiveLocalInfo(false);
         simpleAlert(
@@ -31,14 +29,15 @@ export const WiredLinkWidgetView: FC<{}> = () =>
             NotificationAlertType.DEFAULT,
             null,
             null,
-            localizeWithFallback('wiredlink.receive.local.title', 'Receive own messages'));
-    }, [ showReceiveLocalInfo, simpleAlert ]);
+            localizeWithFallback('wiredlink.receive.local.title', 'Receive own messages')
+        );
+    }, [showReceiveLocalInfo, simpleAlert]);
 
     return (
         <NativeTextTree>
             <>
-                { isOpen && <WiredLinkView /> }
-                { isOpen && hasConnections && <WiredLinkConnectionsView /> }
+                {isOpen && <WiredLinkView />}
+                {isOpen && hasConnections && <WiredLinkConnectionsView />}
             </>
         </NativeTextTree>
     );

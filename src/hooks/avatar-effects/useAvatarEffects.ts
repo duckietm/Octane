@@ -1,9 +1,9 @@
 import {
     AvatarEffectActivatedComposer,
-    AvatarEffectSelectedComposer,
     AvatarEffectActivatedEvent,
     AvatarEffectAddedEvent,
     AvatarEffectExpiredEvent,
+    AvatarEffectSelectedComposer,
     AvatarEffectSelectedEvent,
     AvatarEffectsEvent,
     RoomEnterEvent
@@ -34,12 +34,12 @@ export interface OwnedAvatarEffect {
  * one to the stock, a permanent one makes it permanent (official AvatarEffect.amountInInventory++).
  */
 export const mergeAddedEffect = (effects: OwnedAvatarEffect[], added: OwnedAvatarEffect): OwnedAvatarEffect[] => {
-    const index = effects.findIndex(existing => existing.type === added.type);
+    const index = effects.findIndex((existing) => existing.type === added.type);
 
-    if (index === -1) return [ ...effects, added ];
+    if (index === -1) return [...effects, added];
 
     const existing = effects[index];
-    const next = [ ...effects ];
+    const next = [...effects];
 
     next[index] = added.isPermanent
         ? { ...existing, isPermanent: true, duration: added.duration }
@@ -77,11 +77,11 @@ const useAvatarEffectsState = () => {
 
         if (type <= 0 || GetOptionalConfigurationValue<boolean>('effects.reactivate.on.room.entry', false) !== true) return;
 
-        if (effectsRef.current.some(effect => effect.type === type)) SendMessageComposer(new AvatarEffectSelectedComposer(type));
+        if (effectsRef.current.some((effect) => effect.type === type)) SendMessageComposer(new AvatarEffectSelectedComposer(type));
     });
 
-    useMessageEvent<AvatarEffectsEvent>(AvatarEffectsEvent, event => {
-        const parsed = event.getParser().effects.map<OwnedAvatarEffect>(effect => ({
+    useMessageEvent<AvatarEffectsEvent>(AvatarEffectsEvent, (event) => {
+        const parsed = event.getParser().effects.map<OwnedAvatarEffect>((effect) => ({
             type: effect.type,
             subType: effect.subType,
             duration: effect.duration,
@@ -93,69 +93,76 @@ const useAvatarEffectsState = () => {
         setEffects(parsed);
 
         // A running effect is the only one the server reports time for.
-        const running = parsed.find(effect => !effect.isPermanent && effect.secondsLeft > 0);
+        const running = parsed.find((effect) => !effect.isPermanent && effect.secondsLeft > 0);
 
         setActiveEffectType(running ? running.type : 0);
     });
 
-    useMessageEvent<AvatarEffectAddedEvent>(AvatarEffectAddedEvent, event => {
+    useMessageEvent<AvatarEffectAddedEvent>(AvatarEffectAddedEvent, (event) => {
         const parser = event.getParser();
 
-        setEffects(prev => mergeAddedEffect(prev, {
-            type: parser.type,
-            subType: parser.subType,
-            duration: parser.duration,
-            inactiveCount: 1,
-            secondsLeft: 0,
-            isPermanent: parser.isPermanent
-        }));
+        setEffects((prev) =>
+            mergeAddedEffect(prev, {
+                type: parser.type,
+                subType: parser.subType,
+                duration: parser.duration,
+                inactiveCount: 1,
+                secondsLeft: 0,
+                isPermanent: parser.isPermanent
+            })
+        );
     });
 
-    useMessageEvent<AvatarEffectExpiredEvent>(AvatarEffectExpiredEvent, event => {
+    useMessageEvent<AvatarEffectExpiredEvent>(AvatarEffectExpiredEvent, (event) => {
         const type = event.getParser().type;
 
-        setEffects(prev => prev.filter(effect => effect.type !== type));
-        setActiveEffectType(prev => (prev === type ? 0 : prev));
+        setEffects((prev) => prev.filter((effect) => effect.type !== type));
+        setActiveEffectType((prev) => (prev === type ? 0 : prev));
 
         if (lastUsedEffectRef.current === type) lastUsedEffectRef.current = -1;
     });
 
-    useMessageEvent<AvatarEffectActivatedEvent>(AvatarEffectActivatedEvent, event => {
+    useMessageEvent<AvatarEffectActivatedEvent>(AvatarEffectActivatedEvent, (event) => {
         const parser = event.getParser();
 
         setActiveEffectType(parser.type);
 
-        setEffects(prev => prev.map(effect => (effect.type === parser.type
-            ? { ...effect, duration: parser.duration, secondsLeft: parser.duration, isPermanent: parser.isPermanent }
-            : effect)));
+        setEffects((prev) =>
+            prev.map((effect) =>
+                effect.type === parser.type ? { ...effect, duration: parser.duration, secondsLeft: parser.duration, isPermanent: parser.isPermanent } : effect
+            )
+        );
     });
 
-    useMessageEvent<AvatarEffectSelectedEvent>(AvatarEffectSelectedEvent, event => {
+    useMessageEvent<AvatarEffectSelectedEvent>(AvatarEffectSelectedEvent, (event) => {
         setActiveEffectType(event.getParser().type);
     });
 
     // "Activated" only starts an owned effect's timer; "selected" is what puts it on the avatar.
-    const activateEffect = useCallback((type: number) => {
-        setActiveEffectType(type);
+    const activateEffect = useCallback(
+        (type: number) => {
+            setActiveEffectType(type);
 
-        if (type <= 0) {
-            lastUsedEffectRef.current = -1;
-            SendMessageComposer(new AvatarEffectSelectedComposer(-1));
+            if (type <= 0) {
+                lastUsedEffectRef.current = -1;
+                SendMessageComposer(new AvatarEffectSelectedComposer(-1));
 
-            return;
-        }
+                return;
+            }
 
-        const owned = effects.find(effect => effect.type === type);
+            const owned = effects.find((effect) => effect.type === type);
 
-        if (needsActivation(owned)) SendMessageComposer(new AvatarEffectActivatedComposer(type));
+            if (needsActivation(owned)) SendMessageComposer(new AvatarEffectActivatedComposer(type));
 
-        if (owned) {
-            lastUsedEffectRef.current = type;
-            SendMessageComposer(new AvatarEffectSelectedComposer(type));
-        }
-    }, [ effects ]);
+            if (owned) {
+                lastUsedEffectRef.current = type;
+                SendMessageComposer(new AvatarEffectSelectedComposer(type));
+            }
+        },
+        [effects]
+    );
 
-    const isOwned = useCallback((type: number) => effects.some(effect => effect.type === type), [ effects ]);
+    const isOwned = useCallback((type: number) => effects.some((effect) => effect.type === type), [effects]);
 
     return { effects, activeEffectType, activateEffect, isOwned };
 };

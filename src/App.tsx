@@ -21,14 +21,44 @@ import {
     PrepareRenderer
 } from '@octane/renderer';
 import { FC, useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
-import { clearAccessToken, ClearRememberLogin, ClearRememberLoginIfStill, createBootSteps, exchangeSsoTicketForAccessToken, getPendingPasswordResetToken, GetRememberLogin, GetUIVersion, HOTEL_SESSION_CHANNEL, HOTEL_SESSION_LOGGED_OUT, isRememberedLogin, isRememberRejection, ListenForHotelSettings, persistAccessTokenFromPayload, rememberRequestBody, renewAccessTokenIfDue, StoreRememberLoginFromPayload, withRememberLock, localizeWithFallback } from './api';
+import {
+    ClearRememberLogin,
+    ClearRememberLoginIfStill,
+    clearAccessToken,
+    createBootSteps,
+    exchangeSsoTicketForAccessToken,
+    GetRememberLogin,
+    GetUIVersion,
+    getPendingPasswordResetToken,
+    HOTEL_SESSION_CHANNEL,
+    HOTEL_SESSION_LOGGED_OUT,
+    isRememberedLogin,
+    isRememberRejection,
+    ListenForHotelSettings,
+    localizeWithFallback,
+    persistAccessTokenFromPayload,
+    rememberRequestBody,
+    renewAccessTokenIfDue,
+    StoreRememberLoginFromPayload,
+    withRememberLock
+} from './api';
+import { getRoomRenderResolution, isRoomCovered, RoomDrawGate, readHandheldRoomMaxFps } from './api/handheld/handheldRoomRendering';
 import { Base } from './common';
 import { LoadingView } from './components/loading/LoadingView';
 import { LoginView } from './components/login/LoginView';
 import { MainView } from './components/MainView';
 import { ReconnectView } from './components/reconnect/ReconnectView';
-import { ClearStoredChatHistory, getConnectionFailureAction, getDisconnectReasonKey, shouldClearLoginAfterDisconnect, useConnectionState, useDevicePixelRatio, useMessageEvent, useOctaneEvent, useSessionLifecycle } from './hooks';
-import { getRoomRenderResolution, isRoomCovered, readHandheldRoomMaxFps, RoomDrawGate } from './api/handheld/handheldRoomRendering';
+import {
+    ClearStoredChatHistory,
+    getConnectionFailureAction,
+    getDisconnectReasonKey,
+    shouldClearLoginAfterDisconnect,
+    useConnectionState,
+    useDevicePixelRatio,
+    useMessageEvent,
+    useOctaneEvent,
+    useSessionLifecycle
+} from './hooks';
 import { isHandheldActive, useHandheldStore } from './state/handheldStore';
 import { SharedHookRegistry } from './state/useSharedHook';
 
@@ -155,7 +185,9 @@ export const App: FC<{}> = (props) => {
 
         const baseUrl = window.location.origin + '/';
         setHomeUrl(baseUrl);
-        setErrorMessage(localizeWithFallback('octane.app.your_session_has_expired_please_log', 'Your session has expired.\nPlease log in again to enter the hotel.'));
+        setErrorMessage(
+            localizeWithFallback('octane.app.your_session_has_expired_please_log', 'Your session has expired.\nPlease log in again to enter the hotel.')
+        );
         setIsReady(false);
         setShowLogin(false);
         setIsEnteringHotel(false);
@@ -248,7 +280,11 @@ export const App: FC<{}> = (props) => {
 
             if (response.ok && ssoTicket) {
                 persistAccessTokenFromPayload(payload, ssoTicket);
-                StoreRememberLoginFromPayload(payload, typeof payload.username === 'string' ? payload.username : remembered.username, remembered.cookie === true);
+                StoreRememberLoginFromPayload(
+                    payload,
+                    typeof payload.username === 'string' ? payload.username : remembered.username,
+                    remembered.cookie === true
+                );
                 return ssoTicket;
             }
 
@@ -348,24 +384,27 @@ export const App: FC<{}> = (props) => {
         LegacyExternalInterface.callGame('showGame', parser.url);
     });
 
-    const startRenderer = useCallback((width: number, height: number): Promise<any> => runBootStep('renderer', () => {
+    const startRenderer = useCallback(
+        (width: number, height: number): Promise<any> =>
+            runBootStep('renderer', () => {
+                const rawUseBackBuffer = window.OctaneConfig?.['renderer.useBackBuffer'];
+                const useBackBuffer = rawUseBackBuffer === undefined ? true : rawUseBackBuffer === true || rawUseBackBuffer === 'true';
 
-        const rawUseBackBuffer = window.OctaneConfig?.['renderer.useBackBuffer'];
-        const useBackBuffer = rawUseBackBuffer === undefined ? true : rawUseBackBuffer === true || rawUseBackBuffer === 'true';
-
-        return PrepareRenderer({
-            width: Math.floor(width),
-            height: Math.floor(height),
-            resolution: getRoomRenderResolution(),
-            autoDensity: true,
-            backgroundAlpha: 0,
-            preference: 'webgl',
-            eventMode: 'none',
-            failIfMajorPerformanceCaveat: false,
-            roundPixels: true,
-            useBackBuffer
-        });
-    }), [runBootStep]);
+                return PrepareRenderer({
+                    width: Math.floor(width),
+                    height: Math.floor(height),
+                    resolution: getRoomRenderResolution(),
+                    autoDensity: true,
+                    backgroundAlpha: 0,
+                    preference: 'webgl',
+                    eventMode: 'none',
+                    failIfMajorPerformanceCaveat: false,
+                    roundPixels: true,
+                    useBackBuffer
+                });
+            }),
+        [runBootStep]
+    );
 
     const getLocalizationReady = useCallback(() => {
         if (!localizationReadyRef.current) {
@@ -420,13 +459,26 @@ export const App: FC<{}> = (props) => {
                 loginImageUrls.forEach(preloadImage);
 
                 const warmupTasks: { promise: Promise<any>; label: string }[] = [
-                    { promise: runBootStep('assets', () => GetAssetManager().downloadAssets(assetUrls)), label: taskLabel('loading.task.assets', localizeWithFallback('octane.app.loading_game_assets', 'Loading game assets...')) },
                     {
-                        promise: runBootStep('localization', () => GetLocalizationManager().init().then(() => getLocalizationReady().resolve())),
+                        promise: runBootStep('assets', () => GetAssetManager().downloadAssets(assetUrls)),
+                        label: taskLabel('loading.task.assets', localizeWithFallback('octane.app.loading_game_assets', 'Loading game assets...'))
+                    },
+                    {
+                        promise: runBootStep('localization', () =>
+                            GetLocalizationManager()
+                                .init()
+                                .then(() => getLocalizationReady().resolve())
+                        ),
                         label: taskLabel('loading.task.localization', localizeWithFallback('octane.app.loading_translations', 'Loading translations...'))
                     },
-                    { promise: runBootStep('avatars', () => GetAvatarRenderManager().init()), label: taskLabel('loading.task.avatar', localizeWithFallback('octane.app.loading_wardrobe', 'Loading wardrobe...')) },
-                    { promise: runBootStep('sounds', () => GetSoundManager().init()), label: taskLabel('loading.task.sounds', localizeWithFallback('octane.app.loading_sounds', 'Loading sounds...')) }
+                    {
+                        promise: runBootStep('avatars', () => GetAvatarRenderManager().init()),
+                        label: taskLabel('loading.task.avatar', localizeWithFallback('octane.app.loading_wardrobe', 'Loading wardrobe...'))
+                    },
+                    {
+                        promise: runBootStep('sounds', () => GetSoundManager().init()),
+                        label: taskLabel('loading.task.sounds', localizeWithFallback('octane.app.loading_sounds', 'Loading sounds...'))
+                    }
                 ];
                 let warmupDone = 0;
                 const warmupStart = 25;
@@ -599,7 +651,14 @@ export const App: FC<{}> = (props) => {
                     GetTicker().add((ticker) => {
                         const stage = GetStage();
 
-                        if (drawGate.shouldDraw({ now: ticker.lastTime, handheld: isHandheldActive(), covered: isRoomCovered(), stageEmpty: stage.children.length === 0 }))
+                        if (
+                            drawGate.shouldDraw({
+                                now: ticker.lastTime,
+                                handheld: isHandheldActive(),
+                                covered: isRoomCovered(),
+                                stageEmpty: stage.children.length === 0
+                            })
+                        )
                             renderer.render(stage);
                     });
                     GetTicker().add((ticker) => GetTexturePool().run());
@@ -629,7 +688,18 @@ export const App: FC<{}> = (props) => {
             if (heartbeatIntervalRef.current !== null) window.clearInterval(heartbeatIntervalRef.current);
             if (rememberRotateIntervalRef.current !== null) window.clearInterval(rememberRotateIntervalRef.current);
         };
-    }, [prepareTrigger, runBootStep, startWarmup, startRenderer, getLocalizationReady, tryRememberLogin, applySsoTicket, rotateRememberLogin, bumpProgress, taskLabel]);
+    }, [
+        prepareTrigger,
+        runBootStep,
+        startWarmup,
+        startRenderer,
+        getLocalizationReady,
+        tryRememberLogin,
+        applySsoTicket,
+        rotateRememberLogin,
+        bumpProgress,
+        taskLabel
+    ]);
 
     return (
         <Base fit overflow="hidden" className={`octane-app-root ${!(devicePixelRatio % 1) ? 'image-rendering-pixelated' : ''}`}>

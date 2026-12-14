@@ -1,8 +1,7 @@
 import { IChestFurniStoredItem } from '@octane/renderer';
 
 /** Matches official {@code FurniChestView.itemTypeKey}. */
-export const chestFurniTypeKey = (item: IChestFurniStoredItem): string =>
-    `${item.wallItem ? 1 : 0}-${item.baseItemId}-${item.legacyPosterId ?? ''}`;
+export const chestFurniTypeKey = (item: IChestFurniStoredItem): string => `${item.wallItem ? 1 : 0}-${item.baseItemId}-${item.legacyPosterId ?? ''}`;
 
 /** Group key: LTD items stay separate; rarity (specialType 19) splits by level. */
 export const chestFurniGroupKey = (item: IChestFurniStoredItem): string => {
@@ -42,7 +41,7 @@ export const groupStoredFurni = (items: IChestFurniStoredItem[]): ChestFurniGrou
                 legacyPosterId: item.legacyPosterId ?? '',
                 specialType: item.specialType,
                 quantity: 1,
-                sample: item,
+                sample: item
             });
         }
     }
@@ -50,7 +49,12 @@ export const groupStoredFurni = (items: IChestFurniStoredItem[]): ChestFurniGrou
     return Array.from(map.values());
 };
 
-export const chestFurniDisplayName = (group: ChestFurniGroup, localize: (key: string) => string, getFloorName: (id: number) => string, getWallName: (id: number) => string): string => {
+export const chestFurniDisplayName = (
+    group: ChestFurniGroup,
+    localize: (key: string) => string,
+    getFloorName: (id: number) => string,
+    getWallName: (id: number) => string
+): string => {
     if (group.wallItem && group.specialType === 6 && group.legacyPosterId) {
         return localize(`poster_${group.legacyPosterId}_name`);
     }

@@ -78,9 +78,13 @@ describe('catalogue text', () => {
         expect(shop).toMatch(/\.octane-catalog-redeem-button \{[^}]*white-space: nowrap/);
         expect(shop).toMatch(/\.octane-catalog-air-frontpage__voucher \{[^}]*width: 345px;[^}]*height: 61px;[^}]*background: #51bbee/);
         // AIR's colours: #e9e9e1 body, #d2d1cb boxes in a #757571 line with a #f4f4f0 edge; prices "7 c" / "+ 10 d"
-        expect(shop).toMatch(/--catalog-standard-bg: #e9e9e1;\s*--catalog-standard-box: #d2d1cb;\s*--catalog-standard-box-line: #757571;\s*--catalog-standard-box-edge: #f4f4f0;/);
+        expect(shop).toMatch(
+            /--catalog-standard-bg: #e9e9e1;\s*--catalog-standard-box: #d2d1cb;\s*--catalog-standard-box-line: #757571;\s*--catalog-standard-box-edge: #f4f4f0;/
+        );
         expect(shop).toMatch(/\.octane-catalog-navigation-shell \{[^}]*background: var\(--catalog-standard-box\)/);
-        expect(shop).toMatch(/\.octane-catalog-grid-shell \{\s*border: 1px solid var\(--catalog-standard-box-line\);[^}]*background: var\(--catalog-standard-box\)/);
+        expect(shop).toMatch(
+            /\.octane-catalog-grid-shell \{\s*border: 1px solid var\(--catalog-standard-box-line\);[^}]*background: var\(--catalog-standard-box\)/
+        );
         expect(shop).toMatch(/\.octane-catalog-grid-price-plus \{\s*padding-right: 3px/);
         // navigation drop_button, searchContainer pen, "Select an item!" bar and black page text, as AIR draws them
         expect(shop).toMatch(/\.octane-catalog-navigation-caret \{[^}]*arrow_right\.png/);

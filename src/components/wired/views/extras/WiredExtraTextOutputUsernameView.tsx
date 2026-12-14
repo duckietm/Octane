@@ -1,13 +1,13 @@
 import { FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
 import { CLICKED_USER_SOURCE_VALUE, REACHED_USER_SOURCE_VALUE, WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
 import { WiredPlaceholderPreview } from './WiredPlaceholderPreview';
-import { Radio } from '../../../../common/Radio';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const TYPE_SINGLE = 1;
 const TYPE_MULTIPLE = 2;
@@ -19,7 +19,8 @@ const MAX_DELIMITER_LENGTH = 5;
 const PLACEHOLDER_WRAPPER_PATTERN = /^\$\((.*)\)$/;
 
 const normalizePlaceholderType = (value: number) => (value === TYPE_MULTIPLE ? TYPE_MULTIPLE : TYPE_SINGLE);
-const normalizeUserSource = (value: number) => (value === 0 || value === 200 || value === 201 || value === CLICKED_USER_SOURCE_VALUE || value === REACHED_USER_SOURCE_VALUE ? value : 0);
+const normalizeUserSource = (value: number) =>
+    value === 0 || value === 200 || value === 201 || value === CLICKED_USER_SOURCE_VALUE || value === REACHED_USER_SOURCE_VALUE ? value : 0;
 const normalizePlaceholderName = (value: string) => {
     let normalizedValue = (value ?? '').trim().replace(/[\t\r\n]/g, '');
 
@@ -49,12 +50,12 @@ const splitStringData = (value: string) => {
 const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 export const WiredExtraTextOutputUsernameView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setSourceTypes'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setSourceTypes = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setSourceTypes');
     const [placeholderName, setPlaceholderName] = useState(DEFAULT_PLACEHOLDER_NAME);
     const [placeholderType, setPlaceholderType] = useState(TYPE_SINGLE);
     const [delimiter, setDelimiter] = useState(DEFAULT_DELIMITER);
@@ -112,11 +113,19 @@ export const WiredExtraTextOutputUsernameView: FC<{}> = () => {
                     <div className="flex flex-col gap-1">
                         <Text>{LocalizeText('wiredfurni.params.texts.placeholder_type')}</Text>
                         <label className="flex items-center gap-1 cursor-pointer">
-                            <Radio checked={placeholderType === TYPE_SINGLE} name="wiredTextOutputUsernameType" onCheckedChange={() => setPlaceholderType(TYPE_SINGLE)} />
+                            <Radio
+                                checked={placeholderType === TYPE_SINGLE}
+                                name="wiredTextOutputUsernameType"
+                                onCheckedChange={() => setPlaceholderType(TYPE_SINGLE)}
+                            />
                             <Text>{LocalizeText('wiredfurni.params.texts.placeholder_type.1')}</Text>
                         </label>
                         <label className="flex items-center gap-1 cursor-pointer">
-                            <Radio checked={placeholderType === TYPE_MULTIPLE} name="wiredTextOutputUsernameType" onCheckedChange={() => setPlaceholderType(TYPE_MULTIPLE)} />
+                            <Radio
+                                checked={placeholderType === TYPE_MULTIPLE}
+                                name="wiredTextOutputUsernameType"
+                                onCheckedChange={() => setPlaceholderType(TYPE_MULTIPLE)}
+                            />
                             <Text>{LocalizeText('wiredfurni.params.texts.placeholder_type.2')}</Text>
                         </label>
                     </div>

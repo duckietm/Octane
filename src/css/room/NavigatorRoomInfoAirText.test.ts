@@ -29,6 +29,8 @@ describe('room info text (roominfo)', () => {
     });
 
     it('draws the room info buttons in the grey shiny skin with black text', () => {
-        expect(css).toMatch(/@layer base \{\s*\.octane-room-info__action\.habbo-btn-primary \{\s*border-image-source: var\(--habbo-skin-shiny\) !important;\s*color: #000000 !important;/);
+        expect(css).toMatch(
+            /@layer base \{\s*\.octane-room-info__action\.habbo-btn-primary \{\s*border-image-source: var\(--habbo-skin-shiny\) !important;\s*color: #000000 !important;/
+        );
     });
 });

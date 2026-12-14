@@ -56,8 +56,24 @@ const PagerStep: FC<{ label: string; disabled: boolean; path: string; testId: st
  * finger-sized cards that open the editor, and the pager. Every query, filter and page is FurniEditorSearchView's own.
  */
 export const HandheldFurniEditorSearchView: FC<HandheldFurniEditorSearchViewProps> = (props) => {
-    const { query, typeFilter, sortField, sortDir, sortFields, rows, itemCount, flaggedCount, onlyFlagged, total, from, to, loading, page, totalPages, pageInput } =
-        props;
+    const {
+        query,
+        typeFilter,
+        sortField,
+        sortDir,
+        sortFields,
+        rows,
+        itemCount,
+        flaggedCount,
+        onlyFlagged,
+        total,
+        from,
+        to,
+        loading,
+        page,
+        totalPages,
+        pageInput
+    } = props;
     const searchLabel = localizeWithFallback('octane.furni_editor.search_by_id_name_or_sprite', 'Search by ID, name or sprite ID…');
 
     return (
@@ -74,7 +90,12 @@ export const HandheldFurniEditorSearchView: FC<HandheldFurniEditorSearchViewProp
                             onChange={(event) => props.onQuery(event.target.value)}
                         />
                         {query && (
-                            <BaseButton aria-label={localizeWithFallback('generic.clear', 'Clear')} className="octane-handheld-staff__clear" type="button" onClick={() => props.onQuery('')}>
+                            <BaseButton
+                                aria-label={localizeWithFallback('generic.clear', 'Clear')}
+                                className="octane-handheld-staff__clear"
+                                type="button"
+                                onClick={() => props.onQuery('')}
+                            >
                                 <svg aria-hidden="true" viewBox="0 0 16 16">
                                     <path d="M4 4 L12 12 M12 4 L4 12" />
                                 </svg>
@@ -140,7 +161,12 @@ export const HandheldFurniEditorSearchView: FC<HandheldFurniEditorSearchViewProp
                 <ul className="octane-handheld-staff__cards">
                     {rows.map(({ item, note }) => (
                         <li key={item.id}>
-                            <BaseButton className="octane-handheld-staff-furni__row" data-testid="furni-row" type="button" onClick={() => props.onSelect(item.id)}>
+                            <BaseButton
+                                className="octane-handheld-staff-furni__row"
+                                data-testid="furni-row"
+                                type="button"
+                                onClick={() => props.onSelect(item.id)}
+                            >
                                 <span className="octane-handheld-staff-furni__icon">
                                     <LayoutFurniIconImageView productClassId={item.spriteId} productType={item.type} />
                                 </span>

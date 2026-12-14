@@ -31,8 +31,8 @@ import {
     IAvatarEditorCategoryPartItem,
     isListedInAvatarEditor,
     Randomizer,
-    sanitizeAvatarFigure,
-    SendMessageComposer
+    SendMessageComposer,
+    sanitizeAvatarFigure
 } from '../../api';
 import { useMessageEvent } from '../events';
 import { useFigureData } from './useFigureData';
@@ -304,7 +304,8 @@ const useAvatarEditorState = () => {
 
             figuresByGenderRef.current[gender] = getFigureString;
 
-            const nextFigure = figuresByGenderRef.current[newGender] ?? (newGender === AvatarFigurePartType.FEMALE ? DEFAULT_FEMALE_FIGURE : DEFAULT_MALE_FIGURE);
+            const nextFigure =
+                figuresByGenderRef.current[newGender] ?? (newGender === AvatarFigurePartType.FEMALE ? DEFAULT_FEMALE_FIGURE : DEFAULT_MALE_FIGURE);
 
             loadValidAvatarData(nextFigure, newGender);
         },

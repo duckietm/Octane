@@ -128,7 +128,9 @@ export const useNuxDialogs = () => {
         if (result.done) {
             SendMessageComposer(
                 new NewUserExperienceGetGiftsComposer(
-                    ...result.selections.map((selection) => new NewUserExperienceGetGiftsSelection(selection.dayIndex, selection.stepIndex, selection.giftIndex))
+                    ...result.selections.map(
+                        (selection) => new NewUserExperienceGetGiftsSelection(selection.dayIndex, selection.stepIndex, selection.giftIndex)
+                    )
                 )
             );
             setGiftSteps(null);

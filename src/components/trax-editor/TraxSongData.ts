@@ -18,18 +18,15 @@ export type TraxChannels = ITraxPlacement[][];
 
 export const CreateEmptyChannels = (): TraxChannels => Array.from({ length: TRAX_CHANNEL_COUNT }, () => []);
 
-export const SerializeTraxSong = (channels: TraxChannels, songLength: number): string =>
-{
+export const SerializeTraxSong = (channels: TraxChannels, songLength: number): string => {
     let result = '';
 
-    for (let channel = 0; channel < TRAX_CHANNEL_COUNT; channel++)
-    {
+    for (let channel = 0; channel < TRAX_CHANNEL_COUNT; channel++) {
         const placements = [...(channels[channel] ?? [])].sort((a, b) => a.position - b.position);
         const items: string[] = [];
         let cursor = 0;
 
-        for (const placement of placements)
-        {
+        for (const placement of placements) {
             if (placement.position > cursor) items.push(`0,${placement.position - cursor}`);
 
             items.push(`${placement.sampleId},${placement.length}`);
@@ -45,22 +42,19 @@ export const SerializeTraxSong = (channels: TraxChannels, songLength: number): s
     return result;
 };
 
-export const ParseTraxSong = (data: string): { channels: TraxChannels; songLength: number } =>
-{
+export const ParseTraxSong = (data: string): { channels: TraxChannels; songLength: number } => {
     const channels = CreateEmptyChannels();
     let songLength = 0;
 
     const parts = (data ?? '').split(':');
 
-    for (let i = 0; i + 1 < parts.length; i += 2)
-    {
+    for (let i = 0; i + 1 < parts.length; i += 2) {
         const channel = parseInt(parts[i]) - 1;
         if (isNaN(channel) || channel < 0 || channel >= TRAX_CHANNEL_COUNT) continue;
 
         let cursor = 0;
 
-        for (const item of parts[i + 1].split(';'))
-        {
+        for (const item of parts[i + 1].split(';')) {
             const comma = item.indexOf(',');
             if (comma <= 0) continue;
 

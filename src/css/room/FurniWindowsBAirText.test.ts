@@ -19,7 +19,9 @@ describe('furni windows text (AIR room-ui layouts)', () => {
     });
 
     it('draws the style 0 windows in Volter 9 px', () => {
-        expect(css).toMatch(/\.octane-furni-exchange-credit \.octane-card-content-shell :where\(\*\):not\(svg, svg \*\),\s*\.octane-furni-ecotronbox\.octane-ecotronbox-card :where\(\*\):not\(svg, svg \*\) \{[^}]*Volter[^}]*font-size: 9px !important/);
+        expect(css).toMatch(
+            /\.octane-furni-exchange-credit \.octane-card-content-shell :where\(\*\):not\(svg, svg \*\),\s*\.octane-furni-ecotronbox\.octane-ecotronbox-card :where\(\*\):not\(svg, svg \*\) \{[^}]*Volter[^}]*font-size: 9px !important/
+        );
     });
 
     it('sizes buttons in the base layer so the shared Button size loses', () => {
@@ -57,7 +59,11 @@ describe('furni windows text (AIR room-ui layouts)', () => {
         expect(css).toMatch(
             /\.octane-furni-rent-confirm \.octane-furni-rent-confirm__ok\.habbo-btn-primary \{\s*border-image-source: var\(--habbo-skin-shiny-thick-tint-00cc00\) !important;\s*color: #ffffff !important;/
         );
-        expect(css).toMatch(/\.octane-furni-rent-confirm__ok\.habbo-btn-primary:hover \{\s*border-image-source: var\(--habbo-skin-shiny-thick-tint-00cc00-hover\)/);
-        expect(css).toMatch(/\.octane-furni-rent-confirm__cancel\.habbo-btn-secondary \{\s*border-image-source: var\(--habbo-skin-shiny\) !important;\s*color: #000000 !important;/);
+        expect(css).toMatch(
+            /\.octane-furni-rent-confirm__ok\.habbo-btn-primary:hover \{\s*border-image-source: var\(--habbo-skin-shiny-thick-tint-00cc00-hover\)/
+        );
+        expect(css).toMatch(
+            /\.octane-furni-rent-confirm__cancel\.habbo-btn-secondary \{\s*border-image-source: var\(--habbo-skin-shiny\) !important;\s*color: #000000 !important;/
+        );
     });
 });

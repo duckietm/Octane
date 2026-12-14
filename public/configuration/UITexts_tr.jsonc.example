@@ -1,5 +1,5 @@
 {
-    // UITexts - Türkçe (tr). 3867 keys, in the same order in every UITexts_*.jsonc file:
+    // UITexts - Türkçe (tr). 4336 keys, in the same order in every UITexts_*.jsonc file:
     // grouped by area, alphabetical inside each area. Keep placeholders (%...%, $(...), {0}, \n, HTML) as they are.
 
     // ------------------------------------------------------------------------
@@ -527,6 +527,7 @@
     // ------------------------------------------------------------------------
     // generic
     // ------------------------------------------------------------------------
+    "generic.back": "Geri",
     "generic.clear": "Temizle",
     "generic.close": "Kapat",
     "generic.compact": "Kompakt",
@@ -535,6 +536,7 @@
     "generic.edit": "Düzenle",
     "generic.free": "Ücretsiz",
     "generic.help": "Yardım",
+    "generic.large": "Büyük",
     "generic.maximize": "Büyüt",
     "generic.next": "Sonraki",
     "generic.password": "Şifre",
@@ -1346,16 +1348,21 @@
     // ------------------------------------------------------------------------
     // memenu
     // ------------------------------------------------------------------------
+    "memenu.settings.chat.prefer.old.chat": "Eski sohbeti tercih et",
+    "memenu.settings.other.avatar.clickthrough": "Avatarların içinden tıkla",
     "memenu.settings.other.catalog.grid.density": "Katalog öğe boyutu",
     "memenu.settings.other.catalog.show.prices": "Katalog öğelerinde fiyatları göster",
+    "memenu.settings.other.disable.room.camera.follow": "Kendi avatarıma odaklanma",
     "memenu.settings.other.disable.wired.whisper": "Wired fısıltı mesajlarını gizle",
     "memenu.settings.other.enable.chat.window": "Sohbet penceresini etkinleştir",
     "memenu.settings.other.friend.online.notification": "Çevrimiçi arkadaş bildirimleri",
     "memenu.settings.other.friend.online.notification.0": "Herkes",
     "memenu.settings.other.friend.online.notification.1": "İlişki durumumdaki kullanıcılar",
     "memenu.settings.other.friend.online.notification.2": "Hiç kimse",
+    "memenu.settings.other.ignore.room.invites": "Oda davetlerini yok say",
     "memenu.settings.other.keyboard.movement": "Ok tuşlarıyla hareket et",
     "memenu.settings.other.place.multiple.objects": "Birden fazla katalog ürünü yerleştir",
+    "memenu.settings.other.room.wheel.zoom": "Odayı fare tekerleğiyle yakınlaştır",
     "memenu.settings.other.skip.purchase.confirmation": "Katalog satın alma onayını atla",
     "memenu.settings.wordfilter": "Kelime filtresi",
     "memenu.settings.wordfilter.add": "Ekle",
@@ -1474,6 +1481,18 @@
     "navigator.resize": "Navigatörü yeniden boyutlandır",
     "navigator.room.popup.room.info": "Oda bilgisi",
     "navigator.roomsettings.allow_underpass": "İnşa modunda yerleştirilen mobilerin altından yürümeye izin ver",
+    "navigator.roomsettings.chat.bubbles.width.normal": "Normal sohbet balonları",
+    "navigator.roomsettings.chat.bubbles.width.thin": "İnce sohbet balonları",
+    "navigator.roomsettings.chat.bubbles.width.wide": "Geniş sohbet balonları",
+    "navigator.roomsettings.chat.flood.loose": "En az flood koruması",
+    "navigator.roomsettings.chat.flood.normal": "Standart flood koruması",
+    "navigator.roomsettings.chat.flood.strict": "Ekstra flood koruması",
+    "navigator.roomsettings.chat.flood_sensitivity": "Flood hassasiyeti",
+    "navigator.roomsettings.chat.mode.free.flow": "Serbest akış (sohbet balonları her yerde görünür)",
+    "navigator.roomsettings.chat.mode.line.by.line": "Satır satır",
+    "navigator.roomsettings.chat.speed.fast": "Hızlı yukarı kaydır",
+    "navigator.roomsettings.chat.speed.normal": "Normal yukarı kaydır",
+    "navigator.roomsettings.chat.speed.slow": "Yavaş yukarı kaydır",
     "navigator.roomsettings.moderation": "Moderasyon",
     "navigator.roomsettings.remove_floor": "Zemini Kaldır",
     "navigator.roomsettings.remove_wallpaper": "Duvar Kağıdını Kaldır",
@@ -3373,6 +3392,7 @@
     "room.achievements.button.text": "Başarılar",
     "room.chat.settings.title": "Sohbet ayarları",
     "room.mute.button.text": "Sohbeti sustur",
+    "room.zoom.indicator": "Yakınlaştırma %zoom_level%",
 
     // ------------------------------------------------------------------------
     // selfdonation
@@ -3394,6 +3414,15 @@
     "selfdonation.section": "Sandbox araçları:",
     "selfdonation.selected": "Seçilen: %name%",
     "selfdonation.title": "Sandbox bağış aracı",
+
+    // ------------------------------------------------------------------------
+    // settings
+    // ------------------------------------------------------------------------
+    "settings.privacy.everyone": "Herkes",
+    "settings.privacy.follow_description": "Arkadaşlarım beni odadan odaya takip edebilir",
+    "settings.privacy.friend_requests_description": "Diğer Habbo'lar bana arkadaşlık isteği gönderebilir",
+    "settings.privacy.noone": "Hiç kimse",
+    "settings.privacy.online_status_description": "Çevrimiçi durumunu kimler görebilir:",
 
     // ------------------------------------------------------------------------
     // shop
@@ -3711,14 +3740,26 @@
     "widget.furniture_label.settings.visibility": "Bu etiketi kimler görebilir?",
     "widget.furniture_label.settings.visibility.everyone": "Herkes",
     "widget.furniture_label.settings.visibility.wired": "Wired inceleme yetkisi olan kullanıcılar",
+    "widget.memenu.back": "Geri",
     "widget.memenu.collectibles": "Koleksiyonlar",
     "widget.memenu.customize_nick": "Özel takma ad",
     "widget.memenu.dance.sixseven": "Six Seven",
     "widget.memenu.expression_67": "Six Seven",
     "widget.memenu.more": "Daha fazla...",
+    "widget.memenu.other.settings.title": "Diğer ayarlar",
+    "widget.memenu.settings": "Ayarlar",
+    "widget.memenu.settings.audio": "Ses ayarları",
+    "widget.memenu.settings.character": "Karakter ayarları",
+    "widget.memenu.settings.chat": "Sohbet ayarları",
+    "widget.memenu.settings.other": "Diğer ayarlar",
+    "widget.memenu.settings.title": "Ayarlar",
+    "widget.memenu.settings.volume": "Ses düzeyini ayarla",
+    "widget.memenu.settings.volume.furni": "Mobiler",
     "widget.memenu.settings.volume.maximum": "Maksimum ses",
     "widget.memenu.settings.volume.mute": "Sessize al",
     "widget.memenu.settings.volume.soundboard": "Soundboard",
+    "widget.memenu.settings.volume.trax": "Trax",
+    "widget.memenu.settings.volume.ui": "Sistem",
     "widget.placeholder.message": "Çok yakında!",
     "widget.placeholder.title": "Bu özellik henüz kullanılamıyor!",
     "widget.room.chat.clear_history": "geçmişi temizle",

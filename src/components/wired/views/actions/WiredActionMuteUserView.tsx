@@ -1,13 +1,13 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
 import { WiredSliderSection } from '../WiredSliderSection';
-import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { slotUserSource } from '../WiredSourceSlots';
+import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const MESSAGE_MAX_LENGTH = 100;
 
@@ -15,12 +15,12 @@ const MESSAGE_MAX_LENGTH = 100;
 export const WiredActionMuteUserView: FC<{}> = () => {
     const [time, setTime] = useState(1);
     const [message, setMessage] = useState('');
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setSourceTypes'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setSourceTypes = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setSourceTypes');
     const [userSource, setUserSource] = useState<number>(() => slotUserSource(trigger));
 
     const save = () => {

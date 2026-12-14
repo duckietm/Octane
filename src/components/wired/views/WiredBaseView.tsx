@@ -20,38 +20,38 @@ import {
     NotificationBubbleType,
     OpenUrl,
     resolveWiredHeaderButton,
+    resolveWiredStyle,
     SendMessageComposer,
     splitWiredName,
     WIRED_HEADER_BUTTON_KEYS,
+    WIRED_STYLE_TOKENS,
     WiredFurniType,
     WiredHeaderButtonMode,
     WiredHolderKind,
-    resolveWiredStyle,
-    WIRED_STYLE_TOKENS,
     WiredSelectionVisualizer,
     wiredStyleClassName,
     wiredStyleVariables
 } from '../../../api';
+import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import { getSimpleAlertCount } from '../../../api/notification/SimpleAlertCounter';
 import { isAdvancedAlwaysVisible, isUsingAdvancedSettings, opensOnConditionQuantifier } from '../../../api/wired/WiredAdvancedSettings';
-import wiredBgLeft from '../../../assets/images/wired/wired_bg_left.png';
-import wiredBgRight from '../../../assets/images/wired/wired_bg_right.png';
 import wiredTypeIconAction from '../../../assets/images/wired/type/icon_action.png';
 import wiredTypeIconAddon from '../../../assets/images/wired/type/icon_addon.png';
 import wiredTypeIconCondition from '../../../assets/images/wired/type/icon_condition.png';
 import wiredTypeIconSelector from '../../../assets/images/wired/type/icon_selector.png';
 import wiredTypeIconTrigger from '../../../assets/images/wired/type/icon_trigger.png';
 import wiredTypeIconVariable from '../../../assets/images/wired/type/icon_variable.png';
+import wiredBgLeft from '../../../assets/images/wired/wired_bg_left.png';
+import wiredBgRight from '../../../assets/images/wired/wired_bg_right.png';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../common';
-import { useNotificationActions, useWired, useWiredTools } from '../../../hooks';
-import { WiredFurniSelectorView } from './WiredFurniSelectorView';
-import { finalizeWiredVariablePickers } from './WiredVariablePickerHistory';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { useHandheldRoomPickStore } from '../../../state/handheldRoomPickStore';
-import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
+import { useNotificationActions, useWired, useWiredTools } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { useHandheldRoomPickStore } from '../../../state/handheldRoomPickStore';
 import { HandheldWiredEditorView, HandheldWiredPickButton } from './HandheldWiredEditorView';
+import { WiredFurniSelectorView } from './WiredFurniSelectorView';
+import { finalizeWiredVariablePickers } from './WiredVariablePickerHistory';
 
 export interface WiredBaseViewProps {
     wiredType: string;
@@ -302,7 +302,10 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
 
         setPasteIntoMode?.(!pasteIntoMode);
     };
-    const copyPasteTooltip = localizeWithFallback('wiredfurni.params.menu.copy_paste.tooltip', 'Copy and paste a configuration between wired boxes of the same type');
+    const copyPasteTooltip = localizeWithFallback(
+        'wiredfurni.params.menu.copy_paste.tooltip',
+        'Copy and paste a configuration between wired boxes of the same type'
+    );
     const menuItems: Array<{ id: string; label: string; disabled: boolean; onClick: () => void; checked?: boolean; tooltip?: string } | null> = [
         { id: 'copy', label: localizeWithFallback('wiredfurni.params.menu.copy', 'Copy'), disabled: !canEdit, onClick: onCopy, tooltip: copyPasteTooltip },
         {
@@ -336,7 +339,12 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
                 clearWiredPicks?.();
             }
         },
-        { id: 'reset', label: localizeWithFallback('wiredfurni.params.menu.reset', 'Reset to default'), disabled: !canEdit, onClick: () => resetWiredToDefault?.() },
+        {
+            id: 'reset',
+            label: localizeWithFallback('wiredfurni.params.menu.reset', 'Reset to default'),
+            disabled: !canEdit,
+            onClick: () => resetWiredToDefault?.()
+        },
         null,
         {
             id: 'open-menu',
@@ -437,7 +445,12 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
         hint: roomPicking
             ? localizeWithFallback('octane.handheld.wired.pick_area', 'Drag over the room to choose the area')
             : requiresFurni > WiredFurniType.STUFF_SELECTION_OPTION_NONE && pickLimit > 0
-              ? localizeWithFallback('octane.handheld.wired.picked', 'Furni picked: %count% / %limit%', ['count', 'limit'], [String(furniIds?.length ?? 0), String(pickLimit)])
+              ? localizeWithFallback(
+                    'octane.handheld.wired.picked',
+                    'Furni picked: %count% / %limit%',
+                    ['count', 'limit'],
+                    [String(furniIds?.length ?? 0), String(pickLimit)]
+                )
               : undefined,
         forced: roomPicking,
         onReturn: endRoomPick ?? undefined
@@ -506,7 +519,10 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
                 canSave={canEdit}
                 headerButton={
                     headerButton
-                        ? { label: localizeWithFallback(WIRED_HEADER_BUTTON_KEYS[headerButton].key, WIRED_HEADER_BUTTON_KEYS[headerButton].fallback), onClick: onHeaderButton }
+                        ? {
+                              label: localizeWithFallback(WIRED_HEADER_BUTTON_KEYS[headerButton].key, WIRED_HEADER_BUTTON_KEYS[headerButton].fallback),
+                              onClick: onHeaderButton
+                          }
                         : null
                 }
                 icon={holder ? WIRED_TYPE_ICONS[holder] : null}
@@ -522,7 +538,9 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
             >
                 {({ startPicking }) => (
                     <div className="octane-wired__sections">
-                        {renderSections(picksFurni && showSelection ? <HandheldWiredPickButton count={pickCount} limit={pickLimit} onPick={startPicking} /> : null)}
+                        {renderSections(
+                            picksFurni && showSelection ? <HandheldWiredPickButton count={pickCount} limit={pickLimit} onPick={startPicking} /> : null
+                        )}
                     </div>
                 )}
             </HandheldWiredEditorView>
@@ -532,7 +550,9 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
     return (
         <NativeTextTree>
             <OctaneCardView
-                handheldPeek={handheldPeek} handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+                handheldPeek={handheldPeek}
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
                 className={`octane-wired ${wiredStyleClassName(wiredStyle)} ${allowScrolling ? 'octane-wired--scrolling' : ''} max-h-[calc(100vh-16px)]`}
                 theme="primary-slim"
                 uniqueKey="octane-wired"
@@ -607,7 +627,9 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
                             {styleTokens.isVolter ? (
                                 // VolterHeaderPreset: the type icon and the whole name on one line.
                                 <div className="octane-wired__summary-line">
-                                    {trigger && holderKind(trigger) && <img className="octane-wired__summary-icon" src={WIRED_TYPE_ICONS[holderKind(trigger)]} alt="" />}
+                                    {trigger && holderKind(trigger) && (
+                                        <img className="octane-wired__summary-icon" src={WIRED_TYPE_ICONS[holderKind(trigger)]} alt="" />
+                                    )}
                                     <Text bold className="octane-wired__summary-title">
                                         {wiredName}
                                     </Text>

@@ -5,15 +5,15 @@ import {
     formatRelativePast,
     GetConfigurationValue,
     IHousekeepingActionLogEntry,
-    localizeHousekeepingAction,
     LocalizeText,
+    localizeHousekeepingAction,
     resolveHousekeepingTarget,
     sampleToMetric
 } from '../../../../api';
+import { BaseButton } from '../../../../common/BaseButton';
 import { useHousekeepingStore, useLocalStorage } from '../../../../hooks';
 import { HousekeepingAuditEntryDetails } from '../common/HousekeepingAuditEntryDetails';
 import { HousekeepingButton } from '../common/HousekeepingParts';
-import { BaseButton } from '../../../../common/BaseButton';
 
 type TargetFilter = 'all' | 'user' | 'room' | 'hotel';
 type SuccessFilter = 'all' | 'success' | 'failure';
@@ -244,7 +244,10 @@ export const HousekeepingAuditTab: FC = () => {
                                 </table>
                             )}
                             <div className="flex items-center justify-end pt-1">
-                                <BaseButton className="inline-flex items-center gap-1 text-[10px] text-zinc-500 hover:text-rose-700" onClick={resetActionMetrics}>
+                                <BaseButton
+                                    className="inline-flex items-center gap-1 text-[10px] text-zinc-500 hover:text-rose-700"
+                                    onClick={resetActionMetrics}
+                                >
                                     <FaTrash size={8} />
                                     {LocalizeText('housekeeping.telemetry.reset')}
                                 </BaseButton>

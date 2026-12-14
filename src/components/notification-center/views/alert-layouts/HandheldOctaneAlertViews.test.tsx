@@ -52,7 +52,16 @@ describe('the :about / :info window on a phone', () => {
         const onClose = vi.fn();
         const { version, sections } = parseOctaneInfo(SERVER_TEXT);
 
-        render(<HandheldOctaneInfoAlertView avatarFigure="hd-180-1" sections={sections} title="Hotel Info" version={version} onClose={onClose} onReport={onReport} />);
+        render(
+            <HandheldOctaneInfoAlertView
+                avatarFigure="hd-180-1"
+                sections={sections}
+                title="Hotel Info"
+                version={version}
+                onClose={onClose}
+                onReport={onReport}
+            />
+        );
 
         const card = screen.getByTestId('handheld-octane-info');
         expect(within(card).getByText('Polaris 4.2.0')).toBeTruthy();

@@ -15,12 +15,12 @@ import voteOkOver from '../../../assets/images/guide-tool/chat-review/vote-ok-ov
 import voteVeryBad from '../../../assets/images/guide-tool/chat-review/vote-very-bad.png';
 import voteVeryBadDown from '../../../assets/images/guide-tool/chat-review/vote-very-bad-down.png';
 import voteVeryBadOver from '../../../assets/images/guide-tool/chat-review/vote-very-bad-over.png';
-import { Hint } from '../../../common/Tooltip';
 import { BaseButton } from '../../../common/BaseButton';
+import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../common/Tooltip';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { GuardianAnimatedIcon } from './GuardianAnimatedIcon';
 import { GuardianCountdownView } from './GuardianCountdownView';
-import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldGuardianVotePage } from './HandheldGuideToolPages';
 
 const PROGRESS_FRAMES = [progress1, progress2, progress3, progress4];

@@ -2,7 +2,13 @@
 import { GetLocalizationManager } from '@octane/renderer';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createEmptyMonitorSnapshot, resolveMonitorRoomCounters } from './WiredCreatorTools.helpers';
-import { buildMonitorHistoryRows, buildMonitorInfoSections, buildMonitorStats, filterMonitorHistoryRows, resolveMonitorErrorInfo } from './WiredMonitorDisplay.helpers';
+import {
+    buildMonitorHistoryRows,
+    buildMonitorInfoSections,
+    buildMonitorStats,
+    filterMonitorHistoryRows,
+    resolveMonitorErrorInfo
+} from './WiredMonitorDisplay.helpers';
 
 const texts: Record<string, string> = {};
 
@@ -13,8 +19,15 @@ beforeEach(() => {
 const counters = resolveMonitorRoomCounters(null, { floorCount: 12, wallCount: 3, itemLimit: 100, permanentFurniVariables: 2 });
 
 describe('the monitor tab', () => {
-    it('shows the room\'s numbers, with the snapshot\'s usage until the room stats arrive', () => {
-        const snapshot = { ...createEmptyMonitorSnapshot(), usageCurrentWindow: 90, usageLimitPerWindow: 100, averageExecutionMs: 4, recursionDepthCurrent: 1, recursionDepthLimit: 8 };
+    it("shows the room's numbers, with the snapshot's usage until the room stats arrive", () => {
+        const snapshot = {
+            ...createEmptyMonitorSnapshot(),
+            usageCurrentWindow: 90,
+            usageLimitPerWindow: 100,
+            averageExecutionMs: 4,
+            recursionDepthCurrent: 1,
+            recursionDepthLimit: 8
+        };
         const stats = buildMonitorStats(snapshot, counters, true);
 
         expect(stats[0]).toMatchObject({ value: '90/100' });
@@ -50,10 +63,14 @@ describe('the monitor tab', () => {
 
         expect(resolveMonitorErrorInfo(null, 7)).toBeNull();
         expect(resolveMonitorErrorInfo('SOMETHING_UNKNOWN', undefined)).toBeNull();
-        expect(resolveMonitorErrorInfo('SOMETHING_UNKNOWN', 7)).toMatchObject({ title: 'SOMETHING_UNKNOWN', severity: 'ERROR', description: ['Official explanation'] });
+        expect(resolveMonitorErrorInfo('SOMETHING_UNKNOWN', 7)).toMatchObject({
+            title: 'SOMETHING_UNKNOWN',
+            severity: 'ERROR',
+            description: ['Official explanation']
+        });
     });
 
-    it('fills the info window with the server\'s thresholds and the room counters', () => {
+    it("fills the info window with the server's thresholds and the room counters", () => {
         const sections = buildMonitorInfoSections({ ...createEmptyMonitorSnapshot(), usageWindowMs: 1000, overloadPeakThresholdMs: 75 }, counters);
 
         expect(sections).toHaveLength(5);

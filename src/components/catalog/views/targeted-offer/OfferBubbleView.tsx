@@ -11,7 +11,10 @@ export const OfferBubbleView = (props: { offer: TargetedOfferData; secondsLeft: 
     return (
         <NativeTextTree>
             <LayoutNotificationBubbleView fadesOut={false} closeOnClick={false} gap={2} onClick={() => onOpen()} onClose={null}>
-                <div className="octane-targeted-offer-icon" style={{ backgroundImage: `url(${GetConfigurationValue('image.library.url') + offer.iconImageUrl})` }} />
+                <div
+                    className="octane-targeted-offer-icon"
+                    style={{ backgroundImage: `url(${GetConfigurationValue('image.library.url') + offer.iconImageUrl})` }}
+                />
                 <div className="flex flex-col">
                     <Text className="ubuntu-bold" variant="light">
                         {offer.title}

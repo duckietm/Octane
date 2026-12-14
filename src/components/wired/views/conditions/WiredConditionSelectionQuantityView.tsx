@@ -3,13 +3,13 @@ import { LocalizeText, WiredFurniType } from '../../../../api';
 import sourceFurniIcon from '../../../../assets/images/wired/source_furni.png';
 import sourceUserIcon from '../../../../assets/images/wired/source_user.png';
 import { Button, Slider, Text } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
 import { sortWiredSourceOptions, useAvailableUserSources } from '../WiredSourcesSelector';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
-import { Radio } from '../../../../common/Radio';
-import { BaseButton } from '../../../../common/BaseButton';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const SOURCE_GROUP_USERS = 0;
 const SOURCE_GROUP_FURNI = 1;
@@ -56,14 +56,14 @@ const normalizeSourceType = (value: number, allowed: number[]) => {
 
 export const WiredConditionSelectionQuantityView: FC<{}> = () => {
     // Official layout: [merged, amount, comparison], what is counted in the official furni or user source slot.
-    const { trigger = null, furniIds = [], setFurniIds = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
-        'trigger',
-        'furniIds',
-        'setFurniIds',
-        'setIntParams',
-        'setStringParam',
-        'setSourceTypes'
-    );
+    const {
+        trigger = null,
+        furniIds = [],
+        setFurniIds = null,
+        setIntParams = null,
+        setStringParam = null,
+        setSourceTypes = null
+    } = useWired('trigger', 'furniIds', 'setFurniIds', 'setIntParams', 'setStringParam', 'setSourceTypes');
     const rawAvailableUserSources = useAvailableUserSources(trigger, USER_SOURCES);
     const availableUserSources = useMemo(() => sortWiredSourceOptions(rawAvailableUserSources, 'users'), [rawAvailableUserSources]);
     const [comparison, setComparison] = useState(1);

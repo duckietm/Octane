@@ -14,9 +14,9 @@ import {
 import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeText } from '../../../../../common/native-text/NativeText';
 import { useCatalogActions, useCatalogData, useCatalogUiState } from '../../../../../hooks';
-import { useIsHandheld } from '../../../../../hooks/handheld/useHandheldLayout';
 import { getNodesByOfferIdFromMap } from '../../../../../hooks/catalog/useCatalog.helpers';
 import { readCachedCatalogOffer, readCatalogIndex } from '../../../../../hooks/catalog/useCatalogQueries';
+import { useIsHandheld } from '../../../../../hooks/handheld/useHandheldLayout';
 import {
     CATALOG_SEARCH_DEBOUNCE_MS,
     filterCatalogSearchNodes,
@@ -202,7 +202,12 @@ export const CatalogSearchView: FC<{}> = () => {
                 onKeyDown={onSearchKeyDown}
             />
             {hasQuery ? (
-                <BaseButton aria-label={localizeWithFallback('generic.clear', 'Clear')} className="octane-catalog-search-clear" type="button" onClick={clearSearch}>
+                <BaseButton
+                    aria-label={localizeWithFallback('generic.clear', 'Clear')}
+                    className="octane-catalog-search-clear"
+                    type="button"
+                    onClick={clearSearch}
+                >
                     <FaTimes />
                 </BaseButton>
             ) : (

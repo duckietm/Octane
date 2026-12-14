@@ -1,8 +1,8 @@
 /* @vitest-environment jsdom */
 import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { CatalogItemGridWidgetView } from './CatalogItemGridWidgetView';
 import { getVisibleAirGridEntries, layoutAirCatalogOffers } from '../common/catalogAirGrid.helpers';
+import { CatalogItemGridWidgetView } from './CatalogItemGridWidgetView';
 
 const state = vi.hoisted(() => ({
     currentPage: { offers: [] as any[], pageId: 1 },
@@ -42,8 +42,7 @@ const makeOffer = (offerId: number, priced: boolean) =>
 
 const getViewport = (container: HTMLElement) => container.querySelector('.octane-classic-scroll-area-viewport') as HTMLElement;
 
-const getRenderedIndexes = () =>
-    Array.from(document.querySelectorAll('[data-air-offer-index]')).map((el) => Number(el.getAttribute('data-air-offer-index')));
+const getRenderedIndexes = () => Array.from(document.querySelectorAll('[data-air-offer-index]')).map((el) => Number(el.getAttribute('data-air-offer-index')));
 
 describe('CatalogItemGridWidgetView mixed-grid windowing', () => {
     afterEach(() => {
@@ -55,10 +54,7 @@ describe('CatalogItemGridWidgetView mixed-grid windowing', () => {
     });
 
     it('mounts only the entries intersecting the measured viewport, and follows scroll', () => {
-        const offers = [
-            ...Array.from({ length: 60 }, (_, i) => makeOffer(i, false)),
-            ...Array.from({ length: 60 }, (_, i) => makeOffer(60 + i, true))
-        ];
+        const offers = [...Array.from({ length: 60 }, (_, i) => makeOffer(i, false)), ...Array.from({ length: 60 }, (_, i) => makeOffer(60 + i, true))];
         state.currentPage = { offers, pageId: 1 };
 
         vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'setTimeout'] });
@@ -109,10 +105,7 @@ describe('CatalogItemGridWidgetView mixed-grid windowing', () => {
     });
 
     it('resets the window before paint on page change so a shorter page is fully mounted on the same render', () => {
-        const longOffers = [
-            ...Array.from({ length: 60 }, (_, i) => makeOffer(i, false)),
-            ...Array.from({ length: 60 }, (_, i) => makeOffer(60 + i, true))
-        ];
+        const longOffers = [...Array.from({ length: 60 }, (_, i) => makeOffer(i, false)), ...Array.from({ length: 60 }, (_, i) => makeOffer(60 + i, true))];
         state.currentPage = { offers: longOffers, pageId: 1 };
 
         vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'setTimeout'] });
@@ -148,10 +141,7 @@ describe('CatalogItemGridWidgetView mixed-grid windowing', () => {
     });
 
     it('measures the reset window before paint on page change so a taller page mounts its own top, not the previous scroll slice', () => {
-        const firstOffers = [
-            ...Array.from({ length: 60 }, (_, i) => makeOffer(i, false)),
-            ...Array.from({ length: 60 }, (_, i) => makeOffer(60 + i, true))
-        ];
+        const firstOffers = [...Array.from({ length: 60 }, (_, i) => makeOffer(i, false)), ...Array.from({ length: 60 }, (_, i) => makeOffer(60 + i, true))];
         state.currentPage = { offers: firstOffers, pageId: 1 };
 
         vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'setTimeout'] });
@@ -188,10 +178,7 @@ describe('CatalogItemGridWidgetView mixed-grid windowing', () => {
     });
 
     it('keeps the admin drag source mounted through a scroll that would otherwise window it out', () => {
-        const offers = [
-            ...Array.from({ length: 60 }, (_, i) => makeOffer(i, false)),
-            ...Array.from({ length: 60 }, (_, i) => makeOffer(60 + i, true))
-        ];
+        const offers = [...Array.from({ length: 60 }, (_, i) => makeOffer(i, false)), ...Array.from({ length: 60 }, (_, i) => makeOffer(60 + i, true))];
         state.currentPage = { offers, pageId: 1 };
         state.adminMode = true;
 

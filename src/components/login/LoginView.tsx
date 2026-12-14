@@ -1,22 +1,43 @@
 import { FC, useActionState, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useFormStatus } from 'react-dom';
-import { clearPendingPasswordResetToken, ClearRememberLogin, GetConfigurationValue, getPendingPasswordResetToken, GetOptionalConfigurationValue, GetRememberLogin, isRememberCookieMode, persistAccessTokenFromPayload, StoreRememberLoginFromPayload, localizeServerMessage } from '../../api';
+import {
+    ClearRememberLogin,
+    clearPendingPasswordResetToken,
+    GetConfigurationValue,
+    GetOptionalConfigurationValue,
+    GetRememberLogin,
+    getPendingPasswordResetToken,
+    isDeadPasswordResetLink,
+    isRememberCookieMode,
+    localizeServerMessage,
+    persistAccessTokenFromPayload,
+    StoreRememberLoginFromPayload
+} from '../../api';
+import { BaseButton } from '../../common/BaseButton';
+import { Checkbox } from '../../common/Checkbox';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { Select } from '../../common/Select';
 import { applyTextTranslationLocale } from '../../hooks/translation/useTranslation';
+import { ForgotDialog } from './components/ForgotDialog';
 import { LoginWidgetSlot } from './components/LoginWidgetSlot';
 import { NewsWindow } from './components/NewsWindow';
+import { RegisterDialog } from './components/RegisterDialog';
+import { ResetDialog } from './components/ResetDialog';
 import { useDraggableLoginWindow } from './hooks/useDraggableLoginWindow';
 import { TurnstileWidget } from './TurnstileWidget';
 import { t, tOrServer } from './utils/i18n';
 import { LOCK_DURATION_MS, LOCK_WINDOW_MS, MAX_ATTEMPTS, readLock, writeLock } from './utils/lockState';
+import {
+    applyLocaleSelection,
+    DialogMode,
+    getDefaultLoginImages,
+    getLoginLocales,
+    interpolate,
+    LoginLocale,
+    readCachedLocale,
+    resolveAuthApiUrl
+} from './utils/loginLocale';
 import { clearRegistrationDraft } from './utils/registrationDraft';
-import { Checkbox } from '../../common/Checkbox';
-import { Select } from '../../common/Select';
-import { BaseButton } from '../../common/BaseButton';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { ForgotDialog } from './components/ForgotDialog';
-import { RegisterDialog } from './components/RegisterDialog';
-import { ResetDialog } from './components/ResetDialog';
-import { applyLocaleSelection, DialogMode, getDefaultLoginImages, getLoginLocales, interpolate, LoginLocale, readCachedLocale, resolveAuthApiUrl } from './utils/loginLocale';
 
 const LoginSubmitButton: FC<{ isEntering: boolean; isLocked: boolean; loginPingingServer: boolean }> = ({ isEntering, isLocked, loginPingingServer }) => {
     const { pending } = useFormStatus();
@@ -317,8 +338,9 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
 
             console.warn(
                 `[LoginView] maintenance probe ${url} (${source}) failed: ${detail}\n` +
-                `  config.urls=${raw('config.urls')}\n` +
-                `  login.maintenance.endpoint=${raw('login.maintenance.endpoint')} login.endpoint=${raw('login.endpoint')} api.url=${raw('api.url')}`);
+                    `  config.urls=${raw('config.urls')}\n` +
+                    `  login.maintenance.endpoint=${raw('login.maintenance.endpoint')} login.endpoint=${raw('login.endpoint')} api.url=${raw('api.url')}`
+            );
         };
 
         (async () => {
@@ -450,8 +472,7 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
                 }
 
                 recordFailure();
-                const message =
-                    localizeServerMessage(payload.error, t('nitro.login.error.invalid_credentials', 'Invalid Habbo name or password.'));
+                const message = localizeServerMessage(payload.error, t('nitro.login.error.invalid_credentials', 'Invalid Habbo name or password.'));
                 setError(message);
                 resetLoginTurnstile();
             } catch {
@@ -610,8 +631,9 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
         [turnstileEnabled, forgotUrl, postJson]
     );
 
-    // The second half of a reset: the token from the mail and the new password. The link works once, so whatever
-    // the answer, a rejected token is dropped and the player is sent back to ask for a new mail.
+    // The second half of a reset: the token from the mail and the new password. The link works once: when the server
+    // says the token is dead, it is dropped and the player is sent back to ask for a new mail; a refused password
+    // keeps it, so the player can try another.
     const handleResetSubmit = useCallback(
         async (body: { newPassword: string; confirmPassword: string; turnstileToken: string }, onDialogReset: () => void) => {
             if (turnstileEnabled && !body.turnstileToken) {
@@ -643,6 +665,13 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
                     clearPendingPasswordResetToken();
                     setInfo(tOrServer('nitro.login.reset.success', payload.message, 'Your password has been changed. You can now log in with it.'));
                     setMode('login');
+                    return;
+                }
+
+                if (isDeadPasswordResetLink(payload)) {
+                    clearPendingPasswordResetToken();
+                    setError(t('nitro.login.reset.invalid', 'This reset link is invalid or has expired. Request a new one.'));
+                    setMode('forgot');
                     return;
                 }
 
@@ -787,7 +816,10 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
                                     <strong>{t('nitro.login.maintenance.title', 'Maintenance mode')}</strong>
                                     <span>
                                         {maintenance.message ||
-                                            t('nitro.login.maintenance.notice', 'The hotel is currently undergoing maintenance. Only staff can log in right now.')}
+                                            t(
+                                                'nitro.login.maintenance.notice',
+                                                'The hotel is currently undergoing maintenance. Only staff can log in right now.'
+                                            )}
                                     </span>
                                 </div>
                             )}

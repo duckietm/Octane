@@ -21,6 +21,18 @@ export function GetRenamedConfigurationValue<T = string>(key: string, oldKey: st
 }
 
 /**
+ * An on/off key that replaced an older name meaning the opposite (`hc.disabled` became `hc.enabled`): the new name
+ * wins, the old one is still read, inverted, for a hotel that only set that one.
+ */
+export function GetRenamedSwitch(key: string, invertedOldKey: string, value = true): boolean {
+    const definitions = GetConfiguration().definitions;
+
+    if (!definitions.has(key) && definitions.has(invertedOldKey)) return !GetConfiguration().getValue<boolean>(invertedOldKey, !value);
+
+    return GetConfiguration().getValue<boolean>(key, value);
+}
+
+/**
  * A list setting, written as a JSON array or in the older form of one string with separators ("a,b,c"): either way
  * its trimmed, non-empty entries.
  */

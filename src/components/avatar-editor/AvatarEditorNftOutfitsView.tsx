@@ -3,8 +3,8 @@ import { localizeWithFallback } from '../../api';
 import { LayoutAvatarImageView } from '../../common';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../common/ToggleButton';
-import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { formatNftOutfitLabel, getNftCollectionStyle, NftOutfit } from '../../hooks';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 
 interface AvatarEditorNftOutfitsViewProps {
     outfits: readonly NftOutfit[];

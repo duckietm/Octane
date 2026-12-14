@@ -2,9 +2,9 @@ import { StringDataType } from '@octane/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { GetConfigurationList, LocalizeBadgeDescription, LocalizeBadgeName, LocalizeText, localizeWithFallback } from '../../../../../api';
 import { AutoGrid, AutoGridProps, ClassicScrollAreaView, LayoutBadgeImageView, LayoutGridItem } from '../../../../../common';
-import { useCatalogData, useCatalogUiState, useInventoryBadges } from '../../../../../hooks';
 import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
+import { useCatalogData, useCatalogUiState, useInventoryBadges } from '../../../../../hooks';
 
 interface CatalogBadgeSelectorWidgetViewProps extends AutoGridProps {}
 
@@ -18,11 +18,7 @@ export const CatalogBadgeSelectorWidgetView: FC<CatalogBadgeSelectorWidgetViewPr
     const { setPurchaseOptions = null } = useCatalogUiState();
     const { badgeCodes = [], activate = null, deactivate = null } = useInventoryBadges('badgeCodes', 'activate', 'deactivate');
 
-    const excludedBadgeCodes = useMemo(
-        () =>
-            new Set(GetConfigurationList('badge.display.excluded.badgeCodes')),
-        []
-    );
+    const excludedBadgeCodes = useMemo(() => new Set(GetConfigurationList('badge.display.excluded.badgeCodes')), []);
 
     const availableBadgeCodes = useMemo(() => badgeCodes.filter((badgeCode) => !excludedBadgeCodes.has(badgeCode)), [badgeCodes, excludedBadgeCodes]);
     const filteredBadgeCodes = useMemo(() => {

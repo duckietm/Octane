@@ -44,15 +44,16 @@ interface HandheldToolbarViewProps {
  * One dock cell: a thumb-sized button around a toolbar sprite, with its count at the top right. `lead` is the cell
  * that stands apart at the end of the dock as a round button of its own (the room chat, or the messenger).
  */
-const DockButton: FC<PropsWithChildren<{ name: string; label: string; count?: number; lead?: boolean; expanded?: boolean; onClick: (event: MouseEvent<HTMLButtonElement>) => void }>> = ({
-    name,
-    label,
-    count = 0,
-    lead = false,
-    expanded,
-    onClick,
-    children
-}) => (
+const DockButton: FC<
+    PropsWithChildren<{
+        name: string;
+        label: string;
+        count?: number;
+        lead?: boolean;
+        expanded?: boolean;
+        onClick: (event: MouseEvent<HTMLButtonElement>) => void;
+    }>
+> = ({ name, label, count = 0, lead = false, expanded, onClick, children }) => (
     <BaseButton
         type="button"
         className={`octane-handheld-dock__button${lead ? ' is-lead' : ''}`}
@@ -121,7 +122,12 @@ export const HandheldToolbarView: FC<HandheldToolbarViewProps> = (props) => {
                             if ((event.target as Element).closest('button')) closeMe();
                         }}
                     >
-                        <ToolbarMeView selectOwnAvatar={false} setMeExpanded={setMeOpen} unseenAchievementCount={unseenAchievementCount} useGuideTool={useGuideTool}>
+                        <ToolbarMeView
+                            selectOwnAvatar={false}
+                            setMeExpanded={setMeOpen}
+                            unseenAchievementCount={unseenAchievementCount}
+                            useGuideTool={useGuideTool}
+                        >
                             {extras.length > 0 && <span aria-hidden="true" className="octane-handheld-dock__me-rule" />}
                             {extras.map((extra) => (
                                 <BaseButton
@@ -144,10 +150,18 @@ export const HandheldToolbarView: FC<HandheldToolbarViewProps> = (props) => {
                 )}
                 <div className="octane-handheld-dock__panel" role="toolbar">
                     <div className="octane-handheld-dock__pill">
-                        <DockButton name="navigator" label={localizeWithFallback('octane.handheld.toolbar.navigator', 'Navigator')} onClick={() => CreateLinkEvent('navigator/toggle')}>
+                        <DockButton
+                            name="navigator"
+                            label={localizeWithFallback('octane.handheld.toolbar.navigator', 'Navigator')}
+                            onClick={() => CreateLinkEvent('navigator/toggle')}
+                        >
                             <span className="octane-icon icon-rooms tb-icon" />
                         </DockButton>
-                        <DockButton name="catalog" label={localizeWithFallback('octane.handheld.toolbar.catalog', 'Catalogue')} onClick={() => CreateLinkEvent('catalog/toggle/normal')}>
+                        <DockButton
+                            name="catalog"
+                            label={localizeWithFallback('octane.handheld.toolbar.catalog', 'Catalogue')}
+                            onClick={() => CreateLinkEvent('catalog/toggle/normal')}
+                        >
                             <span className="octane-icon icon-catalog tb-icon" />
                             <ToolbarNewAdditionsLabel />
                         </DockButton>
@@ -201,7 +215,13 @@ export const HandheldToolbarView: FC<HandheldToolbarViewProps> = (props) => {
                             <ChatBubbleIcon />
                         </DockButton>
                     ) : (
-                        <DockButton lead name="messenger" label={localizeWithFallback('octane.handheld.toolbar.messenger', 'Messenger')} count={messengerUnreadCount} onClick={onMessenger}>
+                        <DockButton
+                            lead
+                            name="messenger"
+                            label={localizeWithFallback('octane.handheld.toolbar.messenger', 'Messenger')}
+                            count={messengerUnreadCount}
+                            onClick={onMessenger}
+                        >
                             <span className={`octane-icon icon-message tb-icon ${messengerIconClass}`} />
                         </DockButton>
                     )}

@@ -1,7 +1,6 @@
 export type MessengerMessageStatus = 'sending' | 'sent' | 'read' | 'failed';
 
-export interface MessengerMessage
-{
+export interface MessengerMessage {
     id: number;
     clientId: string | null;
     conversationId: number;

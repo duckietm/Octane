@@ -81,12 +81,14 @@ export const SoundboardContentView: FC<SoundboardContentViewProps> = ({
     const favoriteSet = useMemo(() => new Set(favoriteIds), [favoriteIds]);
     const shelfIds = favoriteIds.length ? favoriteIds : recentSoundIds;
     const shelfSounds = useMemo(
-        () => shelfIds.map((id) => sounds.find((sound) => sound.id === id)).filter((sound): sound is DisplaySoundboardSound => !!sound).slice(0, SHELF_SIZE),
+        () =>
+            shelfIds
+                .map((id) => sounds.find((sound) => sound.id === id))
+                .filter((sound): sound is DisplaySoundboardSound => !!sound)
+                .slice(0, SHELF_SIZE),
         [shelfIds, sounds]
     );
-    const cooldownPercent = isCoolingDown && cooldownTotalSeconds > 0
-        ? Math.min(100, Math.round((cooldownRemainingSeconds / cooldownTotalSeconds) * 100))
-        : 0;
+    const cooldownPercent = isCoolingDown && cooldownTotalSeconds > 0 ? Math.min(100, Math.round((cooldownRemainingSeconds / cooldownTotalSeconds) * 100)) : 0;
 
     useEffect(() => setPage(0), [query, categoryId, sounds, recentSoundIds]);
 
@@ -191,13 +193,7 @@ export const SoundboardContentView: FC<SoundboardContentViewProps> = ({
                 </div>
 
                 {!query.trim() && !!shelfSounds.length && (
-                    <SoundboardShelfView
-                        label={shelfLabel}
-                        sounds={shelfSounds}
-                        disabled={isCoolingDown}
-                        playingSoundId={playingSoundId}
-                        onPlay={onPlay}
-                    />
+                    <SoundboardShelfView label={shelfLabel} sounds={shelfSounds} disabled={isCoolingDown} playingSoundId={playingSoundId} onPlay={onPlay} />
                 )}
 
                 <div className="soundboard-chips" role="group" aria-label={LocalizeText('soundboard.categories')}>
@@ -247,7 +243,9 @@ export const SoundboardContentView: FC<SoundboardContentViewProps> = ({
                         </Progress.Track>
                     </Progress.Root>
                     {isCoolingDown && (
-                        <span className="soundboard-status__seconds">{LocalizeText('soundboard.cooldown.seconds', ['seconds'], [String(cooldownRemainingSeconds)])}</span>
+                        <span className="soundboard-status__seconds">
+                            {LocalizeText('soundboard.cooldown.seconds', ['seconds'], [String(cooldownRemainingSeconds)])}
+                        </span>
                     )}
                     {totalPages > 1 && (
                         <div className="soundboard-pager">

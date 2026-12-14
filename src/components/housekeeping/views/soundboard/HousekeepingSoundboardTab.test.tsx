@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { HousekeepingSoundboardTab } from './HousekeepingSoundboardTab';
 import { selectOption } from '../../../../test-utils/selectOption';
+import { HousekeepingSoundboardTab } from './HousekeepingSoundboardTab';
 
 const mocks = vi.hoisted(() => ({
     playSoundboardPreview: vi.fn().mockResolvedValue(true),

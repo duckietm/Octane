@@ -31,7 +31,19 @@ export interface EvidenceChatlogProps {
 // was asked for. Each record starts with a header row (what the log is of, with its buttons), then one row per line; the rows alternate between a pale blue and white and the
 // chatters the window was opened for take 0xf0d6a3 (the reported user) or 0xa3bdf0 (the caller). A line is 17px at least and as high as its wrapped message plus 5px.
 // Kept from the earlier chatlog window: a find field over the list (a user's chatlog opens filtered on the user's name) with the count of the lines it keeps.
-export const EvidenceChatlogView: FC<EvidenceChatlogProps> = ({ kind, id, x, y, width, height, onClose, onResize, onOpenUserInfo, onOpenRoomTool, onEnterRoom }) => {
+export const EvidenceChatlogView: FC<EvidenceChatlogProps> = ({
+    kind,
+    id,
+    x,
+    y,
+    width,
+    height,
+    onClose,
+    onResize,
+    onOpenUserInfo,
+    onOpenRoomTool,
+    onEnterRoom
+}) => {
     const evidence = useEvidence(kind, id);
     const [query, setQuery] = useState<string>(null);
     const [inputActive, setInputActive] = useState(false);
@@ -81,8 +93,23 @@ export const EvidenceChatlogView: FC<EvidenceChatlogProps> = ({ kind, id, x, y, 
         <NativeTextTree>
             <NativeWindowShell type={`${kind}Chatlog` as 'userChatlog'} windowKey={`${id}`} x={x} y={y}>
                 <Native0Frame caption={evidence.caption} height={height} width={width} onClose={onClose} onResize={onResize}>
-                    <Native0Input active={inputActive || currentQuery.length > 0} height={18} value={currentQuery} width={width - 80} x={0} y={0} onChange={setQuery} onFocus={() => setInputActive(true)} />
-                    <Native0Text color={0xffffff} text={currentQuery.trim().length ? `${counts.kept}/${counts.total}` : `${counts.total}`} width={60} x={width - 76} y={3} />
+                    <Native0Input
+                        active={inputActive || currentQuery.length > 0}
+                        height={18}
+                        value={currentQuery}
+                        width={width - 80}
+                        x={0}
+                        y={0}
+                        onChange={setQuery}
+                        onFocus={() => setInputActive(true)}
+                    />
+                    <Native0Text
+                        color={0xffffff}
+                        text={currentQuery.trim().length ? `${counts.kept}/${counts.total}` : `${counts.total}`}
+                        width={60}
+                        x={width - 76}
+                        y={3}
+                    />
                     <div style={{ position: 'absolute', left: 0, top: SEARCH_ROW, width: width - 12, height: listHeight - 32 }}>
                         {/* the scroller column sits on a slightly darker blue that reaches 8px to its left; the rest of the frame is the plain frame blue */}
                         <div className="native0-box" style={{ left: width - 37, top: 0, width: 25, height: listHeight - 32, backgroundColor: '#4184b0' }} />

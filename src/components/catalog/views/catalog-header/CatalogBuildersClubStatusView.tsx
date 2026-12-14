@@ -25,10 +25,7 @@ export const CatalogBuildersClubStatusView: FC = () => {
     const { furniCount = 0, furniLimit = 0, secondsLeft = 0, secondsLeftWithGrace = 0, updateTime = 0 } = useCatalogData();
     const { currentType = CatalogType.NORMAL } = useCatalogUiState();
     const [ticker, setTicker] = useState(() => GetTickerTime());
-    const buildersClubEnabled = useMemo(
-        () => isBuildersClubEnabled(),
-        []
-    );
+    const buildersClubEnabled = useMemo(() => isBuildersClubEnabled(), []);
 
     useEffect(() => {
         if (currentType !== CatalogType.BUILDER) return;
@@ -60,7 +57,17 @@ export const CatalogBuildersClubStatusView: FC = () => {
         isFullMember ? localizeWithFallback('catalog.bc.member.full', 'Full Member') : localizeWithFallback('catalog.bc.member.trial', 'Free Trial')
     );
 
-    const title = localizeOrDefault('builder.header.title', localizeWithFallback('octane.catalog.builders_club_status_membership_status', 'Builders Club status: %membership_status%', ['membership_status'], [String(membershipStatus)]), ['BCSTATUS'], [membershipStatus]);
+    const title = localizeOrDefault(
+        'builder.header.title',
+        localizeWithFallback(
+            'octane.catalog.builders_club_status_membership_status',
+            'Builders Club status: %membership_status%',
+            ['membership_status'],
+            [String(membershipStatus)]
+        ),
+        ['BCSTATUS'],
+        [membershipStatus]
+    );
 
     const duration = FriendlyTime.format(remainingSeconds);
     const durationText = highlightBuilderValues(localizeOrDefault('builder.header.status.membership', `Days left: ${marker(0)}`, ['DURATION'], [marker(0)]), [

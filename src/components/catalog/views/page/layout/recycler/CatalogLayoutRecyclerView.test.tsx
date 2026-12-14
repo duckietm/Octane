@@ -32,7 +32,13 @@ vi.mock('../../../../../../hooks', async (importOriginal) => ({
     useMessageEvent: (type: unknown, handler: (event: unknown) => void) => state.handlers.set(type, handler)
 }));
 
-import { GetRoomEngine, PurchaseErrorMessageEvent, RecycleItemsMessageComposer, RecyclerFinishedMessageEvent, RecyclerStatusMessageEvent } from '@octane/renderer';
+import {
+    GetRoomEngine,
+    PurchaseErrorMessageEvent,
+    RecycleItemsMessageComposer,
+    RecyclerFinishedMessageEvent,
+    RecyclerStatusMessageEvent
+} from '@octane/renderer';
 import { useRecyclerSessionStore } from '../../../../../../state/recyclerSessionStore';
 import { CatalogLayoutRecyclerView } from './CatalogLayoutRecyclerView';
 

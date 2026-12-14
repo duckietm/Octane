@@ -6,7 +6,13 @@ const KEYWORDS = { whisper: ':whisper', shout: ':shout', speak: ':speak' };
 
 describe('parseChatSubmission (the desktop chat field)', () => {
     it('sends a plain line as speech, or as a shout with Shift held', () => {
-        expect(parseChatSubmission('hello there', KEYWORDS)).toEqual({ text: 'hello there', chatType: ChatMessageTypeEnum.CHAT_DEFAULT, recipientName: '', append: '', keyword: false });
+        expect(parseChatSubmission('hello there', KEYWORDS)).toEqual({
+            text: 'hello there',
+            chatType: ChatMessageTypeEnum.CHAT_DEFAULT,
+            recipientName: '',
+            append: '',
+            keyword: false
+        });
         expect(parseChatSubmission('hello', KEYWORDS, true).chatType).toBe(ChatMessageTypeEnum.CHAT_SHOUT);
     });
 
@@ -48,7 +54,16 @@ describe('applyComposerMode (the phone composer)', () => {
     it('lets a keyword typed in the line win over the mode, and never refills the field', () => {
         const typed = parseChatSubmission(':whisper Carol hi', KEYWORDS);
 
-        expect(applyComposerMode(typed, 'shout', 'Bob')).toEqual({ text: 'hi', chatType: ChatMessageTypeEnum.CHAT_WHISPER, recipientName: 'Carol', append: '', keyword: true });
-        expect(applyComposerMode(parseChatSubmission(':shout hi', KEYWORDS), 'whisper', '')).toMatchObject({ chatType: ChatMessageTypeEnum.CHAT_SHOUT, append: '' });
+        expect(applyComposerMode(typed, 'shout', 'Bob')).toEqual({
+            text: 'hi',
+            chatType: ChatMessageTypeEnum.CHAT_WHISPER,
+            recipientName: 'Carol',
+            append: '',
+            keyword: true
+        });
+        expect(applyComposerMode(parseChatSubmission(':shout hi', KEYWORDS), 'whisper', '')).toMatchObject({
+            chatType: ChatMessageTypeEnum.CHAT_SHOUT,
+            append: ''
+        });
     });
 });

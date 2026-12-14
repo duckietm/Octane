@@ -1,10 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { TranslationCache } from './translationCache';
 
-describe('TranslationCache', () =>
-{
-    it('forgets the oldest entry past its size', () =>
-    {
+describe('TranslationCache', () => {
+    it('forgets the oldest entry past its size', () => {
         const cache = new TranslationCache<string>(2);
 
         cache.set('a', '1');
@@ -16,8 +14,7 @@ describe('TranslationCache', () =>
         expect(cache.get('c')).toBe('3');
     });
 
-    it('keeps an entry that was read recently', () =>
-    {
+    it('keeps an entry that was read recently', () => {
         const cache = new TranslationCache<string>(2);
 
         cache.set('a', '1');

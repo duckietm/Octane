@@ -42,18 +42,18 @@ const HandheldCatalogRow: FC<{ node: ICatalogNode; label?: string; isOverview?: 
     return (
         <NativeTextTree>
             <li ref={rowRef}>
-            <BaseButton
-                aria-current={isCurrent ? 'page' : undefined}
-                className={`octane-handheld-shop__row${isOverview ? ' is-overview' : ''}${opensList ? ' is-folder' : ''}`}
-                data-page-id={node.pageId}
-                onClick={onOpen}
-            >
-                <span className="octane-handheld-shop__row-icon">
-                    <CatalogIconView icon={node.iconId} />
-                </span>
-                <span className="octane-handheld-shop__row-label">{label ?? handheldCatalogLabel(node.localization)}</span>
-                {opensList && <Chevron />}
-            </BaseButton>
+                <BaseButton
+                    aria-current={isCurrent ? 'page' : undefined}
+                    className={`octane-handheld-shop__row${isOverview ? ' is-overview' : ''}${opensList ? ' is-folder' : ''}`}
+                    data-page-id={node.pageId}
+                    onClick={onOpen}
+                >
+                    <span className="octane-handheld-shop__row-icon">
+                        <CatalogIconView icon={node.iconId} />
+                    </span>
+                    <span className="octane-handheld-shop__row-label">{label ?? handheldCatalogLabel(node.localization)}</span>
+                    {opensList && <Chevron />}
+                </BaseButton>
             </li>
         </NativeTextTree>
     );
@@ -108,7 +108,12 @@ export const HandheldCatalogMenuView: FC<HandheldCatalogMenuViewProps> = (props)
                     {showOverview && listNode && (
                         <HandheldCatalogRow
                             isOverview
-                            label={localizeWithFallback('octane.handheld.catalog.overview', 'All of %name%', ['name'], [handheldCatalogLabel(listNode.localization)])}
+                            label={localizeWithFallback(
+                                'octane.handheld.catalog.overview',
+                                'All of %name%',
+                                ['name'],
+                                [handheldCatalogLabel(listNode.localization)]
+                            )}
                             node={listNode}
                             onOpen={onOpenListPage}
                         />

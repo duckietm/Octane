@@ -35,8 +35,7 @@ vi.mock('@octane/renderer', () => ({
         getPetNameForType: (type: number) => `pettype_${type}`
     }),
     GetRoomEngine: () => ({
-        getPetColorResult: (_type: number, paletteId: number) =>
-            petAssetState.colorsReady ? { primaryColor: paletteId, secondaryColor: paletteId + 1 } : null
+        getPetColorResult: (_type: number, paletteId: number) => (petAssetState.colorsReady ? { primaryColor: paletteId, secondaryColor: paletteId + 1 } : null)
     }),
     PurchaseFromCatalogComposer: composerTypes.PurchaseFromCatalogComposer,
     RoomContentLoadedEvent: class {
@@ -227,12 +226,9 @@ describe('pet catalog layout', () => {
         expect(screen.getByTestId('pet-image')).toHaveAttribute('data-direction', '2');
         expect(screen.getByRole('textbox')).toHaveAttribute('maxLength', '15');
         expect(screen.getByRole('button', { name: 'catalog.pets.choose.color 1' })).toHaveAttribute('aria-pressed', 'true');
-        expect(screen.getByTestId('pet-image').closest('.octane-catalog-pet-layout')).toHaveClass(
-            'octane-catalog-pet-layout--legacy'
-        );
+        expect(screen.getByTestId('pet-image').closest('.octane-catalog-pet-layout')).toHaveClass('octane-catalog-pet-layout--legacy');
         expect(
-            screen.getByLabelText('catalog.pets.choose.color').compareDocumentPosition(screen.getByRole('combobox')) &
-                Node.DOCUMENT_POSITION_FOLLOWING
+            screen.getByLabelText('catalog.pets.choose.color').compareDocumentPosition(screen.getByRole('combobox')) & Node.DOCUMENT_POSITION_FOLLOWING
         ).toBeTruthy();
         expect(screen.getByTestId('pet-image').closest('.octane-catalog-pet-preview')).toContainElement(screen.getByTestId('pet-price'));
     });
@@ -305,17 +301,13 @@ describe('pet catalog layout', () => {
         vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as any);
         vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(8, 10)] } } as any);
 
-        const { rerender } = render(
-            <CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as any} hideNavigation={() => undefined} />
-        );
+        const { rerender } = render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as any} hideNavigation={() => undefined} />);
 
         fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Nova' } });
         fireEvent.click(screen.getByRole('button', { name: 'catalog.purchase_confirmation.buy' }));
         expect(vi.mocked(SendMessageComposer)).toHaveBeenCalledTimes(1);
 
-        rerender(
-            <CatalogLayoutPetView page={{ ...page, pageId: 92, offers: [currentOffer] } as any} hideNavigation={() => undefined} />
-        );
+        rerender(<CatalogLayoutPetView page={{ ...page, pageId: 92, offers: [currentOffer] } as any} hideNavigation={() => undefined} />);
         approveNameHandler?.({ getParser: () => ({ result: 0 }) });
 
         await waitFor(() => expect(screen.getByRole('textbox')).toBeEnabled());

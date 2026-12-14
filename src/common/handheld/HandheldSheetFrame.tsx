@@ -1,8 +1,8 @@
 import { CSSProperties, FC, ReactNode } from 'react';
 import { LocalizeText } from '../../api/utils/LocalizeText';
 import { BaseButton } from '../BaseButton';
-import { TabBar, TabBarTab } from '../TabBar';
 import { NativeTextTree } from '../native-text/NativeTextTree';
+import { TabBar, TabBarTab } from '../TabBar';
 
 export interface HandheldSheetTab {
     id: string;

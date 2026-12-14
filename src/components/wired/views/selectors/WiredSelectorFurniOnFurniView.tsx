@@ -1,11 +1,11 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredSelectorBaseView } from './WiredSelectorBaseView';
-import { Radio } from '../../../../common/Radio';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 export const WiredSelectorFurniOnFurniView: FC<{}> = () => {
     // Official layout: [selection type], the furni in the official source slot, filter / invert in the official fields.
@@ -46,7 +46,6 @@ export const WiredSelectorFurniOnFurniView: FC<{}> = () => {
                             );
                         })}
                     </div>
-
                 </div>
             </WiredSelectorBaseView>
         </NativeTextTree>

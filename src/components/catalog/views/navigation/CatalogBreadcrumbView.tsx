@@ -26,7 +26,11 @@ export const CatalogBreadcrumbView: FC<{}> = () => {
                     {index === activeNodes.length - 1 ? (
                         <span className="truncate font-semibold">{node.localization}</span>
                     ) : (
-                        <BaseButton className="truncate cursor-pointer border-0 bg-transparent p-0 hover:underline" type="button" onClick={() => activateNode(node)}>
+                        <BaseButton
+                            className="truncate cursor-pointer border-0 bg-transparent p-0 hover:underline"
+                            type="button"
+                            onClick={() => activateNode(node)}
+                        >
                             {node.localization}
                         </BaseButton>
                     )}

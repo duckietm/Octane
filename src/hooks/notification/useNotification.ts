@@ -44,8 +44,9 @@ import {
 } from '../../api';
 import { rememberReceivedBadgeRarity } from '../../api/badges/badgeRarity';
 import { AchievementNotificationBubbleItem } from '../../api/notification/AchievementNotificationBubbleItem';
-import { localizeWithFallback } from '../../api/utils/localizeWithFallback';
 import { countSimpleAlert } from '../../api/notification/SimpleAlertCounter';
+import { onSessionReset } from '../../api/octane/session/SessionLifecycle';
+import { localizeWithFallback } from '../../api/utils/localizeWithFallback';
 import { useMessageEvent } from '../events';
 import { useHotelAlertToastStore } from './hotelAlertToastStore';
 import { useHotelStatusNotifications } from './useHotelStatusNotifications';
@@ -53,7 +54,6 @@ import { useOfficialNotices } from './useOfficialNotices';
 import { usePetNotifications } from './usePetNotifications';
 import { useRecyclerNotifications } from './useRecyclerNotifications';
 import { useWiredTransactionNotifications } from './useWiredTransactionNotifications';
-import { onSessionReset } from '../../api/octane/session/SessionLifecycle';
 
 const cleanText = (text: string) => (text && text.length ? text.replace(/\\r/g, '\r') : '');
 
@@ -188,16 +188,7 @@ const useNotificationStore = () => {
 
             if (!type || !type.length) type = NotificationAlertType.DEFAULT;
 
-            const alertItem = new NotificationAlertItem(
-                [cleanText(message)],
-                type,
-                clickUrl,
-                clickUrlText,
-                title,
-                imageUrl,
-                timeoutSeconds,
-                data
-            );
+            const alertItem = new NotificationAlertItem([cleanText(message)], type, clickUrl, clickUrlText, title, imageUrl, timeoutSeconds, data);
 
             setAlerts((prevValue) => prependSingleAlert(prevValue, alertItem));
         },
@@ -224,19 +215,22 @@ const useNotificationStore = () => {
         [bubblesDisabled]
     );
 
-    const showMentionBubble = useCallback((mention: IMentionEntry) => {
-        if (bubblesDisabled) return;
+    const showMentionBubble = useCallback(
+        (mention: IMentionEntry) => {
+            if (bubblesDisabled) return;
 
-        const item = new MentionNotificationBubbleItem(mention);
+            const item = new MentionNotificationBubbleItem(mention);
 
-        // A burst of mentions keeps the latest few on screen instead of stacking one toast for each.
-        setBubbleAlerts((prevValue) => {
-            const shown = prevValue.filter((bubble) => bubble instanceof MentionNotificationBubbleItem);
-            const kept = shown.length >= MAX_MENTION_BUBBLES ? prevValue.filter((bubble) => bubble !== shown[0]) : prevValue;
+            // A burst of mentions keeps the latest few on screen instead of stacking one toast for each.
+            setBubbleAlerts((prevValue) => {
+                const shown = prevValue.filter((bubble) => bubble instanceof MentionNotificationBubbleItem);
+                const kept = shown.length >= MAX_MENTION_BUBBLES ? prevValue.filter((bubble) => bubble !== shown[0]) : prevValue;
 
-            return [...kept, item];
-        });
-    }, [bubblesDisabled]);
+                return [...kept, item];
+            });
+        },
+        [bubblesDisabled]
+    );
 
     const showNotification = (type: string, options: Map<string, string> = null) => {
         if (!options) options = new Map();
@@ -443,9 +437,14 @@ const useNotificationStore = () => {
             badgeImage
         );
 
-        setBubbleAlerts((previous) => [...previous.filter((item) => item instanceof AchievementNotificationBubbleItem
-            ? item.badgeCode !== parser.data.badgeCode
-            : item.notificationType !== NotificationBubbleType.BADGE_RECEIVED || item.linkUrl !== parser.data.badgeCode), notification]);
+        setBubbleAlerts((previous) => [
+            ...previous.filter((item) =>
+                item instanceof AchievementNotificationBubbleItem
+                    ? item.badgeCode !== parser.data.badgeCode
+                    : item.notificationType !== NotificationBubbleType.BADGE_RECEIVED || item.linkUrl !== parser.data.badgeCode
+            ),
+            notification
+        ]);
     });
 
     useMessageEvent<ChestNotificationEvent>(ChestNotificationEvent, (event) => {
@@ -665,7 +664,7 @@ const CHEST_NOTIFICATION_KEYS = [
     'wiredchests.notification.donation',
     'wiredchests.notification.withdraw',
     'wiredchests.notification.empty',
-    'wiredchests.notification.wired',
+    'wiredchests.notification.wired'
 ];
 
 export const useNotificationActions = () => {

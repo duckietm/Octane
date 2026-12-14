@@ -245,7 +245,7 @@ describe('DraggableWindow in the phone layout', () => {
         const style = document.createElement('style');
 
         style.textContent =
-            ".draggable-window[data-handheld-fullscreen] { background-color: rgb(55, 98, 117); } .draggable-window[data-handheld-fullscreen]:has(> .see-through) { background-color: transparent; }";
+            '.draggable-window[data-handheld-fullscreen] { background-color: rgb(55, 98, 117); } .draggable-window[data-handheld-fullscreen]:has(> .see-through) { background-color: transparent; }';
         document.head.appendChild(style);
         goHandheld();
 
@@ -478,7 +478,9 @@ describe('DraggableWindow, phone layout stage 4', () => {
 
         vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(300);
         vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(() => height);
-        vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(() => ({ width: 300, height, left: 0, top: 0, right: 300, bottom: height, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect);
+        vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(
+            () => ({ width: 300, height, left: 0, top: 0, right: 300, bottom: height, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect
+        );
         vi.stubGlobal(
             'ResizeObserver',
             class {

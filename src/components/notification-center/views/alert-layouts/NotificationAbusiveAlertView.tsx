@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { localizeWithFallback, LocalizeText, NotificationAlertItem } from '../../../../api';
+import { LocalizeText, localizeWithFallback, NotificationAlertItem } from '../../../../api';
 import { Button, LayoutNotificationAlertView, LayoutNotificationAlertViewProps } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 

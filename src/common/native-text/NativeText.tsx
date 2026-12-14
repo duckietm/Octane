@@ -4,8 +4,8 @@ import { loadNativeFont, measureNativeText, NativeFontStyle, peekNativeFont, sup
 import { nativeTextRasterCache } from './NativeTextRasterCache';
 import { compositeRetainedToOpaque, resolveLineMetrics } from './NativeTextRenderer';
 import { getTransformedRasterScale, getTransformedSpacedScale, useNativeTextRasterScale, useNativeTextSampling, useNativeTextScale } from './NativeTextScale';
-import { measureNativeTextTransformScale, nativeTextTransformScaleAt, useNativeTextTransform } from './NativeTextTransformScale';
 import { NativeTextStyleName, nativeTextStyles } from './NativeTextStyles';
+import { measureNativeTextTransformScale, nativeTextTransformScaleAt, useNativeTextTransform } from './NativeTextTransformScale';
 
 /** A drawn raster handed to `onRaster`: the 1x or display-scale canvas, the text it shows and the surface colour it was composited against (null: transparent). */
 export interface NativeTextRaster {

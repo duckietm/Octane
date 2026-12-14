@@ -4,7 +4,13 @@ import furniVariableIcon from '../../../../assets/images/wired/var/icon_source_f
 import globalVariableIcon from '../../../../assets/images/wired/var/icon_source_global.png';
 import userVariableIcon from '../../../../assets/images/wired/var/icon_source_user.png';
 import { Text } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { Checkbox } from '../../../../common/Checkbox';
+import { CollapsibleSection } from '../../../../common/CollapsibleSection';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired, useWiredTools } from '../../../../hooks';
+import { readWiredVariableToken, toWiredVariableId, wiredVariableIdTarget } from '../WiredVariableIds';
 import { WiredVariablePicker } from '../WiredVariablePicker';
 import {
     buildWiredVariablePickerEntries,
@@ -15,13 +21,7 @@ import {
     normalizeVariableTokenFromWire,
     withoutExecutionContextVariables
 } from '../WiredVariablePickerData';
-import { readWiredVariableToken, toWiredVariableId, wiredVariableIdTarget } from '../WiredVariableIds';
 import { WiredTriggerBaseView } from './WiredTriggerBaseView';
-import { Checkbox } from '../../../../common/Checkbox';
-import { BaseButton } from '../../../../common/BaseButton';
-import { CollapsibleSection } from '../../../../common/CollapsibleSection';
-import { Radio } from '../../../../common/Radio';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 type VariableTargetType = 'user' | 'furni' | 'global';
 
@@ -52,8 +52,20 @@ const ORIGIN_EXTERNAL = 3;
 const ORIGIN_OPTIONS = [
     { bit: ORIGIN_THIS_ROOM, fallback: 'This room', info: null },
     { bit: ORIGIN_OTHER_ROOM, fallback: 'Another room', info: null },
-    { bit: ORIGIN_INSPECTION, fallback: 'Inspection', get info() { return localizeWithFallback('octane.wired.the_inspection_tool_inspect', 'The inspection tool (:inspect)'); } },
-    { bit: ORIGIN_EXTERNAL, fallback: 'External', get info() { return localizeWithFallback('octane.wired.variable_management_or_the_variable_web', 'Variable management or the variable web API'); } }
+    {
+        bit: ORIGIN_INSPECTION,
+        fallback: 'Inspection',
+        get info() {
+            return localizeWithFallback('octane.wired.the_inspection_tool_inspect', 'The inspection tool (:inspect)');
+        }
+    },
+    {
+        bit: ORIGIN_EXTERNAL,
+        fallback: 'External',
+        get info() {
+            return localizeWithFallback('octane.wired.variable_management_or_the_variable_web', 'Variable management or the variable web API');
+        }
+    }
 ] as const;
 const ORIGIN_EVERY_BIT = ORIGIN_OPTIONS.reduce((mask, option) => mask | (1 << option.bit), 0);
 
@@ -75,12 +87,10 @@ const isWatchableEntry = (entry: IWiredVariablePickerEntry) =>
     entry.kind === 'custom' || (entry.kind === 'internal' && WATCHABLE_INTERNAL_TOKENS.has(entry.token));
 
 const filterCustomEntries = (entries: IWiredVariablePickerEntry[]): IWiredVariablePickerEntry[] => {
-    return entries
-        .filter(isWatchableEntry)
-        .map((entry) => ({
-            ...entry,
-            children: entry.children?.filter(isWatchableEntry)
-        }));
+    return entries.filter(isWatchableEntry).map((entry) => ({
+        ...entry,
+        children: entry.children?.filter(isWatchableEntry)
+    }));
 };
 
 const normalizeTargetType = (value: number): VariableTargetType => {
@@ -95,12 +105,12 @@ const normalizeTargetType = (value: number): VariableTargetType => {
 };
 
 export const WiredTriggerVariableChangedView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setVariableIds'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setVariableIds = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setVariableIds');
     const [mode, setMode] = useState(MODE_SELECTED_VARIABLE);
     const tools = useWiredTools('userVariableDefinitions', 'furniVariableDefinitions', 'roomVariableDefinitions');
     // A pointer only exists while a stack runs, so nothing can watch it change (AIR VariableUpdate filter).
@@ -178,11 +188,7 @@ export const WiredTriggerVariableChangedView: FC<{}> = () => {
         const idTarget = wiredVariableIdTarget(trigger.variableIds?.[0] ?? '');
 
         setTargetType(
-            intData.length > 6
-                ? normalizeTargetType(fromOfficialVariableTarget(intData[6]))
-                : idTarget === 'furni' || idTarget === 'global'
-                  ? idTarget
-                  : 'user'
+            intData.length > 6 ? normalizeTargetType(fromOfficialVariableTarget(intData[6])) : idTarget === 'furni' || idTarget === 'global' ? idTarget : 'user'
         );
         setVariableToken(readWiredVariableToken(trigger.variableIds, 0, normalizeVariableTokenFromWire((trigger.stringData || '').split('\t')[0])));
         setCreatedEnabled(intData.length <= 0 || intData[0] === 1);
@@ -248,7 +254,11 @@ export const WiredTriggerVariableChangedView: FC<{}> = () => {
 
                     <div className="octane-wired__divider" />
 
-                    <fieldset className={`flex flex-col gap-1 border-0 p-0 m-0 ${pickedBoxes ? 'opacity-50' : ''}`} data-testid="variable-selection" disabled={pickedBoxes}>
+                    <fieldset
+                        className={`flex flex-col gap-1 border-0 p-0 m-0 ${pickedBoxes ? 'opacity-50' : ''}`}
+                        data-testid="variable-selection"
+                        disabled={pickedBoxes}
+                    >
                         <div className="octane-wired__give-var-heading">
                             <Text>{LocalizeText('wiredfurni.params.variables.variable_selection')}</Text>
                             <div className="octane-wired__give-var-targets">
@@ -284,11 +294,31 @@ export const WiredTriggerVariableChangedView: FC<{}> = () => {
                     <CollapsibleSection className="flex flex-col gap-1" title={<Text bold>{LocalizeText('wiredfurni.params.variables.trigger_options')}</Text>}>
                         <div className="flex flex-col gap-1">
                             {optionRow(effectiveCreatedEnabled, !canCreateAndDelete, 'wiredfurni.params.variables.trigger_options.0', setCreatedEnabled)}
-                            {optionRow(valueChangedEnabled && canChangeValue, !canChangeValue, 'wiredfurni.params.variables.trigger_options.1', setValueChangedEnabled)}
+                            {optionRow(
+                                valueChangedEnabled && canChangeValue,
+                                !canChangeValue,
+                                'wiredfurni.params.variables.trigger_options.1',
+                                setValueChangedEnabled
+                            )}
                             <div className="ml-3 flex flex-col gap-1">
-                                {optionRow(effectiveIncreasedEnabled, !valueChangedEnabled || !canChangeValue, 'wiredfurni.params.variables.trigger_options.1.0', setIncreasedEnabled)}
-                                {optionRow(effectiveDecreasedEnabled, !valueChangedEnabled || !canChangeValue, 'wiredfurni.params.variables.trigger_options.1.1', setDecreasedEnabled)}
-                                {optionRow(effectiveUnchangedEnabled, !valueChangedEnabled || !canChangeValue, 'wiredfurni.params.variables.trigger_options.1.2', setUnchangedEnabled)}
+                                {optionRow(
+                                    effectiveIncreasedEnabled,
+                                    !valueChangedEnabled || !canChangeValue,
+                                    'wiredfurni.params.variables.trigger_options.1.0',
+                                    setIncreasedEnabled
+                                )}
+                                {optionRow(
+                                    effectiveDecreasedEnabled,
+                                    !valueChangedEnabled || !canChangeValue,
+                                    'wiredfurni.params.variables.trigger_options.1.1',
+                                    setDecreasedEnabled
+                                )}
+                                {optionRow(
+                                    effectiveUnchangedEnabled,
+                                    !valueChangedEnabled || !canChangeValue,
+                                    'wiredfurni.params.variables.trigger_options.1.2',
+                                    setUnchangedEnabled
+                                )}
                             </div>
                             {optionRow(effectiveDeletedEnabled, !canCreateAndDelete, 'wiredfurni.params.variables.trigger_options.2', setDeletedEnabled)}
                         </div>
@@ -296,12 +326,19 @@ export const WiredTriggerVariableChangedView: FC<{}> = () => {
 
                     <div className="octane-wired__divider" />
 
-                    <CollapsibleSection className="flex flex-col gap-1" title={<Text bold>{localizeWithFallback('wiredfurni.params.variables.trigger_origin', 'Allow the trigger from:')}</Text>}>
+                    <CollapsibleSection
+                        className="flex flex-col gap-1"
+                        title={<Text bold>{localizeWithFallback('wiredfurni.params.variables.trigger_origin', 'Allow the trigger from:')}</Text>}
+                    >
                         <div className="flex flex-col gap-1">
                             {ORIGIN_OPTIONS.map((option) => (
                                 <div key={option.bit} className="flex flex-col">
                                     <label className="flex items-center gap-1">
-                                        <Checkbox checked={isOriginChecked(option.bit)} disabled={isOriginDisabled(option.bit)} onCheckedChange={(nextChecked) => toggleOrigin(option.bit, nextChecked)} />
+                                        <Checkbox
+                                            checked={isOriginChecked(option.bit)}
+                                            disabled={isOriginDisabled(option.bit)}
+                                            onCheckedChange={(nextChecked) => toggleOrigin(option.bit, nextChecked)}
+                                        />
                                         <Text>{localizeWithFallback(`wiredfurni.params.variables.trigger_origin.${option.bit}`, option.fallback)}</Text>
                                     </label>
                                     {option.info && (

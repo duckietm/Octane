@@ -1,4 +1,11 @@
-import { ConditionDefinition, TriggerDefinition, WiredActionDefinition, WiredAddonDefinition, WiredSelectorDefinition, WiredVariableDefinition } from '@octane/renderer';
+import {
+    ConditionDefinition,
+    TriggerDefinition,
+    WiredActionDefinition,
+    WiredAddonDefinition,
+    WiredSelectorDefinition,
+    WiredVariableDefinition
+} from '@octane/renderer';
 import { FC, Fragment } from 'react';
 import { useWired } from '../../hooks';
 import { WiredActionLayoutView } from './views/actions/WiredActionLayoutView';

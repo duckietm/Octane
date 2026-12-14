@@ -11,12 +11,12 @@ import {
     OctaneCardHeaderView,
     OctaneCardView
 } from '../../../../common';
-import { useFurnitureCraftingWidget, useRoom } from '../../../../hooks';
 import { BaseButton } from '../../../../common/BaseButton';
-import { canCraftMixerVerdict, countInMixer, CraftingMixerVerdict, MIXER_CAPACITY } from '../../../../hooks/rooms/widgets/furniture/furnitureCraftingMixer';
+import { useFurnitureCraftingWidget, useRoom } from '../../../../hooks';
+import { CraftingMixerVerdict, canCraftMixerVerdict, countInMixer, MIXER_CAPACITY } from '../../../../hooks/rooms/widgets/furniture/furnitureCraftingMixer';
 import '../../../../css/room/FurniWindowsCAir.css';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldCraftingAction, HandheldCraftingNeededTile, HandheldCraftingView } from './handheld/HandheldCraftingView';
 
@@ -100,7 +100,15 @@ export const FurnitureCraftingView: FC<{}> = (props) => {
 
         if (selectedRecipe)
             action = {
-                label: LocalizeText(!isOwner ? 'crafting.btn.notowner' : !canCraft ? 'crafting.status.recipe.incomplete' : waitingToConfirm ? 'generic.confirm' : 'crafting.btn.craft'),
+                label: LocalizeText(
+                    !isOwner
+                        ? 'crafting.btn.notowner'
+                        : !canCraft
+                          ? 'crafting.status.recipe.incomplete'
+                          : waitingToConfirm
+                            ? 'generic.confirm'
+                            : 'crafting.btn.craft'
+                ),
                 disabled: !isOwner || !canCraft || isCrafting,
                 tone: !isOwner || !canCraft ? 'danger' : waitingToConfirm ? 'warning' : isCrafting ? 'plain' : 'primary',
                 busy: isCrafting,
@@ -137,7 +145,12 @@ export const FurnitureCraftingView: FC<{}> = (props) => {
                 mixerBusy={isCrafting}
                 mixerText={
                     mixerVerdict
-                        ? localizeWithFallback(MIXER_INFO[mixerVerdict.verdict][0], MIXER_INFO[mixerVerdict.verdict][1], ['number'], [mixerVerdict.count.toString()])
+                        ? localizeWithFallback(
+                              MIXER_INFO[mixerVerdict.verdict][0],
+                              MIXER_INFO[mixerVerdict.verdict][1],
+                              ['number'],
+                              [mixerVerdict.count.toString()]
+                          )
                         : ''
                 }
                 needed={needed}
@@ -164,7 +177,12 @@ export const FurnitureCraftingView: FC<{}> = (props) => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} className="octane-widget-crafting" theme="primary-slim">
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+                className="octane-widget-crafting"
+                theme="primary-slim"
+            >
                 <OctaneCardHeaderView headerText={LocalizeText('crafting.title')} onCloseClick={onClose} />
                 <OctaneCardContentView>
                     <div className="crafting-widget-layout flex grow! gap-2 overflow-hidden">
@@ -174,7 +192,9 @@ export const FurnitureCraftingView: FC<{}> = (props) => {
                                 <AutoGrid columnCount={5}>
                                     {recipes.length > 0 &&
                                         recipes.map((item) => (
-                                            <LayoutGridItem component={BaseButton} type="button"
+                                            <LayoutGridItem
+                                                component={BaseButton}
+                                                type="button"
                                                 key={item.name}
                                                 itemActive={selectedRecipe && selectedRecipe.name === item.name}
                                                 itemImage={item.iconUrl}
@@ -193,7 +213,9 @@ export const FurnitureCraftingView: FC<{}> = (props) => {
                                             const canAdd = isOwner && !isCrafting && available > 0 && mixerItems.length < MIXER_CAPACITY;
 
                                             return (
-                                                <LayoutGridItem component={BaseButton} type="button"
+                                                <LayoutGridItem
+                                                    component={BaseButton}
+                                                    type="button"
                                                     key={item.name}
                                                     aria-label={item.name}
                                                     className={available <= 0 ? 'opacity-50 ' : ''}
@@ -220,7 +242,9 @@ export const FurnitureCraftingView: FC<{}> = (props) => {
                                         <div className="octane-crafting__heading bg-muted rounded py-1 text-center">{LocalizeText('crafting.title.mixer')}</div>
                                         <AutoGrid columnCount={5}>
                                             {mixerItems.map((item) => (
-                                                <LayoutGridItem component={BaseButton} type="button"
+                                                <LayoutGridItem
+                                                    component={BaseButton}
+                                                    type="button"
                                                     key={item.inventoryId}
                                                     aria-label={item.name}
                                                     disabled={isCrafting}
@@ -233,11 +257,18 @@ export const FurnitureCraftingView: FC<{}> = (props) => {
                                     <div className="flex flex-col h-full gap-2">
                                         <Column center fullHeight className="octane-crafting__info bg-muted rounded text-black text-center px-2">
                                             {mixerVerdict &&
-                                                localizeWithFallback(MIXER_INFO[mixerVerdict.verdict][0], MIXER_INFO[mixerVerdict.verdict][1], ['number'], [mixerVerdict.count.toString()])}
+                                                localizeWithFallback(
+                                                    MIXER_INFO[mixerVerdict.verdict][0],
+                                                    MIXER_INFO[mixerVerdict.verdict][1],
+                                                    ['number'],
+                                                    [mixerVerdict.count.toString()]
+                                                )}
                                         </Column>
                                         <Button
                                             disabled={!isOwner || isCrafting || !canCraftMixerVerdict(mixerVerdict?.verdict ?? null)}
-                                            variant={!isOwner || !canCraftMixerVerdict(mixerVerdict?.verdict ?? null) ? 'danger' : isCrafting ? 'primary' : 'success'}
+                                            variant={
+                                                !isOwner || !canCraftMixerVerdict(mixerVerdict?.verdict ?? null) ? 'danger' : isCrafting ? 'primary' : 'success'
+                                            }
                                             onClick={craftMixer}
                                         >
                                             {!isCrafting &&
@@ -254,7 +285,9 @@ export const FurnitureCraftingView: FC<{}> = (props) => {
                             {selectedRecipe && (
                                 <>
                                     <div className="flex flex-col h-full overflow-hidden">
-                                        <div className="octane-crafting__heading bg-muted rounded py-1 text-center">{LocalizeText('crafting.current_recipe')}</div>
+                                        <div className="octane-crafting__heading bg-muted rounded py-1 text-center">
+                                            {LocalizeText('crafting.current_recipe')}
+                                        </div>
                                         <AutoGrid columnCount={5}>
                                             {!!requiredIngredients &&
                                                 requiredIngredients.length > 0 &&

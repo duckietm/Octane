@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { sanitizeAvatarFigure } from './SanitizeAvatarFigure';
 
-const map = <T,>(values: T[]) => ({ getValues: () => values });
+const map = <T>(values: T[]) => ({ getValues: () => values });
 
 const partSet = (id: number, extra: Record<string, unknown> = {}) => ({ id, gender: 'U', clubLevel: 0, isSelectable: true, isSellable: false, ...extra });
 
@@ -38,7 +38,7 @@ describe('sanitizeAvatarFigure', () => {
         expect(sanitizeAvatarFigure('hd-180-1.ch-4000-1', structure, { ...options, ownedSetIds: [4000] })).toBe('hd-180-1.ch-4000-1');
     });
 
-    it('replaces the other gender\'s parts and club colours', () => {
+    it("replaces the other gender's parts and club colours", () => {
         expect(sanitizeAvatarFigure('hd-600-9.ch-215-1', structure, options)).toBe('hd-180-1.ch-215-1');
     });
 

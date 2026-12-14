@@ -65,12 +65,7 @@ export const NavigatorRoomLinkView: FC<NavigatorRoomLinkViewProps> = (props) => 
                                     value={roomLink}
                                     onFocus={(event) => event.target.select()}
                                 />
-                                <Button
-                                    variant="secondary"
-                                    title={LocalizeText('generic.copy')}
-                                    aria-label={LocalizeText('generic.copy')}
-                                    onClick={copy}
-                                >
+                                <Button variant="secondary" title={LocalizeText('generic.copy')} aria-label={LocalizeText('generic.copy')} onClick={copy}>
                                     {copied ? <FaCheck className="fa-icon" /> : <FaCopy className="fa-icon" />}
                                 </Button>
                             </div>

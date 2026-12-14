@@ -1,13 +1,13 @@
 import { FC, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { localizeWithFallback } from '../../../api';
 import { Column, Flex, LayoutFurniIconImageView, Text } from '../../../common';
-import { FurniItem } from '../../../hooks/furni-editor';
-import { suggestInteractionType } from '../furniEditorSuggestions';
 import { BaseButton } from '../../../common/BaseButton';
+import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../../common/ToggleButton';
 import { Hint } from '../../../common/Tooltip';
-import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { localizeWithFallback } from '../../../api';
+import { FurniItem } from '../../../hooks/furni-editor';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { suggestInteractionType } from '../furniEditorSuggestions';
 import { HandheldFurniEditorSearchView } from './HandheldFurniEditorSearchView';
 
 interface FurniEditorSearchViewProps {
@@ -52,14 +52,16 @@ const SortArrow: FC<{ field: SortField; active: SortField; dir: SortDir }> = ({ 
 
 const PagBtn: FC<{ disabled?: boolean; onClick: () => void; children: ReactNode; title?: string }> = ({ disabled, onClick, children, title }) => (
     <NativeTextTree>
-        <Hint content={title}><BaseButton
-            type="button"
-            disabled={disabled}
-            onClick={onClick}
-            className="w-7 h-7 flex items-center justify-center rounded-lg border border-slate-200 bg-[#ffffff] text-slate-600 text-sm leading-none hover:bg-slate-50 hover:border-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition"
-        >
-            {children}
-        </BaseButton></Hint>
+        <Hint content={title}>
+            <BaseButton
+                type="button"
+                disabled={disabled}
+                onClick={onClick}
+                className="w-7 h-7 flex items-center justify-center rounded-lg border border-slate-200 bg-[#ffffff] text-slate-600 text-sm leading-none hover:bg-slate-50 hover:border-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition"
+            >
+                {children}
+            </BaseButton>
+        </Hint>
     </NativeTextTree>
 );
 
@@ -231,18 +233,35 @@ export const FurniEditorSearchView: FC<FurniEditorSearchViewProps> = (props) => 
                 {/* Result count + activity */}
                 <Flex alignItems="center" gap={2} className="px-0.5">
                     <Text className="text-[11px] text-slate-500">
-                        {total > 0 ? localizeWithFallback('octane.furni_editor.showing_from_to_of_total', 'Showing %from%–%to% of %total%', ['from', 'to', 'total'], [String(from), String(to), total.toLocaleString()]) : loading ? localizeWithFallback('octane.furni_editor.searching', 'Searching…') : localizeWithFallback('octane.furni_editor.no_results', 'No results')}
+                        {total > 0
+                            ? localizeWithFallback(
+                                  'octane.furni_editor.showing_from_to_of_total',
+                                  'Showing %from%–%to% of %total%',
+                                  ['from', 'to', 'total'],
+                                  [String(from), String(to), total.toLocaleString()]
+                              )
+                            : loading
+                              ? localizeWithFallback('octane.furni_editor.searching', 'Searching…')
+                              : localizeWithFallback('octane.furni_editor.no_results', 'No results')}
                     </Text>
                     {loading && <span className="w-3 h-3 rounded-full border-2 border-slate-300 border-t-primary animate-spin" />}
                     {flaggedCount > 0 && (
-                        <Hint content={localizeWithFallback('octane.furni_editor.rows_whose_interaction_type_has_no', 'Rows whose interaction type has no class or does not match the classname')}><ToggleButton
-                            type="button"
-                            onClick={() => setOnlyFlagged((prev) => !prev)} pressed={onlyFlagged}
-                            className={`ml-auto inline-flex items-center gap-1.5 text-[10px] font-medium rounded-full border px-2 py-0.5 transition ${onlyFlagged ? 'bg-amber-100 border-amber-300 text-amber-800' : 'bg-[#ffffff] border-slate-200 text-slate-500 hover:border-slate-300'}`}
+                        <Hint
+                            content={localizeWithFallback(
+                                'octane.furni_editor.rows_whose_interaction_type_has_no',
+                                'Rows whose interaction type has no class or does not match the classname'
+                            )}
                         >
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#f59e0b]" />
-                            {flaggedCount} to check on this page
-                        </ToggleButton></Hint>
+                            <ToggleButton
+                                type="button"
+                                onClick={() => setOnlyFlagged((prev) => !prev)}
+                                pressed={onlyFlagged}
+                                className={`ml-auto inline-flex items-center gap-1.5 text-[10px] font-medium rounded-full border px-2 py-0.5 transition ${onlyFlagged ? 'bg-amber-100 border-amber-300 text-amber-800' : 'bg-[#ffffff] border-slate-200 text-slate-500 hover:border-slate-300'}`}
+                            >
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#f59e0b]" />
+                                {flaggedCount} to check on this page
+                            </ToggleButton>
+                        </Hint>
                     )}
                 </Flex>
 
@@ -321,8 +340,12 @@ export const FurniEditorSearchView: FC<FurniEditorSearchViewProps> = (props) => 
                             {items.length === 0 && !loading && (
                                 <tr>
                                     <td colSpan={7} className="px-2 py-10 text-center">
-                                        <div className="text-slate-400 text-sm">{localizeWithFallback('octane.furni_editor.no_furni_found', 'No furni found')}</div>
-                                        <div className="text-slate-300 text-[11px] mt-0.5">{localizeWithFallback('octane.furni_editor.try_a_different_search_or_filter', 'Try a different search or filter')}</div>
+                                        <div className="text-slate-400 text-sm">
+                                            {localizeWithFallback('octane.furni_editor.no_furni_found', 'No furni found')}
+                                        </div>
+                                        <div className="text-slate-300 text-[11px] mt-0.5">
+                                            {localizeWithFallback('octane.furni_editor.try_a_different_search_or_filter', 'Try a different search or filter')}
+                                        </div>
                                     </td>
                                 </tr>
                             )}

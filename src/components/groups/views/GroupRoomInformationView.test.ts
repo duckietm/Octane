@@ -18,6 +18,7 @@ describe('GroupRoomInformationView', () => {
         expect(css).toMatch(/\.octane-group-room-info\s*\{[^}]*max-width:\s*188px;/s);
     });
 
+    // Loads Babel and the React Compiler cold: under half a second alone, several seconds in a full run.
     it('leaves before the React Compiler reads the group fields, so a room without a group renders nothing', () => {
         const file = 'src/components/groups/views/GroupRoomInformationView.tsx';
         const source = readFileSync(join(process.cwd(), file), 'utf8');
@@ -40,5 +41,5 @@ describe('GroupRoomInformationView', () => {
         expect(guard).toBeGreaterThan(-1);
         expect(firstFieldRead).toBeGreaterThan(-1);
         expect(guard).toBeLessThan(firstFieldRead);
-    });
+    }, 30_000);
 });

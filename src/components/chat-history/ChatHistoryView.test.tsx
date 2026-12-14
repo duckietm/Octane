@@ -5,9 +5,9 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ChatEntryType, IChatEntry } from '../../api';
 import { DESKTOP_LAYOUT } from '../../api/handheld/handheldLayout';
-import { useHandheldStore } from '../../state/handheldStore';
 import { useChatHistory } from '../../hooks';
-import { canIgnoreFromHistory, ChatHistoryView } from './ChatHistoryView';
+import { useHandheldStore } from '../../state/handheldStore';
+import { ChatHistoryView, canIgnoreFromHistory } from './ChatHistoryView';
 
 const showConfirm = vi.hoisted(() => vi.fn());
 const ignored = vi.hoisted(() => ({ ids: [] as number[] }));
@@ -99,7 +99,17 @@ describe('ChatHistoryView room information', () => {
 describe('ChatHistoryView ignore cross', () => {
     const ignoreUser = vi.fn();
     const chatEntry = (webId: number, name: string): IChatEntry =>
-        roomInfoEntry({ id: webId, webId, entityId: webId, name, message: `hi from ${name}`, style: 0, chatType: 0, imageUrl: 'data:image/png;base64,AA==', type: ChatEntryType.TYPE_CHAT });
+        roomInfoEntry({
+            id: webId,
+            webId,
+            entityId: webId,
+            name,
+            message: `hi from ${name}`,
+            style: 0,
+            chatType: 0,
+            imageUrl: 'data:image/png;base64,AA==',
+            type: ChatEntryType.TYPE_CHAT
+        });
 
     beforeEach(() => {
         vi.mocked(AddLinkEventTracker).mockClear();

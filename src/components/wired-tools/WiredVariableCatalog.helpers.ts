@@ -1,11 +1,6 @@
 import { IWiredVariableData } from '@octane/renderer';
 import { localizeWithFallback } from '../../api';
-import {
-    WIRED_VARIABLE_TYPE_CREATED,
-    WIRED_VARIABLE_TYPE_INTERNAL,
-    wiredVariableBoxId,
-    wiredVariableTextValues
-} from '../../api/wired/WiredVariableCatalog';
+import { WIRED_VARIABLE_TYPE_CREATED, WIRED_VARIABLE_TYPE_INTERNAL, wiredVariableBoxId, wiredVariableTextValues } from '../../api/wired/WiredVariableCatalog';
 import {
     WIRED_OFFICIAL_TARGET_CONTEXT,
     WIRED_OFFICIAL_TARGET_FURNI,
@@ -31,7 +26,10 @@ const TARGET_NAMES: Readonly<Record<number, VariableDefinition['target']>> = {
 
 /** AIR getAvailabilityString: the availability text, or the "misc" one for an id without its own text. */
 export const wiredVariableAvailabilityLabel = (availabilityType: number): string =>
-    localizeWithFallback(`wiredfurni.params.variables.availability.${availabilityType}`, localizeWithFallback('wiredfurni.params.variables.availability.misc', String(availabilityType)));
+    localizeWithFallback(
+        `wiredfurni.params.variables.availability.${availabilityType}`,
+        localizeWithFallback('wiredfurni.params.variables.availability.misc', String(availabilityType))
+    );
 
 /** One catalogue variable as a picker row: every flag as the server sent it. */
 export const wiredVariableToDefinition = (variable: IWiredVariableData): VariableDefinition => ({

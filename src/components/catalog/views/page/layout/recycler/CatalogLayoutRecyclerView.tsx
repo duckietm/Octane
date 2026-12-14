@@ -2,8 +2,8 @@ import {
     CatalogRuntimeConfigurationComposer,
     CatalogRuntimeConfigurationEvent,
     FurnitureListComposer,
-    GetRoomEngine,
     GetRecyclerStatusMessageComposer,
+    GetRoomEngine,
     PurchaseErrorMessageEvent,
     RecycleItemsEntry,
     RecycleItemsMessageComposer,
@@ -12,7 +12,15 @@ import {
 } from '@octane/renderer';
 import { FC, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { cancelRoomObjectPlacement, CreateLinkEvent, GetConfigurationValue, GroupItem, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../../../api';
+import {
+    CreateLinkEvent,
+    cancelRoomObjectPlacement,
+    GetConfigurationValue,
+    GroupItem,
+    LocalizeText,
+    localizeWithFallback,
+    SendMessageComposer
+} from '../../../../../../api';
 import frankDontKnow from '../../../../../../assets/images/catalog/air/recycler/frank-dont-know.png';
 import recyclerIndicator from '../../../../../../assets/images/catalog/air/recycler/indicator.png';
 import recyclerMachine from '../../../../../../assets/images/catalog/air/recycler/machine.png';
@@ -414,7 +422,13 @@ export const CatalogLayoutRecyclerView: FC<CatalogLayoutProps> = () => {
                 {/* On the body: the catalog window is moved with a transform, which would shift a fixed element inside it. */}
                 {heldIcon &&
                     createPortal(
-                        <img alt="" className="octane-catalog-air-recycler__held" draggable={false} src={heldIcon.url} style={{ left: heldIcon.x, top: heldIcon.y }} />,
+                        <img
+                            alt=""
+                            className="octane-catalog-air-recycler__held"
+                            draggable={false}
+                            src={heldIcon.url}
+                            style={{ left: heldIcon.x, top: heldIcon.y }}
+                        />,
                         document.body
                     )}
                 <img alt="" draggable={false} className="octane-catalog-air-recycler__title" src={recyclerTitle} />

@@ -1,17 +1,24 @@
 import { AvatarFigurePartType } from '@octane/renderer';
 import { FC, SyntheticEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AvatarEditorThumbnailsHelper, CreateLinkEvent, GetClubMemberLevel, IAvatarEditorCategory, IAvatarEditorCategoryPartItem, localizeWithFallback } from '../../api';
+import {
+    AvatarEditorThumbnailsHelper,
+    CreateLinkEvent,
+    GetClubMemberLevel,
+    IAvatarEditorCategory,
+    IAvatarEditorCategoryPartItem,
+    localizeWithFallback
+} from '../../api';
 import { slotImageFit } from '../../api/avatar/avatarThumbnailUrls';
 import { LayoutCurrencyIcon } from '../../common';
+import { BaseButton } from '../../common/BaseButton';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { ToggleButton } from '../../common/ToggleButton';
 import { useAvatarEditor } from '../../hooks';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { AvatarEditorIcon } from './AvatarEditorIcon';
 import { AvatarEditorFigureSetView } from './figure-set';
-import { AvatarEditorAdvancedColorView, AvatarEditorPaletteSetView } from './palette-set';
-import { BaseButton } from '../../common/BaseButton';
-import { ToggleButton } from '../../common/ToggleButton';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldLooksPartsView } from './HandheldLooksPartsView';
+import { AvatarEditorAdvancedColorView, AvatarEditorPaletteSetView } from './palette-set';
 
 /** The equipped pet slot in the pets tab header, in pixels (see AvatarEditorView.css). */
 const PET_SLOT_SIZE = 35;
@@ -105,7 +112,11 @@ export const AvatarEditorPetView: FC<{
     }, [selectEditorPart]);
 
     if (!petCategory || !petCategory.partItems || !petCategory.partItems.length) {
-        return <div className={isHandheld ? 'octane-handheld-looks__note' : 'octane-avatar-editor-empty-state'}>{localizeWithFallback('octane.avatar_editor.no_companion_pets_available', 'No companion pets available.')}</div>;
+        return (
+            <div className={isHandheld ? 'octane-handheld-looks__note' : 'octane-avatar-editor-empty-state'}>
+                {localizeWithFallback('octane.avatar_editor.no_companion_pets_available', 'No companion pets available.')}
+            </div>
+        );
     }
 
     if (isHandheld) {
@@ -144,10 +155,23 @@ export const AvatarEditorPetView: FC<{
                         <AvatarEditorIcon icon="pt" selected />
                     </ToggleButton>
                     <div className="octane-avatar-editor-pet-equipped">
-                        {selectedPartItem && slotThumbUrl ? <img src={slotThumbUrl} alt="" draggable={false} onLoad={fitSlotImage} /> : <AvatarEditorIcon icon="pt" />}
-                        <span>{selectedPartItem ? localizeWithFallback('octane.avatar_editor.companion_equipped', 'Companion equipped') : localizeWithFallback('octane.avatar_editor.no_companion_selected', 'No companion selected')}</span>
+                        {selectedPartItem && slotThumbUrl ? (
+                            <img src={slotThumbUrl} alt="" draggable={false} onLoad={fitSlotImage} />
+                        ) : (
+                            <AvatarEditorIcon icon="pt" />
+                        )}
+                        <span>
+                            {selectedPartItem
+                                ? localizeWithFallback('octane.avatar_editor.companion_equipped', 'Companion equipped')
+                                : localizeWithFallback('octane.avatar_editor.no_companion_selected', 'No companion selected')}
+                        </span>
                         {selectedPartItem && (
-                            <BaseButton type="button" className="octane-avatar-editor-pet-remove" aria-label={localizeWithFallback('octane.avatar_editor.remove_companion', 'Remove companion')} onClick={removePet}>
+                            <BaseButton
+                                type="button"
+                                className="octane-avatar-editor-pet-remove"
+                                aria-label={localizeWithFallback('octane.avatar_editor.remove_companion', 'Remove companion')}
+                                onClick={removePet}
+                            >
                                 <AvatarEditorIcon icon="clear" />
                             </BaseButton>
                         )}

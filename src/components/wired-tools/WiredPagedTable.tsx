@@ -1,12 +1,12 @@
 import { ReactNode, useEffect, useState } from 'react';
 import { localizeWithFallback } from '../../api';
-import { WiredPageRequests } from '../../hooks/wired-tools/useWiredPageRequests';
-import { clampInputPage, DEFAULT_PAGING_TEXT, NO_PAGE, parseInputPage, restrictPageInput, splitPagingText } from './WiredPaging.helpers';
 import { BaseButton } from '../../common/BaseButton';
-import { Hint } from '../../common/Tooltip';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { Hint } from '../../common/Tooltip';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { WiredPageRequests } from '../../hooks/wired-tools/useWiredPageRequests';
 import { HandheldWiredPagedList } from './handheld/HandheldWiredPagedList';
+import { clampInputPage, DEFAULT_PAGING_TEXT, NO_PAGE, parseInputPage, restrictPageInput, splitPagingText } from './WiredPaging.helpers';
 
 export interface WiredTableColumn {
     id: string;
@@ -50,7 +50,20 @@ export interface WiredPagedTableProps<T> {
  * rate limited requests, so the header's own refresh button and filters share the limiter.
  */
 export const WiredPagedTable = <T,>(props: WiredPagedTableProps<T>) => {
-    const { columns, rows, getRowId, getCell, currentPage, totalEntries, lastPage, requests, emptyText, scrollResetKey = 0, bodyClassName = 'max-h-[300px]', pagingTextKey = '' } = props;
+    const {
+        columns,
+        rows,
+        getRowId,
+        getCell,
+        currentPage,
+        totalEntries,
+        lastPage,
+        requests,
+        emptyText,
+        scrollResetKey = 0,
+        bodyClassName = 'max-h-[300px]',
+        pagingTextKey = ''
+    } = props;
     const [pageInput, setPageInput] = useState(currentPage === NO_PAGE ? '1' : String(currentPage));
     const [bodyElement, setBodyElement] = useState<HTMLDivElement | null>(null);
     const isHandheld = useIsHandheld();
@@ -68,7 +81,8 @@ export const WiredPagedTable = <T,>(props: WiredPagedTableProps<T>) => {
 
     const isFirst = currentPage !== NO_PAGE && currentPage <= 1;
     const isLast = currentPage !== NO_PAGE && lastPage !== NO_PAGE && currentPage >= lastPage;
-    const pagingText = currentPage === NO_PAGE ? null : splitPagingText(localizeWithFallback(pagingTextKey, DEFAULT_PAGING_TEXT), totalEntries, Math.max(1, lastPage));
+    const pagingText =
+        currentPage === NO_PAGE ? null : splitPagingText(localizeWithFallback(pagingTextKey, DEFAULT_PAGING_TEXT), totalEntries, Math.max(1, lastPage));
 
     const navigateToInputPage = () => {
         const typed = parseInputPage(pageInput);
@@ -118,7 +132,11 @@ export const WiredPagedTable = <T,>(props: WiredPagedTableProps<T>) => {
                                         const cell = getCell(row, column.id);
 
                                         return (
-                                            <td key={column.id} className={`${column.align === 'right' ? 'is-right' : ''} ${cell.className ?? ''}`} title={cell.title}>
+                                            <td
+                                                key={column.id}
+                                                className={`${column.align === 'right' ? 'is-right' : ''} ${cell.className ?? ''}`}
+                                                title={cell.title}
+                                            >
                                                 {cell.content}
                                             </td>
                                         );
@@ -130,8 +148,13 @@ export const WiredPagedTable = <T,>(props: WiredPagedTableProps<T>) => {
                 </div>
                 <div className="octane-wired-table__paging">
                     <div className="octane-wired-table__buttons">
-                        {pageButton(localizeWithFallback('octane.wired_tools.first_page', 'First page'), isFirst, () => requests.requestFirstPage(), ['is-left', 'is-left'])}
-                        {pageButton(localizeWithFallback('octane.wired_tools.previous_page', 'Previous page'), isFirst, () => requests.requestPreviousPage(), ['is-left'])}
+                        {pageButton(localizeWithFallback('octane.wired_tools.first_page', 'First page'), isFirst, () => requests.requestFirstPage(), [
+                            'is-left',
+                            'is-left'
+                        ])}
+                        {pageButton(localizeWithFallback('octane.wired_tools.previous_page', 'Previous page'), isFirst, () => requests.requestPreviousPage(), [
+                            'is-left'
+                        ])}
                     </div>
                     <div className="octane-wired-table__page-line">
                         {pagingText && <span>{pagingText.start}</span>}
@@ -154,7 +177,10 @@ export const WiredPagedTable = <T,>(props: WiredPagedTableProps<T>) => {
                     </div>
                     <div className="octane-wired-table__buttons is-right">
                         {pageButton(localizeWithFallback('octane.wired_tools.next_page', 'Next page'), isLast, () => requests.requestNextPage(), ['is-right'])}
-                        {pageButton(localizeWithFallback('octane.wired_tools.last_page', 'Last page'), isLast, () => requests.requestLastPage(), ['is-right', 'is-right'])}
+                        {pageButton(localizeWithFallback('octane.wired_tools.last_page', 'Last page'), isLast, () => requests.requestLastPage(), [
+                            'is-right',
+                            'is-right'
+                        ])}
                     </div>
                 </div>
             </div>

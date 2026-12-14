@@ -29,7 +29,9 @@ export const ClubGiftConfirmView: FC<ClubGiftConfirmViewProps> = (props) => {
     const isHandheld = useIsHandheld();
 
     if (isHandheld)
-        return <HandheldClubGiftConfirmView name={name} picture={<LayoutImage imageUrl={imageUrl} />} title={title} onCancel={onCancel} onConfirm={onConfirm} />;
+        return (
+            <HandheldClubGiftConfirmView name={name} picture={<LayoutImage imageUrl={imageUrl} />} title={title} onCancel={onCancel} onConfirm={onConfirm} />
+        );
 
     return (
         <NativeTextTree>

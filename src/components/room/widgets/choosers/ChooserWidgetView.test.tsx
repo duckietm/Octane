@@ -55,7 +55,9 @@ describe('ChooserWidgetView', () => {
     });
 
     it('lists the users with their type, counts them, and a search can be cleared with its cross', () => {
-        render(<ChooserWidgetView items={[user(1, 'Alice'), user(2, 'Bob')]} onClose={() => undefined} selectItem={() => undefined} title="Users" type="users" />);
+        render(
+            <ChooserWidgetView items={[user(1, 'Alice'), user(2, 'Bob')]} onClose={() => undefined} selectItem={() => undefined} title="Users" type="users" />
+        );
 
         expect(screen.getByText('2 users found')).toBeTruthy();
         expect(screen.getAllByText('Habbo').length).toBeGreaterThan(0);
@@ -119,11 +121,24 @@ describe('ChooserWidgetView', () => {
 
         expect(selectItem).toHaveBeenLastCalledWith(items[1]);
         expect(vi.mocked(chooserSelectionVisualizer.show)).toHaveBeenCalledWith(0, 100);
-        expect(screen.getAllByRole('row').filter((row) => row.getAttribute('aria-selected') === 'true').map((row) => row.textContent)).toEqual(['BobHabbo']);
+        expect(
+            screen
+                .getAllByRole('row')
+                .filter((row) => row.getAttribute('aria-selected') === 'true')
+                .map((row) => row.textContent)
+        ).toEqual(['BobHabbo']);
     });
 
     it('keeps an owner called "all" apart from the all-owners entry', () => {
-        render(<ChooserWidgetView items={[furni(1, 'Lamp', 'all'), furni(2, 'Chair', 'Bob')]} onClose={() => undefined} selectItem={() => undefined} title="Furni" type="furni" />);
+        render(
+            <ChooserWidgetView
+                items={[furni(1, 'Lamp', 'all'), furni(2, 'Chair', 'Bob')]}
+                onClose={() => undefined}
+                selectItem={() => undefined}
+                title="Furni"
+                type="furni"
+            />
+        );
 
         expect(screen.getByText('2 items found')).toBeTruthy();
         selectOption(screen.getByRole('combobox'), 'all');

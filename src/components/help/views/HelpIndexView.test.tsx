@@ -15,7 +15,11 @@ vi.mock('../../../api', () => ({
     ReportType: { EMERGENCY: 1, BULLY: 2 },
     SendMessageComposer: vi.fn()
 }));
-vi.mock('../../../events', () => ({ GuideToolEvent: class { public static CREATE_HELP_REQUEST = 'x'; } }));
+vi.mock('../../../events', () => ({
+    GuideToolEvent: class {
+        public static CREATE_HELP_REQUEST = 'x';
+    }
+}));
 vi.mock('../../../hooks', () => ({ isGuardiansEnabled: () => guardiansEnabled, useHelp: () => ({ setActiveReport, startBullyReport }) }));
 
 const { HelpIndexView } = await import('./HelpIndexView');

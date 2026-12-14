@@ -5,8 +5,12 @@ const sent = vi.hoisted(() => [] as unknown[]);
 
 vi.mock('../../../api', () => ({ SendMessageComposer: (composer: unknown) => sent.push(composer) }));
 vi.mock('@octane/renderer', () => ({
-    GetWiredContractContentsComposer: class { constructor(public id: number) {} },
-    UpdateWiredContractComposer: class { constructor(public contents: IWiredContractContents) {} },
+    GetWiredContractContentsComposer: class {
+        constructor(public id: number) {}
+    },
+    UpdateWiredContractComposer: class {
+        constructor(public contents: IWiredContractContents) {}
+    },
     WiredContractContentsEvent: class {},
     WiredContractOpenEvent: class {},
     WiredContractUpdateResultEvent: class {},
@@ -20,7 +24,7 @@ import { saveWiredContract, useWiredContractStore } from './useWiredContractStat
 const payment = (contractId = 42): IWiredContractContents => ({
     contractId,
     contractType: 0,
-    definition: { youGiveRule: [ { nodes: [ { type: 0, amount: 7, itemType: null } ] }, { nodes: [] } ], youGetRule: null },
+    definition: { youGiveRule: [{ nodes: [{ type: 0, amount: 7, itemType: null }] }, { nodes: [] }], youGetRule: null },
     paymentMode: 1,
     receiveText: '',
     layoutType: 'generic',
@@ -29,16 +33,13 @@ const payment = (contractId = 42): IWiredContractContents => ({
     rewardText: ''
 });
 
-afterEach(() =>
-{
+afterEach(() => {
     useWiredContractStore.getState().close();
     sent.length = 0;
 });
 
-describe('official contract editor state (AIR WiredContractController)', () =>
-{
-    it('opens only the contract the server opened, once', () =>
-    {
+describe('official contract editor state (AIR WiredContractController)', () => {
+    it('opens only the contract the server opened, once', () => {
         const store = useWiredContractStore.getState();
 
         expect(store.applyContents(payment())).toBe(false);
@@ -49,8 +50,7 @@ describe('official contract editor state (AIR WiredContractController)', () =>
         expect(store.applyContents(payment())).toBe(false);
     });
 
-    it('sends the draft without empty payment options and closes on success', () =>
-    {
+    it('sends the draft without empty payment options and closes on success', () => {
         const store = useWiredContractStore.getState();
 
         store.open(42);
@@ -67,8 +67,7 @@ describe('official contract editor state (AIR WiredContractController)', () =>
         expect(useWiredContractStore.getState().contents).toBeNull();
     });
 
-    it('keeps the editor open with the fail code on a refused save', () =>
-    {
+    it('keeps the editor open with the fail code on a refused save', () => {
         const store = useWiredContractStore.getState();
 
         store.open(42);

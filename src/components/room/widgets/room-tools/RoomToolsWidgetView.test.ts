@@ -3,20 +3,20 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 describe('RoomToolsWidgetView AIR toolbar', () => {
-const source = readFileSync(join(process.cwd(), 'src/components/room/widgets/room-tools/RoomToolsWidgetView.tsx'), 'utf8');
-const helpers = readFileSync(join(process.cwd(), 'src/components/room/widgets/room-tools/roomZoom.helpers.ts'), 'utf8');
-const css = readFileSync(join(process.cwd(), 'src/css/room/RoomWidgets.css'), 'utf8');
+    const source = readFileSync(join(process.cwd(), 'src/components/room/widgets/room-tools/RoomToolsWidgetView.tsx'), 'utf8');
+    const helpers = readFileSync(join(process.cwd(), 'src/components/room/widgets/room-tools/roomZoom.helpers.ts'), 'utf8');
+    const css = readFileSync(join(process.cwd(), 'src/css/room/RoomWidgets.css'), 'utf8');
 
     it('renders level controls and a collapsible side rail', () => {
         expect(source).toContain('room-tools-zoom-row');
         expect(source).toContain('room-tools-zoom-button');
         expect(source).toContain('room-tools-collapse-toggle');
-        expect(source).toContain("LocalizeText('room.zoom.text', ['zoom_level'], [getZoomText(zoomScale)])");
+        expect(source).toContain("LocalizeText('room.zoom.text', ['zoom_level'], [getZoomText(zoomScale, zoomScales)])");
     });
 
     it('keeps renderer zoom side effects outside React state updaters', () => {
         expect(source).not.toMatch(/setZoomScale\s*\([^)]*=>[\s\S]{0,500}applyRoomZoom/);
-        expect(source).toContain('getNextZoomScale(currentScale, direction)');
+        expect(source).toContain('getNextZoomScale(currentScale, direction, getRoomZoomScales())');
         expect(source).toContain('applyRoomZoom(roomSession.roomId, logicalScale)');
     });
 
@@ -24,6 +24,11 @@ const css = readFileSync(join(process.cwd(), 'src/css/room/RoomWidgets.css'), 'u
         expect(helpers).toContain('geometry.performZoomOut()');
         expect(helpers).toContain('geometry.performZoomIn()');
         expect(helpers).toContain('RoomGeometry.SCALE_ZOOMED_IN / RoomGeometry.SCALE_ZOOMED_OUT');
+    });
+
+    it('tells the purse zoom indicator the zoom of the open room, and clears it when the room goes', () => {
+        expect(source).toContain("setIndicatorScale(GetConfigurationValue('room.zoom.enabled', true) ? getLogicalZoomScale() : zoomScale);");
+        expect(source).toContain('return () => setIndicatorScale(null);');
     });
 
     it('tracks zoom changes triggered outside the toolbar', () => {
@@ -48,7 +53,7 @@ const css = readFileSync(join(process.cwd(), 'src/css/room/RoomWidgets.css'), 'u
         const toolbar = readFileSync(join(process.cwd(), 'src/components/toolbar/ToolbarView.tsx'), 'utf8');
 
         expect(toolbarItem).toContain("CreateLinkEvent('room-tools/collapse')");
-        expect(toolbar).toMatch(/if\(isMeExpanded \|\| isProgressionExpanded\) CreateLinkEvent\('room-tools\/collapse'\);/);
+        expect(toolbar).toMatch(/if \(isMeExpanded \|\| isProgressionExpanded\) CreateLinkEvent\('room-tools\/collapse'\);/);
         expect(source).toMatch(/action === 'collapse'\)\s*\{\s*setIsToolsOpen\(false\);/);
     });
 

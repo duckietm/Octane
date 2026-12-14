@@ -29,8 +29,7 @@ export const WiredSelectorUsersOnFurniView: FC<{}> = () => {
                 save={save}
                 hideDelay={true}
                 footer={<WiredSourcesSelector showFurni={true} furniSource={furniSource} onChangeFurni={setFurniSource} />}
-            >
-            </WiredSelectorBaseView>
+            ></WiredSelectorBaseView>
         </NativeTextTree>
     );
 };

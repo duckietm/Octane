@@ -21,12 +21,12 @@ interface FriendsSearchViewProps {
 export const FriendsSearchView: FC<FriendsSearchViewProps> = ({ className = '', friendResults = null, otherResults = null, onSearchSent = null }) => {
     const [searchValue, setSearchValue] = useState('');
     const [askedIds, setAskedIds] = useState<number[]>([]);
-    const { canRequestFriend = null, requestFriend = null, isFriendListFull = null, showFriendListFullAlert = null } = useFriends(
-        'canRequestFriend',
-        'requestFriend',
-        'isFriendListFull',
-        'showFriendListFullAlert'
-    );
+    const {
+        canRequestFriend = null,
+        requestFriend = null,
+        isFriendListFull = null,
+        showFriendListFullAlert = null
+    } = useFriends('canRequestFriend', 'requestFriend', 'isFriendListFull', 'showFriendListFullAlert');
     const { simpleAlert = null } = useNotificationActions();
     const messagesPersisted = GetConfigurationValue<boolean>('friend_list.persistent_message_status.enabled', true) !== false;
 
@@ -78,11 +78,7 @@ export const FriendsSearchView: FC<FriendsSearchViewProps> = ({ className = '', 
         const canAsk = other && askedIds.indexOf(result.avatarId) === -1 && canRequestFriend?.(result.avatarId);
 
         return (
-            <div
-                key={result.avatarId}
-                className={`hfl-search-result${row % 2 === 1 ? ' hfl-row-odd' : ''}`}
-                onClick={() => GetUserProfile(result.avatarId)}
-            >
+            <div key={result.avatarId} className={`hfl-search-result${row % 2 === 1 ? ' hfl-row-odd' : ''}`} onClick={() => GetUserProfile(result.avatarId)}>
                 <div className="hfl-search-avatar">
                     <LayoutAvatarImageView figure={avatar.value} gender={avatar.gender} headOnly direction={2} />
                 </div>
@@ -93,12 +89,22 @@ export const FriendsSearchView: FC<FriendsSearchViewProps> = ({ className = '', 
                 <div className="hfl-search-actions" onClick={(event) => event.stopPropagation()}>
                     {canChat && (
                         <Hint content={LocalizeText('friendlist.tip.im')}>
-                            <BaseButton aria-label={LocalizeText('friendlist.tip.im')} type="button" className="hfl-action chat" onClick={() => OpenMessengerChat(result.avatarId)} />
+                            <BaseButton
+                                aria-label={LocalizeText('friendlist.tip.im')}
+                                type="button"
+                                className="hfl-action chat"
+                                onClick={() => OpenMessengerChat(result.avatarId)}
+                            />
                         </Hint>
                     )}
                     {canAsk && (
                         <Hint content={LocalizeText('friendlist.tip.addfriend')}>
-                            <BaseButton aria-label={LocalizeText('friendlist.tip.addfriend')} type="button" className="hfl-action add" onClick={() => askForFriend(result)} />
+                            <BaseButton
+                                aria-label={LocalizeText('friendlist.tip.addfriend')}
+                                type="button"
+                                className="hfl-action add"
+                                onClick={() => askForFriend(result)}
+                            />
                         </Hint>
                     )}
                 </div>

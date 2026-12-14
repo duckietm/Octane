@@ -2,12 +2,12 @@ import { GetRoomEngine, RoomObjectCategory, RoomObjectVariable } from '@octane/r
 import { FC, PointerEvent as ReactPointerEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { LocalizeText } from '../../../../../api';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../../common';
-import { Slider } from '../../../../../common/Slider';
 import { NumberInput } from '../../../../../common/NumberInput';
+import { Slider } from '../../../../../common/Slider';
 import '../../../../../css/room/RoomWidgetsSweepAir.css';
-import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { shownZoomOf, toLayoutOffset } from '../../../../../api/handheld/handheldPointer';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 
 const PAD_W = 230;
 const PAD_H = 150;
@@ -106,7 +106,12 @@ export const ImagePositionEditorView: FC<Props> = (props) => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} className="no-resize octane-image-position-editor" uniqueKey="image-position-editor" theme="primary-slim">
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                className="no-resize octane-image-position-editor"
+                uniqueKey="image-position-editor"
+                theme="primary-slim"
+            >
                 <OctaneCardHeaderView headerText={LocalizeText('image.position.editor.title')} onCloseClick={cancel} />
                 <OctaneCardContentView>
                     <div className="flex flex-col gap-2">
@@ -131,13 +136,29 @@ export const ImagePositionEditorView: FC<Props> = (props) => {
 
                         <div className="flex items-center gap-2">
                             <span className="w-12 shrink-0 text-[11px] text-black/70">{LocalizeText('image.position.editor.scale')}</span>
-                            <Slider disabledButton className="octane-slider--compact grow" min={10} max={500} step={1} value={scale} onChange={(value) => setScale(value || 100)} />
+                            <Slider
+                                disabledButton
+                                className="octane-slider--compact grow"
+                                min={10}
+                                max={500}
+                                step={1}
+                                value={scale}
+                                onChange={(value) => setScale(value || 100)}
+                            />
                             <span className="w-12 text-right text-[11px] tabular-nums text-black/70">{(scale / 100).toFixed(2)}x</span>
                         </div>
 
                         <div className="flex items-center gap-2">
                             <span className="w-12 shrink-0 text-[11px] text-black/70">{LocalizeText('image.position.editor.opacity')}</span>
-                            <Slider disabledButton className="octane-slider--compact grow" min={0} max={100} step={1} value={alpha} onChange={(value) => setAlpha(Number.isFinite(value) ? value : 100)} />
+                            <Slider
+                                disabledButton
+                                className="octane-slider--compact grow"
+                                min={0}
+                                max={100}
+                                step={1}
+                                value={alpha}
+                                onChange={(value) => setAlpha(Number.isFinite(value) ? value : 100)}
+                            />
                             <span className="w-12 text-right text-[11px] tabular-nums text-black/70">{alpha}%</span>
                         </div>
 

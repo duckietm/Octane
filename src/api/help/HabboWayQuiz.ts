@@ -25,8 +25,7 @@ export const getQuizQuestionKey = (quizCode: string, questionId: number): string
 
 export const getQuizAnswerKey = (quizCode: string, questionId: number, answer: number): string => `quiz.${quizCode}.answer.${questionId}.${answer}`;
 
-export const getQuizExplanationKey = (quizCode: string, questionId: number, answer: number): string =>
-    `quiz.${quizCode}.explanation.${questionId}.${answer}`;
+export const getQuizExplanationKey = (quizCode: string, questionId: number, answer: number): string => `quiz.${quizCode}.explanation.${questionId}.${answer}`;
 
 /**
  * setCurrentQuestion: the answers of a question are `quiz.<code>.answer.<id>.<n>` for n = 0, 1, ...

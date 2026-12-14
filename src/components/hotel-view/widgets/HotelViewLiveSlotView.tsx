@@ -43,7 +43,9 @@ export const HotelViewLiveSlotView: FC<HotelViewLiveSlotViewProps> = ({ slot, co
             case 'bonus':
                 if (config.useServerBonusRare === false) return fallback;
 
-                return <HotelViewBonusRareWidget fallback={fallback} buttonText={slot.buttonText} link={slot.link} showPreview={!slot.imageUrl} onLink={onLink} />;
+                return (
+                    <HotelViewBonusRareWidget fallback={fallback} buttonText={slot.buttonText} link={slot.link} showPreview={!slot.imageUrl} onLink={onLink} />
+                );
             case 'communitygoal':
                 if (config.useServerGoal !== true) return fallback;
 
@@ -79,4 +81,3 @@ export const HotelViewLiveSlotView: FC<HotelViewLiveSlotViewProps> = ({ slot, co
         </NativeTextTree>
     );
 };
-

@@ -22,9 +22,9 @@ const readStoredOffset = (id: string): LoginWindowOffset => {
 
 export interface DraggableLoginWindow {
     style: CSSProperties;
-	
+
     dragging: boolean;
-	
+
     handleProps: {
         onPointerDown: (event: ReactPointerEvent<HTMLElement>) => void;
         onPointerMove: (event: ReactPointerEvent<HTMLElement>) => void;

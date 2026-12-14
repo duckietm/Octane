@@ -1,10 +1,10 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { getFollowErrorTextKey, getInstantMessageErrorTextKey } from './messengerErrors';
 import { MessengerFriend } from './MessengerFriend';
 import { MessengerThread } from './MessengerThread';
 import { MessengerThreadChat } from './MessengerThreadChat';
+import { getFollowErrorTextKey, getInstantMessageErrorTextKey } from './messengerErrors';
 
 // The hotel's text pack, at the repository root next to the client.
 const externalTextsPath = resolve(__dirname, '../../../../texts/ExternalTexts.json');

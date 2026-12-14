@@ -3,10 +3,10 @@ import { FC, useEffect, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../../api';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useMessageEvent } from '../../../hooks';
-import { Native0Frame, Native0Rows, Native0Scrollbar, Native0Text } from '../native/NativeWindow0';
-import { NativeWindowShell } from '../native/NativeWindowShell';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldModRecordsView } from '../handheld/HandheldModListsView';
+import { Native0Frame, Native0Rows, Native0Scrollbar, Native0Text } from '../native/NativeWindow0';
+import { NativeWindowShell } from '../native/NativeWindowShell';
 
 /** 0 cautions, 1 the user's own bans, 2 banned accounts linked to the user, 3 trade locks. */
 export type UserRecordKind = 0 | 1 | 2 | 3;
@@ -140,7 +140,14 @@ export const UserRecordsView: FC<UserRecordsProps> = ({ userId, userName, kind, 
         return (
             <HandheldModRecordsView
                 notes={lines}
-                records={answer ? answer.records.map((record, index) => ({ key: `${index}`, fields: columns.map((column) => ({ label: columnTitle(column), value: columnText(column, record) || '—' })) })) : null}
+                records={
+                    answer
+                        ? answer.records.map((record, index) => ({
+                              key: `${index}`,
+                              fields: columns.map((column) => ({ label: columnTitle(column), value: columnText(column, record) || '—' }))
+                          }))
+                        : null
+                }
                 title={recordTitle(kind, userName)}
                 onClose={onClose}
             />

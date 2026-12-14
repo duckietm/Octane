@@ -57,26 +57,22 @@ const page = (pageId: number, parentId: number, orderNum: number): CatalogStudio
 describe('buildCatalogAdminDraftTree', () => {
     it('uses the shared draft parent and order instead of the live catalog tree', () => {
         const root = liveNode(-1);
-        const draft = buildCatalogAdminDraftTree(root, [ page(1, -1, 1), page(2, -1, 0), page(3, 2, 0) ], 'NORMAL');
+        const draft = buildCatalogAdminDraftTree(root, [page(1, -1, 1), page(2, -1, 0), page(3, 2, 0)], 'NORMAL');
 
-        expect(draft?.children.map((node) => node.pageId)).toEqual([ 2, 1 ]);
-        expect(draft?.children[0].children.map((node) => node.pageId)).toEqual([ 3 ]);
+        expect(draft?.children.map((node) => node.pageId)).toEqual([2, 1]);
+        expect(draft?.children[0].children.map((node) => node.pageId)).toEqual([3]);
         expect(draft?.children[0].children[0].parent.pageId).toBe(2);
     });
 
     it('includes categories created only in the shared draft', () => {
-        const draft = buildCatalogAdminDraftTree(liveNode(-1), [ page(99, -1, 0) ], 'NORMAL');
+        const draft = buildCatalogAdminDraftTree(liveNode(-1), [page(99, -1, 0)], 'NORMAL');
 
         expect(draft?.children[0].pageId).toBe(99);
         expect(draft?.children[0].localization).toBe('Page 99');
     });
 
     it('plans an explicit move from a nested category to the catalog root', () => {
-        const draft = buildCatalogAdminDraftTree(
-            liveNode(-1),
-            [ page(1, -1, 0), page(2, -1, 1), page(3, 2, 0) ],
-            'NORMAL'
-        );
+        const draft = buildCatalogAdminDraftTree(liveNode(-1), [page(1, -1, 0), page(2, -1, 1), page(3, 2, 0)], 'NORMAL');
         const nested = draft?.children[1].children[0];
         const planDrop = (DraftTree as any).planCatalogAdminPageDrop;
 
@@ -84,11 +80,7 @@ describe('buildCatalogAdminDraftTree', () => {
     });
 
     it('distinguishes before, inside and after drops and corrects same-parent indexes', () => {
-        const draft = buildCatalogAdminDraftTree(
-            liveNode(-1),
-            [ page(1, -1, 0), page(2, -1, 1), page(3, -1, 2) ],
-            'NORMAL'
-        );
+        const draft = buildCatalogAdminDraftTree(liveNode(-1), [page(1, -1, 0), page(2, -1, 1), page(3, -1, 2)], 'NORMAL');
         const planDrop = (DraftTree as any).planCatalogAdminPageDrop;
 
         expect(planDrop(draft?.children[0], draft?.children[1], 'after', draft)).toEqual({
@@ -109,11 +101,7 @@ describe('buildCatalogAdminDraftTree', () => {
     });
 
     it('rejects drops that would move a category into one of its descendants', () => {
-        const draft = buildCatalogAdminDraftTree(
-            liveNode(-1),
-            [ page(1, -1, 0), page(2, 1, 0) ],
-            'NORMAL'
-        );
+        const draft = buildCatalogAdminDraftTree(liveNode(-1), [page(1, -1, 0), page(2, 1, 0)], 'NORMAL');
         const planDrop = (DraftTree as any).planCatalogAdminPageDrop;
 
         expect(planDrop(draft?.children[0], draft?.children[0].children[0], 'inside', draft)).toBeNull();

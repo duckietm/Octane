@@ -182,7 +182,8 @@ export const createWiredArrayCriterion = (fieldId: number = WIRED_ARRAY_SIMPLE_F
     reference: createWiredArrayReference()
 });
 
-const asRecord = (value: unknown): Record<string, unknown> => (value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {});
+const asRecord = (value: unknown): Record<string, unknown> =>
+    value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
 
 const asInt = (value: unknown, fallback: number): number => {
     const parsed = typeof value === 'number' ? value : parseInt(String(value ?? ''), 10);
@@ -471,8 +472,11 @@ export const wiredArrayCaptureIntParams = (payload: IWiredArrayCapturePayload): 
 export const wiredArrayDefinitionsOfType = (definitions: IWiredArrayEditorDefinition[], variableType: number): IWiredArrayEditorDefinition[] =>
     definitions.filter((definition) => definition.variableType === variableType && definition.valueShape === 'array');
 
-export const findWiredArrayDefinition = (definitions: IWiredArrayEditorDefinition[], variableType: number, itemId: number): IWiredArrayEditorDefinition | null =>
-    definitions.find((definition) => definition.variableType === variableType && definition.itemId === itemId) ?? null;
+export const findWiredArrayDefinition = (
+    definitions: IWiredArrayEditorDefinition[],
+    variableType: number,
+    itemId: number
+): IWiredArrayEditorDefinition | null => definitions.find((definition) => definition.variableType === variableType && definition.itemId === itemId) ?? null;
 
 export const wiredArrayFieldsOf = (definition: IWiredArrayEditorDefinition | null): IWiredArrayEditorField[] => {
     if (!definition) return [];

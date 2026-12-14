@@ -11,12 +11,12 @@ import { useQuests } from '../../../hooks';
  * forwards to a room of `landing.view.roomcategory` while a quest runs.
  */
 export const HotelViewDailyQuestWidget: FC<{ fallback: ReactNode }> = ({ fallback }) => {
-    const { dailyQuest = null, requestDailyQuest = null, acceptQuest = null, cancelDailyQuest = null } = useQuests(
-        'dailyQuest',
-        'requestDailyQuest',
-        'acceptQuest',
-        'cancelDailyQuest'
-    );
+    const {
+        dailyQuest = null,
+        requestDailyQuest = null,
+        acceptQuest = null,
+        cancelDailyQuest = null
+    } = useQuests('dailyQuest', 'requestDailyQuest', 'acceptQuest', 'cancelDailyQuest');
     const [index, setIndex] = useState(0);
     const quest = dailyQuest?.quest ?? null;
     const easyCount = dailyQuest?.easyQuestCount ?? 0;
@@ -33,7 +33,10 @@ export const HotelViewDailyQuestWidget: FC<{ fallback: ReactNode }> = ({ fallbac
         : localizeWithFallback('landing.view.quest.currenttask.alldone.caption', 'All done!');
     const info = quest
         ? localizeWithFallback(`${chainKey}.chaininfo`, '')
-        : localizeWithFallback('landing.view.quest.currenttask.alldone.info', 'You have completed all the available quests! Well done! Check back later for more.');
+        : localizeWithFallback(
+              'landing.view.quest.currenttask.alldone.info',
+              'You have completed all the available quests! Well done! Check back later for more.'
+          );
     const showNext = !!quest && !quest.accepted && (quest.easy ? easyCount : hardCount) > 1;
     const showDifficulty = !!quest && !quest.accepted && easyCount > 0 && hardCount > 0;
 
@@ -71,11 +74,21 @@ export const HotelViewDailyQuestWidget: FC<{ fallback: ReactNode }> = ({ fallbac
                     </span>
                     {showDifficulty && (
                         <span className="hotelview-daily-quest-difficulty">
-                            <BaseButton type="button" className={quest.easy ? 'hotelview-daily-quest-selected' : ''} disabled={quest.easy} onClick={() => switchDifficulty(true)}>
+                            <BaseButton
+                                type="button"
+                                className={quest.easy ? 'hotelview-daily-quest-selected' : ''}
+                                disabled={quest.easy}
+                                onClick={() => switchDifficulty(true)}
+                            >
                                 {localizeWithFallback('landing.view.quest.easy', 'Easy')}
                             </BaseButton>
                             <span>|</span>
-                            <BaseButton type="button" className={!quest.easy ? 'hotelview-daily-quest-selected' : ''} disabled={!quest.easy} onClick={() => switchDifficulty(false)}>
+                            <BaseButton
+                                type="button"
+                                className={!quest.easy ? 'hotelview-daily-quest-selected' : ''}
+                                disabled={!quest.easy}
+                                onClick={() => switchDifficulty(false)}
+                            >
                                 {localizeWithFallback('landing.view.quest.hard', 'Hard')}
                             </BaseButton>
                         </span>
@@ -91,16 +104,25 @@ export const HotelViewDailyQuestWidget: FC<{ fallback: ReactNode }> = ({ fallbac
                                 className="hotelview-daily-quest-current"
                                 // `<b>Current task:</b> %task%.` is markup of the external texts, the quest name is escaped.
                                 dangerouslySetInnerHTML={{
-                                    __html: localizeWithFallback('landing.view.quest.currenttask', '<b>Current task:</b> %task%.', ['task'], [escapeHtml(getQuestName(quest))])
+                                    __html: localizeWithFallback(
+                                        'landing.view.quest.currenttask',
+                                        '<b>Current task:</b> %task%.',
+                                        ['task'],
+                                        [escapeHtml(getQuestName(quest))]
+                                    )
                                 }}
                             />
                         )}
                         {quest && !quest.accepted && (
-                            <BaseButton type="button" className="hotelview-widget-button" onClick={() => {
+                            <BaseButton
+                                type="button"
+                                className="hotelview-widget-button"
+                                onClick={() => {
                                     acceptQuest && acceptQuest(quest.id);
                                     // The server answers the activation with the quest, not the daily widget: ask again.
                                     requestDailyQuest && requestDailyQuest(quest.easy, index);
-                                }}>
+                                }}
+                            >
                                 {localizeWithFallback('landing.view.quest.accept', 'Start >>')}
                             </BaseButton>
                         )}
@@ -117,10 +139,14 @@ export const HotelViewDailyQuestWidget: FC<{ fallback: ReactNode }> = ({ fallbac
                             </BaseButton>
                         )}
                         {quest?.accepted && (
-                            <BaseButton type="button" className="hotelview-widget-link" onClick={() => {
-                                cancelDailyQuest && cancelDailyQuest();
-                                requestDailyQuest && requestDailyQuest(quest.easy, index);
-                            }}>
+                            <BaseButton
+                                type="button"
+                                className="hotelview-widget-link"
+                                onClick={() => {
+                                    cancelDailyQuest && cancelDailyQuest();
+                                    requestDailyQuest && requestDailyQuest(quest.easy, index);
+                                }}
+                            >
                                 {localizeWithFallback('landing.view.quest.cancel', 'Cancel quest')}
                             </BaseButton>
                         )}

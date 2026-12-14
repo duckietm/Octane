@@ -1,13 +1,13 @@
 import { FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { Checkbox } from '../../../../common/Checkbox';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
-import { Checkbox } from '../../../../common/Checkbox';
-import { Radio } from '../../../../common/Radio';
-import { BaseButton } from '../../../../common/BaseButton';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const MODE_LINEAR = 1;
 const MODE_EXPONENTIAL = 2;
@@ -384,7 +384,11 @@ export const WiredExtraVariableLevelUpSystemView: FC<{}> = () => {
 
                                 <div className={`octane-wired__levelup-mode-block ${mode === MODE_EXPONENTIAL ? 'is-active' : 'is-inactive'}`}>
                                     <label className="octane-wired__levelup-mode-label">
-                                        <Radio checked={mode === MODE_EXPONENTIAL} name="wiredVariableLevelUpMode" onCheckedChange={() => setMode(MODE_EXPONENTIAL)} />
+                                        <Radio
+                                            checked={mode === MODE_EXPONENTIAL}
+                                            name="wiredVariableLevelUpMode"
+                                            onCheckedChange={() => setMode(MODE_EXPONENTIAL)}
+                                        />
                                         <Text>{localizeOrFallback('wiredfurni.params.levelup.mode.2', 'Esponenziale')}</Text>
                                     </label>
                                     <div className="octane-wired__levelup-fields">
@@ -427,7 +431,10 @@ export const WiredExtraVariableLevelUpSystemView: FC<{}> = () => {
                                         <Text>
                                             {localizeWithFallback(
                                                 'wiredfurni.params.levelup.mode.0',
-                                                localizeOrFallback('wiredfurni.params.levelup.mode.3', localizeWithFallback('octane.wired.manual_entry', 'Manual entry'))
+                                                localizeOrFallback(
+                                                    'wiredfurni.params.levelup.mode.3',
+                                                    localizeWithFallback('octane.wired.manual_entry', 'Manual entry')
+                                                )
                                             )}
                                         </Text>
                                     </label>
@@ -457,7 +464,12 @@ export const WiredExtraVariableLevelUpSystemView: FC<{}> = () => {
                                     <div key={entry.level} className="octane-wired__levelup-preview-entry">
                                         {localizeOrFallback(
                                             'wiredfurni.params.levelup.preview.entry',
-                                            localizeWithFallback('octane.wired.level_level_xp_required_xp', 'Level: %level% - XP: %required_xp%', ['level', 'required_xp'], [String(entry.level), String(entry.requiredXp)]),
+                                            localizeWithFallback(
+                                                'octane.wired.level_level_xp_required_xp',
+                                                'Level: %level% - XP: %required_xp%',
+                                                ['level', 'required_xp'],
+                                                [String(entry.level), String(entry.requiredXp)]
+                                            ),
                                             ['lvl', 'xp'],
                                             [entry.level.toString(), entry.requiredXp.toString()]
                                         )}
@@ -470,7 +482,11 @@ export const WiredExtraVariableLevelUpSystemView: FC<{}> = () => {
                     <div className="octane-wired__divider" />
 
                     <div className="octane-wired__levelup-section">
-                        <BaseButton type="button" className="octane-wired__levelup-section-header" onClick={() => setIsSubvariablesSectionOpen((value) => !value)}>
+                        <BaseButton
+                            type="button"
+                            className="octane-wired__levelup-section-header"
+                            onClick={() => setIsSubvariablesSectionOpen((value) => !value)}
+                        >
                             <Text bold>{LocalizeText('wiredfurni.params.create_subvariables')}</Text>
                             <span className={`octane-wired__levelup-chevron ${isSubvariablesSectionOpen ? 'is-open' : ''}`}>^</span>
                         </BaseButton>
@@ -480,10 +496,19 @@ export const WiredExtraVariableLevelUpSystemView: FC<{}> = () => {
                                 {subvariableOptions.map((subvariable) => (
                                     <div key={subvariable.key} className="octane-wired__levelup-subvariable-row">
                                         <label className="octane-wired__levelup-subvariable-label">
-                                            <Checkbox checked={selectedSubvariables.includes(subvariable.key)} onCheckedChange={() => toggleSubvariable(subvariable.key)} />
+                                            <Checkbox
+                                                checked={selectedSubvariables.includes(subvariable.key)}
+                                                onCheckedChange={() => toggleSubvariable(subvariable.key)}
+                                            />
                                             <Text>{LocalizeText(`wiredfurni.params.levelup.subvariable.${subvariable.key}`)}</Text>
                                         </label>
-                                        <input className="octane-wired__levelup-subvariable-token" readOnly tabIndex={-1} type="text" value={subvariable.suffix} />
+                                        <input
+                                            className="octane-wired__levelup-subvariable-token"
+                                            readOnly
+                                            tabIndex={-1}
+                                            type="text"
+                                            value={subvariable.suffix}
+                                        />
                                     </div>
                                 ))}
                             </div>

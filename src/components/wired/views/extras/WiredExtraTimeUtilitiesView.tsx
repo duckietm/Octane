@@ -1,27 +1,27 @@
 import { FC, useEffect, useMemo, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { Checkbox } from '../../../../common/Checkbox';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Select } from '../../../../common/Select';
 import { useWired, useWiredToolsState } from '../../../../hooks';
 import {
     availableTimeUtilModes,
-    ITimeUtilVariableCapabilities,
-    isTimeUtilSubVariableSelected,
     ITimeUtilSubVariable,
+    ITimeUtilVariableCapabilities,
+    isTimeUtilModeWritable,
+    isTimeUtilSubVariableSelected,
     normalizeTimeUtilMask,
     normalizeTimeUtilMode,
     setTimeUtilSubVariableSelected,
     TIME_UTIL_ADVANCED_SUB_VARIABLES,
     TIME_UTIL_MODE_VALUE,
     TIME_UTIL_SUB_VARIABLES,
-    isTimeUtilModeWritable,
     timeUtilPartName,
     timeUtilTimestampName
 } from './timeUtilitiesParams';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
-import { Checkbox } from '../../../../common/Checkbox';
-import { Select } from '../../../../common/Select';
-import { BaseButton } from '../../../../common/BaseButton';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const MODE_FALLBACKS = ['Variable value', 'Creation time', 'Last update time'];
 const SUB_VARIABLE_KEY = 'wiredfurni.params.time_util.subvariable.';
@@ -33,7 +33,12 @@ export const WiredExtraTimeUtilitiesView: FC<{}> = () => {
     const [isCalendarOpen, setIsCalendarOpen] = useState(true);
     const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
     const [storedMode, setStoredMode] = useState(TIME_UTIL_MODE_VALUE);
-    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredToolsState() ?? {};
+    const {
+        userVariableDefinitions = [],
+        furniVariableDefinitions = [],
+        roomVariableDefinitions = [],
+        contextVariableDefinitions = []
+    } = useWiredToolsState() ?? {};
     // The room's variables as the official ruleset lists them: room variables have no creation time.
     const variables = useMemo<ITimeUtilVariableCapabilities[]>(
         () => [
@@ -70,10 +75,19 @@ export const WiredExtraTimeUtilitiesView: FC<{}> = () => {
             {subVariables.map((subVariable) => (
                 <div key={subVariable.id} className="octane-wired__levelup-subvariable-row">
                     <label className="octane-wired__levelup-subvariable-label">
-                        <Checkbox checked={isTimeUtilSubVariableSelected(mask, subVariable.id)} onCheckedChange={(nextChecked) => setMask((value) => setTimeUtilSubVariableSelected(value, subVariable.id, nextChecked))} />
+                        <Checkbox
+                            checked={isTimeUtilSubVariableSelected(mask, subVariable.id)}
+                            onCheckedChange={(nextChecked) => setMask((value) => setTimeUtilSubVariableSelected(value, subVariable.id, nextChecked))}
+                        />
                         <Text>{localizeWithFallback(`${SUB_VARIABLE_KEY}${subVariable.id}`, subVariable.label)}</Text>
                     </label>
-                    <input className="octane-wired__levelup-subvariable-token" readOnly tabIndex={-1} type="text" value={timeUtilPartName(mode, subVariable.name)} />
+                    <input
+                        className="octane-wired__levelup-subvariable-token"
+                        readOnly
+                        tabIndex={-1}
+                        type="text"
+                        value={timeUtilPartName(mode, subVariable.name)}
+                    />
                 </div>
             ))}
         </div>

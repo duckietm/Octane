@@ -9,9 +9,9 @@ import {
 } from '@octane/renderer';
 import { FC, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../../../api';
-import { useMessageEvent, useRoom, useRoomEnterOnce } from '../../../../hooks';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { useMessageEvent, useRoom, useRoomEnterOnce } from '../../../../hooks';
 
 type CompetitionMode = 'submit' | 'vote';
 
@@ -101,8 +101,20 @@ export const RoomCompetitionView: FC = () => {
     if (!state) return null;
 
     const competitionName = localizeWithFallback(`roomcompetition.${state.goalCode}.name`, state.goalCode);
-    const textKey = (part: string) => (state.mode === 'submit' ? `roomcompetition.${part}.submit.${state.result}` : (state.canVote ? `roomcompetition.${part}.vote` : `roomcompetition.${part}.vote.${state.result}`));
-    const caption = plain(localizeWithFallback(textKey('caption'), localizeWithFallback(`roomcompetition.caption.${state.mode}`, competitionName), ['competition_name'], [competitionName]));
+    const textKey = (part: string) =>
+        state.mode === 'submit'
+            ? `roomcompetition.${part}.submit.${state.result}`
+            : state.canVote
+              ? `roomcompetition.${part}.vote`
+              : `roomcompetition.${part}.vote.${state.result}`;
+    const caption = plain(
+        localizeWithFallback(
+            textKey('caption'),
+            localizeWithFallback(`roomcompetition.caption.${state.mode}`, competitionName),
+            ['competition_name'],
+            [competitionName]
+        )
+    );
     const info = plain(localizeWithFallback(textKey('info'), ''));
     const nextLevel = NEXT_SUBMIT_LEVEL[state.result];
 
@@ -123,10 +135,11 @@ export const RoomCompetitionView: FC = () => {
         if (nextLevel !== undefined) SendMessageComposer(new SubmitRoomToCompetitionMessageComposer(state.goalCode, nextLevel));
     };
 
-    const showButton = state.mode === 'vote' ? state.canVote && state.votesLeft > 0 : (nextLevel !== undefined || state.result === SUBMIT_RESULT_DONE);
-    const buttonText = state.mode === 'vote'
-        ? localizeWithFallback('roomcompetition.button.vote', 'Vote')
-        : localizeWithFallback(`roomcompetition.button.submit.${state.result}`, 'OK');
+    const showButton = state.mode === 'vote' ? state.canVote && state.votesLeft > 0 : nextLevel !== undefined || state.result === SUBMIT_RESULT_DONE;
+    const buttonText =
+        state.mode === 'vote'
+            ? localizeWithFallback('roomcompetition.button.vote', 'Vote')
+            : localizeWithFallback(`roomcompetition.button.submit.${state.result}`, 'OK');
 
     const close = (forToday: boolean) => {
         if (forToday) hideToday(state.mode);
@@ -146,7 +159,10 @@ export const RoomCompetitionView: FC = () => {
                                 <ul className="mt-0.5">
                                     {state.required.map((furni) => (
                                         <li key={furni.name} className={furni.missing ? 'text-[#ffb3ad]' : 'text-[#a8e6a1]'}>
-                                            {furni.missing ? '✗' : '✓'} {GetSessionDataManager().getFloorItemDataByName(furni.name)?.name ?? GetSessionDataManager().getWallItemDataByName(furni.name)?.name ?? furni.name}
+                                            {furni.missing ? '✗' : '✓'}{' '}
+                                            {GetSessionDataManager().getFloorItemDataByName(furni.name)?.name ??
+                                                GetSessionDataManager().getWallItemDataByName(furni.name)?.name ??
+                                                furni.name}
                                         </li>
                                     ))}
                                 </ul>
@@ -161,20 +177,40 @@ export const RoomCompetitionView: FC = () => {
                         )}
                         {state.mode === 'vote' && state.canVote && (
                             <div className="text-[11px] opacity-80 mt-0.5">
-                                {plain(localizeWithFallback('roomcompetition.buttoninfo.vote', `${state.votesLeft} votes left for today`, ['votes'], [state.votesLeft.toString()]))}
+                                {plain(
+                                    localizeWithFallback(
+                                        'roomcompetition.buttoninfo.vote',
+                                        `${state.votesLeft} votes left for today`,
+                                        ['votes'],
+                                        [state.votesLeft.toString()]
+                                    )
+                                )}
                             </div>
                         )}
                     </div>
-                    <BaseButton className="bg-transparent border-0 text-white opacity-70 hover:opacity-100 cursor-pointer" type="button" aria-label={localizeWithFallback('generic.close', 'Close')} onClick={() => close(false)}>
+                    <BaseButton
+                        className="bg-transparent border-0 text-white opacity-70 hover:opacity-100 cursor-pointer"
+                        type="button"
+                        aria-label={localizeWithFallback('generic.close', 'Close')}
+                        onClick={() => close(false)}
+                    >
                         ✕
                     </BaseButton>
                 </div>
                 <div className="flex items-center justify-between mt-2 gap-2">
-                    <BaseButton className="bg-transparent border-0 p-0 text-[11px] underline text-white opacity-70 hover:opacity-100 cursor-pointer" type="button" onClick={() => close(true)}>
-                        {localizeWithFallback('roomcompetition.dontshowagain.dontshow', 'Don\'t show me this again today')}
+                    <BaseButton
+                        className="bg-transparent border-0 p-0 text-[11px] underline text-white opacity-70 hover:opacity-100 cursor-pointer"
+                        type="button"
+                        onClick={() => close(true)}
+                    >
+                        {localizeWithFallback('roomcompetition.dontshowagain.dontshow', "Don't show me this again today")}
                     </BaseButton>
                     {showButton && (
-                        <BaseButton className="rounded bg-[#3c8a1e] hover:bg-[#4aa526] px-3 py-1 text-[12px] font-bold text-white border-0 cursor-pointer" type="button" onClick={onAction}>
+                        <BaseButton
+                            className="rounded bg-[#3c8a1e] hover:bg-[#4aa526] px-3 py-1 text-[12px] font-bold text-white border-0 cursor-pointer"
+                            type="button"
+                            onClick={onAction}
+                        >
                             {buttonText}
                         </BaseButton>
                     )}

@@ -1,11 +1,11 @@
 import { FC } from 'react';
 import { FaCalendarAlt, FaCrown, FaDoorOpen, FaEyeSlash, FaKey, FaLock, FaTags, FaTimes, FaUsers, FaVolumeMute } from 'react-icons/fa';
 import { CreateLinkEvent, formatHousekeepingDate, IHousekeepingRoom, LocalizeText } from '../../../../api';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../../common/Tooltip';
 import { useNavigatorData } from '../../../../hooks';
 import { HousekeepingFact, HousekeepingPill } from '../common/HousekeepingParts';
-import { BaseButton } from '../../../../common/BaseButton';
-import { Hint } from '../../../../common/Tooltip';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const RoomStatePill: FC<{ room: IHousekeepingRoom }> = ({ room }) => {
     const state = room.settings?.state ?? (room.isLocked ? 1 : 0);
@@ -75,14 +75,20 @@ export const HousekeepingRoomCard: FC<{ room: IHousekeepingRoom; onClear: () => 
                         </div>
                         <div className="mt-0.5 line-clamp-2 text-xs text-zinc-600">{room.description || LocalizeText('housekeeping.room.no_description')}</div>
                     </div>
-                    <Hint content={LocalizeText('housekeeping.room.go.title')}><BaseButton
-                        className="shrink-0 rounded border border-sky-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-sky-700 hover:bg-sky-50"
-                        onClick={() => CreateLinkEvent(`navigator/goto/${room.id}`)}
-                    >
-                        {LocalizeText('housekeeping.room.go')}
-                    </BaseButton></Hint>
+                    <Hint content={LocalizeText('housekeeping.room.go.title')}>
+                        <BaseButton
+                            className="shrink-0 rounded border border-sky-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-sky-700 hover:bg-sky-50"
+                            onClick={() => CreateLinkEvent(`navigator/goto/${room.id}`)}
+                        >
+                            {LocalizeText('housekeeping.room.go')}
+                        </BaseButton>
+                    </Hint>
                     <Hint content={LocalizeText('housekeeping.room.clear')}>
-                        <BaseButton aria-label={LocalizeText('housekeeping.room.clear')} className="p-1 text-zinc-400 transition-colors hover:text-rose-600" onClick={onClear}>
+                        <BaseButton
+                            aria-label={LocalizeText('housekeeping.room.clear')}
+                            className="p-1 text-zinc-400 transition-colors hover:text-rose-600"
+                            onClick={onClear}
+                        >
                             <FaTimes size={12} />
                         </BaseButton>
                     </Hint>

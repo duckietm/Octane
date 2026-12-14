@@ -5,8 +5,8 @@ import { GetRewardTrackTaskIconUrl } from '.';
 
 /** The emulator is a sibling checkout whose folder name differs between setups; the first one that holds the migrations is used. */
 const MIGRATIONS = ['Gameserver', 'emulatore', 'Polaris-Emulator', 'polaris']
-    .map(folder => resolve(process.cwd(), '..', folder, 'Emulator/src/main/resources/db/migration'))
-    .find(folder => existsSync(folder));
+    .map((folder) => resolve(process.cwd(), '..', folder, 'Emulator/src/main/resources/db/migration'))
+    .find((folder) => existsSync(folder));
 
 /** The action types the seeded tracks send, read from their INSERT rows ('track','task','action',...). */
 const seededActions = (file: string): string[] => {

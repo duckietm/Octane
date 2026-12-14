@@ -1,8 +1,9 @@
 /* @vitest-environment jsdom */
-import { act, renderHook } from '@testing-library/react';
+
 import { CreateLinkEvent, GetCommunication } from '@octane/renderer';
-import { mockEventDispatcher } from '../../octane-renderer.mock';
+import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { mockEventDispatcher } from '../../octane-renderer.mock';
 import { useNewFeatureNotifications } from './useNewFeatureNotifications';
 
 const mocks = vi.hoisted(() => ({ tracks: [] as { id: string; complete: boolean }[] }));

@@ -9,30 +9,18 @@ import {
     RoomObjectCategory,
     RoomObjectType,
     RoomSessionPetBreedingEvent,
-    RoomSessionPetBreedingResultEvent,
-} from "@octane/renderer";
-import { FC, useEffect, useState } from "react";
-import {
-    LocalizeText,
-    localizeWithFallback,
-    SendMessageComposer,
-} from "../../../../api";
-import {
-    Button,
-    LayoutFurniImageView,
-    LayoutPetImageView,
-    OctaneCardContentView,
-    OctaneCardHeaderView,
-    OctaneCardView,
-    Text,
-} from "../../../../common";
-import { useOctaneEvent, useRoom, useUserDataSnapshot } from "../../../../hooks";
-import { ContextMenuHeaderView } from "../context-menu/ContextMenuHeaderView";
-import { ContextMenuListItemView } from "../context-menu/ContextMenuListItemView";
-import { ContextMenuView } from "../context-menu/ContextMenuView";
+    RoomSessionPetBreedingResultEvent
+} from '@octane/renderer';
+import { FC, useEffect, useState } from 'react';
+import { LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
+import { Button, LayoutFurniImageView, LayoutPetImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
+import { useOctaneEvent, useRoom, useUserDataSnapshot } from '../../../../hooks';
+import { ContextMenuHeaderView } from '../context-menu/ContextMenuHeaderView';
+import { ContextMenuListItemView } from '../context-menu/ContextMenuListItemView';
+import { ContextMenuView } from '../context-menu/ContextMenuView';
 import '../../../../css/room/RoomWidgetsSweepAir.css';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldFurniNoticeView } from '../furniture/handheld/HandheldFurniConfirmViews';
 import { HandheldMonsterPlantBreedingConfirmView, HandheldMonsterPlantBreedingResultView } from './HandheldPetBreedingView';
@@ -53,8 +41,7 @@ interface BreedPair {
     targetIndex: number;
 }
 
-const figureTypeId = (figure: string) =>
-    parseInt((figure ?? "").split(" ")[0] ?? "-1", 10);
+const figureTypeId = (figure: string) => parseInt((figure ?? '').split(' ')[0] ?? '-1', 10);
 
 /* Official monster plant breeding (BreedPetView, BreedMonsterPlantsConfirmationView,
    BreedPetsResultView): "breed" on a grown plant marks the plants it can breed with, the owner
@@ -64,9 +51,7 @@ export const MonsterPlantBreedingView: FC = () => {
         requestIndex: number;
         targets: BreedTarget[];
     }>(null);
-    const [confirm, setConfirm] = useState<BreedPair & { requested: boolean }>(
-        null,
-    );
+    const [confirm, setConfirm] = useState<BreedPair & { requested: boolean }>(null);
     const [waiting, setWaiting] = useState<BreedPair>(null);
     const [cancelled, setCancelled] = useState(false);
     const [result, setResult] = useState<{
@@ -77,10 +62,8 @@ export const MonsterPlantBreedingView: FC = () => {
     const isHandheld = useIsHandheld();
     const sessionUser = useUserDataSnapshot();
 
-    const userData = (roomIndex: number) =>
-        roomSession?.userDataManager?.getUserDataByIndex(roomIndex) ?? null;
-    const roomIndexOfPet = (webId: number) =>
-        roomSession?.userDataManager?.getPetData(webId)?.roomIndex ?? -1;
+    const userData = (roomIndex: number) => roomSession?.userDataManager?.getUserDataByIndex(roomIndex) ?? null;
+    const roomIndexOfPet = (webId: number) => roomSession?.userDataManager?.getPetData(webId)?.roomIndex ?? -1;
 
     const send = (state: number, pair: BreedPair) => {
         const first = userData(pair.requestIndex);
@@ -88,23 +71,18 @@ export const MonsterPlantBreedingView: FC = () => {
 
         if (!first || !second) return;
 
-        SendMessageComposer(
-            new BreedPetsMessageComposer(state, first.webID, second.webID),
-        );
+        SendMessageComposer(new BreedPetsMessageComposer(state, first.webID, second.webID));
     };
 
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {
             linkReceived: (url: string) => {
-                const parts = url.split("/");
+                const parts = url.split('/');
 
-                if (parts[1] !== "request" || !roomSession) return;
+                if (parts[1] !== 'request' || !roomSession) return;
 
-                const requestIndex = parseInt(parts[2] ?? "", 10);
-                const plant =
-                    roomSession.userDataManager?.getUserDataByIndex(
-                        requestIndex,
-                    );
+                const requestIndex = parseInt(parts[2] ?? '', 10);
+                const plant = roomSession.userDataManager?.getUserDataByIndex(requestIndex);
 
                 if (!plant) return;
 
@@ -112,29 +90,13 @@ export const MonsterPlantBreedingView: FC = () => {
                 const typeId = figureTypeId(plant.figure);
                 const targets: BreedTarget[] = [];
 
-                for (const roomObject of GetRoomEngine().getRoomObjects(
-                    roomSession.roomId,
-                    RoomObjectCategory.UNIT,
-                )) {
-                    const pet = roomSession.userDataManager.getUserDataByIndex(
-                        roomObject.id,
-                    );
+                for (const roomObject of GetRoomEngine().getRoomObjects(roomSession.roomId, RoomObjectCategory.UNIT)) {
+                    const pet = roomSession.userDataManager.getUserDataByIndex(roomObject.id);
 
-                    if (
-                        !pet ||
-                        pet.type !== RoomObjectType.PET ||
-                        !pet.canBreed
-                    )
-                        continue;
-                    if (!pet.hasBreedingPermission && pet.ownerId !== ownUserId)
-                        continue;
-                    if (!roomSession.userDataManager.getUserData(pet.ownerId))
-                        continue;
-                    if (
-                        figureTypeId(pet.figure) !== typeId ||
-                        pet.roomIndex === requestIndex
-                    )
-                        continue;
+                    if (!pet || pet.type !== RoomObjectType.PET || !pet.canBreed) continue;
+                    if (!pet.hasBreedingPermission && pet.ownerId !== ownUserId) continue;
+                    if (!roomSession.userDataManager.getUserData(pet.ownerId)) continue;
+                    if (figureTypeId(pet.figure) !== typeId || pet.roomIndex === requestIndex) continue;
 
                     targets.push({ roomIndex: pet.roomIndex, name: pet.name });
                 }
@@ -142,7 +104,7 @@ export const MonsterPlantBreedingView: FC = () => {
                 setConfirm(null);
                 setBubbles(targets.length ? { requestIndex, targets } : null);
             },
-            eventUrlPrefix: "monsterplant-breeding/",
+            eventUrlPrefix: 'monsterplant-breeding/'
         };
 
         AddLinkEventTracker(linkTracker);
@@ -150,47 +112,41 @@ export const MonsterPlantBreedingView: FC = () => {
         return () => RemoveLinkEventTracker(linkTracker);
     }, [roomSession]);
 
-    useOctaneEvent<RoomSessionPetBreedingEvent>(
-        RoomSessionPetBreedingEvent.PET_BREEDING,
-        (event) => {
-            const pair = {
-                requestIndex: roomIndexOfPet(event.ownPetId),
-                targetIndex: roomIndexOfPet(event.otherPetId),
-            };
+    useOctaneEvent<RoomSessionPetBreedingEvent>(RoomSessionPetBreedingEvent.PET_BREEDING, (event) => {
+        const pair = {
+            requestIndex: roomIndexOfPet(event.ownPetId),
+            targetIndex: roomIndexOfPet(event.otherPetId)
+        };
 
-            switch (event.state) {
-                case STATE_OPEN:
-                case STATE_REQUEST:
-                    if (pair.requestIndex < 0 || pair.targetIndex < 0) return;
+        switch (event.state) {
+            case STATE_OPEN:
+            case STATE_REQUEST:
+                if (pair.requestIndex < 0 || pair.targetIndex < 0) return;
 
-                    setConfirm({
-                        ...pair,
-                        requested: event.state === STATE_REQUEST,
-                    });
-                    return;
-                case STATE_CANCEL:
-                    setConfirm(null);
-                    setWaiting(null);
-                    setCancelled(true);
-                    return;
-                case STATE_ACCEPT:
-                    setConfirm(null);
-                    setWaiting(null);
-                    return;
-            }
-        },
-    );
+                setConfirm({
+                    ...pair,
+                    requested: event.state === STATE_REQUEST
+                });
+                return;
+            case STATE_CANCEL:
+                setConfirm(null);
+                setWaiting(null);
+                setCancelled(true);
+                return;
+            case STATE_ACCEPT:
+                setConfirm(null);
+                setWaiting(null);
+                return;
+        }
+    });
 
-    useOctaneEvent<RoomSessionPetBreedingResultEvent>(
-        RoomSessionPetBreedingResultEvent.PET_BREEDING_RESULT,
-        (event) => {
-            setWaiting(null);
-            setResult({
-                first: event.resultData,
-                second: event.otherResultData,
-            });
-        },
-    );
+    useOctaneEvent<RoomSessionPetBreedingResultEvent>(RoomSessionPetBreedingResultEvent.PET_BREEDING_RESULT, (event) => {
+        setWaiting(null);
+        setResult({
+            first: event.resultData,
+            second: event.otherResultData
+        });
+    });
 
     const confirmFirst = confirm ? userData(confirm.requestIndex) : null;
     const confirmSecond = confirm ? userData(confirm.targetIndex) : null;
@@ -209,7 +165,7 @@ export const MonsterPlantBreedingView: FC = () => {
         if (confirmFirst.ownerId !== confirmSecond.ownerId)
             setWaiting({
                 requestIndex: confirm.requestIndex,
-                targetIndex: confirm.targetIndex,
+                targetIndex: confirm.targetIndex
             });
 
         setConfirm(null);
@@ -237,7 +193,11 @@ export const MonsterPlantBreedingView: FC = () => {
                       key: index,
                       figure: '',
                       picture: <LayoutFurniImageView direction={2} productClassId={seed.classId} productType="s" />,
-                      name: LocalizeText(`breedpetsresult.widget.seed${index + 1}.name`, ['name'], [GetSessionDataManager().getFloorItemData(seed.classId)?.name ?? '']),
+                      name: LocalizeText(
+                          `breedpetsresult.widget.seed${index + 1}.name`,
+                          ['name'],
+                          [GetSessionDataManager().getFloorItemData(seed.classId)?.name ?? '']
+                      ),
                       level: LocalizeText(`breedpetsresult.widget.seed${index + 1}.raritylevel`, ['level'], [String(seed.rarityLevel)]),
                       owner: LocalizeText(`breedpetsresult.widget.seed${index + 1}.description`, ['name'], [seed.userName]),
                       note: seed.hasMutation ? LocalizeText('breedpetsresult.widget.info.mutation') : undefined
@@ -280,7 +240,11 @@ export const MonsterPlantBreedingView: FC = () => {
                                 level: LocalizeText(`breedpets.widget.plant${index + 1}.raritylevel`, ['level'], [String(plant.rarityLevel)]),
                                 owner: LocalizeText(`breedpets.widget.plant${index + 1}.description`, ['name'], [plant.ownerName])
                             }))}
-                            text={confirm.requested ? LocalizeText('breedpets.widget.request', ['name'], [confirmSecond.ownerName]) : LocalizeText('breedpets.widget.text')}
+                            text={
+                                confirm.requested
+                                    ? LocalizeText('breedpets.widget.request', ['name'], [confirmSecond.ownerName])
+                                    : LocalizeText('breedpets.widget.text')
+                            }
                             title={LocalizeText('breedpets.widget.title', ['name'], [confirmFirst.name])}
                             onCancel={cancelConfirm}
                             onConfirm={confirm.requested ? acceptConfirm : useConfirm}
@@ -336,102 +300,63 @@ export const MonsterPlantBreedingView: FC = () => {
                             userType={RoomObjectType.PET}
                             onClose={() => setBubbles(null)}
                         >
-                            <ContextMenuHeaderView>
-                                {target.name}
-                            </ContextMenuHeaderView>
+                            <ContextMenuHeaderView>{target.name}</ContextMenuHeaderView>
                             <ContextMenuListItemView
                                 onClick={() => {
                                     setConfirm({
                                         requestIndex: bubbles.requestIndex,
                                         targetIndex: target.roomIndex,
-                                        requested: false,
+                                        requested: false
                                     });
                                     setBubbles(null);
                                 }}
                             >
-                                {LocalizeText("infostand.button.breed")}
+                                {LocalizeText('infostand.button.breed')}
                             </ContextMenuListItemView>
                         </ContextMenuView>
                     ))}
 
                 {confirm && confirmFirst && confirmSecond && (
-                    <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
-                        className="octane-monsterplant-breeding"
-                        theme="primary-slim"
-                    >
-                        <OctaneCardHeaderView
-                            headerText={LocalizeText(
-                                "breedpets.widget.title",
-                                ["name"],
-                                [confirmFirst.name],
-                            )}
-                            onCloseClick={cancelConfirm}
-                        />
+                    <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} className="octane-monsterplant-breeding" theme="primary-slim">
+                        <OctaneCardHeaderView headerText={LocalizeText('breedpets.widget.title', ['name'], [confirmFirst.name])} onCloseClick={cancelConfirm} />
                         <OctaneCardContentView gap={2}>
                             <Text small>
                                 {confirm.requested
-                                    ? LocalizeText(
-                                          "breedpets.widget.request",
-                                          ["name"],
-                                          [confirmSecond.ownerName],
-                                      )
-                                    : LocalizeText("breedpets.widget.text")}
+                                    ? LocalizeText('breedpets.widget.request', ['name'], [confirmSecond.ownerName])
+                                    : LocalizeText('breedpets.widget.text')}
                             </Text>
                             <div className="flex gap-2">
-                                {[confirmFirst, confirmSecond].map(
-                                    (plant, index) => (
-                                        <div
-                                            key={plant.roomIndex}
-                                            className="octane-monsterplant-breeding__plant"
-                                        >
-                                            <div className="octane-monsterplant-breeding__preview">
-                                                <LayoutPetImageView
-                                                    direction={2}
-                                                    figure={plant.figure}
-                                                />
-                                            </div>
-                                            <Text bold truncate>
-                                                {LocalizeText(
-                                                    `breedpets.widget.plant${index + 1}.name`,
-                                                    ["name"],
-                                                    [plant.name],
-                                                )}
-                                            </Text>
-                                            <Text small>
-                                                {LocalizeText(
-                                                    `breedpets.widget.plant${index + 1}.raritylevel`,
-                                                    ["level"],
-                                                    [String(plant.rarityLevel)],
-                                                )}
-                                            </Text>
-                                            <Text small truncate variant="muted">
-                                                {LocalizeText(
-                                                    `breedpets.widget.plant${index + 1}.description`,
-                                                    ["name"],
-                                                    [plant.ownerName],
-                                                )}
-                                            </Text>
+                                {[confirmFirst, confirmSecond].map((plant, index) => (
+                                    <div key={plant.roomIndex} className="octane-monsterplant-breeding__plant">
+                                        <div className="octane-monsterplant-breeding__preview">
+                                            <LayoutPetImageView direction={2} figure={plant.figure} />
                                         </div>
-                                    ),
-                                )}
+                                        <Text bold truncate>
+                                            {LocalizeText(`breedpets.widget.plant${index + 1}.name`, ['name'], [plant.name])}
+                                        </Text>
+                                        <Text small>
+                                            {LocalizeText(`breedpets.widget.plant${index + 1}.raritylevel`, ['level'], [String(plant.rarityLevel)])}
+                                        </Text>
+                                        <Text small truncate variant="muted">
+                                            {LocalizeText(`breedpets.widget.plant${index + 1}.description`, ['name'], [plant.ownerName])}
+                                        </Text>
+                                    </div>
+                                ))}
                             </div>
                             <Text small className="octane-monsterplant-breeding__info">
-                                {LocalizeText("breedpets.widget.info")}
+                                {LocalizeText('breedpets.widget.info')}
                             </Text>
                             <div className="flex justify-end gap-2">
                                 <Button variant="secondary" onClick={cancelConfirm}>
-                                    {LocalizeText("breedpets.widget.cancel")}
+                                    {LocalizeText('breedpets.widget.cancel')}
                                 </Button>
                                 {confirm.requested ? (
-                                    <Button
-                                        variant="success"
-                                        onClick={acceptConfirm}
-                                    >
-                                        {LocalizeText("breedpets.widget.accept")}
+                                    <Button variant="success" onClick={acceptConfirm}>
+                                        {LocalizeText('breedpets.widget.accept')}
                                     </Button>
                                 ) : (
                                     <Button variant="success" onClick={useConfirm}>
-                                        {LocalizeText("breedpets.widget.use")}
+                                        {LocalizeText('breedpets.widget.use')}
                                     </Button>
                                 )}
                             </div>
@@ -440,155 +365,79 @@ export const MonsterPlantBreedingView: FC = () => {
                 )}
 
                 {waiting && (
-                    <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
-                        className="octane-monsterplant-breeding"
-                        theme="primary-slim"
-                    >
-                        <OctaneCardHeaderView
-                            headerText={LocalizeText(
-                                "breedpets.confirmation.notification.title",
-                            )}
-                            onCloseClick={() => setWaiting(null)}
-                        />
+                    <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} className="octane-monsterplant-breeding" theme="primary-slim">
+                        <OctaneCardHeaderView headerText={LocalizeText('breedpets.confirmation.notification.title')} onCloseClick={() => setWaiting(null)} />
                         <OctaneCardContentView center gap={2}>
-                            <Text center>
-                                {LocalizeText(
-                                    "breedpets.confirmation.notification.text",
-                                )}
-                            </Text>
+                            <Text center>{LocalizeText('breedpets.confirmation.notification.text')}</Text>
                             <Button
                                 variant="secondary"
                                 onClick={() => {
-                                    send(
-                                        BreedPetsMessageComposer.STATE_CANCEL,
-                                        waiting,
-                                    );
+                                    send(BreedPetsMessageComposer.STATE_CANCEL, waiting);
                                     setWaiting(null);
                                 }}
                             >
-                                {LocalizeText("breedpets.widget.cancel")}
+                                {LocalizeText('breedpets.widget.cancel')}
                             </Button>
                         </OctaneCardContentView>
                     </OctaneCardView>
                 )}
 
                 {cancelled && (
-                    <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
-                        className="octane-monsterplant-breeding"
-                        theme="primary-slim"
-                    >
-                        <OctaneCardHeaderView
-                            headerText={LocalizeText(
-                                "breedpets.cancel.notification.title",
-                            )}
-                            onCloseClick={() => setCancelled(false)}
-                        />
+                    <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} className="octane-monsterplant-breeding" theme="primary-slim">
+                        <OctaneCardHeaderView headerText={LocalizeText('breedpets.cancel.notification.title')} onCloseClick={() => setCancelled(false)} />
                         <OctaneCardContentView center gap={2}>
-                            <Text center>
-                                {LocalizeText("breedpets.cancel.notification.text")}
-                            </Text>
+                            <Text center>{LocalizeText('breedpets.cancel.notification.text')}</Text>
                             <Button variant="secondary" onClick={() => setCancelled(false)}>
-                                {localizeWithFallback("generic.ok", "OK")}
+                                {localizeWithFallback('generic.ok', 'OK')}
                             </Button>
                         </OctaneCardContentView>
                     </OctaneCardView>
                 )}
 
                 {result && (
-                    <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
-                        className="octane-monsterplant-breeding"
-                        theme="primary-slim"
-                    >
-                        <OctaneCardHeaderView
-                            headerText={LocalizeText(
-                                "breedpetsresult.widget.title",
-                            )}
-                            onCloseClick={() => setResult(null)}
-                        />
+                    <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} className="octane-monsterplant-breeding" theme="primary-slim">
+                        <OctaneCardHeaderView headerText={LocalizeText('breedpetsresult.widget.title')} onCloseClick={() => setResult(null)} />
                         <OctaneCardContentView gap={2}>
-                            {result.first.userId === ownUserId ||
-                            result.second.userId === ownUserId ? (
-                                <Text small>
-                                    {LocalizeText("breedpetsresult.widget.text")}
-                                </Text>
+                            {result.first.userId === ownUserId || result.second.userId === ownUserId ? (
+                                <Text small>{LocalizeText('breedpetsresult.widget.text')}</Text>
                             ) : (
                                 <Text small>
-                                    {LocalizeText(
-                                        "breedpetsresult.widget.text.sorry",
-                                        ["name"],
-                                        [
-                                            result.first.userName ||
-                                                result.second.userName ||
-                                                "",
-                                        ],
-                                    )}
+                                    {LocalizeText('breedpetsresult.widget.text.sorry', ['name'], [result.first.userName || result.second.userName || ''])}
                                 </Text>
                             )}
                             <div className="flex gap-2">
-                                {[result.first, result.second].map(
-                                    (seed, index) => {
-                                        // An empty slot: no seed for that side (-1 officially, 0 from the emulator).
-                                        if (!seed || seed.stuffId <= 0) return null;
+                                {[result.first, result.second].map((seed, index) => {
+                                    // An empty slot: no seed for that side (-1 officially, 0 from the emulator).
+                                    if (!seed || seed.stuffId <= 0) return null;
 
-                                        const furni =
-                                            GetSessionDataManager().getFloorItemData(
-                                                seed.classId,
-                                            );
+                                    const furni = GetSessionDataManager().getFloorItemData(seed.classId);
 
-                                        return (
-                                            <div
-                                                key={index}
-                                                className="octane-monsterplant-breeding__plant"
-                                            >
-                                                <div className="octane-monsterplant-breeding__preview">
-                                                    <LayoutFurniImageView
-                                                        direction={2}
-                                                        productClassId={
-                                                            seed.classId
-                                                        }
-                                                        productType="s"
-                                                    />
-                                                </div>
-                                                <Text bold truncate>
-                                                    {LocalizeText(
-                                                        `breedpetsresult.widget.seed${index + 1}.name`,
-                                                        ["name"],
-                                                        [furni?.name ?? ""],
-                                                    )}
-                                                </Text>
-                                                <Text small>
-                                                    {LocalizeText(
-                                                        `breedpetsresult.widget.seed${index + 1}.raritylevel`,
-                                                        ["level"],
-                                                        [String(seed.rarityLevel)],
-                                                    )}
-                                                </Text>
-                                                <Text
-                                                    small
-                                                    truncate
-                                                    variant="muted"
-                                                >
-                                                    {LocalizeText(
-                                                        `breedpetsresult.widget.seed${index + 1}.description`,
-                                                        ["name"],
-                                                        [seed.userName],
-                                                    )}
-                                                </Text>
-                                                {seed.hasMutation && (
-                                                    <Text small className="octane-monsterplant-breeding__info">
-                                                        {LocalizeText(
-                                                            "breedpetsresult.widget.info.mutation",
-                                                        )}
-                                                    </Text>
-                                                )}
+                                    return (
+                                        <div key={index} className="octane-monsterplant-breeding__plant">
+                                            <div className="octane-monsterplant-breeding__preview">
+                                                <LayoutFurniImageView direction={2} productClassId={seed.classId} productType="s" />
                                             </div>
-                                        );
-                                    },
-                                )}
+                                            <Text bold truncate>
+                                                {LocalizeText(`breedpetsresult.widget.seed${index + 1}.name`, ['name'], [furni?.name ?? ''])}
+                                            </Text>
+                                            <Text small>
+                                                {LocalizeText(`breedpetsresult.widget.seed${index + 1}.raritylevel`, ['level'], [String(seed.rarityLevel)])}
+                                            </Text>
+                                            <Text small truncate variant="muted">
+                                                {LocalizeText(`breedpetsresult.widget.seed${index + 1}.description`, ['name'], [seed.userName])}
+                                            </Text>
+                                            {seed.hasMutation && (
+                                                <Text small className="octane-monsterplant-breeding__info">
+                                                    {LocalizeText('breedpetsresult.widget.info.mutation')}
+                                                </Text>
+                                            )}
+                                        </div>
+                                    );
+                                })}
                             </div>
                             <div className="flex justify-end">
                                 <Button variant="secondary" onClick={() => setResult(null)}>
-                                    {LocalizeText("breedpetsresult.widget.close")}
+                                    {LocalizeText('breedpetsresult.widget.close')}
                                 </Button>
                             </div>
                         </OctaneCardContentView>

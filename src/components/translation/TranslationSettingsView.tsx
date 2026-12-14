@@ -8,8 +8,8 @@ import { useTranslation } from '../../hooks';
 import '../../css/translation/TranslationSettings.css';
 import { localizeWithFallback } from '../../api';
 import { HANDHELD_PAN_ONLY_SCALE } from '../../api/handheld/handheldWindowFit';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { DraggableWindow } from '../../common/draggable-window';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldTranslationSettingsView } from './HandheldTranslationSettingsView';
 

@@ -1,4 +1,11 @@
-import { CreateLinkEvent, GetGuestRoomMessageComposer, GetGuestRoomResultEvent, GetRoomEngine, RoomEngineTriggerWidgetEvent, RoomObjectVariable } from '@octane/renderer';
+import {
+    CreateLinkEvent,
+    GetGuestRoomMessageComposer,
+    GetGuestRoomResultEvent,
+    GetRoomEngine,
+    RoomEngineTriggerWidgetEvent,
+    RoomObjectVariable
+} from '@octane/renderer';
 import { useRef } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { useMessageEvent, useOctaneEvent } from '../../../events';
@@ -59,7 +66,10 @@ const useFurnitureRoomLinkWidgetState = () => {
 
         showConfirm(
             roomLinkConfirmationMessage(
-                localizeWithFallback('room.link.confirmation.message', 'You are about to go to another room. Are you sure?\\n\\nRoom: %%room_name%%\\nOwner: %%room_owner%%'),
+                localizeWithFallback(
+                    'room.link.confirmation.message',
+                    'You are about to go to another room. Are you sure?\\n\\nRoom: %%room_name%%\\nOwner: %%room_owner%%'
+                ),
                 data.roomName,
                 data.ownerName
             ),

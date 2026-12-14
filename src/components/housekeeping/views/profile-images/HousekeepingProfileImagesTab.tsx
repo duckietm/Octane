@@ -3,17 +3,17 @@ import { FaBan, FaChevronLeft, FaChevronRight, FaExternalLinkAlt, FaImage, FaSyn
 import {
     formatHousekeepingListCell,
     HousekeepingApi,
-    housekeepingFailureKey,
     HousekeepingTabId,
+    housekeepingFailureKey,
     IHousekeepingList,
     LocalizeText,
     profileImageUrl
 } from '../../../../api';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../../common/Tooltip';
 import { useHousekeeping, useHousekeepingConfirm } from '../../../../hooks';
 import { HousekeepingButton, HousekeepingEmptyState, HousekeepingPill } from '../common/HousekeepingParts';
-import { BaseButton } from '../../../../common/BaseButton';
-import { Hint } from '../../../../common/Tooltip';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const PROFILE_IMAGES_LIST = 'hotel.profile_images';
 /** The server answers pages of this many pictures. */
@@ -66,16 +66,25 @@ export const HousekeepingProfileImagesTab: FC = () => {
     };
 
     const remove = (pictureId: number, username: string, block: boolean) =>
-        confirm(LocalizeText(block ? 'housekeeping.profile_images.block.confirm' : 'housekeeping.profile_images.remove.confirm', ['username'], [username]), async () => {
-            setIsPending(true);
-            setNotice(null);
+        confirm(
+            LocalizeText(block ? 'housekeeping.profile_images.block.confirm' : 'housekeeping.profile_images.remove.confirm', ['username'], [username]),
+            async () => {
+                setIsPending(true);
+                setNotice(null);
 
-            const result = await HousekeepingApi.removeProfileImage(pictureId, block);
+                const result = await HousekeepingApi.removeProfileImage(pictureId, block);
 
-            setIsPending(false);
-            setNotice(result.ok ? (block ? 'housekeeping.profile_images.blocked' : 'housekeeping.profile_images.removed') : result.message || 'housekeeping.list.failed');
-            setReload((value) => value + 1);
-        });
+                setIsPending(false);
+                setNotice(
+                    result.ok
+                        ? block
+                            ? 'housekeeping.profile_images.blocked'
+                            : 'housekeeping.profile_images.removed'
+                        : result.message || 'housekeeping.list.failed'
+                );
+                setReload((value) => value + 1);
+            }
+        );
 
     const rows = list?.rows ?? [];
 
@@ -86,11 +95,24 @@ export const HousekeepingProfileImagesTab: FC = () => {
                     <FaImage className="text-sky-600" size={12} />
                     <span className="text-xs font-bold text-zinc-700">{LocalizeText('housekeeping.profile_images.title')}</span>
                     {list && <HousekeepingPill>{rows.length}</HousekeepingPill>}
-                    <HousekeepingButton classNames={['ml-auto']} disabled={isLoading || page === 0} gap={1} size="sm" variant="secondary" onClick={() => setPage((value) => Math.max(0, value - 1))}>
+                    <HousekeepingButton
+                        classNames={['ml-auto']}
+                        disabled={isLoading || page === 0}
+                        gap={1}
+                        size="sm"
+                        variant="secondary"
+                        onClick={() => setPage((value) => Math.max(0, value - 1))}
+                    >
                         <FaChevronLeft size={9} />
                     </HousekeepingButton>
                     <span className="text-[11px] text-zinc-500">{page + 1}</span>
-                    <HousekeepingButton disabled={isLoading || rows.length < PAGE_SIZE} gap={1} size="sm" variant="secondary" onClick={() => setPage((value) => value + 1)}>
+                    <HousekeepingButton
+                        disabled={isLoading || rows.length < PAGE_SIZE}
+                        gap={1}
+                        size="sm"
+                        variant="secondary"
+                        onClick={() => setPage((value) => value + 1)}
+                    >
                         <FaChevronRight size={9} />
                     </HousekeepingButton>
                     <HousekeepingButton disabled={isLoading} gap={1} size="sm" variant="secondary" onClick={() => setReload((value) => value + 1)}>
@@ -123,7 +145,9 @@ export const HousekeepingProfileImagesTab: FC = () => {
                                     />
                                     <div className="flex flex-wrap items-center gap-1.5">
                                         <span className="font-bold text-zinc-800">{username}</span>
-                                        <HousekeepingPill>{LocalizeText(`housekeeping.profile_images.kind.${kind === 'banner' ? 'banner' : 'background'}`)}</HousekeepingPill>
+                                        <HousekeepingPill>
+                                            {LocalizeText(`housekeeping.profile_images.kind.${kind === 'banner' ? 'banner' : 'background'}`)}
+                                        </HousekeepingPill>
                                         <span className="text-zinc-500">{formatHousekeepingListCell('time', cell(row, 'created_at'))}</span>
                                         {userId > 0 && (
                                             <Hint content={LocalizeText('housekeeping.audit.detail.open_user')}>
@@ -139,11 +163,23 @@ export const HousekeepingProfileImagesTab: FC = () => {
                                         )}
                                     </div>
                                     <div className="flex items-center gap-1">
-                                        <HousekeepingButton disabled={isPending} gap={1} size="sm" variant="secondary" onClick={() => remove(pictureId, username, false)}>
+                                        <HousekeepingButton
+                                            disabled={isPending}
+                                            gap={1}
+                                            size="sm"
+                                            variant="secondary"
+                                            onClick={() => remove(pictureId, username, false)}
+                                        >
                                             <FaTrash size={9} />
                                             <span>{LocalizeText('housekeeping.profile_images.remove')}</span>
                                         </HousekeepingButton>
-                                        <HousekeepingButton disabled={isPending} gap={1} size="sm" variant="danger" onClick={() => remove(pictureId, username, true)}>
+                                        <HousekeepingButton
+                                            disabled={isPending}
+                                            gap={1}
+                                            size="sm"
+                                            variant="danger"
+                                            onClick={() => remove(pictureId, username, true)}
+                                        >
                                             <FaBan size={9} />
                                             <span>{LocalizeText('housekeeping.profile_images.block')}</span>
                                         </HousekeepingButton>

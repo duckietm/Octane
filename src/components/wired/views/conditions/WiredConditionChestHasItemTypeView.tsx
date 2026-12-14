@@ -5,7 +5,13 @@ import { useWired } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
 import { FURNI_SOURCES, sortWiredSourceOptions, WiredSourceOption } from '../WiredSourcesSelector';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
-import { chestAmountParams, IChestAmountState, isChestAmountValid, readChestAmountState, WiredConditionChestAmountSections } from './WiredConditionChestHasItemsView';
+import {
+    chestAmountParams,
+    IChestAmountState,
+    isChestAmountValid,
+    readChestAmountState,
+    WiredConditionChestAmountSections
+} from './WiredConditionChestHasItemsView';
 
 const SOURCE_SELECTED = 100;
 const SOURCE_SECONDARY_SELECTED = 101;
@@ -29,17 +35,17 @@ type SelectionMode = 'types' | 'chests';
  * (second picks, `sources.furni.title.chests`).
  */
 export const WiredConditionChestHasItemTypeView: FC<{}> = () => {
-    const { trigger = null, furniIds = [], setFurniIds, setFurniIds2, setIntParams, setStringParam, setVariableIds, setSourceTypes, setAllowsFurni } = useWired(
-        'trigger',
-        'furniIds',
-        'setFurniIds',
-        'setFurniIds2',
-        'setIntParams',
-        'setStringParam',
-        'setVariableIds',
-        'setSourceTypes',
-        'setAllowsFurni'
-    );
+    const {
+        trigger = null,
+        furniIds = [],
+        setFurniIds,
+        setFurniIds2,
+        setIntParams,
+        setStringParam,
+        setVariableIds,
+        setSourceTypes,
+        setAllowsFurni
+    } = useWired('trigger', 'furniIds', 'setFurniIds', 'setFurniIds2', 'setIntParams', 'setStringParam', 'setVariableIds', 'setSourceTypes', 'setAllowsFurni');
     const [state, setState] = useState<IChestAmountState>(() => readChestAmountState([], [], ''));
     const [literalValid, setLiteralValid] = useState(true);
     const [typeSource, setTypeSource] = useState(SOURCE_SELECTED);

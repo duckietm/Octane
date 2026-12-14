@@ -25,7 +25,7 @@ const MIN_FIELD_WIDTH = 142 - 8 - 9;
 const PREVIEW_LINGER_MS = 400;
 
 /** A label colour as css. */
-export const wiredLabelCss = (color: number): string => `#${ (color & 0xFFFFFF).toString(16).padStart(6, '0') }`;
+export const wiredLabelCss = (color: number): string => `#${(color & 0xffffff).toString(16).padStart(6, '0')}`;
 
 /** The room's zoom as the official label scales by it: 1 at normal zoom, 0.5 zoomed out. */
 const roomScale = (roomId: number): number => {
@@ -47,10 +47,10 @@ export const WiredLabelBubbleView: FC<WiredLabelBubbleViewProps> = (props) => {
     const { roomId, label, open, hovered, canModify, onClose } = props;
     const elementRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLTextAreaElement>(null);
-    const [ text, setText ] = useState(label.text);
-    const [ focused, setFocused ] = useState(false);
-    const [ overBubble, setOverBubble ] = useState(false);
-    const [ lingering, setLingering ] = useState(false);
+    const [text, setText] = useState(label.text);
+    const [focused, setFocused] = useState(false);
+    const [overBubble, setOverBubble] = useState(false);
+    const [lingering, setLingering] = useState(false);
     const lastSent = useRef<string>(null);
 
     const shown = open || label.alwaysOpen;
@@ -66,7 +66,7 @@ export const WiredLabelBubbleView: FC<WiredLabelBubbleViewProps> = (props) => {
         const timeout = window.setTimeout(() => setLingering(false), PREVIEW_LINGER_MS);
 
         return () => window.clearTimeout(timeout);
-    }, [ hovered ]);
+    }, [hovered]);
 
     const previewing = hovered || lingering || overBubble;
     const interactive = open || (label.alwaysOpen && canModify);
@@ -76,7 +76,7 @@ export const WiredLabelBubbleView: FC<WiredLabelBubbleViewProps> = (props) => {
     useEffect(() => {
         if (!focused || !canModify) setText(label.text);
         lastSent.current = null;
-    }, [ label.text, focused, canModify ]);
+    }, [label.text, focused, canModify]);
 
     const save = () => {
         if (!canModify) {
@@ -118,7 +118,7 @@ export const WiredLabelBubbleView: FC<WiredLabelBubbleViewProps> = (props) => {
         const textWidth = Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, Math.ceil(longest) + 8));
 
         input.style.overflowY = 'hidden';
-        input.style.width = `${ Math.max(MIN_FIELD_WIDTH, textWidth) }px`;
+        input.style.width = `${Math.max(MIN_FIELD_WIDTH, textWidth)}px`;
 
         const scrolls = input.scrollHeight > MAX_HEIGHT;
 
@@ -127,11 +127,11 @@ export const WiredLabelBubbleView: FC<WiredLabelBubbleViewProps> = (props) => {
 
             const scrollbarWidth = input.offsetWidth - input.clientWidth;
 
-            input.style.width = `${ Math.max(MIN_FIELD_WIDTH, textWidth + scrollbarWidth) }px`;
+            input.style.width = `${Math.max(MIN_FIELD_WIDTH, textWidth + scrollbarWidth)}px`;
         }
 
-        input.style.height = `${ Math.max(MIN_HEIGHT, Math.min(MAX_HEIGHT, input.scrollHeight)) }px`;
-    }, [ text, shown, previewing ]);
+        input.style.height = `${Math.max(MIN_HEIGHT, Math.min(MAX_HEIGHT, input.scrollHeight))}px`;
+    }, [text, shown, previewing]);
 
     useEffect(() => {
         const updatePosition = () => {
@@ -150,15 +150,15 @@ export const WiredLabelBubbleView: FC<WiredLabelBubbleViewProps> = (props) => {
             const scale = roomScale(roomId);
 
             element.style.visibility = 'visible';
-            element.style.left = `${ Math.round(location.x) }px`;
-            element.style.top = `${ Math.round(bounds.top - 4 * scale) }px`;
-            element.style.transform = `translate(-50%, -100%) scale(${ scale })`;
+            element.style.left = `${Math.round(location.x)}px`;
+            element.style.top = `${Math.round(bounds.top - 4 * scale)}px`;
+            element.style.transform = `translate(-50%, -100%) scale(${scale})`;
         };
 
         updatePosition();
 
         return AddAnimationTickerCallback(updatePosition);
-    }, [ roomId, label.furnitureId ]);
+    }, [roomId, label.furnitureId]);
 
     if (!shown && !previewing) return null;
 
@@ -168,7 +168,7 @@ export const WiredLabelBubbleView: FC<WiredLabelBubbleViewProps> = (props) => {
         <NativeTextTree>
             <div
                 ref={elementRef}
-                className={`octane-wired-label${ shown ? '' : ' is-preview' }${ interactive ? ' is-interactive' : '' }`}
+                className={`octane-wired-label${shown ? '' : ' is-preview'}${interactive ? ' is-interactive' : ''}`}
                 style={{ visibility: 'hidden', ['--octane-wired-label-color' as string]: wiredLabelCss(label.color) }}
                 data-testid="wired-label"
                 onMouseEnter={() => setOverBubble(true)}
@@ -178,7 +178,8 @@ export const WiredLabelBubbleView: FC<WiredLabelBubbleViewProps> = (props) => {
 
                     event.preventDefault();
                     onClose();
-                }}>
+                }}
+            >
                 <textarea
                     ref={inputRef}
                     className="octane-wired-label__text"
@@ -193,7 +194,8 @@ export const WiredLabelBubbleView: FC<WiredLabelBubbleViewProps> = (props) => {
                     onBlur={() => {
                         setFocused(false);
                         save();
-                    }} />
+                    }}
+                />
             </div>
         </NativeTextTree>
     );

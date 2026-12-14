@@ -7,16 +7,16 @@ import {
     RoomControllerLevel,
     WiredChestLockComposer,
     WiredChestRoomLogsComposer,
-    WiredChestRoomLogsEvent,
+    WiredChestRoomLogsEvent
 } from '@octane/renderer';
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../api';
 import { Button, Text } from '../../common';
-import { useMessageEvent, useNotificationActions, useRoom } from '../../hooks';
-import { Select } from '../../common/Select';
 import { BaseButton } from '../../common/BaseButton';
-import { Hint } from '../../common/Tooltip';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { Select } from '../../common/Select';
+import { Hint } from '../../common/Tooltip';
+import { useMessageEvent, useNotificationActions, useRoom } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldWiredChestsTab } from './handheld/HandheldWiredRoomTabs';
 import { WiredChestTransactionLogView } from './WiredChestTransactionLogView';
@@ -35,7 +35,7 @@ const LOCK_COOLDOWN_MS = 500;
 const FILTERS = [
     { value: CHEST_LOG_FILTER_ALL, key: 'wiredmenu.chests.room_logs.furni_and_coins', fallback: 'Furni and coins' },
     { value: CHEST_LOG_FILTER_CURRENCY, key: 'wiredmenu.chests.room_logs.only_coins', fallback: 'Only coins' },
-    { value: CHEST_LOG_FILTER_FURNI, key: 'wiredmenu.chests.room_logs.only_furni', fallback: 'Only furni' },
+    { value: CHEST_LOG_FILTER_FURNI, key: 'wiredmenu.chests.room_logs.only_furni', fallback: 'Only furni' }
 ];
 
 export const WiredChestsTabView: FC<{}> = () => {
@@ -61,13 +61,10 @@ export const WiredChestsTabView: FC<{}> = () => {
     const canManageOwn = !!roomSession && (roomSession.isRoomOwner || roomSession.controllerLevel >= RoomControllerLevel.GUEST);
     const canManageAll = !!roomSession?.isRoomOwner;
 
-    const requestPage = useCallback(
-        (nextPage: number, nextFilter: number) => {
-            pendingPages.current++;
-            SendMessageComposer(new WiredChestRoomLogsComposer(PAGE_SIZE, nextPage, nextFilter, 0));
-        },
-        [],
-    );
+    const requestPage = useCallback((nextPage: number, nextFilter: number) => {
+        pendingPages.current++;
+        SendMessageComposer(new WiredChestRoomLogsComposer(PAGE_SIZE, nextPage, nextFilter, 0));
+    }, []);
 
     useEffect(() => {
         requestPage(1, filter);
@@ -106,7 +103,7 @@ export const WiredChestsTabView: FC<{}> = () => {
             SendMessageComposer(new WiredChestLockComposer(lock, all));
             window.setTimeout(() => setLockBusy(false), LOCK_COOLDOWN_MS);
         },
-        [lockBusy],
+        [lockBusy]
     );
 
     const lockEveryChest = useCallback(() => {
@@ -115,7 +112,7 @@ export const WiredChestsTabView: FC<{}> = () => {
         showConfirm(
             localizeWithFallback(
                 'wiredmenu.chests.chest_control.lock_all.warning.desc',
-                'This locks every chest in the room, including the ones other people own. Wired keeps working - only what people do by hand stops.',
+                'This locks every chest in the room, including the ones other people own. Wired keeps working - only what people do by hand stops.'
             ),
             () => sendLock(true, true),
             () => {
@@ -123,7 +120,7 @@ export const WiredChestsTabView: FC<{}> = () => {
             },
             null,
             null,
-            localizeWithFallback('wiredmenu.chests.chest_control.lock_all.warning.title', 'Lock every chest'),
+            localizeWithFallback('wiredmenu.chests.chest_control.lock_all.warning.title', 'Lock every chest')
         );
     }, [canManageAll, sendLock, showConfirm]);
 
@@ -168,9 +165,7 @@ export const WiredChestsTabView: FC<{}> = () => {
         if (!previewRows.length) {
             return (
                 <NativeTextTree>
-                    <div className="p-3 text-[12px] text-[#6b6659]">
-                        {localizeWithFallback('wiredmenu.chests.room_logs.empty', 'No transactions yet.')}
-                    </div>
+                    <div className="p-3 text-[12px] text-[#6b6659]">{localizeWithFallback('wiredmenu.chests.room_logs.empty', 'No transactions yet.')}</div>
                 </NativeTextTree>
             );
         }
@@ -181,15 +176,9 @@ export const WiredChestsTabView: FC<{}> = () => {
                     <thead className="bg-[#efede5] sticky top-0">
                         <tr>
                             <th className="text-left px-2 py-1">{localizeWithFallback('wiredmenu.chests.room_logs.column.type', 'Type')}</th>
-                            <th className="text-left px-2 py-1">
-                                {localizeWithFallback('wiredmenu.chests.room_logs.column.username', 'Username')}
-                            </th>
-                            <th className="text-right px-2 py-1">
-                                {localizeWithFallback('wiredmenu.chests.room_logs.column.withdraws', 'Withdrawals')}
-                            </th>
-                            <th className="text-right px-2 py-1">
-                                {localizeWithFallback('wiredmenu.chests.room_logs.column.deposits', 'Deposits')}
-                            </th>
+                            <th className="text-left px-2 py-1">{localizeWithFallback('wiredmenu.chests.room_logs.column.username', 'Username')}</th>
+                            <th className="text-right px-2 py-1">{localizeWithFallback('wiredmenu.chests.room_logs.column.withdraws', 'Withdrawals')}</th>
+                            <th className="text-right px-2 py-1">{localizeWithFallback('wiredmenu.chests.room_logs.column.deposits', 'Deposits')}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -243,7 +232,7 @@ export const WiredChestsTabView: FC<{}> = () => {
                         <div className="text-[12px] text-[#6b6659]">
                             {localizeWithFallback(
                                 'wiredmenu.chests.chest_control.hint',
-                                'A locked chest still answers wired - only what people do by hand is blocked, in both directions.',
+                                'A locked chest still answers wired - only what people do by hand is blocked, in both directions.'
                             )}
                         </div>
                         <div className="flex flex-wrap gap-2">

@@ -1,5 +1,13 @@
 import { FurnitureStackHeightComposer, GetRoomEngine, TextureUtils } from '@octane/renderer';
-import { CreateLinkEvent, GetRoomSession, PluginChannelListener, SendMessageComposer, VisitDesktop, sendPluginChannel, subscribePluginChannel } from '../../api';
+import {
+    CreateLinkEvent,
+    GetRoomSession,
+    PluginChannelListener,
+    SendMessageComposer,
+    sendPluginChannel,
+    subscribePluginChannel,
+    VisitDesktop
+} from '../../api';
 
 /**
  * Plugin descriptor registered by external plugin scripts.

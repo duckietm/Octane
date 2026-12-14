@@ -4,7 +4,13 @@ import { GetConfiguration } from '@octane/renderer';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useHandheldStore } from '../../state/handheldStore';
 import { DESKTOP_LAYOUT } from './handheldLayout';
-import { HANDHELD_FORCE_STORAGE_KEY, HANDHELD_GLASS_ATTRIBUTE, HANDHELD_GLASS_BLUR_CONFIG_KEY, HANDHELD_ROOT_ATTRIBUTE, startHandheldWatcher } from './handheldWatcher';
+import {
+    HANDHELD_FORCE_STORAGE_KEY,
+    HANDHELD_GLASS_ATTRIBUTE,
+    HANDHELD_GLASS_BLUR_CONFIG_KEY,
+    HANDHELD_ROOT_ATTRIBUTE,
+    startHandheldWatcher
+} from './handheldWatcher';
 
 const setViewport = (width: number, height: number) => {
     vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(width);

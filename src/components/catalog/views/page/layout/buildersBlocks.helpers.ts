@@ -9,8 +9,7 @@ export interface BuildersBlockFamily {
 
 const WHITE = 0xffffff;
 
-export const swatchColor = (offer: IPurchasableOffer): number =>
-{
+export const swatchColor = (offer: IPurchasableOffer): number => {
     const colors = offer?.product?.furnitureData?.colors;
     let color = WHITE;
 
@@ -19,20 +18,17 @@ export const swatchColor = (offer: IPurchasableOffer): number =>
     return color;
 };
 
-export const groupBlockFamilies = (offers: IPurchasableOffer[]): BuildersBlockFamily[] =>
-{
+export const groupBlockFamilies = (offers: IPurchasableOffer[]): BuildersBlockFamily[] => {
     const families = new Map<string, BuildersBlockFamily>();
 
-    for (const offer of offers ?? [])
-    {
+    for (const offer of offers ?? []) {
         const furniData = offer?.product?.furnitureData;
 
         if (!furniData || !furniData.hasIndexedColor) continue;
 
         let family = families.get(furniData.className);
 
-        if (!family)
-        {
+        if (!family) {
             family = { className: furniData.className, variants: new Map(), colorIndexes: [] };
             families.set(furniData.className, family);
         }
@@ -45,8 +41,7 @@ export const groupBlockFamilies = (offers: IPurchasableOffer[]): BuildersBlockFa
     return [...families.values()];
 };
 
-export const pickVariant = (family: BuildersBlockFamily, colorIndex: number): IPurchasableOffer | null =>
-{
+export const pickVariant = (family: BuildersBlockFamily, colorIndex: number): IPurchasableOffer | null => {
     if (!family || !family.colorIndexes.length) return null;
 
     return family.variants.get(colorIndex) ?? family.variants.get(family.colorIndexes[0]) ?? null;
@@ -64,8 +59,7 @@ export const blockColorOf = (colors: BuildersBlockColors, className: string): nu
 export const pickBlockColor = (colors: BuildersBlockColors, className: string, colorIndex: number, everyShape: boolean): BuildersBlockColors =>
     everyShape ? { all: colorIndex, perShape: {} } : { all: colors.all, perShape: { ...colors.perShape, [className]: colorIndex } };
 
-export const roomColorIndexes = (family: BuildersBlockFamily, families: BuildersBlockFamily[], roomFurni: IFurnitureData[]): number[] =>
-{
+export const roomColorIndexes = (family: BuildersBlockFamily, families: BuildersBlockFamily[], roomFurni: IFurnitureData[]): number[] => {
     if (!family) return [];
 
     const pageShapes = new Set(families.map((entry) => entry.className));

@@ -1,4 +1,5 @@
 import type { IWiredVariableHolder } from '@octane/renderer';
+import { localizeWithFallback } from '../utils/localizeWithFallback';
 import {
     VariablesWebApiError,
     WebApiEntry,
@@ -12,7 +13,6 @@ import {
     WebApiVariable
 } from './variablesWebApi';
 import { normalizeWebApiBaseUrl, WebApiHotel } from './WiredWebApi';
-import { localizeWithFallback } from '../utils/localizeWithFallback';
 
 /** Pure pieces of the Variables Explorer window. */
 
@@ -144,11 +144,46 @@ export interface ExplorerSortOption {
 }
 
 export const EXPLORER_SORT_OPTIONS: ExplorerSortOption[] = [
-    { id: 'id_asc', get label() { return localizeWithFallback('octane.wired.entity_id', 'Entity id'); }, sort: 'id', order: 'asc' },
-    { id: 'value_desc', get label() { return localizeWithFallback('octane.wired.highest_value', 'Highest value'); }, sort: 'value', order: 'desc' },
-    { id: 'value_asc', get label() { return localizeWithFallback('octane.wired.lowest_value', 'Lowest value'); }, sort: 'value', order: 'asc' },
-    { id: 'id_desc', get label() { return localizeWithFallback('octane.wired.newest_entity_id', 'Newest entity id'); }, sort: 'id', order: 'desc' },
-    { id: 'updated_desc', get label() { return localizeWithFallback('octane.wired.last_updated', 'Last updated'); }, sort: 'update_time', order: 'desc' }
+    {
+        id: 'id_asc',
+        get label() {
+            return localizeWithFallback('octane.wired.entity_id', 'Entity id');
+        },
+        sort: 'id',
+        order: 'asc'
+    },
+    {
+        id: 'value_desc',
+        get label() {
+            return localizeWithFallback('octane.wired.highest_value', 'Highest value');
+        },
+        sort: 'value',
+        order: 'desc'
+    },
+    {
+        id: 'value_asc',
+        get label() {
+            return localizeWithFallback('octane.wired.lowest_value', 'Lowest value');
+        },
+        sort: 'value',
+        order: 'asc'
+    },
+    {
+        id: 'id_desc',
+        get label() {
+            return localizeWithFallback('octane.wired.newest_entity_id', 'Newest entity id');
+        },
+        sort: 'id',
+        order: 'desc'
+    },
+    {
+        id: 'updated_desc',
+        get label() {
+            return localizeWithFallback('octane.wired.last_updated', 'Last updated');
+        },
+        sort: 'update_time',
+        order: 'desc'
+    }
 ];
 
 export const sortOptionById = (id: string): ExplorerSortOption => EXPLORER_SORT_OPTIONS.find((option) => option.id === id) ?? EXPLORER_SORT_OPTIONS[0];
@@ -225,19 +260,31 @@ export const parseInt32 = (text: string): number | null => {
 const ERROR_MESSAGES: Record<string, string> = {
     'wired.variables.key_missing': localizeWithFallback('octane.wired.this_needs_the_write_key', 'This needs the write key.'),
     'wired.variables.key_invalid': localizeWithFallback('octane.wired.the_key_was_not_accepted', 'The key was not accepted.'),
-    'wired.variables.api_disabled': localizeWithFallback('octane.wired.the_variables_web_api_add_on', 'The Variables Web API add-on does not work in this room.'),
-    'wired.variables.bulk_delete_not_enabled': localizeWithFallback('octane.wired.this_write_key_may_not_bulk', 'This write key may not bulk delete. Allow mass deletion in the Web API add-on first.'),
+    'wired.variables.api_disabled': localizeWithFallback(
+        'octane.wired.the_variables_web_api_add_on',
+        'The Variables Web API add-on does not work in this room.'
+    ),
+    'wired.variables.bulk_delete_not_enabled': localizeWithFallback(
+        'octane.wired.this_write_key_may_not_bulk',
+        'This write key may not bulk delete. Allow mass deletion in the Web API add-on first.'
+    ),
     'wired.variables.operation_not_allowed': localizeWithFallback('octane.wired.this_room_does_not_allow_that', 'This room does not allow that.'),
-    'wired.variables.user_not_participating': localizeWithFallback('octane.wired.that_user_is_not_in_the', 'That user is not in the room and has no saved variables in it.'),
+    'wired.variables.user_not_participating': localizeWithFallback(
+        'octane.wired.that_user_is_not_in_the',
+        'That user is not in the room and has no saved variables in it.'
+    ),
     'wired.variables.entity_not_found': localizeWithFallback('octane.wired.nothing_with_that_id_is_in', 'Nothing with that id is in the room.'),
     'wired.variables.not_found': localizeWithFallback('octane.wired.not_found', 'Not found.'),
     'room.not_found': localizeWithFallback('octane.wired.that_room_was_not_found', 'That room was not found.'),
-    'wired.variables.unknown_endpoint': localizeWithFallback('octane.wired.the_variables_web_api_is_not', 'The Variables Web API is not available on this hotel.'),
+    'wired.variables.unknown_endpoint': localizeWithFallback(
+        'octane.wired.the_variables_web_api_is_not',
+        'The Variables Web API is not available on this hotel.'
+    ),
     'wired.variables.invalid_value': localizeWithFallback('octane.wired.that_value_is_not_accepted', 'That value is not accepted.'),
     'wired.variables.invalid_target': localizeWithFallback('octane.wired.that_holder_is_not_valid_for', 'That holder is not valid for this variable.'),
     'wired.variables.bulk_delete_invalid_variable': localizeWithFallback('octane.wired.that_variable_is_not_in_this', 'That variable is not in this room.'),
-    'timeout': localizeWithFallback('octane.wired.the_hotel_did_not_answer_in', 'The hotel did not answer in time.'),
-    'network': localizeWithFallback('octane.wired.the_hotel_could_not_be_reached', 'The hotel could not be reached.')
+    timeout: localizeWithFallback('octane.wired.the_hotel_did_not_answer_in', 'The hotel did not answer in time.'),
+    network: localizeWithFallback('octane.wired.the_hotel_could_not_be_reached', 'The hotel could not be reached.')
 };
 
 export const explorerErrorMessage = (error: unknown): string => {

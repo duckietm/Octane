@@ -9,12 +9,12 @@ import navViewMini from '../../../../assets/images/navigator/air/nav-view-mini.p
 import navViewRow from '../../../../assets/images/navigator/air/nav-view-row.png';
 import navViewThumbs from '../../../../assets/images/navigator/air/nav-view-thumbs.png';
 import { LayoutSearchSavesView } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../../common/Tooltip';
 import { useNavigatorData, useNavigatorUiStore, usePerkAllowed } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { NavigatorSearchResultItemView } from './NavigatorSearchResultItemView';
-import { BaseButton } from '../../../../common/BaseButton';
-import { Hint } from '../../../../common/Tooltip';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 export interface NavigatorSearchResultViewProps {
     searchResult: NavigatorSearchResultList;
@@ -58,10 +58,7 @@ export const NavigatorSearchResultView: FC<NavigatorSearchResultViewProps> = (pr
 
     const toggleDisplayMode = () => {
         const showsList = isHandheld ? !handheldCards : displayMode === NavigatorSearchResultViewDisplayMode.LIST;
-        const nextMode =
-            showsList
-                ? NavigatorSearchResultViewDisplayMode.THUMBNAILS
-                : NavigatorSearchResultViewDisplayMode.LIST;
+        const nextMode = showsList ? NavigatorSearchResultViewDisplayMode.THUMBNAILS : NavigatorSearchResultViewDisplayMode.LIST;
 
         useNavigatorUiStore.getState().setResultViewMode(searchResult.code, nextMode);
     };
@@ -145,38 +142,38 @@ export const NavigatorSearchResultView: FC<NavigatorSearchResultViewProps> = (pr
                     <div className="octane-navigator-air__category-controls">
                         {isExtended && canSwitchMode && displayMode === NavigatorSearchResultViewDisplayMode.LIST && (
                             <Hint content={tileViewLabel}>
-                                <BaseButton
-                                    type="button"
-                                    className="octane-navigator-air__icon-button"
-                                    aria-label={tileViewLabel}
-                                    onClick={toggleDisplayMode}
-                                >
+                                <BaseButton type="button" className="octane-navigator-air__icon-button" aria-label={tileViewLabel} onClick={toggleDisplayMode}>
                                     <img src={navViewThumbs} alt="" />
                                 </BaseButton>
                             </Hint>
                         )}
                         {isExtended && canSwitchMode && isTileMode && (
                             <Hint content={listViewLabel}>
-                                <BaseButton
-                                    type="button"
-                                    className="octane-navigator-air__icon-button"
-                                    aria-label={listViewLabel}
-                                    onClick={toggleDisplayMode}
-                                >
+                                <BaseButton type="button" className="octane-navigator-air__icon-button" aria-label={listViewLabel} onClick={toggleDisplayMode}>
                                     <img src={navViewRow} alt="" />
                                 </BaseButton>
                             </Hint>
                         )}
                         {searchResult.action > 0 && searchResult.action === 1 && (
                             <Hint content={LocalizeText('navigator.more.rooms')}>
-                                <BaseButton aria-label={LocalizeText('navigator.more.rooms')} type="button" className="octane-navigator-air__icon-button" onClick={showMore}>
+                                <BaseButton
+                                    aria-label={LocalizeText('navigator.more.rooms')}
+                                    type="button"
+                                    className="octane-navigator-air__icon-button"
+                                    onClick={showMore}
+                                >
                                     <img src={categoryShowMore} alt="" />
                                 </BaseButton>
                             </Hint>
                         )}
                         {searchResult.action > 0 && searchResult.action !== 1 && (
                             <Hint content={LocalizeText('navigator.back')}>
-                                <BaseButton aria-label={LocalizeText('navigator.back')} type="button" className="octane-navigator-air__icon-button" onClick={showMore}>
+                                <BaseButton
+                                    aria-label={LocalizeText('navigator.back')}
+                                    type="button"
+                                    className="octane-navigator-air__icon-button"
+                                    onClick={showMore}
+                                >
                                     <img src={navViewMini} alt="" />
                                 </BaseButton>
                             </Hint>
@@ -190,15 +187,15 @@ export const NavigatorSearchResultView: FC<NavigatorSearchResultViewProps> = (pr
                     </div>
                 </header>
                 <Collapsible.Panel className={isTileMode ? 'octane-navigator-air__tiles' : 'octane-navigator-air__rows'}>
-                        {searchResult.rooms.map((room, index) => (
-                            <NavigatorSearchResultItemView
-                                key={room.roomId || index}
-                                roomData={room}
-                                thumbnail={isTileMode}
-                                eventTitle={eventTitle}
-                                stripe={isTileMode ? Math.floor(index / 3) % 2 === 1 : index % 2 === 1}
-                            />
-                        ))}
+                    {searchResult.rooms.map((room, index) => (
+                        <NavigatorSearchResultItemView
+                            key={room.roomId || index}
+                            roomData={room}
+                            thumbnail={isTileMode}
+                            eventTitle={eventTitle}
+                            stripe={isTileMode ? Math.floor(index / 3) % 2 === 1 : index % 2 === 1}
+                        />
+                    ))}
                 </Collapsible.Panel>
             </Collapsible.Root>
         </NativeTextTree>

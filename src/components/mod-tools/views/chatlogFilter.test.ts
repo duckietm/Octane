@@ -13,13 +13,7 @@ const line = (username: string, message: string): ChatlogRecord => ({
 });
 
 describe('filterChatlogRecords', () => {
-    const records = [
-        room(1, 'Lobby'),
-        line('alice', 'hello there'),
-        line('bob', 'selling furni'),
-        room(2, 'Cafe'),
-        line('carol', 'good morning')
-    ];
+    const records = [room(1, 'Lobby'), line('alice', 'hello there'), line('bob', 'selling furni'), room(2, 'Cafe'), line('carol', 'good morning')];
 
     it('returns everything when nothing is typed', () => {
         expect(filterChatlogRecords(records, '   ')).toBe(records);

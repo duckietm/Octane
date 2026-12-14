@@ -1,6 +1,7 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
 import {
     WIRED_MOVE_DIAG_ICON,
@@ -12,10 +13,9 @@ import {
     WiredIconRadioGroup,
     WiredIconRadioOption
 } from '../WiredMoveIconRadios';
-import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { slotFurniSource } from '../WiredSourceSlots';
+import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 /**
  * Official WiredActionMoveFurni: one 4-column group, "no movement" on its own row, then the

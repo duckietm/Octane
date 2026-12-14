@@ -90,7 +90,11 @@ describe('ChestAppearanceFields', () => {
 
 describe('ChestSettingsSection', () => {
     it('captions its group with the title', () => {
-        render(<ChestSettingsSection title="Access"><span>content</span></ChestSettingsSection>);
+        render(
+            <ChestSettingsSection title="Access">
+                <span>content</span>
+            </ChestSettingsSection>
+        );
 
         expect(screen.getByRole('group', { name: 'Access' })).toBeTruthy();
     });

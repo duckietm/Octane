@@ -1,11 +1,11 @@
 import { FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
 import { FURNI_SOURCES, WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
-import { Radio } from '../../../../common/Radio';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 // Ours (wf_act_pickup_furni, code 1156). Server WiredEffectRemoveFurni: intParams = [mode, furniSource]. furniSource is resolved via
 // WiredSourceUtil.resolveItems, which supports SELECTED(100)/SELECTOR(200)/SIGNAL(201)/TRIGGER(0).
@@ -13,16 +13,15 @@ const MODE_RETURN = 0;
 const MODE_DELETE = 1;
 const SOURCE_SELECTED = 100;
 
-const normalizeFurniSource = (value: number) =>
-    FURNI_SOURCES.some((option) => option.value === value) ? value : SOURCE_SELECTED;
+const normalizeFurniSource = (value: number) => (FURNI_SOURCES.some((option) => option.value === value) ? value : SOURCE_SELECTED);
 
 export const WiredActionRemoveFurniView: FC<{}> = () => {
-    const { trigger = null, setFurniIds = null, setIntParams = null, setSourceTypes = null } = useWired(
-        'trigger',
-        'setFurniIds',
-        'setIntParams',
-        'setSourceTypes'
-    );
+    const {
+        trigger = null,
+        setFurniIds = null,
+        setIntParams = null,
+        setSourceTypes = null
+    } = useWired('trigger', 'setFurniIds', 'setIntParams', 'setSourceTypes');
     const [mode, setMode] = useState<number>(MODE_RETURN);
     const [furniSource, setFurniSource] = useState<number>(SOURCE_SELECTED);
 

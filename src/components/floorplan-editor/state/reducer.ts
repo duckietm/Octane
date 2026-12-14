@@ -226,7 +226,12 @@ export const reducer = (state: FloorplanState, action: FloorplanAction): Floorpl
                 for (const e of action.diff.tiles) {
                     tiles = ensureRect(tiles, e.row + 1, e.col + 1);
                     const occupied = tiles[e.row]?.[e.col]?.occupied;
-                    tiles = setTile(tiles, e.row, e.col, occupied ? { h: clampHeight(e.h), blocked: e.blocked, occupied: true } : { h: clampHeight(e.h), blocked: e.blocked });
+                    tiles = setTile(
+                        tiles,
+                        e.row,
+                        e.col,
+                        occupied ? { h: clampHeight(e.h), blocked: e.blocked, occupied: true } : { h: clampHeight(e.h), blocked: e.blocked }
+                    );
                 }
                 next.tiles = tiles;
             }

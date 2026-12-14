@@ -1,10 +1,10 @@
 import { AchievementData } from '@octane/renderer';
 import { CSSProperties, FC } from 'react';
 import { AchievementUtilities } from '../../../api';
-import { useAchievements } from '../../../hooks';
-import { AchievementBadgeView } from '../AchievementBadgeView';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { useAchievements } from '../../../hooks';
+import { AchievementBadgeView } from '../AchievementBadgeView';
 
 interface AchievementListItemViewProps {
     achievement: AchievementData | null;

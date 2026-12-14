@@ -14,8 +14,8 @@ import { LocalizeText, localizeWithFallback, NotificationAlertType, SendMessageC
 import { Button, Column, LayoutCurrencyIcon, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { useMessageEvent, useNotificationActions, usePurse, useRoom } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsBAir.css';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 interface RentRequest {
     objectId: number;
@@ -86,7 +86,9 @@ export const FurniRentConfirmView: FC = () => {
 
         if (notEnoughCredits || notEnoughPoints) {
             simpleAlert(
-                LocalizeText(notEnoughCredits ? 'catalog.alert.notenough.credits.description' : `catalog.alert.notenough.activitypoints.description.${offer.pointsType}`),
+                LocalizeText(
+                    notEnoughCredits ? 'catalog.alert.notenough.credits.description' : `catalog.alert.notenough.activitypoints.description.${offer.pointsType}`
+                ),
                 NotificationAlertType.DEFAULT,
                 null,
                 null,
@@ -109,8 +111,14 @@ export const FurniRentConfirmView: FC = () => {
             <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} className="octane-widget-rent-confirm octane-furni-rent-confirm" theme="primary-slim">
                 <OctaneCardHeaderView headerText={title} onCloseClick={() => setOffer(null)} />
                 <OctaneCardContentView gap={2}>
-                    <Text bold className="octane-furni-rent-confirm__name">{offer.name}</Text>
-                    {!offer.buyout && <Text className="octane-furni-rent-confirm__description">{localizeWithFallback('rent.confirmation.rental.description', 'You are about to rent the selected piece of furni for 7 more days:')}</Text>}
+                    <Text bold className="octane-furni-rent-confirm__name">
+                        {offer.name}
+                    </Text>
+                    {!offer.buyout && (
+                        <Text className="octane-furni-rent-confirm__description">
+                            {localizeWithFallback('rent.confirmation.rental.description', 'You are about to rent the selected piece of furni for 7 more days:')}
+                        </Text>
+                    )}
                     <Column gap={1}>
                         {offer.credits > 0 && (
                             <div className="flex items-center gap-1">
@@ -130,7 +138,9 @@ export const FurniRentConfirmView: FC = () => {
                             {localizeWithFallback('generic.cancel', 'Cancel')}
                         </Button>
                         <Button className="octane-furni-rent-confirm__ok" variant="success" onClick={confirm}>
-                            {offer.buyout ? localizeWithFallback('infostand.button.buyout', 'Buy-out') : localizeWithFallback('infostand.button.extend', 'Extend')}
+                            {offer.buyout
+                                ? localizeWithFallback('infostand.button.buyout', 'Buy-out')
+                                : localizeWithFallback('infostand.button.extend', 'Extend')}
                         </Button>
                     </div>
                 </OctaneCardContentView>

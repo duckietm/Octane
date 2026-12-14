@@ -1,13 +1,13 @@
 import { FurnitureType, GetSessionDataManager, IFurnitureData, SelfDonationMessageComposer, SelfDonationResultMessageEvent } from '@octane/renderer';
 import { useMemo, useState } from 'react';
 import { GetConfigurationValue, localizeWithFallback, NotificationAlertType, SendMessageComposer } from '../../api';
+import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { Button, DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../common';
-import { useMessageEvent, useNotificationActions } from '../../hooks';
 import { NumberInput } from '../../common/NumberInput';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
-import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { ToggleButton } from '../../common/ToggleButton';
+import { useMessageEvent, useNotificationActions } from '../../hooks';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldWiredButton, HandheldWiredCard, HandheldWiredEmpty, HandheldWiredField, HandheldWiredPage } from './handheld/HandheldWiredParts';
 
 /** The official tool's range; the server clamps to its own `hotel.selfdonation.max.amount`. */
@@ -73,7 +73,10 @@ export const WiredSelfDonationView = ({ onClose }: WiredSelfDonationViewProps) =
         if (code === RESULT_SUCCESS) {
             simpleAlert(localizeWithFallback('selfdonation.result.success', 'The furni is in your inventory.'), NotificationAlertType.DEFAULT);
         } else if (code === RESULT_NOT_ALLOWED) {
-            simpleAlert(localizeWithFallback('selfdonation.result.not_allowed', 'You are not allowed to use the sandbox donation tool.'), NotificationAlertType.DEFAULT);
+            simpleAlert(
+                localizeWithFallback('selfdonation.result.not_allowed', 'You are not allowed to use the sandbox donation tool.'),
+                NotificationAlertType.DEFAULT
+            );
         } else {
             simpleAlert(localizeWithFallback('selfdonation.result.failed', 'The donation failed.'), NotificationAlertType.DEFAULT);
         }
@@ -93,7 +96,9 @@ export const WiredSelfDonationView = ({ onClose }: WiredSelfDonationViewProps) =
             <HandheldWiredPage
                 aside={
                     <HandheldWiredCard>
-                        <HandheldWiredField label={`${localizeWithFallback('selfdonation.amount', 'Amount')} (${localizeWithFallback('selfdonation.amount.range', '1 to %max%', ['max'], [String(maxAmount)])})`}>
+                        <HandheldWiredField
+                            label={`${localizeWithFallback('selfdonation.amount', 'Amount')} (${localizeWithFallback('selfdonation.amount.range', '1 to %max%', ['max'], [String(maxAmount)])})`}
+                        >
                             <NumberInput
                                 aria-label={localizeWithFallback('octane.wired_tools.amount', 'Amount')}
                                 max={maxAmount}
@@ -155,7 +160,8 @@ export const WiredSelfDonationView = ({ onClose }: WiredSelfDonationViewProps) =
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_MIN_FRAME_SCALE}
+            <OctaneCardView
+                handheldScale={HANDHELD_MIN_FRAME_SCALE}
                 className="octane-wired-menu min-w-[420px] max-w-[420px] max-h-[560px]"
                 theme="primary-slim"
                 uniqueKey="wired-self-donation"
@@ -167,7 +173,15 @@ export const WiredSelfDonationView = ({ onClose }: WiredSelfDonationViewProps) =
                 <OctaneCardContentView className="text-black bg-[#f4efe3] p-3 flex flex-col gap-3" overflow="hidden">
                     <label className="flex items-center gap-2 text-[12px]">
                         <Text bold>{localizeWithFallback('selfdonation.amount', 'Amount')}:</Text>
-                        <NumberInput aria-label={localizeWithFallback('octane.wired_tools.amount', 'Amount')} className="w-[80px] rounded border border-[#b8b2a4] bg-white px-2 py-[2px] text-[12px]" min={1} max={maxAmount} value={amount} onChange={(event) => setAmount(Number.parseInt(event.target.value, 10) || 1)} onBlur={() => setAmount(clampedAmount)} />
+                        <NumberInput
+                            aria-label={localizeWithFallback('octane.wired_tools.amount', 'Amount')}
+                            className="w-[80px] rounded border border-[#b8b2a4] bg-white px-2 py-[2px] text-[12px]"
+                            min={1}
+                            max={maxAmount}
+                            value={amount}
+                            onChange={(event) => setAmount(Number.parseInt(event.target.value, 10) || 1)}
+                            onBlur={() => setAmount(clampedAmount)}
+                        />
                         <Text small>{localizeWithFallback('selfdonation.amount.range', '1 to %max%', ['max'], [String(maxAmount)])}</Text>
                     </label>
                     <label className="flex items-center gap-2 text-[12px]">

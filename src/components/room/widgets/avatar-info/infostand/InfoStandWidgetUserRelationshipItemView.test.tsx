@@ -18,7 +18,10 @@ afterEach(cleanup);
 describe('InfoStandWidgetUserRelationshipsRelationshipItemView', () => {
     it('shows the friend as a link and the others as plain text (AIR)', () => {
         render(
-            <InfoStandWidgetUserRelationshipsRelationshipItemView type={1} relationship={{ randomFriendId: 7, randomFriendName: 'alice', friendCount: 3 } as any} />
+            <InfoStandWidgetUserRelationshipsRelationshipItemView
+                type={1}
+                relationship={{ randomFriendId: 7, randomFriendName: 'alice', friendCount: 3 } as any}
+            />
         );
 
         const link = screen.getByRole('button', { name: 'alice' });
@@ -32,7 +35,10 @@ describe('InfoStandWidgetUserRelationshipsRelationshipItemView', () => {
 
     it('has no others label for a single friend', () => {
         render(
-            <InfoStandWidgetUserRelationshipsRelationshipItemView type={2} relationship={{ randomFriendId: 8, randomFriendName: 'bob', friendCount: 1 } as any} />
+            <InfoStandWidgetUserRelationshipsRelationshipItemView
+                type={2}
+                relationship={{ randomFriendId: 8, randomFriendName: 'bob', friendCount: 1 } as any}
+            />
         );
 
         expect(document.querySelector('.octane-infostand__relationship-others')).toBeNull();

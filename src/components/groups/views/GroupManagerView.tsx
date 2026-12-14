@@ -1,16 +1,16 @@
 import { GroupInformationEvent, GroupSettingsEvent, HabboGroupDeactivatedMessageEvent } from '@octane/renderer';
 import { FC, useState } from 'react';
 import { GroupBadgePart, IGroupData, LocalizeText } from '../../../api';
+import { BaseButton } from '../../../common/BaseButton';
 import { useMessageEvent } from '../../../hooks';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { GroupManagementWindow } from './GroupManagementWindow';
 import { GroupText } from './GroupNativeLayout';
+import { HandheldGroupManagementView } from './handheld/HandheldGroupManagementView';
 import { GroupTabBadgeView } from './tabs/GroupTabBadgeView';
 import { GroupTabColorsView } from './tabs/GroupTabColorsView';
 import { GroupTabIdentityView } from './tabs/GroupTabIdentityView';
 import { GroupTabSettingsView } from './tabs/GroupTabSettingsView';
-import { BaseButton } from '../../../common/BaseButton';
-import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
-import { HandheldGroupManagementView } from './handheld/HandheldGroupManagementView';
 
 const TABS: number[] = [1, 2, 3, 5];
 
@@ -86,8 +86,7 @@ export const GroupManagerView: FC<{}> = (props) => {
         });
     });
 
-    useMessageEvent<HabboGroupDeactivatedMessageEvent>(HabboGroupDeactivatedMessageEvent, (event) =>
-    {
+    useMessageEvent<HabboGroupDeactivatedMessageEvent>(HabboGroupDeactivatedMessageEvent, (event) => {
         if (groupData?.groupId !== event.getParser().groupId) return;
 
         setCloseAction(null);
@@ -137,7 +136,14 @@ export const GroupManagerView: FC<{}> = (props) => {
                             type="button"
                             onClick={() => changeTab(tab)}
                         >
-                            <GroupText blend="multiply" className="is-static" text={LocalizeText(`group.edit.tab.${tab}`)} textStyle="u_button_tab" x={0} y={0} />
+                            <GroupText
+                                blend="multiply"
+                                className="is-static"
+                                text={LocalizeText(`group.edit.tab.${tab}`)}
+                                textStyle="u_button_tab"
+                                x={0}
+                                y={0}
+                            />
                         </BaseButton>
                     ))}
                 </div>

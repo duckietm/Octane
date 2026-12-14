@@ -91,7 +91,16 @@ const ICONS: Record<string, ReactNode> = {
  * actions in the peek's row, and, opened, the infostand panel over every action grouped by what it is for.
  * The actions are handed in by InfoStandWidgetFurniView, which keeps deciding and handling them as on the desktop.
  */
-export const HandheldFurniDrawerView: FC<HandheldFurniDrawerViewProps> = ({ avatarInfo, roomId, ownerText, details, actions, expanded, onExpandedChange, onClose }) => {
+export const HandheldFurniDrawerView: FC<HandheldFurniDrawerViewProps> = ({
+    avatarInfo,
+    roomId,
+    ownerText,
+    details,
+    actions,
+    expanded,
+    onExpandedChange,
+    onClose
+}) => {
     const run = (action: HandheldFurniDrawerAction) => {
         action.run();
 
@@ -100,12 +109,20 @@ export const HandheldFurniDrawerView: FC<HandheldFurniDrawerViewProps> = ({ avat
             if (!expanded) onExpandedChange(true);
 
             // What the action brought up may lie below the fold of the details.
-            if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => document.querySelector(`.octane-handheld-drawer__details ${action.opens}`)?.scrollIntoView?.({ block: 'center' }));
+            if (typeof requestAnimationFrame === 'function')
+                requestAnimationFrame(() => document.querySelector(`.octane-handheld-drawer__details ${action.opens}`)?.scrollIntoView?.({ block: 'center' }));
         }
     };
 
     const button = (action: HandheldFurniDrawerAction) => (
-        <HandheldDrawerAction key={action.id} aria-pressed={action.pressed} data-action={action.id} icon={ICONS[action.id]} tone={action.tone} onClick={() => run(action)}>
+        <HandheldDrawerAction
+            key={action.id}
+            aria-pressed={action.pressed}
+            data-action={action.id}
+            icon={ICONS[action.id]}
+            tone={action.tone}
+            onClick={() => run(action)}
+        >
             {action.label}
         </HandheldDrawerAction>
     );

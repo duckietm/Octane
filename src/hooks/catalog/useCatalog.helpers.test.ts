@@ -370,7 +370,7 @@ describe('findDeepLinkedOffer', () => {
         expect(findDeepLinkedOffer(offers, 500)).toBe(offers[1]);
     });
 
-    it("falls back to the offer whose furni has that offer id, to buy or to rent", async () => {
+    it('falls back to the offer whose furni has that offer id, to buy or to rent', async () => {
         const { findDeepLinkedOffer } = await import('./useCatalog.helpers');
         const offers = [offer(10, 500), offer(11, 600), offer(12, -1, 700)];
 

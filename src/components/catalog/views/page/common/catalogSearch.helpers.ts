@@ -92,7 +92,10 @@ export const findCatalogSearchMatches = (
 const isSearchMatch = (needle: string, furniLines: string[], pageIds: Set<number>, node: ICatalogNode): boolean => {
     if (pageIds.has(node.pageId)) return true;
 
-    const hayStack = [node.pageName, node.localization].join(' ').toLowerCase().replace(/[\s_-]+/g, '');
+    const hayStack = [node.pageName, node.localization]
+        .join(' ')
+        .toLowerCase()
+        .replace(/[\s_-]+/g, '');
 
     return hayStack.includes(needle) || furniLines.some((furniLine) => hayStack.includes(furniLine));
 };

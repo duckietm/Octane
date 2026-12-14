@@ -4,7 +4,19 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FurnitureGiftOpeningView } from './FurnitureGiftOpeningView';
 
-const present = vi.hoisted(() => ({ objectId: 5, classId: -1, itemType: null as string | null, text: 'hi', isOwnerOfFurniture: true, senderName: 'dennis', senderFigure: '', trustedSender: false, placedItemId: -1, openPresent: vi.fn(), onClose: vi.fn() }));
+const present = vi.hoisted(() => ({
+    objectId: 5,
+    classId: -1,
+    itemType: null as string | null,
+    text: 'hi',
+    isOwnerOfFurniture: true,
+    senderName: 'dennis',
+    senderFigure: '',
+    trustedSender: false,
+    placedItemId: -1,
+    openPresent: vi.fn(),
+    onClose: vi.fn()
+}));
 
 vi.mock('../../../../hooks', () => ({
     useFurniturePresentWidget: () => present,

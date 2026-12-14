@@ -2,9 +2,9 @@ import { Dispatch, FC } from 'react';
 import { FaRedo, FaUndo } from 'react-icons/fa';
 import { LocalizeText, localizeWithFallback } from '../../../api';
 import { Base } from '../../../common';
-import { FloorActionMode, FloorplanAction, FloorplanState } from '../state/types';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { FloorActionMode, FloorplanAction, FloorplanState } from '../state/types';
 
 type Props = {
     state: FloorplanState;
@@ -42,7 +42,9 @@ export const FloorplanToolbar: FC<Props> = ({ state, dispatch, canUndo, canRedo,
                         const active = state.brush.action === b.mode && !panMode;
 
                         return (
-                            <Base component={BaseButton} type="button"
+                            <Base
+                                component={BaseButton}
+                                type="button"
                                 key={b.id}
                                 pointer
                                 data-testid={b.id}
@@ -60,11 +62,17 @@ export const FloorplanToolbar: FC<Props> = ({ state, dispatch, canUndo, canRedo,
                 </div>
                 {/* Octane's extra tools, in a row of their own under AIR's five. */}
                 <div className="fp-tools is-extra">
-                    <Base component={BaseButton} type="button"
+                    <Base
+                        component={BaseButton}
+                        type="button"
                         pointer
                         data-testid="tool-select-all"
                         className="fp-tool is-extra"
-                        title={state.brush.action === 'UNSET' ? localizeWithFallback('octane.floorplan_editor.erase_all_tiles', 'Erase all tiles') : localizeWithFallback('octane.floorplan_editor.apply_brush_to_all_tiles', 'Apply brush to all tiles')}
+                        title={
+                            state.brush.action === 'UNSET'
+                                ? localizeWithFallback('octane.floorplan_editor.erase_all_tiles', 'Erase all tiles')
+                                : localizeWithFallback('octane.floorplan_editor.apply_brush_to_all_tiles', 'Apply brush to all tiles')
+                        }
                         onClick={() => {
                             exitPan();
                             dispatch({ type: 'SELECT_ALL' });
@@ -73,14 +81,22 @@ export const FloorplanToolbar: FC<Props> = ({ state, dispatch, canUndo, canRedo,
                     >
                         <span className={`octane-icon ${state.brush.action === 'UNSET' ? 'icon-set-deselect' : 'icon-set-select'}`} />
                     </Base>
-                    <Base component={BaseButton} type="button"
+                    <Base
+                        component={BaseButton}
+                        type="button"
                         pointer
                         data-testid="tool-square-select"
                         data-active={state.squareSelect && !panMode ? 'true' : 'false'}
                         title={
                             state.squareSelect && !panMode
-                                ? localizeWithFallback('octane.floorplan_editor.rectangular_selection_mode_active_drag_on', 'Rectangular selection mode active — drag on the canvas to apply the brush')
-                                : localizeWithFallback('octane.floorplan_editor.rectangular_selection_apply_the_brush_to', 'Rectangular selection — apply the brush to all tiles in an area')
+                                ? localizeWithFallback(
+                                      'octane.floorplan_editor.rectangular_selection_mode_active_drag_on',
+                                      'Rectangular selection mode active — drag on the canvas to apply the brush'
+                                  )
+                                : localizeWithFallback(
+                                      'octane.floorplan_editor.rectangular_selection_apply_the_brush_to',
+                                      'Rectangular selection — apply the brush to all tiles in an area'
+                                  )
                         }
                         className={`fp-tool is-extra ${state.squareSelect && !panMode ? 'is-active' : ''}`}
                         onClick={() => {
@@ -91,11 +107,17 @@ export const FloorplanToolbar: FC<Props> = ({ state, dispatch, canUndo, canRedo,
                         <span className="octane-icon icon-set-squaresselect" />
                     </Base>
                     {setPanMode && (
-                        <Base component={BaseButton} type="button"
+                        <Base
+                            component={BaseButton}
+                            type="button"
                             pointer
                             data-testid="tool-pan"
                             data-active={panMode ? 'true' : 'false'}
-                            title={panMode ? localizeWithFallback('octane.floorplan_editor.hand_mode_active_drag_to_pan', 'Hand mode active — drag to pan the view') : localizeWithFallback('octane.floorplan_editor.hand_mode_drag_to_pan_the', 'Hand mode — drag to pan the view')}
+                            title={
+                                panMode
+                                    ? localizeWithFallback('octane.floorplan_editor.hand_mode_active_drag_to_pan', 'Hand mode active — drag to pan the view')
+                                    : localizeWithFallback('octane.floorplan_editor.hand_mode_drag_to_pan_the', 'Hand mode — drag to pan the view')
+                            }
                             className={`fp-tool is-extra is-gap ${panMode ? 'is-active' : ''}`}
                             onClick={() => setPanMode(!panMode)}
                         >
@@ -104,7 +126,9 @@ export const FloorplanToolbar: FC<Props> = ({ state, dispatch, canUndo, canRedo,
                     )}
                     {(onUndo || onRedo) && (
                         <>
-                            <Base component={BaseButton} type="button"
+                            <Base
+                                component={BaseButton}
+                                type="button"
                                 pointer={Boolean(canUndo)}
                                 data-testid="tool-undo"
                                 title={localizeWithFallback('octane.floorplan_editor.undo_ctrl_z', 'Undo (Ctrl+Z)')}
@@ -113,7 +137,9 @@ export const FloorplanToolbar: FC<Props> = ({ state, dispatch, canUndo, canRedo,
                             >
                                 <FaUndo size={16} />
                             </Base>
-                            <Base component={BaseButton} type="button"
+                            <Base
+                                component={BaseButton}
+                                type="button"
                                 pointer={Boolean(canRedo)}
                                 data-testid="tool-redo"
                                 title={localizeWithFallback('octane.floorplan_editor.redo_ctrl_shift_z', 'Redo (Ctrl+Shift+Z)')}

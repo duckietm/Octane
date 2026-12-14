@@ -29,18 +29,11 @@ export const SOUNDBOARD_CATALOG_NO_ANSWER_CODE = -1;
 export interface SoundboardCatalogValidation {
     valid: boolean;
     errors: Partial<
-        Record<
-            'name' | 'url' | 'minRank' | 'cooldownSeconds',
-            'invalid_name' | 'invalid_url' | 'unknown_classname' | 'invalid_rank' | 'invalid_cooldown'
-        >
+        Record<'name' | 'url' | 'minRank' | 'cooldownSeconds', 'invalid_name' | 'invalid_url' | 'unknown_classname' | 'invalid_rank' | 'invalid_cooldown'>
     >;
 }
 
-export const filterCatalogSounds = <T extends SoundboardCatalogSoundLike>(
-    sounds: T[],
-    query: string,
-    filter: SoundboardCatalogFilter
-): T[] => {
+export const filterCatalogSounds = <T extends SoundboardCatalogSoundLike>(sounds: T[], query: string, filter: SoundboardCatalogFilter): T[] => {
     const normalizedQuery = query.trim().toLocaleLowerCase();
 
     return sounds.filter((sound) => {

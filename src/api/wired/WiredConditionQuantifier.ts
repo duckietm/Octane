@@ -25,11 +25,11 @@ export const wiredQuantifierLabelKey = (quantifierType: number, isInvert: boolea
     `wiredfurni.params.quantifier.${FAMILIES[quantifierType] ?? ''}${isInvert ? '.neg.' : '.'}${value}`;
 
 /** The 0 / 1 code a stored or sent quantifier stands for: anything but 1 is "all". */
-export const normalizeWiredQuantifier = (value: number | null | undefined): number => (value === WIRED_QUANTIFIER_ANY ? WIRED_QUANTIFIER_ANY : WIRED_QUANTIFIER_ALL);
+export const normalizeWiredQuantifier = (value: number | null | undefined): number =>
+    value === WIRED_QUANTIFIER_ANY ? WIRED_QUANTIFIER_ANY : WIRED_QUANTIFIER_ALL;
 
 /**
  * The quantifier a condition save sends in its slot: the one the quantifier section last set, else the one the
  * definition came with, so a box whose section was never touched keeps its choice.
  */
-export const resolveWiredQuantifier = (edited: number | null | undefined, sent: number | null | undefined): number =>
-    normalizeWiredQuantifier(edited ?? sent);
+export const resolveWiredQuantifier = (edited: number | null | undefined, sent: number | null | undefined): number => normalizeWiredQuantifier(edited ?? sent);

@@ -20,11 +20,11 @@ import { ClassicScrollAreaView, LayoutAvatarImageView } from '../../../../common
 import { BaseButton } from '../../../../common/BaseButton';
 import { Hint } from '../../../../common/Tooltip';
 import { useHelp, useMessageEvent } from '../../../../hooks';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { flatText, GroupText } from '../GroupNativeLayout';
 import { forumMessageLook, MESSAGE_DELETED_BY_STAFF, MESSAGE_HIDDEN_BY_ADMIN, MESSAGE_VISIBLE, newForumMessageIds } from './forumMessageLook';
 import { FORUM_PAGE_SIZE, FORUM_SURFACE, ForumButton, ForumPager, forumAge, forumQuote, stripTags } from './GroupForumLayout';
 import { forumPermissionText } from './GroupForumThreadListView';
-import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldGroupForumThreadView } from './HandheldGroupForumThreadView';
 
 const ITEM_WIDTH = 515;

@@ -117,8 +117,7 @@ export const getNextLimitedRareMode = (appearsInSeconds: number, pageId: number)
 };
 
 /** Seconds left of a countdown received `receivedAt` (ms) with `seconds` to go. */
-export const getSecondsLeft = (seconds: number, receivedAt: number, now: number): number =>
-    Math.max(0, seconds - Math.floor((now - receivedAt) / 1000));
+export const getSecondsLeft = (seconds: number, receivedAt: number, now: number): number => Math.max(0, seconds - Math.floor((now - receivedAt) / 1000));
 
 /** The days:hours:minutes:seconds of the countdown widgets. */
 export const getCountdownParts = (seconds: number) => ({

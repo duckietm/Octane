@@ -2,17 +2,17 @@ import { CreateLinkEvent } from '@octane/renderer';
 import { FC, ReactNode, useEffect, useState } from 'react';
 import { GetConfigurationValue, localizeWithFallback } from '../../../api';
 import {
-    campaignizeAssetUri,
     COMMUNITY_GOAL_METER_BUILDUP_MS,
     COMMUNITY_GOAL_METER_DELAY_MS,
+    campaignizeAssetUri,
     getCommunityGoalNeedleFrame,
     getCommunityGoalVsNeedleFrame,
     isCommunityGoalLevelLit
 } from '../../../api/hotel-view/LandingViewWidgets';
 import { GetCommunityGoalNeedleUrl } from '../../../assets/images/hotelview/community-goal';
 import { BaseButton } from '../../../common/BaseButton';
-import { useCommunityGoalProgress } from '../../../hooks';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { useCommunityGoalProgress } from '../../../hooks';
 
 export type CommunityGoalWidgetMode = 'goal' | 'vs' | 'vsvote';
 
@@ -29,14 +29,14 @@ const METER_LEVELS = [0, 1, 2, 3];
  * for 1 s; the vs meter leans to the leading side; the voting variant shows two vote buttons until
  * the player contributed or voted.
  */
-export const HotelViewCommunityGoalWidget: FC<{ mode: CommunityGoalWidgetMode; fallback: ReactNode; title: string; body: string; link: string; onLink: (link: string) => void }> = ({
-    mode,
-    fallback,
-    title,
-    body,
-    link,
-    onLink
-}) => {
+export const HotelViewCommunityGoalWidget: FC<{
+    mode: CommunityGoalWidgetMode;
+    fallback: ReactNode;
+    title: string;
+    body: string;
+    link: string;
+    onLink: (link: string) => void;
+}> = ({ mode, fallback, title, body, link, onLink }) => {
     const { goal = null, receivedAt = 0, voted = false, vote = null } = useCommunityGoalProgress();
     const [buildup, setBuildup] = useState(mode === 'goal' ? 0 : 1);
     const imageLibraryUrl = GetConfigurationValue<string>('image.library.url', '');
@@ -90,7 +90,11 @@ export const HotelViewCommunityGoalWidget: FC<{ mode: CommunityGoalWidgetMode; f
                             className="hotelview-widget-button"
                             onClick={() => (catalogTarget ? CreateLinkEvent(`catalog/open/${catalogTarget}`) : link && onLink(link))}
                         >
-                            {goalText('landing.view.community_catalog_button.text', code, localizeWithFallback('landing.view.community.button', 'Let\'s get started!'))}
+                            {goalText(
+                                'landing.view.community_catalog_button.text',
+                                code,
+                                localizeWithFallback('landing.view.community.button', "Let's get started!")
+                            )}
                         </BaseButton>
                     )}
                     {showVotes && vote && (

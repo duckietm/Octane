@@ -48,8 +48,8 @@ export const getWiredChestInfostandData = (category: number, stuffData: IChestSt
 
     return {
         countText: isFurni
-            ? localizeWithFallback('infostand.chest_contents.furni', `Furni in the chest: ${ amount }`, ['amount'], [amount])
-            : localizeWithFallback('infostand.chest_contents.coin', `Credits in the chest: ${ amount }`, ['amount'], [amount]),
+            ? localizeWithFallback('infostand.chest_contents.furni', `Furni in the chest: ${amount}`, ['amount'], [amount])
+            : localizeWithFallback('infostand.chest_contents.coin', `Credits in the chest: ${amount}`, ['amount'], [amount]),
         chestName: stuffData.chestName ?? '',
         wiredEnabled,
         locked: wiredEnabled && stuffData.getValue('locked') === '1'

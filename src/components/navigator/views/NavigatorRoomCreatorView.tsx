@@ -1,6 +1,6 @@
 import { CreateFlatMessageComposer } from '@octane/renderer';
 import { FC, useMemo, useRef, useState } from 'react';
-import { CreateLinkEvent, GetConfigurationValue, IRoomModel, LocalizeText, SendMessageComposer } from '../../../api';
+import { CreateLinkEvent, GetConfigurationValue, GetRenamedSwitch, IRoomModel, LocalizeText, SendMessageComposer } from '../../../api';
 import dropmenuArrow from '../../../assets/images/habbo-skin/slices/dropmenu-default-arrow.png';
 import vipIconBig from '../../../assets/images/navigator/air/icon-vip-big.png';
 import vipIconSmall from '../../../assets/images/navigator/air/icon-vip-small.png';
@@ -8,14 +8,14 @@ import popupArrowDown from '../../../assets/images/navigator/air/popup-arrow-dow
 import tileIconBlack from '../../../assets/images/navigator/air/tile-icon-black.png';
 import tileIconWhite from '../../../assets/images/navigator/air/tile-icon-white.png';
 import { DraggableWindow } from '../../../common';
-import { useNavigatorData, useNavigatorUiStore, useRoomCreateLimitAlert, useUserDataSnapshot, useUserPermissions } from '../../../hooks';
-import { useRoomCreatorStore } from './navigatorRoomCreatorStore';
 import { BaseButton } from '../../../common/BaseButton';
 import { ListSelect } from '../../../common/ListSelect';
-import { ToggleButton } from '../../../common/ToggleButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { ToggleButton } from '../../../common/ToggleButton';
+import { useNavigatorData, useNavigatorUiStore, useRoomCreateLimitAlert, useUserDataSnapshot, useUserPermissions } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldRoomCreatorView } from './HandheldRoomCreatorView';
+import { useRoomCreatorStore } from './navigatorRoomCreatorStore';
 
 const AIR_TRADE_KEYS = ['navigator.roomsettings.trade_not_allowed', 'navigator.roomsettings.trade_not_with_Controller', 'navigator.roomsettings.trade_allowed'];
 
@@ -79,7 +79,7 @@ export const NavigatorRoomCreatorView: FC = () => {
     const isCreating = useRoomCreatorStore((state) => state.isCreating);
     const isHandheld = useIsHandheld();
 
-    const hcDisabled = GetConfigurationValue<boolean>('hc.disabled', false);
+    const hcDisabled = !GetRenamedSwitch('hc.enabled', 'hc.disabled');
     const effectiveClubLevel = hcDisabled ? 2 : clubLevel;
 
     useRoomCreateLimitAlert(effectiveClubLevel >= 2, () => useRoomCreatorStore.getState().endCreate());

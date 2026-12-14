@@ -21,7 +21,18 @@ describe('HelpBubbles', () => {
     });
 
     it('has an element for every key the server sends', () => {
-        for (const key of ['BOTTOM_BAR_RECEPTION', 'BOTTOM_BAR_NAVIGATOR', 'CHAT_INPUT', 'CHAT_HISTORY_BUTTON', 'MEMENU_CLOTHES', 'BOTTOM_BAR_CATALOGUE', 'CREDITS_BUTTON', 'DUCKETS_BUTTON', 'DIAMONDS_BUTTON', 'FRIENDS_BAR_ALL_FRIENDS']) {
+        for (const key of [
+            'BOTTOM_BAR_RECEPTION',
+            'BOTTOM_BAR_NAVIGATOR',
+            'CHAT_INPUT',
+            'CHAT_HISTORY_BUTTON',
+            'MEMENU_CLOTHES',
+            'BOTTOM_BAR_CATALOGUE',
+            'CREDITS_BUTTON',
+            'DUCKETS_BUTTON',
+            'DIAMONDS_BUTTON',
+            'FRIENDS_BAR_ALL_FRIENDS'
+        ]) {
             expect(HELP_BUBBLE_ANCHORS[HELP_BUBBLE_ICON_ENUM[key]]?.length).toBeGreaterThan(0);
         }
     });
@@ -46,7 +57,13 @@ describe('HelpBubbles', () => {
 });
 
 describe('NuxGifts', () => {
-    const option = { thumbnailUrl: 'nux/cat.png', products: [{ itemName: 'pet0', extraInfo: null }, { itemName: 'food', extraInfo: 'nux.gift.cat' }] };
+    const option = {
+        thumbnailUrl: 'nux/cat.png',
+        products: [
+            { itemName: 'pet0', extraInfo: null },
+            { itemName: 'food', extraInfo: 'nux.gift.cat' }
+        ]
+    };
 
     it('names and pictures an option', () => {
         expect(decodeNuxGiftSeparator('%20+%20')).toBe(' + ');

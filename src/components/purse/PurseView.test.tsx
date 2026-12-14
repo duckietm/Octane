@@ -247,7 +247,10 @@ describe('PurseView in the phone layout', () => {
 
         const { container } = render(<PurseView />);
 
-        expect(Array.from(container.querySelectorAll('.octane-handheld-purse__balance')).map((balance) => balance.getAttribute('data-currency'))).toEqual(['-1', '5']);
+        expect(Array.from(container.querySelectorAll('.octane-handheld-purse__balance')).map((balance) => balance.getAttribute('data-currency'))).toEqual([
+            '-1',
+            '5'
+        ]);
     });
 
     it('unfolds the desktop purse actions from the arrow, with the same links', async () => {
@@ -267,7 +270,14 @@ describe('PurseView in the phone layout', () => {
         fireEvent.click(screen.getByRole('menuitem', { name: 'Other settings' }));
 
         expect(mocks.openUrl).toHaveBeenCalledWith('/shop');
-        expect(mocks.links).toEqual(['catalog/open/ducket_info', 'catalog/open/loyalty_info', 'habboUI/open/hccenter', 'habboUI/open/vault', 'help/show', 'user-settings/show/other']);
+        expect(mocks.links).toEqual([
+            'catalog/open/ducket_info',
+            'catalog/open/loyalty_info',
+            'habboUI/open/hccenter',
+            'habboUI/open/vault',
+            'help/show',
+            'user-settings/show/other'
+        ]);
         expect(screen.getByRole('button', { name: 'Log out' })).toBeInTheDocument();
 
         fireEvent.click(screen.getByRole('button', { name: 'Show less' }));

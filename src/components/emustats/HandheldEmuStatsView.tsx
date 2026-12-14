@@ -1,8 +1,8 @@
 import { FC, ReactNode } from 'react';
 import { EmuStatsRoomRow, EmuStatsSnapshot, EmuStatsUserRow, EmuStatsWiredRow, EmuStatsWiredTopRoomRow, localizeWithFallback } from '../../api';
 import { DraggableWindow } from '../../common/draggable-window/DraggableWindow';
-import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 import { HandheldPageButton } from '../../common/handheld/HandheldPageParts';
+import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 
 export type HandheldEmuStatsSection = 'overview' | 'system' | 'wiredInsights' | 'users' | 'rooms' | 'wired';
@@ -53,7 +53,19 @@ const StatPair: FC<{ label: string; value: string; tone?: Tone }> = ({ label, va
 const nothingText = () => localizeWithFallback('octane.emustats.nothing_to_show_right_now', 'Nothing to show right now.');
 
 /** A table of the desktop as a list of cards: the row's name on top, every other column as a "label value" line. */
-const StatCards = <T,>({ rows, title, fields, rowKey, testId }: { rows: T[]; title: (row: T) => string; fields: StatField<T>[]; rowKey: (row: T) => string; testId: string }) => {
+const StatCards = <T,>({
+    rows,
+    title,
+    fields,
+    rowKey,
+    testId
+}: {
+    rows: T[];
+    title: (row: T) => string;
+    fields: StatField<T>[];
+    rowKey: (row: T) => string;
+    testId: string;
+}) => {
     if (!rows.length) return <div className="octane-handheld-staff__empty">{nothingText()}</div>;
 
     return (
@@ -95,7 +107,10 @@ export const HandheldEmuStatsView: FC<HandheldEmuStatsViewProps> = (props) => {
                         <section className="octane-handheld-staff__card is-panel">
                             <div className="octane-handheld-staff__card-title">{localizeWithFallback('octane.emustats.wired_pressure', 'Wired Pressure')}</div>
                             <p className="octane-handheld-staff__card-hint">
-                                {localizeWithFallback('octane.emustats.live_summary_of_tick_load_delayed', 'Live summary of tick load, delayed actions and heavy rooms.')}
+                                {localizeWithFallback(
+                                    'octane.emustats.live_summary_of_tick_load_delayed',
+                                    'Live summary of tick load, delayed actions and heavy rooms.'
+                                )}
                             </p>
                             <div className="octane-handheld-staff__pairs">
                                 <StatPair label="Tickables" value={format.compact(overview.wiredTickables)} />
@@ -209,7 +224,11 @@ export const HandheldEmuStatsView: FC<HandheldEmuStatsViewProps> = (props) => {
                             <span className="octane-handheld-staff__strip-hint">{operator}</span>
                         </div>
                         {overview && (
-                            <span className="octane-handheld-staff-stats__status" data-status={overview.guiStatus.toLowerCase().replace(/\s+/g, '-')} role="status">
+                            <span
+                                className="octane-handheld-staff-stats__status"
+                                data-status={overview.guiStatus.toLowerCase().replace(/\s+/g, '-')}
+                                role="status"
+                            >
                                 {overview.guiStatus}
                             </span>
                         )}
@@ -221,7 +240,9 @@ export const HandheldEmuStatsView: FC<HandheldEmuStatsViewProps> = (props) => {
                             </div>
                         )}
                         {isLoading && !snapshot && (
-                            <div className="octane-handheld-staff__empty">{localizeWithFallback('octane.emustats.loading_emulator_stats', 'Loading emulator stats...')}</div>
+                            <div className="octane-handheld-staff__empty">
+                                {localizeWithFallback('octane.emustats.loading_emulator_stats', 'Loading emulator stats...')}
+                            </div>
                         )}
                         {!isLoading && !snapshot && !error && (
                             <div className="octane-handheld-staff__empty">

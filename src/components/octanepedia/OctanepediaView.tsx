@@ -1,15 +1,23 @@
 import { AddLinkEventTracker, ILinkEventTracker, OctaneLogger, RemoveLinkEventTracker } from '@octane/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
-import { getActiveTextLocale, GetConfigurationValue, GetOptionalConfigurationValue, habboPageCandidates, OpenUrl, resolveHabboPageUrl, SanitizePageHtml } from '../../api';
+import {
+    GetConfigurationValue,
+    GetOptionalConfigurationValue,
+    getActiveTextLocale,
+    habboPageCandidates,
+    OpenUrl,
+    resolveHabboPageUrl,
+    SanitizePageHtml
+} from '../../api';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
 import '../../css/octanepedia/OctanepediaAirText.css';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { getClickedAnchor } from './getClickedAnchor';
-import { fetchHabboPage } from './fetchHabboPage';
-import { createLatestRequest } from './latestRequest';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { fetchHabboPage } from './fetchHabboPage';
+import { getClickedAnchor } from './getClickedAnchor';
 import { HandheldOctanepediaView } from './HandheldOctanepediaView';
+import { createLatestRequest } from './latestRequest';
 
 const NEW_LINE_REGEX = /\n\r|\n|\r/gm;
 /** Help pages shipped in the client's own public folder. */
@@ -128,10 +136,13 @@ export const OctanepediaView: FC<{}> = (props) => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} uniqueKey="octanepedia"
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                uniqueKey="octanepedia"
                 className="octanepedia w-[450px] h-[400px] max-w-[90vw] max-h-[85vh]"
                 style={dimensions ? { width: dimensions.width, height: dimensions.height } : {}}
-                theme="primary-slim">
+                theme="primary-slim"
+            >
                 <OctaneCardHeaderView headerText={header} onCloseClick={() => setContent(null)} />
                 <OctaneCardContentView>
                     <div ref={elementRef} className="octanepedia__page text-black size-full" dangerouslySetInnerHTML={{ __html: content }} />

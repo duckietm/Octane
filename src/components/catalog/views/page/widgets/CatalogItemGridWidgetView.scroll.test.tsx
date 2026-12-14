@@ -24,7 +24,10 @@ vi.mock('../../../CatalogAdminContext', () => ({ useCatalogAdmin: () => ({ admin
 vi.mock('../common/CatalogOfferTileView', () => ({ CatalogOfferTileView: ({ offer }: any) => <div data-testid={`tile-${offer.offerId}`} /> }));
 
 const makeOffers = (count: number) =>
-    Array.from({ length: count }, (_, offerId) => ({ offerId, priceInCredits: 10, priceInActivityPoints: 0, product: {}, localizationId: `offer_${offerId}`, clubLevel: 0 }) as any);
+    Array.from(
+        { length: count },
+        (_, offerId) => ({ offerId, priceInCredits: 10, priceInActivityPoints: 0, product: {}, localizationId: `offer_${offerId}`, clubLevel: 0 }) as any
+    );
 
 const viewportOf = (container: HTMLElement) => container.querySelector('.octane-classic-scroll-area-viewport') as HTMLElement;
 

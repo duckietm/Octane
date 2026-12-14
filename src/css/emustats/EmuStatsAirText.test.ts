@@ -21,6 +21,8 @@ describe('emulator stats text (AIR conventions)', () => {
     });
 
     it('draws Refresh as the grey button_thick with black text', () => {
-        expect(css).toMatch(/\.octane-emustats__refresh-button \{[^}]*border-image-source: var\(--habbo-skin-shiny-thick\);[^}]*color: #000000;[^}]*font-size: 12px;[^}]*font-weight: 700/);
+        expect(css).toMatch(
+            /\.octane-emustats__refresh-button \{[^}]*border-image-source: var\(--habbo-skin-shiny-thick\);[^}]*color: #000000;[^}]*font-size: 12px;[^}]*font-weight: 700/
+        );
     });
 });

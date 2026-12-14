@@ -1,17 +1,17 @@
 import { FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
-import { useWired } from '../../../../hooks';
-import { WiredSourcesSelector } from '../WiredSourcesSelector';
-import { getCustomVariableItemId } from '../WiredVariablePickerData';
-import { variableTokenFromId, WIRED_FIXED_HOLDER_SOURCE, WiredValueOrVariableField } from '../WiredValueOrVariableField';
-import { toWiredVariableIdOnTarget } from '../WiredVariableIds';
-import { WiredActionBaseView } from './WiredActionBaseView';
 import { Checkbox } from '../../../../common/Checkbox';
-import { Radio } from '../../../../common/Radio';
-import { Select } from '../../../../common/Select';
 import { CollapsibleSection } from '../../../../common/CollapsibleSection';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
+import { Select } from '../../../../common/Select';
+import { useWired } from '../../../../hooks';
+import { WiredSourcesSelector } from '../WiredSourcesSelector';
+import { variableTokenFromId, WIRED_FIXED_HOLDER_SOURCE, WiredValueOrVariableField } from '../WiredValueOrVariableField';
+import { toWiredVariableIdOnTarget } from '../WiredVariableIds';
+import { getCustomVariableItemId } from '../WiredVariablePickerData';
+import { WiredActionBaseView } from './WiredActionBaseView';
 
 export const CHEST_REWARD_MODE_AMOUNT = 0;
 export const CHEST_REWARD_MODE_EVERYTHING = 1;
@@ -20,7 +20,8 @@ export const CHEST_POPUP_MAX_LINES = 3;
 const GLOBAL_TARGET = -10;
 const CONTEXT_TARGET = -20;
 
-export const normalizeChestPopup = (text: string) => (text ?? '').replace(/\r/g, '').split('\n').slice(0, CHEST_POPUP_MAX_LINES).join('\n').slice(0, CHEST_POPUP_MAX_LENGTH);
+export const normalizeChestPopup = (text: string) =>
+    (text ?? '').replace(/\r/g, '').split('\n').slice(0, CHEST_POPUP_MAX_LINES).join('\n').slice(0, CHEST_POPUP_MAX_LENGTH);
 
 interface ChestRewardExtra {
     /** The collapsed section's title key and fallback. */
@@ -43,13 +44,13 @@ interface ChestRewardExtra {
  * rewarded users.
  */
 export const WiredActionChestRewardBaseView: FC<{ extra: ChestRewardExtra }> = ({ extra }) => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null, setVariableIds = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setSourceTypes',
-        'setVariableIds'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setSourceTypes = null,
+        setVariableIds = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setSourceTypes', 'setVariableIds');
     const [mode, setMode] = useState(CHEST_REWARD_MODE_AMOUNT);
     const [amount, setAmount] = useState('1');
     const [isVariable, setIsVariable] = useState(false);
@@ -112,7 +113,14 @@ export const WiredActionChestRewardBaseView: FC<{ extra: ChestRewardExtra }> = (
                     {[CHEST_REWARD_MODE_AMOUNT, CHEST_REWARD_MODE_EVERYTHING].map((value) => (
                         <label key={value} className="flex items-center gap-1">
                             <Radio name="chestRewardMode" checked={mode === value} onCheckedChange={() => setMode(value)} />
-                            <Text>{localizeWithFallback(`wiredfurni.params.rewarding_mode.${value}`, value === 0 ? localizeWithFallback('octane.wired.give_a_specific_amount', 'Give a specific amount') : localizeWithFallback('octane.wired.give_everything', 'Give everything'))}</Text>
+                            <Text>
+                                {localizeWithFallback(
+                                    `wiredfurni.params.rewarding_mode.${value}`,
+                                    value === 0
+                                        ? localizeWithFallback('octane.wired.give_a_specific_amount', 'Give a specific amount')
+                                        : localizeWithFallback('octane.wired.give_everything', 'Give everything')
+                                )}
+                            </Text>
                         </label>
                     ))}
                 </div>
@@ -156,7 +164,12 @@ export const WiredActionChestRewardBaseView: FC<{ extra: ChestRewardExtra }> = (
                 <CollapsibleSection title={<Text bold>{localizeWithFallback(extra.titleKey, extra.title)}</Text>}>
                     <fieldset className="flex flex-col gap-1 pt-1" disabled={extraDisabled}>
                         {extra.dropdown ? (
-                            <Select aria-label={localizeWithFallback('octane.wired.chest_extra', 'chest extra')} className="form-select form-select-sm" value={extraValue} onChange={(event) => setExtraValue(Number(event.target.value))}>
+                            <Select
+                                aria-label={localizeWithFallback('octane.wired.chest_extra', 'chest extra')}
+                                className="form-select form-select-sm"
+                                value={extraValue}
+                                onChange={(event) => setExtraValue(Number(event.target.value))}
+                            >
                                 {extra.options.map((option) => (
                                     <option key={option.value} value={option.value}>
                                         {localizeWithFallback(option.key, option.label)}

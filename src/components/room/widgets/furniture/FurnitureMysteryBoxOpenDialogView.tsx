@@ -10,8 +10,8 @@ import { Button, Flex, OctaneCardContentView, OctaneCardHeaderView, OctaneCardVi
 import { LayoutPrizeProductImageView } from '../../../../common/layout/LayoutPrizeProductImageView';
 import { useMessageEvent, useUserDataSnapshot } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsBAir.css';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldMysteryBoxView } from './handheld/HandheldMysteryBoxView';
 
@@ -77,17 +77,27 @@ export const FurnitureMysteryBoxOpenDialogView: FC<FurnitureMysteryBoxOpenDialog
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} className="octane-mysterybox-dialog octane-furni-mysterybox" theme="primary-slim">
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+                className="octane-mysterybox-dialog octane-furni-mysterybox"
+                theme="primary-slim"
+            >
                 <OctaneCardHeaderView
                     headerText={
-                        mode === ViewMode.WAITING ? LocalizeText(`mysterybox.dialog.${isOwner ? 'owner' : 'other'}.title`) : LocalizeText('mysterybox.reward.title')
+                        mode === ViewMode.WAITING
+                            ? LocalizeText(`mysterybox.dialog.${isOwner ? 'owner' : 'other'}.title`)
+                            : LocalizeText('mysterybox.reward.title')
                     }
                     onCloseClick={close}
                 />
                 <OctaneCardContentView>
                     {mode === ViewMode.WAITING && (
                         <>
-                            <Text className="octane-furni-mysterybox__subtitle" variant="black"> {LocalizeText(`mysterybox.dialog.${isOwner ? 'owner' : 'other'}.subtitle`)} </Text>
+                            <Text className="octane-furni-mysterybox__subtitle" variant="black">
+                                {' '}
+                                {LocalizeText(`mysterybox.dialog.${isOwner ? 'owner' : 'other'}.subtitle`)}{' '}
+                            </Text>
                             <Text> {LocalizeText(`mysterybox.dialog.${isOwner ? 'owner' : 'other'}.description`)} </Text>
                             <Text> {LocalizeText(`mysterybox.dialog.${isOwner ? 'owner' : 'other'}.waiting`)}</Text>
                             <Button className="mt-auto" variant="danger" onClick={close}>

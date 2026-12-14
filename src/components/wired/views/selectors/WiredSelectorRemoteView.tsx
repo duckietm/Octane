@@ -1,11 +1,11 @@
 import { FC, useCallback, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
-import { useWired } from '../../../../hooks';
-import { WiredSelectorBaseView } from './WiredSelectorBaseView';
-import { Radio } from '../../../../common/Radio';
 import { NumberInput } from '../../../../common/NumberInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
+import { useWired } from '../../../../hooks';
+import { WiredSelectorBaseView } from './WiredSelectorBaseView';
 
 const MAX_PICK_COUNT = 20;
 
@@ -33,9 +33,20 @@ export const WiredSelectorRemoteView: FC<{}> = () => {
 
     return (
         <NativeTextTree>
-            <WiredSelectorBaseView hasSpecialInput={true} requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_BY_ID} save={save} hideDelay={true} cardStyle={{ width: 400 }}>
+            <WiredSelectorBaseView
+                hasSpecialInput={true}
+                requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_BY_ID}
+                save={save}
+                hideDelay={true}
+                cardStyle={{ width: 400 }}
+            >
                 <div className="flex flex-col gap-2">
-                    <Text small>{localizeWithFallback('wiredfurni.params.remote_selection.info', 'Pick selector boxes of other stacks; their selections are used here.')}</Text>
+                    <Text small>
+                        {localizeWithFallback(
+                            'wiredfurni.params.remote_selection.info',
+                            'Pick selector boxes of other stacks; their selections are used here.'
+                        )}
+                    </Text>
 
                     <Text bold>{localizeWithFallback('wiredfurni.params.remote_selection.type', 'Selection type')}</Text>
                     {[false, true].map((value) => (
@@ -47,9 +58,15 @@ export const WiredSelectorRemoteView: FC<{}> = () => {
 
                     <label className="flex items-center gap-2">
                         <Text>{localizeWithFallback('wiredfurni.params.remote_selection.filter', 'Use this many of the picked, at random (0 = all)')}</Text>
-                        <NumberInput className="form-control form-control-sm" style={{ width: 64 }} min={0} max={MAX_PICK_COUNT} value={pickCount} onChange={(event) => setPickCount(Math.max(0, Math.min(MAX_PICK_COUNT, parseInt(event.target.value, 10) || 0)))} />
+                        <NumberInput
+                            className="form-control form-control-sm"
+                            style={{ width: 64 }}
+                            min={0}
+                            max={MAX_PICK_COUNT}
+                            value={pickCount}
+                            onChange={(event) => setPickCount(Math.max(0, Math.min(MAX_PICK_COUNT, parseInt(event.target.value, 10) || 0)))}
+                        />
                     </label>
-
                 </div>
             </WiredSelectorBaseView>
         </NativeTextTree>

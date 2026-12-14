@@ -5,8 +5,11 @@ import contextVariableIcon from '../../../../assets/images/wired/var/icon_source
 import furniVariableIcon from '../../../../assets/images/wired/var/icon_source_furni.png';
 import userVariableIcon from '../../../../assets/images/wired/var/icon_source_user.png';
 import { Button, Text } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { CLICKED_USER_SOURCE, FURNI_SOURCES, sortWiredSourceOptions, USER_SOURCES, useAvailableUserSources } from '../WiredSourcesSelector';
+import { fromWiredVariableId, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
 import { WiredVariablePicker } from '../WiredVariablePicker';
 import {
     buildWiredVariablePickerEntries,
@@ -14,11 +17,8 @@ import {
     flattenWiredVariablePickerEntries,
     normalizeVariableTokenFromWire
 } from '../WiredVariablePickerData';
-import { fromWiredVariableId, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
 import { WiredActionBaseView } from './WiredActionBaseView';
 import { WiredActionDelaySection } from './WiredActionDelaySection';
-import { BaseButton } from '../../../../common/BaseButton';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 type VariableTargetType = 'user' | 'furni' | 'context';
 
@@ -68,22 +68,12 @@ export const WiredActionRemoveVariableView: FC<{}> = () => {
         setStringParam = null,
         setSourceTypes = null,
         setVariableIds = null
-    } = useWired(
-        'trigger',
-        'furniIds',
-        'actionDelay',
-        'setActionDelay',
-        'setIntParams',
-        'setFurniIds',
-        'setStringParam',
-        'setSourceTypes',
-        'setVariableIds'
-    );
-    const { userVariableDefinitions = [], furniVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools(
-        'userVariableDefinitions',
-        'furniVariableDefinitions',
-        'contextVariableDefinitions'
-    );
+    } = useWired('trigger', 'furniIds', 'actionDelay', 'setActionDelay', 'setIntParams', 'setFurniIds', 'setStringParam', 'setSourceTypes', 'setVariableIds');
+    const {
+        userVariableDefinitions = [],
+        furniVariableDefinitions = [],
+        contextVariableDefinitions = []
+    } = useWiredTools('userVariableDefinitions', 'furniVariableDefinitions', 'contextVariableDefinitions');
     const [selectedTargetType, setSelectedTargetType] = useState<VariableTargetType>('user');
     const [selectedVariableToken, setSelectedVariableToken] = useState('');
     const [userSource, setUserSource] = useState(0);
@@ -202,7 +192,14 @@ export const WiredActionRemoveVariableView: FC<{}> = () => {
 
     return (
         <NativeTextTree>
-            <WiredActionBaseView hasSpecialInput={true} requiresFurni={requiresFurni} save={save} validate={validate} cardStyle={{ width: 244 }} hideDelay={true}>
+            <WiredActionBaseView
+                hasSpecialInput={true}
+                requiresFurni={requiresFurni}
+                save={save}
+                validate={validate}
+                cardStyle={{ width: 244 }}
+                hideDelay={true}
+            >
                 <div className="octane-wired__give-var">
                     <div className="octane-wired__give-var-heading">
                         <Text>{LocalizeText('wiredfurni.params.variables.variable_selection')}</Text>
@@ -238,7 +235,9 @@ export const WiredActionRemoveVariableView: FC<{}> = () => {
                             <div className="octane-wired__divider" />
 
                             <div className="octane-wired__give-var-section">
-                                <div className="octane-wired__give-var-section-title">{localizeWithFallback('wiredfurni.params.sources.merged.title.variables', 'Fonte variabile:')}</div>
+                                <div className="octane-wired__give-var-section-title">
+                                    {localizeWithFallback('wiredfurni.params.sources.merged.title.variables', 'Fonte variabile:')}
+                                </div>
                                 <div className="flex items-center gap-1">
                                     <Button
                                         disabled={resolvedSourceOptions.length <= 1}

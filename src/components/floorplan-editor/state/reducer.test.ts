@@ -493,7 +493,13 @@ describe('reducer — occupied flags survive tilemap swaps', () => {
     const occupiedState = (): FloorplanState => {
         const base = stateWith(defaultEmptyTilemap(2, 2));
         const painted = reducer(base, { type: 'PAINT_TILE', row: 0, col: 1, h: 0, source: 'local' });
-        return reducer(painted, { type: 'SET_OCCUPIED_TILES', map: [[false, true], [false, false]] });
+        return reducer(painted, {
+            type: 'SET_OCCUPIED_TILES',
+            map: [
+                [false, true],
+                [false, false]
+            ]
+        });
     };
 
     it('APPLY_REMOTE_SNAPSHOT keeps them by position', () => {
@@ -511,7 +517,12 @@ describe('reducer — occupied flags survive tilemap swaps', () => {
     });
 
     it('APPLY_REMOTE_DIFF keeps the flag on a tile it rewrites', () => {
-        const next = reducer(occupiedState(), { type: 'APPLY_REMOTE_DIFF', diff: { tiles: [{ row: 0, col: 1, h: 3, blocked: false }] }, seq: 3, editorUserId: 1 });
+        const next = reducer(occupiedState(), {
+            type: 'APPLY_REMOTE_DIFF',
+            diff: { tiles: [{ row: 0, col: 1, h: 3, blocked: false }] },
+            seq: 3,
+            editorUserId: 1
+        });
         expect(next.tiles[0][1]).toEqual({ h: 3, blocked: false, occupied: true });
     });
 });

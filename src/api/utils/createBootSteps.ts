@@ -7,7 +7,7 @@ export type BootStepRunner = <T>(key: string, task: () => Promise<T>) => Promise
 export const createBootSteps = (): BootStepRunner => {
     const steps = new Map<string, Promise<unknown>>();
 
-    return <T,>(key: string, task: () => Promise<T>): Promise<T> => {
+    return <T>(key: string, task: () => Promise<T>): Promise<T> => {
         const existing = steps.get(key) as Promise<T>;
 
         if (existing) return existing;

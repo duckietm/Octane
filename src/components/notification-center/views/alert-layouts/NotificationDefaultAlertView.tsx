@@ -119,9 +119,7 @@ export const NotificationDefaultAlertView: FC<NotificationDefaultAlertViewProps>
 
         return commandTemplateContent.commands.filter(
             (entry) =>
-                entry.command.toLowerCase().includes(needle) ||
-                entry.args.toLowerCase().includes(needle) ||
-                entry.description.toLowerCase().includes(needle)
+                entry.command.toLowerCase().includes(needle) || entry.args.toLowerCase().includes(needle) || entry.description.toLowerCase().includes(needle)
         );
     }, [commandFilter, commandTemplateContent]);
 

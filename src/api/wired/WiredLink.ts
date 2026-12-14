@@ -15,40 +15,40 @@ export const WIRED_LINK_OPERATION_CONNECTIONS = 5;
 export const WIRED_LINK_RESULT_INVALID_NAME = 3;
 export const WIRED_LINK_RESULT_CANNOT_CONNECT = 5;
 
-export const isValidWiredLinkName = (name: string): boolean => (name.length <= WIRED_LINK_NAME_MAX_LENGTH) && /\S/.test(name);
+export const isValidWiredLinkName = (name: string): boolean => name.length <= WIRED_LINK_NAME_MAX_LENGTH && /\S/.test(name);
 
 /**
  * AIR WiredLinkController.canConnect: "no network" is always allowed; another network only when no other Link of
  * this room is on it (it may be this Link's own network).
  */
-export const canConnectWiredLink = (networks: readonly IWiredLinkNetwork[], networkId: string, selectedNetworkId: string): boolean =>
-{
-    if(networkId === WIRED_LINK_NO_NETWORK) return true;
+export const canConnectWiredLink = (networks: readonly IWiredLinkNetwork[], networkId: string, selectedNetworkId: string): boolean => {
+    if (networkId === WIRED_LINK_NO_NETWORK) return true;
 
-    const network = networks.find(entry => (entry.id === networkId));
+    const network = networks.find((entry) => entry.id === networkId);
 
-    return !!network && (!network.linkedInCurrentRoom || (networkId === selectedNetworkId));
+    return !!network && (!network.linkedInCurrentRoom || networkId === selectedNetworkId);
 };
 
 /** AIR WiredLinkNetworkTableObject.compare: networks linked in this room first, then by name. */
 export const sortWiredLinkNetworks = (networks: readonly IWiredLinkNetwork[]): IWiredLinkNetwork[] =>
-    [ ...networks ].sort((a, b) =>
-    {
-        if(a.linkedInCurrentRoom !== b.linkedInCurrentRoom) return a.linkedInCurrentRoom ? -1 : 1;
+    [...networks].sort((a, b) => {
+        if (a.linkedInCurrentRoom !== b.linkedInCurrentRoom) return a.linkedInCurrentRoom ? -1 : 1;
 
         return a.name.localeCompare(b.name);
     });
 
 /** Merges the networks a result names into the list, after dropping the removed one. */
-export const mergeWiredLinkNetworks = (current: readonly IWiredLinkNetwork[], removedNetworkId: string, changed: readonly IWiredLinkNetwork[]): IWiredLinkNetwork[] =>
-{
-    const networks = current.filter(network => (network.id !== removedNetworkId));
+export const mergeWiredLinkNetworks = (
+    current: readonly IWiredLinkNetwork[],
+    removedNetworkId: string,
+    changed: readonly IWiredLinkNetwork[]
+): IWiredLinkNetwork[] => {
+    const networks = current.filter((network) => network.id !== removedNetworkId);
 
-    for(const network of changed)
-    {
-        const index = networks.findIndex(entry => (entry.id === network.id));
+    for (const network of changed) {
+        const index = networks.findIndex((entry) => entry.id === network.id);
 
-        if(index < 0) networks.push(network);
+        if (index < 0) networks.push(network);
         else networks[index] = network;
     }
 
@@ -66,5 +66,6 @@ export const WIRED_LINK_FALLBACKS: Readonly<Record<string, string>> = {
     'wiredlink.error.7': 'This Link is no longer available in the room.',
     'wiredlink.error.8': 'You have reached the network limit for your account. Delete an unused network before creating another.',
     'wiredlink.deleted': 'This network was deleted. Its Links have been disconnected.',
-    'wiredlink.receive.local.info': 'This Link will receive its own messages and dataframes without a network. Connect a network when you want to exchange messages with other rooms.'
+    'wiredlink.receive.local.info':
+        'This Link will receive its own messages and dataframes without a network. Connect a network when you want to exchange messages with other rooms.'
 };

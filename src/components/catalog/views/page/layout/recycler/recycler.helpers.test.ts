@@ -24,9 +24,7 @@ describe('recycler helpers', () => {
             }
         ];
 
-        expect(getRecyclerInventoryChoices(groups as any, new Set())).toEqual([
-            { iconUrl: 'chair.png', itemId: 3, name: 'Chair' }
-        ]);
+        expect(getRecyclerInventoryChoices(groups as any, new Set())).toEqual([{ iconUrl: 'chair.png', itemId: 3, name: 'Chair' }]);
         expect(getRecyclerInventoryChoices(groups as any, new Set([3]))).toEqual([]);
     });
 
@@ -68,7 +66,14 @@ describe('recycler helpers', () => {
     });
 
     const stack = [
-        { iconUrl: 'chair.png', name: 'Chair', items: [{ id: 1, locked: false, recyclable: true }, { id: 2, locked: false, recyclable: true }] },
+        {
+            iconUrl: 'chair.png',
+            name: 'Chair',
+            items: [
+                { id: 1, locked: false, recyclable: true },
+                { id: 2, locked: false, recyclable: true }
+            ]
+        },
         { iconUrl: 'rare.png', name: 'Rare', items: [{ id: 9, locked: false, recyclable: false }] }
     ] as any;
 
@@ -97,7 +102,15 @@ describe('recycler helpers', () => {
 
     it('keeps a furni locked by the recycler itself in its slot', () => {
         const groups = [
-            { iconUrl: 'c.png', name: 'Chair', items: [{ id: 1, ref: 11, locked: true, recyclable: true }, { id: 2, ref: 12, locked: true, recyclable: true }, { id: 3, ref: 13, locked: false, recyclable: true }] }
+            {
+                iconUrl: 'c.png',
+                name: 'Chair',
+                items: [
+                    { id: 1, ref: 11, locked: true, recyclable: true },
+                    { id: 2, ref: 12, locked: true, recyclable: true },
+                    { id: 3, ref: 13, locked: false, recyclable: true }
+                ]
+            }
         ] as any;
 
         // 1 is in a slot (locked by the recycler), 2 is locked by something else.

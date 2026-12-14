@@ -23,28 +23,28 @@ import {
     WIRED_ARRAY_STATE_EMPTY,
     WIRED_ARRAY_STATE_FULL,
     WIRED_ARRAY_STATE_LENGTH,
+    WiredFurniType,
     wiredArrayComparisonSymbol,
     wiredArrayResultNeedsReference,
     wiredArrayStateNeedsReference,
-    wiredCheckArrayIntParams,
-    WiredFurniType
+    wiredCheckArrayIntParams
 } from '../../../../api';
 import { Text } from '../../../../common';
+import { Checkbox } from '../../../../common/Checkbox';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
+import { Select } from '../../../../common/Select';
 import { useWired } from '../../../../hooks';
 import { WiredArrayCriteriaEditor } from '../arrays/WiredArrayCriteriaEditor';
 import { WiredArrayDefinitionSelect } from '../arrays/WiredArrayDefinitionSelect';
 import {
-    wiredArrayAddressAsValue,
     WIRED_ARRAY_OWNER_SOURCE_FALLBACKS,
-    wiredArrayOwnerSources,
     WiredArrayValueField,
+    wiredArrayAddressAsValue,
+    wiredArrayOwnerSources,
     wiredArrayValueAsAddress
 } from '../arrays/WiredArrayValueField';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
-import { Checkbox } from '../../../../common/Checkbox';
-import { Radio } from '../../../../common/Radio';
-import { Select } from '../../../../common/Select';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const RESULT_OPTIONS: Array<{ fallback: string; value: number }> = [
     { fallback: 'every entry matches', value: WIRED_ARRAY_RESULT_ALL },
@@ -64,12 +64,12 @@ const STATE_OPTIONS: Array<{ fallback: string; value: number }> = [
 ];
 
 export const WiredConditionCheckArrayView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setAllowsFurni = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setAllowsFurni'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setAllowsFurni = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setAllowsFurni');
     const [payload, setPayload] = useState<IWiredCheckArrayPayload>(() => parseWiredCheckArrayPayload(''));
 
     useEffect(() => {
@@ -116,7 +116,13 @@ export const WiredConditionCheckArrayView: FC<{}> = () => {
 
     return (
         <NativeTextTree>
-            <WiredConditionBaseView hasSpecialInput={true} requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE} save={save} validate={validate} cardStyle={{ width: 260 }}>
+            <WiredConditionBaseView
+                hasSpecialInput={true}
+                requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE}
+                save={save}
+                validate={validate}
+                cardStyle={{ width: 260 }}
+            >
                 <div className="flex flex-col gap-2">
                     <WiredArrayDefinitionSelect
                         definitions={payload.variableDefinitions}
@@ -144,11 +150,19 @@ export const WiredConditionCheckArrayView: FC<{}> = () => {
 
                     <div className="flex gap-2">
                         <label className="flex items-center gap-1 cursor-pointer">
-                            <Radio checked={isMatch} name="wiredCheckArrayMode" onCheckedChange={() => setPayload({ ...payload, conditionMode: WIRED_ARRAY_CONDITION_MODE_MATCH })} />
+                            <Radio
+                                checked={isMatch}
+                                name="wiredCheckArrayMode"
+                                onCheckedChange={() => setPayload({ ...payload, conditionMode: WIRED_ARRAY_CONDITION_MODE_MATCH })}
+                            />
                             <Text>{localizeWithFallback('wiredfurni.params.arrays.check.entries', 'Its entries')}</Text>
                         </label>
                         <label className="flex items-center gap-1 cursor-pointer">
-                            <Radio checked={!isMatch} name="wiredCheckArrayMode" onCheckedChange={() => setPayload({ ...payload, conditionMode: WIRED_ARRAY_CONDITION_MODE_STATE })} />
+                            <Radio
+                                checked={!isMatch}
+                                name="wiredCheckArrayMode"
+                                onCheckedChange={() => setPayload({ ...payload, conditionMode: WIRED_ARRAY_CONDITION_MODE_STATE })}
+                            />
                             <Text>{localizeWithFallback('wiredfurni.params.arrays.check.state', 'Its state')}</Text>
                         </label>
                     </div>
@@ -157,11 +171,19 @@ export const WiredConditionCheckArrayView: FC<{}> = () => {
                         <>
                             <div className="flex gap-2">
                                 <label className="flex items-center gap-1 cursor-pointer">
-                                    <Radio checked={!isSpecificIndex} name="wiredCheckArrayScope" onCheckedChange={() => setPayload({ ...payload, searchScope: WIRED_ARRAY_SCOPE_ANY_INDEX })} />
+                                    <Radio
+                                        checked={!isSpecificIndex}
+                                        name="wiredCheckArrayScope"
+                                        onCheckedChange={() => setPayload({ ...payload, searchScope: WIRED_ARRAY_SCOPE_ANY_INDEX })}
+                                    />
                                     <Text>{localizeWithFallback('wiredfurni.params.arrays.check.anywhere', 'Anywhere')}</Text>
                                 </label>
                                 <label className="flex items-center gap-1 cursor-pointer">
-                                    <Radio checked={isSpecificIndex} name="wiredCheckArrayScope" onCheckedChange={() => setPayload({ ...payload, searchScope: WIRED_ARRAY_SCOPE_SPECIFIC_INDEX })} />
+                                    <Radio
+                                        checked={isSpecificIndex}
+                                        name="wiredCheckArrayScope"
+                                        onCheckedChange={() => setPayload({ ...payload, searchScope: WIRED_ARRAY_SCOPE_SPECIFIC_INDEX })}
+                                    />
                                     <Text>{localizeWithFallback('wiredfurni.params.arrays.check.at_index', 'At one index')}</Text>
                                 </label>
                             </div>
@@ -183,7 +205,12 @@ export const WiredConditionCheckArrayView: FC<{}> = () => {
                             />
 
                             <label className="flex items-center gap-1 cursor-pointer">
-                                <Checkbox checked={payload.criteriaMode === WIRED_ARRAY_CRITERIA_ANY} onCheckedChange={(nextChecked) => setPayload({ ...payload, criteriaMode: nextChecked ? WIRED_ARRAY_CRITERIA_ANY : WIRED_ARRAY_CRITERIA_ALL })} />
+                                <Checkbox
+                                    checked={payload.criteriaMode === WIRED_ARRAY_CRITERIA_ANY}
+                                    onCheckedChange={(nextChecked) =>
+                                        setPayload({ ...payload, criteriaMode: nextChecked ? WIRED_ARRAY_CRITERIA_ANY : WIRED_ARRAY_CRITERIA_ALL })
+                                    }
+                                />
                                 <Text>{localizeWithFallback('wiredfurni.params.arrays.criteria.any', 'An entry counts if any rule fits')}</Text>
                             </label>
 
@@ -261,7 +288,6 @@ export const WiredConditionCheckArrayView: FC<{}> = () => {
                             )}
                         </>
                     )}
-
                 </div>
             </WiredConditionBaseView>
         </NativeTextTree>

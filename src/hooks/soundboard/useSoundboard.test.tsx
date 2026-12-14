@@ -68,7 +68,13 @@ vi.mock('../../api', () => ({
 // The manifest is its own shared source; this suite renders the soundboard
 // hook directly, without a SharedHookRegistry host to mount it.
 vi.mock('./useSoundboardManifest', () => ({
-    useSoundboardManifest: () => ({ manifest: mocks.manifest, manifestRef: { current: mocks.manifest }, classnames: [], loaded: true, reload: mocks.reloadManifest })
+    useSoundboardManifest: () => ({
+        manifest: mocks.manifest,
+        manifestRef: { current: mocks.manifest },
+        classnames: [],
+        loaded: true,
+        reload: mocks.reloadManifest
+    })
 }));
 
 vi.mock('../events', () => ({
@@ -385,4 +391,3 @@ describe('useSoundboardState', () => {
         expect(result.current).toBeDefined();
     });
 });
-

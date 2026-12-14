@@ -37,13 +37,19 @@ vi.mock('../WiredSourcesSelector', async (importOriginal) => {
 });
 
 vi.mock('../WiredVariablePicker', () => ({
-    WiredVariablePicker: (props: { entries: { token: string; children?: { token: string }[] }[]; selectedToken: string; onSelect: (entry: { token: string }) => void }) => (
+    WiredVariablePicker: (props: {
+        entries: { token: string; children?: { token: string }[] }[];
+        selectedToken: string;
+        onSelect: (entry: { token: string }) => void;
+    }) => (
         <div data-selected={props.selectedToken} data-testid="picker">
-            {props.entries.flatMap((entry) => (entry.children?.length ? entry.children : [entry])).map((entry) => (
-                <button key={entry.token} type="button" onClick={() => props.onSelect(entry)}>
-                    {entry.token}
-                </button>
-            ))}
+            {props.entries
+                .flatMap((entry) => (entry.children?.length ? entry.children : [entry]))
+                .map((entry) => (
+                    <button key={entry.token} type="button" onClick={() => props.onSelect(entry)}>
+                        {entry.token}
+                    </button>
+                ))}
         </div>
     )
 }));

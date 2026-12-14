@@ -46,7 +46,11 @@ describe('the furni list of the inspection tab', () => {
     });
 
     it('takes gravity from the server when it answered for this furni, and is empty without a room object', () => {
-        const variables = buildFurniInspectionVariables({ ...input, selectedFurniRuntimeState: { itemId: 12, value: 1, supported: true }, wallItemOffset: '5,6' });
+        const variables = buildFurniInspectionVariables({
+            ...input,
+            selectedFurniRuntimeState: { itemId: 12, value: 1, supported: true },
+            wallItemOffset: '5,6'
+        });
 
         expect(valuesOf(variables)['@gravity']).toBe('1');
         expect(valuesOf(variables)['@wallitem_offset']).toBe('5,6');
@@ -57,10 +61,23 @@ describe('the furni list of the inspection tab', () => {
 describe('the user list of the inspection tab', () => {
     it('reads rights, actions and the place of a user, and names the id after the kind', () => {
         const variables = buildUserInspectionVariables({
-            selectedUser: { kind: 'user', roomIndex: 2, userId: 55, gender: 'F', level: 0, achievementScore: 900, isHC: true, roomEntryMethod: 'door' } as never,
+            selectedUser: {
+                kind: 'user',
+                roomIndex: 2,
+                userId: 55,
+                gender: 'F',
+                level: 0,
+                achievementScore: 900,
+                isHC: true,
+                roomEntryMethod: 'door'
+            } as never,
             selectedUserLiveState: { positionX: 4, positionY: 5, altitude: 0, direction: 6 },
             getUserLiveState: () => null,
-            selectedUserRoomObject: roomObject({ [RoomObjectVariable.FIGURE_FLAT_CONTROL]: 4, [RoomObjectVariable.FIGURE_DANCE]: 2, [RoomObjectVariable.FIGURE_EXPRESSION]: 5 }),
+            selectedUserRoomObject: roomObject({
+                [RoomObjectVariable.FIGURE_FLAT_CONTROL]: 4,
+                [RoomObjectVariable.FIGURE_DANCE]: 2,
+                [RoomObjectVariable.FIGURE_EXPRESSION]: 5
+            }),
             roomSession: { roomId: 1, ownRoomIndex: 0 } as never,
             canEditSelectedUser: true,
             isTrading: true,
@@ -126,7 +143,10 @@ describe('the room list of the inspection tab', () => {
             now: 61_000,
             roomEnteredAt: 1_000,
             canEditInspection: false,
-            roomCustomVariableDefinitions: [{ itemId: 5, name: 'round' }, { itemId: 6, name: 'unset' }],
+            roomCustomVariableDefinitions: [
+                { itemId: 5, name: 'round' },
+                { itemId: 6, name: 'unset' }
+            ],
             inspectedRoomValues: new Map([[5, 3]])
         });
 
@@ -144,6 +164,15 @@ describe('the room list of the inspection tab', () => {
             '@current_time.month_of_year': '12 (December)',
             '@current_time.year': '2026'
         });
-        expect(buildRoomInspectionVariables({ roomSession: null, now: 0, roomEnteredAt: 0, canEditInspection: false, roomCustomVariableDefinitions: [], inspectedRoomValues: new Map() })).toEqual([]);
+        expect(
+            buildRoomInspectionVariables({
+                roomSession: null,
+                now: 0,
+                roomEnteredAt: 0,
+                canEditInspection: false,
+                roomCustomVariableDefinitions: [],
+                inspectedRoomValues: new Map()
+            })
+        ).toEqual([]);
     });
 });

@@ -3,8 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 type PendingAction = 'buy' | 'save' | null;
 
-interface TraxSongRequestsOptions
-{
+interface TraxSongRequestsOptions {
     songs: ITraxEditorSong[];
     errorCount: number;
     buySong: (name: string) => void;
@@ -23,8 +22,7 @@ export const TRAX_REQUEST_TIMEOUT_MS = 15000;
  * double click paid twice; a refused buy left a flag that later opened the last song over the one being edited; and
  * a refused save left Save disabled with the work unsaved.
  */
-export const useTraxSongRequests = ({ songs, errorCount, buySong, saveSong, onBought, onSaveRefused }: TraxSongRequestsOptions) =>
-{
+export const useTraxSongRequests = ({ songs, errorCount, buySong, saveSong, onBought, onSaveRefused }: TraxSongRequestsOptions) => {
     const pendingRef = useRef<PendingAction>(null);
     const [pendingAction, setPendingAction] = useState<PendingAction>(null);
     const songCountAtBuyRef = useRef(0);
@@ -36,8 +34,7 @@ export const useTraxSongRequests = ({ songs, errorCount, buySong, saveSong, onBo
     onBoughtRef.current = onBought;
     onSaveRefusedRef.current = onSaveRefused;
 
-    const settle = useCallback(() =>
-    {
+    const settle = useCallback(() => {
         const action = pendingRef.current;
 
         pendingRef.current = null;
@@ -46,8 +43,7 @@ export const useTraxSongRequests = ({ songs, errorCount, buySong, saveSong, onBo
         return action;
     }, []);
 
-    useEffect(() =>
-    {
+    useEffect(() => {
         if (seenSongsRef.current === songs) return;
 
         seenSongsRef.current = songs;
@@ -56,8 +52,7 @@ export const useTraxSongRequests = ({ songs, errorCount, buySong, saveSong, onBo
         if (settle() === 'buy' && songs.length > songCountAtBuyRef.current) onBoughtRef.current(songs[songs.length - 1]);
     }, [songs, settle]);
 
-    useEffect(() =>
-    {
+    useEffect(() => {
         if (seenErrorCountRef.current === errorCount) return;
 
         seenErrorCountRef.current = errorCount;
@@ -65,8 +60,7 @@ export const useTraxSongRequests = ({ songs, errorCount, buySong, saveSong, onBo
         if (settle() === 'save') onSaveRefusedRef.current();
     }, [errorCount, settle]);
 
-    useEffect(() =>
-    {
+    useEffect(() => {
         if (!pendingAction) return;
 
         const timeout = setTimeout(settle, TRAX_REQUEST_TIMEOUT_MS);
@@ -75,28 +69,32 @@ export const useTraxSongRequests = ({ songs, errorCount, buySong, saveSong, onBo
     }, [pendingAction, settle]);
 
     /** False when another request is still waiting: the click is ignored. */
-    const buy = useCallback((name: string) =>
-    {
-        if (pendingRef.current) return false;
+    const buy = useCallback(
+        (name: string) => {
+            if (pendingRef.current) return false;
 
-        pendingRef.current = 'buy';
-        setPendingAction('buy');
-        songCountAtBuyRef.current = seenSongsRef.current.length;
-        buySong(name);
+            pendingRef.current = 'buy';
+            setPendingAction('buy');
+            songCountAtBuyRef.current = seenSongsRef.current.length;
+            buySong(name);
 
-        return true;
-    }, [buySong]);
+            return true;
+        },
+        [buySong]
+    );
 
-    const save = useCallback((songId: number, name: string, data: string) =>
-    {
-        if (pendingRef.current) return false;
+    const save = useCallback(
+        (songId: number, name: string, data: string) => {
+            if (pendingRef.current) return false;
 
-        pendingRef.current = 'save';
-        setPendingAction('save');
-        saveSong(songId, name, data);
+            pendingRef.current = 'save';
+            setPendingAction('save');
+            saveSong(songId, name, data);
 
-        return true;
-    }, [saveSong]);
+            return true;
+        },
+        [saveSong]
+    );
 
     return { pendingAction, buy, save };
 };

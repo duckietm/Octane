@@ -34,7 +34,7 @@ vi.mock('../../../api', () => ({
     GetCameraEffectDataJson: mocks.getCameraEffectDataJson,
     GetCameraRenderMode: () => mocks.renderMode,
     GetConfigurationValue: (_key: string, fallback: unknown) => fallback,
-    GetOptionalConfigurationValue: (_key: string, fallback: unknown) => fallback,
+    GetRenamedSwitch: (_key: string, _oldKey: string, fallback = true) => fallback,
     LocalizeText: (key: string) => key,
     OpenUrl: vi.fn(),
     SendMessageComposer: mocks.sendMessageComposer
@@ -65,19 +65,20 @@ const { CameraWidgetCheckoutView } = await import('./CameraWidgetCheckoutView');
 
 const price = { credits: 2, duckets: 0, publishDucketPrice: 10 };
 const scene = { id: 'scene' };
-const effects = [ { effect: { name: 'dark_sepia', type: 'colormatrix' }, strength: 0.5 } ] as never[];
+const effects = [{ effect: { name: 'dark_sepia', type: 'colormatrix' }, strength: 0.5 }] as never[];
 
-const renderCheckout = (picture: unknown) => render(
-    <CameraWidgetCheckoutView
-        base64Url="data:image/png;base64,AAAA"
-        effects={effects}
-        picture={picture as never}
-        price={price}
-        zoom={2}
-        onCancelClick={vi.fn()}
-        onCloseClick={vi.fn()}
-    />
-);
+const renderCheckout = (picture: unknown) =>
+    render(
+        <CameraWidgetCheckoutView
+            base64Url="data:image/png;base64,AAAA"
+            effects={effects}
+            picture={picture as never}
+            price={price}
+            zoom={2}
+            onCancelClick={vi.fn()}
+            onCloseClick={vi.fn()}
+        />
+    );
 
 afterEach(() => {
     cleanup();

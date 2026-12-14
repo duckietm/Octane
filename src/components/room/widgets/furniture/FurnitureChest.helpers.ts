@@ -1,15 +1,5 @@
-import {
-    GetRoomEngine,
-    GetSessionDataManager,
-    RoomObjectCategory,
-    RoomObjectVariable
-} from '@octane/renderer';
-import {
-    GetConfigurationValue,
-    GetRoomSession,
-    LocalizeText,
-    readWiredChestStuffData
-} from '../../../../api';
+import { GetRoomEngine, GetSessionDataManager, RoomObjectCategory, RoomObjectVariable } from '@octane/renderer';
+import { GetConfigurationValue, GetRoomSession, LocalizeText, readWiredChestStuffData } from '../../../../api';
 import { ChestFurniGroup, chestFurniDisplayName } from './chestFurniGrouping';
 import '../../../../css/room/FurniWindowsCAir.css';
 
@@ -22,8 +12,8 @@ export const MAX_UPGRADES_PER_PURCHASE = 10;
 /** Coin chests stop at 100000 capacity and furni chests at 10000. */
 export const COIN_MAX_CAPACITY = 100_000;
 export const FURNI_MAX_CAPACITY = 10_000;
-export const LOCK_INFO_RULES = [1, 2, 3, 4, 5, 6, 7].map((n) => `wiredchests.lock_info.rule_${ n }`);
-export const CAPACITY_INFO_RULES = [1, 2, 3, 4].map((n) => `wiredchests.capacity_info.rule_${ n }`);
+export const LOCK_INFO_RULES = [1, 2, 3, 4, 5, 6, 7].map((n) => `wiredchests.lock_info.rule_${n}`);
+export const CAPACITY_INFO_RULES = [1, 2, 3, 4].map((n) => `wiredchests.capacity_info.rule_${n}`);
 export const FURNI_SEARCH_THRESHOLD = 31;
 export const COST_CREDITS = 10;
 export const COST_DIAMONDS = 10;
@@ -32,9 +22,7 @@ export const COST_DIAMONDS = 10;
 export const plainText = (text: string): string => text.replace(/<[^>]+>/g, '');
 
 export const furniName = (baseItemId: number, wallItem = false): string => {
-    const data = wallItem
-        ? GetSessionDataManager().getWallItemData(baseItemId)
-        : GetSessionDataManager().getFloorItemData(baseItemId);
+    const data = wallItem ? GetSessionDataManager().getWallItemData(baseItemId) : GetSessionDataManager().getFloorItemData(baseItemId);
     return data?.name || `#${baseItemId}`;
 };
 
@@ -43,7 +31,7 @@ export const groupLabel = (group: ChestFurniGroup): string =>
         group,
         LocalizeText,
         (id) => furniName(id, false),
-        (id) => furniName(id, true),
+        (id) => furniName(id, true)
     );
 
 export const configNumber = (key: string): number | null => {
@@ -63,6 +51,6 @@ export const readChestObject = (chestId: number) => {
         data: readWiredChestStuffData(model?.getValue<Record<string, string>>(RoomObjectVariable.FURNITURE_DATA)),
         ownerId: model?.getValue<number>(RoomObjectVariable.FURNITURE_OWNER_ID) ?? -1,
         typeId,
-        className: (typeId > 0 && GetSessionDataManager().getFloorItemData(typeId)?.className) || '',
+        className: (typeId > 0 && GetSessionDataManager().getFloorItemData(typeId)?.className) || ''
     };
 };

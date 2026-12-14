@@ -1,5 +1,6 @@
 import { CSSProperties, Dispatch, FC, PointerEvent, SetStateAction, useState } from 'react';
 import { GroupBadgePart, LocalizeText } from '../../../api';
+import { pointerInElement } from '../../../api/handheld/handheldPointer';
 import badgePartAdd from '../../../assets/images/groups/native/badge_part_add.png';
 import badgePartEmpty from '../../../assets/images/groups/native/badge_part_empty.png';
 import badgePartPicker from '../../../assets/images/groups/native/badge_part_picker.png';
@@ -8,11 +9,10 @@ import colorChooserSelected from '../../../assets/images/groups/native/color_cho
 import positionGrid from '../../../assets/images/groups/native/position_grid.png';
 import positionPicker from '../../../assets/images/groups/native/position_picker.png';
 import { ClassicScrollAreaView, LayoutBadgeImageView } from '../../../common';
-import { useGroup } from '../../../hooks';
-import { GroupBox, GroupText } from './GroupNativeLayout';
 import { BaseButton } from '../../../common/BaseButton';
-import { pointerInElement } from '../../../api/handheld/handheldPointer';
+import { useGroup } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { GroupBox, GroupText } from './GroupNativeLayout';
 import { HandheldGroupBadgeEditor } from './handheld/HandheldGroupTabViews';
 
 interface GroupBadgeCreatorViewProps {
@@ -102,7 +102,12 @@ export const GroupBadgeCreatorView: FC<GroupBadgeCreatorViewProps> = (props) => 
                 )}
                 <div className="octane-group-native__layer-colors">
                     {groupCustomize.badgePartColors.map((item) => (
-                        <GroupColorChip key={item.id} color={item.color} selected={part.color === item.id} onSelect={() => setPartProperty(partIndex, 'color', item.id)} />
+                        <GroupColorChip
+                            key={item.id}
+                            color={item.color}
+                            selected={part.color === item.id}
+                            onSelect={() => setPartProperty(partIndex, 'color', item.id)}
+                        />
                     ))}
                 </div>
             </div>
@@ -119,21 +124,39 @@ export const GroupBadgeCreatorView: FC<GroupBadgeCreatorViewProps> = (props) => 
                 <GroupText textStyle="u_bold" text={LocalizeText('group.edit.badge.pick.symbol')} width={78} x={EDIT_X} y={8} />
                 <GroupBox height={274} kind="dark" width={247} x={EDIT_X} y={LIST_Y}>
                     <GroupBox height={266} kind="slot" width={239} x={4} y={4}>
-                        <ClassicScrollAreaView className="octane-group-native__part-scroll" contentClassName="octane-group-native__part-scroll-content" minThumbSize={26} scrollStep={43}>
+                        <ClassicScrollAreaView
+                            className="octane-group-native__part-scroll"
+                            contentClassName="octane-group-native__part-scroll-content"
+                            minThumbSize={26}
+                            scrollStep={43}
+                        >
                             <div className="octane-group-native__part-grid">
                                 {isSymbol && (
-                                    <BaseButton className="octane-group-native__part-item" type="button" onClick={() => setPartProperty(selectedIndex, 'key', 0)}>
+                                    <BaseButton
+                                        className="octane-group-native__part-item"
+                                        type="button"
+                                        onClick={() => setPartProperty(selectedIndex, 'key', 0)}
+                                    >
                                         <GroupBox height={41} kind="tan" width={41} x={0} y={0} />
                                         <img alt="" src={badgePartEmpty} style={{ left: 2, top: 2 }} />
                                         {selected.key === 0 && <img alt="" className="octane-group-native__part-selected" src={badgePartPicker} />}
                                     </BaseButton>
                                 )}
                                 {items.map((item) => (
-                                    <BaseButton key={item.id} className="octane-group-native__part-item" type="button" onClick={() => setPartProperty(selectedIndex, 'key', item.id)}>
+                                    <BaseButton
+                                        key={item.id}
+                                        className="octane-group-native__part-item"
+                                        type="button"
+                                        onClick={() => setPartProperty(selectedIndex, 'key', item.id)}
+                                    >
                                         <GroupBox height={41} kind="tan" width={41} x={0} y={0} />
                                         <div className="octane-group-native__part-clip">
                                             <div className="octane-group-native__badge">
-                                                <LayoutBadgeImageView badgeCode={GroupBadgePart.getCode(selected.type, item.id, selected.color, selected.position)} isGroup={true} isPreview={true} />
+                                                <LayoutBadgeImageView
+                                                    badgeCode={GroupBadgePart.getCode(selected.type, item.id, selected.color, selected.position)}
+                                                    isGroup={true}
+                                                    isPreview={true}
+                                                />
                                             </div>
                                         </div>
                                         {selected.key === item.id && <img alt="" className="octane-group-native__part-selected" src={badgePartPicker} />}

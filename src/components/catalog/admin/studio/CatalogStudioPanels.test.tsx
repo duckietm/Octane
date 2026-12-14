@@ -31,13 +31,13 @@ describe('Catalog Studio essential panels', () => {
     afterEach(cleanup);
 
     beforeEach(() => {
-        Object.values(studio).forEach(value => typeof value === 'function' && value.mockClear());
+        Object.values(studio).forEach((value) => typeof value === 'function' && value.mockClear());
         vi.mocked(useCatalogStudio).mockReturnValue(studio as any);
     });
 
     it('uses SQL as the only catalog transfer format', () => {
         render(<CatalogStudioTransferPanel />);
-        fireEvent.change(screen.getByLabelText('SQL catalog document'), { target: { value: 'UPDATE catalog_pages SET caption = \'Shop\' WHERE id = 1;' } });
+        fireEvent.change(screen.getByLabelText('SQL catalog document'), { target: { value: "UPDATE catalog_pages SET caption = 'Shop' WHERE id = 1;" } });
         fireEvent.click(screen.getByText('Validate and dry-run'));
 
         expect(studio.dryRunDocument).toHaveBeenCalledWith('SQL', "UPDATE catalog_pages SET caption = 'Shop' WHERE id = 1;");
@@ -53,12 +53,7 @@ describe('Catalog Studio essential panels', () => {
 
     it('shows live history and requires confirmation before undoing one operation', () => {
         const undo = vi.fn();
-        render(<CatalogStudioProblemsHistoryPanel
-            issues={[]}
-            history={[ historyGroup ]}
-            loading={false}
-            undo={undo}
-        />);
+        render(<CatalogStudioProblemsHistoryPanel issues={[]} history={[historyGroup]} loading={false} undo={undo} />);
 
         expect(screen.getByText('Updated Furni')).toBeInTheDocument();
         fireEvent.click(screen.getByRole('button', { name: 'Undo Updated Furni' }));
@@ -72,12 +67,24 @@ describe('Catalog Studio essential panels', () => {
         vi.mocked(useCatalogStudio).mockReturnValue({
             ...studio,
             documentResult: {
-                operationId: 'dry-1', success: true, code: 'DRY_RUN_READY', message: 'Dry-run ready',
-                revision: 7, format: 'SQL', document: '', fingerprint: 'abc', changedEntities: 1,
-                changes: [ {
-                    entityType: 'PAGE', catalogType: 'NORMAL', entityId: 17,
-                    operation: 'UPDATE', fields: [ 'caption', 'visible' ]
-                } ]
+                operationId: 'dry-1',
+                success: true,
+                code: 'DRY_RUN_READY',
+                message: 'Dry-run ready',
+                revision: 7,
+                format: 'SQL',
+                document: '',
+                fingerprint: 'abc',
+                changedEntities: 1,
+                changes: [
+                    {
+                        entityType: 'PAGE',
+                        catalogType: 'NORMAL',
+                        entityId: 17,
+                        operation: 'UPDATE',
+                        fields: ['caption', 'visible']
+                    }
+                ]
             }
         } as any);
 
@@ -88,15 +95,22 @@ describe('Catalog Studio essential panels', () => {
     });
 
     it('shows current live problems with their exact entity and field', () => {
-        render(<CatalogStudioProblemsHistoryPanel
-            issues={[ {
-                code: 'OFFER_PAGE_MISSING', entityType: 'OFFER', entityId: 77,
-                field: 'pageId', message: 'Offer page 999 does not exist'
-            } ]}
-            history={[]}
-            loading={false}
-            undo={vi.fn()}
-        />);
+        render(
+            <CatalogStudioProblemsHistoryPanel
+                issues={[
+                    {
+                        code: 'OFFER_PAGE_MISSING',
+                        entityType: 'OFFER',
+                        entityId: 77,
+                        field: 'pageId',
+                        message: 'Offer page 999 does not exist'
+                    }
+                ]}
+                history={[]}
+                loading={false}
+                undo={vi.fn()}
+            />
+        );
 
         // The rule heads the group; the entity and field sit in the row beneath it.
         expect(screen.getByText('Offer page 999 does not exist')).toBeInTheDocument();

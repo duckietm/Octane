@@ -1,5 +1,5 @@
 {
-    // UITexts - Italiano (it). 3867 keys, in the same order in every UITexts_*.jsonc file:
+    // UITexts - Italiano (it). 4336 keys, in the same order in every UITexts_*.jsonc file:
     // grouped by area, alphabetical inside each area. Keep placeholders (%...%, $(...), {0}, \n, HTML) as they are.
 
     // ------------------------------------------------------------------------
@@ -527,6 +527,7 @@
     // ------------------------------------------------------------------------
     // generic
     // ------------------------------------------------------------------------
+    "generic.back": "Indietro",
     "generic.clear": "Cancella",
     "generic.close": "Chiudi",
     "generic.compact": "Compatto",
@@ -535,6 +536,7 @@
     "generic.edit": "Modifica",
     "generic.free": "Gratis",
     "generic.help": "Aiuto",
+    "generic.large": "Grande",
     "generic.maximize": "Ingrandisci",
     "generic.next": "Successivo",
     "generic.password": "Password",
@@ -1346,16 +1348,21 @@
     // ------------------------------------------------------------------------
     // memenu
     // ------------------------------------------------------------------------
+    "memenu.settings.chat.prefer.old.chat": "Preferisci la vecchia chat",
+    "memenu.settings.other.avatar.clickthrough": "Clicca attraverso gli avatar",
     "memenu.settings.other.catalog.grid.density": "Dimensione degli articoli del catalogo",
     "memenu.settings.other.catalog.show.prices": "Mostra i prezzi sugli articoli del catalogo",
+    "memenu.settings.other.disable.room.camera.follow": "Non centrare sul mio avatar",
     "memenu.settings.other.disable.wired.whisper": "Nascondi i sussurri wired",
     "memenu.settings.other.enable.chat.window": "Abilita finestra chat",
     "memenu.settings.other.friend.online.notification": "Notifiche degli amici online",
     "memenu.settings.other.friend.online.notification.0": "Tutti",
     "memenu.settings.other.friend.online.notification.1": "Solo chi è nelle mie relazioni",
     "memenu.settings.other.friend.online.notification.2": "Nessuno",
+    "memenu.settings.other.ignore.room.invites": "Ignora gli inviti nelle stanze",
     "memenu.settings.other.keyboard.movement": "Muoviti con le frecce",
     "memenu.settings.other.place.multiple.objects": "Posiziona più oggetti",
+    "memenu.settings.other.room.wheel.zoom": "Zoom della stanza con la rotella del mouse",
     "memenu.settings.other.skip.purchase.confirmation": "Salta la conferma d'acquisto",
     "memenu.settings.wordfilter": "Filtro parole",
     "memenu.settings.wordfilter.add": "Aggiungi",
@@ -1474,6 +1481,18 @@
     "navigator.resize": "Ridimensiona il navigatore",
     "navigator.room.popup.room.info": "Info sulla stanza",
     "navigator.roomsettings.allow_underpass": "Consenti di passare sotto i furni piazzati in modalità costruzione",
+    "navigator.roomsettings.chat.bubbles.width.normal": "Fumetti normali",
+    "navigator.roomsettings.chat.bubbles.width.thin": "Fumetti stretti",
+    "navigator.roomsettings.chat.bubbles.width.wide": "Fumetti larghi",
+    "navigator.roomsettings.chat.flood.loose": "Protezione antiflood minima",
+    "navigator.roomsettings.chat.flood.normal": "Protezione antiflood standard",
+    "navigator.roomsettings.chat.flood.strict": "Protezione antiflood extra",
+    "navigator.roomsettings.chat.flood_sensitivity": "Sensibilità antiflood",
+    "navigator.roomsettings.chat.mode.free.flow": "Flusso libero (i fumetti appaiono ovunque)",
+    "navigator.roomsettings.chat.mode.line.by.line": "Riga per riga",
+    "navigator.roomsettings.chat.speed.fast": "Scorrimento veloce",
+    "navigator.roomsettings.chat.speed.normal": "Scorrimento normale",
+    "navigator.roomsettings.chat.speed.slow": "Scorrimento lento",
     "navigator.roomsettings.moderation": "Moderazione",
     "navigator.roomsettings.remove_floor": "Rimuovi pavimento",
     "navigator.roomsettings.remove_wallpaper": "Rimuovi carta da parati",
@@ -3373,6 +3392,7 @@
     "room.achievements.button.text": "Obiettivi",
     "room.chat.settings.title": "Impostazioni chat",
     "room.mute.button.text": "Disattiva chat",
+    "room.zoom.indicator": "Zoom %zoom_level%",
 
     // ------------------------------------------------------------------------
     // selfdonation
@@ -3394,6 +3414,15 @@
     "selfdonation.section": "Strumenti sandbox:",
     "selfdonation.selected": "Selezionato: %name%",
     "selfdonation.title": "Strumento di donazione sandbox",
+
+    // ------------------------------------------------------------------------
+    // settings
+    // ------------------------------------------------------------------------
+    "settings.privacy.everyone": "Tutti",
+    "settings.privacy.follow_description": "I miei amici possono seguirmi da una stanza all'altra",
+    "settings.privacy.friend_requests_description": "Altri Habbo possono inviarmi una richiesta di amicizia",
+    "settings.privacy.noone": "Nessuno",
+    "settings.privacy.online_status_description": "Chi può vedere il tuo stato online:",
 
     // ------------------------------------------------------------------------
     // shop
@@ -3711,14 +3740,26 @@
     "widget.furniture_label.settings.visibility": "Chi può vedere questa etichetta?",
     "widget.furniture_label.settings.visibility.everyone": "Tutti",
     "widget.furniture_label.settings.visibility.wired": "Utenti con diritti di ispezione Wired",
+    "widget.memenu.back": "Indietro",
     "widget.memenu.collectibles": "Collezionabili",
     "widget.memenu.customize_nick": "Soprannome personalizzato",
     "widget.memenu.dance.sixseven": "Six Seven",
     "widget.memenu.expression_67": "Six Seven",
     "widget.memenu.more": "Altro...",
+    "widget.memenu.other.settings.title": "Altre impostazioni",
+    "widget.memenu.settings": "Impostazioni",
+    "widget.memenu.settings.audio": "Impostazioni audio",
+    "widget.memenu.settings.character": "Impostazioni del personaggio",
+    "widget.memenu.settings.chat": "Impostazioni chat",
+    "widget.memenu.settings.other": "Altre impostazioni",
+    "widget.memenu.settings.title": "Impostazioni",
+    "widget.memenu.settings.volume": "Regola il volume",
+    "widget.memenu.settings.volume.furni": "Furni",
     "widget.memenu.settings.volume.maximum": "Volume massimo",
     "widget.memenu.settings.volume.mute": "Disattiva audio",
     "widget.memenu.settings.volume.soundboard": "Soundboard",
+    "widget.memenu.settings.volume.trax": "Trax",
+    "widget.memenu.settings.volume.ui": "Sistema",
     "widget.placeholder.message": "Prossimamente!",
     "widget.placeholder.title": "Questa funzione non è ancora disponibile!",
     "widget.room.chat.clear_history": "cancella cronologia",

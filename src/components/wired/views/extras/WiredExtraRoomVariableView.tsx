@@ -1,11 +1,11 @@
 import { FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
-import { Radio } from '../../../../common/Radio';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const AVAILABILITY_ROOM_ACTIVE = 1;
 const AVAILABILITY_PERMANENT = 10;
@@ -93,15 +93,27 @@ export const WiredExtraRoomVariableView: FC<{}> = () => {
                     <div className="flex flex-col gap-1">
                         <Text>{LocalizeText('wiredfurni.params.variables.availability')}</Text>
                         <label className="flex items-center gap-1 cursor-pointer">
-                            <Radio checked={availability === AVAILABILITY_ROOM_ACTIVE} name="wiredRoomVariableAvailability" onCheckedChange={() => setAvailability(AVAILABILITY_ROOM_ACTIVE)} />
+                            <Radio
+                                checked={availability === AVAILABILITY_ROOM_ACTIVE}
+                                name="wiredRoomVariableAvailability"
+                                onCheckedChange={() => setAvailability(AVAILABILITY_ROOM_ACTIVE)}
+                            />
                             <Text>{LocalizeText('wiredfurni.params.variables.availability.1')}</Text>
                         </label>
                         <label className="flex items-center gap-1 cursor-pointer">
-                            <Radio checked={availability === AVAILABILITY_PERMANENT} name="wiredRoomVariableAvailability" onCheckedChange={() => setAvailability(AVAILABILITY_PERMANENT)} />
+                            <Radio
+                                checked={availability === AVAILABILITY_PERMANENT}
+                                name="wiredRoomVariableAvailability"
+                                onCheckedChange={() => setAvailability(AVAILABILITY_PERMANENT)}
+                            />
                             <Text>{LocalizeText('wiredfurni.params.variables.availability.10')}</Text>
                         </label>
                         <label className="flex items-center gap-1 cursor-pointer">
-                            <Radio checked={availability === AVAILABILITY_SHARED} name="wiredRoomVariableAvailability" onCheckedChange={() => setAvailability(AVAILABILITY_SHARED)} />
+                            <Radio
+                                checked={availability === AVAILABILITY_SHARED}
+                                name="wiredRoomVariableAvailability"
+                                onCheckedChange={() => setAvailability(AVAILABILITY_SHARED)}
+                            />
                             <Text>{LocalizeText('wiredfurni.params.variables.availability.11')}</Text>
                         </label>
                     </div>

@@ -1,15 +1,15 @@
 import {
     CreateLinkEvent,
     RoomRightsEvent,
+    UserSettingsEvent,
     WiredMenuPermissionsSaveComposer,
+    WiredMenuSettingsComposer,
     WiredRoomSettingsDataEvent,
     WiredRoomSettingsRequestComposer,
     WiredRoomStateActionComposer,
     WiredUserVariableManageComposer,
     WiredUserVariablesDataEvent,
     WiredUserVariablesRequestComposer,
-    UserSettingsEvent,
-    WiredMenuSettingsComposer,
     WiredUserVariableUpdateComposer
 } from '@octane/renderer';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -28,10 +28,10 @@ import {
     wiredPlayTestNotificationKey
 } from '../../api';
 import { useMessageEvent } from '../events';
-import { useWiredPlayTest } from './useWiredPlayTest';
 import { useNotificationActions } from '../notification';
 import { useRoom } from '../rooms';
 import { useUserDataSnapshot } from '../session/useSessionSnapshots';
+import { useWiredPlayTest } from './useWiredPlayTest';
 
 export interface IWiredAccountPreferences {
     /**
@@ -396,7 +396,12 @@ export const useWiredToolsStore = () => {
 
             updateAccountPreferences({ playTestMode });
             showSingleBubble?.(
-                localizeWithFallback(wiredPlayTestNotificationKey(playTestMode), playTestMode ? localizeWithFallback('octane.wired_tools.playtest_mode_enabled', 'Playtest mode enabled') : localizeWithFallback('octane.wired_tools.playtest_mode_disabled', 'Playtest mode disabled')),
+                localizeWithFallback(
+                    wiredPlayTestNotificationKey(playTestMode),
+                    playTestMode
+                        ? localizeWithFallback('octane.wired_tools.playtest_mode_enabled', 'Playtest mode enabled')
+                        : localizeWithFallback('octane.wired_tools.playtest_mode_disabled', 'Playtest mode disabled')
+                ),
                 NotificationBubbleType.INFO,
                 null,
                 'wiredmenu/open/settings'

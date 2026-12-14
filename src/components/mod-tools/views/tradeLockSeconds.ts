@@ -11,5 +11,4 @@ const INT32_MAX = 2147483647;
  * The "permanent" sanction is 876000 hours, which as seconds overflows a signed int, so
  * the value is clamped here; the server clamps the timestamp it derives the same way.
  */
-export const tradeLockSeconds = (hours: number): number =>
-    Math.min(Math.max(Math.round(hours), 1) * 3600, INT32_MAX);
+export const tradeLockSeconds = (hours: number): number => Math.min(Math.max(Math.round(hours), 1) * 3600, INT32_MAX);

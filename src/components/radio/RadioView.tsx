@@ -4,13 +4,13 @@ import { ToggleGroup } from '@base-ui/react/toggle-group';
 import { FC, useEffect, useState } from 'react';
 import { FaBroadcastTower, FaChevronDown, FaChevronUp, FaPlay, FaStop, FaTimes } from 'react-icons/fa';
 import { LocalizeText, localizeWithFallback } from '../../api';
-import { DraggableWindow, DraggableWindowPosition, LayoutImage } from '../../common';
-import { RadioStation, useRadio } from '../../hooks';
-import { Slider } from '../../common/Slider';
-import { BaseButton } from '../../common/BaseButton';
-import { Hint } from '../../common/Tooltip';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
+import { DraggableWindow, DraggableWindowPosition, LayoutImage } from '../../common';
+import { BaseButton } from '../../common/BaseButton';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { Slider } from '../../common/Slider';
+import { Hint } from '../../common/Tooltip';
+import { RadioStation, useRadio } from '../../hooks';
 
 export const RadioView: FC<{}> = () => {
     const { stations, currentId, isPlaying, volume, loadError, play, stop, setVolume } = useRadio();
@@ -60,7 +60,11 @@ export const RadioView: FC<{}> = () => {
     return (
         <NativeTextTree>
             <DraggableWindow handheldScale={HANDHELD_TOUCH_FRAME_SCALE} uniqueKey="octane-radio" windowPosition={DraggableWindowPosition.TOP_LEFT}>
-                <Collapsible.Root className="radio-widget w-[244px] max-w-[64vw] select-none overflow-hidden rounded-xl border border-white/10 bg-gradient-to-b from-[rgba(22,24,30,0.94)] to-[rgba(10,11,14,0.94)] text-white shadow-[0_8px_24px_rgba(0,0,0,0.4)] backdrop-blur-sm" open={!collapsed} onOpenChange={onCollapsedChange}>
+                <Collapsible.Root
+                    className="radio-widget w-[244px] max-w-[64vw] select-none overflow-hidden rounded-xl border border-white/10 bg-gradient-to-b from-[rgba(22,24,30,0.94)] to-[rgba(10,11,14,0.94)] text-white shadow-[0_8px_24px_rgba(0,0,0,0.4)] backdrop-blur-sm"
+                    open={!collapsed}
+                    onOpenChange={onCollapsedChange}
+                >
                     <div className="drag-handler flex cursor-move items-center gap-2 border-b border-white/10 px-3 py-1.5">
                         <FaBroadcastTower className={`text-[11px] ${isPlaying ? 'text-sky-400' : 'text-white/45'}`} />
                         <span className="grow text-[10px] font-bold uppercase tracking-[0.14em] text-white/55">{LocalizeText('radio.title')}</span>
@@ -77,7 +81,8 @@ export const RadioView: FC<{}> = () => {
                             {collapsed ? <FaChevronDown className="text-[9px]" /> : <FaChevronUp className="text-[9px]" />}
                         </Collapsible.Trigger>
                         <Hint content={localizeWithFallback('radio.close', 'Close')}>
-                            <BaseButton aria-label={localizeWithFallback('radio.close', 'Close')}
+                            <BaseButton
+                                aria-label={localizeWithFallback('radio.close', 'Close')}
                                 type="button"
                                 onClick={onClose}
                                 className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white/8 text-white/60 transition-colors hover:bg-white/15 hover:text-white"
@@ -90,14 +95,16 @@ export const RadioView: FC<{}> = () => {
                     <Collapsible.Panel>
                         <Collapsible.Root open={open} onOpenChange={setOpen} className="contents">
                             <div className="flex items-center gap-2.5 px-3 py-2.5">
-                                <Hint content={selectedPlaying ? LocalizeText('radio.stop') : LocalizeText('radio.title')}><BaseButton
-                                    type="button"
-                                    onClick={onPlayToggle}
-                                    disabled={!selected}
-                                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-xs text-white shadow-inner transition-all hover:bg-emerald-400 disabled:opacity-40"
-                                >
-                                    {selectedPlaying ? <FaStop /> : <FaPlay className="translate-x-px" />}
-                                </BaseButton></Hint>
+                                <Hint content={selectedPlaying ? LocalizeText('radio.stop') : LocalizeText('radio.title')}>
+                                    <BaseButton
+                                        type="button"
+                                        onClick={onPlayToggle}
+                                        disabled={!selected}
+                                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-xs text-white shadow-inner transition-all hover:bg-emerald-400 disabled:opacity-40"
+                                    >
+                                        {selectedPlaying ? <FaStop /> : <FaPlay className="translate-x-px" />}
+                                    </BaseButton>
+                                </Hint>
                                 <div className="min-w-0 grow">
                                     <div className="truncate text-sm font-bold leading-tight">{selected ? selected.name : LocalizeText('radio.title')}</div>
                                     <div className="mt-0.5 flex items-center gap-1.5">
@@ -120,7 +127,15 @@ export const RadioView: FC<{}> = () => {
                             {selectedPlaying && (
                                 <div className="flex items-center gap-2 px-3 pb-2.5">
                                     <span className="text-xs text-white/55">🔊</span>
-                                    <Slider disabledButton className="octane-slider--compact radio-vol grow" min={0} max={1} step={0.01} value={volume} onChange={(value) => setVolume(value)} />
+                                    <Slider
+                                        disabledButton
+                                        className="octane-slider--compact radio-vol grow"
+                                        min={0}
+                                        max={1}
+                                        step={0.01}
+                                        value={volume}
+                                        onChange={(value) => setVolume(value)}
+                                    />
                                 </div>
                             )}
 
@@ -146,9 +161,14 @@ export const RadioView: FC<{}> = () => {
                                                 className={`flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 transition-colors ${isActive ? 'bg-sky-500/15 ring-1 ring-sky-400/40' : 'hover:bg-white/8'}`}
                                             >
                                                 {station.logo ? (
-                                                    <LayoutImage imageUrl={station.logo} className="h-7 w-7 shrink-0 rounded bg-contain bg-center bg-no-repeat" />
+                                                    <LayoutImage
+                                                        imageUrl={station.logo}
+                                                        className="h-7 w-7 shrink-0 rounded bg-contain bg-center bg-no-repeat"
+                                                    />
                                                 ) : (
-                                                    <div className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[11px] ${playingThis ? 'bg-sky-500/80' : 'bg-white/10'}`}>
+                                                    <div
+                                                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[11px] ${playingThis ? 'bg-sky-500/80' : 'bg-white/10'}`}
+                                                    >
                                                         {playingThis ? <FaStop /> : <FaPlay className="translate-x-px" />}
                                                     </div>
                                                 )}

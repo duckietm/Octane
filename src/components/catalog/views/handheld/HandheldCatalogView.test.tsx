@@ -37,7 +37,13 @@ node(3, 'hidden', root, false);
 
 const onClose = vi.fn();
 
-const Shop = ({ useTabs = true, layoutCode = 'frontpage4', canAdmin = false, adminMode = false, onAdminMode = undefined as ((value: boolean) => void) | undefined }) => {
+const Shop = ({
+    useTabs = true,
+    layoutCode = 'frontpage4',
+    canAdmin = false,
+    adminMode = false,
+    onAdminMode = undefined as ((value: boolean) => void) | undefined
+}) => {
     const activeNodes = useCatalogStore((state) => state.activeNodes);
     const searchResult = useCatalogStore((state) => state.searchResult);
     const leaf = activeNodes[activeNodes.length - 1] ?? null;
@@ -60,7 +66,10 @@ const Shop = ({ useTabs = true, layoutCode = 'frontpage4', canAdmin = false, adm
     );
 };
 
-const rows = () => within(screen.getByRole('list')).queryAllByRole('listitem').map((item) => item.textContent);
+const rows = () =>
+    within(screen.getByRole('list'))
+        .queryAllByRole('listitem')
+        .map((item) => item.textContent);
 const panes = () => document.querySelector('.octane-handheld-shop__panes') as HTMLElement;
 const tab = (name: string) => screen.getByRole('tab', { name });
 

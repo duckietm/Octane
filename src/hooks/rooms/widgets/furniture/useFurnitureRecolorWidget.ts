@@ -1,7 +1,6 @@
 import { createOctaneStore } from '../../../../state/createOctaneStore';
 
-interface FurnitureRecolorStore
-{
+interface FurnitureRecolorStore {
     objectId: number;
     open: (objectId: number) => void;
     close: () => void;
@@ -13,8 +12,7 @@ const useFurnitureRecolorStore = createOctaneStore<FurnitureRecolorStore>()((set
     close: () => set({ objectId: -1 })
 }));
 
-export const useFurnitureRecolorWidget = () =>
-{
+export const useFurnitureRecolorWidget = () => {
     const objectId = useFurnitureRecolorStore((state) => state.objectId);
     const open = useFurnitureRecolorStore((state) => state.open);
     const close = useFurnitureRecolorStore((state) => state.close);

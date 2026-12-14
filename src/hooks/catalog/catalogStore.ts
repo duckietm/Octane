@@ -1,4 +1,12 @@
-import { CreateLinkEvent, FrontPageItem, GetRoomEngine, GetSessionDataManager, RoomObjectPlacementSource, RoomObjectVariable, RoomPreviewer } from '@octane/renderer';
+import {
+    CreateLinkEvent,
+    FrontPageItem,
+    GetRoomEngine,
+    GetSessionDataManager,
+    RoomObjectPlacementSource,
+    RoomObjectVariable,
+    RoomPreviewer
+} from '@octane/renderer';
 import {
     BuilderFurniPlaceableStatus,
     CatalogPage,
@@ -15,19 +23,19 @@ import {
     SearchResult
 } from '../../api';
 import { createOctaneStore } from '../../state/createOctaneStore';
+import { recolorableObjectData, recolorablePlacementColor } from './recolorableColorStore';
 import {
-    findNodeById,
     findDeepLinkedOffer,
+    findNodeById,
     findNodeByName,
     getNodesByOfferIdFromMap,
     normalizeCatalogType,
-    replaceCatalogPageOffers,
-    resolveBuilderFurniPlaceableStatus,
     RoomControllerLevel,
     RoomObjectCategory,
-    RoomObjectType
+    RoomObjectType,
+    replaceCatalogPageOffers,
+    resolveBuilderFurniPlaceableStatus
 } from './useCatalog.helpers';
-import { recolorableObjectData, recolorablePlacementColor } from './recolorableColorStore';
 import { invalidateCatalogIndex, invalidateCatalogPage, readCatalogIndex, refetchCatalogPage } from './useCatalogQueries';
 
 export const DUMMY_PAGE_ID_FOR_OFFER_SEARCH = -12345678;
@@ -578,7 +586,16 @@ export const useCatalogStore = createOctaneStore<CatalogStoreState>((set, get) =
         // A recolourable furni follows the cursor in the colour it will be placed in.
         const recolor = recolorablePlacementColor(product.furnitureData?.className);
 
-        if (GetRoomEngine().processRoomObjectPlacement(RoomObjectPlacementSource.CATALOG, -offer.offerId, category, product.productClassId, product.extraParam, recolorableObjectData(recolor))) {
+        if (
+            GetRoomEngine().processRoomObjectPlacement(
+                RoomObjectPlacementSource.CATALOG,
+                -offer.offerId,
+                category,
+                product.productClassId,
+                product.extraParam,
+                recolorableObjectData(recolor)
+            )
+        ) {
             set({ purchasableOffer: offer, objectMoverRequested: true, isVisible: false });
         }
     },

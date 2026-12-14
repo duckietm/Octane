@@ -4,8 +4,8 @@ import { LocalizeText, localizeWithFallback, SendMessageComposer } from '../../.
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../../common';
 import { OctaneInput } from '../../../../../layout';
 import '../../../../../css/room/RoomWidgetsSweepAir.css';
-import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../../hooks/handheld/useHandheldLayout';
 import { HandheldRoomPromoteEditView } from './HandheldRoomPromoteEditView';
 
@@ -49,14 +49,18 @@ export const RoomPromoteEditWidgetView: FC<RoomPromoteEditWidgetViewProps> = (pr
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} uniqueKey="room-promote-edit"
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                uniqueKey="room-promote-edit"
                 className="octane-room-promote-edit min-w-0 w-[min(340px,calc(100vw-16px))] max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]"
                 theme="primary-slim"
             >
                 <OctaneCardHeaderView headerText={LocalizeText('navigator.eventsettings.editcaption')} onCloseClick={() => setIsEditingPromote(false)} />
                 <OctaneCardContentView className="text-black">
                     <div className="flex flex-col">
-                        <Text bold className="octane-room-promote-edit__label">{LocalizeText('navigator.eventsettings.name')}</Text>
+                        <Text bold className="octane-room-promote-edit__label">
+                            {LocalizeText('navigator.eventsettings.name')}
+                        </Text>
                         <OctaneInput
                             maxLength={64}
                             placeholder={LocalizeText('navigator.eventsettings.name')}
@@ -66,7 +70,9 @@ export const RoomPromoteEditWidgetView: FC<RoomPromoteEditWidgetViewProps> = (pr
                         />
                     </div>
                     <div className="flex flex-col">
-                        <Text bold className="octane-room-promote-edit__label">{LocalizeText('navigator.eventsettings.desc')}</Text>
+                        <Text bold className="octane-room-promote-edit__label">
+                            {LocalizeText('navigator.eventsettings.desc')}
+                        </Text>
                         <textarea
                             className="min-h-[calc(1.5em+ .5rem+2px)] px-[.5rem] py-[.25rem] rounded-[.2rem] form-control-sm"
                             maxLength={64}
@@ -76,12 +82,7 @@ export const RoomPromoteEditWidgetView: FC<RoomPromoteEditWidgetViewProps> = (pr
                         ></textarea>
                     </div>
                     <div className="flex flex-col gap-1">
-                        <Button
-                            fullWidth
-                            disabled={!newEventName || !newEventDescription}
-                            variant="secondary"
-                            onClick={(event) => updatePromote()}
-                        >
+                        <Button fullWidth disabled={!newEventName || !newEventDescription} variant="secondary" onClick={(event) => updatePromote()}>
                             {LocalizeText('navigator.eventsettings.edit')}
                         </Button>
                         <Button fullWidth variant="secondary" onClick={endPromote}>

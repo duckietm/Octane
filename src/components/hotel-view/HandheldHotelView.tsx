@@ -65,7 +65,22 @@ const Pencil: FC = () => (
  * every card and one for the scene; the editors are a sheet.
  */
 export const HandheldHotelView: FC<HandheldHotelViewProps> = (props) => {
-    const { scene, figure, gender, showAvatar = true, cards, hallOfFameUsers, canEdit, onEditSlot, onEditScene, editor, editorTitle, onCloseEditor, sceneArt = null, extras = null } = props;
+    const {
+        scene,
+        figure,
+        gender,
+        showAvatar = true,
+        cards,
+        hallOfFameUsers,
+        canEdit,
+        onEditSlot,
+        onEditScene,
+        editor,
+        editorTitle,
+        onCloseEditor,
+        sceneArt = null,
+        extras = null
+    } = props;
     const { navigatorData } = useNavigatorData();
     const homeRoomId = navigatorData?.homeRoomId ?? 0;
     const hallOfFameTitle = localizeWithFallback('octane.hotel_view.hall_of_fame', 'Hall of Fame');

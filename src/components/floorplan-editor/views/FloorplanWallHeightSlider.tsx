@@ -1,7 +1,7 @@
 import { CSSProperties, FC } from 'react';
+import { localizeWithFallback } from '../../../api';
 import { Slider } from '../../../common/Slider';
 import { MAX_WALL_HEIGHT, MIN_WALL_HEIGHT } from '../state/constants';
-import { localizeWithFallback } from '../../../api';
 
 type Props = {
     value: number;

@@ -128,8 +128,17 @@ export const WiredMessageEditor: FC<WiredMessageEditorProps> = (props) => {
             </div>
             {isOpen && !disabled && (
                 <NativeTextTree>
-                    <OctaneCardView className="octane-wired-message-editor" isResizable={false} theme="primary-slim" uniqueKey="wired-message-editor" windowPosition={DraggableWindowPosition.CENTER}>
-                        <OctaneCardHeaderView headerText={localizeWithFallback('wiredfurni.params.message_editor.title', 'Message editor')} onCloseClick={() => setIsOpen(false)} />
+                    <OctaneCardView
+                        className="octane-wired-message-editor"
+                        isResizable={false}
+                        theme="primary-slim"
+                        uniqueKey="wired-message-editor"
+                        windowPosition={DraggableWindowPosition.CENTER}
+                    >
+                        <OctaneCardHeaderView
+                            headerText={localizeWithFallback('wiredfurni.params.message_editor.title', 'Message editor')}
+                            onCloseClick={() => setIsOpen(false)}
+                        />
                         <OctaneCardContentView className="octane-wired-message-editor__content text-black" overflow="hidden">
                             <div className="octane-wired-message-editor__toolbar">
                                 <div className="octane-wired-message-editor__group">
@@ -156,9 +165,18 @@ export const WiredMessageEditor: FC<WiredMessageEditorProps> = (props) => {
                                                 A
                                             </PopoverTrigger>
                                         </Hint>
-                                        <PopoverContent align="start" className="octane-wired-message-editor__palette" initialFocus={false} positionerClassName="z-[1100]" sideOffset={2}>
+                                        <PopoverContent
+                                            align="start"
+                                            className="octane-wired-message-editor__palette"
+                                            initialFocus={false}
+                                            positionerClassName="z-[1100]"
+                                            sideOffset={2}
+                                        >
                                             {WIRED_EDITOR_COLORS.map((entry) => {
-                                                const name = localizeWithFallback(`wiredfurni.params.message_editor.color.${entry.tag}.tooltip`, entry.fallback);
+                                                const name = localizeWithFallback(
+                                                    `wiredfurni.params.message_editor.color.${entry.tag}.tooltip`,
+                                                    entry.fallback
+                                                );
 
                                                 return (
                                                     <Hint key={entry.tag} content={name}>
@@ -187,7 +205,11 @@ export const WiredMessageEditor: FC<WiredMessageEditorProps> = (props) => {
                                             'Adds [a] as an align point. Text after matching points is lined up in columns.'
                                         )}
                                     >
-                                        <BaseButton className="octane-wired-message-editor__button octane-wired-message-editor__button--text" onClick={() => insert(WIRED_EDITOR_ALIGN_MARKER)} onMouseDown={keepFocus}>
+                                        <BaseButton
+                                            className="octane-wired-message-editor__button octane-wired-message-editor__button--text"
+                                            onClick={() => insert(WIRED_EDITOR_ALIGN_MARKER)}
+                                            onMouseDown={keepFocus}
+                                        >
                                             {localizeWithFallback('wiredfurni.params.message_editor.align', 'Align')}
                                         </BaseButton>
                                     </Hint>
@@ -211,12 +233,22 @@ export const WiredMessageEditor: FC<WiredMessageEditorProps> = (props) => {
                                         {localizeWithFallback('wiredfurni.params.message_editor.preview.title', 'Preview:')}
                                     </Text>
                                     <div className="octane-wired-message-editor__preview-area">
-                                        <div className="bubble-container chat-text-size relative w-max select-none" style={{ '--chat-text-size': '12px' } as CSSProperties}>
-                                            <div className={`chat-bubble bubble-${preview.styleId} type-0 ${PREVIEW_WIDTH_CLASS[preview.bubbleWidth ?? 1] ?? PREVIEW_WIDTH_CLASS[1]} relative z-1 wrap-break-word min-h-[26px]`}>
+                                        <div
+                                            className="bubble-container chat-text-size relative w-max select-none"
+                                            style={{ '--chat-text-size': '12px' } as CSSProperties}
+                                        >
+                                            <div
+                                                className={`chat-bubble bubble-${preview.styleId} type-0 ${PREVIEW_WIDTH_CLASS[preview.bubbleWidth ?? 1] ?? PREVIEW_WIDTH_CLASS[1]} relative z-1 wrap-break-word min-h-[26px]`}
+                                            >
                                                 <div className="user-container flex items-center justify-center h-full max-h-[24px] overflow-hidden" />
                                                 <div className="chat-content py-[5px] px-[6px] ml-[27px] leading-none min-h-[25px]">
-                                                    {!!preview.username && <span className="username font-bold mr-1 align-middle">{`${preview.username}:`}</span>}
-                                                    <span className="message [overflow-wrap:anywhere] break-words align-middle" dangerouslySetInnerHTML={{ __html: previewHtml }} />
+                                                    {!!preview.username && (
+                                                        <span className="username font-bold mr-1 align-middle">{`${preview.username}:`}</span>
+                                                    )}
+                                                    <span
+                                                        className="message [overflow-wrap:anywhere] break-words align-middle"
+                                                        dangerouslySetInnerHTML={{ __html: previewHtml }}
+                                                    />
                                                 </div>
                                             </div>
                                         </div>

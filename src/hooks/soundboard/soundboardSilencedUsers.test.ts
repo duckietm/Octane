@@ -27,4 +27,3 @@ describe('soundboard silenced users', () => {
         expect(normalizeSilencedUserNames([], [1])).toEqual({});
     });
 });
-

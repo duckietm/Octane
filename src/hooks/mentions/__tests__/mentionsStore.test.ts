@@ -1,6 +1,24 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { IMentionEntry } from '../../../api/mentions';
-import { addMention, appendMentions, getHasMoreMentions, getMentionsSnapshot, getOldestMentionId, isLoadingMoreMentions, setLoadingMoreMentions, getMentionsStatus, getUnreadCount, isMentionsPanelOpen, markAllRead, markRead, MAX_MENTIONS, resetMentions, setMentions, setMentionsPanelOpen, setMentionsStatus } from '../mentionsStore';
+import {
+    addMention,
+    appendMentions,
+    getHasMoreMentions,
+    getMentionsSnapshot,
+    getMentionsStatus,
+    getOldestMentionId,
+    getUnreadCount,
+    isLoadingMoreMentions,
+    isMentionsPanelOpen,
+    MAX_MENTIONS,
+    markAllRead,
+    markRead,
+    resetMentions,
+    setLoadingMoreMentions,
+    setMentions,
+    setMentionsPanelOpen,
+    setMentionsStatus
+} from '../mentionsStore';
 
 const make = (id: number, read = false): IMentionEntry => ({
     mentionId: id,
@@ -57,7 +75,11 @@ describe('mentionsStore status, cap and duplicates', () => {
     });
 
     it('sorts newest first by time and keeps the arrival order inside one second', () => {
-        setMentions([{ ...make(1), timestamp: 10 }, { ...make(3), timestamp: 20 }, { ...make(2), timestamp: 20 }]);
+        setMentions([
+            { ...make(1), timestamp: 10 },
+            { ...make(3), timestamp: 20 },
+            { ...make(2), timestamp: 20 }
+        ]);
         expect(getMentionsSnapshot().map((m) => m.mentionId)).toEqual([3, 2, 1]);
     });
 
@@ -114,9 +136,22 @@ describe('mentionsStore paging', () => {
     });
 
     it('adds a page below the list, skips what it already holds, and ends the waiting', () => {
-        setMentions([{ ...make(5), timestamp: 50 }, { ...make(4), timestamp: 40 }], true);
+        setMentions(
+            [
+                { ...make(5), timestamp: 50 },
+                { ...make(4), timestamp: 40 }
+            ],
+            true
+        );
         setLoadingMoreMentions(true);
-        appendMentions([{ ...make(4), timestamp: 40 }, { ...make(3), timestamp: 30 }, { ...make(2), timestamp: 20 }], false);
+        appendMentions(
+            [
+                { ...make(4), timestamp: 40 },
+                { ...make(3), timestamp: 30 },
+                { ...make(2), timestamp: 20 }
+            ],
+            false
+        );
 
         expect(getMentionsSnapshot().map((mention) => mention.mentionId)).toEqual([5, 4, 3, 2]);
         expect(getHasMoreMentions()).toBe(false);

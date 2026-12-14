@@ -21,10 +21,9 @@ export const WIRED_USER_ACTIONS: { code: number; name: string }[] = [
 ];
 
 export const WIRED_USER_ACTION_SIGNS = Array.from({ length: 18 }, (_, value) => value);
-export const WIRED_USER_ACTION_DANCES = [ 1, 2, 3, 4 ];
+export const WIRED_USER_ACTION_DANCES = [1, 2, 3, 4];
 
-export interface WiredUserActionChoice
-{
+export interface WiredUserActionChoice {
     action: number;
     signFilter: boolean;
     signId: number;
@@ -33,36 +32,32 @@ export interface WiredUserActionChoice
 }
 
 /** onEditStart: the action from int[0], the extra filter on when the string param names one. */
-export const readWiredUserAction = (intData: number[], stringData: string): WiredUserActionChoice =>
-{
-    const action = WIRED_USER_ACTIONS.some(entry => entry.code === intData?.[0]) ? intData[0] : 0;
+export const readWiredUserAction = (intData: number[], stringData: string): WiredUserActionChoice => {
+    const action = WIRED_USER_ACTIONS.some((entry) => entry.code === intData?.[0]) ? intData[0] : 0;
     const extra = (stringData ?? '').trim();
     const choice: WiredUserActionChoice = { action, signFilter: false, signId: 0, danceFilter: false, danceId: 1 };
 
-    if(!extra.length) return choice;
+    if (!extra.length) return choice;
 
-    if(action === WIRED_USER_ACTION_SIGN)
-    {
+    if (action === WIRED_USER_ACTION_SIGN) {
         const sign = parseInt(extra, 10);
 
-        if(sign >= 0 && sign <= 17) return { ...choice, signFilter: true, signId: sign };
+        if (sign >= 0 && sign <= 17) return { ...choice, signFilter: true, signId: sign };
     }
 
-    if(action === WIRED_USER_ACTION_DANCE)
-    {
+    if (action === WIRED_USER_ACTION_DANCE) {
         const dance = parseInt(extra.split(' ').pop() ?? '', 10);
 
-        if(dance >= 1 && dance <= 4) return { ...choice, danceFilter: true, danceId: dance };
+        if (dance >= 1 && dance <= 4) return { ...choice, danceFilter: true, danceId: dance };
     }
 
     return choice;
 };
 
 /** readStringParamFromForm: the extra of a sign or dance with its filter on, else empty. */
-export const wiredUserActionExtra = (choice: WiredUserActionChoice): string =>
-{
-    if(choice.action === WIRED_USER_ACTION_SIGN && choice.signFilter) return String(choice.signId);
-    if(choice.action === WIRED_USER_ACTION_DANCE && choice.danceFilter) return `dance ${ choice.danceId }`;
+export const wiredUserActionExtra = (choice: WiredUserActionChoice): string => {
+    if (choice.action === WIRED_USER_ACTION_SIGN && choice.signFilter) return String(choice.signId);
+    if (choice.action === WIRED_USER_ACTION_DANCE && choice.danceFilter) return `dance ${choice.danceId}`;
 
     return '';
 };

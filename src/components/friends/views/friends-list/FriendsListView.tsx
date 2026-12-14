@@ -1,5 +1,6 @@
 import { Collapsible } from '@base-ui/react/collapsible';
-import { AcceptFriendResultEvent,
+import {
+    AcceptFriendResultEvent,
     AddLinkEventTracker,
     HabboSearchResultData,
     HabboSearchResultEvent,
@@ -13,15 +14,21 @@ import { GetConfigurationValue, GetUserProfile, LocalizeText, MessengerFriend, M
 import { DraggableWindow, DraggableWindowPosition } from '../../../../common';
 import { useFriends, useMessageEvent, useNotificationActions } from '../../../../hooks';
 import './FriendsListView.css';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../../common/Tooltip';
 import { FriendsRemoveConfirmationView } from './FriendsListRemoveConfirmationView';
 import { FriendsRoomInviteView } from './FriendsListRoomInviteView';
 import { FriendsSearchView } from './FriendsListSearchView';
 import { FriendsListGroupView } from './friends-list-group/FriendsListGroupView';
-import { clearAnsweredFriendRequestRows, FriendRequestRow, failFriendRequestRows, markFriendRequestRows, mergeFriendRequestRows } from './friends-list-request/friendRequestRows';
 import { FriendsListRequestView } from './friends-list-request/FriendsListRequestView';
-import { BaseButton } from '../../../../common/BaseButton';
-import { Hint } from '../../../../common/Tooltip';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import {
+    clearAnsweredFriendRequestRows,
+    FriendRequestRow,
+    failFriendRequestRows,
+    markFriendRequestRows,
+    mergeFriendRequestRows
+} from './friends-list-request/friendRequestRows';
 
 /** AIR HabboFriendList: a room invite can be sent once a minute. */
 const ROOM_INVITE_INTERVAL_MS = 60000;
@@ -69,7 +76,9 @@ export const FriendsListView: FC<{}> = (props) => {
     const filteredOnlineFriends = onlineFriends.filter(matchesFriendSearch);
     const filteredOfflineFriends = offlineFriends.filter(matchesFriendSearch);
     const showSelectAll =
-        isOnlineExpanded && filteredOnlineFriends.length >= GetConfigurationValue<number>('friend_list.select_all.minimum', 5) && GetConfigurationValue<boolean>('friend_list.select_all.enabled', true) !== false;
+        isOnlineExpanded &&
+        filteredOnlineFriends.length >= GetConfigurationValue<number>('friend_list.select_all.minimum', 5) &&
+        GetConfigurationValue<boolean>('friend_list.select_all.enabled', true) !== false;
     // AIR row order: the friends header (row 0), its friends when open, the offline header, its friends when open.
     const offlineHeaderRow = 1 + (isOnlineExpanded ? filteredOnlineFriends.length : 0);
     const friendSearchPendingRef = useRef(false);
@@ -301,20 +310,32 @@ export const FriendsListView: FC<{}> = (props) => {
                         </div>
                         {activePanel !== null && (
                             <div className="hfl-content">
-                                {activePanel === 'search' && <FriendsSearchView
+                                {activePanel === 'search' && (
+                                    <FriendsSearchView
                                         friendResults={searchFriendResults}
                                         otherResults={searchOtherResults}
                                         onSearchSent={() => (friendSearchPendingRef.current = true)}
-                                    />}
+                                    />
+                                )}
                                 {activePanel === 'requests' && (
                                     <>
                                         <FriendsListRequestView rows={requestRows} onAccept={acceptRequest} onDecline={declineRequest} />
                                         <div className="hfl-request-footer" data-testid="requests-footer">
-                                            <BaseButton type="button" data-action="accept-all" disabled={!requests.length} onClick={() => respondToAllRequests(true)}>
+                                            <BaseButton
+                                                type="button"
+                                                data-action="accept-all"
+                                                disabled={!requests.length}
+                                                onClick={() => respondToAllRequests(true)}
+                                            >
                                                 <span className="hfl-request-footer-icon accept" />
                                                 {LocalizeText('friendlist.requests.acceptall')}
                                             </BaseButton>
-                                            <BaseButton type="button" data-action="dismiss-all" disabled={!requests.length} onClick={() => respondToAllRequests(false)}>
+                                            <BaseButton
+                                                type="button"
+                                                data-action="dismiss-all"
+                                                disabled={!requests.length}
+                                                onClick={() => respondToAllRequests(false)}
+                                            >
                                                 <span className="hfl-request-footer-icon decline" />
                                                 {LocalizeText('friendlist.requests.dismissall')}
                                             </BaseButton>
@@ -323,7 +344,12 @@ export const FriendsListView: FC<{}> = (props) => {
                                 )}
                                 {activePanel === 'friends' && (
                                     <>
-                                        <Collapsible.Root render={<section />} className="hfl-section" open={isOnlineExpanded} onOpenChange={setIsOnlineExpanded}>
+                                        <Collapsible.Root
+                                            render={<section />}
+                                            className="hfl-section"
+                                            open={isOnlineExpanded}
+                                            onOpenChange={setIsOnlineExpanded}
+                                        >
                                             <Collapsible.Trigger className={`hfl-section-header${isOnlineExpanded ? '' : ' collapsed'}`}>
                                                 <span>{LocalizeText('friendlist.friends') + ` (${filteredOnlineFriends.length})`}</span>
                                                 {showSelectAll && (
@@ -349,7 +375,12 @@ export const FriendsListView: FC<{}> = (props) => {
                                                 />
                                             </Collapsible.Panel>
                                         </Collapsible.Root>
-                                        <Collapsible.Root render={<section />} className="hfl-section" open={isOfflineExpanded} onOpenChange={setIsOfflineExpanded}>
+                                        <Collapsible.Root
+                                            render={<section />}
+                                            className="hfl-section"
+                                            open={isOfflineExpanded}
+                                            onOpenChange={setIsOfflineExpanded}
+                                        >
                                             <Collapsible.Trigger
                                                 className={`hfl-section-header${offlineHeaderRow % 2 === 1 ? ' hfl-row-odd' : ''}${isOfflineExpanded ? '' : ' collapsed'}`}
                                             >
@@ -372,7 +403,8 @@ export const FriendsListView: FC<{}> = (props) => {
                             <div className="hfl-footer" data-testid="friends-footer">
                                 <div className="hfl-footer-border">
                                     <Hint content={LocalizeText('friendlist.tip.invite')}>
-                                        <BaseButton aria-label={LocalizeText('friendlist.tip.invite')}
+                                        <BaseButton
+                                            aria-label={LocalizeText('friendlist.tip.invite')}
                                             type="button"
                                             className="hfl-footer-button invite"
                                             disabled={!selectedFriendsIds.length}
@@ -380,7 +412,8 @@ export const FriendsListView: FC<{}> = (props) => {
                                         />
                                     </Hint>
                                     <Hint content={LocalizeText('friendlist.tip.home')}>
-                                        <BaseButton aria-label={LocalizeText('friendlist.tip.home')}
+                                        <BaseButton
+                                            aria-label={LocalizeText('friendlist.tip.home')}
                                             type="button"
                                             className="hfl-footer-button home"
                                             disabled={selectedFriendsIds.length !== 1}
@@ -401,19 +434,23 @@ export const FriendsListView: FC<{}> = (props) => {
                                         </div>
                                     ) : (
                                         <Hint content={LocalizeText('friendlist.tip.search')}>
-                                            <BaseButton aria-label={LocalizeText('friendlist.tip.search')}
+                                            <BaseButton
+                                                aria-label={LocalizeText('friendlist.tip.search')}
                                                 type="button"
                                                 className="hfl-footer-button search"
                                                 onClick={() => setIsFriendSearchOpen(true)}
                                             />
                                         </Hint>
                                     )}
-                                    <Hint content={LocalizeText('friendlist.tip.remove')}><BaseButton aria-label={LocalizeText('friendlist.tip.remove')}
-                                        type="button"
-                                        className="hfl-footer-button delete"
-                                        disabled={!selectedFriendsIds.length}
-                                        onClick={() => selectedFriendsIds.length && setShowRemoveFriendsConfirmation(true)}
-                                    /></Hint>
+                                    <Hint content={LocalizeText('friendlist.tip.remove')}>
+                                        <BaseButton
+                                            aria-label={LocalizeText('friendlist.tip.remove')}
+                                            type="button"
+                                            className="hfl-footer-button delete"
+                                            disabled={!selectedFriendsIds.length}
+                                            onClick={() => selectedFriendsIds.length && setShowRemoveFriendsConfirmation(true)}
+                                        />
+                                    </Hint>
                                 </div>
                             </div>
                         )}
@@ -422,14 +459,22 @@ export const FriendsListView: FC<{}> = (props) => {
                                 {`${LocalizeText('friendlist.tab.friendrequests')} (${requests.length})`}
                             </BaseButton>
                         )}
-                        <BaseButton type="button" className="hfl-search-strip" onClick={() => setActivePanel((value) => (value === 'search' ? null : 'search'))}>
+                        <BaseButton
+                            type="button"
+                            className="hfl-search-strip"
+                            onClick={() => setActivePanel((value) => (value === 'search' ? null : 'search'))}
+                        >
                             {`${LocalizeText('generic.search')} (${searchResultCount})`}
                         </BaseButton>
                         <div className="hfl-bottom" />
                     </div>
                 </DraggableWindow>
                 {showRoomInvite && (
-                    <FriendsRoomInviteView selectedFriendsIds={selectedFriendsIds} sendRoomInvite={sendRoomInvite} onCloseClick={() => setShowRoomInvite(false)} />
+                    <FriendsRoomInviteView
+                        selectedFriendsIds={selectedFriendsIds}
+                        sendRoomInvite={sendRoomInvite}
+                        onCloseClick={() => setShowRoomInvite(false)}
+                    />
                 )}
                 {showRemoveFriendsConfirmation && (
                     <FriendsRemoveConfirmationView

@@ -1,12 +1,15 @@
+import type { ConnectionStatePhase } from '@octane/renderer';
 import {
     Game2GetTotalGroupLeaderboardComposer,
-    Game2InArenaQueueMessageEvent,
     Game2GetWeeklyGroupLeaderboardComposer,
+    Game2InArenaQueueMessageEvent,
     Game2TotalGroupLeaderboardEvent,
     Game2WeeklyFriendsLeaderboardEvent,
     Game2WeeklyGroupLeaderboardEvent,
     Game2WeeklyGroupLeaderboardParser,
     Game2WeeklyLeaderboardEvent,
+    GetCommunication,
+    OctaneEventType,
     SnowWarCreateSnowballComposer,
     SnowWarEditRoomComposer,
     SnowWarExitEditorComposer,
@@ -47,10 +50,8 @@ import {
     SnowWarUserRematchedEvent,
     SnowWarWalkComposer,
     WeeklyCompetitiveFriendsLeaderboardEvent,
-    WeeklyCompetitiveLeaderboardEvent,
+    WeeklyCompetitiveLeaderboardEvent
 } from '@octane/renderer';
-import { GetCommunication, OctaneEventType } from '@octane/renderer';
-import type { ConnectionStatePhase } from '@octane/renderer';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import { CreateRoomSession, PlaySound, SendMessageComposer, SoundNames, TryVisitRoom } from '../../api';
@@ -62,7 +63,7 @@ import {
     SUBTURN_MS,
     SUBTURNS_PER_TICK,
     snowWarDeadlineFromSeconds,
-    snowWarSecondsRemaining,
+    snowWarSecondsRemaining
 } from '../../api/snowwar';
 import { useMessageEvent, useOctaneEvent } from '../events';
 
@@ -73,15 +74,7 @@ const SNOWWAR_ERROR_NO_TICKETS = 4;
 
 const CONNECTION_LOST_PHASES: readonly ConnectionStatePhase[] = ['disconnected', 'reconnecting', 'reauthenticating', 'failed'];
 
-export type SnowWarPhase =
-    | 'idle'
-    | 'queued'
-    | 'lobby'
-    | 'loading'
-    | 'preparing'
-    | 'playing'
-    | 'ending'
-    | 'results';
+export type SnowWarPhase = 'idle' | 'queued' | 'lobby' | 'loading' | 'preparing' | 'playing' | 'ending' | 'results';
 
 export interface SnowWarLevelState {
     gameLengthSeconds: number;
@@ -90,7 +83,19 @@ export interface SnowWarLevelState {
     mapId: number;
     teamCount: number;
     heightmapRows: string[];
-    items: { name: string; x: number; y: number; rotation: number; imageUrl: string; offsetZ: number; walkableHeight?: number; width?: number; length?: number; state?: number; stateCount?: number }[];
+    items: {
+        name: string;
+        x: number;
+        y: number;
+        rotation: number;
+        imageUrl: string;
+        offsetZ: number;
+        walkableHeight?: number;
+        width?: number;
+        length?: number;
+        state?: number;
+        stateCount?: number;
+    }[];
     machines: { objectId: number; x: number; y: number }[];
     players: { objectId: number; userId: number; teamId: number; name: string; figure: string; gender: string }[];
 }
@@ -171,15 +176,14 @@ const SNOWWAR_SIMULATION = new SnowWarSimulation();
 // Dev-only console handle: Vite serves HMR-updated modules under versioned
 // URLs, so a plain dynamic import from devtools gets a second instance. This
 // is the only reliable way to inspect the live replica while debugging.
-if ((import.meta as ImportMeta & { env?: { DEV?: boolean } }).env?.DEV) (window as Window & { __SNOWWAR_SIM?: SnowWarSimulation }).__SNOWWAR_SIM = SNOWWAR_SIMULATION;
+if ((import.meta as ImportMeta & { env?: { DEV?: boolean } }).env?.DEV)
+    (window as Window & { __SNOWWAR_SIM?: SnowWarSimulation }).__SNOWWAR_SIM = SNOWWAR_SIMULATION;
 
 // Sounds fire when the replica APPLIES an event, not when the packet lands —
 // the replay can trail the wire by a few subturns, and AIR keys its audio off
 // the engine replay too, so this keeps what you hear matched to what you see.
-SNOWWAR_SIMULATION.onEventApplied = event =>
-{
-    switch (event.type)
-    {
+SNOWWAR_SIMULATION.onEventApplied = (event) => {
+    switch (event.type) {
         case 3:
             PlaySound(SoundNames.SNOWWAR_MAKE_SNOWBALL);
             break;
@@ -231,69 +235,80 @@ const toSimEvent = (event: {
     name?: string;
     figure?: string;
     gender?: string;
-}): SnowWarSimEvent =>
-{
-    switch (event.eventType)
-    {
-        case 2: return { type: 2, p1: event.objectId, p2: event.targetX, p3: event.targetY, p4: 0, p5: 0 };
-        case 3: return { type: 3, p1: event.objectId, p2: 0, p3: 0, p4: 0, p5: 0 };
-        case 4: return {
-            type: 4,
-            p1: event.objectId,
-            p2: event.throwerObjectId,
-            p3: event.targetX,
-            p4: event.targetY,
-            p5: event.trajectory,
-        };
-        case 5: return { type: 5, p1: event.throwerObjectId, p2: event.targetObjectId, p3: event.direction, p4: 0, p5: 0 };
-        case 11: return { type: 11, p1: event.machineObjectId, p2: 0, p3: 0, p4: 0, p5: 0 };
-        case 12: return { type: 12, p1: event.avatarObjectId, p2: event.machineObjectId, p3: 0, p4: 0, p5: 0 };
-        case 8: return { type: 8, p1: event.objectId, p2: event.targetX, p3: event.targetY, p4: event.height, p5: event.trajectory };
-        case 9: return { type: 9, p1: event.targetObjectId, p2: event.throwerObjectId, p3: event.direction, p4: 0, p5: 0 };
-        case 10: return {
-            type: 10,
-            p1: event.objectId,
-            p2: event.throwerObjectId,
-            p3: event.targetX,
-            p4: event.targetY,
-            p5: event.trajectory,
-        };
-        case 13: return { type: 13, p1: event.targetX, p2: event.targetY, p3: event.state, p4: 0, p5: 0 };
+}): SnowWarSimEvent => {
+    switch (event.eventType) {
+        case 2:
+            return { type: 2, p1: event.objectId, p2: event.targetX, p3: event.targetY, p4: 0, p5: 0 };
+        case 3:
+            return { type: 3, p1: event.objectId, p2: 0, p3: 0, p4: 0, p5: 0 };
+        case 4:
+            return {
+                type: 4,
+                p1: event.objectId,
+                p2: event.throwerObjectId,
+                p3: event.targetX,
+                p4: event.targetY,
+                p5: event.trajectory
+            };
+        case 5:
+            return { type: 5, p1: event.throwerObjectId, p2: event.targetObjectId, p3: event.direction, p4: 0, p5: 0 };
+        case 11:
+            return { type: 11, p1: event.machineObjectId, p2: 0, p3: 0, p4: 0, p5: 0 };
+        case 12:
+            return { type: 12, p1: event.avatarObjectId, p2: event.machineObjectId, p3: 0, p4: 0, p5: 0 };
+        case 8:
+            return { type: 8, p1: event.objectId, p2: event.targetX, p3: event.targetY, p4: event.height, p5: event.trajectory };
+        case 9:
+            return { type: 9, p1: event.targetObjectId, p2: event.throwerObjectId, p3: event.direction, p4: 0, p5: 0 };
+        case 10:
+            return {
+                type: 10,
+                p1: event.objectId,
+                p2: event.throwerObjectId,
+                p3: event.targetX,
+                p4: event.targetY,
+                p5: event.trajectory
+            };
+        case 13:
+            return { type: 13, p1: event.targetX, p2: event.targetY, p3: event.state, p4: 0, p5: 0 };
         // Cooperative mode: snowman status, a bot entering, a bot leaving.
-        case 14: return {
-            type: 14,
-            p1: event.hitPoints ?? 0,
-            p2: event.maxHitPoints ?? 0,
-            p3: event.wave ?? 0,
-            p4: event.totalWaves ?? 0,
-            p5: event.enemiesRemaining ?? 0,
-            p6: event.outcome ?? 0,
-        };
-        case 15: return {
-            type: 15,
-            p1: event.objectId,
-            p2: event.targetX,
-            p3: event.targetY,
-            p4: 0,
-            p5: 0,
-            bot: {
-                userId: event.userId ?? 0,
-                teamId: event.teamId ?? 0,
-                rotation: event.rotation ?? 0,
-                health: event.health ?? 0,
-                snowballCount: event.snowballCount ?? 0,
-                name: event.name ?? '',
-                figure: event.figure ?? '',
-                gender: event.gender ?? 'M',
-            },
-        };
-        case 16: return { type: 16, p1: event.objectId, p2: 0, p3: 0, p4: 0, p5: 0 };
-        default: return { type: event.eventType, p1: 0, p2: 0, p3: 0, p4: 0, p5: 0 };
+        case 14:
+            return {
+                type: 14,
+                p1: event.hitPoints ?? 0,
+                p2: event.maxHitPoints ?? 0,
+                p3: event.wave ?? 0,
+                p4: event.totalWaves ?? 0,
+                p5: event.enemiesRemaining ?? 0,
+                p6: event.outcome ?? 0
+            };
+        case 15:
+            return {
+                type: 15,
+                p1: event.objectId,
+                p2: event.targetX,
+                p3: event.targetY,
+                p4: 0,
+                p5: 0,
+                bot: {
+                    userId: event.userId ?? 0,
+                    teamId: event.teamId ?? 0,
+                    rotation: event.rotation ?? 0,
+                    health: event.health ?? 0,
+                    snowballCount: event.snowballCount ?? 0,
+                    name: event.name ?? '',
+                    figure: event.figure ?? '',
+                    gender: event.gender ?? 'M'
+                }
+            };
+        case 16:
+            return { type: 16, p1: event.objectId, p2: 0, p3: 0, p4: 0, p5: 0 };
+        default:
+            return { type: event.eventType, p1: 0, p2: 0, p3: 0, p4: 0, p5: 0 };
     }
 };
 
-const useSnowWarState = () =>
-{
+const useSnowWarState = () => {
     const [phase, setPhase] = useState<SnowWarPhase>('idle');
     const [queuePosition, setQueuePosition] = useState(0);
     const [queueSize, setQueueSize] = useState(0);
@@ -327,7 +342,7 @@ const useSnowWarState = () =>
         currentOffset: 0,
         minutesUntilReset: 0,
         totalListSize: 0,
-        entries: [],
+        entries: []
     });
     // In-arena WYSIWYG editor: the client edits the current level snapshot and
     // publishes it with the save packet. editingRef mirrors it for the stable
@@ -345,13 +360,12 @@ const useSnowWarState = () =>
     const queuedWalkRef = useRef<{ worldX: number; worldY: number } | null>(null);
     const walkFlushTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-    const getProtocolClock = useCallback((): [number, number] => [
-        Math.max(0, protocolTurnRef.current),
-        SNOWWAR_SIMULATION.subturnCount % SUBTURNS_PER_TICK,
-    ], []);
+    const getProtocolClock = useCallback(
+        (): [number, number] => [Math.max(0, protocolTurnRef.current), SNOWWAR_SIMULATION.subturnCount % SUBTURNS_PER_TICK],
+        []
+    );
 
-    const resetToIdle = useCallback(() =>
-    {
+    const resetToIdle = useCallback(() => {
         SNOWWAR_SIMULATION.reset();
         protocolTurnRef.current = 0;
         lobbyDeadlineRef.current = null;
@@ -382,76 +396,61 @@ const useSnowWarState = () =>
     // and requestAnimationFrame are throttled in background/minimized tabs, so
     // neither may be used as elapsed time. Server packets reset the deadline;
     // every visible tick derives the display from Date.now().
-    const lobbyTicking = (phase === 'lobby') && (lobbySeconds > 0);
-    const preparingTicking = (phase === 'preparing') && (preparingSeconds > 0);
-    const clockTicking = (phase === 'playing') && (secondsLeft > 0);
+    const lobbyTicking = phase === 'lobby' && lobbySeconds > 0;
+    const preparingTicking = phase === 'preparing' && preparingSeconds > 0;
+    const clockTicking = phase === 'playing' && secondsLeft > 0;
 
-    useEffect(() =>
-    {
+    useEffect(() => {
         if (!lobbyTicking) return;
-        const tick = () =>
-        {
-            if (lobbyDeadlineRef.current !== null)
-                setLobbySeconds(snowWarSecondsRemaining(lobbyDeadlineRef.current, Date.now()));
+        const tick = () => {
+            if (lobbyDeadlineRef.current !== null) setLobbySeconds(snowWarSecondsRemaining(lobbyDeadlineRef.current, Date.now()));
         };
         tick();
         const interval = setInterval(tick, 250);
         document.addEventListener('visibilitychange', tick);
-        return () =>
-        {
+        return () => {
             clearInterval(interval);
             document.removeEventListener('visibilitychange', tick);
         };
     }, [lobbyTicking]);
 
-    useEffect(() =>
-    {
+    useEffect(() => {
         if (!preparingTicking) return;
-        const tick = () =>
-        {
-            if (preparingDeadlineRef.current !== null)
-                setPreparingSeconds(snowWarSecondsRemaining(preparingDeadlineRef.current, Date.now()));
+        const tick = () => {
+            if (preparingDeadlineRef.current !== null) setPreparingSeconds(snowWarSecondsRemaining(preparingDeadlineRef.current, Date.now()));
         };
         tick();
         const interval = setInterval(tick, 250);
         document.addEventListener('visibilitychange', tick);
-        return () =>
-        {
+        return () => {
             clearInterval(interval);
             document.removeEventListener('visibilitychange', tick);
         };
     }, [preparingTicking]);
 
-    useEffect(() =>
-    {
+    useEffect(() => {
         if (!clockTicking) return;
-        const tick = () =>
-        {
-            if (gameDeadlineRef.current !== null)
-                setSecondsLeft(snowWarSecondsRemaining(gameDeadlineRef.current, Date.now()));
+        const tick = () => {
+            if (gameDeadlineRef.current !== null) setSecondsLeft(snowWarSecondsRemaining(gameDeadlineRef.current, Date.now()));
         };
         tick();
         const interval = setInterval(tick, 250);
         document.addEventListener('visibilitychange', tick);
-        return () =>
-        {
+        return () => {
             clearInterval(interval);
             document.removeEventListener('visibilitychange', tick);
         };
     }, [clockTicking]);
 
-    useEffect(() =>
-    {
+    useEffect(() => {
         if (!errorCode) return;
         const timeout = setTimeout(() => setErrorCode(null), 5000);
         return () => clearTimeout(timeout);
     }, [errorCode]);
 
-    useEffect(() =>
-    {
+    useEffect(() => {
         if (phase !== 'queued') return;
-        const timeout = setTimeout(() =>
-        {
+        const timeout = setTimeout(() => {
             SendMessageComposer(new SnowWarLeaveQueueComposer());
             resetToIdle();
             setQueueExpired(true);
@@ -459,8 +458,7 @@ const useSnowWarState = () =>
         return () => clearTimeout(timeout);
     }, [phase, resetToIdle]);
 
-    useEffect(() =>
-    {
+    useEffect(() => {
         if (!queueExpired) return;
         const timeout = setTimeout(() => setQueueExpired(false), 6000);
         return () => clearTimeout(timeout);
@@ -474,21 +472,19 @@ const useSnowWarState = () =>
     // mid-callback — and briefly leaves the header without a listener, which
     // can drop packets from the 150ms GameStatus stream.
 
-    const onQueuePosition = useCallback((event: SnowWarQueuePositionEvent) =>
-    {
+    const onQueuePosition = useCallback((event: SnowWarQueuePositionEvent) => {
         const parser = event.getParser();
         if (!parser) return;
         setQueueExpired(false);
         // From the results screen a queue position means this player's rematch
         // group (or a late Play again) is back in the queue: the server only
         // queues rematchers when the rematch window ends.
-        setPhase(current => (current === 'idle' || current === 'queued' || current === 'lobby' || current === 'results') ? 'queued' : current);
+        setPhase((current) => (current === 'idle' || current === 'queued' || current === 'lobby' || current === 'results' ? 'queued' : current));
         setQueuePosition(parser.position);
         setQueueSize(parser.queueSize);
     }, []);
 
-    const onStartLobbyCounter = useCallback((event: SnowWarStartLobbyCounterEvent) =>
-    {
+    const onStartLobbyCounter = useCallback((event: SnowWarStartLobbyCounterEvent) => {
         const parser = event.getParser();
         if (!parser) return;
         const seconds = parser.secondsUntilStart;
@@ -498,8 +494,7 @@ const useSnowWarState = () =>
         setLobbySeconds(seconds);
     }, []);
 
-    const onLobbyTeams = useCallback((event: SnowWarLobbyTeamsEvent) =>
-    {
+    const onLobbyTeams = useCallback((event: SnowWarLobbyTeamsEvent) => {
         const parser = event.getParser();
         if (!parser) return;
         setLobbyTeams({
@@ -507,33 +502,31 @@ const useSnowWarState = () =>
             leaderUserId: parser.leaderUserId,
             selectedArenaId: parser.selectedArenaId,
             arenas: parser.arenas,
-            players: parser.players.map(player => ({
+            players: parser.players.map((player) => ({
                 userId: player.userId,
                 teamId: player.teamId,
                 name: player.name,
                 figure: player.figure,
                 gender: player.gender,
-                skillLevel: player.skillLevel,
+                skillLevel: player.skillLevel
             })),
             mode: parser.mode ?? 0,
-            cooperativeAvailable: parser.cooperativeAvailable ?? false,
+            cooperativeAvailable: parser.cooperativeAvailable ?? false
         });
     }, []);
 
-    const onInitArena = useCallback(() =>
-    {
+    const onInitArena = useCallback(() => {
         SNOWWAR_SIMULATION.reset();
         setResults(null);
         setRematchedUserIds([]);
         setChatMessages([]);
         // A match starting must never stay hidden behind the leaderboard.
-        setLeaderboard(current => (current.isOpen ? { ...current, isOpen: false } : current));
+        setLeaderboard((current) => (current.isOpen ? { ...current, isOpen: false } : current));
         setPhase('loading');
         SendMessageComposer(new SnowWarLoadStageReadyComposer(100));
     }, []);
 
-    const onLevelData = useCallback((event: SnowWarLevelDataEvent) =>
-    {
+    const onLevelData = useCallback((event: SnowWarLevelDataEvent) => {
         const parser = event.getParser();
         if (!parser) return;
         SNOWWAR_SIMULATION.setLevel(parser.heightmapRows, parser.items, parser.machines);
@@ -546,15 +539,14 @@ const useSnowWarState = () =>
             heightmapRows: parser.heightmapRows,
             items: parser.items,
             machines: parser.machines,
-            players: parser.players,
+            players: parser.players
         });
         gameDeadlineRef.current = null;
         setSecondsLeft(parser.gameLengthSeconds);
         if (editingRef.current) setPhase('playing');
     }, []);
 
-    const onFullGameStatus = useCallback((event: SnowWarFullGameStatusEvent) =>
-    {
+    const onFullGameStatus = useCallback((event: SnowWarFullGameStatusEvent) => {
         const parser = event.getParser();
         if (!parser) return;
         protocolTurnRef.current = parser.turn;
@@ -563,8 +555,7 @@ const useSnowWarState = () =>
         setSecondsLeft(parser.totalSecondsLeft);
     }, []);
 
-    const onStageStart = useCallback((event: SnowWarOnStageStartEvent) =>
-    {
+    const onStageStart = useCallback((event: SnowWarOnStageStartEvent) => {
         const parser = event.getParser();
         if (!parser) return;
         const seconds = parser.preparingSeconds;
@@ -575,8 +566,7 @@ const useSnowWarState = () =>
         PlaySound(SoundNames.SNOWWAR_COUNTDOWN);
     }, []);
 
-    const onGameStatus = useCallback((event: SnowWarGameStatusEvent) =>
-    {
+    const onGameStatus = useCallback((event: SnowWarGameStatusEvent) => {
         const parser = event.getParser();
         if (!parser) return;
         // One server turn always represents exactly three 50 ms subturns.
@@ -585,23 +575,21 @@ const useSnowWarState = () =>
         // avatar even though the authoritative server speed is fixed.
         if (parser.turn <= protocolTurnRef.current) return;
         protocolTurnRef.current = parser.turn;
-        SNOWWAR_SIMULATION.queueGameStatus(parser.subturns.map(subturn => subturn.map(toSimEvent)));
-        setPhase(current => ((current === 'preparing') || (current === 'loading')) ? 'playing' : current);
+        SNOWWAR_SIMULATION.queueGameStatus(parser.subturns.map((subturn) => subturn.map(toSimEvent)));
+        setPhase((current) => (current === 'preparing' || current === 'loading' ? 'playing' : current));
     }, []);
 
-    const onStageRunning = useCallback((event: SnowWarOnStageRunningEvent) =>
-    {
+    const onStageRunning = useCallback((event: SnowWarOnStageRunningEvent) => {
         const parser = event.getParser();
         if (!parser) return;
         gameDeadlineRef.current = snowWarDeadlineFromSeconds(Date.now(), parser.totalSecondsLeft);
         setSecondsLeft(parser.totalSecondsLeft);
-        setPhase(current => ((current === 'preparing') || (current === 'loading')) ? 'playing' : current);
+        setPhase((current) => (current === 'preparing' || current === 'loading' ? 'playing' : current));
     }, []);
 
     const onStageEnding = useCallback(() => setPhase('ending'), []);
 
-    const onGameEnding = useCallback((event: SnowWarOnGameEndingEvent) =>
-    {
+    const onGameEnding = useCallback((event: SnowWarOnGameEndingEvent) => {
         const parser = event.getParser();
         if (!parser) return;
         const nextResults = {
@@ -610,15 +598,14 @@ const useSnowWarState = () =>
             playerWithMostHits: parser.playerWithMostHits,
             playerWithMostKills: parser.playerWithMostKills,
             cooperative: parser.cooperative ?? false,
-            outcome: parser.outcome ?? 0,
+            outcome: parser.outcome ?? 0
         };
         setResults(nextResults);
         setPhase('results');
     }, []);
 
-    const onGameEnded = useCallback(() =>
-    {
-        setPhase(current => (current === 'results') ? current : 'results');
+    const onGameEnded = useCallback(() => {
+        setPhase((current) => (current === 'results' ? current : 'results'));
     }, []);
 
     // Connection lost during a SnowWar session: clear it at once (the arena used to stay up while the
@@ -632,128 +619,137 @@ const useSnowWarState = () =>
         phaseRef.current = phase;
     }, [phase]);
 
-    useOctaneEvent(OctaneEventType.CONNECTION_STATE_CHANGED, useCallback(() =>
-    {
-        const state = GetCommunication()?.connection?.connectionState;
+    useOctaneEvent(
+        OctaneEventType.CONNECTION_STATE_CHANGED,
+        useCallback(() => {
+            const state = GetCommunication()?.connection?.connectionState;
 
-        if (!state || !CONNECTION_LOST_PHASES.includes(state.phase)) return;
-        if (phaseRef.current === 'idle' && !editingRef.current) return;
+            if (!state || !CONNECTION_LOST_PHASES.includes(state.phase)) return;
+            if (phaseRef.current === 'idle' && !editingRef.current) return;
 
-        connectionLostRef.current = true;
-        resetToIdle();
-    }, [resetToIdle]));
+            connectionLostRef.current = true;
+            resetToIdle();
+        }, [resetToIdle])
+    );
 
-    useOctaneEvent(OctaneEventType.SOCKET_REAUTHENTICATED, useCallback(() =>
-    {
-        if (!connectionLostRef.current) return;
+    useOctaneEvent(
+        OctaneEventType.SOCKET_REAUTHENTICATED,
+        useCallback(() => {
+            if (!connectionLostRef.current) return;
 
-        connectionLostRef.current = false;
+            connectionLostRef.current = false;
 
-        const roomId = consumeSnowWarReturnRoom();
+            const roomId = consumeSnowWarReturnRoom();
 
-        if (roomId) CreateRoomSession(roomId);
-    }, []));
+            if (roomId) CreateRoomSession(roomId);
+        }, [])
+    );
 
-    const onRejoinPreviousRoom = useCallback(() =>
-    {
+    const onRejoinPreviousRoom = useCallback(() => {
         if (editingRef.current) return;
         resetToIdle();
         const roomId = consumeSnowWarReturnRoom();
         if (roomId) TryVisitRoom(roomId);
     }, [resetToIdle]);
 
-    const onPlayerExitedArena = useCallback((event: SnowWarPlayerExitedArenaEvent) =>
-    {
+    const onPlayerExitedArena = useCallback((event: SnowWarPlayerExitedArenaEvent) => {
         const parser = event.getParser();
         if (!parser) return;
         SNOWWAR_SIMULATION.removeAvatarAfterBuffer(parser.objectId);
     }, []);
 
-    const onUserChat = useCallback((event: SnowWarUserChatEvent) =>
-    {
+    const onUserChat = useCallback((event: SnowWarUserChatEvent) => {
         const parser = event.getParser();
         if (!parser) return;
         const objectId = parser.objectId;
         const message = parser.message;
         const avatar = SNOWWAR_SIMULATION.avatars.get(objectId);
-        setChatMessages(messages => [
+        setChatMessages((messages) => [
             ...messages.slice(-30),
             {
                 id: ++CHAT_MESSAGE_ID,
                 objectId,
                 name: avatar?.name ?? '',
                 message,
-                receivedAt: Date.now(),
-            },
+                receivedAt: Date.now()
+            }
         ]);
     }, []);
 
-    const onGenericError = useCallback((event: SnowWarGenericErrorEvent) =>
-    {
-        const parser = event.getParser();
-        if (!parser) return;
-        // No games left: the server dropped this player from the match it was
-        // forming, so leave the waiting screen (the hub shows the error).
-        if (parser.errorCode === SNOWWAR_ERROR_NO_TICKETS && (phaseRef.current === 'queued' || phaseRef.current === 'lobby')) resetToIdle();
-        setErrorCode(parser.errorCode);
-    }, [resetToIdle]);
+    const onGenericError = useCallback(
+        (event: SnowWarGenericErrorEvent) => {
+            const parser = event.getParser();
+            if (!parser) return;
+            // No games left: the server dropped this player from the match it was
+            // forming, so leave the waiting screen (the hub shows the error).
+            if (parser.errorCode === SNOWWAR_ERROR_NO_TICKETS && (phaseRef.current === 'queued' || phaseRef.current === 'lobby')) resetToIdle();
+            setErrorCode(parser.errorCode);
+        },
+        [resetToIdle]
+    );
 
-    const onUserRematched = useCallback((event: SnowWarUserRematchedEvent) =>
-    {
+    const onUserRematched = useCallback((event: SnowWarUserRematchedEvent) => {
         const parser = event.getParser();
         if (!parser) return;
         const userId = parser.userId;
-        setRematchedUserIds(ids => (ids.includes(userId) ? ids : [...ids, userId]));
+        setRematchedUserIds((ids) => (ids.includes(userId) ? ids : [...ids, userId]));
     }, []);
 
-    const onGamesLeft = useCallback((event: SnowWarGamesLeftEvent) =>
-    {
+    const onGamesLeft = useCallback((event: SnowWarGamesLeftEvent) => {
         const parser = event.getParser();
         if (!parser) return;
         setGamesLeft(parser.gamesLeft);
     }, []);
 
-    const onGamesInformation = useCallback((event: SnowWarGamesInformationEvent) =>
-    {
+    const onGamesInformation = useCallback((event: SnowWarGamesInformationEvent) => {
         const parser = event.getParser();
         if (!parser) return;
         setQueueInfo({ playersInQueue: parser.playersInQueue, gamesPlayed: parser.gamesPlayed, minPlayers: parser.minPlayers, canEdit: parser.canEdit });
     }, []);
 
-    const applyLeaderboard = useCallback((event: Game2WeeklyLeaderboardEvent | Game2WeeklyFriendsLeaderboardEvent | WeeklyCompetitiveLeaderboardEvent | WeeklyCompetitiveFriendsLeaderboardEvent, weekly: boolean, friendsOnly: boolean) =>
-    {
-        const parser = event.getParser();
-        if (!parser || parser.gameTypeId !== 0) return;
-        setLeaderboard({
-            isOpen: true,
-            weekly,
-            friendsOnly,
-            groups: false,
-            favouriteGroupId: -1,
-            loading: false,
-            year: parser.year,
-            week: parser.week,
-            maxOffset: parser.maxOffset,
-            currentOffset: parser.currentOffset,
-            minutesUntilReset: parser.minutesUntilReset,
-            totalListSize: parser.totalListSize,
-            entries: parser.leaderboard.map(entry => ({
-                userId: entry.userId,
-                score: entry.score,
-                rank: entry.rank,
-                name: entry.name,
-                figure: entry.figure,
-                gender: entry.gender,
-            })),
-        });
-    }, []);
+    const applyLeaderboard = useCallback(
+        (
+            event:
+                | Game2WeeklyLeaderboardEvent
+                | Game2WeeklyFriendsLeaderboardEvent
+                | WeeklyCompetitiveLeaderboardEvent
+                | WeeklyCompetitiveFriendsLeaderboardEvent,
+            weekly: boolean,
+            friendsOnly: boolean
+        ) => {
+            const parser = event.getParser();
+            if (!parser || parser.gameTypeId !== 0) return;
+            setLeaderboard({
+                isOpen: true,
+                weekly,
+                friendsOnly,
+                groups: false,
+                favouriteGroupId: -1,
+                loading: false,
+                year: parser.year,
+                week: parser.week,
+                maxOffset: parser.maxOffset,
+                currentOffset: parser.currentOffset,
+                minutesUntilReset: parser.minutesUntilReset,
+                totalListSize: parser.totalListSize,
+                entries: parser.leaderboard.map((entry) => ({
+                    userId: entry.userId,
+                    score: entry.score,
+                    rank: entry.rank,
+                    name: entry.name,
+                    figure: entry.figure,
+                    gender: entry.gender
+                }))
+            });
+        },
+        []
+    );
 
-    const applyGroupLeaderboard = useCallback((event: Game2TotalGroupLeaderboardEvent | Game2WeeklyGroupLeaderboardEvent, weekly: boolean) =>
-    {
+    const applyGroupLeaderboard = useCallback((event: Game2TotalGroupLeaderboardEvent | Game2WeeklyGroupLeaderboardEvent, weekly: boolean) => {
         const parser = event.getParser();
         if (!parser || parser.gameTypeId !== 0) return;
         const weeklyParser = weekly ? (parser as Game2WeeklyGroupLeaderboardParser) : null;
-        setLeaderboard(current => ({
+        setLeaderboard((current) => ({
             isOpen: true,
             weekly,
             friendsOnly: false,
@@ -766,37 +762,36 @@ const useSnowWarState = () =>
             currentOffset: weeklyParser?.currentOffset ?? 0,
             minutesUntilReset: weeklyParser?.minutesUntilReset ?? current.minutesUntilReset,
             totalListSize: parser.totalListSize,
-            entries: parser.leaderboard.map(entry => ({
+            entries: parser.leaderboard.map((entry) => ({
                 userId: entry.userId,
                 score: entry.score,
                 rank: entry.rank,
                 name: entry.name,
                 figure: entry.figure,
-                gender: entry.gender,
-            })),
+                gender: entry.gender
+            }))
         }));
     }, []);
-    const onTotalGroupLeaderboard = useCallback((event: Game2TotalGroupLeaderboardEvent) =>
-        applyGroupLeaderboard(event, false), [applyGroupLeaderboard]);
-    const onWeeklyGroupLeaderboard = useCallback((event: Game2WeeklyGroupLeaderboardEvent) =>
-        applyGroupLeaderboard(event, true), [applyGroupLeaderboard]);
+    const onTotalGroupLeaderboard = useCallback((event: Game2TotalGroupLeaderboardEvent) => applyGroupLeaderboard(event, false), [applyGroupLeaderboard]);
+    const onWeeklyGroupLeaderboard = useCallback((event: Game2WeeklyGroupLeaderboardEvent) => applyGroupLeaderboard(event, true), [applyGroupLeaderboard]);
 
-    const onAllTimeLeaderboard = useCallback((event: Game2WeeklyLeaderboardEvent) =>
-        applyLeaderboard(event, false, false), [applyLeaderboard]);
-    const onAllTimeFriendsLeaderboard = useCallback((event: Game2WeeklyFriendsLeaderboardEvent) =>
-        applyLeaderboard(event, false, true), [applyLeaderboard]);
-    const onWeeklyLeaderboard = useCallback((event: WeeklyCompetitiveLeaderboardEvent) =>
-        applyLeaderboard(event, true, false), [applyLeaderboard]);
-    const onWeeklyFriendsLeaderboard = useCallback((event: WeeklyCompetitiveFriendsLeaderboardEvent) =>
-        applyLeaderboard(event, true, true), [applyLeaderboard]);
+    const onAllTimeLeaderboard = useCallback((event: Game2WeeklyLeaderboardEvent) => applyLeaderboard(event, false, false), [applyLeaderboard]);
+    const onAllTimeFriendsLeaderboard = useCallback((event: Game2WeeklyFriendsLeaderboardEvent) => applyLeaderboard(event, false, true), [applyLeaderboard]);
+    const onWeeklyLeaderboard = useCallback((event: WeeklyCompetitiveLeaderboardEvent) => applyLeaderboard(event, true, false), [applyLeaderboard]);
+    const onWeeklyFriendsLeaderboard = useCallback(
+        (event: WeeklyCompetitiveFriendsLeaderboardEvent) => applyLeaderboard(event, true, true),
+        [applyLeaderboard]
+    );
 
     useMessageEvent<SnowWarQueuePositionEvent>(SnowWarQueuePositionEvent, onQueuePosition);
-    useMessageEvent<Game2InArenaQueueMessageEvent>(Game2InArenaQueueMessageEvent, useCallback((event: Game2InArenaQueueMessageEvent) =>
-    {
-        const parser = event.getParser();
-        if (!parser) return;
-        setArenaQueuePosition((parser.position > 0) ? parser.position : -1);
-    }, []));
+    useMessageEvent<Game2InArenaQueueMessageEvent>(
+        Game2InArenaQueueMessageEvent,
+        useCallback((event: Game2InArenaQueueMessageEvent) => {
+            const parser = event.getParser();
+            if (!parser) return;
+            setArenaQueuePosition(parser.position > 0 ? parser.position : -1);
+        }, [])
+    );
     useMessageEvent<SnowWarStartLobbyCounterEvent>(SnowWarStartLobbyCounterEvent, onStartLobbyCounter);
     useMessageEvent<SnowWarLobbyTeamsEvent>(SnowWarLobbyTeamsEvent, onLobbyTeams);
     useMessageEvent<SnowWarInitArenaEvent>(SnowWarInitArenaEvent, onInitArena);
@@ -822,50 +817,39 @@ const useSnowWarState = () =>
     useMessageEvent<Game2TotalGroupLeaderboardEvent>(Game2TotalGroupLeaderboardEvent, onTotalGroupLeaderboard);
     useMessageEvent<Game2WeeklyGroupLeaderboardEvent>(Game2WeeklyGroupLeaderboardEvent, onWeeklyGroupLeaderboard);
 
-    const requestLeaderboard = useCallback((weekly = false, friendsOnly = true, weekOffset = 0, groups = false) =>
-    {
-        setLeaderboard(current => ({ ...current, isOpen: true, weekly, friendsOnly: friendsOnly && !groups, groups, loading: true }));
-        const common = [ 0, -1, 0, 8, 50 ] as const;
-        if (groups)
-        {
-            SendMessageComposer(weekly
-                ? new Game2GetWeeklyGroupLeaderboardComposer(0, weekOffset, -1, 0, 8, 50)
-                : new Game2GetTotalGroupLeaderboardComposer(...common));
-        }
-        else if (weekly)
-        {
-            SendMessageComposer(friendsOnly
-                ? new SnowWarGetWeeklyFriendsLeaderboardComposer(0, weekOffset, -1, 0, 8, 50)
-                : new SnowWarGetWeeklyLeaderboardComposer(0, weekOffset, -1, 0, 8, 50));
-        }
-        else
-        {
-            SendMessageComposer(friendsOnly
-                ? new SnowWarGetAllTimeFriendsLeaderboardComposer(...common)
-                : new SnowWarGetAllTimeLeaderboardComposer(...common));
+    const requestLeaderboard = useCallback((weekly = false, friendsOnly = true, weekOffset = 0, groups = false) => {
+        setLeaderboard((current) => ({ ...current, isOpen: true, weekly, friendsOnly: friendsOnly && !groups, groups, loading: true }));
+        const common = [0, -1, 0, 8, 50] as const;
+        if (groups) {
+            SendMessageComposer(
+                weekly ? new Game2GetWeeklyGroupLeaderboardComposer(0, weekOffset, -1, 0, 8, 50) : new Game2GetTotalGroupLeaderboardComposer(...common)
+            );
+        } else if (weekly) {
+            SendMessageComposer(
+                friendsOnly
+                    ? new SnowWarGetWeeklyFriendsLeaderboardComposer(0, weekOffset, -1, 0, 8, 50)
+                    : new SnowWarGetWeeklyLeaderboardComposer(0, weekOffset, -1, 0, 8, 50)
+            );
+        } else {
+            SendMessageComposer(friendsOnly ? new SnowWarGetAllTimeFriendsLeaderboardComposer(...common) : new SnowWarGetAllTimeLeaderboardComposer(...common));
         }
     }, []);
 
-    const closeLeaderboard = useCallback(() =>
-        setLeaderboard(current => ({ ...current, isOpen: false })), []);
+    const closeLeaderboard = useCallback(() => setLeaderboard((current) => ({ ...current, isOpen: false })), []);
 
     const joinQueue = useCallback(() => SendMessageComposer(new SnowWarJoinQueueComposer()), []);
 
-    const selectArena = useCallback((arenaId: number) =>
-        SendMessageComposer(new SnowWarSelectArenaComposer(arenaId)), []);
+    const selectArena = useCallback((arenaId: number) => SendMessageComposer(new SnowWarSelectArenaComposer(arenaId)), []);
 
     /** Lobby leader only: 0 = teams, 1 = cooperative "Snowman defence". */
-    const selectMode = useCallback((mode: number) =>
-        SendMessageComposer(new SnowWarSelectModeComposer(mode)), []);
+    const selectMode = useCallback((mode: number) => SendMessageComposer(new SnowWarSelectModeComposer(mode)), []);
 
-    const leaveQueue = useCallback(() =>
-    {
+    const leaveQueue = useCallback(() => {
         SendMessageComposer(new SnowWarLeaveQueueComposer());
         resetToIdle();
     }, [resetToIdle]);
 
-    const startEditing = useCallback(() =>
-    {
+    const startEditing = useCallback(() => {
         // Server verifies acc_snowwar_arena_build and removes us from the running
         // game/queue; we keep the level snapshot and edit it in place.
         editingRef.current = true;
@@ -873,18 +857,20 @@ const useSnowWarState = () =>
         SendMessageComposer(new SnowWarEditRoomComposer());
     }, []);
 
-    const saveArena = useCallback((
-        mapId: number,
-        items: { name: string; x: number; y: number; rotation: number; imageUrl: string; offsetZ: number; state: number }[],
-        spawns: { x: number; y: number }[],
-        heightmap: string[],
-        arenaName: string) =>
-    {
-        SendMessageComposer(new SnowWarSaveEditorComposer(mapId, items, spawns, heightmap, arenaName));
-    }, []);
+    const saveArena = useCallback(
+        (
+            mapId: number,
+            items: { name: string; x: number; y: number; rotation: number; imageUrl: string; offsetZ: number; state: number }[],
+            spawns: { x: number; y: number }[],
+            heightmap: string[],
+            arenaName: string
+        ) => {
+            SendMessageComposer(new SnowWarSaveEditorComposer(mapId, items, spawns, heightmap, arenaName));
+        },
+        []
+    );
 
-    const stopEditing = useCallback(() =>
-    {
+    const stopEditing = useCallback(() => {
         editingRef.current = false;
         setEditing(false);
         SendMessageComposer(new SnowWarExitEditorComposer());
@@ -893,73 +879,75 @@ const useSnowWarState = () =>
         if (roomId) TryVisitRoom(roomId);
     }, [resetToIdle]);
 
-    const exitGame = useCallback(() =>
-    {
+    const exitGame = useCallback(() => {
         SendMessageComposer(new SnowWarExitGameComposer());
         resetToIdle();
     }, [resetToIdle]);
 
     const playAgain = useCallback(() => SendMessageComposer(new SnowWarPlayAgainComposer()), []);
 
-    const walkTo = useCallback((worldX: number, worldY: number) =>
-    {
-        const send = (targetX: number, targetY: number) =>
-        {
+    const walkTo = useCallback(
+        (worldX: number, worldY: number) => {
+            const send = (targetX: number, targetY: number) => {
+                const [turn, subturn] = getProtocolClock();
+                SendMessageComposer(new SnowWarWalkComposer(targetX, targetY, turn, subturn));
+                lastWalkSentAtRef.current = Date.now();
+            };
+
+            const elapsed = Date.now() - lastWalkSentAtRef.current;
+            if (elapsed >= SUBTURN_MS && walkFlushTimerRef.current === null) {
+                send(worldX, worldY);
+                return;
+            }
+
+            // AIR can consume at most one new movement goal per subturn. Keep only
+            // the latest clicked tile during that 50 ms window; queuing every click
+            // just floods duplicate goals and can cause clients to replay excess
+            // movement packets.
+            queuedWalkRef.current = { worldX, worldY };
+            if (walkFlushTimerRef.current !== null) return;
+
+            walkFlushTimerRef.current = setTimeout(
+                () => {
+                    walkFlushTimerRef.current = null;
+                    const queued = queuedWalkRef.current;
+                    queuedWalkRef.current = null;
+                    if (queued) send(queued.worldX, queued.worldY);
+                },
+                Math.max(0, SUBTURN_MS - elapsed)
+            );
+        },
+        [getProtocolClock]
+    );
+
+    const throwAtLocation = useCallback(
+        (worldX: number, worldY: number, trajectory: number) => {
             const [turn, subturn] = getProtocolClock();
-            SendMessageComposer(new SnowWarWalkComposer(targetX, targetY, turn, subturn));
-            lastWalkSentAtRef.current = Date.now();
-        };
+            SendMessageComposer(new SnowWarThrowAtLocationComposer(worldX, worldY, trajectory, turn, subturn));
+        },
+        [getProtocolClock]
+    );
 
-        const elapsed = Date.now() - lastWalkSentAtRef.current;
-        if (elapsed >= SUBTURN_MS && walkFlushTimerRef.current === null)
-        {
-            send(worldX, worldY);
-            return;
-        }
+    const throwAtPlayer = useCallback(
+        (targetObjectId: number, trajectory: number) => {
+            const [turn, subturn] = getProtocolClock();
+            SendMessageComposer(new SnowWarThrowAtPlayerComposer(targetObjectId, trajectory, turn, subturn));
+        },
+        [getProtocolClock]
+    );
 
-        // AIR can consume at most one new movement goal per subturn. Keep only
-        // the latest clicked tile during that 50 ms window; queuing every click
-        // just floods duplicate goals and can cause clients to replay excess
-        // movement packets.
-        queuedWalkRef.current = { worldX, worldY };
-        if (walkFlushTimerRef.current !== null) return;
-
-        walkFlushTimerRef.current = setTimeout(() =>
-        {
-            walkFlushTimerRef.current = null;
-            const queued = queuedWalkRef.current;
-            queuedWalkRef.current = null;
-            if (queued) send(queued.worldX, queued.worldY);
-        }, Math.max(0, SUBTURN_MS - elapsed));
-    }, [getProtocolClock]);
-
-    const throwAtLocation = useCallback((worldX: number, worldY: number, trajectory: number) =>
-    {
-        const [turn, subturn] = getProtocolClock();
-        SendMessageComposer(new SnowWarThrowAtLocationComposer(worldX, worldY, trajectory, turn, subturn));
-    }, [getProtocolClock]);
-
-    const throwAtPlayer = useCallback((targetObjectId: number, trajectory: number) =>
-    {
-        const [turn, subturn] = getProtocolClock();
-        SendMessageComposer(new SnowWarThrowAtPlayerComposer(targetObjectId, trajectory, turn, subturn));
-    }, [getProtocolClock]);
-
-    const createSnowball = useCallback(() =>
-    {
+    const createSnowball = useCallback(() => {
         const [turn, subturn] = getProtocolClock();
         SendMessageComposer(new SnowWarCreateSnowballComposer(turn, subturn));
     }, [getProtocolClock]);
 
-    const sendChat = useCallback((message: string) =>
-    {
+    const sendChat = useCallback((message: string) => {
         const trimmed = message.trim();
         if (!trimmed.length) return;
         SendMessageComposer(new SnowWarGameChatComposer(trimmed.substring(0, 100)));
     }, []);
 
-    const requestFullStatus = useCallback(() =>
-        SendMessageComposer(new SnowWarRequestFullGameStatusComposer()), []);
+    const requestFullStatus = useCallback(() => SendMessageComposer(new SnowWarRequestFullGameStatusComposer()), []);
 
     return {
         phase,
@@ -998,7 +986,7 @@ const useSnowWarState = () =>
         sendChat,
         requestFullStatus,
         requestLeaderboard,
-        closeLeaderboard,
+        closeLeaderboard
     };
 };
 

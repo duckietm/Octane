@@ -2,15 +2,15 @@ import { FC, useEffect, useState } from 'react';
 import { FaTrash } from 'react-icons/fa';
 import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Button, Text } from '../../../../common';
-import { useWired } from '../../../../hooks';
-import { OctaneInput } from '../../../../layout';
-import { WiredSourcesSelector } from '../WiredSourcesSelector';
-import { slotUserSource } from '../WiredSourceSlots';
-import { WiredActionBaseView } from './WiredActionBaseView';
 import { Checkbox } from '../../../../common/Checkbox';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../../common/Radio';
 import { Select } from '../../../../common/Select';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { useWired } from '../../../../hooks';
+import { OctaneInput } from '../../../../layout';
+import { slotUserSource } from '../WiredSourceSlots';
+import { WiredSourcesSelector } from '../WiredSourcesSelector';
+import { WiredActionBaseView } from './WiredActionBaseView';
 
 type RewardType = 'badge' | 'credits' | 'pixels' | 'diamonds' | 'points' | 'furni' | 'respect';
 
@@ -46,9 +46,21 @@ const clampPrizeLimit = (value: number) => (Number.isFinite(value) ? Math.max(MI
 const REWARD_TYPES: { value: RewardType; key: string; label: string }[] = [
     { value: 'badge', key: 'wiredfurni.params.reward.type.badge', label: 'Badge' },
     { value: 'credits', key: 'wiredfurni.params.reward.type.credits', label: 'Credits' },
-    { value: 'pixels', key: 'wiredfurni.params.reward.type.pixels', get label() { return localizeWithFallback('octane.wired.pixels_duckets', 'Pixels / Duckets'); } },
+    {
+        value: 'pixels',
+        key: 'wiredfurni.params.reward.type.pixels',
+        get label() {
+            return localizeWithFallback('octane.wired.pixels_duckets', 'Pixels / Duckets');
+        }
+    },
     { value: 'diamonds', key: 'wiredfurni.params.reward.type.diamonds', label: 'Diamonds' },
-    { value: 'points', key: 'wiredfurni.params.reward.type.points', get label() { return localizeWithFallback('octane.wired.extra_currency', 'Extra Currency'); } },
+    {
+        value: 'points',
+        key: 'wiredfurni.params.reward.type.points',
+        get label() {
+            return localizeWithFallback('octane.wired.extra_currency', 'Extra Currency');
+        }
+    },
     { value: 'furni', key: 'wiredfurni.params.reward.type.furni', label: 'Furni' },
     { value: 'respect', key: 'wiredfurni.params.reward.type.respect', label: 'Respect' }
 ];
@@ -158,20 +170,43 @@ export const validateRewards = (rewards: RewardEntry[], unique: boolean): string
 
         if (!rewardValue) continue;
 
-        if (rewardValue.includes(',')) return localizeWithFallback('octane.wired.product_badge_codes_must_not_contain', 'Product/badge codes must not contain \',\' characters.');
-        if (rewardValue.includes(';')) return localizeWithFallback('octane.wired.product_badge_codes_must_not_contain_2', 'Product/badge codes must not contain \';\' characters.');
-        if (reward.rewardType !== 'badge' && !isRewardAmount(rewardValue)) return localizeWithFallback('octane.wired.reward_amounts_must_be_whole_numbers', 'Amounts and item ids must be whole numbers from 1 to %max%.', ['max'], [String(MAX_REWARD_AMOUNT)]);
-        if (encodeRewardCode(reward, rewardValue).length > MAX_CODE_LENGTH) return localizeWithFallback('octane.wired.product_badge_codes_cannot_contain_more', 'Product/badge codes cannot contain more than %max_code_length% characters.', ['max_code_length'], [String(MAX_CODE_LENGTH)]);
+        if (rewardValue.includes(','))
+            return localizeWithFallback('octane.wired.product_badge_codes_must_not_contain', "Product/badge codes must not contain ',' characters.");
+        if (rewardValue.includes(';'))
+            return localizeWithFallback('octane.wired.product_badge_codes_must_not_contain_2', "Product/badge codes must not contain ';' characters.");
+        if (reward.rewardType !== 'badge' && !isRewardAmount(rewardValue))
+            return localizeWithFallback(
+                'octane.wired.reward_amounts_must_be_whole_numbers',
+                'Amounts and item ids must be whole numbers from 1 to %max%.',
+                ['max'],
+                [String(MAX_REWARD_AMOUNT)]
+            );
+        if (encodeRewardCode(reward, rewardValue).length > MAX_CODE_LENGTH)
+            return localizeWithFallback(
+                'octane.wired.product_badge_codes_cannot_contain_more',
+                'Product/badge codes cannot contain more than %max_code_length% characters.',
+                ['max_code_length'],
+                [String(MAX_CODE_LENGTH)]
+            );
 
         if (unique) continue;
 
-        if (!Number.isFinite(reward.probability)) return localizeWithFallback('octane.wired.make_sure_all_probabilities_are_numbers', 'Make sure all probabilities are numbers.');
-        if (reward.probability < 1 || reward.probability > 100) return localizeWithFallback('octane.wired.make_sure_all_probabilities_are_numbers_2', 'Make sure all probabilities are numbers between 1 and 100.');
+        if (!Number.isFinite(reward.probability))
+            return localizeWithFallback('octane.wired.make_sure_all_probabilities_are_numbers', 'Make sure all probabilities are numbers.');
+        if (reward.probability < 1 || reward.probability > 100)
+            return localizeWithFallback('octane.wired.make_sure_all_probabilities_are_numbers_2', 'Make sure all probabilities are numbers between 1 and 100.');
 
         sum += Math.floor(reward.probability);
     }
 
-    return sum > 100 ? localizeWithFallback('octane.wired.the_sum_of_probabilities_cannot_exceed', 'The sum of probabilities cannot exceed 100. You now have %sum%.', ['sum'], [String(sum)]) : null;
+    return sum > 100
+        ? localizeWithFallback(
+              'octane.wired.the_sum_of_probabilities_cannot_exceed',
+              'The sum of probabilities cannot exceed 100. You now have %sum%.',
+              ['sum'],
+              [String(sum)]
+          )
+        : null;
 };
 
 export const WiredActionGiveRewardView: FC<{}> = (props) => {
@@ -182,12 +217,12 @@ export const WiredActionGiveRewardView: FC<{}> = (props) => {
     const [limitationInterval, setLimitationInterval] = useState('1');
     const [error, setError] = useState<string | null>(null);
     const [rewards, setRewards] = useState<RewardEntry[]>([]);
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setSourceTypes'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setSourceTypes = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setSourceTypes');
     const [userSource, setUserSource] = useState<number>(() => slotUserSource(trigger));
 
     const addReward = () => setRewards((rewards) => (rewards.length >= MAX_REWARDS ? rewards : [...rewards, createReward()]));
@@ -224,7 +259,11 @@ export const WiredActionGiveRewardView: FC<{}> = (props) => {
             if (!rewardValue) continue;
 
             const probability = Number.isFinite(reward.probability) ? Math.floor(reward.probability) : 0;
-            const rewardsString = [reward.rewardType === 'badge' ? '0' : '1', encodeRewardCode(reward, rewardValue), (uniqueRewards ? DEFAULT_PROBABILITY : probability).toString()];
+            const rewardsString = [
+                reward.rewardType === 'badge' ? '0' : '1',
+                encodeRewardCode(reward, rewardValue),
+                (uniqueRewards ? DEFAULT_PROBABILITY : probability).toString()
+            ];
 
             stringRewards.push(rewardsString.join(','));
         }
@@ -280,7 +319,12 @@ export const WiredActionGiveRewardView: FC<{}> = (props) => {
                 <div className="flex flex-col gap-1">
                     <Text bold>{localizeWithFallback('octane.wired.reward_limit', 'Reward limit')}</Text>
                     <div className="flex items-center gap-1">
-                        <Checkbox checked={limitEnabled} id="limitEnabled" aria-label={localizeWithFallback('octane.wired.reward_limit', 'Reward limit')} onCheckedChange={(nextChecked) => setLimitEnabled(nextChecked)} />
+                        <Checkbox
+                            checked={limitEnabled}
+                            id="limitEnabled"
+                            aria-label={localizeWithFallback('octane.wired.reward_limit', 'Reward limit')}
+                            onCheckedChange={(nextChecked) => setLimitEnabled(nextChecked)}
+                        />
                         <Text>{LocalizeText('wiredfurni.params.prizelimit', ['amount'], [''])}</Text>
                         <OctaneInput
                             aria-label={localizeWithFallback('octane.wired.prize_limit', 'Prize limit')}
@@ -294,7 +338,10 @@ export const WiredActionGiveRewardView: FC<{}> = (props) => {
                     </div>
                     {!limitEnabled && (
                         <Text small className="text-[#cc0000]">
-                            {localizeWithFallback('octane.wired.reward_limit_not_set_make_sure', 'Reward limit not set. Make sure rewards are badges or non-tradeable items.')}
+                            {localizeWithFallback(
+                                'octane.wired.reward_limit_not_set_make_sure',
+                                'Reward limit not set. Make sure rewards are badges or non-tradeable items.'
+                            )}
                         </Text>
                     )}
                 </div>
@@ -323,10 +370,20 @@ export const WiredActionGiveRewardView: FC<{}> = (props) => {
                 <div className="flex flex-col gap-1">
                     <Text bold>{localizeWithFallback('octane.wired.unique_rewards', 'Unique Rewards')}</Text>
                     <div className="flex items-center gap-1">
-                        <Checkbox checked={uniqueRewards} id="uniqueRewards" aria-label={localizeWithFallback('octane.wired.unique_rewards_2', 'Unique Rewards?')} onCheckedChange={(nextChecked) => setUniqueRewards(nextChecked)} />
+                        <Checkbox
+                            checked={uniqueRewards}
+                            id="uniqueRewards"
+                            aria-label={localizeWithFallback('octane.wired.unique_rewards_2', 'Unique Rewards?')}
+                            onCheckedChange={(nextChecked) => setUniqueRewards(nextChecked)}
+                        />
                         <Text>{localizeWithFallback('octane.wired.unique_rewards_2', 'Unique Rewards?')}</Text>
                     </div>
-                    <Text small>{localizeWithFallback('octane.wired.if_checked_each_reward_will_be', 'If checked each reward will be given once to each user. Probabilities are not in use.')}</Text>
+                    <Text small>
+                        {localizeWithFallback(
+                            'octane.wired.if_checked_each_reward_will_be',
+                            'If checked each reward will be given once to each user. Probabilities are not in use.'
+                        )}
+                    </Text>
                 </div>
                 <div className="flex items-center justify-between">
                     <Text bold>{localizeWithFallback('octane.wired.rewards', 'Rewards')}</Text>
@@ -347,7 +404,11 @@ export const WiredActionGiveRewardView: FC<{}> = (props) => {
                                             className="min-w-0 grow form-select form-select-sm"
                                             value={reward.rewardType}
                                             onChange={(event) =>
-                                                updateReward(index, (prevValue) => ({ ...prevValue, rewardType: event.target.value as RewardType, rewardValue: '' }))
+                                                updateReward(index, (prevValue) => ({
+                                                    ...prevValue,
+                                                    rewardType: event.target.value as RewardType,
+                                                    rewardValue: ''
+                                                }))
                                             }
                                         >
                                             {rewardTypeOptions.map((entry) => (
@@ -391,7 +452,9 @@ export const WiredActionGiveRewardView: FC<{}> = (props) => {
                                                     max={100}
                                                     type="number"
                                                     value={reward.probability}
-                                                    onChange={(event) => updateReward(index, (prevValue) => ({ ...prevValue, probability: Number(event.target.value) }))}
+                                                    onChange={(event) =>
+                                                        updateReward(index, (prevValue) => ({ ...prevValue, probability: Number(event.target.value) }))
+                                                    }
                                                 />
                                             )}
                                         </div>
@@ -406,7 +469,9 @@ export const WiredActionGiveRewardView: FC<{}> = (props) => {
                                                     placeholder={getExtraFieldPlaceholder(reward.rewardType)}
                                                     type="number"
                                                     value={reward.pointsType}
-                                                    onChange={(event) => updateReward(index, (prevValue) => ({ ...prevValue, pointsType: Number(event.target.value) }))}
+                                                    onChange={(event) =>
+                                                        updateReward(index, (prevValue) => ({ ...prevValue, pointsType: Number(event.target.value) }))
+                                                    }
                                                 />
                                             </div>
                                         )}
@@ -422,7 +487,10 @@ export const WiredActionGiveRewardView: FC<{}> = (props) => {
                 )}
                 {hasCustomCurrencyReward && (
                     <Text center small className="p-1 rounded bg-muted">
-                        {localizeWithFallback('octane.wired.extra_currency_uses_amount_as_the', 'Extra Currency uses Amount as the quantity and Currency Type as the purse type id. Example: amount 200 + type 105.')}
+                        {localizeWithFallback(
+                            'octane.wired.extra_currency_uses_amount_as_the',
+                            'Extra Currency uses Amount as the quantity and Currency Type as the purse type id. Example: amount 200 + type 105.'
+                        )}
                     </Text>
                 )}
             </WiredActionBaseView>

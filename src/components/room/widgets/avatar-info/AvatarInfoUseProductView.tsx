@@ -95,55 +95,55 @@ export const AvatarInfoUseProductView: FC<AvatarInfoUseProductViewProps> = (prop
         >
             <ContextMenuHeaderView>{item.name}</ContextMenuHeaderView>
             <div className="air-avatar-menu-buttons">
-            {mode === PRODUCT_PAGE_UKNOWN && (
-                <ContextMenuListItemView onClick={(event) => processAction('use_product')}>
-                    {LocalizeText('infostand.button.useproduct')}
-                </ContextMenuListItemView>
-            )}
-            {mode === PRODUCT_PAGE_SHAMPOO && (
-                <ContextMenuListItemView onClick={(event) => processAction('use_product_shampoo')}>
-                    {LocalizeText('infostand.button.useproduct_shampoo')}
-                </ContextMenuListItemView>
-            )}
-            {mode === PRODUCT_PAGE_CUSTOM_PART && (
-                <ContextMenuListItemView onClick={(event) => processAction('use_product_custom_part')}>
-                    {LocalizeText('infostand.button.useproduct_custom_part')}
-                </ContextMenuListItemView>
-            )}
-            {mode === PRODUCT_PAGE_CUSTOM_PART_SHAMPOO && (
-                <ContextMenuListItemView onClick={(event) => processAction('use_product_custom_part_shampoo')}>
-                    {LocalizeText('infostand.button.useproduct_custom_part_shampoo')}
-                </ContextMenuListItemView>
-            )}
-            {mode === PRODUCT_PAGE_SADDLE && (
-                <>
-                    {item.replace && (
-                        <ContextMenuListItemView onClick={(event) => processAction('replace_product_saddle')}>
-                            {LocalizeText('infostand.button.replaceproduct_saddle')}
-                        </ContextMenuListItemView>
-                    )}
-                    {!item.replace && (
-                        <ContextMenuListItemView onClick={(event) => processAction('use_product_saddle')}>
-                            {LocalizeText('infostand.button.useproduct_saddle')}
-                        </ContextMenuListItemView>
-                    )}
-                </>
-            )}
-            {mode === PRODUCT_PAGE_REVIVE && (
-                <ContextMenuListItemView onClick={(event) => processAction('revive_monsterplant')}>
-                    {LocalizeText('infostand.button.revive_monsterplant')}
-                </ContextMenuListItemView>
-            )}
-            {mode === PRODUCT_PAGE_REBREED && (
-                <ContextMenuListItemView onClick={(event) => processAction('rebreed_monsterplant')}>
-                    {LocalizeText('infostand.button.rebreed_monsterplant')}
-                </ContextMenuListItemView>
-            )}
-            {mode === PRODUCT_PAGE_FERTILIZE && (
-                <ContextMenuListItemView onClick={(event) => processAction('fertilize_monsterplant')}>
-                    {LocalizeText('infostand.button.fertilize_monsterplant')}
-                </ContextMenuListItemView>
-            )}
+                {mode === PRODUCT_PAGE_UKNOWN && (
+                    <ContextMenuListItemView onClick={(event) => processAction('use_product')}>
+                        {LocalizeText('infostand.button.useproduct')}
+                    </ContextMenuListItemView>
+                )}
+                {mode === PRODUCT_PAGE_SHAMPOO && (
+                    <ContextMenuListItemView onClick={(event) => processAction('use_product_shampoo')}>
+                        {LocalizeText('infostand.button.useproduct_shampoo')}
+                    </ContextMenuListItemView>
+                )}
+                {mode === PRODUCT_PAGE_CUSTOM_PART && (
+                    <ContextMenuListItemView onClick={(event) => processAction('use_product_custom_part')}>
+                        {LocalizeText('infostand.button.useproduct_custom_part')}
+                    </ContextMenuListItemView>
+                )}
+                {mode === PRODUCT_PAGE_CUSTOM_PART_SHAMPOO && (
+                    <ContextMenuListItemView onClick={(event) => processAction('use_product_custom_part_shampoo')}>
+                        {LocalizeText('infostand.button.useproduct_custom_part_shampoo')}
+                    </ContextMenuListItemView>
+                )}
+                {mode === PRODUCT_PAGE_SADDLE && (
+                    <>
+                        {item.replace && (
+                            <ContextMenuListItemView onClick={(event) => processAction('replace_product_saddle')}>
+                                {LocalizeText('infostand.button.replaceproduct_saddle')}
+                            </ContextMenuListItemView>
+                        )}
+                        {!item.replace && (
+                            <ContextMenuListItemView onClick={(event) => processAction('use_product_saddle')}>
+                                {LocalizeText('infostand.button.useproduct_saddle')}
+                            </ContextMenuListItemView>
+                        )}
+                    </>
+                )}
+                {mode === PRODUCT_PAGE_REVIVE && (
+                    <ContextMenuListItemView onClick={(event) => processAction('revive_monsterplant')}>
+                        {LocalizeText('infostand.button.revive_monsterplant')}
+                    </ContextMenuListItemView>
+                )}
+                {mode === PRODUCT_PAGE_REBREED && (
+                    <ContextMenuListItemView onClick={(event) => processAction('rebreed_monsterplant')}>
+                        {LocalizeText('infostand.button.rebreed_monsterplant')}
+                    </ContextMenuListItemView>
+                )}
+                {mode === PRODUCT_PAGE_FERTILIZE && (
+                    <ContextMenuListItemView onClick={(event) => processAction('fertilize_monsterplant')}>
+                        {LocalizeText('infostand.button.fertilize_monsterplant')}
+                    </ContextMenuListItemView>
+                )}
             </div>
         </ContextMenuView>
     );

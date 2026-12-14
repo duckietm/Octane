@@ -1,14 +1,27 @@
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { fromOfficialComparison, fromOfficialVariableTarget, LocalizeText, localizeWithFallback, toOfficialComparison, toOfficialVariableTarget, WiredFurniType, WiredSelectionVisualizer } from '../../../../api';
+import {
+    fromOfficialComparison,
+    fromOfficialVariableTarget,
+    LocalizeText,
+    localizeWithFallback,
+    toOfficialComparison,
+    toOfficialVariableTarget,
+    WiredFurniType,
+    WiredSelectionVisualizer
+} from '../../../../api';
 import contextVariableIcon from '../../../../assets/images/wired/var/icon_source_context_clean.png';
 import furniVariableIcon from '../../../../assets/images/wired/var/icon_source_furni.png';
 import globalVariableIcon from '../../../../assets/images/wired/var/icon_source_global.png';
 import userVariableIcon from '../../../../assets/images/wired/var/icon_source_user.png';
 import { Text } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
 import { CLICKED_USER_SOURCE, FURNI_SOURCES, sortWiredSourceOptions, USER_SOURCES, useAvailableUserSources, WiredSourceOption } from '../WiredSourcesSelector';
 import { isWiredSameHolderEligible, WiredValueOrVariableInput } from '../WiredValueOrVariableInput';
+import { readWiredVariableToken, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
 import { WiredVariablePicker } from '../WiredVariablePicker';
 import {
     buildWiredVariablePickerEntries,
@@ -16,11 +29,7 @@ import {
     flattenWiredVariablePickerEntries,
     normalizeVariableTokenFromWire
 } from '../WiredVariablePickerData';
-import { readWiredVariableToken, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
-import { BaseButton } from '../../../../common/BaseButton';
-import { Radio } from '../../../../common/Radio';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 type VariableTargetType = 'user' | 'furni' | 'global' | 'context';
 type ReferenceMode = 'constant' | 'variable';
@@ -154,24 +163,24 @@ export const WiredConditionVariableValueMatchView: FC<{}> = () => {
     // Official layout: [target, comparison, operandIsVariable, operandHigh, operandLow, operandTarget, sameHolder,
     // our reference user source, our reference furni source], the furni and users in the official slots; the quantifier
     // is the base view's.
-    const { trigger = null, furniIds = [], setAllowsFurni = null, setFurniIds = null, setIntParams = null, setStringParam = null, setSourceTypes = null, setVariableIds = null, setFurniIds2 = null } = useWired(
-        'trigger',
-        'furniIds',
-        'setAllowsFurni',
-        'setFurniIds',
-        'setIntParams',
-        'setStringParam',
-        'setSourceTypes',
-        'setVariableIds',
-        'setFurniIds2'
-    );
+    const {
+        trigger = null,
+        furniIds = [],
+        setAllowsFurni = null,
+        setFurniIds = null,
+        setIntParams = null,
+        setStringParam = null,
+        setSourceTypes = null,
+        setVariableIds = null,
+        setFurniIds2 = null
+    } = useWired('trigger', 'furniIds', 'setAllowsFurni', 'setFurniIds', 'setIntParams', 'setStringParam', 'setSourceTypes', 'setVariableIds', 'setFurniIds2');
     const [sameHolder, setSameHolder] = useState(false);
-    const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [], contextVariableDefinitions = [] } = useWiredTools(
-        'userVariableDefinitions',
-        'furniVariableDefinitions',
-        'roomVariableDefinitions',
-        'contextVariableDefinitions'
-    );
+    const {
+        userVariableDefinitions = [],
+        furniVariableDefinitions = [],
+        roomVariableDefinitions = [],
+        contextVariableDefinitions = []
+    } = useWiredTools('userVariableDefinitions', 'furniVariableDefinitions', 'roomVariableDefinitions', 'contextVariableDefinitions');
     const [targetType, setTargetType] = useState<VariableTargetType>('user');
     const [variableToken, setVariableToken] = useState('');
     const [comparison, setComparison] = useState(2);
@@ -438,7 +447,6 @@ export const WiredConditionVariableValueMatchView: FC<{}> = () => {
                                 }
                             }}
                         />
-
                     </div>
                 }
             >
@@ -476,7 +484,11 @@ export const WiredConditionVariableValueMatchView: FC<{}> = () => {
                         <div className="flex flex-wrap gap-2">
                             {COMPARISON_OPTIONS.map((option) => (
                                 <label key={option.value} className="flex items-center gap-1">
-                                    <Radio checked={comparison === option.value} name="wiredConditionVariableComparison" onCheckedChange={ () => setComparison(option.value) } />
+                                    <Radio
+                                        checked={comparison === option.value}
+                                        name="wiredConditionVariableComparison"
+                                        onCheckedChange={() => setComparison(option.value)}
+                                    />
                                     <Text>{option.label}</Text>
                                 </label>
                             ))}

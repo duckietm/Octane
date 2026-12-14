@@ -1,10 +1,10 @@
 import { FC, useEffect, useMemo, useRef, useState } from 'react';
 import { HABBICON_GRID_COLUMNS, HabbiconEntry, localizeHabbiconName, localizeWithFallback, padHabbiconRow, useHabbiconCatalog } from '../../../../api';
 import { LayoutHabbiconImageView, LayoutItemCountView } from '../../../../common';
-import { InlineDialog } from '../../../../common/InlineDialog';
 import { BaseButton } from '../../../../common/BaseButton';
-import { Hint } from '../../../../common/Tooltip';
+import { InlineDialog } from '../../../../common/InlineDialog';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../../common/Tooltip';
 
 type PickerSection = {
     id: string;
@@ -117,12 +117,20 @@ export const FriendsMessengerHabbiconPickerView: FC<{
 
     return (
         <NativeTextTree>
-            <InlineDialog ref={pickerRef} aria-label={localizeWithFallback('octane.friends.habbicons', 'Habbicons')} className="messenger-habbicon-picker" closeOnEscape={false} style={{ height: windowHeight }}>
+            <InlineDialog
+                ref={pickerRef}
+                aria-label={localizeWithFallback('octane.friends.habbicons', 'Habbicons')}
+                className="messenger-habbicon-picker"
+                closeOnEscape={false}
+                style={{ height: windowHeight }}
+            >
                 <div className="messenger-habbicon-controls">
                     <div className="messenger-habbicon-search">
                         <input autoFocus maxLength={24} value={search} onChange={(event) => setSearch(event.target.value)} />
                         {!search && <span>{localizeWithFallback('generic.search', 'Search')}</span>}
-                        {search && <BaseButton aria-label={localizeWithFallback('octane.friends.clear', 'Clear')} type="button" onClick={() => setSearch('')} />}
+                        {search && (
+                            <BaseButton aria-label={localizeWithFallback('octane.friends.clear', 'Clear')} type="button" onClick={() => setSearch('')} />
+                        )}
                     </div>
                     <BaseButton className="messenger-btn messenger-habbicon-get-more" type="button" onClick={onOpenHub}>
                         {localizeWithFallback('habbicons.hud.get_more', 'Get more')}
@@ -136,13 +144,12 @@ export const FriendsMessengerHabbiconPickerView: FC<{
                                 <div className="messenger-habbicon-grid">
                                     {padHabbiconRow(section.entries).map((entry, index) =>
                                         entry ? (
-                                            <Hint key={entry.id} content={localizeHabbiconName(entry)}><BaseButton
-                                                type="button"
-                                                onClick={(event) => choose(entry.id, event.shiftKey)}
-                                            >
-                                                <LayoutHabbiconImageView id={entry.id} size={40} />
-                                                {catalog.isUnseen(entry.id) && <LayoutItemCountView count={1} style={{ top: -3, right: -3 }} />}
-                                            </BaseButton></Hint>
+                                            <Hint key={entry.id} content={localizeHabbiconName(entry)}>
+                                                <BaseButton type="button" onClick={(event) => choose(entry.id, event.shiftKey)}>
+                                                    <LayoutHabbiconImageView id={entry.id} size={40} />
+                                                    {catalog.isUnseen(entry.id) && <LayoutItemCountView count={1} style={{ top: -3, right: -3 }} />}
+                                                </BaseButton>
+                                            </Hint>
                                         ) : (
                                             <div className="empty" key={`empty-${section.id}-${index}`} />
                                         )

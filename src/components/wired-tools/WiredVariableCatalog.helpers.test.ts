@@ -19,7 +19,7 @@ const variable = {
     requiresExecutionContext: false,
     canReadCreationTime: true,
     canReadLastUpdateTime: false,
-    textConnector: [ { key: 1, value: 'one' } ],
+    textConnector: [{ key: 1, value: 'one' }],
     textConnectorFallback: null
 } as any;
 
@@ -40,17 +40,27 @@ describe('WiredVariableCatalog.helpers', () => {
             hasCreationTime: true,
             hasUpdateTime: false,
             isTextConnected: true,
-            textConnector: [ { value: '1', text: 'one' } ]
+            textConnector: [{ value: '1', text: 'one' }]
         });
         expect(wiredVariableToDefinition({ ...variable, variableId: '-125', variableType: 1 }).itemId).toBeUndefined();
     });
 
-    it('lists AIR\'s property rows with the server values', () => {
+    it("lists AIR's property rows with the server values", () => {
         const rows = wiredVariablePropertyRows(wiredVariableToDefinition(variable));
 
         expect(rows.map((row) => row.key)).toEqual([
-            'Name', 'Type', 'Target', 'Availability', 'Has value', 'Can write to', 'Can create/delete', 'Can intercept',
-            'Is always available', 'Has creation time', 'Has update time', 'Is text connected'
+            'Name',
+            'Type',
+            'Target',
+            'Availability',
+            'Has value',
+            'Can write to',
+            'Can create/delete',
+            'Can intercept',
+            'Is always available',
+            'Has creation time',
+            'Has update time',
+            'Is text connected'
         ]);
         expect(rows.find((row) => row.key === 'Can write to')?.value).toBe('No');
         expect(rows.find((row) => row.key === 'Target')?.value).toBe('Users');

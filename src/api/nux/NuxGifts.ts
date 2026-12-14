@@ -40,10 +40,12 @@ export const getNuxGiftOptionName = (option: INuxGiftOption, nameOf: (product: I
     option.products.map(nameOf).join(separator);
 
 /** The thumbnail lives in the image library (`image.library.url` + its path). */
-export const getNuxGiftThumbnailUrl = (library: string, option: INuxGiftOption): string | null => (option.thumbnailUrl ? `${library}${option.thumbnailUrl}` : null);
+export const getNuxGiftThumbnailUrl = (library: string, option: INuxGiftOption): string | null =>
+    option.thumbnailUrl ? `${library}${option.thumbnailUrl}` : null;
 
 /** The frame caption numbers the steps when there is more than one. */
-export const getNuxGiftCaption = (title: string, stepIndex: number, stepCount: number): string => (stepCount > 1 ? `${title} ${stepIndex + 1}/${stepCount}` : title);
+export const getNuxGiftCaption = (title: string, stepIndex: number, stepCount: number): string =>
+    stepCount > 1 ? `${title} ${stepIndex + 1}/${stepCount}` : title;
 
 /**
  * onSelectOption: the choice of a step is kept and the next step shown; after the last step the

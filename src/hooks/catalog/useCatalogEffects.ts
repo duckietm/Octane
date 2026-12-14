@@ -1,7 +1,7 @@
 import {
     BuildersClubFurniCountMessageEvent,
-    BuildersClubPlaceRoomItemMessageComposer,
     BuildersClubPlacementWarningMessageEvent,
+    BuildersClubPlaceRoomItemMessageComposer,
     BuildersClubPlaceWallItemMessageComposer,
     BuildersClubQueryFurniCountMessageComposer,
     BuildersClubSubscriptionStatusMessageEvent,
@@ -32,14 +32,14 @@ import {
     CatalogPage,
     CatalogType,
     DispatchUiEvent,
-    formatRecolor,
     FurniCategory,
+    formatRecolor,
     ICatalogNode,
     LocalizeText,
+    localizeWithFallback,
     NO_RECOLOR,
     NotificationAlertType,
     NotificationBubbleType,
-    localizeWithFallback,
     PageLocalization,
     PlacedObjectPurchaseData,
     PlaySound,
@@ -55,9 +55,10 @@ import {
 } from '../../events';
 import { useConnectionState, useMessageEvent, useOctaneEvent, useUiEvent } from '../events';
 import { useNotificationActions } from '../notification';
+import { finishPlaceMore } from './buildersClubPlaceMore';
 import { DUMMY_PAGE_ID_FOR_OFFER_SEARCH, useCatalogStore } from './catalogStore';
 import { recolorablePlacementColor } from './recolorableColorStore';
-import { getNodesByOfferIdFromMap, resolveOfferPageId, restoreCatalogActivePath, RoomObjectCategory } from './useCatalog.helpers';
+import { getNodesByOfferIdFromMap, RoomObjectCategory, resolveOfferPageId, restoreCatalogActivePath } from './useCatalog.helpers';
 import { useCatalogNewAdditions } from './useCatalogNewAdditions';
 import { useCatalogPlaceMultipleItems } from './useCatalogPlaceMultipleItems';
 import {
@@ -70,14 +71,13 @@ import {
     invalidateAllCatalogIndexes,
     invalidateCatalogPage,
     invalidateCatalogPages,
+    isOfferAllowedInCatalogType,
+    ParserPage,
     prefetchCatalogIndex,
     readCatalogIndex,
     useCatalogIndexQuery,
-    useCatalogPageQuery,
-    isOfferAllowedInCatalogType,
-    ParserPage
+    useCatalogPageQuery
 } from './useCatalogQueries';
-import { finishPlaceMore } from './buildersClubPlaceMore';
 import { useCatalogSkipPurchaseConfirmation } from './useCatalogSkipPurchaseConfirmation';
 
 /** BuildersClubPlacementWarning type of a floor placement; anything else is a wall placement. */
@@ -143,7 +143,8 @@ export const useCatalogEffects = (): void => {
     useEffect(
         () =>
             useCatalogStore.subscribe((state, previous) => {
-                if (state.catalogPlaceMultipleObjects !== previous.catalogPlaceMultipleObjects) setCatalogPlaceMultipleObjectsPreference(state.catalogPlaceMultipleObjects);
+                if (state.catalogPlaceMultipleObjects !== previous.catalogPlaceMultipleObjects)
+                    setCatalogPlaceMultipleObjectsPreference(state.catalogPlaceMultipleObjects);
             }),
         [setCatalogPlaceMultipleObjectsPreference]
     );
@@ -214,7 +215,10 @@ export const useCatalogEffects = (): void => {
         // While searching no node is active on purpose; the search view reruns on the new tree.
         if (searchResult) return;
 
-        if (activePageId > -1 && (!activeNodes.length || activeNodes.at(-1).pageId !== activePageId || !isNodeInTree(activeNodes.at(-1) ?? null, data.rootNode))) {
+        if (
+            activePageId > -1 &&
+            (!activeNodes.length || activeNodes.at(-1).pageId !== activePageId || !isNodeInTree(activeNodes.at(-1) ?? null, data.rootNode))
+        ) {
             useCatalogStore.setState({ activeNodes: restoreCatalogActivePath(data.rootNode, activePageId) });
         }
     }, [indexQuery.data]);
@@ -276,7 +280,8 @@ export const useCatalogEffects = (): void => {
         if (!isOfferAllowedInCatalogType(offer, state.currentType)) return;
 
         const index = readCatalogIndex(state.currentType);
-        const matchingNodes = getNodesByOfferIdFromMap(offer.offerId, index?.offersToNodes, true) || getNodesByOfferIdFromMap(offer.offerId, index?.offersToNodes);
+        const matchingNodes =
+            getNodesByOfferIdFromMap(offer.offerId, index?.offersToNodes, true) || getNodesByOfferIdFromMap(offer.offerId, index?.offersToNodes);
         const referencePage = state.pageOverride ?? pageQuery.data?.page ?? null;
 
         if (matchingNodes?.length) {
@@ -496,11 +501,20 @@ export const useCatalogEffects = (): void => {
                     switch (event.category) {
                         case RoomObjectCategory.FLOOR:
                             SendMessageComposer(
-                                new BuildersClubPlaceRoomItemMessageComposer(builderPageId, purchasableOffer.offerId, extraParam, event.x, event.y, event.direction)
+                                new BuildersClubPlaceRoomItemMessageComposer(
+                                    builderPageId,
+                                    purchasableOffer.offerId,
+                                    extraParam,
+                                    event.x,
+                                    event.y,
+                                    event.direction
+                                )
                             );
                             break;
                         case RoomObjectCategory.WALL:
-                            SendMessageComposer(new BuildersClubPlaceWallItemMessageComposer(builderPageId, purchasableOffer.offerId, extraParam, event.wallLocation));
+                            SendMessageComposer(
+                                new BuildersClubPlaceWallItemMessageComposer(builderPageId, purchasableOffer.offerId, extraParam, event.wallLocation)
+                            );
                             break;
                     }
 
@@ -521,7 +535,12 @@ export const useCatalogEffects = (): void => {
         const placedObjectPurchaseData = state.placedObjectPurchaseData;
         const roomEngine = GetRoomEngine();
 
-        if (!placedObjectPurchaseData || placedObjectPurchaseData.productClassId !== event.spriteId || placedObjectPurchaseData.roomId !== roomEngine.activeRoomId) return;
+        if (
+            !placedObjectPurchaseData ||
+            placedObjectPurchaseData.productClassId !== event.spriteId ||
+            placedObjectPurchaseData.roomId !== roomEngine.activeRoomId
+        )
+            return;
 
         switch (event.category) {
             case FurniCategory.FLOOR: {

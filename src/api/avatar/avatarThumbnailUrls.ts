@@ -6,8 +6,7 @@ export interface ThumbnailUrlEntry {
 
 export const THUMBNAIL_REVOKE_GRACE_MS = 30_000;
 
-const canUseObjectUrls = (): boolean =>
-    typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function' && typeof URL.revokeObjectURL === 'function';
+const canUseObjectUrls = (): boolean => typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function' && typeof URL.revokeObjectURL === 'function';
 
 const dataUrlEntry = (url: string): ThumbnailUrlEntry => ({ url, bytes: url.length * 2, revoke: () => undefined });
 

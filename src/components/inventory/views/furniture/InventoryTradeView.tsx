@@ -8,19 +8,19 @@ import {
     getGuildFurniType,
     getTradeOfferSummary,
     IFurnitureItem,
+    isTradeOfferingCredits,
     LocalizeText,
     localizeWithFallback,
     NotificationAlertType,
-    isTradeOfferingCredits,
     SendMessageComposer,
     TradeState
 } from '../../../../api';
+import { clampTradeQuantity } from '../../../../api/inventory/TradeQuantity';
 import { AutoGrid, BaseButton, Button, Column, Flex, Grid, LayoutGridItem, Text } from '../../../../common';
+import { NumberInput } from '../../../../common/NumberInput';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useInventoryTrade, useNotificationActions } from '../../../../hooks';
 import { InventoryFurnitureSearchView } from './InventoryFurnitureSearchView';
-import { NumberInput } from '../../../../common/NumberInput';
-import { clampTradeQuantity } from '../../../../api/inventory/TradeQuantity';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 interface InventoryTradeViewProps {
     cancelTrade: () => void;
@@ -255,7 +255,12 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                                         />
                                     </Column>
                                     <Column overflow="hidden" size={6}>
-                                        <Button className="octane-trade-button" disabled={!groupItem} variant="secondary" onClick={(event) => changeCount(groupItem.getUnlockedCount())}>
+                                        <Button
+                                            className="octane-trade-button"
+                                            disabled={!groupItem}
+                                            variant="secondary"
+                                            onClick={(event) => changeCount(groupItem.getUnlockedCount())}
+                                        >
                                             {LocalizeText('inventory.trading.areoffering')}
                                         </Button>
                                     </Column>
@@ -352,12 +357,22 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                                 {LocalizeText('generic.cancel')}
                             </Button>
                             {tradeState === TradeState.TRADING_STATE_READY && (
-                                <Button className="octane-trade-button" disabled={!ownUser.itemCount && !otherUser.itemCount} variant="secondary" onClick={progressTrade}>
+                                <Button
+                                    className="octane-trade-button"
+                                    disabled={!ownUser.itemCount && !otherUser.itemCount}
+                                    variant="secondary"
+                                    onClick={progressTrade}
+                                >
                                     {LocalizeText('inventory.trading.accept')}
                                 </Button>
                             )}
                             {tradeState === TradeState.TRADING_STATE_RUNNING && (
-                                <Button className="octane-trade-button" disabled={!ownUser.itemCount && !otherUser.itemCount} variant="secondary" onClick={progressTrade}>
+                                <Button
+                                    className="octane-trade-button"
+                                    disabled={!ownUser.itemCount && !otherUser.itemCount}
+                                    variant="secondary"
+                                    onClick={progressTrade}
+                                >
                                     {LocalizeText(ownUser.accepts ? 'inventory.trading.modify' : 'inventory.trading.accept')}
                                 </Button>
                             )}
@@ -372,7 +387,9 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                                 </Button>
                             )}
                             {tradeState === TradeState.TRADING_STATE_CONFIRMED && (
-                                <Button className="octane-trade-button" variant="secondary">{LocalizeText('inventory.trading.info.waiting')}</Button>
+                                <Button className="octane-trade-button" variant="secondary">
+                                    {LocalizeText('inventory.trading.info.waiting')}
+                                </Button>
                             )}
                         </div>
                     </Column>

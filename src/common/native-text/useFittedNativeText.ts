@@ -27,5 +27,8 @@ export const useFittedNativeText = (text: string, textStyle: keyof typeof native
         };
     }, [font, style]);
 
-    return useMemo(() => (font ? fitNativeText(text, Math.max(0, width - 4), (part) => measureNativeText(font.font, part, style)) : text), [font, style, text, width]);
+    return useMemo(
+        () => (font ? fitNativeText(text, Math.max(0, width - 4), (part) => measureNativeText(font.font, part, style)) : text),
+        [font, style, text, width]
+    );
 };

@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
     CursedDragonChoice,
-    CursedDragonClaimState as State,
     cursedDragonPosture,
     cursedDragonStateAfterHasClaimed,
     cursedDragonStateAfterResult,
     isCursedDragonOpenLink,
     resolveCursedDragonClaimId,
+    CursedDragonClaimState as State,
     shouldFetchCursedDragonClaim
 } from './CursedDragonAdoption';
 

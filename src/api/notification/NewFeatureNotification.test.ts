@@ -14,7 +14,10 @@ const reader = (values: Record<string, string>) => (key: string) => values[key] 
 
 describe('NewFeatureNotification config', () => {
     it('reads the active keys, dropping empty entries', () => {
-        expect(getActiveNewFeatureKeys(reader({ 'notifications.new_feature.active': 'rewardtrack_intro,,daily_tasks' }))).toEqual(['rewardtrack_intro', 'daily_tasks']);
+        expect(getActiveNewFeatureKeys(reader({ 'notifications.new_feature.active': 'rewardtrack_intro,,daily_tasks' }))).toEqual([
+            'rewardtrack_intro',
+            'daily_tasks'
+        ]);
         expect(getActiveNewFeatureKeys(reader({}))).toEqual([]);
     });
 

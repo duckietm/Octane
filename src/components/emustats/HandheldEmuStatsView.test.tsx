@@ -37,7 +37,9 @@ const snapshot = vi.hoisted(
             users: [{ id: 1, username: 'Alice', rank: 'Admin', roomId: 7 }],
             rooms: [{ roomId: 7, name: 'Lobby', players: 3, items: 80, tickables: 5, cpuMs: 0.5, estimatedRamKb: 900, thread: 'room-1' }],
             wired: [{ roomId: 7, averageTickMs: 1, peakTickMs: 3, usagePercent: 40, delayedEventsPending: 0, overloaded: true, heavy: false }],
-            wiredTopRooms: [{ roomId: 7, name: 'Lobby', usagePercent: 40, averageTickMs: 1, peakTickMs: 3, delayedEventsPending: 0, activityPerSecond: 2, heavy: true }],
+            wiredTopRooms: [
+                { roomId: 7, name: 'Lobby', usagePercent: 40, averageTickMs: 1, peakTickMs: 3, delayedEventsPending: 0, activityPerSecond: 2, heavy: true }
+            ],
             databasePool: { activeConnections: 1, idleConnections: 2, totalConnections: 3, waitingThreads: 0, maxConnections: 10 },
             scheduler: { queuedTasks: 0, activeThreads: 1, poolSize: 4, completedTasks: 100, running: true },
             network: {
@@ -165,7 +167,10 @@ describe('HandheldEmuStatsView', () => {
 describe('EmuStatsView on a phone', () => {
     it('opens the phone sheet instead of the desktop window', async () => {
         render(<EmuStatsView />);
-        const tracker = vi.mocked(AddLinkEventTracker).mock.calls.map(([value]) => value as ILinkEventTracker).find((value) => value.eventUrlPrefix === 'emustats/');
+        const tracker = vi
+            .mocked(AddLinkEventTracker)
+            .mock.calls.map(([value]) => value as ILinkEventTracker)
+            .find((value) => value.eventUrlPrefix === 'emustats/');
 
         await act(async () => tracker?.linkReceived('emustats/show'));
 

@@ -91,7 +91,10 @@ const dock = (overrides: Partial<ComponentProps<typeof HandheldToolbarView>> = {
     return props;
 };
 
-const buttonNames = () => within(screen.getByRole('toolbar')).getAllByRole('button').map((button) => button.getAttribute('data-dock'));
+const buttonNames = () =>
+    within(screen.getByRole('toolbar'))
+        .getAllByRole('button')
+        .map((button) => button.getAttribute('data-dock'));
 const countOf = (name: string) => screen.getByRole('toolbar').querySelector(`[data-dock="${name}"] .octane-handheld-dock__count`)?.textContent ?? null;
 
 describe('HandheldToolbarView (phone dock)', () => {
@@ -217,7 +220,12 @@ describe('HandheldToolbarView (phone dock)', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Friends' }));
         fireEvent.click(screen.getByRole('button', { name: 'Messenger' }));
 
-        expect(mocks.links.filter((link) => link !== 'room-tools/collapse')).toEqual(['navigator/toggle', 'catalog/toggle/normal', 'inventory/toggle', 'friends/toggle']);
+        expect(mocks.links.filter((link) => link !== 'room-tools/collapse')).toEqual([
+            'navigator/toggle',
+            'catalog/toggle/normal',
+            'inventory/toggle',
+            'friends/toggle'
+        ]);
         expect(mocks.links.filter((link) => link === 'room-tools/collapse')).toHaveLength(5);
         expect(props.onMessenger).toHaveBeenCalledTimes(1);
     });

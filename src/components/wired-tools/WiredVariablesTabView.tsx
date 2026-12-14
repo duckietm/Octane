@@ -2,13 +2,13 @@ import { FC } from 'react';
 import { localizeWithFallback } from '../../api';
 import deleteIcon from '../../assets/images/groups/native/forum_forum_hide.png';
 import { Button } from '../../common';
-import { VARIABLES_ELEMENTS } from './WiredCreatorTools.constants';
-import { VariableDefinition, VariablesElementButton, VariablesElementType, VariableTextValue } from './WiredCreatorTools.types';
-import { wiredSourceTypeLabelKey } from './WiredCreatorTools.helpers';
-import { useWiredCreatorToolsUiStore } from './wiredCreatorToolsUiStore';
 import { BaseButton } from '../../common/BaseButton';
-import { Hint } from '../../common/Tooltip';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { Hint } from '../../common/Tooltip';
+import { VARIABLES_ELEMENTS } from './WiredCreatorTools.constants';
+import { wiredSourceTypeLabelKey } from './WiredCreatorTools.helpers';
+import { VariableDefinition, VariablesElementButton, VariablesElementType, VariableTextValue } from './WiredCreatorTools.types';
+import { useWiredCreatorToolsUiStore } from './wiredCreatorToolsUiStore';
 
 export interface WiredVariablesTabViewProps {
     variablePickerDefinitions: VariableDefinition[];
@@ -122,7 +122,12 @@ export const WiredVariablesTabView: FC<WiredVariablesTabViewProps> = ({
                     </div>
                     <div className="octane-wired-variables__buttons">
                         {showHighlight && (
-                            <Hint content={localizeWithFallback('wiredmenu.variable_overview.highlight_holders.tooltip', 'Highlight all users/furni inside the room that are holding this variable')}>
+                            <Hint
+                                content={localizeWithFallback(
+                                    'wiredmenu.variable_overview.highlight_holders.tooltip',
+                                    'Highlight all users/furni inside the room that are holding this variable'
+                                )}
+                            >
                                 <Button disabled={!canVariableHighlight} variant="secondary" onClick={() => setIsVariableHighlightActive((value) => !value)}>
                                     {isVariableHighlightActive
                                         ? localizeWithFallback('wiredmenu.variable_overview.unhighlight_holders', 'Undo')
@@ -137,7 +142,13 @@ export const WiredVariablesTabView: FC<WiredVariablesTabViewProps> = ({
                         </Hint>
                         {/* delete_button: the red 25 x 25 container_button with the forum_forum_hide icon. */}
                         <Hint content={clearLabel ?? localizeWithFallback('wiredmenu.variable_overview.delete_all.tooltip', clearText)}>
-                            <BaseButton aria-label={clearText} className="octane-wired-variables__delete" disabled={!canVariableClear} type="button" onClick={onClearVariable}>
+                            <BaseButton
+                                aria-label={clearText}
+                                className="octane-wired-variables__delete"
+                                disabled={!canVariableClear}
+                                type="button"
+                                onClick={onClearVariable}
+                            >
                                 <img alt="" draggable={false} src={deleteIcon} />
                             </BaseButton>
                         </Hint>
@@ -171,7 +182,9 @@ export const WiredVariablesTabView: FC<WiredVariablesTabViewProps> = ({
                                 <thead>
                                     <tr>
                                         <th>{localizeWithFallback('wiredmenu.variable_overview.properties.column.property', 'Property')}</th>
-                                        <th className="octane-wired-variables__value-column">{localizeWithFallback('wiredmenu.variable_overview.properties.column.value', 'Value')}</th>
+                                        <th className="octane-wired-variables__value-column">
+                                            {localizeWithFallback('wiredmenu.variable_overview.properties.column.value', 'Value')}
+                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -192,7 +205,9 @@ export const WiredVariablesTabView: FC<WiredVariablesTabViewProps> = ({
                                 <table>
                                     <thead>
                                         <tr>
-                                            <th className="octane-wired-variables__value-column">{localizeWithFallback('wiredmenu.variable_overview.text.column.value', 'Value')}</th>
+                                            <th className="octane-wired-variables__value-column">
+                                                {localizeWithFallback('wiredmenu.variable_overview.text.column.value', 'Value')}
+                                            </th>
                                             <th>{localizeWithFallback('wiredmenu.variable_overview.text.column.text', 'Text')}</th>
                                         </tr>
                                     </thead>

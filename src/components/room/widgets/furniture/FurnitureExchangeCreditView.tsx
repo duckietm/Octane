@@ -3,9 +3,9 @@ import { getActivityPointName, LocalizeText, localizeWithFallback, OpenUrl } fro
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { useFurnitureExchangeWidget } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsBAir.css';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-import { BaseButton } from '../../../../common/BaseButton';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldExchangeCreditView } from './handheld/HandheldFurniCardViews';
 
@@ -74,7 +74,13 @@ export const FurnitureExchangeCreditView: FC<{}> = (props) => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} className="octane-widget-exchange-credit octane-furni-exchange-credit" isResizable={false} theme="primary-slim">
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+                className="octane-widget-exchange-credit octane-furni-exchange-credit"
+                isResizable={false}
+                theme="primary-slim"
+            >
                 <OctaneCardHeaderView headerText={LocalizeText('catalog.redeem.dialog.title')} onCloseClick={onClose} />
                 <OctaneCardContentView classNames={['octane-exchange-credit-content']} overflow="hidden">
                     <span className="octane-exchange-credit-text">{exchangeText(isNft, value, currency)}</span>

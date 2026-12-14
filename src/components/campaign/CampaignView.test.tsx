@@ -12,7 +12,10 @@ const state = vi.hoisted(() => ({
 
 vi.mock('@octane/renderer', () => {
     class Composer {
-        constructor(public campaign: string, public day: number) {}
+        constructor(
+            public campaign: string,
+            public day: number
+        ) {}
     }
 
     return {
@@ -65,9 +68,7 @@ describe('CampaignView', () => {
         act(() => state.view?.openPackage(2));
         expect(state.sent).toHaveLength(1);
 
-        act(() =>
-            state.handlers.get(CampaignCalendarDoorOpenedMessageEvent)?.({ getParser: () => ({ doorOpened: true, productName: 'teddy' }) })
-        );
+        act(() => state.handlers.get(CampaignCalendarDoorOpenedMessageEvent)?.({ getParser: () => ({ doorOpened: true, productName: 'teddy' }) }));
 
         expect(state.view?.openedDays).toEqual([1]);
         expect(state.view?.receivedProducts.get(1)).toMatchObject({ productName: 'teddy' });

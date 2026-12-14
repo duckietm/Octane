@@ -61,29 +61,37 @@ export const useSoundboardCatalog = () => {
         SendMessageComposer(new SoundboardCatalogRequestComposer());
     }, []);
 
-    const upsert = useCallback((draft: SoundboardCatalogDraft) => {
-        if (pendingOperationRef.current !== null) return false;
+    const upsert = useCallback(
+        (draft: SoundboardCatalogDraft) => {
+            if (pendingOperationRef.current !== null) return false;
 
-        begin(1);
-        SendMessageComposer(new SoundboardCatalogUpsertComposer(
-            draft.id,
-            draft.name.trim(),
-            draft.url.trim(),
-            draft.minRank,
-            draft.enabled,
-            draft.classname?.trim().toLowerCase() ?? '',
-            draft.cooldownSeconds
-        ));
-        return true;
-    }, [begin]);
+            begin(1);
+            SendMessageComposer(
+                new SoundboardCatalogUpsertComposer(
+                    draft.id,
+                    draft.name.trim(),
+                    draft.url.trim(),
+                    draft.minRank,
+                    draft.enabled,
+                    draft.classname?.trim().toLowerCase() ?? '',
+                    draft.cooldownSeconds
+                )
+            );
+            return true;
+        },
+        [begin]
+    );
 
-    const reorder = useCallback((orderedIds: number[]) => {
-        if (pendingOperationRef.current !== null) return false;
+    const reorder = useCallback(
+        (orderedIds: number[]) => {
+            if (pendingOperationRef.current !== null) return false;
 
-        begin(2);
-        SendMessageComposer(new SoundboardCatalogReorderComposer(orderedIds));
-        return true;
-    }, [begin]);
+            begin(2);
+            SendMessageComposer(new SoundboardCatalogReorderComposer(orderedIds));
+            return true;
+        },
+        [begin]
+    );
 
     const handleCatalog = useCallback((event: SoundboardCatalogEvent) => {
         setSounds(event.getParser().sounds);

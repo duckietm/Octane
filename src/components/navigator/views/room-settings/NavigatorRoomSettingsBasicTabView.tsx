@@ -14,13 +14,13 @@ import {
 } from '../../../../api';
 import { Column, Flex, Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
-import { useMessageEvent, useNavigatorData, useNotificationActions, useSoundboard } from '../../../../hooks';
 import { Checkbox } from '../../../../common/Checkbox';
-import { Select } from '../../../../common/Select';
-import { NavigatorRoomSettingsFieldErrorView } from './NavigatorRoomSettingsFieldErrorView';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Select } from '../../../../common/Select';
+import { useMessageEvent, useNavigatorData, useNotificationActions, useSoundboard } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldRoomSettingsBasicView, RoomDeleteConfirm } from './HandheldRoomSettingsTabs';
+import { NavigatorRoomSettingsFieldErrorView } from './NavigatorRoomSettingsFieldErrorView';
 
 const ROOM_NAME_MIN_LENGTH = 3;
 const ROOM_NAME_MAX_LENGTH = 60;
@@ -43,7 +43,11 @@ export const NavigatorRoomSettingsBasicTabView: FC<NavigatorRoomSettingsTabViewP
     const [youtubeEnabled, setYoutubeEnabled] = useState(getYoutubeRoomEnabled());
     const { showConfirm = null } = useNotificationActions();
     const { categories, navigatorData } = useNavigatorData();
-    const { roomMode: soundboardRoomMode, requestedRoomMode: requestedSoundboardRoomMode, setRoomMode: setSoundboardRoomMode } = useSoundboard('roomMode', 'requestedRoomMode', 'setRoomMode');
+    const {
+        roomMode: soundboardRoomMode,
+        requestedRoomMode: requestedSoundboardRoomMode,
+        setRoomMode: setSoundboardRoomMode
+    } = useSoundboard('roomMode', 'requestedRoomMode', 'setRoomMode');
     const isHandheld = useIsHandheld();
 
     useMessageEvent<YouTubeRoomSettingsEvent>(YouTubeRoomSettingsEvent, (event) => {
@@ -68,7 +72,10 @@ export const NavigatorRoomSettingsBasicTabView: FC<NavigatorRoomSettingsTabViewP
         // Deleting the home room leaves the user without one.
         if (isHomeRoom) {
             warnings.push(
-                localizeWithFallback('navigator.delete.homeroom.body', 'Warning: this is your home room. If you delete it you will have no home room until you choose another.')
+                localizeWithFallback(
+                    'navigator.delete.homeroom.body',
+                    'Warning: this is your home room. If you delete it you will have no home room until you choose another.'
+                )
             );
         }
 
@@ -114,7 +121,10 @@ export const NavigatorRoomSettingsBasicTabView: FC<NavigatorRoomSettingsTabViewP
 
         if (roomTag1 === '' && roomTag2 !== '') setRoomTag2('');
 
-        handleChange('tags', [roomTag1, roomTag2].filter((tag) => tag !== ''));
+        handleChange(
+            'tags',
+            [roomTag1, roomTag2].filter((tag) => tag !== '')
+        );
     };
 
     useEffect(() => {
@@ -208,10 +218,10 @@ export const NavigatorRoomSettingsBasicTabView: FC<NavigatorRoomSettingsTabViewP
                             categories
                                 .filter((category) => (category.visible || category.id === roomData.categoryId) && !category.automatic)
                                 .map((category) => (
-                                <option key={category.id} value={category.id}>
-                                    {LocalizeText(category.name)}
-                                </option>
-                            ))}
+                                    <option key={category.id} value={category.id}>
+                                        {LocalizeText(category.name)}
+                                    </option>
+                                ))}
                     </Select>
                 </Column>
                 <Column gap={1}>

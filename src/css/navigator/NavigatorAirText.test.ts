@@ -28,14 +28,18 @@ describe('navigator text (navigator_frame_2, room_info_popup_bubble, property, t
         const view = readFileSync(join(process.cwd(), 'src/components/navigator/views/NavigatorDoorStateView.tsx'), 'utf8');
 
         expect(rule('.octane-navigator-doorbell .octane-navigator-air__door-state')).toContain('color: #000000');
-        expect(css).toMatch(/\.octane-navigator-air__door-state \.habbo-btn-secondary \{[^}]*border-image-source: var\(--habbo-skin-shiny\) !important;[^}]*font-weight: 400 !important/);
+        expect(css).toMatch(
+            /\.octane-navigator-air__door-state \.habbo-btn-secondary \{[^}]*border-image-source: var\(--habbo-skin-shiny\) !important;[^}]*font-weight: 400 !important/
+        );
         expect(view).not.toMatch(/variant="(success|danger)"/);
     });
 
     it('skins the enforce category and room link buttons as the grey shiny button', () => {
         const view = readFileSync(join(process.cwd(), 'src/components/navigator/views/NavigatorEnforceCategoryView.tsx'), 'utf8');
 
-        expect(css).toMatch(/:is\(\.octane-navigator-enforce-category, \.octane-room-link\) \.octane-card-content-shell \.habbo-btn-secondary \{[^}]*var\(--habbo-skin-shiny\) !important;[^}]*color: #000000 !important/);
+        expect(css).toMatch(
+            /:is\(\.octane-navigator-enforce-category, \.octane-room-link\) \.octane-card-content-shell \.habbo-btn-secondary \{[^}]*var\(--habbo-skin-shiny\) !important;[^}]*color: #000000 !important/
+        );
         expect(view).toContain('octane-navigator-enforce-category');
     });
 

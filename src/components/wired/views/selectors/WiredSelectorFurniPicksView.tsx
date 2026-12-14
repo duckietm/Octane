@@ -19,7 +19,7 @@ export const WiredSelectorFurniPicksView: FC<{}> = () => {
                 save={save}
                 hideDelay={true}
                 cardStyle={{ width: 400 }}
-             />
+            />
         </NativeTextTree>
     );
 };

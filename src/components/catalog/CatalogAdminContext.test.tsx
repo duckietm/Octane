@@ -25,8 +25,7 @@ vi.mock('../../api', () => ({
 vi.mock('../../hooks', () => ({
     useCatalogActions: () => ({ refreshIndex: mocks.refreshIndex, refreshCurrentPage: mocks.refreshCurrentPage }),
     useCatalogUiState: () => ({ currentType: 'NORMAL' }),
-    useMessageEvent: (eventType: any, handler: (event: any) => void) =>
-        mocks.handlers.set(`${eventType?.name ?? 'anonymous'}-${mocks.handlers.size}`, handler),
+    useMessageEvent: (eventType: any, handler: (event: any) => void) => mocks.handlers.set(`${eventType?.name ?? 'anonymous'}-${mocks.handlers.size}`, handler),
     useNotificationActions: () => ({ simpleAlert: null })
 }));
 
@@ -72,15 +71,32 @@ const OfferProbe = () => {
 
 const SaveProbe = () => {
     const admin = useCatalogAdmin();
-    return <div>
-        <button onClick={() => admin.savePage({
-            pageId: 42, caption: 'Renamed', captionSave: 'page_42', parentId: -1, catalogMode: 'NORMAL',
-            pageLayout: 'default_3x3', iconColor: 1, iconImage: 1, enabled: '1', visible: '1', minRank: 1,
-            orderNum: 1
-        })}>save-page</button>
-        <span data-testid="mutation-id">{admin.lastMutationResult?.operationId ?? ''}</span>
-        <span data-testid="field-error">{admin.lastMutationResult?.fieldErrors.caption ?? ''}</span>
-    </div>;
+    return (
+        <div>
+            <button
+                onClick={() =>
+                    admin.savePage({
+                        pageId: 42,
+                        caption: 'Renamed',
+                        captionSave: 'page_42',
+                        parentId: -1,
+                        catalogMode: 'NORMAL',
+                        pageLayout: 'default_3x3',
+                        iconColor: 1,
+                        iconImage: 1,
+                        enabled: '1',
+                        visible: '1',
+                        minRank: 1,
+                        orderNum: 1
+                    })
+                }
+            >
+                save-page
+            </button>
+            <span data-testid="mutation-id">{admin.lastMutationResult?.operationId ?? ''}</span>
+            <span data-testid="field-error">{admin.lastMutationResult?.fieldErrors.caption ?? ''}</span>
+        </div>
+    );
 };
 
 const session = {
@@ -135,27 +151,31 @@ describe('CatalogAdminProvider page mutations', () => {
         {
             action: 'delete',
             composer: 'CatalogAdminDeletePageComposer',
-            args: [ 42, 'NORMAL', 12, 3, '', 'Deleted page' ]
+            args: [42, 'NORMAL', 12, 3, '', 'Deleted page']
         },
         {
             action: 'move',
             composer: 'CatalogAdminMovePageComposer',
-            args: [ 42, 7, 1, 'NORMAL', 12, 3, '', 'Moved page' ]
+            args: [42, 7, 1, 'NORMAL', 12, 3, '', 'Moved page']
         },
         {
             action: 'toggleEnabled',
             composer: 'CatalogAdminSetPageEnabledComposer',
-            args: [ 42, false, 'NORMAL', 12, 3, '', 'Disabled page' ]
+            args: [42, false, 'NORMAL', 12, 3, '', 'Disabled page']
         },
         {
             action: 'toggleVisible',
             composer: 'CatalogAdminSetPageVisibleComposer',
-            args: [ 42, false, 'NORMAL', 12, 3, '', 'Hidden page' ]
+            args: [42, false, 'NORMAL', 12, 3, '', 'Hidden page']
         }
     ];
 
     it.each(cases)('sends the optimistic $action mutation immediately', ({ action, composer, args }) => {
-        render(<CatalogAdminProvider><Probe action={action} /></CatalogAdminProvider>);
+        render(
+            <CatalogAdminProvider>
+                <Probe action={action} />
+            </CatalogAdminProvider>
+        );
 
         act(() => screen.getByText(action).click());
 
@@ -169,20 +189,32 @@ describe('CatalogAdminProvider page mutations', () => {
 
     it('refreshes a missing session and then sends the queued mutation', async () => {
         studio = { ...studio, session: null };
-        const view = render(<CatalogAdminProvider><Probe action="move" /></CatalogAdminProvider>);
+        const view = render(
+            <CatalogAdminProvider>
+                <Probe action="move" />
+            </CatalogAdminProvider>
+        );
 
         act(() => screen.getByText('move').click());
 
         expect(mocks.refresh).toHaveBeenCalledTimes(1);
         studio = { ...studio, session };
-        view.rerender(<CatalogAdminProvider><Probe action="move" /></CatalogAdminProvider>);
+        view.rerender(
+            <CatalogAdminProvider>
+                <Probe action="move" />
+            </CatalogAdminProvider>
+        );
 
         await waitFor(() => expect(mocks.sendMessage).toHaveBeenCalledTimes(1));
     });
 
     it('retries an offer inspector read after the studio session becomes ready', async () => {
         studio = { ...studio, session: null };
-        const view = render(<CatalogAdminProvider><OfferProbe /></CatalogAdminProvider>);
+        const view = render(
+            <CatalogAdminProvider>
+                <OfferProbe />
+            </CatalogAdminProvider>
+        );
 
         act(() => screen.getByText('open-offer').click());
         expect(mocks.sendMessage).not.toHaveBeenCalled();
@@ -191,27 +223,33 @@ describe('CatalogAdminProvider page mutations', () => {
             ...studio,
             session: {
                 ...session,
-                offers: [ {
-                    catalogType: 'NORMAL',
-                    offerId: 99,
-                    itemIds: '100',
-                    pageId: 42,
-                    catalogName: 'studio_offer',
-                    costCredits: 5,
-                    costPoints: 0,
-                    pointsType: 0,
-                    amount: 1,
-                    limitedStack: 0,
-                    orderNumber: -1,
-                    offerIdClient: 77,
-                    songId: 321,
-                    extradata: '',
-                    haveOffer: true,
-                    clubOnly: false
-                } ]
+                offers: [
+                    {
+                        catalogType: 'NORMAL',
+                        offerId: 99,
+                        itemIds: '100',
+                        pageId: 42,
+                        catalogName: 'studio_offer',
+                        costCredits: 5,
+                        costPoints: 0,
+                        pointsType: 0,
+                        amount: 1,
+                        limitedStack: 0,
+                        orderNumber: -1,
+                        offerIdClient: 77,
+                        songId: 321,
+                        extradata: '',
+                        haveOffer: true,
+                        clubOnly: false
+                    }
+                ]
             }
         };
-        view.rerender(<CatalogAdminProvider><OfferProbe /></CatalogAdminProvider>);
+        view.rerender(
+            <CatalogAdminProvider>
+                <OfferProbe />
+            </CatalogAdminProvider>
+        );
 
         await waitFor(() => expect(mocks.sendMessage).toHaveBeenCalledTimes(1));
         expect(mocks.sendMessage.mock.calls[0][0].constructor.name).toBe('CatalogAdminLoadOfferComposer');
@@ -223,11 +261,23 @@ describe('CatalogAdminProvider page mutations', () => {
         studio = {
             ...studio,
             locks: {
-                'PAGE:42': { draftVersionId: 12, entityType: 'PAGE', catalogType: 'NORMAL', entityId: 42,
-                    ownerId: 9, ownerName: 'Alice', token: 'page-token', expiresAt: '' }
+                'PAGE:42': {
+                    draftVersionId: 12,
+                    entityType: 'PAGE',
+                    catalogType: 'NORMAL',
+                    entityId: 42,
+                    ownerId: 9,
+                    ownerName: 'Alice',
+                    token: 'page-token',
+                    expiresAt: ''
+                }
             }
         };
-        render(<CatalogAdminProvider><SaveProbe /></CatalogAdminProvider>);
+        render(
+            <CatalogAdminProvider>
+                <SaveProbe />
+            </CatalogAdminProvider>
+        );
 
         act(() => screen.getByText('save-page').click());
         const composer = mocks.sendMessage.mock.calls[0][0];
@@ -235,19 +285,57 @@ describe('CatalogAdminProvider page mutations', () => {
         expect(operationId).toMatch(/^savePage-/);
 
         const entity = {
-            catalogType: 'NORMAL', pageId: 42, parentId: -1, captionSave: 'page_42', caption: 'Renamed',
-            pageLayout: 'default_3x3', iconColor: 1, iconImage: 1, minRank: 1, orderNum: 1,
-            visible: true, enabled: true, clubOnly: false, catalogMode: 'NORMAL', vipOnly: false,
-            pageHeadline: '', pageTeaser: '', pageSpecial: '', pageText1: '', pageText2: '', pageTextDetails: '',
-            pageTextTeaser: '', roomId: 0, includes: ''
+            catalogType: 'NORMAL',
+            pageId: 42,
+            parentId: -1,
+            captionSave: 'page_42',
+            caption: 'Renamed',
+            pageLayout: 'default_3x3',
+            iconColor: 1,
+            iconImage: 1,
+            minRank: 1,
+            orderNum: 1,
+            visible: true,
+            enabled: true,
+            clubOnly: false,
+            catalogMode: 'NORMAL',
+            vipOnly: false,
+            pageHeadline: '',
+            pageTeaser: '',
+            pageSpecial: '',
+            pageText1: '',
+            pageText2: '',
+            pageTextDetails: '',
+            pageTextTeaser: '',
+            roomId: 0,
+            includes: ''
         };
         emitAdminResult({
-            success: true, message: 'Saved', smartSaveResult: {
-                protocolVersion: 1, operationId, action: 'savePage', code: 'SAVED', draftVersionId: 12,
-                revision: 4, entityType: 'PAGE', catalogType: 'NORMAL', entityId: 42, entity,
-                historyGroup: { id: 91, revision: 4, actorId: 9, actorName: 'Alice', summary: 'Edit page',
-                    source: 'UI', createdAt: '', entries: [ { entityType: 'PAGE', entityId: 42, operation: 'UPDATE' } ] },
-                fieldErrors: {}, serverDurationMs: 7
+            success: true,
+            message: 'Saved',
+            smartSaveResult: {
+                protocolVersion: 1,
+                operationId,
+                action: 'savePage',
+                code: 'SAVED',
+                draftVersionId: 12,
+                revision: 4,
+                entityType: 'PAGE',
+                catalogType: 'NORMAL',
+                entityId: 42,
+                entity,
+                historyGroup: {
+                    id: 91,
+                    revision: 4,
+                    actorId: 9,
+                    actorName: 'Alice',
+                    summary: 'Edit page',
+                    source: 'UI',
+                    createdAt: '',
+                    entries: [{ entityType: 'PAGE', entityId: 42, operation: 'UPDATE' }]
+                },
+                fieldErrors: {},
+                serverDurationMs: 7
             }
         });
 
@@ -263,19 +351,43 @@ describe('CatalogAdminProvider page mutations', () => {
         studio = {
             ...studio,
             locks: {
-                'PAGE:42': { draftVersionId: 12, entityType: 'PAGE', catalogType: 'NORMAL', entityId: 42,
-                    ownerId: 9, ownerName: 'Alice', token: 'page-token', expiresAt: '' }
+                'PAGE:42': {
+                    draftVersionId: 12,
+                    entityType: 'PAGE',
+                    catalogType: 'NORMAL',
+                    entityId: 42,
+                    ownerId: 9,
+                    ownerName: 'Alice',
+                    token: 'page-token',
+                    expiresAt: ''
+                }
             }
         };
-        render(<CatalogAdminProvider><SaveProbe /></CatalogAdminProvider>);
+        render(
+            <CatalogAdminProvider>
+                <SaveProbe />
+            </CatalogAdminProvider>
+        );
         act(() => screen.getByText('save-page').click());
         const operationId = mocks.sendMessage.mock.calls[0][0].getMessageArray().at(-1);
 
         emitAdminResult({
-            success: false, message: 'Page caption is required', smartSaveResult: {
-                protocolVersion: 1, operationId, action: 'savePage', code: 'VALIDATION_FAILED', draftVersionId: 12,
-                revision: 3, entityType: 'PAGE', catalogType: 'NORMAL', entityId: 42, entity: null,
-                historyGroup: null, fieldErrors: { caption: 'Page caption is required' }, serverDurationMs: 2
+            success: false,
+            message: 'Page caption is required',
+            smartSaveResult: {
+                protocolVersion: 1,
+                operationId,
+                action: 'savePage',
+                code: 'VALIDATION_FAILED',
+                draftVersionId: 12,
+                revision: 3,
+                entityType: 'PAGE',
+                catalogType: 'NORMAL',
+                entityId: 42,
+                entity: null,
+                historyGroup: null,
+                fieldErrors: { caption: 'Page caption is required' },
+                serverDurationMs: 2
             }
         });
 
@@ -288,14 +400,28 @@ describe('CatalogAdminProvider page mutations', () => {
         studio = {
             ...studio,
             locks: {
-                'PAGE:42': { draftVersionId: 12, entityType: 'PAGE', catalogType: 'NORMAL', entityId: 42,
-                    ownerId: 9, ownerName: 'Alice', token: 'page-token', expiresAt: '' }
+                'PAGE:42': {
+                    draftVersionId: 12,
+                    entityType: 'PAGE',
+                    catalogType: 'NORMAL',
+                    entityId: 42,
+                    ownerId: 9,
+                    ownerName: 'Alice',
+                    token: 'page-token',
+                    expiresAt: ''
+                }
             }
         };
-        render(<CatalogAdminProvider><SaveProbe /></CatalogAdminProvider>);
+        render(
+            <CatalogAdminProvider>
+                <SaveProbe />
+            </CatalogAdminProvider>
+        );
         act(() => screen.getByText('save-page').click());
         emitAdminResult({
-            success: true, message: 'Saved', smartSaveResult: null
+            success: true,
+            message: 'Saved',
+            smartSaveResult: null
         });
 
         expect(mocks.refresh).toHaveBeenCalledTimes(1);
@@ -306,11 +432,23 @@ describe('CatalogAdminProvider page mutations', () => {
         studio = {
             ...studio,
             locks: {
-                'PAGE:42': { draftVersionId: 12, entityType: 'PAGE', catalogType: 'NORMAL', entityId: 42,
-                    ownerId: 9, ownerName: 'Alice', token: 'token-42', expiresAt: '' }
+                'PAGE:42': {
+                    draftVersionId: 12,
+                    entityType: 'PAGE',
+                    catalogType: 'NORMAL',
+                    entityId: 42,
+                    ownerId: 9,
+                    ownerName: 'Alice',
+                    token: 'token-42',
+                    expiresAt: ''
+                }
             }
         };
-        render(<CatalogAdminProvider><Probe action="delete" /></CatalogAdminProvider>);
+        render(
+            <CatalogAdminProvider>
+                <Probe action="delete" />
+            </CatalogAdminProvider>
+        );
         act(() => screen.getByText('delete').click());
         emitAdminResult({ success: true, message: 'Deleted', smartSaveResult: null });
 

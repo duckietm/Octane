@@ -18,7 +18,9 @@ vi.mock('../../../../api', () => ({
     localizeWithFallback: (_key: string, fallback: string) => fallback
 }));
 vi.mock('../../../../assets/images/user_custom/nick_icons', () => ({ GetNickIconUrl: () => '' }));
-vi.mock('../../../../common/scroll-area/ClassicScrollAreaView', () => ({ ClassicScrollAreaView: (props: { children: ReactNode }) => <div>{props.children}</div> }));
+vi.mock('../../../../common/scroll-area/ClassicScrollAreaView', () => ({
+    ClassicScrollAreaView: (props: { children: ReactNode }) => <div>{props.children}</div>
+}));
 vi.mock('../../../../layout', () => ({
     OctaneButton: (props: { children: ReactNode; onClick: () => void; disabled?: boolean }) => (
         <button disabled={props.disabled} onClick={props.onClick}>

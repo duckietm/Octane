@@ -12,25 +12,25 @@ import {
     WIRED_ARRAY_CAPTURE_MODE_INDEX,
     WIRED_ARRAY_CRITERIA_ALL,
     WIRED_ARRAY_CRITERIA_ANY,
-    wiredArrayCaptureIntParams,
-    WiredFurniType
+    WiredFurniType,
+    wiredArrayCaptureIntParams
 } from '../../../../api';
 import { Text } from '../../../../common';
+import { Checkbox } from '../../../../common/Checkbox';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
+import { Select } from '../../../../common/Select';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { WiredArrayCriteriaEditor } from '../arrays/WiredArrayCriteriaEditor';
 import { WiredArrayDefinitionSelect } from '../arrays/WiredArrayDefinitionSelect';
 import {
-    wiredArrayAddressAsValue,
     WIRED_ARRAY_OWNER_SOURCE_FALLBACKS,
-    wiredArrayOwnerSources,
     WiredArrayValueField,
+    wiredArrayAddressAsValue,
+    wiredArrayOwnerSources,
     wiredArrayValueAsAddress
 } from '../arrays/WiredArrayValueField';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
-import { Checkbox } from '../../../../common/Checkbox';
-import { Radio } from '../../../../common/Radio';
-import { Select } from '../../../../common/Select';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const DIRECTION_OPTIONS: Array<{ fallback: string; value: number }> = [
     { fallback: 'the first match', value: WIRED_ARRAY_CAPTURE_DIRECTION_FIRST },
@@ -39,12 +39,12 @@ const DIRECTION_OPTIONS: Array<{ fallback: string; value: number }> = [
 ];
 
 export const WiredExtraArrayCaptureView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setAllowsFurni = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setAllowsFurni'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setAllowsFurni = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setAllowsFurni');
     const { contextVariableDefinitions = [] } = useWiredTools('contextVariableDefinitions');
     const [payload, setPayload] = useState<IWiredArrayCapturePayload>(() => parseWiredArrayCapturePayload(''));
 
@@ -90,7 +90,13 @@ export const WiredExtraArrayCaptureView: FC<{}> = () => {
 
     return (
         <NativeTextTree>
-            <WiredExtraBaseView hasSpecialInput={true} requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE} save={save} validate={validate} cardStyle={{ width: 260 }}>
+            <WiredExtraBaseView
+                hasSpecialInput={true}
+                requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE}
+                save={save}
+                validate={validate}
+                cardStyle={{ width: 260 }}
+            >
                 <div className="flex flex-col gap-2">
                     <WiredArrayDefinitionSelect
                         definitions={payload.variableDefinitions}
@@ -118,11 +124,19 @@ export const WiredExtraArrayCaptureView: FC<{}> = () => {
 
                     <div className="flex gap-2">
                         <label className="flex items-center gap-1 cursor-pointer">
-                            <Radio checked={!isFind} name="wiredArrayCaptureMode" onCheckedChange={() => setPayload({ ...payload, captureMode: WIRED_ARRAY_CAPTURE_MODE_INDEX })} />
+                            <Radio
+                                checked={!isFind}
+                                name="wiredArrayCaptureMode"
+                                onCheckedChange={() => setPayload({ ...payload, captureMode: WIRED_ARRAY_CAPTURE_MODE_INDEX })}
+                            />
                             <Text>{localizeWithFallback('wiredfurni.params.arrays.capture.index', 'By index')}</Text>
                         </label>
                         <label className="flex items-center gap-1 cursor-pointer">
-                            <Radio checked={isFind} name="wiredArrayCaptureMode" onCheckedChange={() => setPayload({ ...payload, captureMode: WIRED_ARRAY_CAPTURE_MODE_FIND })} />
+                            <Radio
+                                checked={isFind}
+                                name="wiredArrayCaptureMode"
+                                onCheckedChange={() => setPayload({ ...payload, captureMode: WIRED_ARRAY_CAPTURE_MODE_FIND })}
+                            />
                             <Text>{localizeWithFallback('wiredfurni.params.arrays.capture.find', 'By search')}</Text>
                         </label>
                     </div>
@@ -145,7 +159,12 @@ export const WiredExtraArrayCaptureView: FC<{}> = () => {
                                 onChange={(criteria) => setPayload({ ...payload, criteria })}
                             />
                             <label className="flex items-center gap-1 cursor-pointer">
-                                <Checkbox checked={payload.criteriaMode === WIRED_ARRAY_CRITERIA_ANY} onCheckedChange={(nextChecked) => setPayload({ ...payload, criteriaMode: nextChecked ? WIRED_ARRAY_CRITERIA_ANY : WIRED_ARRAY_CRITERIA_ALL })} />
+                                <Checkbox
+                                    checked={payload.criteriaMode === WIRED_ARRAY_CRITERIA_ANY}
+                                    onCheckedChange={(nextChecked) =>
+                                        setPayload({ ...payload, criteriaMode: nextChecked ? WIRED_ARRAY_CRITERIA_ANY : WIRED_ARRAY_CRITERIA_ALL })
+                                    }
+                                />
                                 <Text>{localizeWithFallback('wiredfurni.params.arrays.criteria.any', 'An entry counts if any rule fits')}</Text>
                             </label>
                             <div className="flex flex-col gap-1">

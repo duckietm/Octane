@@ -23,7 +23,7 @@ const readStoredFirstLoginOfDay = (): boolean => {
 const useFirstLoginOfDayState = () => {
     const [isFirstLoginOfDay, setIsFirstLoginOfDay] = useState<boolean>(readStoredFirstLoginOfDay);
 
-    useMessageEvent<IsFirstLoginOfDayEvent>(IsFirstLoginOfDayEvent, event => {
+    useMessageEvent<IsFirstLoginOfDayEvent>(IsFirstLoginOfDayEvent, (event) => {
         setIsFirstLoginOfDay(event.getParser().isFirstLoginOfDay);
     });
 

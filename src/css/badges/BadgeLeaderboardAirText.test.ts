@@ -32,4 +32,3 @@ describe('badge leaderboard text (main_view)', () => {
         expect(rule('.octane-badge-leaderboard__content')).toContain('color: #000000');
     });
 });
-

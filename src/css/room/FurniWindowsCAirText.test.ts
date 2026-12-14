@@ -8,7 +8,9 @@ const vimeoCss = readFileSync(join(process.cwd(), 'src/css/room/VimeoDisplay.css
 describe('furni windows text (video_viewer, playlisteditor, craftingwidget, wired chests, boygirl, area_hide_ui)', () => {
     it('sets the Ubuntu windows in regular Ubuntu, also over the condensed face of their children', () => {
         expect(css).toMatch(/\.octane-furni-recolor \.octane-card-content-shell \{[^}]*HabboAirUbuntu/);
-        expect(css).toMatch(/@layer base \{[\s\S]*\[class\*='octane-widget-chest'\] \.octane-card-content-shell :where\(\*\):not\(svg, svg \*\)[\s\S]*HabboAirUbuntu, UbuntuRegular, sans-serif !important/);
+        expect(css).toMatch(
+            /@layer base \{[\s\S]*\[class\*='octane-widget-chest'\] \.octane-card-content-shell :where\(\*\):not\(svg, svg \*\)[\s\S]*HabboAirUbuntu, UbuntuRegular, sans-serif !important/
+        );
         expect(vimeoCss).toMatch(/\.octane-vimeo-viewer-content :where\(\*\):not\(svg, svg \*\) \{[^}]*HabboAirUbuntu/);
     });
 

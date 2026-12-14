@@ -4,10 +4,10 @@ import { DraggableWindow } from '../../../../common/draggable-window';
 import { NativeText } from '../../../../common/native-text/NativeText';
 import { getAreaHideControlState, useFurnitureAreaHideWidget } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsCAir.css';
-import { Native0Button, Native0Checkbox } from '../../../mod-tools/native/NativeWindow0';
-import { Native3Frame } from '../../../mod-tools/native/NativeWindow3';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { Native0Button, Native0Checkbox } from '../../../mod-tools/native/NativeWindow0';
+import { Native3Frame } from '../../../mod-tools/native/NativeWindow3';
 import { HandheldAreaHideView } from './handheld/HandheldAreaHideView';
 
 // AIR layout area_hide_ui: a 292x334 frame style 3 in 0x67a3bf with its content at the frame margins (6, 25).
@@ -114,7 +114,12 @@ export const FurnitureAreaHideView: FC<{}> = () => {
                 forced: selecting,
                 onReturn: stopSelecting
             }}
-            handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE} handleSelector=".native3-title" initialPosition={centred()} uniqueKey="area-hide">
+            handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+            handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+            handleSelector=".native3-title"
+            initialPosition={centred()}
+            uniqueKey="area-hide"
+        >
             <Native3Frame color={0x67a3bf} height={HEIGHT} title={LocalizeText('widget.areahide.title')} width={WIDTH} onClose={onClose}>
                 <div className="furniture-area-hide__panel" data-testid="area-hide-panel">
                     <AreaHideText bold dimmed={isOn} text={LocalizeText('widget.areahide.area_selection')} x={6} y={7} />

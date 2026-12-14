@@ -5,14 +5,15 @@ import {
     EarningsCenterEvent,
     EarningsClaimResultEvent,
     IEarningsEntry,
-    IncomeRewardNotificationEvent,
     IEarningsReward,
     ILinkEventTracker,
+    IncomeRewardNotificationEvent,
     RemoveLinkEventTracker,
     RequestEarningsCenterComposer
 } from '@octane/renderer';
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GetConfigurationValue, LocalizeText, NotificationBubbleType, SendMessageComposer } from '../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import imgAchievements from '../../assets/images/vault/achievements.png';
 import imgBonusbag from '../../assets/images/vault/bonusbag.png';
 import imgDailygift from '../../assets/images/vault/dailygift.png';
@@ -24,12 +25,11 @@ import imgLevel from '../../assets/images/vault/levelprogression.png';
 import imgMarketplace from '../../assets/images/vault/marketplace.png';
 import imgSurprise from '../../assets/images/vault/surprise.png';
 import { LayoutCurrencyIcon, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../common';
-import { useMessageEvent, useNotificationActions, usePurse } from '../../hooks';
-import { ducketsToClaim, exceedsDucketLimit, hasClaimableEarnings, useEarningsIndicatorStore } from '../../state/earningsIndicatorStore';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
+import { useMessageEvent, useNotificationActions, usePurse } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { ducketsToClaim, exceedsDucketLimit, hasClaimableEarnings, useEarningsIndicatorStore } from '../../state/earningsIndicatorStore';
 import { HandheldVaultView } from './HandheldVaultView';
 
 const localizeWithFallback = (key: string, fallback: string) => {
@@ -58,22 +58,70 @@ interface EarningCategory {
 // before data lands. 'games' and 'club_job' have no standard earnings.*.label
 // key — they use a custom key (add it to your texts) and fall back to Italian.
 const CATEGORIES: EarningCategory[] = [
-    { key: 'daily_gift', textKey: 'earnings.dailygift.label', get label() { return localizeWithFallback('octane.vault.daily_gift', 'Daily gift'); }, img: imgDailygift, fallbackCurrencies: [5] },
+    {
+        key: 'daily_gift',
+        textKey: 'earnings.dailygift.label',
+        get label() {
+            return localizeWithFallback('octane.vault.daily_gift', 'Daily gift');
+        },
+        img: imgDailygift,
+        fallbackCurrencies: [5]
+    },
     { key: 'games', textKey: 'earnings.games.label', label: 'Giochi', img: imgGames, fallbackCurrencies: [0] },
     { key: 'achievements', textKey: 'earnings.achievements.label', label: 'Traguardi', img: imgAchievements, fallbackCurrencies: [5, 0] },
     { key: 'marketplace', textKey: 'earnings.marketplace.label', label: 'Mercatino', img: imgMarketplace, fallbackCurrencies: [0] },
-    { key: 'hc_payday', textKey: 'earnings.hc.label', get label() { return localizeWithFallback('octane.vault.hc_payday_bonus', 'HC payday bonus'); }, img: imgHcpayday, fallbackCurrencies: [0] },
-    { key: 'level_progress', textKey: 'earnings.levelprogression.label', get label() { return localizeWithFallback('octane.vault.level_progression', 'Level progression'); }, img: imgLevel, fallbackCurrencies: [5, 0] },
+    {
+        key: 'hc_payday',
+        textKey: 'earnings.hc.label',
+        get label() {
+            return localizeWithFallback('octane.vault.hc_payday_bonus', 'HC payday bonus');
+        },
+        img: imgHcpayday,
+        fallbackCurrencies: [0]
+    },
+    {
+        key: 'level_progress',
+        textKey: 'earnings.levelprogression.label',
+        get label() {
+            return localizeWithFallback('octane.vault.level_progression', 'Level progression');
+        },
+        img: imgLevel,
+        fallbackCurrencies: [5, 0]
+    },
     { key: 'donations', textKey: 'earnings.donations.label', label: 'Donazioni', img: imgDonations, fallbackCurrencies: [0] },
-    { key: 'bonus_bag', textKey: 'earnings.bonusbag.label', get label() { return localizeWithFallback('octane.vault.bonus_bag', 'Bonus bag'); }, img: imgBonusbag, fallbackCurrencies: [0] },
-    { key: 'mystery_boxes', textKey: 'earnings.surpriseboxes.label', get label() { return localizeWithFallback('octane.vault.surprise_boxes', 'Surprise boxes'); }, img: imgSurprise, fallbackCurrencies: [5, 0] },
-    { key: 'club_job', textKey: 'earnings.clubwork.label', get label() { return localizeWithFallback('octane.vault.club_and_work', 'Club and work'); }, img: imgGeneric, fallbackCurrencies: [0] },
+    {
+        key: 'bonus_bag',
+        textKey: 'earnings.bonusbag.label',
+        get label() {
+            return localizeWithFallback('octane.vault.bonus_bag', 'Bonus bag');
+        },
+        img: imgBonusbag,
+        fallbackCurrencies: [0]
+    },
+    {
+        key: 'mystery_boxes',
+        textKey: 'earnings.surpriseboxes.label',
+        get label() {
+            return localizeWithFallback('octane.vault.surprise_boxes', 'Surprise boxes');
+        },
+        img: imgSurprise,
+        fallbackCurrencies: [5, 0]
+    },
+    {
+        key: 'club_job',
+        textKey: 'earnings.clubwork.label',
+        get label() {
+            return localizeWithFallback('octane.vault.club_and_work', 'Club and work');
+        },
+        img: imgGeneric,
+        fallbackCurrencies: [0]
+    },
     // AIR earnings category 13: the credits wired gives with that earnings category wait here (games is category 11).
     { key: 'agency', textKey: 'earnings.agency.label', label: 'Agenzia', img: imgGeneric, fallbackCurrencies: [-1], onlyWhenEnabled: true }
 ];
 
 /** The rows the window shows: every fixed row, and a conditional row only once the server enabled it. */
-const visibleEarningCategories =(entries: ReadonlyMap<string, IEarningsEntry>): EarningCategory[] =>
+const visibleEarningCategories = (entries: ReadonlyMap<string, IEarningsEntry>): EarningCategory[] =>
     CATEGORIES.filter((category) => !category.onlyWhenEnabled || !!entries.get(category.key)?.enabled);
 
 // Map a server reward type to a LayoutCurrencyIcon `type`. Returns null for
@@ -243,7 +291,10 @@ export const VaultView: FC<{}> = (props) => {
         }
 
         showConfirm(
-            localizeWithFallback('earning.exceeding_limit', 'Claiming these earnings takes you over the Ducket limit, so you will lose Duckets. Do you want to continue?'),
+            localizeWithFallback(
+                'earning.exceeding_limit',
+                'Claiming these earnings takes you over the Ducket limit, so you will lose Duckets. Do you want to continue?'
+            ),
             claim,
             null,
             null,
@@ -296,7 +347,8 @@ export const VaultView: FC<{}> = (props) => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
                 className="octane-vault min-w-0 w-[min(430px,calc(100vw-16px))] max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]"
                 theme="primary-slim"
                 uniqueKey="vault"
@@ -352,12 +404,7 @@ export const VaultView: FC<{}> = (props) => {
                         );
                     })}
                     <div className="flex justify-center pt-1">
-                        <BaseButton
-                            type="button"
-                            disabled={!anyClaimable}
-                            onClick={anyClaimable ? claimAll : undefined}
-                            className="octane-vault__claim-all"
-                        >
+                        <BaseButton type="button" disabled={!anyClaimable} onClick={anyClaimable ? claimAll : undefined} className="octane-vault__claim-all">
                             {localizeWithFallback('earnings.claim.all', 'Richiedili Tutti')}
                         </BaseButton>
                     </div>

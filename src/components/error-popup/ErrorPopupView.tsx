@@ -1,13 +1,13 @@
 import { GetSessionDataManager } from '@octane/renderer';
 import { FC, MutableRefObject, useEffect, useState } from 'react';
 import { GetOptionalConfigurationValue, localizeWithFallback } from '../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { buildErrorReport, ErrorReport } from '../../api/utils/ErrorReport';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { Checkbox } from '../../common/Checkbox';
 import { InlineDialog } from '../../common/InlineDialog';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 
 /**
  * The official error window (ErrorPopupCtrl, error_popup): an error of the client that nothing caught is shown with
@@ -61,7 +61,15 @@ export const ErrorPopupView: FC = () => {
             <InlineDialog
                 aria-label={title}
                 render={({ ref, ...popupProps }) => (
-                    <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} {...popupProps} innerRef={ref as MutableRefObject<HTMLDivElement>} classNames={['octane-error-popup']} frameStyle={3} isResizable={false} theme="primary-slim" />
+                    <OctaneCardView
+                        handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                        {...popupProps}
+                        innerRef={ref as MutableRefObject<HTMLDivElement>}
+                        classNames={['octane-error-popup']}
+                        frameStyle={3}
+                        isResizable={false}
+                        theme="primary-slim"
+                    />
                 )}
                 onClose={close}
             >
@@ -78,7 +86,10 @@ export const ErrorPopupView: FC = () => {
                         <BaseButton className="octane-error-popup__button" onClick={close}>
                             {localizeWithFallback('error_window.ok', 'OK')}
                         </BaseButton>
-                        <BaseButton className="octane-error-popup__button" onClick={() => void navigator.clipboard?.writeText(report.encoded).catch(() => undefined)}>
+                        <BaseButton
+                            className="octane-error-popup__button"
+                            onClick={() => void navigator.clipboard?.writeText(report.encoded).catch(() => undefined)}
+                        >
                             {localizeWithFallback('error_window.copy', 'Copy')}
                         </BaseButton>
                     </div>

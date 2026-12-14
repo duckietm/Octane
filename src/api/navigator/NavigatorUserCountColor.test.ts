@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { getNavigatorUserCountColor, getNavigatorUserCountLevel, NAVIGATOR_USERCOUNT_EMPTY, NAVIGATOR_USERCOUNT_GREEN, NAVIGATOR_USERCOUNT_RED, NAVIGATOR_USERCOUNT_YELLOW } from './NavigatorUserCountColor';
+import {
+    getNavigatorUserCountColor,
+    getNavigatorUserCountLevel,
+    NAVIGATOR_USERCOUNT_EMPTY,
+    NAVIGATOR_USERCOUNT_GREEN,
+    NAVIGATOR_USERCOUNT_RED,
+    NAVIGATOR_USERCOUNT_YELLOW
+} from './NavigatorUserCountColor';
 
 describe('getNavigatorUserCountLevel', () => {
     it.each([

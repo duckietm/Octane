@@ -1,5 +1,6 @@
 import { FC, ReactNode, useState } from 'react';
 import { LocalizeText } from '../../../api';
+import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import gcreate10 from '../../../assets/images/groups/native/gcreate_1_0.png';
 import gcreate11 from '../../../assets/images/groups/native/gcreate_1_1.png';
 import gcreate20 from '../../../assets/images/groups/native/gcreate_2_0.png';
@@ -14,7 +15,6 @@ import headerReady from '../../../assets/images/groups/native/group_UI_ready.png
 import { OctaneCardHeaderView, OctaneCardView } from '../../../common';
 import { GroupAlert, GroupAlertContext, GroupNativeAlertView } from './GroupNativeAlertView';
 import { flatText, GROUP_HEADER_SURFACE, GroupText, GroupWindowTitle } from './GroupNativeLayout';
-import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 
 // header_pic_bitmap_step_N, stretched into their 114x62 layout rectangle.
 const HEADER_IMAGES: Record<number, string> = { 1: headerIdentity, 2: headerBadge, 3: headerColors, 4: headerReady, 5: headerReady };
@@ -52,15 +52,16 @@ export const GroupManagementWindow: FC<GroupManagementWindowProps> = ({
     onClose,
     tabs = null,
     children
-}) =>
-{
+}) => {
     const [alert, setAlert] = useState<GroupAlert>(null);
     // Without the step header (edit mode) the header band's picture and captions sit higher.
     const isEditing = step === 0;
 
     return (
         <GroupAlertContext.Provider value={setAlert}>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
                 aria-label={LocalizeText('group.window.title')}
                 className="octane-group-native"
                 frameStyle={3}
@@ -74,8 +75,7 @@ export const GroupManagementWindow: FC<GroupManagementWindowProps> = ({
                     <div className="octane-group-native__header" />
                     {step > 0 && (
                         <div className="octane-group-native__steps">
-                            {STEPS.map(([x, width, inactive, active], index) =>
-                            {
+                            {STEPS.map(([x, width, inactive, active], index) => {
                                 const isActive = step === index + 1;
 
                                 return (

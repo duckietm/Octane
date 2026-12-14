@@ -112,7 +112,11 @@ describe('chest reward wired actions', () => {
         expect(within(popup).getByText('wiredfurni.params.sources.merged.title.variables')).toBeTruthy();
         expect(within(popup).getByText('wiredfurni.params.sources.global')).toBeTruthy();
         // Only the room and context holders the server reads, no same-holder option.
-        expect(within(popup).getAllByRole('button', { name: /^wiredfurni\.params\.sourcetype\.(global|context|furni|users)$/ }).map((button) => button.textContent)).toHaveLength(2);
+        expect(
+            within(popup)
+                .getAllByRole('button', { name: /^wiredfurni\.params\.sourcetype\.(global|context|furni|users)$/ })
+                .map((button) => button.textContent)
+        ).toHaveLength(2);
         expect(within(popup).queryByRole('checkbox')).toBeNull();
         fireEvent.click(within(popup).getByRole('button', { name: 'wiredfurni.params.sourcetype.context' }));
         fireEvent.click(within(screen.getByRole('dialog')).getByText('combo'));

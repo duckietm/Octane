@@ -63,8 +63,23 @@ describe('current catalog layout geometry', () => {
 
     it('lets the sound machine regions expand with the catalog while preserving their vertical geometry', () => {
         expect(styleFor('octane-catalog-sound-layout', 'octane-catalog-layout-container')).toMatchObject({ width: '100%', maxWidth: 'none', height: '460px' });
-        expect(styleFor('octane-catalog-sound-product', 'octane-catalog-sound-layout')).toMatchObject({ left: '0px', top: '0px', width: '100%', height: '240px' });
-        expect(styleFor('octane-catalog-sound-grid', 'octane-catalog-sound-layout')).toMatchObject({ left: '0px', top: '245px', width: '100%', height: '180px' });
-        expect(styleFor('octane-catalog-sound-purchase', 'octane-catalog-sound-layout')).toMatchObject({ left: '0px', top: '430px', width: '100%', height: '30px' });
+        expect(styleFor('octane-catalog-sound-product', 'octane-catalog-sound-layout')).toMatchObject({
+            left: '0px',
+            top: '0px',
+            width: '100%',
+            height: '240px'
+        });
+        expect(styleFor('octane-catalog-sound-grid', 'octane-catalog-sound-layout')).toMatchObject({
+            left: '0px',
+            top: '245px',
+            width: '100%',
+            height: '180px'
+        });
+        expect(styleFor('octane-catalog-sound-purchase', 'octane-catalog-sound-layout')).toMatchObject({
+            left: '0px',
+            top: '430px',
+            width: '100%',
+            height: '30px'
+        });
     });
 });

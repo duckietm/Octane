@@ -10,7 +10,11 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('@octane/renderer', () => ({
     WiredVariableHoldersEvent: class {},
-    WiredVariableHoldersRequestComposer: class { constructor(public variableId: string) { mocks.sent.push(variableId); } }
+    WiredVariableHoldersRequestComposer: class {
+        constructor(public variableId: string) {
+            mocks.sent.push(variableId);
+        }
+    }
 }));
 
 vi.mock('../../api', () => ({ SendMessageComposer: vi.fn() }));
@@ -37,10 +41,10 @@ describe('useWiredVariableHolders', () => {
     it('polls every 500 ms while a variable is given and stops without one', () => {
         const { rerender } = renderHook(({ id }) => useWiredVariableHolders(id, 5), { initialProps: { id: 'user:1' as string | null } });
 
-        expect(mocks.sent).toEqual([ 'user:1' ]);
+        expect(mocks.sent).toEqual(['user:1']);
 
         act(() => vi.advanceTimersByTime(1000));
-        expect(mocks.sent).toEqual([ 'user:1', 'user:1', 'user:1' ]);
+        expect(mocks.sent).toEqual(['user:1', 'user:1', 'user:1']);
 
         rerender({ id: null });
         act(() => vi.advanceTimersByTime(1000));
@@ -50,11 +54,11 @@ describe('useWiredVariableHolders', () => {
     it('keeps only answers for its room and variable', () => {
         const { result } = renderHook(() => useWiredVariableHolders('user:1', 5));
 
-        act(() => mocks.handlers.get(WiredVariableHoldersEvent)?.(reply(6, 'user:1', [ { objectId: 1, value: 1 } ])));
-        act(() => mocks.handlers.get(WiredVariableHoldersEvent)?.(reply(5, 'user:2', [ { objectId: 1, value: 1 } ])));
+        act(() => mocks.handlers.get(WiredVariableHoldersEvent)?.(reply(6, 'user:1', [{ objectId: 1, value: 1 }])));
+        act(() => mocks.handlers.get(WiredVariableHoldersEvent)?.(reply(5, 'user:2', [{ objectId: 1, value: 1 }])));
         expect(result.current).toBeNull();
 
-        act(() => mocks.handlers.get(WiredVariableHoldersEvent)?.(reply(5, 'user:1', [ { objectId: 3, value: 9 } ])));
-        expect(result.current).toEqual([ { objectId: 3, value: 9 } ]);
+        act(() => mocks.handlers.get(WiredVariableHoldersEvent)?.(reply(5, 'user:1', [{ objectId: 3, value: 9 }])));
+        expect(result.current).toEqual([{ objectId: 3, value: 9 }]);
     });
 });

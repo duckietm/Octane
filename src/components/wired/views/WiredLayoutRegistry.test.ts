@@ -1,6 +1,13 @@
 /* @vitest-environment jsdom */
 import { describe, expect, it } from 'vitest';
-import { WiredActionLayoutCode, WiredAddonLayoutCode, WiredConditionlayout, WiredSelectorLayoutCode, WiredTriggerLayout, WiredVariableLayoutCode } from '../../../api';
+import {
+    WiredActionLayoutCode,
+    WiredAddonLayoutCode,
+    WiredConditionlayout,
+    WiredSelectorLayoutCode,
+    WiredTriggerLayout,
+    WiredVariableLayoutCode
+} from '../../../api';
 import { WiredActionLayoutView } from './actions/WiredActionLayoutView';
 import { WiredConditionLayoutView } from './conditions/WiredConditionLayoutView';
 import { WiredAddonLayoutView } from './extras/WiredAddonLayoutView';

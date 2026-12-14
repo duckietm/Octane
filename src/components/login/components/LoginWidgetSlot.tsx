@@ -1,7 +1,7 @@
 import { FC, useRef } from 'react';
-import { useDraggableLoginWindow } from '../hooks/useDraggableLoginWindow';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { useDraggableLoginWindow } from '../hooks/useDraggableLoginWindow';
 import { resolveNewsLink } from '../utils/news';
 
 interface LoginWidgetSlotProps {

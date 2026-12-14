@@ -11,15 +11,18 @@ vi.mock('@octane/renderer', () => ({
 }));
 
 vi.mock('../../api', () => ({
-    LocalizeText: (key: string, _keys?: string[], values?: string[]) => (({
-        'soundboard.search': 'Search sounds',
-        'soundboard.category.all': 'All',
-        'soundboard.category.recent': 'Recent',
-        'soundboard.category.favorites': 'Favourites',
-        'soundboard.pagination.next': 'Next page',
-        'soundboard.pagination.previous': 'Previous page',
-        'soundboard.empty': 'No sounds available'
-    } as Record<string, string>)[key] || key) + (values?.length ? ` ${values.join(' ')}` : '')
+    LocalizeText: (key: string, _keys?: string[], values?: string[]) =>
+        ((
+            ({
+                'soundboard.search': 'Search sounds',
+                'soundboard.category.all': 'All',
+                'soundboard.category.recent': 'Recent',
+                'soundboard.category.favorites': 'Favourites',
+                'soundboard.pagination.next': 'Next page',
+                'soundboard.pagination.previous': 'Previous page',
+                'soundboard.empty': 'No sounds available'
+            }) as Record<string, string>
+        )[key] || key) + (values?.length ? ` ${values.join(' ')}` : '')
 }));
 
 vi.mock('../../hooks', () => ({ useSoundboard: vi.fn() }));
@@ -34,16 +37,20 @@ const sounds: DisplaySoundboardSound[] = Array.from({ length: 11 }, (_, index) =
     keywords: index === 1 ? ['cláp'] : []
 }));
 
-const renderContent = (recentSoundIds = [11, 2], extra: Partial<Parameters<typeof SoundboardContentView>[0]> = {}) => render(
-    <SoundboardContentView
-        sounds={sounds}
-        categories={[{ id: 'reactions', label: 'Reactions' }, { id: 'effects', label: 'Effects' }]}
-        recentSoundIds={recentSoundIds}
-        isCoolingDown={false}
-        onPlay={vi.fn()}
-        {...extra}
-    />
-);
+const renderContent = (recentSoundIds = [11, 2], extra: Partial<Parameters<typeof SoundboardContentView>[0]> = {}) =>
+    render(
+        <SoundboardContentView
+            sounds={sounds}
+            categories={[
+                { id: 'reactions', label: 'Reactions' },
+                { id: 'effects', label: 'Effects' }
+            ]}
+            recentSoundIds={recentSoundIds}
+            isCoolingDown={false}
+            onPlay={vi.fn()}
+            {...extra}
+        />
+    );
 
 const padButtons = () => Array.from(screen.getByTestId('soundboard-grid').querySelectorAll<HTMLElement>('[data-pad-play]'));
 const padNames = () => padButtons().map((pad) => pad.getAttribute('aria-label'));
@@ -65,12 +72,20 @@ describe('SoundboardContentView', () => {
     test('puts the favourites on the shelf, or the recent sounds when there are none, and hides it while searching', () => {
         renderContent([11, 2]);
 
-        expect(within(screen.getByTestId('soundboard-shelf')).getAllByRole('button').map((pad) => pad.getAttribute('aria-label'))).toEqual(['Sound 11', 'Applauso']);
+        expect(
+            within(screen.getByTestId('soundboard-shelf'))
+                .getAllByRole('button')
+                .map((pad) => pad.getAttribute('aria-label'))
+        ).toEqual(['Sound 11', 'Applauso']);
 
         cleanup();
         renderContent([11, 2], { favoriteIds: [5, 3] });
 
-        expect(within(screen.getByTestId('soundboard-shelf')).getAllByRole('button').map((pad) => pad.getAttribute('aria-label'))).toEqual(['Sound 5', 'Sound 3']);
+        expect(
+            within(screen.getByTestId('soundboard-shelf'))
+                .getAllByRole('button')
+                .map((pad) => pad.getAttribute('aria-label'))
+        ).toEqual(['Sound 5', 'Sound 3']);
 
         fireEvent.change(screen.getByRole('searchbox', { name: 'Search sounds' }), { target: { value: 'sound' } });
         expect(screen.queryByTestId('soundboard-shelf')).toBeNull();

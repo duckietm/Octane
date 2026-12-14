@@ -1,12 +1,12 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
-import { BOT_SOURCES, WiredSourcesSelector } from '../WiredSourcesSelector';
 import { slotFurniSource, slotUserSource } from '../WiredSourceSlots';
+import { BOT_SOURCES, WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const normalizeBotSource = (value: number) => (BOT_SOURCES.some((option) => option.value === value) ? value : 100);
 
@@ -17,12 +17,12 @@ const normalizeBotSource = (value: number) => (BOT_SOURCES.some((option) => opti
 export const WiredActionBotFurniView: FC<{}> = () => {
     const [botName, setBotName] = useState('');
     const [botSource, setBotSource] = useState<number>(100);
-    const { trigger = null, setStringParam = null, setIntParams = null, setSourceTypes = null } = useWired(
-        'trigger',
-        'setStringParam',
-        'setIntParams',
-        'setSourceTypes'
-    );
+    const {
+        trigger = null,
+        setStringParam = null,
+        setIntParams = null,
+        setSourceTypes = null
+    } = useWired('trigger', 'setStringParam', 'setIntParams', 'setSourceTypes');
     const [furniSource, setFurniSource] = useState<number>(() => slotFurniSource(trigger));
 
     const save = () => {
@@ -61,7 +61,13 @@ export const WiredActionBotFurniView: FC<{}> = () => {
             >
                 <div className="flex flex-col gap-1">
                     <Text bold>{LocalizeText('wiredfurni.params.bot.name')}</Text>
-                    <OctaneInput maxLength={32} title={LocalizeText('wiredfurni.tooltip.bot.name')} type="text" value={botName} onChange={(event) => setBotName(event.target.value)} />
+                    <OctaneInput
+                        maxLength={32}
+                        title={LocalizeText('wiredfurni.tooltip.bot.name')}
+                        type="text"
+                        value={botName}
+                        onChange={(event) => setBotName(event.target.value)}
+                    />
                 </div>
             </WiredActionBaseView>
         </NativeTextTree>

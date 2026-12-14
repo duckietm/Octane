@@ -1,8 +1,8 @@
 /* @vitest-environment jsdom */
 import { GetCommunication, MessageEvent } from '@octane/renderer';
-import { mockEventDispatcher } from '../../octane-renderer.mock';
 import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { mockEventDispatcher } from '../../octane-renderer.mock';
 import { useEventDispatcher } from './useEventDispatcher';
 import { useMessageEvent } from './useMessageEvent';
 

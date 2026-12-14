@@ -24,7 +24,9 @@ export const GuideToolAcceptView: FC<GuideToolAcceptViewProps> = (props) => {
         <NativeTextTree>
             <div className="flex flex-col">
                 <div className="octane-card-panel flex flex-col gap-0 p-2">
-                    <Text bold className="octane-guide-tool__heading-2">{LocalizeText('guide.help.request.guide.accept.request.title')}</Text>
+                    <Text bold className="octane-guide-tool__heading-2">
+                        {LocalizeText('guide.help.request.guide.accept.request.title')}
+                    </Text>
                     <Text variant="muted">{LocalizeText('guide.help.request.type.1')}</Text>
                     <Text textBreak wrap>
                         {helpRequestDescription}

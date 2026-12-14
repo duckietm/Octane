@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { localInputToUnix, RewardTrackAdminView, unixToLocalInput } from './RewardTrackAdminView';
 import { selectOption } from '../../test-utils/selectOption';
+import { localInputToUnix, RewardTrackAdminView, unixToLocalInput } from './RewardTrackAdminView';
 
 const mocks = vi.hoisted(() => ({
     saveTrack: vi.fn(),
@@ -15,8 +15,8 @@ const mocks = vi.hoisted(() => ({
         loaded: true,
         pending: false,
         lastResult: null,
-        actionTypes: [ 'chat_with_someone', 'place_item' ],
-        rewardTypes: [ 'duckets', 'badge', 'furni' ],
+        actionTypes: ['chat_with_someone', 'place_item'],
+        rewardTypes: ['duckets', 'badge', 'furni'],
         tracks: [
             {
                 id: 'season_1',
@@ -31,13 +31,54 @@ const mocks = vi.hoisted(() => ({
                 premiumCostCredits: 0,
                 enabled: true,
                 tasks: [
-                    { id: 'talk', actionType: 'chat_with_someone', parameter: '', premium: false, sortOrder: 1, levels: [ { requiredCount: 2, pointsReward: 10, premium: false } ] },
-                    { id: 'visit', actionType: 'place_item', parameter: '', premium: false, sortOrder: 2, levels: [ { requiredCount: 3, pointsReward: 10, premium: false } ] }
+                    {
+                        id: 'talk',
+                        actionType: 'chat_with_someone',
+                        parameter: '',
+                        premium: false,
+                        sortOrder: 1,
+                        levels: [{ requiredCount: 2, pointsReward: 10, premium: false }]
+                    },
+                    {
+                        id: 'visit',
+                        actionType: 'place_item',
+                        parameter: '',
+                        premium: false,
+                        sortOrder: 2,
+                        levels: [{ requiredCount: 3, pointsReward: 10, premium: false }]
+                    }
                 ],
-                prizes: [ { id: 'p1', requiredPoints: 10, productItemTypeId: 0, rewardType: 'duckets', extraParams: '', rewardAmount: 50, premium: false, sortOrder: 1, claimedCount: 12 } ],
+                prizes: [
+                    {
+                        id: 'p1',
+                        requiredPoints: 10,
+                        productItemTypeId: 0,
+                        rewardType: 'duckets',
+                        extraParams: '',
+                        rewardAmount: 50,
+                        premium: false,
+                        sortOrder: 1,
+                        claimedCount: 12
+                    }
+                ],
                 texts: { name: 'Season one' }
             },
-            { id: 'old_one', theme: 'red', sortOrder: 1, startsAt: 0, endsAt: 1_000_000, hasPremium: false, premiumBoostPercent: 100, premiumInstantPoints: 0, premiumCostDiamonds: 0, premiumCostCredits: 0, enabled: true, tasks: [], prizes: [], texts: {} }
+            {
+                id: 'old_one',
+                theme: 'red',
+                sortOrder: 1,
+                startsAt: 0,
+                endsAt: 1_000_000,
+                hasPremium: false,
+                premiumBoostPercent: 100,
+                premiumInstantPoints: 0,
+                premiumCostDiamonds: 0,
+                premiumCostCredits: 0,
+                enabled: true,
+                tasks: [],
+                prizes: [],
+                texts: {}
+            }
         ]
     }
 }));

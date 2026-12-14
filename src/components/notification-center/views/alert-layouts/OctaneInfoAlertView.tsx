@@ -1,5 +1,15 @@
 import { FC, useMemo } from 'react';
-import { LocalizeText, NotificationAlertItem, NotificationAlertType, OCTANE_INFO_SECTION_ICON as sectionIcon, OCTANE_REPORT_ISSUES_URL as REPORT_ISSUES_URL, OpenUrl, localizeWithFallback, parseOctaneInfo as parseInfoSections, splitInfoLine as splitLabel } from '../../../../api';
+import {
+    LocalizeText,
+    localizeWithFallback,
+    NotificationAlertItem,
+    NotificationAlertType,
+    OpenUrl,
+    parseOctaneInfo as parseInfoSections,
+    OCTANE_REPORT_ISSUES_URL as REPORT_ISSUES_URL,
+    OCTANE_INFO_SECTION_ICON as sectionIcon,
+    splitInfoLine as splitLabel
+} from '../../../../api';
 import { Button, Column, Flex, LayoutAvatarImageView, LayoutNotificationAlertView, LayoutNotificationAlertViewProps, Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';

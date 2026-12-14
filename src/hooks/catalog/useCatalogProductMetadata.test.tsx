@@ -41,9 +41,7 @@ afterEach(() => vi.useRealTimers());
 describe('useCatalogProductMetadata', () => {
     it('accepts only the current correlated page response', () => {
         const { result } = renderHook(() => useCatalogProductMetadata(44, 'NORMAL'));
-        const request = vi.mocked(SendMessageComposer).mock.calls[0][0] as unknown as InstanceType<
-            typeof composerTypes.CatalogProductMetadataComposer
-        >;
+        const request = vi.mocked(SendMessageComposer).mock.calls[0][0] as unknown as InstanceType<typeof composerTypes.CatalogProductMetadataComposer>;
 
         expect(request).toMatchObject({ catalogMode: 'NORMAL', pageId: 44 });
 
@@ -65,16 +63,12 @@ describe('useCatalogProductMetadata', () => {
             });
         });
 
-        expect(result.current).toEqual([
-            { offerId: 7, itemBaseId: 70, productClassId: 700, recyclable: true, tradeable: false }
-        ]);
+        expect(result.current).toEqual([{ offerId: 7, itemBaseId: 70, productClassId: 700, recyclable: true, tradeable: false }]);
     });
 
     it('silently ignores a late response after the optional request times out', () => {
         const { result } = renderHook(() => useCatalogProductMetadata(44, 'NORMAL'));
-        const request = vi.mocked(SendMessageComposer).mock.calls[0][0] as unknown as InstanceType<
-            typeof composerTypes.CatalogProductMetadataComposer
-        >;
+        const request = vi.mocked(SendMessageComposer).mock.calls[0][0] as unknown as InstanceType<typeof composerTypes.CatalogProductMetadataComposer>;
 
         act(() => vi.advanceTimersByTime(3000));
         act(() => {

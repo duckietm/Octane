@@ -2,18 +2,13 @@ import type { HallOfFameEntryData } from '@octane/renderer';
 import { ForwardToACompetitionRoomMessageComposer } from '@octane/renderer';
 import { CSSProperties, FC, ReactNode, useState } from 'react';
 import { GetConfigurationValue, GetUserProfile, localizeWithFallback, SendMessageComposer } from '../../../api';
-import {
-    HALL_OF_FAME_DIRECTIONS,
-    HALL_OF_FAME_MAX_USERS,
-    HALL_OF_FAME_Y_OFFSETS,
-    parseNumberArray
-} from '../../../api/hotel-view/LandingViewWidgets';
+import { HALL_OF_FAME_DIRECTIONS, HALL_OF_FAME_MAX_USERS, HALL_OF_FAME_Y_OFFSETS, parseNumberArray } from '../../../api/hotel-view/LandingViewWidgets';
 import goToRoomIcon from '../../../assets/images/hotelview/competition/go_to_room_icon.png';
-import { BaseButton } from '../../../common/BaseButton';
 import { LayoutAvatarImageView } from '../../../common';
+import { BaseButton } from '../../../common/BaseButton';
+import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../common/Tooltip';
 import { useCommunityGoalHallOfFame, useCommunityGoalProgress } from '../../../hooks';
-import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 
 /** The goal the hall of fame lists: the slot's own code, else the client's schedule, else the active goal. */
 const useHallOfFameSource = (slotGoalCode: string) => {

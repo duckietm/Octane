@@ -85,8 +85,9 @@ const NewFeatureNotificationView: FC<{ entry: NewFeatureNotificationEntry; onOpe
     const description = localizeWithFallback(`notifications.new_feature.${config.key}.desc`, DESCRIPTION_FALLBACKS[config.key] ?? '');
     const style = { '--octane-new-feature-color': newFeatureColorToCss(borderColor) } as CSSProperties;
 
-    const cancel = entry.cancelVisible && (
-        normal ? (
+    const cancel =
+        entry.cancelVisible &&
+        (normal ? (
             <BaseButton type="button" className="octane-new-feature-notification__cancel-link" onClick={onDismiss}>
                 {localizeWithFallback('notifications.button.cancel', 'Cancel')}
             </BaseButton>
@@ -102,8 +103,7 @@ const NewFeatureNotificationView: FC<{ entry: NewFeatureNotificationEntry; onOpe
             >
                 <img src={closeIcon} alt="" draggable={false} />
             </BaseButton>
-        )
-    );
+        ));
 
     if (normal) {
         return (
@@ -141,7 +141,12 @@ export const NewFeatureNotificationsView: FC<{}> = () => {
     return (
         <>
             {notifications.map((entry) => (
-                <NewFeatureNotificationView key={entry.config.key} entry={entry} onOpen={() => open(entry.config.key)} onDismiss={() => dismiss(entry.config.key)} />
+                <NewFeatureNotificationView
+                    key={entry.config.key}
+                    entry={entry}
+                    onOpen={() => open(entry.config.key)}
+                    onDismiss={() => dismiss(entry.config.key)}
+                />
             ))}
         </>
     );

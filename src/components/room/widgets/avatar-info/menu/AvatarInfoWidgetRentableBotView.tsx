@@ -83,7 +83,13 @@ export const AvatarInfoWidgetRentableBotView: FC<AvatarInfoWidgetRentableBotView
             case BotSkillsEnum.CHANGE_BOT_NAME:
             case BotSkillsEnum.CHANGE_BOT_MOTTO:
                 DispatchUiEvent(
-                    new RoomWidgetUpdateRentableBotTextSkillEvent(avatarInfo.roomIndex, RoomObjectCategory.UNIT, avatarInfo.webID, parser.commandId, parser.data)
+                    new RoomWidgetUpdateRentableBotTextSkillEvent(
+                        avatarInfo.roomIndex,
+                        RoomObjectCategory.UNIT,
+                        avatarInfo.webID,
+                        parser.commandId,
+                        parser.data
+                    )
                 );
 
                 onClose();
@@ -201,7 +207,11 @@ export const AvatarInfoWidgetRentableBotView: FC<AvatarInfoWidgetRentableBotView
                     {dialogue && dialogue.text && <div className="air-avatar-menu-dialogue">{dialogue.text}</div>}
                     {dialogue &&
                         dialogue.options.map((option, index) => (
-                            <ContextMenuListItemView key={`${dialogue.nonce}-${index}`} classNames={['air-avatar-menu-dialogue-option']} onClick={() => chooseOption(index)}>
+                            <ContextMenuListItemView
+                                key={`${dialogue.nonce}-${index}`}
+                                classNames={['air-avatar-menu-dialogue-option']}
+                                onClick={() => chooseOption(index)}
+                            >
                                 {option}
                             </ContextMenuListItemView>
                         ))}
@@ -243,7 +253,9 @@ export const AvatarInfoWidgetRentableBotView: FC<AvatarInfoWidgetRentableBotView
                                 </ContextMenuListItemView>
                             )}
                             {avatarInfo.botSkills.indexOf(BotSkillsEnum.DANCE) >= 0 && (
-                                <ContextMenuListItemView icon={<FaMusic />} onClick={(event) => processAction('dance')}>{LocalizeText('avatar.widget.dance')}</ContextMenuListItemView>
+                                <ContextMenuListItemView icon={<FaMusic />} onClick={(event) => processAction('dance')}>
+                                    {LocalizeText('avatar.widget.dance')}
+                                </ContextMenuListItemView>
                             )}
                             {avatarInfo.botSkills.indexOf(BotSkillsEnum.ROTATE) >= 0 && (
                                 <ContextMenuListItemView icon={<FaSyncAlt />} onClick={(event) => processAction('rotate')}>
@@ -251,7 +263,9 @@ export const AvatarInfoWidgetRentableBotView: FC<AvatarInfoWidgetRentableBotView
                                 </ContextMenuListItemView>
                             )}
                             {avatarInfo.botSkills.indexOf(BotSkillsEnum.NO_PICK_UP) === -1 && (
-                                <ContextMenuListItemView icon={<FaBoxOpen />} tone="danger" onClick={(event) => processAction('pick')}>{LocalizeText('avatar.widget.pick_up')}</ContextMenuListItemView>
+                                <ContextMenuListItemView icon={<FaBoxOpen />} tone="danger" onClick={(event) => processAction('pick')}>
+                                    {LocalizeText('avatar.widget.pick_up')}
+                                </ContextMenuListItemView>
                             )}
                         </>
                     )}

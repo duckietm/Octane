@@ -62,7 +62,8 @@ export const validateWiredNumberInput = (text: string, range: WiredNumberInputRa
     // A converter that rounds (seconds to pulses) must give back the number typed: 2.3 s is no pulse count.
     if (Math.abs(toDisplay(value) - shown) > EPSILON) return { valid: false, error: { kind: 'invalid' } };
 
-    if (value < min || value > max) return { valid: false, error: { kind: 'between', min: formatWiredNumber(toDisplay(min)), max: formatWiredNumber(toDisplay(max)) } };
+    if (value < min || value > max)
+        return { valid: false, error: { kind: 'between', min: formatWiredNumber(toDisplay(min)), max: formatWiredNumber(toDisplay(max)) } };
 
     return { valid: true, value };
 };
@@ -70,5 +71,10 @@ export const validateWiredNumberInput = (text: string, range: WiredNumberInputRa
 /** The warning bubble's text: `wiredfurni.params.number_input.invalid` or `.between`. */
 export const wiredNumberInputMessage = (error: WiredNumberInputError): string =>
     error.kind === 'between'
-        ? localizeWithFallback('wiredfurni.params.number_input.between', `Number needs to be between ${error.min} and ${error.max}`, ['min', 'max'], [error.min, error.max])
+        ? localizeWithFallback(
+              'wiredfurni.params.number_input.between',
+              `Number needs to be between ${error.min} and ${error.max}`,
+              ['min', 'max'],
+              [error.min, error.max]
+          )
         : localizeWithFallback('wiredfurni.params.number_input.invalid', 'Number is invalid');

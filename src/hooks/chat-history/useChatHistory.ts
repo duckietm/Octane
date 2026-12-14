@@ -49,10 +49,7 @@ const useChatHistoryState = () => {
     const nextChatId = useMemo(() => chatHistory.reduce((next, entry) => Math.max(next, (entry.id ?? -1) + 1), 0), [chatHistory]);
     // The stored messenger entries keep their ids across a reload: counting from 0 again gave new entries ids the
     // stored ones already had, and the report list keyed by id mixed them up.
-    const nextMessengerId = useMemo(
-        () => messengerHistory.reduce((next, entry) => Math.max(next, (entry.id ?? -1) + 1), 0),
-        [messengerHistory]
-    );
+    const nextMessengerId = useMemo(() => messengerHistory.reduce((next, entry) => Math.max(next, (entry.id ?? -1) + 1), 0), [messengerHistory]);
 
     const addChatEntry = (entry: IChatEntry) => {
         CHAT_HISTORY_COUNTER = Math.max(CHAT_HISTORY_COUNTER, nextChatId);

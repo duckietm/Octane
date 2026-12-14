@@ -143,7 +143,8 @@ export const resolveProjectileDirection = (system: number, dx: number, dy: numbe
 
     const ax = Math.abs(dx);
     const ay = Math.abs(dy);
-    const normalized = system >= PROJECTILE_SYSTEM_EIGHT_STRAIGHT && system <= PROJECTILE_SYSTEM_FOUR_PREFER_HORIZONTAL ? system : PROJECTILE_SYSTEM_EIGHT_STRAIGHT;
+    const normalized =
+        system >= PROJECTILE_SYSTEM_EIGHT_STRAIGHT && system <= PROJECTILE_SYSTEM_FOUR_PREFER_HORIZONTAL ? system : PROJECTILE_SYSTEM_EIGHT_STRAIGHT;
 
     let diagonal = false;
 

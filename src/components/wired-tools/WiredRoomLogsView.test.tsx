@@ -44,7 +44,14 @@ vi.mock('../../hooks', () => ({
 
 import { WiredRoomLogsView } from './WiredRoomLogsView';
 
-const deliverPage = (page: { totalEntries: number; currentPage: number; entries: any[]; logLevelFilter?: number; logSourceFilter?: number; query?: string }) => {
+const deliverPage = (page: {
+    totalEntries: number;
+    currentPage: number;
+    entries: any[];
+    logLevelFilter?: number;
+    logSourceFilter?: number;
+    query?: string;
+}) => {
     const parser = { logLevelFilter: -1, logSourceFilter: -1, query: '', ...page };
 
     act(() => {
@@ -87,7 +94,7 @@ describe('WiredRoomLogsView', () => {
         expect(screen.getByText('of 1')).toBeTruthy();
     });
 
-    it('shows a write-to-logs line under the Wired source and at its own level, in AIR\'s numbering', () => {
+    it("shows a write-to-logs line under the Wired source and at its own level, in AIR's numbering", () => {
         render(<WiredRoomLogsView onClose={() => undefined} />);
 
         // AIR: levels 0 INFO, 1 WARN, 2 ERROR, 3 DEBUG; sources 0 System, 1 Wired.

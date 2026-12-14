@@ -1,11 +1,11 @@
 import { Collapsible } from '@base-ui/react/collapsible';
 import { FC, useState } from 'react';
 import { FaHistory, FaInfoCircle, FaSync } from 'react-icons/fa';
-import { formatRelativePast, IHousekeepingActionLogEntry, localizeHousekeepingAction, LocalizeText } from '../../../../api';
+import { formatRelativePast, IHousekeepingActionLogEntry, LocalizeText, localizeHousekeepingAction } from '../../../../api';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useHousekeepingStore } from '../../../../hooks';
 import { HousekeepingAuditEntryDetails } from './HousekeepingAuditEntryDetails';
 import { HousekeepingButton, HousekeepingEmptyState } from './HousekeepingParts';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 /**
  * Staff actions on one user or one room, read from the loaded action log.

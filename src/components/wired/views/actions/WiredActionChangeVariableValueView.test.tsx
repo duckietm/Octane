@@ -58,7 +58,19 @@ vi.mock('../../../../common', () => ({
     Text: ({ children }: PropsWithChildren) => <span>{children}</span>
 }));
 vi.mock('../../../../hooks', () => ({
-    useWired: () => ({ trigger, furniIds: noFurni, actionDelay: 0, setActionDelay, setAllowsFurni, setFurniIds, setFurniIds2, setIntParams, setSourceTypes, setStringParam, setVariableIds }),
+    useWired: () => ({
+        trigger,
+        furniIds: noFurni,
+        actionDelay: 0,
+        setActionDelay,
+        setAllowsFurni,
+        setFurniIds,
+        setFurniIds2,
+        setIntParams,
+        setSourceTypes,
+        setStringParam,
+        setVariableIds
+    }),
     useWiredTools: () => tools
 }));
 vi.mock('../WiredSourcesSelector', () => ({

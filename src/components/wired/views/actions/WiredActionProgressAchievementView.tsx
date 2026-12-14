@@ -1,15 +1,15 @@
 import { FC, useEffect, useMemo, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
-import { useAchievements, useWired } from '../../../../hooks';
-import { WiredSourcesSelector } from '../WiredSourcesSelector';
-import { getCustomVariableItemId } from '../WiredVariablePickerData';
-import { normalizeWiredValueTarget, variableTokenFromId, WiredValueOrVariableField, wiredValueTargetKey } from '../WiredValueOrVariableField';
-import { readWiredVariableToken, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
-import { WiredActionBaseView } from './WiredActionBaseView';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../../common/Radio';
 import { Select } from '../../../../common/Select';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { useAchievements, useWired } from '../../../../hooks';
+import { WiredSourcesSelector } from '../WiredSourcesSelector';
+import { normalizeWiredValueTarget, variableTokenFromId, WiredValueOrVariableField, wiredValueTargetKey } from '../WiredValueOrVariableField';
+import { readWiredVariableToken, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
+import { getCustomVariableItemId } from '../WiredVariablePickerData';
+import { WiredActionBaseView } from './WiredActionBaseView';
 
 /**
  * Habbo's progress-achievement action (`wf_act_progress_achievement`): progresses one of the room's
@@ -28,16 +28,17 @@ export const PROGRESS_ACHIEVEMENT_MAX_AMOUNT = 2_147_483_647;
 export const clampProgressAmount = (value: number): number =>
     Number.isFinite(value) ? Math.min(PROGRESS_ACHIEVEMENT_MAX_AMOUNT, Math.max(0, Math.trunc(value))) : 0;
 
-const normalizeMode = (value: number): number => (value === PROGRESS_ACHIEVEMENT_MODE_RAISE_TO ? PROGRESS_ACHIEVEMENT_MODE_RAISE_TO : PROGRESS_ACHIEVEMENT_MODE_ADD);
+const normalizeMode = (value: number): number =>
+    value === PROGRESS_ACHIEVEMENT_MODE_RAISE_TO ? PROGRESS_ACHIEVEMENT_MODE_RAISE_TO : PROGRESS_ACHIEVEMENT_MODE_ADD;
 
 export const WiredActionProgressAchievementView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null, setVariableIds = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setSourceTypes',
-        'setVariableIds'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setSourceTypes = null,
+        setVariableIds = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setSourceTypes', 'setVariableIds');
     const { enabledWiredAchievements = [] } = useAchievements('enabledWiredAchievements');
     const [achievement, setAchievement] = useState('');
     const [mode, setMode] = useState(PROGRESS_ACHIEVEMENT_MODE_ADD);
@@ -98,7 +99,9 @@ export const WiredActionProgressAchievementView: FC<{}> = () => {
                     <Text bold>{localizeWithFallback('wiredfurni.params.progress_achievement.name', 'Achievement')}</Text>
                     {options.length ? (
                         <Select className="form-select form-select-sm" value={achievement} onChange={(event) => setAchievement(event.target.value)}>
-                            {!achievement && <option value="">{localizeWithFallback('wiredfurni.params.progress_achievement.pick', 'Pick an achievement')}</option>}
+                            {!achievement && (
+                                <option value="">{localizeWithFallback('wiredfurni.params.progress_achievement.pick', 'Pick an achievement')}</option>
+                            )}
                             {options.map((name) => (
                                 <option key={name} value={name}>
                                     {name}
@@ -122,7 +125,9 @@ export const WiredActionProgressAchievementView: FC<{}> = () => {
                             <Text>
                                 {localizeWithFallback(
                                     `wiredfurni.params.progress_achievement.mode.${value}`,
-                                    value === PROGRESS_ACHIEVEMENT_MODE_ADD ? localizeWithFallback('octane.wired.add_the_amount', 'Add the amount') : localizeWithFallback('octane.wired.raise_the_progress_to_the_amount', 'Raise the progress to the amount')
+                                    value === PROGRESS_ACHIEVEMENT_MODE_ADD
+                                        ? localizeWithFallback('octane.wired.add_the_amount', 'Add the amount')
+                                        : localizeWithFallback('octane.wired.raise_the_progress_to_the_amount', 'Raise the progress to the amount')
                                 )}
                             </Text>
                         </label>

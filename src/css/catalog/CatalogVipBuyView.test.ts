@@ -28,5 +28,4 @@ describe('club membership catalog layout', () => {
         expect(css).toContain('left: 225px');
         expect(css).toContain('border-image-source: var(--habbo-skin-shiny-thick-green)');
     });
-
 });

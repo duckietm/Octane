@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
     applySnowWarPlural,
-    getLeaderboardRows,
-    getLeaderboardTarget,
     getGamesLeftStatus,
     getInstructionFrame,
+    getLeaderboardRows,
+    getLeaderboardTarget,
     getOfficialTeamReference,
     getRematchButton,
     getResultHeadline,
@@ -168,10 +168,10 @@ describe('leaderboard views (AIR LeaderboardViewController)', () => {
     it('pins the own row to the last slot with empty rows between', () => {
         const entries = Array.from({ length: 20 }, (_, index) => ({ userId: index + 1 }));
 
-        expect(getLeaderboardRows(entries, 0, 8, 3, true).map(row => row?.userId ?? null)).toEqual([ 1, 2, 3, 4, 5, 6, 7, 8 ]);
-        expect(getLeaderboardRows(entries, 0, 8, 15, true).map(row => row?.userId ?? null)).toEqual([ 1, 2, 3, 4, 5, 6, 7, 15 ]);
-        expect(getLeaderboardRows(entries.slice(0, 3).concat([ { userId: 15 } ]), 0, 8, 15, true).map(row => row?.userId ?? null)).toEqual([ 1, 2, 3, 15 ]);
+        expect(getLeaderboardRows(entries, 0, 8, 3, true).map((row) => row?.userId ?? null)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+        expect(getLeaderboardRows(entries, 0, 8, 15, true).map((row) => row?.userId ?? null)).toEqual([1, 2, 3, 4, 5, 6, 7, 15]);
+        expect(getLeaderboardRows(entries.slice(0, 3).concat([{ userId: 15 }]), 0, 8, 15, true).map((row) => row?.userId ?? null)).toEqual([1, 2, 3, 15]);
         expect(getLeaderboardRows(entries.slice(0, 3), 0, 8, 99, true)).toHaveLength(3);
-        expect(getLeaderboardRows(entries, 0, 8, 15, false).map(row => row?.userId ?? null)).toEqual([ 1, 2, 3, 4, 5, 6, 7, 8 ]);
+        expect(getLeaderboardRows(entries, 0, 8, 15, false).map((row) => row?.userId ?? null)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
     });
 });

@@ -29,7 +29,12 @@ vi.mock('../events', () => ({
 }));
 
 import { WiredUserPermanentVariablesListEvent } from '@octane/renderer';
-import { permanentVariableItemId, useWiredPermanentVariables, WIRED_PERMANENT_VARIABLE_CREATE, WIRED_PERMANENT_VARIABLE_DELETE } from './useWiredPermanentVariables';
+import {
+    permanentVariableItemId,
+    useWiredPermanentVariables,
+    WIRED_PERMANENT_VARIABLE_CREATE,
+    WIRED_PERMANENT_VARIABLE_DELETE
+} from './useWiredPermanentVariables';
 
 const list = (entityId: number, variables: { variableId: string; value: number }[]) => ({
     getParser: () => ({ entityId, entityFigure: 'hr-1', variables })

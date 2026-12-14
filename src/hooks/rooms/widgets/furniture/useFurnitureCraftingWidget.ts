@@ -18,8 +18,8 @@ import { useEffect, useRef, useState } from 'react';
 import { ICraftingIngredient, ICraftingRecipe, LocalizeText, SendMessageComposer } from '../../../../api';
 import { useMessageEvent, useOctaneEvent } from '../../../events';
 import { useInventoryFurni } from '../../../inventory';
-import { useFurniRemovedEvent } from '../../engine';
 import { useNotificationActions } from './../../../notification';
+import { useFurniRemovedEvent } from '../../engine';
 import { CraftingMixerItem, CraftingMixerVerdict, craftingMixerVerdict, pickMixerInventoryId } from './furnitureCraftingMixer';
 
 const useFurnitureCraftingWidgetState = () => {
@@ -34,12 +34,12 @@ const useFurnitureCraftingWidgetState = () => {
     const [mixerItems, setMixerItems] = useState<CraftingMixerItem[]>([]);
     const [mixerVerdict, setMixerVerdict] = useState<{ verdict: CraftingMixerVerdict; count: number } | null>(null);
     const requestedRecipesRef = useRef<string[]>([]);
-    const { groupItems = [], getItemsByType = null, activate = null, deactivate = null } = useInventoryFurni(
-        'groupItems',
-        'getItemsByType',
-        'activate',
-        'deactivate'
-    );
+    const {
+        groupItems = [],
+        getItemsByType = null,
+        activate = null,
+        deactivate = null
+    } = useInventoryFurni('groupItems', 'getItemsByType', 'activate', 'deactivate');
     const { simpleAlert = null } = useNotificationActions();
 
     const requiredIngredients = (selectedRecipe && cachedIngredients.get(selectedRecipe.name)) || null;
@@ -79,7 +79,13 @@ const useFurnitureCraftingWidgetState = () => {
         // from the product list), nothing can be made.
         setMixerVerdict(items.length ? { verdict: 'nohit', count: 0 } : null);
 
-        if (items.length) SendMessageComposer(new GetCraftingRecipesAvailableComposer(objectId, items.map((item) => item.inventoryId)));
+        if (items.length)
+            SendMessageComposer(
+                new GetCraftingRecipesAvailableComposer(
+                    objectId,
+                    items.map((item) => item.inventoryId)
+                )
+            );
     };
 
     /** Lays one more furni of this kind from the inventory in the mixer; leaves the recipe view, as the official widget does. */
@@ -106,7 +112,12 @@ const useFurnitureCraftingWidgetState = () => {
         if (!mixerItems.length) return;
 
         setIsCrafting(true);
-        SendMessageComposer(new CraftSecretComposer(objectId, mixerItems.map((item) => item.inventoryId)));
+        SendMessageComposer(
+            new CraftSecretComposer(
+                objectId,
+                mixerItems.map((item) => item.inventoryId)
+            )
+        );
     };
 
     const selectRecipe = (recipe: ICraftingRecipe) => {

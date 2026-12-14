@@ -10,7 +10,13 @@ describe('monsterPlantMenu', () => {
     });
 
     it('offers revive for a dead plant, and compost to the room owner where composting is on', () => {
-        expect(monsterPlantMenu({ ...plant, dead: true }, true, true)).toEqual({ revive: true, compost: true, treat: false, treatEnabled: false, breeding: false });
+        expect(monsterPlantMenu({ ...plant, dead: true }, true, true)).toEqual({
+            revive: true,
+            compost: true,
+            treat: false,
+            treatEnabled: false,
+            breeding: false
+        });
         expect(monsterPlantMenu({ ...plant, dead: true }, false, true).compost).toBe(false);
         expect(monsterPlantMenu({ ...plant, dead: true }, true, false).compost).toBe(false);
     });

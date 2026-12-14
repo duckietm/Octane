@@ -46,7 +46,11 @@ const offer = (index: number, extra: Record<string, unknown> = {}) => ({
     ...extra
 });
 
-const offers = [offer(0), offer(1, { priceInActivityPoints: 20, activityPointType: 5 }), offer(2, { product: { productType: 's', productClassId: 2, productCount: 1, uniqueLimitedItemSeriesSize: 50, uniqueLimitedItemsLeft: 0 } })];
+const offers = [
+    offer(0),
+    offer(1, { priceInActivityPoints: 20, activityPointType: 5 }),
+    offer(2, { product: { productType: 's', productClassId: 2, productCount: 1, uniqueLimitedItemSeriesSize: 50, uniqueLimitedItemsLeft: 0 } })
+];
 const page = { pageId: 7, layoutCode: 'default_3x3', offers, localization: { getText: () => 'Teaser of the page', getImage: () => '' } } as any;
 const onBack = vi.fn();
 

@@ -1,13 +1,22 @@
 import { GetRoomEngine, GetSessionDataManager, RoomObjectCategory, RoomObjectVariable } from '@octane/renderer';
 import { FC, KeyboardEvent, ReactNode, useMemo, useState } from 'react';
-import { GetRoomSession, giveableVariables, isWallTargetKind, parseInt32, profileToEntries, VariablesWebApiClient, WebApiVariable, localizeWithFallback } from '../../api';
+import {
+    GetRoomSession,
+    giveableVariables,
+    isWallTargetKind,
+    localizeWithFallback,
+    parseInt32,
+    profileToEntries,
+    VariablesWebApiClient,
+    WebApiVariable
+} from '../../api';
 import wiredGlobalPlaceholderImage from '../../assets/images/wiredtools/wired_global_placeholder.png';
 import { Button, LayoutAvatarImageView, LayoutPetImageView, LayoutRoomObjectImageView } from '../../common';
+import { NumberInput } from '../../common/NumberInput';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useVariablesExplorerProfile } from '../../hooks/variables-explorer/useVariablesExplorerProfile';
 import { WiredVariableHolderPanelView } from '../wired-tools/WiredVariableHolderPanelView';
 import { EXPLORER_VARIABLE_ELEMENTS, ExplorerHolderTarget, holderInfoLines, holderPanelTitle, resolvedEntityId } from './VariablesExplorer.helpers';
-import { NumberInput } from '../../common/NumberInput';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 
 export interface VariablesExplorerHolderViewProps {
     client: VariablesWebApiClient;
@@ -182,14 +191,20 @@ export const VariablesExplorerHolderView: FC<VariablesExplorerHolderViewProps> =
                         <img
                             alt=""
                             className={
-                                target.scope === 'global' ? 'max-w-full max-h-full object-contain p-3' : 'w-auto h-auto max-w-[48px] max-h-[48px] object-contain'
+                                target.scope === 'global'
+                                    ? 'max-w-full max-h-full object-contain p-3'
+                                    : 'w-auto h-auto max-w-[48px] max-h-[48px] object-contain'
                             }
                             src={target.scope === 'global' ? wiredGlobalPlaceholderImage : icon}
                         />
                     )
                 }
                 infoLines={holderInfoLines(target, profile, roomId, local?.name, local?.owner)}
-                variablesTitle={target.scope === 'global' ? localizeWithFallback('octane.variables_explorer.room_variables', 'Room variables:') : localizeWithFallback('octane.variables_explorer.assigned_variables', 'Assigned variables:')}
+                variablesTitle={
+                    target.scope === 'global'
+                        ? localizeWithFallback('octane.variables_explorer.room_variables', 'Room variables:')
+                        : localizeWithFallback('octane.variables_explorer.assigned_variables', 'Assigned variables:')
+                }
                 entries={entries.map((entry) => ({
                     id: entry.name,
                     name: entry.name,
@@ -231,8 +246,15 @@ export const VariablesExplorerHolderView: FC<VariablesExplorerHolderViewProps> =
                 extraActions={
                     canWrite && selectedEntry?.hasValue ? (
                         <div className="flex items-center justify-end gap-2 text-[12px]">
-                            <span>{localizeWithFallback('octane.variables_explorer.add_to_holder', 'Add to %name%:', ['name'], [String(selectedEntry.name)])}</span>
-                            <NumberInput aria-label={localizeWithFallback('octane.variables_explorer.amount_to_add', 'Amount to add')} className="w-[80px] rounded border border-[#b8b2a4] bg-white px-2 py-[2px] text-[12px]" value={addValue} onChange={(event) => setAddValue(event.target.value)} />
+                            <span>
+                                {localizeWithFallback('octane.variables_explorer.add_to_holder', 'Add to %name%:', ['name'], [String(selectedEntry.name)])}
+                            </span>
+                            <NumberInput
+                                aria-label={localizeWithFallback('octane.variables_explorer.amount_to_add', 'Amount to add')}
+                                className="w-[80px] rounded border border-[#b8b2a4] bg-white px-2 py-[2px] text-[12px]"
+                                value={addValue}
+                                onChange={(event) => setAddValue(event.target.value)}
+                            />
                             <Button disabled={busy || !holderReady} variant="secondary" onClick={addToSelected}>
                                 {localizeWithFallback('octane.variables_explorer.add', 'Add')}
                             </Button>

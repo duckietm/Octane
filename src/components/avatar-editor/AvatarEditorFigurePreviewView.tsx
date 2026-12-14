@@ -1,13 +1,13 @@
 import { AvatarDirectionAngle } from '@octane/renderer';
 import { FC, useState } from 'react';
+import { localizeWithFallback } from '../../api';
 import rotateSrc from '../../assets/images/avatareditor/air/rotate.png';
 import { LayoutAvatarImageView } from '../../common';
-import { AvatarEffectPreviewView } from '../avatar-effects/AvatarEffectPreviewView';
-import { useAvatarEditor } from '../../hooks';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { localizeWithFallback } from '../../api';
+import { useAvatarEditor } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { AvatarEffectPreviewView } from '../avatar-effects/AvatarEffectPreviewView';
 
 const DEFAULT_DIRECTION: number = 4;
 const AVATAR_DIRECTIONS: number = 8;
@@ -21,7 +21,7 @@ export const AvatarEditorFigurePreviewView: FC<{ effectType?: number }> = (props
     const isHandheld = useIsHandheld();
 
     const rotateFigure = () => {
-        setDirection(curr => (curr + 1) % AVATAR_DIRECTIONS);
+        setDirection((curr) => (curr + 1) % AVATAR_DIRECTIONS);
     };
 
     if (isHandheld) {
@@ -37,7 +37,11 @@ export const AvatarEditorFigurePreviewView: FC<{ effectType?: number }> = (props
                             <LayoutAvatarImageView direction={direction} figure={getFigureString} gender={gender} />
                         )}
                     </div>
-                    <BaseButton className="octane-handheld-looks__rotate" aria-label={localizeWithFallback('octane.avatar_editor.rotate_avatar', 'Rotate avatar')} onClick={rotateFigure}>
+                    <BaseButton
+                        className="octane-handheld-looks__rotate"
+                        aria-label={localizeWithFallback('octane.avatar_editor.rotate_avatar', 'Rotate avatar')}
+                        onClick={rotateFigure}
+                    >
                         <img src={rotateSrc} alt="" draggable={false} />
                     </BaseButton>
                 </div>
@@ -57,7 +61,12 @@ export const AvatarEditorFigurePreviewView: FC<{ effectType?: number }> = (props
                         <LayoutAvatarImageView direction={direction} figure={getFigureString} gender={gender} />
                     )}
                 </div>
-                <BaseButton type="button" className="octane-avatar-editor-rotate" aria-label={localizeWithFallback('octane.avatar_editor.rotate_avatar', 'Rotate avatar')} onClick={rotateFigure}>
+                <BaseButton
+                    type="button"
+                    className="octane-avatar-editor-rotate"
+                    aria-label={localizeWithFallback('octane.avatar_editor.rotate_avatar', 'Rotate avatar')}
+                    onClick={rotateFigure}
+                >
                     <img src={rotateSrc} alt="" draggable={false} />
                 </BaseButton>
             </div>

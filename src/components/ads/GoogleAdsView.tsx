@@ -131,7 +131,11 @@ export const GoogleAdsView: FC<{}> = () => {
 
     const adsFrame =
         adsFrameUrl && publisherId && config?.slot
-            ? resolveAdsFrame(adsFrameUrl, { publisherId, slot: config.slot, format: config.format, fullWidthResponsive: config.fullWidthResponsive }, window.location.origin)
+            ? resolveAdsFrame(
+                  adsFrameUrl,
+                  { publisherId, slot: config.slot, format: config.format, fullWidthResponsive: config.fullWidthResponsive },
+                  window.location.origin
+              )
             : null;
     const framed = !!adsFrameUrl;
 
@@ -152,7 +156,9 @@ export const GoogleAdsView: FC<{}> = () => {
                 />
             )}
             {!loadError && framed && publisherId && config?.slot && !adsFrame && (
-                <div className="text-xs text-red-600 text-center px-2">{localizeWithFallback('octane.ads.ads_unavailable_ads_frame_url_is', 'Ads unavailable: ads.frame.url is not a web URL')}</div>
+                <div className="text-xs text-red-600 text-center px-2">
+                    {localizeWithFallback('octane.ads.ads_unavailable_ads_frame_url_is', 'Ads unavailable: ads.frame.url is not a web URL')}
+                </div>
             )}
             {!loadError && !framed && publisherId && config?.slot && (
                 <ins
@@ -167,7 +173,9 @@ export const GoogleAdsView: FC<{}> = () => {
                 />
             )}
             {!loadError && publisherId && config && !config.slot && (
-                <div className="octane-google-ads__hint text-center px-2">{localizeWithFallback('octane.ads.ad_slot_not_configured_in_configuration', 'Ad slot not configured in configuration/adsense.json')}</div>
+                <div className="octane-google-ads__hint text-center px-2">
+                    {localizeWithFallback('octane.ads.ad_slot_not_configured_in_configuration', 'Ad slot not configured in configuration/adsense.json')}
+                </div>
             )}
         </>
     );
@@ -186,9 +194,7 @@ export const GoogleAdsView: FC<{}> = () => {
                 {script}
                 <OctaneCardHeaderView headerText={localizeWithFallback('octane.ads.sponsored', 'Sponsored')} onCloseClick={() => setIsOpen(false)} />
                 <OctaneCardContentView>
-                    <div className="flex items-center justify-center w-[300px] h-[250px] bg-white">
-                        {slot}
-                    </div>
+                    <div className="flex items-center justify-center w-[300px] h-[250px] bg-white">{slot}</div>
                 </OctaneCardContentView>
             </OctaneCardView>
         </NativeTextTree>

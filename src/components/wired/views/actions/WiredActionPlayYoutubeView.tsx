@@ -1,15 +1,27 @@
 import { FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Select } from '../../../../common/Select';
 import { useWired } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
 import { WiredActionBaseView } from './WiredActionBaseView';
-import { Select } from '../../../../common/Select';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const PLAYBACK_OPTIONS = [
-    { value: 1, key: 'wiredfurni.params.youtube.play', get label() { return localizeWithFallback('octane.wired.play_video', 'Play video'); } },
-    { value: 0, key: 'wiredfurni.params.youtube.stop', get label() { return localizeWithFallback('octane.wired.stop_clear_video', 'Stop / clear video'); } }
+    {
+        value: 1,
+        key: 'wiredfurni.params.youtube.play',
+        get label() {
+            return localizeWithFallback('octane.wired.play_video', 'Play video');
+        }
+    },
+    {
+        value: 0,
+        key: 'wiredfurni.params.youtube.stop',
+        get label() {
+            return localizeWithFallback('octane.wired.stop_clear_video', 'Stop / clear video');
+        }
+    }
 ];
 
 export const WiredActionPlayYoutubeView: FC<{}> = (props) => {

@@ -10,7 +10,7 @@ vi.mock('../../hooks', () => ({
     useWiredTrading: vi.fn(),
     useInventoryUnseenTracker: vi.fn(() => ({ getCount: () => 0 })),
     useMessageEvent: vi.fn(),
-    useOctaneEvent: vi.fn(),
+    useOctaneEvent: vi.fn()
 }));
 vi.mock('./views/furniture/InventoryWiredTradeView', () => ({ InventoryWiredTradeView: () => <div className="wired-trade" /> }));
 vi.mock('./views/furniture/InventoryTradeView', () => ({ InventoryTradeView: () => <div className="user-trade" /> }));

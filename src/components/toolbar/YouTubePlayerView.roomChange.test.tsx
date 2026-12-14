@@ -14,10 +14,23 @@ vi.mock('@octane/renderer', async (importOriginal) => {
     const stubs = new Map<string, unknown>();
     // Classes the shared mock leaves out: a composer keeps its arguments, an event class is only a key.
     const stub = (name: string) => {
-        if (!stubs.has(name)) stubs.set(name, class { args: unknown[]; constructor(...args: unknown[]) { this.args = args; } static readonly stubName = name; });
+        if (!stubs.has(name))
+            stubs.set(
+                name,
+                class {
+                    args: unknown[];
+                    constructor(...args: unknown[]) {
+                        this.args = args;
+                    }
+                    static readonly stubName = name;
+                }
+            );
         return stubs.get(name);
     };
-    return new Proxy(real, { get: (target, prop: string) => (prop in target || prop === 'then' ? target[prop] : stub(prop)), has: (target, prop) => prop !== 'then' });
+    return new Proxy(real, {
+        get: (target, prop: string) => (prop in target || prop === 'then' ? target[prop] : stub(prop)),
+        has: (target, prop) => prop !== 'then'
+    });
 });
 vi.mock('../../hooks', () => ({
     useFurnitureYoutubeWidget: () => ({ objectId: -1, videoId: null, currentVideoState: 0, hasControl: false }),

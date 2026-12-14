@@ -92,7 +92,10 @@ export const InventoryTradeNameScamWarningView: FC<{}> = () => {
     return (
         <NativeTextTree>
             <OctaneCardView className="min-w-0 w-[min(356px,calc(100vw-16px))] max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]" uniqueKey="trade-name-scam">
-                <OctaneCardHeaderView headerText={localizeWithFallback('inventory.trading.namescam.title', 'Check who you are trading with')} onCloseClick={close} />
+                <OctaneCardHeaderView
+                    headerText={localizeWithFallback('inventory.trading.namescam.title', 'Check who you are trading with')}
+                    onCloseClick={close}
+                />
                 <div className="octane-trade-name-scam-body flex flex-col gap-2 bg-[#DFDFDF] p-2">
                     <p className="m-0">
                         {localizeWithFallback(
@@ -116,7 +119,9 @@ export const InventoryTradeNameScamWarningView: FC<{}> = () => {
                     </div>
                     {warning.similarInRoom.length > 0 && (
                         <div>
-                            <span className="font-bold">{localizeWithFallback('inventory.trading.namescam.similar_in_room', 'Similar names in this room')}</span>
+                            <span className="font-bold">
+                                {localizeWithFallback('inventory.trading.namescam.similar_in_room', 'Similar names in this room')}
+                            </span>
                             <ul className="m-0 pl-4">
                                 {warning.similarInRoom.map((name) => (
                                     <li key={name}>{name}</li>
@@ -126,7 +131,9 @@ export const InventoryTradeNameScamWarningView: FC<{}> = () => {
                     )}
                     {warning.similarInFriends.length > 0 && (
                         <div>
-                            <span className="font-bold">{localizeWithFallback('inventory.trading.namescam.similar_in_friends', 'Similar names in your friends')}</span>
+                            <span className="font-bold">
+                                {localizeWithFallback('inventory.trading.namescam.similar_in_friends', 'Similar names in your friends')}
+                            </span>
                             <ul className="m-0 pl-4">
                                 {warning.similarInFriends.map((name) => (
                                     <li key={name}>{name}</li>
@@ -137,7 +144,12 @@ export const InventoryTradeNameScamWarningView: FC<{}> = () => {
                     <div className="flex items-center justify-end gap-2">
                         {lockSeconds > 0 && (
                             <span className="octane-trade-name-scam-muted">
-                                {localizeWithFallback('inventory.trading.namescam.close_countdown', `You can close this in ${lockSeconds} s`, ['seconds'], [String(lockSeconds)])}
+                                {localizeWithFallback(
+                                    'inventory.trading.namescam.close_countdown',
+                                    `You can close this in ${lockSeconds} s`,
+                                    ['seconds'],
+                                    [String(lockSeconds)]
+                                )}
                             </span>
                         )}
                         <OctaneButton className="octane-trade-button" disabled={lockSeconds > 0} onClick={close}>

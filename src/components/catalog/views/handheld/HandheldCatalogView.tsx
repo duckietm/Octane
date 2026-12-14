@@ -17,9 +17,9 @@ import { ToggleButton } from '../../../../common/ToggleButton';
 import { HandheldCatalogPageContext } from '../../../../hooks/catalog/handheldCatalogPageContext';
 import { useHandheldCatalogBrowser } from '../../../../hooks/catalog/useHandheldCatalogBrowser';
 import { usePurse } from '../../../../hooks/purse/usePurse';
-import { handheldCatalogPageHasPanel } from './handheldCatalogPage.helpers';
 import { HandheldCatalogMenuView } from './HandheldCatalogMenuView';
 import { HandheldCatalogStripView } from './HandheldCatalogStripView';
+import { handheldCatalogPageHasPanel } from './handheldCatalogPage.helpers';
 
 export interface HandheldCatalogViewProps {
     rootNode: ICatalogNode | null;
@@ -90,7 +90,14 @@ export const HandheldCatalogView: FC<HandheldCatalogViewProps> = (props) => {
     } = props;
     const browser = useHandheldCatalogBrowser(rootNode, useTabs);
     const tabs = useMemo(
-        () => (useTabs ? visibleCatalogChildren(rootNode).map((node) => ({ id: String(node.pageId) + ':' + node.pageName, label: handheldCatalogLabel(node.localization), node })) : []),
+        () =>
+            useTabs
+                ? visibleCatalogChildren(rootNode).map((node) => ({
+                      id: String(node.pageId) + ':' + node.pageName,
+                      label: handheldCatalogLabel(node.localization),
+                      node
+                  }))
+                : [],
         [rootNode, useTabs]
     );
     const activeTab = tabs.find((tab) => tab.node === browser.tabNode)?.id ?? null;
@@ -98,7 +105,10 @@ export const HandheldCatalogView: FC<HandheldCatalogViewProps> = (props) => {
     const showsSearchPage = !!searchResult && (currentPage?.pageId ?? -1) === -1;
     const pageNode = activeNodes?.length ? activeNodes[activeNodes.length - 1] : null;
     const pageTitle = showsSearchPage ? LocalizeText('catalog.search.header') : handheldCatalogLabel(pageNode?.localization ?? title);
-    const pageContext = useMemo(() => ({ pageTitle, backLabel: nameOf(browser.listNode), onBack: browser.goBack }), [pageTitle, browser.listNode, browser.goBack, rootNode, title]);
+    const pageContext = useMemo(
+        () => ({ pageTitle, backLabel: nameOf(browser.listNode), onBack: browser.goBack }),
+        [pageTitle, browser.listNode, browser.goBack, rootNode, title]
+    );
     // The default page carries the strip in its own bottom panel; any other layout gets it from here.
     const pageOwnsStrip = handheldCatalogPageHasPanel(currentPage, activeNodes, adminMode);
 

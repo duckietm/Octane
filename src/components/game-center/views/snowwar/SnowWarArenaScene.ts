@@ -1,13 +1,9 @@
-import {
-    GetConfigurationValue,
-    LocalizeText
-} from '../../../../api';
+import { GetConfigurationValue, LocalizeText } from '../../../../api';
 import { SNOWWAR_AIR_ASSETS } from '../../../../assets/images/snowstorm/air';
 
 /** How the SnowWar arena is drawn: the game-canvas geometry, the floor, the official prop sprites and their asset urls, team colours and the camera. */
 
-export const localizeWithFallback = (key: string, fallback: string) =>
-{
+export const localizeWithFallback = (key: string, fallback: string) => {
     const text = LocalizeText(key);
     return text && text !== key ? text : fallback;
 };
@@ -36,14 +32,13 @@ export const SNOWWAR_GAME_SPRITE_SCALE = 1 / ZOOM;
 export const CUSTOM_FLOOR_SIZES: Record<string, { w: number; l: number }> = {
     block_water1: { w: 1, l: 1 },
     block_water2: { w: 2, l: 2 },
-    block_water3: { w: 3, l: 3 },
+    block_water3: { w: 3, l: 3 }
 };
 
 // Draws one flat isometric floor tile (diamond) with its top vertex at (tsx,tsy).
-export const drawFloorDiamond = (context: CanvasRenderingContext2D, tsx: number, tsy: number, kind: 'stone' | 'ice' | 'water'): void =>
-{
+export const drawFloorDiamond = (context: CanvasRenderingContext2D, tsx: number, tsy: number, kind: 'stone' | 'ice' | 'water'): void => {
     const midY = tsy + TILE_HALF_H;
-    const bottomY = tsy + (TILE_HALF_H * 2);
+    const bottomY = tsy + TILE_HALF_H * 2;
 
     context.beginPath();
     context.moveTo(tsx, tsy);
@@ -52,16 +47,13 @@ export const drawFloorDiamond = (context: CanvasRenderingContext2D, tsx: number,
     context.lineTo(tsx - TILE_HALF_W, midY);
     context.closePath();
 
-    if (kind === 'water')
-    {
+    if (kind === 'water') {
         // Deep-to-light vertical gradient so the tile reads as water with depth.
         const gradient = context.createLinearGradient(tsx, tsy, tsx, bottomY);
         gradient.addColorStop(0, '#7cc3ec');
         gradient.addColorStop(1, '#2f7cb8');
         context.fillStyle = gradient;
-    }
-    else
-    {
+    } else {
         context.fillStyle = kind === 'ice' ? '#bfe6f7' : '#c7cfd6';
     }
     context.fill();
@@ -69,8 +61,7 @@ export const drawFloorDiamond = (context: CanvasRenderingContext2D, tsx: number,
     context.lineWidth = 1;
     context.stroke();
 
-    if (kind === 'ice')
-    {
+    if (kind === 'ice') {
         // Glossy highlight: a bright facet in the upper-left of the tile.
         context.fillStyle = 'rgba(255, 255, 255, 0.55)';
         context.beginPath();
@@ -80,14 +71,11 @@ export const drawFloorDiamond = (context: CanvasRenderingContext2D, tsx: number,
         context.lineTo(tsx + TILE_HALF_W * 0.3, tsy + TILE_HALF_H * 0.55);
         context.closePath();
         context.fill();
-    }
-    else if (kind === 'water')
-    {
+    } else if (kind === 'water') {
         // Two short wavy ripples across the middle, kept well inside the diamond.
         context.strokeStyle = 'rgba(226, 246, 255, 0.75)';
         context.lineWidth = 1;
-        for (const dy of [-2.5, 2])
-        {
+        for (const dy of [-2.5, 2]) {
             context.beginPath();
             context.moveTo(tsx - 6, midY + dy);
             context.quadraticCurveTo(tsx - 3, midY + dy - 1.4, tsx, midY + dy);
@@ -97,8 +85,7 @@ export const drawFloorDiamond = (context: CanvasRenderingContext2D, tsx: number,
     }
 };
 
-export interface OfficialSnowWarSprite
-{
+export interface OfficialSnowWarSprite {
     image: string;
     shadow?: string;
 }
@@ -125,18 +112,16 @@ export const OFFICIAL_SNOWWAR_SPRITES: Record<string, OfficialSnowWarSprite> = {
     block_arch3: { image: 'block_arch3.png' },
     block_arch1b: { image: 'block_arch1b.png' },
     block_arch2b: { image: 'block_arch2b.png' },
-    block_arch3b: { image: 'block_arch3b.png' },
+    block_arch3b: { image: 'block_arch3b.png' }
 };
 
-export const getArenaPropAssetUrl = (fileName: string): string =>
-{
+export const getArenaPropAssetUrl = (fileName: string): string => {
     const imageLibraryUrl = GetConfigurationValue<string>('image.library.url', '');
     const baseUrl = imageLibraryUrl && !imageLibraryUrl.endsWith('/') ? `${imageLibraryUrl}/` : imageLibraryUrl;
     return `${baseUrl}snowstorm_client/arena_props/${fileName}?v=official-2`;
 };
 
-export const getOfficialSnowWarAssetUrl = (fileName: string): string =>
-{
+export const getOfficialSnowWarAssetUrl = (fileName: string): string => {
     const imageLibraryUrl = GetConfigurationValue<string>('image.library.url', '');
     const baseUrl = imageLibraryUrl && !imageLibraryUrl.endsWith('/') ? `${imageLibraryUrl}/` : imageLibraryUrl;
     return `${baseUrl}snowstorm_client/official/${fileName}?v=air-room-2`;
@@ -144,42 +129,36 @@ export const getOfficialSnowWarAssetUrl = (fileName: string): string =>
 
 // HUD bitmaps are bundled (AIR habbo-games-com); the image library copy is
 // only a fallback for a name that is not bundled.
-export const getHudAssetUrl = (name: string): string => SNOWWAR_AIR_ASSETS[name] ?? getOfficialSnowWarAssetUrl(`${ name }.png`);
+export const getHudAssetUrl = (name: string): string => SNOWWAR_AIR_ASSETS[name] ?? getOfficialSnowWarAssetUrl(`${name}.png`);
 
-export const getOfficialSnowWarSprite = (name: string, rotation: number): OfficialSnowWarSprite | null =>
-{
-    if (name === 'sw_fence' || name === 'sw_fence2')
-    {
+export const getOfficialSnowWarSprite = (name: string, rotation: number): OfficialSnowWarSprite | null => {
+    if (name === 'sw_fence' || name === 'sw_fence2') {
         const alternate = (rotation === 2 || rotation === 6) !== (name === 'sw_fence2');
         return { image: alternate ? 'sw_fence_dir2.png' : 'sw_fence_dir4.png' };
     }
     return OFFICIAL_SNOWWAR_SPRITES[name] ?? null;
 };
 
-export const loadSnowWarImage = (url: string): Promise<HTMLImageElement> => new Promise((resolve, reject) =>
-{
-    const image = new Image();
-    image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error(`Unable to load SnowStorm asset: ${url}`));
-    image.src = url;
-});
+export const loadSnowWarImage = (url: string): Promise<HTMLImageElement> =>
+    new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error(`Unable to load SnowStorm asset: ${url}`));
+        image.src = url;
+    });
 
 // Draws Duckie's additive water tiles and a neutral fallback for newer editor
 // pieces that do not exist in the archived original asset library.
-export const drawCustomProp = (context: CanvasRenderingContext2D, name: string, sx: number, sy: number, _rotation = 0): void =>
-{
+export const drawCustomProp = (context: CanvasRenderingContext2D, name: string, sx: number, sy: number, _rotation = 0): void => {
     const centerY = sy + TILE_HALF_H;
 
     const size = CUSTOM_FLOOR_SIZES[name];
-    if (size)
-    {
+    if (size) {
         const kind = name.includes('ice') ? 'ice' : name.includes('water') ? 'water' : 'stone';
-        for (let dx = 0; dx < size.w; dx++)
-        {
-            for (let dy = 0; dy < size.l; dy++)
-            {
-                const tsx = sx + ((dx - dy) * TILE_HALF_W);
-                const tsy = sy + ((dx + dy) * TILE_HALF_H);
+        for (let dx = 0; dx < size.w; dx++) {
+            for (let dy = 0; dy < size.l; dy++) {
+                const tsx = sx + (dx - dy) * TILE_HALF_W;
+                const tsy = sy + (dx + dy) * TILE_HALF_H;
                 drawFloorDiamond(context, tsx, tsy, kind);
             }
         }
@@ -247,8 +226,7 @@ export const CAMERA_DEADZONE = 0.2;
 export const CAMERA_EASE = 0.15;
 
 /** The arena clock, m:ss. */
-export const formatSnowWarClock = (totalSeconds: number): string =>
-{
+export const formatSnowWarClock = (totalSeconds: number): string => {
     const minutes = Math.floor(Math.max(0, totalSeconds) / 60);
     const seconds = Math.max(0, totalSeconds) % 60;
     return `${minutes}:${seconds.toString().padStart(2, '0')}`;

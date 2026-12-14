@@ -1,16 +1,16 @@
 import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
 import { FC, useCallback, useEffect, useState } from 'react';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardTabsItemView, OctaneCardTabsView, OctaneCardView } from '../../common';
+import { BaseButton } from '../../common/BaseButton';
 import { useHasPermission } from '../../hooks';
 import { useFurniEditor } from '../../hooks/furni-editor';
+import { lineQueryFor } from './furniEditorSuggestions';
 import { FurniEditorEditView } from './views/FurniEditorEditView';
 import { FurniEditorSearchView } from './views/FurniEditorSearchView';
-import { lineQueryFor } from './furniEditorSuggestions';
-import { BaseButton } from '../../common/BaseButton';
 import '../../css/furni-editor/FurniEditorAirText.css';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { localizeWithFallback } from '../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldFurniEditorView } from './views/HandheldFurniEditorView';
 
@@ -195,7 +195,11 @@ export const FurniEditorView: FC<{}> = () => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} uniqueKey="furni-editor" className="octane-furni-editor w-[780px] h-[600px] min-w-[720px] min-h-[560px]">
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                uniqueKey="furni-editor"
+                className="octane-furni-editor w-[780px] h-[600px] min-w-[720px] min-h-[560px]"
+            >
                 <OctaneCardHeaderView headerText={localizeWithFallback('octane.furni_editor.furni_editor', 'Furni Editor')} onCloseClick={handleClose} />
                 <OctaneCardTabsView>
                     <OctaneCardTabsItemView isActive={activeTab === TAB_SEARCH} onClick={() => setActiveTab(TAB_SEARCH)}>
@@ -209,7 +213,11 @@ export const FurniEditorView: FC<{}> = () => {
                     {error && (
                         <div className="bg-[#f8d7da] border border-[#f5c6cb] rounded p-2 text-[#721c24] text-xs mb-1 flex justify-between items-center">
                             <span>{error}</span>
-                            <BaseButton aria-label={localizeWithFallback('octane.furni_editor.dismiss_error', 'dismiss error')} className="cursor-pointer font-bold" onClick={clearError}>
+                            <BaseButton
+                                aria-label={localizeWithFallback('octane.furni_editor.dismiss_error', 'dismiss error')}
+                                className="cursor-pointer font-bold"
+                                onClick={clearError}
+                            >
                                 x
                             </BaseButton>
                         </div>

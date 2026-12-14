@@ -14,10 +14,8 @@ import {
 
 const furni = (colors: number[], hasIndexedColor = true) => ({ colors, hasIndexedColor }) as unknown as IFurnitureData;
 
-describe('recolorable furni variables', () =>
-{
-    it('shows the swatch colour and its parts for a colour variant only', () =>
-    {
+describe('recolorable furni variables', () => {
+    it('shows the swatch colour and its parts for a colour variant only', () => {
         expect(recolorableFurniVariables(furni([0xffffff, 0xffb7bc]), true).map((row) => [row.key, row.value, row.editable])).toEqual([
             [RECOLORABLE_FURNI_RGB, '#FFB7BC', true],
             ['~recolorable_furni.color.rgb.red', '255', true],
@@ -28,13 +26,11 @@ describe('recolorable furni variables', () =>
         expect(recolorableFurniVariables(null, true)).toEqual([]);
     });
 
-    it('formats a colour as #RRGGBB', () =>
-    {
+    it('formats a colour as #RRGGBB', () => {
         expect(formatRgb(0x0000ff)).toBe('#0000FF');
     });
 
-    it('reads a typed colour as #RRGGBB or a number and a part as 0-255', () =>
-    {
+    it('reads a typed colour as #RRGGBB or a number and a part as 0-255', () => {
         expect(parseRecolorableFurniValue(RECOLORABLE_FURNI_RGB, ' #ffb7bc ')).toBe(0xffb7bc);
         expect(parseRecolorableFurniValue(RECOLORABLE_FURNI_RGB, '255')).toBe(255);
         expect(parseRecolorableFurniValue(RECOLORABLE_FURNI_RGB, '#12345')).toBeNull();
@@ -45,8 +41,7 @@ describe('recolorable furni variables', () =>
         expect(parseRecolorableFurniValue(RECOLORABLE_FURNI_BLUE, 'abc')).toBeNull();
     });
 
-    it('lets every colour row be edited in the inspection', () =>
-    {
+    it('lets every colour row be edited in the inspection', () => {
         for (const key of RECOLORABLE_FURNI_KEYS) expect(EDITABLE_FURNI_VARIABLES).toContain(key);
     });
 });

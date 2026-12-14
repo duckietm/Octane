@@ -11,9 +11,9 @@ import { FC, useEffect, useRef, useState } from 'react';
 import { GetGroupInformation, GetGroupManager, GroupMembershipType, GroupType, LocalizeText, SendMessageComposer, TryJoinGroup } from '../../../api';
 import groupBaseIcon from '../../../assets/images/groups/swf/group_base_icon.png';
 import { Button, Flex, LayoutBadgeImageView, Text } from '../../../common';
-import { useGroupLeave, useMessageEvent, useRoomEnterOnce, useUserDataSnapshot } from '../../../hooks';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { useGroupLeave, useMessageEvent, useRoomEnterOnce, useUserDataSnapshot } from '../../../hooks';
 
 export const GroupRoomInformationView: FC<{}> = (props) => {
     const expectedGroupIdRef = useRef<number>(0);
@@ -160,7 +160,14 @@ export const GroupRoomInformationView: FC<{}> = (props) => {
                     <span className="octane-group-room-info__toggle" />
                 </BaseButton>
                 <div className="octane-group-room-info__content">
-                    <Flex component={BaseButton} type="button" pointer alignItems="center" className="octane-group-room-info__main" onClick={() => GetGroupInformation(groupInformation.id)}>
+                    <Flex
+                        component={BaseButton}
+                        type="button"
+                        pointer
+                        alignItems="center"
+                        className="octane-group-room-info__main"
+                        onClick={() => GetGroupInformation(groupInformation.id)}
+                    >
                         <div className="octane-group-room-info__badge">
                             <LayoutBadgeImageView badgeCode={groupInformation.badge} isGroup={true} />
                         </div>

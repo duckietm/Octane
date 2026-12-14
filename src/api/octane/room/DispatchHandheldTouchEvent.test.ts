@@ -101,7 +101,11 @@ describe('DispatchHandheldTouchEvent', () => {
 
         // Walked in from beside the point, so no step repeats the position of the event before it.
         expect(moves.length).toBe(before + 3);
-        expect(moves.slice(-3)).toEqual([[122, 140], [121, 140], [120, 140]]);
+        expect(moves.slice(-3)).toEqual([
+            [122, 140],
+            [121, 140],
+            [120, 140]
+        ]);
     });
 
     it('shows a new placement in the middle of the room before any touch, and places it there', () => {
@@ -154,9 +158,22 @@ describe('DispatchHandheldTouchEvent', () => {
     });
 
     it('zooms with a pinch through the room tools steps', () => {
-        fire('touchstart', [[100, 100], [200, 100]]);
-        fire('touchmove', [[100, 100], [260, 100]]);
-        fire('touchend', [], [[100, 100], [260, 100]]);
+        fire('touchstart', [
+            [100, 100],
+            [200, 100]
+        ]);
+        fire('touchmove', [
+            [100, 100],
+            [260, 100]
+        ]);
+        fire(
+            'touchend',
+            [],
+            [
+                [100, 100],
+                [260, 100]
+            ]
+        );
 
         expect(CreateLinkEvent).toHaveBeenCalledWith('room-tools/zoom_in');
         expect(sent()).not.toContain(MouseEventType.MOUSE_CLICK);

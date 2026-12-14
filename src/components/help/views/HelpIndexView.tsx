@@ -1,14 +1,23 @@
 import { GetCfhStatusMessageComposer, GetMyReportsStatusMessageComposer } from '@octane/renderer';
 import { FC, useState } from 'react';
-import { CreateLinkEvent, DispatchUiEvent, GetConfigurationValue, isSafeExternalUrl, localizeWithFallback, ReportState, ReportType, SendMessageComposer } from '../../../api';
+import {
+    CreateLinkEvent,
+    DispatchUiEvent,
+    GetConfigurationValue,
+    isSafeExternalUrl,
+    localizeWithFallback,
+    ReportState,
+    ReportType,
+    SendMessageComposer
+} from '../../../api';
 import bullyImage from '../../../assets/images/help/help-bully.png';
 import confusedImage from '../../../assets/images/help/help-confused.png';
 import needHelpImage from '../../../assets/images/help/help-need-help.png';
+import { BaseButton } from '../../../common/BaseButton';
+import { Checkbox } from '../../../common/Checkbox';
+import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { GuideToolEvent } from '../../../events';
 import { isGuardiansEnabled, useHelp } from '../../../hooks';
-import { Checkbox } from '../../../common/Checkbox';
-import { BaseButton } from '../../../common/BaseButton';
-import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldHelpIndexView } from './HandheldHelpIndexView';
 
@@ -83,13 +92,10 @@ export const HelpIndexView: FC<{}> = () => {
                     <img alt="" className="octane-help-index__image" src={needHelpImage} draggable={false} />
                     <div className="octane-help-index__copy">
                         <div className="octane-help-index__heading">{localizeWithFallback('help.main.help.title', 'I need help using something')}</div>
-                        <div className="octane-help-index__text">{localizeWithFallback('help.main.help.content', 'The Habbo helpers are here to give you assistance.')}</div>
-                        <BaseButton
-                            className="octane-help-index__button"
-                            disabled={!GetConfigurationValue('guides.enabled')}
-                            type="button"
-                            onClick={askGuide}
-                        >
+                        <div className="octane-help-index__text">
+                            {localizeWithFallback('help.main.help.content', 'The Habbo helpers are here to give you assistance.')}
+                        </div>
+                        <BaseButton className="octane-help-index__button" disabled={!GetConfigurationValue('guides.enabled')} type="button" onClick={askGuide}>
                             {localizeWithFallback('help.main.help.button', 'Ask for instructions')}
                         </BaseButton>
                     </div>
@@ -103,7 +109,9 @@ export const HelpIndexView: FC<{}> = () => {
                     </div>
                     <div className="octane-help-index__copy">
                         <div className="octane-help-index__heading">{localizeWithFallback('help.main2.bully.subtitle', 'Report a case of bullying')}</div>
-                        <div className="octane-help-index__text">{localizeWithFallback('help.main2.bully.description', 'If you see others behaving badly, report it.')}</div>
+                        <div className="octane-help-index__text">
+                            {localizeWithFallback('help.main2.bully.description', 'If you see others behaving badly, report it.')}
+                        </div>
                         <BaseButton className="octane-help-index__button" type="button" onClick={() => startReport(ReportType.BULLY)}>
                             {localizeWithFallback('help.main2.bully.button', 'Report a case of bullying')}
                         </BaseButton>

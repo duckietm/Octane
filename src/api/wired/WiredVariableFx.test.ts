@@ -2,24 +2,24 @@ import { describe, expect, it } from 'vitest';
 import { WiredAddonLayoutCode } from './WiredAddonLayoutCode';
 import {
     defaultWiredVariableFxParams,
-    IWiredVariableFxConfigLike,
-    sanitizeWiredVariableFxAppearance,
     groupWiredFxIcons,
-    wiredFxIconFallbackName,
-    WIRED_FX_ICONS,
-    WIRED_FX_COLOR,
-    WIRED_FX_WIDTH,
-    wiredVariableFxAppearance,
-    wiredVariableFxColorLabel,
+    IWiredVariableFxConfigLike,
     readWiredVariableFxParams,
     readWiredVariableFxTokens,
     resolveWiredVariableFxRenderer,
+    sanitizeWiredVariableFxAppearance,
     WIRED_FX_CATEGORY,
+    WIRED_FX_COLOR,
+    WIRED_FX_ICONS,
     WIRED_FX_RENDERER,
     WIRED_FX_SHOW_MODE,
     WIRED_FX_STATUS_BAR_THEMES,
     WIRED_FX_UPDATE,
+    WIRED_FX_WIDTH,
+    wiredFxIconFallbackName,
+    wiredVariableFxAppearance,
     wiredVariableFxCategoryOfCode,
+    wiredVariableFxColorLabel,
     wiredVariableFxRendererOptions,
     wiredVariableFxSegmentRenderer,
     wiredVariableFxStackOrder,
@@ -68,7 +68,17 @@ describe('WiredVariableFx helpers', () => {
     });
 
     it('round-trips the official params and clamps what the server would clamp', () => {
-        const params = { ...defaultWiredVariableFxParams(), visibility: 1, showMode: 1, showDurationMs: 2500, styleId: 3, segments: 6, overrideMaxEnabled: true, overrideMaxTarget: 1, audienceValue: 7 };
+        const params = {
+            ...defaultWiredVariableFxParams(),
+            visibility: 1,
+            showMode: 1,
+            showDurationMs: 2500,
+            styleId: 3,
+            segments: 6,
+            overrideMaxEnabled: true,
+            overrideMaxTarget: 1,
+            audienceValue: 7
+        };
 
         expect(readWiredVariableFxParams(writeWiredVariableFxParams(params), WIRED_FX_CATEGORY.PROGRESS_BAR)).toEqual(params);
 
@@ -81,7 +91,9 @@ describe('WiredVariableFx helpers', () => {
         expect(clamped.styleId).toBe(4);
         expect(clamped.segments).toBe(100);
         expect(clamped.overrideMinTarget).toBe(0);
-        expect(readWiredVariableFxParams(writeWiredVariableFxParams({ ...params, defaultMin: -5, source: 1 }), WIRED_FX_CATEGORY.PROGRESS_BAR).defaultMin).toBe(-5);
+        expect(readWiredVariableFxParams(writeWiredVariableFxParams({ ...params, defaultMin: -5, source: 1 }), WIRED_FX_CATEGORY.PROGRESS_BAR).defaultMin).toBe(
+            -5
+        );
         expect(writeWiredVariableFxParams({ ...params, overrideMaxTarget: 1 })[17]).toBe(-10);
         expect(readWiredVariableFxParams([], WIRED_FX_CATEGORY.BOSS_BAR)).toEqual(defaultWiredVariableFxParams());
     });
@@ -89,7 +101,12 @@ describe('WiredVariableFx helpers', () => {
     it('groups the campaign icons under the part before the dot', () => {
         const options = groupWiredFxIcons(['fish', 'ranch.egg', 'gold', 'ranch.corn', 'xmas26.tree']);
 
-        expect(options).toEqual([{ id: 'fish' }, { id: 'ranch', children: ['ranch.egg', 'ranch.corn'] }, { id: 'gold' }, { id: 'xmas26', children: ['xmas26.tree'] }]);
+        expect(options).toEqual([
+            { id: 'fish' },
+            { id: 'ranch', children: ['ranch.egg', 'ranch.corn'] },
+            { id: 'gold' },
+            { id: 'xmas26', children: ['xmas26.tree'] }
+        ]);
         expect(wiredFxIconFallbackName('xmas26.bauble_red')).toBe('bauble red');
         expect(wiredFxIconFallbackName('wooden_logs')).toBe('wooden logs');
         expect(WIRED_FX_ICONS).toContain('xmas26.santahat');
@@ -120,7 +137,11 @@ describe('WiredVariableFx helpers', () => {
             WIRED_FX_RENDERER.THERMOMETER,
             WIRED_FX_RENDERER.SINGLE_HEART
         ]);
-        expect(wiredVariableFxRendererOptions(WIRED_FX_CATEGORY.STATUS_BAR, 3)).toEqual([WIRED_FX_RENDERER.BLOCK, WIRED_FX_RENDERER.STRIPED, WIRED_FX_RENDERER.ARROW]);
+        expect(wiredVariableFxRendererOptions(WIRED_FX_CATEGORY.STATUS_BAR, 3)).toEqual([
+            WIRED_FX_RENDERER.BLOCK,
+            WIRED_FX_RENDERER.STRIPED,
+            WIRED_FX_RENDERER.ARROW
+        ]);
         expect(resolveWiredVariableFxRenderer(WIRED_FX_CATEGORY.STATUS_BAR, 3, WIRED_FX_RENDERER.ARROW)).toBe(WIRED_FX_RENDERER.ARROW);
         expect(resolveWiredVariableFxRenderer(WIRED_FX_CATEGORY.STATUS_BAR, 3, 0)).toBe(WIRED_FX_RENDERER.BLOCK);
         expect(resolveWiredVariableFxRenderer(WIRED_FX_CATEGORY.PROGRESS_BAR, 2, WIRED_FX_RENDERER.ARROW)).toBe(WIRED_FX_RENDERER.STRIPED);
@@ -142,21 +163,39 @@ describe('WiredVariableFx helpers', () => {
         expect(plain.colors).toContain(WIRED_FX_COLOR.EMERALD);
         expect(plain.colors).toContain(WIRED_FX_COLOR.DYNAMIC_TEAM);
         expect(plain.defaultColor).toBe(WIRED_FX_COLOR.GREEN);
-        expect(plain.widths).toEqual([WIRED_FX_WIDTH.EXTRA_SMALL, WIRED_FX_WIDTH.SMALL, WIRED_FX_WIDTH.MEDIUM, WIRED_FX_WIDTH.LARGE, WIRED_FX_WIDTH.EXTRA_LARGE]);
+        expect(plain.widths).toEqual([
+            WIRED_FX_WIDTH.EXTRA_SMALL,
+            WIRED_FX_WIDTH.SMALL,
+            WIRED_FX_WIDTH.MEDIUM,
+            WIRED_FX_WIDTH.LARGE,
+            WIRED_FX_WIDTH.EXTRA_LARGE
+        ]);
         expect(wiredVariableFxAppearance(WIRED_FX_CATEGORY.HEALTH_POINTS, 0).colors).toEqual([WIRED_FX_COLOR.DYNAMIC_RED_TO_GREEN]);
-        expect(wiredVariableFxAppearance(WIRED_FX_CATEGORY.BOSS_BAR, 0)).toMatchObject({ colors: [WIRED_FX_COLOR.RED], widths: [WIRED_FX_WIDTH.LARGE, WIRED_FX_WIDTH.EXTRA_LARGE, WIRED_FX_WIDTH.HUGE], defaultWidth: WIRED_FX_WIDTH.EXTRA_LARGE });
+        expect(wiredVariableFxAppearance(WIRED_FX_CATEGORY.BOSS_BAR, 0)).toMatchObject({
+            colors: [WIRED_FX_COLOR.RED],
+            widths: [WIRED_FX_WIDTH.LARGE, WIRED_FX_WIDTH.EXTRA_LARGE, WIRED_FX_WIDTH.HUGE],
+            defaultWidth: WIRED_FX_WIDTH.EXTRA_LARGE
+        });
         expect(wiredVariableFxAppearance(WIRED_FX_CATEGORY.STATUS_BAR, 16).defaultColor).toBe(WIRED_FX_COLOR.DYNAMIC_RED_TO_GREEN);
         expect(wiredVariableFxAppearance(WIRED_FX_CATEGORY.STATUS_BAR, 0).colors).toEqual([-1]);
         expect(sanitizeWiredVariableFxAppearance(WIRED_FX_CATEGORY.PROGRESS_BAR, 0, -1, 2)).toEqual({ colorId: WIRED_FX_COLOR.GREEN, widthId: 2 });
-        expect(sanitizeWiredVariableFxAppearance(WIRED_FX_CATEGORY.NUMBER_DISPLAY, 0, WIRED_FX_COLOR.BLUE, 2)).toEqual({ colorId: WIRED_FX_COLOR.BLUE, widthId: -1 });
-        expect(wiredVariableFxColorLabel(102, (key, fallback) => (key.endsWith('metallic') ? '[Metal]' : key.endsWith('102') ? 'Gold' : fallback))).toBe('[Metal] Gold');
+        expect(sanitizeWiredVariableFxAppearance(WIRED_FX_CATEGORY.NUMBER_DISPLAY, 0, WIRED_FX_COLOR.BLUE, 2)).toEqual({
+            colorId: WIRED_FX_COLOR.BLUE,
+            widthId: -1
+        });
+        expect(wiredVariableFxColorLabel(102, (key, fallback) => (key.endsWith('metallic') ? '[Metal]' : key.endsWith('102') ? 'Gold' : fallback))).toBe(
+            '[Metal] Gold'
+        );
         expect(wiredVariableFxColorLabel(1000, (key, fallback) => (key.endsWith('dynamic') ? '[Dyn]' : 'Red to green'))).toBe('[Dyn] Red to green');
     });
 
     it('shows a value always, on hover, or for the show duration after a picked update', () => {
         expect(wiredVariableFxVisibleUntil(config(), null, false, 999999)).toEqual({ visible: true, until: null });
         expect(wiredVariableFxVisibleUntil(config({ showMode: WIRED_FX_SHOW_MODE.NEVER }), null, false, 0)).toEqual({ visible: false, until: null });
-        expect(wiredVariableFxVisibleUntil(config({ showMode: WIRED_FX_SHOW_MODE.NEVER, showOnMouseHover: true }), null, true, 0)).toEqual({ visible: true, until: null });
+        expect(wiredVariableFxVisibleUntil(config({ showMode: WIRED_FX_SHOW_MODE.NEVER, showOnMouseHover: true }), null, true, 0)).toEqual({
+            visible: true,
+            until: null
+        });
 
         const changing = config({ showMode: WIRED_FX_SHOW_MODE.WHEN_CHANGES, showDurationMs: 2000 });
 

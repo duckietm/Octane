@@ -1,16 +1,16 @@
 import { AnimatePresence, motion, Variants } from 'framer-motion';
 import { FC, useLayoutEffect, useRef, useState } from 'react';
+import { localizeWithFallback, MessengerFriend } from '../../../../api';
 import friendsBrowseArrowLeft from '../../../../assets/images/toolbar/air/friend-browse-arrow-left.png';
 import friendsBrowseArrowRight from '../../../../assets/images/toolbar/air/friend-browse-arrow-right.png';
 import friendsBrowseBg from '../../../../assets/images/toolbar/air/friends-browse-bg.png';
-import { localizeWithFallback, MessengerFriend } from '../../../../api';
-import { AIR_RAIL_CHAT_RESERVED_HALF, AIR_RAIL_EDGE_GAP, resolveAirFriendTabCapacity } from '../../../toolbar/bottomDockLayout';
-import { orderFriendsForBar } from '../../../../hooks/friends/friendBarNotifications.helpers';
-import { useFriendBarNotificationsStore } from '../../../../hooks/friends/friendBarNotificationsStore';
-import { FriendBarItemView } from './FriendBarItemView';
-import { FriendBarRequestsView } from './FriendBarRequestsView';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { orderFriendsForBar } from '../../../../hooks/friends/friendBarNotifications.helpers';
+import { useFriendBarNotificationsStore } from '../../../../hooks/friends/friendBarNotificationsStore';
+import { AIR_RAIL_CHAT_RESERVED_HALF, AIR_RAIL_EDGE_GAP, resolveAirFriendTabCapacity } from '../../../toolbar/bottomDockLayout';
+import { FriendBarItemView } from './FriendBarItemView';
+import { FriendBarRequestsView } from './FriendBarRequestsView';
 
 const AIR_TAB_WIDTH = 127;
 const AIR_TAB_SPACING = 3;

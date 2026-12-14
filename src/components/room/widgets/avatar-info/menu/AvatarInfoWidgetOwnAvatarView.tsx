@@ -9,7 +9,27 @@ import {
     RoomUnitDropHandItemComposer
 } from '@octane/renderer';
 import { Dispatch, FC, SetStateAction, useState } from 'react';
-import { FaArrowLeft, FaBed, FaChair, FaHandHolding, FaHandPaper, FaHandsHelping, FaIdBadge, FaKissWinkHeart, FaLaughBeam, FaMale, FaMusic, FaPaintRoller, FaPen, FaSearch, FaSignLanguage, FaSmile, FaStop, FaTrophy, FaTshirt } from 'react-icons/fa';
+import {
+    FaArrowLeft,
+    FaBed,
+    FaChair,
+    FaHandHolding,
+    FaHandPaper,
+    FaHandsHelping,
+    FaIdBadge,
+    FaKissWinkHeart,
+    FaLaughBeam,
+    FaMale,
+    FaMusic,
+    FaPaintRoller,
+    FaPen,
+    FaSearch,
+    FaSignLanguage,
+    FaSmile,
+    FaStop,
+    FaTrophy,
+    FaTshirt
+} from 'react-icons/fa';
 import {
     AvatarInfoUser,
     DispatchUiEvent,
@@ -75,8 +95,7 @@ const AIR_SIGNS: AirSign[] = [
     { id: 16, icon: 'red' }
 ];
 
-export const AvatarInfoWidgetOwnAvatarView: FC<AvatarInfoWidgetOwnAvatarViewProps> = (props) =>
-{
+export const AvatarInfoWidgetOwnAvatarView: FC<AvatarInfoWidgetOwnAvatarViewProps> = (props) => {
     const { avatarInfo = null, isDancing = false, setIsDecorating = null, onClose = null } = props;
     const hasClub = HasHabboClub();
     const hasVip = HasHabboVip();
@@ -99,27 +118,19 @@ export const AvatarInfoWidgetOwnAvatarView: FC<AvatarInfoWidgetOwnAvatarViewProp
     const sittingEnabled = GetConfigurationValue('avatar.sitting.enabled', true);
     const expression67Enabled = GetConfigurationValue('avatar.expression.67.enabled', false);
 
-    const processAction = (name: string) =>
-    {
+    const processAction = (name: string) => {
         let hideMenu = true;
 
-        if (name)
-        {
-            if (!hasVip && ['blow', 'dance_sixseven', 'expression_67', 'laugh'].includes(name))
-            {
+        if (name) {
+            if (!hasVip && ['blow', 'dance_sixseven', 'expression_67', 'laugh'].includes(name)) {
                 CreateLinkEvent('habboUI/open/hccenter');
                 hideMenu = false;
-            }
-            else if (name.startsWith('sign_'))
-            {
+            } else if (name.startsWith('sign_')) {
                 const sign = parseInt(name.split('_')[1]);
 
                 roomSession.sendSignMessage(sign);
-            }
-            else
-            {
-                switch (name)
-                {
+            } else {
+                switch (name) {
                     case 'decorate':
                         setIsDecorating(true);
                         break;
@@ -235,7 +246,11 @@ export const AvatarInfoWidgetOwnAvatarView: FC<AvatarInfoWidgetOwnAvatarViewProp
                     {mode === MODE_NORMAL && (
                         <>
                             {avatarInfo.allowNameChange && (
-                                <ContextMenuListItemView classNames={['air-avatar-menu-item--link']} icon={<FaPen />} onClick={() => processAction('change_name')}>
+                                <ContextMenuListItemView
+                                    classNames={['air-avatar-menu-item--link']}
+                                    icon={<FaPen />}
+                                    onClick={() => processAction('change_name')}
+                                >
                                     {LocalizeText('widget.avatar.change_name')}
                                 </ContextMenuListItemView>
                             )}
@@ -244,7 +259,11 @@ export const AvatarInfoWidgetOwnAvatarView: FC<AvatarInfoWidgetOwnAvatarViewProp
                                     {LocalizeText('widget.avatar.decorate')}
                                 </ContextMenuListItemView>
                             )}
-                            <ContextMenuListItemView classNames={['air-avatar-menu-item--link']} icon={<FaTshirt />} onClick={() => processAction('change_looks')}>
+                            <ContextMenuListItemView
+                                classNames={['air-avatar-menu-item--link']}
+                                icon={<FaTshirt />}
+                                onClick={() => processAction('change_looks')}
+                            >
                                 {LocalizeText('widget.memenu.myclothes')}
                             </ContextMenuListItemView>
                             {expressionsMenuEnabled ? (
@@ -252,7 +271,9 @@ export const AvatarInfoWidgetOwnAvatarView: FC<AvatarInfoWidgetOwnAvatarViewProp
                                     {LocalizeText('infostand.link.expressions')}
                                 </ContextMenuListItemView>
                             ) : (
-                                <ContextMenuListItemView icon={<FaHandPaper />} onClick={() => processAction('wave')}>{LocalizeText('widget.memenu.wave')}</ContextMenuListItemView>
+                                <ContextMenuListItemView icon={<FaHandPaper />} onClick={() => processAction('wave')}>
+                                    {LocalizeText('widget.memenu.wave')}
+                                </ContextMenuListItemView>
                             )}
                             {hasClub && !isRidingHorse && (
                                 <ContextMenuListItemView disabled={hasActiveEffect} icon={<FaMusic />} onClick={() => processAction('dance_menu')}>
@@ -287,9 +308,7 @@ export const AvatarInfoWidgetOwnAvatarView: FC<AvatarInfoWidgetOwnAvatarViewProp
 
                             {/* Polaris-only actions are appended after the official AIR rows. */}
                             <ContextMenuListItemView icon={<FaIdBadge />} onClick={() => processAction('customize_nick')}>
-                                <span className="air-avatar-menu-extra-label">
-                                    {localizeWithFallback('widget.memenu.customize_nick', 'Custom nickname')}
-                                </span>
+                                <span className="air-avatar-menu-extra-label">{localizeWithFallback('widget.memenu.customize_nick', 'Custom nickname')}</span>
                             </ContextMenuListItemView>
                             <ContextMenuListItemView icon={<FaTrophy />} onClick={() => processAction('badge_leaderboard')}>
                                 <span className="air-avatar-menu-extra-label">
@@ -303,14 +322,23 @@ export const AvatarInfoWidgetOwnAvatarView: FC<AvatarInfoWidgetOwnAvatarViewProp
                             <ContextMenuListItemView disabled={!isDancing} icon={<FaStop />} onClick={() => processAction('dance_stop')}>
                                 {LocalizeText('widget.memenu.dance.stop')}
                             </ContextMenuListItemView>
-                            <ContextMenuListItemView icon={<FaMusic />} onClick={() => processAction('dance_1')}>{LocalizeText('widget.memenu.dance1')}</ContextMenuListItemView>
-                            <ContextMenuListItemView icon={<FaMusic />} onClick={() => processAction('dance_2')}>{LocalizeText('widget.memenu.dance2')}</ContextMenuListItemView>
-                            <ContextMenuListItemView icon={<FaMusic />} onClick={() => processAction('dance_3')}>{LocalizeText('widget.memenu.dance3')}</ContextMenuListItemView>
-                            <ContextMenuListItemView icon={<FaMusic />} onClick={() => processAction('dance_4')}>{LocalizeText('widget.memenu.dance4')}</ContextMenuListItemView>
+                            <ContextMenuListItemView icon={<FaMusic />} onClick={() => processAction('dance_1')}>
+                                {LocalizeText('widget.memenu.dance1')}
+                            </ContextMenuListItemView>
+                            <ContextMenuListItemView icon={<FaMusic />} onClick={() => processAction('dance_2')}>
+                                {LocalizeText('widget.memenu.dance2')}
+                            </ContextMenuListItemView>
+                            <ContextMenuListItemView icon={<FaMusic />} onClick={() => processAction('dance_3')}>
+                                {LocalizeText('widget.memenu.dance3')}
+                            </ContextMenuListItemView>
+                            <ContextMenuListItemView icon={<FaMusic />} onClick={() => processAction('dance_4')}>
+                                {LocalizeText('widget.memenu.dance4')}
+                            </ContextMenuListItemView>
                             <ContextMenuListItemView
                                 classNames={premiumExpressionClassNames}
                                 disabled={hasVip && !canUsePremiumExpression}
-                                icon={<FaMusic />} onClick={() => processAction('dance_sixseven')}
+                                icon={<FaMusic />}
+                                onClick={() => processAction('dance_sixseven')}
                             >
                                 {!hasVip && <i className="air-avatar-menu-vip" aria-hidden="true" />}
                                 {localizeWithFallback('widget.memenu.dance.sixseven', 'Six Seven')}
@@ -323,10 +351,14 @@ export const AvatarInfoWidgetOwnAvatarView: FC<AvatarInfoWidgetOwnAvatarViewProp
                     {mode === MODE_EXPRESSIONS && (
                         <>
                             {sittingEnabled && !isSwimming && !isRidingHorse && ownPosture === AvatarAction.POSTURE_STAND && (
-                                <ContextMenuListItemView icon={<FaChair />} onClick={() => processAction('sit')}>{LocalizeText('widget.memenu.sit')}</ContextMenuListItemView>
+                                <ContextMenuListItemView icon={<FaChair />} onClick={() => processAction('sit')}>
+                                    {LocalizeText('widget.memenu.sit')}
+                                </ContextMenuListItemView>
                             )}
                             {sittingEnabled && !isSwimming && !isRidingHorse && GetCanStandUp() && (
-                                <ContextMenuListItemView icon={<FaMale />} onClick={() => processAction('stand')}>{LocalizeText('widget.memenu.stand')}</ContextMenuListItemView>
+                                <ContextMenuListItemView icon={<FaMale />} onClick={() => processAction('stand')}>
+                                    {LocalizeText('widget.memenu.stand')}
+                                </ContextMenuListItemView>
                             )}
                             <ContextMenuListItemView disabled={isSwimming} icon={<FaHandPaper />} onClick={() => processAction('wave')}>
                                 {LocalizeText('widget.memenu.wave')}
@@ -334,7 +366,8 @@ export const AvatarInfoWidgetOwnAvatarView: FC<AvatarInfoWidgetOwnAvatarViewProp
                             <ContextMenuListItemView
                                 classNames={premiumExpressionClassNames}
                                 disabled={hasVip && !canUsePremiumExpression}
-                                icon={<FaKissWinkHeart />} onClick={() => processAction('blow')}
+                                icon={<FaKissWinkHeart />}
+                                onClick={() => processAction('blow')}
                             >
                                 {!hasVip && <i className="air-avatar-menu-vip" aria-hidden="true" />}
                                 {LocalizeText('widget.memenu.blow')}
@@ -343,7 +376,8 @@ export const AvatarInfoWidgetOwnAvatarView: FC<AvatarInfoWidgetOwnAvatarViewProp
                                 <ContextMenuListItemView
                                     classNames={premiumExpressionClassNames}
                                     disabled={hasVip && !canUsePremiumExpression}
-                                    icon={<FaHandsHelping />} onClick={() => processAction('expression_67')}
+                                    icon={<FaHandsHelping />}
+                                    onClick={() => processAction('expression_67')}
                                 >
                                     {!hasVip && <i className="air-avatar-menu-vip" aria-hidden="true" />}
                                     {LocalizeText('widget.memenu.expression_67')}
@@ -352,12 +386,15 @@ export const AvatarInfoWidgetOwnAvatarView: FC<AvatarInfoWidgetOwnAvatarViewProp
                             <ContextMenuListItemView
                                 classNames={premiumExpressionClassNames}
                                 disabled={hasVip && !canUsePremiumExpression}
-                                icon={<FaLaughBeam />} onClick={() => processAction('laugh')}
+                                icon={<FaLaughBeam />}
+                                onClick={() => processAction('laugh')}
                             >
                                 {!hasVip && <i className="air-avatar-menu-vip" aria-hidden="true" />}
                                 {LocalizeText('widget.memenu.laugh')}
                             </ContextMenuListItemView>
-                            <ContextMenuListItemView icon={<FaBed />} onClick={() => processAction('idle')}>{LocalizeText('widget.memenu.idle')}</ContextMenuListItemView>
+                            <ContextMenuListItemView icon={<FaBed />} onClick={() => processAction('idle')}>
+                                {LocalizeText('widget.memenu.idle')}
+                            </ContextMenuListItemView>
                             <ContextMenuListItemView icon={<FaArrowLeft />} onClick={() => processAction('back')}>
                                 {LocalizeText('generic.back')}
                             </ContextMenuListItemView>

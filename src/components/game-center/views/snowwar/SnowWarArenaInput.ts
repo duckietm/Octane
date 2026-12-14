@@ -11,21 +11,20 @@ import {
 /** Player input in the arena as AIR reads it: throw ranges, the modifier keys of a throw and the keyboard walking directions. */
 
 /** AIR projectile caps, expressed in world coordinates like the emulator. */
-export const isThrowInRange = (fromX: number, fromY: number, toX: number, toY: number, trajectory: number) =>
-{
-    const maxRange = trajectory === TRAJECTORY_QUICK
-        ? QUICK_THROW_MAX_RANGE_WORLD
-        : trajectory === TRAJECTORY_SHORT_LOB
-            ? SHORT_LOB_MAX_RANGE_WORLD
-            : LONG_LOB_MAX_RANGE_WORLD;
+export const isThrowInRange = (fromX: number, fromY: number, toX: number, toY: number, trajectory: number) => {
+    const maxRange =
+        trajectory === TRAJECTORY_QUICK
+            ? QUICK_THROW_MAX_RANGE_WORLD
+            : trajectory === TRAJECTORY_SHORT_LOB
+              ? SHORT_LOB_MAX_RANGE_WORLD
+              : LONG_LOB_MAX_RANGE_WORLD;
     const dx = toX - fromX;
     const dy = toY - fromY;
-    return ((dx * dx) + (dy * dy)) <= (maxRange * maxRange);
+    return dx * dx + dy * dy <= maxRange * maxRange;
 };
 
 /** Original AIR modifier mapping; opponent clicks default to adaptive aim. */
-export const getAirTrajectory = (altKey: boolean, shiftKey: boolean, opponent: boolean): number | null =>
-{
+export const getAirTrajectory = (altKey: boolean, shiftKey: boolean, opponent: boolean): number | null => {
     if (altKey && shiftKey) return TRAJECTORY_SHORT_LOB;
     if (altKey) return TRAJECTORY_LONG_LOB;
     if (shiftKey) return TRAJECTORY_QUICK;
@@ -43,12 +42,11 @@ export const SNOWWAR_TOUCH_THROW_MODES: { mode: SnowWarTouchThrowMode; nameKey: 
     { mode: 'walk', nameKey: 'snowwar.touch.walk', nameFallback: 'Walk' },
     { mode: 'quick', nameKey: 'snowwar.touch.quick', nameFallback: 'Quick' },
     { mode: 'short', nameKey: 'snowwar.touch.short', nameFallback: 'Short lob' },
-    { mode: 'lob', nameKey: 'snowwar.touch.lob', nameFallback: 'Long lob' },
+    { mode: 'lob', nameKey: 'snowwar.touch.lob', nameFallback: 'Long lob' }
 ];
 
 /** The trajectory of a tap in a touch mode; null means the tap walks. */
-export const getTouchTrajectory = (mode: SnowWarTouchThrowMode, opponent: boolean): number | null =>
-{
+export const getTouchTrajectory = (mode: SnowWarTouchThrowMode, opponent: boolean): number | null => {
     if (mode === 'quick') return TRAJECTORY_QUICK;
     if (mode === 'lob') return TRAJECTORY_LONG_LOB;
     if (mode === 'short') return TRAJECTORY_SHORT_LOB;
@@ -56,8 +54,7 @@ export const getTouchTrajectory = (mode: SnowWarTouchThrowMode, opponent: boolea
 };
 
 /** Exact isometric direction mapping from AIR's KeyboardControl. */
-export const getKeyboardDirection = (keys: Set<string>): { x: number; y: number } | null =>
-{
+export const getKeyboardDirection = (keys: Set<string>): { x: number; y: number } | null => {
     if (keys.has('ArrowUp') && keys.has('ArrowLeft')) return { x: -1, y: 0 };
     if (keys.has('ArrowUp') && keys.has('ArrowRight')) return { x: 0, y: -1 };
     if (keys.has('ArrowDown') && keys.has('ArrowLeft')) return { x: 0, y: 1 };
@@ -68,12 +65,16 @@ export const getKeyboardDirection = (keys: Set<string>): { x: number; y: number 
     if (keys.has('ArrowRight')) return { x: 1, y: -1 };
 
     const letterDirections: [string, number, number][] = [
-        ['KeyQ', -1, 0], ['KeyW', -1, -1], ['KeyE', 0, -1],
-        ['KeyA', -1, 1], ['KeyD', 1, -1],
-        ['KeyZ', 0, 1], ['KeyX', 1, 1], ['KeyC', 1, 0],
+        ['KeyQ', -1, 0],
+        ['KeyW', -1, -1],
+        ['KeyE', 0, -1],
+        ['KeyA', -1, 1],
+        ['KeyD', 1, -1],
+        ['KeyZ', 0, 1],
+        ['KeyX', 1, 1],
+        ['KeyC', 1, 0]
     ];
-    for (const [code, x, y] of letterDirections)
-    {
+    for (const [code, x, y] of letterDirections) {
         if (keys.has(code)) return { x, y };
     }
     return null;

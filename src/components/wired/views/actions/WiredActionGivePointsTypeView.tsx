@@ -1,20 +1,32 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
-import { useWired } from '../../../../hooks';
-import { WiredSourcesSelector } from '../WiredSourcesSelector';
-import { slotUserSource } from '../WiredSourceSlots';
-import { WiredActionBaseView } from './WiredActionBaseView';
-import { Select } from '../../../../common/Select';
 import { NumberInput } from '../../../../common/NumberInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Select } from '../../../../common/Select';
+import { useWired } from '../../../../hooks';
+import { slotUserSource } from '../WiredSourceSlots';
+import { WiredSourcesSelector } from '../WiredSourcesSelector';
+import { WiredActionBaseView } from './WiredActionBaseView';
 
 const POINTS_TYPE_OPTIONS = [
-    { value: 0, key: 'wiredfurni.params.points_type.0', get label() { return localizeWithFallback('octane.wired.pixels_duckets', 'Pixels / Duckets'); } },
+    {
+        value: 0,
+        key: 'wiredfurni.params.points_type.0',
+        get label() {
+            return localizeWithFallback('octane.wired.pixels_duckets', 'Pixels / Duckets');
+        }
+    },
     { value: 5, key: 'wiredfurni.params.points_type.5', label: 'Diamonds' },
     { value: 101, key: 'wiredfurni.params.points_type.101', label: 'Seasonal' },
     { value: 103, key: 'wiredfurni.params.points_type.103', label: 'GotW Points' },
-    { value: 104, key: 'wiredfurni.params.points_type.104', get label() { return localizeWithFallback('octane.wired.soft_currency', 'Soft Currency'); } }
+    {
+        value: 104,
+        key: 'wiredfurni.params.points_type.104',
+        get label() {
+            return localizeWithFallback('octane.wired.soft_currency', 'Soft Currency');
+        }
+    }
 ];
 
 export const WiredActionGivePointsTypeView: FC<{}> = (props) => {
@@ -47,7 +59,11 @@ export const WiredActionGivePointsTypeView: FC<{}> = (props) => {
             >
                 <div className="flex flex-col gap-1">
                     <Text bold>{LocalizeText('wiredfurni.params.choose_type')}</Text>
-                    <Select className="form-select form-select-sm" value={pointsType} onChange={(event) => setPointsType(parseInt(event.target.value, 10) || 0)}>
+                    <Select
+                        className="form-select form-select-sm"
+                        value={pointsType}
+                        onChange={(event) => setPointsType(parseInt(event.target.value, 10) || 0)}
+                    >
                         {POINTS_TYPE_OPTIONS.map((option) => (
                             <option key={option.value} value={option.value}>
                                 {localizeWithFallback(option.key, option.label)}
@@ -57,7 +73,13 @@ export const WiredActionGivePointsTypeView: FC<{}> = (props) => {
                 </div>
                 <div className="flex flex-col gap-1">
                     <Text bold>{LocalizeText('wiredfurni.params.setpoints', ['points'], [amount.toString()])}</Text>
-                    <NumberInput className="form-control form-control-sm" min={1} max={1000} value={amount} onChange={(event) => setAmount(parseInt(event.target.value, 10) || 0)} />
+                    <NumberInput
+                        className="form-control form-control-sm"
+                        min={1}
+                        max={1000}
+                        value={amount}
+                        onChange={(event) => setAmount(parseInt(event.target.value, 10) || 0)}
+                    />
                 </div>
             </WiredActionBaseView>
         </NativeTextTree>

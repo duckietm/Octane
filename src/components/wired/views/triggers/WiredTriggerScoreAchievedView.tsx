@@ -1,11 +1,11 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
 import { WiredSliderSection } from '../WiredSliderSection';
 import { WiredTriggerBaseView } from './WiredTriggerBaseView';
-import { Radio } from '../../../../common/Radio';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const TEAM_TYPES = [0, 1, 2, 3, 4];
 
@@ -40,7 +40,12 @@ export const WiredTriggeScoreAchievedView: FC<{}> = () => {
                     <WiredSliderSection
                         max={1000}
                         min={1}
-                        title={localizeWithFallback('wiredfurni.params.setscore2', LocalizeText('wiredfurni.params.setscore', ['points'], [points.toString()]), ['points'], [points.toString()])}
+                        title={localizeWithFallback(
+                            'wiredfurni.params.setscore2',
+                            LocalizeText('wiredfurni.params.setscore', ['points'], [points.toString()]),
+                            ['points'],
+                            [points.toString()]
+                        )}
                         value={points}
                         onChange={setPoints}
                     />

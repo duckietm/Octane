@@ -8,10 +8,10 @@ import {
     initialPlacement,
     localizeWithFallback,
     PROFILE_IMAGE_MAX_ZOOM,
-    snapPixelScale,
     PROFILE_IMAGE_SIZE,
     ProfileImageKind,
     ProfileImagePlacement,
+    snapPixelScale,
     zoomPlacement
 } from '../../api';
 import { Button, Slider } from '../../common';
@@ -32,7 +32,15 @@ interface ProfileImageEditorViewProps {
 }
 
 /** Places an uploaded picture in the banner or background frame: drag to move, zoom, fill, fit, centre. */
-export const ProfileImageEditorView: FC<ProfileImageEditorViewProps> = ({ kind, image, pixelArt = false, animated = false, busy = false, onCancel, onSave }) => {
+export const ProfileImageEditorView: FC<ProfileImageEditorViewProps> = ({
+    kind,
+    image,
+    pixelArt = false,
+    animated = false,
+    busy = false,
+    onCancel,
+    onSave
+}) => {
     const frame = PROFILE_IMAGE_SIZE[kind];
     const size = { width: image.naturalWidth, height: image.naturalHeight };
     const minScale = fitScale(size, frame);
@@ -113,7 +121,15 @@ export const ProfileImageEditorView: FC<ProfileImageEditorViewProps> = ({ kind, 
         setPlacement((current) => {
             // A sharp-pixel zoom steps from one whole scale to the next, so each wheel notch moves one step.
             const next = pixelated
-                ? sharpen(event.deltaY < 0 ? (current.scale >= 1 ? current.scale + 1 : 1 / (Math.round(1 / current.scale) - 1)) : current.scale > 1 ? current.scale - 1 : 1 / (Math.round(1 / current.scale) + 1))
+                ? sharpen(
+                      event.deltaY < 0
+                          ? current.scale >= 1
+                              ? current.scale + 1
+                              : 1 / (Math.round(1 / current.scale) - 1)
+                          : current.scale > 1
+                            ? current.scale - 1
+                            : 1 / (Math.round(1 / current.scale) + 1)
+                  )
                 : current.scale * (event.deltaY < 0 ? 1.1 : 1 / 1.1);
 
             return zoomPlacement(size, frame, current, next, anchorX, anchorY);
@@ -171,7 +187,14 @@ export const ProfileImageEditorView: FC<ProfileImageEditorViewProps> = ({ kind, 
             <p className="octane-profile-image-editor__hint">{localizeWithFallback('extendedprofile.customize.upload.drag', 'Drag to move the picture')}</p>
             <div className="octane-profile-image-editor__zoom">
                 <span>{localizeWithFallback('extendedprofile.customize.upload.zoom', 'Zoom')}</span>
-                <Slider min={0} max={1000} step={1} value={toSlider(placement.scale)} onChange={(value: number) => setScale(fromSlider(value))} thumbAriaLabel={localizeWithFallback('extendedprofile.customize.upload.zoom', 'Zoom')} />
+                <Slider
+                    min={0}
+                    max={1000}
+                    step={1}
+                    value={toSlider(placement.scale)}
+                    onChange={(value: number) => setScale(fromSlider(value))}
+                    thumbAriaLabel={localizeWithFallback('extendedprofile.customize.upload.zoom', 'Zoom')}
+                />
             </div>
             <div className="octane-profile-image-editor__actions">
                 <Button variant="secondary" onClick={() => setScale(fillScale(size, frame))}>
@@ -180,7 +203,10 @@ export const ProfileImageEditorView: FC<ProfileImageEditorViewProps> = ({ kind, 
                 <Button variant="secondary" onClick={() => setScale(minScale)}>
                     {localizeWithFallback('extendedprofile.customize.upload.fit', 'Fit')}
                 </Button>
-                <Button variant="secondary" onClick={() => setPlacement((current) => clampPlacement(size, frame, { ...current, centerX: frame.width / 2, centerY: frame.height / 2 }))}>
+                <Button
+                    variant="secondary"
+                    onClick={() => setPlacement((current) => clampPlacement(size, frame, { ...current, centerX: frame.width / 2, centerY: frame.height / 2 }))}
+                >
                     {localizeWithFallback('extendedprofile.customize.upload.center', 'Centre')}
                 </Button>
                 <label className="octane-profile-image-editor__pixelated">

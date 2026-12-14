@@ -4,8 +4,8 @@ import acceptIcon from '../../../assets/images/guide-tool/chat-review/accept-ico
 import perpetratorImage from '../../../assets/images/guide-tool/chat-review/perpetrator.png';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { GuardianCountdownView } from './GuardianCountdownView';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { GuardianCountdownView } from './GuardianCountdownView';
 import { HandheldGuardianAcceptPage } from './HandheldGuideToolPages';
 
 interface GuardianChatReviewAcceptViewProps {

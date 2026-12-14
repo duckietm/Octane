@@ -10,7 +10,9 @@ const rule = (css: string, selector: string) =>
 describe('guide tool text (guide_tool_threeway, guide_*, user_*, request_report_user)', () => {
     it('is regular Ubuntu at il_regular 11 px with il_button 10 px buttons', () => {
         expect(rule(guideCss, '.octane-guide-tool .octane-card-content-shell')).toContain('font-size: 11px');
-        expect(guideCss).toMatch(/@layer base \{[\s\S]*\.octane-guide-tool \.octane-card-content-shell :where\(\*\):not\(svg, svg \*\) \{[^}]*HabboAirUbuntu, UbuntuRegular/);
+        expect(guideCss).toMatch(
+            /@layer base \{[\s\S]*\.octane-guide-tool \.octane-card-content-shell :where\(\*\):not\(svg, svg \*\) \{[^}]*HabboAirUbuntu, UbuntuRegular/
+        );
         expect(guideCss).toMatch(/button\.font-bold \* \{[^}]*font-size: 10px !important/);
     });
 
@@ -40,6 +42,8 @@ describe('guardian chat review text (guardian_chat_review_*, chat_review_reporte
     });
 
     it('gives the reporter windows the regular Ubuntu', () => {
-        expect(reviewCss).toMatch(/@layer base \{[\s\S]*\.octane-guardian-pending \.octane-card-content-shell :where\(\*\):not\(svg, svg \*\) \{[^}]*HabboAirUbuntu, UbuntuRegular/);
+        expect(reviewCss).toMatch(
+            /@layer base \{[\s\S]*\.octane-guardian-pending \.octane-card-content-shell :where\(\*\):not\(svg, svg \*\) \{[^}]*HabboAirUbuntu, UbuntuRegular/
+        );
     });
 });

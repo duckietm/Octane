@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
     canOfferToWiredTrade,
     groupWiredTradeItems,
-    isWiredTradePaymentOnly,
     IWiredTradeCandidate,
+    isWiredTradePaymentOnly,
     WIRED_TRADE_ANY,
     WIRED_TRADE_ANY_COINS,
     WIRED_TRADE_ANY_FURNI,
@@ -14,7 +14,7 @@ import {
     wiredTradeErrorMessage,
     wiredTradeInitialSecondsLeft,
     wiredTradePaymentLayout,
-    wiredTradeTimeLeft,
+    wiredTradeTimeLeft
 } from './WiredTradingUtilities';
 
 const chair: IWiredTradeCandidate = { className: 'chair_basic', isWallItem: false, typeId: 30, posterId: '', isPoster: false, unlockedCount: 3 };
@@ -41,7 +41,7 @@ describe('wired trade: what may go on the table', () => {
     it('a contract takes the furni types and coins its rules name', () => {
         const rules = [
             { nodes: [{ type: 1, itemType: { isWallItem: false, typeId: 30, legacyPosterId: '' } }] },
-            { nodes: [{ type: 1, itemType: { isWallItem: true, typeId: 4001, legacyPosterId: '23' } }] },
+            { nodes: [{ type: 1, itemType: { isWallItem: true, typeId: 4001, legacyPosterId: '23' } }] }
         ];
 
         expect(canOfferToWiredTrade(WIRED_TRADE_RULES, rules, chair)).toBe(true);
@@ -62,7 +62,7 @@ describe('wired trade: the panel', () => {
         expect(isWiredTradePaymentOnly(WIRED_TRADE_RULES, { nodes: [{ type: 0 }] })).toBe(false);
     });
 
-    it('shows AIR\'s games payment picture only for the games layout', () => {
+    it("shows AIR's games payment picture only for the games layout", () => {
         expect(wiredTradePaymentLayout('games')).toBe('games');
         expect(wiredTradePaymentLayout('generic')).toBe('generic');
         expect(wiredTradePaymentLayout('')).toBe('generic');
@@ -91,7 +91,7 @@ describe('wired trade: the panel', () => {
             { itemId: 3, isWallItem: true, spriteId: 30, isGroupable: true },
             { itemId: 4, isWallItem: false, spriteId: 30, isGroupable: false },
             { itemId: 5, isWallItem: true, spriteId: 4001, isGroupable: true, posterId: '23' },
-            { itemId: 6, isWallItem: true, spriteId: 4001, isGroupable: true, posterId: '24' },
+            { itemId: 6, isWallItem: true, spriteId: 4001, isGroupable: true, posterId: '24' }
         ]);
 
         expect(slots.map((slot) => slot.items.map((item) => item.itemId))).toEqual([[1, 2], [3], [4], [5], [6]]);
@@ -105,7 +105,7 @@ describe('wired trade: refused offers (AIR onWiredTradeError)', () => {
         'wired_transactions.notification.trade_error.5': 'Overschrijdt de aanbiedings vereisten'
     };
     const localize = (key: string, parameters: string[] = [], replacements: string[] = []) =>
-        (parameters ?? []).reduce((text, parameter, index) => text.replace(`%${ parameter }%`, replacements[index]), texts[key] ?? key);
+        (parameters ?? []).reduce((text, parameter, index) => text.replace(`%${parameter}%`, replacements[index]), texts[key] ?? key);
 
     it('error 5 reads "exceeds the offering requirements" inside the trade error text', () => {
         expect(WIRED_TRADE_ERROR_EXCEEDS_REQUIREMENTS).toBe(5);
@@ -117,7 +117,7 @@ describe('wired trade: refused offers (AIR onWiredTradeError)', () => {
         expect(wiredTradeErrorMessage(4, localize)).toBe('Wired ruil error: Je hebt al voldaan aan de ruil vereisten');
     });
 
-    it('the bubble carries AIR\'s trading error icon', () => {
+    it("the bubble carries AIR's trading error icon", () => {
         expect(WIRED_TRADE_ERROR_ICON).toContain('chests_icon_trading_error');
     });
 });

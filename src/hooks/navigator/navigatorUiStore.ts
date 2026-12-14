@@ -1,9 +1,4 @@
-import {
-    NavigatorCategoryListModeComposer,
-    NavigatorSearchCloseComposer,
-    NavigatorSearchOpenComposer,
-    NavigatorSettingsSaveComposer
-} from '@octane/renderer';
+import { NavigatorCategoryListModeComposer, NavigatorSearchCloseComposer, NavigatorSearchOpenComposer, NavigatorSettingsSaveComposer } from '@octane/renderer';
 import { SendMessageComposer } from '../../api';
 import { createOctaneStore } from '../../state/createOctaneStore';
 

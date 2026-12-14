@@ -1,12 +1,12 @@
 import { FC, useRef } from 'react';
 import { LocalizeText, YoutubeVideoPlaybackStateEnum } from '../../../../api';
 import { AutoGrid, AutoGridProps, LayoutGridItem, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
 import { useFurnitureYoutubeWidget } from '../../../../hooks';
 import ReactPlayer from '../../../youtube/YoutubeReactPlayer';
-import { BaseButton } from '../../../../common/BaseButton';
 import '../../../../css/room/FurniWindowsCAir.css';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldYoutubeDisplayView } from './handheld/HandheldVideoViews';
 
@@ -90,7 +90,9 @@ export const FurnitureYoutubeDisplayView: FC<{}> = (FurnitureYoutubeDisplayViewP
                         <div className="youtube-video-container col-span-9 overflow-hidden">
                             {player}
                             {(!videoId || videoId.length === 0) && (
-                                <div className="empty-video size-full justify-center items-center flex">{LocalizeText('widget.furni.video_viewer.no_videos')}</div>
+                                <div className="empty-video size-full justify-center items-center flex">
+                                    {LocalizeText('widget.furni.video_viewer.no_videos')}
+                                </div>
                             )}
                         </div>
                         <div className="playlist-container col-span-3 flex flex-col">
@@ -103,7 +105,13 @@ export const FurnitureYoutubeDisplayView: FC<{}> = (FurnitureYoutubeDisplayViewP
                                 {playlists &&
                                     playlists.map((entry, index) => {
                                         return (
-                                            <LayoutGridItem component={BaseButton} type="button" key={index} itemActive={entry.video === selectedVideo} onClick={(event) => selectVideo(entry.video)}>
+                                            <LayoutGridItem
+                                                component={BaseButton}
+                                                type="button"
+                                                key={index}
+                                                itemActive={entry.video === selectedVideo}
+                                                onClick={(event) => selectVideo(entry.video)}
+                                            >
                                                 <b>{entry.title}</b>
                                             </LayoutGridItem>
                                         );

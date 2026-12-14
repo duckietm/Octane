@@ -1,9 +1,9 @@
 import { CSSProperties, FC, MouseEvent, PropsWithChildren, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { NativeTextTransformScale } from './native-text/NativeTextTransformScale';
 import { useHandheldFrameFit } from '../hooks/handheld/useHandheldFrameFit';
 import { useHandheldStore } from '../state/handheldStore';
 import { OctaneCardContentView, OctaneCardHeaderView } from './card';
+import { NativeTextTransformScale } from './native-text/NativeTextTransformScale';
 
 interface AirModalDialogProps {
     /** Small caps line above the frame (`il_frame_modal_title`, 11 px grey in AIR). */
@@ -31,7 +31,20 @@ interface AirModalDialogProps {
  * the middle and modal layouts carry their big white title above the frame.
  */
 export const AirModalDialog: FC<PropsWithChildren<AirModalDialogProps>> = (props) => {
-    const { subtitle = null, title = null, caption = '', width, className = '', noCloseButton = false, onClose, onBackdropClick = null, frameStyle = null, handheldScale, handheldMaxScale = 1, children } = props;
+    const {
+        subtitle = null,
+        title = null,
+        caption = '',
+        width,
+        className = '',
+        noCloseButton = false,
+        onClose,
+        onBackdropClick = null,
+        frameStyle = null,
+        handheldScale,
+        handheldMaxScale = 1,
+        children
+    } = props;
     const windowRef = useRef<HTMLDivElement>(null);
     const handheldFit = useHandheldFrameFit(windowRef, handheldScale, handheldMaxScale);
     const handheldPan = !!handheldFit && (handheldFit.panX || handheldFit.panY);

@@ -1,20 +1,20 @@
 import { FC, useEffect } from 'react';
 import { GetConfigurationValue, localizeWithFallback } from '../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
+import emeraldIcon from '../../assets/images/collectibles/pursearea_mid_emerald_icon.png';
+import silverIcon from '../../assets/images/collectibles/pursearea_mid_silver_icon.png';
 import { OctaneCardHeaderView, OctaneCardView } from '../../common';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../common/ToggleButton';
 import { collectorLevelColor, TAB_CAPTIONS, toHexColor, visibleCollectiblesTabs } from '../../hooks/collectibles/collectibles.helpers';
 import { useCollectibles } from '../../hooks/collectibles/useCollectibles';
-import emeraldIcon from '../../assets/images/collectibles/pursearea_mid_emerald_icon.png';
-import silverIcon from '../../assets/images/collectibles/pursearea_mid_silver_icon.png';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { CollectiblesCollectionsTabView } from './CollectiblesCollectionsTabView';
 import { CollectiblesInfoTabView } from './CollectiblesInfoTabView';
 import { CollectiblesMintTabView } from './CollectiblesMintTabView';
 import { CollectiblesRewardsTabView } from './CollectiblesRewardsTabView';
 import { CollectiblesShopTabView } from './CollectiblesShopTabView';
 import { CollectiblesTransferTabView } from './CollectiblesTransferTabView';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
-import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldCollectiblesHubView } from './HandheldCollectiblesHubView';
 
 /**
@@ -74,7 +74,13 @@ export const CollectiblesHubView: FC = () => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} classNames={['octane-collectibles-hub']} frameStyle={3} isResizable={false} uniqueKey="collectibles-hub">
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                classNames={['octane-collectibles-hub']}
+                frameStyle={3}
+                isResizable={false}
+                uniqueKey="collectibles-hub"
+            >
                 <OctaneCardHeaderView headerText={localizeWithFallback('collectibles.title', 'Collectibles')} onCloseClick={() => closeHub?.()} />
                 <div className="octane-collectibles-hub-content" data-testid="collectibles-hub">
                     <div className="octane-collectibles-header">

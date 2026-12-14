@@ -1,7 +1,5 @@
 /** Number, colour and run-argument helpers shared by the native text modules. */
-import type {
-    ColorChannels
-} from './NativeTextTypes';
+import type { ColorChannels } from './NativeTextTypes';
 
 export type NativeContext2D = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
 export function roundTiesEven(value: number) {

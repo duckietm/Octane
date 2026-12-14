@@ -12,7 +12,7 @@ const coins = { type: 0 as const, amount: 25, itemType: null };
 const chair = { type: 1 as const, amount: 1, itemType: { isWallItem: false, typeId: 30, legacyPosterId: '' } };
 
 const texts: Record<string, string> = {
-    'wiredrewards.earnings': 'Je kunt de credits claimen in het <a href="event:habboUI/open/vault">verdien venster</a>',
+    'wiredrewards.earnings': 'Je kunt de credits claimen in het <a href="event:habboUI/open/vault">verdien venster</a>'
 };
 
 let stub: any;
@@ -45,14 +45,14 @@ describe('wired reward popups (AIR RewardNotificationController / View)', () => 
         // The link of the first notification opens the first reward, not the newest one.
         const tracker = vi.mocked(AddLinkEventTracker).mock.calls.at(-1)[0];
         act(() => {
-            tracker.linkReceived(`wiredchestreward/open/${ first }`);
+            tracker.linkReceived(`wiredchestreward/open/${first}`);
         });
 
         expect(screen.getByText('First')).toBeInTheDocument();
         expect(screen.queryByText('Second')).toBeNull();
 
         act(() => {
-            tracker.linkReceived(`wiredchestreward/open/${ second }`);
+            tracker.linkReceived(`wiredchestreward/open/${second}`);
         });
         expect(screen.getByText('Second')).toBeInTheDocument();
         expect(screen.getByText('First')).toBeInTheDocument();
@@ -90,9 +90,9 @@ describe('wired reward popups (AIR RewardNotificationController / View)', () => 
         expect(wiredRewardHasCredits([chair, coins])).toBe(true);
     });
 
-    it('opens at most ten windows, staggered as AIR does, and forgets the room\'s rewards with the room', () => {
+    it("opens at most ten windows, staggered as AIR does, and forgets the room's rewards with the room", () => {
         const store = useWiredRewardStore.getState();
-        for (let i = 0; i < WIRED_REWARD_MAX_OPEN + 2; i++) store.openReward(store.add([chair], `R${ i }`));
+        for (let i = 0; i < WIRED_REWARD_MAX_OPEN + 2; i++) store.openReward(store.add([chair], `R${i}`));
 
         expect(useWiredRewardStore.getState().open).toHaveLength(WIRED_REWARD_MAX_OPEN);
         expect(useWiredRewardStore.getState().open[0]).toBe(3);

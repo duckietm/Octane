@@ -12,11 +12,30 @@ vi.mock('../../../../hooks', () => ({ useConnectionState: vi.fn(), useMessageEve
 
 const handlers = new Map<string, (event: any) => void>();
 const pageSnapshot = (caption: string) => ({
-    catalogType: 'NORMAL' as const, pageId: 42, parentId: -1, captionSave: 'page_42', caption,
-    pageLayout: 'default_3x3', iconColor: 1, iconImage: 1, minRank: 1, orderNum: 1,
-    visible: true, enabled: true, clubOnly: false, catalogMode: 'NORMAL', vipOnly: false,
-    pageHeadline: '', pageTeaser: '', pageSpecial: '', pageText1: '', pageText2: '',
-    pageTextDetails: '', pageTextTeaser: '', roomId: 0, includes: ''
+    catalogType: 'NORMAL' as const,
+    pageId: 42,
+    parentId: -1,
+    captionSave: 'page_42',
+    caption,
+    pageLayout: 'default_3x3',
+    iconColor: 1,
+    iconImage: 1,
+    minRank: 1,
+    orderNum: 1,
+    visible: true,
+    enabled: true,
+    clubOnly: false,
+    catalogMode: 'NORMAL',
+    vipOnly: false,
+    pageHeadline: '',
+    pageTeaser: '',
+    pageSpecial: '',
+    pageText1: '',
+    pageText2: '',
+    pageTextDetails: '',
+    pageTextTeaser: '',
+    roomId: 0,
+    includes: ''
 });
 
 const Probe = () => {
@@ -28,23 +47,42 @@ const Probe = () => {
             <span data-testid="revision">{studio.revision}</span>
             <span data-testid="pending">{studio.pendingCount}</span>
             <span data-testid="error">{studio.lastError ?? ''}</span>
-            <span data-testid="page-caption">{studio.session?.pages.find(page => page.pageId === 42)?.caption ?? ''}</span>
+            <span data-testid="page-caption">{studio.session?.pages.find((page) => page.pageId === 42)?.caption ?? ''}</span>
             <span data-testid="history-count">{studio.historyTotalCount}</span>
-            <button onClick={() => studio.applyDocument('SQL', 'UPDATE catalog_pages SET caption = \'Shop\' WHERE id = 1;', 'fingerprint', 'Import catalog SQL file')}>apply</button>
-            <button onClick={() => studio.applyMutation({
-                operationId: 'save-page-1', action: 'savePage', revision: 8, entityType: 'PAGE', catalogType: 'NORMAL',
-                entity: pageSnapshot('Renamed'),
-                historyGroup: {
-                    id: 91, revision: 8, actorId: 9, actorName: 'Alice', summary: 'Edit page', source: 'UI', createdAt: '',
-                    entries: [ { entityType: 'PAGE', catalogType: 'NORMAL', entityId: 42, operation: 'UPDATE' } ]
+            <button
+                onClick={() => studio.applyDocument('SQL', "UPDATE catalog_pages SET caption = 'Shop' WHERE id = 1;", 'fingerprint', 'Import catalog SQL file')}
+            >
+                apply
+            </button>
+            <button
+                onClick={() =>
+                    studio.applyMutation({
+                        operationId: 'save-page-1',
+                        action: 'savePage',
+                        revision: 8,
+                        entityType: 'PAGE',
+                        catalogType: 'NORMAL',
+                        entity: pageSnapshot('Renamed'),
+                        historyGroup: {
+                            id: 91,
+                            revision: 8,
+                            actorId: 9,
+                            actorName: 'Alice',
+                            summary: 'Edit page',
+                            source: 'UI',
+                            createdAt: '',
+                            entries: [{ entityType: 'PAGE', catalogType: 'NORMAL', entityId: 42, operation: 'UPDATE' }]
+                        }
+                    })
                 }
-            })}>delta</button>
+            >
+                delta
+            </button>
         </div>
     );
 };
 
-const emit = (eventName: string, parser: Record<string, unknown>) =>
-    act(() => handlers.get(eventName)?.({ getParser: () => parser }));
+const emit = (eventName: string, parser: Record<string, unknown>) => act(() => handlers.get(eventName)?.({ getParser: () => parser }));
 
 describe('CatalogStudioProvider', () => {
     beforeEach(() => {
@@ -69,7 +107,11 @@ describe('CatalogStudioProvider', () => {
     });
 
     it('opens and hydrates the shared server session', () => {
-        render(<CatalogStudioProvider active><Probe /></CatalogStudioProvider>);
+        render(
+            <CatalogStudioProvider active>
+                <Probe />
+            </CatalogStudioProvider>
+        );
 
         expect(vi.mocked(SendMessageComposer).mock.calls[0][0].constructor.name).toBe('CatalogStudioOpenSessionComposer');
 
@@ -80,7 +122,7 @@ describe('CatalogStudioProvider', () => {
             activeUpdatedAt: '2026-08-02T10:00:00Z',
             draftCreatedAt: '2026-08-02T10:05:00Z',
             pendingCount: 3,
-            actors: [ { id: 9, username: 'Alice' } ],
+            actors: [{ id: 9, username: 'Alice' }],
             validationCurrent: false,
             validationIssueCount: 0,
             publishedVersions: []
@@ -92,12 +134,24 @@ describe('CatalogStudioProvider', () => {
     });
 
     it('applies a mutation delta without requesting a broad session or history refresh', () => {
-        render(<CatalogStudioProvider active><Probe /></CatalogStudioProvider>);
+        render(
+            <CatalogStudioProvider active>
+                <Probe />
+            </CatalogStudioProvider>
+        );
         emit('CatalogStudioSessionEvent', {
-            activeVersionId: 11, draftVersionId: 12, revision: 7,
-            activeUpdatedAt: '', draftCreatedAt: '', pendingCount: 3,
-            actors: [], validationCurrent: true, validationIssueCount: 0, publishedVersions: [],
-            pages: [ pageSnapshot('Original') ], offers: []
+            activeVersionId: 11,
+            draftVersionId: 12,
+            revision: 7,
+            activeUpdatedAt: '',
+            draftCreatedAt: '',
+            pendingCount: 3,
+            actors: [],
+            validationCurrent: true,
+            validationIssueCount: 0,
+            publishedVersions: [],
+            pages: [pageSnapshot('Original')],
+            offers: []
         });
         const callsBefore = vi.mocked(SendMessageComposer).mock.calls.length;
 
@@ -119,7 +173,11 @@ describe('CatalogStudioProvider', () => {
             closeCode: null,
             closeReason: ''
         });
-        const view = render(<CatalogStudioProvider active><Probe /></CatalogStudioProvider>);
+        const view = render(
+            <CatalogStudioProvider active>
+                <Probe />
+            </CatalogStudioProvider>
+        );
 
         expect(vi.mocked(SendMessageComposer)).not.toHaveBeenCalled();
 
@@ -131,15 +189,27 @@ describe('CatalogStudioProvider', () => {
             closeCode: null,
             closeReason: ''
         });
-        view.rerender(<CatalogStudioProvider active><Probe /></CatalogStudioProvider>);
+        view.rerender(
+            <CatalogStudioProvider active>
+                <Probe />
+            </CatalogStudioProvider>
+        );
 
-        expect(vi.mocked(SendMessageComposer).mock.calls
-            .filter(([ composer ]) => composer.constructor.name === 'CatalogStudioOpenSessionComposer')).toHaveLength(1);
+        expect(vi.mocked(SendMessageComposer).mock.calls.filter(([composer]) => composer.constructor.name === 'CatalogStudioOpenSessionComposer')).toHaveLength(
+            1
+        );
 
         emit('CatalogStudioSessionEvent', {
-            activeVersionId: 11, draftVersionId: 12, revision: 7,
-            activeUpdatedAt: '', draftCreatedAt: '', pendingCount: 0,
-            actors: [], validationCurrent: false, validationIssueCount: 0, publishedVersions: []
+            activeVersionId: 11,
+            draftVersionId: 12,
+            revision: 7,
+            activeUpdatedAt: '',
+            draftCreatedAt: '',
+            pendingCount: 0,
+            actors: [],
+            validationCurrent: false,
+            validationIssueCount: 0,
+            publishedVersions: []
         });
         expect(screen.getByTestId('draft')).toHaveTextContent('12');
 
@@ -151,7 +221,11 @@ describe('CatalogStudioProvider', () => {
             closeCode: null,
             closeReason: ''
         });
-        view.rerender(<CatalogStudioProvider active><Probe /></CatalogStudioProvider>);
+        view.rerender(
+            <CatalogStudioProvider active>
+                <Probe />
+            </CatalogStudioProvider>
+        );
         expect(screen.getByTestId('draft')).toHaveTextContent('0');
 
         vi.mocked(useConnectionState).mockReturnValue({
@@ -162,26 +236,47 @@ describe('CatalogStudioProvider', () => {
             closeCode: null,
             closeReason: ''
         });
-        view.rerender(<CatalogStudioProvider active><Probe /></CatalogStudioProvider>);
+        view.rerender(
+            <CatalogStudioProvider active>
+                <Probe />
+            </CatalogStudioProvider>
+        );
 
-        expect(vi.mocked(SendMessageComposer).mock.calls
-            .filter(([ composer ]) => composer.constructor.name === 'CatalogStudioOpenSessionComposer')).toHaveLength(2);
+        expect(vi.mocked(SendMessageComposer).mock.calls.filter(([composer]) => composer.constructor.name === 'CatalogStudioOpenSessionComposer')).toHaveLength(
+            2
+        );
     });
 
     it('applies a confirmed SQL dry-run directly without a separate root lock', () => {
-        render(<CatalogStudioProvider active><Probe /></CatalogStudioProvider>);
+        render(
+            <CatalogStudioProvider active>
+                <Probe />
+            </CatalogStudioProvider>
+        );
         emit('CatalogStudioSessionEvent', {
-            activeVersionId: 11, draftVersionId: 12, revision: 7,
-            activeUpdatedAt: '', draftCreatedAt: '', pendingCount: 0,
-            actors: [], validationCurrent: false, validationIssueCount: 0, publishedVersions: []
+            activeVersionId: 11,
+            draftVersionId: 12,
+            revision: 7,
+            activeUpdatedAt: '',
+            draftCreatedAt: '',
+            pendingCount: 0,
+            actors: [],
+            validationCurrent: false,
+            validationIssueCount: 0,
+            publishedVersions: []
         });
 
         act(() => screen.getByText('apply').click());
         const apply = vi.mocked(SendMessageComposer).mock.calls.at(-1)[0] as any;
         expect(apply.constructor.name).toBe('CatalogStudioDocumentApplyComposer');
         expect(apply.getMessageArray().slice(1)).toEqual([
-            12, 7, '', 'SQL', "UPDATE catalog_pages SET caption = 'Shop' WHERE id = 1;", 'fingerprint', 'Import catalog SQL file'
+            12,
+            7,
+            '',
+            'SQL',
+            "UPDATE catalog_pages SET caption = 'Shop' WHERE id = 1;",
+            'fingerprint',
+            'Import catalog SQL file'
         ]);
     });
-
 });

@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-    DEFAULT_BUBBLE_STACK_OVERLAP,
-    getBorderImageOutsetEdges,
-    getBubbleStackOverflowBottom,
-    getPointerChatIds
-} from './chatBubbleMetrics';
+import { DEFAULT_BUBBLE_STACK_OVERLAP, getBorderImageOutsetEdges, getBubbleStackOverflowBottom, getPointerChatIds } from './chatBubbleMetrics';
 
 describe('getBorderImageOutsetEdges', () => {
     it('reads the top and bottom edges of a four value outset', () => {

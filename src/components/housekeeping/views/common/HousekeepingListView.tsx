@@ -3,20 +3,20 @@ import { FaExternalLinkAlt, FaEye, FaEyeSlash, FaSync } from 'react-icons/fa';
 import {
     formatHousekeepingListCell,
     HousekeepingApi,
-    housekeepingFailureKey,
     HousekeepingTabId,
+    housekeepingFailureKey,
     IHousekeepingList,
     LocalizeText,
     localizeWithFallback,
     pickHousekeepingListCardFields
 } from '../../../../api';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Hint } from '../../../../common/Tooltip';
 import { useHasPermission, useHousekeepingStore } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HousekeepingButton, HousekeepingEmptyState } from './HousekeepingParts';
 import { HousekeepingSubTabs } from './HousekeepingSubTabs';
-import { BaseButton } from '../../../../common/BaseButton';
-import { Hint } from '../../../../common/Tooltip';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 export interface HousekeepingListChoice {
     key: string;
@@ -175,18 +175,21 @@ export const HousekeepingListView: FC<{ lists: HousekeepingListChoice[]; targetI
                                         ))}
                                         {(userColumn >= 0 || roomColumn >= 0) && (
                                             <td className="px-1 py-0.5">
-                                                <Hint content={LocalizeText(
+                                                <Hint
+                                                    content={LocalizeText(
                                                         userColumn >= 0 ? 'housekeeping.audit.detail.open_user' : 'housekeeping.audit.detail.open_room'
-                                                    )}>
-                                                    <BaseButton aria-label={LocalizeText(
-                                                                                                        userColumn >= 0 ? 'housekeeping.audit.detail.open_user' : 'housekeeping.audit.detail.open_room'
-                                                                                                    )}
-                                                                                                    className="text-zinc-400 hover:text-sky-600"
-                                                                                                    type="button"
-                                                                                                    onClick={() => openRow(row)}
-                                                                                                >
-                                                                                                    <FaExternalLinkAlt size={9} />
-                                                                                                </BaseButton>
+                                                    )}
+                                                >
+                                                    <BaseButton
+                                                        aria-label={LocalizeText(
+                                                            userColumn >= 0 ? 'housekeeping.audit.detail.open_user' : 'housekeeping.audit.detail.open_room'
+                                                        )}
+                                                        className="text-zinc-400 hover:text-sky-600"
+                                                        type="button"
+                                                        onClick={() => openRow(row)}
+                                                    >
+                                                        <FaExternalLinkAlt size={9} />
+                                                    </BaseButton>
                                                 </Hint>
                                             </td>
                                         )}

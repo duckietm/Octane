@@ -2,9 +2,9 @@ import { ClubOfferData } from '@octane/renderer';
 import { FC, MutableRefObject, useEffect, useMemo, useState } from 'react';
 import { GetConfigurationValue, LocalizeText } from '../../../../../api';
 import { LayoutCurrencyIcon, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../../common';
+import { BaseButton } from '../../../../../common/BaseButton';
 import { Checkbox } from '../../../../../common/Checkbox';
 import { InlineDialog } from '../../../../../common/InlineDialog';
-import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../../hooks/handheld/useHandheldLayout';
 import { HandheldClubPurchaseConfirmView } from '../../handheld/HandheldShopConfirmViews';
@@ -51,7 +51,14 @@ export const CatalogClubPurchaseConfirmView: FC<CatalogClubPurchaseConfirmViewPr
                 aria-modal="true"
                 modal="trap-focus"
                 render={({ ref, ...popupProps }) => (
-                    <OctaneCardView {...popupProps} innerRef={ref as MutableRefObject<HTMLDivElement>} classNames={['octane-club-purchase-confirm']} frameStyle={3} isResizable={false} theme="primary-slim" />
+                    <OctaneCardView
+                        {...popupProps}
+                        innerRef={ref as MutableRefObject<HTMLDivElement>}
+                        classNames={['octane-club-purchase-confirm']}
+                        frameStyle={3}
+                        isResizable={false}
+                        theme="primary-slim"
+                    />
                 )}
                 onClose={onCancel}
             >

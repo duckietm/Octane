@@ -2,13 +2,13 @@ import { FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { WiredActionLayoutCode } from '../../../../api/wired/WiredActionLayoutCode';
 import { Text } from '../../../../common';
-import { useWired } from '../../../../hooks';
-import { WiredSourcesSelector } from '../WiredSourcesSelector';
-import { slotFurniSource, slotUserSource } from '../WiredSourceSlots';
-import { WiredActionBaseView } from './WiredActionBaseView';
 import { Checkbox } from '../../../../common/Checkbox';
-import { Radio } from '../../../../common/Radio';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
+import { useWired } from '../../../../hooks';
+import { slotFurniSource, slotUserSource } from '../WiredSourceSlots';
+import { WiredSourcesSelector } from '../WiredSourcesSelector';
+import { WiredActionBaseView } from './WiredActionBaseView';
 
 /**
  * Teleport (official [fast]), our walk to furni (laid out the same), move furni to user (official: no
@@ -42,8 +42,16 @@ export const WiredActionTeleportView: FC<{}> = () => {
         setSourceTypes({ furni: [furniSource], users: [userSource] });
     };
 
-    const furniTitle = isFurniToUserEffect ? 'wiredfurni.params.sources.furni.title.mv.0' : isUserToFurniEffect ? 'wiredfurni.params.sources.furni.title.mv.1' : undefined;
-    const usersTitle = isFurniToUserEffect ? 'wiredfurni.params.sources.furni.title.mv_user' : isUserToFurniEffect ? 'wiredfurni.params.sources.furni.title.mv_user2' : undefined;
+    const furniTitle = isFurniToUserEffect
+        ? 'wiredfurni.params.sources.furni.title.mv.0'
+        : isUserToFurniEffect
+          ? 'wiredfurni.params.sources.furni.title.mv.1'
+          : undefined;
+    const usersTitle = isFurniToUserEffect
+        ? 'wiredfurni.params.sources.furni.title.mv_user'
+        : isUserToFurniEffect
+          ? 'wiredfurni.params.sources.furni.title.mv_user2'
+          : undefined;
 
     return (
         <NativeTextTree>

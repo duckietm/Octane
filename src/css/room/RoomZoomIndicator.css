@@ -1,0 +1,37 @@
+/* Room zoom level at the top centre of the screen (RoomZoomIndicatorView). */
+.octane-room-zoom-indicator {
+    position: fixed;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    box-sizing: content-box;
+    height: 13px;
+    padding: 0 3px;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    color: #ffffff;
+    font-size: 12px;
+    line-height: 1;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 400ms ease-out;
+    border: 7px solid transparent;
+    border-bottom-width: 8px;
+    border-image-source: url("../../assets/images/habbo-skin/slices/border-ubuntu-9.png");
+    border-image-slice: 28 28 32 28 fill;
+    border-image-width: 7px 7px 8px 7px;
+    border-image-repeat: stretch;
+    image-rendering: var(--octane-pixel-art, pixelated);
+}
+
+.octane-room-zoom-indicator.is-fading {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .octane-room-zoom-indicator {
+        transition: none;
+    }
+}

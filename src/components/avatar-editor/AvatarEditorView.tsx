@@ -10,7 +10,7 @@ import {
 } from '@octane/renderer';
 import { FC, useEffect, useState } from 'react';
 import { FaDice, FaRedo, FaTrash } from 'react-icons/fa';
-import { AVATAR_EDITOR_EFFECTS_TAB, AvatarEditorAction, GetConfigurationValue, LocalizeText, SendMessageComposer, localizeWithFallback } from '../../api';
+import { AVATAR_EDITOR_EFFECTS_TAB, AvatarEditorAction, GetConfigurationValue, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../api';
 import mainEffectsSrc from '../../assets/images/avatareditor/air/main-effects.png';
 import mainGenericSrc from '../../assets/images/avatareditor/air/main-generic.png';
 import mainHeadSrc from '../../assets/images/avatareditor/air/main-head.png';
@@ -22,7 +22,14 @@ import wardrobeHangerSrc from '../../assets/images/avatareditor/wardrobe-hanger.
 import mainNftSrc from '../../assets/images/wardrobe/nft.png';
 import mainPetsSrc from '../../assets/images/wardrobe/pets.png';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardTabsItemView, OctaneCardTabsView, OctaneCardView } from '../../common';
+import { BaseButton } from '../../common/BaseButton';
+import { DraggableWindow } from '../../common/draggable-window/DraggableWindow';
+import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
+import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { ToggleButton } from '../../common/ToggleButton';
+import { Hint } from '../../common/Tooltip';
 import { useAvatarEditor, useAvatarEffects, useHotLooks, useNftWardrobe, useUserDataSnapshot } from '../../hooks';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { AvatarEditorEffectsView } from './AvatarEditorEffectsView';
 import { AvatarEditorFigurePreviewView } from './AvatarEditorFigurePreviewView';
 import { AvatarEditorHotLooksView } from './AvatarEditorHotLooksView';
@@ -30,13 +37,6 @@ import { AvatarEditorModelView } from './AvatarEditorModelView';
 import { AvatarEditorNftOutfitInfoView, AvatarEditorNftOutfitsView } from './AvatarEditorNftOutfitsView';
 import { AvatarEditorPetView } from './AvatarEditorPetView';
 import { AvatarEditorWardrobeView } from './AvatarEditorWardrobeView';
-import { BaseButton } from '../../common/BaseButton';
-import { DraggableWindow } from '../../common/draggable-window/DraggableWindow';
-import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
-import { ToggleButton } from '../../common/ToggleButton';
-import { Hint } from '../../common/Tooltip';
-import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 
 const MAIN_TAB_ICONS: Record<string, string> = {
     [AvatarEditorFigureCategory.GENERIC]: mainGenericSrc,
@@ -255,7 +255,9 @@ export const AvatarEditorView: FC<{}> = (props) => {
                     onSelect={(look) => loadAvatarData(look.figure, look.gender)}
                 />
             )}
-            {isEffectsOpen && <AvatarEditorEffectsView selectedType={effectSelection ?? (activeEffectType > 0 ? activeEffectType : -1)} onSelect={setEffectSelection} />}
+            {isEffectsOpen && (
+                <AvatarEditorEffectsView selectedType={effectSelection ?? (activeEffectType > 0 ? activeEffectType : -1)} onSelect={setEffectSelection} />
+            )}
         </>
     );
     const secondaryActions: [action: string, label: string, icon: typeof FaRedo][] = [
@@ -308,7 +310,12 @@ export const AvatarEditorView: FC<{}> = (props) => {
                                 {!clothingChangeData && !isNftOpen && (
                                     <div className="octane-handheld-looks__tools">
                                         {secondaryActions.map(([action, label, Icon]) => (
-                                            <BaseButton key={action} aria-label={label} className="octane-handheld-looks__tool" onClick={() => processAction(action)}>
+                                            <BaseButton
+                                                key={action}
+                                                aria-label={label}
+                                                className="octane-handheld-looks__tool"
+                                                onClick={() => processAction(action)}
+                                            >
                                                 <Icon aria-hidden="true" />
                                             </BaseButton>
                                         ))}
@@ -334,10 +341,7 @@ export const AvatarEditorView: FC<{}> = (props) => {
                 isResizable={false}
                 uniqueKey="avatar-editor"
             >
-                <OctaneCardHeaderView
-                    headerText={title}
-                    onCloseClick={(event) => setIsVisible(false)}
-                />
+                <OctaneCardHeaderView headerText={title} onCloseClick={(event) => setIsVisible(false)} />
                 <OctaneCardContentView className="octane-avatar-editor-content">
                     <div className="octane-avatar-editor-stage">
                         <div className="octane-avatar-editor-nameplate">
@@ -360,7 +364,8 @@ export const AvatarEditorView: FC<{}> = (props) => {
                         {canUseWardrobe && (
                             <ToggleButton
                                 type="button"
-                                className={`octane-avatar-editor-wardrobe-toggle${isWardrobeOpen ? ' is-open' : ''}`} pressed={isWardrobeOpen}
+                                className={`octane-avatar-editor-wardrobe-toggle${isWardrobeOpen ? ' is-open' : ''}`}
+                                pressed={isWardrobeOpen}
                                 aria-label={LocalizeText('avatareditor.wardrobe.title')}
                                 onClick={() => setIsWardrobeOpen((open) => !open)}
                             >

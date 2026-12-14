@@ -1,10 +1,10 @@
 import { FC, useEffect } from 'react';
 import { FaCheckCircle, FaExclamationTriangle, FaTimes } from 'react-icons/fa';
 import { LocalizeText } from '../../api';
-import { useHousekeepingStore } from '../../hooks';
 import { BaseButton } from '../../common/BaseButton';
-import { Hint } from '../../common/Tooltip';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
+import { Hint } from '../../common/Tooltip';
+import { useHousekeepingStore } from '../../hooks';
 
 const localizeOrPassthrough = (key: string | null): string => {
     if (!key) return '';
@@ -18,12 +18,7 @@ const localizeOrPassthrough = (key: string | null): string => {
 const AUTO_DISMISS_MS = 4000;
 
 export const HousekeepingStatusBanner: FC = () => {
-    const { lastError, lastSuccess, clearStatus, isActionPending } = useHousekeepingStore(
-        'lastError',
-        'lastSuccess',
-        'clearStatus',
-        'isActionPending'
-    );
+    const { lastError, lastSuccess, clearStatus, isActionPending } = useHousekeepingStore('lastError', 'lastSuccess', 'clearStatus', 'isActionPending');
     const visible = !!(lastError || lastSuccess);
 
     useEffect(() => {
@@ -58,7 +53,8 @@ export const HousekeepingStatusBanner: FC = () => {
                 <Icon size={12} />
                 <span className="grow truncate">{message}</span>
                 <Hint content={LocalizeText('housekeeping.status.dismiss')}>
-                    <BaseButton aria-label={LocalizeText('housekeeping.status.dismiss')}
+                    <BaseButton
+                        aria-label={LocalizeText('housekeeping.status.dismiss')}
                         className="inline-flex items-center justify-center w-5 h-5 rounded hover:bg-black/10"
                         onClick={() => clearStatus()}
                     >

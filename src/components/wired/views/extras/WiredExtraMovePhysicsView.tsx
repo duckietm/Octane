@@ -1,11 +1,11 @@
 import { FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { Checkbox } from '../../../../common/Checkbox';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
 import { WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
-import { Checkbox } from '../../../../common/Checkbox';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const SOURCE_ALL_ROOM = 900;
 const DEFAULT_SOURCE = SOURCE_ALL_ROOM;
@@ -28,12 +28,12 @@ const normalizeSource = (value: number, options: WiredSourceOption[]) => (option
 const getFlag = (value: number) => value === 1;
 
 export const WiredExtraMovePhysicsView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setSourceTypes = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setSourceTypes'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setSourceTypes = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setSourceTypes');
     const [keepAltitude, setKeepAltitude] = useState(false);
     const [moveThroughFurni, setMoveThroughFurni] = useState(false);
     const [moveThroughUsers, setMoveThroughUsers] = useState(false);
@@ -56,12 +56,7 @@ export const WiredExtraMovePhysicsView: FC<{}> = () => {
     }, [trigger]);
 
     const save = () => {
-        setIntParams([
-            keepAltitude ? 1 : 0,
-            moveThroughFurni ? 1 : 0,
-            moveThroughUsers ? 1 : 0,
-            blockByFurni ? 1 : 0
-        ]);
+        setIntParams([keepAltitude ? 1 : 0, moveThroughFurni ? 1 : 0, moveThroughUsers ? 1 : 0, blockByFurni ? 1 : 0]);
         setSourceTypes({
             furni: [normalizeSource(moveThroughFurniSource, FURNI_SOURCES), normalizeSource(blockByFurniSource, FURNI_SOURCES)],
             users: [normalizeSource(moveThroughUsersSource, USER_SOURCES)]

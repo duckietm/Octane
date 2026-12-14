@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { shouldDismissSheet, sheetPullDistance } from './handheldSheet';
+import { sheetPullDistance, shouldDismissSheet } from './handheldSheet';
 import { clampIntoArea, fitAboveKeyboard, fitHandheldFrame, handheldUsableArea, placeHandheldWindow } from './handheldWindowFit';
 
 describe('handheldUsableArea', () => {

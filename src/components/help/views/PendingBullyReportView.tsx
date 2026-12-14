@@ -1,12 +1,12 @@
 import { FC } from 'react';
 import { FriendlyTime, guardianText, pendingTicketWindow } from '../../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import bullyIllustration from '../../../assets/images/guide-tool/chat-review/illustrations-bully.png';
 import { Button, LayoutAvatarImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useHelp } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldGuardianNoticeView, HandheldPendingTicket } from './HandheldHelpStatusViews';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 
 /**
  * AIR pending_bully_request (HelpController.showPendingTicket): the reporter already has a report
@@ -40,7 +40,9 @@ export const PendingBullyReportView: FC<{}> = () => {
                 {showsTicket && (
                     <HandheldPendingTicket
                         details={[
-                            kind === 'bully' && !!pendingBullyTicket.roomName ? guardianText('guide.pending.bully.room', ['room'], [pendingBullyTicket.roomName]) : '',
+                            kind === 'bully' && !!pendingBullyTicket.roomName
+                                ? guardianText('guide.pending.bully.room', ['room'], [pendingBullyTicket.roomName])
+                                : '',
                             kind === 'instructions' ? (pendingBullyTicket.description ?? '') : '',
                             FriendlyTime.format(pendingBullyTicket.secondsAgo, '.ago')
                         ]}
@@ -55,7 +57,12 @@ export const PendingBullyReportView: FC<{}> = () => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} className="octane-guardian-pending" theme="primary-slim" uniqueKey="pending-bully-request">
+            <OctaneCardView
+                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                className="octane-guardian-pending"
+                theme="primary-slim"
+                uniqueKey="pending-bully-request"
+            >
                 <OctaneCardHeaderView headerText={guardianText(`guide.pending.${kind}.title`)} onCloseClick={close} />
                 <OctaneCardContentView className="text-black">
                     <div className="octane-guardian-feedback__content">

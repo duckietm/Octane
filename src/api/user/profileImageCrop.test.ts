@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { clampPlacement, fillScale, fitScale, initialPlacement, leavesEmptyBands, placedRect, PROFILE_IMAGE_MAX_ZOOM, snapPixelScale, zoomPlacement } from './profileImageCrop';
+import {
+    clampPlacement,
+    fillScale,
+    fitScale,
+    initialPlacement,
+    leavesEmptyBands,
+    PROFILE_IMAGE_MAX_ZOOM,
+    placedRect,
+    snapPixelScale,
+    zoomPlacement
+} from './profileImageCrop';
 
 const frame = { width: 1280, height: 220 };
 const photo = { width: 4000, height: 3000 };

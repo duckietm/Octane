@@ -1,5 +1,4 @@
 import { FC, useEffect, useMemo, useState } from 'react';
-import { BaseButton } from '../../../../common/BaseButton';
 import {
     isPointerAccessorCandidate,
     LocalizeText,
@@ -16,12 +15,13 @@ import furniVariableIcon from '../../../../assets/images/wired/var/icon_source_f
 import globalVariableIcon from '../../../../assets/images/wired/var/icon_source_global.png';
 import userVariableIcon from '../../../../assets/images/wired/var/icon_source_user.png';
 import { Text } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
 import { WiredVariablePicker } from '../WiredVariablePicker';
 import { buildWiredVariablePickerEntries, createCustomVariableToken, getCustomVariableItemId, IWiredVariablePickerEntry } from '../WiredVariablePickerData';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 const MAX_NAME_LENGTH = 40;
 
@@ -36,9 +36,9 @@ const SOURCE_BUTTONS: Array<{ value: number; key: string; icon: string }> = [
 const normalizeVariableName = (value: string) => {
     let normalizedValue = (value ?? '').replace(/[\t\r\n]/g, '');
 
-    if(normalizedValue.includes('=')) normalizedValue = normalizedValue.substring(0, normalizedValue.indexOf('=')).trim();
+    if (normalizedValue.includes('=')) normalizedValue = normalizedValue.substring(0, normalizedValue.indexOf('=')).trim();
 
-    while(normalizedValue.startsWith('@') || normalizedValue.startsWith('~')) normalizedValue = normalizedValue.substring(1);
+    while (normalizedValue.startsWith('@') || normalizedValue.startsWith('~')) normalizedValue = normalizedValue.substring(1);
 
     normalizedValue = normalizedValue.replace(/\s+/g, '_');
     normalizedValue = normalizedValue.replace(/[^A-Za-z0-9_]/g, '');
@@ -52,19 +52,19 @@ const normalizeVariableName = (value: string) => {
  * selector picks which variable list (furni, user, global, context) the pointer is listed in.
  */
 export const WiredExtraPointerVariableView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setVariableIds'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setVariableIds = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setVariableIds');
     const { contextVariableDefinitions = [] } = useWiredTools('contextVariableDefinitions');
     const [variableName, setVariableName] = useState('');
     const [sourceType, setSourceType] = useState(POINTER_SOURCE_FURNI);
     const [accessorToken, setAccessorToken] = useState('');
 
     useEffect(() => {
-        if(!trigger) return;
+        if (!trigger) return;
 
         const state = readPointerEditor(trigger.intData ?? [], trigger.stringData ?? '', trigger.variableIds ?? []);
 
@@ -75,8 +75,10 @@ export const WiredExtraPointerVariableView: FC<{}> = () => {
 
     // AIR's accessor filter: a user-made context variable with a value that needs no running stack.
     const accessorEntries = useMemo(
-        () => buildWiredVariablePickerEntries('context', 'change-reference', contextVariableDefinitions.filter(isPointerAccessorCandidate))
-            .filter((entry) => entry.kind === 'custom'),
+        () =>
+            buildWiredVariablePickerEntries('context', 'change-reference', contextVariableDefinitions.filter(isPointerAccessorCandidate)).filter(
+                (entry) => entry.kind === 'custom'
+            ),
         [contextVariableDefinitions]
     );
 
@@ -92,7 +94,13 @@ export const WiredExtraPointerVariableView: FC<{}> = () => {
 
     return (
         <NativeTextTree>
-            <WiredExtraBaseView hasSpecialInput={true} requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE} save={save} validate={validate} cardStyle={{ width: 280 }}>
+            <WiredExtraBaseView
+                hasSpecialInput={true}
+                requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE}
+                save={save}
+                validate={validate}
+                cardStyle={{ width: 280 }}
+            >
                 <div className="flex flex-col gap-2">
                     <div className="octane-wired__give-var-targets" role="radiogroup">
                         {SOURCE_BUTTONS.map((button) => (
@@ -109,7 +117,9 @@ export const WiredExtraPointerVariableView: FC<{}> = () => {
                             </BaseButton>
                         ))}
                     </div>
-                    <Text small className="whitespace-pre-line">{LocalizeText('wiredfurni.params.variables.pointer.usage_info').replace(/\\n/g, '\n')}</Text>
+                    <Text small className="whitespace-pre-line">
+                        {LocalizeText('wiredfurni.params.variables.pointer.usage_info').replace(/\\n/g, '\n')}
+                    </Text>
                     <div className="flex flex-col gap-1">
                         <Text>{LocalizeText('wiredfurni.params.variables.variable_name')}</Text>
                         <OctaneInput

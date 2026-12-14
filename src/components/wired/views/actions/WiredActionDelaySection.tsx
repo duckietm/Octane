@@ -8,7 +8,13 @@ import {
     WIRED_ACTION_DELAY_MAX_PULSES,
     wiredDelayUnits
 } from '../../../../api';
-import { restrictWiredNumberInput, validateWiredNumberInput, WiredNumberInputError, WiredNumberInputRange, wiredNumberInputMessage } from '../../../../api/wired/WiredNumberInput';
+import {
+    restrictWiredNumberInput,
+    validateWiredNumberInput,
+    WiredNumberInputError,
+    WiredNumberInputRange,
+    wiredNumberInputMessage
+} from '../../../../api/wired/WiredNumberInput';
 import delayPreciseIcon from '../../../../assets/images/wired/delay/delay_precise.png';
 import delayStandardIcon from '../../../../assets/images/wired/delay/delay_standard.png';
 import { Slider, Text } from '../../../../common';
@@ -96,7 +102,8 @@ export const WiredActionDelaySection: FC<WiredActionDelaySectionProps> = ({ valu
                     </div>
                     <div className="octane-wired__delay-mode">
                         <Hint content={LocalizeText(precise ? 'wiredfurni.params.delay.mode.precise' : 'wiredfurni.params.delay.mode.standard')}>
-                            <BaseButton aria-label={LocalizeText(precise ? 'wiredfurni.params.delay.mode.precise' : 'wiredfurni.params.delay.mode.standard')}
+                            <BaseButton
+                                aria-label={LocalizeText(precise ? 'wiredfurni.params.delay.mode.precise' : 'wiredfurni.params.delay.mode.standard')}
                                 type="button"
                                 className="octane-wired__delay-mode-button"
                                 onClick={() => setMenuOpen((open) => !open)}

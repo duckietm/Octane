@@ -4,27 +4,32 @@ import {
     GetConfiguration,
     ModAlertMessageComposer,
     ModBanMessageComposer,
+    ModeratorInitData,
     ModKickMessageComposer,
     ModMessageMessageComposer,
     ModMuteMessageComposer,
-    ModTradingLockMessageComposer,
-    ModeratorInitData
+    ModTradingLockMessageComposer
 } from '@octane/renderer';
 import { FC, useMemo, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback, ModActionDefinition, SendMessageComposer } from '../../../api';
+import modActionXml from '../../../assets/mod-tools/xml/modact_summary.xml?raw';
 import { NativeText } from '../../../common/native-text/NativeText';
 import { showModAlert, useMessageEvent, useModTools } from '../../../hooks';
-import modActionXml from '../../../assets/mod-tools/xml/modact_summary.xml?raw';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldModActionView } from '../handheld/HandheldModSanctionViews';
 import { Native100Dropmenu } from '../native/NativeDropmenu100';
-import { findNativeNode, nativeCaption, nativeNumber, NativeNode, parseNativeLayout } from '../native/NativeLayout';
+import { findNativeNode, NativeNode, nativeCaption, nativeNumber, parseNativeLayout } from '../native/NativeLayout';
 import { Native0Button, Native0Dropmenu, Native0Frame, Native0Input, Native0Text } from '../native/NativeWindow0';
 import { NativeWindowShell } from '../native/NativeWindowShell';
 import { ModConfirmView } from './ModConfirmView';
 import { tradeLockSeconds } from './tradeLockSeconds';
-import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
-import { HandheldModActionView } from '../handheld/HandheldModSanctionViews';
 
-const rectOf = (node: NativeNode) => ({ x: nativeNumber(node, 'x'), y: nativeNumber(node, 'y'), width: nativeNumber(node, 'width'), height: nativeNumber(node, 'height') });
+const rectOf = (node: NativeNode) => ({
+    x: nativeNumber(node, 'x'),
+    y: nativeNumber(node, 'y'),
+    width: nativeNumber(node, 'width'),
+    height: nativeNumber(node, 'height')
+});
 const FRAME_COLOR = 0x418db0;
 
 // AIR ModActionCtrl sanction table. The id of a ban is the ban type the server reads (3, 4, 5, 7, 6 or 106); a trade lock carries its length in hours.
@@ -313,63 +318,111 @@ export const ModActionView: FC<ModActionProps> = ({ userId, userName, settings, 
 
     return (
         <>
-        <NativeWindowShell type="modAction" windowKey={userName} x={x} y={y}>
-            <Native0Frame caption={localizeWithFallback('octane.mod_tools.mod_action_on_user_name', 'Mod action on: %user_name%', ['user_name'], [String(userName)])} height={nativeNumber(root, 'height')} width={nativeNumber(root, 'width')} onClose={onClose}>
-                <div style={{ position: 'absolute', left: info.x, top: info.y, width: info.width, height: info.height, fontSize: 0, lineHeight: 0 }}>
-                    <NativeText background={FRAME_COLOR} maxWidth={info.width} overrides={{ color: 0xffffff, size: 11 }} text={nativeCaption(findNativeNode(root, 'message_info'))} textStyle="u_regular" />
-                </div>
-                <Native0Input active={inputActive} height={input.height} value={message} width={input.width} x={input.x} y={input.y} onChange={setMessage} onFocus={() => setInputActive(true)} />
-                <Native0Button enabled={topicIndex >= 0} height={21} label={nativeCaption(defaultButton)} width={100} x={nativeNumber(defaultButton, 'x')} y={nativeNumber(defaultButton, 'y')} onClick={onDefault} />
-                <div style={{ position: 'absolute', left: label.x, top: label.y, width: label.width, height: label.height, fontSize: 0, lineHeight: 0 }}>
-                    <NativeText background={FRAME_COLOR} maxWidth={label.width} overrides={{ color: 0xffffff, size: 11 }} text={defaultLabel} textStyle="u_regular" />
-                </div>
-                <Native0Button height={21} label={nativeCaption(customButton)} width={100} x={custom.x} y={custom.y} onClick={onCustom} />
-                {applied.length > 0 && (
-                    <>
-                        <Native0Text bold color={0xffffff} text={localizeWithFallback('modtools.native.applied', 'Applied this session:')} width={320} x={custom.x} y={custom.y + 27} />
-                        {applied.slice(-2).map((entry, index) => (
-                            <Native0Text key={index} color={0xffffff} text={`${formatSanctionTime(entry.at)}  ${entry.label}`} width={320} x={custom.x} y={custom.y + 37 + index * 10} />
-                        ))}
-                    </>
-                )}
-                {templates.length > 0 && (
-                    <Native0Dropmenu
-                        caption={localizeWithFallback('octane.mod_tools.select_from_message_templates', 'Select from message templates')}
-                        height={20}
-                        items={templates.map((template) => (template.length > 50 ? `${template.slice(0, 47)}...` : template))}
-                        width={210}
-                        x={custom.x + 110}
-                        y={custom.y}
+            <NativeWindowShell type="modAction" windowKey={userName} x={x} y={y}>
+                <Native0Frame
+                    caption={localizeWithFallback('octane.mod_tools.mod_action_on_user_name', 'Mod action on: %user_name%', ['user_name'], [String(userName)])}
+                    height={nativeNumber(root, 'height')}
+                    width={nativeNumber(root, 'width')}
+                    onClose={onClose}
+                >
+                    <div style={{ position: 'absolute', left: info.x, top: info.y, width: info.width, height: info.height, fontSize: 0, lineHeight: 0 }}>
+                        <NativeText
+                            background={FRAME_COLOR}
+                            maxWidth={info.width}
+                            overrides={{ color: 0xffffff, size: 11 }}
+                            text={nativeCaption(findNativeNode(root, 'message_info'))}
+                            textStyle="u_regular"
+                        />
+                    </div>
+                    <Native0Input
+                        active={inputActive}
+                        height={input.height}
+                        value={message}
+                        width={input.width}
+                        x={input.x}
+                        y={input.y}
+                        onChange={setMessage}
+                        onFocus={() => setInputActive(true)}
+                    />
+                    <Native0Button
+                        enabled={topicIndex >= 0}
+                        height={21}
+                        label={nativeCaption(defaultButton)}
+                        width={100}
+                        x={nativeNumber(defaultButton, 'x')}
+                        y={nativeNumber(defaultButton, 'y')}
+                        onClick={onDefault}
+                    />
+                    <div style={{ position: 'absolute', left: label.x, top: label.y, width: label.width, height: label.height, fontSize: 0, lineHeight: 0 }}>
+                        <NativeText
+                            background={FRAME_COLOR}
+                            maxWidth={label.width}
+                            overrides={{ color: 0xffffff, size: 11 }}
+                            text={defaultLabel}
+                            textStyle="u_regular"
+                        />
+                    </div>
+                    <Native0Button height={21} label={nativeCaption(customButton)} width={100} x={custom.x} y={custom.y} onClick={onCustom} />
+                    {applied.length > 0 && (
+                        <>
+                            <Native0Text
+                                bold
+                                color={0xffffff}
+                                text={localizeWithFallback('modtools.native.applied', 'Applied this session:')}
+                                width={320}
+                                x={custom.x}
+                                y={custom.y + 27}
+                            />
+                            {applied.slice(-2).map((entry, index) => (
+                                <Native0Text
+                                    key={index}
+                                    color={0xffffff}
+                                    text={`${formatSanctionTime(entry.at)}  ${entry.label}`}
+                                    width={320}
+                                    x={custom.x}
+                                    y={custom.y + 37 + index * 10}
+                                />
+                            ))}
+                        </>
+                    )}
+                    {templates.length > 0 && (
+                        <Native0Dropmenu
+                            caption={localizeWithFallback('octane.mod_tools.select_from_message_templates', 'Select from message templates')}
+                            height={20}
+                            items={templates.map((template) => (template.length > 50 ? `${template.slice(0, 47)}...` : template))}
+                            width={210}
+                            x={custom.x + 110}
+                            y={custom.y}
+                            onSelect={(index) => {
+                                setMessage(templates[index]);
+                                setInputActive(true);
+                            }}
+                        />
+                    )}
+                    <Native100Dropmenu
+                        caption={sanctionIndex >= 0 ? SANCTIONS[sanctionIndex].name : nativeCaption(findNativeNode(root, 'sanction_type'))}
+                        height={sanctionMenu.height}
+                        items={SANCTIONS.map((sanction) => sanction.name)}
+                        selectedIndex={sanctionIndex}
+                        width={sanctionMenu.width}
+                        x={sanctionMenu.x}
+                        y={sanctionMenu.y}
                         onSelect={(index) => {
-                            setMessage(templates[index]);
-                            setInputActive(true);
+                            setSanctionIndex(index);
                         }}
                     />
-                )}
-                <Native100Dropmenu
-                    caption={sanctionIndex >= 0 ? SANCTIONS[sanctionIndex].name : nativeCaption(findNativeNode(root, 'sanction_type'))}
-                    height={sanctionMenu.height}
-                    items={SANCTIONS.map((sanction) => sanction.name)}
-                    selectedIndex={sanctionIndex}
-                    width={sanctionMenu.width}
-                    x={sanctionMenu.x}
-                    y={sanctionMenu.y}
-                    onSelect={(index) => {
-                        setSanctionIndex(index);
-                    }}
-                />
-                <Native100Dropmenu
-                    caption={topicIndex >= 0 ? topicNames[topicIndex] : nativeCaption(findNativeNode(root, 'cfh_topics'))}
-                    height={topicMenu.height}
-                    items={topicNames}
-                    selectedIndex={topicIndex}
-                    width={topicMenu.width}
-                    x={topicMenu.x}
-                    y={topicMenu.y}
-                    onSelect={selectTopic}
-                />
-            </Native0Frame>
-        </NativeWindowShell>
+                    <Native100Dropmenu
+                        caption={topicIndex >= 0 ? topicNames[topicIndex] : nativeCaption(findNativeNode(root, 'cfh_topics'))}
+                        height={topicMenu.height}
+                        items={topicNames}
+                        selectedIndex={topicIndex}
+                        width={topicMenu.width}
+                        x={topicMenu.x}
+                        y={topicMenu.y}
+                        onSelect={selectTopic}
+                    />
+                </Native0Frame>
+            </NativeWindowShell>
             {confirmation}
         </>
     );

@@ -1,8 +1,11 @@
 import { FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
+import { fromWiredVariableId, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
 import { WiredVariablePicker } from '../WiredVariablePicker';
 import {
     buildWiredVariablePickerEntries,
@@ -12,11 +15,8 @@ import {
     isCustomVariableToken,
     normalizeVariableTokenFromWire
 } from '../WiredVariablePickerData';
-import { fromWiredVariableId, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
 import { WiredPlaceholderPreview } from './WiredPlaceholderPreview';
-import { Radio } from '../../../../common/Radio';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 interface IVariableDefinition {
     hasValue: boolean;
@@ -55,12 +55,12 @@ const normalizeCapturerName = (value: string) => {
 const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 export const WiredExtraTextInputVariableView: FC<{}> = () => {
-    const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired(
-        'trigger',
-        'setIntParams',
-        'setStringParam',
-        'setVariableIds'
-    );
+    const {
+        trigger = null,
+        setIntParams = null,
+        setStringParam = null,
+        setVariableIds = null
+    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setVariableIds');
     const { contextVariableDefinitions = [] } = useWiredTools('contextVariableDefinitions');
     const [variableToken, setVariableToken] = useState('');
     const [capturerName, setCapturerName] = useState(DEFAULT_CAPTURER_NAME);
@@ -162,11 +162,20 @@ export const WiredExtraTextInputVariableView: FC<{}> = () => {
                     <div className="flex flex-col gap-1">
                         <Text>{LocalizeText('wiredfurni.params.texts.variable_input_type')}</Text>
                         <label className="flex items-center gap-1 cursor-pointer">
-                            <Radio checked={displayType === DISPLAY_NUMERIC} name="wiredTextInputVariableType" onCheckedChange={() => setDisplayType(DISPLAY_NUMERIC)} />
+                            <Radio
+                                checked={displayType === DISPLAY_NUMERIC}
+                                name="wiredTextInputVariableType"
+                                onCheckedChange={() => setDisplayType(DISPLAY_NUMERIC)}
+                            />
                             <Text>{LocalizeText('wiredfurni.params.texts.variable_display_type.1')}</Text>
                         </label>
                         <label className="flex items-center gap-1 cursor-pointer">
-                            <Radio checked={displayType === DISPLAY_TEXTUAL} disabled={!canUseTextDisplay} name="wiredTextInputVariableType" onCheckedChange={() => setDisplayType(DISPLAY_TEXTUAL)} />
+                            <Radio
+                                checked={displayType === DISPLAY_TEXTUAL}
+                                disabled={!canUseTextDisplay}
+                                name="wiredTextInputVariableType"
+                                onCheckedChange={() => setDisplayType(DISPLAY_TEXTUAL)}
+                            />
                             <Text>{LocalizeText('wiredfurni.params.texts.variable_display_type.2')}</Text>
                         </label>
                         <Text small>{LocalizeText('wiredfurni.params.texts.variable_display_type.2.info')}</Text>

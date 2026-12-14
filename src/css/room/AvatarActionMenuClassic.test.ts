@@ -86,7 +86,6 @@ describe('AIR own_avatar_menu bubble', () => {
         expect(footerStyle.marginTop).toBe('4px');
         expect(footerStyle.marginLeft).toBe('4px');
     });
-
 });
 
 describe('AIR decorate and use-product bubbles', () => {

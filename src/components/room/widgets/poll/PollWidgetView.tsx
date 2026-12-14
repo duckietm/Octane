@@ -4,8 +4,8 @@ import {
     buildPollAnswers,
     countPollPages,
     localizeWithFallback,
-    nextPollQuestion,
     NotificationAlertType,
+    nextPollQuestion,
     POLL_CHOICE_NO_BRANCH,
     POLL_CURSOR_START,
     POLL_QUESTION_CHECKBOX,
@@ -13,15 +13,15 @@ import {
     PollCursor,
     RoomWidgetPollUpdateEvent
 } from '../../../../api';
+import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import offerImage from '../../../../assets/images/poll/poll-prompt-offer.png';
 import questionImage from '../../../../assets/images/poll/poll-prompt-question.png';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Checkbox } from '../../../../common/Checkbox';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../../common/Radio';
 import { useNotificationActions, usePollActions, useUiEvent } from '../../../../hooks';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldPollOfferView, HandheldPollQuestionView } from './HandheldPollView';
 
@@ -134,7 +134,7 @@ export const PollWidgetView: FC = () => {
     // Closing without an answer sends nothing, like Habbo; the poll is offered again on the next visit.
     const cancelContent = () => {
         showConfirm(
-            localizeWithFallback('poll_cancel_confirm_long', 'Are you sure you want to stop answering the poll? You can\'t continue later.'),
+            localizeWithFallback('poll_cancel_confirm_long', "Are you sure you want to stop answering the poll? You can't continue later."),
             () => setContent(null),
             null,
             null,
@@ -175,9 +175,10 @@ export const PollWidgetView: FC = () => {
 
         answerPoll(content.id, question.questionId, answers);
 
-        const choiceType = (content.npsPoll && question.questionType === POLL_QUESTION_RADIO && selected.length)
-            ? (question.questionChoices[selected[0]]?.choiceType ?? POLL_CHOICE_NO_BRANCH)
-            : POLL_CHOICE_NO_BRANCH;
+        const choiceType =
+            content.npsPoll && question.questionType === POLL_QUESTION_RADIO && selected.length
+                ? (question.questionChoices[selected[0]]?.choiceType ?? POLL_CHOICE_NO_BRANCH)
+                : POLL_CHOICE_NO_BRANCH;
 
         showQuestion(content, choiceType);
     };
@@ -269,7 +270,11 @@ export const PollWidgetView: FC = () => {
                                         {question.questionType === POLL_QUESTION_CHECKBOX ? (
                                             <Checkbox checked={selected.includes(index)} onCheckedChange={() => toggleChoice(index)} />
                                         ) : (
-                                            <Radio checked={selected.includes(index)} name={`poll-${content.id}-${question.questionId}`} onCheckedChange={() => toggleChoice(index)} />
+                                            <Radio
+                                                checked={selected.includes(index)}
+                                                name={`poll-${content.id}-${question.questionId}`}
+                                                onCheckedChange={() => toggleChoice(index)}
+                                            />
                                         )}
                                         <span>{choice.choiceText}</span>
                                     </label>

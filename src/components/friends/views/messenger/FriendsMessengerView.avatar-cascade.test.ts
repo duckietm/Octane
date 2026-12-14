@@ -48,5 +48,4 @@ describe('Messenger compact avatar cascade', () => {
         expect(style.backgroundSize).toBe('35px 35px');
         expect(['center center', '50% 50%']).toContain(style.backgroundPosition);
     });
-
 });

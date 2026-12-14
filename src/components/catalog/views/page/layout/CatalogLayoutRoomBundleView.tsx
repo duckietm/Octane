@@ -45,7 +45,9 @@ export const CatalogLayoutRoomBundleView: FC<CatalogLayoutProps> = (props) => {
                             </div>
                         </Flex>
                         <Column grow gap={0} overflow="hidden" position="relative">
-                            {!!page.localization.getImage(1) && <img alt="" className="w-full h-full object-contain object-top" src={page.localization.getImage(1)} />}
+                            {!!page.localization.getImage(1) && (
+                                <img alt="" className="w-full h-full object-contain object-top" src={page.localization.getImage(1)} />
+                            )}
                             <CatalogAddOnBadgeWidgetView className="bg-muted rounded bottom-0 inset-s-0" position="absolute" />
                             <CatalogAddOnChatStyleWidgetView className="absolute bottom-0 inset-s-0" />
                         </Column>

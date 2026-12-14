@@ -27,20 +27,20 @@ import {
     GetConfigurationValue,
     GetRoomObjectScreenLocation,
     IRoomChatSettings,
-    loadEmojiShortcodes,
     LocalizeText,
+    loadEmojiShortcodes,
     PlaySound,
-    resolveChatMode,
-    RoomChatFormatter
+    RoomChatFormatter,
+    resolveChatMode
 } from '../../../api';
 import { getStoredChatTextSize } from '../../../components/room/widgets/chat-input/chatTextSize';
-import { useChatHistory } from './../../chat-history';
-import { ChatBubblePacer, createChatBubblePacer } from './chatBubblePacer';
 import { SoundboardRoomMessageEvent } from '../../../events';
+import { useChatHistory } from './../../chat-history';
 import { useMessageEvent, useOctaneEvent, useUiEvent } from '../../events';
 import { useUserDataSnapshot } from '../../session/useSessionSnapshots';
 import { useTranslation } from '../../translation';
 import { useRoom } from '../useRoom';
+import { ChatBubblePacer, createChatBubblePacer } from './chatBubblePacer';
 
 const CHAT_MESSAGES_MAX = 250;
 
@@ -403,7 +403,11 @@ const useChatWidgetState = () => {
             ? GetRoomObjectScreenLocation(roomSession.roomId, roomObject.id, RoomObjectCategory.UNIT)
             : { x: Math.round(window.innerWidth / 2), y: 0 };
         const text = LocalizeText('soundboard.room.played', ['user', 'sound'], [event.username, event.soundName]);
-        const formattedText = LocalizeText('soundboard.room.played', ['user', 'sound'], [`<b>${EscapeHtml(event.username)}</b>`, `<b>${EscapeHtml(event.soundName)}</b>`]);
+        const formattedText = LocalizeText(
+            'soundboard.room.played',
+            ['user', 'sound'],
+            [`<b>${EscapeHtml(event.username)}</b>`, `<b>${EscapeHtml(event.soundName)}</b>`]
+        );
         const chatMessage = new ChatBubbleMessage(
             roomObject ? event.actorRoomIndex : -1,
             RoomObjectCategory.UNIT,

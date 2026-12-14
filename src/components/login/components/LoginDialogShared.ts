@@ -1,5 +1,3 @@
-
-
 export interface DialogSharedProps {
     onCancel: () => void;
     submitting: boolean;

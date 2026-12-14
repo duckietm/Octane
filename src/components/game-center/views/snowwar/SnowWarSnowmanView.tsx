@@ -1,8 +1,7 @@
 import { FC } from 'react';
 import { getPveHealthPercent, getPveHealthTone, SnowWarSnowmanState } from '../../../../api/snowwar';
 
-export interface SnowWarSnowmanViewProps
-{
+export interface SnowWarSnowmanViewProps {
     snowman: SnowWarSnowmanState;
     x: number;
     y: number;
@@ -16,19 +15,19 @@ export interface SnowWarSnowmanViewProps
  * tile under it cannot be walked on, and snowballs thrown at it are aimed at
  * the floor.
  */
-export const SnowWarSnowmanView: FC<SnowWarSnowmanViewProps> = ({ snowman, x, y, label }) =>
-{
+export const SnowWarSnowmanView: FC<SnowWarSnowmanViewProps> = ({ snowman, x, y, label }) => {
     const percent = getPveHealthPercent(snowman);
-    const fallen = (snowman.hitPoints <= 0);
+    const fallen = snowman.hitPoints <= 0;
 
     return (
         <div
-            aria-label={ `${ label } ${ snowman.hitPoints }/${ snowman.maxHitPoints }` }
-            className={ `snowwar-snowman${ fallen ? ' snowwar-snowman--fallen' : '' }` }
+            aria-label={`${label} ${snowman.hitPoints}/${snowman.maxHitPoints}`}
+            className={`snowwar-snowman${fallen ? ' snowwar-snowman--fallen' : ''}`}
             role="img"
-            style={ { left: x, top: y, zIndex: 100 + Math.round(y) } }>
+            style={{ left: x, top: y, zIndex: 100 + Math.round(y) }}
+        >
             <div className="snowwar-snowman__bar">
-                <div className={ `snowwar-snowman__bar-fill snowwar-snowman__bar-fill--${ getPveHealthTone(percent) }` } style={ { width: `${ percent }%` } } />
+                <div className={`snowwar-snowman__bar-fill snowwar-snowman__bar-fill--${getPveHealthTone(percent)}`} style={{ width: `${percent}%` }} />
             </div>
             <svg aria-hidden="true" className="snowwar-snowman__body" height="40" viewBox="0 0 32 40" width="32">
                 <ellipse cx="16" cy="37" fill="rgba(40, 80, 120, 0.25)" rx="12" ry="3" />

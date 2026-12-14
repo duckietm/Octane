@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { formatBuildHeight, getBuildHeightMarks, roundBuildHeight } from './buildHeightScale';
 
-const numbered = (min: number, max: number) => getBuildHeightMarks(min, max).filter((mark) => mark.major).map((mark) => mark.value);
+const numbered = (min: number, max: number) =>
+    getBuildHeightMarks(min, max)
+        .filter((mark) => mark.major)
+        .map((mark) => mark.value);
 
 describe('getBuildHeightMarks', () => {
     it('numbers round steps in at most 4 parts, with a plain mark between two numbers', () => {

@@ -13,13 +13,12 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { GetLocalStorage, SetLocalStorage, WindowSaveOptions } from '../../api';
-import { DraggableWindowPosition } from './DraggableWindowPosition';
 import { HandheldPeekOptions, resolveHandheldPeek } from '../../api/handheld/handheldPeek';
 import {
-    HANDHELD_WINDOW_MARGIN,
-    HandheldWindowMode,
     fitAboveKeyboard,
     fitHandheldFrame,
+    HANDHELD_WINDOW_MARGIN,
+    HandheldWindowMode,
     handheldUsableArea,
     placeHandheldWindow,
     readSafeInsets
@@ -27,6 +26,7 @@ import {
 import { useHandheldRoomCover } from '../../hooks/handheld/useHandheldRoomCover';
 import { useHandheldStore } from '../../state/handheldStore';
 import { NativeTextTransformScale } from '../native-text/NativeTextTransformScale';
+import { DraggableWindowPosition } from './DraggableWindowPosition';
 import { HandheldPeekControls } from './HandheldPeekControls';
 
 const CURRENT_WINDOWS: HTMLElement[] = [];
@@ -186,21 +186,24 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
         [moveCurrentWindow]
     );
 
-    const clampPosition = useCallback((newX: number, newY: number) => {
-        if (unconstrainedPosition) return { x: newX, y: newY };
-        if (!elementRef.current) return { x: newX, y: newY };
+    const clampPosition = useCallback(
+        (newX: number, newY: number) => {
+            if (unconstrainedPosition) return { x: newX, y: newY };
+            if (!elementRef.current) return { x: newX, y: newY };
 
-        const windowWidth = elementRef.current.offsetWidth;
-        const windowHeight = elementRef.current.offsetHeight;
-        const viewportWidth = window.innerWidth;
-        const viewportHeight = window.innerHeight;
-        const maxOutX = windowWidth * DRAG_OUTSIDE_PERCENT;
-        const maxOutY = windowHeight * DRAG_OUTSIDE_PERCENT;
-        const clampedX = Math.max(-maxOutX, Math.min(newX, viewportWidth - windowWidth + maxOutX));
-        const clampedY = Math.max(BOUNDS_THRESHOLD_TOP, Math.min(newY, viewportHeight - windowHeight + maxOutY));
+            const windowWidth = elementRef.current.offsetWidth;
+            const windowHeight = elementRef.current.offsetHeight;
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+            const maxOutX = windowWidth * DRAG_OUTSIDE_PERCENT;
+            const maxOutY = windowHeight * DRAG_OUTSIDE_PERCENT;
+            const clampedX = Math.max(-maxOutX, Math.min(newX, viewportWidth - windowWidth + maxOutX));
+            const clampedY = Math.max(BOUNDS_THRESHOLD_TOP, Math.min(newY, viewportHeight - windowHeight + maxOutY));
 
-        return { x: clampedX, y: clampedY };
-    }, [unconstrainedPosition]);
+            return { x: clampedX, y: clampedY };
+        },
+        [unconstrainedPosition]
+    );
 
     /** Places the window for the phone layout from the size it had before it was ever stretched into a sheet. */
     const placeForHandheld = useCallback(() => {
@@ -348,8 +351,21 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
         setIsPositioned(true);
         if (hasInitialPosition && (clampedPos.x !== initialX || clampedPos.y !== initialY)) onPositionChange?.(clampedPos);
         // handheldMode is only read to clear it when the phone layout ends; it is no dependency, so it never re-places the window.
-    }, [handleSelector, windowPosition, uniqueKey, disableDrag, offsetLeft, offsetTop, clampPosition, initialX, initialY, hasInitialPosition, onPositionChange, handheldActive, placeForHandheld]);
-
+    }, [
+        handleSelector,
+        windowPosition,
+        uniqueKey,
+        disableDrag,
+        offsetLeft,
+        offsetTop,
+        clampPosition,
+        initialX,
+        initialY,
+        hasInitialPosition,
+        onPositionChange,
+        handheldActive,
+        placeForHandheld
+    ]);
 
     useEffect(() => {
         if (!dragHandler || handheldActive) return;

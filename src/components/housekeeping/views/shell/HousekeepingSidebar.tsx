@@ -1,8 +1,8 @@
 import { FC, ReactNode } from 'react';
 import { HousekeepingTabId, LocalizeText } from '../../../../api';
-import { HousekeepingGlobalSearch } from './HousekeepingGlobalSearch';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { HousekeepingGlobalSearch } from './HousekeepingGlobalSearch';
 
 export interface HousekeepingNavItem {
     id: HousekeepingTabId;

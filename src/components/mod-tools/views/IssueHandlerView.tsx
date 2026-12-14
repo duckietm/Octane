@@ -2,28 +2,71 @@ import { CallForHelpCategoryData, CloseIssueDefaultActionMessageComposer, CloseI
 import { FC, useMemo, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../../api';
 import issueHandlerXml from '../../../assets/mod-tools/xml/issue_handler.xml?raw';
+import { BaseButton } from '../../../common/BaseButton';
+import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { IssueManagerContext, issueOpenTime, pickNext, releaseBundle, showModAlert, useIssueManagerStore, useModTools } from '../../../hooks';
+import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { HandheldModNote, HandheldModPage } from '../handheld/HandheldModPage';
+import { HandheldModIssueHandlerView } from '../handheld/HandheldModTicketsView';
 import { Native100Dropmenu } from '../native/NativeDropmenu100';
-import { findNativeNode, nativeCaption, nativeNumber, NativeNode, parseNativeLayout } from '../native/NativeLayout';
+import { findNativeNode, NativeNode, nativeCaption, nativeNumber, parseNativeLayout } from '../native/NativeLayout';
 import { Native0Button, Native0Checkbox, Native0Frame, Native0Rows, Native0Scrollbar, Native0Text } from '../native/NativeWindow0';
 import { NativeWindowShell } from '../native/NativeWindowShell';
 import { EvidenceChatlogList, useEvidence } from './EvidenceChatlogList';
 import { UserInfoPanel } from './UserInfoPanel';
 import { UserRecordKind } from './UserRecordsView';
-import { BaseButton } from '../../../common/BaseButton';
-import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
-import { HandheldModPage, HandheldModNote } from '../handheld/HandheldModPage';
-import { HandheldModIssueHandlerView } from '../handheld/HandheldModTicketsView';
 
-const rectOf = (node: NativeNode) => ({ x: nativeNumber(node, 'x'), y: nativeNumber(node, 'y'), width: nativeNumber(node, 'width'), height: nativeNumber(node, 'height') });
+const rectOf = (node: NativeNode) => ({
+    x: nativeNumber(node, 'x'),
+    y: nativeNumber(node, 'y'),
+    width: nativeNumber(node, 'width'),
+    height: nativeNumber(node, 'height')
+});
 const SHADE = 0xa2d6ea;
 const GAP = 3;
 const HANDLER_HEIGHT = 650;
-const SOURCES: Record<number, string> = { 1: 'Normal', 2: 'Normal', 3: 'Automatic', 4: 'Automatic IM', 5: 'Guide System', 6: 'IM', 7: 'Room', 8: 'Panic', 9: 'Guardian', 10: 'Automatic Helper', 11: 'Discussion', 12: 'Selfie', 14: 'Photo', 15: 'Ambassador' };
+const SOURCES: Record<number, string> = {
+    1: 'Normal',
+    2: 'Normal',
+    3: 'Automatic',
+    4: 'Automatic IM',
+    5: 'Guide System',
+    6: 'IM',
+    7: 'Room',
+    8: 'Panic',
+    9: 'Guardian',
+    10: 'Automatic Helper',
+    11: 'Discussion',
+    12: 'Selfie',
+    14: 'Photo',
+    15: 'Ambassador'
+};
 const CATEGORIES: Record<number, string> = {
-    0: 'Automatic', 101: 'Sex', 102: 'PII', 103: 'Scam', 104: 'Bullying', 105: 'Disruption', 106: 'Other', 111: 'Sex', 112: 'Scam', 113: 'Disruption', 114: 'Other', 121: 'Sex', 122: 'PII',
-    123: 'Bullying', 124: 'Other', 130: 'Hate', 131: 'Violence', 132: 'Sex', 133: 'Illegal', 134: 'PII', 135: 'Copyright', 136: 'Spam', 1024: 'Guide', 1025: 'Bullying', 1026: 'Severe Alert'
+    0: 'Automatic',
+    101: 'Sex',
+    102: 'PII',
+    103: 'Scam',
+    104: 'Bullying',
+    105: 'Disruption',
+    106: 'Other',
+    111: 'Sex',
+    112: 'Scam',
+    113: 'Disruption',
+    114: 'Other',
+    121: 'Sex',
+    122: 'PII',
+    123: 'Bullying',
+    124: 'Other',
+    130: 'Hate',
+    131: 'Violence',
+    132: 'Sex',
+    133: 'Illegal',
+    134: 'PII',
+    135: 'Copyright',
+    136: 'Spam',
+    1024: 'Guide',
+    1025: 'Bullying',
+    1026: 'Severe Alert'
 };
 /** cme._r914cf700ae539f: the issue category for which the topic menu is disabled (28, cme._r914733ad31df97, needs a topic before a sanction). */
 const CATEGORY_NO_TOPIC = 27;
@@ -195,14 +238,23 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
         const topicId = topicIndex >= 0 ? (topics[topicIndex]?.id ?? -1) : -1;
 
         if (topicId <= 0 && primary.issue.reportedCategoryId === CATEGORY_NEEDS_TOPIC) {
-            showModAlert(localizeWithFallback('octane.mod_tools.you_need_to_select_the_topic', 'You need to select the topic first.'), localizeWithFallback('octane.mod_tools.topic_missing', 'Topic missing'));
+            showModAlert(
+                localizeWithFallback('octane.mod_tools.you_need_to_select_the_topic', 'You need to select the topic first.'),
+                localizeWithFallback('octane.mod_tools.topic_missing', 'Topic missing')
+            );
 
             return;
         }
 
         const primaryId = primary.issue.issueId;
 
-        SendMessageComposer(new CloseIssueDefaultActionMessageComposer(primaryId, bundle.issueIds.filter((issueId) => issueId !== primaryId), topicId));
+        SendMessageComposer(
+            new CloseIssueDefaultActionMessageComposer(
+                primaryId,
+                bundle.issueIds.filter((issueId) => issueId !== primaryId),
+                topicId
+            )
+        );
         finish();
     };
     const proposed = primary ? (issueSanctions[primary.issue.issueId] ?? null) : null;
@@ -242,7 +294,12 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
                 callerPanel={<UserInfoPanel key={callerId} settings={settings} userId={callerId} {...panelHandlers(callerId)} />}
                 closeActions={[
                     { id: 'useless', label: buttonCaption('close_useless'), tone: 'danger', onClick: () => closeAs(CLOSE_USELESS) },
-                    { id: 'abusive', label: localizeWithFallback('modtools.native.close_abusive', 'Close as abusive'), tone: 'danger', onClick: () => closeAs(CLOSE_ABUSIVE) },
+                    {
+                        id: 'abusive',
+                        label: localizeWithFallback('modtools.native.close_abusive', 'Close as abusive'),
+                        tone: 'danger',
+                        onClick: () => closeAs(CLOSE_ABUSIVE)
+                    },
                     {
                         id: 'release',
                         label: buttonCaption('release'),
@@ -269,14 +326,25 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
                 }))}
                 messages={messageRows.map((row) => row.text)}
                 proposedText={proposedText}
-                reportedPanel={reportedShown ? <UserInfoPanel key={bundle.reportedUserId} settings={settings} userId={bundle.reportedUserId} {...panelHandlers(bundle.reportedUserId)} /> : null}
+                reportedPanel={
+                    reportedShown ? (
+                        <UserInfoPanel
+                            key={bundle.reportedUserId}
+                            settings={settings}
+                            userId={bundle.reportedUserId}
+                            {...panelHandlers(bundle.reportedUserId)}
+                        />
+                    ) : null
+                }
                 sectionLabels={{
                     caller: localizeWithFallback('octane.mod_tools.caller_user_info', 'Caller User Info'),
                     messages: localizeWithFallback('octane.mod_tools.messages', 'Messages'),
                     reported: localizeWithFallback('octane.mod_tools.reported_user_info', 'Reported User Info')
                 }}
                 subtitle={`${categoryOf(categoryId)} · ${issueOpenTime(primary ?? current)}`}
-                tabTitle={reportedShown && primary?.issue.reportedUserName ? `${categoryOf(categoryId)}: ${primary.issue.reportedUserName}` : categoryOf(categoryId)}
+                tabTitle={
+                    reportedShown && primary?.issue.reportedUserName ? `${categoryOf(categoryId)}: ${primary.issue.reportedUserName}` : categoryOf(categoryId)
+                }
                 title={nativeCaption(root)}
                 topicCaption={nativeCaption(findNativeNode(root, 'cfh_topics'))}
                 topicDisabled={categoryId === CATEGORY_NO_TOPIC}
@@ -302,7 +370,14 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
     return (
         <NativeTextTree>
             <NativeWindowShell type="issueHandler" windowKey={`${bundleId}`} x={x} y={y}>
-                <Native0Frame caption={nativeCaption(root)} height={height} width={width} onClose={() => onClose()} minHeight={390} minWidth={750} onResize={(_, h) => {
+                <Native0Frame
+                    caption={nativeCaption(root)}
+                    height={height}
+                    width={width}
+                    onClose={() => onClose()}
+                    minHeight={390}
+                    minWidth={750}
+                    onResize={(_, h) => {
                         const next = Math.trunc((h - columnBase) / 2);
 
                         setResized(true);
@@ -310,58 +385,167 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
                         if (next >= 1) setMessagesLatch(next);
 
                         onResize(750, h);
-                    }}>
+                    }}
+                >
                     {/* left column */}
-                    <div className="native0-box" style={{ left: left.x, top: left.y, width: left.width, height: Math.min(left.height + stretch, height - 32), backgroundColor: '#418db0' }} />
+                    <div
+                        className="native0-box"
+                        style={{
+                            left: left.x,
+                            top: left.y,
+                            width: left.width,
+                            height: Math.min(left.height + stretch, height - 32),
+                            backgroundColor: '#418db0'
+                        }}
+                    />
                     {/* the column is not clipped: below 515 its content is taller than the window and runs up over the frame's header like the classic client's */}
                     <div style={{ position: 'absolute', left: left.x, top: left.y, width: left.width, height: Math.min(left.height + stretch, height - 32) }}>
-                    <div style={{ position: 'absolute', left: 0, top: 0, width: 285, height: 1200, willChange: 'transform', pointerEvents: 'none', clipPath: 'polygon(0 -4px, 100% -4px, 100% 100%, 0 100%)' }}>
-                        {/* the headings sit under the lists and panels and under the frame's header (the 4px above the client): when the window is small they are covered (the messages row hides most of "Reported User Info") */}
-                        <Native0Text bold color={0xffffff} glow={HANDLER_GLOW} text={localizeWithFallback('octane.mod_tools.caller_user_info', 'Caller User Info')} width={100} x={95} y={yCallerCaption} />
-                        <Native0Text bold color={0xffffff} glow={HANDLER_GLOW} text={localizeWithFallback('octane.mod_tools.messages', 'Messages')} width={60} x={110} y={yMessagesCaption} />
-                        {reportedShown && <Native0Text bold color={0xffffff} glow={HANDLER_GLOW} text={localizeWithFallback('octane.mod_tools.reported_user_info', 'Reported User Info')} width={120} x={80} y={yReportedCaption} />}
-                        {/* text on an opaque background is set with LCD subpixel fringes: the backgrounds are drawn apart and the texts get a layer of their own */}
+                        <div
+                            style={{
+                                position: 'absolute',
+                                left: 0,
+                                top: 0,
+                                width: 285,
+                                height: 1200,
+                                willChange: 'transform',
+                                pointerEvents: 'none',
+                                clipPath: 'polygon(0 -4px, 100% -4px, 100% 100%, 0 100%)'
+                            }}
+                        >
+                            {/* the headings sit under the lists and panels and under the frame's header (the 4px above the client): when the window is small they are covered (the messages row hides most of "Reported User Info") */}
+                            <Native0Text
+                                bold
+                                color={0xffffff}
+                                glow={HANDLER_GLOW}
+                                text={localizeWithFallback('octane.mod_tools.caller_user_info', 'Caller User Info')}
+                                width={100}
+                                x={95}
+                                y={yCallerCaption}
+                            />
+                            <Native0Text
+                                bold
+                                color={0xffffff}
+                                glow={HANDLER_GLOW}
+                                text={localizeWithFallback('octane.mod_tools.messages', 'Messages')}
+                                width={60}
+                                x={110}
+                                y={yMessagesCaption}
+                            />
+                            {reportedShown && (
+                                <Native0Text
+                                    bold
+                                    color={0xffffff}
+                                    glow={HANDLER_GLOW}
+                                    text={localizeWithFallback('octane.mod_tools.reported_user_info', 'Reported User Info')}
+                                    width={120}
+                                    x={80}
+                                    y={yReportedCaption}
+                                />
+                            )}
+                            {/* text on an opaque background is set with LCD subpixel fringes: the backgrounds are drawn apart and the texts get a layer of their own */}
                             {header.children.map((node, index) => (
-                                <Native0Text key={index} bold color={0xffffff} glow={HANDLER_GLOW} text={nativeCaption(node)} width={nativeNumber(node, 'width')} x={nativeNumber(node, 'x')} y={yHeader + nativeNumber(node, 'y')} />
+                                <Native0Text
+                                    key={index}
+                                    bold
+                                    color={0xffffff}
+                                    glow={HANDLER_GLOW}
+                                    text={nativeCaption(node)}
+                                    width={nativeNumber(node, 'width')}
+                                    x={nativeNumber(node, 'x')}
+                                    y={yHeader + nativeNumber(node, 'y')}
+                                />
                             ))}
-                    </div>
-                    <div className="native0-box" style={{ left: 0, top: yIssues, width: 280, height: rows.issues, backgroundColor: '#fff' }} />
-                    <div className="native0-list" style={{ left: 0, top: yIssues, width: 280, height: rows.issues, willChange: 'transform' }}>
-                        <div style={{ position: 'absolute', left: 0, top: 0, width: 280, height: Math.max(rows.issues, issues.length * 16) }}>
-                            {issues.map((tracked, index) => (
-                                <BaseButton type="button" key={tracked.issue.issueId} style={{ position: 'absolute', left: 0, top: index * 16, width: 280, height: 16, cursor: 'pointer' }} onClick={() => {
-                                    setSelectedIssueId(tracked.issue.issueId);
+                        </div>
+                        <div className="native0-box" style={{ left: 0, top: yIssues, width: 280, height: rows.issues, backgroundColor: '#fff' }} />
+                        <div className="native0-list" style={{ left: 0, top: yIssues, width: 280, height: rows.issues, willChange: 'transform' }}>
+                            <div style={{ position: 'absolute', left: 0, top: 0, width: 280, height: Math.max(rows.issues, issues.length * 16) }}>
+                                {issues.map((tracked, index) => (
+                                    <BaseButton
+                                        type="button"
+                                        key={tracked.issue.issueId}
+                                        style={{ position: 'absolute', left: 0, top: index * 16, width: 280, height: 16, cursor: 'pointer' }}
+                                        onClick={() => {
+                                            setSelectedIssueId(tracked.issue.issueId);
 
-                                    if (tracked.issue.reporterUserId !== 0) setEvidenceIssueId(tracked.issue.issueId);
-                                }}>
-                                    <Native0Text clip height={13} text={tracked.issue.reporterUserName ?? ''} width={78} x={itemX(region, 'reporter').x} y={0} />
-                                    <Native0Text bold={tracked.issue.issueId === primary?.issue.issueId && issues.length > 1} clip height={13} text={categoryOf(tracked.issue.reportedCategoryId)} width={110} x={itemX(region, 'category').x} y={0} />
-                                    <Native0Text clip height={13} text={sourceOf(tracked)} width={60} x={itemX(region, 'type').x} y={0} />
-                                    <Native0Text height={13} text={issueOpenTime(tracked)} width={32} x={itemX(region, 'time_open').x} y={0} />
-                                </BaseButton>
-                            ))}
-                        </div>
-                    </div>
-                    <div style={{ position: 'absolute', left: 0, top: yCaller, width: 280, height: 207 }}>
-                        <UserInfoPanel key={callerId} settings={settings} userId={callerId} {...panelHandlers(callerId)} />
-                    </div>
-                    <div className="native0-box" style={{ left: 0, top: yMessages, width: 280, height: rows.messages, backgroundColor: '#fff' }} />
-                    <div className="native0-list" style={{ left: 0, top: yMessages + (msgShift ?? 0), width: 280, height: msgShift === null ? 0 : msgView, willChange: 'transform' }} onWheel={(event) => setMessageOffset(Math.max(0, Math.min(Math.max(0, messagesHeight - msgView), clampedMessages + event.deltaY * 0.75)))}>
-                        <div style={{ position: 'absolute', left: 0, top: -clampedMessages, width: msgOverflow ? 263 : 280, height: messagesHeight }}>
-                            <Native0Rows colors={messageRows.map((row) => row.color)} heights={messageRows.map((row) => row.height)} width={msgOverflow ? 263 : 280} />
-                            {messageRows.map((row, index) => (
-                                <Native0Text key={index} height={19} text={row.text} width={msgOverflow ? 263 : 280} wrap x={0} y={messageRows.slice(0, index).reduce((sum, previous) => sum + previous.height, 0)} />
-                            ))}
-                        </div>
-                    </div>
-                    {msgOverflow && <Native0Scrollbar contentHeight={messagesHeight} height={msgView} offset={clampedMessages} viewHeight={msgView} x={263} y={yMessages} onOffset={setMessageOffset} />}
-                    {reportedShown && (
-                        <>
-                            <div style={{ position: 'absolute', left: 0, top: yReported, width: 280, height: 207 }}>
-                                <UserInfoPanel key={bundle.reportedUserId} settings={settings} userId={bundle.reportedUserId} {...panelHandlers(bundle.reportedUserId)} />
+                                            if (tracked.issue.reporterUserId !== 0) setEvidenceIssueId(tracked.issue.issueId);
+                                        }}
+                                    >
+                                        <Native0Text
+                                            clip
+                                            height={13}
+                                            text={tracked.issue.reporterUserName ?? ''}
+                                            width={78}
+                                            x={itemX(region, 'reporter').x}
+                                            y={0}
+                                        />
+                                        <Native0Text
+                                            bold={tracked.issue.issueId === primary?.issue.issueId && issues.length > 1}
+                                            clip
+                                            height={13}
+                                            text={categoryOf(tracked.issue.reportedCategoryId)}
+                                            width={110}
+                                            x={itemX(region, 'category').x}
+                                            y={0}
+                                        />
+                                        <Native0Text clip height={13} text={sourceOf(tracked)} width={60} x={itemX(region, 'type').x} y={0} />
+                                        <Native0Text height={13} text={issueOpenTime(tracked)} width={32} x={itemX(region, 'time_open').x} y={0} />
+                                    </BaseButton>
+                                ))}
                             </div>
-                        </>
-                    )}
+                        </div>
+                        <div style={{ position: 'absolute', left: 0, top: yCaller, width: 280, height: 207 }}>
+                            <UserInfoPanel key={callerId} settings={settings} userId={callerId} {...panelHandlers(callerId)} />
+                        </div>
+                        <div className="native0-box" style={{ left: 0, top: yMessages, width: 280, height: rows.messages, backgroundColor: '#fff' }} />
+                        <div
+                            className="native0-list"
+                            style={{ left: 0, top: yMessages + (msgShift ?? 0), width: 280, height: msgShift === null ? 0 : msgView, willChange: 'transform' }}
+                            onWheel={(event) =>
+                                setMessageOffset(Math.max(0, Math.min(Math.max(0, messagesHeight - msgView), clampedMessages + event.deltaY * 0.75)))
+                            }
+                        >
+                            <div style={{ position: 'absolute', left: 0, top: -clampedMessages, width: msgOverflow ? 263 : 280, height: messagesHeight }}>
+                                <Native0Rows
+                                    colors={messageRows.map((row) => row.color)}
+                                    heights={messageRows.map((row) => row.height)}
+                                    width={msgOverflow ? 263 : 280}
+                                />
+                                {messageRows.map((row, index) => (
+                                    <Native0Text
+                                        key={index}
+                                        height={19}
+                                        text={row.text}
+                                        width={msgOverflow ? 263 : 280}
+                                        wrap
+                                        x={0}
+                                        y={messageRows.slice(0, index).reduce((sum, previous) => sum + previous.height, 0)}
+                                    />
+                                ))}
+                            </div>
+                        </div>
+                        {msgOverflow && (
+                            <Native0Scrollbar
+                                contentHeight={messagesHeight}
+                                height={msgView}
+                                offset={clampedMessages}
+                                viewHeight={msgView}
+                                x={263}
+                                y={yMessages}
+                                onOffset={setMessageOffset}
+                            />
+                        )}
+                        {reportedShown && (
+                            <>
+                                <div style={{ position: 'absolute', left: 0, top: yReported, width: 280, height: 207 }}>
+                                    <UserInfoPanel
+                                        key={bundle.reportedUserId}
+                                        settings={settings}
+                                        userId={bundle.reportedUserId}
+                                        {...panelHandlers(bundle.reportedUserId)}
+                                    />
+                                </div>
+                            </>
+                        )}
                     </div>
                     {/* right column */}
                     <div style={{ position: 'absolute', left: buttons.x, top: buttons.y, width: buttons.width, height: buttons.height }}>
@@ -382,7 +566,14 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
                             y={itemX(buttonNode('buttons'), 'close_useless').y + 25}
                             onClick={() => closeAs(CLOSE_ABUSIVE)}
                         />
-                        <Native0Button height={22} label={nativeCaption(buttonNode('close_resolved'))} width={110} x={itemX(buttonNode('buttons'), 'close_resolved').x} y={itemX(buttonNode('buttons'), 'close_resolved').y} onClick={() => closeAs(CLOSE_RESOLVED)} />
+                        <Native0Button
+                            height={22}
+                            label={nativeCaption(buttonNode('close_resolved'))}
+                            width={110}
+                            x={itemX(buttonNode('buttons'), 'close_resolved').x}
+                            y={itemX(buttonNode('buttons'), 'close_resolved').y}
+                            onClick={() => closeAs(CLOSE_RESOLVED)}
+                        />
                         <Native0Button
                             height={22}
                             label={nativeCaption(buttonNode('release'))}
@@ -396,14 +587,55 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
                                 finish();
                             }}
                         />
-                        <Native0Checkbox checked={autoNext} x={itemX(buttonNode('buttons'), 'handle_next_checkbox').x} y={itemX(buttonNode('buttons'), 'handle_next_checkbox').y} onToggle={() => setAutoNext((value) => !value)} />
-                        <Native0Text color={0xffffff} glow={HANDLER_GLOW} text={nativeCaption(buttonNode('handle_next_text'))} width={153} x={itemX(buttonNode('buttons'), 'handle_next_text').x} y={itemX(buttonNode('buttons'), 'handle_next_text').y} />
-                        <Native0Button height={22} label={nativeCaption(buttonNode('close_sanction'))} width={110} x={itemX(buttonNode('buttons'), 'close_sanction').x} y={itemX(buttonNode('buttons'), 'close_sanction').y} onClick={closeWithDefaultSanction} />
+                        <Native0Checkbox
+                            checked={autoNext}
+                            x={itemX(buttonNode('buttons'), 'handle_next_checkbox').x}
+                            y={itemX(buttonNode('buttons'), 'handle_next_checkbox').y}
+                            onToggle={() => setAutoNext((value) => !value)}
+                        />
+                        <Native0Text
+                            color={0xffffff}
+                            glow={HANDLER_GLOW}
+                            text={nativeCaption(buttonNode('handle_next_text'))}
+                            width={153}
+                            x={itemX(buttonNode('buttons'), 'handle_next_text').x}
+                            y={itemX(buttonNode('buttons'), 'handle_next_text').y}
+                        />
+                        <Native0Button
+                            height={22}
+                            label={nativeCaption(buttonNode('close_sanction'))}
+                            width={110}
+                            x={itemX(buttonNode('buttons'), 'close_sanction').x}
+                            y={itemX(buttonNode('buttons'), 'close_sanction').y}
+                            onClick={closeWithDefaultSanction}
+                        />
                     </div>
-                    {proposedText && <Native0Text clip color={0xffffff} glow={HANDLER_GLOW} height={17} text={proposedText} width={sanctionInfo.width} x={sanctionInfo.x} y={sanctionInfo.y} />}
+                    {proposedText && (
+                        <Native0Text
+                            clip
+                            color={0xffffff}
+                            glow={HANDLER_GLOW}
+                            height={17}
+                            text={proposedText}
+                            width={sanctionInfo.width}
+                            x={sanctionInfo.x}
+                            y={sanctionInfo.y}
+                        />
+                    )}
                     {!evidence && (
                         <div style={{ position: 'absolute', left: chatCont.x, top: chatCont.y }}>
-                            <Native0Scrollbar arrowsOpaque blend={0.4} contentHeight={0} height={scroller.height + stretch} offset={0} variant={3} viewHeight={evidenceList.height + stretch} x={scroller.x} y={0} onOffset={() => undefined} />
+                            <Native0Scrollbar
+                                arrowsOpaque
+                                blend={0.4}
+                                contentHeight={0}
+                                height={scroller.height + stretch}
+                                offset={0}
+                                variant={3}
+                                viewHeight={evidenceList.height + stretch}
+                                x={scroller.x}
+                                y={0}
+                                onOffset={() => undefined}
+                            />
                         </div>
                     )}
                     {evidence && (

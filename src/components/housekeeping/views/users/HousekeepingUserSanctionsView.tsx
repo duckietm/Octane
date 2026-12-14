@@ -5,13 +5,13 @@ import {
     getHousekeepingSanctionTemplates,
     HousekeepingSanctionType,
     IHousekeepingUser,
-    localizeSanctionTemplate,
-    LocalizeText
+    LocalizeText,
+    localizeSanctionTemplate
 } from '../../../../api';
+import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Select } from '../../../../common/Select';
 import { useHousekeeping } from '../../../../hooks';
 import { HOUSEKEEPING_INPUT_CLASS, HousekeepingButton, HousekeepingField, HousekeepingNumberField, HousekeepingSection } from '../common/HousekeepingParts';
-import { Select } from '../../../../common/Select';
-import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 export interface HousekeepingSanctionDraft {
     templateId: string;

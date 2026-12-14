@@ -12,30 +12,29 @@ const collectLiveNodes = (node: ICatalogNode | null, result: Map<number, ICatalo
     node.children.forEach((child) => collectLiveNodes(child, result));
 };
 
-const nodeData = (
-    page: CatalogStudioPageSnapshot,
-    liveNode: ICatalogNode | undefined
-): NodeData => ({
-    visible: page.visible,
-    icon: page.iconImage,
-    pageId: page.pageId,
-    parentId: page.parentId,
-    pageName: page.captionSave || liveNode?.pageName || `page-${page.pageId}`,
-    localization: page.caption || liveNode?.localization || page.captionSave || `Page ${page.pageId}`,
-    children: [],
-    offerIds: liveNode?.offerIds ?? []
-} as unknown as NodeData);
+const nodeData = (page: CatalogStudioPageSnapshot, liveNode: ICatalogNode | undefined): NodeData =>
+    ({
+        visible: page.visible,
+        icon: page.iconImage,
+        pageId: page.pageId,
+        parentId: page.parentId,
+        pageName: page.captionSave || liveNode?.pageName || `page-${page.pageId}`,
+        localization: page.caption || liveNode?.localization || page.captionSave || `Page ${page.pageId}`,
+        children: [],
+        offerIds: liveNode?.offerIds ?? []
+    }) as unknown as NodeData;
 
-const rootData = (root: ICatalogNode): NodeData => ({
-    visible: true,
-    icon: root.iconId,
-    pageId: root.pageId,
-    parentId: root.parentId,
-    pageName: root.pageName || 'root',
-    localization: root.localization,
-    children: [],
-    offerIds: root.offerIds
-} as unknown as NodeData);
+const rootData = (root: ICatalogNode): NodeData =>
+    ({
+        visible: true,
+        icon: root.iconId,
+        pageId: root.pageId,
+        parentId: root.parentId,
+        pageName: root.pageName || 'root',
+        localization: root.localization,
+        children: [],
+        offerIds: root.offerIds
+    }) as unknown as NodeData;
 
 export type CatalogAdminPageDropPosition = 'before' | 'inside' | 'after' | 'root';
 
@@ -45,11 +44,7 @@ export interface CatalogAdminPageMovePlan {
     newIndex: number;
 }
 
-export const resolveCatalogAdminPageDropPosition = (
-    pointerY: number,
-    rowTop: number,
-    rowHeight: number
-): Exclude<CatalogAdminPageDropPosition, 'root'> => {
+export const resolveCatalogAdminPageDropPosition = (pointerY: number, rowTop: number, rowHeight: number): Exclude<CatalogAdminPageDropPosition, 'root'> => {
     const ratio = rowHeight > 0 ? (pointerY - rowTop) / rowHeight : 0.5;
     if (ratio <= 0.25) return 'before';
     if (ratio >= 0.75) return 'after';
@@ -107,11 +102,7 @@ export const planCatalogAdminPageDrop = (
     };
 };
 
-export const buildCatalogAdminDraftTree = (
-    liveRoot: ICatalogNode | null,
-    pages: CatalogStudioPageSnapshot[],
-    catalogType: string
-): ICatalogNode | null => {
+export const buildCatalogAdminDraftTree = (liveRoot: ICatalogNode | null, pages: CatalogStudioPageSnapshot[], catalogType: string): ICatalogNode | null => {
     if (!liveRoot) return null;
 
     const scopedPages = pages.filter((page) => page.catalogType === toStudioCatalogType(catalogType));
@@ -135,8 +126,7 @@ export const buildCatalogAdminDraftTree = (
         childrenByParent.set(page.parentId, siblings);
     }
 
-    const sortPages = (items: CatalogStudioPageSnapshot[]) =>
-        items.sort((left, right) => left.orderNum - right.orderNum || left.pageId - right.pageId);
+    const sortPages = (items: CatalogStudioPageSnapshot[]) => items.sort((left, right) => left.orderNum - right.orderNum || left.pageId - right.pageId);
 
     sortPages(roots);
     childrenByParent.forEach(sortPages);

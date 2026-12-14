@@ -30,9 +30,7 @@ const items = [
 describe('FurniAreaMenuView', () => {
     it('names the kind of a player, pet or bot row', () => {
         render(<FurniAreaMenuView />);
-        act(() =>
-            useFurniAreaMenuStore.getState().open({ x: 30, y: 40, items: [{ id: 9, category: 20, name: 'Rex', type: '2' }, ...items] as never })
-        );
+        act(() => useFurniAreaMenuStore.getState().open({ x: 30, y: 40, items: [{ id: 9, category: 20, name: 'Rex', type: '2' }, ...items] as never }));
 
         expect(screen.getAllByRole('menuitem').map((row) => row.textContent)).toEqual(['Rex (Pet)', 'Chair', 'Poster']);
     });

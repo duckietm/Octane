@@ -1,10 +1,10 @@
 import { CollectibleProductData } from '@octane/renderer';
 import { FC } from 'react';
 import { ProductTypeEnum } from '../../api';
-import { LayoutBadgeImageView, LayoutFurniIconImageView, LayoutFurniImageView, LayoutPetImageView } from '../../common';
-import { CollectibleProductType } from '../../hooks/collectibles/collectibles.helpers';
 import unknownIcon from '../../assets/images/collectibles/collectables_icon_curator_stamp_small.png';
 import unknownImage from '../../assets/images/collectibles/image_frank_dont_know.png';
+import { LayoutBadgeImageView, LayoutFurniIconImageView, LayoutFurniImageView, LayoutPetImageView } from '../../common';
+import { CollectibleProductType } from '../../hooks/collectibles/collectibles.helpers';
 
 /**
  * `CollectibleProductPreviewer`: a collectible's picture. Furni and clothing furni show the furni, a

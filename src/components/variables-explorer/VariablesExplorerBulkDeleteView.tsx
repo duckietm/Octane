@@ -1,8 +1,8 @@
 import { FC, useState } from 'react';
 import { expandLocalizedText, localizeWithFallback } from '../../api';
+import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { Button, DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../common';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldVariablesExplorerBulkDelete } from './HandheldVariablesExplorerViews';
 
@@ -42,7 +42,8 @@ export const VariablesExplorerBulkDeleteView: FC<VariablesExplorerBulkDeleteView
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_MIN_FRAME_SCALE}
+            <OctaneCardView
+                handheldScale={HANDHELD_MIN_FRAME_SCALE}
                 className="min-w-[360px] max-w-[360px] octane-variables-explorer-window"
                 theme="primary-slim"
                 uniqueKey="variables-explorer-bulk-delete"
@@ -55,7 +56,14 @@ export const VariablesExplorerBulkDeleteView: FC<VariablesExplorerBulkDeleteView
                 />
                 <OctaneCardContentView className="text-black bg-[#f4efe3] p-3 flex flex-col gap-3">
                     <div className="rounded border border-[#d9a3a3] bg-[#fbeaea] p-3 flex flex-col gap-2">
-                        <Text bold>{localizeWithFallback('octane.variables_explorer.delete_from_every_holder', 'Delete %name% from every holder in this room?', ['name'], [String(variableName)])}</Text>
+                        <Text bold>
+                            {localizeWithFallback(
+                                'octane.variables_explorer.delete_from_every_holder',
+                                'Delete %name% from every holder in this room?',
+                                ['name'],
+                                [String(variableName)]
+                            )}
+                        </Text>
                         <Text className="whitespace-pre-line">{warning}</Text>
                     </div>
                     <label className="flex flex-col gap-1">

@@ -60,7 +60,8 @@ export const SongPlaylistView: FC<SongPlaylistViewProps> = (props) => {
                                         }
                                         onClick={() => setSelectedItem((prev) => (prev === index ? -1 : index))}
                                     >
-                                        <BaseButton type="button"
+                                        <BaseButton
+                                            type="button"
                                             className={'disk-2 ' + (selectedItem === index ? 'selected-song' : '')}
                                             style={{ backgroundColor: selectedItem === index ? '' : GetDiskColor(songInfo.songData) }}
                                             onClick={() => action(index)}
