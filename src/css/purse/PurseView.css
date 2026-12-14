@@ -53,6 +53,7 @@
     image-rendering: var(--octane-pixel-art, pixelated);
 }
 
+/* The room's zoom, left of the purse in the purse's own chrome (RoomZoomIndicatorView). */
 .octane-purse__body {
     position: relative;
     z-index: 1;

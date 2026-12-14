@@ -108,6 +108,23 @@
     // Room zoom scales the canvas; off: zoom buttons rescale the room geometry instead.
     "room.zoom.enabled": true,
 
+    // Zoom in smaller steps (needs room.zoom.enabled); off: 50%, 100%, 200%, 400%.
+    "room.zoom.fine_steps.enabled": false,
+
+    // The zoom steps when fine steps are on, as scales (1 = 100%); 100% is always added.
+    "room.zoom.fine_steps": [
+        0.5,
+        0.75,
+        1,
+        1.25,
+        1.5,
+        1.75,
+        2,
+        2.5,
+        3,
+        4
+    ],
+
     // Draws walls and floors straight from their tiles instead of baked textures (WebGL2 only).
     "room.planes.direct": false,
 

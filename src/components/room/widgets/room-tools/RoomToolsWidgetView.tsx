@@ -20,9 +20,11 @@ import { Hint } from '../../../../common/Tooltip';
 import { useAchievements, useMessageEvent, useNavigatorData, useOctaneEvent, useRoom, useRoomEnterOnce, useRoomUserListSnapshot } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { classNames } from '../../../../layout';
+import { useRoomZoomIndicatorStore } from '../../../../state/roomZoomIndicatorStore';
 import { getRegisteredPlugins, IOctanePlugin, subscribePlugins } from '../../../plugins/OctanePluginApi';
 import { HandheldRoomChipView } from './HandheldRoomChipView';
-import { applyRoomZoom } from './roomZoom.helpers';
+import { RoomZoomIndicatorView } from './RoomZoomIndicatorView';
+import { applyRoomZoom, getNearestZoomScale, getNextZoomScale, getRoomZoomScales, getZoomText } from './roomZoom.helpers';
 
 interface RoomHistoryEntry {
     roomId: number;
@@ -45,7 +47,6 @@ const trimRoomTag = (tag: string) => (tag.length > ROOM_INFO_TAG_MAX ? `${tag.sl
 const ROOM_HISTORY_KEY = 'nitro.room.history';
 const ROOM_HISTORY_MAX = 10;
 const ROOM_NAME_MAX = 80;
-const ROOM_ZOOM_SCALES = [0.5, 1, 2, 4, 8, 16];
 
 const readRoomHistory = (): RoomHistoryEntry[] => {
     try {
@@ -63,28 +64,6 @@ const readRoomHistory = (): RoomHistoryEntry[] => {
         return [];
     }
 };
-
-const getNearestZoomScale = (scale: number) => {
-    if (Number.isNaN(scale) || scale <= 0) return 1;
-
-    return ROOM_ZOOM_SCALES.reduce((nearest, current) => (Math.abs(current - scale) < Math.abs(nearest - scale) ? current : nearest), ROOM_ZOOM_SCALES[0]);
-};
-
-const getNextZoomScale = (scale: number, direction: number) => {
-    const currentScale = getNearestZoomScale(scale);
-
-    if (direction > 0) {
-        return ROOM_ZOOM_SCALES.find((zoomScale) => zoomScale > currentScale + 0.001) ?? currentScale;
-    }
-
-    if (direction < 0) {
-        return [...ROOM_ZOOM_SCALES].reverse().find((zoomScale) => zoomScale < currentScale - 0.001) ?? currentScale;
-    }
-
-    return currentScale;
-};
-
-const getZoomText = (scale: number) => (Math.round(Math.log(getNearestZoomScale(scale)) / Math.LN2) + 1).toString();
 
 export const RoomToolsWidgetView: FC<{}> = (props) => {
     const [zoomScale, setZoomScale] = useState<number>(1);
@@ -115,8 +94,26 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
         const geometry = GetRoomEngine().getRoomInstanceGeometry(roomSession.roomId, 1);
         const geometryRatio = geometry ? geometry.scale / RoomGeometry.SCALE_ZOOMED_IN : 1;
 
-        return getNearestZoomScale(displayScale * geometryRatio);
+        return getNearestZoomScale(displayScale * geometryRatio, getRoomZoomScales());
     };
+
+    const setIndicatorScale = useRoomZoomIndicatorStore((state) => state.setScale);
+
+    // The zoom indicator beside the purse follows the zoom of the open room, and goes when the room does.
+    const roomId = roomSession?.roomId ?? null;
+
+    // Read from the engine, not the state: on entering another room the state still holds the last room's zoom.
+    useEffect(() => {
+        if (roomId === null) return;
+
+        setIndicatorScale(GetConfigurationValue('room.zoom.enabled', true) ? getLogicalZoomScale() : zoomScale);
+    }, [roomId, zoomScale, setIndicatorScale]);
+
+    useEffect(() => {
+        if (roomId === null) return;
+
+        return () => setIndicatorScale(null);
+    }, [roomId, setIndicatorScale]);
 
     const applyZoomScale = (logicalScale: number) => {
         if (!roomSession) return;
@@ -146,7 +143,7 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
         }
 
         const currentScale = getLogicalZoomScale();
-        const nextScale = getNextZoomScale(currentScale, direction);
+        const nextScale = getNextZoomScale(currentScale, direction, getRoomZoomScales());
 
         if (Math.abs(nextScale - currentScale) <= 0.001) return;
 
@@ -305,11 +302,13 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
         { action: 'toggle_room_link', icon: 'icon-room-link', label: LocalizeText('navigator.embed.caption') }
     ];
 
-    const canZoomIn = getNextZoomScale(zoomScale, 1) !== getNearestZoomScale(zoomScale);
-    const canZoomOut = getNextZoomScale(zoomScale, -1) !== getNearestZoomScale(zoomScale);
+    const zoomScales = getRoomZoomScales();
+    const canZoomIn = getNextZoomScale(zoomScale, 1, zoomScales) !== getNearestZoomScale(zoomScale, zoomScales);
+    const canZoomOut = getNextZoomScale(zoomScale, -1, zoomScales) !== getNearestZoomScale(zoomScale, zoomScales);
 
     return (
         <NativeTextTree>
+            {!isHandheld && <RoomZoomIndicatorView />}
             <div className={classNames('octane-room-tools-container', !isToolsOpen && 'is-collapsed')}>
                 <BaseButton
                     className={isHandheld ? 'octane-handheld-room-chip' : 'room-tools-collapse-toggle'}
@@ -335,7 +334,7 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
                 {isToolsOpen && (
                     <div className="octane-room-tools">
                         <div className="room-tools-zoom-row">
-                            <span>{LocalizeText('room.zoom.text', ['zoom_level'], [getZoomText(zoomScale)])}</span>
+                            <span>{LocalizeText('room.zoom.text', ['zoom_level'], [getZoomText(zoomScale, zoomScales)])}</span>
                             <Hint content={LocalizeText('room.zoom.zoom_in.tooltip')}>
                                 <BaseButton
                                     aria-label={LocalizeText('room.zoom.zoom_in.tooltip')}

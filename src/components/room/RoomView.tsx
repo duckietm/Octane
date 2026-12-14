@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { FC, useEffect, useRef } from 'react';
 import { DispatchHandheldTouchEvent, DispatchMouseEvent, DispatchTouchEvent } from '../../api';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { useRoom, useRoomKeyboardMovement } from '../../hooks';
+import { useRoom, useRoomKeyboardMovement, useRoomWheelZoom } from '../../hooks';
 import { openFurniAreaMenuAt } from '../../hooks/rooms/widgets/furniAreaMenuStore';
 import { classNames } from '../../layout';
 import { isHandheldActive } from '../../state/handheldStore';
@@ -22,6 +22,14 @@ export const RoomView: FC<{}> = (props) => {
     const elementRef = useRef<HTMLDivElement>(null);
 
     useRoomKeyboardMovement();
+
+    // The wheel listener lives as long as the room: it reads the player's choice through a ref.
+    const [roomWheelZoom] = useRoomWheelZoom();
+    const roomWheelZoomRef = useRef(roomWheelZoom);
+
+    useEffect(() => {
+        roomWheelZoomRef.current = roomWheelZoom;
+    }, [roomWheelZoom]);
 
     useEffect(() => {
         if (!roomSession) return;
@@ -103,7 +111,8 @@ export const RoomView: FC<{}> = (props) => {
 
         let lastWheelStep = 0;
 
-        // As in the official client: the wheel turns furni being moved or placed, Ctrl + wheel zooms.
+        // As in the official client: the wheel turns furni being moved or placed, Ctrl + wheel zooms. With the
+        // player's "Zoom the room with the mouse wheel" on, the plain wheel zooms too, unless it turned furni.
         const onWheel = (event: WheelEvent) => {
             if (!event.deltaY) return;
 
@@ -125,6 +134,13 @@ export const RoomView: FC<{}> = (props) => {
             if (GetRoomEngine().rotateActiveObjectPreview(event.deltaY > 0)) {
                 lastWheelStep = now;
                 event.preventDefault();
+                return;
+            }
+
+            if (roomWheelZoomRef.current) {
+                lastWheelStep = now;
+                event.preventDefault();
+                CreateLinkEvent(event.deltaY < 0 ? 'room-tools/zoom_in' : 'room-tools/zoom_out');
             }
         };
 

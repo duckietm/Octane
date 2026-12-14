@@ -7,4 +7,5 @@ export class LocalStorageKeys {
     public static CHAT_TRANSLATION_SETTINGS: string = 'chatTranslationSettings';
     public static KEYBOARD_MOVEMENT: string = 'keyboardMovement';
     public static AVATAR_CLICK_THROUGH: string = 'avatarClickThrough';
+    public static ROOM_WHEEL_ZOOM: string = 'roomWheelZoom';
 }

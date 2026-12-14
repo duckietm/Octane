@@ -11,12 +11,12 @@ describe('RoomToolsWidgetView AIR toolbar', () => {
         expect(source).toContain('room-tools-zoom-row');
         expect(source).toContain('room-tools-zoom-button');
         expect(source).toContain('room-tools-collapse-toggle');
-        expect(source).toContain("LocalizeText('room.zoom.text', ['zoom_level'], [getZoomText(zoomScale)])");
+        expect(source).toContain("LocalizeText('room.zoom.text', ['zoom_level'], [getZoomText(zoomScale, zoomScales)])");
     });
 
     it('keeps renderer zoom side effects outside React state updaters', () => {
         expect(source).not.toMatch(/setZoomScale\s*\([^)]*=>[\s\S]{0,500}applyRoomZoom/);
-        expect(source).toContain('getNextZoomScale(currentScale, direction)');
+        expect(source).toContain('getNextZoomScale(currentScale, direction, getRoomZoomScales())');
         expect(source).toContain('applyRoomZoom(roomSession.roomId, logicalScale)');
     });
 
@@ -24,6 +24,11 @@ describe('RoomToolsWidgetView AIR toolbar', () => {
         expect(helpers).toContain('geometry.performZoomOut()');
         expect(helpers).toContain('geometry.performZoomIn()');
         expect(helpers).toContain('RoomGeometry.SCALE_ZOOMED_IN / RoomGeometry.SCALE_ZOOMED_OUT');
+    });
+
+    it('tells the purse zoom indicator the zoom of the open room, and clears it when the room goes', () => {
+        expect(source).toContain("setIndicatorScale(GetConfigurationValue('room.zoom.enabled', true) ? getLogicalZoomScale() : zoomScale);");
+        expect(source).toContain('return () => setIndicatorScale(null);');
     });
 
     it('tracks zoom changes triggered outside the toolbar', () => {

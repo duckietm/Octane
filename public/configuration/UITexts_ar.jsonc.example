@@ -1,5 +1,5 @@
 {
-    // UITexts - العربية (ar). 3867 keys, in the same order in every UITexts_*.jsonc file:
+    // UITexts - العربية (ar). 4336 keys, in the same order in every UITexts_*.jsonc file:
     // grouped by area, alphabetical inside each area. Keep placeholders (%...%, $(...), {0}, \n, HTML) as they are.
 
     // ------------------------------------------------------------------------
@@ -527,6 +527,7 @@
     // ------------------------------------------------------------------------
     // generic
     // ------------------------------------------------------------------------
+    "generic.back": "رجوع",
     "generic.clear": "مسح",
     "generic.close": "إغلاق",
     "generic.compact": "مضغوط",
@@ -535,6 +536,7 @@
     "generic.edit": "تعديل",
     "generic.free": "مجاني",
     "generic.help": "مساعدة",
+    "generic.large": "كبير",
     "generic.maximize": "تكبير",
     "generic.next": "التالي",
     "generic.password": "كلمة المرور",
@@ -1346,16 +1348,21 @@
     // ------------------------------------------------------------------------
     // memenu
     // ------------------------------------------------------------------------
+    "memenu.settings.chat.prefer.old.chat": "تفضيل الدردشة القديمة",
+    "memenu.settings.other.avatar.clickthrough": "النقر عبر الشخصيات",
     "memenu.settings.other.catalog.grid.density": "حجم عناصر المتجر",
     "memenu.settings.other.catalog.show.prices": "إظهار الأسعار على عناصر المتجر",
+    "memenu.settings.other.disable.room.camera.follow": "عدم التركيز على شخصيتي",
     "memenu.settings.other.disable.wired.whisper": "إخفاء همسات wired",
     "memenu.settings.other.enable.chat.window": "تفعيل نافذة الدردشة",
     "memenu.settings.other.friend.online.notification": "إشعارات الأصدقاء المتصلين",
     "memenu.settings.other.friend.online.notification.0": "الجميع",
     "memenu.settings.other.friend.online.notification.1": "المستخدمون في حالة علاقتي",
     "memenu.settings.other.friend.online.notification.2": "لا أحد",
+    "memenu.settings.other.ignore.room.invites": "تجاهل دعوات الغرف",
     "memenu.settings.other.keyboard.movement": "التحرك بمفاتيح الأسهم",
     "memenu.settings.other.place.multiple.objects": "وضع عناصر متعددة من الكتالوج",
+    "memenu.settings.other.room.wheel.zoom": "تكبير الغرفة بعجلة الفأرة",
     "memenu.settings.other.skip.purchase.confirmation": "تخطّي تأكيد الشراء من الكتالوج",
     "memenu.settings.wordfilter": "مرشح الكلمات",
     "memenu.settings.wordfilter.add": "إضافة",
@@ -1474,6 +1481,18 @@
     "navigator.resize": "تغيير حجم المتصفح",
     "navigator.room.popup.room.info": "معلومات الغرفة",
     "navigator.roomsettings.allow_underpass": "السماح بالمشي أسفل الأثاث الموضوع في وضع البناء",
+    "navigator.roomsettings.chat.bubbles.width.normal": "فقاعات دردشة عادية",
+    "navigator.roomsettings.chat.bubbles.width.thin": "فقاعات دردشة رفيعة",
+    "navigator.roomsettings.chat.bubbles.width.wide": "فقاعات دردشة عريضة",
+    "navigator.roomsettings.chat.flood.loose": "حماية دنيا من الإغراق",
+    "navigator.roomsettings.chat.flood.normal": "حماية عادية من الإغراق",
+    "navigator.roomsettings.chat.flood.strict": "حماية إضافية من الإغراق",
+    "navigator.roomsettings.chat.flood_sensitivity": "حساسية الإغراق",
+    "navigator.roomsettings.chat.mode.free.flow": "تدفق حر (تظهر فقاعات الدردشة في أي مكان)",
+    "navigator.roomsettings.chat.mode.line.by.line": "سطرًا بسطر",
+    "navigator.roomsettings.chat.speed.fast": "تمرير سريع للأعلى",
+    "navigator.roomsettings.chat.speed.normal": "تمرير عادي للأعلى",
+    "navigator.roomsettings.chat.speed.slow": "تمرير بطيء للأعلى",
     "navigator.roomsettings.moderation": "الإشراف",
     "navigator.roomsettings.remove_floor": "إزالة الأرضية",
     "navigator.roomsettings.remove_wallpaper": "إزالة ورق الجدران",
@@ -3373,6 +3392,7 @@
     "room.achievements.button.text": "الإنجازات",
     "room.chat.settings.title": "إعدادات الدردشة",
     "room.mute.button.text": "كتم الدردشة",
+    "room.zoom.indicator": "التكبير %zoom_level%",
 
     // ------------------------------------------------------------------------
     // selfdonation
@@ -3394,6 +3414,15 @@
     "selfdonation.section": "أدوات بيئة الاختبار:",
     "selfdonation.selected": "المحدد: %name%",
     "selfdonation.title": "أداة منح بيئة الاختبار",
+
+    // ------------------------------------------------------------------------
+    // settings
+    // ------------------------------------------------------------------------
+    "settings.privacy.everyone": "الجميع",
+    "settings.privacy.follow_description": "يمكن لأصدقائي متابعتي من غرفة إلى أخرى",
+    "settings.privacy.friend_requests_description": "يمكن لأعضاء هابو الآخرين إرسال طلب صداقة لي",
+    "settings.privacy.noone": "لا أحد",
+    "settings.privacy.online_status_description": "من يمكنه رؤية حالة اتصالك:",
 
     // ------------------------------------------------------------------------
     // shop
@@ -3711,14 +3740,26 @@
     "widget.furniture_label.settings.visibility": "من يمكنه رؤية هذا الملصق؟",
     "widget.furniture_label.settings.visibility.everyone": "الجميع",
     "widget.furniture_label.settings.visibility.wired": "المستخدمون الذين لديهم صلاحية فحص Wired",
+    "widget.memenu.back": "رجوع",
     "widget.memenu.collectibles": "المقتنيات",
     "widget.memenu.customize_nick": "لقب مخصص",
     "widget.memenu.dance.sixseven": "Six Seven",
     "widget.memenu.expression_67": "Six Seven",
     "widget.memenu.more": "المزيد...",
+    "widget.memenu.other.settings.title": "إعدادات أخرى",
+    "widget.memenu.settings": "الإعدادات",
+    "widget.memenu.settings.audio": "إعدادات الصوت",
+    "widget.memenu.settings.character": "إعدادات الشخصية",
+    "widget.memenu.settings.chat": "إعدادات الدردشة",
+    "widget.memenu.settings.other": "إعدادات أخرى",
+    "widget.memenu.settings.title": "الإعدادات",
+    "widget.memenu.settings.volume": "ضبط مستوى الصوت",
+    "widget.memenu.settings.volume.furni": "الأثاث",
     "widget.memenu.settings.volume.maximum": "أقصى مستوى صوت",
     "widget.memenu.settings.volume.mute": "كتم الصوت",
     "widget.memenu.settings.volume.soundboard": "لوحة الأصوات",
+    "widget.memenu.settings.volume.trax": "تراكس",
+    "widget.memenu.settings.volume.ui": "النظام",
     "widget.placeholder.message": "قريبًا!",
     "widget.placeholder.title": "هذه الميزة غير متاحة بعد!",
     "widget.room.chat.clear_history": "مسح السجل",

@@ -1,5 +1,5 @@
 {
-    // UITexts - Nederlands (nl). 3867 keys, in the same order in every UITexts_*.jsonc file:
+    // UITexts - Nederlands (nl). 4336 keys, in the same order in every UITexts_*.jsonc file:
     // grouped by area, alphabetical inside each area. Keep placeholders (%...%, $(...), {0}, \n, HTML) as they are.
 
     // ------------------------------------------------------------------------
@@ -527,6 +527,7 @@
     // ------------------------------------------------------------------------
     // generic
     // ------------------------------------------------------------------------
+    "generic.back": "Terug",
     "generic.clear": "Wissen",
     "generic.close": "Sluiten",
     "generic.compact": "Compact",
@@ -535,6 +536,7 @@
     "generic.edit": "Bewerken",
     "generic.free": "Gratis",
     "generic.help": "Help",
+    "generic.large": "Groot",
     "generic.maximize": "Maximaliseren",
     "generic.next": "Volgende",
     "generic.password": "Wachtwoord",
@@ -1346,16 +1348,21 @@
     // ------------------------------------------------------------------------
     // memenu
     // ------------------------------------------------------------------------
+    "memenu.settings.chat.prefer.old.chat": "Liever de oude chat",
+    "memenu.settings.other.avatar.clickthrough": "Door avatars heen klikken",
     "memenu.settings.other.catalog.grid.density": "Grootte van winkelartikelen",
     "memenu.settings.other.catalog.show.prices": "Prijzen tonen bij winkelartikelen",
+    "memenu.settings.other.disable.room.camera.follow": "Niet focussen op mijn eigen avatar",
     "memenu.settings.other.disable.wired.whisper": "Wired-fluisterberichten verbergen",
     "memenu.settings.other.enable.chat.window": "Chatvenster inschakelen",
     "memenu.settings.other.friend.online.notification": "Meldingen als vrienden online komen",
     "memenu.settings.other.friend.online.notification.0": "Iedereen",
     "memenu.settings.other.friend.online.notification.1": "Gebruikers in mijn relatiestatus",
     "memenu.settings.other.friend.online.notification.2": "Niemand",
+    "memenu.settings.other.ignore.room.invites": "Kameruitnodigingen negeren",
     "memenu.settings.other.keyboard.movement": "Bewegen met de pijltjestoetsen",
     "memenu.settings.other.place.multiple.objects": "Meerdere catalogusitems plaatsen",
+    "memenu.settings.other.room.wheel.zoom": "Inzoomen op de kamer met het muiswiel",
     "memenu.settings.other.skip.purchase.confirmation": "Aankoopbevestiging catalogus overslaan",
     "memenu.settings.wordfilter": "Woordfilter",
     "memenu.settings.wordfilter.add": "Toevoegen",
@@ -1474,6 +1481,18 @@
     "navigator.resize": "Navigatorgrootte wijzigen",
     "navigator.room.popup.room.info": "Kamerinfo",
     "navigator.roomsettings.allow_underpass": "Lopen onder meubels toestaan die in bouwmodus zijn geplaatst",
+    "navigator.roomsettings.chat.bubbles.width.normal": "Normale chatwolkjes",
+    "navigator.roomsettings.chat.bubbles.width.thin": "Dunne chatwolkjes",
+    "navigator.roomsettings.chat.bubbles.width.wide": "Brede chatwolkjes",
+    "navigator.roomsettings.chat.flood.loose": "Minimale floodbescherming",
+    "navigator.roomsettings.chat.flood.normal": "Standaard floodbescherming",
+    "navigator.roomsettings.chat.flood.strict": "Extra floodbescherming",
+    "navigator.roomsettings.chat.flood_sensitivity": "Floodgevoeligheid",
+    "navigator.roomsettings.chat.mode.free.flow": "Vrije stroom (chatwolkjes verschijnen overal)",
+    "navigator.roomsettings.chat.mode.line.by.line": "Regel voor regel",
+    "navigator.roomsettings.chat.speed.fast": "Snel omhoog scrollen",
+    "navigator.roomsettings.chat.speed.normal": "Normaal omhoog scrollen",
+    "navigator.roomsettings.chat.speed.slow": "Langzaam omhoog scrollen",
     "navigator.roomsettings.moderation": "Moderatie",
     "navigator.roomsettings.remove_floor": "Vloer verwijderen",
     "navigator.roomsettings.remove_wallpaper": "Behang verwijderen",
@@ -3373,6 +3392,7 @@
     "room.achievements.button.text": "Prestaties",
     "room.chat.settings.title": "Chatinstellingen",
     "room.mute.button.text": "Chat dempen",
+    "room.zoom.indicator": "Zoom %zoom_level%",
 
     // ------------------------------------------------------------------------
     // selfdonation
@@ -3394,6 +3414,15 @@
     "selfdonation.section": "Sandbox-tools:",
     "selfdonation.selected": "Geselecteerd: %name%",
     "selfdonation.title": "Sandbox-geeftool",
+
+    // ------------------------------------------------------------------------
+    // settings
+    // ------------------------------------------------------------------------
+    "settings.privacy.everyone": "Iedereen",
+    "settings.privacy.follow_description": "Mijn vrienden kunnen me van kamer naar kamer volgen",
+    "settings.privacy.friend_requests_description": "Andere Habbo's kunnen me een vriendschapsverzoek sturen",
+    "settings.privacy.noone": "Niemand",
+    "settings.privacy.online_status_description": "Wie kan je online status zien:",
 
     // ------------------------------------------------------------------------
     // shop
@@ -3711,14 +3740,26 @@
     "widget.furniture_label.settings.visibility": "Wie kan dit label zien?",
     "widget.furniture_label.settings.visibility.everyone": "Iedereen",
     "widget.furniture_label.settings.visibility.wired": "Gebruikers met Wired-inspectierechten",
+    "widget.memenu.back": "Terug",
     "widget.memenu.collectibles": "Verzamelobjecten",
     "widget.memenu.customize_nick": "Eigen bijnaam",
     "widget.memenu.dance.sixseven": "Six Seven",
     "widget.memenu.expression_67": "Six Seven",
     "widget.memenu.more": "Meer...",
+    "widget.memenu.other.settings.title": "Andere instellingen",
+    "widget.memenu.settings": "Instellingen",
+    "widget.memenu.settings.audio": "Geluidsinstellingen",
+    "widget.memenu.settings.character": "Avatarinstellingen",
+    "widget.memenu.settings.chat": "Chatinstellingen",
+    "widget.memenu.settings.other": "Andere instellingen",
+    "widget.memenu.settings.title": "Instellingen",
+    "widget.memenu.settings.volume": "Pas het volume aan",
+    "widget.memenu.settings.volume.furni": "Meubi",
     "widget.memenu.settings.volume.maximum": "Maximaal volume",
     "widget.memenu.settings.volume.mute": "Dempen",
     "widget.memenu.settings.volume.soundboard": "Soundboard",
+    "widget.memenu.settings.volume.trax": "Trax",
+    "widget.memenu.settings.volume.ui": "Systeem",
     "widget.placeholder.message": "Binnenkort!",
     "widget.placeholder.title": "Deze functie is nog niet beschikbaar!",
     "widget.room.chat.clear_history": "geschiedenis wissen",
