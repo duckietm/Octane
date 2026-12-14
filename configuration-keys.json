@@ -148,6 +148,8 @@
         {"key":"furni.rotation.bounce.steps","comment":"Frames of the bounce when a furni is rotated.","value":8,"example":20,"runtime":true},
         {"key":"furni.rotation.bounce.height","comment":"Height of the furni rotation bounce, in tile heights.","value":0.0625,"runtime":true},
         {"key":"room.zoom.enabled","comment":"Room zoom scales the canvas; off: zoom buttons rescale the room geometry instead.","value":true,"runtime":true},
+        {"key":"room.zoom.fine_steps.enabled","comment":"Zoom in smaller steps (needs room.zoom.enabled); off: 50%, 100%, 200%, 400%.","value":false,"runtime":true},
+        {"key":"room.zoom.fine_steps","comment":"The zoom steps when fine steps are on, as scales (1 = 100%); 100% is always added.","value":[0.5,0.75,1,1.25,1.5,1.75,2,2.5,3,4],"runtime":true},
         {"key":"room.planes.direct","comment":"Draws walls and floors straight from their tiles instead of baked textures (WebGL2 only).","value":false,"runtime":true},
         {"key":"room.color.skip.transition","comment":"Room colour changes (dimmer, backgrounds) apply at once instead of fading over 1.5 s.","value":false,"runtime":true},
         {"key":"room.avatar.redraw.budget","comment":"In a crowd, the mouth and eye frames of avatars that stand still take turns instead of slowing the frame down; off: every avatar redraws at once, as before.","value":true,"runtime":true},
