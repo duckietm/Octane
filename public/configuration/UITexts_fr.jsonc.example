@@ -71,6 +71,7 @@
     // ------------------------------------------------------------------------
     // bot
     // ------------------------------------------------------------------------
+    "bot.skill.motto.configuration.title": "Modifier la devise",
     "bot.skill.name.configuration.new.motto": "Choisis une devise :",
 
     // ------------------------------------------------------------------------
@@ -178,11 +179,13 @@
     "catalog.admin.visible": "Visible",
     "catalog.alert.notenough.activitypoints.description.1001": "Tu n'as pas assez d'émeraudes.",
     "catalog.alert.notenough.activitypoints.title.1001": "Pas assez d'émeraudes",
+    "catalog.alert.notenough.currency": "monnaie",
     "catalog.alert.notenough.emeralds.description": "Tu n'as pas assez d'Émeraudes pour acheter cet objet de collection.",
     "catalog.alert.notenough.emeralds.title": "Pas assez d'Émeraudes",
     "catalog.bc.logo.hint": "Logo — définissez l'image de titre dans Gestion",
     "catalog.bc.member.full": "Membre complet",
     "catalog.bc.member.trial": "Essai gratuit",
+    "catalog.collectibles.link": "Objets de collection",
     "catalog.gift_wrapping.gift_sent": "Terminé !",
     "catalog.layout.info.empty": "Des informations seront bientôt disponibles ici.",
     "catalog.layout.unavailable.description": "Cette page n'est pas encore prise en charge par ce client.",
@@ -478,6 +481,15 @@
     "friendbar.scroll.right": "Amis suivants",
 
     // ------------------------------------------------------------------------
+    // furni
+    // ------------------------------------------------------------------------
+    "furni.teleport.relink.current": "relié actuellement",
+    "furni.teleport.relink.failed": "Ces téléporteurs n'ont pas pu être reliés.",
+    "furni.teleport.relink.info": "Choisis le téléporteur vers lequel celui-ci doit mener. Les deux perdent leur ancien partenaire.",
+    "furni.teleport.relink.none": "Tu n'as pas d'autre téléporteur dans cette salle.",
+    "furni.teleport.relink.title": "Relier le téléporteur",
+
+    // ------------------------------------------------------------------------
     // furniture
     // ------------------------------------------------------------------------
     "furniture.recolor.apply": "Appliquer",
@@ -543,6 +555,7 @@
     "generic.previous": "Précédent",
     "generic.refresh": "Actualiser",
     "generic.retry": "Réessayer",
+    "generic.save": "Enregistrer",
     "generic.standard": "Standard",
 
     // ------------------------------------------------------------------------
@@ -1224,9 +1237,12 @@
     "infostand.button.label_settings": "Réglages",
     "infostand.button.pass_hand_item": "Passer l'objet",
     "infostand.button.recolor": "Recolorer",
+    "infostand.button.relink_teleport": "Relier le téléporteur",
     "infostand.button.remove_landscape": "Supprimer le paysage",
+    "infostand.button.rename_pet": "Renommer",
     "infostand.button.replenish_respect": "Acheter plus de respects",
     "infostand.button.wired_inspect": "Inspecter",
+    "infostand.collectibles.title": "Objets de collection",
     "infostand.copy.tooltip": "Clique pour copier",
     "infostand.custom_values.unsaved": "Pas encore enregistré : clique sur Enregistrer pour garder la modification.",
     "infostand.plant.dead": "Ta plante est morte",
@@ -1291,12 +1307,34 @@
     "inventory.furni.tab.furni": "Mobis",
     "inventory.furni.trading.is_not_tradable": "Ne peut pas être échangé",
     "inventory.furni.trading.is_tradable": "%amount% peuvent être échangés",
+    "inventory.furni_by_room.empty.desc": "Tous tes meubles sont dans ton inventaire.",
+    "inventory.furni_by_room.empty.title": "Aucun meuble dans les salles",
+    "inventory.furni_by_room.error.disabled": "Récupérer des meubles dans une salle est impossible pour le moment.",
+    "inventory.furni_by_room.error.failed": "Tes meubles n'ont pas pu être récupérés dans cette salle.",
+    "inventory.furni_by_room.error.nothing": "Aucun de tes meubles ne se trouve plus dans cette salle.",
+    "inventory.furni_by_room.pickup": "Récupérer",
+    "inventory.furni_by_room.title": "Meubles par salle",
+    "inventory.furni_by_room.visit": "Visiter",
     "inventory.marketplace.confirm_offer.info.emeralds": "Tu vends %furniname%. Si quelqu'un achète cette offre, tu recevras : %price% Émeraude(s).",
     "inventory.marketplace.confirm_offer.info.multiple": "Veux-tu vendre %count% x %furniname% pour %price% crédits chacun ?",
     "inventory.marketplace.currency.emeralds": "Émeraudes",
     "inventory.marketplace.make_offer.copy_suggested_price": "Copier le prix suggéré",
     "inventory.marketplace.make_offer.lowest_price": "Prix actuel le plus bas : %price% crédits",
     "inventory.marketplace.make_offer.suggested_price": "Prix suggéré : %price% crédits",
+    "inventory.pets.locations.back": "Retour à l'inventaire",
+    "inventory.pets.locations.filter": "Salle",
+    "inventory.pets.locations.filter.all": "Toutes les salles",
+    "inventory.pets.locations.go": "Aller au familier",
+    "inventory.pets.locations.here": "Dans cette salle",
+    "inventory.pets.locations.none": "Aucun de tes familiers ne se trouve dans une salle.",
+    "inventory.pets.locations.show": "Familiers dans les salles (%count%)",
+    "inventory.pets.locations.title": "Familiers dans les salles",
+    "inventory.pets.retire.confirm": "Mettre %name% à la retraite ? Le familier part pour de bon.",
+    "inventory.pets.retire.error.credits": "Tu n'as pas assez de crédits pour mettre ce familier à la retraite.",
+    "inventory.pets.retire.error.disabled": "Mettre un familier à la retraite est impossible pour le moment.",
+    "inventory.pets.retire.error.failed": "Le familier n'a pas pu être mis à la retraite. Réessaie.",
+    "inventory.pets.retire.error.not_yours": "Seul un familier de ton inventaire peut être mis à la retraite.",
+    "inventory.pets.retire.title": "Mettre à la retraite",
     "inventory.prefixes.activate": "Activer",
     "inventory.prefixes.active": "Actif",
     "inventory.prefixes.deactivate": "Désactiver",
@@ -1358,6 +1396,21 @@
     "login.remember_me": "Se souvenir de moi",
     "login.title": "Se connecter",
     "login.username": "Quel est ton nom Habbo",
+
+    // ------------------------------------------------------------------------
+    // marketplace
+    // ------------------------------------------------------------------------
+    "marketplace.private.buy.error.credits": "Tu n'as pas assez de crédits pour l'acheter.",
+    "marketplace.private.buy.error.gone": "Cette offre n'est plus disponible.",
+    "marketplace.private.error.disabled": "Les offres privées sont impossibles pour le moment.",
+    "marketplace.private.error.failed": "L'offre n'a pas pu être créée. Réessaie.",
+    "marketplace.private.error.no_user": "Aucun joueur ne porte ce nom.",
+    "marketplace.private.error.not_allowed": "Tu ne peux faire une offre privée qu'à l'un de tes amis.",
+    "marketplace.private.error.not_sellable": "Cet objet ne peut pas être vendu sur la place du marché.",
+    "marketplace.private.error.price": "Ce prix n'est pas autorisé.",
+    "marketplace.private.time.hours": "%hours% h restantes",
+    "marketplace.private.time.minutes": "%minutes% min restantes",
+    "marketplace.private.title": "Offres privées",
 
     // ------------------------------------------------------------------------
     // memenu
@@ -1446,6 +1499,19 @@
     "modtools.window.no.room": "Entrez d'abord dans un appart",
 
     // ------------------------------------------------------------------------
+    // namechange
+    // ------------------------------------------------------------------------
+    "namechange.paid.button": "Changer de nom (%price% crédits)",
+    "namechange.paid.confirm": "Changer ton nom ? Tu choisiras le nouveau nom ensuite.",
+    "namechange.paid.cooldown": "Changer de nom dans %days% jours",
+    "namechange.paid.error.allowed": "Tu peux déjà changer de nom.",
+    "namechange.paid.error.cooldown": "Tu as changé de nom récemment. Patiente encore un peu.",
+    "namechange.paid.error.credits": "Tu n'as pas assez de crédits pour un changement de nom.",
+    "namechange.paid.error.disabled": "Les changements de nom ne peuvent pas être achetés pour le moment.",
+    "namechange.paid.error.failed": "Le changement de nom n'a pas pu être acheté. Tes crédits n'ont pas été débités.",
+    "namechange.paid.title": "Changer de nom",
+
+    // ------------------------------------------------------------------------
     // navigator
     // ------------------------------------------------------------------------
     "navigator.alert.need.to.be.vip": "Tu as besoin du Club pour entrer dans cet appart.",
@@ -1491,6 +1557,8 @@
     "navigator.flatcategory.global.TRADING": "Échanges",
     "navigator.flatcategory.global.nft_all_rooms": "Apparts NFT",
     "navigator.forward": "Suivant",
+    "navigator.friendsonly.text": "Seuls les amis du propriétaire peuvent entrer dans cette salle.",
+    "navigator.friendsonly.title": "Amis uniquement",
     "navigator.lifted.title": "Apparts à la une",
     "navigator.more.rooms": "Plus d'apparts",
     "navigator.resize": "Redimensionner le navigateur",
@@ -2126,6 +2194,7 @@
     "octane.handheld.buildtools.rotate.left": "Tourner à gauche",
     "octane.handheld.buildtools.rotate.right": "Tourner à droite",
     "octane.handheld.buildtools.title": "Outils de construction",
+    "octane.handheld.calendar.open": "Ouvrir",
     "octane.handheld.camera.clear": "Tout retirer",
     "octane.handheld.camera.effects": "Effets",
     "octane.handheld.camera.effects.hint": "Touche un effet pour l'appliquer à la photo.",
@@ -2606,6 +2675,7 @@
     "octane.inventory.pet_rarity": "Rareté de l'animal",
     "octane.inventory.pet_type": "Type d'animal",
     "octane.inventory.search_inventory": "Chercher dans l'inventaire",
+    "octane.inventory.sort": "Trier",
     "octane.inventory.you_can_keep_adding_items_to": "Tu peux continuer à ajouter des objets pour faire ce %trade_type_lower% plusieurs fois (max %auto_multiplier_max%x)",
 
     // ------------------------------------------------------------------------
@@ -2688,6 +2758,11 @@
     "octane.mod_tools.you_need_to_select_the_topic": "Choisis d'abord le sujet.",
 
     // ------------------------------------------------------------------------
+    // octane.name_change
+    // ------------------------------------------------------------------------
+    "octane.name_change.preview.message": "Salut !",
+
+    // ------------------------------------------------------------------------
     // octane.notification_center
     // ------------------------------------------------------------------------
     "octane.notification_center.copied": "Copié !",
@@ -2719,6 +2794,8 @@
     "octane.quests.task_id_copied_to_the_clipboard": "ID de la tâche copié dans le presse-papiers",
     "octane.quests.the_badge_code": "Le code du badge",
     "octane.quests.the_furni_name_items_base_item": "Le nom du mobi (items_base.item_name)",
+    "octane.quests.the_habbicon_id": "L'id du Habbicon",
+    "octane.quests.the_pet_figure": "<type> <race> <colour> [nom], par ex. 15 2 FFFFFF Cheval",
     "octane.quests.track_id_copied_to_the_clipboard": "ID du programme copié dans le presse-papiers",
     "octane.quests.up_to_reward_track_id_max": "Jusqu'à %reward_track_id_max_length% caractères",
     "octane.quests.up_to_reward_track_max_levels": "Jusqu'à %reward_track_max_levels% niveaux",
@@ -2765,6 +2842,7 @@
     "octane.room.close": "Fermer",
     "octane.room.complete_this_set_to_unlock_the": "Complète cette série pour débloquer la récompense.",
     "octane.room.edit_profile_background": "Modifier le fond du profil",
+    "octane.room.furni_area_menu": "Meubles ici",
     "octane.room.inspect": "Inspecter",
     "octane.room.no_configured_video_id": "Aucun ID de vidéo configuré",
     "octane.room.not_owned": "Non possédé",
@@ -3158,6 +3236,13 @@
     "octane.wired_tools.wired_usage": "Utilisation des wired",
 
     // ------------------------------------------------------------------------
+    // pet
+    // ------------------------------------------------------------------------
+    "pet.rename.error.not_yours": "Tu ne peux renommer que tes propres familiers.",
+    "pet.rename.new.name": "Choisis un nouveau nom :",
+    "pet.rename.title": "Renommer le familier",
+
+    // ------------------------------------------------------------------------
     // phone
     // ------------------------------------------------------------------------
     "phone.number.never.again.confirm.text": "Veux-tu ignorer cette offre définitivement ?",
@@ -3323,6 +3408,7 @@
     // ------------------------------------------------------------------------
     // recycler
     // ------------------------------------------------------------------------
+    "recycler.broken": "Le recycleur est hors service pour le moment.",
     "recycler.info.failed": "Le recyclage a échoué. Tes mobis sont toujours dans le recycleur.",
 
     // ------------------------------------------------------------------------
@@ -3755,8 +3841,10 @@
     "widget.chat.fontsize": "Taille du texte",
     "widget.chooser.btn.pickall": "ramasser les objets sélectionnés !",
     "widget.chooser.checkall": "Sélectionner les mobis",
+    "widget.color.hex": "Couleur hexadécimale",
     "widget.custom.height.move_down": "Descendre",
     "widget.custom.height.move_up": "Monter",
+    "widget.dimmer.keep_lights": "Ne pas modifier les lumières des meubles",
     "widget.furni.placeholder.message": "Bientôt disponible !",
     "widget.furni.placeholder.title": "Cette fonctionnalité n'est pas encore disponible !",
     "widget.furni.vimeo_viewer.title": "Écran Vimeo",
@@ -4132,6 +4220,11 @@
     "wiredfurni.params.link_speaker.speak_for": "Parler pour :",
     "wiredfurni.params.menu": "Menu",
     "wiredfurni.params.message_editor.add_placeholder": "Ajouter un espace réservé",
+    "wiredfurni.params.message_editor.align": "Aligner",
+    "wiredfurni.params.message_editor.color.tooltip": "Couleur du texte",
+    "wiredfurni.params.message_editor.open.tooltip": "Ouvrir l'éditeur de message",
+    "wiredfurni.params.message_editor.preview.title": "Aperçu :",
+    "wiredfurni.params.message_editor.title": "Éditeur de message",
     "wiredfurni.params.motto_contains": "La devise contient",
     "wiredfurni.params.move_as_group.mode.0": "Une case dans une direction",
     "wiredfurni.params.move_as_group.mode.1": "Selon un décalage X / Y",
@@ -4708,6 +4801,7 @@
     "wiredmenu.variable_management_detail.info.room_id": "ID de l'appart : %id%",
     "wiredmenu.variable_management_detail.info.room_name": "Appart #%id%",
     "wiredmenu.variable_management_detail.info.user_id": "ID de l'utilisateur : %id%",
+    "wiredmenu.variable_management_detail.notification.modification_failed": "Échec de la modification de la variable",
     "wiredmenu.variable_management_detail.title": "Gérer les variables utilisateur",
     "wiredmenu.variable_management_detail.title.context": "Gérer les variables de contexte",
     "wiredmenu.variable_management_detail.title.furni": "Gérer les variables mobi",
@@ -4730,6 +4824,7 @@
     "wiredmenu.variable_overview.context_notice": "Les variables de contexte n'existent que pendant l'exécution Wired en cours. Cet onglet montre leurs définitions, leurs textes associés et leurs capacités limitées à l'exécution, mais pas les valeurs en direct d'une pile en cours.",
     "wiredmenu.variable_overview.delete_all.desc": "Veux-tu vraiment vider cette variable ? Tous les utilisateurs et mobis qui la détiennent la perdront. Cette action est irréversible",
     "wiredmenu.variable_overview.delete_all.title": "Vider cette variable",
+    "wiredmenu.variable_overview.delete_all.tooltip": "Vider cette variable",
     "wiredmenu.variable_overview.element.context": "Contexte",
     "wiredmenu.variable_overview.element.furni": "Mobi",
     "wiredmenu.variable_overview.element.global": "Globale",
