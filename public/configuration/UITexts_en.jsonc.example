@@ -1428,6 +1428,7 @@
     // messenger
     // ------------------------------------------------------------------------
     "messenger.habbicon.failed": "The Habicon could not be sent. Please try again.",
+    "messenger.invite.failed": "Your room invite did not reach: %names%. They are offline or do not take invites.",
     "messenger.typing": "%FRIEND_NAME% is typing...",
 
     // ------------------------------------------------------------------------

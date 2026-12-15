@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 import { act, renderHook } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const { handlers, on } = vi.hoisted(() => {
     const handlers = new Map<unknown, (event: any) => void>();
@@ -43,8 +43,8 @@ vi.mock('../../api', async (importOriginal) => ({
     SendMessageComposer: () => {}
 }));
 
-import { FriendListUpdateEvent } from '@octane/renderer';
-import { useFriends } from './useFriends';
+import { FriendListUpdateEvent, MessageErrorEvent, NewFriendRequestEvent } from '@octane/renderer';
+import { FRIEND_REQUEST_ERROR_WINDOW_MS, useFriends } from './useFriends';
 
 const listUpdate = (added: number[], removed: number[]) => ({
     getParser: () => ({ categories: [], updatedFriends: [], addedFriends: added.map((id) => ({ id })), removedFriendIds: removed })
@@ -71,5 +71,46 @@ describe('useFriends sent requests', () => {
         act(() => handlers.get(FriendListUpdateEvent)(listUpdate([8], [])));
 
         expect(result.current.canRequestFriend(7)).toBe(false);
+    });
+
+    describe('a friend error', () => {
+        const error = (errorCode: number) => ({ getParser: () => ({ errorCode }) });
+        const incoming = (requestId: number, requesterUserId: number) => ({
+            getParser: () => ({ request: { requestId, requesterName: 'someone', figureString: '', requesterUserId } })
+        });
+
+        afterEach(() => vi.useRealTimers());
+
+        it('takes back the request it answers', () => {
+            const { result } = renderHook(() => useFriends());
+
+            act(() => void result.current.requestFriend(7, 'seven'));
+            act(() => handlers.get(MessageErrorEvent)(error(3)));
+
+            expect(result.current.canRequestFriend(7)).toBe(true);
+        });
+
+        it('leaves the request alone when it answers an accept sent after it', () => {
+            const { result } = renderHook(() => useFriends());
+
+            act(() => handlers.get(NewFriendRequestEvent)(incoming(50, 9)));
+            act(() => void result.current.requestFriend(7, 'seven'));
+            act(() => result.current.requestResponse(50, true));
+            act(() => handlers.get(MessageErrorEvent)(error(4)));
+
+            expect(result.current.canRequestFriend(7)).toBe(false);
+        });
+
+        it('leaves the request alone when it comes long after it', () => {
+            vi.useFakeTimers();
+
+            const { result } = renderHook(() => useFriends());
+
+            act(() => void result.current.requestFriend(7, 'seven'));
+            act(() => vi.advanceTimersByTime(FRIEND_REQUEST_ERROR_WINDOW_MS));
+            act(() => handlers.get(MessageErrorEvent)(error(1)));
+
+            expect(result.current.canRequestFriend(7)).toBe(false);
+        });
     });
 });

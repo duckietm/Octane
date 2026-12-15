@@ -1428,6 +1428,7 @@
     // messenger
     // ------------------------------------------------------------------------
     "messenger.habbicon.failed": "Habicon gönderilemedi. Lütfen tekrar dene.",
+    "messenger.invite.failed": "Oda davetin şu kişilere ulaşmadı: %names%. Çevrimdışılar veya davet kabul etmiyorlar.",
     "messenger.typing": "%FRIEND_NAME% yazıyor...",
 
     // ------------------------------------------------------------------------

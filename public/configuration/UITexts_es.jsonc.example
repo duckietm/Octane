@@ -1428,6 +1428,7 @@
     // messenger
     // ------------------------------------------------------------------------
     "messenger.habbicon.failed": "No se pudo enviar el Habicon. Inténtalo de nuevo.",
+    "messenger.invite.failed": "Tu invitación a la sala no llegó a: %names%. Están desconectados o no aceptan invitaciones.",
     "messenger.typing": "%FRIEND_NAME% está escribiendo...",
 
     // ------------------------------------------------------------------------

@@ -1428,6 +1428,7 @@
     // messenger
     // ------------------------------------------------------------------------
     "messenger.habbicon.failed": "Le Habicon n'a pas pu être envoyé. Réessaie.",
+    "messenger.invite.failed": "Ton invitation dans l'appart n'est pas arrivée à : %names%. Ils sont hors ligne ou n'acceptent pas les invitations.",
     "messenger.typing": "%FRIEND_NAME% est en train d'écrire...",
 
     // ------------------------------------------------------------------------

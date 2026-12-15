@@ -69,10 +69,11 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
         return !!ownUser.userItems.getValue(type);
     };
 
-    const attemptItemOffer = (count: number) => {
-        if (!groupItem) return;
+    // The stack to offer from is passed in by a double-click: the selection may still be another stack.
+    const attemptItemOffer = (count: number, target: GroupItem = groupItem) => {
+        if (!target) return;
 
-        const tradeItems = groupItem.getTradeItems(count);
+        const tradeItems = target.getTradeItems(count);
 
         if (!tradeItems || !tradeItems.length) return;
 
@@ -227,7 +228,13 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                                                 itemImage={item.iconUrl}
                                                 itemUniqueNumber={item.stuffData.uniqueNumber}
                                                 onClick={(event) => count && setGroupItem(item)}
-                                                onDoubleClick={(event) => attemptItemOffer(1)}
+                                                onDoubleClick={(event) => {
+                                                    // A stack with every item locked offers nothing, not the one selected before.
+                                                    if (!count) return;
+
+                                                    setGroupItem(item);
+                                                    attemptItemOffer(1, item);
+                                                }}
                                             >
                                                 {count > 0 && groupItem === item && (
                                                     <Button

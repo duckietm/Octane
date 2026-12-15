@@ -290,6 +290,9 @@ export const CatalogLayoutMarketplacePublicItemsView: FC<CatalogLayoutMarketplac
     });
 
     useMessageEvent<MarketplaceBuyOfferResultEvent>(MarketplaceBuyOfferResultEvent, (event) => {
+        // The private marketplace buys through the same packet: its result is not this page's to handle.
+        if (!isBuyingRef.current) return;
+
         const parser = event.getParser();
 
         releaseBuy();

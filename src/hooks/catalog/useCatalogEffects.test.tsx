@@ -5,7 +5,9 @@ import {
     LimitedEditionSoldOutEvent,
     ProductOfferEvent,
     PurchaseNotAllowedMessageEvent,
-    PurchaseOKMessageEvent
+    PurchaseOKMessageEvent,
+    RoomEngineObjectPlacedEvent,
+    RoomSessionEvent
 } from '@octane/renderer';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
@@ -13,6 +15,7 @@ import { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CatalogNode, CatalogType } from '../../api';
 import { mockEventDispatcher } from '../../octane-renderer.mock';
+import { useBuildersClubPlaceMoreStore } from './buildersClubPlaceMore';
 import { INITIAL_CATALOG_UI_STATE, useCatalogStore } from './catalogStore';
 import { useCatalogEffects } from './useCatalogEffects';
 import { catalogIndexKey, catalogPageKey } from './useCatalogQueries';
@@ -112,6 +115,30 @@ describe('useCatalogEffects', () => {
         client.setQueryData(catalogPageKey(CatalogType.NORMAL, 2), { page: null, frontPageItems: [], offerId: -1 });
         act(() => mockEventDispatcher.dispatchEvent(makeEvent(LimitedEditionSoldOutEvent, {})));
         expect(client.getQueryState(catalogPageKey(CatalogType.NORMAL, 2)).isInvalidated).toBe(true);
+    });
+
+    it('a drop of another placement is no purchase of the offer the catalogue dragged before', () => {
+        const resetPlacedOfferData = vi.fn();
+        useCatalogStore.setState({ objectMoverRequested: true, purchasableOffer: { offerId: 40 } as never, resetPlacedOfferData });
+        renderHook(() => useCatalogEffects(), { wrapper });
+
+        // An inventory furni (a positive id) took the cursor after the catalogue's -40.
+        act(() => mockEventDispatcher.dispatchEvent({ type: RoomEngineObjectPlacedEvent.PLACED, objectId: 9, placedInRoom: true } as never));
+
+        expect(resetPlacedOfferData).not.toHaveBeenCalled();
+        expect(useCatalogStore.getState().objectMoverRequested).toBe(false);
+        expect(useCatalogStore.getState().purchasableOffer).toBeNull();
+    });
+
+    it('leaving the room drops a catalogue drag and a pending place more', () => {
+        useCatalogStore.setState({ objectMoverRequested: true, purchasableOffer: { offerId: 40 } as never });
+        useBuildersClubPlaceMoreStore.getState().setPending({ offerId: 12, classId: 1, wall: false, extraParam: '' });
+        renderHook(() => useCatalogEffects(), { wrapper });
+
+        act(() => mockEventDispatcher.dispatchEvent({ type: RoomSessionEvent.ENDED } as never));
+
+        expect(useCatalogStore.getState().objectMoverRequested).toBe(false);
+        expect(useBuildersClubPlaceMoreStore.getState().pending).toBeNull();
     });
 
     it('a refused purchase takes back the furni a placement purchase put in the room', () => {

@@ -24,6 +24,7 @@ import {
     RoomEngineObjectPlacedEvent,
     RoomObjectVariable,
     RoomPreviewer,
+    RoomSessionEvent,
     Vector3d
 } from '@octane/renderer';
 import { useQueryClient } from '@tanstack/react-query';
@@ -55,7 +56,7 @@ import {
 } from '../../events';
 import { useConnectionState, useMessageEvent, useOctaneEvent, useUiEvent } from '../events';
 import { useNotificationActions } from '../notification';
-import { finishPlaceMore } from './buildersClubPlaceMore';
+import { finishPlaceMore, useBuildersClubPlaceMoreStore } from './buildersClubPlaceMore';
 import { DUMMY_PAGE_ID_FOR_OFFER_SEARCH, useCatalogStore } from './catalogStore';
 import { recolorablePlacementColor } from './recolorableColorStore';
 import { getNodesByOfferIdFromMap, RoomObjectCategory, resolveOfferPageId, restoreCatalogActivePath } from './useCatalog.helpers';
@@ -379,6 +380,14 @@ export const useCatalogEffects = (): void => {
 
     useUiEvent<CatalogPurchasedEvent>(CatalogPurchasedEvent.PURCHASE_SUCCESS, () => PlaySound(SoundNames.CREDITS));
 
+    // A furni still on the cursor when the room is left is not placed in the next room: a drop there belonged to
+    // another placement, yet bought the old offer or placed a Builders Club copy of it.
+    useOctaneEvent<RoomSessionEvent>(RoomSessionEvent.ENDED, () => {
+        useBuildersClubPlaceMoreStore.getState().setPending(null);
+
+        if (useCatalogStore.getState().objectMoverRequested) useCatalogStore.setState({ objectMoverRequested: false, purchasableOffer: null });
+    });
+
     useOctaneEvent<RoomEngineObjectPlacedEvent>(RoomEngineObjectPlacedEvent.PLACED, (event) => {
         const state = useCatalogStore.getState();
 
@@ -386,6 +395,14 @@ export const useCatalogEffects = (): void => {
         if (!state.objectMoverRequested && finishPlaceMore(event)) return;
 
         if (!state.objectMoverRequested || event.type !== RoomEngineObjectPlacedEvent.PLACED) return;
+
+        // Another placement (inventory, pet, bot, place more) took the cursor after the catalogue's: its drop is no
+        // purchase, and the catalogue's own drag was given up when it was replaced.
+        if (state.purchasableOffer && event.objectId !== -state.purchasableOffer.offerId) {
+            useCatalogStore.setState({ objectMoverRequested: false, purchasableOffer: null });
+
+            return;
+        }
 
         state.resetPlacedOfferData(true);
 

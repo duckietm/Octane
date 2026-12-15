@@ -1,9 +1,9 @@
 import { SelectClubGiftComposer } from '@octane/renderer';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SendMessageComposer } from '../../../../../../api';
 import { useClubGifts, usePurse } from '../../../../../../hooks';
-import { CatalogLayoutVipGiftsView } from './CatalogLayoutVipGiftsView';
+import { CatalogLayoutVipGiftsView, CLUB_GIFT_SELECT_TIMEOUT_MS } from './CatalogLayoutVipGiftsView';
 
 const textOverrides = vi.hoisted(() => new Map<string, string>());
 
@@ -173,5 +173,37 @@ describe('club gifts page', () => {
 
         expect(SendMessageComposer).not.toHaveBeenCalled();
         expect(document.querySelector('.octane-club-gift-confirm')).toBeNull();
+    });
+
+    it('sends one pick until the server answers with fresh gift info, or the wait runs out', () => {
+        vi.useFakeTimers();
+
+        try {
+            const pick = () => {
+                fireEvent.click(screen.getAllByRole('button', { name: 'catalog.club_gift.select' })[0]);
+                fireEvent.click(
+                    within(document.querySelector('.octane-club-gift-confirm') as HTMLElement).getByRole('button', { name: 'catalog.club_gift.select' })
+                );
+            };
+            const view = renderView();
+
+            pick();
+            pick();
+            expect(SendMessageComposer).toHaveBeenCalledTimes(1);
+
+            vi.mocked(useClubGifts).mockReturnValue({ data: clubGifts(1) } as any);
+            view.rerender(<CatalogLayoutVipGiftsView page={{ layoutCode: 'club_gifts' } as any} hideNavigation={() => undefined} />);
+            pick();
+            expect(SendMessageComposer).toHaveBeenCalledTimes(2);
+
+            pick();
+            expect(SendMessageComposer).toHaveBeenCalledTimes(2);
+
+            act(() => vi.advanceTimersByTime(CLUB_GIFT_SELECT_TIMEOUT_MS));
+            pick();
+            expect(SendMessageComposer).toHaveBeenCalledTimes(3);
+        } finally {
+            vi.useRealTimers();
+        }
     });
 });

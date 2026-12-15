@@ -1,10 +1,11 @@
-import { ClubOfferData, CreateLinkEvent, PurchaseFromCatalogComposer } from '@octane/renderer';
-import { FC, useCallback, useMemo, useRef, useState } from 'react';
+import { ClubOfferData, CreateLinkEvent, NotEnoughBalanceMessageEvent, PurchaseFromCatalogComposer } from '@octane/renderer';
+import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     CatalogPurchaseState,
     DispatchUiEvent,
     GetConfigurationValue,
     LocalizeText,
+    notEnoughBalanceAlert,
     OpenUrl,
     SanitizeHotelHtml,
     SendMessageComposer,
@@ -29,6 +30,7 @@ import {
     useCatalogUiState,
     useClubOffers,
     useGiftConfiguration,
+    useMessageEvent,
     useNotificationActions,
     usePurse,
     useUiEvent
@@ -36,6 +38,9 @@ import {
 import { CatalogClubPurchaseConfirmView } from './CatalogClubPurchaseConfirmView';
 import { CatalogLayoutProps } from './CatalogLayout.types';
 import { clubOffersWindowId, getClubMembershipSummary, groupClubOffers, isVipPurchaseLayout } from './clubPurchase.helpers';
+
+/** How long a purchase may wait for the server's answer before the buttons unlock again. */
+export const CLUB_PURCHASE_TIMEOUT_MS = 15_000;
 
 export const CatalogLayoutVipBuyView: FC<CatalogLayoutProps> = ({ page = null }) => {
     const [pendingOffer, setPendingOffer] = useState<ClubOfferData | null>(null);
@@ -56,32 +61,54 @@ export const CatalogLayoutVipBuyView: FC<CatalogLayoutProps> = ({ page = null })
     const offerGroups = useMemo(() => groupClubOffers(layoutCode, offers ?? []), [layoutCode, offers]);
     const membership = useMemo(() => getClubMembershipSummary(purse), [purse]);
 
-    const onCatalogEvent = useCallback((event: CatalogEvent) => {
-        if (!isPurchasingRef.current) return;
+    const purchaseTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-        switch (event.type) {
-            case CatalogPurchasedEvent.PURCHASE_SUCCESS:
-                isPurchasingRef.current = false;
-                setPurchaseWillBeGift(false);
-                setPurchaseState(CatalogPurchaseState.NONE);
-                setPendingOffer(null);
-                return;
-            // A refusal of any kind ends the purchase: "not allowed" and "sold out" used to leave it pending forever.
-            case CatalogPurchaseFailureEvent.PURCHASE_FAILED:
-            case CatalogPurchaseNotAllowedEvent.NOT_ALLOWED:
-            case CatalogPurchaseSoldOutEvent.SOLD_OUT:
-                isPurchasingRef.current = false;
-                setPurchaseWillBeGift(false);
-                setPurchaseState(CatalogPurchaseState.NONE);
-                setPendingOffer(null);
-                return;
-        }
+    const finishPurchase = useCallback(() => {
+        if (purchaseTimeoutRef.current) clearTimeout(purchaseTimeoutRef.current);
+
+        purchaseTimeoutRef.current = null;
+        isPurchasingRef.current = false;
+        setPurchaseWillBeGift(false);
+        setPurchaseState(CatalogPurchaseState.NONE);
+        setPendingOffer(null);
     }, []);
+
+    useEffect(
+        () => () => {
+            if (purchaseTimeoutRef.current) clearTimeout(purchaseTimeoutRef.current);
+        },
+        []
+    );
+
+    // Success and a refusal of any kind end the purchase: "not allowed" and "sold out" used to leave it pending forever.
+    const onCatalogEvent = useCallback(
+        (_event: CatalogEvent) => {
+            if (!isPurchasingRef.current) return;
+
+            finishPurchase();
+        },
+        [finishPurchase]
+    );
 
     useUiEvent(CatalogPurchasedEvent.PURCHASE_SUCCESS, onCatalogEvent);
     useUiEvent(CatalogPurchaseFailureEvent.PURCHASE_FAILED, onCatalogEvent);
     useUiEvent(CatalogPurchaseNotAllowedEvent.NOT_ALLOWED, onCatalogEvent);
     useUiEvent(CatalogPurchaseSoldOutEvent.SOLD_OUT, onCatalogEvent);
+
+    // A server that refuses for balance answers with NotEnoughBalance only: end the purchase and say which currency is short.
+    useMessageEvent<NotEnoughBalanceMessageEvent>(NotEnoughBalanceMessageEvent, (event) => {
+        if (!isPurchasingRef.current) return;
+
+        const parser = event.getParser();
+
+        finishPurchase();
+
+        if (!parser) return;
+
+        const { title, message } = notEnoughBalanceAlert(parser);
+
+        simpleAlert?.(message, null, null, null, title);
+    });
 
     const getOfferText = useCallback(
         (offer: ClubOfferData) => {
@@ -218,9 +245,13 @@ export const CatalogLayoutVipBuyView: FC<CatalogLayoutProps> = ({ page = null })
             setPurchaseWillBeGift(false);
             setPendingOffer(offer);
             setPurchaseState(CatalogPurchaseState.PURCHASE);
+            if (purchaseTimeoutRef.current) clearTimeout(purchaseTimeoutRef.current);
+            purchaseTimeoutRef.current = setTimeout(() => {
+                if (isPurchasingRef.current) finishPurchase();
+            }, CLUB_PURCHASE_TIMEOUT_MS);
             SendMessageComposer(new PurchaseFromCatalogComposer(pageData.pageId, offer.offerId, null, 1));
         },
-        [pageData, showInsufficientBalanceAlert]
+        [finishPurchase, pageData, showInsufficientBalanceAlert]
     );
 
     const startPurchase = useCallback(

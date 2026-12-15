@@ -55,9 +55,32 @@ export const unlockAllGroups = (groupItems: GroupItem[]): GroupItem[] =>
         return copy;
     });
 
+/**
+ * Locks the items of the own offer and unlocks those the trade locked before and no longer offers. Every changed
+ * group is a copy, as at the other lock sites, and a lock the trade did not set (the recycler's) is kept.
+ */
+export const lockTradeOfferedItems = (groupItems: GroupItem[], tradeRefs: readonly number[], previousTradeRefs: ReadonlySet<number>): GroupItem[] => {
+    let changed = false;
+
+    const next = groupItems.map((groupItem) => {
+        const keptRefs = groupItem.items.filter((item) => item.locked && !previousTradeRefs.has(item.ref)).map((item) => item.ref);
+        const copy = groupItem.clone();
+
+        if (!copy.lockItemIds([...tradeRefs, ...keptRefs])) return groupItem;
+
+        changed = true;
+
+        return copy;
+    });
+
+    return changed ? next : groupItems;
+};
+
 const useInventoryTradeState = () => {
     const [ownUser, setOwnUser] = useState<TradeUserData>(null);
     const ownUserRef = useRef<TradeUserData>(null);
+    // The refs the own offer locked last, so a later offer unlocks only what it no longer holds.
+    const tradeLockedRefsRef = useRef<ReadonlySet<number>>(new Set());
     ownUserRef.current = ownUser;
     const [otherUser, setOtherUser] = useState<TradeUserData>(null);
     const [tradeState, setTradeState] = useState(TradeState.TRADING_STATE_READY);
@@ -99,7 +122,10 @@ const useInventoryTradeState = () => {
         SendMessageComposer(new TradingListItemRemoveComposer(item.id));
     };
 
-    const unlockOfferedItems = () => setGroupItems(unlockAllGroups);
+    const unlockOfferedItems = () => {
+        tradeLockedRefsRef.current = new Set();
+        setGroupItems(unlockAllGroups);
+    };
 
     const stopTrading = () => {
         if (!isTrading) return;
@@ -219,13 +245,10 @@ const useInventoryTradeState = () => {
             }
         }
 
-        setGroupItems((prevValue) => {
-            const newValue = [...prevValue];
+        const previousTradeRefs = tradeLockedRefsRef.current;
 
-            for (const groupItem of newValue) groupItem.lockItemIds(tradeIds);
-
-            return newValue;
-        });
+        tradeLockedRefsRef.current = new Set(tradeIds);
+        setGroupItems((prevValue) => lockTradeOfferedItems(prevValue, tradeIds, previousTradeRefs));
 
         setOtherUser((prevValue) => {
             if (!prevValue) return prevValue;

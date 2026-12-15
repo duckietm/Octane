@@ -1428,6 +1428,7 @@
     // messenger
     // ------------------------------------------------------------------------
     "messenger.habbicon.failed": "De Habicon kon niet worden verzonden. Probeer het opnieuw.",
+    "messenger.invite.failed": "Je kameruitnodiging is niet aangekomen bij: %names%. Ze zijn offline of nemen geen uitnodigingen aan.",
     "messenger.typing": "%FRIEND_NAME% is aan het typen...",
 
     // ------------------------------------------------------------------------
