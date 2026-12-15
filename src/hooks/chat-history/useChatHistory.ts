@@ -1,7 +1,15 @@
 import { GetGuestRoomResultEvent, NewConsoleMessageEvent, RoomInviteEvent, RoomSessionEvent } from '@octane/renderer';
 import { useMemo, useState } from 'react';
 import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
-import { ChatEntryType, ChatHistoryCurrentDate, GetConfigurationValue, IChatEntry, IRoomHistoryEntry, MessengerHistoryCurrentDate } from '../../api';
+import {
+    ChatEntryType,
+    ChatHistoryCurrentDate,
+    GetConfigurationValue,
+    GetRoomSession,
+    IChatEntry,
+    IRoomHistoryEntry,
+    MessengerHistoryCurrentDate
+} from '../../api';
 import { useMessageEvent, useOctaneEvent } from '../events';
 import { discardAccountLocalStorage, useAccountLocalStorage } from '../useLocalStorage';
 
@@ -121,8 +129,14 @@ const useChatHistoryState = () => {
 
         const parser = event.getParser();
 
-        if (roomHistory.length) {
-            if (roomHistory[roomHistory.length - 1].id === parser.data.roomId) return;
+        // Only the entry of the room the player is in: a room-link furni or a forward asks for another room's info,
+        // which the server answers as an entry too, and filed the next chat under that room.
+        if (!parser.roomEnter || parser.data.roomId !== GetRoomSession()?.roomId) return;
+
+        if (roomHistory.length && roomHistory[roomHistory.length - 1].id === parser.data.roomId) {
+            // Back in the same room: no new divider, and the marker is used up (it stayed on for the next room info).
+            setNeedsRoomInsert(false);
+            return;
         }
 
         addChatEntry({

@@ -49,6 +49,8 @@ import { TradingListAddItemComposer } from '@octane/renderer';
 import { InventoryTradeView } from './InventoryTradeView';
 
 const stack = (id: number, unlocked: number) => ({
+    type: id,
+    isGroupable: true,
     name: `stack ${id}`,
     iconUrl: '',
     stuffData: { uniqueNumber: 0 },
@@ -87,5 +89,22 @@ describe('trade window inventory grid', () => {
         expect(h.sent).toHaveLength(1);
         expect(h.sent[0]).toBeInstanceOf(TradingListAddItemComposer);
         expect((h.sent[0] as { args: unknown[] }).args).toEqual([20]);
+    });
+
+    // An offer hands the grid new copies of the changed stacks: the selection kept the old copy and lost its highlight.
+    it('keeps the selected stack selected when the list hands over a new copy of it', () => {
+        h.groups = [stack(10, 2), stack(20, 1)];
+
+        const { container, rerender } = render(<InventoryTradeView cancelTrade={vi.fn()} />);
+
+        act(() => fireEvent.click(container.querySelectorAll('.layout-grid-item')[1]));
+
+        h.groups = [stack(10, 2), stack(20, 1)];
+        rerender(<InventoryTradeView cancelTrade={vi.fn()} />);
+
+        const tiles = container.querySelectorAll('.layout-grid-item');
+
+        expect(tiles[1].className).toContain('active');
+        expect(tiles[0].className).not.toContain('active');
     });
 });

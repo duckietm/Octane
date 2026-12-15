@@ -277,12 +277,6 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
         setSelectedColorIndex(legacyColors.length ? 0 : -1);
     }, [legacyColors]);
 
-    useEffect(() => {
-        if (approvalPending) return;
-
-        setApprovalResult(-1);
-    }, [approvalPending, petName]);
-
     if (!currentOffer) return null;
 
     const controlsDisabled = approvalPending || purchasePending;
@@ -402,7 +396,12 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
                                     placeholder={LocalizeText('widgets.petpackage.name.title')}
                                     type="text"
                                     value={petName}
-                                    onChange={(event) => setPetName(event.target.value)}
+                                    onChange={(event) => {
+                                        // A new name drops the old verdict; the answer itself stays (an effect on the
+                                        // pending flag cleared it the moment it arrived).
+                                        setPetName(event.target.value);
+                                        setApprovalResult(-1);
+                                    }}
                                 />
                                 {approvalResult === 0 && <FaCheck className="octane-catalog-pet-name-status text-success" />}
                                 {approvalResult > 0 && <FaTimes className="octane-catalog-pet-name-status text-danger" />}

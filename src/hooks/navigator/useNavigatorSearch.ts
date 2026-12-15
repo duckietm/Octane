@@ -10,11 +10,17 @@ const MY_ROOMS_TAB_CODE = 'myworld_view';
 const SERVER_MAX_QUERY_LENGTH = 64;
 
 /**
+ * The tab a reply comes back under: the server answers "query" ("Show more" under a text search) and "groups" as the
+ * hotel tab, so those replies were dropped and the expanded list never showed.
+ */
+const replyCodeOf = (tabCode: string): string => (tabCode === 'query' || tabCode === 'groups' ? 'hotel_view' : tabCode);
+
+/**
  * Whether a search reply answers the search on screen: same tab and same filter. Only the tab was compared, so while
  * typing a reply for an older filter (or a poll sent before the change) could replace the newer results.
  */
 export const isReplyForSearch = (code: string, data: string, tabCode: string, filter: string): boolean => {
-    if (!tabCode || code !== tabCode) return false;
+    if (!tabCode || code !== replyCodeOf(tabCode)) return false;
 
     const expected = (filter ?? '').slice(0, SERVER_MAX_QUERY_LENGTH);
 

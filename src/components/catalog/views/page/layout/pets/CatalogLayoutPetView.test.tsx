@@ -91,7 +91,7 @@ vi.mock('../../../../../../hooks', () => ({
 
 vi.mock('../../../../../../events', () => ({
     CatalogPurchasedEvent: { PURCHASE_SUCCESS: 'purchase-success' },
-    CatalogPurchaseFailureEvent: { PURCHASE_FAILED: 'purchase-failed' },
+    CatalogPurchaseFailureEvent: Object.assign(class CatalogPurchaseFailureEvent {}, { PURCHASE_FAILED: 'purchase-failed' }),
     CatalogPurchaseNotAllowedEvent: { NOT_ALLOWED: 'purchase-not-allowed' },
     CatalogPurchaseSoldOutEvent: { SOLD_OUT: 'purchase-sold-out' }
 }));
@@ -301,6 +301,25 @@ describe('pet catalog layout', () => {
         uiEventHandlers.get('purchase-success')?.();
 
         await waitFor(() => expect(screen.getByRole('textbox')).toBeEnabled());
+    });
+
+    // An effect on the pending flag reset the answer in the same commit it arrived in: the error never showed.
+    it('keeps a refused name on screen until the name is edited', async () => {
+        const currentOffer = offer(8);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as any);
+        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(8, 10)] } } as any);
+
+        const { container } = render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as any} hideNavigation={() => undefined} />);
+
+        fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Bad' } });
+        fireEvent.click(screen.getByRole('button', { name: 'catalog.purchase_confirmation.buy' }));
+        act(() => approveNameHandler?.({ getParser: () => ({ result: 1 }) }));
+
+        await waitFor(() => expect(container.querySelector('.octane-catalog-pet-name-error')).not.toBeNull());
+
+        fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Better' } });
+
+        expect(container.querySelector('.octane-catalog-pet-name-error')).toBeNull();
     });
 
     it('ends the purchase and says so when the server finds the balance too low', async () => {

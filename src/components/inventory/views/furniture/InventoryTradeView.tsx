@@ -5,6 +5,7 @@ import {
     FurniCategory,
     GetConfigurationValue,
     GroupItem,
+    getGroupItemKey,
     getGuildFurniType,
     getTradeOfferSummary,
     IFurnitureItem,
@@ -140,6 +141,18 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
     useEffect(() => {
         setQuantity(1);
     }, [groupItem]);
+
+    // An offer replaces the changed groups with new copies: the selection kept the old copy, lost its highlight and
+    // offered items that were already in the trade.
+    useEffect(() => {
+        setGroupItem((prevValue) => {
+            if (!prevValue) return prevValue;
+
+            const key = getGroupItemKey(prevValue);
+
+            return groupItems.find((group) => getGroupItemKey(group) === key) ?? null;
+        });
+    }, [groupItems]);
 
     useEffect(() => {
         if (tradeState !== TradeState.TRADING_STATE_COUNTDOWN) return;

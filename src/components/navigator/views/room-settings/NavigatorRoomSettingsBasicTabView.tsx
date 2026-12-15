@@ -17,7 +17,7 @@ import { BaseButton } from '../../../../common/BaseButton';
 import { Checkbox } from '../../../../common/Checkbox';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Select } from '../../../../common/Select';
-import { useMessageEvent, useNavigatorData, useNotificationActions, useSoundboard } from '../../../../hooks';
+import { useActiveRoomSessionSnapshot, useMessageEvent, useNavigatorData, useNotificationActions, useSoundboard } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldRoomSettingsBasicView, RoomDeleteConfirm } from './HandheldRoomSettingsTabs';
 import { NavigatorRoomSettingsFieldErrorView } from './NavigatorRoomSettingsFieldErrorView';
@@ -49,6 +49,10 @@ export const NavigatorRoomSettingsBasicTabView: FC<NavigatorRoomSettingsTabViewP
         setRoomMode: setSoundboardRoomMode
     } = useSoundboard('roomMode', 'requestedRoomMode', 'setRoomMode');
     const isHandheld = useIsHandheld();
+    const activeRoom = useActiveRoomSessionSnapshot();
+    // The YouTube switch and the soundboard mode name no room: the server applies them to the room the player is in,
+    // so they are only shown in the settings of that room (from another room's settings they changed this one).
+    const inThisRoom = !!roomData && activeRoom?.roomId === roomData.roomId;
 
     useMessageEvent<YouTubeRoomSettingsEvent>(YouTubeRoomSettingsEvent, (event) => {
         setYoutubeEnabled(event.getParser().youtubeEnabled);
@@ -145,6 +149,7 @@ export const NavigatorRoomSettingsBasicTabView: FC<NavigatorRoomSettingsTabViewP
                 errors={errors}
                 getDeleteConfirm={getDeleteConfirm}
                 handleChange={handleChange}
+                inThisRoom={inThisRoom}
                 maxVisitors={GetMaxVisitorsList ?? []}
                 nameMaxLength={ROOM_NAME_MAX_LENGTH}
                 nameTooShort={roomName.length < ROOM_NAME_MIN_LENGTH}
@@ -299,27 +304,31 @@ export const NavigatorRoomSettingsBasicTabView: FC<NavigatorRoomSettingsTabViewP
                     <Checkbox checked={roomData.allowUnderpass} onCheckedChange={(nextChecked) => handleChange('allow_underpass', nextChecked)} />
                     <Text>{LocalizeText('navigator.roomsettings.allow_underpass')}</Text>
                 </Flex>
-                <Flex alignItems="center" gap={1}>
-                    <Checkbox
-                        aria-label={LocalizeText('widget.room.youtube.shared')}
-                        checked={youtubeEnabled}
-                        onCheckedChange={(nextChecked) => toggleYouTube(nextChecked)}
-                    />
-                    <Text>{LocalizeText('widget.room.youtube.shared')}</Text>
-                </Flex>
-                <Column gap={1}>
-                    <Text bold>{LocalizeText('soundboard.room.allow')}</Text>
-                    <Select
-                        aria-label={LocalizeText('soundboard.room.allow')}
-                        className="form-select form-select-sm"
-                        value={requestedSoundboardRoomMode ?? soundboardRoomMode}
-                        onChange={(event) => setSoundboardRoomMode(Number(event.target.value))}
-                    >
-                        <option value="0">{LocalizeText('soundboard.room.mode.off')}</option>
-                        <option value="1">{LocalizeText('soundboard.room.mode.everyone')}</option>
-                        <option value="2">{LocalizeText('soundboard.room.mode.rights')}</option>
-                    </Select>
-                </Column>
+                {inThisRoom && (
+                    <Flex alignItems="center" gap={1}>
+                        <Checkbox
+                            aria-label={LocalizeText('widget.room.youtube.shared')}
+                            checked={youtubeEnabled}
+                            onCheckedChange={(nextChecked) => toggleYouTube(nextChecked)}
+                        />
+                        <Text>{LocalizeText('widget.room.youtube.shared')}</Text>
+                    </Flex>
+                )}
+                {inThisRoom && (
+                    <Column gap={1}>
+                        <Text bold>{LocalizeText('soundboard.room.allow')}</Text>
+                        <Select
+                            aria-label={LocalizeText('soundboard.room.allow')}
+                            className="form-select form-select-sm"
+                            value={requestedSoundboardRoomMode ?? soundboardRoomMode}
+                            onChange={(event) => setSoundboardRoomMode(Number(event.target.value))}
+                        >
+                            <option value="0">{LocalizeText('soundboard.room.mode.off')}</option>
+                            <option value="1">{LocalizeText('soundboard.room.mode.everyone')}</option>
+                            <option value="2">{LocalizeText('soundboard.room.mode.rights')}</option>
+                        </Select>
+                    </Column>
+                )}
                 <Flex
                     pointer
                     alignItems="center"

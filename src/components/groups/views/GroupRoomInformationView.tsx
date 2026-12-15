@@ -8,7 +8,16 @@ import {
     RoomEntryInfoMessageEvent
 } from '@octane/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
-import { GetGroupInformation, GetGroupManager, GroupMembershipType, GroupType, LocalizeText, SendMessageComposer, TryJoinGroup } from '../../../api';
+import {
+    GetGroupInformation,
+    GetGroupManager,
+    GetRoomSession,
+    GroupMembershipType,
+    GroupType,
+    LocalizeText,
+    SendMessageComposer,
+    TryJoinGroup
+} from '../../../api';
 import groupBaseIcon from '../../../assets/images/groups/swf/group_base_icon.png';
 import { Button, Flex, LayoutBadgeImageView, Text } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
@@ -80,8 +89,9 @@ export const GroupRoomInformationView: FC<{}> = (props) => {
     useMessageEvent<GetGuestRoomResultEvent>(GetGuestRoomResultEvent, (event) => {
         const parser = event.getParser();
 
-        // A room info refresh is not an entry: the group was looked up again at each refresh.
-        if (!parser.roomEnter || !isFirstRoomEnter(parser.data.roomId)) return;
+        // A room info refresh is not an entry: the group was looked up again at each refresh. Another room's info (a
+        // room-link furni, a forward) is answered as an entry too, and showed that room's group here.
+        if (!parser.roomEnter || parser.data.roomId !== GetRoomSession()?.roomId || !isFirstRoomEnter(parser.data.roomId)) return;
 
         if (parser.data.habboGroupId > 0) {
             setRequestedGroupId(parser.data.habboGroupId);

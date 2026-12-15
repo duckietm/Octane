@@ -23,6 +23,7 @@ export const NavigatorDoorStateView: FC<{}> = (props) => {
 
     const onClose = () => {
         if (snapshot.state === DoorStateType.STATE_WAITING) GoToDesktop();
+        setPassword('');
         reset();
     };
 
@@ -37,6 +38,13 @@ export const NavigatorDoorStateView: FC<{}> = (props) => {
         CreateRoomSession(snapshot.roomInfo.roomId, password);
         setSnapshot((prev) => ({ ...prev, state: DoorStateType.STATE_PENDING_SERVER }));
     };
+
+    // The view stays mounted between rooms: the password typed for one room was offered, and sent, to the next.
+    const roomId = snapshot.roomInfo?.roomId ?? null;
+
+    useEffect(() => {
+        setPassword('');
+    }, [roomId]);
 
     useEffect(() => {
         if (snapshot.state !== DoorStateType.STATE_NO_ANSWER) return;

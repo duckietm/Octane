@@ -50,6 +50,8 @@ export interface HandheldRoomSettingsBasicViewProps {
     tag2TooLong: boolean;
     youtubeEnabled: boolean;
     soundboardMode: number;
+    /** The YouTube switch and soundboard mode act on the room the player is in, so they show only there. */
+    inThisRoom?: boolean;
     onRoomName: (value: string) => void;
     onRoomDescription: (value: string) => void;
     onRoomTag1: (value: string) => void;
@@ -179,22 +181,26 @@ export const HandheldRoomSettingsBasicView: FC<HandheldRoomSettingsBasicViewProp
                     label={LocalizeText('navigator.roomsettings.allow_underpass')}
                     onChange={(checked) => handleChange('allow_underpass', checked)}
                 />
-                <HandheldRsCheckRow checked={props.youtubeEnabled} label={LocalizeText('widget.room.youtube.shared')} onChange={props.toggleYouTube} />
+                {props.inThisRoom !== false && (
+                    <HandheldRsCheckRow checked={props.youtubeEnabled} label={LocalizeText('widget.room.youtube.shared')} onChange={props.toggleYouTube} />
+                )}
             </HandheldRsSection>
-            <HandheldRsSection>
-                <HandheldRsField label={LocalizeText('soundboard.room.allow')}>
-                    <Select
-                        aria-label={LocalizeText('soundboard.room.allow')}
-                        className="octane-handheld-rs__select"
-                        value={props.soundboardMode}
-                        onChange={(event) => props.setSoundboardMode(Number(event.target.value))}
-                    >
-                        <option value="0">{LocalizeText('soundboard.room.mode.off')}</option>
-                        <option value="1">{LocalizeText('soundboard.room.mode.everyone')}</option>
-                        <option value="2">{LocalizeText('soundboard.room.mode.rights')}</option>
-                    </Select>
-                </HandheldRsField>
-            </HandheldRsSection>
+            {props.inThisRoom !== false && (
+                <HandheldRsSection>
+                    <HandheldRsField label={LocalizeText('soundboard.room.allow')}>
+                        <Select
+                            aria-label={LocalizeText('soundboard.room.allow')}
+                            className="octane-handheld-rs__select"
+                            value={props.soundboardMode}
+                            onChange={(event) => props.setSoundboardMode(Number(event.target.value))}
+                        >
+                            <option value="0">{LocalizeText('soundboard.room.mode.off')}</option>
+                            <option value="1">{LocalizeText('soundboard.room.mode.everyone')}</option>
+                            <option value="2">{LocalizeText('soundboard.room.mode.rights')}</option>
+                        </Select>
+                    </HandheldRsField>
+                </HandheldRsSection>
+            )}
             <BaseButton className="octane-handheld-rs__delete" onClick={() => setConfirm(props.getDeleteConfirm())}>
                 <svg aria-hidden="true" viewBox="0 0 16 16">
                     <path d="M3 4.5 H13 M6.5 4.5 V3 H9.5 V4.5 M4.5 4.5 L5.2 13 H10.8 L11.5 4.5 M7 7 V11 M9 7 V11" />
