@@ -94,13 +94,14 @@ export const HandheldRsRadioRow: FC<{ name: string; label: ReactNode; checked: b
 };
 
 /** A person in a list (rights, friends, banned): the profile on the left, one action at the right. */
-export const HandheldRsPersonCard: FC<{ userId: number; name: string; action: string; tone?: 'remove' | 'add'; onAction: () => void }> = ({
-    userId,
-    name,
-    action,
-    tone = 'remove',
-    onAction
-}) => (
+export const HandheldRsPersonCard: FC<{
+    userId: number;
+    name: string;
+    action: string;
+    tone?: 'remove' | 'add';
+    disabled?: boolean;
+    onAction: () => void;
+}> = ({ userId, name, action, tone = 'remove', disabled = false, onAction }) => (
     <div className="octane-handheld-rs__person" data-testid={`rs-person-${userId}`}>
         <BaseButton
             aria-label={`${name}: ${localizeWithFallback('octane.handheld.room_settings.open_profile', 'Open profile')}`}
@@ -112,7 +113,7 @@ export const HandheldRsPersonCard: FC<{ userId: number; name: string; action: st
             </span>
             <span className="octane-handheld-rs__person-name">{name}</span>
         </BaseButton>
-        <BaseButton aria-label={`${action}: ${name}`} className="octane-handheld-rs__person-action" data-tone={tone} onClick={onAction}>
+        <BaseButton aria-label={`${action}: ${name}`} className="octane-handheld-rs__person-action" data-tone={tone} disabled={disabled} onClick={onAction}>
             {action}
         </BaseButton>
     </div>

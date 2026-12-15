@@ -8,10 +8,10 @@ import {
     RoomUsersWithRightsComposer
 } from '@octane/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
-import { IRoomData, LocalizeText, SendMessageComposer } from '../../../../api';
+import { IRoomData, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { BaseButton, Button, Column, Flex, Grid, Text, UserProfileIconView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-import { useFriends, useMessageEvent } from '../../../../hooks';
+import { useActiveRoomSessionSnapshot, useFriends, useMessageEvent } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldRoomSettingsRightsView } from './HandheldRoomSettingsTabs';
 import { NavigatorRoomSettingsSectionView } from './NavigatorRoomSettingsSectionView';
@@ -31,6 +31,19 @@ export const NavigatorRoomSettingsRightsTabView: FC<NavigatorRoomSettingsTabView
     const { onlineFriends = [], offlineFriends = [] } = useFriends('onlineFriends', 'offlineFriends');
     const pendingActionsRef = useRef<Set<string>>(new Set());
     const isHandheld = useIsHandheld();
+    const activeRoom = useActiveRoomSessionSnapshot();
+    // Giving and taking rights name no room: the server applies them to the room the player is in, so from the settings
+    // of another room they would change the wrong one.
+    const inThisRoom = !!roomData && activeRoom?.roomId === roomData.roomId;
+    const notInRoomNote = inThisRoom ? null : localizeWithFallback('navigator.roomsettings.rights.not_in_room', 'Enter this room to give or take rights.');
+
+    const giveRights = (userId: number) => {
+        if (inThisRoom) guardedSend(`give_${userId}`, new RoomGiveRightsComposer(userId));
+    };
+
+    const takeRights = (userId: number) => {
+        if (inThisRoom) guardedSend(`take_${userId}`, new RoomTakeRightsComposer(userId));
+    };
 
     const guardedSend = (key: string, composer: any) => {
         if (pendingActionsRef.current.has(key)) return;
@@ -112,8 +125,9 @@ export const NavigatorRoomSettingsRightsTabView: FC<NavigatorRoomSettingsTabView
                 friendsWithoutRights={friendsWithoutRights}
                 usersWithRights={Array.from(filteredUsersWithRights.entries())}
                 onClearRights={() => roomData && guardedSend('removeAll', new RemoveAllRightsMessageComposer(roomData.roomId))}
-                onGiveRights={(id) => guardedSend(`give_${id}`, new RoomGiveRightsComposer(id))}
-                onTakeRights={(id) => guardedSend(`take_${id}`, new RoomTakeRightsComposer(id))}
+                notInRoomNote={notInRoomNote}
+                onGiveRights={giveRights}
+                onTakeRights={takeRights}
             />
         );
     }
@@ -142,7 +156,8 @@ export const NavigatorRoomSettingsRightsTabView: FC<NavigatorRoomSettingsTabView
                                                 grow
                                                 className="border-0 bg-transparent p-0 text-left"
                                                 component={BaseButton}
-                                                onClick={() => guardedSend(`take_${id}`, new RoomTakeRightsComposer(id))}
+                                                disabled={!inThisRoom}
+                                                onClick={() => takeRights(id)}
                                             >
                                                 {name}
                                             </Text>
@@ -172,6 +187,7 @@ export const NavigatorRoomSettingsRightsTabView: FC<NavigatorRoomSettingsTabView
                             [friendsWithoutRights.length.toString(), allFriends.length.toString()]
                         )}
                     >
+                        {notInRoomNote && <Text small>{notInRoomNote}</Text>}
                         <Flex overflow="hidden" className="octane-card-panel p-2 list-container">
                             <Column fullWidth overflow="auto" gap={1}>
                                 {friendsWithoutRights.map((friend, index) => {
@@ -183,7 +199,8 @@ export const NavigatorRoomSettingsRightsTabView: FC<NavigatorRoomSettingsTabView
                                                 grow
                                                 className="border-0 bg-transparent p-0 text-left"
                                                 component={BaseButton}
-                                                onClick={() => guardedSend(`give_${friend.id}`, new RoomGiveRightsComposer(friend.id))}
+                                                disabled={!inThisRoom}
+                                                onClick={() => giveRights(friend.id)}
                                             >
                                                 {friend.name}
                                             </Text>

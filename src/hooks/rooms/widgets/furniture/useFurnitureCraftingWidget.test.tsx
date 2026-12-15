@@ -11,6 +11,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@octane/renderer', () => ({
     CraftableProductsEvent: class {},
     CraftComposer: class {},
+    LimitedEditionSoldOutEvent: class {},
     CraftingRecipeEvent: class {},
     CraftingRecipeIngredientParser: class {},
     CraftingRecipesAvailableEvent: class {},

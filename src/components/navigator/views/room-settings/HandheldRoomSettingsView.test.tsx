@@ -7,7 +7,8 @@ const h = vi.hoisted(() => ({
     handlers: new Map<string, (event: unknown) => void>(),
     sent: [] as { constructor: { name: string }; args: unknown[] }[],
     links: [] as string[],
-    confirms: [] as unknown[][]
+    confirms: [] as unknown[][],
+    activeRoom: { roomId: 77 } as { roomId: number } | null
 }));
 
 // Every packet is a named class that keeps its arguments, so a test can read what was sent.
@@ -67,7 +68,8 @@ vi.mock('../../../../hooks', async () => {
         }),
         useNotificationActions: () => ({ showConfirm: (...args: unknown[]) => h.confirms.push(args) }),
         useSoundboard: () => ({ roomMode: 1, setRoomMode: () => undefined }),
-        useFriends: () => ({ onlineFriends: [{ id: 5, name: 'Lotte' }], offlineFriends: [] })
+        useFriends: () => ({ onlineFriends: [{ id: 5, name: 'Lotte' }], offlineFriends: [] }),
+        useActiveRoomSessionSnapshot: () => h.activeRoom
     };
 });
 
@@ -118,6 +120,7 @@ describe('room settings on a phone', () => {
         h.links.length = 0;
         h.confirms.length = 0;
         h.handlers.clear();
+        h.activeRoom = { roomId: 77 };
         act(() => useHandheldStore.setState({ layout: DESKTOP_LAYOUT }));
     });
 
@@ -217,7 +220,32 @@ describe('room settings on a phone', () => {
         fireEvent.click(screen.getByRole('button', { name: 'navigator.roomsettings.moderation.unban: Troll' }));
 
         expect(sent('RoomUnbanUserComposer')[0].args).toEqual([20, 77]);
+        // The card goes when the server confirms the unban, not before.
+        expect(screen.getByTestId('rs-person-20')).toBeTruthy();
+
+        fire('UserUnbannedFromRoomEvent', { roomId: 77, userId: 20 });
+
         expect(screen.queryByTestId('rs-person-20')).toBeNull();
+    });
+
+    it('gives, takes and unbans only from inside the room, as the server applies them there', () => {
+        h.activeRoom = { roomId: 12 };
+        open();
+        openTab('navigator.roomsettings.tab.3');
+        fire('FlatControllersEvent', { roomId: 77, users: new Map([[9, 'Sanne']]) });
+
+        expect(screen.getByText('Enter this room to give or take rights.')).toBeTruthy();
+        fireEvent.click(screen.getByRole('button', { name: 'Remove: Sanne' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Give rights: Lotte' }));
+
+        openTab('navigator.roomsettings.tab.5');
+        fire('BannedUsersFromRoomEvent', { roomId: 77, bannedUsers: [{ userId: 20, userName: 'Troll' }] });
+        fireEvent.click(screen.getByRole('button', { name: 'navigator.roomsettings.moderation.unban: Troll' }));
+
+        expect(screen.getByText('Enter this room to unban someone.')).toBeTruthy();
+        expect(sent('RoomTakeRightsComposer')).toHaveLength(0);
+        expect(sent('RoomGiveRightsComposer')).toHaveLength(0);
+        expect(sent('RoomUnbanUserComposer')).toHaveLength(0);
     });
 
     it('offers the chat help on the chat tab only', () => {

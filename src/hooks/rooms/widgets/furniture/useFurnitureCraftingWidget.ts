@@ -11,11 +11,12 @@ import {
     GetCraftingRecipesAvailableComposer,
     GetRoomContentLoader,
     GetRoomEngine,
+    LimitedEditionSoldOutEvent,
     RoomEngineTriggerWidgetEvent,
     RoomWidgetEnum
 } from '@octane/renderer';
 import { useEffect, useRef, useState } from 'react';
-import { ICraftingIngredient, ICraftingRecipe, LocalizeText, SendMessageComposer } from '../../../../api';
+import { ICraftingIngredient, ICraftingRecipe, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { useMessageEvent, useOctaneEvent } from '../../../events';
 import { useInventoryFurni } from '../../../inventory';
 import { useNotificationActions } from './../../../notification';
@@ -198,6 +199,23 @@ const useFurnitureCraftingWidgetState = () => {
         const parser = event.getParser();
 
         if (parser.result) simpleAlert(LocalizeText('crafting.info.result.ok'));
+    });
+
+    // A limited recipe that sold out meanwhile is refused with only the sold-out packet, no crafting result: the
+    // table must not stay busy, and the player hears why.
+    useMessageEvent<LimitedEditionSoldOutEvent>(LimitedEditionSoldOutEvent, () => {
+        if (!isCrafting) return;
+
+        setIsCrafting(false);
+        setMixerItems([]);
+        setMixerVerdict(null);
+        simpleAlert(
+            localizeWithFallback('catalog.alert.limited_edition_sold_out.message', 'This limited edition item has sold out.'),
+            null,
+            null,
+            null,
+            localizeWithFallback('catalog.alert.limited_edition_sold_out.title', 'Sold out')
+        );
     });
 
     useMessageEvent<CraftingRecipesAvailableEvent>(CraftingRecipesAvailableEvent, (event) => {

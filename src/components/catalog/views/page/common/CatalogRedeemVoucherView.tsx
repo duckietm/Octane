@@ -1,10 +1,14 @@
 import { RedeemVoucherMessageComposer, VoucherRedeemErrorMessageEvent, VoucherRedeemOkMessageEvent } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../../api';
 import { Button } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
-import { useMessageEvent, useNotificationActions } from '../../../../../hooks';
+import { CatalogPurchaseFailureEvent, CatalogPurchaseNotAllowedEvent, CatalogPurchaseSoldOutEvent } from '../../../../../events';
+import { useMessageEvent, useNotificationActions, useUiEvent } from '../../../../../hooks';
 import { OctaneInput } from '../../../../../layout';
+
+// How long Redeem stays locked when the server answers with something other than a voucher reply.
+const VOUCHER_REPLY_TIMEOUT = 8000;
 
 export interface CatalogRedeemVoucherViewProps {
     text: string;
@@ -68,6 +72,22 @@ export const CatalogRedeemVoucherView: FC<CatalogRedeemVoucherViewProps> = (prop
 
         setIsWaiting(false);
     });
+
+    // A voucher whose item the shop refuses, a per-player limit or a closing hotel is answered without a voucher
+    // reply (a purchase alert or a notice). Any of those, or no answer at all, must not keep Redeem locked.
+    const stopWaiting = () => setIsWaiting(false);
+
+    useUiEvent(CatalogPurchaseFailureEvent.PURCHASE_FAILED, stopWaiting);
+    useUiEvent(CatalogPurchaseNotAllowedEvent.NOT_ALLOWED, stopWaiting);
+    useUiEvent(CatalogPurchaseSoldOutEvent.SOLD_OUT, stopWaiting);
+
+    useEffect(() => {
+        if (!isWaiting) return;
+
+        const timer = setTimeout(() => setIsWaiting(false), VOUCHER_REPLY_TIMEOUT);
+
+        return () => clearTimeout(timer);
+    }, [isWaiting]);
 
     return (
         <NativeTextTree>

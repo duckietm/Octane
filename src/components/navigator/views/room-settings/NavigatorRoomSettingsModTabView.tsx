@@ -7,11 +7,11 @@ import {
     UserUnbannedFromRoomEvent
 } from '@octane/renderer';
 import { FC, useEffect, useState } from 'react';
-import { IRoomData, LocalizeText, SendMessageComposer } from '../../../../api';
+import { IRoomData, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { BaseButton, Button, Column, Flex, Grid, Text, UserProfileIconView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Select } from '../../../../common/Select';
-import { useMessageEvent } from '../../../../hooks';
+import { useActiveRoomSessionSnapshot, useMessageEvent } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldRoomSettingsModView } from './HandheldRoomSettingsTabs';
 import { NavigatorRoomSettingsSectionView } from './NavigatorRoomSettingsSectionView';
@@ -26,21 +26,15 @@ export const NavigatorRoomSettingsModTabView: FC<NavigatorRoomSettingsTabViewPro
     const [selectedUserId, setSelectedUserId] = useState<number>(-1);
     const [bannedUsers, setBannedUsers] = useState<BannedUserData[]>([]);
     const isHandheld = useIsHandheld();
+    const activeRoom = useActiveRoomSessionSnapshot();
+    // The server only unbans from the room the player is in. The list is not changed here: the user leaves it when the
+    // server confirms the unban (UserUnbannedFromRoomEvent below), so a refused unban no longer looks done.
+    const inThisRoom = !!roomData && activeRoom?.roomId === roomData.roomId;
 
     const unBanUser = (userId: number) => {
-        setBannedUsers((prevValue) => {
-            const newValue = [...prevValue];
-
-            const index = newValue.findIndex((value) => value.userId === userId);
-
-            if (index >= 0) newValue.splice(index, 1);
-
-            return newValue;
-        });
+        if (!inThisRoom || userId <= 0) return;
 
         SendMessageComposer(new RoomUnbanUserComposer(userId, roomData.roomId));
-
-        setSelectedUserId(-1);
     };
 
     useMessageEvent<BannedUsersFromRoomEvent>(BannedUsersFromRoomEvent, (event) => {
@@ -66,7 +60,10 @@ export const NavigatorRoomSettingsModTabView: FC<NavigatorRoomSettingsTabViewPro
         SendMessageComposer(new RoomBannedUsersComposer(roomData.roomId));
     }, [roomData.roomId]);
 
-    if (isHandheld) return <HandheldRoomSettingsModView bannedUsers={bannedUsers} handleChange={handleChange} roomData={roomData} onUnban={unBanUser} />;
+    if (isHandheld)
+        return (
+            <HandheldRoomSettingsModView bannedUsers={bannedUsers} canUnban={inThisRoom} handleChange={handleChange} roomData={roomData} onUnban={unBanUser} />
+        );
 
     return (
         <NativeTextTree>
@@ -100,7 +97,10 @@ export const NavigatorRoomSettingsModTabView: FC<NavigatorRoomSettingsTabViewPro
                                     })}
                             </Column>
                         </Flex>
-                        <Button disabled={selectedUserId <= 0} variant="secondary" onClick={(event) => unBanUser(selectedUserId)}>
+                        {!inThisRoom && (
+                            <Text small>{localizeWithFallback('navigator.roomsettings.unban.not_in_room', 'Enter this room to unban someone.')}</Text>
+                        )}
+                        <Button disabled={selectedUserId <= 0 || !inThisRoom} variant="secondary" onClick={(event) => unBanUser(selectedUserId)}>
                             {LocalizeText('navigator.roomsettings.moderation.unban')}{' '}
                             {selectedUserId > 0 && bannedUsers.find((user) => user.userId === selectedUserId)?.userName}
                         </Button>

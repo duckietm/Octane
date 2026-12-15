@@ -119,7 +119,7 @@ login/WebGL, so they're not usable for in-game verification.
   `<input type="radio" checked onChange>`), `Select` (drop-in for `<select>` + `<option>`,
   change event keeps `target.value`), `NumberInput` (drop-in for `type="number"`, event keeps
   `target.value` / `target.valueAsNumber`, role spinbutton, hover/focus up-down overlay), `Slider`, `FloatingPopover`,
-  `TabBar`, `InlineDialog` (dialog mounted inline; `modal="trap-focus"` for the catalog confirms), `CollapsibleSection`, `Tooltip`,
+  `TabBar`, `InlineDialog` (dialog mounted inline; `modal="trap-focus"` for the catalog confirms), `CollapsibleSection`,
   `ToggleButton` (every `aria-pressed` two-state button, incl. `InfiniteGrid.Item`), `ListSelect` (Base UI Select with the
   caller's own trigger/classes, for custom drop menus), `SuggestInput` (text input + Autocomplete list, replaces `<datalist>`),
   `HierarchicalDropdown` (AIR's fly-out menu: a Base UI Menu whose branch rows open a column beside them; pick rows in tests

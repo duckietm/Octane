@@ -9,12 +9,15 @@ import {
     PetRetirementResultEvent,
     RetirePetComposer
 } from '@octane/renderer';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { GetConfigurationValue, localizeWithFallback, SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';
 
 /** Result codes of a retirement (PetRetirementResultParser). */
 export const PET_RETIREMENT_OK = 0;
+
+/** How long a retirement waits for the server's answer before the pet can be sent again (a lost answer no longer locks it). */
+export const PET_RETIREMENT_TIMEOUT_MS = 4000;
 
 /** The text for a refused retirement; empty for one that went through. */
 export const petRetirementErrorText = (result: number): string => {
@@ -46,6 +49,24 @@ export const useInventoryPetExtras = (active: boolean, onRetireFailed: (text: st
     const [locations, setLocations] = useState<PetLocationData[]>([]);
     const [retirementPrice, setRetirementPrice] = useState(-1);
     const [retiringPetId, setRetiringPetId] = useState(-1);
+    // One retirement at a time: a second click sent a second packet (and a second charge attempt) for the same pet.
+    const retiringRef = useRef(-1);
+    const timeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
+
+    const clearRetiring = useCallback(() => {
+        if (timeoutRef.current) clearTimeout(timeoutRef.current);
+
+        timeoutRef.current = null;
+        retiringRef.current = -1;
+        setRetiringPetId(-1);
+    }, []);
+
+    useEffect(
+        () => () => {
+            if (timeoutRef.current) clearTimeout(timeoutRef.current);
+        },
+        []
+    );
 
     useEffect(() => {
         if (!active) return;
@@ -69,9 +90,9 @@ export const useInventoryPetExtras = (active: boolean, onRetireFailed: (text: st
     useMessageEvent<PetRetirementResultEvent>(PetRetirementResultEvent, (event) => {
         const parser = event.getParser();
 
-        if (!parser || parser.petId !== retiringPetId) return;
+        if (!parser || parser.petId !== retiringRef.current) return;
 
-        setRetiringPetId(-1);
+        clearRetiring();
 
         const text = petRetirementErrorText(parser.result);
 
@@ -86,10 +107,17 @@ export const useInventoryPetExtras = (active: boolean, onRetireFailed: (text: st
     useMessageEvent<PetRemovedFromInventory>(PetRemovedFromInventory, refreshLocations);
     useMessageEvent<PetAddedToInventoryEvent>(PetAddedToInventoryEvent, refreshLocations);
 
-    const retire = useCallback((petId: number) => {
-        setRetiringPetId(petId);
-        SendMessageComposer(new RetirePetComposer(petId));
-    }, []);
+    const retire = useCallback(
+        (petId: number) => {
+            if (retiringRef.current !== -1) return;
+
+            retiringRef.current = petId;
+            setRetiringPetId(petId);
+            timeoutRef.current = setTimeout(clearRetiring, PET_RETIREMENT_TIMEOUT_MS);
+            SendMessageComposer(new RetirePetComposer(petId));
+        },
+        [clearRetiring]
+    );
 
     return {
         locationsEnabled,

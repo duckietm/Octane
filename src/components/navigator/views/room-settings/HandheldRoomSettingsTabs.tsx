@@ -338,6 +338,8 @@ export interface HandheldRoomSettingsRightsViewProps {
     usersWithRights: [number, string][];
     friendsWithoutRights: { id: number; name: string }[];
     friendsTotal: number;
+    /** Shown, and the give / take actions left out, while the player is not in this room. */
+    notInRoomNote?: string | null;
     onTakeRights: (userId: number) => void;
     onGiveRights: (userId: number) => void;
     onClearRights: () => void;
@@ -359,6 +361,7 @@ export const HandheldRoomSettingsRightsView: FC<HandheldRoomSettingsRightsViewPr
                         action={localizeWithFallback('octane.handheld.room_settings.rights.take', 'Remove')}
                         name={name}
                         userId={id}
+                        disabled={!!props.notInRoomNote}
                         onAction={() => props.onTakeRights(id)}
                     />
                 ))}
@@ -372,6 +375,7 @@ export const HandheldRoomSettingsRightsView: FC<HandheldRoomSettingsRightsViewPr
                 className="is-list"
                 title={LocalizeText('navigator.flatctrls.friends', ['displayed', 'total'], [friendsWithoutRights.length.toString(), friendsTotal.toString()])}
             >
+                {props.notInRoomNote && <HandheldRsEmpty>{props.notInRoomNote}</HandheldRsEmpty>}
                 {friendsWithoutRights.length === 0 && (
                     <HandheldRsEmpty>
                         {localizeWithFallback('octane.handheld.room_settings.rights.no_friends', 'No friends left to give rights to.')}
@@ -384,6 +388,7 @@ export const HandheldRoomSettingsRightsView: FC<HandheldRoomSettingsRightsViewPr
                         name={friend.name}
                         tone="add"
                         userId={friend.id}
+                        disabled={!!props.notInRoomNote}
                         onAction={() => props.onGiveRights(friend.id)}
                     />
                 ))}
@@ -593,10 +598,12 @@ export interface HandheldRoomSettingsModViewProps {
     roomData: IRoomData;
     handleChange: (field: string, value: string | number | boolean) => void;
     bannedUsers: BannedUserData[];
+    /** False while the player is not in this room: the server only unbans from the room the player is in. */
+    canUnban?: boolean;
     onUnban: (userId: number) => void;
 }
 
-export const HandheldRoomSettingsModView: FC<HandheldRoomSettingsModViewProps> = ({ roomData, handleChange, bannedUsers, onUnban }) => {
+export const HandheldRoomSettingsModView: FC<HandheldRoomSettingsModViewProps> = ({ roomData, handleChange, bannedUsers, canUnban = true, onUnban }) => {
     const none: [number, string] = [RoomModerationSettings.MODERATION_LEVEL_NONE, 'navigator.roomsettings.moderation.none'];
     const rights: [number, string] = [RoomModerationSettings.MODERATION_LEVEL_USER_WITH_RIGHTS, 'navigator.roomsettings.moderation.rights'];
     const all: [number, string] = [RoomModerationSettings.MODERATION_LEVEL_ALL, 'navigator.roomsettings.moderation.all'];
@@ -627,10 +634,14 @@ export const HandheldRoomSettingsModView: FC<HandheldRoomSettingsModViewProps> =
                 {bannedUsers.length === 0 && (
                     <HandheldRsEmpty>{localizeWithFallback('octane.handheld.room_settings.banned.empty', 'Nobody is banned from this room.')}</HandheldRsEmpty>
                 )}
+                {!canUnban && bannedUsers.length > 0 && (
+                    <HandheldRsEmpty>{localizeWithFallback('navigator.roomsettings.unban.not_in_room', 'Enter this room to unban someone.')}</HandheldRsEmpty>
+                )}
                 {bannedUsers.map((user) => (
                     <HandheldRsPersonCard
                         key={user.userId}
                         action={LocalizeText('navigator.roomsettings.moderation.unban')}
+                        disabled={!canUnban}
                         name={user.userName}
                         userId={user.userId}
                         onAction={() => onUnban(user.userId)}

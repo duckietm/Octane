@@ -33,6 +33,7 @@ vi.mock('@octane/renderer', () => {
         AddLinkEventTracker: (tracker: (typeof mocks.trackers)[number]) => mocks.trackers.push(tracker),
         RemoveLinkEventTracker: (tracker: (typeof mocks.trackers)[number]) => mocks.trackers.splice(mocks.trackers.indexOf(tracker), 1),
         CreateLinkEvent: (link: string) => mocks.links.push(link),
+        ConnectionErrorEvent: event(),
         ForumDataMessageEvent: event(),
         ForumsListMessageEvent: event(),
         UnreadForumsCountMessageEvent: event(),

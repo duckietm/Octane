@@ -1,4 +1,11 @@
-import { ExtendedForumData, GuildForumThread, PostMessageMessageComposer, PostMessageMessageEvent, PostThreadMessageEvent } from '@octane/renderer';
+import {
+    ConnectionErrorEvent,
+    ExtendedForumData,
+    GuildForumThread,
+    PostMessageMessageComposer,
+    PostMessageMessageEvent,
+    PostThreadMessageEvent
+} from '@octane/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
 import { CreateLinkEvent, FriendlyTime, LocalizeText, SendMessageComposer } from '../../../../api';
 import { LayoutBadgeImageView } from '../../../../common';
@@ -91,6 +98,15 @@ export const GroupForumComposeView: FC<GroupForumComposeViewProps> = ({
         if (!isReply || parser.groupId !== groupId || parser.threadId !== compose.threadId || !isPosting) return;
 
         onClose();
+    });
+
+    // A refused post comes back as a connection error (403 and the like) instead of the thread or message: the
+    // generic alert says so, and the composer must take a new try instead of staying on "Posting...".
+    useMessageEvent<ConnectionErrorEvent>(ConnectionErrorEvent, () => {
+        if (!isPosting) return;
+
+        postSent.current = false;
+        setIsPosting(false);
     });
 
     const post = () => {
