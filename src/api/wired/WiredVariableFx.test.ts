@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { WiredAddonLayoutCode } from './WiredAddonLayoutCode';
 import {
     defaultWiredVariableFxParams,
     groupWiredFxIcons,
@@ -18,7 +17,6 @@ import {
     WIRED_FX_WIDTH,
     wiredFxIconFallbackName,
     wiredVariableFxAppearance,
-    wiredVariableFxCategoryOfCode,
     wiredVariableFxColorLabel,
     wiredVariableFxRendererOptions,
     wiredVariableFxSegmentRenderer,
@@ -45,12 +43,6 @@ const config = (overrides: Partial<IWiredVariableFxConfigLike> = {}): IWiredVari
 });
 
 describe('WiredVariableFx helpers', () => {
-    it('maps the six layout codes to their categories and nothing else', () => {
-        expect(wiredVariableFxCategoryOfCode(WiredAddonLayoutCode.VARIABLE_FX_HEALTH_POINTS)).toBe(WIRED_FX_CATEGORY.HEALTH_POINTS);
-        expect(wiredVariableFxCategoryOfCode(WiredAddonLayoutCode.VARIABLE_FX_NUMBER_DISPLAY)).toBe(WIRED_FX_CATEGORY.NUMBER_DISPLAY);
-        expect(wiredVariableFxCategoryOfCode(WiredAddonLayoutCode.VARIABLE_LEADERBOARD)).toBe(-1);
-    });
-
     it('mirrors the server style tables', () => {
         expect(wiredVariableFxStyles(WIRED_FX_CATEGORY.HEALTH_POINTS)).toHaveLength(4);
         expect(wiredVariableFxStyles(WIRED_FX_CATEGORY.PROGRESS_BAR)).toHaveLength(5);

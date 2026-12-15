@@ -1,5 +1,3 @@
-export const DEFAULT_BUBBLE_STACK_OVERLAP = 4;
-
 export interface BubbleVisualOffsets {
     top: number;
     bottom: number;
@@ -42,37 +40,4 @@ export const measureBubbleVisualOffsets = (element: HTMLElement): BubbleVisualOf
     }
 
     return { top: Math.max(0, top), bottom: Math.max(0, bottom) };
-};
-
-export const getBubbleStackOverflowBottom = (visualOffsetBottom: number, overlap: number): number => {
-    const paintedBelow = Number.isFinite(visualOffsetBottom) ? Math.max(0, visualOffsetBottom) : 0;
-    const allowance = Number.isFinite(overlap) ? Math.max(0, overlap) : DEFAULT_BUBBLE_STACK_OVERLAP;
-
-    return Math.max(0, paintedBelow - allowance);
-};
-
-interface PointerCandidate {
-    id: number;
-    senderId: number;
-}
-
-export const getPointerChatIds = (chats: readonly PointerCandidate[]): Set<number> => {
-    const newestBySender = new Map<number, number>();
-    const pointerIds = new Set<number>();
-
-    chats.forEach((chat) => {
-        if (chat.senderId < 0) {
-            pointerIds.add(chat.id);
-
-            return;
-        }
-
-        const newestId = newestBySender.get(chat.senderId);
-
-        if (newestId === undefined || chat.id > newestId) newestBySender.set(chat.senderId, chat.id);
-    });
-
-    newestBySender.forEach((id) => pointerIds.add(id));
-
-    return pointerIds;
 };

@@ -1,12 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-    buildRewardTrackLayout,
-    buildRewardTrackPages,
-    countRewardTrackUnclaimed,
-    getRewardTrackBarWidths,
-    getRewardTrackMiniBarWidth,
-    getRewardTrackSlotLeft
-} from './RewardTrackLayout';
+import { buildRewardTrackLayout, buildRewardTrackPages, countRewardTrackUnclaimed, getRewardTrackSlotLeft } from './RewardTrackLayout';
 
 const prize = (requiredPoints: number, premium = false, id = `${premium ? 'p' : 'f'}${requiredPoints}`) => ({ id, premium, requiredPoints });
 
@@ -71,18 +64,6 @@ describe('reward track layout (RewardTrackPrizeLayout)', () => {
         expect(buildRewardTrackPages([], layout)).toEqual([{ free: [], premium: [], points: [] }]);
     });
 
-    it('sizes the main bar like RewardTrackMainProgressBarView', () => {
-        const layout = buildRewardTrackLayout([prize(50), prize(200, true)]);
-
-        // 0 points still fills up to the zero offset (55 - 50 * d = 29.3px).
-        expect(getRewardTrackBarWidths(layout.xFor(0, 0))).toEqual({ fill: 33, progress: 29 });
-        expect(getRewardTrackBarWidths(layout.xFor(50, 0))).toEqual({ fill: 59, progress: 55 });
-        expect(getRewardTrackBarWidths(-10)).toEqual({ fill: 4, progress: 0 });
-        // Near and past the end the fill takes the whole 602px bar.
-        expect(getRewardTrackBarWidths(599)).toEqual({ fill: 602, progress: 599 });
-        expect(getRewardTrackBarWidths(5000)).toEqual({ fill: 602, progress: 602 });
-    });
-
     it('counts the claimable prizes on the other pages for the page buttons', () => {
         const prizes = [10, 20, 30, 40, 50, 60, 70, 80].map((points) => prize(points));
         const layout = buildRewardTrackLayout(prizes);
@@ -90,12 +71,5 @@ describe('reward track layout (RewardTrackPrizeLayout)', () => {
 
         expect(countRewardTrackUnclaimed(prizes, layout, 0, claimable)).toEqual({ next: 2, previous: 0 });
         expect(countRewardTrackUnclaimed(prizes, layout, 1, claimable)).toEqual({ next: 0, previous: 5 });
-    });
-
-    it('rounds the task and level bars', () => {
-        expect(getRewardTrackMiniBarWidth(0.5, 200)).toBe(100);
-        expect(getRewardTrackMiniBarWidth(1 / 3, 260)).toBe(87);
-        expect(getRewardTrackMiniBarWidth(2, 200)).toBe(200);
-        expect(getRewardTrackMiniBarWidth(-1, 200)).toBe(0);
     });
 });

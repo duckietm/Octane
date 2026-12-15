@@ -25,12 +25,6 @@ export const HK_MAX_BAN_HOURS = 24 * 365 * 100;
 export const HK_MIN_RANK = 1;
 export const HK_MAX_RANK = 12;
 
-export const validateUsername = (raw: string): HousekeepingErrorKey => {
-    if (!raw || raw.trim().length === 0) return HousekeepingErrorKey.EMPTY_USERNAME;
-
-    return HousekeepingErrorKey.NONE;
-};
-
 export const validatePositiveId = (raw: number, kind: 'user' | 'room'): HousekeepingErrorKey => {
     if (!Number.isFinite(raw) || !Number.isInteger(raw) || raw <= 0) {
         return kind === 'user' ? HousekeepingErrorKey.INVALID_USER_ID : HousekeepingErrorKey.INVALID_ROOM_ID;

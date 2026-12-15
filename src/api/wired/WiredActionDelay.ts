@@ -27,10 +27,3 @@ export const formatWiredDelaySeconds = (encoded: number) => {
 
     return (Math.round(seconds * 100) / 100).toString();
 };
-
-/** Seconds typed into the field, as a delay of the given mode. */
-export const wiredDelayFromSeconds = (seconds: number, precise: boolean) => {
-    if (!Number.isFinite(seconds)) return 0;
-
-    return encodeWiredDelay(precise ? (seconds * 1000) / WIRED_ACTION_DELAY_PRECISE_STEP_MS : seconds * 2, precise);
-};

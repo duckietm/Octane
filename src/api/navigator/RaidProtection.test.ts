@@ -3,7 +3,6 @@ import {
     IRaidProtectionEditable,
     isValidRaidProtectionSettings,
     parseRaidProtectionLinkRoomId,
-    raidProtectionMatchesEditable,
     raidProtectionNeedsConfirmation,
     raidProtectionSaveResultKey
 } from './RaidProtection';
@@ -43,11 +42,6 @@ describe('AIR raid protection helpers', () => {
         expect(raidProtectionNeedsConfirmation(base, { ...base, enabled: true })).toBe(true);
         expect(raidProtectionNeedsConfirmation({ ...base, enabled: true }, { ...base, enabled: true, sensitivity: 2 })).toBe(false);
         expect(raidProtectionNeedsConfirmation(base, { ...base, sensitivity: 2 })).toBe(false);
-    });
-
-    it('compares the editable fields only', () => {
-        expect(raidProtectionMatchesEditable(base, { ...base, roomId: 8 })).toBe(true);
-        expect(raidProtectionMatchesEditable(base, { ...base, guardEnabled: true })).toBe(false);
     });
 
     it('maps save results to their texts', () => {

@@ -1,5 +1,3 @@
-import { WiredAddonLayoutCode } from './WiredAddonLayoutCode';
-
 /**
  * The variable fx boxes, as the server numbers them. Everything here mirrors
  * WiredVariableFxStyles / WiredExtraVariableFx on the gameserver: the int params the editor sends,
@@ -534,25 +532,6 @@ export interface IWiredVariableFxTokens {
 }
 
 export const WIRED_FX_TOKEN_SEPARATOR = '\t';
-
-export const wiredVariableFxCategoryOfCode = (code: number): number => {
-    switch (code) {
-        case WiredAddonLayoutCode.VARIABLE_FX_HEALTH_POINTS:
-            return WIRED_FX_CATEGORY.HEALTH_POINTS;
-        case WiredAddonLayoutCode.VARIABLE_FX_PROGRESS_BAR:
-            return WIRED_FX_CATEGORY.PROGRESS_BAR;
-        case WiredAddonLayoutCode.VARIABLE_FX_LEVELLING_PROGRESS:
-            return WIRED_FX_CATEGORY.LEVELLING_PROGRESS;
-        case WiredAddonLayoutCode.VARIABLE_FX_STATUS_BAR:
-            return WIRED_FX_CATEGORY.STATUS_BAR;
-        case WiredAddonLayoutCode.VARIABLE_FX_BOSS_BAR:
-            return WIRED_FX_CATEGORY.BOSS_BAR;
-        case WiredAddonLayoutCode.VARIABLE_FX_NUMBER_DISPLAY:
-            return WIRED_FX_CATEGORY.NUMBER_DISPLAY;
-        default:
-            return -1;
-    }
-};
 
 export const wiredVariableFxStyles = (category: number): IWiredVariableFxStyle[] => STYLES[category] ?? STYLES[WIRED_FX_CATEGORY.PROGRESS_BAR];
 

@@ -275,12 +275,6 @@ export const resolveProfileBannerUrl = (image: string): string => {
 export const findProfileBanner = (banners: ReadonlyArray<ProfileBannerEntry>, bannerId: number): ProfileBannerEntry | null =>
     (bannerId && banners.find((banner) => banner.id === bannerId)) || null;
 
-export const findProfileBannerUrl = (banners: ReadonlyArray<ProfileBannerEntry>, bannerId: number): string => {
-    const entry = findProfileBanner(banners, bannerId);
-
-    return entry ? resolveProfileBannerUrl(entry.image) : '';
-};
-
 export type ProfileCustomizationChange = Partial<Record<'background' | 'stand' | 'overlay' | 'card' | 'border' | 'banner' | 'accent', number>> & {
     /** The avatar's pose in the picture; without it the server keeps the saved one. */
     pose?: ProfileAvatarPose;

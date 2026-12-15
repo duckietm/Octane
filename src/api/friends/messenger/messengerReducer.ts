@@ -21,13 +21,9 @@ export const initialMessengerState: MessengerState = {
 
 export type MessengerAction =
     | { type: 'summariesLoaded'; conversations: MessengerConversation[] }
-    | { type: 'directConversationOpened'; participantId: number; name: string }
     | { type: 'historyLoading'; conversationId: number }
     | { type: 'historyLoaded'; conversationId: number; messages: MessengerMessage[]; hasMore: boolean }
     | { type: 'historyFailed'; conversationId: number }
-    | { type: 'messageOptimistic'; message: MessengerMessage }
-    | { type: 'messageAcknowledged'; clientId: string; messageId: number; conversationId: number; createdAt: number }
-    | { type: 'messageFailed'; clientId: string; errorCode: number }
     | { type: 'messageReceived'; message: MessengerMessage }
     | { type: 'readCursorAdvanced'; conversationId: number; readerId: number; messageId: number; ownUserId: number };
 
@@ -54,34 +50,6 @@ const insertMessage = (state: MessengerState, message: MessengerMessage): Messen
 
 export const messengerReducer = (state: MessengerState, action: MessengerAction): MessengerState => {
     switch (action.type) {
-        case 'directConversationOpened': {
-            if (action.participantId === -1 || action.name.trim().toLocaleLowerCase() === 'staff chat') {
-                const staffChat = state.conversationIds
-                    .map((id) => state.conversationsById[id])
-                    .find((conversation) => conversation.type === 1 && isStaffChat(conversation));
-                return staffChat ? { ...state, selectedConversationId: staffChat.id } : state;
-            }
-            const existing = state.conversationIds
-                .map((id) => state.conversationsById[id])
-                .find((conversation) => conversation.type === 0 && conversation.participantId === action.participantId);
-            if (existing) return { ...state, selectedConversationId: existing.id };
-            const draftId = -action.participantId;
-            const draft: MessengerConversation = {
-                id: draftId,
-                type: 0,
-                participantId: action.participantId,
-                name: action.name,
-                lastMessageId: 0,
-                unreadCount: 0,
-                updatedAt: Math.floor(Date.now() / 1000)
-            };
-            return {
-                ...state,
-                selectedConversationId: draftId,
-                conversationIds: [draftId, ...state.conversationIds],
-                conversationsById: { ...state.conversationsById, [draftId]: draft }
-            };
-        }
         case 'summariesLoaded': {
             const serverConversations = action.conversations.reduce<MessengerConversation[]>((result, conversation) => {
                 if (!isStaffChat(conversation)) return [...result, conversation];
@@ -145,8 +113,6 @@ export const messengerReducer = (state: MessengerState, action: MessengerAction)
                     }
                 }
             };
-        case 'messageOptimistic':
-            return insertMessage(state, action.message);
         case 'messageReceived': {
             if (state.messagesByKey[keyFor(action.message)]) return state;
             const next = insertMessage(state, action.message);
@@ -164,53 +130,6 @@ export const messengerReducer = (state: MessengerState, action: MessengerAction)
                     }
                 }
             };
-        }
-        case 'messageAcknowledged': {
-            const oldKey = `client:${action.clientId}`;
-            const pending = state.messagesByKey[oldKey];
-            if (!pending) return state;
-            const newKey = `server:${action.messageId}`;
-            const acknowledged = {
-                ...pending,
-                id: action.messageId,
-                conversationId: action.conversationId,
-                createdAt: action.createdAt,
-                status: 'sent' as const
-            };
-            const messagesByKey = { ...state.messagesByKey };
-            delete messagesByKey[oldKey];
-            messagesByKey[newKey] = acknowledged;
-            const keys = (state.messageKeysByConversation[pending.conversationId] || []).map((key) => (key === oldKey ? newKey : key));
-            if (pending.conversationId === action.conversationId)
-                return { ...state, messagesByKey, messageKeysByConversation: { ...state.messageKeysByConversation, [pending.conversationId]: keys } };
-
-            const draft = state.conversationsById[pending.conversationId];
-            const conversationsById = { ...state.conversationsById };
-            delete conversationsById[pending.conversationId];
-            if (draft)
-                conversationsById[action.conversationId] = {
-                    ...draft,
-                    id: action.conversationId,
-                    lastMessageId: action.messageId,
-                    updatedAt: action.createdAt
-                };
-            const messageKeysByConversation = { ...state.messageKeysByConversation };
-            delete messageKeysByConversation[pending.conversationId];
-            messageKeysByConversation[action.conversationId] = keys;
-            return {
-                ...state,
-                selectedConversationId: state.selectedConversationId === pending.conversationId ? action.conversationId : state.selectedConversationId,
-                conversationIds: state.conversationIds.map((id) => (id === pending.conversationId ? action.conversationId : id)),
-                conversationsById,
-                messagesByKey,
-                messageKeysByConversation
-            };
-        }
-        case 'messageFailed': {
-            const key = `client:${action.clientId}`;
-            const message = state.messagesByKey[key];
-            if (!message) return state;
-            return { ...state, messagesByKey: { ...state.messagesByKey, [key]: { ...message, status: 'failed', errorCode: action.errorCode } } };
         }
         case 'readCursorAdvanced': {
             const messagesByKey = { ...state.messagesByKey };

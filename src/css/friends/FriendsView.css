@@ -845,44 +845,6 @@
     }
 }
 
-/* Friend group chip filter row */
-.friends-group-chips {
-    border-bottom: 1px solid #e6e6e6;
-}
-
-.friends-group-chips-scroll {
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    min-width: 0;
-}
-
-.friends-group-chip {
-    flex: 0 0 auto;
-    padding: 1px 8px;
-    border: 1px solid #d0d0c8;
-    border-radius: 10px;
-    background: #f3f3ef;
-    font-size: 11px;
-    line-height: 16px;
-    white-space: nowrap;
-    cursor: pointer;
-    user-select: none;
-}
-
-.friends-group-chip:hover {
-    background: #efefef;
-}
-
-.friends-group-chip.active {
-    background: #bfe7f6;
-    border-color: #7fb9d6;
-}
-
-.friends-group-chip-manage {
-    flex: 0 0 auto;
-    padding: 1px 6px;
-}
-
 /* Per-friend assign-to-group dropdown */
 .friends-list-group-assign {
     position: relative;
@@ -1196,40 +1158,6 @@
     background: #56c5ee;
 }
 
-.swf-friends-category .friends-group-chips {
-    height: 16px !important;
-    padding: 0 5px !important;
-    border: 0 !important;
-    background: transparent !important;
-}
-
-.swf-friends-category .friends-group-chips-scroll { overflow: hidden; }
-.swf-friends-category .friends-group-chip { display: none; }
-
-.swf-friends-category .friends-group-chip.active {
-    display: block;
-    height: 16px;
-    padding: 0 11px 0 0 !important;
-    border: 0 !important;
-    background: transparent !important;
-    color: #000 !important;
-    font-size: 10px !important;
-    font-weight: 700;
-    line-height: 15px;
-}
-
-.swf-friends-category .friends-group-chip.active::after {
-    content: "";
-    display: inline-block;
-    margin-left: 3px;
-    border-left: 4px solid transparent;
-    border-right: 4px solid transparent;
-    border-top: 5px solid #000;
-    vertical-align: middle;
-}
-
-.swf-friends-category .friends-group-chip-manage { display: none !important; }
-
 .swf-friends-body {
     position: absolute;
     left: 4px;
@@ -1253,12 +1181,6 @@
 
 button.swf-friends-section-header {
     width: 100%;
-    border: 0;
-    cursor: pointer;
-    text-align: left;
-}
-
-.swf-friends-category button.friends-group-chip {
     border: 0;
     cursor: pointer;
     text-align: left;

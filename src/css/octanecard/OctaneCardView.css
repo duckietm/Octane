@@ -412,12 +412,6 @@
     color: var(--octane-card-text);
 }
 
-.builders-club-status-shell {
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-    border-bottom: 2px solid var(--octane-card-border);
-    background: linear-gradient(180deg, rgba(84, 62, 46, 0.95) 0%, rgba(50, 38, 29, 0.97) 100%);
-}
-
 .builders-club-status-icon-shell {
     background: rgba(255, 193, 70, 0.12);
     border: 1px solid rgba(255, 193, 70, 0.26);
@@ -602,10 +596,6 @@
         button {
             font-size: 11.5px;
         }
-    }
-
-    .builders-club-status-shell {
-        padding: 10px 12px;
     }
 }
 

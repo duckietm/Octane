@@ -63,8 +63,7 @@
 .octane-catalog-admin-banner,
 .octane-catalog-layout-header-shell,
 .octane-catalog-layout-hero,
-.octane-catalog-window .octane-catalog-header,
-.octane-catalog-window .builders-club-status-shell {
+.octane-catalog-window .octane-catalog-header {
     display: none !important;
 }
 

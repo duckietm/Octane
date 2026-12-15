@@ -30,7 +30,7 @@ import {
     customProfileAccentId,
     DEFAULT_PROFILE_BANNERS,
     figureUnderOverlay,
-    findProfileBannerUrl,
+    findProfileBanner,
     formatProfileBackgroundStyle,
     getProfileAccentColor,
     hasProfileFeature,
@@ -89,10 +89,10 @@ describe('profile banner URLs', () => {
         expect(resolveProfileBannerUrl('/banners/1.png')).toBe('/banners/1.png');
     });
 
-    it('finds no picture for banner 0 or an id the list does not have', () => {
-        expect(findProfileBannerUrl(DEFAULT_PROFILE_BANNERS, 0)).toBe('');
-        expect(findProfileBannerUrl(DEFAULT_PROFILE_BANNERS, 999)).toBe('');
-        expect(findProfileBannerUrl(DEFAULT_PROFILE_BANNERS, 1)).toBe('https://assets/images/reception/nl.png');
+    it('finds no banner for banner 0 or an id the list does not have', () => {
+        expect(findProfileBanner(DEFAULT_PROFILE_BANNERS, 0)).toBeNull();
+        expect(findProfileBanner(DEFAULT_PROFILE_BANNERS, 999)).toBeNull();
+        expect(resolveProfileBannerUrl(findProfileBanner(DEFAULT_PROFILE_BANNERS, 1)?.image)).toBe('https://assets/images/reception/nl.png');
     });
 });
 

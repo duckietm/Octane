@@ -704,25 +704,6 @@
   font-variant-numeric: tabular-nums;
   min-width: 56px;
 }
-.snowwar-hud__teams {
-  display: flex;
-  gap: 8px;
-}
-.snowwar-hud__team {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  border: 2px solid;
-  border-radius: 6px;
-  padding: 2px 8px;
-  font-weight: 700;
-}
-.snowwar-hud__team-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  display: inline-block;
-}
 .snowwar-hud__self {
   display: flex;
   gap: 12px;
@@ -760,23 +741,6 @@
   background: linear-gradient(180deg, #e86b62 0%, #b83a31 100%);
   border-color: #8f2b25;
   text-shadow: 0 1px 1px #6f1d18;
-}
-.snowwar-hud__make-ball {
-  width: 34px;
-  height: 34px;
-  border: 0;
-  padding: 0;
-  margin: -6px 0;
-  background: url('../../assets/images/snowstorm/original/ui_make_balls_up.png') center / 34px 35px no-repeat;
-  cursor: pointer;
-}
-.snowwar-hud__make-ball:active:not(:disabled) {
-  background-image: url('../../assets/images/snowstorm/original/ui_make_balls_down.png');
-}
-.snowwar-hud__make-ball:disabled {
-  filter: grayscale(1);
-  opacity: 0.45;
-  cursor: not-allowed;
 }
 
 /* Native AIR SnowWar HUD. These are the bitmaps embedded in HabboAir.swf:
@@ -1748,32 +1712,6 @@
   background: #cfd6dd;
   border: 1px solid #9aa5b0;
   border-radius: 2px;
-}
-
-.snowwar-hud__zoom {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-}
-
-.snowwar-hud__zoom-level {
-  width: 24px;
-  height: 22px;
-  border: 1px solid #24567a;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #cfe0ec;
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.snowwar-hud__zoom-level:hover {
-  background: rgba(255, 255, 255, 0.18);
-}
-.snowwar-hud__zoom-level--active {
-  background: linear-gradient(180deg, #5a9fd4 0%, #39759f 100%);
-  color: #fff;
 }
 
 .snowwar-banner--warning {

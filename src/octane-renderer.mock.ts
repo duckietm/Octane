@@ -805,8 +805,6 @@ export const ChooserSelectionFilter = makeEnumProxy('ChooserSelectionFilter');
 // Floor plan constants
 // ---------------------------------------------------------------------------
 
-export const FloorAction = makeEnumProxy('FloorAction');
-
 export const TILE_SIZE = 32;
 
 export const HEIGHT_SCHEME = 'x0123456789abcdefghijklmnopq';

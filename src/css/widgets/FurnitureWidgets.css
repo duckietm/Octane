@@ -25,10 +25,6 @@
     }
 }
 
-.octane-room-widget-toner {
-    width: 190px;
-}
-
 .octane-room-widget-background-color {
     width: 314px;
 
@@ -165,13 +161,6 @@
     min-width: 0;
     max-width: calc(100vw - 16px);
     max-height: calc(100vh - 16px);
-
-    .dimmer-banner {
-        width: 56px;
-        height: 79px;
-        background: url('@/assets/images/room-widgets/dimmer-widget/dimmer_banner.png')
-            center no-repeat;
-    }
 
     .color-swatch {
         height: 30px;
@@ -744,11 +733,6 @@
                 margin-right: 10px;
                 margin-bottom: 10px;
             }
-        }
-
-        .playlist-grid {
-            height: 100%;
-            width: 100%;
         }
     }
 }

@@ -182,12 +182,6 @@ export const formatMonitorHistoryOccurrence = (occurredAtSeconds: number): strin
     return new Date(occurredAtSeconds * 1000).toLocaleString('en-GB');
 };
 
-export const formatVariableTimestamp = (timestamp: number): string => {
-    if (!timestamp || timestamp <= 0) return '/';
-
-    return new Date(timestamp * 1000).toLocaleString('en-GB');
-};
-
 export const formatMonitorSource = (sourceLabel: string, sourceId: number): string => {
     const normalizedLabel = (sourceLabel || '').trim();
 

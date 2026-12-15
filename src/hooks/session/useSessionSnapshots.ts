@@ -155,41 +155,6 @@ export const useIsUserIgnored = (userId: number): boolean => {
 };
 
 /**
- * Reactive view of the current user's rank metadata — name, badge,
- * prefix, prefix color — mirrored from `permission_ranks` via the
- * extended `UserPermissionsComposer` wire (Arcturus ≥ 4.2.10). Use
- * this in PRESENTATIONAL code only (chat prefix coloring, badge in
- * the avatar overlay, "rank" line in the user profile). DO NOT use
- * it for gating UI capabilities: prefer the permission-based family
- * (`useHasPermission(key)`) below, which is dynamic against
- * `permission_definitions` and survives rank renumbering.
- */
-export interface IUserRank {
-    readonly id: number;
-    readonly name: string;
-    readonly level: number;
-    readonly badge: string;
-    readonly prefix: string;
-    readonly prefixColor: string;
-}
-
-export const useUserRank = (): IUserRank => {
-    const userData = useUserDataSnapshot();
-
-    return useMemo<IUserRank>(
-        () => ({
-            id: userData.rankId,
-            name: userData.rankName,
-            level: userData.securityLevel,
-            badge: userData.rankBadge,
-            prefix: userData.rankPrefix,
-            prefixColor: userData.rankPrefixColor
-        }),
-        [userData.rankId, userData.rankName, userData.securityLevel, userData.rankBadge, userData.rankPrefix, userData.rankPrefixColor]
-    );
-};
-
-/**
  * Resolved permission map for the current user, mirroring
  * `permission_definitions` filtered to the user's rank. Backed by
  * `SessionDataManager.getPermissionsSnapshot()` and invalidated by
@@ -225,7 +190,7 @@ export const useUserPermissions = (): ReadonlyMap<string, number> =>
  * client doesn't have ambiently). So this hook returns `true`
  * only for ALLOWED (value 1) and `false` for ROOM_OWNER (value 2)
  * — the latter has to be re-checked against the active room
- * ownership via `usePermissionValue(key) === 2 && roomSession.isRoomOwner`.
+ * ownership via `useUserPermissions().get(key) === 2 && roomSession.isRoomOwner`.
  *
  * Prefer this over any rank-based gate — it survives rank
  * renumbering and adding new ranks without touching the React code.
@@ -234,23 +199,6 @@ export const useHasPermission = (key: string): boolean => {
     const permissions = useUserPermissions();
 
     return useMemo(() => permissions.get(key) === 1, [permissions, key]);
-};
-
-/**
- * Reactive raw permission value:
- *   0 = DISALLOWED (also returned for absent keys)
- *   1 = ALLOWED
- *   2 = ROOM_OWNER (granted only when the caller is the active
- *       room owner — combine with `roomSession.isRoomOwner`)
- *
- * Use this when the gate needs to distinguish ROOM_OWNER from
- * plain ALLOWED, or for the handful of permissions whose
- * `permission_definitions.max_value > 1`.
- */
-export const usePermissionValue = (key: string): number => {
-    const permissions = useUserPermissions();
-
-    return useMemo(() => permissions.get(key) ?? 0, [permissions, key]);
 };
 
 /**

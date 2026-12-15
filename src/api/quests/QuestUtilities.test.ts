@@ -19,8 +19,6 @@ import {
     getRewardTrackPrizeState,
     getRewardTrackTaskHintLink,
     isQuestRewardVisible,
-    paginatePrizes,
-    paginatePrizeTiers,
     resolveRewardTrackTheme,
     sortDailyTasks
 } from './QuestUtilities';
@@ -150,36 +148,6 @@ describe('reward track', () => {
         expect(filterRewardTrackTasks(tasks, 'all').length).toBe(3);
         expect(filterRewardTrackTasks(tasks, 'in_progress').map((task) => task.id)).toEqual(['b']);
         expect(filterRewardTrackTasks(tasks, 'completed').map((task) => task.id)).toEqual(['c']);
-    });
-
-    it('paginates prizes by required points', () => {
-        const pages = paginatePrizes([{ requiredPoints: 60 }, { requiredPoints: 20 }, { requiredPoints: 120 }], 2);
-
-        expect(pages.length).toBe(2);
-        expect(pages[0].map((p) => p.requiredPoints)).toEqual([20, 60]);
-        expect(paginatePrizes([], 4)).toEqual([[]]);
-    });
-
-    it('keeps the two tiers column-aligned when a milestone rewards only one of them', () => {
-        const prizes = [
-            { premium: false, requiredPoints: 20 },
-            { premium: true, requiredPoints: 20 },
-            { premium: true, requiredPoints: 60 },
-            { premium: false, requiredPoints: 120 },
-            { premium: true, requiredPoints: 120 }
-        ];
-
-        const pages = paginatePrizeTiers(prizes, 2);
-
-        // Page 0 spans milestones 20 and 60; only the premium tier rewards 60,
-        // so the free row keeps one prize instead of pulling 120 forward.
-        expect(pages.free[0].map((prize) => prize.requiredPoints)).toEqual([20]);
-        expect(pages.premium[0].map((prize) => prize.requiredPoints)).toEqual([20, 60]);
-        expect(pages.free[1].map((prize) => prize.requiredPoints)).toEqual([120]);
-        expect(pages.premium[1].map((prize) => prize.requiredPoints)).toEqual([120]);
-        expect(pages.free.length).toBe(pages.premium.length);
-        expect(pages.milestones).toEqual([[20, 60], [120]]);
-        expect(paginatePrizeTiers([], 4)).toEqual({ free: [[]], milestones: [[]], premium: [[]] });
     });
 
     it('opens a window from the hint only for the official actions that have a button', () => {

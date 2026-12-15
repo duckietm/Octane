@@ -7,7 +7,6 @@ import {
     formatMonitorHistoryOccurrence,
     formatMonitorLatestOccurrence,
     formatMonitorSource,
-    formatVariableTimestamp,
     isStackOnlyVariable,
     monitorDiagnosticType,
     normalizeMonitorReason,
@@ -87,20 +86,6 @@ describe('WiredCreatorTools helpers', () => {
 
         it('returns a non-empty formatted string for a real timestamp', () => {
             const out = formatMonitorHistoryOccurrence(1_700_000_000);
-            expect(out).not.toBe('/');
-            expect(out.length).toBeGreaterThan(0);
-        });
-    });
-
-    describe('formatVariableTimestamp', () => {
-        it('returns "/" for zero, negative, or falsy values', () => {
-            expect(formatVariableTimestamp(0)).toBe('/');
-            expect(formatVariableTimestamp(-1)).toBe('/');
-            expect(formatVariableTimestamp(null)).toBe('/');
-        });
-
-        it('formats a positive epoch-seconds value as a locale string', () => {
-            const out = formatVariableTimestamp(1_700_000_000);
             expect(out).not.toBe('/');
             expect(out.length).toBeGreaterThan(0);
         });

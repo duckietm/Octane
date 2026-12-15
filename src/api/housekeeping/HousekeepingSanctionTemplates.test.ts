@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findTemplateById, HK_SANCTION_TEMPLATES, HousekeepingSanctionType, resolveSanctionTemplates, templatesByType } from './HousekeepingSanctionTemplates';
+import { findTemplateById, HK_SANCTION_TEMPLATES, HousekeepingSanctionType, resolveSanctionTemplates } from './HousekeepingSanctionTemplates';
 
 describe('HK_SANCTION_TEMPLATES', () => {
     it('has a unique id for every template', () => {
@@ -41,19 +41,6 @@ describe('findTemplateById', () => {
     it('returns null for an unknown id', () => {
         expect(findTemplateById('does-not-exist')).toBeNull();
         expect(findTemplateById('')).toBeNull();
-    });
-});
-
-describe('templatesByType', () => {
-    it('filters the list down to a single type', () => {
-        const bans = templatesByType(HousekeepingSanctionType.BAN);
-
-        expect(bans.length).toBeGreaterThan(0);
-        expect(bans.every((t) => t.type === HousekeepingSanctionType.BAN)).toBe(true);
-    });
-
-    it('returns an empty list for unknown types (defensive)', () => {
-        expect(templatesByType('unknown' as never)).toEqual([]);
     });
 });
 

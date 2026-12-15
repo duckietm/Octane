@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-    findTalentTask,
     getCurrentLevelIndex,
     getCurrentTalentTrack,
     getTalentProductImageUrl,
@@ -11,7 +10,6 @@ import {
     isTalentPromoVisible,
     prepareTalentTrack,
     shouldShowTalentLevelUp,
-    splitTalentTasks,
     TALENT_STATE_ACHIEVED,
     TALENT_STATE_IN_PROGRESS,
     TALENT_STATE_LOCKED,
@@ -45,18 +43,6 @@ describe('TalentTrack', () => {
         expect(getCurrentLevelIndex(levels)).toBe(1);
         expect(getTalentTrackProgress(levels)).toBeCloseTo(0.25 + 0.125);
         expect(getTalentTrackProgress([])).toBe(0);
-    });
-
-    it('balances the tasks over two rows', () => {
-        const [top, bottom] = splitTalentTasks([task(1, 0), task(2, 0), task(3, 0), task(4, 0, '')]);
-
-        expect(top.map((entry) => entry.id)).toEqual([1, 3]);
-        expect(bottom.map((entry) => entry.id)).toEqual([2]);
-    });
-
-    it('opens only tasks of unlocked levels', () => {
-        expect(findTalentTask(levels, 3)?.id).toBe(3);
-        expect(findTalentTask(levels, 4)).toBeNull();
     });
 
     it('maps the task action buttons and progress display', () => {

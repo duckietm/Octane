@@ -1,5 +1,5 @@
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
-import { HandheldChatMode, useHandheldChatComposerStore } from '../../state/handheldChatComposerStore';
+import { useHandheldChatComposerStore } from '../../state/handheldChatComposerStore';
 import { useHandheldHudStore } from '../../state/handheldHudStore';
 import { useIsHandheld } from './useHandheldLayout';
 
@@ -89,5 +89,3 @@ export const useHandheldChatMode = () => {
 
     return { mode, recipient, setMode, setRecipient };
 };
-
-export type { HandheldChatMode };

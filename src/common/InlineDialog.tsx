@@ -51,5 +51,3 @@ export const InlineDialog: FC<InlineDialogProps> = (props) => {
         </>
     );
 };
-
-export const InlineDialogTitle = BaseDialog.Title;

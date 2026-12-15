@@ -14,22 +14,8 @@ import {
     validatePositiveId,
     validateRank,
     validateReason,
-    validateRoomSettings,
-    validateUsername
+    validateRoomSettings
 } from './HousekeepingValidation';
-
-describe('validateUsername', () => {
-    it('rejects empty / whitespace-only input', () => {
-        expect(validateUsername('')).toBe(HousekeepingErrorKey.EMPTY_USERNAME);
-        expect(validateUsername('   ')).toBe(HousekeepingErrorKey.EMPTY_USERNAME);
-        expect(validateUsername(null)).toBe(HousekeepingErrorKey.EMPTY_USERNAME);
-    });
-
-    it('accepts any non-empty trimmed value (server is source of truth for valid chars)', () => {
-        expect(validateUsername('alice')).toBe(HousekeepingErrorKey.NONE);
-        expect(validateUsername(' Bob ')).toBe(HousekeepingErrorKey.NONE);
-    });
-});
 
 describe('validatePositiveId', () => {
     it('rejects non-positive / non-integer / NaN / non-finite', () => {

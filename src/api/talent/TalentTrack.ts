@@ -103,36 +103,6 @@ export const getTalentTrackProgress = (levels: ITalentLevel[]): number => {
 export const hasTaskProgressDisplay = (badgeCode: string): boolean =>
     ![TALENT_TASK_HABBO_WAY, TALENT_TASK_SAFETY_QUIZ, TALENT_TASK_EMAIL_VERIFICATION, TALENT_TASK_AVATAR_LOOKS].includes(badgeCode);
 
-/** _reb432d92949a11: the tasks of a level fill two rows, the shorter row taking the next task. */
-export const splitTalentTasks = (tasks: ITalentTask[]): [ITalentTask[], ITalentTask[]] => {
-    const top: ITalentTask[] = [];
-    const bottom: ITalentTask[] = [];
-
-    for (const task of tasks) {
-        if (!task.badgeCode) continue;
-
-        if (top.length <= bottom.length) top.push(task);
-        else bottom.push(task);
-    }
-
-    return [top, bottom];
-};
-
-/** class_4264.findTaskByAchievementId: only tasks of unlocked levels open their dialog. */
-export const findTalentTask = (levels: ITalentLevel[], achievementId: number): ITalentTask => {
-    let found: ITalentTask = null;
-
-    for (const level of levels) {
-        if (level.state === TALENT_STATE_LOCKED) continue;
-
-        const task = level.tasks.find((candidate) => candidate.id === achievementId);
-
-        if (task) found = task;
-    }
-
-    return found;
-};
-
 /** TalentLevelUpController.createRewardProduct: the product picture of the image library. */
 export const getTalentProductImageUrl = (library: string, productCode: string): string =>
     `${library}talent/reward_product_${(productCode ?? '').toLowerCase().replaceAll(' ', '_')}.png`;

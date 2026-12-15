@@ -90,8 +90,7 @@ const useFurnitureCraftingWidgetState = () => {
 
     /** Lays one more furni of this kind from the inventory in the mixer; leaves the recipe view, as the official widget does. */
     const addToMixer = (ingredient: ICraftingIngredient) => {
-        //@ts-ignore
-        const itemId = GetRoomContentLoader()._activeObjectTypeIds.get(ingredient.name);
+        const itemId = GetRoomContentLoader().getFurnitureFloorTypeIdForName(ingredient.name);
         const inventoryIds: number[] = [];
 
         for (const group of getItemsByType(itemId) ?? []) {
@@ -155,8 +154,7 @@ const useFurnitureCraftingWidgetState = () => {
             const newValue: ICraftingRecipe[] = [];
 
             for (const recipe of parser.recipes) {
-                //@ts-ignore
-                const itemId = GetRoomContentLoader()._activeObjectTypeIds.get(recipe.itemName);
+                const itemId = GetRoomContentLoader().getFurnitureFloorTypeIdForName(recipe.itemName);
                 const iconUrl = GetRoomEngine().getFurnitureFloorIconUrl(itemId);
 
                 newValue.push({
@@ -215,8 +213,7 @@ const useFurnitureCraftingWidgetState = () => {
             const newValue: ICraftingIngredient[] = [];
 
             for (const name of ingredientNames) {
-                //@ts-ignore
-                const itemId = GetRoomContentLoader()._activeObjectTypeIds.get(name);
+                const itemId = GetRoomContentLoader().getFurnitureFloorTypeIdForName(name);
                 const iconUrl = GetRoomEngine().getFurnitureFloorIconUrl(itemId);
 
                 const inventoryItems = getItemsByType(itemId);

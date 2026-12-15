@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { normalizeDailyTaskName } from './WiredDailyTask';
 import {
     GLOBAL_PLACEHOLDER_FROM_ANOTHER_ROOM,
     GLOBAL_PLACEHOLDER_FROM_VALUE,
@@ -62,14 +61,5 @@ describe('global placeholder editor data', () => {
         expect(isGlobalPlaceholderValid({ ...typed, name: '' })).toBe(false);
         expect(isGlobalPlaceholderValid({ ...typed, mode: GLOBAL_PLACEHOLDER_FROM_ANOTHER_ROOM, roomId: 12, placeholderName: '' })).toBe(false);
         expect(isGlobalPlaceholderValid({ ...typed, mode: GLOBAL_PLACEHOLDER_FROM_ANOTHER_ROOM, roomId: 12, placeholderName: 'news' })).toBe(true);
-    });
-});
-
-describe('daily task name', () => {
-    it('keeps the task name of an upstream name and task pair, capped', () => {
-        expect(normalizeDailyTaskName('laps\tRun five laps')).toBe('Run five laps');
-        expect(normalizeDailyTaskName('a\r\nb')).toBe('ab');
-        expect(normalizeDailyTaskName('x'.repeat(120))).toHaveLength(100);
-        expect(normalizeDailyTaskName(null)).toBe('');
     });
 });

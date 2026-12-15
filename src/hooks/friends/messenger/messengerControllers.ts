@@ -1,5 +1,5 @@
-import { MarkMessengerReadComposer, RequestMessengerHistoryComposer, SendMessengerMessageComposer } from '@octane/renderer';
-import { MessengerMessage, MessengerState, selectMessageByClientId, selectMessages } from '../../../api';
+import { RequestMessengerHistoryComposer } from '@octane/renderer';
+import { MessengerState, selectMessages } from '../../../api';
 import { MessengerAction } from '../../../api/friends/messenger/messengerReducer';
 
 type Dispatch = (action: MessengerAction) => void;
@@ -28,61 +28,3 @@ export const createMessengerHistoryController = (
         send(makeRequest(conversationId, beforeMessageId, 30));
     }
 });
-
-export const createMessengerActionsController = (
-    getState: () => MessengerState,
-    dispatch: Dispatch,
-    send: Send,
-    getOwnUserId: () => number,
-    initialConfirmationId: number = 1,
-    makeSend: (conversationId: number, recipientId: number, confirmationId: number, type: number, text: string, metadata: string) => object = (
-        conversationId,
-        recipientId,
-        confirmationId,
-        type,
-        text,
-        metadata
-    ) => new SendMessengerMessageComposer(conversationId, recipientId, confirmationId, type, text, metadata),
-    makeRead: (conversationId: number, messageId: number) => object = (conversationId, messageId) => new MarkMessengerReadComposer(conversationId, messageId),
-    scheduleTimeout: (callback: () => void, delay: number) => unknown = (callback, delay) => globalThis.setTimeout(callback, delay)
-) => {
-    let nextConfirmationId = initialConfirmationId;
-
-    const sendMessage = (conversationId: number, recipientId: number, text: string, type: number = 0, metadata: string = '') => {
-        const confirmationId = nextConfirmationId++;
-        const clientId = `c-${confirmationId}`;
-        const message: MessengerMessage = {
-            id: 0,
-            clientId,
-            conversationId,
-            senderId: getOwnUserId(),
-            type,
-            message: text,
-            metadata,
-            createdAt: Math.floor(Date.now() / 1000),
-            status: 'sending'
-        };
-        dispatch({ type: 'messageOptimistic', message });
-        send(makeSend(conversationId, recipientId, confirmationId, type, text, metadata));
-        scheduleTimeout(() => {
-            if (selectMessageByClientId(getState(), clientId)?.status === 'sending') dispatch({ type: 'messageFailed', clientId, errorCode: 7 });
-        }, 10_000);
-        return { clientId, confirmationId };
-    };
-
-    return {
-        openDirectConversation(participantId: number, name: string) {
-            dispatch({ type: 'directConversationOpened', participantId, name });
-        },
-        sendMessage,
-        retryMessage(clientId: string) {
-            const failed = selectMessageByClientId(getState(), clientId);
-            if (!failed || failed.status !== 'failed') return null;
-            const recipientId = getState().conversationsById[failed.conversationId]?.participantId || 0;
-            return sendMessage(failed.conversationId, recipientId, failed.message, failed.type, failed.metadata);
-        },
-        markRead(conversationId: number, messageId: number) {
-            send(makeRead(conversationId, messageId));
-        }
-    };
-};

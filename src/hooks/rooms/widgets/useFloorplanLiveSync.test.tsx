@@ -2,8 +2,9 @@
 
 import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { serializeTilemap } from '../../../components/floorplan-editor/state/encoding';
 import { FloorplanState } from '../../../components/floorplan-editor/state/types';
-import { buildLivePreviewPayload, LivePreviewPayload, livePreviewPayloadsEqual, useFloorplanLiveSync } from './useFloorplanLiveSync';
+import { LivePreviewPayload, livePreviewPayloadsEqual, useFloorplanLiveSync } from './useFloorplanLiveSync';
 
 // Spy on the renderer hook seam — we hand back a manager that
 // records calls to applyFloorModelLocally so we can assert what
@@ -54,7 +55,15 @@ const baseState: FloorplanState = {
     seq: 0
 };
 
-const samePayload = (s: FloorplanState): LivePreviewPayload => buildLivePreviewPayload(s);
+const samePayload = (s: FloorplanState): LivePreviewPayload => ({
+    tilemap: serializeTilemap(s.tiles),
+    doorX: s.door.x,
+    doorY: s.door.y,
+    doorDir: s.door.dir,
+    thicknessWall: s.thickness.wall,
+    thicknessFloor: s.thickness.floor,
+    wallHeight: s.wallHeight
+});
 
 describe('useFloorplanLiveSync', () => {
     beforeEach(() => {

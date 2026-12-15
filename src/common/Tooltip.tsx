@@ -13,12 +13,6 @@ export interface TooltipOptions {
     className?: string;
 }
 
-export interface TooltipProps extends TooltipOptions {
-    /** Render the anchor as a column so a full-width control keeps its width. */
-    block?: boolean;
-    children?: ReactNode;
-}
-
 /* HintManager.as keeps 10px between the target and the bubble. */
 export const TOOLTIP_GAP = 10;
 /* Keep the bubble off the viewport edge when the target sits near it. */
@@ -122,33 +116,6 @@ export const useTooltip = (options: TooltipOptions) => {
     return { anchorProps, tooltip, isOpen, hide };
 };
 
-/**
- * Skinned tooltip (habbo_skin_tooltip: dark 6px-corner bubble, Ubuntu 11
- * white) shown above or below the wrapped element after `delay` ms. The
- * anchor is a wrapper rather than the child itself so disabled controls,
- * which drop pointer events, still get their hint.
- */
-export const Tooltip: FC<TooltipProps> = (props) => {
-    const { block = false, children = null, ...options } = props;
-    const { anchorProps, tooltip } = useTooltip(options);
-
-    if (block) {
-        return (
-            <div className="octane-tooltip-anchor flex flex-col" {...anchorProps}>
-                {children}
-                {tooltip}
-            </div>
-        );
-    }
-
-    return (
-        <span className="octane-tooltip-anchor inline-flex" {...anchorProps}>
-            {children}
-            {tooltip}
-        </span>
-    );
-};
-
 type HintHandler = (event: never) => void;
 
 const chain =
@@ -161,8 +128,9 @@ const chain =
 /**
  * The tooltip of a single control, without a wrapper element: the hover and
  * focus handlers are merged into the child itself, so an absolutely
- * positioned or flex child keeps its place. A disabled control receives no
- * pointer events, so use `Tooltip` for those.
+ * positioned or flex child keeps its place. The bubble is the skinned
+ * habbo_skin_tooltip (dark 6px-corner bubble, Ubuntu 11 white). A disabled
+ * control receives no pointer events, so it shows no hint.
  */
 export const Hint: FC<TooltipOptions & { children: ReactElement<Record<string, HintHandler | undefined>> }> = (props) => {
     const { children, ...options } = props;
