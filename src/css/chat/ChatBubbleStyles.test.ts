@@ -2,9 +2,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import defaults from '../../api/configuration/configurationDefaults.json';
-import { ChatStyleConfigEntry, ResolveChatStyleIds } from '../../api/room/widgets/ResolveChatStyleIds';
+import type { ChatStyleConfigEntry } from '../../api/room/widgets/ResolveChatStyleIds';
+import { ResolveChatStyleIds } from '../../api/room/widgets/ResolveChatStyleIds';
 
-const css = readFileSync(resolve(__dirname, 'Chats.css'), 'utf8');
+const css = readFileSync(resolve(__dirname, 'Chats.css'), 'utf8').replace(/\r\n/g, '\n');
 const art = (name: string) => existsSync(resolve(__dirname, '../../assets/images/chat/chatbubbles', name));
 
 // The official styles added with client build 135: WIRED Link Speaker, gold bar, recycled, paint splatter.

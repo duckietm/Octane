@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-const read = (relative: string) => readFileSync(join(process.cwd(), relative), 'utf8');
+const read = (relative: string) => readFileSync(join(process.cwd(), relative), 'utf8').replace(/\r\n/g, '\n');
 
 describe('AIR navigator visual contract', () => {
     it('opts the shell into Ubuntu frame style 3 with 425/578 widths and native action bitmaps', () => {

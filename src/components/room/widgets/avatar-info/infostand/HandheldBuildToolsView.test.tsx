@@ -28,7 +28,8 @@ describe('HandheldBuildToolsView', () => {
 
         expect(document.querySelector('.octane-handheld-drawer')).toHaveAttribute('data-page');
         expect(document.querySelectorAll('.octane-handheld-drawer__action')).toHaveLength(0);
-        expect(screen.getByRole('spinbutton')).toHaveValue('1.5');
+        // aria-valuenow is the number, not the text: the display is formatted for the reader's locale.
+        expect(screen.getByRole('spinbutton')).toHaveAttribute('aria-valuenow', '1.5');
 
         fireEvent.click(screen.getByRole('button', { name: 'Back' }));
         expect(props.onBack).toHaveBeenCalledTimes(1);
