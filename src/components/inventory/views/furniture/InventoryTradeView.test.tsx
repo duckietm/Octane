@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { useEffect } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-const h = vi.hoisted(() => ({ sent: [] as unknown[], groups: [] as unknown[] }));
+const h = vi.hoisted(() => ({ sent: [] as unknown[], groups: [] as unknown[], ownItemCount: 0, alerts: 0 }));
 
 vi.mock('@octane/renderer', async (importOriginal) => {
     class Composer {
@@ -27,7 +27,7 @@ vi.mock('../../../../api', async (importOriginal) => ({
 }));
 vi.mock('../../../../hooks', () => ({
     useInventoryTrade: () => ({
-        ownUser: { accepts: false, userItems: { length: 0, getValue: () => null, getValues: () => [], getWithIndex: () => null } },
+        ownUser: { accepts: false, itemCount: h.ownItemCount, userItems: { length: 0, getValue: () => null, getValues: () => [], getWithIndex: () => null } },
         otherUser: { accepts: false, userItems: { length: 0, getValues: () => [], getWithIndex: () => null } },
         groupItems: h.groups,
         tradeState: 1,
@@ -35,7 +35,7 @@ vi.mock('../../../../hooks', () => ({
         removeItem: vi.fn(),
         setTradeState: vi.fn()
     }),
-    useNotificationActions: () => ({ simpleAlert: vi.fn() })
+    useNotificationActions: () => ({ simpleAlert: () => (h.alerts += 1) })
 }));
 vi.mock('./InventoryFurnitureSearchView', () => ({
     InventoryFurnitureSearchView: ({ groupItems, setGroupItems }: { groupItems: unknown[]; setGroupItems: (items: unknown[]) => void }) => {
@@ -62,6 +62,8 @@ const stack = (id: number, unlocked: number) => ({
 afterEach(() => {
     cleanup();
     h.sent.length = 0;
+    h.ownItemCount = 0;
+    h.alerts = 0;
 });
 
 describe('trade window inventory grid', () => {
@@ -106,5 +108,18 @@ describe('trade window inventory grid', () => {
 
         expect(tiles[1].className).toContain('active');
         expect(tiles[0].className).not.toContain('active');
+    });
+
+    // The server drops an offer that would take one side past 100 items, without a word.
+    it('refuses an offer that would pass 100 items and says so', () => {
+        h.ownItemCount = 100;
+        h.groups = [stack(10, 1)];
+
+        const { container } = render(<InventoryTradeView cancelTrade={vi.fn()} />);
+
+        act(() => fireEvent.doubleClick(container.querySelectorAll('.layout-grid-item')[0]));
+
+        expect(h.sent).toHaveLength(0);
+        expect(h.alerts).toBe(1);
     });
 });

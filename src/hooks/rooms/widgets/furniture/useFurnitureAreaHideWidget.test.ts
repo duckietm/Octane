@@ -34,7 +34,8 @@ const selection = {
     deactivate: vi.fn(),
     setHighlight: vi.fn(),
     startSelecting: vi.fn(),
-    clearHighlight: vi.fn()
+    clearHighlight: vi.fn(),
+    areaSelectionState: 1
 };
 
 const send = vi.fn();
@@ -71,6 +72,7 @@ describe('useFurnitureAreaHideWidget (AIR AreaHideFurniWidget)', () => {
         vi.mocked(GetCommunication).mockReturnValue({ ...communication, connection: { ...communication.connection, send } } as never);
         Object.assign(session, { isRoomOwner: true, controllerLevel: 0 });
         selectionCallback = null;
+        selection.areaSelectionState = 1;
     });
 
     afterEach(() => {
@@ -137,6 +139,30 @@ describe('useFurnitureAreaHideWidget (AIR AreaHideFurniWidget)', () => {
         expect(composer.data.get('width')).toBe('6');
         expect(composer.data.get('length')).toBe('7');
         expect(composer.data.get('state')).toBe('0');
+    });
+
+    it('calls off a pick that has not begun: the room can be walked again and the area shows again', () => {
+        setUp(0);
+        const { result } = renderHook(() => useFurnitureAreaHideWidget());
+
+        open();
+        act(() => result.current.startSelecting());
+        selection.activate.mockClear();
+        selection.setHighlight.mockClear();
+
+        // Still waiting for the first tile: Done starts the manager again with the same callback.
+        selection.areaSelectionState = 2;
+        act(() => result.current.stopSelecting());
+
+        expect(selection.deactivate).toHaveBeenCalled();
+        expect(selection.activate).toHaveBeenCalledTimes(1);
+        expect(selection.setHighlight).toHaveBeenCalledWith(2, 3, 4, 5);
+
+        // A pick under way is left to finish.
+        selection.deactivate.mockClear();
+        selection.areaSelectionState = 3;
+        act(() => result.current.stopSelecting());
+        expect(selection.deactivate).not.toHaveBeenCalled();
     });
 
     it('switches on through the furni use and keeps the window open, then locks the settings', () => {

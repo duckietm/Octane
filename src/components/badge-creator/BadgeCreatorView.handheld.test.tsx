@@ -171,3 +171,36 @@ describe('BadgeCreatorView on the desktop', () => {
         expect(screen.queryByText('Draw something first.')).toBeNull();
     });
 });
+
+/** A fast drag skipped cells: each move painted only the cell under the pointer. */
+describe('BadgeCreatorView strokes', () => {
+    it('paints every cell between two moves of a drag', async () => {
+        let drawn: Uint8ClampedArray | null = null;
+        const getContext = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(
+            () =>
+                ({
+                    createImageData: (width: number, height: number) => ({ data: new Uint8ClampedArray(width * height * 4) }),
+                    putImageData: (image: { data: Uint8ClampedArray }) => {
+                        drawn = image.data;
+                    }
+                }) as never
+        );
+
+        try {
+            await open();
+
+            fireEvent.mouseDown(canvas(), { button: 0, clientX: 5, clientY: 5 });
+            fireEvent.mouseMove(canvas(), { clientX: 105, clientY: 5 });
+            fireEvent.mouseMove(canvas(), { clientX: 105, clientY: 105 });
+
+            const painted = (x: number, y: number) => drawn[(y * 40 + x) * 4 + 3] > 0;
+
+            for (let x = 0; x <= 10; x++) expect(painted(x, 0)).toBe(true);
+            for (let y = 0; y <= 10; y++) expect(painted(10, y)).toBe(true);
+            expect(painted(11, 0)).toBe(false);
+            expect(painted(0, 1)).toBe(false);
+        } finally {
+            getContext.mockRestore();
+        }
+    });
+});

@@ -1,5 +1,5 @@
 import { HabboSearchComposer, HabboSearchResultData } from '@octane/renderer';
-import { FC, FormEvent, useState } from 'react';
+import { FC, FormEvent, useEffect, useRef, useState } from 'react';
 import { GetConfigurationValue, GetUserProfile, LocalizeText, OpenMessengerChat, SendMessageComposer } from '../../../../api';
 import { LayoutAvatarImageView, UserProfileIconView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
@@ -17,10 +17,22 @@ interface FriendsSearchViewProps {
     onSearchSent?: () => void;
 }
 
+/** The server's SearchUserEvent.SEARCH_INTERVAL_MS: a new search sooner than this gets no answer. */
+const FRIEND_SEARCH_INTERVAL_MS = 3000;
+
 /** AIR SearchView: the results of the last search (kept by the friend list) and the search footer. */
 export const FriendsSearchView: FC<FriendsSearchViewProps> = ({ className = '', friendResults = null, otherResults = null, onSearchSent = null }) => {
     const [searchValue, setSearchValue] = useState('');
     const [askedIds, setAskedIds] = useState<number[]>([]);
+    const lastSearchRef = useRef(0);
+    const searchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    useEffect(
+        () => () => {
+            if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
+        },
+        []
+    );
     const {
         canRequestFriend = null,
         requestFriend = null,
@@ -38,7 +50,19 @@ export const FriendsSearchView: FC<FriendsSearchViewProps> = ({ className = '', 
         if (!value.length) return;
 
         onSearchSent?.();
-        SendMessageComposer(new HabboSearchComposer(value));
+
+        // The server answers a new search once every 3 s and drops one sent sooner: it waits until then instead.
+        if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
+
+        const wait = Math.max(0, lastSearchRef.current + FRIEND_SEARCH_INTERVAL_MS - Date.now());
+        const send = () => {
+            searchTimerRef.current = null;
+            lastSearchRef.current = Date.now();
+            SendMessageComposer(new HabboSearchComposer(value));
+        };
+
+        if (wait > 0) searchTimerRef.current = setTimeout(send, wait);
+        else send();
     };
 
     // AIR onAskForFriend: refused when the list is full, otherwise the "request sent" alert and the add icon goes.

@@ -29,6 +29,9 @@ interface InventoryTradeViewProps {
 
 const MAX_ITEMS_TO_TRADE: number = 9;
 
+/** The most items one side can offer in a trade (the server's RoomTrade.MAX_OFFERED_ITEMS). */
+const MAX_OFFERED_ITEMS = 100;
+
 export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
     const { cancelTrade = null } = props;
     const [groupItem, setGroupItem] = useState<GroupItem>(null);
@@ -87,9 +90,9 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
             if (!coreItem) coreItem = item;
         }
 
-        const ownItemCount = ownUser.userItems.length;
-
-        if (ownItemCount + itemIds.length <= 1500) {
+        // The server takes at most 100 items in one offer (RoomTrade.MAX_OFFERED_ITEMS) and drops a larger batch without a
+        // word; the count is of items, not of the different stacks.
+        if ((ownUser.itemCount ?? 0) + itemIds.length <= MAX_OFFERED_ITEMS) {
             if (!coreItem.isGroupable && itemIds.length) {
                 // The same check as a stack: no change after accepting, and the cap on different item types.
                 if (!canTradeItem(coreItem.isWallItem, coreItem.type, coreItem.category, coreItem.isGroupable, coreItem.stuffData)) return;

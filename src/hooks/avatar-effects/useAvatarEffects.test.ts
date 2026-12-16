@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 import { describe, expect, it } from 'vitest';
-import { mergeAddedEffect, needsActivation, OwnedAvatarEffect } from './useAvatarEffects';
+import { effectEndsAt, effectSecondsLeft, mergeAddedEffect, needsActivation, OwnedAvatarEffect } from './useAvatarEffects';
 
 const effect = (overrides: Partial<OwnedAvatarEffect> = {}): OwnedAvatarEffect => ({
     type: 10,
@@ -42,5 +42,21 @@ describe('needsActivation', () => {
     it('still activates a permanent effect and an effect the list does not know yet', () => {
         expect(needsActivation(effect({ isPermanent: true, secondsLeft: 1200 }))).toBe(true);
         expect(needsActivation(undefined)).toBe(true);
+    });
+});
+
+describe('effect time left', () => {
+    it('counts from the end time, so a view opened later shows the real time left', () => {
+        const start = 1_000_000;
+        const running = effect({ secondsLeft: 3600, endsAt: effectEndsAt(3600, start) });
+
+        expect(effectSecondsLeft(running, start)).toBe(3600);
+        expect(effectSecondsLeft(running, start + 20 * 60 * 1000)).toBe(2400);
+        expect(effectSecondsLeft(running, start + 2 * 3600 * 1000)).toBe(0);
+    });
+
+    it('keeps the stored time when there is no end time', () => {
+        expect(effectEndsAt(0)).toBe(0);
+        expect(effectSecondsLeft(effect({ secondsLeft: 90 }))).toBe(90);
     });
 });

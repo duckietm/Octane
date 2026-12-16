@@ -1,5 +1,5 @@
 import { RoomSessionDoorbellEvent } from '@octane/renderer';
-import { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useOctaneEvent } from '../../events';
 
 /**
@@ -10,26 +10,13 @@ import { useOctaneEvent } from '../../events';
 export const useDoorbellState = (): readonly string[] => {
     const [users, setUsers] = useState<string[]>([]);
 
-    const usersRef = useRef(users);
-
-    useLayoutEffect(() => {
-        usersRef.current = users;
-    });
-
+    // Functional updates: one socket frame can carry several rings and answers before React renders.
     const handleAdd = useCallback((event: RoomSessionDoorbellEvent) => {
-        if (usersRef.current.indexOf(event.userName) >= 0) return;
-
-        setUsers([...usersRef.current, event.userName]);
+        setUsers((previous) => (previous.includes(event.userName) ? previous : [...previous, event.userName]));
     }, []);
 
     const handleRemove = useCallback((event: RoomSessionDoorbellEvent) => {
-        const index = usersRef.current.indexOf(event.userName);
-
-        if (index === -1) return;
-
-        const next = [...usersRef.current];
-        next.splice(index, 1);
-        setUsers(next);
+        setUsers((previous) => (previous.includes(event.userName) ? previous.filter((name) => name !== event.userName) : previous));
     }, []);
 
     useOctaneEvent<RoomSessionDoorbellEvent>(RoomSessionDoorbellEvent.DOORBELL, handleAdd);

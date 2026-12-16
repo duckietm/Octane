@@ -1,6 +1,6 @@
 import { GetRoomEngine, RoomAreaSelectionManager } from '@octane/renderer';
-import { FC, useCallback, useEffect, useState } from 'react';
-import { LocalizeText } from '../../../../api';
+import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { cancelAreaSelecting, LocalizeText } from '../../../../api';
 import { Button, Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
@@ -23,6 +23,10 @@ export const WiredSelectorInAreaView: FC<{}> = () => {
     const { trigger = null, setIntParams } = useWired('trigger', 'setIntParams');
     const startRoomPick = useHandheldRoomPickStore((state) => state.start);
     const stopRoomPick = useHandheldRoomPickStore((state) => state.stop);
+    const selectionCallback = useRef<((x: number, y: number, w: number, h: number) => void) | null>(null);
+    // The area as last picked, for putting its highlight back when a pick is called off before it began.
+    const area = useRef({ rootX: 0, rootY: 0, width: 0, height: 0 });
+    area.current = { rootX, rootY, width: areaWidth, height: areaHeight };
 
     const save = useCallback(() => {
         setIntParams([rootX, rootY, areaWidth, areaHeight]);
@@ -39,6 +43,8 @@ export const WiredSelectorInAreaView: FC<{}> = () => {
             setAreaWidth(w);
             setAreaHeight(h);
         };
+
+        selectionCallback.current = callback;
 
         const activated = !!GetRoomEngine().areaSelectionManager.activate(callback, RoomAreaSelectionManager.HIGHLIGHT_BRIGHTEN);
 
@@ -73,6 +79,10 @@ export const WiredSelectorInAreaView: FC<{}> = () => {
         startRoomPick(() => {
             setIsSelecting(false);
             stopRoomPick();
+
+            if (selectionCallback.current) {
+                cancelAreaSelecting(selectionCallback.current, RoomAreaSelectionManager.HIGHLIGHT_BRIGHTEN, area.current);
+            }
         });
         GetRoomEngine().areaSelectionManager.startSelecting();
     };

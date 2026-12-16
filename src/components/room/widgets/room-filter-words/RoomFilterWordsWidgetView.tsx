@@ -14,6 +14,9 @@ import { HandheldRoomFilterWordsView } from './HandheldRoomFilterWordsView';
 /** The longest word the server keeps (RoomWordFilterModifyEvent cuts anything longer). */
 export const MAX_WORD_LENGTH = 25;
 
+/** The server (RoomChatManager) keeps at most this many words. */
+export const MAX_FILTER_WORDS = 200;
+
 export const RoomFilterWordsWidgetView: FC<{}> = (props) => {
     const [word, setWord] = useState<string>('bobba');
     const [selectedWord, setSelectedWord] = useState<string>('');
@@ -23,7 +26,10 @@ export const RoomFilterWordsWidgetView: FC<{}> = (props) => {
     const isHandheld = useIsHandheld();
 
     /** Sends one word to add or remove and changes the list as the server will. */
-    const sendFilterChange = (isAddingWord: boolean, value: string) => {
+    const sendFilterChange = (isAddingWord: boolean, typed: string) => {
+        // The server trims the word, keeps 25 characters, skips duplicates and stops at 200 words.
+        const value = (typed ?? '').trim().slice(0, MAX_WORD_LENGTH);
+
         if (!value) return;
 
         SendMessageComposer(new UpdateRoomFilterMessageComposer(navigatorData.enteredGuestRoom.roomId, isAddingWord, value));
@@ -31,14 +37,12 @@ export const RoomFilterWordsWidgetView: FC<{}> = (props) => {
         setWord('bobba');
         setIsSelectingWord(false);
 
-        if (isAddingWord && wordsFilter.includes(value)) return;
-
         setWordsFilter((prevValue) => {
-            const newWords = [...prevValue];
+            const words = prevValue ?? [];
 
-            isAddingWord ? newWords.push(value) : newWords.splice(newWords.indexOf(value), 1);
+            if (isAddingWord) return words.includes(value) || words.length >= MAX_FILTER_WORDS ? words : [...words, value];
 
-            return newWords;
+            return words.filter((existing) => existing !== value);
         });
     };
 

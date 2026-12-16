@@ -16,20 +16,28 @@ import { ClassicScrollAreaView } from '../../common/scroll-area/ClassicScrollAre
 import { ToggleButton } from '../../common/ToggleButton';
 import { Hint } from '../../common/Tooltip';
 import { OwnedAvatarEffect, useAvatarEffects } from '../../hooks';
+import { effectSecondsLeft } from '../../hooks/avatar-effects/useAvatarEffects';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 
-const isEffectRunning = (effect: OwnedAvatarEffect) => effect.isPermanent || effect.secondsLeft > 0;
+const isEffectRunning = (effect: OwnedAvatarEffect) => effect.isPermanent || effectSecondsLeft(effect) > 0;
+
+/** How much of a tile's duration bar is left, from the effect's real end time. */
+const effectLeftPercent = (effect: OwnedAvatarEffect) =>
+    effect.isPermanent || effect.duration <= 0 ? 100 : Math.min(100, (effectSecondsLeft(effect) / effect.duration) * 100);
 
 const EffectTimeLeft: FC<{ effect: OwnedAvatarEffect }> = ({ effect }) => {
-    const [secondsLeft, setSecondsLeft] = useState(effect.secondsLeft);
+    // Counted from the effect's end time: a tab opened again later shows the real time left.
+    const [secondsLeft, setSecondsLeft] = useState(() => effectSecondsLeft(effect));
 
     useEffect(() => {
         if (effect.isPermanent) return;
 
-        const interval = setInterval(() => setSecondsLeft((value) => Math.max(0, value - 1)), 1000);
+        setSecondsLeft(effectSecondsLeft(effect));
+
+        const interval = setInterval(() => setSecondsLeft(effectSecondsLeft(effect)), 1000);
 
         return () => clearInterval(interval);
-    }, [effect.isPermanent]);
+    }, [effect]);
 
     const text = getAvatarEffectTimeLeftText(secondsLeft, effect.isPermanent);
     const progress = effect.isPermanent || effect.duration <= 0 ? 1 : Math.min(1, secondsLeft / effect.duration);
@@ -103,7 +111,7 @@ export const AvatarEditorEffectsView: FC<{
                                             <span className="octane-handheld-looks__effect-left">
                                                 <span
                                                     style={{
-                                                        width: `${effect.isPermanent || effect.duration <= 0 ? 100 : Math.min(100, (effect.secondsLeft / effect.duration) * 100)}%`
+                                                        width: `${effectLeftPercent(effect)}%`
                                                     }}
                                                 />
                                             </span>
@@ -177,7 +185,7 @@ export const AvatarEditorEffectsView: FC<{
                                                     <span className="octane-avatar-editor-effect-duration">
                                                         <span
                                                             style={{
-                                                                width: `${effect.isPermanent || effect.duration <= 0 ? 100 : Math.min(100, (effect.secondsLeft / effect.duration) * 100)}%`
+                                                                width: `${effectLeftPercent(effect)}%`
                                                             }}
                                                         />
                                                     </span>

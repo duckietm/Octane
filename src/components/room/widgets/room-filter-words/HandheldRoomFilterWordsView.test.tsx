@@ -79,6 +79,25 @@ describe('room word filter on a phone', () => {
         expect(h.closed).toBe(1);
     });
 
+    it('sends and lists the word as the server keeps it', () => {
+        h.words = ['spam'];
+        phone();
+        render(<RoomFilterWordsWidgetView />);
+
+        const field = screen.getByRole('textbox', { name: 'Word to filter' });
+        const add = screen.getByRole('button', { name: 'navigator.roomsettings.roomfilter.addword' });
+
+        fireEvent.change(field, { target: { value: '  spam ' } });
+        fireEvent.click(add);
+        expect(h.sent[0].args).toEqual([77, true, 'spam']);
+        expect(screen.getByText('Filtered words (1)')).not.toBeNull();
+
+        fireEvent.change(field, { target: { value: '   ' } });
+        fireEvent.click(add);
+        expect(h.sent).toHaveLength(1);
+        expect(screen.getByText('Filtered words (1)')).not.toBeNull();
+    });
+
     it('keeps the desktop window off the phone', () => {
         h.words = ['spam'];
         render(<RoomFilterWordsWidgetView />);

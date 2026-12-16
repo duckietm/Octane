@@ -91,10 +91,22 @@ export const GuideToolView: FC<{}> = (props) => {
 
     // A review offered to the guardian opens the guide tool on it, as AIR opens the chat review window.
     useEffect(() => {
-        if (review.state) setIsVisible(true);
+        if (!review.state) return;
+
+        setIsVisible(true);
+        // Something to answer is never left behind the phone's peek bar.
+        setIsAside(false);
     }, [review.state]);
 
+    // Closed means put back: the tool opens as a sheet again, not as the peek bar it was left as.
+    useEffect(() => {
+        if (!isVisible) setIsAside(false);
+    }, [isVisible]);
+
     const updateSessionState = useCallback((newState: string, replacement?: string) => {
+        // A new session page (a request to accept, a chat that started or ended) shows itself on a phone.
+        setIsAside(false);
+
         switch (newState) {
             case GuideSessionState.GUIDE_TOOL_MENU:
                 setHeaderText(LocalizeText('guide.help.guide.tool.title'));

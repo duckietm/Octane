@@ -87,4 +87,17 @@ describe('useDoorbellState', () => {
         expect(mockEventDispatcher.hasListeners(RoomSessionDoorbellEvent.RSDE_ACCEPTED)).toBe(false);
         expect(mockEventDispatcher.hasListeners(RoomSessionDoorbellEvent.RSDE_REJECTED)).toBe(false);
     });
+
+    it('keeps every ring and answer that arrives before React renders', () => {
+        const { result } = renderHook(() => useDoorbellState());
+
+        act(() => {
+            mockEventDispatcher.dispatchEvent(new RoomSessionDoorbellEvent(RoomSessionDoorbellEvent.DOORBELL, null as any, 'a'));
+            mockEventDispatcher.dispatchEvent(new RoomSessionDoorbellEvent(RoomSessionDoorbellEvent.DOORBELL, null as any, 'b'));
+            mockEventDispatcher.dispatchEvent(new RoomSessionDoorbellEvent(RoomSessionDoorbellEvent.DOORBELL, null as any, 'c'));
+            mockEventDispatcher.dispatchEvent(new RoomSessionDoorbellEvent(RoomSessionDoorbellEvent.RSDE_REJECTED, null as any, 'a'));
+        });
+
+        expect(result.current).toEqual(['b', 'c']);
+    });
 });

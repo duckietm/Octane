@@ -40,4 +40,9 @@ describe('GroupMembersView member entry (AIR member_entry.xml)', () => {
         expect(lastRule('\\.octane-group-member-row__actions')).toContain('top: 1px !important;');
         expect(source).not.toContain('has-actions');
     });
+
+    // Declining the last request of the last page left "2 / 1" and an empty list, although page 1 still had requests.
+    it('goes back to the last real page when the list shrinks under the open one', () => {
+        expect(source.replace(/\s+/g, ' ')).toContain('if (parser.pageIndex > 0 && parser.pageIndex >= pages) setPageId(Math.max(0, pages - 1));');
+    });
 });

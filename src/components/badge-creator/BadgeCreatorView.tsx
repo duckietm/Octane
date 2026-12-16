@@ -135,6 +135,33 @@ const hexToArgb = (hex: string): number => {
 
 const emptyGrid = (): Uint32Array => new Uint32Array(GRID_WIDTH * GRID_HEIGHT);
 
+/** Every cell on the straight line between two cells (Bresenham), both ends included. */
+const gridLine = (x0: number, y0: number, x1: number, y1: number): { x: number; y: number }[] => {
+    const cells: { x: number; y: number }[] = [];
+    const dx = Math.abs(x1 - x0);
+    const dy = -Math.abs(y1 - y0);
+    const sx = x0 < x1 ? 1 : -1;
+    const sy = y0 < y1 ? 1 : -1;
+    let error = dx + dy;
+    let x = x0;
+    let y = y0;
+
+    for (;;) {
+        cells.push({ x, y });
+        if (x === x1 && y === y1) return cells;
+
+        const doubled = 2 * error;
+        if (doubled >= dy) {
+            error += dy;
+            x += sx;
+        }
+        if (doubled <= dx) {
+            error += dx;
+            y += sy;
+        }
+    }
+};
+
 const cloneGrid = (src: Uint32Array): Uint32Array => {
     const copy = new Uint32Array(src.length);
     copy.set(src);
@@ -308,29 +335,46 @@ export const BadgeCreatorView: FC<{}> = () => {
         startEdit(target);
     }, [pendingEditBadgeId, badges, startEdit]);
 
+    // The cell the last paint or erase reached: a drag draws a line from it, so a fast stroke has no gaps.
+    const lastCellRef = useRef<{ x: number; y: number } | null>(null);
+
     const paintAt = useCallback(
         (x: number, y: number, isClick: boolean) => {
-            if (x < 0 || y < 0 || x >= GRID_WIDTH || y >= GRID_HEIGHT) return;
-            const idx = y * GRID_WIDTH + x;
+            if (tool === 'picker' || tool === 'fill') {
+                if (x < 0 || y < 0 || x >= GRID_WIDTH || y >= GRID_HEIGHT) return;
 
-            if (tool === 'picker') {
-                const cell = grid[idx];
-                if (cell !== TRANSPARENT) setSelectedColor(cell);
-                setTool('paint');
+                if (tool === 'picker') {
+                    const cell = grid[y * GRID_WIDTH + x];
+                    if (cell !== TRANSPARENT) setSelectedColor(cell);
+                    setTool('paint');
+                    return;
+                }
+
+                if (isClick) setGrid((previous) => floodFill(previous, GRID_WIDTH, GRID_HEIGHT, x, y, selectedColor));
                 return;
             }
 
-            if (tool === 'fill') {
-                if (!isClick) return;
-                setGrid(floodFill(grid, GRID_WIDTH, GRID_HEIGHT, x, y, selectedColor));
-                return;
-            }
+            const from = !isClick && lastCellRef.current ? lastCellRef.current : { x, y };
+            lastCellRef.current = { x, y };
 
             const value = tool === 'erase' ? TRANSPARENT : selectedColor;
-            if (grid[idx] === value) return;
-            const next = cloneGrid(grid);
-            next[idx] = value;
-            setGrid(next);
+
+            // Several moves can arrive before React renders: each one builds on the latest grid.
+            setGrid((previous) => {
+                let next: Uint32Array | null = null;
+
+                for (const cell of gridLine(from.x, from.y, x, y)) {
+                    if (cell.x < 0 || cell.y < 0 || cell.x >= GRID_WIDTH || cell.y >= GRID_HEIGHT) continue;
+
+                    const idx = cell.y * GRID_WIDTH + cell.x;
+                    if (previous[idx] === value) continue;
+
+                    next ??= cloneGrid(previous);
+                    next[idx] = value;
+                }
+
+                return next ?? previous;
+            });
         },
         [grid, selectedColor, tool]
     );
@@ -417,6 +461,7 @@ export const BadgeCreatorView: FC<{}> = () => {
     // The finger has drawn already: the mouse events a browser makes up after a tap must not draw the cell again.
     const handleTouchEnd = useCallback((event: ReactTouchEvent<HTMLDivElement>) => {
         isDraggingRef.current = false;
+        lastCellRef.current = null;
         if (event.cancelable) event.preventDefault();
     }, []);
 
@@ -443,6 +488,7 @@ export const BadgeCreatorView: FC<{}> = () => {
     useEffect(() => {
         const stopDrag = () => {
             isDraggingRef.current = false;
+            lastCellRef.current = null;
         };
         window.addEventListener('mouseup', stopDrag);
         return () => window.removeEventListener('mouseup', stopDrag);

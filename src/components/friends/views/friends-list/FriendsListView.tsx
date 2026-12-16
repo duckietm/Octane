@@ -37,6 +37,9 @@ export const FRIEND_SEARCH_ANSWER_MS = 10_000;
 /** AcceptFriendRequestEvent takes at most this many ids, see useFriends. */
 const MAXIMUM_BULK_REQUEST_RESPONSES = 100;
 
+/** The most friends one room invite reaches (InviteFriendsEvent). */
+const MAX_ROOM_INVITE_FRIENDS = 100;
+
 export const FriendsListView: FC<{}> = (props) => {
     const [isVisible, setIsVisible] = useState(false);
     const [selectedFriendsIds, setSelectedFriendsIds] = useState<number[]>([]);
@@ -185,7 +188,8 @@ export const FriendsListView: FC<{}> = (props) => {
     const sendRoomInvite = (message: string) => {
         if (!selectedFriendsIds.length || !message || !message.length || message.length > 255) return;
 
-        SendMessageComposer(new SendRoomInviteComposer(message, selectedFriendsIds));
+        // The server ignores an invite to more than 100 friends without a word: the first 100 are invited.
+        SendMessageComposer(new SendRoomInviteComposer(message, selectedFriendsIds.slice(0, MAX_ROOM_INVITE_FRIENDS)));
 
         lastRoomInviteRef.current = Date.now();
         setShowRoomInvite(false);

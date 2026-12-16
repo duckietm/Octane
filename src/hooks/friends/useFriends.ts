@@ -42,6 +42,9 @@ import { useNotificationActions } from '../notification';
 import { useUserDataSnapshot } from '../session/useSessionSnapshots';
 import { shouldNotifyFriendOnline, useFriendOnlineNotificationStore } from './friendOnlineNotificationStore';
 
+/** The Staff Chat entry of the friend list (the server's StaffChatBuddy.BUDDY_ID). */
+const STAFF_CHAT_FRIEND_ID = -1;
+
 /** AcceptFriendRequestEvent refuses a count above this. */
 const MAXIMUM_BULK_REQUEST_RESPONSES = 100;
 
@@ -94,7 +97,9 @@ const useFriendsStore = () => {
     }, [friends]);
 
     /** AIR HabboFriendList: accepting stops once the list holds `userFriendLimit` friends. */
-    const isFriendListFull = (adding: number = 1) => !!settings?.userFriendLimit && friends.length + adding > settings.userFriendLimit;
+    // The Staff Chat entry (id -1) takes no slot, as on the server (Messenger.countedFriends).
+    const isFriendListFull = (adding: number = 1) =>
+        !!settings?.userFriendLimit && friends.filter((friend) => friend.id !== STAFF_CHAT_FRIEND_ID).length + adding > settings.userFriendLimit;
 
     /** AIR showLimitReachedAlert. */
     const showFriendListFullAlert = () =>

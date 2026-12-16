@@ -1,9 +1,11 @@
 import type { ConnectionStatePhase } from '@octane/renderer';
 import {
+    Game2FriendsLeaderboardEvent,
     Game2GetTotalGroupLeaderboardComposer,
     Game2GetWeeklyGroupLeaderboardComposer,
     Game2InArenaQueueMessageEvent,
     Game2TotalGroupLeaderboardEvent,
+    Game2TotalLeaderboardEvent,
     Game2WeeklyFriendsLeaderboardEvent,
     Game2WeeklyGroupLeaderboardEvent,
     Game2WeeklyGroupLeaderboardParser,
@@ -710,6 +712,8 @@ const useSnowWarState = () => {
     const applyLeaderboard = useCallback(
         (
             event:
+                | Game2TotalLeaderboardEvent
+                | Game2FriendsLeaderboardEvent
                 | Game2WeeklyLeaderboardEvent
                 | Game2WeeklyFriendsLeaderboardEvent
                 | WeeklyCompetitiveLeaderboardEvent
@@ -719,6 +723,8 @@ const useSnowWarState = () => {
         ) => {
             const parser = event.getParser();
             if (!parser || parser.gameTypeId !== 0) return;
+            // The all-time lists (Game2LeaderboardParser) have no week header.
+            const week = 'week' in parser ? parser : null;
             setLeaderboard({
                 isOpen: true,
                 weekly,
@@ -726,11 +732,11 @@ const useSnowWarState = () => {
                 groups: false,
                 favouriteGroupId: -1,
                 loading: false,
-                year: parser.year,
-                week: parser.week,
-                maxOffset: parser.maxOffset,
-                currentOffset: parser.currentOffset,
-                minutesUntilReset: parser.minutesUntilReset,
+                year: week?.year ?? 0,
+                week: week?.week ?? 0,
+                maxOffset: week?.maxOffset ?? 0,
+                currentOffset: week?.currentOffset ?? 0,
+                minutesUntilReset: week?.minutesUntilReset ?? 0,
                 totalListSize: parser.totalListSize,
                 entries: parser.leaderboard.map((entry) => ({
                     userId: entry.userId,
@@ -775,8 +781,14 @@ const useSnowWarState = () => {
     const onTotalGroupLeaderboard = useCallback((event: Game2TotalGroupLeaderboardEvent) => applyGroupLeaderboard(event, false), [applyGroupLeaderboard]);
     const onWeeklyGroupLeaderboard = useCallback((event: Game2WeeklyGroupLeaderboardEvent) => applyGroupLeaderboard(event, true), [applyGroupLeaderboard]);
 
-    const onAllTimeLeaderboard = useCallback((event: Game2WeeklyLeaderboardEvent) => applyLeaderboard(event, false, false), [applyLeaderboard]);
-    const onAllTimeFriendsLeaderboard = useCallback((event: Game2WeeklyFriendsLeaderboardEvent) => applyLeaderboard(event, false, true), [applyLeaderboard]);
+    const onAllTimeLeaderboard = useCallback(
+        (event: Game2TotalLeaderboardEvent | Game2WeeklyLeaderboardEvent) => applyLeaderboard(event, false, false),
+        [applyLeaderboard]
+    );
+    const onAllTimeFriendsLeaderboard = useCallback(
+        (event: Game2FriendsLeaderboardEvent | Game2WeeklyFriendsLeaderboardEvent) => applyLeaderboard(event, false, true),
+        [applyLeaderboard]
+    );
     const onWeeklyLeaderboard = useCallback((event: WeeklyCompetitiveLeaderboardEvent) => applyLeaderboard(event, true, false), [applyLeaderboard]);
     const onWeeklyFriendsLeaderboard = useCallback(
         (event: WeeklyCompetitiveFriendsLeaderboardEvent) => applyLeaderboard(event, true, true),
@@ -810,6 +822,9 @@ const useSnowWarState = () => {
     useMessageEvent<SnowWarUserRematchedEvent>(SnowWarUserRematchedEvent, onUserRematched);
     useMessageEvent<SnowWarGamesLeftEvent>(SnowWarGamesLeftEvent, onGamesLeft);
     useMessageEvent<SnowWarGamesInformationEvent>(SnowWarGamesInformationEvent, onGamesInformation);
+    // The emulator answers the all-time requests on 2594 / 47 (AIR's layout); the 2196 / 2270 listeners stay for other servers.
+    useMessageEvent<Game2TotalLeaderboardEvent>(Game2TotalLeaderboardEvent, onAllTimeLeaderboard);
+    useMessageEvent<Game2FriendsLeaderboardEvent>(Game2FriendsLeaderboardEvent, onAllTimeFriendsLeaderboard);
     useMessageEvent<Game2WeeklyLeaderboardEvent>(Game2WeeklyLeaderboardEvent, onAllTimeLeaderboard);
     useMessageEvent<Game2WeeklyFriendsLeaderboardEvent>(Game2WeeklyFriendsLeaderboardEvent, onAllTimeFriendsLeaderboard);
     useMessageEvent<WeeklyCompetitiveLeaderboardEvent>(WeeklyCompetitiveLeaderboardEvent, onWeeklyLeaderboard);

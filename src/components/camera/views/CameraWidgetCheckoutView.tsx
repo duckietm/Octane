@@ -295,7 +295,8 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
                 onCloseClick();
                 return;
             case 'buy':
-                if (pendingRef.current || isWaiting || !isImageLoaded || !disclaimerAccepted) return;
+                // One purchase per photo: the server ignores a second one without an answer (CameraPurchaseEvent).
+                if (pendingRef.current || isWaiting || !isImageLoaded || !disclaimerAccepted || picturesBought > 0) return;
 
                 if (price.credits > getCurrencyAmount(-1)) {
                     showNotEnoughCreditsAlert();
@@ -369,7 +370,7 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
 
     if (!price) return null;
 
-    const buyDisabled = isWaiting || !isImageLoaded || !disclaimerAccepted;
+    const buyDisabled = isWaiting || !isImageLoaded || !disclaimerAccepted || picturesBought > 0;
     const publishButtonDisabled = isWaiting || !isImageLoaded || publishCooldown > 0;
     const competitionDisabled = isWaiting || !isImageLoaded || ['submitted', 'limit', 'error'].includes(competitionState);
     const costLabel = LocalizeText('catalog.purchase.confirmation.dialog.cost');
@@ -530,13 +531,8 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
                                 </BaseButton>
                             </div>
                         )}
-                        {renderButton(
-                            'buy',
-                            'is-buy-button',
-                            LocalizeText(picturesBought ? 'camera.buy.another.button.text' : 'catalog.purchase_confirmation.buy'),
-                            buyDisabled,
-                            'green',
-                            () => processAction('buy')
+                        {renderButton('buy', 'is-buy-button', LocalizeText('catalog.purchase_confirmation.buy'), buyDisabled, 'green', () =>
+                            processAction('buy')
                         )}
                     </section>
 
