@@ -293,6 +293,9 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
         } catch {}
     }, [rightCollapsed]);
 
+    // Adding or removing a dock button moves the edge the chat is measured against. The ResizeObserver below watches
+    // both docks, so that re-measure happens on its own: the effect does not have to list every flag that decides
+    // which buttons exist, and no longer tears the observer down and builds it again each time one of them changes.
     useLayoutEffect(() => {
         if (touchLayout || !isInRoom) return;
 
@@ -336,25 +339,17 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
             observer?.disconnect();
             window.removeEventListener('resize', measure);
         };
-    }, [
-        buildHeightAvailable,
-        buildersClubEnabled,
-        fortuneWheelEnabled,
-        hkEnabled,
-        iconState,
-        isHk,
-        isInRoom,
-        isMod,
-        leftCollapsed,
-        mentionsEnabled,
-        rightCollapsed,
-        showToolbarButton,
-        soundboardEnabled,
-        touchLayout,
-        youtubeEnabled
-    ]);
+    }, [isInRoom, touchLayout]);
 
     useEffect(() => {
+        // Outside a room there is no room-tools container to measure against, so the 400 ms poll would read the
+        // document twice a second to arrive at the same null it is given here.
+        if (!isInRoom) {
+            setStaffStackBottom(null);
+
+            return;
+        }
+
         const measure = () => {
             const roomTools = document.querySelector('.octane-room-tools-container') as HTMLElement | null;
             const next = roomTools ? Math.max(8, Math.round(window.innerHeight - roomTools.getBoundingClientRect().top + 15)) : null;
