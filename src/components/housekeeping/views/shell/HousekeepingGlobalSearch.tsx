@@ -164,7 +164,7 @@ export const HousekeepingGlobalSearch: FC<HousekeepingGlobalSearchProps> = ({ on
                                         return (
                                             <Autocomplete.Item
                                                 key={key}
-                                                className="flex w-full cursor-pointer items-center gap-1.5 px-2 py-1 text-left text-xs data-[highlighted]:bg-sky-50"
+                                                className="flex w-full cursor-pointer items-center gap-1.5 px-2 py-1 text-left text-xs data-highlighted:bg-sky-50"
                                                 value={key}
                                             >
                                                 {row.kind === 'user' ? (
