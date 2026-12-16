@@ -745,7 +745,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
 
     // The panel itself: the desktop infostand frames it, the phone drawer scrolls it between its head and its actions.
     const panel = (
-        <Column className="h-full p-[8px] overflow-auto" gap={1} overflow="visible">
+        <Column className="h-full p-2 overflow-auto" gap={1} overflow="visible">
             {/* The phone drawer names the furni and closes it in its own head. */}
             {!handheld && (
                 <div className="flex flex-col gap-1">
@@ -785,7 +785,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                             </div>
                         )}
                         {chestData?.wiredEnabled && (
-                            <div className="octane-infostand-chest-wired absolute inset-e-0 top-0 z-[1] flex items-start gap-[3px]">
+                            <div className="octane-infostand-chest-wired absolute inset-e-0 top-0 z-1 flex items-start gap-0.75">
                                 {chestData.locked && <img alt="" className="[image-rendering:pixelated]" draggable={false} src={chestLockedIcon} />}
                                 <img
                                     alt=""
@@ -795,9 +795,9 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                                 />
                             </div>
                         )}
-                        <Flex center fullWidth className="min-h-[74px] max-h-[86px] overflow-hidden">
+                        <Flex center fullWidth className="min-h-18.5 max-h-21.5 overflow-hidden">
                             {externalImagePhotoUrl ? (
-                                <div className="bg-white p-[3px] pb-[9px] rounded-[2px] border border-[#00000080] shadow-[1px_2px_3px_rgba(0,0,0,0.5)]">
+                                <div className="bg-white p-0.75 pb-2.25 rounded-xs border border-[#00000080] shadow-[1px_2px_3px_rgba(0,0,0,0.5)]">
                                     <img
                                         alt=""
                                         draggable={false}
@@ -1072,21 +1072,21 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                         {showBuildtools && (
                             <>
                                 {dropdownOpen && !handheld && (
-                                    <div className="octane-infostand-buildtools flex gap-[4px] w-full">
-                                        <div className="flex-1 bg-[#3D5D63] rounded-[6px] border border-white p-[2px] flex flex-col gap-1">
+                                    <div className="octane-infostand-buildtools flex gap-1 w-full">
+                                        <div className="flex-1 bg-[#3D5D63] rounded-md border border-white p-0.5 flex flex-col gap-1">
                                             <Text small variant="white">
                                                 {LocalizeText('group.edit.badge.position')}
                                             </Text>
-                                            <div className="flex flex-col items-center gap-[2px]">
+                                            <div className="flex flex-col items-center gap-0.5">
                                                 <div className="flex gap-[0.6em]">
                                                     <div
-                                                        className="bg-[#E55959] text-white w-[25px] h-[25px] border border-white cursor-pointer rounded-[3px] flex justify-center items-center transition-[filter] duration-300 hover:brightness-150 rotate-[225deg]"
+                                                        className="bg-[#E55959] text-white w-6.25 h-6.25 border border-white cursor-pointer rounded-[3px] flex justify-center items-center transition-[filter] duration-300 hover:brightness-150 rotate-225"
                                                         onClick={() => sendUpdate(-1, 0, furniLocationZ ?? 0, 0)}
                                                     >
                                                         <GrFormNextLink size="1.7em" />
                                                     </div>
                                                     <div
-                                                        className="bg-[#E55959] text-white w-[25px] h-[25px] border border-white cursor-pointer rounded-[3px] flex justify-center items-center transition-[filter] duration-300 hover:brightness-150 rotate-[315deg]"
+                                                        className="bg-[#E55959] text-white w-6.25 h-6.25 border border-white cursor-pointer rounded-[3px] flex justify-center items-center transition-[filter] duration-300 hover:brightness-150 rotate-315"
                                                         onClick={() => sendUpdate(0, -1, furniLocationZ ?? 0, 0)}
                                                     >
                                                         <GrFormNextLink size="1.7em" />
@@ -1094,13 +1094,13 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                                                 </div>
                                                 <div className="flex gap-[0.6em]">
                                                     <div
-                                                        className="bg-[#E55959] text-white w-[25px] h-[25px] border border-white cursor-pointer rounded-[3px] flex justify-center items-center transition-[filter] duration-300 hover:brightness-150 rotate-[135deg]"
+                                                        className="bg-[#E55959] text-white w-6.25 h-6.25 border border-white cursor-pointer rounded-[3px] flex justify-center items-center transition-[filter] duration-300 hover:brightness-150 rotate-135"
                                                         onClick={() => sendUpdate(0, 1, furniLocationZ ?? 0, 0)}
                                                     >
                                                         <GrFormNextLink size="1.7em" />
                                                     </div>
                                                     <div
-                                                        className="bg-[#E55959] text-white w-[25px] h-[25px] border border-white cursor-pointer rounded-[3px] flex justify-center items-center transition-[filter] duration-300 hover:brightness-150 rotate-[45deg]"
+                                                        className="bg-[#E55959] text-white w-6.25 h-6.25 border border-white cursor-pointer rounded-[3px] flex justify-center items-center transition-[filter] duration-300 hover:brightness-150 rotate-45"
                                                         onClick={() => sendUpdate(1, 0, furniLocationZ ?? 0, 0)}
                                                     >
                                                         <GrFormNextLink size="1.7em" />
@@ -1112,20 +1112,20 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                                             </Text>
                                             <div className="flex justify-center gap-[0.6em]">
                                                 <div
-                                                    className="bg-[#D1A245] text-black w-[28px] h-[28px] border-2 border-[#eee] cursor-pointer rounded-full flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
+                                                    className="bg-[#D1A245] text-black w-7 h-7 border-2 border-[#eee] cursor-pointer rounded-full flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
                                                     onClick={() => sendUpdate(0, 0, furniLocationZ ?? 0, -1)}
                                                 >
                                                     <GrRotateLeft size="1.4em" />
                                                 </div>
                                                 <div
-                                                    className="bg-[#D1A245] text-black w-[28px] h-[28px] border-2 border-[#eee] cursor-pointer rounded-full flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
+                                                    className="bg-[#D1A245] text-black w-7 h-7 border-2 border-[#eee] cursor-pointer rounded-full flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
                                                     onClick={() => sendUpdate(0, 0, furniLocationZ ?? 0, 1)}
                                                 >
                                                     <GrRotateRight size="1.4em" />
                                                 </div>
                                             </div>
                                         </div>
-                                        <div className="flex-1 bg-[#3D5D63] rounded-[6px] border border-white p-[2px] flex flex-col gap-1">
+                                        <div className="flex-1 bg-[#3D5D63] rounded-md border border-white p-0.5 flex flex-col gap-1">
                                             <Text small variant="white">
                                                 {LocalizeText('stack.magic.tile.height.label')}
                                             </Text>
@@ -1140,9 +1140,9 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                                                 step={0.1}
                                             />
                                             <div className="flex justify-center gap-1">
-                                                <div className="flex flex-col items-center gap-[2px]">
+                                                <div className="flex flex-col items-center gap-0.5">
                                                     <div
-                                                        className="bg-[#247FD1] text-white w-[24px] h-[24px] border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
+                                                        className="bg-[#247FD1] text-white w-6 h-6 border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
                                                         onClick={() => adjustHeight(1)}
                                                     >
                                                         ↑
@@ -1151,15 +1151,15 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                                                         █
                                                     </Text>
                                                     <div
-                                                        className="bg-[#44A750] text-white w-[24px] h-[24px] border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
+                                                        className="bg-[#44A750] text-white w-6 h-6 border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
                                                         onClick={() => adjustHeight(-1)}
                                                     >
                                                         ↓
                                                     </div>
                                                 </div>
-                                                <div className="flex flex-col items-center gap-[2px]">
+                                                <div className="flex flex-col items-center gap-0.5">
                                                     <div
-                                                        className="bg-[#247FD1] text-white w-[24px] h-[24px] border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
+                                                        className="bg-[#247FD1] text-white w-6 h-6 border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
                                                         onClick={() => adjustHeight(0.1)}
                                                     >
                                                         ↑
@@ -1168,15 +1168,15 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                                                         ▄
                                                     </Text>
                                                     <div
-                                                        className="bg-[#44A750] text-white w-[24px] h-[24px] border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
+                                                        className="bg-[#44A750] text-white w-6 h-6 border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
                                                         onClick={() => adjustHeight(-0.1)}
                                                     >
                                                         ↓
                                                     </div>
                                                 </div>
-                                                <div className="flex flex-col items-center gap-[2px]">
+                                                <div className="flex flex-col items-center gap-0.5">
                                                     <div
-                                                        className="bg-[#247FD1] text-white w-[24px] h-[24px] border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
+                                                        className="bg-[#247FD1] text-white w-6 h-6 border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
                                                         onClick={() => adjustHeight(0.01)}
                                                     >
                                                         ↑
@@ -1185,7 +1185,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                                                         _
                                                     </Text>
                                                     <div
-                                                        className="bg-[#44A750] text-white w-[24px] h-[24px] border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
+                                                        className="bg-[#44A750] text-white w-6 h-6 border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
                                                         onClick={() => adjustHeight(-0.01)}
                                                     >
                                                         ↓
@@ -1440,7 +1440,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
             <Column alignItems="end" gap={1}>
                 <Column
                     className={
-                        'relative min-w-[190px] max-w-[190px] z-30 pointer-events-auto [box-shadow:inset_0_5px_#22222799,inset_0_-4px_#12121599] rounded ' +
+                        'relative min-w-47.5 max-w-47.5 z-30 pointer-events-auto [box-shadow:inset_0_5px_#22222799,inset_0_-4px_#12121599] rounded ' +
                         // Official colours (InfoStandFurniView.update): Builders Club 0x331C00, temporary (Wired) 0x142B44, else dark.
                         infostandFurniPanelClass(avatarInfo)
                     }

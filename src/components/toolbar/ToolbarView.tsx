@@ -493,7 +493,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
                         data-chat-raised={dockLayout.chatRaised ? 'true' : 'false'}
                         data-handheld-chat={handheldChatOpen ? 'open' : undefined}
                         style={chatFrameStyle}
-                        className={`tb-frame absolute ${chatFramePositionClass} left-1/2 -translate-x-1/2 z-[71] flex h-[38px] w-[466px] max-w-[95vw] items-center p-0 pointer-events-none`}
+                        className={`tb-frame absolute ${chatFramePositionClass} left-1/2 -translate-x-1/2 z-71 flex h-9.5 w-116.5 max-w-[95vw] items-center p-0 pointer-events-none`}
                     >
                         <Flex
                             alignItems="center"
@@ -509,7 +509,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
                     animate={visibilityVariant}
                     variants={shellVariants}
                     transition={SHELL_TRANSITION}
-                    className={`octane-toolbar octane-toolbar-hobba${toolbarOpaqueClass} absolute bottom-0 left-0 right-0 z-[70] h-[46px] ${desktopBlockClasses}`}
+                    className={`octane-toolbar octane-toolbar-hobba${toolbarOpaqueClass} absolute bottom-0 left-0 right-0 z-70 h-11.5 ${desktopBlockClasses}`}
                 />
 
                 <motion.div
@@ -518,7 +518,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
                     animate={visibilityVariant}
                     variants={leftNavVariants}
                     transition={NAV_TRANSITION}
-                    className={`tb-nav-clip absolute bottom-0 left-0 z-[71] h-[46px] ${railMaxWidthClass} items-center ${desktopFlexClasses}`}
+                    className={`tb-nav-clip absolute bottom-0 left-0 z-71 h-11.5 ${railMaxWidthClass} items-center ${desktopFlexClasses}`}
                 >
                     <BaseButton
                         type="button"
@@ -528,7 +528,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
                     >
                         <img src={leftCollapsed ? collapseRightImg : collapseLeftImg} alt="" />
                     </BaseButton>
-                    <motion.div variants={containerVariants} className="tb-open-shell flex h-[46px] max-w-full items-start overflow-visible bg-transparent">
+                    <motion.div variants={containerVariants} className="tb-open-shell flex h-11.5 max-w-full items-start overflow-visible bg-transparent">
                         {!leftCollapsed && (
                             <>
                                 <motion.div variants={itemVariants} className="tb-slot">
@@ -701,11 +701,11 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
                     animate={visibilityVariant}
                     variants={rightNavVariants}
                     transition={NAV_TRANSITION}
-                    className={`tb-nav-clip absolute bottom-0 z-[71] h-[46px] ${railMaxWidthClass} items-center ${desktopFlexClasses} ${isInRoom ? 'right-0' : 'right-3'}`}
+                    className={`tb-nav-clip absolute bottom-0 z-71 h-11.5 ${railMaxWidthClass} items-center ${desktopFlexClasses} ${isInRoom ? 'right-0' : 'right-3'}`}
                 >
                     <motion.div
                         variants={containerVariants}
-                        className="tb-open-shell tb-open-shell-right flex h-[46px] max-w-full items-start overflow-visible bg-transparent"
+                        className="tb-open-shell tb-open-shell-right flex h-11.5 max-w-full items-start overflow-visible bg-transparent"
                     >
                         <img src={dividerImg} alt="" className="tb-divider" />
                         <motion.div variants={itemVariants} className="relative tb-slot">
@@ -753,7 +753,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
                     animate={visibilityVariant}
                     variants={mobileNavVariants}
                     transition={NAV_TRANSITION}
-                    className={`tb-touch-bar absolute left-1/2 bottom-0 z-[71] flex w-[95vw] -translate-x-1/2 items-center overflow-visible ${mobileOnlyClasses} ${isInRoom ? `octane-toolbar-mobile-hobba${toolbarOpaqueClass} px-[6px] py-[4px] mb-[3px]` : ''}`}
+                    className={`tb-touch-bar absolute left-1/2 bottom-0 z-71 flex w-[95vw] -translate-x-1/2 items-center overflow-visible ${mobileOnlyClasses} ${isInRoom ? `octane-toolbar-mobile-hobba${toolbarOpaqueClass} px-1.5 py-1 mb-0.75` : ''}`}
                 >
                     <motion.div
                         variants={containerVariants}
@@ -787,7 +787,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
                                         animate={{ opacity: 1, y: 0, scale: 1 }}
                                         exit={{ opacity: 0, y: 6, scale: 0.97 }}
                                         transition={ME_POPOVER_TRANSITION}
-                                        className="pointer-events-auto fixed bottom-[calc(100%+10px)] left-1/2 z-[70] -translate-x-1/2"
+                                        className="pointer-events-auto fixed bottom-[calc(100%+10px)] left-1/2 z-70 -translate-x-1/2"
                                     >
                                         <ToolbarMeView setMeExpanded={setMeExpanded} unseenAchievementCount={getTotalUnseen} useGuideTool={useGuideTool} />
                                     </motion.div>
@@ -875,7 +875,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
                     variants={mobileNavVariants}
                     transition={NAV_TRANSITION}
                     style={staffStackBottom != null ? { top: 'auto', bottom: `${staffStackBottom}px` } : undefined}
-                    className={`tb-touch-side absolute left-1 z-[71] flex flex-col items-center gap-[2px] bg-[#55534e] px-[2px] py-[4px] ${staffStackBottom == null ? 'top-1/2 -translate-y-1/2' : ''} ${sideStackClasses}`}
+                    className={`tb-touch-side absolute left-1 z-71 flex flex-col items-center gap-0.5 bg-[#55534e] px-0.5 py-1 ${staffStackBottom == null ? 'top-1/2 -translate-y-1/2' : ''} ${sideStackClasses}`}
                 >
                     {touchLayout && buildersClubEnabled && (
                         <motion.div variants={itemVariants}>
