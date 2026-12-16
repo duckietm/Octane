@@ -2668,6 +2668,12 @@
     // ------------------------------------------------------------------------
     // octane.inventory
     // ------------------------------------------------------------------------
+    "octane.infostand.position.move_down_left": "Move down-left",
+    "octane.infostand.position.move_down_right": "Move down-right",
+    "octane.infostand.position.move_up_left": "Move up-left",
+    "octane.infostand.position.move_up_right": "Move up-right",
+    "octane.infostand.position.rotate_left": "Rotate left",
+    "octane.infostand.position.rotate_right": "Rotate right",
     "octane.inventory.all_rarities": "All rarities",
     "octane.inventory.all_types": "All types",
     "octane.inventory.clear_search": "Clear search",

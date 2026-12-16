@@ -2668,6 +2668,12 @@
     // ------------------------------------------------------------------------
     // octane.inventory
     // ------------------------------------------------------------------------
+    "octane.infostand.position.move_down_left": "Naar linksonder verplaatsen",
+    "octane.infostand.position.move_down_right": "Naar rechtsonder verplaatsen",
+    "octane.infostand.position.move_up_left": "Naar linksboven verplaatsen",
+    "octane.infostand.position.move_up_right": "Naar rechtsboven verplaatsen",
+    "octane.infostand.position.rotate_left": "Naar links draaien",
+    "octane.infostand.position.rotate_right": "Naar rechts draaien",
     "octane.inventory.all_rarities": "Alle zeldzaamheden",
     "octane.inventory.all_types": "Alle soorten",
     "octane.inventory.clear_search": "Zoekopdracht wissen",
