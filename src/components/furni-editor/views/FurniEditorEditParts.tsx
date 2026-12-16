@@ -240,10 +240,10 @@ export const ConfirmModal: FC<ConfirmModalProps> = ({ title, confirmLabel, confi
                 }}
             >
                 <Dialog.Portal>
-                    <Dialog.Backdrop className="fixed inset-0 bg-[#00000080] z-[60]" />
+                    <Dialog.Backdrop className="fixed inset-0 bg-[#00000080] z-60" />
                     <Dialog.Popup
                         aria-label={title}
-                        className="fixed left-1/2 top-1/2 z-[61] -translate-x-1/2 -translate-y-1/2 bg-[#ffffff] rounded-lg shadow-xl p-4 w-[340px]"
+                        className="fixed left-1/2 top-1/2 z-61 -translate-x-1/2 -translate-y-1/2 bg-[#ffffff] rounded-lg shadow-xl p-4 w-85"
                     >
                         <Text bold className="text-[14px] mb-2 block">
                             {title}

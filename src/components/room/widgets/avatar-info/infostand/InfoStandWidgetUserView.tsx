@@ -323,7 +323,7 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
                                                 disabled={avatarInfo.groupId <= 0}
                                                 key="group"
                                                 center
-                                                className="relative h-[42px] w-[42px] bg-no-repeat bg-center"
+                                                className="relative h-10.5 w-10.5 bg-no-repeat bg-center"
                                                 pointer={avatarInfo.groupId > 0}
                                                 onClick={() => GetGroupInformation(avatarInfo.groupId)}
                                             >

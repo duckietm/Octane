@@ -79,7 +79,7 @@ export const HousekeepingRoomSettingsForm: FC<HousekeepingRoomSettingsFormProps>
                         label={LocalizeText('housekeeping.room.settings.description')}
                     >
                         <textarea
-                            className={`${HOUSEKEEPING_INPUT_CLASS} min-h-[40px] resize-y`}
+                            className={`${HOUSEKEEPING_INPUT_CLASS} min-h-10 resize-y`}
                             maxLength={HK_ROOM_DESCRIPTION_MAX}
                             value={draft.description}
                             onChange={(event) => update('description', event.target.value)}

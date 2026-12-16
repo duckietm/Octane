@@ -109,8 +109,8 @@ export const ReconnectView: FC<{}> = () => {
 
         return (
             <NativeTextTree>
-                <Column fullHeight position="fixed" className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-sm">
-                    <Column alignItems="center" gap={3} className="p-6 rounded-xl bg-[#1a1a2e]/90 border border-white/10 shadow-2xl max-w-[400px]">
+                <Column fullHeight position="fixed" className="fixed inset-0 z-9999 flex items-center justify-center bg-black/70 backdrop-blur-sm">
+                    <Column alignItems="center" gap={3} className="p-6 rounded-xl bg-[#1a1a2e]/90 border border-white/10 shadow-2xl max-w-100">
                         <Text fontSizeCustom={36} className="text-center text-red-500">
                             &#9888;
                         </Text>
@@ -138,11 +138,11 @@ export const ReconnectView: FC<{}> = () => {
 
     return (
         <NativeTextTree>
-            <Column fullHeight position="fixed" className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-sm">
-                <Column alignItems="center" gap={3} className="p-6 rounded-xl bg-[#1a1a2e]/90 border border-white/10 shadow-2xl max-w-[400px]">
+            <Column fullHeight position="fixed" className="fixed inset-0 z-9999 flex items-center justify-center bg-black/70 backdrop-blur-sm">
+                <Column alignItems="center" gap={3} className="p-6 rounded-xl bg-[#1a1a2e]/90 border border-white/10 shadow-2xl max-w-100">
                     {isReconnecting && (
                         <>
-                            <Base className="w-[48px] h-[48px] border-4 border-white/20 border-t-[#4dabf7] rounded-full animate-spin" />
+                            <Base className="w-12 h-12 border-4 border-white/20 border-t-[#4dabf7] rounded-full animate-spin" />
                             <Text fontSizeCustom={18} variant="white" className="text-center font-semibold">
                                 {localizeWithFallback('octane.reconnect.connection_lost', 'Connection lost')}
                             </Text>
@@ -154,7 +154,7 @@ export const ReconnectView: FC<{}> = () => {
                                     [String(attempt), String(maxAttempts)]
                                 )}
                             </Text>
-                            <Base className="w-full h-[4px] rounded-full bg-white/10 overflow-hidden mt-1">
+                            <Base className="w-full h-1 rounded-full bg-white/10 overflow-hidden mt-1">
                                 <Base
                                     className="h-full bg-[#4dabf7] rounded-full transition-all duration-300"
                                     style={{ width: `${maxAttempts > 0 ? (attempt / maxAttempts) * 100 : 0}%` }}

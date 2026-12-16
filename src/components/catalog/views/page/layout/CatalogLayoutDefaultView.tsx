@@ -93,7 +93,7 @@ export const CatalogLayoutDefaultView: FC<CatalogLayoutProps> = (props) => {
                     {!currentOffer && (
                         <div className={`octane-catalog-welcome flex items-center gap-3 ${hasTeaserText ? '' : 'justify-center is-image-only'}`}>
                             {!!page?.localization.getImage(1) && (
-                                <img alt="" className="w-[70px] h-[70px] object-contain rounded shrink-0" src={page.localization.getImage(1)} />
+                                <img alt="" className="w-17.5 h-17.5 object-contain rounded shrink-0" src={page.localization.getImage(1)} />
                             )}
                             {hasTeaserText && <Text className="text-[11px]! text-muted" dangerouslySetInnerHTML={{ __html: SanitizeHotelHtml(teaserText) }} />}
                         </div>

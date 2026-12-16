@@ -6,7 +6,7 @@ export const OctaneCardContentView: FC<ColumnProps> = (props) => {
 
     const getClassNames = useMemo(() => {
         // Theme Changer
-        const newClassNames: string[] = ['container-fluid', 'octane-card-content-shell', 'h-full p-[10px] overflow-auto'];
+        const newClassNames: string[] = ['container-fluid', 'octane-card-content-shell', 'h-full p-2.5 overflow-auto'];
 
         if (classNames.length) newClassNames.push(...classNames);
 

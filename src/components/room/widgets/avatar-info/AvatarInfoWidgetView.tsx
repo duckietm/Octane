@@ -333,7 +333,7 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
                 {getMenuView()}
                 {avatarInfo && isHandheld && getHandheldDrawer()}
                 {avatarInfo && !isHandheld && (
-                    <Column alignItems="end" className="octane-infostand-area absolute right-[10px] bottom-[65px] pointer-events-none z-30 text-white">
+                    <Column alignItems="end" className="octane-infostand-area absolute right-2.5 bottom-16.25 pointer-events-none z-30 text-white">
                         {getInfostandView()}
                     </Column>
                 )}

@@ -153,7 +153,7 @@ export const HousekeepingAuditTab: FC = () => {
                     <span>{actionLog.length === 0 ? LocalizeText('housekeeping.audit.empty') : LocalizeText('housekeeping.audit.no_match')}</span>
                 </div>
             ) : (
-                <ul className="flex flex-col gap-0.5 max-h-[300px] overflow-y-auto pr-1">
+                <ul className="flex flex-col gap-0.5 max-h-75 overflow-y-auto pr-1">
                     {filtered.map((entry) => (
                         <Collapsible.Root
                             key={entry.id}

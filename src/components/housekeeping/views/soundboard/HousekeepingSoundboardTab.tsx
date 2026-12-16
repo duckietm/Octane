@@ -274,7 +274,7 @@ export const HousekeepingSoundboardTab: FC = () => {
                     </div>
                 </div>
 
-                <div className="flex max-h-[360px] flex-col gap-1 overflow-y-auto">
+                <div className="flex max-h-90 flex-col gap-1 overflow-y-auto">
                     {filteredSounds.map((sound) => {
                         const orderIndex = orderedIds.indexOf(sound.id);
 

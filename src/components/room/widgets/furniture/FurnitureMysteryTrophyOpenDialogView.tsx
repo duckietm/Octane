@@ -70,7 +70,7 @@ export const FurnitureMysteryTrophyOpenDialogView: FC<FurnitureMysteryTrophyOpen
                         <div className="flex flex-col gap-1">
                             <div className="flex items-center bg-white rounded py-1 px-2 input-mysterytrophy-dialog">
                                 <textarea
-                                    className="min-h-[calc(1.5em+ .5rem+2px)] px-[.5rem] py-[.25rem] rounded-[.2rem] form-control-sm input-mysterytrophy"
+                                    className="min-h-[calc(1.5em+ .5rem+2px)] px-2 py-1 rounded-[.2rem] form-control-sm input-mysterytrophy"
                                     value={description}
                                     onChange={(event) => setDescription(event.target.value)}
                                 />

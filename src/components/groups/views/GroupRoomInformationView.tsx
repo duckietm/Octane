@@ -161,7 +161,7 @@ export const GroupRoomInformationView: FC<{}> = (props) => {
 
     return (
         <NativeTextTree>
-            <div className={`octane-group-room-info pointer-events-auto ml-auto mt-[6px] overflow-hidden ${isOpen ? 'is-open' : 'is-closed'}`}>
+            <div className={`octane-group-room-info pointer-events-auto ml-auto mt-1.5 overflow-hidden ${isOpen ? 'is-open' : 'is-closed'}`}>
                 <BaseButton type="button" className="octane-group-room-info__contracted" onClick={() => setIsOpen((value) => !value)}>
                     <img src={groupBaseIcon} alt="" className="octane-group-room-info__base-icon" draggable={false} />
                     <Text variant="white" className="octane-group-room-info__title">

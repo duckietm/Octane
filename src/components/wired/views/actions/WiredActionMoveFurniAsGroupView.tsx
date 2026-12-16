@@ -40,7 +40,7 @@ export const WiredActionMoveFurniAsGroupView: FC<{}> = () => {
             >
                 <div className="flex flex-col gap-1">
                     <Text bold>{LocalizeText('wiredfurni.params.startdir')}</Text>
-                    <div className="grid grid-cols-4 gap-2 max-w-[240px]">
+                    <div className="grid grid-cols-4 gap-2 max-w-60">
                         {WIRED_DIRECTION_GRID.flatMap((row, rowIndex) =>
                             row.map((value, columnIndex) => {
                                 if (value === null) {
@@ -48,7 +48,7 @@ export const WiredActionMoveFurniAsGroupView: FC<{}> = () => {
                                 }
 
                                 return (
-                                    <label key={`group-dir-${value}`} className="flex items-center justify-center gap-[2px] cursor-pointer">
+                                    <label key={`group-dir-${value}`} className="flex items-center justify-center gap-0.5 cursor-pointer">
                                         <Radio
                                             checked={direction === value}
                                             id={`groupdir${value}`}

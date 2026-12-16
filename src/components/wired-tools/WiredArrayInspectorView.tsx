@@ -107,7 +107,7 @@ export const WiredArrayInspectorView = (props: WiredArrayInspectorViewProps) => 
     };
 
     const columns: WiredTableColumn[] = [
-        { id: 'index', title: localizeWithFallback('wiredmenu.arrays.col.index', 'Index'), className: 'w-[70px]', handheld: 'title' },
+        { id: 'index', title: localizeWithFallback('wiredmenu.arrays.col.index', 'Index'), className: 'w-17.5', handheld: 'title' },
         ...fields.map((field) => ({
             id: `field-${field.id}`,
             title: field.name || localizeWithFallback('wiredmenu.arrays.col.value', 'Value')
@@ -128,7 +128,7 @@ export const WiredArrayInspectorView = (props: WiredArrayInspectorViewProps) => 
                     <input
                         autoFocus
                         aria-label={localizeWithFallback('wiredmenu.arrays.col.value', 'Value')}
-                        className={isHandheld ? 'octane-handheld-wired__input' : 'w-[90px] rounded border border-[#b8b2a4] bg-white px-1 text-[12px]'}
+                        className={isHandheld ? 'octane-handheld-wired__input' : 'w-22.5 rounded border border-[#b8b2a4] bg-white px-1 text-[12px]'}
                         value={editing.value}
                         onBlur={commitEdit}
                         onChange={(event) => setEditing({ ...editing, value: event.target.value })}
@@ -233,7 +233,7 @@ export const WiredArrayInspectorView = (props: WiredArrayInspectorViewProps) => 
         <NativeTextTree>
             <OctaneCardView
                 handheldScale={HANDHELD_MIN_FRAME_SCALE}
-                className="octane-wired-menu min-w-[620px] max-w-[620px] max-h-[620px]"
+                className="octane-wired-menu min-w-155 max-w-155 max-h-155"
                 theme="primary-slim"
                 uniqueKey="wired-array-inspector"
                 windowPosition={DraggableWindowPosition.TOP_LEFT}
@@ -257,7 +257,7 @@ export const WiredArrayInspectorView = (props: WiredArrayInspectorViewProps) => 
                     <label className="flex items-center gap-2 text-[12px]">
                         <Text>{localizeWithFallback('wiredmenu.arrays.owner', 'Owner id')}:</Text>
                         <NumberInput
-                            className="w-[110px] rounded border border-[#b8b2a4] bg-white px-2 py-[2px] text-[12px]"
+                            className="w-27.5 rounded border border-[#b8b2a4] bg-white px-2 py-0.5 text-[12px]"
                             value={ownerInput}
                             onChange={(event) => setOwnerInput(event.target.value)}
                             onKeyDown={(event) => {
@@ -290,7 +290,7 @@ export const WiredArrayInspectorView = (props: WiredArrayInspectorViewProps) => 
                         requests={requests}
                         emptyText={localizeWithFallback('wiredmenu.arrays.empty', 'This array holds nothing yet')}
                         scrollResetKey={scrollKey}
-                        bodyClassName="h-[320px]"
+                        bodyClassName="h-80"
                     />
                 </OctaneCardContentView>
             </OctaneCardView>

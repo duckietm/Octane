@@ -852,7 +852,7 @@ export const BadgeCreatorView: FC<{}> = () => {
         <NativeTextTree>
             <OctaneCardView
                 handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
-                className="octane-badge-creator w-[760px] h-[680px]"
+                className="octane-badge-creator w-190 h-170"
                 isResizable={false}
                 theme="primary-slim"
                 uniqueKey="badge-creator"

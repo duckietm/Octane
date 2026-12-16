@@ -61,7 +61,7 @@ export const RadioView: FC<{}> = () => {
         <NativeTextTree>
             <DraggableWindow handheldScale={HANDHELD_TOUCH_FRAME_SCALE} uniqueKey="octane-radio" windowPosition={DraggableWindowPosition.TOP_LEFT}>
                 <Collapsible.Root
-                    className="radio-widget w-[244px] max-w-[64vw] select-none overflow-hidden rounded-xl border border-white/10 bg-gradient-to-b from-[rgba(22,24,30,0.94)] to-[rgba(10,11,14,0.94)] text-white shadow-[0_8px_24px_rgba(0,0,0,0.4)] backdrop-blur-sm"
+                    className="radio-widget w-61 max-w-[64vw] select-none overflow-hidden rounded-xl border border-white/10 bg-gradient-to-b from-[rgba(22,24,30,0.94)] to-[rgba(10,11,14,0.94)] text-white shadow-[0_8px_24px_rgba(0,0,0,0.4)] backdrop-blur-sm"
                     open={!collapsed}
                     onOpenChange={onCollapsedChange}
                 >
@@ -144,7 +144,7 @@ export const RadioView: FC<{}> = () => {
                                 {!loadError && !stations.length && <div className="px-2 py-2 text-[11px] text-white/50">{LocalizeText('radio.empty')}</div>}
                                 <ToggleGroup
                                     aria-label={LocalizeText('radio.title')}
-                                    className="radio-scroll flex max-h-[156px] flex-col gap-1 overflow-y-auto pr-0.5"
+                                    className="radio-scroll flex max-h-39 flex-col gap-1 overflow-y-auto pr-0.5"
                                     orientation="vertical"
                                     value={selectedId ? [selectedId] : []}
                                     onValueChange={onGroupChange}

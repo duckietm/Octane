@@ -73,7 +73,7 @@ export const LayoutBadgeImageView: FC<LayoutBadgeImageViewProps> = (props) => {
     const ownerCount = packetRarity ? packetRarity.ownerCount : badgeRarityStat ? badgeRarityStat.ownerCount : 0;
 
     const getClassNames = useMemo(() => {
-        const newClassNames: string[] = ['relative w-[40px] h-[40px] bg-no-repeat bg-center'];
+        const newClassNames: string[] = ['relative w-10 h-10 bg-no-repeat bg-center'];
 
         if (isGroup) newClassNames.push('group-badge');
 

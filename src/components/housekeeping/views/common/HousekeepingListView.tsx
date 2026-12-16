@@ -147,7 +147,7 @@ export const HousekeepingListView: FC<{ lists: HousekeepingListChoice[]; targetI
                     />
                 )}
                 {!error && shown && shown.rows.length > 0 && !isHandheld && (
-                    <div className="max-h-[300px] overflow-auto rounded border border-zinc-200 bg-white">
+                    <div className="max-h-75 overflow-auto rounded border border-zinc-200 bg-white">
                         <table className="w-full border-collapse text-[11px]">
                             <thead className="sticky top-0 bg-zinc-100">
                                 <tr>

@@ -276,7 +276,7 @@ export const FloorplanEditorView: FC<Props> = ({ externalSession }) => {
                         handheldSheet
                         handheldPeek={{ label: externalSession?.title ?? LocalizeText('floor.plan.editor.title') }}
                         uniqueKey="floorpan-editor"
-                        className="w-[662px] h-[600px] min-w-[662px] min-h-[600px] max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]"
+                        className="w-165.5 h-150 min-w-165.5 min-h-150 max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]"
                         classNames={['octane-floorplan-window']}
                         theme="primary-slim"
                     >

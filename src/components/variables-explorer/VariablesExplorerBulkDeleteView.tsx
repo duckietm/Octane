@@ -44,7 +44,7 @@ export const VariablesExplorerBulkDeleteView: FC<VariablesExplorerBulkDeleteView
         <NativeTextTree>
             <OctaneCardView
                 handheldScale={HANDHELD_MIN_FRAME_SCALE}
-                className="min-w-[360px] max-w-[360px] octane-variables-explorer-window"
+                className="min-w-90 max-w-90 octane-variables-explorer-window"
                 theme="primary-slim"
                 uniqueKey="variables-explorer-bulk-delete"
                 windowPosition={DraggableWindowPosition.CENTER}
@@ -73,7 +73,7 @@ export const VariablesExplorerBulkDeleteView: FC<VariablesExplorerBulkDeleteView
                         <input
                             aria-label={localizeWithFallback('octane.variables_explorer.variable_name', 'Variable name')}
                             autoComplete="off"
-                            className="rounded border border-[#b8b2a4] bg-white px-2 py-[4px] text-[12px]"
+                            className="rounded border border-[#b8b2a4] bg-white px-2 py-1 text-[12px]"
                             spellCheck={false}
                             type="text"
                             value={typed}

@@ -391,7 +391,7 @@ export const CatalogAdminPageEditView: FC<{}> = () => {
                           ? LocalizeText('catalog.admin.edit.root')
                           : localizeWithFallback('catalog.admin.edit.page', 'Edit page')
                 }
-                widthClassName="w-[540px]"
+                widthClassName="w-135"
                 onClose={smartSave.requestClose}
             >
                 <div className="octane-catalog-admin-form">
@@ -604,7 +604,7 @@ export const CatalogAdminPageEditView: FC<{}> = () => {
                                     {showTranslate && (
                                         <div className="octane-catalog-admin-translate-bar">
                                             <Select
-                                                className={`${inputClass} flex-1 min-w-[120px]`}
+                                                className={`${inputClass} flex-1 min-w-30`}
                                                 disabled={isTranslating || languagesLoading}
                                                 value={translateTargetLanguage}
                                                 onChange={(e) => setTranslateTargetLanguage(e.target.value)}
@@ -646,18 +646,14 @@ export const CatalogAdminPageEditView: FC<{}> = () => {
                                         </div>
                                     )}
                                     {translateError && <span className="octane-catalog-admin-translate-error">{translateError}</span>}
-                                    <textarea
-                                        className={`${inputClass} min-h-[80px] resize-y`}
-                                        value={pageText1}
-                                        onChange={(e) => setPageText1(e.target.value)}
-                                    />
+                                    <textarea className={`${inputClass} min-h-20 resize-y`} value={pageText1} onChange={(e) => setPageText1(e.target.value)} />
                                 </div>
                                 <div className="octane-catalog-admin-form-field">
                                     <label className="octane-catalog-admin-label is-field">
                                         {localizeWithFallback('catalog.admin.page.text.2', 'Secondary text')}
                                     </label>
                                     <textarea
-                                        className={`${inputClass} min-h-[70px] resize-y`}
+                                        className={`${inputClass} min-h-17.5 resize-y`}
                                         value={pageText2}
                                         onChange={(e) => setPageText2(e.target.value)}
                                     />
@@ -667,7 +663,7 @@ export const CatalogAdminPageEditView: FC<{}> = () => {
                                         {localizeWithFallback('catalog.admin.page.text.details', 'Details text')}
                                     </label>
                                     <textarea
-                                        className={`${inputClass} min-h-[70px] resize-y`}
+                                        className={`${inputClass} min-h-17.5 resize-y`}
                                         value={pageTextDetails}
                                         onChange={(e) => setPageTextDetails(e.target.value)}
                                     />
@@ -677,7 +673,7 @@ export const CatalogAdminPageEditView: FC<{}> = () => {
                                         {localizeWithFallback('catalog.admin.page.text.teaser', 'Teaser text')}
                                     </label>
                                     <textarea
-                                        className={`${inputClass} min-h-[70px] resize-y`}
+                                        className={`${inputClass} min-h-17.5 resize-y`}
                                         value={pageTextTeaser}
                                         onChange={(e) => setPageTextTeaser(e.target.value)}
                                     />

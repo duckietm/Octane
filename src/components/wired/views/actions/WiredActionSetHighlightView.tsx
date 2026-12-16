@@ -209,7 +209,7 @@ export const WiredActionSetHighlightView: FC<{}> = () => {
                                 key={color}
                                 aria-label={hexColor(color)}
                                 pressed={state.color === color}
-                                className={`h-[14px] w-[14px] border ${state.color === color ? 'border-black' : 'border-[#9a9a9a]'}`}
+                                className={`h-3.5 w-3.5 border ${state.color === color ? 'border-black' : 'border-[#9a9a9a]'}`}
                                 style={{ background: hexColor(color) }}
                                 type="button"
                                 onClick={() => update({ color })}

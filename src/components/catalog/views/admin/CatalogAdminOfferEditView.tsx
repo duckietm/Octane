@@ -313,7 +313,7 @@ export const CatalogAdminOfferEditView: FC<{}> = () => {
         <NativeTextTree>
             <CatalogAdminModalView
                 title={isNewOffer ? LocalizeText('catalog.admin.offer.new') : localizeWithFallback('catalog.admin.edit.offer', 'Edit offer')}
-                widthClassName="w-[500px]"
+                widthClassName="w-125"
                 onClose={smartSave.requestClose}
             >
                 <div className="octane-catalog-admin-form">

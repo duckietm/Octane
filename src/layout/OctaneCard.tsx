@@ -114,7 +114,7 @@ type OctaneCardContentProps = {
 
 const OctaneCardContent = ({ ref, isLoading = false, className = null, children = null, ...rest }: OctaneCardContentProps) => {
     return (
-        <div ref={ref} className={classNames('octane-card-content-shell flex flex-col overflow-auto p-[10px] h-full', className)} {...rest}>
+        <div ref={ref} className={classNames('octane-card-content-shell flex flex-col overflow-auto p-2.5 h-full', className)} {...rest}>
             {isLoading && <div className="absolute top-0 left-0 z-10 opacity-50 size-full bg-muted" />}
             {children}
         </div>
@@ -146,7 +146,7 @@ const OctaneCardTabItem = ({ ref, isActive = false, count = 0, className = null,
         <div
             ref={ref}
             className={classNames(
-                'octane-card-tab-item overflow-hidden relative cursor-pointer rounded-t-[8px] flex px-3 py-[6px] z-1',
+                'octane-card-tab-item overflow-hidden relative cursor-pointer rounded-t-[8px] flex px-3 py-1.5 z-1',
                 isActive && 'octane-card-tab-item-active -mb-px',
                 className
             )}

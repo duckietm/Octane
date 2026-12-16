@@ -58,17 +58,17 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
 
     const getBubbleWidth = useMemo(() => {
         // AIR ChatBubbleFactory.getHistoryLineEntry asks for NORMAL (350) and ChatBubble keeps 15px of it back.
-        if (inHistory) return 'max-w-[335px]';
+        if (inHistory) return 'max-w-83.75';
 
         switch (bubbleWidth) {
             case RoomChatSettings.CHAT_BUBBLE_WIDTH_NORMAL:
-                return 'max-w-[350px]';
+                return 'max-w-87.5';
             case RoomChatSettings.CHAT_BUBBLE_WIDTH_THIN:
-                return 'max-w-[240px]';
+                return 'max-w-60';
             case RoomChatSettings.CHAT_BUBBLE_WIDTH_WIDE:
-                return 'max-w-[2000px]';
+                return 'max-w-500';
             default:
-                return 'max-w-[350px]';
+                return 'max-w-87.5';
         }
     }, [bubbleWidth, inHistory]);
 
@@ -186,20 +186,20 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
             }}
         >
             {chat.styleId === 0 && (
-                <div className="absolute -top-px left-px w-[30px] h-[calc(100%-0.5px)] rounded-[7px] z-1" style={{ backgroundColor: chat.color }} />
+                <div className="absolute -top-px left-px w-7.5 h-[calc(100%-0.5px)] rounded-[7px] z-1" style={{ backgroundColor: chat.color }} />
             )}
             <div
-                className={`chat-bubble bubble-${chat.styleId}${chat.soundboard ? ' is-soundboard' : ''} type-${chat.type} ${getBubbleWidth} relative z-1 wrap-break-word min-h-[26px]`}
+                className={`chat-bubble bubble-${chat.styleId}${chat.soundboard ? ' is-soundboard' : ''} type-${chat.type} ${getBubbleWidth} relative z-1 wrap-break-word min-h-6.5`}
             >
-                <div className="user-container flex items-center justify-center h-full max-h-[24px] overflow-hidden">
+                <div className="user-container flex items-center justify-center h-full max-h-6 overflow-hidden">
                     {chat.imageUrl && chat.imageUrl.length > 0 && (
                         <div
-                            className="user-image absolute top-[-15px] left-[-9.25px] w-[45px] h-[65px] bg-no-repeat bg-center"
+                            className="user-image absolute -top-3.75 left-[-9.25px] w-11.25 h-16.25 bg-no-repeat bg-center"
                             style={{ backgroundImage: `url(${chat.imageUrl})` }}
                         />
                     )}
                 </div>
-                <div className="chat-content py-[5px] px-[6px] ml-[27px] leading-none min-h-[25px]">
+                <div className="chat-content py-1.25 px-1.5 ml-6.75 leading-none min-h-6.25">
                     {!chat.showTranslation && (
                         <ChatNativeContent
                             measureKey={`${chat.username}|${chat.hideUsername}|${chat.type}|${chat.styleId}|${chatTextSize}|${bubbleWidth}|${formattedText}`}
@@ -242,15 +242,15 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
                         />
                     )}
                     {chat.showTranslation && (
-                        <div className="mt-[2px] flex flex-col gap-[2px]" onClick={onClickChat}>
+                        <div className="mt-0.5 flex flex-col gap-0.5" onClick={onClickChat}>
                             <div className="flex items-start gap-1 leading-[1.1]">
-                                <span className="inline-block min-w-[52px] font-bold" style={{ opacity: 0.75 }}>
+                                <span className="inline-block min-w-13 font-bold" style={{ opacity: 0.75 }}>
                                     {localizeWithFallback('octane.room.original', 'original:')}
                                 </span>
                                 <span className={messageClassName} dangerouslySetInnerHTML={{ __html: originalFormattedText }} />
                             </div>
                             <div className="flex items-start gap-1 leading-[1.1]">
-                                <span className="inline-block min-w-[52px] font-bold" style={{ opacity: 0.75 }}>
+                                <span className="inline-block min-w-13 font-bold" style={{ opacity: 0.75 }}>
                                     {localizeWithFallback('octane.room.translate', 'translate:')}
                                 </span>
                                 <span className={messageClassName} dangerouslySetInnerHTML={{ __html: translatedFormattedText }} />
@@ -259,7 +259,7 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
                     )}
                 </div>
                 {showPointer && (
-                    <div className="pointer absolute translate-x-[-50%] w-[9px] h-[6px] bottom-[-5px]" style={{ left: 'var(--chat-pointer-x, 50%)' }} />
+                    <div className="pointer absolute translate-x-[-50%] w-2.25 h-1.5 -bottom-1.25" style={{ left: 'var(--chat-pointer-x, 50%)' }} />
                 )}
             </div>
             {!inHistory && <span className="chat-bubble-time">{formatChatTime(chat.receivedAt)}</span>}

@@ -66,10 +66,7 @@ export const FurnitureHighScoreView: FC<{}> = (props) => {
                             key={index}
                             uniqueKey={`high-score-${objectId}`}
                         >
-                            <Column
-                                className="octane-widget-high-score octane-furni-highscore octane-context-menu bg-[#1e1f23] p-2 w-[280px] max-w-[280px] h-[320px]"
-                                gap={0}
-                            >
+                            <Column className="octane-widget-high-score octane-furni-highscore octane-context-menu bg-[#1e1f23] p-2 w-70 max-w-70 h-80" gap={0}>
                                 <ContextMenuHeaderView classNames={['drag-handler cursor-move', 'octane-furni-highscore__caption']}>
                                     {configured
                                         ? LocalizeText(

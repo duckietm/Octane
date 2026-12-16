@@ -143,11 +143,11 @@ export const FriendBarItemView: FC<{ friend: MessengerFriend }> = (props) => {
                     </div>
                 )}
                 {isStaffChat ? (
-                    <div className="friend-bar-item-head avatar staff-chat absolute left-[-3px] bottom-[-2px] z-10 h-[40px] w-[40px] overflow-hidden pointer-events-none">
+                    <div className="friend-bar-item-head avatar staff-chat absolute -left-0.75 -bottom-0.5 z-10 h-10 w-10 overflow-hidden pointer-events-none">
                         <StaffChatFrankIconView size={40} className="friend-bar-staff-chat-frank" />
                     </div>
                 ) : friend.id > 0 ? (
-                    <div className="friend-bar-item-head avatar friend-bar-item-head-avatar absolute left-[-3px] bottom-[-2px] z-10 h-[40px] w-[40px] overflow-hidden pointer-events-none">
+                    <div className="friend-bar-item-head avatar friend-bar-item-head-avatar absolute -left-0.75 -bottom-0.5 z-10 h-10 w-10 overflow-hidden pointer-events-none">
                         <LayoutAvatarImageView
                             direction={2}
                             figure={friend.figure}
@@ -157,7 +157,7 @@ export const FriendBarItemView: FC<{ friend: MessengerFriend }> = (props) => {
                         />
                     </div>
                 ) : (
-                    <div className="friend-bar-item-head group friend-bar-item-head-group absolute left-[6px] top-1/2 -translate-y-1/2 z-10 flex h-[28px] w-[28px] items-center justify-center pointer-events-none">
+                    <div className="friend-bar-item-head group friend-bar-item-head-group absolute left-1.5 top-1/2 -translate-y-1/2 z-10 flex h-7 w-7 items-center justify-center pointer-events-none">
                         <LayoutBadgeImageView badgeCode="ADM" isGroup={false} className="block pointer-events-none drop-shadow-[1px_1px_0_rgba(0,0,0,0.6)]" />
                     </div>
                 )}

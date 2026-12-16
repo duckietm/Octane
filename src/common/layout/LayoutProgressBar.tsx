@@ -14,10 +14,7 @@ export const LayoutProgressBar: FC<LayoutProgressBarProps> = (props) => {
     const value = Math.max(0, Math.min(progress, max));
 
     const getClassNames = useMemo(() => {
-        const newClassNames: string[] = [
-            'border border-[solid] border-[#fff] p-[2px] h-[20px] rounded-[.25rem] overflow-hidden bg-[#418db0]        ',
-            'text-white'
-        ];
+        const newClassNames: string[] = ['border border-solid border-[#fff] p-0.5 h-5 rounded-sm overflow-hidden bg-[#418db0]        ', 'text-white'];
 
         if (classNames.length) newClassNames.push(...classNames);
 
@@ -48,7 +45,7 @@ export const LayoutProgressBar: FC<LayoutProgressBarProps> = (props) => {
                 </Flex>
             )}
             <Progress.Track className="h-full w-full">
-                <Progress.Indicator className="relative h-full z-10 [transition:all_1s] rounded-[.125rem] bg-[repeating-linear-gradient(#2DABC2,#2DABC2_50%,#2B91A7_50%,#2B91A7_100%)]" />
+                <Progress.Indicator className="relative h-full z-10 [transition:all_1s] rounded-xs bg-[repeating-linear-gradient(#2DABC2,#2DABC2_50%,#2B91A7_50%,#2B91A7_100%)]" />
             </Progress.Track>
             {children}
         </Progress.Root>

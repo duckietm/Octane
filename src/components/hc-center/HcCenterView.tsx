@@ -213,7 +213,7 @@ export const HcCenterView: FC<{}> = (props) => {
                 <OctaneCardHeaderView headerText={LocalizeText('generic.hccenter')} onCloseClick={() => setIsVisible(false)} />
                 <Flex className="bg-muted/50 p-3" position="relative">
                     <Column gap={2}>
-                        <div className="w-[213px] h-[37px] bg-contain bg-no-repeat" style={{ backgroundImage: `url(${hcLogo})` }} />
+                        <div className="w-53.25 h-9.25 bg-contain bg-no-repeat" style={{ backgroundImage: `url(${hcLogo})` }} />
                         <Button
                             variant="success"
                             className="octane-hc-center__buy"
@@ -222,14 +222,14 @@ export const HcCenterView: FC<{}> = (props) => {
                             {LocalizeText(clubStatus === ClubStatus.ACTIVE ? 'hccenter.btn.extend' : 'hccenter.btn.buy')}
                         </Button>
                     </Column>
-                    <div className="absolute right-0 top-0 p-2 z-[4]">
+                    <div className="absolute right-0 top-0 p-2 z-4">
                         <LayoutAvatarImageView direction={4} figure={userFigure} scale={2} />
                     </div>
                 </Flex>
                 <OctaneCardContentView>
                     <Flex gap={2} alignItems="center" className="p-2 rounded bg-card-grid-item/30">
                         <LayoutBadgeImageView badgeCode={badgeCode} className="shrink-0" />
-                        <Column gap={0} className="min-h-[48px] leading-4">
+                        <Column gap={0} className="min-h-12 leading-4">
                             <Text bold className="octane-hc-center__status-title">
                                 {LocalizeText('hccenter.status.' + clubStatus)}
                             </Text>
@@ -256,7 +256,7 @@ export const HcCenterView: FC<{}> = (props) => {
                                 </div>
                             </Column>
                             <Column
-                                className="octane-hc-center__postit w-[200px] shrink-0 p-3 bg-contain bg-no-repeat bg-center"
+                                className="octane-hc-center__postit w-50 shrink-0 p-3 bg-contain bg-no-repeat bg-center"
                                 gap={1}
                                 style={{ backgroundImage: `url(${paydayBg})` }}
                             >
@@ -288,7 +288,7 @@ export const HcCenterView: FC<{}> = (props) => {
                                             </PopoverTrigger>
                                             <PopoverContent
                                                 className="octane-hc-center__breakdown flex flex-col gap-1 rounded border border-black bg-white p-2 text-black text-[12px]"
-                                                positionerClassName="z-[1070]"
+                                                positionerClassName="z-1070"
                                                 side="bottom"
                                                 sideOffset={4}
                                             >

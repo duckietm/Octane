@@ -11,7 +11,7 @@ import { clampInputPage, DEFAULT_PAGING_TEXT, NO_PAGE, parseInputPage, restrictP
 export interface WiredTableColumn {
     id: string;
     title: string;
-    /** Tailwind width class of the header cell, e.g. `w-[120px]`; the last column takes the rest. */
+    /** Tailwind width class of the header cell, e.g. `w-30`; the last column takes the rest. */
     className?: string;
     align?: 'left' | 'right';
     /** Phone layout (HandheldWiredPagedList): the card's heading, a part of its one small line, an action at its foot, or left out. Default: a line. */
@@ -61,7 +61,7 @@ export const WiredPagedTable = <T,>(props: WiredPagedTableProps<T>) => {
         requests,
         emptyText,
         scrollResetKey = 0,
-        bodyClassName = 'max-h-[300px]',
+        bodyClassName = 'max-h-75',
         pagingTextKey = ''
     } = props;
     const [pageInput, setPageInput] = useState(currentPage === NO_PAGE ? '1' : String(currentPage));

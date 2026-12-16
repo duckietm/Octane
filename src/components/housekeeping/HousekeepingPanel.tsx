@@ -44,7 +44,7 @@ export const HousekeepingPanel: FC<HousekeepingPanelProps> = ({ activeTab, navGr
             <WidgetErrorBoundary name="HousekeepingView">
                 <OctaneCardView
                     handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
-                    className={`octane-housekeeping w-[860px] h-[620px] max-h-[92vh] max-w-[96vw]`}
+                    className={`octane-housekeeping w-215 h-155 max-h-[92vh] max-w-[96vw]`}
                     theme="primary-slim"
                     uniqueKey="housekeeping"
                     windowPosition={DraggableWindowPosition.TOP_CENTER}

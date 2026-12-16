@@ -297,7 +297,7 @@ const pluginApi: IOctanePluginApi = {
 
         // Content area, as OctaneCardContentView draws it.
         const content = document.createElement('div');
-        content.className = 'container-fluid octane-card-content-shell flex flex-col h-full p-[10px] overflow-auto';
+        content.className = 'container-fluid octane-card-content-shell flex flex-col h-full p-2.5 overflow-auto';
 
         card.appendChild(header);
         card.appendChild(content);

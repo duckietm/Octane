@@ -191,9 +191,7 @@ export const VariablesExplorerHolderView: FC<VariablesExplorerHolderViewProps> =
                         <img
                             alt=""
                             className={
-                                target.scope === 'global'
-                                    ? 'max-w-full max-h-full object-contain p-3'
-                                    : 'w-auto h-auto max-w-[48px] max-h-[48px] object-contain'
+                                target.scope === 'global' ? 'max-w-full max-h-full object-contain p-3' : 'w-auto h-auto max-w-12 max-h-12 object-contain'
                             }
                             src={target.scope === 'global' ? wiredGlobalPlaceholderImage : icon}
                         />
@@ -251,7 +249,7 @@ export const VariablesExplorerHolderView: FC<VariablesExplorerHolderViewProps> =
                             </span>
                             <NumberInput
                                 aria-label={localizeWithFallback('octane.variables_explorer.amount_to_add', 'Amount to add')}
-                                className="w-[80px] rounded border border-[#b8b2a4] bg-white px-2 py-[2px] text-[12px]"
+                                className="w-20 rounded border border-[#b8b2a4] bg-white px-2 py-0.5 text-[12px]"
                                 value={addValue}
                                 onChange={(event) => setAddValue(event.target.value)}
                             />
