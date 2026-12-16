@@ -19,6 +19,7 @@ import {
 } from '@octane/renderer';
 import { FC, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import {
+    appendGuideToolMessage,
     GetConfigurationValue,
     GuideSessionState,
     GuideToolMessage,
@@ -222,36 +223,23 @@ export const GuideToolView: FC<{}> = (props) => {
     useMessageEvent<GuideSessionMessageMessageEvent>(GuideSessionMessageMessageEvent, (event) => {
         const parser = event.getParser();
 
-        const messageGroups = [...ongoingMessageGroups];
+        // As an updater: two messages handled in one frame both see the list with the other one in it. The values are
+        // read now, as the parser is reused by the next packet before the updater runs.
+        const senderId = parser.senderId;
+        const message = new GuideToolMessage(parser.chatMessage);
 
-        let lastGroup = messageGroups[messageGroups.length - 1];
-
-        if (!lastGroup || lastGroup.userId !== parser.senderId) {
-            lastGroup = new GuideToolMessageGroup(parser.senderId);
-            messageGroups.push(lastGroup);
-        }
-
-        lastGroup.addChat(new GuideToolMessage(parser.chatMessage));
-        setOngoingMessageGroups(messageGroups);
+        setOngoingMessageGroups((groups) => appendGuideToolMessage(groups, senderId, message));
     });
 
     useMessageEvent<GuideSessionInvitedToGuideRoomMessageEvent>(GuideSessionInvitedToGuideRoomMessageEvent, (event) => {
         const parser = event.getParser();
 
         if (parser.roomId !== 0) {
-            const messageGroups = [...ongoingMessageGroups];
-
-            let lastGroup = messageGroups[messageGroups.length - 1];
-
             const guideId = isOnDuty ? GetSessionDataManager().userId : ongoingUserId;
 
-            if (!lastGroup || lastGroup.userId !== guideId) {
-                lastGroup = new GuideToolMessageGroup(guideId);
-                messageGroups.push(lastGroup);
-            }
+            const invite = new GuideToolMessage(parser.roomName, parser.roomId);
 
-            lastGroup.addChat(new GuideToolMessage(parser.roomName, parser.roomId));
-            setOngoingMessageGroups(messageGroups);
+            setOngoingMessageGroups((groups) => appendGuideToolMessage(groups, guideId, invite));
         }
     });
 

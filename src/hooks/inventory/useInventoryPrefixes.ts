@@ -9,7 +9,7 @@ import {
 } from '@octane/renderer';
 import { useEffect, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
-import { IPrefixItem, SendMessageComposer, UnseenItemCategory } from '../../api';
+import { IPrefixItem, reselectInventoryItem, SendMessageComposer, UnseenItemCategory } from '../../api';
 import { useMessageEvent } from '../events';
 import { useSharedVisibility } from '../useSharedVisibility';
 import { useInventoryUnseenTracker } from './useInventoryUnseenTracker';
@@ -134,14 +134,8 @@ const useInventoryPrefixesState = () => {
         SendMessageComposer(new DeletePrefixComposer(prefixId));
     };
 
-    useEffect(() => {
-        if (!prefixes || !prefixes.length) return;
-
-        setSelectedPrefix((prevValue) => {
-            if (prevValue && prefixes.find((p) => p.id === prevValue.id)) return prevValue;
-            return prefixes[0];
-        });
-    }, [prefixes]);
+    // the list's own copy of the selected prefix: a kept old copy showed the old active state (Activate on the active prefix); none once the list is empty
+    useEffect(() => setSelectedPrefix((prevValue) => reselectInventoryItem(prefixes ?? [], prevValue)), [prefixes]);
 
     useEffect(() => {
         if (!isVisible) return;

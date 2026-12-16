@@ -11,7 +11,16 @@ import {
 } from '@octane/renderer';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FC, useEffect, useEffectEvent, useRef, useState } from 'react';
-import { GetConfigurationValue, LocalizeText, SendMessageComposer, SetLocalStorage, TryVisitRoom } from '../../../../api';
+import {
+    addRoomToHistory,
+    GetConfigurationValue,
+    LocalizeText,
+    ROOM_HISTORY_KEY,
+    RoomHistoryEntry,
+    SendMessageComposer,
+    sanitizeRoomHistory,
+    TryVisitRoom
+} from '../../../../api';
 import { localizeWithFallback } from '../../../../api/utils/localizeWithFallback';
 import { Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
@@ -19,17 +28,13 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../../common/Tooltip';
 import { useAchievements, useMessageEvent, useNavigatorData, useOctaneEvent, useRoom, useRoomEnterOnce, useRoomUserListSnapshot } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { useAccountLocalStorage } from '../../../../hooks/useLocalStorage';
 import { classNames } from '../../../../layout';
 import { useRoomZoomIndicatorStore } from '../../../../state/roomZoomIndicatorStore';
 import { getRegisteredPlugins, IOctanePlugin, subscribePlugins } from '../../../plugins/OctanePluginApi';
 import { HandheldRoomChipView } from './HandheldRoomChipView';
 import { RoomZoomIndicatorView } from './RoomZoomIndicatorView';
 import { applyRoomZoom, getNearestZoomScale, getNextZoomScale, getRoomZoomScales, getZoomText } from './roomZoom.helpers';
-
-interface RoomHistoryEntry {
-    roomId: number;
-    roomName: string;
-}
 
 interface RoomEnterInfo {
     roomId: number;
@@ -44,27 +49,6 @@ const ROOM_INFO_TAG_COUNT = 2;
 // Habbo shortens tags on the entry card to 16 characters.
 const trimRoomTag = (tag: string) => (tag.length > ROOM_INFO_TAG_MAX ? `${tag.slice(0, ROOM_INFO_TAG_MAX)}...` : tag);
 
-const ROOM_HISTORY_KEY = 'nitro.room.history';
-const ROOM_HISTORY_MAX = 10;
-const ROOM_NAME_MAX = 80;
-
-const readRoomHistory = (): RoomHistoryEntry[] => {
-    try {
-        const raw = window.localStorage.getItem(ROOM_HISTORY_KEY);
-        if (!raw) return [];
-
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed)) return [];
-
-        return parsed
-            .filter((entry) => entry && Number.isInteger(entry.roomId) && entry.roomId > 0 && typeof entry.roomName === 'string')
-            .slice(-ROOM_HISTORY_MAX)
-            .map((entry) => ({ roomId: entry.roomId, roomName: entry.roomName.slice(0, ROOM_NAME_MAX) }));
-    } catch {
-        return [];
-    }
-};
-
 export const RoomToolsWidgetView: FC<{}> = (props) => {
     const [zoomScale, setZoomScale] = useState<number>(1);
     const [hasLikedRoom, setHasLikedRoom] = useState<boolean>(false);
@@ -73,7 +57,9 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
     const isHandheld = useIsHandheld();
     const roomUsers = useRoomUserListSnapshot();
     const [isOpenHistory, setIsOpenHistory] = useState<boolean>(false);
-    const [roomHistory, setRoomHistory] = useState<RoomHistoryEntry[]>([]);
+    // Per account: kept in one shared key, the next player on this browser saw the rooms the last one had visited.
+    const [storedRoomHistory, setStoredRoomHistory] = useAccountLocalStorage<RoomHistoryEntry[]>(ROOM_HISTORY_KEY, []);
+    const roomHistory = sanitizeRoomHistory(storedRoomHistory);
     const [plugins, setPlugins] = useState<IOctanePlugin[]>([]);
     const [roomEnterInfo, setRoomEnterInfo] = useState<RoomEnterInfo>(null);
     const [isRoomInfoHovered, setIsRoomInfoHovered] = useState(false);
@@ -197,16 +183,7 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
     const canGoNext = currentRoomHistoryIndex !== -1 && currentRoomHistoryIndex < roomHistory.length - 1;
 
     const onChangeRoomHistory = (roomId: number, roomName: string) => {
-        if (!Number.isInteger(roomId) || roomId <= 0) return;
-
-        let newStorage = readRoomHistory();
-        if (newStorage.some((room) => room.roomId === roomId)) return;
-
-        if (newStorage.length >= ROOM_HISTORY_MAX) newStorage.shift();
-        newStorage = [...newStorage, { roomId, roomName: (roomName || '').slice(0, ROOM_NAME_MAX) }];
-
-        setRoomHistory(newStorage);
-        SetLocalStorage(ROOM_HISTORY_KEY, newStorage);
+        setStoredRoomHistory((history) => addRoomToHistory(sanitizeRoomHistory(history), roomId, roomName));
     };
 
     const isFirstRoomEnter = useRoomEnterOnce();
@@ -248,10 +225,6 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
         setRoomEnterInfo(null);
         CreateLinkEvent(`navigator/tag/${tag}`);
     };
-
-    useEffect(() => {
-        setRoomHistory(readRoomHistory());
-    }, []);
 
     useEffect(() => {
         setHasLikedRoom(false);

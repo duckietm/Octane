@@ -61,17 +61,34 @@ export const validateExplorerConnect = (
 
 const REMEMBER_PREFIX = 'octane.variables_explorer.keys';
 
-export const rememberedKeysStorageKey = (hotelUrl: string, roomId: number): string => `${REMEMBER_PREFIX}:${hotelUrl}:${roomId}`;
+/**
+ * Remembered keys belong to the player who saved them: kept under hotel and room only, the next player on the same browser was handed the room's
+ * read and write keys. Entries saved that way are removed when they are met.
+ */
+export const rememberedKeysStorageKey = (hotelUrl: string, roomId: number, userId: number): string => `${REMEMBER_PREFIX}:${hotelUrl}:${roomId}#${userId}`;
+
+const legacyRememberedKeysStorageKey = (hotelUrl: string, roomId: number): string => `${REMEMBER_PREFIX}:${hotelUrl}:${roomId}`;
+
+const dropLegacyRememberedKeys = (storage: Storage, hotelUrl: string, roomId: number): void => {
+    try {
+        storage.removeItem(legacyRememberedKeysStorageKey(hotelUrl, roomId));
+    } catch {}
+};
 
 export const loadRememberedKeys = (
     hotelUrl: string,
     roomId: number,
+    userId: number,
     storage: Storage | null = safeLocalStorage()
 ): { readKey: string; writeKey: string } | null => {
     if (!storage || !hotelUrl || !roomId) return null;
 
+    dropLegacyRememberedKeys(storage, hotelUrl, roomId);
+
+    if (!(userId > 0)) return null;
+
     try {
-        const raw = storage.getItem(rememberedKeysStorageKey(hotelUrl, roomId));
+        const raw = storage.getItem(rememberedKeysStorageKey(hotelUrl, roomId, userId));
 
         if (!raw) return null;
 
@@ -86,10 +103,14 @@ export const loadRememberedKeys = (
     }
 };
 
-export const saveRememberedKeys = (connection: ExplorerConnection, remember: boolean, storage: Storage | null = safeLocalStorage()): void => {
+export const saveRememberedKeys = (connection: ExplorerConnection, remember: boolean, userId: number, storage: Storage | null = safeLocalStorage()): void => {
     if (!storage) return;
 
-    const key = rememberedKeysStorageKey(connection.hotelUrl, connection.roomId);
+    dropLegacyRememberedKeys(storage, connection.hotelUrl, connection.roomId);
+
+    if (!(userId > 0)) return;
+
+    const key = rememberedKeysStorageKey(connection.hotelUrl, connection.roomId, userId);
 
     try {
         if (remember) storage.setItem(key, JSON.stringify({ readKey: connection.readKey, writeKey: connection.writeKey }));

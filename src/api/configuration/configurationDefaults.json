@@ -105,6 +105,8 @@
     "avatar.sitting.enabled": true,
     "avatareditor.show.unowned.sellables": false,
     "effects.in.avatar.editor": true,
+    "avatareditor.footballgate.only.football.clothes": true,
+    "avatareditor.footballgate.parts": {},
     "avatareditor.effects.buy.button.catalog.page.name": "clothing/effects",
     "user.badges.max.slots": 5,
     "motto.max.length": 38,

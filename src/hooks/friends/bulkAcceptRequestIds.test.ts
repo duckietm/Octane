@@ -31,4 +31,15 @@ describe('bulkAcceptRequestIds', () => {
         expect(ids[0]).toBe(1);
         expect(ids[99]).toBe(100);
     });
+
+    it('is what the "accept all" buttons check against the friend limit', async () => {
+        const { readFileSync } = await import('node:fs');
+
+        for (const view of ['components/friends/views/friends-bar/FriendBarRequestsView.tsx', 'components/friends/views/friends-list/FriendsListView.tsx']) {
+            const source = readFileSync(`src/${view}`, 'utf8');
+
+            expect(source, view).toContain('isFriendListFull?.(bulkAcceptRequestIds(requests).length)');
+            expect(source, view).not.toContain('isFriendListFull?.(requests.length)');
+        }
+    });
 });

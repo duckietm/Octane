@@ -27,7 +27,9 @@ const CHROME_HEIGHT = 160;
 const DISABLED_MS = 1100;
 const DEFAULT_LOCATION = { x: 100, y: 70 };
 
-export const AvatarInfoPetTrainingPanelView: FC<{ /** Phone layout: back to the pet's drawer. */ onBack?: () => void }> = ({ onBack }) => {
+export const AvatarInfoPetTrainingPanelView: FC<{ /** Phone layout: back to the drawer of the pet with this id. */ onBack?: (petId: number) => void }> = ({
+    onBack
+}) => {
     const isHandheld = useIsHandheld();
     const [petData, setPetData] = useState<IRoomUserData>(null);
     const [petTrainInformation, setPetTrainInformation] = useState<PetTrainingMessageParser>(null);
@@ -103,7 +105,7 @@ export const AvatarInfoPetTrainingPanelView: FC<{ /** Phone layout: back to the 
                     picture={<LayoutPetImageView direction={2} figure={petData.figure} headOnly={true} posture="std" />}
                     subtitle={title}
                     title={petData.name}
-                    onBack={onBack && (() => (close(), onBack()))}
+                    onBack={onBack && (() => (close(), onBack(petTrainInformation.petId)))}
                     onClose={close}
                 />
             </NativeTextTree>

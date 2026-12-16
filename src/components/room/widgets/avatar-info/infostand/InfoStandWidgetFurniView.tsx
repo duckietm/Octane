@@ -318,7 +318,8 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
         (event) => {
             setSongId(event.id);
         },
-        isJukeBox || isSongDisk
+        // The room's playlist names no furni: a song disk keeps the song it carries.
+        isJukeBox
     );
 
     useOctaneEvent<NowPlayingEvent>(

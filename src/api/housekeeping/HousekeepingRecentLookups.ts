@@ -1,4 +1,8 @@
-const STORAGE_KEY = 'nitro.housekeeping.recent';
+/**
+ * The users and rooms a staff member looked up belong to that account: they are kept as `key#<user id>` through
+ * useAccountLocalStorage. One key for every account on the browser showed the next staff member the last one's lookups.
+ */
+export const RECENT_LOOKUPS_STORAGE_KEY = 'nitro.housekeeping.recent';
 const MAX_ENTRIES = 8;
 
 export interface RecentLookupEntry {
@@ -16,29 +20,8 @@ const isEntry = (value: unknown): value is RecentLookupEntry => {
     return (obj.kind === 'user' || obj.kind === 'room') && Number.isFinite(obj.id) && typeof obj.label === 'string' && Number.isFinite(obj.at);
 };
 
-const readStore = (): RecentLookupEntry[] => {
-    try {
-        const raw = window.localStorage.getItem(STORAGE_KEY);
-
-        if (!raw) return [];
-
-        const parsed = JSON.parse(raw);
-
-        if (!Array.isArray(parsed)) return [];
-
-        return parsed.filter(isEntry);
-    } catch {
-        return [];
-    }
-};
-
-const writeStore = (entries: RecentLookupEntry[]): void => {
-    try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-    } catch {}
-};
-
-export const loadRecentLookups = (): RecentLookupEntry[] => readStore();
+/** What a stored value holds of real entries: anything else (an older format, a hand-edited value) is dropped. */
+export const sanitizeRecentLookups = (value: unknown): RecentLookupEntry[] => (Array.isArray(value) ? value.filter(isEntry) : []);
 
 /**
  * Push an entry to the front of the recent-lookups stack. Existing
@@ -53,7 +36,5 @@ export const pushRecentLookup = (current: RecentLookupEntry[], entry: RecentLook
 
     return next;
 };
-
-export const persistRecentLookups = (entries: RecentLookupEntry[]): void => writeStore(entries);
 
 export const RECENT_LOOKUPS_LIMIT = MAX_ENTRIES;

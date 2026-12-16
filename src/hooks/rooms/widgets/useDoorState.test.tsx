@@ -3,11 +3,12 @@ import {
     FlatAccessDeniedMessageEvent,
     GenericErrorEvent,
     GetGuestRoomResultEvent,
+    GetRoomSessionManager,
     RoomDataParser,
     RoomDoorbellAcceptedEvent
 } from '@octane/renderer';
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DoorStateType } from '../../../api';
 import { clearMockEventDispatcher, mockEventDispatcher } from '../../../octane-renderer.mock';
 import { SharedHookRegistry } from '../../../state/useSharedHook';
@@ -111,6 +112,28 @@ describe('useDoorState', () => {
         });
         expect(result.current.snapshot.state).toBe(DoorStateType.START_DOORBELL);
         expect(result.current.snapshot.roomInfo).toBe(fakeRoomData);
+    });
+
+    it('shows no door for a forward to the room the player is already in (the server refreshing it)', async () => {
+        vi.mocked(GetRoomSessionManager).mockReturnValue({ getSession: () => ({ roomId: 42 }) } as never);
+
+        try {
+            const { result } = await renderDoorStateHook();
+
+            act(() => {
+                mockEventDispatcher.dispatchEvent(
+                    makeParserlessEvent(GetGuestRoomResultEvent, {
+                        roomForward: true,
+                        isGroupMember: false,
+                        data: { roomId: 42, roomName: 'r', ownerName: 'other', doorMode: RoomDataParser.DOORBELL_STATE }
+                    })
+                );
+            });
+
+            expect(result.current.snapshot.state).toBe(DoorStateType.NONE);
+        } finally {
+            vi.mocked(GetRoomSessionManager).mockReset();
+        }
     });
 
     it('GetGuestRoomResultEvent with roomForward + PASSWORD_STATE -> START_PASSWORD', async () => {

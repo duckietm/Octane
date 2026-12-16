@@ -91,6 +91,9 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
 
         if (ownItemCount + itemIds.length <= 1500) {
             if (!coreItem.isGroupable && itemIds.length) {
+                // The same check as a stack: no change after accepting, and the cap on different item types.
+                if (!canTradeItem(coreItem.isWallItem, coreItem.type, coreItem.category, coreItem.isGroupable, coreItem.stuffData)) return;
+
                 SendMessageComposer(new TradingListAddItemComposer(itemIds.pop()));
             } else {
                 const tradeIds: number[] = [];

@@ -76,6 +76,18 @@ describe('ProfileCustomizeView', () => {
         expect(removeProfileImage).toHaveBeenCalledWith('banner');
     });
 
+    it('keeps the uploaded banner and says so when its removal is refused', async () => {
+        const withUpload = { ...profile, bannerImage: '9_banner_0123456789abcdef.jpg' };
+        removeProfileImage.mockImplementationOnce(() => Promise.resolve(false));
+
+        render(<ProfileCustomizeView userProfile={withUpload as never} onClose={() => undefined} />);
+
+        fireEvent.click(await screen.findByRole('button', { name: 'Banner 1' }));
+
+        expect(await screen.findByText('The picture could not be removed. Try again later.')).toBeInTheDocument();
+        expect(sendProfileCustomization).not.toHaveBeenCalled();
+    });
+
     it('offers an upload button on the banner and background tabs', async () => {
         render(<ProfileCustomizeView userProfile={profile as never} onClose={() => undefined} />);
 

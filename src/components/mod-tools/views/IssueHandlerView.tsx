@@ -1,6 +1,7 @@
 import { CallForHelpCategoryData, CloseIssueDefaultActionMessageComposer, CloseIssuesMessageComposer, ModeratorInitData } from '@octane/renderer';
 import { FC, useMemo, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../../api';
+import { centredCaptionX } from '../../../api/mod-tools/ModToolsCaption';
 import issueHandlerXml from '../../../assets/mod-tools/xml/issue_handler.xml?raw';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
@@ -78,6 +79,8 @@ const CATEGORY_NEEDS_TOPIC = 28;
 
 // the white bold headings on the frame blue carry the same faint glow as the frame captions (about 16%)
 const HANDLER_GLOW = 0.16;
+/** The left column the headings sit in. */
+const CAPTION_COLUMN_WIDTH = 285;
 
 export interface IssueHandlerProps {
     bundleId: number;
@@ -135,6 +138,11 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
     // the issue the evidence chatlog is of: the primary one until a row with a reporter is selected (cme `_r09b0702aa5e34c` only switches it when the issue has a caller, 283319-283333)
     const [evidenceIssueId, setEvidenceIssueId] = useState<number>(null);
     const [autoNext, setAutoNext] = useState(true);
+    // drawn widths of the three headings: a (translated) heading wider than AIR's box is centred in the column instead of running off to the right
+    const [captionWidths, setCaptionWidths] = useState<Record<string, number>>({});
+    const measureCaption = (key: string) => (size: { width: number }) =>
+        setCaptionWidths((current) => (current[key] === size.width ? current : { ...current, [key]: size.width }));
+    const captionX = (key: string, x: number, width: number) => centredCaptionX(captionWidths[key] ?? 0, x, width, CAPTION_COLUMN_WIDTH);
     // the handler is disposed by its first close or release: a second call of a captured callback before it is gone must not send (or pick) again
     const finishedRef = useRef(false);
     // the layout is the XML's own (70px lists) until the window has been resized once; after that it is the classic handler's resize rule
@@ -405,7 +413,7 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
                                 position: 'absolute',
                                 left: 0,
                                 top: 0,
-                                width: 285,
+                                width: CAPTION_COLUMN_WIDTH,
                                 height: 1200,
                                 willChange: 'transform',
                                 pointerEvents: 'none',
@@ -419,8 +427,9 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
                                 glow={HANDLER_GLOW}
                                 text={localizeWithFallback('octane.mod_tools.caller_user_info', 'Caller User Info')}
                                 width={100}
-                                x={95}
+                                x={captionX('caller', 95, 100)}
                                 y={yCallerCaption}
+                                onSize={measureCaption('caller')}
                             />
                             <Native0Text
                                 bold
@@ -428,8 +437,9 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
                                 glow={HANDLER_GLOW}
                                 text={localizeWithFallback('octane.mod_tools.messages', 'Messages')}
                                 width={60}
-                                x={110}
+                                x={captionX('messages', 110, 60)}
                                 y={yMessagesCaption}
+                                onSize={measureCaption('messages')}
                             />
                             {reportedShown && (
                                 <Native0Text
@@ -438,8 +448,9 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
                                     glow={HANDLER_GLOW}
                                     text={localizeWithFallback('octane.mod_tools.reported_user_info', 'Reported User Info')}
                                     width={120}
-                                    x={80}
+                                    x={captionX('reported', 80, 120)}
                                     y={yReportedCaption}
+                                    onSize={measureCaption('reported')}
                                 />
                             )}
                             {/* text on an opaque background is set with LCD subpixel fringes: the backgrounds are drawn apart and the texts get a layer of their own */}

@@ -162,7 +162,7 @@ export const NavigatorRoomSettingsBasicTabView: FC<NavigatorRoomSettingsTabViewP
                 saveRoomName={saveRoomName}
                 saveTags={saveTags}
                 setSoundboardMode={setSoundboardRoomMode}
-                soundboardMode={soundboardRoomMode}
+                soundboardMode={requestedSoundboardRoomMode ?? soundboardRoomMode}
                 tag1TooLong={roomTag1.length > TAGS_MAX_LENGTH}
                 tag2TooLong={roomTag2.length > TAGS_MAX_LENGTH}
                 toggleYouTube={toggleYouTube}

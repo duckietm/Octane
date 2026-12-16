@@ -1,5 +1,5 @@
 import { ModeratorInitData } from '@octane/renderer';
-import { FC, useMemo } from 'react';
+import { FC, useMemo, useState } from 'react';
 import { localizeWithFallback } from '../../../api';
 import userInfoXml from '../../../assets/mod-tools/xml/user_info.xml?raw';
 import userInfoFrameXml from '../../../assets/mod-tools/xml/user_info_frame.xml?raw';
@@ -47,6 +47,8 @@ export const UserInfoView: FC<UserInfoProps> = ({
     const panelHeight = useMemo(() => nativeNumber(parseNativeLayout(userInfoXml), 'height'), []);
     const height = Math.max(nativeNumber(root, 'height'), CLIENT_TOP + panelHeight + CLIENT_BOTTOM);
     const isHandheld = useIsHandheld();
+    // the panel's buttons grow with their (translated) labels and the window with them
+    const [extraWidth, setExtraWidth] = useState(0);
 
     // phone: the window is a page of the mod tools sheet, the panel draws itself as rows and buttons
     if (isHandheld) {
@@ -72,11 +74,12 @@ export const UserInfoView: FC<UserInfoProps> = ({
                 <Native0Frame
                     caption={localizeWithFallback('octane.mod_tools.user_info', 'User Info')}
                     height={height}
-                    width={nativeNumber(root, 'width')}
+                    width={nativeNumber(root, 'width') + extraWidth}
                     onClose={onClose}
                 >
                     <UserInfoPanel
                         settings={settings}
+                        onExtraWidth={setExtraWidth}
                         userId={userId}
                         onOpenChatlog={onOpenChatlog}
                         onOpenModAction={onOpenModAction}

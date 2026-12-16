@@ -9,7 +9,7 @@ import {
 } from '@octane/renderer';
 import { useCallback, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
-import { DoorStateType, GenericErrorCode } from '../../../api';
+import { DoorStateType, GenericErrorCode, GetRoomSession } from '../../../api';
 import { useMessageEvent } from '../../events';
 
 export type DoorStateSnapshot = {
@@ -53,6 +53,8 @@ const useDoorStateStore = () => {
             return;
         }
         if (!parser.roomForward) return;
+        // The server refreshing the room the player is already in: no door to ring.
+        if (GetRoomSession()?.roomId === parser.data.roomId) return;
         if (parser.data.ownerName === GetSessionDataManager().userName) return;
         if (parser.isGroupMember) return;
         if (parser.data.doorMode === RoomDataParser.DOORBELL_STATE) {

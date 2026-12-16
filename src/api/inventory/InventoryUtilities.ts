@@ -83,7 +83,8 @@ export const attemptItemPlacement = (groupItem: GroupItem, flag: boolean = false
     // Playtest: nothing is placed from the inventory (the hotel's own rule beyond AIR), as the server refuses it.
     if (IsPlayTestRestricted(GetRoomSessionManager().getSession(-1))) return false;
 
-    const item = groupItem.getLastItem();
+    // The last item may be locked (the recycler holds the one dragged onto it): place one that is free.
+    const item = groupItem.getLastUnlockedItem();
 
     if (!item) return false;
 

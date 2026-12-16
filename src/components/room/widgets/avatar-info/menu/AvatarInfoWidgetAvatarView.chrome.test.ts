@@ -10,4 +10,12 @@ describe('AvatarInfoWidgetAvatarView chrome', () => {
         expect(source).toContain('showCaretIcon={false}');
         expect(source).toContain('className="air-avatar-menu-buttons"');
     });
+
+    it('resets the submenu and the rights level only for another user, not for every update of this one', () => {
+        const source = readFileSync(join(process.cwd(), 'src/components/room/widgets/avatar-info/menu/AvatarInfoWidgetAvatarView.tsx'), 'utf8');
+        const reset = source.slice(source.indexOf('setControllerLevel(avatarInfo.targetRoomControllerLevel);'));
+
+        expect(reset).toMatch(/^setControllerLevel\(avatarInfo\.targetRoomControllerLevel\);\s*\}, \[avatarInfo\.webID\]\);/);
+        expect(source).not.toContain('}, [avatarInfo]);');
+    });
 });

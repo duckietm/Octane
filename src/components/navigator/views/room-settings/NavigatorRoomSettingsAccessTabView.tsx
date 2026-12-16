@@ -27,13 +27,29 @@ export const NavigatorRoomSettingsAccessTabView: FC<NavigatorRoomSettingsTabView
         if (!isTryingPassword || password.length <= 0 || confirmPassword.length <= 0 || password !== confirmPassword) return;
 
         handleChange('password', password);
+
+        setPassword('');
+        setConfirmPassword('');
+        setIsTryingPassword(false);
     };
 
+    // Picking another door mode leaves the password mode, also when it is the mode the room already has.
+    const handleAccessChange: typeof handleChange = (field, value) => {
+        if (field === 'lock_state') setIsTryingPassword(false);
+
+        handleChange(field, value);
+    };
+
+    const roomId = roomData?.roomId;
+    const lockState = roomData?.lockState;
+
+    // Another room, or a door mode the save changed: every other setting saved meanwhile (allow pets, ...) gave a new
+    // roomData, and keyed on it the half-typed password was wiped and the password mode jumped back.
     useEffect(() => {
         setPassword('');
         setConfirmPassword('');
         setIsTryingPassword(false);
-    }, [roomData]);
+    }, [roomId, lockState]);
 
     // Habbo covers the door modes with the Builders Club notice while the room is locked; moderators still see them.
     const lockedByBuildersClub = !!roomData.hiddenByBc && !GetSessionDataManager().hasSecurity(4);
@@ -43,7 +59,7 @@ export const NavigatorRoomSettingsAccessTabView: FC<NavigatorRoomSettingsTabView
             <HandheldRoomSettingsAccessView
                 confirmPassword={confirmPassword}
                 errors={errors}
-                handleChange={handleChange}
+                handleChange={handleAccessChange}
                 isTryingPassword={isTryingPassword}
                 lockedByBuildersClub={lockedByBuildersClub}
                 password={password}
@@ -82,7 +98,7 @@ export const NavigatorRoomSettingsAccessTabView: FC<NavigatorRoomSettingsTabView
                                 <Radio
                                     name="lockState"
                                     checked={roomData.lockState === RoomDataParser.OPEN_STATE && !isTryingPassword}
-                                    onCheckedChange={() => handleChange('lock_state', RoomDataParser.OPEN_STATE)}
+                                    onCheckedChange={() => handleAccessChange('lock_state', RoomDataParser.OPEN_STATE)}
                                 />
                                 <Text>{LocalizeText('navigator.roomsettings.doormode.open')}</Text>
                             </Flex>
@@ -90,7 +106,7 @@ export const NavigatorRoomSettingsAccessTabView: FC<NavigatorRoomSettingsTabView
                                 <Radio
                                     name="lockState"
                                     checked={roomData.lockState === RoomDataParser.DOORBELL_STATE && !isTryingPassword}
-                                    onCheckedChange={() => handleChange('lock_state', RoomDataParser.DOORBELL_STATE)}
+                                    onCheckedChange={() => handleAccessChange('lock_state', RoomDataParser.DOORBELL_STATE)}
                                 />
                                 <Text>{LocalizeText('navigator.roomsettings.doormode.doorbell')}</Text>
                             </Flex>
@@ -98,7 +114,7 @@ export const NavigatorRoomSettingsAccessTabView: FC<NavigatorRoomSettingsTabView
                                 <Radio
                                     name="lockState"
                                     checked={roomData.lockState === RoomDataParser.INVISIBLE_STATE && !isTryingPassword}
-                                    onCheckedChange={() => handleChange('lock_state', RoomDataParser.INVISIBLE_STATE)}
+                                    onCheckedChange={() => handleAccessChange('lock_state', RoomDataParser.INVISIBLE_STATE)}
                                 />
                                 <Text>{LocalizeText('navigator.roomsettings.doormode.invisible')}</Text>
                             </Flex>
@@ -106,7 +122,7 @@ export const NavigatorRoomSettingsAccessTabView: FC<NavigatorRoomSettingsTabView
                                 <Radio
                                     name="lockState"
                                     checked={roomData.lockState === RoomDataParser.FRIENDS_ONLY_STATE && !isTryingPassword}
-                                    onCheckedChange={() => handleChange('lock_state', RoomDataParser.FRIENDS_ONLY_STATE)}
+                                    onCheckedChange={() => handleAccessChange('lock_state', RoomDataParser.FRIENDS_ONLY_STATE)}
                                 />
                                 <Text>{localizeWithFallback('roomsettings.access_rights.friends', 'Friends Only')}</Text>
                             </Flex>

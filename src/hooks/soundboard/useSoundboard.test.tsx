@@ -19,7 +19,8 @@ const mocks = vi.hoisted(() => ({
     showSingleBubble: vi.fn(),
     loadGamedata: vi.fn().mockResolvedValue({}),
     manifest: { categories: [] as unknown[], byClassname: new Map<string, unknown>() },
-    reloadManifest: vi.fn()
+    reloadManifest: vi.fn(),
+    user: { userId: 11 }
 }));
 
 vi.mock('@octane/renderer', () => {
@@ -80,6 +81,8 @@ vi.mock('./useSoundboardManifest', () => ({
 vi.mock('../events', () => ({
     useMessageEvent: (type: unknown, handler: (event: any) => void) => mocks.handlers.set(type, handler)
 }));
+
+vi.mock('../session/useSessionSnapshots', () => ({ useUserDataSnapshot: () => mocks.user }));
 
 vi.mock('../notification', () => ({
     useNotificationActions: () => ({ showSingleBubble: mocks.showSingleBubble })
@@ -297,6 +300,21 @@ describe('useSoundboardState', () => {
             expect(mocks.playSoundboard).not.toHaveBeenCalled();
             expect(useSoundboardFeedStore.getState().lastPlayed).toBeNull();
             expect(result.current.silencedUserIds).toEqual([7]);
+        });
+
+        it("keeps each account's muted players to itself", () => {
+            const { result, rerender } = renderHook(() => useSoundboardState());
+
+            act(() => result.current.silenceUser(7, 'tester'));
+
+            mocks.user = { userId: 12 };
+            rerender();
+            expect(result.current.silencedUserIds).toEqual([]);
+
+            mocks.user = { userId: 11 };
+            rerender();
+            expect(result.current.silencedUserIds).toEqual([7]);
+            expect(result.current.silencedUserNames).toEqual({ 7: 'tester' });
         });
 
         it('never mutes the player own pads and unmutes everybody on request', () => {

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FC, useEffect } from 'react';
+import { FC, useEffect, useLayoutEffect, useRef } from 'react';
 import { NotificationBubbleItem, OpenMessengerChat } from '../../../../api';
 import friendOnlineCircle from '../../../../assets/images/notifications/friendonline/friendonline_circle.png';
 import friendOnlineCircleInner from '../../../../assets/images/notifications/friendonline/friendonline_circle_inner.png';
@@ -20,11 +20,18 @@ export const NotificationFriendOnlineBubbleView: FC<NotificationFriendOnlineBubb
     const contentWidth = Math.max(43, Math.min(220, (item?.message?.length || 0) * 6 + 30));
     const bubbleWidth = contentWidth + 43;
 
+    // The centre rebuilds every bubble's onClose when any bubble comes or goes; the 8 s run from this bubble's own start.
+    const onCloseRef = useRef(onClose);
+
+    useLayoutEffect(() => {
+        onCloseRef.current = onClose;
+    });
+
     useEffect(() => {
-        const timeout = setTimeout(onClose, 8000);
+        const timeout = setTimeout(() => onCloseRef.current?.(), 8000);
 
         return () => clearTimeout(timeout);
-    }, [onClose]);
+    }, []);
 
     const openMessenger = () => {
         const friendId = Number((item?.linkUrl || '').split('/').pop());

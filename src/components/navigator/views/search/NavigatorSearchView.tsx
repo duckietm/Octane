@@ -31,10 +31,15 @@ export const NavigatorSearchView: FC<NavigatorSearchViewProps> = (props) => {
     const hasQuery = inputText.length > 0;
     const isHandheld = useIsHandheld();
 
-    useEffect(() => {
-        if (!searchResult) return;
+    // Keyed on the search, not the result object: the 15 s user-count refresh answers with a new object for the same
+    // search, which put the old text back over what the player was typing.
+    const resultCode = searchResult?.code ?? null;
+    const resultData = searchResult?.data ?? null;
 
-        const split = searchResult.data.split(':');
+    useEffect(() => {
+        if (resultCode === null || resultData === null) return;
+
+        const split = resultData.split(':');
 
         let filter: INavigatorSearchFilter = null;
         let value: string = '';
@@ -45,14 +50,14 @@ export const NavigatorSearchView: FC<NavigatorSearchViewProps> = (props) => {
             filter = SearchFilterOptions.find((option) => option.query === query);
             value = rest.join(':');
         } else {
-            value = searchResult.data;
+            value = resultData;
         }
 
         if (!filter) filter = SearchFilterOptions[0];
 
         setSearchFilterIndex(SearchFilterOptions.findIndex((option) => option === filter));
         setInputText(value);
-    }, [searchResult]);
+    }, [resultCode, resultData]);
 
     const submitSearch = (value = inputText) => {
         if (!topLevelContext) return;

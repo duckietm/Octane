@@ -82,6 +82,33 @@ afterEach(() => {
     vi.clearAllMocks();
 });
 
+const productOfferParser = (offerId: number) => ({
+    offer: {
+        offerId,
+        localizationId: 'chair',
+        rent: false,
+        priceCredits: 1,
+        priceActivityPoints: 0,
+        priceActivityPointsType: 0,
+        giftable: false,
+        clubLevel: 0,
+        products: [
+            {
+                productType: 's',
+                furniClassId: 10,
+                extraParam: '',
+                productCount: 1,
+                uniqueLimitedItem: false,
+                uniqueLimitedSeriesSize: 0,
+                uniqueLimitedItemsLeft: 0
+            }
+        ],
+        bundlePurchaseAllowed: false,
+        itemIds: '',
+        haveOffer: false
+    }
+});
+
 describe('useCatalogEffects', () => {
     it('binds the query client and creates one room previewer', () => {
         const { unmount } = renderHook(() => useCatalogEffects(), { wrapper });
@@ -155,40 +182,35 @@ describe('useCatalogEffects', () => {
         const root = node(-1, 'root', null);
         const chairs = node(2, 'chairs', root, [100]);
         client.setQueryData(catalogIndexKey(CatalogType.NORMAL), { rootNode: root, offersToNodes: new Map([[100, [chairs]]]) });
+        // The search result whose offer was asked for is still the selected one.
+        useCatalogStore.setState({ currentOffer: { offerId: 100, isLazy: true } as never });
         renderHook(() => useCatalogEffects(), { wrapper });
 
-        const parser = {
-            offer: {
-                offerId: 100,
-                localizationId: 'chair',
-                rent: false,
-                priceCredits: 1,
-                priceActivityPoints: 0,
-                priceActivityPointsType: 0,
-                giftable: false,
-                clubLevel: 0,
-                products: [
-                    {
-                        productType: 's',
-                        furniClassId: 10,
-                        extraParam: '',
-                        productCount: 1,
-                        uniqueLimitedItem: false,
-                        uniqueLimitedSeriesSize: 0,
-                        uniqueLimitedItemsLeft: 0
-                    }
-                ],
-                bundlePurchaseAllowed: false,
-                itemIds: '',
-                haveOffer: false
-            }
-        };
+        const parser = productOfferParser(100);
 
         act(() => mockEventDispatcher.dispatchEvent(makeEvent(ProductOfferEvent, parser)));
 
         const { currentOffer } = useCatalogStore.getState();
         expect(currentOffer.offerId).toBe(100);
         expect(currentOffer.page.pageId).toBe(2);
+    });
+
+    it('a late product offer does not replace what the player opened meanwhile', () => {
+        const root = node(-1, 'root', null);
+        const chairs = node(2, 'chairs', root, [100]);
+        client.setQueryData(catalogIndexKey(CatalogType.NORMAL), { rootNode: root, offersToNodes: new Map([[100, [chairs]]]) });
+        // Another page was opened: no search result waits for this reply any more.
+        useCatalogStore.setState({ currentOffer: null });
+        renderHook(() => useCatalogEffects(), { wrapper });
+
+        act(() => mockEventDispatcher.dispatchEvent(makeEvent(ProductOfferEvent, productOfferParser(100))));
+
+        expect(useCatalogStore.getState().currentOffer).toBeNull();
+
+        useCatalogStore.setState({ currentOffer: { offerId: 200, isLazy: true } as never });
+        act(() => mockEventDispatcher.dispatchEvent(makeEvent(ProductOfferEvent, productOfferParser(100))));
+
+        expect(useCatalogStore.getState().currentOffer.offerId).toBe(200);
     });
 
     it('builders club counters land in the store', () => {

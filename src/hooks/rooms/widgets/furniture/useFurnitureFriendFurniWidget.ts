@@ -84,8 +84,9 @@ const useFurnitureFriendFurniWidgetState = () => {
         setPartnerConfirmed(false);
     });
 
-    useFurniRemovedEvent(objectId !== -1 && category !== -1, (event) => {
-        if (event.id !== objectId || event.category !== category) return;
+    // The lock question comes from the server with only the furni id (category -1): it closes when that furni goes.
+    useFurniRemovedEvent(objectId !== -1, (event) => {
+        if (event.id !== objectId || (category !== -1 && event.category !== category)) return;
 
         onClose();
     });

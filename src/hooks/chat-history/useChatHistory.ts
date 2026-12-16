@@ -8,7 +8,8 @@ import {
     GetRoomSession,
     IChatEntry,
     IRoomHistoryEntry,
-    MessengerHistoryCurrentDate
+    MessengerHistoryCurrentDate,
+    ROOM_HISTORY_KEY
 } from '../../api';
 import { useMessageEvent, useOctaneEvent } from '../events';
 import { discardAccountLocalStorage, useAccountLocalStorage } from '../useLocalStorage';
@@ -20,7 +21,8 @@ let CHAT_HISTORY_COUNTER: number = 0;
 let MESSENGER_HISTORY_COUNTER: number = 0;
 
 // Stored per account (`key#<user id>`), so another account on the same browser never reads this one's chat.
-const CHAT_HISTORY_STORAGE_KEYS = ['chatHistory', 'roomHistory', 'messengerHistory', 'needsRoomInsert'];
+// ROOM_HISTORY_KEY is the room tools' list of visited rooms: it goes at logout too.
+const CHAT_HISTORY_STORAGE_KEYS = ['chatHistory', 'roomHistory', 'messengerHistory', 'needsRoomInsert', ROOM_HISTORY_KEY];
 
 export const ClearStoredChatHistory = () => {
     CHAT_HISTORY_COUNTER = 0;

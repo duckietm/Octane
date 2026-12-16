@@ -18,6 +18,7 @@ import { Checkbox } from '../../common/Checkbox';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Select } from '../../common/Select';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { useUserDataSnapshot } from '../../hooks/session/useSessionSnapshots';
 import { VariablesExplorerPrefill } from '../../state/variablesExplorer';
 import { HandheldVariablesExplorerConnect } from './HandheldVariablesExplorerViews';
 
@@ -32,9 +33,13 @@ const FIELD_CLASS = 'w-full rounded border border-[#b8b2a4] bg-white px-2 py-[5p
 
 export const VariablesExplorerConnectView: FC<VariablesExplorerConnectViewProps> = ({ prefill, onConnected, onClose }) => {
     const hotels = useMemo(() => GetWebApiHotels(), []);
+    // remembered keys are the signed-in player's own
+    const { userId = 0 } = useUserDataSnapshot() ?? {};
     const [hotelUrl, setHotelUrl] = useState(hotels[0]?.url ?? '');
     const [roomId, setRoomId] = useState(prefill?.roomId ? String(prefill.roomId) : '');
-    const [remembered] = useState(() => (prefill?.readKey || prefill?.writeKey ? null : loadRememberedKeys(hotels[0]?.url ?? '', prefill?.roomId ?? 0)));
+    const [remembered] = useState(() =>
+        prefill?.readKey || prefill?.writeKey ? null : loadRememberedKeys(hotels[0]?.url ?? '', prefill?.roomId ?? 0, userId)
+    );
     const [readKey, setReadKey] = useState(prefill?.readKey ?? remembered?.readKey ?? '');
     const [writeKey, setWriteKey] = useState(prefill?.writeKey ?? remembered?.writeKey ?? '');
     const [remember, setRemember] = useState(!!remembered);
@@ -46,7 +51,7 @@ export const VariablesExplorerConnectView: FC<VariablesExplorerConnectViewProps>
     const fillRememberedKeys = () => {
         if (readKey || writeKey) return;
 
-        const keys = loadRememberedKeys(hotelUrl, Number(roomId) || 0);
+        const keys = loadRememberedKeys(hotelUrl, Number(roomId) || 0, userId);
 
         if (!keys) return;
 
@@ -70,7 +75,7 @@ export const VariablesExplorerConnectView: FC<VariablesExplorerConnectViewProps>
         try {
             const variables = await createVariablesWebApiClient({ ...result.connection, baseUrl: result.connection.hotelUrl }).listVariables();
 
-            saveRememberedKeys(result.connection, remember);
+            saveRememberedKeys(result.connection, remember, userId);
             onConnected(result.connection, variables);
         } catch (error) {
             setMessage(explorerErrorMessage(error));

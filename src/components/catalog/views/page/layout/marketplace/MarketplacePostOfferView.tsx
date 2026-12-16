@@ -371,7 +371,8 @@ export const MarketplacePostOfferView: FC<{}> = () => {
                             offerItems.map((value) => value.id)
                         )
                     );
-                else SendMessageComposer(new MakeOfferMessageComposer(askingPrice, furniType, offerItem.id));
+                // One offer sells the first free item of the list: the shown item may be the locked one.
+                else SendMessageComposer(new MakeOfferMessageComposer(askingPrice, furniType, (offerItems[0] ?? offerItem).id));
             },
             null,
             null,

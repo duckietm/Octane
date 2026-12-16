@@ -136,6 +136,8 @@
         {"key":"avatar.sitting.enabled","comment":"Shows the sit and stand entries in the own avatar menu.","value":true,"runtime":true},
         {"key":"avatareditor.show.unowned.sellables","comment":"Avatar editor also lists sellable clothing the user does not own.","value":false,"runtime":true},
         {"key":"effects.in.avatar.editor","comment":"Shows the effects tab in the avatar editor (never in a clothing change booth).","value":true,"runtime":true},
+        {"key":"avatareditor.footballgate.only.football.clothes","comment":"The football gate editor offers only football clothes (shirts, numbers, shorts, boots); false: every torso and legs part.","value":true,"runtime":true},
+        {"key":"avatareditor.footballgate.parts","comment":"Figure set ids the football gate editor offers per set type (ch, cp, lg, sh); empty: the built-in football clothes.","value":{},"example":{"ch":[3109,3110,3111],"lg":[3116],"sh":[3115]},"runtime":true},
         {"key":"avatareditor.effects.buy.button.catalog.page.name","comment":"Catalog page opened by the buy button of the avatar editor effects tab.","value":"clothing/effects","example":"","runtime":true},
         {"key":"user.badges.max.slots","comment":"Number of badges a user can wear; above 5 the infostand drops the group badge slot.","value":5,"runtime":true},
         {"key":"motto.max.length","comment":"Maximum motto length in characters (users and bots).","value":38,"runtime":true},

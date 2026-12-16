@@ -66,6 +66,9 @@ export const UserProfileView: FC<{}> = () => {
     // Opened from the infostand's edit button: the customiser alone, without the profile window behind it.
     const [customizeOnly, setCustomizeOnly] = useState(false);
     const shownProfileId = useRef(0);
+    // The profile the window holds, set as each answer is taken: read in the handler, not worked out inside a state
+    // updater (React may run that later, and a refresh of the same profile then reset the customiser).
+    const loadedProfileId = useRef(0);
     // Phone layout: the profile is a sheet in the phone's own look (HandheldSheetFrame), with the groups on a tab.
     const isHandheld = useIsHandheld();
     const [handheldTab, setHandheldTab] = useState<'profile' | 'groups'>('profile');
@@ -93,6 +96,7 @@ export const UserProfileView: FC<{}> = () => {
     }, [bannerId]);
 
     const onClose = () => {
+        loadedProfileId.current = 0;
         setUserProfile(null);
         setUserBadges([]);
         setUserRelationships(null);
@@ -169,13 +173,11 @@ export const UserProfileView: FC<{}> = () => {
 
         if (parser.id === ownUserId) applyUserAccent(ownUserId, parser.accentId ?? 0);
 
-        let isSameProfile = false;
+        const isSameProfile = loadedProfileId.current === parser.id;
+        const isRefresh = parser.id === ownUserId && useProfileCustomizeStore.getState().takeRefresh();
 
-        setUserProfile((prevValue) => {
-            if (prevValue && prevValue.id) isSameProfile = prevValue.id === parser.id;
-
-            return parser;
-        });
+        loadedProfileId.current = parser.id;
+        setUserProfile(parser);
 
         if (!isSameProfile) {
             setUserBadges([]);
@@ -188,7 +190,9 @@ export const UserProfileView: FC<{}> = () => {
         if (parser.id === ownUserId && useProfileCustomizeStore.getState().take()) {
             setCustomizeOnly(shownProfileId.current !== parser.id);
             setIsCustomizing(true);
-        } else {
+        } else if (!isRefresh) {
+            // A saved customisation asks for the profile again: that refresh keeps a customiser opened from the
+            // infostand on its own (it opened the whole profile window behind it).
             setCustomizeOnly(false);
         }
 
@@ -209,9 +213,10 @@ export const UserProfileView: FC<{}> = () => {
 
         if (event.category !== RoomObjectCategory.UNIT) return;
 
-        const userData = GetRoomSession().userDataManager.getUserDataByIndex(event.objectId);
+        // a unit that already left the room (or no room session any more) has no user data: the profile then stays as it is
+        const userData = GetRoomSession()?.userDataManager?.getUserDataByIndex(event.objectId);
 
-        if (userData.type !== RoomObjectType.USER) return;
+        if (!userData || userData.type !== RoomObjectType.USER) return;
 
         GetUserProfile(userData.webID);
     });

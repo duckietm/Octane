@@ -1,6 +1,7 @@
 import { KEEP_PROFILE_AVATAR_POSE, KEEP_PROFILE_CUSTOMIZATION, RoomUnitBackgroundComposer, UserProfileParser } from '@octane/renderer';
 import type { CSSProperties } from 'react';
 import { configFileUrl } from '../../secure-assets';
+import { useProfileCustomizeStore } from '../../state/profileCustomizeStore';
 import { GetConfigurationValue, GetOptionalConfigurationValue, SendMessageComposer } from '../octane';
 import { parseCssColors, toneOf } from '../utils/backgroundTone';
 import { GetUserProfile } from './GetUserProfile';
@@ -300,5 +301,7 @@ export const sendProfileCustomization = (profile: UserProfileParser, change: Pro
             change.pose ? clampProfileAvatarOffset(change.pose.offsetY) : 0
         )
     );
+    // The answer refreshes the profile on show; the profile window must not take it as a request to open it.
+    useProfileCustomizeStore.getState().expectRefresh();
     GetUserProfile(profile.id);
 };

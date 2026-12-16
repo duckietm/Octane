@@ -79,6 +79,7 @@ export const CatalogLayoutMarketplaceOwnItemsView: FC<CatalogLayoutProps> = () =
     const { simpleAlert = null, showConfirm = null } = useNotificationActions();
     const isRedeemingRef = useRef<boolean>(false);
     const isBulkActionRef = useRef<boolean>(false);
+    const clearedStateRef = useRef<number | null>(null);
     const pendingCancelsRef = useRef<Set<number>>(new Set());
 
     const requestOwnOffers = () => {
@@ -163,7 +164,14 @@ export const CatalogLayoutMarketplaceOwnItemsView: FC<CatalogLayoutProps> = () =
             return;
         }
 
-        setOffers((prevValue) => prevValue?.filter((value) => value.status !== category) ?? prevValue);
+        // The tab that was cleared, not the one open now: the player may have switched tabs before the answer came.
+        const cleared = clearedStateRef.current;
+
+        clearedStateRef.current = null;
+
+        if (cleared === null) return;
+
+        setOffers((prevValue) => prevValue?.filter((value) => value.status !== cleared) ?? prevValue);
     });
 
     // The server rate-limits bulk actions; one in flight at a time.
@@ -192,7 +200,11 @@ export const CatalogLayoutMarketplaceOwnItemsView: FC<CatalogLayoutProps> = () =
 
         showConfirm(
             text('shop.marketplace.mark.as.seen.items'),
-            () => runBulkAction(() => SendMessageComposer(new ClearOwnMarketplaceHistoryMessageComposer(state))),
+            () =>
+                runBulkAction(() => {
+                    clearedStateRef.current = state;
+                    SendMessageComposer(new ClearOwnMarketplaceHistoryMessageComposer(state));
+                }),
             null,
             null,
             null,

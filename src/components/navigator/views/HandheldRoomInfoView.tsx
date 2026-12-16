@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { LocalizeText, localizeWithFallback } from '../../../api';
+import { GetUserProfile, LocalizeText, localizeWithFallback } from '../../../api';
 import weblinkIcon from '../../../assets/images/navigator/air/icon-weblink.png';
 import removeRightsIcon from '../../../assets/images/navigator/air/remove-rights.png';
 import { LayoutBadgeImageView, LayoutRoomThumbnailView } from '../../../common';
@@ -127,7 +127,12 @@ export const HandheldRoomInfoView: FC<HandheldRoomInfoViewProps> = (props) => {
                                     {room.showOwner && (
                                         <div>
                                             <dt>{LocalizeText('navigator.roomownercaption')}</dt>
-                                            <dd>{room.ownerName}</dd>
+                                            <dd>
+                                                {/* The owner's profile opens from the name, as the profile icon beside it does on the desktop. */}
+                                                <BaseButton className="octane-handheld-rs__info-owner" onClick={() => GetUserProfile(room.ownerId)}>
+                                                    {room.ownerName}
+                                                </BaseButton>
+                                            </dd>
                                         </div>
                                     )}
                                     <div>

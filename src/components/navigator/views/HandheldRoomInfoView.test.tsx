@@ -49,6 +49,7 @@ vi.mock('../../../api', async () => {
         ...actual,
         SendMessageComposer: (composer: { constructor: { name: string }; args: unknown[] }) => h.sent.push(composer),
         CreateLinkEvent: (link: string) => h.links.push(link),
+        GetUserProfile: (userId: number) => h.links.push(`profile/${userId}`),
         GetClubMemberLevel: () => 1,
         GetRenamedSwitch: (_key: string, _oldKey: string, fallback = true) => fallback,
         GetConfigurationValue: (key: string, fallback: unknown) =>
@@ -131,6 +132,15 @@ afterEach(() => {
 
 describe('room info on a phone', () => {
     beforeEach(phone);
+
+    it("opens the owner's profile from the owner's name, as the desktop's profile icon does", () => {
+        h.ownerId = 5;
+        render(<NavigatorRoomInfoView onCloseClick={() => undefined} />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Bas' }));
+
+        expect(h.links).toContain('profile/5');
+    });
 
     it('gives the owner the settings, word filter, floor plan and mute rows, each sending what the desktop sends', () => {
         render(<NavigatorRoomInfoView onCloseClick={() => h.links.push('closed')} />);

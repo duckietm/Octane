@@ -14,9 +14,23 @@ import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useMessageEvent } from '../../hooks';
 import { CalendarView } from './CalendarView';
 
+/**
+ * How long a door waits for its answer. The server answers nothing when it refuses a door (the day is outside the campaign, the campaign is over, the
+ * reward is missing, ...): without a limit the calendar ignored every later click until the next login.
+ */
+export const CALENDAR_DOOR_ANSWER_MS = 5000;
+
 export const CampaignView: FC<{}> = (props) => {
     const [calendarData, setCalendarData] = useState<CampaignCalendarData>(null);
     const pendingDoorRef = useRef(-1);
+    const pendingTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
+    const clearPendingDoor = () => {
+        pendingDoorRef.current = -1;
+
+        if (pendingTimerRef.current) clearTimeout(pendingTimerRef.current);
+
+        pendingTimerRef.current = null;
+    };
     const [receivedProducts, setReceivedProducts] = useState<Map<number, CalendarItem>>(new Map());
     const [isCalendarOpen, setCalendarOpen] = useState(false);
 
@@ -26,6 +40,7 @@ export const CampaignView: FC<{}> = (props) => {
         if (!calendarData || pendingDoorRef.current !== -1) return;
 
         pendingDoorRef.current = id;
+        pendingTimerRef.current = setTimeout(clearPendingDoor, CALENDAR_DOOR_ANSWER_MS);
 
         if (asStaff) {
             SendMessageComposer(new OpenCampaignCalendarDoorAsStaffComposer(calendarData.campaignName, id));
@@ -39,7 +54,7 @@ export const CampaignView: FC<{}> = (props) => {
 
         if (!parser) return;
 
-        pendingDoorRef.current = -1;
+        clearPendingDoor();
         setCalendarData(parser.calendarData);
     });
 
@@ -49,7 +64,7 @@ export const CampaignView: FC<{}> = (props) => {
         if (!parser) return;
 
         const lastAttempt = pendingDoorRef.current;
-        pendingDoorRef.current = -1;
+        clearPendingDoor();
 
         if (lastAttempt === -1) return;
 
@@ -102,6 +117,8 @@ export const CampaignView: FC<{}> = (props) => {
         return () => RemoveLinkEventTracker(linkTracker);
     }, []);
 
+    useEffect(() => () => clearTimeout(pendingTimerRef.current), []);
+
     return (
         <NativeTextTree>
             <>
@@ -115,7 +132,10 @@ export const CampaignView: FC<{}> = (props) => {
                         openedRewards={calendarData.openedRewards}
                         openPackage={openPackage}
                         receivedProducts={receivedProducts}
-                        onClose={() => setCalendarOpen(false)}
+                        onClose={() => {
+                            clearPendingDoor();
+                            setCalendarOpen(false);
+                        }}
                     />
                 )}
             </>

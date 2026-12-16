@@ -13,7 +13,7 @@ import {
     UserClassificationMessageEvent
 } from '@octane/renderer';
 import { FC, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { GetRoomSession, LocalizeText, localizeWithFallback, SendMessageComposer, TryVisitRoom } from '../../api';
+import { GetRoomSession, isModUserSearchAnswer, LocalizeText, localizeWithFallback, SendMessageComposer, TryVisitRoom } from '../../api';
 import { activeModPage, backModPage, focusModPage, modPageId, openedModPages } from '../../api/mod-tools/handheldModPages';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import {
@@ -69,7 +69,8 @@ export const ModToolsView: FC<{}> = () => {
     const [userQuery, setUserQuery] = useState('');
     const [userResults, setUserResults] = useState<HabboSearchResultData[]>(null);
     // The search packet is shared with the friend list, so only a search this window started is allowed to fill this list.
-    const isSearchingRef = useRef(false);
+    const searchQueryRef = useRef('');
+    const searchSentAtRef = useRef(0);
     const windows = useModWindowTrackerStore((state) => state.windows);
     const showWindow = useModWindowTrackerStore((state) => state.show);
     const closeWindow = useModWindowTrackerStore((state) => state.close);
@@ -198,14 +199,23 @@ export const ModToolsView: FC<{}> = () => {
         setSelectedUser({ userId: userData.webID, username: userData.name, figure: userData.figure, gender: userData.sex });
     });
 
+    // Only the mod tools' own answers fill the list: the friend list and the housekeeping search the same way, and the
+    // answer names no request. A newer answer for the same search replaces an older one.
     useMessageEvent<HabboSearchResultEvent>(HabboSearchResultEvent, (event) => {
-        if (!isSearchingRef.current) return;
-
-        isSearchingRef.current = false;
-
         const parser = event.getParser();
+        const results = [...(parser.friends ?? []), ...(parser.others ?? [])];
 
-        setUserResults([...(parser.friends ?? []), ...(parser.others ?? [])]);
+        if (
+            !isModUserSearchAnswer(
+                results.map((result) => result.avatarName),
+                searchQueryRef.current,
+                searchSentAtRef.current,
+                Date.now()
+            )
+        )
+            return;
+
+        setUserResults(results);
     });
 
     // Searches as it is typed, with a 350ms pause: the name goes out once the typing settles rather than once per keystroke.
@@ -213,12 +223,15 @@ export const ModToolsView: FC<{}> = () => {
         const name = userQuery.trim();
 
         if (name.length < 2) {
+            // Replies still on their way are for a search that is gone.
+            searchSentAtRef.current = 0;
             setUserResults(null);
             return;
         }
 
         const handle = window.setTimeout(() => {
-            isSearchingRef.current = true;
+            searchQueryRef.current = name;
+            searchSentAtRef.current = Date.now();
             SendMessageComposer(new HabboSearchComposer(name));
         }, 350);
 

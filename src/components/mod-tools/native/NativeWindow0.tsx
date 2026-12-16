@@ -203,6 +203,9 @@ export const Native0Border: FC<Native0BorderProps> = ({ x, y, width, height, chi
     </div>
 );
 
+/** The drawn edge of a button face: a label never runs over it. */
+const BUTTON_EDGE = 3;
+
 interface Native0ButtonProps {
     x: number;
     y: number;
@@ -218,9 +221,24 @@ interface Native0ButtonProps {
     fit?: 'left' | 'right';
     /** Reports the fitted width, so a list can place the next window after it. */
     onFit?: (width: number) => void;
+    /** Reports the width of the label itself, so a window can make its buttons wide enough for a translated label. */
+    onLabelWidth?: (width: number) => void;
 }
 
-export const Native0Button: FC<Native0ButtonProps> = ({ x: boxX, y, width: boxWidth, height, label, enabled = true, color, onClick, name, fit, onFit }) => {
+export const Native0Button: FC<Native0ButtonProps> = ({
+    x: boxX,
+    y,
+    width: boxWidth,
+    height,
+    label,
+    enabled = true,
+    color,
+    onClick,
+    name,
+    fit,
+    onFit,
+    onLabelWidth
+}) => {
     const [over, setOver] = useState(false);
     const [down, setDown] = useState(false);
     const state = !enabled ? 'disabled' : down ? 'pressed' : over ? 'hovering' : 'default';
@@ -233,9 +251,13 @@ export const Native0Button: FC<Native0ButtonProps> = ({ x: boxX, y, width: boxWi
 
     onFitRef.current = onFit;
 
+    const onLabelWidthRef = useRef(onLabelWidth);
+
+    onLabelWidthRef.current = onLabelWidth;
+
     // The label is centred on whole pixels (flex centring lands on half pixels and blurs the pixel glyphs): the native text field is 13px high and its first glyph row is 2px in, so a
-    // 22px button sets its label one row lower than a 21px one; a label wider than the face minus 10px of padding on both sides
-    // starts 10px in and runs under the right edge (the native "Send Message", "Enter room" and "Default sanction" buttons; "Chatlog" and "Edit in HK" stay centred).
+    // 22px button sets its label one row lower than a 21px one. AIR started a label wider than the face minus 10px on both sides 10px in and let it run under the right edge; longer
+    // (translated) labels then lost their end, so a label is centred while it fits inside the face's 3px edges and only a label wider than that starts at the edge and is clipped.
     useLayoutEffect(() => {
         const element = labelRef.current;
 
@@ -246,8 +268,9 @@ export const Native0Button: FC<Native0ButtonProps> = ({ x: boxX, y, width: boxWi
 
             setLabelWidth(element.offsetWidth);
             onFitRef.current?.(fitted);
+            onLabelWidthRef.current?.(element.offsetWidth);
             setLabelOffset({
-                left: element.offsetWidth > fitted - 20 ? 10 : Math.ceil((fitted - element.offsetWidth) / 2),
+                left: element.offsetWidth > fitted - BUTTON_EDGE * 2 ? BUTTON_EDGE : Math.ceil((fitted - element.offsetWidth) / 2),
                 top: Math.ceil((height - 13) / 2) + 2
             });
         };
@@ -280,7 +303,7 @@ export const Native0Button: FC<Native0ButtonProps> = ({ x: boxX, y, width: boxWi
             onPointerUp={() => setDown(false)}
         >
             <NativeSkinView atlas={blueAtlas} color={color} height={height} layout="button" skin={SKINS.button} state={state} width={width} />
-            <div className="native0-button__label" style={{ width, height, color: enabled ? '#000' : '#808080' }}>
+            <div className="native0-button__label" style={{ width: width - BUTTON_EDGE, height, color: enabled ? '#000' : '#808080', overflow: 'hidden' }}>
                 <span
                     ref={labelRef}
                     className="native0-text__line"

@@ -1,5 +1,5 @@
 import { FlatCreatedEvent, NavigatorSearchComposer, NavigatorSearchEvent, NavigatorSearchResultSet, RoomSettingsSavedEvent } from '@octane/renderer';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';
 import { useNavigatorUiStore } from './navigatorUiStore';
@@ -37,17 +37,21 @@ export const useNavigatorSearch = () => {
     const [searchResult, setSearchResult] = useState<NavigatorSearchResultSet | null>(null);
     const [isFetching, setIsFetching] = useState(false);
 
+    // The search last sent: a new tab or filter and a search request (opening the navigator, a saved search) used to
+    // be two effects, and when both came in one update the same search went to the server twice.
+    const lastSentSearchRef = useRef<string | null>(null);
+
     useEffect(() => {
         if (!tabCode) return;
 
-        setIsFetching(true);
-        SendMessageComposer(new NavigatorSearchComposer(tabCode, filter));
-    }, [tabCode, filter]);
+        const search = `${tabCode}\u0000${filter ?? ''}`;
 
-    useEffect(() => {
-        if (!needsSearch || !tabCode) return;
+        if (!needsSearch && lastSentSearchRef.current === search) return;
 
-        consumeSearchRequest();
+        lastSentSearchRef.current = search;
+
+        if (needsSearch) consumeSearchRequest();
+
         setIsFetching(true);
         SendMessageComposer(new NavigatorSearchComposer(tabCode, filter));
     }, [needsSearch, tabCode, filter, consumeSearchRequest]);

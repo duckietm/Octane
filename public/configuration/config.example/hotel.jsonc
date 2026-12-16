@@ -77,6 +77,24 @@
     // Shows the effects tab in the avatar editor (never in a clothing change booth).
     "effects.in.avatar.editor": true,
 
+    // The football gate editor offers only football clothes (shirts, numbers, shorts, boots); false: every torso and legs part.
+    "avatareditor.footballgate.only.football.clothes": true,
+
+    // Figure set ids the football gate editor offers per set type (ch, cp, lg, sh); empty: the built-in football clothes.
+    "avatareditor.footballgate.parts": {
+        "ch": [
+            3109,
+            3110,
+            3111
+        ],
+        "lg": [
+            3116
+        ],
+        "sh": [
+            3115
+        ]
+    },
+
     // Catalog page opened by the buy button of the avatar editor effects tab.
     "avatareditor.effects.buy.button.catalog.page.name": "",
 

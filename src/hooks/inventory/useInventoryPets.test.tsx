@@ -1,8 +1,9 @@
 /* @vitest-environment jsdom */
 import { act, renderHook } from '@testing-library/react';
+import { StrictMode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-const { handlers } = vi.hoisted(() => ({ handlers: new Map<unknown, (event: any) => void>() }));
+const { handlers, removals } = vi.hoisted(() => ({ handlers: new Map<unknown, (event: any) => void>(), removals: [] as number[] }));
 
 vi.mock('@octane/renderer', () => ({
     PetAddedToInventoryEvent: class {},
@@ -16,6 +17,8 @@ vi.mock('../../api', () => ({
     mergePetFragments: vi.fn(),
     processPetFragment: vi.fn(),
     removePetItemById: (id: number, list: { petData: { id: number } }[]) => {
+        // Stands for the placement cancel and inventory link the real helper runs for the pet being placed.
+        removals.push(id);
         const index = list.findIndex((item) => item.petData.id === id);
 
         if (index !== -1) list.splice(index, 1);
@@ -43,6 +46,18 @@ describe('useInventoryPets', () => {
 
         expect(result.current.petItems).toEqual([]);
         expect(result.current.selectedPet).toBeNull();
+    });
+
+    it('removes a pet once, so the placement of that pet is cancelled once, also when React runs updaters twice', () => {
+        const { result } = renderHook(() => useInventoryPets(), { wrapper: StrictMode });
+
+        act(() => handlers.get(PetAddedToInventoryEvent)({ getParser: () => ({ pet: { id: 9 } }) }));
+        removals.length = 0;
+
+        act(() => handlers.get(PetRemovedFromInventory)({ getParser: () => ({ petId: 9 }) }));
+
+        expect(removals).toEqual([9]);
+        expect(result.current.petItems).toEqual([]);
     });
 
     it('reports the list as loaded only once the whole inventory has arrived', () => {

@@ -298,7 +298,11 @@ export const useCatalogEffects = (): void => {
             offer.page = referencePage;
         }
 
-        state.selectCatalogOffer(offer);
+        // Only when that search result is still the one waiting for it: a reply landing after the player opened another
+        // page (or closed the catalogue) used to put this offer over that page.
+        const current = state.currentOffer;
+
+        if (current?.isLazy && current.offerId === offer.offerId) state.selectCatalogOffer(offer);
         // A search result tile is built from the furni data; the server's offer brings its limited edition numbers.
         state.replaceSearchResultOffer(offer);
     });

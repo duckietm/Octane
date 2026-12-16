@@ -12,7 +12,7 @@ import {
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GetConfigurationValue, GetUserProfile, LocalizeText, MessengerFriend, MessengerRequest, SendMessageComposer } from '../../../../api';
 import { DraggableWindow, DraggableWindowPosition } from '../../../../common';
-import { useFriends, useMessageEvent, useNotificationActions } from '../../../../hooks';
+import { bulkAcceptRequestIds, useFriends, useMessageEvent, useNotificationActions } from '../../../../hooks';
 import './FriendsListView.css';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -232,7 +232,7 @@ export const FriendsListView: FC<{}> = (props) => {
     };
 
     const respondToAllRequests = (accept: boolean) => {
-        if (accept && isFriendListFull?.(requests.length)) {
+        if (accept && isFriendListFull?.(bulkAcceptRequestIds(requests).length)) {
             showFriendListFullAlert?.();
             return;
         }

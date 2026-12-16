@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import {
     emptySample,
@@ -14,13 +14,13 @@ import {
     IHousekeepingRoomSummary,
     IHousekeepingUser,
     IHousekeepingUserSummary,
-    loadRecentLookups,
-    persistRecentLookups,
     pushRecentLookup,
+    RECENT_LOOKUPS_STORAGE_KEY,
     RecentLookupEntry,
-    recordSample
+    recordSample,
+    sanitizeRecentLookups
 } from '../../api';
-import { useLocalStorage } from '../useLocalStorage';
+import { useAccountLocalStorage, useLocalStorage } from '../useLocalStorage';
 
 const AUDIT_POLL_DEFAULT_MS = 30000;
 const AUDIT_POLL_MIN_MS = 5000;
@@ -55,7 +55,8 @@ const useHousekeepingStoreInner = () => {
     const [isDashboardLoading, setIsDashboardLoading] = useState(false);
     const [userSuggestions, setUserSuggestions] = useState<IHousekeepingUserSummary[]>([]);
     const [roomSuggestions, setRoomSuggestions] = useState<IHousekeepingRoomSummary[]>([]);
-    const [recentLookups, setRecentLookups] = useState<RecentLookupEntry[]>(() => loadRecentLookups());
+    const [storedLookups, setRecentLookups] = useAccountLocalStorage<RecentLookupEntry[]>(RECENT_LOOKUPS_STORAGE_KEY, []);
+    const recentLookups = useMemo(() => sanitizeRecentLookups(storedLookups), [storedLookups]);
     // Multi-select state for the Users tab. We use an array of ids
     // rather than a Set because the Zustand-backed snapshot re-renders
     // on referential equality — mutating a Set in place would miss
@@ -204,15 +205,12 @@ const useHousekeepingStoreInner = () => {
         setLastSuccess(null);
     }, []);
 
-    const rememberLookup = useCallback((entry: RecentLookupEntry) => {
-        setRecentLookups((prev) => {
-            const next = pushRecentLookup(prev, entry);
-
-            persistRecentLookups(next);
-
-            return next;
-        });
-    }, []);
+    const rememberLookup = useCallback(
+        (entry: RecentLookupEntry) => {
+            setRecentLookups((prev) => pushRecentLookup(sanitizeRecentLookups(prev), entry));
+        },
+        [setRecentLookups]
+    );
 
     const lookupUserByName = useCallback(
         async (username: string) => {

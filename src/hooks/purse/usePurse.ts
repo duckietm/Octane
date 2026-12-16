@@ -7,13 +7,14 @@ import {
     UserSubscriptionEvent,
     UserSubscriptionParser
 } from '@octane/renderer';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import { CloneObject, ClubStatus, GetRenamedSwitch, IPurse, PlaySound, Purse, SendMessageComposer, SoundNames } from '../../api';
 import { useMessageEvent } from '../events';
 
 const usePurseState = () => {
     const [purse, setPurse] = useState<IPurse>(new Purse());
+    const creditsRef = useRef(purse.credits);
     const hcDisabled = useMemo(() => !GetRenamedSwitch('hc.enabled', 'hc.disabled'), []);
 
     const clubStatus = useMemo(() => {
@@ -38,13 +39,17 @@ const usePurseState = () => {
 
     useMessageEvent<UserCreditsEvent>(UserCreditsEvent, (event) => {
         const parser = event.getParser();
+        const credits = parseFloat(parser.credits);
+
+        // Sounds stay out of the updater: StrictMode runs updaters twice, which played them twice.
+        if (creditsRef.current !== credits) PlaySound(SoundNames.CREDITS);
+
+        creditsRef.current = credits;
 
         setPurse((prevValue) => {
             const newValue = CloneObject(prevValue);
 
-            newValue.credits = parseFloat(parser.credits);
-
-            if (prevValue.credits !== newValue.credits) PlaySound(SoundNames.CREDITS);
+            newValue.credits = credits;
 
             return newValue;
         });
@@ -65,14 +70,14 @@ const usePurseState = () => {
     useMessageEvent<ActivityPointNotificationMessageEvent>(ActivityPointNotificationMessageEvent, (event) => {
         const parser = event.getParser();
 
+        if (parser.type === 0) PlaySound(SoundNames.DUCKETS);
+
         setPurse((prevValue) => {
             const newValue = CloneObject(prevValue);
 
             newValue.activityPoints = new Map(newValue.activityPoints);
 
             newValue.activityPoints.set(parser.type, parser.amount);
-
-            if (parser.type === 0) PlaySound(SoundNames.DUCKETS);
 
             return newValue;
         });

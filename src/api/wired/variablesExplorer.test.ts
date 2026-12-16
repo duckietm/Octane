@@ -67,18 +67,37 @@ describe('validateExplorerConnect', () => {
 describe('remembered keys', () => {
     const connection = { hotelUrl: 'https://main.example', roomId: 9, readKey: KEY, writeKey: '' };
 
-    it('stores keys per hotel and room only when asked', () => {
+    it('stores keys per hotel, room and player only when asked', () => {
         const storage = memoryStorage();
 
-        saveRememberedKeys(connection, false, storage);
+        saveRememberedKeys(connection, false, 3, storage);
         expect(storage.length).toBe(0);
 
-        saveRememberedKeys(connection, true, storage);
-        expect(loadRememberedKeys('https://main.example', 9, storage)).toEqual({ readKey: KEY, writeKey: '' });
-        expect(loadRememberedKeys('https://main.example', 10, storage)).toBeNull();
+        saveRememberedKeys(connection, true, 3, storage);
+        expect(loadRememberedKeys('https://main.example', 9, 3, storage)).toEqual({ readKey: KEY, writeKey: '' });
+        expect(loadRememberedKeys('https://main.example', 10, 3, storage)).toBeNull();
 
-        saveRememberedKeys(connection, false, storage);
-        expect(storage.getItem(rememberedKeysStorageKey('https://main.example', 9))).toBeNull();
+        saveRememberedKeys(connection, false, 3, storage);
+        expect(storage.getItem(rememberedKeysStorageKey('https://main.example', 9, 3))).toBeNull();
+    });
+
+    it("never hands one player's keys to another player, nor keeps keys without a player", () => {
+        const storage = memoryStorage();
+
+        saveRememberedKeys(connection, true, 3, storage);
+        expect(loadRememberedKeys('https://main.example', 9, 4, storage)).toBeNull();
+
+        saveRememberedKeys(connection, true, 0, storage);
+        expect(loadRememberedKeys('https://main.example', 9, 0, storage)).toBeNull();
+    });
+
+    it('removes keys saved before they were kept per player', () => {
+        const storage = memoryStorage();
+
+        storage.setItem('octane.variables_explorer.keys:https://main.example:9', JSON.stringify({ readKey: KEY, writeKey: KEY }));
+
+        expect(loadRememberedKeys('https://main.example', 9, 4, storage)).toBeNull();
+        expect(storage.getItem('octane.variables_explorer.keys:https://main.example:9')).toBeNull();
     });
 
     it('survives a storage that throws or holds garbage', () => {
@@ -92,11 +111,11 @@ describe('remembered keys', () => {
             }
         } as Storage;
         const garbage = memoryStorage();
-        garbage.setItem(rememberedKeysStorageKey('https://main.example', 9), '{not json');
+        garbage.setItem(rememberedKeysStorageKey('https://main.example', 9, 3), '{not json');
 
-        expect(() => saveRememberedKeys(connection, true, throwing)).not.toThrow();
-        expect(loadRememberedKeys('https://main.example', 9, throwing)).toBeNull();
-        expect(loadRememberedKeys('https://main.example', 9, garbage)).toBeNull();
+        expect(() => saveRememberedKeys(connection, true, 3, throwing)).not.toThrow();
+        expect(loadRememberedKeys('https://main.example', 9, 3, throwing)).toBeNull();
+        expect(loadRememberedKeys('https://main.example', 9, 3, garbage)).toBeNull();
     });
 });
 
