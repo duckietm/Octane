@@ -615,7 +615,7 @@ export const CustomizeNickIconView: FC<{}> = () => {
                                                 type="button"
                                                 onClick={() => setShowEmojiPicker(true)}
                                             >
-                                                {customPrefixIcon || 'Emoji'}
+                                                {customPrefixIcon || localizeWithFallback('widgets.chatinput.emoji', 'Emoji')}
                                             </BaseButton>
                                             {!!customPrefixIcon && (
                                                 <Button variant="secondary" onClick={() => setCustomPrefixIcon('')}>

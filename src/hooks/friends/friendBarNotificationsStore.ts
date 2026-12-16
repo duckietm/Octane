@@ -1,3 +1,4 @@
+import { onSessionReset } from '../../api/octane/session/SessionLifecycle';
 import { createOctaneStore } from '../../state/createOctaneStore';
 import {
     dismissViewedNotifications,
@@ -25,3 +26,6 @@ export const useFriendBarNotificationsStore = createOctaneStore<FriendBarNotific
     prune: (onlineIds) => set((state) => pruneFriendNotifications(state, onlineIds)),
     reset: () => set(emptyFriendBarNotifications)
 }));
+
+// The dots and their order belong to the signed-in player: the next player in the tab saw them on friends both share.
+onSessionReset(() => useFriendBarNotificationsStore.getState().reset());

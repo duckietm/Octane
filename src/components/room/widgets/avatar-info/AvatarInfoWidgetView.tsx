@@ -355,6 +355,9 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
                     })}
                 {rentableBotChatEvent && (
                     <AvatarInfoRentableBotChatView
+                        // The form seeds its fields from the event once: a new bot needs a new form, or Save writes
+                        // the previous bot's chat onto it.
+                        key={`${rentableBotChatEvent.botId}:${rentableBotChatEvent.chat}`}
                         chatEvent={rentableBotChatEvent}
                         onBack={backToOrigin && (() => (setRentableBotChatEvent(null), backToOrigin(rentableBotChatEvent.botId)))}
                         onClose={() => setRentableBotChatEvent(null)}

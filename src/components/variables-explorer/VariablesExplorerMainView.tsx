@@ -13,6 +13,10 @@ import {
     ExplorerHolderTarget,
     ExplorerLookupKind,
     ExplorerVariablesType,
+    explorerAccessLabel,
+    explorerBulkDeleted,
+    explorerLookupError,
+    explorerRoomLabel,
     lookupTarget,
     scopeOfVariablesType,
     toVariableDefinition,
@@ -75,7 +79,7 @@ export const VariablesExplorerMainView: FC<VariablesExplorerMainViewProps> = ({ 
         const target = lookupTarget(lookupKind, lookupInput);
 
         if (!target) {
-            setStatus({ text: lookupKind === 'username' ? 'Enter a user name.' : 'Enter a valid id.', isError: true });
+            setStatus({ text: explorerLookupError(lookupKind === 'username'), isError: true });
             return;
         }
 
@@ -90,7 +94,7 @@ export const VariablesExplorerMainView: FC<VariablesExplorerMainViewProps> = ({ 
         client
             .bulkDelete([bulkDeleteName])
             .then((deleted) => {
-                setStatus({ text: `Deleted ${deleted[bulkDeleteName] ?? 0} entries of ${bulkDeleteName}.`, isError: false });
+                setStatus({ text: explorerBulkDeleted(deleted[bulkDeleteName] ?? 0, bulkDeleteName), isError: false });
                 setBulkDeleteName(null);
             })
             .catch((error) => {
@@ -212,10 +216,10 @@ export const VariablesExplorerMainView: FC<VariablesExplorerMainViewProps> = ({ 
                         <div className="mx-3 mt-3 rounded border border-[#c8c2b2] bg-white px-3 py-2 flex items-center justify-between gap-3 text-[12px]">
                             <div className="flex flex-col min-w-0">
                                 <Text bold truncate>
-                                    {hotelName} &middot; Room {connection.roomId}
+                                    {hotelName} &middot; {explorerRoomLabel(connection.roomId)}
                                 </Text>
                                 <Text small className="text-[#6b6659]">
-                                    {client.hasWriteAccess ? 'Read and write access' : 'Read-only access'}
+                                    {explorerAccessLabel(client.hasWriteAccess)}
                                 </Text>
                             </div>
                             <div className="flex gap-2 shrink-0">

@@ -25,7 +25,7 @@ const useFurnitureTrophyWidgetState = () => {
 
         if (!roomObject) return;
 
-        let data = roomObject.model.getValue<string>(RoomObjectVariable.FURNITURE_DATA);
+        let data = roomObject.model.getValue<string>(RoomObjectVariable.FURNITURE_DATA) ?? '';
         setObjectId(event.objectId);
         setCategory(event.category);
         setColor(roomObject.model.getValue<string>(RoomObjectVariable.FURNITURE_COLOR) || '1');

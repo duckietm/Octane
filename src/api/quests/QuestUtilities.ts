@@ -165,6 +165,15 @@ export const getDailyTaskImageUrl = (task: DailyTaskData): string => {
 /** Bonus tasks go last, the official controller order. */
 export const sortDailyTasks = (tasks: DailyTaskData[]): DailyTaskData[] => [...tasks.filter((task) => !task.isBonus), ...tasks.filter((task) => task.isBonus)];
 
+type DailyTaskClock = Pick<DailyTaskData, 'secondsLeft' | 'rawSecondsLeft'>;
+
+/** The longest countdown of the day's tasks, read now (secondsLeft counts down from Date.now()). */
+export const getDailyTasksSecondsLeft = (tasks: ReadonlyArray<DailyTaskClock>): number => tasks.reduce((max, task) => Math.max(max, task.secondsLeft), 0);
+
+/** The day had a countdown and every task's has reached 0: the window asks the server for the next day. */
+export const hasDailyTasksDayRunOut = (tasks: ReadonlyArray<DailyTaskClock>): boolean =>
+    tasks.some((task) => task.rawSecondsLeft > 0) && getDailyTasksSecondsLeft(tasks) === 0;
+
 export const getDailyTasksWindowCaption = (maxSecondsLeft: number): string => {
     const title = localizeWithFallback('dailytasks.title', 'Daily rewards');
 

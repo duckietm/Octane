@@ -400,3 +400,20 @@
 :root[data-handheld] .octane-handheld-pedia .octane-handheld-pedia__page a {
     padding: 2px 0;
 }
+
+/* The payday breakdown, opened under the payday card by its link. */
+:root[data-handheld] .octane-handheld-club__breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: var(--hh-space-2);
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-track-tip);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+:root[data-handheld] .octane-handheld-club__breakdown h5 {
+    margin: 0;
+    font-weight: 700;
+}

@@ -10,7 +10,7 @@ import {
     RoomSessionPresentEvent,
     Vector3d
 } from '@octane/renderer';
-import { useMemo, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { IsOwnerOfFurniture, LocalizeText, ProductTypeEnum } from '../../../../api';
 import { getPresentCurrencyName } from '../../../../api/inventory/PresentCurrency';
 import { useOctaneEvent } from '../../../events';
@@ -45,6 +45,7 @@ const useFurniturePresentWidgetState = () => {
 
     const onClose = () => {
         openingRef.current = false;
+        imageRequestRef.current++;
         setObjectId(-1);
         setClassId(-1);
         setItemType(null);
@@ -75,29 +76,27 @@ const useFurniturePresentWidgetState = () => {
         );
     };
 
-    const imageListener: IGetImageListener = useMemo(() => {
-        // async fix image
-        return {
-            imageReady: (result) => {
-                const request = imageRequestRef.current;
+    // One listener per present: it keeps the request it was made for, so an image that arrives after the next
+    // present was opened (its asset still downloading) is dropped instead of replacing that present's picture.
+    const createImageListener = (request: number): IGetImageListener => ({
+        imageReady: (result) => {
+            (async () => {
+                const image = await result.getImage();
 
-                (async () => {
-                    const image = await result.getImage();
-
-                    if (image && request === imageRequestRef.current) setImageUrl(image.src);
-                })();
-            },
-            imageFailed: () => {
-                // no-op
-            }
-        };
-    }, []);
+                if (image && request === imageRequestRef.current) setImageUrl(image.src);
+            })();
+        },
+        imageFailed: () => {
+            // no-op
+        }
+    });
 
     useOctaneEvent<RoomSessionPresentEvent>(RoomSessionPresentEvent.RSPE_PRESENT_OPENED, (event) => {
         if (!openingRef.current) return;
 
         openingRef.current = false;
         const imageRequest = ++imageRequestRef.current;
+        const imageListener = createImageListener(imageRequest);
 
         let furniData: IFurnitureData = null;
 

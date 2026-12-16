@@ -9,4 +9,11 @@ describe('HelpView', () => {
         expect(source).toContain('w-[min(448px,calc(100vw-16px))]');
         expect(source).not.toContain("${activeReport ? '' : ' w-");
     });
+
+    it('draws the current step with a call, so a step keeps what was typed when the view redraws', () => {
+        const source = readFileSync(join(process.cwd(), 'src/components/help/HelpView.tsx'), 'utf8');
+
+        expect(source).not.toContain('<CurrentStepView />');
+        expect(source).toContain('{renderCurrentStep()}');
+    });
 });

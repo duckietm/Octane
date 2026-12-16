@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { OCTANE_ABOUT } from '../../../../api';
+import { getOctaneAboutHeadings, OCTANE_ABOUT } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { HandheldCenterCard } from '../../../../common/handheld/HandheldCenterCard';
 
@@ -18,6 +18,7 @@ interface HandheldOctaneAboutAlertViewProps {
  */
 export const HandheldOctaneAboutAlertView: FC<HandheldOctaneAboutAlertViewProps> = (props) => {
     const { title, clientVersion, rendererVersion, onLink, onClose } = props;
+    const headings = getOctaneAboutHeadings();
 
     return (
         <HandheldCenterCard
@@ -43,11 +44,11 @@ export const HandheldOctaneAboutAlertView: FC<HandheldOctaneAboutAlertViewProps>
                 </div>
             </div>
             <section className="octane-handheld-about__section">
-                <h4 className="octane-handheld-about__section-title">About</h4>
+                <h4 className="octane-handheld-about__section-title">{headings.about}</h4>
                 <p className="octane-handheld-about__text">{OCTANE_ABOUT.about}</p>
             </section>
             <section className="octane-handheld-about__section">
-                <h4 className="octane-handheld-about__section-title">Team</h4>
+                <h4 className="octane-handheld-about__section-title">{headings.team}</h4>
                 <ul className="octane-handheld-about__team">
                     {OCTANE_ABOUT.team.map((name) => (
                         <li key={name} className="octane-handheld-about__chip is-name">
@@ -57,7 +58,7 @@ export const HandheldOctaneAboutAlertView: FC<HandheldOctaneAboutAlertViewProps>
                 </ul>
             </section>
             <section className="octane-handheld-about__section">
-                <h4 className="octane-handheld-about__section-title">Credits</h4>
+                <h4 className="octane-handheld-about__section-title">{headings.credits}</h4>
                 <p className="octane-handheld-about__text">{OCTANE_ABOUT.credits}</p>
             </section>
         </HandheldCenterCard>

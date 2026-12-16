@@ -77,7 +77,9 @@ export const HelpView: FC<{}> = (props) => {
     // "Back" on the first step leaves the report, so only a step of the report takes the two columns.
     const isReporting = !!activeReport && activeReport.currentStep >= ReportState.SELECT_USER;
 
-    const CurrentStepView = () => {
+    // A plain call, not a component made in render: a new component type each render would reset what a step holds
+    // (the typed message, the picked chats or user).
+    const renderCurrentStep = () => {
         if (activeReport) {
             switch (activeReport.currentStep) {
                 case ReportState.SELECT_USER:
@@ -114,7 +116,7 @@ export const HelpView: FC<{}> = (props) => {
                         uniqueKey="help"
                         onClose={onClose}
                     >
-                        <CurrentStepView />
+                        {renderCurrentStep()}
                     </HandheldHelpSheet>
                 )}
                 {isVisible && !isHandheld && (
@@ -128,10 +130,10 @@ export const HelpView: FC<{}> = (props) => {
                         <OctaneCardContentView className="text-black">
                             {isReporting ? (
                                 <Column grow className="octane-help-report" gap={2} justifyContent="between" overflow="hidden">
-                                    <CurrentStepView />
+                                    {renderCurrentStep()}
                                 </Column>
                             ) : (
-                                <CurrentStepView />
+                                renderCurrentStep()
                             )}
                         </OctaneCardContentView>
                     </OctaneCardView>

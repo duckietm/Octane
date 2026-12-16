@@ -62,6 +62,7 @@ import curatorStampLarge from '../../assets/images/collectibles/collectables_ico
 import { useMessageEvent, useOctaneEvent } from '../events';
 import { useNotificationActions } from '../notification';
 import { applyCollectiblesUpdate, COLLECTIBLES_LINK_PREFIX, CollectiblesTab, collectibleProductName, PendingClaims, rarityColor } from './collectibles.helpers';
+import { usePendingWatchdog } from './usePendingWatchdog';
 
 /** Whether the hotel runs collectibles (`collectibles.enabled`, the server needs `hotel.collectibles.enabled`). */
 export const isCollectiblesEnabled = (): boolean => GetConfigurationValue<boolean>('collectibles.enabled', false) === true;
@@ -343,6 +344,19 @@ const useCollectiblesStore = () => {
                 : localizeWithFallback('notification.nft.emerald_convert_failed', 'Converting emeralds failed')
         );
     });
+
+    // A request the server never answers must not leave its button disabled for good.
+    const clearPendingClaims = useCallback(() => setPendingClaims({}), []);
+    const clearPurchasePending = useCallback(() => setPurchasePending(false), []);
+    const clearTransferPending = useCallback(() => setTransferPending(false), []);
+    const clearClaimAllPending = useCallback(() => setClaimAllPending(false), []);
+    const clearMintPending = useCallback(() => setMintPending(false), []);
+
+    usePendingWatchdog(Object.keys(pendingClaims).length > 0, clearPendingClaims);
+    usePendingWatchdog(purchasePending, clearPurchasePending);
+    usePendingWatchdog(transferPending, clearTransferPending);
+    usePendingWatchdog(claimAllPending, clearClaimAllPending);
+    usePendingWatchdog(mintPending, clearMintPending);
 
     const claimCollection = useCallback(
         (collectionId: string, bonus: boolean) => {

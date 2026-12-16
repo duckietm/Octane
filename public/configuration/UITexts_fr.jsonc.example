@@ -2806,6 +2806,7 @@
     // ------------------------------------------------------------------------
     "octane.reconnect.back_to_hotel": "Retour à l'hôtel",
     "octane.reconnect.connection_lost": "Connexion perdue",
+    "octane.reconnect.disconnected": "Déconnecté",
     "octane.reconnect.hotel_is_closed": "L'hôtel est fermé !",
     "octane.reconnect.idle_disconnection": "Déconnexion pour inactivité !",
     "octane.reconnect.incorrect_password": "Mot de passe incorrect !",

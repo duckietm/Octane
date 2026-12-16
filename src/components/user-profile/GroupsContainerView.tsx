@@ -62,17 +62,25 @@ export const GroupsContainerView: FC<GroupsContainerViewProps> = (props) => {
     }, [selectedGroupId]);
 
     useEffect(() => {
-        setGroupInformation(null);
+        if (!groups || !groups.length) {
+            setGroupInformation(null);
+            return;
+        }
 
-        if (groups.length > 0) {
+        // A refreshed list (the profile is sent again after a favourite toggle) keeps the group that is open; only a
+        // list without it falls back to the first group.
+        const current = selectedGroupIdRef.current;
+        const target = groups.some((group) => group.groupId === current) ? current : groups[0].groupId;
+
+        if (target === current) {
             // The same group again does not change the state, so the effect above will not ask: ask here, outside the
             // updater, which may run twice (StrictMode).
-            if (selectedGroupIdRef.current === groups[0].groupId) {
-                SendMessageComposer(new GroupInformationComposer(groups[0].groupId, false));
-            }
-
-            setSelectedGroupId(groups[0].groupId);
+            SendMessageComposer(new GroupInformationComposer(target, false));
+            return;
         }
+
+        setGroupInformation(null);
+        setSelectedGroupId(target);
     }, [groups]);
 
     if (!groups || !groups.length) return <NoGroupsView itsMe={!!itsMe} />;

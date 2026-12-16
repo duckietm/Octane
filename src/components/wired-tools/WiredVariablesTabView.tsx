@@ -6,7 +6,7 @@ import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Hint } from '../../common/Tooltip';
 import { VARIABLES_ELEMENTS } from './WiredCreatorTools.constants';
-import { wiredSourceTypeLabelKey } from './WiredCreatorTools.helpers';
+import { contextVariablesNote, wiredSourceTypeLabelKey } from './WiredCreatorTools.helpers';
 import { VariableDefinition, VariablesElementButton, VariablesElementType, VariableTextValue } from './WiredCreatorTools.types';
 import { useWiredCreatorToolsUiStore } from './wiredCreatorToolsUiStore';
 
@@ -169,12 +169,7 @@ export const WiredVariablesTabView: FC<WiredVariablesTabViewProps> = ({
                     )}
                 </div>
                 <div className="octane-wired-variables__right">
-                    {variablesType === 'context' && (
-                        <div className="octane-wired-variables__note">
-                            Context variables live only during the current wired execution. This tab shows their definitions, text mappings and execution-scoped
-                            capabilities, but not live values from a running stack.
-                        </div>
-                    )}
+                    {variablesType === 'context' && <div className="octane-wired-variables__note">{contextVariablesNote()}</div>}
                     <div className="octane-wired-variables__block">
                         <b>{localizeWithFallback('wiredmenu.variable_overview.properties', 'Properties:')}</b>
                         <div className="octane-wired-table__border octane-wired-variables__properties">

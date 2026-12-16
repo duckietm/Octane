@@ -57,8 +57,12 @@ export const brandingSaveMap = (keys: string[], values: string[]): Map<string, s
     return map;
 };
 
-/** The highest a furni can be placed from the infostand height field. */
-export const MAX_FURNI_HEIGHT = 40;
+/**
+ * The highest a furni can be placed from the infostand height field or the build tools: the server's
+ * Room.MAXIMUM_FURNI_HEIGHT, as the stack helper uses. At 40, a furni stacked higher dropped to 40 on the first
+ * step up.
+ */
+export const MAX_FURNI_HEIGHT = 80;
 
 /**
  * The height typed in the infostand field, held between 0 and the maximum with 4 decimals, or null while the

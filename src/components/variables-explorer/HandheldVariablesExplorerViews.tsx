@@ -9,6 +9,7 @@ import { Select } from '../../common/Select';
 import { HandheldWiredButton, HandheldWiredCard, HandheldWiredField } from '../wired-tools/handheld/HandheldWiredParts';
 import { HandheldWiredVariablesTab } from '../wired-tools/handheld/HandheldWiredVariablesTab';
 import { WiredVariablesTabViewProps } from '../wired-tools/WiredVariablesTabView';
+import { explorerAccessLabel, explorerRoomLabel } from './VariablesExplorer.helpers';
 
 const explorerTitle = () => localizeWithFallback('wiredmenu.variables_explorer.title', 'Variables Explorer');
 
@@ -166,11 +167,11 @@ export const HandheldVariablesExplorerMain: FC<HandheldVariablesExplorerMainProp
                 testId="explorer-connection"
                 title={
                     <>
-                        {hotelName} &middot; Room {roomId}
+                        {hotelName} &middot; {explorerRoomLabel(roomId)}
                     </>
                 }
             >
-                <span className="octane-handheld-wired__muted">{hasWriteAccess ? 'Read and write access' : 'Read-only access'}</span>
+                <span className="octane-handheld-wired__muted">{explorerAccessLabel(hasWriteAccess)}</span>
                 <div className="octane-handheld-wired__actions">
                     <HandheldWiredButton onClick={props.onReload}>{localizeWithFallback('octane.variables_explorer.reload', 'Reload')}</HandheldWiredButton>
                     <HandheldWiredButton onClick={props.onDisconnect}>

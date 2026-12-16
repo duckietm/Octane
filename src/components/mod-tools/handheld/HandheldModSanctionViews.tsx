@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import { FC, ReactNode, useId } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../common/Radio';
@@ -67,6 +67,9 @@ interface HandheldModActionViewProps {
  */
 export const HandheldModActionView: FC<HandheldModActionViewProps> = (props) => {
     const { title, topicLabel, topicCaption, topics, topicIndex, onTopic, sanctionLabel, sanctionCaption, sanctions, sanctionIndex, onSanction } = props;
+    // One radio group per page: the mod action pages of several users stay mounted side by side in one sheet, and a
+    // shared name made them one group (Tab skipped a page, arrows changed a hidden page's sanction).
+    const sanctionGroup = `octane-handheld-mod-sanction-${useId()}`;
     const {
         infoText,
         message,
@@ -123,7 +126,7 @@ export const HandheldModActionView: FC<HandheldModActionViewProps> = (props) => 
                 <div className="octane-handheld-modtools__card octane-handheld-modtools__radios" role="radiogroup" aria-label={sanctionLabel}>
                     {sanctions.map((sanction, index) => (
                         <label key={sanction} className="octane-handheld-modtools__radio-row">
-                            <Radio checked={index === sanctionIndex} name="octane-handheld-mod-sanction" onCheckedChange={() => onSanction(index)} />
+                            <Radio checked={index === sanctionIndex} name={sanctionGroup} onCheckedChange={() => onSanction(index)} />
                             <span>{sanction}</span>
                         </label>
                     ))}
@@ -232,6 +235,6 @@ export const HandheldModConfirmView: FC<{
 /** A moderator alert on a phone (NativeAlertView): its title, text and Ok. */
 export const HandheldModAlertView: FC<{ title: string; message: string; onClose: () => void }> = ({ title, message, onClose }) => (
     <OverlayCard message={message} testId="mod-alert" title={title || localizeWithFallback('octane.handheld.mod_tools.title', 'Mod tools')}>
-        <HandheldModButton label="Ok" testId="mod-alert-ok" tone="primary" onClick={onClose} />
+        <HandheldModButton label={localizeWithFallback('generic.ok', 'OK')} testId="mod-alert-ok" tone="primary" onClick={onClose} />
     </OverlayCard>
 );

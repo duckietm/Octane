@@ -1,5 +1,5 @@
 import { GetRoomEngine } from '@octane/renderer';
-import { CSSProperties, FC, JSX, MouseEvent as ReactMouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { CSSProperties, FC, JSX, PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FaCompress, FaCrosshairs, FaExpand, FaMinus, FaPlus } from 'react-icons/fa';
 import {
     decodeNeighborhood,
@@ -92,8 +92,9 @@ interface NeighborhoodFloorProps {
 }
 
 export const NeighborhoodFloor: FC<NeighborhoodFloorProps> = ({ radius, tiles, root, onDraw }) => {
-    // The stroke: the last tile drawn, or null when no button is down.
-    const lastTileRef = useRef<{ gx: number; gy: number }>(null);
+    // The stroke: the last tile drawn and the pointer drawing it, or null when nothing is pressed. Pointer
+    // events, so a finger drags a line of tiles on a phone as the mouse does on the desktop.
+    const lastTileRef = useRef<{ gx: number; gy: number; pointerId: number }>(null);
     const dimension = radius * 2 + 1;
     const width = dimension * TILE_W + TILE_W;
     const height = dimension * TILE_H + TILE_H;
@@ -101,14 +102,18 @@ export const NeighborhoodFloor: FC<NeighborhoodFloorProps> = ({ radius, tiles, r
     useEffect(() => {
         const stop = () => (lastTileRef.current = null);
 
-        window.addEventListener('mouseup', stop);
+        window.addEventListener('pointerup', stop);
+        window.addEventListener('pointercancel', stop);
 
-        return () => window.removeEventListener('mouseup', stop);
+        return () => {
+            window.removeEventListener('pointerup', stop);
+            window.removeEventListener('pointercancel', stop);
+        };
     }, []);
 
     // One handler for the whole drawing, as AIR: the pointer is mapped to a tile, and the tiles between the last
     // one and this one are drawn too.
-    const tileAt = (event: ReactMouseEvent<HTMLDivElement>) => {
+    const tileAt = (event: ReactPointerEvent<HTMLDivElement>) => {
         const rect = event.currentTarget.getBoundingClientRect();
         const scaleX = rect.width ? width / rect.width : 1;
         const scaleY = rect.height ? height / rect.height : 1;
@@ -116,20 +121,25 @@ export const NeighborhoodFloor: FC<NeighborhoodFloorProps> = ({ radius, tiles, r
         return neighborhoodTileAt((event.clientX - rect.left) * scaleX, (event.clientY - rect.top) * scaleY, dimension);
     };
 
-    const onMouseDown = (event: ReactMouseEvent<HTMLDivElement>) => {
+    const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+        if (event.button !== 0) return;
+
         const tile = tileAt(event);
 
         if (!tile) return;
 
         event.preventDefault();
-        lastTileRef.current = tile;
+        // A touch pointer is captured by the element it went down on already; the mouse is captured here so a
+        // stroke that leaves the floor keeps drawing when it comes back.
+        event.currentTarget.setPointerCapture?.(event.pointerId);
+        lastTileRef.current = { ...tile, pointerId: event.pointerId };
         onDraw(tile.gx - radius, tile.gy - radius);
     };
 
-    const onMouseMove = (event: ReactMouseEvent<HTMLDivElement>) => {
+    const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
         const last = lastTileRef.current;
 
-        if (!last || !(event.buttons & 1)) return;
+        if (!last || last.pointerId !== event.pointerId) return;
 
         const tile = tileAt(event);
 
@@ -139,8 +149,10 @@ export const NeighborhoodFloor: FC<NeighborhoodFloorProps> = ({ radius, tiles, r
 
         for (const between of neighborhoodLineBetween(last.gx, last.gy, tile.gx, tile.gy)) onDraw(between.x - radius, between.y - radius);
 
-        lastTileRef.current = tile;
+        lastTileRef.current = { ...tile, pointerId: event.pointerId };
     };
+
+    const onPointerEnd = () => (lastTileRef.current = null);
 
     const cells: JSX.Element[] = [];
 
@@ -185,10 +197,12 @@ export const NeighborhoodFloor: FC<NeighborhoodFloorProps> = ({ radius, tiles, r
         <NativeTextTree>
             <div
                 data-testid="neighborhood-floor"
-                style={{ position: 'relative', width, height, flexShrink: 0, cursor: 'pointer' }}
+                style={{ position: 'relative', width, height, flexShrink: 0, cursor: 'pointer', touchAction: 'none' }}
                 onContextMenu={(event) => event.preventDefault()}
-                onMouseDown={onMouseDown}
-                onMouseMove={onMouseMove}
+                onPointerDown={onPointerDown}
+                onPointerMove={onPointerMove}
+                onPointerUp={onPointerEnd}
+                onPointerCancel={onPointerEnd}
             >
                 {cells}
             </div>

@@ -82,7 +82,9 @@ const DISCONNECT_FALLBACKS: Record<string, { title: string; info: string }> = {
         }
     },
     generic: {
-        title: 'Disconnected',
+        get title() {
+            return localizeWithFallback('octane.reconnect.disconnected', 'Disconnected');
+        },
         get info() {
             return localizeWithFallback('octane.reconnect.you_have_been_disconnected_please_try', 'You have been disconnected. Please try again.');
         }
@@ -186,7 +188,7 @@ export const ReconnectView: FC<{}> = () => {
                                     href={window.location.origin + '/'}
                                     className="px-6 py-2 rounded-lg bg-[#3b82f6] text-white font-semibold cursor-pointer hover:bg-[#2563eb] transition-colors no-underline"
                                 >
-                                    Back to Hotel
+                                    {localizeOr('disconnected.back_to_hotel', localizeWithFallback('octane.reconnect.back_to_hotel', 'Back to Hotel'))}
                                 </a>
                             </Base>
                         </>

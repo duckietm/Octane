@@ -7,6 +7,7 @@ import {
     getDailyTaskProgressPercent,
     getDailyTaskRewardIcon,
     getDailyTaskStyle,
+    getDailyTasksSecondsLeft,
     getFriendlyTimeParts,
     getPremiumBoostPercent,
     getQuestDelayedMessageKey,
@@ -18,6 +19,7 @@ import {
     getRewardTrackMenuTarget,
     getRewardTrackPrizeState,
     getRewardTrackTaskHintLink,
+    hasDailyTasksDayRunOut,
     isQuestRewardVisible,
     resolveRewardTrackTheme,
     sortDailyTasks
@@ -206,5 +208,18 @@ describe('getDailyTaskRewardIcon (AIR ProductIconWidget)', () => {
         expect(getDailyTaskRewardIcon(reward(0, 'Diamonds'))).toEqual({ kind: 'currency', type: 5 });
         expect(getDailyTaskRewardIcon(reward(0, 'badge', 'ACH_X'))).toEqual({ kind: 'badge', code: 'ACH_X' });
         expect(getDailyTaskRewardIcon(reward(0, 'pixels'))).toBeNull();
+    });
+});
+
+describe('daily tasks countdown', () => {
+    it('reads the countdown now and tells when the day has run out', () => {
+        const running = { rawSecondsLeft: 3600, secondsLeft: 120 };
+        const done = { rawSecondsLeft: 3600, secondsLeft: 0 };
+        const noClock = { rawSecondsLeft: 0, secondsLeft: 0 };
+
+        expect(getDailyTasksSecondsLeft([running, done])).toBe(120);
+        expect(hasDailyTasksDayRunOut([running, done])).toBe(false);
+        expect(hasDailyTasksDayRunOut([done, done])).toBe(true);
+        expect(hasDailyTasksDayRunOut([noClock])).toBe(false);
     });
 });

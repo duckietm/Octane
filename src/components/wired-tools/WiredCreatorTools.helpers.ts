@@ -277,3 +277,10 @@ export const parseWiredVariableValue = (raw: string): number => {
 
     return Number.isNaN(parsed) ? Number.NaN : clampWiredVariableValue(parsed);
 };
+
+/** The note above the context variables (desktop and phone Variables tab). */
+export const contextVariablesNote = () =>
+    localizeWithFallback(
+        'wiredmenu.variable_overview.context_note',
+        'Context variables live only during the current wired execution. This tab shows their definitions, text mappings and execution-scoped capabilities, but not live values from a running stack.'
+    );

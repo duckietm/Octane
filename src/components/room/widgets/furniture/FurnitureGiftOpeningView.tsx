@@ -1,4 +1,4 @@
-import { CreateLinkEvent } from '@octane/renderer';
+import { CreateLinkEvent, GetRoomEngine, RoomObjectCategory, RoomObjectOperationType } from '@octane/renderer';
 import { FC } from 'react';
 import { attemptItemPlacement, CatalogPageName, LocalizeText, localizeWithFallback, ProductTypeEnum } from '../../../../api';
 import { isAccountRewardPresent } from '../../../../api/inventory/PresentCurrency';
@@ -44,10 +44,20 @@ export const FurnitureGiftOpeningView: FC<{}> = (props) => {
     if (objectId === -1) return null;
 
     const place = (itemId: number) => {
-        const groupItem = groupItems.find((group) => group.getItemById(itemId)?.id === itemId);
+        // The server names the item by its positive id; furni that came out of a gift is listed in the
+        // inventory under the negated id (as AIR does), so either sign is the same item.
+        const groupItem = groupItems.find((group) => group.getItemById(itemId) || group.getItemById(-itemId));
 
         if (groupItem) attemptItemPlacement(groupItem);
 
+        onClose();
+    };
+
+    // AIR PresentFurniWidget: a present whose contents were put in the room can pick them up again.
+    const putInInventory = () => {
+        const category = placedItemType === ProductTypeEnum.WALL ? RoomObjectCategory.WALL : RoomObjectCategory.FLOOR;
+
+        GetRoomEngine().processRoomObjectOperation(placedItemId, category, RoomObjectOperationType.OBJECT_PICKUP);
         onClose();
     };
 
@@ -78,7 +88,7 @@ export const FurnitureGiftOpeningView: FC<{}> = (props) => {
                 trustedSender={trustedSender}
                 onClose={onClose}
                 onGiveBack={giveGiftBack}
-                onKeepInInventory={null}
+                onKeepInInventory={putInInventory}
                 onOpen={openPresent}
                 onPlace={() => place(placedItemId)}
             />
@@ -151,7 +161,7 @@ export const FurnitureGiftOpeningView: FC<{}> = (props) => {
                                     {!accountReward && (
                                         <div className="flex gap-1">
                                             {placedInRoom && (
-                                                <Button fullWidth onClick={null}>
+                                                <Button fullWidth onClick={putInInventory}>
                                                     {LocalizeText('widget.furni.present.put_in_inventory')}
                                                 </Button>
                                             )}

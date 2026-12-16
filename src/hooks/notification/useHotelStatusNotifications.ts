@@ -56,7 +56,7 @@ export const useHotelStatusNotifications = (simpleAlert: SimpleAlert) => {
         const parser = event.getParser();
 
         simpleAlert(
-            LocalizeText('opening.hours.disconnected', ['h', 'm'], [parser.openHour.toString(), parser.openMinute.toString()]),
+            LocalizeText('opening.hours.disconnected', ['h', 'm'], [getTimeZeroPadded(parser.openHour), getTimeZeroPadded(parser.openMinute)]),
             NotificationAlertType.DEFAULT,
             null,
             null,

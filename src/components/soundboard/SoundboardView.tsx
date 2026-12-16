@@ -90,7 +90,11 @@ export const SoundboardContentView: FC<SoundboardContentViewProps> = ({
     );
     const cooldownPercent = isCoolingDown && cooldownTotalSeconds > 0 ? Math.min(100, Math.round((cooldownRemainingSeconds / cooldownTotalSeconds) * 100)) : 0;
 
-    useEffect(() => setPage(0), [query, categoryId, sounds, recentSoundIds]);
+    // Every play in the room (anyone's) adds to the recent list: only the recent tab itself starts over then, so a
+    // player browsing another tab keeps their page.
+    const recentPageKey = categoryId === 'recent' ? recentSoundIds : null;
+
+    useEffect(() => setPage(0), [query, categoryId, sounds, recentPageKey]);
 
     useEffect(() => {
         if (page >= totalPages) setPage(totalPages - 1);

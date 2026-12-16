@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
+import { resetSession } from '../api/octane/session/SessionLifecycle';
 import { ducketsToClaim, exceedsDucketLimit, hasClaimableEarnings, useEarningsIndicatorStore } from './earningsIndicatorStore';
 
 describe('AIR earnings unseen indicator', () => {
@@ -56,5 +57,10 @@ describe('AIR earnings ducket soft limit', () => {
         expect(exceedsDucketLimit(50, 950, 1000)).toBe(false);
         expect(exceedsDucketLimit(0, 5000, 1000)).toBe(false);
         expect(exceedsDucketLimit(80, 950, 0)).toBe(false);
+    });
+    it("hides the indicator when the player's session ends", () => {
+        useEarningsIndicatorStore.getState().setShowing(true);
+        resetSession('user-changed');
+        expect(useEarningsIndicatorStore.getState().showing).toBe(false);
     });
 });

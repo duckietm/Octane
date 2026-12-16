@@ -2806,6 +2806,7 @@
     // ------------------------------------------------------------------------
     "octane.reconnect.back_to_hotel": "Otele Dön",
     "octane.reconnect.connection_lost": "Bağlantı koptu",
+    "octane.reconnect.disconnected": "Bağlantı kesildi",
     "octane.reconnect.hotel_is_closed": "Otel kapalı!",
     "octane.reconnect.idle_disconnection": "Hareketsizlik nedeniyle bağlantı kesildi!",
     "octane.reconnect.incorrect_password": "Yanlış şifre!",

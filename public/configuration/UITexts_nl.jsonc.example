@@ -2806,6 +2806,7 @@
     // ------------------------------------------------------------------------
     "octane.reconnect.back_to_hotel": "Terug naar het hotel",
     "octane.reconnect.connection_lost": "Verbinding verbroken",
+    "octane.reconnect.disconnected": "Verbinding verbroken",
     "octane.reconnect.hotel_is_closed": "Het hotel is gesloten!",
     "octane.reconnect.idle_disconnection": "Verbroken wegens inactiviteit!",
     "octane.reconnect.incorrect_password": "Onjuist wachtwoord!",

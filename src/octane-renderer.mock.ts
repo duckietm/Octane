@@ -491,6 +491,7 @@ export class RoomObjectOperationType {
     static readonly OBJECT_MOVE = 'OBJECT_MOVE';
     static readonly OBJECT_MOVE_TO = 'OBJECT_MOVE_TO';
     static readonly OBJECT_PLACE = 'OBJECT_PLACE';
+    static readonly OBJECT_PICKUP = 'OBJECT_PICKUP';
 }
 
 // Generic plugin channel: the message event and the action composer, which keeps what it sends.

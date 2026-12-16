@@ -8,7 +8,9 @@ import { useMessageEvent, useRoomPromote, useUserDataSnapshot } from '../../../.
 import { RoomPromoteEditWidgetView, RoomPromoteMyOwnEventWidgetView, RoomPromoteOtherEventWidgetView } from './views';
 
 export const RoomPromotesWidgetView: FC<{}> = (props) => {
-    const [isEditingPromote, setIsEditingPromote] = useState<boolean>(false);
+    // The event being edited. The widget never unmounts, so a plain flag stayed on for the next room's event (or
+    // another player's), and the editor kept the old event's texts: only the event it was opened for is edited.
+    const [editingAdId, setEditingAdId] = useState<number | null>(null);
     const [isOpen, setIsOpen] = useState<boolean>(true);
     const { promoteInformation, setPromoteInformation } = useRoomPromote('promoteInformation', 'setPromoteInformation');
     const { userId } = useUserDataSnapshot();
@@ -18,6 +20,9 @@ export const RoomPromotesWidgetView: FC<{}> = (props) => {
     });
 
     if (!promoteInformation) return null;
+
+    const isOwnEvent = userId === promoteInformation.data.ownerAvatarId;
+    const isEditingPromote = isOwnEvent && editingAdId !== null && editingAdId === promoteInformation.data.adId;
 
     return (
         <NativeTextTree>
@@ -42,18 +47,19 @@ export const RoomPromotesWidgetView: FC<{}> = (props) => {
                             {isOpen && userId !== promoteInformation.data.ownerAvatarId && (
                                 <RoomPromoteOtherEventWidgetView eventDescription={promoteInformation.data.eventDescription} />
                             )}
-                            {isOpen && userId === promoteInformation.data.ownerAvatarId && (
+                            {isOpen && isOwnEvent && (
                                 <RoomPromoteMyOwnEventWidgetView
                                     eventDescription={promoteInformation.data.eventDescription}
-                                    setIsEditingPromote={() => setIsEditingPromote(true)}
+                                    setIsEditingPromote={() => setEditingAdId(promoteInformation.data.adId)}
                                 />
                             )}
                             {isEditingPromote && (
                                 <RoomPromoteEditWidgetView
+                                    key={promoteInformation.data.adId}
                                     eventDescription={promoteInformation.data.eventDescription}
                                     eventId={promoteInformation.data.adId}
                                     eventName={promoteInformation.data.eventName}
-                                    setIsEditingPromote={() => setIsEditingPromote(false)}
+                                    setIsEditingPromote={() => setEditingAdId(null)}
                                 />
                             )}
                         </div>

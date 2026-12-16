@@ -2806,6 +2806,7 @@
     // ------------------------------------------------------------------------
     "octane.reconnect.back_to_hotel": "العودة إلى الفندق",
     "octane.reconnect.connection_lost": "انقطع الاتصال",
+    "octane.reconnect.disconnected": "تم قطع الاتصال",
     "octane.reconnect.hotel_is_closed": "الفندق مغلق!",
     "octane.reconnect.idle_disconnection": "قُطع الاتصال لعدم النشاط!",
     "octane.reconnect.incorrect_password": "كلمة المرور غير صحيحة!",

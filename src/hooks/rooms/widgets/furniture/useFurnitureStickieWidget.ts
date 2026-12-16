@@ -42,7 +42,7 @@ const useFurnitureStickieWidgetState = () => {
 
         if (!roomObject) return;
 
-        const data = roomObject.model.getValue<string>(RoomObjectVariable.FURNITURE_ITEMDATA);
+        const data = roomObject.model.getValue<string>(RoomObjectVariable.FURNITURE_ITEMDATA) ?? '';
 
         if (data.length < 6) return;
 

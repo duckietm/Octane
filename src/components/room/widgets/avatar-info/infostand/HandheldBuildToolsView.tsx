@@ -4,6 +4,7 @@ import { LocalizeText, localizeWithFallback } from '../../../../../api';
 import { BaseButton, NumberInput, NumberInputProps } from '../../../../../common';
 import { HandheldInfoDrawer } from '../../../../../common/handheld/HandheldInfoDrawer';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
+import { MAX_FURNI_HEIGHT } from './infostandFurni.helpers';
 
 /** The four tile steps, as the room shows them on screen: [id, dx, dy, text key, fallback]. */
 const MOVES: [id: string, deltaX: number, deltaY: number, key: string, fallback: string][] = [
@@ -99,7 +100,7 @@ export const HandheldBuildToolsView: FC<HandheldBuildToolsViewProps> = ({
                                 <NumberInput
                                     aria-label={heightLabel}
                                     className="octane-handheld-build__field"
-                                    max={40}
+                                    max={MAX_FURNI_HEIGHT}
                                     min={0}
                                     spellCheck={false}
                                     step={0.1}

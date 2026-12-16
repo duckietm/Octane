@@ -63,3 +63,14 @@ describe('AvatarInfoRentableBotChatView', () => {
         expect(onClose).toHaveBeenCalled();
     });
 });
+
+describe('AvatarInfoWidgetView mounts a new chat form per bot', () => {
+    it("keys the form by the bot, so a second bot does not get the first bot's fields", async () => {
+        const { readFileSync } = await import('node:fs');
+        const { resolve } = await import('node:path');
+        const source = readFileSync(resolve(__dirname, 'AvatarInfoWidgetView.tsx'), 'utf8');
+        const view = source.slice(source.indexOf('<AvatarInfoRentableBotChatView'), source.indexOf('chatEvent={rentableBotChatEvent}'));
+
+        expect(view).toContain('key={`${rentableBotChatEvent.botId}:${rentableBotChatEvent.chat}`}');
+    });
+});

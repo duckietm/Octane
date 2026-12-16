@@ -1,3 +1,4 @@
+import { onSessionReset } from '../api/octane/session/SessionLifecycle';
 import { createOctaneStore } from './createOctaneStore';
 
 /**
@@ -14,6 +15,9 @@ export const useEarningsIndicatorStore = createOctaneStore<EarningsIndicatorStat
     showing: false,
     setShowing: (showing: boolean) => set((state) => (state.showing === showing ? state : { showing }))
 }));
+
+// The indicator is the signed-in player's: the next player in the tab saw it lit for rewards that were not theirs.
+onSessionReset(() => useEarningsIndicatorStore.getState().setShowing(false));
 
 /** AIR `EarningsController.onIncomeRewardStatus` (first status only): any reward waiting to be claimed. */
 export const hasClaimableEarnings = (entries: ReadonlyArray<{ enabled: boolean; claimable: boolean; rewards?: ReadonlyArray<{ amount: number }> }>): boolean =>

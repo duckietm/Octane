@@ -190,3 +190,22 @@ export const holderInfoLines = (target: ExplorerHolderTarget, profile: WebApiPro
         `${target.kind === 'pets' ? 'Pet' : target.kind === 'bots' ? 'Bot' : 'User'} id: ${idText}`
     ];
 };
+
+/** "Room 123" in the connection card (phone and desktop). */
+export const explorerRoomLabel = (roomId: number | string) => localizeWithFallback('octane.variables_explorer.room', 'Room %room%', ['room'], [String(roomId)]);
+
+/** What the connected Web API key may do. */
+export const explorerAccessLabel = (hasWriteAccess: boolean) =>
+    hasWriteAccess
+        ? localizeWithFallback('octane.variables_explorer.access.write', 'Read and write access')
+        : localizeWithFallback('octane.variables_explorer.access.read', 'Read-only access');
+
+/** The lookup box was left empty or holds no valid id. */
+export const explorerLookupError = (byUserName: boolean) =>
+    byUserName
+        ? localizeWithFallback('octane.variables_explorer.lookup.need_name', 'Enter a user name.')
+        : localizeWithFallback('octane.variables_explorer.lookup.need_id', 'Enter a valid id.');
+
+/** The result of a bulk delete. */
+export const explorerBulkDeleted = (count: number, name: string) =>
+    localizeWithFallback('octane.variables_explorer.bulk_deleted', 'Deleted %count% entries of %name%.', ['count', 'name'], [String(count), name]);

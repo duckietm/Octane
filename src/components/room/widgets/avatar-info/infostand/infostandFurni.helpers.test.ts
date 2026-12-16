@@ -63,9 +63,11 @@ describe('parseFurniHeight', () => {
         expect(parseFurniHeight('abc')).toBeNull();
     });
 
-    it('keeps the height between 0 and 40 with 4 decimals', async () => {
+    it('keeps the height between 0 and the server maximum (80) with 4 decimals', async () => {
         const { parseFurniHeight, MAX_FURNI_HEIGHT } = await import('./infostandFurni.helpers');
 
+        expect(MAX_FURNI_HEIGHT).toBe(80);
+        expect(parseFurniHeight('60')).toBe(60);
         expect(parseFurniHeight('12.5')).toBe(12.5);
         expect(parseFurniHeight('-3')).toBe(0);
         expect(parseFurniHeight('99')).toBe(MAX_FURNI_HEIGHT);
