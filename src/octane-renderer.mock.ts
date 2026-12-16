@@ -301,6 +301,8 @@ export class MessageEvent {
 // fire, receiving `ev` — and the implementation reads `ev.getParser()`.
 // ---------------------------------------------------------------------------
 
+export class HousekeepingUserDetailEvent extends MessageEvent {}
+export class HousekeepingRoomDetailEvent extends MessageEvent {}
 export class DoorbellMessageEvent extends MessageEvent {}
 export class RoomDoorbellAcceptedEvent extends MessageEvent {}
 export class FlatAccessDeniedMessageEvent extends MessageEvent {}
@@ -719,6 +721,9 @@ export class HabboWebTools extends StubClass {
 
 // Composers — symbol-only constructors; only their identity matters in the
 // codebase ("did the SUT call SendMessageComposer(new FooComposer(args))").
+export class HousekeepingFindUserByNameComposer extends StubClass {}
+export class HousekeepingFindUserByIdComposer extends StubClass {}
+export class HousekeepingFindRoomByIdComposer extends StubClass {}
 export class JoinQueueMessageComposer extends StubClass {}
 export class PurchaseSnowWarGameTokensOfferComposer extends StubClass {}
 export class Game2GetAccountGameStatusMessageComposer extends StubClass {}
@@ -974,6 +979,22 @@ export const GetCommunication = vi.fn(() => ({
     removeMessageEvent(event: MessageEvent) {
         const wrapper = _msgEventWrappers.get(event);
         if (wrapper) msgListeners.get(event.type)?.delete(wrapper);
+    },
+    // The real manager takes the event class, builds one around the callback and
+    // answers an unsubscribe. awaitMessageEvent is the only caller; keying the
+    // bucket by the class name matches what dispatchEvent looks up.
+    subscribeMessage(eventCtor: new (callBack: (ev: any) => void) => MessageEvent, callBack: (ev: any) => void) {
+        const type = eventCtor.name;
+        let bucket = msgListeners.get(type);
+        if (!bucket) {
+            bucket = new Set();
+            msgListeners.set(type, bucket);
+        }
+        bucket.add(callBack);
+
+        return () => {
+            msgListeners.get(type)?.delete(callBack);
+        };
     },
     // Stub for SendMessageComposer and renderer-owned connection snapshots.
     connection: {
