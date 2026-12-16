@@ -7,6 +7,7 @@ import { NavigatorRoomSettingsBasicTabView } from './NavigatorRoomSettingsBasicT
 
 const sendMessageComposer = vi.fn();
 const setSoundboardRoomMode = vi.fn();
+let activeRoomId = 1;
 
 vi.mock('@octane/renderer', () => ({
     RoomDeleteComposer: class {},
@@ -39,6 +40,7 @@ vi.mock('../../../../common', () => ({
 }));
 
 vi.mock('../../../../hooks', () => ({
+    useActiveRoomSessionSnapshot: () => ({ roomId: activeRoomId }),
     useMessageEvent: vi.fn(),
     useNavigatorData: () => ({ categories: [] }),
     useNotificationActions: () => ({ showConfirm: vi.fn() }),
@@ -117,5 +119,19 @@ describe('NavigatorRoomSettingsBasicTabView tags', () => {
         fireEvent.blur(firstTag);
 
         expect(handleChange).toHaveBeenCalledWith('tags', ['games']);
+    });
+
+    it('leaves the YouTube switch and the soundboard out of the settings of a room the player is not in', () => {
+        activeRoomId = 2;
+
+        try {
+            render(<NavigatorRoomSettingsBasicTabView roomData={roomData} handleChange={vi.fn()} onClose={vi.fn()} />);
+
+            // Both name no room: the server changes the room the player stands in.
+            expect(screen.queryByText('YouTube is being shared')).toBeNull();
+            expect(screen.queryByText('Allow Soundboard use in this room')).toBeNull();
+        } finally {
+            activeRoomId = 1;
+        }
     });
 });

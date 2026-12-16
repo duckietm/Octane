@@ -102,6 +102,14 @@ describe('infostand place more', () => {
         expect(finishPlaceMore(spot)).toBe(false);
     });
 
+    it('leaves the drop of another placement alone and forgets the replaced place more', () => {
+        requestPlaceMore({ offerId: 12, classId: 345, wall: false, extraParam: 'x' });
+
+        expect(finishPlaceMore({ ...spot, objectId: 9 })).toBe(false);
+        expect(state.sent).toEqual([]);
+        expect(useBuildersClubPlaceMoreStore.getState().pending).toBeNull();
+    });
+
     it('keeps nothing pending when the room refuses the placement', () => {
         state.accept = false;
 

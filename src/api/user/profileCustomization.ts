@@ -1,6 +1,7 @@
 import { KEEP_PROFILE_AVATAR_POSE, KEEP_PROFILE_CUSTOMIZATION, RoomUnitBackgroundComposer, UserProfileParser } from '@octane/renderer';
 import type { CSSProperties } from 'react';
 import { configFileUrl } from '../../secure-assets';
+import { useProfileCustomizeStore } from '../../state/profileCustomizeStore';
 import { GetConfigurationValue, GetOptionalConfigurationValue, SendMessageComposer } from '../octane';
 import { parseCssColors, toneOf } from '../utils/backgroundTone';
 import { GetUserProfile } from './GetUserProfile';
@@ -275,12 +276,6 @@ export const resolveProfileBannerUrl = (image: string): string => {
 export const findProfileBanner = (banners: ReadonlyArray<ProfileBannerEntry>, bannerId: number): ProfileBannerEntry | null =>
     (bannerId && banners.find((banner) => banner.id === bannerId)) || null;
 
-export const findProfileBannerUrl = (banners: ReadonlyArray<ProfileBannerEntry>, bannerId: number): string => {
-    const entry = findProfileBanner(banners, bannerId);
-
-    return entry ? resolveProfileBannerUrl(entry.image) : '';
-};
-
 export type ProfileCustomizationChange = Partial<Record<'background' | 'stand' | 'overlay' | 'card' | 'border' | 'banner' | 'accent', number>> & {
     /** The avatar's pose in the picture; without it the server keeps the saved one. */
     pose?: ProfileAvatarPose;
@@ -306,5 +301,7 @@ export const sendProfileCustomization = (profile: UserProfileParser, change: Pro
             change.pose ? clampProfileAvatarOffset(change.pose.offsetY) : 0
         )
     );
+    // The answer refreshes the profile on show; the profile window must not take it as a request to open it.
+    useProfileCustomizeStore.getState().expectRefresh();
     GetUserProfile(profile.id);
 };

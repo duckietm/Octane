@@ -56,7 +56,7 @@ export const getTalentTaskRatio = (task: ITalentTask): number => {
     return Math.min(1, Math.max(0, task.currentScore / task.totalScore));
 };
 
-/** The tasks a level shows (a task without a badge is not drawn, as splitTalentTasks skips it). */
+/** The tasks a level shows (a task without a badge is not drawn). */
 export const getTalentLevelTasks = (level: ITalentLevel): ITalentTask[] => (level?.tasks ?? []).filter((task) => !!task.badgeCode);
 
 /** The begin pane's row in the level list. */

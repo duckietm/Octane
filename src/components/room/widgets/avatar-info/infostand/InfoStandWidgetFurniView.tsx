@@ -104,6 +104,7 @@ import {
     infostandCustomVariables,
     infostandFurniOwnerText,
     infostandFurniPanelClass,
+    MAX_FURNI_HEIGHT,
     parseBrandingOptions,
     parseFurniHeight,
     unsavedCustomVariables
@@ -182,6 +183,13 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
     const [isSongDisk, setIsSongDisk] = useState<boolean>(false);
     const [isBranded, setIsBranded] = useState<boolean>(false);
     const [showPositionEditor, setShowPositionEditor] = useState<boolean>(false);
+    const positionEditorFurni = avatarInfo ? `${avatarInfo.isWallItem ? 'wall' : 'floor'}:${avatarInfo.id}` : '';
+
+    // The image position editor belongs to one furni: selecting another one closes it, or the other furni would be
+    // previewed and saved with the first one's offsets.
+    useEffect(() => {
+        setShowPositionEditor(false);
+    }, [positionEditorFurni]);
     const [songId, setSongId] = useState<number>(-1);
     const [songName, setSongName] = useState<string>('');
     const [songCreator, setSongCreator] = useState<string>('');
@@ -304,7 +312,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
             let newZ = (furniLocationZ ?? 0) + amount;
 
             if (newZ < 0) newZ = 0;
-            else if (newZ > 40) newZ = 40;
+            else if (newZ > MAX_FURNI_HEIGHT) newZ = MAX_FURNI_HEIGHT;
 
             newZ = parseFloat(newZ.toFixed(4));
             setFurniLocationZ(newZ);
@@ -318,7 +326,8 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
         (event) => {
             setSongId(event.id);
         },
-        isJukeBox || isSongDisk
+        // The room's playlist names no furni: a song disk keeps the song it carries.
+        isJukeBox
     );
 
     useOctaneEvent<NowPlayingEvent>(
@@ -1127,7 +1136,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                                                 onChange={handleHeightChange}
                                                 onBlur={handleHeightBlur}
                                                 min={0}
-                                                max={40}
+                                                max={MAX_FURNI_HEIGHT}
                                                 step={0.1}
                                             />
                                             <div className="flex justify-center gap-1">
@@ -1264,6 +1273,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
 
     const positionEditor = showPositionEditor && (
         <ImagePositionEditorView
+            key={positionEditorFurni}
             roomId={roomSession.roomId}
             objectId={avatarInfo.id}
             isWallItem={avatarInfo.isWallItem}

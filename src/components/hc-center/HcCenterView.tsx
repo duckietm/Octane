@@ -27,6 +27,7 @@ import {
     Text
 } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
+import { Popover, PopoverContent, PopoverTrigger } from '../../common/FloatingPopover';
 import { useInventoryBadges, useMessageEvent, usePurse, useSessionInfo } from '../../hooks';
 import '../../css/hc-center/HcCenterView.css';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
@@ -126,46 +127,17 @@ export const HcCenterView: FC<{}> = (props) => {
         return () => deactivate(id);
     }, [isVisible, activate, deactivate]);
 
+    // The gift count and the payday figures change while the window is closed, so ask again on every opening.
     useEffect(() => {
+        if (!isVisible) return;
+
         SendMessageComposer(new GetClubGiftInfo());
         SendMessageComposer(new ScrGetKickbackInfoMessageComposer());
-    }, []);
+    }, [isVisible]);
 
     const isHandheld = useIsHandheld();
 
     if (!isVisible) return null;
-
-    if (isHandheld) {
-        const hcCenter = GetConfigurationRecord('hc.center');
-
-        return (
-            <HandheldHcCenterView
-                badgeCode={badgeCode}
-                benefitsInfoHtml={hcCenter['benefits.info'] ? SanitizeHtml(LocalizeText('hccenter.general.info')) : null}
-                clubActive={clubStatus === ClubStatus.ACTIVE}
-                gifts={
-                    hcCenter['gift.info']
-                        ? {
-                              infoHtml: SanitizeHtml(
-                                  unclaimedGifts > 0
-                                      ? LocalizeText('hccenter.unclaimedgifts', ['unclaimedgifts'], [unclaimedGifts.toString()])
-                                      : LocalizeText('hccenter.gift.info')
-                              )
-                          }
-                        : null
-                }
-                payday={hcCenter['payday.info'] ? { time: getHcPaydayTime(), amount: clubStatus === ClubStatus.ACTIVE ? getHcPaydayAmount() : null } : null}
-                statusInfoHtml={SanitizeHtml(getInfoText())}
-                statusTitle={LocalizeText('hccenter.status.' + clubStatus)}
-                userFigure={userFigure}
-                onBenefitsInfo={() => CreateLinkEvent('habbopages/' + hcCenter['benefits.habbopage'])}
-                onBuy={() => CreateLinkEvent('catalog/open/' + GetConfigurationRecord('catalog.links')['hc.buy_hc'])}
-                onClose={() => setIsVisible(false)}
-                onGifts={() => CreateLinkEvent('catalog/open/' + GetConfigurationRecord('catalog.links')['hc.hc_gifts'])}
-                onPaydayInfo={() => CreateLinkEvent('habbopages/' + hcCenter['payday.habbopage'])}
-            />
-        );
-    }
 
     const popover = (
         <>
@@ -196,6 +168,39 @@ export const HcCenterView: FC<{}> = (props) => {
             </BaseButton>
         </>
     );
+
+    if (isHandheld) {
+        const hcCenter = GetConfigurationRecord('hc.center');
+
+        return (
+            <HandheldHcCenterView
+                badgeCode={badgeCode}
+                benefitsInfoHtml={hcCenter['benefits.info'] ? SanitizeHtml(LocalizeText('hccenter.general.info')) : null}
+                clubActive={clubStatus === ClubStatus.ACTIVE}
+                gifts={
+                    hcCenter['gift.info']
+                        ? {
+                              infoHtml: SanitizeHtml(
+                                  unclaimedGifts > 0
+                                      ? LocalizeText('hccenter.unclaimedgifts', ['unclaimedgifts'], [unclaimedGifts.toString()])
+                                      : LocalizeText('hccenter.gift.info')
+                              )
+                          }
+                        : null
+                }
+                payday={hcCenter['payday.info'] ? { time: getHcPaydayTime(), amount: clubStatus === ClubStatus.ACTIVE ? getHcPaydayAmount() : null } : null}
+                statusInfoHtml={SanitizeHtml(getInfoText())}
+                statusTitle={LocalizeText('hccenter.status.' + clubStatus)}
+                userFigure={userFigure}
+                onBenefitsInfo={() => CreateLinkEvent('habbopages/' + hcCenter['benefits.habbopage'])}
+                onBuy={() => CreateLinkEvent('catalog/open/' + GetConfigurationRecord('catalog.links')['hc.buy_hc'])}
+                onClose={() => setIsVisible(false)}
+                onGifts={() => CreateLinkEvent('catalog/open/' + GetConfigurationRecord('catalog.links')['hc.hc_gifts'])}
+                onPaydayInfo={() => CreateLinkEvent('habbopages/' + hcCenter['payday.habbopage'])}
+                breakdown={popover}
+            />
+        );
+    }
 
     return (
         <NativeTextTree>
@@ -272,13 +277,24 @@ export const HcCenterView: FC<{}> = (props) => {
                                         <Text variant={null} className="octane-hc-center__postit-content text-center">
                                             {getHcPaydayAmount()}
                                         </Text>
-                                        <BaseButton
-                                            type="button"
-                                            className="octane-hc-center__link octane-hc-center__link--blue cursor-pointer self-end"
-                                            onClick={() => CreateLinkEvent('habbopages/' + GetConfigurationRecord('hc.center')['payday.habbopage'])}
-                                        >
-                                            {LocalizeText('hccenter.breakdown.infolink')}
-                                        </BaseButton>
+                                        {/* The breakdown of this payday: what was spent, the factor and the streak bonus. */}
+                                        <Popover>
+                                            <PopoverTrigger
+                                                className="octane-hc-center__link octane-hc-center__link--blue cursor-pointer self-end"
+                                                data-testid="hc-center-breakdown"
+                                                type="button"
+                                            >
+                                                {LocalizeText('hccenter.breakdown.infolink')}
+                                            </PopoverTrigger>
+                                            <PopoverContent
+                                                className="octane-hc-center__breakdown flex flex-col gap-1 rounded border border-black bg-white p-2 text-black text-[12px]"
+                                                positionerClassName="z-[1070]"
+                                                side="bottom"
+                                                sideOffset={4}
+                                            >
+                                                {popover}
+                                            </PopoverContent>
+                                        </Popover>
                                     </Column>
                                 )}
                             </Column>

@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, ReactNode, useState } from 'react';
 import { LocalizeText } from '../../api';
 import clockIcon from '../../assets/images/hc-center/clock.png';
 import hcLogo from '../../assets/images/hc-center/hc_logo.gif';
@@ -36,6 +36,8 @@ export interface HandheldHcCenterViewProps {
     benefitsInfoHtml: string | null;
     onBuy: () => void;
     onPaydayInfo: () => void;
+    /** The payday breakdown (spent, factor, streak bonus, total), opened by its link. */
+    breakdown?: ReactNode;
     onGifts: () => void;
     onBenefitsInfo: () => void;
     onClose: () => void;
@@ -59,6 +61,7 @@ export const HandheldHcCenterView: FC<HandheldHcCenterViewProps> = (props) => {
     const {
         userFigure,
         badgeCode,
+        breakdown,
         clubActive,
         statusTitle,
         statusInfoHtml,
@@ -71,6 +74,7 @@ export const HandheldHcCenterView: FC<HandheldHcCenterViewProps> = (props) => {
         onBenefitsInfo,
         onClose
     } = props;
+    const [showBreakdown, setShowBreakdown] = useState(false);
 
     return (
         <DraggableWindow handheldSheet uniqueKey="hc-center">
@@ -120,7 +124,16 @@ export const HandheldHcCenterView: FC<HandheldHcCenterViewProps> = (props) => {
                                 </dl>
                                 <CardLink label={LocalizeText('hccenter.special.infolink')} testId="hc-center-payday-info" onClick={onPaydayInfo} />
                                 {payday.amount !== null && (
-                                    <CardLink label={LocalizeText('hccenter.breakdown.infolink')} testId="hc-center-payday-breakdown" onClick={onPaydayInfo} />
+                                    <CardLink
+                                        label={LocalizeText('hccenter.breakdown.infolink')}
+                                        testId="hc-center-payday-breakdown"
+                                        onClick={() => (breakdown ? setShowBreakdown((value) => !value) : onPaydayInfo())}
+                                    />
+                                )}
+                                {payday.amount !== null && showBreakdown && !!breakdown && (
+                                    <div className="octane-handheld-club__breakdown" data-testid="hc-center-breakdown-card">
+                                        {breakdown}
+                                    </div>
                                 )}
                             </section>
                         )}

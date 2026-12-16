@@ -5,7 +5,7 @@ import addFriendsIcon from '../../../../assets/images/friends/swf/add_friends_ic
 import { LayoutAvatarImageView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-import { useFriends } from '../../../../hooks';
+import { bulkAcceptRequestIds, useFriends } from '../../../../hooks';
 import { resolveAvatarFigure } from '../friends-list/resolveAvatarFigure';
 
 /**
@@ -53,7 +53,8 @@ export const FriendBarRequestsView: FC = () => {
     };
 
     const acceptAll = () => {
-        if (isFriendListFull?.(requests.length)) {
+        // One packet accepts at most 100 requests: counting every pending one refused an accept that would have fit.
+        if (isFriendListFull?.(bulkAcceptRequestIds(requests).length)) {
             showFriendListFullAlert?.();
             return;
         }

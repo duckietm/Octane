@@ -1,11 +1,12 @@
-import { ClubOfferData, PurchaseFromCatalogComposer } from '@octane/renderer';
-import { FC, useCallback, useRef, useState } from 'react';
+import { ClubOfferData, NotEnoughBalanceMessageEvent, PurchaseFromCatalogComposer } from '@octane/renderer';
+import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import {
     CatalogPurchaseState,
     GetConfigurationValue,
     handleInternalLinkClick,
     LocalizeText,
     localizeWithFallback,
+    notEnoughBalanceAlert,
     SanitizeHtmlWithInternalLinks,
     SendMessageComposer
 } from '../../../../../api';
@@ -19,11 +20,22 @@ import {
     CatalogPurchaseNotAllowedEvent,
     CatalogPurchaseSoldOutEvent
 } from '../../../../../events';
-import { useCatalogData, useCatalogSkipPurchaseConfirmation, useClubOffers, usePurse, useUiEvent } from '../../../../../hooks';
+import {
+    useCatalogData,
+    useCatalogSkipPurchaseConfirmation,
+    useClubOffers,
+    useMessageEvent,
+    useNotificationActions,
+    usePurse,
+    useUiEvent
+} from '../../../../../hooks';
 import { CatalogLayoutProps } from './CatalogLayout.types';
+import { CLUB_PURCHASE_TIMEOUT_MS } from './CatalogLayoutVipBuyView';
 
 const BUILDERS_CLUB_WINDOW_ID = 2;
 const BUILDERS_CLUB_ADDONS_WINDOW_ID = 3;
+/** How long "failed" stays on a buy button before it can be pressed again, as in the purchase widget. */
+export const BUILDERS_CLUB_FAILED_RESET_MS = 3_000;
 
 const offerName = (offer: ClubOfferData) => {
     const localized = LocalizeText(offer.productCode);
@@ -67,16 +79,62 @@ export const CatalogLayoutBuildersClubBuyView: FC<CatalogLayoutProps> = (props) 
     const [pendingOffer, setPendingOffer] = useState<ClubOfferData>(null);
     const [purchaseState, setPurchaseState] = useState(CatalogPurchaseState.NONE);
     const isPurchasingRef = useRef(false);
+    const purchaseTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const { simpleAlert = null } = useNotificationActions();
     const imageLibraryUrl = GetConfigurationValue<string>('image.library.url', '');
     const isMember = secondsLeft > 0;
     const description = page?.localization?.getText(0) || page?.localization?.getText(1) || '';
 
-    const onCatalogEvent = useCallback((event: CatalogEvent) => {
+    const finishPurchase = useCallback((state: number) => {
+        if (purchaseTimeoutRef.current) clearTimeout(purchaseTimeoutRef.current);
+
+        purchaseTimeoutRef.current = null;
+        isPurchasingRef.current = false;
+        setPurchaseState(state);
+    }, []);
+
+    const onCatalogEvent = useCallback(
+        (event: CatalogEvent) => {
+            if (!isPurchasingRef.current) return;
+
+            finishPurchase(event.type === CatalogPurchasedEvent.PURCHASE_SUCCESS ? CatalogPurchaseState.NONE : CatalogPurchaseState.FAILED);
+        },
+        [finishPurchase]
+    );
+
+    // "Failed" used to stay on the button for good; it now clears after a moment so the offer can be bought again.
+    useEffect(() => {
+        if (purchaseState !== CatalogPurchaseState.FAILED) return;
+
+        const timeout = setTimeout(() => {
+            setPurchaseState(CatalogPurchaseState.NONE);
+            setPendingOffer(null);
+        }, BUILDERS_CLUB_FAILED_RESET_MS);
+
+        return () => clearTimeout(timeout);
+    }, [purchaseState]);
+
+    useEffect(
+        () => () => {
+            if (purchaseTimeoutRef.current) clearTimeout(purchaseTimeoutRef.current);
+        },
+        []
+    );
+
+    // A server that refuses for balance answers with NotEnoughBalance only: end the purchase and say which currency is short.
+    useMessageEvent<NotEnoughBalanceMessageEvent>(NotEnoughBalanceMessageEvent, (event) => {
         if (!isPurchasingRef.current) return;
 
-        isPurchasingRef.current = false;
-        setPurchaseState(event.type === CatalogPurchasedEvent.PURCHASE_SUCCESS ? CatalogPurchaseState.NONE : CatalogPurchaseState.FAILED);
-    }, []);
+        const parser = event.getParser();
+
+        finishPurchase(CatalogPurchaseState.FAILED);
+
+        if (!parser) return;
+
+        const { title, message } = notEnoughBalanceAlert(parser);
+
+        simpleAlert?.(message, null, null, null, title);
+    });
 
     useUiEvent(CatalogPurchasedEvent.PURCHASE_SUCCESS, onCatalogEvent);
     useUiEvent(CatalogPurchaseFailureEvent.PURCHASE_FAILED, onCatalogEvent);
@@ -90,6 +148,10 @@ export const CatalogLayoutBuildersClubBuyView: FC<CatalogLayoutProps> = (props) 
         isPurchasingRef.current = true;
         setPendingOffer(offer);
         setPurchaseState(CatalogPurchaseState.PURCHASE);
+        if (purchaseTimeoutRef.current) clearTimeout(purchaseTimeoutRef.current);
+        purchaseTimeoutRef.current = setTimeout(() => {
+            if (isPurchasingRef.current) finishPurchase(CatalogPurchaseState.FAILED);
+        }, CLUB_PURCHASE_TIMEOUT_MS);
         SendMessageComposer(new PurchaseFromCatalogComposer(page.pageId, offer.offerId, null, 1));
     };
 

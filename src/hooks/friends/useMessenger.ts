@@ -511,8 +511,14 @@ const useMessengerState = () => {
     useMessageEvent<RoomInviteErrorEvent>(RoomInviteErrorEvent, (event) => {
         const parser = event.getParser();
 
+        // The friends who did not get the invite, by name (an id the list no longer holds stays a number).
+        const names = parser.failedRecipients.map((userId) => getFriend?.(userId)?.name ?? String(userId)).join(', ');
+
         simpleAlert(
-            `Received room invite error: ${parser.errorCode},recipients: ${parser.failedRecipients.join(',')}`,
+            localizeWithFallback('messenger.invite.failed', 'Your room invite did not reach: %names%. They are offline or do not take invites.').replace(
+                '%names%',
+                names
+            ),
             NotificationAlertType.DEFAULT,
             null,
             null,

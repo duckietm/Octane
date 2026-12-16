@@ -10,17 +10,24 @@ import { useMessageEvent, useOctaneEvent } from '../events';
  * - while it is unresolved no other consumer may send GroupConfirmRemoveMember;
  * - the first reply for its user resolves it, and only for the window that owns it; the reply of a closed window is retired by the sink;
  * - a confirmation captured from a reply is valid only for the group on screen and the signed-in user it was captured for (isCurrentSession);
- * - there is no timeout, a late reply is never rebound to a later request;
- * - an unanswered request therefore blocks further requests until the session user changes or the connection is lost: the sink drops the
- *   transaction when the connection is no longer authenticated, so a request sent on the old socket can neither block the new one nor be
- *   answered for it, and a confirmation shown before the loss is no longer valid (isCurrentSession compares the connection epoch).
+ * - requests are spaced REQUEST_GAP_MS apart: the server drops one sent within its 500 ms rate limit without a word, which used to
+ *   leave the transaction open for the rest of the session (kick, block and Leave then did nothing in every group window);
+ * - an unanswered request (a group that is gone, rights lost) expires after REQUEST_EXPIRY_MS, far beyond any real reply, so it
+ *   blocks for a while instead of for the session; the reply must still be for the same user and window;
+ * - the sink drops the transaction when the connection is no longer authenticated, so a request sent on the old socket can neither
+ *   block the new one nor be answered for it, and a confirmation shown before the loss is no longer valid (isCurrentSession compares
+ *   the connection epoch).
  */
+export const REQUEST_GAP_MS = 600;
+export const REQUEST_EXPIRY_MS = 15_000;
+
 interface RemovalTransaction {
     owner: number;
     groupId: number;
     userId: number;
     sessionUserId: number;
     epoch: number;
+    sentAt: number;
 }
 
 let transaction: RemovalTransaction = null;
@@ -28,11 +35,13 @@ let nextOwner = 1;
 // Bumped every time the connection is lost.
 let epoch = 0;
 const liveOwners = new Set<number>();
+let lastSentAt = -Infinity;
 
 const currentSessionUserId = () => GetSessionDataManager().userId;
 
 const dropForeignSession = () => {
     if (transaction && transaction.sessionUserId !== currentSessionUserId()) transaction = null;
+    if (transaction && Date.now() - transaction.sentAt >= REQUEST_EXPIRY_MS) transaction = null;
 };
 
 /** The outstanding transaction when the reply is for it and `owner` is the window that asked. */
@@ -89,7 +98,12 @@ export const useGroupMemberRemoval = (): GroupMemberRemovalActions => {
 
             if (transaction) return false;
 
-            transaction = { owner, groupId, userId, sessionUserId: currentSessionUserId(), epoch };
+            const now = Date.now();
+
+            if (now - lastSentAt < REQUEST_GAP_MS) return false;
+
+            lastSentAt = now;
+            transaction = { owner, groupId, userId, sessionUserId: currentSessionUserId(), epoch, sentAt: now };
             SendMessageComposer(new GroupConfirmRemoveMemberComposer(groupId, userId));
 
             return true;

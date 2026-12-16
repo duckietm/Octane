@@ -8,7 +8,7 @@ import {
     SetObjectDataMessageComposer
 } from '@octane/renderer';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { IsAnyRoomController, SendMessageComposer } from '../../../../api';
+import { cancelAreaSelecting, IsAnyRoomController, SendMessageComposer } from '../../../../api';
 import { useOctaneEvent } from '../../../events';
 import { useRoom } from '../../useRoom';
 import { AreaHideSettings, buildAreaHideValues, canOpenAreaHide } from './useFurnitureAreaHideWidget.helpers';
@@ -38,6 +38,7 @@ const useFurnitureAreaHideWidgetState = () => {
     const [selectionActive, setSelectionActive] = useState<boolean>(false);
     const { roomSession = null } = useRoom('roomSession');
     const latest = useRef({ objectId: -1, isOn: false, settings: EMPTY_SETTINGS });
+    const selectionCallback = useRef<((rootX: number, rootY: number, width: number, length: number) => void) | null>(null);
 
     useLayoutEffect(() => {
         latest.current = { objectId, isOn, settings };
@@ -85,7 +86,15 @@ const useFurnitureAreaHideWidgetState = () => {
     };
 
     /** Stops waiting for an area (the phone bar's button); the window comes back, the area stays as it was. */
-    const stopSelecting = () => setSelecting(false);
+    const stopSelecting = () => {
+        setSelecting(false);
+
+        const { rootX, rootY, width, length } = latest.current.settings;
+
+        if (selectionCallback.current) {
+            cancelAreaSelecting(selectionCallback.current, RoomAreaSelectionManager.HIGHLIGHT_DARKEN, { rootX, rootY, width, height: length });
+        }
+    };
 
     const clearSelection = () => {
         if (isOn) return;
@@ -143,6 +152,8 @@ const useFurnitureAreaHideWidgetState = () => {
             setSelecting(false);
             saveSettings({ ...latest.current.settings, rootX, rootY, width, length });
         };
+
+        selectionCallback.current = callback;
 
         if (selection.activate(callback, RoomAreaSelectionManager.HIGHLIGHT_DARKEN)) {
             const { rootX, rootY, width, length } = latest.current.settings;

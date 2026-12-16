@@ -139,7 +139,7 @@ describe('the camera checkout on a phone', () => {
         expect(button('catalog.purchase_confirmation.buy').hasAttribute('disabled')).toBe(false);
     });
 
-    it('buys, then offers another and the way to the inventory', () => {
+    it('buys once, then offers the way to the inventory', () => {
         phone();
         const { container } = renderCheckout();
 
@@ -158,7 +158,10 @@ describe('the camera checkout on a phone', () => {
 
         fireEvent.click(button('camera.open.inventory'));
         expect(mocks.createLinkEvent).toHaveBeenCalledWith('inventory/show/furni');
-        expect(button('camera.buy.another.button.text').hasAttribute('disabled')).toBe(false);
+        // The server buys a photo once and ignores a second purchase without an answer.
+        expect(button('catalog.purchase_confirmation.buy').hasAttribute('disabled')).toBe(true);
+        fireEvent.click(button('catalog.purchase_confirmation.buy'));
+        expect(mocks.sendMessageComposer).toHaveBeenCalledTimes(1);
     });
 
     it('does not buy without the credits', () => {

@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { canEditFootballGate, DEFAULT_FEMALE_FOOTBALL_GATE_LOOK, DEFAULT_MALE_FOOTBALL_GATE_LOOK, getFootballGateLook } from './FootballGateLook';
+import {
+    canEditFootballGate,
+    DEFAULT_FEMALE_FOOTBALL_GATE_LOOK,
+    DEFAULT_MALE_FOOTBALL_GATE_LOOK,
+    getFootballGateLook,
+    getFootballGatePartSets,
+    getFootballGateSetTypes
+} from './FootballGateLook';
 
 describe('getFootballGateLook', () => {
     it('opens on the look the gate stored for the chosen gender', () => {
@@ -24,5 +31,45 @@ describe('canEditFootballGate', () => {
 
     it('refuses a visitor without rights', () => {
         expect(canEditFootballGate(false, false, 0)).toBe(false);
+    });
+});
+
+describe('football gate clothes', () => {
+    it('offers only football clothes by default, in the shirt, number, shorts and boots tabs', () => {
+        const sets = getFootballGatePartSets(true, null);
+
+        expect(Object.keys(sets ?? {})).toEqual(['ch', 'cp', 'lg', 'sh']);
+        expect(sets?.ch.has(3111)).toBe(true);
+        expect(sets?.ch.has(210)).toBe(false);
+        expect(getFootballGateSetTypes(['ch', 'cp', 'cc', 'ca'], sets)).toEqual(['ch', 'cp']);
+        expect(getFootballGateSetTypes(['lg', 'sh', 'wa'], sets)).toEqual(['lg', 'sh']);
+    });
+
+    it('keeps the default gate looks inside the lists, so the editor opens on parts it shows', () => {
+        const sets = getFootballGatePartSets(true, null);
+
+        for (const look of [DEFAULT_MALE_FOOTBALL_GATE_LOOK, DEFAULT_FEMALE_FOOTBALL_GATE_LOOK]) {
+            for (const part of look.split('.')) {
+                const [setType, id] = part.split('-');
+
+                if (setType === 'hd') continue;
+
+                expect(sets?.[setType]?.has(Number(id)), part).toBe(true);
+            }
+        }
+    });
+
+    it("uses the hotel's own lists and ignores what is not a list of ids", () => {
+        const sets = getFootballGatePartSets(true, { ch: [1, '2', -3, 'x'], lg: 'nope', sh: [] });
+
+        expect(Object.keys(sets ?? {})).toEqual(['ch']);
+        expect([...(sets?.ch ?? [])]).toEqual([1, 2]);
+        expect(getFootballGatePartSets(true, { lg: 'nope' })?.ch.has(3111)).toBe(true);
+        expect(getFootballGatePartSets(true, [1, 2])?.sh.has(906)).toBe(true);
+    });
+
+    it('offers every torso and legs part again when the hotel turns the limit off', () => {
+        expect(getFootballGatePartSets(false, { ch: [1] })).toBeNull();
+        expect(getFootballGateSetTypes(['ch', 'cp', 'cc', 'ca'], null)).toEqual(['ch', 'cp', 'cc', 'ca']);
     });
 });

@@ -109,6 +109,16 @@ describe('HandheldHcCenterView', () => {
         expect(screen.getByTestId('hc-center-gifts-button').textContent).toBe('hccenter.btn.gifts.redeem');
     });
 
+    it('opens the payday breakdown under the payday card instead of the help page', () => {
+        const props = renderTwin({ breakdown: <span>spent 300</span> });
+
+        expect(screen.queryByTestId('hc-center-breakdown-card')).toBeNull();
+        fireEvent.click(screen.getByTestId('hc-center-payday-breakdown'));
+
+        expect(screen.getByTestId('hc-center-breakdown-card').textContent).toBe('spent 300');
+        expect(props.onPaydayInfo).not.toHaveBeenCalled();
+    });
+
     it('calls the handlers of every action', () => {
         const props = renderTwin();
 

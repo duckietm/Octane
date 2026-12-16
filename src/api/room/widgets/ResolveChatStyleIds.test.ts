@@ -28,6 +28,15 @@ describe('ResolveChatStyleIds', () => {
         expect(ResolveChatStyleIds(styles, access({ ownedPurchasableStyleIds: [40] }))).toEqual([0, 40]);
     });
 
+    it('still offers an owned style the configuration does not list, after the listed ones', () => {
+        const styles = [style(0), style(40, { isPurchasable: true }), style(3, { isHcOnly: true })];
+
+        expect(ResolveChatStyleIds(styles, access({ ownedPurchasableStyleIds: [10000, 40, 10000] }))).toEqual([0, 40, 10000]);
+        // A listed style keeps its own rules: here the club flag still hides style 3 for a non-member.
+        expect(ResolveChatStyleIds(styles, access({ ownedPurchasableStyleIds: [3] }))).toEqual([0]);
+        expect(ResolveChatStyleIds([], access({ ownedPurchasableStyleIds: [1028] }))).toEqual([1028]);
+    });
+
     it('lets ownership win over the club and rank flags of a purchasable style', () => {
         const styles = [style(41, { isPurchasable: true, isHcOnly: true }), style(42, { isPurchasable: true, minRank: 7 })];
 

@@ -57,12 +57,12 @@ describe('NeighborhoodFloor', () => {
         const at = (gx: number, gy: number) => {
             const { x, y } = centre(gx, gy, 5);
 
-            return { clientX: 10 + x * 2, clientY: 20 + y * 2, buttons: 1 };
+            return { clientX: 10 + x * 2, clientY: 20 + y * 2, buttons: 1, button: 0, pointerId: 1 };
         };
 
-        fireEvent.mouseDown(floor, at(0, 2));
-        fireEvent.mouseMove(floor, at(0, 2));
-        fireEvent.mouseMove(floor, at(4, 2));
+        fireEvent.pointerDown(floor, at(0, 2));
+        fireEvent.pointerMove(floor, at(0, 2));
+        fireEvent.pointerMove(floor, at(4, 2));
 
         expect(onDraw.mock.calls).toEqual([
             [-2, 0],
@@ -72,10 +72,43 @@ describe('NeighborhoodFloor', () => {
             [1, 0]
         ]);
 
-        fireEvent.mouseUp(window);
-        fireEvent.mouseMove(floor, at(4, 4));
+        fireEvent.pointerUp(window, { pointerId: 1 });
+        fireEvent.pointerMove(floor, at(4, 4));
 
         expect(onDraw).toHaveBeenCalledTimes(5);
+    });
+
+    it('lets a finger drag a line of tiles and ignores a second finger', () => {
+        const onDraw = vi.fn();
+
+        render(<NeighborhoodFloor radius={2} tiles={new Set()} root={{ x: 0, y: 0 }} onDraw={onDraw} />);
+
+        const floor = screen.getByTestId('neighborhood-floor');
+        floor.getBoundingClientRect = () => ({ left: 0, top: 0, width: 96, height: 48, right: 96, bottom: 48, x: 0, y: 0, toJSON: () => ({}) });
+
+        const touch = (gx: number, gy: number, pointerId: number) => {
+            const { x, y } = centre(gx, gy, 5);
+
+            // A touch reports no mouse buttons while it moves.
+            return { clientX: x, clientY: y, button: 0, buttons: 0, pointerId, pointerType: 'touch' };
+        };
+
+        expect(floor.style.touchAction).toBe('none');
+
+        fireEvent.pointerDown(floor, touch(0, 0, 7));
+        fireEvent.pointerMove(floor, touch(2, 0, 7));
+        fireEvent.pointerMove(floor, touch(4, 4, 8));
+
+        expect(onDraw.mock.calls).toEqual([
+            [-2, -2],
+            [0, -2],
+            [-1, -2]
+        ]);
+
+        fireEvent.pointerCancel(floor, { pointerId: 7 });
+        fireEvent.pointerMove(floor, touch(4, 0, 7));
+
+        expect(onDraw).toHaveBeenCalledTimes(3);
     });
 
     it('has no browser tooltips on the tiles', () => {

@@ -591,8 +591,8 @@ const useNotificationStore = () => {
             case 1017:
             case 1018:
             case 1019:
-                // TODO: fix dispose
-                //event.connection.dispose();
+                // WebSocket close codes: the renderer's CommunicationManager reconnects on its own,
+                // so the socket must not be disposed here and no alert is shown.
                 break;
             case 4013:
                 simpleAlert(

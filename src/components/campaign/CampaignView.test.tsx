@@ -44,7 +44,7 @@ vi.mock('./CalendarView', () => ({
 }));
 
 import { CampaignCalendarDataMessageEvent, CampaignCalendarDoorOpenedMessageEvent } from '@octane/renderer';
-import { CampaignView } from './CampaignView';
+import { CALENDAR_DOOR_ANSWER_MS, CampaignView } from './CampaignView';
 
 const calendar = {
     campaignName: 'advent',
@@ -75,5 +75,26 @@ describe('CampaignView', () => {
 
         act(() => state.view?.openPackage(2));
         expect(state.sent).toHaveLength(2);
+    });
+
+    it('lets a door be opened again when the server never answered the last one', () => {
+        vi.useFakeTimers();
+        state.sent.length = 0;
+
+        try {
+            render(<CampaignView />);
+            act(() => state.handlers.get(CampaignCalendarDataMessageEvent)?.({ getParser: () => ({ calendarData: calendar }) }));
+            act(() => state.link?.linkReceived('openView/calendar'));
+
+            act(() => state.view?.openPackage(5));
+            act(() => state.view?.openPackage(6));
+            expect(state.sent).toHaveLength(1);
+
+            act(() => vi.advanceTimersByTime(CALENDAR_DOOR_ANSWER_MS));
+            act(() => state.view?.openPackage(6));
+            expect(state.sent).toHaveLength(2);
+        } finally {
+            vi.useRealTimers();
+        }
     });
 });

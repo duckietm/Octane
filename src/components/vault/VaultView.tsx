@@ -179,7 +179,7 @@ export const VaultView: FC<{}> = (props) => {
             // AIR EarningsController.onIncomeRewardStatus: only the first status lights the indicator.
             if (!firstStatus.current) return;
             firstStatus.current = false;
-            if (hasClaimableEarnings(parser.entries ?? [])) useEarningsIndicatorStore.getState().setShowing(true);
+            useEarningsIndicatorStore.getState().setShowing(hasClaimableEarnings(parser.entries ?? []));
         }, [])
     );
 

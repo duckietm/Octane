@@ -9,6 +9,7 @@ import {
     FurniCategory,
     GroupItem,
     getGroupItemKey,
+    inventoryPageOfSelection,
     isCollectiblesMarketplaceEnabled,
     isMarketplaceCollectibleItem,
     LocalizeText,
@@ -30,7 +31,7 @@ import { InventoryCategoryLoadingView } from '../InventoryCategoryLoadingView';
 import { InventoryFurnitureItemView } from './InventoryFurnitureItemView';
 
 const attemptPlaceMarketplaceOffer = (groupItem: GroupItem, collectible = false) => {
-    const item = groupItem.getLastItem();
+    const item = groupItem.getLastUnlockedItem();
     if (!item) return false;
     // A collectible goes to the Collectibles marketplace, one at a time, whether or not it is sellable for credits.
     if (collectible) {
@@ -39,8 +40,10 @@ const attemptPlaceMarketplaceOffer = (groupItem: GroupItem, collectible = false)
         return true;
     }
     if (!item.sellable) return false;
+    // Locked items (in a trade, the recycler or wired trading) are not for sale; with none left there is no offer.
     const sellable = groupItem.items.filter((value) => value.sellable && !value.locked);
-    DispatchUiEvent(new CatalogPostMarketplaceOfferEvent(item, sellable));
+    if (!sellable.length) return false;
+    DispatchUiEvent(new CatalogPostMarketplaceOfferEvent(sellable[sellable.length - 1], sellable));
 };
 
 const attemptDeleteItem = (groupItem: GroupItem) => {
@@ -79,9 +82,11 @@ export const InventoryFurnitureView: FC<{
     const pageCount = Math.floor(filteredGroupItems.length / 200) + 1;
     const currentPage = Math.min(page, pageCount - 1);
 
+    // The grid shows the page of the selected item: a search or another tab selects the first shown (page 1), while
+    // an inventory change (a furni placed, one bought) keeps the page the player was on.
     useEffect(() => {
-        setPage(0);
-    }, [filteredGroupItems]);
+        setPage(inventoryPageOfSelection(filteredGroupItems, selectedItem, getGroupItemKey, 200));
+    }, [filteredGroupItems, selectedItem]);
 
     // The selection follows the tab: an item of another tab (or one filtered away) gives way to the first shown.
     useEffect(() => {
@@ -296,7 +301,7 @@ export const InventoryFurnitureView: FC<{
                         <div className="octane-inventory-pages">
                             {Array.from({ length: pageCount }, (_, index) => (
                                 <BaseButton key={index} type="button" aria-current={index === currentPage ? 'page' : undefined} onClick={() => setPage(index)}>
-                                    {index}
+                                    {index + 1}
                                 </BaseButton>
                             ))}
                         </div>

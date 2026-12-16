@@ -27,6 +27,8 @@ import {
     GetClubMemberLevel,
     GetConfigurationValue,
     getFootballGateLook,
+    getFootballGatePartSets,
+    getFootballGateSetTypes,
     IAvatarEditorCategory,
     IAvatarEditorCategoryPartItem,
     isListedInAvatarEditor,
@@ -164,7 +166,8 @@ const useAvatarEditorState = () => {
     const getFirstSelectableColor = useCallback((setType: string) => {
         const set = GetAvatarRenderManager().structureData.getSetType(setType);
 
-        if (!setType) return -1;
+        // A set type the hotel's figuredata lacks has no palette to read.
+        if (!set) return -1;
 
         const palette = GetAvatarRenderManager().structureData.getPalette(set.paletteID);
 
@@ -350,6 +353,13 @@ const useAvatarEditorState = () => {
         if (!isVisible) return;
 
         const newAvatarModels: { [index: string]: IAvatarEditorCategory[] } = {};
+        // The football gate only offers football clothes (shirts, numbers, shorts, boots), unless the hotel turns it off.
+        const gatePartSets = clothingChangeData
+            ? getFootballGatePartSets(
+                  GetConfigurationValue<boolean>('avatareditor.footballgate.only.football.clothes', true),
+                  GetConfigurationValue<unknown>('avatareditor.footballgate.parts', {})
+              )
+            : null;
         const buildCategory = (setType: string) => {
             const partItems: IAvatarEditorCategoryPartItem[] = [];
             const colorItems: IPartColor[][] = [];
@@ -384,6 +394,8 @@ const useAvatarEditorState = () => {
 
                 if (!partSet || !partSet.isSelectable || (partSet.gender !== gender && partSet.gender !== AvatarFigurePartType.UNISEX)) continue;
 
+                if (gatePartSets && !gatePartSets[setType]?.has(partSet.id)) continue;
+
                 const isSellableNotOwned = partSet.isSellable && figureSetIds.indexOf(partSet.id) === -1;
 
                 // Companions too: as in the official editor they appear once bound ("Use & Bind Clothing").
@@ -404,8 +416,8 @@ const useAvatarEditorState = () => {
         };
 
         if (clothingChangeData) {
-            newAvatarModels[AvatarEditorFigureCategory.TORSO] = TORSO_SET_TYPES.map(buildCategory).filter(Boolean);
-            newAvatarModels[AvatarEditorFigureCategory.LEGS] = LEGS_SET_TYPES.map(buildCategory).filter(Boolean);
+            newAvatarModels[AvatarEditorFigureCategory.TORSO] = getFootballGateSetTypes(TORSO_SET_TYPES, gatePartSets).map(buildCategory).filter(Boolean);
+            newAvatarModels[AvatarEditorFigureCategory.LEGS] = getFootballGateSetTypes(LEGS_SET_TYPES, gatePartSets).map(buildCategory).filter(Boolean);
 
             setAvatarModels(newAvatarModels);
             setActiveModelKey(AvatarEditorFigureCategory.TORSO);
@@ -413,16 +425,19 @@ const useAvatarEditorState = () => {
             return;
         }
 
-        newAvatarModels[AvatarEditorFigureCategory.GENERIC] = [AvatarFigurePartType.HEAD].map(buildCategory);
+        // A set type missing from the hotel's figuredata builds no category: left in, the editor crashed on it.
+        newAvatarModels[AvatarEditorFigureCategory.GENERIC] = [AvatarFigurePartType.HEAD].map(buildCategory).filter(Boolean);
         newAvatarModels[AvatarEditorFigureCategory.HEAD] = [
             AvatarFigurePartType.HAIR,
             AvatarFigurePartType.HEAD_ACCESSORY,
             AvatarFigurePartType.HEAD_ACCESSORY_EXTRA,
             AvatarFigurePartType.EYE_ACCESSORY,
             AvatarFigurePartType.FACE_ACCESSORY
-        ].map(buildCategory);
-        newAvatarModels[AvatarEditorFigureCategory.TORSO] = TORSO_SET_TYPES.map(buildCategory);
-        newAvatarModels[AvatarEditorFigureCategory.LEGS] = LEGS_SET_TYPES.map(buildCategory);
+        ]
+            .map(buildCategory)
+            .filter(Boolean);
+        newAvatarModels[AvatarEditorFigureCategory.TORSO] = TORSO_SET_TYPES.map(buildCategory).filter(Boolean);
+        newAvatarModels[AvatarEditorFigureCategory.LEGS] = LEGS_SET_TYPES.map(buildCategory).filter(Boolean);
         newAvatarModels[AvatarEditorFigureCategory.PETS] = [AvatarFigurePartType.PET].map((setType) => buildCategory(setType)).filter(Boolean);
         newAvatarModels[AvatarEditorFigureCategory.MISC] = [AvatarFigurePartType.MISC].map((setType) => buildCategory(setType)).filter(Boolean);
         // AIR NftAvatarsModel: the NFT tab lists collectible looks (useNftWardrobe), not clothing parts.

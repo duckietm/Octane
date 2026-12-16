@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
     createLayoutBatcher,
-    followFreeFlowAnchor,
     getChatViewerHeight,
     layoutPassesFor,
     MAX_LAYOUT_PASSES_PER_FRAME,
@@ -109,12 +108,6 @@ describe('getChatViewerHeight', () => {
 
     it('preserves an explicit room-chat height override', () => {
         expect(getChatViewerHeight(800, 0.4)).toBe(320);
-    });
-});
-
-describe('followFreeFlowAnchor', () => {
-    it('moves a bubble by the avatar delta without discarding its collision offset', () => {
-        expect(followFreeFlowAnchor(80, 100, 125)).toBe(105);
     });
 });
 

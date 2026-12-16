@@ -12,7 +12,7 @@ import {
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GetConfigurationValue, GetUserProfile, LocalizeText, MessengerFriend, MessengerRequest, SendMessageComposer } from '../../../../api';
 import { DraggableWindow, DraggableWindowPosition } from '../../../../common';
-import { useFriends, useMessageEvent, useNotificationActions } from '../../../../hooks';
+import { bulkAcceptRequestIds, useFriends, useMessageEvent, useNotificationActions } from '../../../../hooks';
 import './FriendsListView.css';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -32,8 +32,13 @@ import {
 
 /** AIR HabboFriendList: a room invite can be sent once a minute. */
 const ROOM_INVITE_INTERVAL_MS = 60000;
+/** How long a sent friend search may still be answered: a later answer is someone else's search (mod tools, housekeeping). */
+export const FRIEND_SEARCH_ANSWER_MS = 10_000;
 /** AcceptFriendRequestEvent takes at most this many ids, see useFriends. */
 const MAXIMUM_BULK_REQUEST_RESPONSES = 100;
+
+/** The most friends one room invite reaches (InviteFriendsEvent). */
+const MAX_ROOM_INVITE_FRIENDS = 100;
 
 export const FriendsListView: FC<{}> = (props) => {
     const [isVisible, setIsVisible] = useState(false);
@@ -81,7 +86,8 @@ export const FriendsListView: FC<{}> = (props) => {
         GetConfigurationValue<boolean>('friend_list.select_all.enabled', true) !== false;
     // AIR row order: the friends header (row 0), its friends when open, the offline header, its friends when open.
     const offlineHeaderRow = 1 + (isOnlineExpanded ? filteredOnlineFriends.length : 0);
-    const friendSearchPendingRef = useRef(false);
+    // When this list's search was sent; 0 when none waits. A search the server never answers no longer keeps it open.
+    const friendSearchSentAtRef = useRef(0);
     const searchResultCount = searchFriendResults ? searchFriendResults.length + (searchOtherResults?.length ?? 0) : 0;
 
     // The server refused some acceptances (a full friend list on either side, a request that is gone).
@@ -94,9 +100,9 @@ export const FriendsListView: FC<{}> = (props) => {
     useMessageEvent<HabboSearchResultEvent>(HabboSearchResultEvent, (event) => {
         // The answer carries no request id and the mod tools and the housekeeping search the same way: only an answer
         // to this list's own search fills it, or a moderator's lookups replaced the friend search results.
-        if (!friendSearchPendingRef.current) return;
+        if (!friendSearchSentAtRef.current || Date.now() - friendSearchSentAtRef.current >= FRIEND_SEARCH_ANSWER_MS) return;
 
-        friendSearchPendingRef.current = false;
+        friendSearchSentAtRef.current = 0;
 
         const parser = event.getParser();
 
@@ -105,6 +111,14 @@ export const FriendsListView: FC<{}> = (props) => {
     });
 
     useEffect(() => setRequestRows((rows) => mergeFriendRequestRows(rows, requests)), [requests]);
+
+    // A friend who left the list (removed, or gone after a reconnect) leaves the selection too: invite, remove and
+    // home acted on the old id.
+    useEffect(() => {
+        const ids = new Set([...onlineFriends, ...offlineFriends].map((friend) => friend.id));
+
+        setSelectedFriendsIds((selected) => (selected.every((id) => ids.has(id)) ? selected : selected.filter((id) => ids.has(id))));
+    }, [onlineFriends, offlineFriends]);
 
     // AIR onFriendListFragment: once the list is in, the offline section opens only when nobody is online.
     useEffect(() => {
@@ -174,7 +188,8 @@ export const FriendsListView: FC<{}> = (props) => {
     const sendRoomInvite = (message: string) => {
         if (!selectedFriendsIds.length || !message || !message.length || message.length > 255) return;
 
-        SendMessageComposer(new SendRoomInviteComposer(message, selectedFriendsIds));
+        // The server ignores an invite to more than 100 friends without a word: the first 100 are invited.
+        SendMessageComposer(new SendRoomInviteComposer(message, selectedFriendsIds.slice(0, MAX_ROOM_INVITE_FRIENDS)));
 
         lastRoomInviteRef.current = Date.now();
         setShowRoomInvite(false);
@@ -221,7 +236,7 @@ export const FriendsListView: FC<{}> = (props) => {
     };
 
     const respondToAllRequests = (accept: boolean) => {
-        if (accept && isFriendListFull?.(requests.length)) {
+        if (accept && isFriendListFull?.(bulkAcceptRequestIds(requests).length)) {
             showFriendListFullAlert?.();
             return;
         }
@@ -314,7 +329,7 @@ export const FriendsListView: FC<{}> = (props) => {
                                     <FriendsSearchView
                                         friendResults={searchFriendResults}
                                         otherResults={searchOtherResults}
-                                        onSearchSent={() => (friendSearchPendingRef.current = true)}
+                                        onSearchSent={() => (friendSearchSentAtRef.current = Date.now())}
                                     />
                                 )}
                                 {activePanel === 'requests' && (

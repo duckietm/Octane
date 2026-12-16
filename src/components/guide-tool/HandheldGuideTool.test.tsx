@@ -225,6 +225,20 @@ describe('the guide tool on a phone', () => {
         expect(document.querySelector('.draggable-window[data-handheld-peeked]')).toBeNull();
     });
 
+    it('brings the sheet back from the bar when a request arrives', () => {
+        phone();
+        open();
+        fire('GuideOnDutyStatusMessageEvent', { onDuty: true, guidesOnDuty: 1, helpersOnDuty: 1, guardiansOnDuty: 0 });
+        fireEvent.click(screen.getByTestId('guide-show-room'));
+
+        expect(document.querySelector('.draggable-window[data-handheld-peeked]')).toBeTruthy();
+
+        fire('GuideSessionAttachedMessageEvent', { asGuide: true, helpRequestDescription: 'Help me', roleSpecificWaitTime: 2 });
+
+        expect(document.querySelector('.draggable-window[data-handheld-peeked]')).toBeNull();
+        expect(screen.getByTestId('guide-page-accept')).toBeTruthy();
+    });
+
     it('lets a user ask for help, wait and give feedback with the same packets', () => {
         phone();
         open();

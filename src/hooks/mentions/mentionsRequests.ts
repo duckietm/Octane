@@ -1,5 +1,6 @@
 import { DeleteMentionComposer, MarkMentionsReadComposer, RequestMentionsComposer, RequestMentionsPageComposer } from '@octane/renderer';
 import { IMentionEntry, SendMessageComposer } from '../../api';
+import { onSessionReset } from '../../api/octane/session/SessionLifecycle';
 import {
     getHasMoreMentions,
     getMentionsStatus,
@@ -9,6 +10,7 @@ import {
     markAllRead,
     markRead,
     removeMention,
+    resetMentions,
     setLoadingMoreMentions,
     setMentionsStatus
 } from './mentionsStore';
@@ -17,6 +19,17 @@ import {
 export const MENTIONS_REQUEST_TIMEOUT_MS = 8000;
 
 const pending: { timer: ReturnType<typeof setTimeout> | null; pageTimer: ReturnType<typeof setTimeout> | null } = { timer: null, pageTimer: null };
+
+// The mentions belong to the player who signed in: the next player in the tab started with their list and unread count,
+// and kept seeing it when their own request timed out.
+onSessionReset(() => {
+    if (pending.timer) clearTimeout(pending.timer);
+    if (pending.pageTimer) clearTimeout(pending.pageTimer);
+
+    pending.timer = null;
+    pending.pageTimer = null;
+    resetMentions();
+});
 
 /** Asks the server for the list once; asking again while it is on its way does nothing. */
 export const requestMentions = (): void => {

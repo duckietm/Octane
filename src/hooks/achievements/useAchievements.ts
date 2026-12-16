@@ -122,7 +122,8 @@ const useAchievementsState = () => {
     useMessageEvent<AchievementEvent>(AchievementEvent, (event) => {
         const achievement = event.getParser().achievement;
         const previous = achievements.find((entry) => entry.achievementId === achievement.achievementId);
-        achievement.unseen = previous?.unseen || (selectedAchievement?.achievementId !== achievement.achievementId ? 1 : 0);
+        // Only the achievement on screen counts as seen: with the window closed the last selected one is not on screen.
+        achievement.unseen = previous?.unseen || (!isVisible || selectedAchievement?.achievementId !== achievement.achievementId ? 1 : 0);
 
         if (pendingLevel.current?.achievement.achievementId === achievement.achievementId) {
             pendingLevel.current.achievement = achievement;

@@ -4,6 +4,7 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DESKTOP_LAYOUT } from '../../api/handheld/handheldLayout';
 import { useHandheldStore } from '../../state/handheldStore';
+import { useProfileCustomizeStore } from '../../state/profileCustomizeStore';
 
 const mocks = vi.hoisted(() => ({
     handlers: new Map<unknown, (event: unknown) => void>(),
@@ -218,6 +219,29 @@ describe('UserProfileView on a phone, own profile', () => {
         fireEvent.click(within(screen.getByTestId('profile-banner')).getByRole('button', { name: 'Customise profile' }));
         expect(document.querySelector('.customize-stub')).not.toBeNull();
         expect(document.querySelector('.octane-handheld-profile__actions')).toHaveTextContent('Customise profile');
+    });
+
+    // A saved customisation asks for the profile again; that answer opened the whole profile behind a customiser
+    // that was opened on its own from the infostand.
+    it('keeps a customiser opened from the infostand on its own when a saved change refreshes the profile', async () => {
+        render(<UserProfileView />);
+        act(() => useProfileCustomizeStore.getState().request());
+        fire(UserProfileEvent, profile());
+
+        expect(document.querySelector('.customize-stub')).not.toBeNull();
+        expect(screen.queryByTestId('profile-banner')).toBeNull();
+
+        act(() => useProfileCustomizeStore.getState().expectRefresh());
+        fire(UserProfileEvent, profile({ bannerId: 2 }));
+
+        expect(document.querySelector('.customize-stub')).not.toBeNull();
+        expect(screen.queryByTestId('profile-banner')).toBeNull();
+
+        // Asking for the own profile itself still shows the whole window.
+        fire(UserProfileEvent, profile({ bannerId: 2 }));
+        await act(async () => undefined);
+
+        expect(screen.queryByTestId('profile-banner')).not.toBeNull();
     });
 
     it('lists the relationships and opens the rooms, the badge ranking and the achievements from the three cells', async () => {

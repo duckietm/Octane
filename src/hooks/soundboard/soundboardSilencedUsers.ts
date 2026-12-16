@@ -1,3 +1,5 @@
+import { accountStorageKey, dropSharedStorageKey } from '../../api/utils/AccountStorageKey';
+
 const STORAGE_KEY = 'octane.soundboard.silenced';
 const MAX_SILENCED = 200;
 
@@ -18,17 +20,24 @@ export const normalizeSilencedUserIds = (input: unknown): number[] => {
 
 export const addSilencedUserId = (ids: number[], userId: number): number[] => normalizeSilencedUserIds([...ids, userId]);
 
-export const loadSilencedUserIds = (): number[] => {
+/** The players this account muted (`accountId` 0: nobody is signed in yet, nothing is read). */
+export const loadSilencedUserIds = (accountId: number): number[] => {
+    dropSharedStorageKey(STORAGE_KEY);
+
+    if (!(accountId > 0)) return [];
+
     try {
-        return normalizeSilencedUserIds(JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? '[]'));
+        return normalizeSilencedUserIds(JSON.parse(window.localStorage.getItem(accountStorageKey(STORAGE_KEY, accountId)) ?? '[]'));
     } catch {
         return [];
     }
 };
 
-export const saveSilencedUserIds = (ids: number[]): void => {
+export const saveSilencedUserIds = (ids: number[], accountId: number): void => {
+    if (!(accountId > 0)) return;
+
     try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+        window.localStorage.setItem(accountStorageKey(STORAGE_KEY, accountId), JSON.stringify(ids));
     } catch {
         // Storage can be unavailable (private mode, blocked site data); the choice then lasts the session.
     }
@@ -51,17 +60,23 @@ export const normalizeSilencedUserNames = (input: unknown, ids: number[]): Recor
     return names;
 };
 
-export const loadSilencedUserNames = (ids: number[]): Record<number, string> => {
+export const loadSilencedUserNames = (ids: number[], accountId: number): Record<number, string> => {
+    dropSharedStorageKey(NAMES_STORAGE_KEY);
+
+    if (!(accountId > 0)) return {};
+
     try {
-        return normalizeSilencedUserNames(JSON.parse(window.localStorage.getItem(NAMES_STORAGE_KEY) ?? '{}'), ids);
+        return normalizeSilencedUserNames(JSON.parse(window.localStorage.getItem(accountStorageKey(NAMES_STORAGE_KEY, accountId)) ?? '{}'), ids);
     } catch {
         return {};
     }
 };
 
-export const saveSilencedUserNames = (names: Record<number, string>): void => {
+export const saveSilencedUserNames = (names: Record<number, string>, accountId: number): void => {
+    if (!(accountId > 0)) return;
+
     try {
-        window.localStorage.setItem(NAMES_STORAGE_KEY, JSON.stringify(names));
+        window.localStorage.setItem(accountStorageKey(NAMES_STORAGE_KEY, accountId), JSON.stringify(names));
     } catch {
         // Same as the ids: without storage the names last the session.
     }

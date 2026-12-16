@@ -1,0 +1,5 @@
+# Commits that only reformat code. GitHub skips them in blame; locally run once:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# style: format src with Biome and sort its imports (#943)
+5fe093bf57341ae431d14d52630ac1e50ce8a24a

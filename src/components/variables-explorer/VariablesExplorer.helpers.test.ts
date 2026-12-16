@@ -67,3 +67,16 @@ describe('VariablesExplorer helpers', () => {
         expect(variableProperties(null)).toEqual([]);
     });
 });
+
+describe('variables explorer texts', () => {
+    it('fall back to English with their values filled in', async () => {
+        const { explorerAccessLabel, explorerBulkDeleted, explorerLookupError, explorerRoomLabel } = await import('./VariablesExplorer.helpers');
+
+        expect(explorerRoomLabel(42)).toBe('Room 42');
+        expect(explorerAccessLabel(true)).toBe('Read and write access');
+        expect(explorerAccessLabel(false)).toBe('Read-only access');
+        expect(explorerLookupError(true)).toBe('Enter a user name.');
+        expect(explorerLookupError(false)).toBe('Enter a valid id.');
+        expect(explorerBulkDeleted(3, 'score')).toBe('Deleted 3 entries of score.');
+    });
+});

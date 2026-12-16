@@ -458,7 +458,9 @@ const useChatWidgetState = () => {
     useMessageEvent<GetGuestRoomResultEvent>(GetGuestRoomResultEvent, (event) => {
         const parser = event.getParser();
 
-        if (!parser.roomEnter) return;
+        // Another room's info (a room-link furni, a forward) is answered as an entry too: it set that room's chat
+        // settings on this one.
+        if (!parser.roomEnter || !roomSession || parser.data.roomId !== roomSession.roomId) return;
 
         setChatSettings(parser.chat);
     });

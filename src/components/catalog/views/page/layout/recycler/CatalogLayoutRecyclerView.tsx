@@ -30,7 +30,15 @@ import recyclerTitle from '../../../../../../assets/images/catalog/air/recycler/
 import { BaseButton } from '../../../../../../common/BaseButton';
 import { LayoutCurrencyIcon } from '../../../../../../common/layout/LayoutCurrencyIcon';
 import { NativeTextTree } from '../../../../../../common/native-text/NativeTextTree';
-import { useInventoryFurni, useInventoryTrade, useMessageEvent, useNotificationActions, usePurse, useRoom } from '../../../../../../hooks';
+import {
+    lockTradeOfferedItems,
+    useInventoryFurni,
+    useInventoryTrade,
+    useMessageEvent,
+    useNotificationActions,
+    usePurse,
+    useRoom
+} from '../../../../../../hooks';
 import { useRecyclerEngineAnimation } from '../../../../../../hooks/catalog/useRecyclerEngineAnimation';
 import { useRecyclerSessionStore } from '../../../../../../state/recyclerSessionStore';
 import { CatalogLayoutProps } from '../CatalogLayout.types';
@@ -218,24 +226,20 @@ export const CatalogLayoutRecyclerView: FC<CatalogLayoutProps> = () => {
         isTradingRef.current = isTrading;
     });
 
+    // The furni the recycler locked last: only those are released when they leave the slots, so a wired trade's locks
+    // stay (making the slots the whole lock state unlocked them).
+    const recyclerLockedIdsRef = useRef<ReadonlySet<number>>(new Set());
+
     const lockInInventory = useCallback(
         (ownIds: ReadonlySet<number>) => {
             if (!setGroupItems || isTradingRef.current) return;
 
-            setGroupItems((previous: GroupItem[]) => {
-                const refs = getRecyclerLockedRefs(previous, ownIds);
-                let changed = false;
-                const next = previous.map((group) => {
-                    const copy = group.clone();
+            const previousIds = recyclerLockedIdsRef.current;
 
-                    if (!copy.lockItemIds(refs)) return group;
-
-                    changed = true;
-                    return copy;
-                });
-
-                return changed ? next : previous;
-            });
+            recyclerLockedIdsRef.current = ownIds;
+            setGroupItems((previous: GroupItem[]) =>
+                lockTradeOfferedItems(previous, getRecyclerLockedRefs(previous, ownIds), new Set(getRecyclerLockedRefs(previous, previousIds)))
+            );
         },
         [setGroupItems]
     );

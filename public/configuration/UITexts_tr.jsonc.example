@@ -71,6 +71,7 @@
     // ------------------------------------------------------------------------
     // bot
     // ------------------------------------------------------------------------
+    "bot.skill.motto.configuration.title": "Sloganı değiştir",
     "bot.skill.name.configuration.new.motto": "Bir motto seç:",
 
     // ------------------------------------------------------------------------
@@ -178,11 +179,13 @@
     "catalog.admin.visible": "Görünür",
     "catalog.alert.notenough.activitypoints.description.1001": "Yeterli zümrütün yok.",
     "catalog.alert.notenough.activitypoints.title.1001": "Yetersiz zümrüt",
+    "catalog.alert.notenough.currency": "para birimi",
     "catalog.alert.notenough.emeralds.description": "Bu Koleksiyon Ürününü satın almak için yeterli Zümrütün yok.",
     "catalog.alert.notenough.emeralds.title": "Yeterli Zümrüt yok",
     "catalog.bc.logo.hint": "Logo — başlık görselini Yönetim'den ayarla",
     "catalog.bc.member.full": "Tam Üye",
     "catalog.bc.member.trial": "Ücretsiz Deneme",
+    "catalog.collectibles.link": "Koleksiyon parçaları",
     "catalog.gift_wrapping.gift_sent": "Tamam!",
     "catalog.layout.info.empty": "Bilgiler yakında burada olacak.",
     "catalog.layout.unavailable.description": "Bu sayfa mevcut istemci tarafından henüz desteklenmiyor.",
@@ -478,6 +481,15 @@
     "friendbar.scroll.right": "Sonraki arkadaşlar",
 
     // ------------------------------------------------------------------------
+    // furni
+    // ------------------------------------------------------------------------
+    "furni.teleport.relink.current": "şu anda bağlı",
+    "furni.teleport.relink.failed": "Bu ışınlayıcılar bağlanamadı.",
+    "furni.teleport.relink.info": "Bunun hangi ışınlayıcıya çıkacağını seç. İkisi de eski eşini kaybeder.",
+    "furni.teleport.relink.none": "Bu odada başka ışınlayıcın yok.",
+    "furni.teleport.relink.title": "Işınlayıcıyı bağla",
+
+    // ------------------------------------------------------------------------
     // furniture
     // ------------------------------------------------------------------------
     "furniture.recolor.apply": "Uygula",
@@ -543,6 +555,7 @@
     "generic.previous": "Önceki",
     "generic.refresh": "Yenile",
     "generic.retry": "Tekrar dene",
+    "generic.save": "Kaydet",
     "generic.standard": "Standart",
 
     // ------------------------------------------------------------------------
@@ -879,6 +892,7 @@
     "housekeeping.hotel.wordfilter.replacement": "Yerine geçecek metin",
     "housekeeping.hotel.wordfilter.search": "Kelime veya karşılık ara",
     "housekeeping.hotel.wordfilter.word": "Filtrelenecek kelime",
+    "housekeeping.list.column.duration": "Süre",
     "housekeeping.list.column.enter": "Giriş",
     "housekeeping.list.column.expires": "Bitiş",
     "housekeeping.list.column.id": "Id",
@@ -887,33 +901,46 @@
     "housekeeping.list.column.level": "Seviye",
     "housekeeping.list.column.max": "Maks",
     "housekeeping.list.column.message": "Mesaj",
+    "housekeeping.list.column.messages": "Mesajlar",
     "housekeeping.list.column.mute_minutes": "Susturma (dk)",
     "housekeeping.list.column.name": "Ad",
+    "housekeeping.list.column.no": "Önerilmedi",
     "housekeeping.list.column.owner": "Sahibi",
     "housekeeping.list.column.probation_until": "Gözetim bitişi",
     "housekeeping.list.column.rank": "Rütbe",
     "housekeeping.list.column.reason": "Sebep",
+    "housekeeping.list.column.recommended": "Önerildi",
+    "housekeeping.list.column.role": "Rol",
     "housekeeping.list.column.room": "Oda",
     "housekeeping.list.column.room_id": "Oda id",
     "housekeeping.list.column.since": "Çevrimiçi olma zamanı",
     "housekeeping.list.column.staff": "Personel",
     "housekeeping.list.column.state": "Erişim",
     "housekeeping.list.column.time": "Zaman",
+    "housekeeping.list.column.tours": "Oturumlar",
     "housekeeping.list.column.trade_locked_until": "Takas kilidi bitişi",
     "housekeeping.list.column.type": "Tür",
     "housekeeping.list.column.user": "Kullanıcı",
     "housekeeping.list.column.users": "Kullanıcılar",
+    "housekeeping.list.column.yes": "Önerildi",
     "housekeeping.list.empty": "Gösterilecek bir şey yok.",
     "housekeeping.list.failed": "Liste yüklenemedi.",
+    "housekeeping.list.hotel.guide_tours": "Rehberler",
     "housekeeping.list.hotel.online": "Şu an çevrimiçi",
     "housekeeping.list.hotel.rooms": "Kullanılan odalar",
     "housekeeping.list.room.chatlog": "Sohbet",
     "housekeeping.list.room.visits": "Ziyaretçiler",
     "housekeeping.list.user.chatlog": "Sohbet",
     "housekeeping.list.user.clones": "Aynı IP",
+    "housekeeping.list.user.guide_tours": "Rehber oturumları",
     "housekeeping.list.user.names": "Eski adlar",
     "housekeeping.list.user.sanctions": "Yaptırımlar",
     "housekeeping.list.user.visits": "Ziyaret edilen odalar",
+    "housekeeping.list.value.recommended.no": "Hayır",
+    "housekeeping.list.value.recommended.unknown": "Yanıt yok",
+    "housekeeping.list.value.recommended.yes": "Evet",
+    "housekeeping.list.value.role.helper": "Rehber",
+    "housekeeping.list.value.role.newcomer": "Yardım istedi",
     "housekeeping.live.banned": "Odadan yasaklandı.",
     "housekeeping.live.kicked": "Odadan atıldı.",
     "housekeeping.live.muted": "Odada susturuldu.",
@@ -1210,9 +1237,12 @@
     "infostand.button.label_settings": "Ayarlar",
     "infostand.button.pass_hand_item": "Eldeki eşyayı ver",
     "infostand.button.recolor": "Yeniden renklendir",
+    "infostand.button.relink_teleport": "Işınlayıcıyı bağla",
     "infostand.button.remove_landscape": "Manzarayı Kaldır",
+    "infostand.button.rename_pet": "Yeniden adlandır",
     "infostand.button.replenish_respect": "Daha fazla saygı satın al",
     "infostand.button.wired_inspect": "İncele",
+    "infostand.collectibles.title": "Koleksiyon parçaları",
     "infostand.copy.tooltip": "Kopyalamak için tıkla",
     "infostand.custom_values.unsaved": "Henüz kaydedilmedi: değişikliği korumak için Kaydet'e bas.",
     "infostand.plant.dead": "Bitkin öldü",
@@ -1277,12 +1307,34 @@
     "inventory.furni.tab.furni": "Mobi",
     "inventory.furni.trading.is_not_tradable": "Takas edilemez",
     "inventory.furni.trading.is_tradable": "%amount% adet takas edilebilir",
+    "inventory.furni_by_room.empty.desc": "Tüm eşyaların envanterinde.",
+    "inventory.furni_by_room.empty.title": "Odalarda eşya yok",
+    "inventory.furni_by_room.error.disabled": "Şu anda bir odadan eşya toplanamıyor.",
+    "inventory.furni_by_room.error.failed": "Eşyaların o odadan toplanamadı.",
+    "inventory.furni_by_room.error.nothing": "Eşyalarının hiçbiri artık o odada değil.",
+    "inventory.furni_by_room.pickup": "Topla",
+    "inventory.furni_by_room.title": "Odaya göre eşyalar",
+    "inventory.furni_by_room.visit": "Ziyaret et",
     "inventory.marketplace.confirm_offer.info.emeralds": "%furniname% öğesini satıyorsun. Biri bu teklifi satın alırsa alacağın tutar: %price% Zümrüt.",
     "inventory.marketplace.confirm_offer.info.multiple": "%count% x %furniname% öğesini tanesi %price% krediden satmak istiyor musun?",
     "inventory.marketplace.currency.emeralds": "Zümrüt",
     "inventory.marketplace.make_offer.copy_suggested_price": "Önerilen fiyatı kopyala",
     "inventory.marketplace.make_offer.lowest_price": "Şu anki en düşük fiyat: %price% kredi",
     "inventory.marketplace.make_offer.suggested_price": "Önerilen fiyat: %price% kredi",
+    "inventory.pets.locations.back": "Envantere dön",
+    "inventory.pets.locations.filter": "Oda",
+    "inventory.pets.locations.filter.all": "Tüm odalar",
+    "inventory.pets.locations.go": "Evcil hayvana git",
+    "inventory.pets.locations.here": "Bu odada",
+    "inventory.pets.locations.none": "Evcil hayvanlarının hiçbiri bir odada değil.",
+    "inventory.pets.locations.show": "Odalardaki evcil hayvanlar (%count%)",
+    "inventory.pets.locations.title": "Odalardaki evcil hayvanlar",
+    "inventory.pets.retire.confirm": "%name% emekliye ayrılsın mı? Evcil hayvan temelli gider.",
+    "inventory.pets.retire.error.credits": "Bu evcil hayvanı emekliye ayırmak için yeterli kredin yok.",
+    "inventory.pets.retire.error.disabled": "Şu anda evcil hayvanlar emekliye ayrılamıyor.",
+    "inventory.pets.retire.error.failed": "Evcil hayvan emekliye ayrılamadı. Lütfen tekrar dene.",
+    "inventory.pets.retire.error.not_yours": "Yalnızca envanterindeki bir evcil hayvan emekliye ayrılabilir.",
+    "inventory.pets.retire.title": "Evcil hayvanı emekli et",
     "inventory.prefixes.activate": "Etkinleştir",
     "inventory.prefixes.active": "Etkin",
     "inventory.prefixes.deactivate": "Devre dışı bırak",
@@ -1344,6 +1396,21 @@
     "login.remember_me": "Beni hatırla",
     "login.title": "Giriş yap",
     "login.username": "Habbo adın ne?",
+
+    // ------------------------------------------------------------------------
+    // marketplace
+    // ------------------------------------------------------------------------
+    "marketplace.private.buy.error.credits": "Bunu satın almak için yeterli kredin yok.",
+    "marketplace.private.buy.error.gone": "Bu teklif artık mevcut değil.",
+    "marketplace.private.error.disabled": "Şu anda özel teklifler yapılamıyor.",
+    "marketplace.private.error.failed": "Teklif oluşturulamadı. Lütfen tekrar dene.",
+    "marketplace.private.error.no_user": "Bu ada sahip bir oyuncu yok.",
+    "marketplace.private.error.not_allowed": "Özel teklifi yalnızca arkadaşlarından birine yapabilirsin.",
+    "marketplace.private.error.not_sellable": "Bu eşya pazarda satılamaz.",
+    "marketplace.private.error.price": "Bu fiyata izin verilmiyor.",
+    "marketplace.private.time.hours": "%hours% saat kaldı",
+    "marketplace.private.time.minutes": "%minutes% dakika kaldı",
+    "marketplace.private.title": "Özel teklifler",
 
     // ------------------------------------------------------------------------
     // memenu
@@ -1414,6 +1481,7 @@
     // messenger
     // ------------------------------------------------------------------------
     "messenger.habbicon.failed": "Habicon gönderilemedi. Lütfen tekrar dene.",
+    "messenger.invite.failed": "Oda davetin şu kişilere ulaşmadı: %names%. Çevrimdışılar veya davet kabul etmiyorlar.",
     "messenger.typing": "%FRIEND_NAME% yazıyor...",
 
     // ------------------------------------------------------------------------
@@ -1429,6 +1497,19 @@
     "modtools.native.refresh": "Yenile",
     "modtools.native.roomid": "Oda ID'si: %id%",
     "modtools.window.no.room": "Önce bir odaya gir",
+
+    // ------------------------------------------------------------------------
+    // namechange
+    // ------------------------------------------------------------------------
+    "namechange.paid.button": "Adı değiştir (%price% kredi)",
+    "namechange.paid.confirm": "Adını değiştirmek istiyor musun? Yeni adı sonra seçeceksin.",
+    "namechange.paid.cooldown": "%days% gün sonra adı değiştir",
+    "namechange.paid.error.allowed": "Adını zaten değiştirebilirsin.",
+    "namechange.paid.error.cooldown": "Adını kısa süre önce değiştirdin. Lütfen biraz daha bekle.",
+    "namechange.paid.error.credits": "Ad değişikliği için yeterli kredin yok.",
+    "namechange.paid.error.disabled": "Şu anda ad değişikliği satın alınamıyor.",
+    "namechange.paid.error.failed": "Ad değişikliği satın alınamadı. Kredilerin alınmadı.",
+    "namechange.paid.title": "Adı değiştir",
 
     // ------------------------------------------------------------------------
     // navigator
@@ -1476,6 +1557,8 @@
     "navigator.flatcategory.global.TRADING": "Takas",
     "navigator.flatcategory.global.nft_all_rooms": "NFT Odaları",
     "navigator.forward": "İleri",
+    "navigator.friendsonly.text": "Bu odaya yalnızca oda sahibinin arkadaşları girebilir.",
+    "navigator.friendsonly.title": "Sadece arkadaşlar",
     "navigator.lifted.title": "Öne çıkan odalar",
     "navigator.more.rooms": "Daha fazla oda",
     "navigator.resize": "Navigatörü yeniden boyutlandır",
@@ -1496,7 +1579,9 @@
     "navigator.roomsettings.moderation": "Moderasyon",
     "navigator.roomsettings.remove_floor": "Zemini Kaldır",
     "navigator.roomsettings.remove_wallpaper": "Duvar Kağıdını Kaldır",
+    "navigator.roomsettings.rights.not_in_room": "Hak vermek veya almak için bu odaya gir.",
     "navigator.roomsettings.trade_settings": "Takas",
+    "navigator.roomsettings.unban.not_in_room": "Birinin yasağını kaldırmak için bu odaya gir.",
     "navigator.viewmode.list": "Odaları liste olarak göster",
     "navigator.viewmode.tiles": "Odaları kutucuk olarak göster",
 
@@ -1636,6 +1721,10 @@
     "notification.hotel.event.roomLabel": "Oda adı:",
     "notification.hotel.event.title": "Otel etkinliği!",
     "notification.resume": "Devam et",
+    "notification.room.create.unacceptable_description.message": "Oda açıklaması izin verilmeyen kelimeler içeriyor.",
+    "notification.room.create.unacceptable_description.title": "Oda oluşturulmadı",
+    "notification.room.create.unacceptable_name.message": "Oda adı izin verilmeyen kelimeler içeriyor.",
+    "notification.room.create.unacceptable_name.title": "Oda oluşturulmadı",
     "notification.stop": "Durdur",
     "notification.wired.copied_api_key": "API anahtarı panoya kopyalandı",
 
@@ -2105,6 +2194,7 @@
     "octane.handheld.buildtools.rotate.left": "Sola döndür",
     "octane.handheld.buildtools.rotate.right": "Sağa döndür",
     "octane.handheld.buildtools.title": "İnşa araçları",
+    "octane.handheld.calendar.open": "Aç",
     "octane.handheld.camera.clear": "Hepsini kaldır",
     "octane.handheld.camera.effects": "Efektler",
     "octane.handheld.camera.effects.hint": "Fotoğrafa eklemek için bir efekte dokun.",
@@ -2585,6 +2675,7 @@
     "octane.inventory.pet_rarity": "Evcil hayvan nadirliği",
     "octane.inventory.pet_type": "Evcil hayvan türü",
     "octane.inventory.search_inventory": "Envanterde ara",
+    "octane.inventory.sort": "Sırala",
     "octane.inventory.you_can_keep_adding_items_to": "Bu %trade_type_lower% işlemini birkaç kez çalıştırmak için ürün eklemeye devam edebilirsin (en fazla %auto_multiplier_max%x)",
 
     // ------------------------------------------------------------------------
@@ -2667,6 +2758,11 @@
     "octane.mod_tools.you_need_to_select_the_topic": "Önce konuyu seçmelisin.",
 
     // ------------------------------------------------------------------------
+    // octane.name_change
+    // ------------------------------------------------------------------------
+    "octane.name_change.preview.message": "Merhaba!",
+
+    // ------------------------------------------------------------------------
     // octane.notification_center
     // ------------------------------------------------------------------------
     "octane.notification_center.copied": "Kopyalandı!",
@@ -2698,6 +2794,8 @@
     "octane.quests.task_id_copied_to_the_clipboard": "Görev kimliği panoya kopyalandı",
     "octane.quests.the_badge_code": "Rozet kodu",
     "octane.quests.the_furni_name_items_base_item": "Mobi adı (items_base.item_name)",
+    "octane.quests.the_habbicon_id": "Habbicon kimliği",
+    "octane.quests.the_pet_figure": "<type> <race> <colour> [ad], örn. 15 2 FFFFFF At",
     "octane.quests.track_id_copied_to_the_clipboard": "Ödül yolu kimliği panoya kopyalandı",
     "octane.quests.up_to_reward_track_id_max": "En fazla %reward_track_id_max_length% karakter",
     "octane.quests.up_to_reward_track_max_levels": "En fazla %reward_track_max_levels% seviye",
@@ -2708,6 +2806,7 @@
     // ------------------------------------------------------------------------
     "octane.reconnect.back_to_hotel": "Otele Dön",
     "octane.reconnect.connection_lost": "Bağlantı koptu",
+    "octane.reconnect.disconnected": "Bağlantı kesildi",
     "octane.reconnect.hotel_is_closed": "Otel kapalı!",
     "octane.reconnect.idle_disconnection": "Hareketsizlik nedeniyle bağlantı kesildi!",
     "octane.reconnect.incorrect_password": "Yanlış şifre!",
@@ -2744,6 +2843,7 @@
     "octane.room.close": "Kapat",
     "octane.room.complete_this_set_to_unlock_the": "Ödülün kilidini açmak için bu seti tamamla.",
     "octane.room.edit_profile_background": "Profil arka planını düzenle",
+    "octane.room.furni_area_menu": "Buradaki eşyalar",
     "octane.room.inspect": "İncele",
     "octane.room.no_configured_video_id": "Ayarlanmış video kimliği yok",
     "octane.room.not_owned": "Sahip değilsin",
@@ -3137,6 +3237,13 @@
     "octane.wired_tools.wired_usage": "Wired kullanımı",
 
     // ------------------------------------------------------------------------
+    // pet
+    // ------------------------------------------------------------------------
+    "pet.rename.error.not_yours": "Yalnızca kendi evcil hayvanlarını yeniden adlandırabilirsin.",
+    "pet.rename.new.name": "Yeni bir ad seç:",
+    "pet.rename.title": "Evcil hayvanı yeniden adlandır",
+
+    // ------------------------------------------------------------------------
     // phone
     // ------------------------------------------------------------------------
     "phone.number.never.again.confirm.text": "Bu teklifi kalıcı olarak atlamak istiyor musun?",
@@ -3302,6 +3409,7 @@
     // ------------------------------------------------------------------------
     // recycler
     // ------------------------------------------------------------------------
+    "recycler.broken": "Geri dönüşüm makinesi şu anda çalışmıyor.",
     "recycler.info.failed": "Geri dönüşüm başarısız oldu. Mobilerin hâlâ geri dönüştürücüde.",
 
     // ------------------------------------------------------------------------
@@ -3528,11 +3636,14 @@
     // ------------------------------------------------------------------------
     // soundboard
     // ------------------------------------------------------------------------
+    "soundboard.activity.empty": "Henüz ses çalınmadı",
+    "soundboard.activity.replay": "%sound% sesini tekrar çal",
     "soundboard.categories": "Ses kategorileri",
     "soundboard.category.all": "Tümü",
     "soundboard.category.favorites": "Favoriler",
     "soundboard.category.recent": "Son kullanılanlar",
     "soundboard.cooldown": "Sonraki ses için bekle",
+    "soundboard.cooldown.seconds": "%seconds%sn bekle",
     "soundboard.empty": "Kullanılabilir ses yok",
     "soundboard.error.audio": "Ses çalınamadı.",
     "soundboard.error.cooldown": "Başka bir ses çalmadan önce %seconds% saniye bekle.",
@@ -3546,9 +3657,12 @@
     "soundboard.notice.mode.everyone": "Artık bu odada herkes Soundboard'u kullanabilir.",
     "soundboard.notice.mode.off": "Soundboard bu odada kapatıldı.",
     "soundboard.notice.mode.rights": "Artık bu odada Soundboard'u yalnızca hak sahipleri kullanabilir.",
+    "soundboard.pad.held": "%time% basılı tutuldu",
     "soundboard.pagination.next": "Sonraki sayfa",
     "soundboard.pagination.page": "Sayfa %page%",
     "soundboard.pagination.previous": "Önceki sayfa",
+    "soundboard.preview": "Önizleme",
+    "soundboard.preview.sound": "%sound% önizlemesi",
     "soundboard.room.allow": "Bu odada Soundboard kullanımına izin ver",
     "soundboard.room.mode.everyone": "Odadaki herkes",
     "soundboard.room.mode.off": "Kapalı",
@@ -3558,7 +3672,17 @@
     "soundboard.search": "Ses ara",
     "soundboard.silenced.count": "%count% susturuldu",
     "soundboard.silenced.restore": "Tümünün sesini aç",
+    "soundboard.silenced.title": "Sessize alınan oyuncular",
+    "soundboard.silenced.unmute": "%user% seslerini aç",
+    "soundboard.silenced.unmute.short": "Sesi aç",
+    "soundboard.stop": "Tüm sesleri durdur",
+    "soundboard.tab.activity": "Etkinlik",
+    "soundboard.tab.pads": "Pedlar",
+    "soundboard.tab.room": "Oda",
     "soundboard.title": "Soundboard",
+    "soundboard.volume": "Ses düzeyi",
+    "soundboard.volume.mute": "Sessize al",
+    "soundboard.volume.unmute": "Sesi aç",
 
     // ------------------------------------------------------------------------
     // talent
@@ -3718,8 +3842,10 @@
     "widget.chat.fontsize": "Metin boyutu",
     "widget.chooser.btn.pickall": "seçilenleri topla!",
     "widget.chooser.checkall": "Mobileri seç",
+    "widget.color.hex": "Hex renk",
     "widget.custom.height.move_down": "Aşağı taşı",
     "widget.custom.height.move_up": "Yukarı taşı",
+    "widget.dimmer.keep_lights": "Eşya ışıklarını değiştirme",
     "widget.furni.placeholder.message": "Çok yakında!",
     "widget.furni.placeholder.title": "Bu özellik henüz kullanılamıyor!",
     "widget.furni.vimeo_viewer.title": "Vimeo Ekranı",
@@ -4095,6 +4221,11 @@
     "wiredfurni.params.link_speaker.speak_for": "Şunun için konuş:",
     "wiredfurni.params.menu": "Menü",
     "wiredfurni.params.message_editor.add_placeholder": "Yer tutucu ekle",
+    "wiredfurni.params.message_editor.align": "Hizala",
+    "wiredfurni.params.message_editor.color.tooltip": "Metin rengi",
+    "wiredfurni.params.message_editor.open.tooltip": "Mesaj düzenleyiciyi aç",
+    "wiredfurni.params.message_editor.preview.title": "Önizleme:",
+    "wiredfurni.params.message_editor.title": "Mesaj düzenleyici",
     "wiredfurni.params.motto_contains": "Slogan şunu içerir",
     "wiredfurni.params.move_as_group.mode.0": "Bir yönde bir kare",
     "wiredfurni.params.move_as_group.mode.1": "X / Y kaydırmasıyla",
@@ -4671,6 +4802,7 @@
     "wiredmenu.variable_management_detail.info.room_id": "Oda ID'si: %id%",
     "wiredmenu.variable_management_detail.info.room_name": "Oda #%id%",
     "wiredmenu.variable_management_detail.info.user_id": "Kullanıcı ID'si: %id%",
+    "wiredmenu.variable_management_detail.notification.modification_failed": "Değişken değiştirilemedi",
     "wiredmenu.variable_management_detail.title": "Kullanıcı Değişkenlerini Yönet",
     "wiredmenu.variable_management_detail.title.context": "Bağlam Değişkenlerini Yönet",
     "wiredmenu.variable_management_detail.title.furni": "Mobi Değişkenlerini Yönet",
@@ -4693,6 +4825,7 @@
     "wiredmenu.variable_overview.context_notice": "Bağlam değişkenleri yalnızca geçerli wired yürütmesi sırasında yaşar. Bu sekme tanımlarını, metin eşlemelerini ve yürütme kapsamlı yeteneklerini gösterir, ancak çalışan bir yığından canlı değerleri göstermez.",
     "wiredmenu.variable_overview.delete_all.desc": "Bu değişkeni temizlemek istediğinden emin misin? Bu değişkeni taşıyan tüm kullanıcılar/mobiler onu kaybeder. Bu işlem geri alınamaz",
     "wiredmenu.variable_overview.delete_all.title": "Bu değişkeni temizle",
+    "wiredmenu.variable_overview.delete_all.tooltip": "Bu değişkeni temizle",
     "wiredmenu.variable_overview.element.context": "Bağlam",
     "wiredmenu.variable_overview.element.furni": "Mobi",
     "wiredmenu.variable_overview.element.global": "Genel",

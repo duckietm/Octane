@@ -182,12 +182,6 @@ export const formatMonitorHistoryOccurrence = (occurredAtSeconds: number): strin
     return new Date(occurredAtSeconds * 1000).toLocaleString('en-GB');
 };
 
-export const formatVariableTimestamp = (timestamp: number): string => {
-    if (!timestamp || timestamp <= 0) return '/';
-
-    return new Date(timestamp * 1000).toLocaleString('en-GB');
-};
-
 export const formatMonitorSource = (sourceLabel: string, sourceId: number): string => {
     const normalizedLabel = (sourceLabel || '').trim();
 
@@ -283,3 +277,10 @@ export const parseWiredVariableValue = (raw: string): number => {
 
     return Number.isNaN(parsed) ? Number.NaN : clampWiredVariableValue(parsed);
 };
+
+/** The note above the context variables (desktop and phone Variables tab). */
+export const contextVariablesNote = () =>
+    localizeWithFallback(
+        'wiredmenu.variable_overview.context_note',
+        'Context variables live only during the current wired execution. This tab shows their definitions, text mappings and execution-scoped capabilities, but not live values from a running stack.'
+    );

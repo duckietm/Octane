@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Hint, Tooltip } from './Tooltip';
+import { Hint } from './Tooltip';
 
 describe('Tooltip', () => {
     beforeEach(() => vi.useFakeTimers());
@@ -12,9 +12,9 @@ describe('Tooltip', () => {
 
     it('shows the skinned bubble after the delay and hides it when the pointer leaves', () => {
         render(
-            <Tooltip content="Open the navigator" delay={250}>
+            <Hint content="Open the navigator" delay={250}>
                 <button type="button">Navigator</button>
-            </Tooltip>
+            </Hint>
         );
 
         fireEvent.mouseEnter(screen.getByRole('button', { name: 'Navigator' }));
@@ -38,9 +38,9 @@ describe('Tooltip', () => {
 
     it('opens on keyboard focus without waiting when the delay is 0', () => {
         render(
-            <Tooltip content="Hint" delay={0}>
+            <Hint content="Hint" delay={0}>
                 <button type="button">Target</button>
-            </Tooltip>
+            </Hint>
         );
 
         fireEvent.focus(screen.getByRole('button', { name: 'Target' }));
@@ -52,18 +52,18 @@ describe('Tooltip', () => {
 
     it('never opens while disabled or without content', () => {
         const { rerender } = render(
-            <Tooltip content="Hint" delay={0} disabled>
+            <Hint content="Hint" delay={0} disabled>
                 <button type="button">Target</button>
-            </Tooltip>
+            </Hint>
         );
 
         fireEvent.mouseEnter(screen.getByRole('button', { name: 'Target' }));
         expect(screen.queryByRole('tooltip')).toBeNull();
 
         rerender(
-            <Tooltip content={null} delay={0}>
+            <Hint content={null} delay={0}>
                 <button type="button">Target</button>
-            </Tooltip>
+            </Hint>
         );
 
         fireEvent.mouseEnter(screen.getByRole('button', { name: 'Target' }));
@@ -72,9 +72,9 @@ describe('Tooltip', () => {
 
     it('keeps an explicit placement on its side', () => {
         const { rerender } = render(
-            <Tooltip content="Hint" delay={0} placement="below">
+            <Hint content="Hint" delay={0} placement="below">
                 <button type="button">Target</button>
-            </Tooltip>
+            </Hint>
         );
 
         fireEvent.focus(screen.getByRole('button', { name: 'Target' }));
@@ -82,25 +82,13 @@ describe('Tooltip', () => {
 
         fireEvent.blur(screen.getByRole('button', { name: 'Target' }));
         rerender(
-            <Tooltip content="Hint" delay={0} placement="above">
+            <Hint content="Hint" delay={0} placement="above">
                 <button type="button">Target</button>
-            </Tooltip>
+            </Hint>
         );
 
         fireEvent.focus(screen.getByRole('button', { name: 'Target' }));
         expect(screen.getByRole('tooltip').getAttribute('data-side')).toBe('top');
-    });
-
-    it('keeps a block anchor full width so wrapped buttons do not shrink', () => {
-        const { container } = render(
-            <Tooltip block content="Hint">
-                <button type="button">Target</button>
-            </Tooltip>
-        );
-
-        const anchor = container.firstElementChild as HTMLElement;
-        expect(anchor.tagName).toBe('DIV');
-        expect(anchor.classList.contains('flex-col')).toBe(true);
     });
 
     it('Hint shows the bubble on the control itself, adds no wrapper and keeps the control handlers', () => {

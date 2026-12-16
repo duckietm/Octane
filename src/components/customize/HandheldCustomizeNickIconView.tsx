@@ -296,7 +296,7 @@ export const HandheldCustomizeNickIconView: FC<HandheldCustomizeNickIconViewProp
                                         </div>
                                         <div className="octane-handheld-customize__field">
                                             <BaseButton className="octane-handheld-customize__emoji" onClick={() => onEmojiOpen(true)}>
-                                                {custom.icon || 'Emoji'}
+                                                {custom.icon || localizeWithFallback('widgets.chatinput.emoji', 'Emoji')}
                                             </BaseButton>
                                             {!!custom.icon && (
                                                 <BaseButton className="octane-handheld-rx__chip is-tool" onClick={() => onCustomIcon('')}>
@@ -471,7 +471,7 @@ export const HandheldCustomizeNickIconView: FC<HandheldCustomizeNickIconViewProp
                 <HandheldCenterCard
                     className="octane-handheld-customize-emoji"
                     testId="handheld-customize-emoji"
-                    title="Emoji"
+                    title={localizeWithFallback('widgets.chatinput.emoji', 'Emoji')}
                     onClose={() => onEmojiOpen(false)}
                 >
                     <LazyEmojiPicker

@@ -1,5 +1,5 @@
 import { CatalogPageMessageOfferData, SelectClubGiftComposer } from '@octane/renderer';
-import { FC, useCallback, useMemo, useState } from 'react';
+import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../../../../api';
 import { NativeTextTree } from '../../../../../../common/native-text/NativeTextTree';
 import { useClubGifts, usePurse } from '../../../../../../hooks';
@@ -8,7 +8,8 @@ import { ClubGiftConfirmView } from './ClubGiftConfirmView';
 import { ClubGiftText, getGiftRequirementText, getPastClubDaysText } from './clubGifts.helpers';
 import { VipGiftItem } from './VipGiftItemView';
 
-let isSelectingGift = false;
+/** How long a gift pick waits for the server's fresh gift info before another pick is allowed. */
+export const CLUB_GIFT_SELECT_TIMEOUT_MS = 5_000;
 
 const localizeClubGiftText = (text: ClubGiftText | null): string => {
     if (!text) return '';
@@ -29,6 +30,22 @@ export const CatalogLayoutVipGiftsView: FC<CatalogLayoutProps> = (props) => {
     const { purse = null } = usePurse('purse');
     const { data: clubGifts = null } = useClubGifts();
     const [pendingGift, setPendingGift] = useState<CatalogPageMessageOfferData | null>(null);
+    // One pick at a time, per window: the server's answer (new gift info) releases it, the timeout covers a lost one.
+    const selectingRef = useRef(false);
+    const selectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    const releaseSelect = useCallback(() => {
+        if (selectTimeoutRef.current) clearTimeout(selectTimeoutRef.current);
+
+        selectTimeoutRef.current = null;
+        selectingRef.current = false;
+    }, []);
+
+    useEffect(() => {
+        if (clubGifts) releaseSelect();
+    }, [clubGifts, releaseSelect]);
+
+    useEffect(() => releaseSelect, [releaseSelect]);
 
     const giftsAvailable = useCallback(() => {
         if (!clubGifts) return '';
@@ -55,16 +72,16 @@ export const CatalogLayoutVipGiftsView: FC<CatalogLayoutProps> = (props) => {
 
         setPendingGift(null);
 
-        if (!gift || isSelectingGift) return;
+        if (!gift || selectingRef.current) return;
 
-        isSelectingGift = true;
+        selectingRef.current = true;
 
         // The server answers with a fresh ClubGiftInfoEvent, which useClubGifts picks up: the number of gifts
         // left comes from the server, not from a local count.
         SendMessageComposer(new SelectClubGiftComposer(gift.localizationId));
 
-        setTimeout(() => (isSelectingGift = false), 5000);
-    }, [pendingGift]);
+        selectTimeoutRef.current = setTimeout(releaseSelect, CLUB_GIFT_SELECT_TIMEOUT_MS);
+    }, [pendingGift, releaseSelect]);
 
     const sortGifts = useMemo(() => {
         if (!clubGifts) return [];

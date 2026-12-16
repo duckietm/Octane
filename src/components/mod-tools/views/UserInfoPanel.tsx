@@ -25,6 +25,10 @@ const rectOf = (node: NativeNode) => ({
     height: nativeNumber(node, 'height')
 });
 const SHADE = 0xa2d6ea;
+/** AIR's width of the panel's buttons. */
+const BUTTON_WIDTH = 80;
+/** A button label needs this much more than its own width: centred with 5px on both sides. */
+const BUTTON_LABEL_ROOM = 10;
 
 // Classic UserInfoCtrl (og) time format: seconds below two minutes, minutes below two hours, hours below two days, days below two years, then years.
 const formatTime = (seconds: number): string => {
@@ -47,6 +51,11 @@ export interface UserInfoPanelProps {
     onOpenRecords: (kind: UserRecordKind, userName: string) => void;
     /** Phone: the panel is the whole page (the user info window) and names it after the user. */
     handheldPageTitle?: boolean;
+    /**
+     * The user info window lets the panel grow: its buttons become as wide as their (translated) labels need and the panel reports how much wider it
+     * got, so the window grows with it. Without it (the issue handler's fixed panels) the buttons keep AIR's 80px.
+     */
+    onExtraWidth?: (extra: number) => void;
 }
 
 // Classic v75 UserInfoCtrl (og): the user_info border with its fields and buttons. It is the content of the user info window (X5) and of the caller / reported panels of the issue handler: GetModeratorUserInfo(userId) goes out when the window opens, the fields stay hidden behind "Loading..."
@@ -60,7 +69,8 @@ export const UserInfoPanel: FC<UserInfoPanelProps> = ({
     onOpenModAction,
     onOpenRoomVisits,
     onOpenRecords,
-    handheldPageTitle = false
+    handheldPageTitle = false,
+    onExtraWidth
 }) => {
     const isHandheld = useIsHandheld();
     const frame = useMemo(() => parseNativeLayout(userInfoXml), []);
@@ -106,8 +116,19 @@ export const UserInfoPanel: FC<UserInfoPanelProps> = ({
         if (parser?.data?.userId === userId) setData(parser.data);
     });
 
-    const box = rectOf(frame);
-    const fieldsAt = rectOf(fields);
+    const [labelWidths, setLabelWidths] = useState<Record<string, number>>({});
+    const measure = (key: string) => (width: number) => setLabelWidths((current) => (current[key] === width ? current : { ...current, [key]: width }));
+    const grows = !!onExtraWidth;
+    const buttonWidth = grows ? Math.max(BUTTON_WIDTH, Math.max(0, ...Object.values(labelWidths)) + BUTTON_LABEL_ROOM) : BUTTON_WIDTH;
+    const extra = buttonWidth - BUTTON_WIDTH;
+    const onExtraWidthRef = useRef(onExtraWidth);
+
+    onExtraWidthRef.current = onExtraWidth;
+
+    useEffect(() => onExtraWidthRef.current?.(extra), [extra]);
+
+    const box = { ...rectOf(frame), width: rectOf(frame).width + extra };
+    const fieldsAt = { ...rectOf(fields), width: rectOf(fields).width + extra };
     const text = (node: NativeNode) => nativeCaption(node);
     const button = (name: string) => rectOf(findNativeNode(buttons, name));
     const caption = (name: string) => text(findNativeNode(fields, name));
@@ -305,7 +326,7 @@ export const UserInfoPanel: FC<UserInfoPanelProps> = ({
                                 position: 'absolute',
                                 left: rectOf(buttons).x,
                                 top: rectOf(buttons).y,
-                                width: rectOf(buttons).width,
+                                width: buttonWidth,
                                 height: rectOf(buttons).height
                             }}
                         >
@@ -313,52 +334,58 @@ export const UserInfoPanel: FC<UserInfoPanelProps> = ({
                                 enabled={settings.chatlogsPermission}
                                 height={21}
                                 label={text(findNativeNode(buttons, 'chatlog_but'))}
-                                width={80}
+                                width={buttonWidth}
                                 x={button('chatlog_but').x}
                                 y={button('chatlog_but').y}
+                                onLabelWidth={grows ? measure('chatlog_but') : undefined}
                                 onClick={onOpenChatlog}
                             />
                             <Native0Button
                                 enabled={canMessage}
                                 height={21}
                                 label={text(findNativeNode(buttons, 'message_but'))}
-                                width={80}
+                                width={buttonWidth}
                                 x={button('message_but').x}
                                 y={button('message_but').y}
+                                onLabelWidth={grows ? measure('message_but') : undefined}
                                 onClick={() => onOpenSendMessage(data.userName)}
                             />
                             <Native0Button
                                 height={21}
                                 label={text(findNativeNode(buttons, 'roomvisits_but'))}
-                                width={80}
+                                width={buttonWidth}
                                 x={button('roomvisits_but').x}
                                 y={button('roomvisits_but').y}
+                                onLabelWidth={grows ? measure('roomvisits_but') : undefined}
                                 onClick={onOpenRoomVisits}
                             />
                             <Native0Button
                                 enabled={!!habboInfoToolUrl || canOpenHousekeepingUser}
                                 height={21}
                                 label={text(findNativeNode(buttons, 'habboinfotool_but'))}
-                                width={80}
+                                width={buttonWidth}
                                 x={button('habboinfotool_but').x}
                                 y={button('habboinfotool_but').y}
+                                onLabelWidth={grows ? measure('habboinfotool_but') : undefined}
                                 onClick={openHabboInfo}
                             />
                             <Native0Button
                                 enabled={canModAction}
                                 height={21}
                                 label={text(findNativeNode(buttons, 'modaction_but'))}
-                                width={80}
+                                width={buttonWidth}
                                 x={button('modaction_but').x}
                                 y={button('modaction_but').y}
+                                onLabelWidth={grows ? measure('modaction_but') : undefined}
                                 onClick={() => onOpenModAction(data.userName)}
                             />
                             <Native0Button
                                 height={21}
                                 label={localizeWithFallback('modtools.native.refresh', 'Refresh')}
-                                width={80}
+                                width={buttonWidth}
                                 x={button('modaction_but').x}
                                 y={button('modaction_but').y + 22}
+                                onLabelWidth={grows ? measure('refresh') : undefined}
                                 onClick={refresh}
                             />
                         </div>

@@ -1,5 +1,5 @@
 import { FlatCreatedEvent, NavigatorSearchComposer, NavigatorSearchEvent, NavigatorSearchResultSet, RoomSettingsSavedEvent } from '@octane/renderer';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';
 import { useNavigatorUiStore } from './navigatorUiStore';
@@ -10,11 +10,17 @@ const MY_ROOMS_TAB_CODE = 'myworld_view';
 const SERVER_MAX_QUERY_LENGTH = 64;
 
 /**
+ * The tab a reply comes back under: the server answers "query" ("Show more" under a text search) and "groups" as the
+ * hotel tab, so those replies were dropped and the expanded list never showed.
+ */
+const replyCodeOf = (tabCode: string): string => (tabCode === 'query' || tabCode === 'groups' ? 'hotel_view' : tabCode);
+
+/**
  * Whether a search reply answers the search on screen: same tab and same filter. Only the tab was compared, so while
  * typing a reply for an older filter (or a poll sent before the change) could replace the newer results.
  */
 export const isReplyForSearch = (code: string, data: string, tabCode: string, filter: string): boolean => {
-    if (!tabCode || code !== tabCode) return false;
+    if (!tabCode || code !== replyCodeOf(tabCode)) return false;
 
     const expected = (filter ?? '').slice(0, SERVER_MAX_QUERY_LENGTH);
 
@@ -31,17 +37,21 @@ export const useNavigatorSearch = () => {
     const [searchResult, setSearchResult] = useState<NavigatorSearchResultSet | null>(null);
     const [isFetching, setIsFetching] = useState(false);
 
+    // The search last sent: a new tab or filter and a search request (opening the navigator, a saved search) used to
+    // be two effects, and when both came in one update the same search went to the server twice.
+    const lastSentSearchRef = useRef<string | null>(null);
+
     useEffect(() => {
         if (!tabCode) return;
 
-        setIsFetching(true);
-        SendMessageComposer(new NavigatorSearchComposer(tabCode, filter));
-    }, [tabCode, filter]);
+        const search = `${tabCode}\u0000${filter ?? ''}`;
 
-    useEffect(() => {
-        if (!needsSearch || !tabCode) return;
+        if (!needsSearch && lastSentSearchRef.current === search) return;
 
-        consumeSearchRequest();
+        lastSentSearchRef.current = search;
+
+        if (needsSearch) consumeSearchRequest();
+
         setIsFetching(true);
         SendMessageComposer(new NavigatorSearchComposer(tabCode, filter));
     }, [needsSearch, tabCode, filter, consumeSearchRequest]);

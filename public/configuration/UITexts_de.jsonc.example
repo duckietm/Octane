@@ -71,6 +71,7 @@
     // ------------------------------------------------------------------------
     // bot
     // ------------------------------------------------------------------------
+    "bot.skill.motto.configuration.title": "Motto ändern",
     "bot.skill.name.configuration.new.motto": "Wähle ein Motto:",
 
     // ------------------------------------------------------------------------
@@ -178,11 +179,13 @@
     "catalog.admin.visible": "Sichtbar",
     "catalog.alert.notenough.activitypoints.description.1001": "Du hast nicht genug Smaragde.",
     "catalog.alert.notenough.activitypoints.title.1001": "Nicht genug Smaragde",
+    "catalog.alert.notenough.currency": "Währung",
     "catalog.alert.notenough.emeralds.description": "Du hast nicht genug Smaragde, um dieses Sammelobjekt zu kaufen.",
     "catalog.alert.notenough.emeralds.title": "Nicht genug Smaragde",
     "catalog.bc.logo.hint": "Logo — lege das Titelbild in der Verwaltung fest",
     "catalog.bc.member.full": "Vollmitglied",
     "catalog.bc.member.trial": "Kostenlose Testphase",
+    "catalog.collectibles.link": "Sammlerstücke",
     "catalog.gift_wrapping.gift_sent": "Fertig!",
     "catalog.layout.info.empty": "Hier gibt es bald Informationen.",
     "catalog.layout.unavailable.description": "Diese Seite wird von diesem Client noch nicht unterstützt.",
@@ -478,6 +481,15 @@
     "friendbar.scroll.right": "Nächste Freunde",
 
     // ------------------------------------------------------------------------
+    // furni
+    // ------------------------------------------------------------------------
+    "furni.teleport.relink.current": "aktuell verbunden",
+    "furni.teleport.relink.failed": "Diese Teleporter konnten nicht verbunden werden.",
+    "furni.teleport.relink.info": "Wähle den Teleporter, zu dem dieser führen soll. Beide verlieren ihren alten Partner.",
+    "furni.teleport.relink.none": "Du hast keine weiteren Teleporter in diesem Raum.",
+    "furni.teleport.relink.title": "Teleporter verbinden",
+
+    // ------------------------------------------------------------------------
     // furniture
     // ------------------------------------------------------------------------
     "furniture.recolor.apply": "Anwenden",
@@ -543,6 +555,7 @@
     "generic.previous": "Zurück",
     "generic.refresh": "Aktualisieren",
     "generic.retry": "Erneut versuchen",
+    "generic.save": "Speichern",
     "generic.standard": "Standard",
 
     // ------------------------------------------------------------------------
@@ -879,6 +892,7 @@
     "housekeeping.hotel.wordfilter.replacement": "Ersatz",
     "housekeeping.hotel.wordfilter.search": "Wörter oder Ersatz suchen",
     "housekeeping.hotel.wordfilter.word": "Zu filterndes Wort",
+    "housekeeping.list.column.duration": "Dauer",
     "housekeeping.list.column.enter": "Betreten",
     "housekeeping.list.column.expires": "Läuft ab",
     "housekeeping.list.column.id": "ID",
@@ -887,33 +901,46 @@
     "housekeeping.list.column.level": "Stufe",
     "housekeeping.list.column.max": "Max",
     "housekeeping.list.column.message": "Nachricht",
+    "housekeeping.list.column.messages": "Nachrichten",
     "housekeeping.list.column.mute_minutes": "Stumm (Min.)",
     "housekeeping.list.column.name": "Name",
+    "housekeeping.list.column.no": "Nicht empfohlen",
     "housekeeping.list.column.owner": "Besitzer",
     "housekeeping.list.column.probation_until": "Bewährung bis",
     "housekeeping.list.column.rank": "Rang",
     "housekeeping.list.column.reason": "Grund",
+    "housekeeping.list.column.recommended": "Empfohlen",
+    "housekeeping.list.column.role": "Rolle",
     "housekeeping.list.column.room": "Raum",
     "housekeeping.list.column.room_id": "Raum-ID",
     "housekeeping.list.column.since": "Online seit",
     "housekeeping.list.column.staff": "Staff",
     "housekeeping.list.column.state": "Zugang",
     "housekeeping.list.column.time": "Wann",
+    "housekeeping.list.column.tours": "Sitzungen",
     "housekeeping.list.column.trade_locked_until": "Handelssperre bis",
     "housekeeping.list.column.type": "Typ",
     "housekeeping.list.column.user": "Benutzer",
     "housekeeping.list.column.users": "Benutzer",
+    "housekeeping.list.column.yes": "Empfohlen",
     "housekeeping.list.empty": "Nichts anzuzeigen.",
     "housekeeping.list.failed": "Die Liste konnte nicht geladen werden.",
+    "housekeeping.list.hotel.guide_tours": "Guides",
     "housekeeping.list.hotel.online": "Jetzt online",
     "housekeeping.list.hotel.rooms": "Belegte Räume",
     "housekeeping.list.room.chatlog": "Chat",
     "housekeeping.list.room.visits": "Besucher",
     "housekeeping.list.user.chatlog": "Chat",
     "housekeeping.list.user.clones": "Gleiche IP",
+    "housekeeping.list.user.guide_tours": "Guide-Sitzungen",
     "housekeeping.list.user.names": "Frühere Namen",
     "housekeeping.list.user.sanctions": "Sanktionen",
     "housekeeping.list.user.visits": "Besuchte Räume",
+    "housekeeping.list.value.recommended.no": "Nein",
+    "housekeeping.list.value.recommended.unknown": "Keine Antwort",
+    "housekeeping.list.value.recommended.yes": "Ja",
+    "housekeeping.list.value.role.helper": "Guide",
+    "housekeeping.list.value.role.newcomer": "Hat Hilfe gesucht",
     "housekeeping.live.banned": "Aus dem Raum gesperrt.",
     "housekeeping.live.kicked": "Aus dem Raum geworfen.",
     "housekeeping.live.muted": "Im Raum stummgeschaltet.",
@@ -1210,9 +1237,12 @@
     "infostand.button.label_settings": "Einstellungen",
     "infostand.button.pass_hand_item": "Gegenstand weitergeben",
     "infostand.button.recolor": "Umfärben",
+    "infostand.button.relink_teleport": "Teleporter verbinden",
     "infostand.button.remove_landscape": "Landschaft entfernen",
+    "infostand.button.rename_pet": "Umbenennen",
     "infostand.button.replenish_respect": "Mehr Respekt kaufen",
     "infostand.button.wired_inspect": "Untersuchen",
+    "infostand.collectibles.title": "Sammlerstücke",
     "infostand.copy.tooltip": "Zum Kopieren klicken",
     "infostand.custom_values.unsaved": "Noch nicht gespeichert: Klicke auf Speichern, um die Änderung zu behalten.",
     "infostand.plant.dead": "Deine Pflanze ist tot",
@@ -1277,12 +1307,34 @@
     "inventory.furni.tab.furni": "Möbel",
     "inventory.furni.trading.is_not_tradable": "Kann nicht getauscht werden",
     "inventory.furni.trading.is_tradable": "%amount% können getauscht werden",
+    "inventory.furni_by_room.empty.desc": "Alle deine Möbel liegen in deinem Inventar.",
+    "inventory.furni_by_room.empty.title": "Keine Möbel in Räumen",
+    "inventory.furni_by_room.error.disabled": "Möbel aus einem Raum einzusammeln ist derzeit nicht möglich.",
+    "inventory.furni_by_room.error.failed": "Deine Möbel konnten aus diesem Raum nicht eingesammelt werden.",
+    "inventory.furni_by_room.error.nothing": "Keines deiner Möbel steht noch in diesem Raum.",
+    "inventory.furni_by_room.pickup": "Einsammeln",
+    "inventory.furni_by_room.title": "Möbel nach Raum",
+    "inventory.furni_by_room.visit": "Besuchen",
     "inventory.marketplace.confirm_offer.info.emeralds": "Du verkaufst %furniname%. Wenn jemand dieses Angebot kauft, erhältst du: %price% Smaragd(e).",
     "inventory.marketplace.confirm_offer.info.multiple": "Möchtest du %count% x %furniname% für je %price% Credits verkaufen?",
     "inventory.marketplace.currency.emeralds": "Smaragde",
     "inventory.marketplace.make_offer.copy_suggested_price": "Vorgeschlagenen Preis übernehmen",
     "inventory.marketplace.make_offer.lowest_price": "Niedrigster aktueller Preis: %price% Credits",
     "inventory.marketplace.make_offer.suggested_price": "Vorgeschlagener Preis: %price% Credits",
+    "inventory.pets.locations.back": "Zurück zum Inventar",
+    "inventory.pets.locations.filter": "Raum",
+    "inventory.pets.locations.filter.all": "Alle Räume",
+    "inventory.pets.locations.go": "Zum Haustier",
+    "inventory.pets.locations.here": "In diesem Raum",
+    "inventory.pets.locations.none": "Keines deiner Haustiere steht in einem Raum.",
+    "inventory.pets.locations.show": "Haustiere in Räumen (%count%)",
+    "inventory.pets.locations.title": "Haustiere in Räumen",
+    "inventory.pets.retire.confirm": "%name% in den Ruhestand schicken? Das Haustier geht für immer.",
+    "inventory.pets.retire.error.credits": "Du hast nicht genug Taler, um dieses Haustier in den Ruhestand zu schicken.",
+    "inventory.pets.retire.error.disabled": "Haustiere in den Ruhestand zu schicken ist derzeit nicht möglich.",
+    "inventory.pets.retire.error.failed": "Das Haustier konnte nicht in den Ruhestand geschickt werden. Bitte versuche es erneut.",
+    "inventory.pets.retire.error.not_yours": "Nur ein Haustier aus deinem Inventar kann in den Ruhestand geschickt werden.",
+    "inventory.pets.retire.title": "Haustier in den Ruhestand",
     "inventory.prefixes.activate": "Aktivieren",
     "inventory.prefixes.active": "Aktiv",
     "inventory.prefixes.deactivate": "Deaktivieren",
@@ -1344,6 +1396,21 @@
     "login.remember_me": "Angemeldet bleiben",
     "login.title": "Anmelden",
     "login.username": "Wie lautet dein Habbo-Name",
+
+    // ------------------------------------------------------------------------
+    // marketplace
+    // ------------------------------------------------------------------------
+    "marketplace.private.buy.error.credits": "Du hast nicht genug Taler, um das zu kaufen.",
+    "marketplace.private.buy.error.gone": "Dieses Angebot ist nicht mehr verfügbar.",
+    "marketplace.private.error.disabled": "Private Angebote sind derzeit nicht möglich.",
+    "marketplace.private.error.failed": "Das Angebot konnte nicht erstellt werden. Bitte versuche es erneut.",
+    "marketplace.private.error.no_user": "Es gibt keinen Spieler mit diesem Namen.",
+    "marketplace.private.error.not_allowed": "Ein privates Angebot kannst du nur einem deiner Freunde machen.",
+    "marketplace.private.error.not_sellable": "Dieser Gegenstand kann nicht auf dem Marktplatz verkauft werden.",
+    "marketplace.private.error.price": "Dieser Preis ist nicht erlaubt.",
+    "marketplace.private.time.hours": "noch %hours% Std.",
+    "marketplace.private.time.minutes": "noch %minutes% Min.",
+    "marketplace.private.title": "Private Angebote",
 
     // ------------------------------------------------------------------------
     // memenu
@@ -1414,6 +1481,7 @@
     // messenger
     // ------------------------------------------------------------------------
     "messenger.habbicon.failed": "Das Habicon konnte nicht gesendet werden. Bitte versuche es erneut.",
+    "messenger.invite.failed": "Deine Raumeinladung hat nicht erreicht: %names%. Sie sind offline oder nehmen keine Einladungen an.",
     "messenger.typing": "%FRIEND_NAME% tippt gerade...",
 
     // ------------------------------------------------------------------------
@@ -1429,6 +1497,19 @@
     "modtools.native.refresh": "Aktualisieren",
     "modtools.native.roomid": "Raum-ID: %id%",
     "modtools.window.no.room": "Betritt zuerst einen Raum",
+
+    // ------------------------------------------------------------------------
+    // namechange
+    // ------------------------------------------------------------------------
+    "namechange.paid.button": "Namen ändern (%price% Taler)",
+    "namechange.paid.confirm": "Möchtest du deinen Namen ändern? Den neuen Namen wählst du danach.",
+    "namechange.paid.cooldown": "Namen in %days% Tagen ändern",
+    "namechange.paid.error.allowed": "Du kannst deinen Namen bereits ändern.",
+    "namechange.paid.error.cooldown": "Du hast deinen Namen vor Kurzem geändert. Bitte warte noch etwas.",
+    "namechange.paid.error.credits": "Du hast nicht genug Taler für eine Namensänderung.",
+    "namechange.paid.error.disabled": "Namensänderungen können derzeit nicht gekauft werden.",
+    "namechange.paid.error.failed": "Die Namensänderung konnte nicht gekauft werden. Deine Taler wurden nicht abgebucht.",
+    "namechange.paid.title": "Namen ändern",
 
     // ------------------------------------------------------------------------
     // navigator
@@ -1476,6 +1557,8 @@
     "navigator.flatcategory.global.TRADING": "Handeln",
     "navigator.flatcategory.global.nft_all_rooms": "NFT-Räume",
     "navigator.forward": "Vorwärts",
+    "navigator.friendsonly.text": "Nur die Freunde des Raumbesitzers können diesen Raum betreten.",
+    "navigator.friendsonly.title": "Nur Freunde",
     "navigator.lifted.title": "Empfohlene Räume",
     "navigator.more.rooms": "Weitere Räume",
     "navigator.resize": "Navigatorgröße ändern",
@@ -1496,7 +1579,9 @@
     "navigator.roomsettings.moderation": "Moderation",
     "navigator.roomsettings.remove_floor": "Boden entfernen",
     "navigator.roomsettings.remove_wallpaper": "Tapete entfernen",
+    "navigator.roomsettings.rights.not_in_room": "Betritt diesen Raum, um Rechte zu geben oder zu entziehen.",
     "navigator.roomsettings.trade_settings": "Handel",
+    "navigator.roomsettings.unban.not_in_room": "Betritt diesen Raum, um eine Sperre aufzuheben.",
     "navigator.viewmode.list": "Räume als Liste anzeigen",
     "navigator.viewmode.tiles": "Räume als Kacheln anzeigen",
 
@@ -1636,6 +1721,10 @@
     "notification.hotel.event.roomLabel": "Raumname:",
     "notification.hotel.event.title": "Hotel-Event!",
     "notification.resume": "Fortsetzen",
+    "notification.room.create.unacceptable_description.message": "Die Raumbeschreibung enthält Wörter, die nicht erlaubt sind.",
+    "notification.room.create.unacceptable_description.title": "Raum nicht erstellt",
+    "notification.room.create.unacceptable_name.message": "Der Raumname enthält Wörter, die nicht erlaubt sind.",
+    "notification.room.create.unacceptable_name.title": "Raum nicht erstellt",
     "notification.stop": "Stoppen",
     "notification.wired.copied_api_key": "API-Schlüssel in die Zwischenablage kopiert",
 
@@ -2105,6 +2194,7 @@
     "octane.handheld.buildtools.rotate.left": "Nach links drehen",
     "octane.handheld.buildtools.rotate.right": "Nach rechts drehen",
     "octane.handheld.buildtools.title": "Bauwerkzeuge",
+    "octane.handheld.calendar.open": "Öffnen",
     "octane.handheld.camera.clear": "Alles entfernen",
     "octane.handheld.camera.effects": "Effekte",
     "octane.handheld.camera.effects.hint": "Tippe auf einen Effekt, um ihn aufs Foto zu legen.",
@@ -2585,6 +2675,7 @@
     "octane.inventory.pet_rarity": "Seltenheit des Tiers",
     "octane.inventory.pet_type": "Tierart",
     "octane.inventory.search_inventory": "Inventar durchsuchen",
+    "octane.inventory.sort": "Sortieren",
     "octane.inventory.you_can_keep_adding_items_to": "Du kannst weitere Gegenstände hinzufügen, um diesen %trade_type_lower% mehrmals auszuführen (max. %auto_multiplier_max%x)",
 
     // ------------------------------------------------------------------------
@@ -2667,6 +2758,11 @@
     "octane.mod_tools.you_need_to_select_the_topic": "Wähle zuerst das Thema.",
 
     // ------------------------------------------------------------------------
+    // octane.name_change
+    // ------------------------------------------------------------------------
+    "octane.name_change.preview.message": "Hallo!",
+
+    // ------------------------------------------------------------------------
     // octane.notification_center
     // ------------------------------------------------------------------------
     "octane.notification_center.copied": "Kopiert!",
@@ -2698,6 +2794,8 @@
     "octane.quests.task_id_copied_to_the_clipboard": "Aufgaben-ID in die Zwischenablage kopiert",
     "octane.quests.the_badge_code": "Der Badge-Code",
     "octane.quests.the_furni_name_items_base_item": "Der Möbelname (items_base.item_name)",
+    "octane.quests.the_habbicon_id": "Die Habbicon-ID",
+    "octane.quests.the_pet_figure": "<type> <race> <colour> [Name], z. B. 15 2 FFFFFF Pferd",
     "octane.quests.track_id_copied_to_the_clipboard": "Pfad-ID in die Zwischenablage kopiert",
     "octane.quests.up_to_reward_track_id_max": "Bis zu %reward_track_id_max_length% Zeichen",
     "octane.quests.up_to_reward_track_max_levels": "Bis zu %reward_track_max_levels% Stufen",
@@ -2708,6 +2806,7 @@
     // ------------------------------------------------------------------------
     "octane.reconnect.back_to_hotel": "Zurück zum Hotel",
     "octane.reconnect.connection_lost": "Verbindung verloren",
+    "octane.reconnect.disconnected": "Verbindung getrennt",
     "octane.reconnect.hotel_is_closed": "Das Hotel ist geschlossen!",
     "octane.reconnect.idle_disconnection": "Wegen Inaktivität getrennt!",
     "octane.reconnect.incorrect_password": "Falsches Passwort!",
@@ -2744,6 +2843,7 @@
     "octane.room.close": "Schließen",
     "octane.room.complete_this_set_to_unlock_the": "Vervollständige dieses Set, um die Belohnung freizuschalten.",
     "octane.room.edit_profile_background": "Profilhintergrund bearbeiten",
+    "octane.room.furni_area_menu": "Möbel hier",
     "octane.room.inspect": "Prüfen",
     "octane.room.no_configured_video_id": "Keine Video-ID eingestellt",
     "octane.room.not_owned": "Nicht im Besitz",
@@ -3137,6 +3237,13 @@
     "octane.wired_tools.wired_usage": "Wired-Nutzung",
 
     // ------------------------------------------------------------------------
+    // pet
+    // ------------------------------------------------------------------------
+    "pet.rename.error.not_yours": "Du kannst nur deine eigenen Haustiere umbenennen.",
+    "pet.rename.new.name": "Wähle einen neuen Namen:",
+    "pet.rename.title": "Haustier umbenennen",
+
+    // ------------------------------------------------------------------------
     // phone
     // ------------------------------------------------------------------------
     "phone.number.never.again.confirm.text": "Möchtest du dieses Angebot endgültig überspringen?",
@@ -3302,6 +3409,7 @@
     // ------------------------------------------------------------------------
     // recycler
     // ------------------------------------------------------------------------
+    "recycler.broken": "Der Recycler ist derzeit außer Betrieb.",
     "recycler.info.failed": "Das Recycling ist fehlgeschlagen. Deine Möbel sind noch im Recycler.",
 
     // ------------------------------------------------------------------------
@@ -3528,11 +3636,14 @@
     // ------------------------------------------------------------------------
     // soundboard
     // ------------------------------------------------------------------------
+    "soundboard.activity.empty": "Noch keine Sounds abgespielt",
+    "soundboard.activity.replay": "%sound% erneut abspielen",
     "soundboard.categories": "Soundkategorien",
     "soundboard.category.all": "Alle",
     "soundboard.category.favorites": "Favoriten",
     "soundboard.category.recent": "Zuletzt",
     "soundboard.cooldown": "Warte vor dem nächsten Sound",
+    "soundboard.cooldown.seconds": "Warte %seconds%s",
     "soundboard.empty": "Keine Sounds verfügbar",
     "soundboard.error.audio": "Der Sound konnte nicht abgespielt werden.",
     "soundboard.error.cooldown": "Warte %seconds% Sekunden, bevor du einen weiteren Sound abspielst.",
@@ -3546,9 +3657,12 @@
     "soundboard.notice.mode.everyone": "Jetzt können alle das Soundboard in diesem Raum benutzen.",
     "soundboard.notice.mode.off": "Das Soundboard wurde in diesem Raum ausgeschaltet.",
     "soundboard.notice.mode.rights": "Jetzt können nur Personen mit Rechten das Soundboard in diesem Raum benutzen.",
+    "soundboard.pad.held": "%time% gehalten",
     "soundboard.pagination.next": "Nächste Seite",
     "soundboard.pagination.page": "Seite %page%",
     "soundboard.pagination.previous": "Vorherige Seite",
+    "soundboard.preview": "Vorschau",
+    "soundboard.preview.sound": "Vorschau von %sound%",
     "soundboard.room.allow": "Soundboard in diesem Raum erlauben",
     "soundboard.room.mode.everyone": "Alle im Raum",
     "soundboard.room.mode.off": "Aus",
@@ -3558,7 +3672,17 @@
     "soundboard.search": "Sounds suchen",
     "soundboard.silenced.count": "%count% stummgeschaltet",
     "soundboard.silenced.restore": "Alle wieder einschalten",
+    "soundboard.silenced.title": "Stummgeschaltete Spieler",
+    "soundboard.silenced.unmute": "Pads von %user% wieder einschalten",
+    "soundboard.silenced.unmute.short": "Einschalten",
+    "soundboard.stop": "Alle Sounds stoppen",
+    "soundboard.tab.activity": "Aktivität",
+    "soundboard.tab.pads": "Pads",
+    "soundboard.tab.room": "Raum",
     "soundboard.title": "Soundboard",
+    "soundboard.volume": "Lautstärke",
+    "soundboard.volume.mute": "Stumm",
+    "soundboard.volume.unmute": "Ton an",
 
     // ------------------------------------------------------------------------
     // talent
@@ -3718,8 +3842,10 @@
     "widget.chat.fontsize": "Textgröße",
     "widget.chooser.btn.pickall": "ausgewählte Objekte aufheben!",
     "widget.chooser.checkall": "Möbel auswählen",
+    "widget.color.hex": "Hex-Farbe",
     "widget.custom.height.move_down": "Nach unten",
     "widget.custom.height.move_up": "Nach oben",
+    "widget.dimmer.keep_lights": "Möbelbeleuchtung unverändert lassen",
     "widget.furni.placeholder.message": "Demnächst verfügbar!",
     "widget.furni.placeholder.title": "Diese Funktion ist noch nicht verfügbar!",
     "widget.furni.vimeo_viewer.title": "Vimeo-Bildschirm",
@@ -4095,6 +4221,11 @@
     "wiredfurni.params.link_speaker.speak_for": "Sprechen für:",
     "wiredfurni.params.menu": "Menü",
     "wiredfurni.params.message_editor.add_placeholder": "Platzhalter hinzufügen",
+    "wiredfurni.params.message_editor.align": "Ausrichten",
+    "wiredfurni.params.message_editor.color.tooltip": "Textfarbe",
+    "wiredfurni.params.message_editor.open.tooltip": "Nachrichten-Editor öffnen",
+    "wiredfurni.params.message_editor.preview.title": "Vorschau:",
+    "wiredfurni.params.message_editor.title": "Nachrichten-Editor",
     "wiredfurni.params.motto_contains": "Motto enthält",
     "wiredfurni.params.move_as_group.mode.0": "Ein Feld in eine Richtung",
     "wiredfurni.params.move_as_group.mode.1": "Um einen X- / Y-Versatz",
@@ -4671,6 +4802,7 @@
     "wiredmenu.variable_management_detail.info.room_id": "Raum-ID: %id%",
     "wiredmenu.variable_management_detail.info.room_name": "Raum #%id%",
     "wiredmenu.variable_management_detail.info.user_id": "Nutzer-ID: %id%",
+    "wiredmenu.variable_management_detail.notification.modification_failed": "Änderung der Variable fehlgeschlagen",
     "wiredmenu.variable_management_detail.title": "Nutzervariablen verwalten",
     "wiredmenu.variable_management_detail.title.context": "Kontextvariablen verwalten",
     "wiredmenu.variable_management_detail.title.furni": "Möbelvariablen verwalten",
@@ -4693,6 +4825,7 @@
     "wiredmenu.variable_overview.context_notice": "Kontextvariablen existieren nur während der aktuellen Wired-Ausführung. Dieser Tab zeigt ihre Definitionen, Textzuordnungen und ausführungsbezogenen Fähigkeiten, aber keine Live-Werte aus einem laufenden Stapel.",
     "wiredmenu.variable_overview.delete_all.desc": "Möchtest du diese Variable wirklich leeren? Alle Nutzer/Möbel mit dieser Variable verlieren sie. Das kann nicht rückgängig gemacht werden",
     "wiredmenu.variable_overview.delete_all.title": "Diese Variable leeren",
+    "wiredmenu.variable_overview.delete_all.tooltip": "Diese Variable leeren",
     "wiredmenu.variable_overview.element.context": "Kontext",
     "wiredmenu.variable_overview.element.furni": "Möbel",
     "wiredmenu.variable_overview.element.global": "Global",

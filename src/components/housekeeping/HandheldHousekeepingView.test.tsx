@@ -12,7 +12,14 @@ vi.mocked(GetLocalizationManager).mockImplementation(() => ({ getValue: (key: st
 vi.mock('./views/shell/HousekeepingTabContent', () => ({
     HousekeepingTabContent: ({ activeTab }: { activeTab: string }) => <div data-testid="tab-content">{activeTab}</div>
 }));
-vi.mock('./views/shell/HousekeepingGlobalSearch', () => ({ HousekeepingGlobalSearch: () => <div data-testid="global-search" /> }));
+vi.mock('./views/shell/HousekeepingGlobalSearch', () => ({
+    // A picked row opens its section itself (the store), then tells the panel.
+    HousekeepingGlobalSearch: ({ onOpen }: { onOpen?: () => void }) => (
+        <button data-testid="global-search" type="button" onClick={() => onOpen?.()}>
+            search row
+        </button>
+    )
+}));
 vi.mock('./HousekeepingStatusBanner', () => ({ HousekeepingStatusBanner: () => <div data-testid="status-banner" /> }));
 vi.mock('./HousekeepingPasswordReveal', () => ({ HousekeepingPasswordReveal: () => <div data-testid="password-reveal" /> }));
 vi.mock('./HousekeepingDangerConfirmView', () => ({ HousekeepingDangerConfirmView: () => <div data-testid="danger-confirm" /> }));
@@ -89,6 +96,19 @@ describe('HandheldHousekeepingView', () => {
         // A row on another page (or the global search) switching the section brings the page back.
         rerender(HousekeepingTabId.ROOMS);
         expect(screen.getByTestId('tab-content').textContent).toBe(HousekeepingTabId.ROOMS);
+    });
+
+    it('shows the page a search row opened, even when it is the section left with Back', () => {
+        renderPanel(HousekeepingTabId.USERS);
+
+        fireEvent.click(screen.getByText('Back'));
+        expect(screen.getByTestId('hk-handheld-menu')).toBeTruthy();
+
+        // The row opens a user: the section stays Users, so only the panel can bring its page back.
+        fireEvent.click(screen.getByTestId('global-search'));
+
+        expect(screen.queryByTestId('hk-handheld-menu')).toBeNull();
+        expect(screen.getByTestId('tab-content').textContent).toBe(HousekeepingTabId.USERS);
     });
 
     it('puts the list beside the page on its side, marking the open section', () => {

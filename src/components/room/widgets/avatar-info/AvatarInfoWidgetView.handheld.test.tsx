@@ -95,6 +95,7 @@ const mocks = vi.hoisted(() => ({
     showInspect: false,
     staff: false,
     linkTracker: null as { linkReceived: (url: string) => void } | null,
+    petInRoom: true,
     messageHandlers: new Map<unknown, (event: unknown) => void>(),
     createLinkEvent: vi.fn(),
     dispatchUiEvent: vi.fn(),
@@ -124,7 +125,7 @@ const mocks = vi.hoisted(() => ({
         sendChatMessage: vi.fn(),
         requestPetCommands: vi.fn(),
         pickupPet: vi.fn(),
-        userDataManager: { getPetData: () => ({ name: 'Rex', figure: '0 3 ffffff' }) }
+        userDataManager: { getPetData: (id: number) => (id === 5 && mocks.petInRoom ? { name: 'Rex', figure: '0 3 ffffff', roomIndex: 9 } : null) }
     }
 }));
 
@@ -420,6 +421,7 @@ const actionNames = () =>
 const tap = (name: string) => fireEvent.click(within(drawer()).getByRole('button', { name }));
 
 beforeEach(() => {
+    mocks.petInRoom = true;
     // A phone: the primary pointer is a finger.
     window.matchMedia = ((query: string) => ({
         matches: true,
@@ -707,6 +709,24 @@ describe('phone drawer: pets and bots', () => {
 
         fireEvent.click(within(page).getByRole('button', { name: 'Back' }));
         expect(mocks.avatarInfo).toBe(rex);
+    });
+
+    it('closes the commands page on Back, without a drawer, once the pet has left the room', async () => {
+        select(pet());
+        tap('Train');
+        select(null);
+
+        const { PetTrainingPanelMessageEvent } = await import('@octane/renderer');
+
+        act(() => mocks.messageHandlers.get(PetTrainingPanelMessageEvent)({ getParser: () => ({ petId: 5, commands: [0, 1], enabledCommands: [0, 1] }) }));
+
+        const page = screen.getByRole('region', { name: 'Pet commands' });
+
+        mocks.petInRoom = false;
+        fireEvent.click(within(page).getByRole('button', { name: 'Back' }));
+
+        expect(mocks.avatarInfo).toBeNull();
+        expect(screen.queryByRole('region', { name: 'Pet commands' })).not.toBeInTheDocument();
     });
 
     it("shows another player's pet without the owner's buttons", () => {

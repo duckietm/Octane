@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { MAX_NUM_TILE_PER_AXIS } from './constants';
 import { initialState, reducer } from './reducer';
-import { defaultEmptyTilemap } from './selectors';
 import { FloorplanState } from './types';
+
+const blockedTilemap = (rows: number, cols: number): FloorplanState['tiles'] =>
+    Array.from({ length: rows }, () => Array.from({ length: cols }, () => ({ h: 0, blocked: true })));
 
 const stateWith = (tiles: FloorplanState['tiles']): FloorplanState => ({
     ...initialState,
@@ -11,20 +13,20 @@ const stateWith = (tiles: FloorplanState['tiles']): FloorplanState => ({
 
 describe('reducer — PAINT_TILE', () => {
     it('sets tile to {h, blocked: false}', () => {
-        const start = stateWith(defaultEmptyTilemap(2, 2));
+        const start = stateWith(blockedTilemap(2, 2));
         const next = reducer(start, { type: 'PAINT_TILE', row: 0, col: 1, h: 5, source: 'local' });
         expect(next.tiles[0][1]).toEqual({ h: 5, blocked: false });
         expect(next.tiles[0][0]).toEqual({ h: 0, blocked: true });
     });
 
     it('clamps h to 0..26', () => {
-        const start = stateWith(defaultEmptyTilemap(1, 1));
+        const start = stateWith(blockedTilemap(1, 1));
         const next = reducer(start, { type: 'PAINT_TILE', row: 0, col: 0, h: 99, source: 'local' });
         expect(next.tiles[0][0].h).toBe(26);
     });
 
     it('grows the grid to fit out-of-bounds rows/cols', () => {
-        const start = stateWith(defaultEmptyTilemap(1, 1));
+        const start = stateWith(blockedTilemap(1, 1));
         const next = reducer(start, { type: 'PAINT_TILE', row: 2, col: 3, h: 0, source: 'local' });
         expect(next.tiles).toHaveLength(3);
         expect(next.tiles[2]).toHaveLength(4);
@@ -33,7 +35,7 @@ describe('reducer — PAINT_TILE', () => {
     });
 
     it('caps growth at MAX_NUM_TILE_PER_AXIS', () => {
-        const start = stateWith(defaultEmptyTilemap(1, 1));
+        const start = stateWith(blockedTilemap(1, 1));
         const next = reducer(start, { type: 'PAINT_TILE', row: 99, col: 99, h: 0, source: 'local' });
         expect(next.tiles).toHaveLength(64);
         expect(next.tiles[0]).toHaveLength(64);
@@ -55,7 +57,7 @@ describe('reducer — ERASE_TILE', () => {
     });
 
     it('is a no-op outside the grid', () => {
-        const start = stateWith(defaultEmptyTilemap(1, 1));
+        const start = stateWith(blockedTilemap(1, 1));
         const next = reducer(start, { type: 'ERASE_TILE', row: 5, col: 5, source: 'local' });
         expect(next).toBe(start);
     });
@@ -232,7 +234,7 @@ describe('reducer — selection', () => {
     });
 
     it('SELECT_RECT marks the rectangle inclusive', () => {
-        const start = stateWith(defaultEmptyTilemap(4, 4));
+        const start = stateWith(blockedTilemap(4, 4));
         const populated = {
             ...start,
             tiles: start.tiles.map((row) => row.map(() => ({ h: 0, blocked: false })))
@@ -398,7 +400,7 @@ describe('reducer — selection', () => {
 
 describe('reducer — IMPORT_STRING', () => {
     it('replaces tilemap with parsed string', () => {
-        const start = stateWith(defaultEmptyTilemap(1, 1));
+        const start = stateWith(blockedTilemap(1, 1));
         const next = reducer(start, { type: 'IMPORT_STRING', raw: '01\rxq', source: 'local' });
         expect(next.tiles).toHaveLength(2);
         expect(next.tiles[0]).toEqual([
@@ -491,7 +493,7 @@ describe('reducer — APPLY_REMOTE_SNAPSHOT', () => {
 
 describe('reducer — occupied flags survive tilemap swaps', () => {
     const occupiedState = (): FloorplanState => {
-        const base = stateWith(defaultEmptyTilemap(2, 2));
+        const base = stateWith(blockedTilemap(2, 2));
         const painted = reducer(base, { type: 'PAINT_TILE', row: 0, col: 1, h: 0, source: 'local' });
         return reducer(painted, {
             type: 'SET_OCCUPIED_TILES',

@@ -1,7 +1,16 @@
 import { GetGuestRoomResultEvent, NewConsoleMessageEvent, RoomInviteEvent, RoomSessionEvent } from '@octane/renderer';
 import { useMemo, useState } from 'react';
 import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
-import { ChatEntryType, ChatHistoryCurrentDate, GetConfigurationValue, IChatEntry, IRoomHistoryEntry, MessengerHistoryCurrentDate } from '../../api';
+import {
+    ChatEntryType,
+    ChatHistoryCurrentDate,
+    GetConfigurationValue,
+    GetRoomSession,
+    IChatEntry,
+    IRoomHistoryEntry,
+    MessengerHistoryCurrentDate,
+    ROOM_HISTORY_KEY
+} from '../../api';
 import { useMessageEvent, useOctaneEvent } from '../events';
 import { discardAccountLocalStorage, useAccountLocalStorage } from '../useLocalStorage';
 
@@ -12,7 +21,8 @@ let CHAT_HISTORY_COUNTER: number = 0;
 let MESSENGER_HISTORY_COUNTER: number = 0;
 
 // Stored per account (`key#<user id>`), so another account on the same browser never reads this one's chat.
-const CHAT_HISTORY_STORAGE_KEYS = ['chatHistory', 'roomHistory', 'messengerHistory', 'needsRoomInsert'];
+// ROOM_HISTORY_KEY is the room tools' list of visited rooms: it goes at logout too.
+const CHAT_HISTORY_STORAGE_KEYS = ['chatHistory', 'roomHistory', 'messengerHistory', 'needsRoomInsert', ROOM_HISTORY_KEY];
 
 export const ClearStoredChatHistory = () => {
     CHAT_HISTORY_COUNTER = 0;
@@ -121,8 +131,14 @@ const useChatHistoryState = () => {
 
         const parser = event.getParser();
 
-        if (roomHistory.length) {
-            if (roomHistory[roomHistory.length - 1].id === parser.data.roomId) return;
+        // Only the entry of the room the player is in: a room-link furni or a forward asks for another room's info,
+        // which the server answers as an entry too, and filed the next chat under that room.
+        if (!parser.roomEnter || parser.data.roomId !== GetRoomSession()?.roomId) return;
+
+        if (roomHistory.length && roomHistory[roomHistory.length - 1].id === parser.data.roomId) {
+            // Back in the same room: no new divider, and the marker is used up (it stayed on for the next room info).
+            setNeedsRoomInsert(false);
+            return;
         }
 
         addChatEntry({

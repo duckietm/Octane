@@ -3,11 +3,10 @@
 import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GetEventDispatcher, GetSessionDataManager } from '../../octane-renderer.mock';
-import { useHasPermission, usePermissionValue, useUserPermissions, useUserRank } from './useSessionSnapshots';
+import { useHasPermission, useUserPermissions } from './useSessionSnapshots';
 
 // ============================================================================
-// Permission-driven API — useHasPermission / usePermissionValue /
-// useUserPermissions / useUserRank (display).
+// Permission-driven API — useHasPermission / useUserPermissions.
 //
 // Wire-fed by Arcturus' UserPermissionsMapComposer (resolved against
 // permission_definitions for the user's rank) + the legacy
@@ -55,7 +54,7 @@ const makeUserSnapshot = (overrides: Partial<FakeUserSnapshot> = {}): FakeUserSn
     ...overrides
 });
 
-describe('useHasPermission + usePermissionValue + useUserPermissions', () => {
+describe('useHasPermission + useUserPermissions', () => {
     let userSnapshot: FakeUserSnapshot;
     let permissionsSnapshot: ReadonlyMap<string, number>;
     let fakeDispatcher: ReturnType<typeof makeFakeDispatcher>;
@@ -79,28 +78,6 @@ describe('useHasPermission + usePermissionValue + useUserPermissions', () => {
         vi.mocked(GetEventDispatcher).mockReset();
     });
 
-    it('useUserRank surfaces rank metadata for presentational use', () => {
-        userSnapshot = makeUserSnapshot({
-            securityLevel: 5,
-            rankId: 5,
-            rankName: 'Moderator',
-            rankBadge: 'ADM',
-            rankPrefix: '[MOD]',
-            rankPrefixColor: '#327fa8'
-        });
-
-        const { result } = renderHook(() => useUserRank());
-
-        expect(result.current).toEqual({
-            id: 5,
-            name: 'Moderator',
-            level: 5,
-            badge: 'ADM',
-            prefix: '[MOD]',
-            prefixColor: '#327fa8'
-        });
-    });
-
     it('useHasPermission returns true only for ALLOWED (value 1), false for ROOM_OWNER/absent/zero', () => {
         permissionsSnapshot = new Map([
             ['acc_supporttool', 1], // ALLOWED
@@ -115,23 +92,12 @@ describe('useHasPermission + usePermissionValue + useUserPermissions', () => {
         // ROOM_OWNER → false. The server-side check requires the
         // caller to pass isRoomOwner=true, which the client doesn't
         // have ambiently. Code that needs to combine this with the
-        // active room session should call usePermissionValue(key) and
-        // check === 2 alongside roomSession.isRoomOwner.
+        // active room session should read useUserPermissions().get(key)
+        // and check === 2 alongside roomSession.isRoomOwner.
         expect(renderHook(() => useHasPermission('acc_anyroomowner')).result.current).toBe(false);
 
         expect(renderHook(() => useHasPermission('acc_closedice_room')).result.current).toBe(false);
         expect(renderHook(() => useHasPermission('acc_unknown_key')).result.current).toBe(false);
-    });
-
-    it('usePermissionValue returns the raw integer (or 0 if absent)', () => {
-        permissionsSnapshot = new Map([
-            ['acc_supporttool', 1],
-            ['acc_anyroomowner', 2]
-        ]);
-
-        expect(renderHook(() => usePermissionValue('acc_supporttool')).result.current).toBe(1);
-        expect(renderHook(() => usePermissionValue('acc_anyroomowner')).result.current).toBe(2);
-        expect(renderHook(() => usePermissionValue('acc_missing')).result.current).toBe(0);
     });
 
     it('useUserPermissions exposes the full map', () => {

@@ -1,5 +1,6 @@
 import { GetRendererVersion } from '../GetRendererVersion';
 import { GetUIVersion } from '../GetUIVersion';
+import { localizeWithFallback } from '../utils/localizeWithFallback';
 
 /**
  * What the :octane / :client window and the :about / :info window show, in one place for the desktop alerts and their
@@ -22,20 +23,28 @@ export const OCTANE_ABOUT = {
 export const octaneVersions = () => ({ client: GetUIVersion(), renderer: GetRendererVersion() });
 
 /** The :octane window's text as the default alert shows it (bold headers, links as anchors). */
+/** The section headings of the about window, shared by the desktop text and the phone card. */
+export const getOctaneAboutHeadings = () => ({
+    about: localizeWithFallback('octane.about.heading.about', 'About'),
+    team: localizeWithFallback('octane.about.heading.team', 'Team'),
+    credits: localizeWithFallback('octane.about.heading.credits', 'Credits')
+});
+
 export const getOctaneAboutText = (): string => {
     const { client, renderer } = octaneVersions();
+    const headings = getOctaneAboutHeadings();
 
     return [
         OCTANE_ABOUT.intro,
         `Client v${client} · Renderer v${renderer}`,
         '',
-        '<b>About</b>',
+        `<b>${headings.about}</b>`,
         OCTANE_ABOUT.about,
         '',
-        '<b>Team</b>',
+        `<b>${headings.team}</b>`,
         OCTANE_ABOUT.team.join(', '),
         '',
-        '<b>Credits</b>',
+        `<b>${headings.credits}</b>`,
         OCTANE_ABOUT.credits,
         '',
         OCTANE_ABOUT.links.map((link) => `<a href="${link.url}" target="_blank" rel="noopener noreferrer">${link.label}</a>`).join(' · ')

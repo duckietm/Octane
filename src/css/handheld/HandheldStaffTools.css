@@ -908,3 +908,11 @@
     color: var(--hh-air-text-muted);
     font-size: var(--hh-size-s);
 }
+
+/* Why rows are flagged, under the flag chip (the desktop shows it as the chip's hint). */
+:root[data-handheld] .octane-handheld-staff__hint {
+    flex-basis: 100%;
+    color: var(--hh-air-text-muted);
+    font-size: 12px;
+    line-height: 1.3;
+}

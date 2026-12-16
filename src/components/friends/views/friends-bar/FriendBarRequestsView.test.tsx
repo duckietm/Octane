@@ -5,7 +5,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useFriends } from '../../../../hooks';
 import { FriendBarRequestsView } from './FriendBarRequestsView';
 
-vi.mock('../../../../hooks', () => ({ useFriends: vi.fn() }));
+vi.mock('../../../../hooks', () => ({
+    bulkAcceptRequestIds: (requests: { id: number }[]) => requests.slice(0, 100).map((request) => request.id),
+    useFriends: vi.fn()
+}));
 vi.mock('../../../../common/layout/LayoutAvatarImageView', () => ({ LayoutAvatarImageView: () => null }));
 
 const request = (id: number, name: string) => ({ id, name, requesterUserId: id * 10, figureString: '' });

@@ -290,7 +290,6 @@
         text-align: left;
     }
 
-    .octane-wired__summary-description,
     .octane-wired__furni-selector-description,
     .octane-wired__picker-label {
         font-size: 12px;
@@ -1428,7 +1427,6 @@
     /* The Volter templates draw every text in the 9 px Volter font (13 px lines). */
     .octane-wired__body,
     .octane-wired__section .font-bold:not(.octane-wired__summary-title),
-    .octane-wired__summary-description,
     .octane-wired__furni-selector-description,
     .octane-wired__picker-label,
     .octane-wired__source-row,

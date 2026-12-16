@@ -19,10 +19,13 @@ const setUp = (playTestMode: boolean, freeFurniMovements = false) => {
     } as never);
 };
 
+const furniItem = () => ({ id: 3, ref: 3, category: 1, isWallItem: false, type: 10, extra: 0, stuffData: {} });
+
 const furni = () =>
     ({
         getUnlockedCount: () => 1,
-        getLastItem: () => ({ id: 3, ref: 3, category: 1, isWallItem: false, type: 10, extra: 0, stuffData: {} })
+        getLastItem: furniItem,
+        getLastUnlockedItem: furniItem
     }) as unknown as GroupItem;
 
 const pet = { petData: { id: 4, typeId: 0, level: 1, figureData: { figuredata: '0 0 ffffff' } } } as unknown as IPetItem;
@@ -60,5 +63,28 @@ describe('inventory placement in playtest (the hotel rule beyond AIR)', () => {
 
         expect(attemptItemPlacement(furni())).toBe(true);
         expect(processRoomObjectPlacement).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('inventory placement of a stack with a locked item', () => {
+    afterEach(() => {
+        cancelRoomObjectPlacement();
+        processRoomObjectPlacement.mockClear();
+        vi.mocked(GetRoomSessionManager).mockReset();
+        vi.mocked(GetRoomEngine).mockReset();
+    });
+
+    it('places a free item, not the last one the recycler holds', () => {
+        setUp(false);
+        const free = { id: 7, ref: 7, category: 1, isWallItem: false, type: 10, extra: 0, stuffData: {}, locked: false };
+        const held = { ...free, id: 8, ref: 8, locked: true };
+        const stack = {
+            getUnlockedCount: () => 1,
+            getLastItem: () => held,
+            getLastUnlockedItem: () => free
+        } as unknown as GroupItem;
+
+        expect(attemptItemPlacement(stack)).toBe(true);
+        expect((processRoomObjectPlacement.mock.calls[0] as unknown[])[1]).toBe(7);
     });
 });

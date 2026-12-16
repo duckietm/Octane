@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { pushRecentLookup, RECENT_LOOKUPS_LIMIT, RecentLookupEntry } from './HousekeepingRecentLookups';
+import { pushRecentLookup, RECENT_LOOKUPS_LIMIT, RecentLookupEntry, sanitizeRecentLookups } from './HousekeepingRecentLookups';
 
 const entry = (over: Partial<RecentLookupEntry> = {}): RecentLookupEntry => ({
     kind: 'user',
@@ -48,5 +50,19 @@ describe('pushRecentLookup', () => {
         expect(next.find((e) => e.id === tailId)).toBeUndefined();
         // The head of the previous list is still around, now at index 1
         expect(next[1].id).toBe(initial[0].id);
+    });
+});
+
+describe('stored recent lookups', () => {
+    it('keeps only real entries of a stored value', () => {
+        expect(sanitizeRecentLookups(null)).toEqual([]);
+        expect(sanitizeRecentLookups('x')).toEqual([]);
+        expect(sanitizeRecentLookups([entry({ id: 3 }), { kind: 'group', id: 1, label: 'x', at: 1 }, null])).toEqual([entry({ id: 3 })]);
+    });
+
+    it('are kept per staff account, not once for the whole browser', () => {
+        const store = readFileSync(join(__dirname, '../../hooks/housekeeping/useHousekeepingStore.ts'), 'utf8');
+
+        expect(store).toContain('useAccountLocalStorage<RecentLookupEntry[]>(RECENT_LOOKUPS_STORAGE_KEY, [])');
     });
 });

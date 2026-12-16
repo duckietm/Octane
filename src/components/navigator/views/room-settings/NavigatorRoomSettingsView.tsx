@@ -1,11 +1,4 @@
-import {
-    RoomBannedUsersComposer,
-    RoomDataParser,
-    RoomSettingsDataEvent,
-    RoomSettingsSavedEvent,
-    RoomSettingsSaveErrorEvent,
-    SaveRoomSettingsComposer
-} from '@octane/renderer';
+import { RoomDataParser, RoomSettingsDataEvent, RoomSettingsSavedEvent, RoomSettingsSaveErrorEvent, SaveRoomSettingsComposer } from '@octane/renderer';
 import { FC, useRef, useState } from 'react';
 import { CreateLinkEvent, IRoomData, LocalizeText, RoomSettingsSaveErrorResult, resolveRoomSettingsSaveError, SendMessageComposer } from '../../../../api';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardTabsItemView, OctaneCardTabsView, OctaneCardView } from '../../../../common';
@@ -109,7 +102,8 @@ export const NavigatorRoomSettingsView: FC<{}> = (props) => {
         setFieldErrors({});
         setSaveState('idle');
         pendingSaveRoomId.current = 0;
-        SendMessageComposer(new RoomBannedUsersComposer(data.roomId));
+        // The bans list is asked for by the Mod tab when it opens (the only view that listens for it): asked for here
+        // too, every settings load sent a request whose answer nobody read.
     });
 
     const onClose = () => {

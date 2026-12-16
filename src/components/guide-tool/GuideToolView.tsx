@@ -19,6 +19,7 @@ import {
 } from '@octane/renderer';
 import { FC, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import {
+    appendGuideToolMessage,
     GetConfigurationValue,
     GuideSessionState,
     GuideToolMessage,
@@ -90,10 +91,22 @@ export const GuideToolView: FC<{}> = (props) => {
 
     // A review offered to the guardian opens the guide tool on it, as AIR opens the chat review window.
     useEffect(() => {
-        if (review.state) setIsVisible(true);
+        if (!review.state) return;
+
+        setIsVisible(true);
+        // Something to answer is never left behind the phone's peek bar.
+        setIsAside(false);
     }, [review.state]);
 
+    // Closed means put back: the tool opens as a sheet again, not as the peek bar it was left as.
+    useEffect(() => {
+        if (!isVisible) setIsAside(false);
+    }, [isVisible]);
+
     const updateSessionState = useCallback((newState: string, replacement?: string) => {
+        // A new session page (a request to accept, a chat that started or ended) shows itself on a phone.
+        setIsAside(false);
+
         switch (newState) {
             case GuideSessionState.GUIDE_TOOL_MENU:
                 setHeaderText(LocalizeText('guide.help.guide.tool.title'));
@@ -222,36 +235,23 @@ export const GuideToolView: FC<{}> = (props) => {
     useMessageEvent<GuideSessionMessageMessageEvent>(GuideSessionMessageMessageEvent, (event) => {
         const parser = event.getParser();
 
-        const messageGroups = [...ongoingMessageGroups];
+        // As an updater: two messages handled in one frame both see the list with the other one in it. The values are
+        // read now, as the parser is reused by the next packet before the updater runs.
+        const senderId = parser.senderId;
+        const message = new GuideToolMessage(parser.chatMessage);
 
-        let lastGroup = messageGroups[messageGroups.length - 1];
-
-        if (!lastGroup || lastGroup.userId !== parser.senderId) {
-            lastGroup = new GuideToolMessageGroup(parser.senderId);
-            messageGroups.push(lastGroup);
-        }
-
-        lastGroup.addChat(new GuideToolMessage(parser.chatMessage));
-        setOngoingMessageGroups(messageGroups);
+        setOngoingMessageGroups((groups) => appendGuideToolMessage(groups, senderId, message));
     });
 
     useMessageEvent<GuideSessionInvitedToGuideRoomMessageEvent>(GuideSessionInvitedToGuideRoomMessageEvent, (event) => {
         const parser = event.getParser();
 
         if (parser.roomId !== 0) {
-            const messageGroups = [...ongoingMessageGroups];
-
-            let lastGroup = messageGroups[messageGroups.length - 1];
-
             const guideId = isOnDuty ? GetSessionDataManager().userId : ongoingUserId;
 
-            if (!lastGroup || lastGroup.userId !== guideId) {
-                lastGroup = new GuideToolMessageGroup(guideId);
-                messageGroups.push(lastGroup);
-            }
+            const invite = new GuideToolMessage(parser.roomName, parser.roomId);
 
-            lastGroup.addChat(new GuideToolMessage(parser.roomName, parser.roomId));
-            setOngoingMessageGroups(messageGroups);
+            setOngoingMessageGroups((groups) => appendGuideToolMessage(groups, guideId, invite));
         }
     });
 

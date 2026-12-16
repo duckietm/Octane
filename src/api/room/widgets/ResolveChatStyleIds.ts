@@ -24,6 +24,9 @@ export interface ChatStyleAccess {
  * The bubble styles the chat-style selector offers. Mirrors AIR RoomChatInputView: a
  * purchasable style is only offered once the account owns it (`hasPurchasableChatStyle`),
  * whatever its other flags; every other style keeps the rank / club / ambassador rules.
+ * A style the server says this account owns but `chat.styles` does not list at all (a hotel
+ * config older than its catalogue) is still offered, after the listed ones: the server only
+ * sends owned purchasable styles and checks ownership again when the bubble is used.
  */
 export const ResolveChatStyleIds = (styles: readonly ChatStyleConfigEntry[], access: ChatStyleAccess): number[] => {
     const styleIds: number[] = [];
@@ -65,6 +68,12 @@ export const ResolveChatStyleIds = (styles: readonly ChatStyleConfigEntry[], acc
         }
 
         if (!style.isHcOnly && !style.isAmbassadorOnly) styleIds.push(style.styleId);
+    }
+
+    const listedStyleIds = new Set((styles ?? []).filter(Boolean).map((style) => style.styleId));
+
+    for (const styleId of access.ownedPurchasableStyleIds) {
+        if (!listedStyleIds.has(styleId) && !styleIds.includes(styleId)) styleIds.push(styleId);
     }
 
     return styleIds;

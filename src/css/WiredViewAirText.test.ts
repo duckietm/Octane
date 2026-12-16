@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-const css = readFileSync(join(process.cwd(), 'src/css/WiredView.css'), 'utf8');
+const css = readFileSync(join(process.cwd(), 'src/css/WiredView.css'), 'utf8').replace(/\r\n/g, '\n');
 
 describe('wired box text (wired_style_illumina / wired_style_volter)', () => {
     it('sets Illumina to regular Ubuntu 11 px with 10 px buttons and Volter to 9 px, over the layered rules', () => {
@@ -22,7 +22,7 @@ describe('wired box text (wired_style_illumina / wired_style_volter)', () => {
     });
 
     it('tints the wired menu clear_log_btn and roll_back_btn 0xe33934 as AIR, white 12 px regular', () => {
-        const monitor = readFileSync(join(process.cwd(), 'src/components/wired-tools/WiredMonitorTabView.tsx'), 'utf8');
+        const monitor = readFileSync(join(process.cwd(), 'src/components/wired-tools/WiredMonitorTabView.tsx'), 'utf8').replace(/\r\n/g, '\n');
         const settings = readFileSync(join(process.cwd(), 'src/components/wired-tools/WiredToolsSettingsTabView.tsx'), 'utf8');
         const buttons = '.octane-wired-menu :is(.octane-wired-menu__clear-log, .octane-wired-menu__roll-back).habbo-btn-danger';
 

@@ -1,5 +1,6 @@
 import { FC, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { localizeWithFallback } from '../../../api';
+import { furniEditorFlaggedHint, furniEditorFlaggedLabel, furniEditorTotalLabel, furniEditorTypeLabel } from '../../../api/furni-editor/FurniEditorSearchTexts';
 import { Column, Flex, LayoutFurniIconImageView, Text } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
@@ -37,7 +38,7 @@ const PAGE_SIZE = 20;
 
 const COLUMNS: { field: SortField; label: string; align: 'left' | 'center' }[] = [
     { field: 'id', label: 'ID', align: 'left' },
-    { field: 'spriteId', label: 'Sprite', align: 'left' },
+    { field: 'spriteId', label: localizeWithFallback('octane.furni_editor.sprite', 'Sprite'), align: 'left' },
     { field: 'itemName', label: 'Name', align: 'left' },
     { field: 'publicName', label: localizeWithFallback('octane.furni_editor.public_name', 'Public Name'), align: 'left' },
     { field: 'type', label: 'Type', align: 'center' },
@@ -223,7 +224,7 @@ export const FurniEditorSearchView: FC<FurniEditorSearchViewProps> = (props) => 
                                     onClick={() => applyType(t)}
                                     className={`px-3 py-1.5 text-[12px] font-medium rounded-lg border transition ${on ? 'bg-[#418db0] border-[#418db0] text-[#ffffff] shadow-sm' : 'bg-slate-100 border-slate-200 text-slate-500 hover:bg-slate-200 hover:text-slate-600'}`}
                                 >
-                                    {t === '' ? 'All' : t === 's' ? 'Floor' : 'Wall'}
+                                    {furniEditorTypeLabel(t)}
                                 </BaseButton>
                             );
                         })}
@@ -246,12 +247,7 @@ export const FurniEditorSearchView: FC<FurniEditorSearchViewProps> = (props) => 
                     </Text>
                     {loading && <span className="w-3 h-3 rounded-full border-2 border-slate-300 border-t-primary animate-spin" />}
                     {flaggedCount > 0 && (
-                        <Hint
-                            content={localizeWithFallback(
-                                'octane.furni_editor.rows_whose_interaction_type_has_no',
-                                'Rows whose interaction type has no class or does not match the classname'
-                            )}
-                        >
+                        <Hint content={furniEditorFlaggedHint()}>
                             <ToggleButton
                                 type="button"
                                 onClick={() => setOnlyFlagged((prev) => !prev)}
@@ -259,7 +255,7 @@ export const FurniEditorSearchView: FC<FurniEditorSearchViewProps> = (props) => 
                                 className={`ml-auto inline-flex items-center gap-1.5 text-[10px] font-medium rounded-full border px-2 py-0.5 transition ${onlyFlagged ? 'bg-amber-100 border-amber-300 text-amber-800' : 'bg-[#ffffff] border-slate-200 text-slate-500 hover:border-slate-300'}`}
                             >
                                 <span className="w-1.5 h-1.5 rounded-full bg-[#f59e0b]" />
-                                {flaggedCount} to check on this page
+                                {furniEditorFlaggedLabel(flaggedCount)}
                             </ToggleButton>
                         </Hint>
                     )}
@@ -309,7 +305,7 @@ export const FurniEditorSearchView: FC<FurniEditorSearchViewProps> = (props) => 
                                         <span
                                             className={`inline-block px-2 py-0.5 rounded-md text-[#ffffff] text-[10px] font-semibold ${item.type === 's' ? 'bg-[#418db0]' : 'bg-[#64748b]'}`}
                                         >
-                                            {item.type === 's' ? 'Floor' : 'Wall'}
+                                            {furniEditorTypeLabel(item.type === 's' ? 's' : 'i')}
                                         </span>
                                     </td>
                                     <td className="px-2 py-1.5">
@@ -355,7 +351,7 @@ export const FurniEditorSearchView: FC<FurniEditorSearchViewProps> = (props) => 
 
                 {/* Pagination */}
                 <Flex justifyContent="between" alignItems="center" className="px-0.5">
-                    <Text className="text-[11px] text-slate-400">{total.toLocaleString()} items</Text>
+                    <Text className="text-[11px] text-slate-400">{furniEditorTotalLabel(total)}</Text>
                     <Flex alignItems="center" gap={1}>
                         <PagBtn title={localizeWithFallback('octane.furni_editor.first', 'First')} disabled={page <= 1} onClick={() => goTo(1)}>
                             «

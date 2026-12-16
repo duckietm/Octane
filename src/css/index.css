@@ -784,7 +784,6 @@ body {
         text-align: left;
     }
 
-    .octane-wired__summary-description,
     .octane-wired__furni-selector-description,
     .octane-wired__picker-label {
         font-size: 12px;
@@ -1310,22 +1309,6 @@ body {
     box-shadow: none !important;
 }
 
-.color-picker-frame {
-    border-image-source: url('@/assets/images/avatareditor/color_frame.png');
-    border-image-slice: 6 6 6 6 fill;
-    border-image-width: 6px 6px 6px 6px;
-    width: 14px;
-    height: 21px;
-    border-radius: 4px;
-
-    &.active,
-    &:hover {
-        border-image-source: url('@/assets/images/avatareditor/color_frame_active.png');
-        height: 21px;
-        margin-top: -2px;
-    }
-}
-
 .hc-icon {
     background-image: url('@/assets/images/avatareditor/hc_icon.png');
     height: 9px;
@@ -1384,10 +1367,6 @@ body {
     width: 48px;
 }
 
-.avatar-parts-container {
-    height: 70%;
-}
-
 .avatar-color-palette-container {
     height: 30%;
     width: 100% !important;
@@ -1401,10 +1380,6 @@ body {
 .avatar-editor-palette-set-view {
     padding-right: 15px !important;
     flex-grow: 1;
-}
-
-.action-buttons {
-    gap: 5px;
 }
 
 .avatar-editor-tabs {
@@ -1545,89 +1520,6 @@ body {
 [class*='octane-widget-chest'] {
     color: #2e2e2e;
 
-    .octane-chest__button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        box-sizing: border-box;
-        min-height: 22px;
-        padding: 0 10px;
-        border: 1px solid #b9b2a0;
-        border-radius: 3px;
-        background: linear-gradient(180deg, #f3f0e8 0%, #e9e6df 48%, #ddd8cc 49%, #ebe8e0 100%);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-        color: #555;
-        font-size: 11px;
-        font-weight: 700;
-        line-height: 1;
-        cursor: pointer;
-        user-select: none;
-        white-space: nowrap;
-    }
-
-    .octane-chest__button:hover:not(:disabled) {
-        filter: brightness(0.98);
-    }
-
-    .octane-chest__button:active:not(:disabled) {
-        background: linear-gradient(180deg, #e4e0d6 0%, #d8d4c8 100%);
-        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
-    }
-
-    .octane-chest__button:disabled {
-        opacity: 0.5;
-        cursor: default;
-        pointer-events: none;
-    }
-
-    /* coins_chest_contents.xml withdraw_btn: 73×22 */
-    .octane-chest__button--withdraw {
-        width: 73px;
-        min-width: 73px;
-        height: 22px;
-        padding: 0 6px;
-    }
-
-    /* upgrade_capacity_btn — square icon control in footer */
-    .octane-chest__button--icon {
-        width: 24px;
-        min-width: 24px;
-        height: 22px;
-        padding: 0;
-        font-size: 14px;
-        font-weight: 700;
-        line-height: 1;
-    }
-
-    /* Settings / notifications / upgrade sub-dialogs (wired UI builder style) */
-    .octane-chest__button--dialog {
-        min-height: 22px;
-        padding: 0 12px;
-        border: 1px solid #8e8e8e;
-        border-radius: 6px;
-        background: linear-gradient(180deg, #fcfcfc 0%, #e8e8e8 46%, #d5d5d5 47%, #efefef 100%);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
-        color: #000;
-    }
-
-    .octane-chest__button--dialog-primary {
-        min-height: 22px;
-        padding: 0 12px;
-        border: 1px solid #66793c;
-        border-radius: 6px;
-        background: linear-gradient(180deg, #a5b56e 0%, #8ea25a 49%, #7f9350 50%, #96a866 100%);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
-        color: #fff;
-        text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
-    }
-
-    .octane-chest__button--dialog-primary:disabled {
-        border-color: #8e8e8e;
-        background: linear-gradient(180deg, #fcfcfc 0%, #e8e8e8 46%, #d5d5d5 47%, #efefef 100%);
-        color: #888;
-        text-shadow: none;
-    }
-
     .octane-chest__header-icon {
         display: inline-flex;
         align-items: center;
@@ -1682,10 +1574,6 @@ body {
 
     .octane-chest__actions--dialog {
         gap: 4px;
-    }
-
-    .octane-chest__actions--dialog .octane-chest__button {
-        flex: 1 1 0;
     }
 }
 

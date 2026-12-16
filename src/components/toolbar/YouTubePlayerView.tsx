@@ -18,12 +18,14 @@ import {
     YoutubeVideoPlaybackStateEnum
 } from '../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
+import { accountStorageKey, dropSharedStorageKey } from '../../api/utils/AccountStorageKey';
 import { LayoutAvatarImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { Checkbox } from '../../common/Checkbox';
 import { Slider } from '../../common/Slider';
 import { Hint } from '../../common/Tooltip';
 import { useFurnitureYoutubeWidget, useHasPermission, useMessageEvent, useOctaneEvent } from '../../hooks';
+import { useUserDataSnapshot } from '../../hooks/session/useSessionSnapshots';
 import ReactPlayer from '../youtube/YoutubeReactPlayer';
 
 const CONTROL_COMMAND_PREVIOUS_VIDEO = 0;
@@ -59,6 +61,13 @@ const readStoredIds = (key: string): string[] => {
     }
 };
 
+/**
+ * The player's history and playlist belong to the account that watched them: they are kept as `key#<user id>`. One key
+ * for every account on the browser showed the next player the last one's videos.
+ */
+const YOUTUBE_HISTORY_KEY = 'youtube_history';
+const YOUTUBE_PLAYLIST_KEY = 'youtube_playlist';
+
 /** Storage that is blocked or full must not take the toolbar down with it. */
 const writeStoredIds = (key: string, ids: string[]) => {
     try {
@@ -78,6 +87,9 @@ export const YouTubePlayerView: FC<{}> = () => {
     const [volumePreset, setVolumePreset] = useState<number>(100);
     const [playlist, setPlaylist] = useState<string[]>([]);
     const [history, setHistory] = useState<string[]>([]);
+    const { userId } = useUserDataSnapshot() ?? {};
+    const accountId = typeof userId === 'number' && userId > 0 ? userId : 0;
+    const loadedAccountRef = useRef(0);
     const [showVolumeSlider, setShowVolumeSlider] = useState(true);
     const playerRef = useRef<HTMLVideoElement | null>(null);
     const { objectId: youtubeObjectId, videoId: roomVideoId, currentVideoState, hasControl } = useFurnitureYoutubeWidget();
@@ -198,17 +210,24 @@ export const YouTubePlayerView: FC<{}> = () => {
         return () => window.removeEventListener('youtube:toggle', handler);
     }, []);
 
+    // Loaded for each account that signs in; the writes go to the account the lists were loaded for, so a list on
+    // screen while the next player signs in is never written under their name.
     useEffect(() => {
-        setHistory(readStoredIds('youtube_history'));
-        setPlaylist(readStoredIds('youtube_playlist'));
-    }, []);
+        loadedAccountRef.current = accountId;
+        dropSharedStorageKey(YOUTUBE_HISTORY_KEY);
+        dropSharedStorageKey(YOUTUBE_PLAYLIST_KEY);
+        setHistory(accountId > 0 ? readStoredIds(accountStorageKey(YOUTUBE_HISTORY_KEY, accountId)) : []);
+        setPlaylist(accountId > 0 ? readStoredIds(accountStorageKey(YOUTUBE_PLAYLIST_KEY, accountId)) : []);
+    }, [accountId]);
 
     useEffect(() => {
-        writeStoredIds('youtube_history', history.slice(0, 50));
+        const owner = loadedAccountRef.current;
+        if (owner > 0) writeStoredIds(accountStorageKey(YOUTUBE_HISTORY_KEY, owner), history.slice(0, 50));
     }, [history]);
 
     useEffect(() => {
-        writeStoredIds('youtube_playlist', playlist);
+        const owner = loadedAccountRef.current;
+        if (owner > 0) writeStoredIds(accountStorageKey(YOUTUBE_PLAYLIST_KEY, owner), playlist);
     }, [playlist]);
 
     const addToHistory = (id: string) => {

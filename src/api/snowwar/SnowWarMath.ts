@@ -119,18 +119,6 @@ const getAngleFromComponentsMaths = (x: number, y: number): number => {
     return 270 - ANGLE_COMPONENT[temp];
 };
 
-/** XOR-shift PRNG used to seed each turn's checksum (README §12.5). */
-export const iterateSeed = (seed: number): number => {
-    seed = seed | 0;
-    if (seed === 0) seed = -1;
-
-    seed = (seed ^ (seed << 13)) | 0;
-    seed = (seed ^ (seed >> 17)) | 0;
-    seed = (seed ^ (seed << 5)) | 0;
-
-    return seed;
-};
-
 /** One axis step of avatar movement (README §9.2 moveTowards). */
 export const moveTowards = (current: number, target: number, maxStep: number): number => {
     const delta = (target - current) | 0;
@@ -147,11 +135,7 @@ export interface SnowballFlightPath {
     trajectory: number;
 }
 
-/** Flight parameters from the official AIR SnowBallGameObject.initialize. */
-export const calculateFlightPath = (userX: number, userY: number, targetX: number, targetY: number, trajectory: number): SnowballFlightPath =>
-    calculateFlightPathWorld(tileToWorld(userX), tileToWorld(userY), tileToWorld(targetX), tileToWorld(targetY), trajectory);
-
-/** World-coordinate variant used by live throws while an avatar is mid-tile. */
+/** Flight parameters from the official AIR SnowBallGameObject.initialize, in world coordinates (an avatar can be mid-tile). */
 export const calculateFlightPathWorld = (
     startWorldX: number,
     startWorldY: number,

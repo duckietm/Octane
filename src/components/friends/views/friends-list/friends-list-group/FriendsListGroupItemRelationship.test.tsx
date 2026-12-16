@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MessengerFriend } from '../../../../../api';
 import { useFriends } from '../../../../../hooks';
 import { FriendsListGroupItemView } from './FriendsListGroupItemView';
+import { FriendsListGroupView } from './FriendsListGroupView';
 
 vi.mock('../../../../../hooks', () => ({
     useFriends: vi.fn()
@@ -78,5 +79,26 @@ describe('Friends list relationship menu', () => {
         fireEvent.mouseDown(document.body);
         fireEvent.click(document.body);
         await waitFor(() => expect(document.querySelector('.hfl-relationship-menu')).toBeNull());
+    });
+
+    // Rows were keyed by their place: a friend coming online above Bob moved Bob's open menu onto another friend.
+    it('keeps an open menu on its friend when the list changes under it', async () => {
+        const bob = makeFriend();
+        const alice = makeFriend();
+
+        bob.name = 'Bob';
+        alice.id = 7;
+        alice.name = 'Alice';
+
+        const { container, rerender } = render(<FriendsListGroupView list={[bob]} selectedFriendsIds={[]} selectFriend={vi.fn()} />);
+
+        fireEvent.click(container.querySelector('.hfl-relationship') as HTMLElement);
+        await waitFor(() => expect(document.querySelector('.hfl-relationship-menu')).not.toBeNull());
+
+        rerender(<FriendsListGroupView list={[alice, bob]} selectedFriendsIds={[]} selectFriend={vi.fn()} />);
+
+        fireEvent.click(document.querySelector('.hfl-relationship-menu button.heart') as HTMLElement);
+
+        expect(updateRelationship).toHaveBeenCalledWith(bob, MessengerFriend.RELATIONSHIP_HEART);
     });
 });

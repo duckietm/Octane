@@ -18,7 +18,12 @@ interface SearchRow {
  * One box for users and rooms: a name searches both, "#12" opens user 12,
  * "s:411" opens room 411, and an empty box lists the recent lookups.
  */
-export const HousekeepingGlobalSearch: FC = () => {
+interface HousekeepingGlobalSearchProps {
+    /** Called after a row opened its user or room (the phone shows that page again). */
+    onOpen?: () => void;
+}
+
+export const HousekeepingGlobalSearch: FC<HousekeepingGlobalSearchProps> = ({ onOpen }) => {
     const { userSuggestions, roomSuggestions, requestUserSuggestions, requestRoomSuggestions, recentLookups, lookupUserById, lookupRoomById, setActiveTab } =
         useHousekeepingStore(
             'userSuggestions',
@@ -96,6 +101,7 @@ export const HousekeepingGlobalSearch: FC = () => {
 
         setQuery('');
         setIsOpen(false);
+        onOpen?.();
     };
 
     const rowByKey = new Map(rows.map((row) => [row.key, row]));

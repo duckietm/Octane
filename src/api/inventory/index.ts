@@ -7,6 +7,7 @@ export * from './GroupItem';
 export * from './IBotItem';
 export * from './IFurnitureItem';
 export * from './INickIconItem';
+export * from './InventorySelection';
 export * from './InventoryUtilities';
 export * from './IPetItem';
 export * from './IPrefixItem';

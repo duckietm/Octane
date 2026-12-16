@@ -5,6 +5,7 @@ import {
     FurniCategory,
     GetConfigurationValue,
     GroupItem,
+    getGroupItemKey,
     getGuildFurniType,
     getTradeOfferSummary,
     IFurnitureItem,
@@ -27,6 +28,9 @@ interface InventoryTradeViewProps {
 }
 
 const MAX_ITEMS_TO_TRADE: number = 9;
+
+/** The most items one side can offer in a trade (the server's RoomTrade.MAX_OFFERED_ITEMS). */
+const MAX_OFFERED_ITEMS = 100;
 
 export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
     const { cancelTrade = null } = props;
@@ -69,10 +73,11 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
         return !!ownUser.userItems.getValue(type);
     };
 
-    const attemptItemOffer = (count: number) => {
-        if (!groupItem) return;
+    // The stack to offer from is passed in by a double-click: the selection may still be another stack.
+    const attemptItemOffer = (count: number, target: GroupItem = groupItem) => {
+        if (!target) return;
 
-        const tradeItems = groupItem.getTradeItems(count);
+        const tradeItems = target.getTradeItems(count);
 
         if (!tradeItems || !tradeItems.length) return;
 
@@ -85,10 +90,13 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
             if (!coreItem) coreItem = item;
         }
 
-        const ownItemCount = ownUser.userItems.length;
-
-        if (ownItemCount + itemIds.length <= 1500) {
+        // The server takes at most 100 items in one offer (RoomTrade.MAX_OFFERED_ITEMS) and drops a larger batch without a
+        // word; the count is of items, not of the different stacks.
+        if ((ownUser.itemCount ?? 0) + itemIds.length <= MAX_OFFERED_ITEMS) {
             if (!coreItem.isGroupable && itemIds.length) {
+                // The same check as a stack: no change after accepting, and the cap on different item types.
+                if (!canTradeItem(coreItem.isWallItem, coreItem.type, coreItem.category, coreItem.isGroupable, coreItem.stuffData)) return;
+
                 SendMessageComposer(new TradingListAddItemComposer(itemIds.pop()));
             } else {
                 const tradeIds: number[] = [];
@@ -139,6 +147,18 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
     useEffect(() => {
         setQuantity(1);
     }, [groupItem]);
+
+    // An offer replaces the changed groups with new copies: the selection kept the old copy, lost its highlight and
+    // offered items that were already in the trade.
+    useEffect(() => {
+        setGroupItem((prevValue) => {
+            if (!prevValue) return prevValue;
+
+            const key = getGroupItemKey(prevValue);
+
+            return groupItems.find((group) => getGroupItemKey(group) === key) ?? null;
+        });
+    }, [groupItems]);
 
     useEffect(() => {
         if (tradeState !== TradeState.TRADING_STATE_COUNTDOWN) return;
@@ -227,7 +247,13 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                                                 itemImage={item.iconUrl}
                                                 itemUniqueNumber={item.stuffData.uniqueNumber}
                                                 onClick={(event) => count && setGroupItem(item)}
-                                                onDoubleClick={(event) => attemptItemOffer(1)}
+                                                onDoubleClick={(event) => {
+                                                    // A stack with every item locked offers nothing, not the one selected before.
+                                                    if (!count) return;
+
+                                                    setGroupItem(item);
+                                                    attemptItemOffer(1, item);
+                                                }}
                                             >
                                                 {count > 0 && groupItem === item && (
                                                     <Button

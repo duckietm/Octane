@@ -10,6 +10,7 @@ vi.mock('../../../api', () => ({
 const { deleteMention, markAllMentionsRead, markMentionRead, MENTIONS_REQUEST_TIMEOUT_MS, requestMentions, requestMoreMentions } = await import(
     '../mentionsRequests'
 );
+const { resetSession } = await import('../../../api/octane/session/SessionLifecycle');
 const { getMentionsSnapshot, getMentionsStatus, getUnreadCount, isLoadingMoreMentions, resetMentions, setMentions } = await import('../mentionsStore');
 
 const make = (id: number, read = false): IMentionEntry => ({
@@ -33,6 +34,21 @@ describe('mentions requests', () => {
     });
 
     afterEach(() => vi.useRealTimers());
+
+    it("forgets the last player's mentions when the session ends", () => {
+        setMentions([make(1), make(2)]);
+        requestMentions();
+
+        resetSession('ended');
+
+        expect(getMentionsSnapshot()).toEqual([]);
+        expect(getUnreadCount()).toBe(0);
+        expect(getMentionsStatus()).toBe('idle');
+
+        // The old request's timer no longer turns the next player's list into an error.
+        vi.advanceTimersByTime(MENTIONS_REQUEST_TIMEOUT_MS);
+        expect(getMentionsStatus()).toBe('idle');
+    });
 
     it('asks for the list once while the answer is on its way', () => {
         requestMentions();

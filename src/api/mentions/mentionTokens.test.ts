@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { classifyMentionToken, MENTION_ROOM_ALIASES, tokenIsMention } from './mentionTokens';
+import { classifyMentionToken, MENTION_ROOM_ALIASES } from './mentionTokens';
 
 describe('classifyMentionToken', () => {
     it('returns "self" for the own nick', () => {
@@ -29,13 +29,5 @@ describe('classifyMentionToken', () => {
 
     it('still tags others when the own username is empty', () => {
         expect(classifyMentionToken('@Charlie', '')).toBe('tag');
-    });
-});
-
-describe('tokenIsMention', () => {
-    it('is true only for self/alias mentions', () => {
-        expect(tokenIsMention('@Bob', 'Bob')).toBe(true);
-        expect(tokenIsMention('@everyone', 'Bob')).toBe(true);
-        expect(tokenIsMention('@Charlie', 'Bob')).toBe(false);
     });
 });

@@ -25,7 +25,6 @@ const ALLOWED: Record<string, string> = {
     'src/hooks/mod-tools/modAlertStore.ts': 'an id counter',
     'src/api/notification/SimpleAlertCounter.ts': 'a counter callers compare before and after a check',
     'src/components/catalog/views/page/layout/marketplace/MarketplacePostOfferView.tsx': 'a double-post lock that releases itself after 5 s',
-    'src/components/catalog/views/page/layout/vip-gifts/CatalogLayoutVipGiftsView.tsx': 'a double-pick lock that releases itself after 5 s',
     'src/components/groups/views/forums/GroupForumComposeView.tsx': 'the forum post cooldown of this page',
     'src/components/floorplan-editor/views/FloorplanAirPreview.tsx': 'the tile pictures, loaded once',
     'src/components/login/loadTurnstileScript.ts': 'the Turnstile script, loaded once',

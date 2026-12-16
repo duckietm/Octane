@@ -153,7 +153,7 @@ export const HandheldCameraCheckoutView: FC<HandheldCameraCheckoutViewProps> = (
                                     disabled={buyDisabled}
                                     onClick={() => onAction('buy')}
                                 >
-                                    {LocalizeText(picturesBought ? 'camera.buy.another.button.text' : 'catalog.purchase_confirmation.buy')}
+                                    {LocalizeText('catalog.purchase_confirmation.buy')}
                                 </BaseButton>
                             </section>
 

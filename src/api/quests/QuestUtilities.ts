@@ -165,6 +165,15 @@ export const getDailyTaskImageUrl = (task: DailyTaskData): string => {
 /** Bonus tasks go last, the official controller order. */
 export const sortDailyTasks = (tasks: DailyTaskData[]): DailyTaskData[] => [...tasks.filter((task) => !task.isBonus), ...tasks.filter((task) => task.isBonus)];
 
+type DailyTaskClock = Pick<DailyTaskData, 'secondsLeft' | 'rawSecondsLeft'>;
+
+/** The longest countdown of the day's tasks, read now (secondsLeft counts down from Date.now()). */
+export const getDailyTasksSecondsLeft = (tasks: ReadonlyArray<DailyTaskClock>): number => tasks.reduce((max, task) => Math.max(max, task.secondsLeft), 0);
+
+/** The day had a countdown and every task's has reached 0: the window asks the server for the next day. */
+export const hasDailyTasksDayRunOut = (tasks: ReadonlyArray<DailyTaskClock>): boolean =>
+    tasks.some((task) => task.rawSecondsLeft > 0) && getDailyTasksSecondsLeft(tasks) === 0;
+
 export const getDailyTasksWindowCaption = (maxSecondsLeft: number): string => {
     const title = localizeWithFallback('dailytasks.title', 'Daily rewards');
 
@@ -310,48 +319,7 @@ export const filterRewardTrackTasks = <T extends { hasProgress: boolean; isCompl
     }
 };
 
-/** Splits a single tier into pages of `perPage` prizes, ordered by required points. */
-export const paginatePrizes = <T extends { requiredPoints: number }>(prizes: T[], perPage: number): T[][] => {
-    const ordered = [...prizes].sort((a, b) => a.requiredPoints - b.requiredPoints);
-    const pages: T[][] = [];
-
-    for (let i = 0; i < ordered.length; i += Math.max(1, perPage)) pages.push(ordered.slice(i, i + Math.max(1, perPage)));
-
-    return pages.length ? pages : [[]];
-};
-
 /** The premium confirmation shows the boost as a percentage: round((boost - 1) * 100). */
-/**
- * One page per span of points milestones, so the free and the premium row stay
- * column-aligned: the Nth column of both rows is the same milestone, and a
- * milestone that only one tier rewards leaves the other row's column empty
- * instead of shifting every prize after it.
- */
-export const paginatePrizeTiers = <T extends { premium: boolean; requiredPoints: number }>(
-    prizes: T[],
-    milestonesPerPage: number
-): { free: T[][]; milestones: number[][]; premium: T[][] } => {
-    const perPage = Math.max(1, milestonesPerPage);
-    const milestones = [...new Set(prizes.map((prize) => prize.requiredPoints))].sort((a, b) => a - b);
-    const free: T[][] = [];
-    const premium: T[][] = [];
-    const pageMilestones: number[][] = [];
-
-    for (let index = 0; index < milestones.length; index += perPage) {
-        const page = milestones.slice(index, index + perPage);
-        const span = new Set(page);
-
-        pageMilestones.push(page);
-        const ofPage = (tier: boolean) =>
-            prizes.filter((prize) => prize.premium === tier && span.has(prize.requiredPoints)).sort((a, b) => a.requiredPoints - b.requiredPoints);
-
-        free.push(ofPage(false));
-        premium.push(ofPage(true));
-    }
-
-    return free.length ? { free, milestones: pageMilestones, premium } : { free: [[]], milestones: [[]], premium: [[]] };
-};
-
 export const getPremiumBoostPercent = (taskPointsBoost: number): number => Math.round((taskPointsBoost - 1) * 100);
 
 /** What the premium pass of a track gives, as the lines of its purchase confirmation (in the official order). */

@@ -239,4 +239,12 @@ describe('isReplyForSearch', () => {
         expect(isReplyForSearch('events', 'cocco', 'public', 'cocco')).toBe(false);
         expect(isReplyForSearch('public', 'x'.repeat(64), 'public', 'x'.repeat(80))).toBe(true);
     });
+
+    it('takes the hotel tab reply to "Show more" under a text search', async () => {
+        const { isReplyForSearch } = await import('./useNavigatorSearch');
+
+        // The server answers the "query" block as hotel_view.
+        expect(isReplyForSearch('hotel_view', 'cocco', 'query', 'cocco')).toBe(true);
+        expect(isReplyForSearch('query', 'cocco', 'query', 'cocco')).toBe(false);
+    });
 });

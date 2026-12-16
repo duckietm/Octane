@@ -1,8 +1,7 @@
 /* @vitest-environment jsdom */
-import { IFurnitureData } from '@octane/renderer';
 import { describe, expect, it } from 'vitest';
 import { IPurchasableOffer } from '../../../../../api';
-import { blockColorOf, groupBlockFamilies, NO_BLOCK_COLORS, pickBlockColor, pickVariant, roomColorIndexes, swatchColor } from './buildersBlocks.helpers';
+import { blockColorOf, groupBlockFamilies, NO_BLOCK_COLORS, pickBlockColor, pickVariant, swatchColor } from './buildersBlocks.helpers';
 
 const offer = (className: string, colorIndex: number, colors: number[] = [0xffffff, 0x112233]): IPurchasableOffer =>
     ({
@@ -61,20 +60,5 @@ describe('Builders Club building blocks', () => {
 
         expect(blockColorOf(cubeGreen, 'bc_cone')).toBe(7);
         expect(blockColorOf(cubeGreen, 'bc_cube')).toBe(2);
-    });
-
-    it('counts the colours of every block of the page in the room, matched by colour', () => {
-        const families = groupBlockFamilies([
-            offer('bc_c', 1, [0xffffff, 0xaa0000]),
-            offer('bc_c', 2, [0xffffff, 0x0000aa]),
-            offer('bc_c', 3, [0xffffff, 0x00aa00]),
-            offer('bc_a', 5, [0xffffff, 0xaa0000])
-        ]);
-        const inRoom = (className: string, colors: number[]) => ({ className, hasIndexedColor: true, colors }) as unknown as IFurnitureData;
-        const room = [inRoom('bc_a', [0xffffff, 0xaa0000]), inRoom('bc_c', [0xffffff, 0x00aa00]), inRoom('other', [0xffffff, 0x0000aa])];
-
-        expect(roomColorIndexes(families[0], families, room)).toEqual([1, 3]);
-        expect(roomColorIndexes(families[0], families, [])).toEqual([]);
-        expect(roomColorIndexes(null, families, room)).toEqual([]);
     });
 });

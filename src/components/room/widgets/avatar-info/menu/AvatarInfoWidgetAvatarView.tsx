@@ -337,10 +337,13 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
         if (hideMenu) onClose();
     };
 
+    // Once per user shown, as the infostand does: every figure, motto or badge update of the same user is a new
+    // avatarInfo object, and keyed on it the open submenu jumped back to the main list and the rights level fell back
+    // to the stale one (so "Give rights" came back after it was given). FlatControllerAdded/Removed keep it current.
     useEffect(() => {
         setMode(MODE_NORMAL);
         setControllerLevel(avatarInfo.targetRoomControllerLevel);
-    }, [avatarInfo]);
+    }, [avatarInfo.webID]);
 
     return (
         <NativeTextTree>

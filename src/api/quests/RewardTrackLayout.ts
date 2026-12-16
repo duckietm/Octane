@@ -161,17 +161,6 @@ export const buildRewardTrackPages = <T extends RewardTrackLayoutPrize>(prizes: 
 /** A prize / indicator window is centred on its x: `window.x = round(x - width / 2)`. */
 export const getRewardTrackSlotLeft = (x: number, width = REWARD_TRACK_PRIZE_WIDTH): number => Math.round(x - width / 2);
 
-/**
- * RewardTrackMainProgressBarView.refreshByX() + render(): the `progress` container gets
- * `round(602 * trunc(x) / 602)` px and the green fill shape 4px more (the whole bar once it is near the end).
- */
-export const getRewardTrackBarWidths = (x: number, barWidth = REWARD_TRACK_BAR_WIDTH): { fill: number; progress: number } => {
-    const ratio = Math.max(0, Math.min(1, Math.trunc(x) / barWidth));
-    const progress = Math.max(0, Math.min(barWidth, Math.round(barWidth * ratio)));
-
-    return { fill: progress >= barWidth - 4 ? barWidth : progress + 4, progress };
-};
-
 /** The red counters on the page buttons: claimable prizes on the earlier / later pages. */
 export const countRewardTrackUnclaimed = <T extends RewardTrackLayoutPrize>(
     prizes: T[],
@@ -195,7 +184,3 @@ export const countRewardTrackUnclaimed = <T extends RewardTrackLayoutPrize>(
 
     return { next, previous };
 };
-
-/** A task / level mini bar: `progress` width in px (rounded like RewardTrackProgressBarViewBase.render()). */
-export const getRewardTrackMiniBarWidth = (ratio: number, width: number): number =>
-    Math.max(0, Math.min(width, Math.round(width * Math.max(0, Math.min(1, ratio)))));

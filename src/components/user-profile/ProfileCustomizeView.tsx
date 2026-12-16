@@ -268,8 +268,15 @@ export const ProfileCustomizeView: FC<ProfileCustomizeViewProps> = ({ userProfil
 
         if (custom) {
             setBusy(true);
-            await removeProfileImage(replaces);
+            const removed = await removeProfileImage(replaces);
             setBusy(false);
+
+            // The uploaded picture is still on top: the gallery choice would not show, so it is not sent.
+            if (!removed) {
+                reportRemoveFailed();
+
+                return;
+            }
         }
 
         // The own style is drawn over the gallery background: picking one from the gallery clears it.
@@ -277,6 +284,10 @@ export const ProfileCustomizeView: FC<ProfileCustomizeViewProps> = ({ userProfil
 
         send(change);
     };
+
+    /** A removal the server refused (rate limit, offline): the picture stays, and the player is told so. */
+    const reportRemoveFailed = () =>
+        setMessage(localizeWithFallback('extendedprofile.customize.remove.failed', 'The picture could not be removed. Try again later.'));
 
     const report = (result: { ok: true } | { ok: false; message: string }) => setMessage('message' in result ? result.message : null);
 
@@ -307,7 +318,12 @@ export const ProfileCustomizeView: FC<ProfileCustomizeViewProps> = ({ userProfil
     const applyStyle = async (style: ProfileBackgroundStyle | null) => {
         setBusy(true);
 
-        if (style && customBackground) await removeProfileImage('background');
+        if (style && customBackground && !(await removeProfileImage('background'))) {
+            reportRemoveFailed();
+            setBusy(false);
+
+            return;
+        }
 
         report(await saveProfileBackgroundStyle(style ? formatProfileBackgroundStyle(style) : ''));
         setBusy(false);
@@ -402,7 +418,7 @@ export const ProfileCustomizeView: FC<ProfileCustomizeViewProps> = ({ userProfil
 
     const removeUpload = async (kind: ProfileImageKind) => {
         setBusy(true);
-        await removeProfileImage(kind);
+        if (!(await removeProfileImage(kind))) reportRemoveFailed();
         setBusy(false);
     };
 

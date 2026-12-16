@@ -115,14 +115,6 @@ export const normalizeProjectileParams = (raw: number[] | null | undefined): num
 
 const TOKEN_SEPARATOR = '\t';
 
-/** The string param: the time variable's token, then the distance variable's. */
-export const encodeProjectileTokens = (timeToken: string, distanceToken: string): string => {
-    const time = timeToken?.trim() ?? '';
-    const distance = distanceToken?.trim() ?? '';
-
-    return time || distance ? `${time}${TOKEN_SEPARATOR}${distance}` : '';
-};
-
 export const decodeProjectileTokens = (raw: string | null | undefined): [string, string] => {
     if (!raw) return ['', ''];
 

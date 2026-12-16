@@ -1,5 +1,6 @@
 import { CreateLinkEvent } from '@octane/renderer';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DispatchUiEvent, SendMessageComposer } from '../../../../../api';
 import {
@@ -9,10 +10,11 @@ import {
     useCatalogUiState,
     useClubOffers,
     useGiftConfiguration,
+    useMessageEvent,
     useNotificationActions,
     usePurse
 } from '../../../../../hooks';
-import { CatalogLayoutVipBuyView } from './CatalogLayoutVipBuyView';
+import { CatalogLayoutVipBuyView, CLUB_PURCHASE_TIMEOUT_MS } from './CatalogLayoutVipBuyView';
 
 const composerTypes = vi.hoisted(() => {
     class PurchaseFromCatalogComposer {
@@ -34,6 +36,7 @@ const composerTypes = vi.hoisted(() => {
 vi.mock('@octane/renderer', () => ({
     CreateLinkEvent: vi.fn(),
     GiftReceiverNotFoundEvent: class {},
+    NotEnoughBalanceMessageEvent: class {},
     PurchaseFromCatalogAsGiftComposer: composerTypes.PurchaseFromCatalogAsGiftComposer,
     PurchaseFromCatalogComposer: composerTypes.PurchaseFromCatalogComposer
 }));
@@ -43,6 +46,10 @@ vi.mock('../../../../../api', () => ({
     DispatchUiEvent: vi.fn(),
     GetConfigurationValue: vi.fn((_key: string, fallback: string) => fallback),
     LocalizeText: (key: string, _names?: string[], values?: string[]) => `${key}${values?.length ? `:${values.join(',')}` : ''}`,
+    notEnoughBalanceAlert: (balance: { notEnoughCredits: boolean }) => ({
+        message: balance.notEnoughCredits ? 'credits-message' : 'points-message',
+        title: 'short-title'
+    }),
     OpenUrl: vi.fn(),
     SanitizeHtml: (value: string) => value,
     SanitizeHotelHtml: (value: string) => value,
@@ -257,6 +264,47 @@ describe('club purchase layout', () => {
         await waitFor(() => expect(SendMessageComposer).toHaveBeenCalledTimes(1));
         expect(vi.mocked(SendMessageComposer).mock.calls[0][0]).toBeInstanceOf(composerTypes.PurchaseFromCatalogComposer);
         expect(vi.mocked(SendMessageComposer).mock.calls[0][0]).toMatchObject({ amount: 1, offerId: 1, pageId: 50 });
+    });
+
+    it('ends the purchase and tells the player when the server refuses it for balance', async () => {
+        setCurrentPage('club_buy');
+        vi.mocked(useCatalogSkipPurchaseConfirmation).mockReturnValue([true] as any);
+        const simpleAlert = vi.fn();
+        vi.mocked(useNotificationActions).mockReturnValue({ showConfirm: vi.fn(), simpleAlert } as any);
+        renderLayout('club_buy');
+
+        const buyButton = (await screen.findAllByRole('button', { name: 'catalog.club.button.buy' }))[0];
+        fireEvent.click(buyButton);
+
+        const handler = vi.mocked(useMessageEvent).mock.calls.at(-1)?.[1] as (event: unknown) => void;
+        act(() => handler({ getParser: () => ({ activityPointType: 0, notEnoughCredits: true }) }));
+
+        expect(simpleAlert).toHaveBeenCalledWith('credits-message', null, null, null, 'short-title');
+
+        fireEvent.click((await screen.findAllByRole('button', { name: 'catalog.club.button.buy' }))[0]);
+
+        await waitFor(() => expect(SendMessageComposer).toHaveBeenCalledTimes(2));
+    });
+
+    it('unlocks a purchase the server never answers', async () => {
+        vi.useFakeTimers();
+
+        try {
+            setCurrentPage('club_buy');
+            vi.mocked(useCatalogSkipPurchaseConfirmation).mockReturnValue([true] as any);
+            renderLayout('club_buy');
+
+            fireEvent.click(screen.getAllByRole('button', { name: 'catalog.club.button.buy' })[0]);
+            fireEvent.click(screen.getAllByRole('button', { name: 'catalog.club.button.buy' })[0]);
+            expect(SendMessageComposer).toHaveBeenCalledTimes(1);
+
+            act(() => vi.advanceTimersByTime(CLUB_PURCHASE_TIMEOUT_MS));
+            fireEvent.click(screen.getAllByRole('button', { name: 'catalog.club.button.buy' })[0]);
+
+            expect(SendMessageComposer).toHaveBeenCalledTimes(2);
+        } finally {
+            vi.useRealTimers();
+        }
     });
 
     it('turns the purchase confirmation into gifting before opening the customizer', () => {

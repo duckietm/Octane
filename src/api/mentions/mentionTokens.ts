@@ -28,10 +28,3 @@ export const classifyMentionToken = (token: string, ownUsername: string, aliases
 
     return 'tag';
 };
-
-/**
- * Back-compat boolean — true only when the token targets the viewer or a
- * broadcast alias (i.e. "I was mentioned"), not for generic @user tags.
- */
-export const tokenIsMention = (token: string, ownUsername: string, aliases: ReadonlyArray<string> = MENTION_ROOM_ALIASES): boolean =>
-    classifyMentionToken(token, ownUsername, aliases) === 'self';

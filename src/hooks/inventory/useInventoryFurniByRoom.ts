@@ -1,6 +1,6 @@
 import type { FurniRoomData } from '@octane/renderer';
 import { FurniRoomPickedUpEvent, FurniRoomsEvent, GetFurniRoomsComposer, PickUpFurniFromRoomComposer } from '@octane/renderer';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { GetConfigurationValue, localizeWithFallback, SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';
 
@@ -21,6 +21,9 @@ export const furniRoomPickUpErrorText = (result: number): string => {
     }
 };
 
+/** How long a pick up waits for the server's answer before the buttons work again (a lost answer no longer locks them). */
+export const FURNI_ROOM_PICK_UP_TIMEOUT_MS = 4000;
+
 /** The rooms whose name or owner holds the search text (case-insensitive); all of them for an empty search. */
 export const filterFurniRooms = (rooms: FurniRoomData[], search: string): FurniRoomData[] => {
     const text = search.trim().toLowerCase();
@@ -34,6 +37,24 @@ export const filterFurniRooms = (rooms: FurniRoomData[], search: string): FurniR
 export const useInventoryFurniByRoom = (onPickUpFailed: (text: string) => void) => {
     const [rooms, setRooms] = useState<FurniRoomData[]>(null);
     const [pendingRoomId, setPendingRoomId] = useState(-1);
+    // One pick up at a time: a second click sent a second packet while the first was still running.
+    const pendingRef = useRef(-1);
+    const timeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
+
+    const clearPending = useCallback(() => {
+        if (timeoutRef.current) clearTimeout(timeoutRef.current);
+
+        timeoutRef.current = null;
+        pendingRef.current = -1;
+        setPendingRoomId(-1);
+    }, []);
+
+    useEffect(
+        () => () => {
+            if (timeoutRef.current) clearTimeout(timeoutRef.current);
+        },
+        []
+    );
 
     const refresh = useCallback(() => SendMessageComposer(new GetFurniRoomsComposer()), []);
 
@@ -48,9 +69,9 @@ export const useInventoryFurniByRoom = (onPickUpFailed: (text: string) => void) 
     useMessageEvent<FurniRoomPickedUpEvent>(FurniRoomPickedUpEvent, (event) => {
         const parser = event.getParser();
 
-        if (!parser || parser.roomId !== pendingRoomId) return;
+        if (!parser || parser.roomId !== pendingRef.current) return;
 
-        setPendingRoomId(-1);
+        clearPending();
 
         const text = furniRoomPickUpErrorText(parser.result);
 
@@ -59,10 +80,20 @@ export const useInventoryFurniByRoom = (onPickUpFailed: (text: string) => void) 
         refresh();
     });
 
-    const pickUp = useCallback((roomId: number) => {
-        setPendingRoomId(roomId);
-        SendMessageComposer(new PickUpFurniFromRoomComposer(roomId));
-    }, []);
+    const pickUp = useCallback(
+        (roomId: number) => {
+            if (pendingRef.current !== -1) return;
+
+            pendingRef.current = roomId;
+            setPendingRoomId(roomId);
+            timeoutRef.current = setTimeout(() => {
+                clearPending();
+                refresh();
+            }, FURNI_ROOM_PICK_UP_TIMEOUT_MS);
+            SendMessageComposer(new PickUpFurniFromRoomComposer(roomId));
+        },
+        [clearPending, refresh]
+    );
 
     return { rooms, pendingRoomId, pickUp, refresh };
 };

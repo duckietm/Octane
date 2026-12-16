@@ -81,6 +81,8 @@ export const requestPlaceMore = (request: PlaceMoreRequest): boolean => {
 };
 
 export interface PlacedSpot {
+    /** The furni the cursor carried; a place more carries -offerId. */
+    objectId?: number;
     placedInRoom: boolean;
     category: number;
     x: number;
@@ -99,6 +101,10 @@ export const finishPlaceMore = (spot: PlacedSpot): boolean => {
     if (!pending) return false;
 
     setPending(null);
+
+    // Another placement (inventory, pet, bot, the catalogue) took the cursor since: the place more was dropped then,
+    // and this furni is not a Builders Club copy of it.
+    if (typeof spot.objectId === 'number' && spot.objectId !== -pending.offerId) return false;
 
     if (!spot.placedInRoom) return true;
 

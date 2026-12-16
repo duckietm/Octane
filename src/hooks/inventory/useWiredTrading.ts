@@ -19,6 +19,7 @@ import { localizeWithFallback, SendMessageComposer, wiredTradeInitialSecondsLeft
 import { useMessageEvent } from '../events';
 import { useNotificationActions } from '../notification';
 import { useInventoryFurni } from './useInventoryFurni';
+import { lockTradeOfferedItems } from './useInventoryTrade';
 
 /**
  * The client-side trade states of AIR WiredTradingModel. The server sends no state (WiredTradeItems 705 only carries
@@ -64,6 +65,8 @@ const useWiredTradingState = () => {
     const { setGroupItems = null, activate = null, deactivate = null } = useInventoryFurni('setGroupItems', 'activate', 'deactivate');
 
     const secondsLeftRef = useRef(0);
+    // The refs the wired table locked last, so a change unlocks only what left the table.
+    const wiredLockedRefsRef = useRef<ReadonlySet<number>>(new Set());
     secondsLeftRef.current = secondsLeft;
 
     const reset = useCallback(() => {
@@ -171,20 +174,12 @@ const useWiredTradingState = () => {
         if (!setGroupItems) return;
 
         const tableIds = isOpen ? offeredItems.map((item) => item.ref) : [];
+        // Only this trade's own locks change: a user trade's or the recycler's stay (setting the table as the whole
+        // lock state unlocked them).
+        const previousTableRefs = wiredLockedRefsRef.current;
 
-        setGroupItems((previous) => {
-            let changed = false;
-            const next = previous.map((group) => {
-                const copy = group.clone();
-
-                if (!copy.lockItemIds(tableIds)) return group;
-
-                changed = true;
-                return copy;
-            });
-
-            return changed ? next : previous;
-        });
+        wiredLockedRefsRef.current = new Set(tableIds);
+        setGroupItems((previous) => lockTradeOfferedItems(previous, tableIds, previousTableRefs));
     }, [isOpen, offeredItems, setGroupItems]);
 
     // The trade time-out from WiredTradeOpen (84) runs locally; a trade without one has none to run.

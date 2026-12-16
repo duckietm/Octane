@@ -152,6 +152,7 @@ describe('HandheldFurniEditorSearchView', () => {
         expect(screen.getByTestId('furni-sort-id')).toHaveAttribute('aria-pressed', 'true');
         fireEvent.click(screen.getByTestId('furni-only-flagged'));
         expect(props.onToggleFlagged).toHaveBeenCalledTimes(1);
+        expect(screen.getByText(/Rows whose interaction type has no class/)).toBeTruthy();
 
         fireEvent.click(screen.getByTestId('furni-page-first'));
         fireEvent.click(screen.getByTestId('furni-page-previous'));

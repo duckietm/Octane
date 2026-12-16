@@ -1,5 +1,3 @@
-import { GetConfiguration } from '@octane/renderer';
-
 export interface PetDefinition {
     id: number;
     lib: string;
@@ -43,17 +41,3 @@ export const derivePetConfig = (definitions: PetDefinition[]): DerivedPetConfig 
 
     return { 'pet.types': libNames, 'pet.data': dataById };
 };
-
-export const GetPetDefinition = (petIndex: number): PetDisplayData | null => {
-    if (!(petIndex >= 0)) return null;
-
-    const data = GetConfiguration().getValue<Record<number, PetDisplayData>>('pet.data', null);
-
-    if (!data) return null;
-
-    return data[petIndex] ?? null;
-};
-
-export const GetPetName = (petIndex: number): string => GetPetDefinition(petIndex)?.name ?? '';
-
-export const GetPetDescription = (petIndex: number): string => GetPetDefinition(petIndex)?.description ?? '';

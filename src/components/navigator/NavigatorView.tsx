@@ -190,11 +190,14 @@ export const NavigatorView: FC<{}> = () => {
         return () => RemoveLinkEventTracker(linkTracker);
     }, [navigatorData, askForward]);
 
+    // A new search goes back to the top; the 15 s user-count refresh of the same search keeps the scroll and the popup.
+    const searchKey = searchResult ? `${searchResult.code}\u0000${searchResult.data}` : null;
+
     useEffect(() => {
-        if (!searchResult) return;
+        if (searchKey === null) return;
         if (elementRef.current) elementRef.current.scrollTop = 0;
         useNavigatorRoomInfoPopupStore.getState().hide();
-    }, [searchResult]);
+    }, [searchKey]);
 
     useEffect(() => {
         if (!isVisible || !needsInit) return;

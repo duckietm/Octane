@@ -3,7 +3,7 @@ import { localizeWithFallback } from '../../../api';
 import { BaseButton } from '../../../common/BaseButton';
 import { useHandheldLayout } from '../../../hooks/handheld/useHandheldLayout';
 import { VARIABLES_ELEMENTS } from '../WiredCreatorTools.constants';
-import { wiredSourceTypeLabelKey } from '../WiredCreatorTools.helpers';
+import { contextVariablesNote, wiredSourceTypeLabelKey } from '../WiredCreatorTools.helpers';
 import { VariablesElementType } from '../WiredCreatorTools.types';
 import { WiredVariablesTabViewProps } from '../WiredVariablesTabView';
 import { useWiredCreatorToolsUiStore } from '../wiredCreatorToolsUiStore';
@@ -84,6 +84,7 @@ export const HandheldWiredVariablesTab: FC<WiredVariablesTabViewProps> = (props)
                             setOpenedKey(null);
                         }}
                     />
+                    {variablesType === 'context' && <div className="octane-handheld-wired__note">{contextVariablesNote()}</div>}
                     <HandheldWiredCard title={localizeWithFallback('wiredmenu.variable_overview.picker', 'Variable picker:')}>
                         {!variablePickerDefinitions.length && (
                             <HandheldWiredEmpty>{emptyPickerText ?? localizeWithFallback('wiredmenu.table.empty', 'Nothing to display')}</HandheldWiredEmpty>
@@ -114,12 +115,6 @@ export const HandheldWiredVariablesTab: FC<WiredVariablesTabViewProps> = (props)
                     {!!selectedVariableDefinition && (
                         <>
                             <div className="octane-handheld-wired__title">{selectedVariableDefinition.key}</div>
-                            {variablesType === 'context' && (
-                                <div className="octane-handheld-wired__note">
-                                    Context variables live only during the current wired execution. This tab shows their definitions, text mappings and
-                                    execution-scoped capabilities, but not live values from a running stack.
-                                </div>
-                            )}
                             <div className="octane-handheld-wired__actions is-grid">
                                 {showHighlight && (
                                     <HandheldWiredButton

@@ -71,6 +71,7 @@
     // ------------------------------------------------------------------------
     // bot
     // ------------------------------------------------------------------------
+    "bot.skill.motto.configuration.title": "Motto wijzigen",
     "bot.skill.name.configuration.new.motto": "Kies een motto:",
 
     // ------------------------------------------------------------------------
@@ -178,11 +179,13 @@
     "catalog.admin.visible": "Zichtbaar",
     "catalog.alert.notenough.activitypoints.description.1001": "Je hebt niet genoeg smaragden.",
     "catalog.alert.notenough.activitypoints.title.1001": "Niet genoeg smaragden",
+    "catalog.alert.notenough.currency": "valuta",
     "catalog.alert.notenough.emeralds.description": "Je hebt niet genoeg Smaragden om deze Collectible te kopen.",
     "catalog.alert.notenough.emeralds.title": "Niet genoeg Smaragden",
     "catalog.bc.logo.hint": "Logo — stel de headline-afbeelding in via Beheer",
     "catalog.bc.member.full": "Volwaardig lid",
     "catalog.bc.member.trial": "Gratis proefperiode",
+    "catalog.collectibles.link": "Verzamelobjecten",
     "catalog.gift_wrapping.gift_sent": "Klaar!",
     "catalog.layout.info.empty": "Hier verschijnt binnenkort informatie.",
     "catalog.layout.unavailable.description": "Deze pagina wordt nog niet ondersteund door deze client.",
@@ -478,6 +481,15 @@
     "friendbar.scroll.right": "Volgende vrienden",
 
     // ------------------------------------------------------------------------
+    // furni
+    // ------------------------------------------------------------------------
+    "furni.teleport.relink.current": "nu gekoppeld",
+    "furni.teleport.relink.failed": "Deze teleporters konden niet worden gekoppeld.",
+    "furni.teleport.relink.info": "Kies de teleporter waar deze naartoe moet leiden. Beide verliezen hun oude partner.",
+    "furni.teleport.relink.none": "Je hebt geen andere teleporters in deze kamer.",
+    "furni.teleport.relink.title": "Teleporter koppelen",
+
+    // ------------------------------------------------------------------------
     // furniture
     // ------------------------------------------------------------------------
     "furniture.recolor.apply": "Toepassen",
@@ -543,6 +555,7 @@
     "generic.previous": "Vorige",
     "generic.refresh": "Vernieuwen",
     "generic.retry": "Opnieuw proberen",
+    "generic.save": "Opslaan",
     "generic.standard": "Standaard",
 
     // ------------------------------------------------------------------------
@@ -879,6 +892,7 @@
     "housekeeping.hotel.wordfilter.replacement": "Vervanging",
     "housekeeping.hotel.wordfilter.search": "Woorden of vervangingen zoeken",
     "housekeeping.hotel.wordfilter.word": "Te filteren woord",
+    "housekeeping.list.column.duration": "Duur",
     "housekeeping.list.column.enter": "Binnengekomen",
     "housekeeping.list.column.expires": "Verloopt",
     "housekeeping.list.column.id": "ID",
@@ -887,33 +901,46 @@
     "housekeeping.list.column.level": "Level",
     "housekeeping.list.column.max": "Max",
     "housekeeping.list.column.message": "Bericht",
+    "housekeeping.list.column.messages": "Berichten",
     "housekeeping.list.column.mute_minutes": "Demping (min)",
     "housekeeping.list.column.name": "Naam",
+    "housekeeping.list.column.no": "Niet aanbevolen",
     "housekeeping.list.column.owner": "Eigenaar",
     "housekeeping.list.column.probation_until": "Proeftijd tot",
     "housekeeping.list.column.rank": "Rang",
     "housekeeping.list.column.reason": "Reden",
+    "housekeeping.list.column.recommended": "Aanbevolen",
+    "housekeeping.list.column.role": "Rol",
     "housekeeping.list.column.room": "Kamer",
     "housekeeping.list.column.room_id": "Kamer-ID",
     "housekeeping.list.column.since": "Online sinds",
     "housekeeping.list.column.staff": "Staff",
     "housekeeping.list.column.state": "Toegang",
     "housekeeping.list.column.time": "Wanneer",
+    "housekeeping.list.column.tours": "Sessies",
     "housekeeping.list.column.trade_locked_until": "Ruilblokkering tot",
     "housekeeping.list.column.type": "Type",
     "housekeeping.list.column.user": "Gebruiker",
     "housekeeping.list.column.users": "Gebruikers",
+    "housekeeping.list.column.yes": "Aanbevolen",
     "housekeeping.list.empty": "Niets om te tonen.",
     "housekeeping.list.failed": "De lijst kon niet worden geladen.",
+    "housekeeping.list.hotel.guide_tours": "Gidsen",
     "housekeeping.list.hotel.online": "Nu online",
     "housekeeping.list.hotel.rooms": "Kamers in gebruik",
     "housekeeping.list.room.chatlog": "Chat",
     "housekeeping.list.room.visits": "Bezoekers",
     "housekeeping.list.user.chatlog": "Chat",
     "housekeeping.list.user.clones": "Zelfde IP",
+    "housekeeping.list.user.guide_tours": "Gidssessies",
     "housekeeping.list.user.names": "Eerdere namen",
     "housekeeping.list.user.sanctions": "Sancties",
     "housekeeping.list.user.visits": "Bezochte kamers",
+    "housekeeping.list.value.recommended.no": "Nee",
+    "housekeeping.list.value.recommended.unknown": "Geen antwoord",
+    "housekeeping.list.value.recommended.yes": "Ja",
+    "housekeeping.list.value.role.helper": "Gids",
+    "housekeeping.list.value.role.newcomer": "Vroeg om hulp",
     "housekeeping.live.banned": "Verbannen uit de kamer.",
     "housekeeping.live.kicked": "Uit de kamer gezet.",
     "housekeeping.live.muted": "Gedempt in de kamer.",
@@ -1210,9 +1237,12 @@
     "infostand.button.label_settings": "Instellingen",
     "infostand.button.pass_hand_item": "Item doorgeven",
     "infostand.button.recolor": "Kleur wijzigen",
+    "infostand.button.relink_teleport": "Teleporter koppelen",
     "infostand.button.remove_landscape": "Landschap verwijderen",
+    "infostand.button.rename_pet": "Hernoemen",
     "infostand.button.replenish_respect": "Meer respects kopen",
     "infostand.button.wired_inspect": "Inspecteren",
+    "infostand.collectibles.title": "Verzamelobjecten",
     "infostand.copy.tooltip": "Klik om te kopiëren",
     "infostand.custom_values.unsaved": "Nog niet opgeslagen: klik op Opslaan om de wijziging te bewaren.",
     "infostand.plant.dead": "Je plant is dood",
@@ -1277,12 +1307,34 @@
     "inventory.furni.tab.furni": "Meubels",
     "inventory.furni.trading.is_not_tradable": "Kan niet worden geruild",
     "inventory.furni.trading.is_tradable": "%amount% kunnen worden geruild",
+    "inventory.furni_by_room.empty.desc": "Al je furni staat in je inventaris.",
+    "inventory.furni_by_room.empty.title": "Geen furni in kamers",
+    "inventory.furni_by_room.error.disabled": "Furni ophalen uit een kamer kan nu niet.",
+    "inventory.furni_by_room.error.failed": "Je furni kon niet uit die kamer worden opgehaald.",
+    "inventory.furni_by_room.error.nothing": "Geen van je furni staat nog in die kamer.",
+    "inventory.furni_by_room.pickup": "Ophalen",
+    "inventory.furni_by_room.title": "Furni per kamer",
+    "inventory.furni_by_room.visit": "Bezoeken",
     "inventory.marketplace.confirm_offer.info.emeralds": "Je verkoopt %furniname%. Als iemand deze aanbieding koopt, ontvang je: %price% Smaragd(en).",
     "inventory.marketplace.confirm_offer.info.multiple": "Wil je %count% x %furniname% verkopen voor %price% credits per stuk?",
     "inventory.marketplace.currency.emeralds": "Smaragden",
     "inventory.marketplace.make_offer.copy_suggested_price": "Voorgestelde prijs kopiëren",
     "inventory.marketplace.make_offer.lowest_price": "Laagste huidige prijs: %price% credits",
     "inventory.marketplace.make_offer.suggested_price": "Voorgestelde prijs: %price% credits",
+    "inventory.pets.locations.back": "Terug naar inventaris",
+    "inventory.pets.locations.filter": "Kamer",
+    "inventory.pets.locations.filter.all": "Alle kamers",
+    "inventory.pets.locations.go": "Ga naar huisdier",
+    "inventory.pets.locations.here": "In deze kamer",
+    "inventory.pets.locations.none": "Geen van je huisdieren staat in een kamer.",
+    "inventory.pets.locations.show": "Huisdieren in kamers (%count%)",
+    "inventory.pets.locations.title": "Huisdieren in kamers",
+    "inventory.pets.retire.confirm": "%name% met pensioen sturen? Het huisdier vertrekt voorgoed.",
+    "inventory.pets.retire.error.credits": "Je hebt niet genoeg credits om dit huisdier met pensioen te sturen.",
+    "inventory.pets.retire.error.disabled": "Huisdieren met pensioen sturen kan nu niet.",
+    "inventory.pets.retire.error.failed": "Het huisdier kon niet met pensioen worden gestuurd. Probeer het opnieuw.",
+    "inventory.pets.retire.error.not_yours": "Alleen een huisdier in je inventaris kan met pensioen worden gestuurd.",
+    "inventory.pets.retire.title": "Huisdier met pensioen",
     "inventory.prefixes.activate": "Activeren",
     "inventory.prefixes.active": "Actief",
     "inventory.prefixes.deactivate": "Deactiveren",
@@ -1344,6 +1396,21 @@
     "login.remember_me": "Onthoud mij",
     "login.title": "Inloggen",
     "login.username": "Wat is je Habbo-naam",
+
+    // ------------------------------------------------------------------------
+    // marketplace
+    // ------------------------------------------------------------------------
+    "marketplace.private.buy.error.credits": "Je hebt niet genoeg credits om dit te kopen.",
+    "marketplace.private.buy.error.gone": "Deze aanbieding is niet meer beschikbaar.",
+    "marketplace.private.error.disabled": "Privéaanbiedingen kunnen nu niet.",
+    "marketplace.private.error.failed": "De aanbieding kon niet worden geplaatst. Probeer het opnieuw.",
+    "marketplace.private.error.no_user": "Er is geen speler met die naam.",
+    "marketplace.private.error.not_allowed": "Je kunt alleen een privéaanbieding doen aan een van je vrienden.",
+    "marketplace.private.error.not_sellable": "Dit voorwerp kan niet op de marktplaats worden verkocht.",
+    "marketplace.private.error.price": "Die prijs is niet toegestaan.",
+    "marketplace.private.time.hours": "nog %hours% u",
+    "marketplace.private.time.minutes": "nog %minutes% min",
+    "marketplace.private.title": "Privéaanbiedingen",
 
     // ------------------------------------------------------------------------
     // memenu
@@ -1414,6 +1481,7 @@
     // messenger
     // ------------------------------------------------------------------------
     "messenger.habbicon.failed": "De Habicon kon niet worden verzonden. Probeer het opnieuw.",
+    "messenger.invite.failed": "Je kameruitnodiging is niet aangekomen bij: %names%. Ze zijn offline of nemen geen uitnodigingen aan.",
     "messenger.typing": "%FRIEND_NAME% is aan het typen...",
 
     // ------------------------------------------------------------------------
@@ -1429,6 +1497,19 @@
     "modtools.native.refresh": "Vernieuwen",
     "modtools.native.roomid": "Kamer-ID: %id%",
     "modtools.window.no.room": "Ga eerst een kamer binnen",
+
+    // ------------------------------------------------------------------------
+    // namechange
+    // ------------------------------------------------------------------------
+    "namechange.paid.button": "Naam wijzigen (%price% credits)",
+    "namechange.paid.confirm": "Je naam wijzigen? De nieuwe naam kies je hierna.",
+    "namechange.paid.cooldown": "Naam wijzigen over %days% dagen",
+    "namechange.paid.error.allowed": "Je kunt je naam al wijzigen.",
+    "namechange.paid.error.cooldown": "Je hebt je naam onlangs gewijzigd. Wacht nog even.",
+    "namechange.paid.error.credits": "Je hebt niet genoeg credits voor een naamswijziging.",
+    "namechange.paid.error.disabled": "Naamswijzigingen kunnen nu niet worden gekocht.",
+    "namechange.paid.error.failed": "De naamswijziging kon niet worden gekocht. Je credits zijn niet afgeschreven.",
+    "namechange.paid.title": "Naam wijzigen",
 
     // ------------------------------------------------------------------------
     // navigator
@@ -1476,6 +1557,8 @@
     "navigator.flatcategory.global.TRADING": "Ruiletage",
     "navigator.flatcategory.global.nft_all_rooms": "NFT Kamers",
     "navigator.forward": "Vooruit",
+    "navigator.friendsonly.text": "Alleen de vrienden van de eigenaar kunnen deze kamer binnen.",
+    "navigator.friendsonly.title": "Alleen vrienden",
     "navigator.lifted.title": "Uitgelichte kamers",
     "navigator.more.rooms": "Meer kamers",
     "navigator.resize": "Navigatorgrootte wijzigen",
@@ -1496,7 +1579,9 @@
     "navigator.roomsettings.moderation": "Moderatie",
     "navigator.roomsettings.remove_floor": "Vloer verwijderen",
     "navigator.roomsettings.remove_wallpaper": "Behang verwijderen",
+    "navigator.roomsettings.rights.not_in_room": "Ga naar deze kamer om rechten te geven of af te nemen.",
     "navigator.roomsettings.trade_settings": "Ruilen",
+    "navigator.roomsettings.unban.not_in_room": "Ga naar deze kamer om iemand te ontbannen.",
     "navigator.viewmode.list": "Kamers als lijst tonen",
     "navigator.viewmode.tiles": "Kamers als tegels tonen",
 
@@ -1636,6 +1721,10 @@
     "notification.hotel.event.roomLabel": "Kamernaam:",
     "notification.hotel.event.title": "Hotel-evenement!",
     "notification.resume": "Hervatten",
+    "notification.room.create.unacceptable_description.message": "De kamerbeschrijving bevat woorden die niet zijn toegestaan.",
+    "notification.room.create.unacceptable_description.title": "Kamer niet gemaakt",
+    "notification.room.create.unacceptable_name.message": "De kamernaam bevat woorden die niet zijn toegestaan.",
+    "notification.room.create.unacceptable_name.title": "Kamer niet gemaakt",
     "notification.stop": "Stoppen",
     "notification.wired.copied_api_key": "API-sleutel gekopieerd naar klembord",
 
@@ -2105,6 +2194,7 @@
     "octane.handheld.buildtools.rotate.left": "Linksom draaien",
     "octane.handheld.buildtools.rotate.right": "Rechtsom draaien",
     "octane.handheld.buildtools.title": "Bouwtools",
+    "octane.handheld.calendar.open": "Openen",
     "octane.handheld.camera.clear": "Alles wissen",
     "octane.handheld.camera.effects": "Effecten",
     "octane.handheld.camera.effects.hint": "Tik op een effect om het op de foto te zetten.",
@@ -2585,6 +2675,7 @@
     "octane.inventory.pet_rarity": "Zeldzaamheid van het huisdier",
     "octane.inventory.pet_type": "Soort huisdier",
     "octane.inventory.search_inventory": "Inventaris doorzoeken",
+    "octane.inventory.sort": "Sorteren",
     "octane.inventory.you_can_keep_adding_items_to": "Je kunt voorwerpen blijven toevoegen om deze %trade_type_lower% meerdere keren uit te voeren (max. %auto_multiplier_max%x)",
 
     // ------------------------------------------------------------------------
@@ -2667,6 +2758,11 @@
     "octane.mod_tools.you_need_to_select_the_topic": "Kies eerst het onderwerp.",
 
     // ------------------------------------------------------------------------
+    // octane.name_change
+    // ------------------------------------------------------------------------
+    "octane.name_change.preview.message": "Hallo!",
+
+    // ------------------------------------------------------------------------
     // octane.notification_center
     // ------------------------------------------------------------------------
     "octane.notification_center.copied": "Gekopieerd!",
@@ -2698,6 +2794,8 @@
     "octane.quests.task_id_copied_to_the_clipboard": "Taak-ID naar het klembord gekopieerd",
     "octane.quests.the_badge_code": "De badgecode",
     "octane.quests.the_furni_name_items_base_item": "De meubelnaam (items_base.item_name)",
+    "octane.quests.the_habbicon_id": "Het Habbicon-id",
+    "octane.quests.the_pet_figure": "<type> <race> <colour> [naam], bijv. 15 2 FFFFFF Paard",
     "octane.quests.track_id_copied_to_the_clipboard": "Pad-ID naar het klembord gekopieerd",
     "octane.quests.up_to_reward_track_id_max": "Tot %reward_track_id_max_length% tekens",
     "octane.quests.up_to_reward_track_max_levels": "Tot %reward_track_max_levels% niveaus",
@@ -2708,6 +2806,7 @@
     // ------------------------------------------------------------------------
     "octane.reconnect.back_to_hotel": "Terug naar het hotel",
     "octane.reconnect.connection_lost": "Verbinding verbroken",
+    "octane.reconnect.disconnected": "Verbinding verbroken",
     "octane.reconnect.hotel_is_closed": "Het hotel is gesloten!",
     "octane.reconnect.idle_disconnection": "Verbroken wegens inactiviteit!",
     "octane.reconnect.incorrect_password": "Onjuist wachtwoord!",
@@ -2744,6 +2843,7 @@
     "octane.room.close": "Sluiten",
     "octane.room.complete_this_set_to_unlock_the": "Maak deze set compleet om de beloning te ontgrendelen.",
     "octane.room.edit_profile_background": "Profielachtergrond bewerken",
+    "octane.room.furni_area_menu": "Furni hier",
     "octane.room.inspect": "Inspecteren",
     "octane.room.no_configured_video_id": "Geen video-ID ingesteld",
     "octane.room.not_owned": "Niet in bezit",
@@ -3137,6 +3237,13 @@
     "octane.wired_tools.wired_usage": "Wired-gebruik",
 
     // ------------------------------------------------------------------------
+    // pet
+    // ------------------------------------------------------------------------
+    "pet.rename.error.not_yours": "Je kunt alleen je eigen huisdieren hernoemen.",
+    "pet.rename.new.name": "Kies een nieuwe naam:",
+    "pet.rename.title": "Huisdier hernoemen",
+
+    // ------------------------------------------------------------------------
     // phone
     // ------------------------------------------------------------------------
     "phone.number.never.again.confirm.text": "Wil je deze aanbieding voorgoed overslaan?",
@@ -3302,6 +3409,7 @@
     // ------------------------------------------------------------------------
     // recycler
     // ------------------------------------------------------------------------
+    "recycler.broken": "De recycler is nu buiten gebruik.",
     "recycler.info.failed": "Recyclen mislukt. Je meubels zitten nog in de recycler.",
 
     // ------------------------------------------------------------------------
@@ -3528,11 +3636,14 @@
     // ------------------------------------------------------------------------
     // soundboard
     // ------------------------------------------------------------------------
+    "soundboard.activity.empty": "Nog geen geluiden afgespeeld",
+    "soundboard.activity.replay": "%sound% opnieuw afspelen",
     "soundboard.categories": "Geluidscategorieën",
     "soundboard.category.all": "Alles",
     "soundboard.category.favorites": "Favorieten",
     "soundboard.category.recent": "Recent",
     "soundboard.cooldown": "Wacht even voor het volgende geluid",
+    "soundboard.cooldown.seconds": "Wacht %seconds%s",
     "soundboard.empty": "Geen geluiden beschikbaar",
     "soundboard.error.audio": "Het geluid kon niet worden afgespeeld.",
     "soundboard.error.cooldown": "Wacht %seconds% seconden voordat je een ander geluid afspeelt.",
@@ -3546,9 +3657,12 @@
     "soundboard.notice.mode.everyone": "Iedereen kan nu het Soundboard in deze kamer gebruiken.",
     "soundboard.notice.mode.off": "Het Soundboard is in deze kamer uitgezet.",
     "soundboard.notice.mode.rights": "Alleen mensen met rechten kunnen nu het Soundboard in deze kamer gebruiken.",
+    "soundboard.pad.held": "%time% vastgehouden",
     "soundboard.pagination.next": "Volgende pagina",
     "soundboard.pagination.page": "Pagina %page%",
     "soundboard.pagination.previous": "Vorige pagina",
+    "soundboard.preview": "Voorbeeld",
+    "soundboard.preview.sound": "Voorbeeld van %sound%",
     "soundboard.room.allow": "Soundboardgebruik in deze kamer toestaan",
     "soundboard.room.mode.everyone": "Iedereen in de kamer",
     "soundboard.room.mode.off": "Uit",
@@ -3558,7 +3672,17 @@
     "soundboard.search": "Geluiden zoeken",
     "soundboard.silenced.count": "%count% gedempt",
     "soundboard.silenced.restore": "Alles weer aanzetten",
+    "soundboard.silenced.title": "Gedempte spelers",
+    "soundboard.silenced.unmute": "Pads van %user% weer aanzetten",
+    "soundboard.silenced.unmute.short": "Aanzetten",
+    "soundboard.stop": "Alle geluiden stoppen",
+    "soundboard.tab.activity": "Activiteit",
+    "soundboard.tab.pads": "Pads",
+    "soundboard.tab.room": "Kamer",
     "soundboard.title": "Soundboard",
+    "soundboard.volume": "Volume",
+    "soundboard.volume.mute": "Dempen",
+    "soundboard.volume.unmute": "Geluid aan",
 
     // ------------------------------------------------------------------------
     // talent
@@ -3718,8 +3842,10 @@
     "widget.chat.fontsize": "Tekstgrootte",
     "widget.chooser.btn.pickall": "geselecteerde items oppakken!",
     "widget.chooser.checkall": "Meubels selecteren",
+    "widget.color.hex": "Hexkleur",
     "widget.custom.height.move_down": "Omlaag",
     "widget.custom.height.move_up": "Omhoog",
+    "widget.dimmer.keep_lights": "Verlichting van furni ongewijzigd laten",
     "widget.furni.placeholder.message": "Binnenkort beschikbaar!",
     "widget.furni.placeholder.title": "Deze functie is nog niet beschikbaar!",
     "widget.furni.vimeo_viewer.title": "Vimeo-scherm",
@@ -4095,6 +4221,11 @@
     "wiredfurni.params.link_speaker.speak_for": "Spreken voor:",
     "wiredfurni.params.menu": "Menu",
     "wiredfurni.params.message_editor.add_placeholder": "Plaatshouder toevoegen",
+    "wiredfurni.params.message_editor.align": "Uitlijnen",
+    "wiredfurni.params.message_editor.color.tooltip": "Tekstkleur",
+    "wiredfurni.params.message_editor.open.tooltip": "De berichteditor openen",
+    "wiredfurni.params.message_editor.preview.title": "Voorbeeld:",
+    "wiredfurni.params.message_editor.title": "Berichteditor",
     "wiredfurni.params.motto_contains": "Motto bevat",
     "wiredfurni.params.move_as_group.mode.0": "Eén tegel in een richting",
     "wiredfurni.params.move_as_group.mode.1": "Met een X / Y-verschuiving",
@@ -4671,6 +4802,7 @@
     "wiredmenu.variable_management_detail.info.room_id": "Kamer-ID: %id%",
     "wiredmenu.variable_management_detail.info.room_name": "Kamer #%id%",
     "wiredmenu.variable_management_detail.info.user_id": "Gebruikers-ID: %id%",
+    "wiredmenu.variable_management_detail.notification.modification_failed": "Wijzigen van de variabele is mislukt",
     "wiredmenu.variable_management_detail.title": "Gebruikersvariabelen beheren",
     "wiredmenu.variable_management_detail.title.context": "Contextvariabelen beheren",
     "wiredmenu.variable_management_detail.title.furni": "Furni-variabelen beheren",
@@ -4693,6 +4825,7 @@
     "wiredmenu.variable_overview.context_notice": "Contextvariabelen bestaan alleen tijdens de huidige Wired-uitvoering. Dit tabblad toont hun definities, tekstkoppelingen en uitvoeringsgebonden mogelijkheden, maar geen live waarden van een lopende stapel.",
     "wiredmenu.variable_overview.delete_all.desc": "Weet je zeker dat je deze variabele wilt wissen? Alle gebruikers/meubels met deze variabele verliezen hem. Dit kan niet ongedaan worden",
     "wiredmenu.variable_overview.delete_all.title": "Deze variabele wissen",
+    "wiredmenu.variable_overview.delete_all.tooltip": "Deze variabele leegmaken",
     "wiredmenu.variable_overview.element.context": "Context",
     "wiredmenu.variable_overview.element.furni": "Furni",
     "wiredmenu.variable_overview.element.global": "Globaal",

@@ -29,6 +29,7 @@ vi.mock('../../../hooks', () => ({
 }));
 
 import { BuildHeightWidgetView } from './BuildHeightWidgetView';
+import { formatBuildHeight } from './buildHeightScale';
 
 // No texts are loaded: buttons carry their fallbacks, LocalizeText gives nothing.
 const button = (name: string | RegExp) => screen.getByRole('button', { name });
@@ -69,16 +70,16 @@ describe('the build height on a phone', () => {
         phone();
         render(<BuildHeightWidgetView />);
 
-        act(() => fireEvent.click(button('Raise 1')));
+        act(() => fireEvent.click(button(`Raise ${formatBuildHeight(1)}`)));
         expect(state.applyHeight).toHaveBeenLastCalledWith(40);
 
-        act(() => fireEvent.click(button('Raise 0.1')));
+        act(() => fireEvent.click(button(`Raise ${formatBuildHeight(0.1)}`)));
         expect(state.applyHeight).toHaveBeenLastCalledWith(39.6);
 
-        act(() => fireEvent.click(button('Lower 0.1')));
+        act(() => fireEvent.click(button(`Lower ${formatBuildHeight(0.1)}`)));
         expect(state.applyHeight).toHaveBeenLastCalledWith(39.4);
 
-        act(() => fireEvent.click(button('Lower 1')));
+        act(() => fireEvent.click(button(`Lower ${formatBuildHeight(1)}`)));
         expect(state.applyHeight).toHaveBeenLastCalledWith(38.5);
     });
 
@@ -86,13 +87,13 @@ describe('the build height on a phone', () => {
         phone();
         const { rerender } = render(<BuildHeightWidgetView />);
 
-        expect(button('Lower 1')).toHaveProperty('disabled', true);
-        expect(button('Raise 1')).toHaveProperty('disabled', false);
+        expect(button(`Lower ${formatBuildHeight(1)}`)).toHaveProperty('disabled', true);
+        expect(button(`Raise ${formatBuildHeight(1)}`)).toHaveProperty('disabled', false);
 
         state.height = 40;
         rerender(<BuildHeightWidgetView />);
 
-        expect(button('Raise 0.1')).toHaveProperty('disabled', true);
+        expect(button(`Raise ${formatBuildHeight(0.1)}`)).toHaveProperty('disabled', true);
     });
 
     it('takes a typed height', () => {

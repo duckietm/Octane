@@ -15,6 +15,7 @@ import { DispatchUiEvent, LocalizeText, NotificationBubbleType, SendMessageCompo
 import { SoundboardRoomMessageEvent } from '../../events';
 import { useMessageEvent } from '../events';
 import { useNotificationActions } from '../notification';
+import { useUserDataSnapshot } from '../session/useSessionSnapshots';
 import { useSoundboardActivityStore } from './soundboardActivityStore';
 import { loadFavoriteIds, saveFavoriteIds, toggleFavoriteId } from './soundboardFavorites';
 import { useSoundboardFeedStore } from './soundboardFeedStore';
@@ -56,10 +57,27 @@ export const useSoundboardState = () => {
     const [recentSoundIds, setRecentSoundIds] = useState<number[]>([]);
     const [cooldownRemainingSeconds, setCooldownRemainingSeconds] = useState(0);
     const [cooldownTotalSeconds, setCooldownTotalSeconds] = useState(0);
-    const [favoriteIds, setFavoriteIds] = useState<number[]>(loadFavoriteIds);
-    const [silencedUserIds, setSilencedUserIds] = useState<number[]>(loadSilencedUserIds);
-    const [silencedUserNames, setSilencedUserNames] = useState<Record<number, string>>(() => loadSilencedUserNames(silencedUserIds));
+    // favourites and muted players are the signed-in account's own (read again when another account signs in)
+    const { userId: sessionUserId = 0 } = useUserDataSnapshot() ?? {};
+    const accountId = typeof sessionUserId === 'number' && sessionUserId > 0 ? sessionUserId : 0;
+    const accountIdRef = useRef(accountId);
+    const [favoriteIds, setFavoriteIds] = useState<number[]>(() => loadFavoriteIds(accountId));
+    const [silencedUserIds, setSilencedUserIds] = useState<number[]>(() => loadSilencedUserIds(accountId));
+    const [silencedUserNames, setSilencedUserNames] = useState<Record<number, string>>(() => loadSilencedUserNames(silencedUserIds, accountId));
     const silencedUserIdsRef = useRef(silencedUserIds);
+
+    useEffect(() => {
+        if (accountIdRef.current === accountId) return;
+
+        accountIdRef.current = accountId;
+
+        const ids = loadSilencedUserIds(accountId);
+
+        silencedUserIdsRef.current = ids;
+        setSilencedUserIds(ids);
+        setSilencedUserNames(loadSilencedUserNames(ids, accountId));
+        setFavoriteIds(loadFavoriteIds(accountId));
+    }, [accountId]);
     const cooldownSecondsRef = useRef(0);
     const cooldownUntilRef = useRef(0);
     const knownRoomModeRef = useRef<number | null>(null);
@@ -268,7 +286,7 @@ export const useSoundboardState = () => {
     const toggleFavorite = useCallback((soundId: number) => {
         setFavoriteIds((current) => {
             const next = toggleFavoriteId(current, soundId);
-            saveFavoriteIds(next);
+            saveFavoriteIds(next, accountIdRef.current);
             return next;
         });
     }, []);
@@ -298,13 +316,13 @@ export const useSoundboardState = () => {
         const next = addSilencedUserId(silencedUserIdsRef.current, userId);
         silencedUserIdsRef.current = next;
         setSilencedUserIds(next);
-        saveSilencedUserIds(next);
+        saveSilencedUserIds(next, accountIdRef.current);
 
         if (!username?.trim() || !next.includes(userId)) return;
 
         setSilencedUserNames((current) => {
             const names = { ...current, [userId]: username.trim() };
-            saveSilencedUserNames(names);
+            saveSilencedUserNames(names, accountIdRef.current);
             return names;
         });
     }, []);
@@ -313,13 +331,13 @@ export const useSoundboardState = () => {
         const next = removeSilencedUserId(silencedUserIdsRef.current, userId);
         silencedUserIdsRef.current = next;
         setSilencedUserIds(next);
-        saveSilencedUserIds(next);
+        saveSilencedUserIds(next, accountIdRef.current);
         setSilencedUserNames((current) => {
             if (!(userId in current)) return current;
 
             const names = { ...current };
             delete names[userId];
-            saveSilencedUserNames(names);
+            saveSilencedUserNames(names, accountIdRef.current);
             return names;
         });
     }, []);
@@ -327,9 +345,9 @@ export const useSoundboardState = () => {
     const restoreSilencedUsers = useCallback(() => {
         silencedUserIdsRef.current = [];
         setSilencedUserIds([]);
-        saveSilencedUserIds([]);
+        saveSilencedUserIds([], accountIdRef.current);
         setSilencedUserNames({});
-        saveSilencedUserNames({});
+        saveSilencedUserNames({}, accountIdRef.current);
     }, []);
 
     const refresh = useCallback(() => {

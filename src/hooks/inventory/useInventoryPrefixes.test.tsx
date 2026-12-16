@@ -14,7 +14,11 @@ vi.mock('@octane/renderer', () => ({
     UserPrefixesEvent: class {}
 }));
 vi.mock('@/state/useSharedHook', () => ({ registerSharedHook: vi.fn(), useSharedHook: (hook: () => unknown) => hook() }));
-vi.mock('../../api', () => ({ SendMessageComposer: vi.fn(), UnseenItemCategory: { PREFIX: 7 } }));
+vi.mock('../../api', async () => ({
+    SendMessageComposer: vi.fn(),
+    UnseenItemCategory: { PREFIX: 7 },
+    reselectInventoryItem: (await import('../../api/inventory/InventorySelection')).reselectInventoryItem
+}));
 vi.mock('../events', () => ({ useMessageEvent: (type: unknown, handler: (event: any) => void) => handlers.set(type, handler) }));
 vi.mock('../useSharedVisibility', () => ({ useSharedVisibility: () => ({ isVisible: false, activate: vi.fn(), deactivate: vi.fn() }) }));
 vi.mock('./useInventoryUnseenTracker', () => ({ useInventoryUnseenTracker: () => ({ isUnseen: () => false, resetCategory: () => false }) }));
@@ -49,5 +53,31 @@ describe('useInventoryPrefixes', () => {
         act(() => handlers.get(PrefixReceivedEvent)({ getParser: () => ({ ...shortPrefix }) }));
 
         expect(result.current.prefixes.map((prefix) => prefix.id)).toEqual([4]);
+    });
+
+    it("shows the selected prefix's new state when the list comes in again", () => {
+        const { result } = renderHook(() => useInventoryPrefixes());
+        const other = { ...shortPrefix, id: 5, text: 'Pro', active: false };
+
+        act(() => handlers.get(UserPrefixesEvent)({ getParser: () => ({ prefixes: [shortPrefix, other] }) }));
+        act(() => result.current.setSelectedPrefix(result.current.prefixes[1]));
+        expect(result.current.selectedPrefix).toMatchObject({ id: 5, active: false });
+
+        act(() =>
+            handlers.get(UserPrefixesEvent)({
+                getParser: () => ({
+                    prefixes: [
+                        { ...shortPrefix, active: false },
+                        { ...other, active: true }
+                    ]
+                })
+            })
+        );
+
+        expect(result.current.selectedPrefix).toMatchObject({ id: 5, active: true });
+
+        act(() => handlers.get(UserPrefixesEvent)({ getParser: () => ({ prefixes: [] }) }));
+
+        expect(result.current.selectedPrefix).toBeNull();
     });
 });

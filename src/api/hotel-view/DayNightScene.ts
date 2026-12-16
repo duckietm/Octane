@@ -220,22 +220,11 @@ export const getDayNightSceneOfSlot = (slot: number): DayNightScene => {
     return EVENING;
 };
 
-export const getDayNightScene = (date: Date): DayNightScene => getDayNightSceneOfSlot(getDayNightSlot(date));
-
 /** Milliseconds until the next half hour starts, when the scene has to be looked up again. */
 export const getMsUntilNextDayNightSlot = (date: Date): number => {
     const sinceSlotStart = (date.getMinutes() % 30) * 60 * 1000 + date.getSeconds() * 1000 + date.getMilliseconds();
 
     return HALF_HOUR_MS - sinceSlotStart;
-};
-
-/** Every picture a scene needs (hotel, layers and rooms), each once. */
-export const getDayNightSceneImages = (value: DayNightScene): string[] => {
-    const images = [...value.behind, value.hotel, ...value.doors, ...value.tints].map((entry) => entry.image);
-
-    for (const room of DAY_NIGHT_ROOMS) images.push(room.images[value.look]);
-
-    return [...new Set(images)];
 };
 
 /** Address of a scene picture below the configured asset folder. */

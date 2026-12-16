@@ -1,5 +1,13 @@
 import { FC } from 'react';
 import { localizeWithFallback } from '../../../api';
+import {
+    furniEditorFlaggedHint,
+    furniEditorFlaggedLabel,
+    furniEditorIdLabel,
+    furniEditorSpriteLabel,
+    furniEditorTotalLabel,
+    furniEditorTypeLabel
+} from '../../../api/furni-editor/FurniEditorSearchTexts';
 import { LayoutFurniIconImageView } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
@@ -36,11 +44,7 @@ export interface HandheldFurniEditorSearchViewProps {
     onSelect: (id: number) => void;
 }
 
-const TYPES: { key: string; label: string }[] = [
-    { key: '', label: 'All' },
-    { key: 's', label: 'Floor' },
-    { key: 'i', label: 'Wall' }
-];
+const TYPE_KEYS = ['', 's', 'i'];
 
 const PagerStep: FC<{ label: string; disabled: boolean; path: string; testId: string; onClick: () => void }> = ({ label, disabled, path, testId, onClick }) => (
     <BaseButton aria-label={label} className="octane-handheld-staff__page-step" data-testid={testId} disabled={disabled} type="button" onClick={onClick}>
@@ -102,20 +106,20 @@ export const HandheldFurniEditorSearchView: FC<HandheldFurniEditorSearchViewProp
                             </BaseButton>
                         )}
                     </div>
-                    <div className="octane-handheld-staff__chips" role="group" aria-label="Type">
-                        {TYPES.map((type) => (
+                    <div className="octane-handheld-staff__chips" role="group" aria-label={localizeWithFallback('octane.furni_editor.type', 'Type')}>
+                        {TYPE_KEYS.map((type) => (
                             <ToggleButton
-                                key={type.key || 'all'}
+                                key={type || 'all'}
                                 className="octane-handheld-staff__chip"
-                                data-testid={`furni-type-${type.key || 'all'}`}
-                                pressed={typeFilter === type.key}
-                                onClick={() => props.onType(type.key)}
+                                data-testid={`furni-type-${type || 'all'}`}
+                                pressed={typeFilter === type}
+                                onClick={() => props.onType(type)}
                             >
-                                {type.label}
+                                {furniEditorTypeLabel(type)}
                             </ToggleButton>
                         ))}
                     </div>
-                    <div className="octane-handheld-staff__chips is-scroll" role="group" aria-label="Sort">
+                    <div className="octane-handheld-staff__chips is-scroll" role="group" aria-label={localizeWithFallback('octane.furni_editor.sort', 'Sort')}>
                         {sortFields.map((column) => {
                             const active = column.field === sortField;
 
@@ -153,9 +157,10 @@ export const HandheldFurniEditorSearchView: FC<HandheldFurniEditorSearchViewProp
                                 pressed={onlyFlagged}
                                 onClick={props.onToggleFlagged}
                             >
-                                {flaggedCount} to check on this page
+                                {furniEditorFlaggedLabel(flaggedCount)}
                             </ToggleButton>
                         )}
+                        {flaggedCount > 0 && <span className="octane-handheld-staff__hint">{furniEditorFlaggedHint()}</span>}
                     </div>
                 </div>
                 <ul className="octane-handheld-staff__cards">
@@ -177,10 +182,10 @@ export const HandheldFurniEditorSearchView: FC<HandheldFurniEditorSearchViewProp
                                     </span>
                                     <span className="octane-handheld-staff-furni__public">{item.publicName || '—'}</span>
                                     <span className="octane-handheld-staff-furni__meta">
-                                        <span>ID {item.id}</span>
-                                        <span>Sprite {item.spriteId}</span>
+                                        <span>{furniEditorIdLabel(item.id)}</span>
+                                        <span>{furniEditorSpriteLabel(item.spriteId)}</span>
                                         <span className="octane-handheld-staff-furni__badge" data-type={item.type}>
-                                            {item.type === 's' ? 'Floor' : 'Wall'}
+                                            {furniEditorTypeLabel(item.type === 's' ? 's' : 'i')}
                                         </span>
                                         {item.interactionType && <code className="octane-handheld-staff-furni__interaction">{item.interactionType}</code>}
                                     </span>
@@ -213,7 +218,7 @@ export const HandheldFurniEditorSearchView: FC<HandheldFurniEditorSearchViewProp
                     />
                     <span className="octane-handheld-staff__page-line">
                         <input
-                            aria-label="Page"
+                            aria-label={localizeWithFallback('octane.furni_editor.page', 'Page')}
                             className="octane-handheld-staff__page-input"
                             inputMode="numeric"
                             type="text"
@@ -240,7 +245,7 @@ export const HandheldFurniEditorSearchView: FC<HandheldFurniEditorSearchViewProp
                         onClick={() => props.onGoTo(totalPages)}
                     />
                 </div>
-                <div className="octane-handheld-staff-furni__total">{total.toLocaleString()} items</div>
+                <div className="octane-handheld-staff-furni__total">{furniEditorTotalLabel(total)}</div>
             </div>
         </NativeTextTree>
     );

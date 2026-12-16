@@ -33,8 +33,6 @@ export const getChatViewerHeight = (viewportHeight: number, configuredPercentage
     return Math.round(viewportHeight * percentage);
 };
 
-export const followFreeFlowAnchor = (bubbleLeft: number, previousAnchorX: number, nextAnchorX: number): number => bubbleLeft + (nextAnchorX - previousAnchorX);
-
 interface LayoutBubble extends FreeFlowLayoutBubble {
     colliderHeight: number;
     colliderLeft: number;

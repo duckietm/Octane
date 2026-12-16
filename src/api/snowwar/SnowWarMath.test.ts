@@ -1,13 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
-    calculateFlightPath,
     calculateFlightPathWorld,
     direction360To8,
     fastSqrt,
     getAngleFromComponents,
     getBaseVelX,
     getBaseVelY,
-    iterateSeed,
     moveTowards,
     SERVER_TICK_MS,
     SUBTURN_MS,
@@ -111,20 +109,6 @@ describe('getAngleFromComponents', () => {
     });
 });
 
-describe('iterateSeed', () => {
-    it('is deterministic and 32-bit', () => {
-        expect(iterateSeed(1)).toBe(iterateSeed(1));
-        expect(iterateSeed(1)).not.toBe(1);
-        expect(Number.isInteger(iterateSeed(123456789))).toBe(true);
-        expect(iterateSeed(42)).toBe(iterateSeed(42) | 0);
-    });
-
-    it('treats zero as -1', () => {
-        expect(iterateSeed(0)).toBe(iterateSeed(0));
-        expect(iterateSeed(0)).not.toBe(0);
-    });
-});
-
 describe('moveTowards', () => {
     it('clamps to the target', () => {
         expect(moveTowards(0, 500, 534)).toBe(500);
@@ -134,9 +118,12 @@ describe('moveTowards', () => {
     });
 });
 
-describe('calculateFlightPath', () => {
+describe('calculateFlightPathWorld', () => {
+    const fromTiles = (userX: number, userY: number, targetX: number, targetY: number, trajectory: number) =>
+        calculateFlightPathWorld(tileToWorld(userX), tileToWorld(userY), tileToWorld(targetX), tileToWorld(targetY), trajectory);
+
     it('uses AIR quick-throw timing and velocity', () => {
-        expect(calculateFlightPath(0, 0, 10, 0, 0)).toEqual({
+        expect(fromTiles(0, 0, 10, 0, 0)).toEqual({
             direction: 90,
             timeToLive: 10,
             parabolaOffset: 5,
@@ -146,13 +133,13 @@ describe('calculateFlightPath', () => {
     });
 
     it('uses AIR short and long lob coefficients', () => {
-        expect(calculateFlightPath(0, 0, 10, 0, 1)).toMatchObject({
+        expect(fromTiles(0, 0, 10, 0, 1)).toMatchObject({
             timeToLive: 17,
             parabolaOffset: 8,
             planarVelocity: 1882,
             trajectory: 1
         });
-        expect(calculateFlightPath(0, 0, 10, 0, 2)).toMatchObject({
+        expect(fromTiles(0, 0, 10, 0, 2)).toMatchObject({
             timeToLive: 22,
             parabolaOffset: 11,
             planarVelocity: 1454,
@@ -161,18 +148,18 @@ describe('calculateFlightPath', () => {
     });
 
     it('resolves AIR adaptive throws by distance', () => {
-        expect(calculateFlightPath(0, 0, 10, 0, 3).trajectory).toBe(0);
-        expect(calculateFlightPath(0, 0, 15, 0, 3).trajectory).toBe(1);
-        expect(calculateFlightPath(0, 0, 25, 0, 3).trajectory).toBe(2);
+        expect(fromTiles(0, 0, 10, 0, 3).trajectory).toBe(0);
+        expect(fromTiles(0, 0, 15, 0, 3).trajectory).toBe(1);
+        expect(fromTiles(0, 0, 25, 0, 3).trajectory).toBe(2);
     });
 
     it('caps AIR lob distance before deriving TTL and velocity', () => {
-        expect(calculateFlightPath(0, 0, 30, 0, 1)).toMatchObject({
+        expect(fromTiles(0, 0, 30, 0, 1)).toMatchObject({
             timeToLive: 33,
             parabolaOffset: 16,
             planarVelocity: 1818
         });
-        expect(calculateFlightPath(0, 0, 40, 0, 2)).toMatchObject({
+        expect(fromTiles(0, 0, 40, 0, 2)).toMatchObject({
             timeToLive: 70,
             parabolaOffset: 35,
             planarVelocity: 1428

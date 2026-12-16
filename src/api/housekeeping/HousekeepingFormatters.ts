@@ -1,3 +1,5 @@
+import { localizeWithFallback } from '../utils/localizeWithFallback';
+
 const SECOND = 1;
 const MINUTE = 60 * SECOND;
 const HOUR = 60 * MINUTE;
@@ -159,7 +161,26 @@ export const formatHousekeepingListCell = (column: string, value: string, locale
 
     if (column === 'mute_minutes') return text && text !== '0' ? text : '-';
 
+    if (column === 'duration') {
+        const seconds = parseInt(text);
+
+        return seconds > 0 ? formatUptime(seconds) : '-';
+    }
+
+    const valueText = HOUSEKEEPING_LIST_VALUE_TEXTS[`${column}:${text}`];
+
+    if (valueText) return localizeWithFallback(valueText[0], valueText[1]);
+
     return text || '-';
+};
+
+/** Codes the server sends in a list cell, with the text key and English fallback they are shown as. */
+export const HOUSEKEEPING_LIST_VALUE_TEXTS: Readonly<Record<string, readonly [string, string]>> = {
+    'role:helper': ['housekeeping.list.value.role.helper', 'Guide'],
+    'role:newcomer': ['housekeeping.list.value.role.newcomer', 'Asked for help'],
+    'recommended:yes': ['housekeeping.list.value.recommended.yes', 'Yes'],
+    'recommended:no': ['housekeeping.list.value.recommended.no', 'No'],
+    'recommended:unknown': ['housekeeping.list.value.recommended.unknown', 'No answer']
 };
 
 /** A ban ending this far ahead is shown as permanent; a permanent one is stored as the int maximum, in 2038. */

@@ -34,16 +34,6 @@ const THICKNESS_RENDERER_VALUE: Record<number, number> = {
     3: 2
 };
 
-export const buildLivePreviewPayload = (state: FloorplanState): LivePreviewPayload => ({
-    tilemap: serializeTilemap(state.tiles),
-    doorX: state.door.x,
-    doorY: state.door.y,
-    doorDir: state.door.dir,
-    thicknessWall: state.thickness.wall,
-    thicknessFloor: state.thickness.floor,
-    wallHeight: state.wallHeight
-});
-
 export const livePreviewPayloadsEqual = (a: LivePreviewPayload, b: LivePreviewPayload): boolean =>
     a.tilemap === b.tilemap &&
     a.doorX === b.doorX &&

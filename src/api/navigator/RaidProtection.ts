@@ -56,18 +56,6 @@ export const isValidRaidProtectionSettings = (settings: IRaidProtectionEditable 
     has(RAID_PROTECTION_GUARD_DURATIONS, settings.guardDurationSeconds) &&
     has(RAID_PROTECTION_SENSITIVITIES, settings.guardSensitivity);
 
-/** AIR RaidProtectionSettingsData.matchesEditable. */
-export const raidProtectionMatchesEditable = (a: IRaidProtectionEditable | null, b: IRaidProtectionEditable | null): boolean =>
-    !!a &&
-    !!b &&
-    a.enabled === b.enabled &&
-    a.sensitivity === b.sensitivity &&
-    a.actionType === b.actionType &&
-    a.banDurationSeconds === b.banDurationSeconds &&
-    a.guardEnabled === b.guardEnabled &&
-    a.guardDurationSeconds === b.guardDurationSeconds &&
-    a.guardSensitivity === b.guardSensitivity;
-
 /**
  * The room id of a navigator/raidprotection/&lt;id&gt; link, as AIR's handler accepts it: digits only,
  * 1 up to the int maximum. Null otherwise.

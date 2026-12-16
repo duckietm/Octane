@@ -1,5 +1,5 @@
 import { CheckUserNameMessageComposer, CheckUserNameResultMessageEvent } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { FC, useRef, useState } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -25,9 +25,14 @@ export const NameChangeInputView: FC<NameChangeLayoutViewProps> = (props) => {
     const [errorCode, setErrorCode] = useState<string>(null);
     const [suggestions, setSuggestions] = useState<string[]>([]);
     const isHandheld = useIsHandheld();
+    // The name the last check asked about, or null once the field changed: a late answer for an older name used to
+    // mark the new text as available, and the server then ignored the confirm of a name it never checked.
+    const checkedNameRef = useRef<string | null>(null);
 
     const check = () => {
         if (newUsername === '') return;
+
+        checkedNameRef.current = newUsername;
 
         setCanProceed(false);
         setSuggestions([]);
@@ -38,6 +43,8 @@ export const NameChangeInputView: FC<NameChangeLayoutViewProps> = (props) => {
     };
 
     const handleUsernameChange = (username: string) => {
+        checkedNameRef.current = null;
+        setIsChecking(false);
         setCanProceed(false);
         setSuggestions([]);
         setErrorCode(null);
@@ -45,6 +52,8 @@ export const NameChangeInputView: FC<NameChangeLayoutViewProps> = (props) => {
     };
 
     useMessageEvent<CheckUserNameResultMessageEvent>(CheckUserNameResultMessageEvent, (event) => {
+        if (checkedNameRef.current === null) return;
+
         setIsChecking(false);
 
         const parser = event.getParser();

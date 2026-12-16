@@ -218,6 +218,22 @@ export class GroupItem {
         return count;
     }
 
+    /**
+     * The last item of the stack that is not locked (by a trade, the recycler or wired trading): what placing or selling
+     * one of the stack may use. Post-its count as unlocked, as in getUnlockedCount.
+     */
+    public getLastUnlockedItem(): FurnitureItem {
+        if (this.category === FurniCategory.POST_IT) return this.getLastItem();
+
+        for (let index = this._items.length - 1; index >= 0; index--) {
+            const item = this._items[index];
+
+            if (item && !item.locked) return item;
+        }
+
+        return null;
+    }
+
     public getLastItem(): FurnitureItem {
         if (!this._items.length) return null;
 

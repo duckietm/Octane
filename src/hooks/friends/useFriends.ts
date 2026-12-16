@@ -42,8 +42,14 @@ import { useNotificationActions } from '../notification';
 import { useUserDataSnapshot } from '../session/useSessionSnapshots';
 import { shouldNotifyFriendOnline, useFriendOnlineNotificationStore } from './friendOnlineNotificationStore';
 
+/** The Staff Chat entry of the friend list (the server's StaffChatBuddy.BUDDY_ID). */
+const STAFF_CHAT_FRIEND_ID = -1;
+
 /** AcceptFriendRequestEvent refuses a count above this. */
 const MAXIMUM_BULK_REQUEST_RESPONSES = 100;
+
+/** How long after a friend request an error may still be its answer (and roll back the "sent" state). */
+export const FRIEND_REQUEST_ERROR_WINDOW_MS = 5_000;
 
 /**
  * The request ids to accept in one packet.
@@ -67,7 +73,10 @@ const useFriendsStore = () => {
     const [settings, setSettings] = useState<MessengerSettings>(null);
     const [offlineMessagesReady, setOfflineMessagesReady] = useState(false);
     const friendsRef = useRef<MessengerFriend[]>([]);
+    // The friend request an error may answer. Accepting answers with the same error codes, so an accept sent after the
+    // request takes its place, and an error that comes late belongs to something else.
     const lastRequestedFriendIdRef = useRef<number>(-1);
+    const lastRequestedFriendAtRef = useRef<number>(0);
     const { simpleAlert = null, showSingleBubble = null } = useNotificationActions();
     const { userId: sessionUserId } = useUserDataSnapshot();
 
@@ -88,7 +97,9 @@ const useFriendsStore = () => {
     }, [friends]);
 
     /** AIR HabboFriendList: accepting stops once the list holds `userFriendLimit` friends. */
-    const isFriendListFull = (adding: number = 1) => !!settings?.userFriendLimit && friends.length + adding > settings.userFriendLimit;
+    // The Staff Chat entry (id -1) takes no slot, as on the server (Messenger.countedFriends).
+    const isFriendListFull = (adding: number = 1) =>
+        !!settings?.userFriendLimit && friends.filter((friend) => friend.id !== STAFF_CHAT_FRIEND_ID).length + adding > settings.userFriendLimit;
 
     /** AIR showLimitReachedAlert. */
     const showFriendListFullAlert = () =>
@@ -157,6 +168,7 @@ const useFriendsStore = () => {
         if (!canRequestFriend(userId)) return false;
 
         lastRequestedFriendIdRef.current = userId;
+        lastRequestedFriendAtRef.current = Date.now();
 
         setSentRequests((prevValue) => {
             const newSentRequests = [...prevValue];
@@ -186,6 +198,7 @@ const useFriendsStore = () => {
 
         if (!pending.length) return;
 
+        lastRequestedFriendIdRef.current = -1;
         SendMessageComposer(new AcceptFriendMessageComposer(...pending));
 
         const answered = new Set(pending);
@@ -202,8 +215,10 @@ const useFriendsStore = () => {
             // Send first, then a pure update: React may run a state updater twice, which sent the packet twice.
             if (!requests.some((request) => request.id === requestId)) return;
 
-            if (flag) SendMessageComposer(new AcceptFriendMessageComposer(requestId));
-            else SendMessageComposer(new DeclineFriendMessageComposer(false, requestId));
+            if (flag) {
+                lastRequestedFriendIdRef.current = -1;
+                SendMessageComposer(new AcceptFriendMessageComposer(requestId));
+            } else SendMessageComposer(new DeclineFriendMessageComposer(false, requestId));
 
             setRequests((prevValue) => prevValue.filter((request) => request.id !== requestId));
         }
@@ -349,7 +364,8 @@ const useFriendsStore = () => {
 
         const requestedFriendId = lastRequestedFriendIdRef.current;
 
-        if (requestedFriendId > 0) setSentRequests((prevValue) => prevValue.filter((userId) => userId !== requestedFriendId));
+        if (requestedFriendId > 0 && Date.now() - lastRequestedFriendAtRef.current < FRIEND_REQUEST_ERROR_WINDOW_MS)
+            setSentRequests((prevValue) => prevValue.filter((userId) => userId !== requestedFriendId));
 
         lastRequestedFriendIdRef.current = -1;
         // The two blocked texts are newer than most hotels' text files.

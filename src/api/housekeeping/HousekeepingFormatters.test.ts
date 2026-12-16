@@ -169,6 +169,14 @@ describe('formatHousekeepingListCell', () => {
         expect(formatHousekeepingListCell('mute_minutes', '0')).toBe('-');
         expect(formatHousekeepingListCell('mute_minutes', '15')).toBe('15');
     });
+
+    it('shows a guide session length and the server codes as words', () => {
+        expect(formatHousekeepingListCell('duration', '90')).toBe('1m');
+        expect(formatHousekeepingListCell('duration', '0')).toBe('-');
+        expect(formatHousekeepingListCell('role', 'helper')).toBe('Guide');
+        expect(formatHousekeepingListCell('recommended', 'unknown')).toBe('No answer');
+        expect(formatHousekeepingListCell('user', 'helper')).toBe('helper');
+    });
 });
 
 describe('isPermanentHousekeepingBan', () => {

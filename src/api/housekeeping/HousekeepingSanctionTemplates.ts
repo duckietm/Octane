@@ -118,8 +118,6 @@ export const HK_SANCTION_TEMPLATES: HousekeepingSanctionTemplate[] = [
 export const findTemplateById = (id: string, templates: HousekeepingSanctionTemplate[] = HK_SANCTION_TEMPLATES): HousekeepingSanctionTemplate | null =>
     templates.find((t) => t.id === id) ?? null;
 
-export const templatesByType = (type: HousekeepingSanctionType): HousekeepingSanctionTemplate[] => HK_SANCTION_TEMPLATES.filter((t) => t.type === type);
-
 const SANCTION_TYPES = new Set<string>(Object.values(HousekeepingSanctionType));
 
 /**

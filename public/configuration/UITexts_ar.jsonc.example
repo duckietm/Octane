@@ -71,6 +71,7 @@
     // ------------------------------------------------------------------------
     // bot
     // ------------------------------------------------------------------------
+    "bot.skill.motto.configuration.title": "تغيير الشعار",
     "bot.skill.name.configuration.new.motto": "اختر شعارًا:",
 
     // ------------------------------------------------------------------------
@@ -178,11 +179,13 @@
     "catalog.admin.visible": "مرئي",
     "catalog.alert.notenough.activitypoints.description.1001": "ليس لديك ما يكفي من الزمرد.",
     "catalog.alert.notenough.activitypoints.title.1001": "الزمرد غير كافٍ",
+    "catalog.alert.notenough.currency": "عملة",
     "catalog.alert.notenough.emeralds.description": "ليس لديك زمرد كافٍ لشراء هذه القطعة المقتناة.",
     "catalog.alert.notenough.emeralds.title": "لا يوجد زمرد كافٍ",
     "catalog.bc.logo.hint": "الشعار — عيّن صورة العنوان من الإدارة",
     "catalog.bc.member.full": "عضو كامل",
     "catalog.bc.member.trial": "تجربة مجانية",
+    "catalog.collectibles.link": "المقتنيات",
     "catalog.gift_wrapping.gift_sent": "تم!",
     "catalog.layout.info.empty": "ستتوفر المعلومات هنا قريبًا.",
     "catalog.layout.unavailable.description": "هذه الصفحة غير مدعومة بعد في هذا العميل.",
@@ -478,6 +481,15 @@
     "friendbar.scroll.right": "الأصدقاء في الصفحة التالية",
 
     // ------------------------------------------------------------------------
+    // furni
+    // ------------------------------------------------------------------------
+    "furni.teleport.relink.current": "مرتبط الآن",
+    "furni.teleport.relink.failed": "تعذر ربط هاتين البوابتين.",
+    "furni.teleport.relink.info": "اختر البوابة التي يجب أن تؤدي إليها هذه. كلتاهما تفقد شريكها القديم.",
+    "furni.teleport.relink.none": "ليس لديك بوابات أخرى في هذه الغرفة.",
+    "furni.teleport.relink.title": "ربط البوابة",
+
+    // ------------------------------------------------------------------------
     // furniture
     // ------------------------------------------------------------------------
     "furniture.recolor.apply": "تطبيق",
@@ -543,6 +555,7 @@
     "generic.previous": "السابق",
     "generic.refresh": "تحديث",
     "generic.retry": "إعادة المحاولة",
+    "generic.save": "حفظ",
     "generic.standard": "عادي",
 
     // ------------------------------------------------------------------------
@@ -879,6 +892,7 @@
     "housekeeping.hotel.wordfilter.replacement": "البديل",
     "housekeeping.hotel.wordfilter.search": "ابحث في الكلمات أو البدائل",
     "housekeeping.hotel.wordfilter.word": "الكلمة المراد ترشيحها",
+    "housekeeping.list.column.duration": "المدة",
     "housekeeping.list.column.enter": "الدخول",
     "housekeeping.list.column.expires": "ينتهي",
     "housekeeping.list.column.id": "المعرّف",
@@ -887,33 +901,46 @@
     "housekeeping.list.column.level": "المستوى",
     "housekeeping.list.column.max": "الحد الأقصى",
     "housekeeping.list.column.message": "الرسالة",
+    "housekeeping.list.column.messages": "الرسائل",
     "housekeeping.list.column.mute_minutes": "الكتم (دقيقة)",
     "housekeeping.list.column.name": "الاسم",
+    "housekeeping.list.column.no": "غير موصى به",
     "housekeeping.list.column.owner": "المالك",
     "housekeeping.list.column.probation_until": "تحت المراقبة حتى",
     "housekeeping.list.column.rank": "الرتبة",
     "housekeeping.list.column.reason": "السبب",
+    "housekeeping.list.column.recommended": "موصى به",
+    "housekeeping.list.column.role": "الدور",
     "housekeeping.list.column.room": "الغرفة",
     "housekeeping.list.column.room_id": "معرّف الغرفة",
     "housekeeping.list.column.since": "متصل منذ",
     "housekeeping.list.column.staff": "الطاقم",
     "housekeeping.list.column.state": "الوصول",
     "housekeeping.list.column.time": "الوقت",
+    "housekeeping.list.column.tours": "الجلسات",
     "housekeeping.list.column.trade_locked_until": "حظر المقايضة حتى",
     "housekeeping.list.column.type": "النوع",
     "housekeeping.list.column.user": "المستخدم",
     "housekeeping.list.column.users": "المستخدمون",
+    "housekeeping.list.column.yes": "موصى به",
     "housekeeping.list.empty": "لا شيء لعرضه.",
     "housekeeping.list.failed": "تعذّر تحميل القائمة.",
+    "housekeeping.list.hotel.guide_tours": "المرشدون",
     "housekeeping.list.hotel.online": "المتصلون الآن",
     "housekeeping.list.hotel.rooms": "الغرف المستخدمة",
     "housekeeping.list.room.chatlog": "الدردشة",
     "housekeeping.list.room.visits": "الزوار",
     "housekeeping.list.user.chatlog": "الدردشة",
     "housekeeping.list.user.clones": "نفس عنوان IP",
+    "housekeeping.list.user.guide_tours": "جلسات الإرشاد",
     "housekeeping.list.user.names": "الأسماء السابقة",
     "housekeeping.list.user.sanctions": "العقوبات",
     "housekeeping.list.user.visits": "الغرف التي زارها",
+    "housekeeping.list.value.recommended.no": "لا",
+    "housekeeping.list.value.recommended.unknown": "لا إجابة",
+    "housekeeping.list.value.recommended.yes": "نعم",
+    "housekeeping.list.value.role.helper": "مرشد",
+    "housekeeping.list.value.role.newcomer": "طلب المساعدة",
     "housekeeping.live.banned": "تم الحظر من الغرفة.",
     "housekeeping.live.kicked": "تم الطرد من الغرفة.",
     "housekeeping.live.muted": "تم الكتم في الغرفة.",
@@ -1210,9 +1237,12 @@
     "infostand.button.label_settings": "الإعدادات",
     "infostand.button.pass_hand_item": "تمرير العنصر",
     "infostand.button.recolor": "تغيير اللون",
+    "infostand.button.relink_teleport": "ربط البوابة",
     "infostand.button.remove_landscape": "إزالة المنظر الطبيعي",
+    "infostand.button.rename_pet": "إعادة التسمية",
     "infostand.button.replenish_respect": "شراء المزيد من الاحترامات",
     "infostand.button.wired_inspect": "فحص",
+    "infostand.collectibles.title": "المقتنيات",
     "infostand.copy.tooltip": "انقر للنسخ",
     "infostand.custom_values.unsaved": "لم يُحفظ بعد: اضغط حفظ للاحتفاظ بالتغيير.",
     "infostand.plant.dead": "نبتتك ماتت",
@@ -1277,12 +1307,34 @@
     "inventory.furni.tab.furni": "الأثاث",
     "inventory.furni.trading.is_not_tradable": "لا يمكن تبادله",
     "inventory.furni.trading.is_tradable": "يمكن تبادل %amount%",
+    "inventory.furni_by_room.empty.desc": "كل أثاثك موجود في حقيبتك.",
+    "inventory.furni_by_room.empty.title": "لا يوجد أثاث في الغرف",
+    "inventory.furni_by_room.error.disabled": "لا يمكن جمع الأثاث من غرفة في الوقت الحالي.",
+    "inventory.furni_by_room.error.failed": "تعذر جمع أثاثك من تلك الغرفة.",
+    "inventory.furni_by_room.error.nothing": "لم يعد أي من أثاثك في تلك الغرفة.",
+    "inventory.furni_by_room.pickup": "جمع",
+    "inventory.furni_by_room.title": "الأثاث حسب الغرفة",
+    "inventory.furni_by_room.visit": "زيارة",
     "inventory.marketplace.confirm_offer.info.emeralds": "أنت تبيع %furniname%. إذا اشترى أحد هذا العرض، فستحصل على: %price% زمردة.",
     "inventory.marketplace.confirm_offer.info.multiple": "هل تريد بيع %count% × %furniname% مقابل %price% كريدت للقطعة؟",
     "inventory.marketplace.currency.emeralds": "زمرد",
     "inventory.marketplace.make_offer.copy_suggested_price": "نسخ السعر المقترح",
     "inventory.marketplace.make_offer.lowest_price": "أدنى سعر حالي: %price% كريديت",
     "inventory.marketplace.make_offer.suggested_price": "السعر المقترح: %price% كريديت",
+    "inventory.pets.locations.back": "العودة إلى الحقيبة",
+    "inventory.pets.locations.filter": "الغرفة",
+    "inventory.pets.locations.filter.all": "كل الغرف",
+    "inventory.pets.locations.go": "اذهب إلى الحيوان",
+    "inventory.pets.locations.here": "في هذه الغرفة",
+    "inventory.pets.locations.none": "لا يوجد أي من حيواناتك في غرفة.",
+    "inventory.pets.locations.show": "الحيوانات في الغرف (%count%)",
+    "inventory.pets.locations.title": "الحيوانات في الغرف",
+    "inventory.pets.retire.confirm": "هل تريد تقاعد %name%؟ سيغادر الحيوان إلى الأبد.",
+    "inventory.pets.retire.error.credits": "ليس لديك رصيد كافٍ لتقاعد هذا الحيوان.",
+    "inventory.pets.retire.error.disabled": "لا يمكن تقاعد الحيوانات في الوقت الحالي.",
+    "inventory.pets.retire.error.failed": "تعذر تقاعد الحيوان. يرجى المحاولة مرة أخرى.",
+    "inventory.pets.retire.error.not_yours": "يمكن تقاعد الحيوانات الموجودة في حقيبتك فقط.",
+    "inventory.pets.retire.title": "تقاعد الحيوان",
     "inventory.prefixes.activate": "تفعيل",
     "inventory.prefixes.active": "مفعّل",
     "inventory.prefixes.deactivate": "إلغاء التفعيل",
@@ -1344,6 +1396,21 @@
     "login.remember_me": "تذكرني",
     "login.title": "تسجيل الدخول",
     "login.username": "ما هو اسمك في Habbo",
+
+    // ------------------------------------------------------------------------
+    // marketplace
+    // ------------------------------------------------------------------------
+    "marketplace.private.buy.error.credits": "ليس لديك رصيد كافٍ لشراء هذا.",
+    "marketplace.private.buy.error.gone": "لم يعد هذا العرض متاحًا.",
+    "marketplace.private.error.disabled": "لا يمكن تقديم عروض خاصة في الوقت الحالي.",
+    "marketplace.private.error.failed": "تعذر إنشاء العرض. يرجى المحاولة مرة أخرى.",
+    "marketplace.private.error.no_user": "لا يوجد لاعب بهذا الاسم.",
+    "marketplace.private.error.not_allowed": "يمكنك تقديم عرض خاص لأحد أصدقائك فقط.",
+    "marketplace.private.error.not_sellable": "لا يمكن بيع هذا العنصر في السوق.",
+    "marketplace.private.error.price": "هذا السعر غير مسموح به.",
+    "marketplace.private.time.hours": "بقيت %hours% ساعة",
+    "marketplace.private.time.minutes": "بقيت %minutes% دقيقة",
+    "marketplace.private.title": "العروض الخاصة",
 
     // ------------------------------------------------------------------------
     // memenu
@@ -1414,6 +1481,7 @@
     // messenger
     // ------------------------------------------------------------------------
     "messenger.habbicon.failed": "تعذّر إرسال رمز Habicon. حاول مرة أخرى.",
+    "messenger.invite.failed": "لم تصل دعوتك إلى الغرفة إلى: %names%. إنهم غير متصلين أو لا يقبلون الدعوات.",
     "messenger.typing": "%FRIEND_NAME% يكتب الآن...",
 
     // ------------------------------------------------------------------------
@@ -1429,6 +1497,19 @@
     "modtools.native.refresh": "تحديث",
     "modtools.native.roomid": "معرّف الغرفة: %id%",
     "modtools.window.no.room": "ادخل غرفة أولاً",
+
+    // ------------------------------------------------------------------------
+    // namechange
+    // ------------------------------------------------------------------------
+    "namechange.paid.button": "تغيير الاسم (%price% رصيد)",
+    "namechange.paid.confirm": "هل تريد تغيير اسمك؟ ستختار الاسم الجديد بعد ذلك.",
+    "namechange.paid.cooldown": "تغيير الاسم بعد %days% يوم",
+    "namechange.paid.error.allowed": "يمكنك تغيير اسمك بالفعل.",
+    "namechange.paid.error.cooldown": "لقد غيّرت اسمك مؤخرًا. يرجى الانتظار قليلًا.",
+    "namechange.paid.error.credits": "ليس لديك رصيد كافٍ لتغيير الاسم.",
+    "namechange.paid.error.disabled": "لا يمكن شراء تغيير الاسم في الوقت الحالي.",
+    "namechange.paid.error.failed": "تعذر شراء تغيير الاسم. لم يتم خصم رصيدك.",
+    "namechange.paid.title": "تغيير الاسم",
 
     // ------------------------------------------------------------------------
     // navigator
@@ -1476,6 +1557,8 @@
     "navigator.flatcategory.global.TRADING": "التبادل",
     "navigator.flatcategory.global.nft_all_rooms": "غرف NFT",
     "navigator.forward": "التالي",
+    "navigator.friendsonly.text": "لا يمكن دخول هذه الغرفة إلا لأصدقاء صاحب الغرفة.",
+    "navigator.friendsonly.title": "الأصدقاء فقط",
     "navigator.lifted.title": "غرف مميزة",
     "navigator.more.rooms": "المزيد من الغرف",
     "navigator.resize": "تغيير حجم المتصفح",
@@ -1496,7 +1579,9 @@
     "navigator.roomsettings.moderation": "الإشراف",
     "navigator.roomsettings.remove_floor": "إزالة الأرضية",
     "navigator.roomsettings.remove_wallpaper": "إزالة ورق الجدران",
+    "navigator.roomsettings.rights.not_in_room": "ادخل هذه الغرفة لمنح الحقوق أو سحبها.",
     "navigator.roomsettings.trade_settings": "التبادل",
+    "navigator.roomsettings.unban.not_in_room": "ادخل هذه الغرفة لرفع الحظر عن أحد.",
     "navigator.viewmode.list": "عرض الغرف كقائمة",
     "navigator.viewmode.tiles": "عرض الغرف كمربعات",
 
@@ -1636,6 +1721,10 @@
     "notification.hotel.event.roomLabel": "اسم الغرفة:",
     "notification.hotel.event.title": "فعالية الفندق!",
     "notification.resume": "استئناف",
+    "notification.room.create.unacceptable_description.message": "وصف الغرفة يحتوي على كلمات غير مسموح بها.",
+    "notification.room.create.unacceptable_description.title": "لم يتم إنشاء الغرفة",
+    "notification.room.create.unacceptable_name.message": "اسم الغرفة يحتوي على كلمات غير مسموح بها.",
+    "notification.room.create.unacceptable_name.title": "لم يتم إنشاء الغرفة",
     "notification.stop": "إيقاف",
     "notification.wired.copied_api_key": "تم نسخ مفتاح API إلى الحافظة",
 
@@ -2105,6 +2194,7 @@
     "octane.handheld.buildtools.rotate.left": "تدوير لليسار",
     "octane.handheld.buildtools.rotate.right": "تدوير لليمين",
     "octane.handheld.buildtools.title": "أدوات البناء",
+    "octane.handheld.calendar.open": "فتح",
     "octane.handheld.camera.clear": "إزالة الكل",
     "octane.handheld.camera.effects": "التأثيرات",
     "octane.handheld.camera.effects.hint": "انقر على تأثير لإضافته إلى الصورة.",
@@ -2585,6 +2675,7 @@
     "octane.inventory.pet_rarity": "ندرة الحيوان",
     "octane.inventory.pet_type": "نوع الحيوان",
     "octane.inventory.search_inventory": "البحث في المخزون",
+    "octane.inventory.sort": "ترتيب",
     "octane.inventory.you_can_keep_adding_items_to": "يمكنك مواصلة إضافة العناصر لتكرار %trade_type_lower% عدة مرات (الحد %auto_multiplier_max%x)",
 
     // ------------------------------------------------------------------------
@@ -2667,6 +2758,11 @@
     "octane.mod_tools.you_need_to_select_the_topic": "اختر الموضوع أولًا.",
 
     // ------------------------------------------------------------------------
+    // octane.name_change
+    // ------------------------------------------------------------------------
+    "octane.name_change.preview.message": "مرحبًا!",
+
+    // ------------------------------------------------------------------------
     // octane.notification_center
     // ------------------------------------------------------------------------
     "octane.notification_center.copied": "تم النسخ!",
@@ -2698,6 +2794,8 @@
     "octane.quests.task_id_copied_to_the_clipboard": "نُسخ معرّف المهمة إلى الحافظة",
     "octane.quests.the_badge_code": "رمز الشارة",
     "octane.quests.the_furni_name_items_base_item": "اسم القطعة (items_base.item_name)",
+    "octane.quests.the_habbicon_id": "معرّف الـ Habbicon",
+    "octane.quests.the_pet_figure": "<type> <race> <colour> [الاسم]، مثل 15 2 FFFFFF Horse",
     "octane.quests.track_id_copied_to_the_clipboard": "نُسخ معرّف المسار إلى الحافظة",
     "octane.quests.up_to_reward_track_id_max": "حتى %reward_track_id_max_length% حرف",
     "octane.quests.up_to_reward_track_max_levels": "حتى %reward_track_max_levels% مستوى",
@@ -2708,6 +2806,7 @@
     // ------------------------------------------------------------------------
     "octane.reconnect.back_to_hotel": "العودة إلى الفندق",
     "octane.reconnect.connection_lost": "انقطع الاتصال",
+    "octane.reconnect.disconnected": "تم قطع الاتصال",
     "octane.reconnect.hotel_is_closed": "الفندق مغلق!",
     "octane.reconnect.idle_disconnection": "قُطع الاتصال لعدم النشاط!",
     "octane.reconnect.incorrect_password": "كلمة المرور غير صحيحة!",
@@ -2744,6 +2843,7 @@
     "octane.room.close": "إغلاق",
     "octane.room.complete_this_set_to_unlock_the": "أكمل هذه المجموعة لفتح المكافأة.",
     "octane.room.edit_profile_background": "تعديل خلفية الملف الشخصي",
+    "octane.room.furni_area_menu": "الأثاث هنا",
     "octane.room.inspect": "فحص",
     "octane.room.no_configured_video_id": "لا يوجد معرّف فيديو مضبوط",
     "octane.room.not_owned": "غير مملوك",
@@ -3137,6 +3237,13 @@
     "octane.wired_tools.wired_usage": "استخدام wired",
 
     // ------------------------------------------------------------------------
+    // pet
+    // ------------------------------------------------------------------------
+    "pet.rename.error.not_yours": "يمكنك إعادة تسمية حيواناتك فقط.",
+    "pet.rename.new.name": "اختر اسمًا جديدًا:",
+    "pet.rename.title": "إعادة تسمية الحيوان",
+
+    // ------------------------------------------------------------------------
     // phone
     // ------------------------------------------------------------------------
     "phone.number.never.again.confirm.text": "هل تريد تجاهل هذا العرض نهائيًا؟",
@@ -3302,6 +3409,7 @@
     // ------------------------------------------------------------------------
     // recycler
     // ------------------------------------------------------------------------
+    "recycler.broken": "جهاز إعادة التدوير معطّل في الوقت الحالي.",
     "recycler.info.failed": "فشل إعادة التدوير. لا يزال أثاثك في جهاز إعادة التدوير.",
 
     // ------------------------------------------------------------------------
@@ -3528,11 +3636,14 @@
     // ------------------------------------------------------------------------
     // soundboard
     // ------------------------------------------------------------------------
+    "soundboard.activity.empty": "لم يتم تشغيل أي أصوات بعد",
+    "soundboard.activity.replay": "تشغيل %sound% مرة أخرى",
     "soundboard.categories": "فئات الأصوات",
     "soundboard.category.all": "الكل",
     "soundboard.category.favorites": "المفضلة",
     "soundboard.category.recent": "الأخيرة",
     "soundboard.cooldown": "انتظر قبل الصوت التالي",
+    "soundboard.cooldown.seconds": "انتظر %seconds% ث",
     "soundboard.empty": "لا توجد أصوات متاحة",
     "soundboard.error.audio": "تعذر تشغيل الصوت.",
     "soundboard.error.cooldown": "انتظر %seconds% ثانية قبل تشغيل صوت آخر.",
@@ -3546,9 +3657,12 @@
     "soundboard.notice.mode.everyone": "يمكن للجميع الآن استخدام لوحة الأصوات في هذه الغرفة.",
     "soundboard.notice.mode.off": "تم إيقاف لوحة الأصوات في هذه الغرفة.",
     "soundboard.notice.mode.rights": "يمكن لأصحاب الصلاحيات فقط الآن استخدام لوحة الأصوات في هذه الغرفة.",
+    "soundboard.pad.held": "مضغوط لمدة %time%",
     "soundboard.pagination.next": "الصفحة التالية",
     "soundboard.pagination.page": "الصفحة %page%",
     "soundboard.pagination.previous": "الصفحة السابقة",
+    "soundboard.preview": "معاينة",
+    "soundboard.preview.sound": "معاينة %sound%",
     "soundboard.room.allow": "السماح باستخدام لوحة الأصوات في هذه الغرفة",
     "soundboard.room.mode.everyone": "كل من في الغرفة",
     "soundboard.room.mode.off": "متوقفة",
@@ -3558,7 +3672,17 @@
     "soundboard.search": "البحث عن الأصوات",
     "soundboard.silenced.count": "%count% مكتوم",
     "soundboard.silenced.restore": "إلغاء كتم الكل",
+    "soundboard.silenced.title": "اللاعبون المكتومون",
+    "soundboard.silenced.unmute": "إلغاء كتم أصوات %user%",
+    "soundboard.silenced.unmute.short": "إلغاء الكتم",
+    "soundboard.stop": "إيقاف كل الأصوات",
+    "soundboard.tab.activity": "النشاط",
+    "soundboard.tab.pads": "الأزرار",
+    "soundboard.tab.room": "الغرفة",
     "soundboard.title": "لوحة الأصوات",
+    "soundboard.volume": "مستوى الصوت",
+    "soundboard.volume.mute": "كتم",
+    "soundboard.volume.unmute": "إلغاء الكتم",
 
     // ------------------------------------------------------------------------
     // talent
@@ -3718,8 +3842,10 @@
     "widget.chat.fontsize": "حجم النص",
     "widget.chooser.btn.pickall": "التقاط العناصر المحددة!",
     "widget.chooser.checkall": "تحديد الأثاث",
+    "widget.color.hex": "لون ست عشري",
     "widget.custom.height.move_down": "تحريك لأسفل",
     "widget.custom.height.move_up": "تحريك لأعلى",
+    "widget.dimmer.keep_lights": "إبقاء أضواء الأثاث دون تغيير",
     "widget.furni.placeholder.message": "قريبًا!",
     "widget.furni.placeholder.title": "هذه الميزة غير متاحة بعد!",
     "widget.furni.vimeo_viewer.title": "شاشة Vimeo",
@@ -4095,6 +4221,11 @@
     "wiredfurni.params.link_speaker.speak_for": "التحدث نيابةً عن:",
     "wiredfurni.params.menu": "القائمة",
     "wiredfurni.params.message_editor.add_placeholder": "إضافة عنصر نائب",
+    "wiredfurni.params.message_editor.align": "محاذاة",
+    "wiredfurni.params.message_editor.color.tooltip": "لون النص",
+    "wiredfurni.params.message_editor.open.tooltip": "فتح محرّر الرسالة",
+    "wiredfurni.params.message_editor.preview.title": "معاينة:",
+    "wiredfurni.params.message_editor.title": "محرّر الرسالة",
     "wiredfurni.params.motto_contains": "الشعار يحتوي على",
     "wiredfurni.params.move_as_group.mode.0": "مربع واحد في اتجاه",
     "wiredfurni.params.move_as_group.mode.1": "بإزاحة X / Y",
@@ -4671,6 +4802,7 @@
     "wiredmenu.variable_management_detail.info.room_id": "معرّف الغرفة: %id%",
     "wiredmenu.variable_management_detail.info.room_name": "الغرفة #%id%",
     "wiredmenu.variable_management_detail.info.user_id": "معرّف المستخدم: %id%",
+    "wiredmenu.variable_management_detail.notification.modification_failed": "فشل تعديل المتغيّر",
     "wiredmenu.variable_management_detail.title": "إدارة متغيرات المستخدم",
     "wiredmenu.variable_management_detail.title.context": "إدارة متغيرات السياق",
     "wiredmenu.variable_management_detail.title.furni": "إدارة متغيرات الأثاث",
@@ -4693,6 +4825,7 @@
     "wiredmenu.variable_overview.context_notice": "متغيرات السياق تعيش فقط أثناء تنفيذ Wired الحالي. يعرض هذا التبويب تعريفاتها وربطها النصي وقدراتها المحصورة في نطاق التنفيذ، لكن ليس القيم الحية من مكدس قيد التشغيل.",
     "wiredmenu.variable_overview.delete_all.desc": "هل تريد حقًا مسح هذا المتغير؟ سيفقده كل المستخدمين/الأثاث الذين يحملونه. لا يمكن التراجع عن هذا الإجراء",
     "wiredmenu.variable_overview.delete_all.title": "مسح هذا المتغير",
+    "wiredmenu.variable_overview.delete_all.tooltip": "إفراغ هذا المتغيّر",
     "wiredmenu.variable_overview.element.context": "سياق",
     "wiredmenu.variable_overview.element.furni": "أثاث",
     "wiredmenu.variable_overview.element.global": "عام",

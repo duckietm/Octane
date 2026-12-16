@@ -162,6 +162,8 @@ export const ModActionView: FC<ModActionProps> = ({ userId, userName, settings, 
 
         sentRef.current = true;
         SendMessageComposer(new DefaultSanctionMessageComposer(userId, topicId, messageOrDefault(topicId)));
+        // Listed like the other sanctions, so a second sanction for the same report does not look safe.
+        recordSanction?.(userId, defaultLabel || localizeWithFallback('octane.mod_tools.default_sanction', 'Default sanction'));
         onClose();
     };
 

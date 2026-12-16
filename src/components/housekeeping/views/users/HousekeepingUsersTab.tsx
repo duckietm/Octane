@@ -34,7 +34,8 @@ const BULK_CONFIRM_THRESHOLD = 5;
 
 const USER_ACTIVITY_LISTS: HousekeepingListChoice[] = [
     { key: 'user.chatlog', labelKey: 'housekeeping.list.user.chatlog' },
-    { key: 'user.visits', labelKey: 'housekeeping.list.user.visits' }
+    { key: 'user.visits', labelKey: 'housekeeping.list.user.visits' },
+    { key: 'user.guide_tours', labelKey: 'housekeeping.list.user.guide_tours' }
 ];
 
 const USER_SECURITY_LISTS: HousekeepingListChoice[] = [

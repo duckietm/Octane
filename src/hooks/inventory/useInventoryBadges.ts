@@ -6,12 +6,15 @@ import { rememberBadgeRarityFromPacket, rememberReceivedBadgeRarity } from '../.
 import { useMessageEvent } from '../events';
 import { useSharedVisibility } from '../useSharedVisibility';
 import { createTrailingSender } from './badgeWearSender';
+import { findBadgeCodeWithId, replaceBadgeCode } from './inventoryBadgeCodes';
 import { useInventoryUnseenTracker } from './useInventoryUnseenTracker';
 
 const useInventoryBadgesState = () => {
     const [needsUpdate, setNeedsUpdate] = useState(true);
     const [badgeCodes, setBadgeCodes] = useState<string[]>([]);
     const [badgeIds, setBadgeIds] = useState<Map<string, number>>(new Map<string, number>());
+    const badgeIdsRef = useRef(badgeIds);
+    badgeIdsRef.current = badgeIds;
     const [activeBadgeCodes, setActiveBadgeCodes] = useState<(string | null)[]>([]);
     const activeBadgeCodesRef = useRef<(string | null)[]>([]);
     activeBadgeCodesRef.current = activeBadgeCodes;
@@ -88,17 +91,14 @@ const useInventoryBadgesState = () => {
         // tier of every badge, so the grid never has to ask the leaderboard for them.
         rememberBadgeRarityFromPacket(parser.getBadgeDetails());
 
-        setBadgeIds(() => {
-            const newValue = new Map<string, number>();
+        const ids = new Map<string, number>();
 
-            allBadgeCodes.forEach((code) => {
-                const badgeId = parser.getBadgeId(code);
-
-                newValue.set(code, badgeId);
-            });
-
-            return newValue;
+        allBadgeCodes.forEach((code) => {
+            ids.set(code, parser.getBadgeId(code));
         });
+
+        badgeIdsRef.current = ids;
+        setBadgeIds(ids);
 
         // The emulator answers SetActivatedBadges (UserWearBadgeEvent) with a
         // UserBadgesComposer room broadcast, NOT a BadgesEvent — so there is no
@@ -118,23 +118,29 @@ const useInventoryBadgesState = () => {
         rememberReceivedBadgeRarity(parser);
 
         const unseen = isUnseen(UnseenItemCategory.BADGE, parser.badgeId);
+        // An achievement level-up keeps the badge's id under the next level's code (ACH_Login1 -> ACH_Login2) and sends
+        // only this packet: the old code stayed in the list and in its worn slot, and the next wear change sent the old
+        // code, which the server skips, so the new level came off.
+        const previousCode = findBadgeCodeWithId(badgeIdsRef.current, parser.badgeId, parser.badgeCode);
 
-        setBadgeCodes((prevValue) => {
-            const newValue = [...prevValue];
+        setBadgeCodes((prevValue) => replaceBadgeCode(prevValue, previousCode, parser.badgeCode, unseen));
 
-            if (unseen) newValue.unshift(parser.badgeCode);
-            else newValue.push(parser.badgeCode);
+        const ids = new Map(badgeIdsRef.current);
 
-            return newValue;
-        });
+        if (previousCode) ids.delete(previousCode);
+        ids.set(parser.badgeCode, parser.badgeId);
+        badgeIdsRef.current = ids;
+        setBadgeIds(ids);
 
-        setBadgeIds((prevValue) => {
-            const newValue = new Map(prevValue);
+        if (previousCode && activeBadgeCodesRef.current.includes(previousCode)) {
+            // The server moved the slot to the new code itself: nothing is sent.
+            const slots = activeBadgeCodesRef.current.map((code) => (code === previousCode ? parser.badgeCode : code));
 
-            newValue.set(parser.badgeCode, parser.badgeId);
+            activeBadgeCodesRef.current = slots;
+            setActiveBadgeCodes(slots);
+        }
 
-            return newValue;
-        });
+        if (previousCode) setSelectedBadgeCode((prevValue) => (prevValue === previousCode ? parser.badgeCode : prevValue));
     });
 
     useEffect(() => {

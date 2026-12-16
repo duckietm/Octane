@@ -122,6 +122,28 @@ describe('SoundboardContentView', () => {
         expect(screen.getByText('2 / 2')).toBeInTheDocument();
     });
 
+    test('keeps the page when somebody in the room plays a sound', () => {
+        const { rerender } = renderContent();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+        expect(screen.getByText('2 / 2')).toBeInTheDocument();
+
+        rerender(
+            <SoundboardContentView
+                sounds={sounds}
+                categories={[
+                    { id: 'reactions', label: 'Reactions' },
+                    { id: 'effects', label: 'Effects' }
+                ]}
+                recentSoundIds={[5, 11, 2]}
+                isCoolingDown={false}
+                onPlay={vi.fn()}
+            />
+        );
+
+        expect(screen.getByText('2 / 2')).toBeInTheDocument();
+    });
+
     test('filters by accent-insensitive search and category', () => {
         renderContent();
 

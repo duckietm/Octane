@@ -298,10 +298,24 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
         );
     };
 
-    /** Phone layout: the back button of a pet's or bot's sub-page shows that pet or bot again. */
+    /**
+     * Phone layout: the back button of a pet's or bot's sub-page shows that pet or bot again, but only when the page
+     * belongs to the remembered unit (another pet or bot may have been tapped since) and that unit is still in the room.
+     * Otherwise the page just closes, instead of opening a drawer for a unit that left or a different one.
+     */
     const backToOrigin = isHandheld
-        ? () => {
-              if (subPageOriginRef.current) setAvatarInfo(subPageOriginRef.current);
+        ? (unitId: number) => {
+              const origin = subPageOriginRef.current;
+
+              if (!origin || !roomSession?.userDataManager) return;
+
+              if (origin instanceof AvatarInfoPet) {
+                  if (origin.id !== unitId || roomSession.userDataManager.getPetData(origin.id)?.roomIndex !== origin.roomIndex) return;
+              } else if (origin instanceof AvatarInfoRentableBot) {
+                  if (origin.webID !== unitId || roomSession.userDataManager.getUserDataByIndex(origin.roomIndex)?.webID !== origin.webID) return;
+              } else return;
+
+              setAvatarInfo(origin);
           }
         : undefined;
 
@@ -341,8 +355,11 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
                     })}
                 {rentableBotChatEvent && (
                     <AvatarInfoRentableBotChatView
+                        // The form seeds its fields from the event once: a new bot needs a new form, or Save writes
+                        // the previous bot's chat onto it.
+                        key={`${rentableBotChatEvent.botId}:${rentableBotChatEvent.chat}`}
                         chatEvent={rentableBotChatEvent}
-                        onBack={backToOrigin && (() => (setRentableBotChatEvent(null), backToOrigin()))}
+                        onBack={backToOrigin && (() => (setRentableBotChatEvent(null), backToOrigin(rentableBotChatEvent.botId)))}
                         onClose={() => setRentableBotChatEvent(null)}
                     />
                 )}
@@ -350,7 +367,7 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
                     <AvatarInfoRentableBotTextSkillView
                         key={`${rentableBotTextSkillEvent.botId}:${rentableBotTextSkillEvent.skillType}:${rentableBotTextSkillEvent.text}`}
                         skillEvent={rentableBotTextSkillEvent}
-                        onBack={backToOrigin && (() => (setRentableBotTextSkillEvent(null), backToOrigin()))}
+                        onBack={backToOrigin && (() => (setRentableBotTextSkillEvent(null), backToOrigin(rentableBotTextSkillEvent.botId)))}
                         onClose={() => setRentableBotTextSkillEvent(null)}
                     />
                 )}
@@ -358,7 +375,7 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
                     <AvatarInfoPetRenameView
                         key={renamingPet.id}
                         pet={renamingPet}
-                        onBack={backToOrigin && (() => (setRenamingPet(null), backToOrigin()))}
+                        onBack={backToOrigin && (() => (setRenamingPet(null), backToOrigin(renamingPet.id)))}
                         onClose={() => setRenamingPet(null)}
                     />
                 )}

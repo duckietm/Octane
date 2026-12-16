@@ -4,6 +4,7 @@ import {
     ColorConverter,
     GetRoomContentLoader,
     GetRoomEngine,
+    NotEnoughBalanceMessageEvent,
     PurchaseFromCatalogComposer,
     RoomContentLoadedEvent,
     SellablePetPaletteData
@@ -12,6 +13,7 @@ import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FaCheck, FaLock, FaTimes } from 'react-icons/fa';
 import {
     DispatchUiEvent,
+    GetConfigurationValue,
     GetPetAvailableColors,
     GetPetIndexFromLocalization,
     LocalizeText,
@@ -29,6 +31,7 @@ import {
     useCatalogData,
     useCatalogUiState,
     useMessageEvent,
+    useNotificationActions,
     useOctaneEvent,
     useSellablePetPalette,
     useUiEvent,
@@ -70,6 +73,7 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
     activePageIdRef.current = page?.pageId ?? -1;
     const { currentOffer = null } = useCatalogData();
     const { setCurrentOffer = null } = useCatalogUiState();
+    const { simpleAlert = null } = useNotificationActions();
     // Asked by pet type, not by the product data's entry: see petProductCode.
     const breed = currentOffer ? petProductCode(petIndex) : '';
     const { data: petPalette = null } = useSellablePetPalette(breed);
@@ -221,6 +225,32 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
     useUiEvent(CatalogPurchaseNotAllowedEvent.NOT_ALLOWED, finishPurchase);
     useUiEvent(CatalogPurchaseSoldOutEvent.SOLD_OUT, finishPurchase);
 
+    // The server refuses a pet the balance cannot pay with only NotEnoughBalance: the purchase ends and the player
+    // is told which currency is short, instead of the page staying locked.
+    useMessageEvent<NotEnoughBalanceMessageEvent>(NotEnoughBalanceMessageEvent, (event) => {
+        if (!purchasePendingRef.current) return;
+
+        const parser = event.getParser();
+
+        finishPurchase();
+
+        if (parser.notEnoughCredits) {
+            simpleAlert?.(LocalizeText('catalog.alert.notenough.credits.description'), null, null, null, LocalizeText('catalog.alert.notenough.title'));
+        } else {
+            const type = parser.activityPointType;
+            const currencyKey = GetConfigurationValue<string>(`activitypoint.name.${type}`, type === 0 ? 'tooltip.duckets' : '');
+            const currencyName = currencyKey ? LocalizeText(currencyKey) : localizeWithFallback('catalog.alert.notenough.currency', 'currency');
+
+            simpleAlert?.(
+                LocalizeText('catalog.alert.notenough.activitypoints.description', ['currencyname'], [currencyName]),
+                null,
+                null,
+                null,
+                LocalizeText('catalog.alert.notenough.activitypoints.title', ['currencyname'], [currencyName])
+            );
+        }
+    });
+
     useEffect(() => {
         if (!page?.offers.length) return;
 
@@ -246,12 +276,6 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
     useEffect(() => {
         setSelectedColorIndex(legacyColors.length ? 0 : -1);
     }, [legacyColors]);
-
-    useEffect(() => {
-        if (approvalPending) return;
-
-        setApprovalResult(-1);
-    }, [approvalPending, petName]);
 
     if (!currentOffer) return null;
 
@@ -372,7 +396,12 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
                                     placeholder={LocalizeText('widgets.petpackage.name.title')}
                                     type="text"
                                     value={petName}
-                                    onChange={(event) => setPetName(event.target.value)}
+                                    onChange={(event) => {
+                                        // A new name drops the old verdict; the answer itself stays (an effect on the
+                                        // pending flag cleared it the moment it arrived).
+                                        setPetName(event.target.value);
+                                        setApprovalResult(-1);
+                                    }}
                                 />
                                 {approvalResult === 0 && <FaCheck className="octane-catalog-pet-name-status text-success" />}
                                 {approvalResult > 0 && <FaTimes className="octane-catalog-pet-name-status text-danger" />}

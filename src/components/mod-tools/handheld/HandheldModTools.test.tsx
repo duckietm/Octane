@@ -398,6 +398,40 @@ describe('ModToolsView on a phone', () => {
         expect(within(page()).getByTestId('mod-room-message')).toBeDisabled();
     });
 
+    // A yes/no flag took the reply to an older name typed before and dropped the newer one, and a search cleared
+    // while waiting still opened its list.
+    it('shows only the reply to the latest search, and none once the search is cleared', () => {
+        phone();
+        start();
+        const field = screen.getByRole('textbox', { name: 'Search' });
+        const result = (name: string) => ({
+            friends: [],
+            others: [{ avatarId: 1, avatarName: name, avatarFigure: '', avatarGender: 'M', isAvatarOnline: true }]
+        });
+
+        vi.useFakeTimers();
+        fireEvent.change(field, { target: { value: 'jo' } });
+        act(() => vi.advanceTimersByTime(400));
+        fireEvent.change(field, { target: { value: 'john' } });
+        act(() => vi.advanceTimersByTime(400));
+        vi.useRealTimers();
+
+        emit('HabboSearchResultEvent', result('jo'));
+        expect(screen.queryByTestId('mod-search-results')).toBeNull();
+
+        emit('HabboSearchResultEvent', result('john'));
+        expect(within(screen.getByTestId('mod-search-results')).getByRole('button', { name: 'john' })).toBeInTheDocument();
+
+        vi.useFakeTimers();
+        fireEvent.change(field, { target: { value: 'ann' } });
+        act(() => vi.advanceTimersByTime(400));
+        vi.useRealTimers();
+        fireEvent.change(field, { target: { value: '' } });
+
+        emit('HabboSearchResultEvent', result('ann'));
+        expect(screen.queryByTestId('mod-search-results')).toBeNull();
+    });
+
     it('shows a picked user as rows with the desktop buttons and their permission rules', async () => {
         phone();
         start({ alertPermission: false, kickPermission: false, banPermission: false, chatlogsPermission: false });

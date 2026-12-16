@@ -423,33 +423,6 @@
     font-weight: 700;
 }
 
-.octane-login-card .error-line.ban-message {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    padding: 8px 10px;
-    text-align: left;
-    line-height: 1.35;
-}
-
-.octane-login-card .error-line.ban-message .ban-title {
-    font-size: 14px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-}
-
-.octane-login-card .error-line.ban-message .ban-status {
-    font-size: 11px;
-    font-variant-numeric: tabular-nums;
-}
-
-.octane-login-card .error-line.ban-message .ban-reason {
-    font-size: 11px;
-    font-style: italic;
-    word-break: break-word;
-}
-
 .octane-login-card .register-card-body {
     align-items: center;
     text-align: center;
@@ -1483,87 +1456,6 @@
 
 .octane-login-card.octane-card-shell.octane-news-card .news-headline {
     border-bottom-color: var(--habbo-tab, #b6bec5);
-}
-
-/* ─── Cloud intro (plays once per session) ─── */
-
-.login-intro-clouds {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    pointer-events: none;
-    overflow: hidden;
-    animation: cloud-overlay-fade 2.8s linear forwards;
-}
-
-.intro-cloud-bank {
-    position: absolute;
-    left: -10%;
-    width: 120%;
-    height: 70%;
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    will-change: transform;
-}
-
-.intro-cloud-bank-top {
-    top: -70%;
-    animation: cloud-bank-top 2.8s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-}
-
-.intro-cloud-bank-bottom {
-    bottom: -70%;
-    animation: cloud-bank-bottom 2.8s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-}
-
-.intro-cloud-puff {
-    flex-shrink: 0;
-    background:
-        radial-gradient(ellipse at 45% 38%, #ffffff 0%, #fbfdff 35%, rgba(247, 251, 255, 0.85) 60%, rgba(255, 255, 255, 0) 78%);
-    filter: drop-shadow(0 8px 14px rgba(140, 175, 205, 0.35));
-    border-radius: 50%;
-}
-
-.intro-cloud-bank-top .intro-cloud-puff {
-    align-self: flex-end;
-}
-
-.intro-cloud-bank-bottom .intro-cloud-puff {
-    align-self: flex-start;
-}
-
-.intro-cloud-puff-1 { width: 360px; height: 320px; transform: translateY(-10px); }
-.intro-cloud-puff-2 { width: 260px; height: 240px; transform: translateY(20px); }
-.intro-cloud-puff-3 { width: 420px; height: 380px; transform: translateY(-30px); }
-.intro-cloud-puff-4 { width: 300px; height: 280px; transform: translateY(15px); }
-.intro-cloud-puff-5 { width: 340px; height: 300px; transform: translateY(-5px); }
-
-@keyframes cloud-bank-top {
-    0%   { transform: translateY(0); }
-    35%  { transform: translateY(105%); }
-    55%  { transform: translateY(105%); }
-    100% { transform: translateY(-10%); }
-}
-
-@keyframes cloud-bank-bottom {
-    0%   { transform: translateY(0); }
-    35%  { transform: translateY(-105%); }
-    55%  { transform: translateY(-105%); }
-    100% { transform: translateY(10%); }
-}
-
-@keyframes cloud-overlay-fade {
-    0%, 88% { opacity: 1; }
-    100%    { opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .login-intro-clouds,
-    .intro-cloud-bank-top,
-    .intro-cloud-bank-bottom {
-        animation-duration: 0.4s !important;
-    }
 }
 
 /* ─── Register dialog · room template step ─── */

@@ -1,11 +1,13 @@
 import { AddLinkEventTracker, CreateLinkEvent, DailyTaskData, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import {
     getDailyTaskImageUrl,
     getDailyTaskProgressPercent,
     getDailyTaskRewardIcon,
     getDailyTaskStyle,
+    getDailyTasksSecondsLeft,
     getDailyTasksWindowCaption,
+    hasDailyTasksDayRunOut,
     localizeWithFallback
 } from '../../api';
 import { Button, DraggableWindowPosition, LayoutBadgeImageView, LayoutCurrencyIcon, LayoutFurniIconImageView, LayoutProgressBar, Text } from '../../common';
@@ -151,13 +153,32 @@ export const DailyTasksView: FC<{}> = () => {
         return () => window.clearInterval(interval);
     }, [isVisible, requestTasks]);
 
-    const maxSecondsLeft = useMemo(() => activeTasks.reduce((max, task) => Math.max(max, task.secondsLeft), 0), [activeTasks]);
+    // secondsLeft counts down from Date.now(), so it is read every second into state; a value derived from
+    // activeTasks alone (useMemo, or the compiler's memo) stayed at the time the list arrived.
+    const [maxSecondsLeft, setMaxSecondsLeft] = useState(0);
+    const [dayRanOut, setDayRanOut] = useState(false);
+
+    useEffect(() => {
+        if (!isVisible) return;
+
+        const read = () => {
+            setMaxSecondsLeft(getDailyTasksSecondsLeft(activeTasks));
+            setDayRanOut(hasDailyTasksDayRunOut(activeTasks));
+        };
+
+        read();
+
+        const interval = window.setInterval(read, 1000);
+
+        return () => window.clearInterval(interval);
+    }, [isVisible, activeTasks]);
 
     useEffect(() => {
         if (!isVisible || !requestTasks) return;
 
-        if (!activeTasks.length || maxSecondsLeft < -5) requestTasks();
-    }, [isVisible, activeTasks.length, maxSecondsLeft, requestTasks]);
+        // requestTasks is throttled, so a day that ran out asks again at most every few seconds.
+        if (!activeTasks.length || dayRanOut) requestTasks();
+    }, [isVisible, activeTasks.length, dayRanOut, requestTasks]);
 
     if (!isVisible) return null;
 

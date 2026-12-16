@@ -304,6 +304,15 @@ describe('HandheldWiredVariablesTab', () => {
         expect(screen.getByTestId('wired-picker-lives')).toBeInTheDocument();
     });
 
+    it('explains context variables above the list before one is opened', () => {
+        phone('portrait');
+        useWiredCreatorToolsUiStore.setState({ variablesType: 'context' } as never);
+        render(<HandheldWiredVariablesTab {...variablesProps()} />);
+
+        expect(screen.queryByTestId('wired-variable-detail')).toBeNull();
+        expect(screen.getByText(/Context variables live only during the current wired execution/)).toBeInTheDocument();
+    });
+
     it('shows the list and the picked variable side by side on its side', () => {
         phone('landscape');
         render(<HandheldWiredVariablesTab {...variablesProps()} />);

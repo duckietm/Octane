@@ -1,5 +1,11 @@
 import { FriendParser } from '@octane/renderer';
 
+/**
+ * The friend list sends the gender as 0 (male) / 1 (female) (FriendsComposer, UpdateFriendComposer), while user search
+ * and every avatar helper here use 1 (male) / 2 (female): a female friend was drawn as male. Kept in the search form.
+ */
+export const friendGenderFromWire = (gender: number): number => (gender === 1 ? 2 : 1);
+
 export class MessengerFriend {
     public static RELATIONSHIP_NONE: number = 0;
     public static RELATIONSHIP_HEART: number = 1;
@@ -25,7 +31,7 @@ export class MessengerFriend {
     public populate(parser: FriendParser): void {
         this.id = parser.id;
         this.name = parser.name;
-        this.gender = parser.gender;
+        this.gender = friendGenderFromWire(parser.gender);
         this.online = parser.online;
         this.followingAllowed = parser.followingAllowed;
         this.figure = parser.figure;

@@ -66,4 +66,19 @@ describe('NavigatorSearchView', () => {
 
         expect(useNavigatorUiStore.getState().currentFilter).toBe('');
     });
+
+    it('keeps what the player is typing when the user-count refresh answers the same search', () => {
+        const result = (data: string) => ({ code: 'hotel_view', data, results: [] }) as never;
+        const view = render(<NavigatorSearchView searchResult={result('')} />);
+        const input = screen.getByRole('textbox') as HTMLInputElement;
+
+        fireEvent.change(input, { target: { value: 'noel' } });
+        view.rerender(<NavigatorSearchView searchResult={result('')} />);
+
+        expect(input.value).toBe('noel');
+
+        view.rerender(<NavigatorSearchView searchResult={result('roomname:lobby')} />);
+
+        expect(input.value).toBe('lobby');
+    });
 });

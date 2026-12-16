@@ -11,13 +11,14 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@octane/renderer', () => ({
     CraftableProductsEvent: class {},
     CraftComposer: class {},
+    LimitedEditionSoldOutEvent: class {},
     CraftingRecipeEvent: class {},
     CraftingRecipeIngredientParser: class {},
     CraftingRecipesAvailableEvent: class {},
     CraftingResultEvent: class {},
     GetCraftableProductsComposer: class {},
     GetCraftingRecipeComposer: class {},
-    GetRoomContentLoader: () => ({ _activeObjectTypeIds: new Map() }),
+    GetRoomContentLoader: () => ({ getFurnitureFloorTypeIdForName: () => -1 }),
     GetRoomEngine: () => ({ getFurnitureFloorIconUrl: () => '' }),
     RoomEngineTriggerWidgetEvent: { OPEN_WIDGET: 'open' },
     RoomWidgetEnum: { CRAFTING: 'crafting' }

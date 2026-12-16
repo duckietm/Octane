@@ -40,6 +40,3 @@ export const resolveSoundboardSoundUrl = (sound: { classname?: string; url?: str
 
     return applyBase(sound.url ?? '');
 };
-
-/** Legacy single-string form, still used where only a URL is in hand. */
-export const resolveSoundboardUrl = (url: string): string => applyBase(url);

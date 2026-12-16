@@ -220,6 +220,16 @@ export const useNavigatorStore = () => {
                     });
                     return;
                 }
+                if (parser.roomForward && GetRoomSessionManager().getSession(-1)?.roomId === parser.data.roomId) {
+                    // A forward to the room the player is already in is the server refreshing its data (a staff pick,
+                    // a group created or deleted there): it used to reload the room, or show its door to visitors.
+                    setNavigatorData((prev) => ({
+                        ...prev,
+                        enteredGuestRoom: parser.data,
+                        currentRoomIsStaffPick: parser.staffPick
+                    }));
+                    return;
+                }
                 if (parser.roomForward) {
                     // Door-mode branches (DOORBELL_STATE / PASSWORD_STATE) are handled by useDoorState — skip them here.
                     const isOwner = parser.data.ownerName === GetSessionDataManager().userName;

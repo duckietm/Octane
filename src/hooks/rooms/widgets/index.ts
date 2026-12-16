@@ -19,7 +19,6 @@ export * from './useObjectRemoveConfirm';
 export * from './usePetPackageWidget';
 export * from './usePollActions';
 export * from './usePollSubscriptions';
-export * from './usePollWidget';
 export * from './useRoomQueueWidget';
 export * from './useUserChooserActions';
 export * from './useUserChooserState';

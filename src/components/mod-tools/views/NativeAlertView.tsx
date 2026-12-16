@@ -1,5 +1,6 @@
 import { FC, useLayoutEffect, useRef, useState } from 'react';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
+import { localizeWithFallback } from '../../../api/utils/localizeWithFallback';
 import { DraggableWindow } from '../../../common/draggable-window';
 import { NativeText } from '../../../common/native-text/NativeText';
 import { useModAlertStore } from '../../../hooks';
@@ -45,7 +46,14 @@ export const NativeWindowAlert: FC<{ title: string; message: string; onClose: ()
                 <div ref={summaryRef} style={{ position: 'absolute', left: 27, top: 14, width: 210 }}>
                     <NativeText background={BODY_COLOR} maxWidth={210} text={message} textStyle="u_regular" />
                 </div>
-                <Native3ThickButton height={24} label="Ok" width={50} x={26 + Math.floor((215 - 50) / 2)} y={81 + (summaryHeight - 57)} onClick={onClose} />
+                <Native3ThickButton
+                    height={24}
+                    label={localizeWithFallback('generic.ok', 'OK')}
+                    width={50}
+                    x={26 + Math.floor((215 - 50) / 2)}
+                    y={81 + (summaryHeight - 57)}
+                    onClick={onClose}
+                />
             </Native3Frame>
         </DraggableWindow>
     );

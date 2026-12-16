@@ -8,6 +8,7 @@ import {
     FaEraser,
     FaHandPointer,
     FaInfinity,
+    FaLink,
     FaPalette,
     FaPen,
     FaPlus,
@@ -83,7 +84,8 @@ const ICONS: Record<string, ReactNode> = {
     edit_furni: <FaPen />,
     buildtools: <FaTools />,
     save_branding: <FaSave />,
-    save_variables: <FaSlidersH />
+    save_variables: <FaSlidersH />,
+    relink_teleport: <FaLink />
 };
 
 /**

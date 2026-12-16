@@ -179,9 +179,14 @@ export const GroupMembersView: FC<{}> = (props) => {
         if (parser.groupId !== groupId || parser.query !== searchQuery || parser.pageIndex !== pageId) return;
         if (parser.level !== levelId && !normalizedLevel) return;
 
+        const pages = Math.ceil(parser.totalMembersCount / parser.pageSize);
+
         setMembersData(parser);
         setLevelId(parser.level);
-        setTotalPages(Math.ceil(parser.totalMembersCount / parser.pageSize));
+        setTotalPages(pages);
+
+        // The list shrank under a page that no longer exists (the last request on it declined): go to the last real page.
+        if (parser.pageIndex > 0 && parser.pageIndex >= pages) setPageId(Math.max(0, pages - 1));
     });
 
     useMessageEvent<GroupMemberUpdateEvent>(GroupMemberUpdateEvent, (event) => {

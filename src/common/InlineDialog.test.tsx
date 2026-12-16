@@ -2,7 +2,7 @@
 
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { InlineDialog, InlineDialogTitle } from './InlineDialog';
+import { InlineDialog } from './InlineDialog';
 
 describe('InlineDialog', () => {
     afterEach(() => cleanup());
@@ -19,16 +19,6 @@ describe('InlineDialog', () => {
         expect(dialog.tagName).toBe('SECTION');
         expect(dialog.classList.contains('panel')).toBe(true);
         expect(screen.getByRole('button', { name: 'Ok' })).toBeTruthy();
-    });
-
-    it('names itself from InlineDialogTitle', () => {
-        render(
-            <InlineDialog>
-                <InlineDialogTitle>Delete this?</InlineDialogTitle>
-            </InlineDialog>
-        );
-
-        expect(screen.getByRole('dialog', { name: 'Delete this?' })).toBeTruthy();
     });
 
     it('asks to close on Escape', () => {

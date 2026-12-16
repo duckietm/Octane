@@ -212,6 +212,20 @@ describe('marketplace catalog pages', () => {
         expect(sent('getOffers').at(-1).args).toEqual([-1, -1, '', 3, true, 0]);
     });
 
+    it("ignores a purchase result it did not ask for (the private marketplace's buy)", () => {
+        render(<CatalogLayoutMarketplacePublicItemsView page={null} hideNavigation={null} />);
+        emit('offers', { offers: [offer(1, 2270)], totalItemsFound: 1 });
+
+        const searches = sent('getOffers').length;
+
+        emit('buyResult', { result: 2, offerId: 0, newPrice: 0, requestedOfferId: 1 });
+        emit('buyResult', { result: 1 });
+
+        expect(mocks.simpleAlert).not.toHaveBeenCalled();
+        expect(sent('getOffers')).toHaveLength(searches);
+        expect(screen.getByRole('button', { name: 'Buy' })).toBeTruthy();
+    });
+
     it('shows the own offers per category with their state texts, cancel and the bottom actions', () => {
         vi.useFakeTimers();
         render(<CatalogLayoutMarketplaceOwnItemsView page={null} hideNavigation={null} />);

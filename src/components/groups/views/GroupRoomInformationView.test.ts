@@ -42,4 +42,15 @@ describe('GroupRoomInformationView', () => {
         expect(firstFieldRead).toBeGreaterThan(-1);
         expect(guard).toBeLessThan(firstFieldRead);
     }, 30_000);
+
+    // A room-link furni or a forward asks for another room's info, which the server answers as an entry too.
+    it('only takes the group of the room the player is in, before counting it as entered', () => {
+        const source = readFileSync(join(process.cwd(), 'src/components/groups/views/GroupRoomInformationView.tsx'), 'utf8');
+
+        expect(source).toContain('if (!parser.roomEnter || parser.data.roomId !== GetRoomSession()?.roomId || !isFirstRoomEnter(parser.data.roomId)) return;');
+
+        const chat = readFileSync(join(process.cwd(), 'src/hooks/rooms/widgets/useChatWidget.ts'), 'utf8');
+
+        expect(chat).toContain('if (!parser.roomEnter || !roomSession || parser.data.roomId !== roomSession.roomId) return;');
+    });
 });

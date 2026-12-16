@@ -14,6 +14,9 @@ import { useRoom } from '../../useRoom';
 const useFurnitureDimmerWidgetState = () => {
     const [presets, setPresets] = useState<DimmerFurnitureWidgetPresetItem[]>([]);
     const [selectedPresetId, setSelectedPresetId] = useState(0);
+    // The preset the room shows now. Applying another, unedited preset still switches to it: it was skipped as
+    // "nothing changed", and closing the window put the old preset's preview back.
+    const [activePresetId, setActivePresetId] = useState(0);
     const [dimmerState, setDimmerState] = useState(0);
     const [lastDimmerState, setLastDimmerState] = useState(0);
     const [effectId, setEffectId] = useState(0);
@@ -51,12 +54,14 @@ const useFurnitureDimmerWidgetState = () => {
 
         const preset = presets[selectedPresetIndex];
 
+        if (!preset) return;
+
         if (
-            !preset ||
-            (selectedEffectId === preset.type &&
-                selectedColor === preset.color &&
-                selectedBrightness === preset.light &&
-                selectedKeepLights === preset.keepLights)
+            preset.id === activePresetId &&
+            selectedEffectId === preset.type &&
+            selectedColor === preset.color &&
+            selectedBrightness === preset.light &&
+            selectedKeepLights === preset.keepLights
         )
             return;
 
@@ -106,6 +111,7 @@ const useFurnitureDimmerWidgetState = () => {
         setLastDimmerState(dimmerState);
         setDimmerState(event.state);
         setSelectedPresetId(event.presetId);
+        setActivePresetId(event.presetId);
         setEffectId(event.effectId);
         setSelectedEffectId(event.effectId);
         setColor(event.color);

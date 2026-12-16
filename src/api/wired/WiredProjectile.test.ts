@@ -3,7 +3,6 @@ import {
     clampProjectileParam,
     decodeProjectileTokens,
     defaultProjectileParams,
-    encodeProjectileTokens,
     isProjectileVariableEnabled,
     normalizeProjectileParams,
     PROJECTILE_INTERNAL_VARIABLES,
@@ -63,10 +62,7 @@ describe('projectile add-on params', () => {
         expect(normalizeProjectileParams(null)).toEqual(defaultProjectileParams());
     });
 
-    it('packs the time and distance variables into the string param and back', () => {
-        expect(encodeProjectileTokens('custom:12', 'internal:@position_x')).toBe('custom:12\tinternal:@position_x');
-        expect(encodeProjectileTokens('', 'custom:3')).toBe('\tcustom:3');
-        expect(encodeProjectileTokens('', '')).toBe('');
+    it('reads the time and distance variables from the string param', () => {
         expect(decodeProjectileTokens('custom:12\tinternal:@position_x')).toEqual(['custom:12', 'internal:@position_x']);
         expect(decodeProjectileTokens('custom:12')).toEqual(['custom:12', '']);
         expect(decodeProjectileTokens(null)).toEqual(['', '']);

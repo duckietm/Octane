@@ -18,6 +18,9 @@ export const PRIVATE_OFFER_OK = 0;
 const BUY_OK = 1;
 const BUY_NOT_ENOUGH_CREDITS = 4;
 
+/** How long a purchase or a new offer waits for the server's answer before the buttons unlock again. */
+export const PRIVATE_MARKETPLACE_TIMEOUT_MS = 15_000;
+
 export const isPrivateMarketplaceEnabled = (): boolean => GetConfigurationValue<boolean>('marketplace.private.enabled', false);
 
 /** The text for a refused private offer; empty for one that was posted. */
@@ -122,6 +125,34 @@ export const usePrivateMarketplace = (active: boolean, onFailed: (text: string) 
     const [posting, setPosting] = useState(false);
     const [buyingOfferId, setBuyingOfferId] = useState(-1);
     const buyingRef = useRef(-1);
+    const postingRef = useRef(false);
+    const buyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const postTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    // A lost answer used to keep the buy buttons or the offer form locked until the window was opened again.
+    const releaseBuy = useCallback(() => {
+        if (buyTimeoutRef.current) clearTimeout(buyTimeoutRef.current);
+
+        buyTimeoutRef.current = null;
+        buyingRef.current = -1;
+        setBuyingOfferId(-1);
+    }, []);
+
+    const releasePost = useCallback(() => {
+        if (postTimeoutRef.current) clearTimeout(postTimeoutRef.current);
+
+        postTimeoutRef.current = null;
+        postingRef.current = false;
+        setPosting(false);
+    }, []);
+
+    useEffect(
+        () => () => {
+            if (buyTimeoutRef.current) clearTimeout(buyTimeoutRef.current);
+            if (postTimeoutRef.current) clearTimeout(postTimeoutRef.current);
+        },
+        []
+    );
 
     const refresh = useCallback(() => {
         if (enabled) SendMessageComposer(new GetPrivateMarketplaceOffersComposer());
@@ -140,9 +171,9 @@ export const usePrivateMarketplace = (active: boolean, onFailed: (text: string) 
     useMessageEvent<PrivateMarketplaceOfferResultEvent>(PrivateMarketplaceOfferResultEvent, (event) => {
         const parser = event.getParser();
 
-        if (!parser || !posting) return;
+        if (!parser || !postingRef.current) return;
 
-        setPosting(false);
+        releasePost();
 
         const text = privateOfferErrorText(parser.result);
 
@@ -155,8 +186,7 @@ export const usePrivateMarketplace = (active: boolean, onFailed: (text: string) 
 
         if (!parser || buyingRef.current < 0) return;
 
-        buyingRef.current = -1;
-        setBuyingOfferId(-1);
+        releaseBuy();
         refresh();
 
         const text = privateBuyErrorText(parser.result);
@@ -164,22 +194,28 @@ export const usePrivateMarketplace = (active: boolean, onFailed: (text: string) 
         if (text) onFailed(text);
     });
 
-    const buy = useCallback((offerId: number) => {
-        if (buyingRef.current >= 0) return;
+    const buy = useCallback(
+        (offerId: number) => {
+            if (buyingRef.current >= 0) return;
 
-        buyingRef.current = offerId;
-        setBuyingOfferId(offerId);
-        SendMessageComposer(new BuyMarketplaceOfferMessageComposer(offerId));
-    }, []);
+            buyingRef.current = offerId;
+            setBuyingOfferId(offerId);
+            buyTimeoutRef.current = setTimeout(releaseBuy, PRIVATE_MARKETPLACE_TIMEOUT_MS);
+            SendMessageComposer(new BuyMarketplaceOfferMessageComposer(offerId));
+        },
+        [releaseBuy]
+    );
 
     const make = useCallback(
         (itemId: number, price: number, recipientName: string) => {
-            if (posting) return;
+            if (postingRef.current) return;
 
+            postingRef.current = true;
             setPosting(true);
+            postTimeoutRef.current = setTimeout(releasePost, PRIVATE_MARKETPLACE_TIMEOUT_MS);
             SendMessageComposer(new MakePrivateMarketplaceOfferComposer(itemId, price, recipientName.trim()));
         },
-        [posting]
+        [releasePost]
     );
 
     return { enabled, offers: enabled ? offers : [], refresh, buy, buyingOfferId, make, posting };

@@ -1,6 +1,7 @@
 /* @vitest-environment jsdom */
 
-import { cleanup, render, screen } from '@testing-library/react';
+import { GetRoomEngine, RoomObjectCategory, RoomObjectOperationType } from '@octane/renderer';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FurnitureGiftOpeningView } from './FurnitureGiftOpeningView';
 
@@ -14,14 +15,22 @@ const present = vi.hoisted(() => ({
     senderFigure: '',
     trustedSender: false,
     placedItemId: -1,
+    placedItemType: null as string | null,
+    placedInRoom: false,
     openPresent: vi.fn(),
     onClose: vi.fn()
 }));
 
+const inventory = vi.hoisted(() => ({ groupItems: [] as unknown[], attemptItemPlacement: vi.fn() }));
+
 vi.mock('../../../../hooks', () => ({
     useFurniturePresentWidget: () => present,
-    useInventoryFurni: () => ({ groupItems: [] }),
+    useInventoryFurni: () => ({ groupItems: inventory.groupItems }),
     useCatalogUiState: () => ({ setGiftReceiver: vi.fn() })
+}));
+vi.mock('../../../../api', async (importOriginal) => ({
+    ...(await importOriginal<Record<string, unknown>>()),
+    attemptItemPlacement: inventory.attemptItemPlacement
 }));
 vi.mock('../../../../common', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
@@ -86,5 +95,66 @@ describe('gift card banner (AIR packagecard_new warning)', () => {
         present.placedItemId = -1;
         present.itemType = null;
         present.text = 'hi';
+    });
+});
+
+describe('gift contents put in the room', () => {
+    afterEach(() => {
+        cleanup();
+        present.placedItemId = -1;
+        present.placedItemType = null;
+        present.placedInRoom = false;
+        present.itemType = null;
+    });
+
+    it.each([
+        ['s', RoomObjectCategory.FLOOR],
+        ['i', RoomObjectCategory.WALL]
+    ])('picks a %s item up again with "put in inventory"', (type, category) => {
+        const pickup = vi.fn();
+
+        vi.mocked(GetRoomEngine).mockReturnValue({ processRoomObjectOperation: pickup } as unknown as ReturnType<typeof GetRoomEngine>);
+        present.onClose.mockClear();
+        present.placedItemId = 12;
+        present.placedItemType = type;
+        present.itemType = type;
+        present.placedInRoom = true;
+
+        render(<FurnitureGiftOpeningView />);
+        // Texts are empty under the test localization: the action row is put in inventory, keep in room, give back.
+        const [putInInventory] = screen.getAllByRole('button').filter((button) => button.classList.contains('w-full'));
+
+        fireEvent.click(putInInventory);
+
+        expect(pickup).toHaveBeenCalledWith(12, category, RoomObjectOperationType.OBJECT_PICKUP);
+        expect(present.onClose).toHaveBeenCalled();
+        vi.mocked(GetRoomEngine).mockRestore();
+    });
+});
+
+describe('gift contents put in the inventory', () => {
+    afterEach(() => {
+        cleanup();
+        present.placedItemId = -1;
+        present.itemType = null;
+        inventory.groupItems = [];
+        inventory.attemptItemPlacement.mockClear();
+    });
+
+    it('places furni the inventory lists under its negated (from a gift) id', () => {
+        const item = { id: -9 };
+        const group = { getItemById: (id: number) => (id === item.id ? item : null) };
+
+        inventory.groupItems = [group];
+        present.placedItemId = 9;
+        present.itemType = 's';
+
+        render(<FurnitureGiftOpeningView />);
+        // Texts are empty under the test localization: the action row is place in room, give back.
+        const [place] = screen.getAllByRole('button').filter((button) => button.classList.contains('w-full'));
+
+        fireEvent.click(place);
+
+        expect(inventory.attemptItemPlacement).toHaveBeenCalledWith(group);
     });
 });

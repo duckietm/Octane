@@ -2,7 +2,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { handlers } = vi.hoisted(() => ({ handlers: new Map<unknown, (event: any) => void>() }));
+const { handlers, simpleAlert } = vi.hoisted(() => ({ handlers: new Map<unknown, (event: any) => void>(), simpleAlert: vi.fn() }));
 
 vi.mock('@octane/renderer', async (importOriginal) => {
     const names = [
@@ -34,15 +34,15 @@ vi.mock('@/state/useSharedHook', () => ({
     useSharedHook: (hook: () => unknown) => hook()
 }));
 vi.mock('../events', () => ({ useMessageEvent: (type: unknown, handler: (event: any) => void) => handlers.set(type, handler) }));
-vi.mock('../notification', () => ({ useNotificationActions: () => ({ simpleAlert: vi.fn() }) }));
+vi.mock('../notification', () => ({ useNotificationActions: () => ({ simpleAlert }) }));
 vi.mock('../translation', () => ({ useTranslation: () => ({ settings: { enabled: false }, translateIncoming: vi.fn() }) }));
 vi.mock('./messenger', () => ({
     useMessengerHistory: () => ({ loadInitial: vi.fn(), loadOlder: vi.fn() }),
     useMessengerRealtime: () => ({ conversationIds: [], conversationsById: {}, historyByConversation: {} })
 }));
-vi.mock('./useFriends', () => ({ useFriends: () => ({ getFriend: () => null }) }));
+vi.mock('./useFriends', () => ({ useFriends: () => ({ getFriend: (id: number) => (id === 7 ? { name: 'Anna' } : null) }) }));
 
-import { FriendIsTypingEvent, NewConsoleMessageEvent } from '@octane/renderer';
+import { FriendIsTypingEvent, NewConsoleMessageEvent, RoomInviteErrorEvent } from '@octane/renderer';
 import { useMessenger } from './useMessenger';
 
 const typing = (senderId: number, isTyping = true) => ({ getParser: () => ({ senderId, isTyping }) });
@@ -74,5 +74,18 @@ describe('useMessenger typing indicator', () => {
         unmount();
 
         expect(vi.getTimerCount()).toBe(0);
+    });
+});
+
+describe('useMessenger room invite error', () => {
+    it('names the friends the invite did not reach', () => {
+        simpleAlert.mockClear();
+        renderHook(() => useMessenger());
+
+        act(() => handlers.get(RoomInviteErrorEvent)({ getParser: () => ({ failedRecipients: [7, 9] }) }));
+
+        expect(simpleAlert).toHaveBeenCalledOnce();
+        expect(simpleAlert.mock.calls[0][0]).toContain('Anna, 9');
+        expect(simpleAlert.mock.calls[0][0]).not.toContain('%names%');
     });
 });

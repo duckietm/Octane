@@ -7,6 +7,7 @@ import {
     getDailyTaskProgressPercent,
     getDailyTaskRewardIcon,
     getDailyTaskStyle,
+    getDailyTasksSecondsLeft,
     getFriendlyTimeParts,
     getPremiumBoostPercent,
     getQuestDelayedMessageKey,
@@ -18,9 +19,8 @@ import {
     getRewardTrackMenuTarget,
     getRewardTrackPrizeState,
     getRewardTrackTaskHintLink,
+    hasDailyTasksDayRunOut,
     isQuestRewardVisible,
-    paginatePrizes,
-    paginatePrizeTiers,
     resolveRewardTrackTheme,
     sortDailyTasks
 } from './QuestUtilities';
@@ -152,36 +152,6 @@ describe('reward track', () => {
         expect(filterRewardTrackTasks(tasks, 'completed').map((task) => task.id)).toEqual(['c']);
     });
 
-    it('paginates prizes by required points', () => {
-        const pages = paginatePrizes([{ requiredPoints: 60 }, { requiredPoints: 20 }, { requiredPoints: 120 }], 2);
-
-        expect(pages.length).toBe(2);
-        expect(pages[0].map((p) => p.requiredPoints)).toEqual([20, 60]);
-        expect(paginatePrizes([], 4)).toEqual([[]]);
-    });
-
-    it('keeps the two tiers column-aligned when a milestone rewards only one of them', () => {
-        const prizes = [
-            { premium: false, requiredPoints: 20 },
-            { premium: true, requiredPoints: 20 },
-            { premium: true, requiredPoints: 60 },
-            { premium: false, requiredPoints: 120 },
-            { premium: true, requiredPoints: 120 }
-        ];
-
-        const pages = paginatePrizeTiers(prizes, 2);
-
-        // Page 0 spans milestones 20 and 60; only the premium tier rewards 60,
-        // so the free row keeps one prize instead of pulling 120 forward.
-        expect(pages.free[0].map((prize) => prize.requiredPoints)).toEqual([20]);
-        expect(pages.premium[0].map((prize) => prize.requiredPoints)).toEqual([20, 60]);
-        expect(pages.free[1].map((prize) => prize.requiredPoints)).toEqual([120]);
-        expect(pages.premium[1].map((prize) => prize.requiredPoints)).toEqual([120]);
-        expect(pages.free.length).toBe(pages.premium.length);
-        expect(pages.milestones).toEqual([[20, 60], [120]]);
-        expect(paginatePrizeTiers([], 4)).toEqual({ free: [[]], milestones: [[]], premium: [[]] });
-    });
-
     it('opens a window from the hint only for the official actions that have a button', () => {
         expect(getRewardTrackTaskHintLink('enter_other_users_room')?.link).toBe('navigator/show');
         expect(getRewardTrackTaskHintLink('CHAT_WITH_SOMEONE')?.link).toBe('navigator/show');
@@ -238,5 +208,18 @@ describe('getDailyTaskRewardIcon (AIR ProductIconWidget)', () => {
         expect(getDailyTaskRewardIcon(reward(0, 'Diamonds'))).toEqual({ kind: 'currency', type: 5 });
         expect(getDailyTaskRewardIcon(reward(0, 'badge', 'ACH_X'))).toEqual({ kind: 'badge', code: 'ACH_X' });
         expect(getDailyTaskRewardIcon(reward(0, 'pixels'))).toBeNull();
+    });
+});
+
+describe('daily tasks countdown', () => {
+    it('reads the countdown now and tells when the day has run out', () => {
+        const running = { rawSecondsLeft: 3600, secondsLeft: 120 };
+        const done = { rawSecondsLeft: 3600, secondsLeft: 0 };
+        const noClock = { rawSecondsLeft: 0, secondsLeft: 0 };
+
+        expect(getDailyTasksSecondsLeft([running, done])).toBe(120);
+        expect(hasDailyTasksDayRunOut([running, done])).toBe(false);
+        expect(hasDailyTasksDayRunOut([done, done])).toBe(true);
+        expect(hasDailyTasksDayRunOut([noClock])).toBe(false);
     });
 });

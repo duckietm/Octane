@@ -66,7 +66,8 @@ export const HandheldHousekeepingView: FC<HousekeepingPanelProps> = ({ activeTab
                                 {showList && (
                                     <nav aria-label={title} className="octane-handheld-hk__menu" data-testid="hk-handheld-menu">
                                         <div className="octane-handheld-hk__search">
-                                            <HousekeepingGlobalSearch />
+                                            {/* The search opens Users or Rooms itself: left there with Back, that section would stay behind the list. */}
+                                            <HousekeepingGlobalSearch onOpen={() => setListOver(null)} />
                                         </div>
                                         {groups.map((group) => (
                                             <div key={group.titleKey} className="octane-handheld-hk__group">

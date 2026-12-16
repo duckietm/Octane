@@ -1,5 +1,8 @@
-import { renderHook, waitFor } from '@testing-library/react';
+import { GetGuestRoomResultEvent, GetRoomSessionManager, RoomDataParser } from '@octane/renderer';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { CreateRoomSession } from '../../api';
+import { mockEventDispatcher } from '../../octane-renderer.mock';
 import { SharedHookRegistry } from '../../state/useSharedHook';
 import { useNavigatorData, useNavigatorUiState } from './index';
 import { useNavigatorUiStore } from './navigatorUiStore';
@@ -29,7 +32,8 @@ vi.mock('../../api', async () => {
 
     return {
         ...actual,
-        SendMessageComposer: vi.fn()
+        SendMessageComposer: vi.fn(),
+        CreateRoomSession: vi.fn()
     };
 });
 
@@ -123,5 +127,46 @@ describe('navigator filter shapes (smoke)', () => {
 
         expect(useNavigatorUiStore.getState().resultViewModes).toEqual({ popular: 1 });
         expect(window.localStorage.getItem('nitro.navigator.air.resultViewModes')).toBe('{"popular":1}');
+    });
+});
+
+describe('room data forwards', () => {
+    const forward = (roomId: number) => {
+        const event = new GetGuestRoomResultEvent(() => undefined);
+
+        (event as unknown as { getParser: () => unknown }).getParser = () => ({
+            roomEnter: false,
+            roomForward: true,
+            staffPick: true,
+            isGroupMember: false,
+            data: { roomId, ownerName: 'someone else', doorMode: RoomDataParser.OPEN_STATE }
+        });
+
+        act(() => {
+            mockEventDispatcher.dispatchEvent(event as never);
+        });
+    };
+
+    it('takes a forward to the room the player is in as a refresh, not as a new entry', async () => {
+        vi.mocked(GetRoomSessionManager).mockReturnValue({ getSession: () => ({ roomId: 42 }) } as never);
+
+        try {
+            const { result } = renderHook(() => useNavigatorData(), { wrapper });
+
+            await waitFor(() => expect(result.current).not.toBeNull());
+            vi.mocked(CreateRoomSession).mockClear();
+
+            forward(42);
+
+            expect(CreateRoomSession).not.toHaveBeenCalled();
+            expect(result.current.navigatorData.enteredGuestRoom?.roomId).toBe(42);
+            expect(result.current.navigatorData.currentRoomIsStaffPick).toBe(true);
+
+            forward(43);
+
+            expect(CreateRoomSession).toHaveBeenCalledWith(43);
+        } finally {
+            vi.mocked(GetRoomSessionManager).mockReset();
+        }
     });
 });

@@ -21,7 +21,7 @@ export const FriendsListGroupView: FC<FriendsListGroupViewProps> = (props) => {
             <>
                 {list.map((item, index) => (
                     <FriendsListGroupItemView
-                        key={index}
+                        key={item.id}
                         friend={item}
                         odd={(firstRowIndex + index) % 2 === 1}
                         selected={selectedFriendsIds && selectedFriendsIds.indexOf(item.id) >= 0}

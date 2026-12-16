@@ -16,18 +16,21 @@ const { areaManager } = vi.hoisted(() => ({
         setHighlight: vi.fn(),
         setHighlightType: vi.fn(),
         startSelecting: vi.fn(),
-        clearHighlight: vi.fn()
+        clearHighlight: vi.fn(),
+        areaSelectionState: 1
     }
 }));
 
 vi.mock('@octane/renderer', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
     GetRoomEngine: () => ({ areaSelectionManager: areaManager }),
-    RoomAreaSelectionManager: { HIGHLIGHT_BRIGHTEN: 'highlight_brighten', HIGHLIGHT_GREEN: 'highlight_green' }
+    RoomAreaSelectionManager: { HIGHLIGHT_BRIGHTEN: 'highlight_brighten', HIGHLIGHT_GREEN: 'highlight_green', AWAITING_MOUSE_DOWN: 2 }
 }));
 
-vi.mock('../../../../api', () => ({
-    LocalizeText: (key: string) => key
+vi.mock('../../../../api', async () => ({
+    LocalizeText: (key: string) => key,
+    cancelAreaSelecting: (await vi.importActual<typeof import('../../../../api/room/cancelAreaSelecting')>('../../../../api/room/cancelAreaSelecting'))
+        .cancelAreaSelecting
 }));
 
 vi.mock('../../../../hooks', () => ({
@@ -50,6 +53,7 @@ vi.mock('./WiredSelectorBaseView', () => ({
     }
 }));
 
+import { useHandheldRoomPickStore } from '../../../../state/handheldRoomPickStore';
 import { WiredSelectorInAreaView } from './WiredSelectorInAreaView';
 import { decodeNames, encodeNames, limitNamesText } from './WiredSelectorUsersByNameView';
 
@@ -65,6 +69,9 @@ describe('WiredSelectorInAreaView', () => {
             return areaManager.activated;
         });
         areaManager.activated = true;
+        areaManager.areaSelectionState = 1;
+        areaManager.deactivate.mockClear();
+        areaManager.setHighlight.mockClear();
         save = null;
     });
 
@@ -95,6 +102,23 @@ describe('WiredSelectorInAreaView', () => {
 
         act(() => save());
         expect(setIntParams).toHaveBeenCalledWith([5, 6, 2, 2]);
+    });
+
+    it('calls off a pick that has not begun when the phone bar is left with Done', () => {
+        trigger = { intData: [1, 2, 3, 4] };
+        render(<WiredSelectorInAreaView />);
+
+        fireEvent.click(screen.getByText('wiredfurni.params.area_selection.select'));
+        areaManager.activate.mockClear();
+        areaManager.setHighlight.mockClear();
+        areaManager.areaSelectionState = 2;
+
+        act(() => useHandheldRoomPickStore.getState().end?.());
+
+        expect(areaManager.deactivate).toHaveBeenCalled();
+        expect(areaManager.activate).toHaveBeenCalledTimes(1);
+        expect(areaManager.setHighlight).toHaveBeenCalledWith(1, 2, 3, 4);
+        expect((screen.getByText('wiredfurni.params.area_selection.select') as HTMLButtonElement).disabled).toBe(false);
     });
 
     it('disables both buttons when the area selection cannot be activated', () => {

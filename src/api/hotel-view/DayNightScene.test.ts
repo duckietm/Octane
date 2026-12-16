@@ -10,8 +10,6 @@ import {
     getDayNightFit,
     getDayNightMomentSlot,
     getDayNightRoomTarget,
-    getDayNightScene,
-    getDayNightSceneImages,
     getDayNightSceneOfSlot,
     getDayNightSlot,
     getDayNightTapAreas,
@@ -20,6 +18,7 @@ import {
 } from './DayNightScene';
 
 const at = (hour: number, minute = 0, second = 0, ms = 0) => new Date(2026, 5, 1, hour, minute, second, ms);
+const sceneAt = (hour: number, minute = 0) => getDayNightSceneOfSlot(getDayNightSlot(at(hour, minute)));
 
 describe('getDayNightSlot', () => {
     it('counts the half hours of the day', () => {
@@ -38,9 +37,9 @@ describe('getMsUntilNextDayNightSlot', () => {
     });
 });
 
-describe('getDayNightScene', () => {
+describe('getDayNightSceneOfSlot', () => {
     it('shows the lit night hotel with its open door at night', () => {
-        const scene = getDayNightScene(at(3));
+        const scene = sceneAt(3);
 
         expect(scene.look).toBe('night');
         expect(scene.behind[0].image).toBe('stretch/stretch_night.png');
@@ -49,29 +48,29 @@ describe('getDayNightScene', () => {
     });
 
     it('adds the guests at the door in the evening', () => {
-        expect(getDayNightScene(at(21)).doors).toHaveLength(2);
-        expect(getDayNightScene(at(23, 59)).look).toBe('night');
+        expect(sceneAt(21).doors).toHaveLength(2);
+        expect(sceneAt(23, 59).look).toBe('night');
     });
 
     it('shows the plain day hotel between sunrise and sunset', () => {
-        const scene = getDayNightScene(at(13));
+        const scene = sceneAt(13);
 
         expect(scene.look).toBe('day');
         expect(scene.behind.map((layer) => layer.image)).toEqual(['stretch/stretch_blue.png', 'hours/back/ee.png']);
         expect(scene.tints).toEqual([]);
         expect(scene.doors).toEqual([]);
-        expect(getDayNightScene(at(10, 30))).toBe(scene);
-        expect(getDayNightScene(at(15, 59))).toBe(scene);
+        expect(sceneAt(10, 30)).toBe(scene);
+        expect(sceneAt(15, 59)).toBe(scene);
     });
 
     it('gives every half hour of sunrise and sunset a look of its own', () => {
         const twilight = [12, 13, 14, 15, 16, 17, 18, 19, 20, 32, 33, 34, 35, 36, 37, 38, 39].map(getDayNightSceneOfSlot);
 
         expect(new Set(twilight).size).toBe(twilight.length);
-        expect(getDayNightScene(at(6)).look).toBe('night');
-        expect(getDayNightScene(at(6, 30)).look).toBe('day');
-        expect(getDayNightScene(at(19, 30)).look).toBe('day');
-        expect(getDayNightScene(at(20)).look).toBe('night');
+        expect(sceneAt(6).look).toBe('night');
+        expect(sceneAt(6, 30).look).toBe('day');
+        expect(sceneAt(19, 30).look).toBe('day');
+        expect(sceneAt(20).look).toBe('night');
     });
 
     it('moves through the six sunset skies in order', () => {
@@ -92,17 +91,6 @@ describe('getDayNightScene', () => {
             expect(scene.behind[0].image.startsWith('stretch/')).toBe(true);
             expect(scene.behind[0].blend).toBe('normal');
         }
-    });
-});
-
-describe('getDayNightSceneImages', () => {
-    it('lists every picture once, rooms in the look of the scene', () => {
-        const images = getDayNightSceneImages(getDayNightScene(at(17, 30)));
-
-        expect(new Set(images).size).toBe(images.length);
-        expect(images).toContain('hours/front/j.png');
-        expect(images).toContain('common/orange/pool.gif');
-        expect(getDayNightSceneImages(getDayNightScene(at(2)))).toContain('common/night/night-pool.gif');
     });
 });
 

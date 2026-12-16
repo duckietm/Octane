@@ -7,8 +7,8 @@ import { useOctaneEvent } from '../../events';
  * onto the UI event bus. Pure subscription — no React state, no return
  * value. Mount this once where polls should be observable.
  *
- * This is the "subscriptions" half of the proposal #4 split for
- * usePollWidget. The "actions" half is in usePollActions.
+ * This is the "subscriptions" half of the proposal #4 poll split.
+ * The "actions" half is in usePollActions.
  */
 export const usePollSubscriptions = (): void => {
     useOctaneEvent<RoomSessionPollEvent>(RoomSessionPollEvent.OFFER, (event) => {

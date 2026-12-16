@@ -1,5 +1,5 @@
 import { PetAddedToInventoryEvent, PetData, PetInventoryEvent, PetRemovedFromInventory, RequestPetsComposer } from '@octane/renderer';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { addSinglePetItem, IPetItem, mergePetFragments, processPetFragment, removePetItemById, SendMessageComposer, UnseenItemCategory } from '../../api';
 import { onSessionReset } from '../../api/octane/session/SessionLifecycle';
@@ -23,6 +23,16 @@ const useInventoryPetsState = () => {
     const { isVisible = false, activate = null, deactivate = null } = useSharedVisibility();
     const { isUnseen = null, resetCategory = null } = useInventoryUnseenTracker('isUnseen', 'resetCategory');
 
+    // Each change is worked out from the latest list and committed once: removing the pet being placed cancels the
+    // placement and opens the inventory, and inside a state updater (which React may run twice) that ran twice.
+    const petItemsRef = useRef(petItems);
+    petItemsRef.current = petItems;
+
+    const commitPetItems = (next: IPetItem[]) => {
+        petItemsRef.current = next;
+        setPetItems(next);
+    };
+
     useMessageEvent<PetInventoryEvent>(PetInventoryEvent, (event) => {
         const parser = event.getParser();
 
@@ -32,13 +42,11 @@ const useInventoryPetsState = () => {
 
         if (!fragment) return;
 
-        setPetItems((prevValue) => {
-            const newValue = [...prevValue];
+        const newValue = [...petItemsRef.current];
 
-            processPetFragment(newValue, fragment, isUnseen);
+        processPetFragment(newValue, fragment, isUnseen);
 
-            return newValue;
-        });
+        commitPetItems(newValue);
 
         petMsgFragments = null;
         setIsLoaded(true);
@@ -47,25 +55,21 @@ const useInventoryPetsState = () => {
     useMessageEvent<PetAddedToInventoryEvent>(PetAddedToInventoryEvent, (event) => {
         const parser = event.getParser();
 
-        setPetItems((prevValue) => {
-            const newValue = [...prevValue];
+        const newValue = [...petItemsRef.current];
 
-            addSinglePetItem(parser.pet, newValue, isUnseen(UnseenItemCategory.PET, parser.pet.id));
+        addSinglePetItem(parser.pet, newValue, isUnseen(UnseenItemCategory.PET, parser.pet.id));
 
-            return newValue;
-        });
+        commitPetItems(newValue);
     });
 
     useMessageEvent<PetRemovedFromInventory>(PetRemovedFromInventory, (event) => {
         const parser = event.getParser();
 
-        setPetItems((prevValue) => {
-            const newValue = [...prevValue];
+        const newValue = [...petItemsRef.current];
 
-            removePetItemById(parser.petId, newValue);
+        removePetItemById(parser.petId, newValue);
 
-            return newValue;
-        });
+        commitPetItems(newValue);
     });
 
     useEffect(() => {
