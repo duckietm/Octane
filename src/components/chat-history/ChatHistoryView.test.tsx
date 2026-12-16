@@ -91,7 +91,7 @@ describe('ChatHistoryView room information', () => {
         expect(bubble.className).toContain('octane-chat-history-bubble');
         expect(bubble.className).toContain('relative');
         expect(bubble.className).not.toContain('absolute');
-        expect(bubble.querySelector('.chat-bubble').className).toContain('max-w-[335px]');
+        expect(bubble.querySelector('.chat-bubble').className).toContain('max-w-83.75');
         expect(screen.getByText('dennis', { exact: false })).toBeInTheDocument();
     });
 });

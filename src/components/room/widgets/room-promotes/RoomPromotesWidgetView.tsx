@@ -28,7 +28,7 @@ export const RoomPromotesWidgetView: FC<{}> = (props) => {
         <NativeTextTree>
             <>
                 {promoteInformation.data.adId !== -1 && (
-                    <div className="px-[5px] py-[6px] [box-shadow:inset_0_5px_#22222799,inset_0_-4px_#12121599] text-sm  bg-[#1c1c20f2] rounded">
+                    <div className="px-1.25 py-1.5 [box-shadow:inset_0_5px_#22222799,inset_0_-4px_#12121599] text-sm  bg-[#1c1c20f2] rounded">
                         <div className="flex flex-col">
                             <Flex
                                 component={BaseButton}

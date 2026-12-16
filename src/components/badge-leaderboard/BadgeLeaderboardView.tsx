@@ -288,7 +288,7 @@ export const BadgeLeaderboardView: FC<{}> = (props) => {
 
     return (
         <NativeTextTree>
-            <div className="octane-badge-leaderboard fixed inset-0 z-[100] flex items-center justify-center pointer-events-none">
+            <div className="octane-badge-leaderboard fixed inset-0 z-100 flex items-center justify-center pointer-events-none">
                 <DraggableWindow
                     handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
                     uniqueKey="badge-leaderboard"

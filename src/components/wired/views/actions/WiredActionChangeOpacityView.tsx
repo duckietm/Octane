@@ -192,7 +192,7 @@ export const WiredActionChangeOpacityView: FC<{}> = () => {
                                     'octane.wired.transition_duration_in_seconds_0_uses',
                                     'Transition duration in seconds, 0 uses the default transition'
                                 )}
-                                className="form-control form-control-sm max-w-[80px]"
+                                className="form-control form-control-sm max-w-20"
                                 max={WIRED_OPACITY_MAXIMUM_DURATION}
                                 min={WIRED_OPACITY_DEFAULT_DURATION}
                                 value={state.duration}

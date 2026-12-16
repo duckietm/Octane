@@ -128,7 +128,7 @@ export const PrivateMarketplaceView: FC = () => {
 
     return (
         <NativeTextTree>
-            <OctaneCard className="octane-private-marketplace w-[340px] max-w-[calc(100vw-16px)] h-[420px]" uniqueKey="marketplace-private">
+            <OctaneCard className="octane-private-marketplace w-85 max-w-[calc(100vw-16px)] h-105" uniqueKey="marketplace-private">
                 <OctaneCard.Header headerText={title} onCloseClick={() => setIsVisible(false)} />
                 <OctaneCard.Tabs>
                     <ToggleButton className="octane-private-marketplace__tab" pressed={tab === 'offers'} onClick={() => setTab('offers')}>
@@ -169,7 +169,7 @@ export const PrivateMarketplaceView: FC = () => {
                                 {shownOffers.map((offer) => (
                                     <li key={offer.offerId} className="flex items-center gap-2 rounded border border-black/10 bg-white p-1">
                                         <LayoutImage
-                                            className="h-[40px] w-[40px] shrink-0"
+                                            className="h-10 w-10 shrink-0"
                                             imageUrl={GetImageIconUrlForProduct(offer.furniType === 2 ? 'i' : 's', offer.spriteId, '')}
                                         />
                                         <span className="flex min-w-0 grow flex-col">

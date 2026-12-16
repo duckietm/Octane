@@ -358,7 +358,7 @@ export const GroupMembersView: FC<{}> = (props) => {
                         </Flex>
                         <Column fullWidth gap={1} className="octane-group-members-search__controls">
                             <input
-                                className="octane-groups-input min-h-[calc(1.5em+.5rem+2px)] px-[.5rem] py-[.25rem] text-[.7875rem] rounded-[.2rem] w-full"
+                                className="octane-groups-input min-h-[calc(1.5em+.5rem+2px)] px-2 py-1 text-[.7875rem] rounded-[.2rem] w-full"
                                 placeholder={LocalizeText('group.members.searchinfo')}
                                 type="text"
                                 value={searchText}

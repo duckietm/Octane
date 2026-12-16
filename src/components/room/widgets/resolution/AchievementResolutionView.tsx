@@ -151,7 +151,7 @@ export const AchievementResolutionView: FC = () => {
                                 <Text small>{LocalizeBadgeDescription(view.badgeCode)}</Text>
                             </div>
                         </div>
-                        <div className="h-[14px] rounded bg-black/20 overflow-hidden">
+                        <div className="h-3.5 rounded bg-black/20 overflow-hidden">
                             <div className="h-full bg-[#3c8a1e]" style={{ width: `${percent}%` }} />
                         </div>
                         <Text small className="octane-resolution__progress">
@@ -219,7 +219,7 @@ export const AchievementResolutionView: FC = () => {
                 <OctaneCardHeaderView headerText={localizeWithFallback('resolution.title', 'Set yourself a New Year resolution!')} onCloseClick={close} />
                 <OctaneCardContentView gap={2} overflow="hidden">
                     <Text small>{localizeWithFallback('resolution.header', 'Pick an achievement and see what level you need to reach.')}</Text>
-                    <div className="grid grid-cols-6 gap-1 overflow-auto max-h-[150px] p-1 rounded bg-black/10">
+                    <div className="grid grid-cols-6 gap-1 overflow-auto max-h-37.5 p-1 rounded bg-black/10">
                         {view.achievements.map((achievement) => (
                             <Hint key={achievement.achievementId} content={LocalizeBadgeName(achievement.badgeId)}>
                                 <BaseButton

@@ -958,7 +958,7 @@ export const FurnitureChestView: FC = () => {
                         {/* ===== header box (chest_generic.xml container "header", 460x51) =====
                              grey band (layout_1 #dadada) + bottom splitter (#c0c0c0 @y50);
                              desc text @(10,10) 380w bold blend=0.6; bell btn @(397,7) + gear btn @(426,7) 24x24.
-                             margin -10 bleeds past OctaneCardContentView's p-[10px] to the card edges. */}
+                             margin -10 bleeds past OctaneCardContentView's p-2.5 to the card edges. */}
                         <div
                             style={{
                                 position: 'relative',

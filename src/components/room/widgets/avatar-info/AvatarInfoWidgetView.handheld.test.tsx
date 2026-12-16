@@ -265,9 +265,7 @@ vi.mock('../../../../common', async (importOriginal) => {
 });
 
 vi.mock('./infostand/InfoStandBadgeSlotView', () => ({
-    InfoStandBadgeSlotView: ({ badgeCode }: { badgeCode?: string }) => (
-        <div className="relative h-[42px] w-[42px]">{badgeCode && <i className="ph-badge" />}</div>
-    )
+    InfoStandBadgeSlotView: ({ badgeCode }: { badgeCode?: string }) => <div className="relative h-10.5 w-10.5">{badgeCode && <i className="ph-badge" />}</div>
 }));
 
 vi.mock('../../../../hooks', () => ({

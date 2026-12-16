@@ -123,7 +123,7 @@ export const WiredLinkView: FC<{}> = () => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} className="octane-wired-link w-[620px]" theme="primary-slim" uniqueKey="wired-link">
+            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} className="octane-wired-link w-155" theme="primary-slim" uniqueKey="wired-link">
                 <OctaneCardHeaderView headerText={title} onCloseClick={closeWiredLink} />
                 <OctaneCardContentView gap={2}>
                     <div className="octane-wired-link__summary flex items-center justify-between rounded border border-[#b9cbd2] bg-[#dce8ec] px-2 py-1">

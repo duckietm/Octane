@@ -84,7 +84,7 @@ export const FurnitureStackHeightView: FC<{}> = (props) => {
                 <OctaneCardContentView justifyContent="between">
                     <Text>{LocalizeText(textKey)}</Text>
                     <div className="flex items-center gap-2">
-                        <div className="octane-stack-height-arrows flex flex-col gap-[2px]">
+                        <div className="octane-stack-height-arrows flex flex-col gap-0.5">
                             <Hint content={localizeWithFallback('widget.custom.height.move_up', 'Move up')}>
                                 <Button
                                     aria-label={localizeWithFallback('widget.custom.height.move_up', 'Move up')}

@@ -1596,10 +1596,10 @@ export const WiredCreatorToolsView: FC<{}> = () => {
                                     }}
                                 >
                                     {overlay.hasValue && (
-                                        <div className="absolute left-1/2 top-[-30px] -translate-x-1/2">
-                                            <div className="relative min-w-[24px] rounded-[8px] bg-[#86aebccc] px-[8px] py-[4px] text-center text-[12px] font-bold leading-none text-white shadow-[inset_0_0_0_1px_rgba(176,211,225,.7)]">
+                                        <div className="absolute left-1/2 -top-7.5 -translate-x-1/2">
+                                            <div className="relative min-w-6 rounded-lg bg-[#86aebccc] px-2 py-1 text-center text-[12px] font-bold leading-none text-white shadow-[inset_0_0_0_1px_rgba(176,211,225,.7)]">
                                                 {overlay.value ?? 0}
-                                                <span className="absolute left-1/2 bottom-[-7px] z-10 h-0 w-0 -translate-x-1/2 border-x-[6px] border-t-[7px] border-x-transparent border-t-[#86aebccc]" />
+                                                <span className="absolute left-1/2 -bottom-1.75 z-10 h-0 w-0 -translate-x-1/2 border-x-[6px] border-t-[7px] border-x-transparent border-t-[#86aebccc]" />
                                             </div>
                                         </div>
                                     )}
@@ -1682,10 +1682,10 @@ export const WiredCreatorToolsView: FC<{}> = () => {
                                 }}
                             >
                                 {overlay.hasValue && (
-                                    <div className="absolute left-1/2 top-[-30px] -translate-x-1/2">
-                                        <div className="relative min-w-[24px] rounded-[8px] bg-[#86aebccc] px-[8px] py-[4px] text-center text-[12px] font-bold leading-none text-white shadow-[inset_0_0_0_1px_rgba(176,211,225,.7)]">
+                                    <div className="absolute left-1/2 -top-7.5 -translate-x-1/2">
+                                        <div className="relative min-w-6 rounded-lg bg-[#86aebccc] px-2 py-1 text-center text-[12px] font-bold leading-none text-white shadow-[inset_0_0_0_1px_rgba(176,211,225,.7)]">
                                             {overlay.value ?? 0}
-                                            <span className="absolute left-1/2 bottom-[-7px] z-10 h-0 w-0 -translate-x-1/2 border-x-[6px] border-t-[7px] border-x-transparent border-t-[#86aebccc]" />
+                                            <span className="absolute left-1/2 -bottom-1.75 z-10 h-0 w-0 -translate-x-1/2 border-x-[6px] border-t-[7px] border-x-transparent border-t-[#86aebccc]" />
                                         </div>
                                     </div>
                                 )}
@@ -1696,7 +1696,7 @@ export const WiredCreatorToolsView: FC<{}> = () => {
                 <OctaneCardView
                     handheldScale={HANDHELD_MIN_FRAME_SCALE}
                     handheldPeek={{ label: localizeWithFallback('wiredmenu.title', 'Wired Creator Tools (:wired)') }}
-                    className="octane-wired-menu min-w-[520px] max-w-[520px]"
+                    className="octane-wired-menu min-w-130 max-w-130"
                     theme="primary-slim"
                     uniqueKey="wired-creator-tools"
                     windowPosition={DraggableWindowPosition.TOP_LEFT}
@@ -1724,7 +1724,7 @@ export const WiredCreatorToolsView: FC<{}> = () => {
                 {isMonitorHistoryOpen && (
                     <OctaneCardView
                         handheldScale={HANDHELD_MIN_FRAME_SCALE}
-                        className="octane-wired-menu min-w-[760px] max-w-[760px] max-h-[520px]"
+                        className="octane-wired-menu min-w-190 max-w-190 max-h-130"
                         theme="primary-slim"
                         uniqueKey="wired-monitor-history"
                         windowPosition={DraggableWindowPosition.TOP_LEFT}
@@ -1741,7 +1741,7 @@ export const WiredCreatorToolsView: FC<{}> = () => {
                                 {['ALL', 'WARNING', 'ERROR'].map((severity) => (
                                     <BaseButton
                                         key={severity}
-                                        className={`rounded border px-2 py-[2px] ${monitorHistorySeverityFilter === severity ? 'border-[#4d7892] bg-[#dbeaf4] text-[#1a4d68]' : 'border-[#b8b2a4] bg-white text-[#555]'}`}
+                                        className={`rounded border px-2 py-0.5 ${monitorHistorySeverityFilter === severity ? 'border-[#4d7892] bg-[#dbeaf4] text-[#1a4d68]' : 'border-[#b8b2a4] bg-white text-[#555]'}`}
                                         type="button"
                                         onClick={() => setMonitorHistorySeverityFilter(severity as 'ALL' | 'ERROR' | 'WARNING')}
                                     >
@@ -1750,7 +1750,7 @@ export const WiredCreatorToolsView: FC<{}> = () => {
                                 ))}
                                 <span className="ml-2 text-[#555]">{localizeWithFallback('octane.wired_tools.type', 'Type:')}</span>
                                 <Select
-                                    className="rounded border border-[#b8b2a4] bg-white px-2 py-[2px] text-[12px]"
+                                    className="rounded border border-[#b8b2a4] bg-white px-2 py-0.5 text-[12px]"
                                     value={monitorHistoryTypeFilter}
                                     onChange={(event) => setMonitorHistoryTypeFilter(event.target.value)}
                                 >
@@ -1813,7 +1813,7 @@ export const WiredCreatorToolsView: FC<{}> = () => {
                 {isMonitorInfoOpen && (
                     <OctaneCardView
                         handheldScale={HANDHELD_MIN_FRAME_SCALE}
-                        className="octane-wired-menu min-w-[560px] max-w-[560px] max-h-[520px]"
+                        className="octane-wired-menu min-w-140 max-w-140 max-h-130"
                         theme="primary-slim"
                         uniqueKey="wired-monitor-info"
                         windowPosition={DraggableWindowPosition.TOP_LEFT}
@@ -1840,7 +1840,7 @@ export const WiredCreatorToolsView: FC<{}> = () => {
                 {!!selectedMonitorErrorInfo && (
                     <OctaneCardView
                         handheldScale={HANDHELD_MIN_FRAME_SCALE}
-                        className="octane-wired-menu min-w-[470px] max-w-[470px] max-h-[500px]"
+                        className="octane-wired-menu min-w-117.5 max-w-117.5 max-h-125"
                         theme="primary-slim"
                         uniqueKey="wired-monitor-error-info"
                         windowPosition={DraggableWindowPosition.TOP_LEFT}
@@ -1858,7 +1858,7 @@ export const WiredCreatorToolsView: FC<{}> = () => {
                             <div className="flex items-start justify-between gap-3">
                                 <Text bold>{selectedMonitorErrorInfo.title}</Text>
                                 <span
-                                    className={`rounded px-2 py-[2px] text-[10px] font-semibold ${(selectedMonitorLogDetails?.severity ?? selectedMonitorErrorInfo.severity) === 'WARNING' ? 'bg-[#d4f0d0] text-[#2a6a24]' : 'bg-[#f6d7d7] text-[#8c2424]'}`}
+                                    className={`rounded px-2 py-0.5 text-[10px] font-semibold ${(selectedMonitorLogDetails?.severity ?? selectedMonitorErrorInfo.severity) === 'WARNING' ? 'bg-[#d4f0d0] text-[#2a6a24]' : 'bg-[#f6d7d7] text-[#8c2424]'}`}
                                 >
                                     {selectedMonitorLogDetails?.severity ?? selectedMonitorErrorInfo.severity}
                                 </span>

@@ -131,13 +131,13 @@ export const WiredChestTransactionLogView: FC<WiredChestTransactionLogViewProps>
 
     // AIR's columns and their order (WiredTransactionLogsView.createTransactionTable).
     const columns: WiredTableColumn[] = [
-        { id: 'type', title: localizeWithFallback('wiredchests.logs.col.type', 'Type'), className: 'w-[150px]', handheld: 'title' },
-        { id: 'timestamp', title: localizeWithFallback('wiredchests.logs.col.timestamp', 'Timestamp'), className: 'w-[140px]', handheld: 'meta' },
+        { id: 'type', title: localizeWithFallback('wiredchests.logs.col.type', 'Type'), className: 'w-37.5', handheld: 'title' },
+        { id: 'timestamp', title: localizeWithFallback('wiredchests.logs.col.timestamp', 'Timestamp'), className: 'w-35', handheld: 'meta' },
         { id: 'username', title: localizeWithFallback('wiredchests.logs.col.username', 'Username'), handheld: 'meta' },
-        { id: 'withdraws', title: localizeWithFallback('wiredchests.logs.col.withdraws', 'Withdrawals'), className: 'w-[125px]' },
-        { id: 'deposits', title: localizeWithFallback('wiredchests.logs.col.deposits', 'Deposits'), className: 'w-[125px]' },
-        { id: 'chests', title: localizeWithFallback('wiredchests.logs.col.chests', 'Chests'), className: 'w-[95px]' },
-        { id: 'details', title: localizeWithFallback('wiredchests.logs.col.details', 'Details'), className: 'w-[80px]', handheld: 'action' }
+        { id: 'withdraws', title: localizeWithFallback('wiredchests.logs.col.withdraws', 'Withdrawals'), className: 'w-31.25' },
+        { id: 'deposits', title: localizeWithFallback('wiredchests.logs.col.deposits', 'Deposits'), className: 'w-31.25' },
+        { id: 'chests', title: localizeWithFallback('wiredchests.logs.col.chests', 'Chests'), className: 'w-23.75' },
+        { id: 'details', title: localizeWithFallback('wiredchests.logs.col.details', 'Details'), className: 'w-20', handheld: 'action' }
     ];
 
     const getCell = (row: IWiredChestTransactionRow, columnId: string): WiredTableCell => {

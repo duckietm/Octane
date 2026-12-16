@@ -162,7 +162,7 @@ export const WiredSelfDonationView = ({ onClose }: WiredSelfDonationViewProps) =
         <NativeTextTree>
             <OctaneCardView
                 handheldScale={HANDHELD_MIN_FRAME_SCALE}
-                className="octane-wired-menu min-w-[420px] max-w-[420px] max-h-[560px]"
+                className="octane-wired-menu min-w-105 max-w-105 max-h-140"
                 theme="primary-slim"
                 uniqueKey="wired-self-donation"
                 windowPosition={DraggableWindowPosition.TOP_LEFT}
@@ -175,7 +175,7 @@ export const WiredSelfDonationView = ({ onClose }: WiredSelfDonationViewProps) =
                         <Text bold>{localizeWithFallback('selfdonation.amount', 'Amount')}:</Text>
                         <NumberInput
                             aria-label={localizeWithFallback('octane.wired_tools.amount', 'Amount')}
-                            className="w-[80px] rounded border border-[#b8b2a4] bg-white px-2 py-[2px] text-[12px]"
+                            className="w-20 rounded border border-[#b8b2a4] bg-white px-2 py-0.5 text-[12px]"
                             min={1}
                             max={maxAmount}
                             value={amount}
@@ -188,20 +188,20 @@ export const WiredSelfDonationView = ({ onClose }: WiredSelfDonationViewProps) =
                         <Text bold>{localizeWithFallback('selfdonation.search', 'Furni')}:</Text>
                         <input
                             aria-label={localizeWithFallback('octane.wired_tools.search_furni', 'Search furni')}
-                            className="grow rounded border border-[#b8b2a4] bg-white px-2 py-[2px] text-[12px]"
+                            className="grow rounded border border-[#b8b2a4] bg-white px-2 py-0.5 text-[12px]"
                             type="text"
                             value={query}
                             placeholder={localizeWithFallback('selfdonation.search.placeholder', 'Name or classname')}
                             onChange={(event) => setQuery(event.target.value)}
                         />
                     </label>
-                    <div className="h-[300px] overflow-y-auto border border-[#d1ccbf] rounded bg-white" data-testid="self-donation-results">
+                    <div className="h-75 overflow-y-auto border border-[#d1ccbf] rounded bg-white" data-testid="self-donation-results">
                         <table className="w-full text-[12px] table-fixed">
                             <thead className="bg-[#efede5] sticky top-0">
                                 <tr>
-                                    <th className="text-left px-2 py-1 w-[60px]">{localizeWithFallback('selfdonation.col.type', 'Type')}</th>
+                                    <th className="text-left px-2 py-1 w-15">{localizeWithFallback('selfdonation.col.type', 'Type')}</th>
                                     <th className="text-left px-2 py-1">{localizeWithFallback('selfdonation.col.name', 'Name')}</th>
-                                    <th className="text-left px-2 py-1 w-[150px]">{localizeWithFallback('selfdonation.col.classname', 'Classname')}</th>
+                                    <th className="text-left px-2 py-1 w-37.5">{localizeWithFallback('selfdonation.col.classname', 'Classname')}</th>
                                 </tr>
                             </thead>
                             <tbody>

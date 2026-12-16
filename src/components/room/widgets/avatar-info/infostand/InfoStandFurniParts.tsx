@@ -45,7 +45,7 @@ export const InfoStandStat: FC<{ icon: ReactNode; label: string; value: string |
             <Hint content={`${tooltip ?? label}: ${value} - ${localizeWithFallback('infostand.copy.tooltip', 'Click to copy')}`}>
                 <BaseButton
                     type="button"
-                    className={`octane-infostand-stat group flex items-center gap-1.5 min-w-0 w-full h-[24px] rounded-[4px] border-0 bg-[#0000002e] shadow-[inset_0_0_0_1px_#ffffff0f] cursor-pointer transition-colors duration-100 hover:bg-[#ffffff14] active:bg-[#ffffff24] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#7ec8e3] ${iconAfter ? 'flex-row-reverse pl-1.5 pr-0.5' : 'pl-0.5 pr-1.5'}`}
+                    className={`octane-infostand-stat group flex items-center gap-1.5 min-w-0 w-full h-6 rounded-sm border-0 bg-[#0000002e] shadow-[inset_0_0_0_1px_#ffffff0f] cursor-pointer transition-colors duration-100 hover:bg-[#ffffff14] active:bg-[#ffffff24] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#7ec8e3] ${iconAfter ? 'flex-row-reverse pl-1.5 pr-0.5' : 'pl-0.5 pr-1.5'}`}
                     onClick={() => void CopyToClipboard(String(value)).then((ok) => setCopied(ok))}
                 >
                     {icon}
@@ -67,7 +67,7 @@ export const StatIcon: FC<{ src: string }> = ({ src }) => (
     <NativeTextTree>
         <img
             alt=""
-            className="shrink-0 w-[22px] h-[22px] -my-[1px] transition-[filter] duration-100 group-hover:brightness-150 group-active:brightness-125"
+            className="shrink-0 w-5.5 h-5.5 -my-[1px] transition-[filter] duration-100 group-hover:brightness-150 group-active:brightness-125"
             draggable={false}
             src={src}
             style={{ imageRendering: PIXEL_ART_RENDERING }}

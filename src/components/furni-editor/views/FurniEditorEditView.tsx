@@ -895,7 +895,7 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                                             <span>{ref.pageName}</span>
                                                             <span className="ml-1 font-mono text-slate-400">#{ref.pageId}</span>
                                                         </td>
-                                                        <td className="py-1 pr-2 font-mono text-slate-600 truncate max-w-[180px]">
+                                                        <td className="py-1 pr-2 font-mono text-slate-600 truncate max-w-45">
                                                             {ref.catalogName}
                                                             <span className="ml-1 text-slate-400">#{ref.id}</span>
                                                         </td>

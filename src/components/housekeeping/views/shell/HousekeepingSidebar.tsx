@@ -24,7 +24,7 @@ export interface HousekeepingNavGroup {
  */
 const HousekeepingNavIcon: FC<{ icon: string }> = ({ icon }) => (
     <NativeTextTree>
-        <span className="flex h-[38px] w-[44px] shrink-0 items-center justify-center">
+        <span className="flex h-9.5 w-11 shrink-0 items-center justify-center">
             <span className={`octane-icon octane-icon-hk-tab ${icon} shrink-0`} />
         </span>
     </NativeTextTree>
@@ -37,7 +37,7 @@ export const HousekeepingSidebar: FC<{
     onSelect: (id: HousekeepingTabId) => void;
     footer?: ReactNode;
 }> = ({ groups, active, onSelect, footer }) => (
-    <nav aria-label={LocalizeText('housekeeping.title')} className="flex w-[172px] shrink-0 flex-col gap-2 border-r border-zinc-300 bg-zinc-100/80 p-2">
+    <nav aria-label={LocalizeText('housekeeping.title')} className="flex w-43 shrink-0 flex-col gap-2 border-r border-zinc-300 bg-zinc-100/80 p-2">
         <HousekeepingGlobalSearch />
         <div className="flex grow flex-col gap-2 overflow-y-auto">
             {groups

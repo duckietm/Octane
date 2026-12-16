@@ -359,7 +359,7 @@ const InfiniteGridItem = ({
             {...rest}
         >
             {itemCount > itemCountMinimum && (
-                <div className="absolute align-middle rounded bg-red-700 bg-opacity-80 text-white border-black border top-[2px] right-[2px] text-[9.5px] p-[2px] z-1 leading-[8px]">
+                <div className="absolute align-middle rounded bg-red-700 bg-opacity-80 text-white border-black border top-0.5 right-0.5 text-[9.5px] p-0.5 z-1 leading-2">
                     {itemCount}
                 </div>
             )}

@@ -41,7 +41,7 @@ export const HousekeepingUserCard: FC<{ user: IHousekeepingUser; onClear: () => 
         <NativeTextTree>
             <div className="rounded-lg border border-sky-200 bg-gradient-to-br from-sky-50 via-white to-emerald-50 p-2.5 shadow-sm">
                 <div className="flex items-start gap-2.5">
-                    <div className="relative h-[84px] w-[56px] shrink-0 overflow-hidden rounded-md bg-sky-100/70 ring-1 ring-sky-200">
+                    <div className="relative h-21 w-14 shrink-0 overflow-hidden rounded-md bg-sky-100/70 ring-1 ring-sky-200">
                         {user.figure ? (
                             <LayoutAvatarImageView direction={2} figure={user.figure} fit />
                         ) : (
@@ -144,7 +144,7 @@ export const HousekeepingUserCard: FC<{ user: IHousekeepingUser; onClear: () => 
                         {!!profile?.wornBadges.length && (
                             <div className="ml-auto flex shrink-0 items-center gap-0.5" title={LocalizeText('housekeeping.user.fact.badges')}>
                                 {profile.wornBadges.map((badge) => (
-                                    <div key={badge.slot} className="relative h-[40px] w-[40px] rounded border border-zinc-200 bg-white/80">
+                                    <div key={badge.slot} className="relative h-10 w-10 rounded border border-zinc-200 bg-white/80">
                                         <LayoutBadgeImageView badgeCode={badge.code} showInfo />
                                     </div>
                                 ))}

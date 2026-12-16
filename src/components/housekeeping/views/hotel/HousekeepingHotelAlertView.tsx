@@ -68,7 +68,7 @@ export const HousekeepingHotelAlertView: FC = () => {
                     />
                 )}
                 <textarea
-                    className={`${HOUSEKEEPING_INPUT_CLASS} min-h-[90px] resize-y`}
+                    className={`${HOUSEKEEPING_INPUT_CLASS} min-h-22.5 resize-y`}
                     maxLength={HOTEL_ALERT_MAX}
                     placeholder={LocalizeText('housekeeping.hotel.alert.placeholder')}
                     value={alertText}

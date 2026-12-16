@@ -17,7 +17,7 @@ export const Button: FC<ButtonProps> = (props) => {
         // fucked up method i know (i dont have a clue what im doing because im a ninja)
 
         const newClassNames: string[] = [
-            'pointer-events-auto font-bold leading-tight text-center no-underline cursor-pointer select-none px-[.75rem] py-[.375rem] text-[.9rem] rounded-none'
+            'pointer-events-auto font-bold leading-tight text-center no-underline cursor-pointer select-none px-3 py-1.5 text-[.9rem] rounded-none'
         ];
 
         if (variant) {
@@ -40,13 +40,13 @@ export const Button: FC<ButtonProps> = (props) => {
 
         if (size) {
             if (size == 'sm') {
-                newClassNames.push('px-[.5rem]! py-[.25rem]! text-[.7875rem]! rounded-none! min-h-[24px]!');
+                newClassNames.push('px-2! py-1! text-[.7875rem]! rounded-none! min-h-6!');
             }
         }
 
         if (active) newClassNames.push('active');
 
-        if (disabled) newClassNames.push('pointer-events-none opacity-[.65] [box-shadow:none]');
+        if (disabled) newClassNames.push('pointer-events-none opacity-65 [box-shadow:none]');
 
         if (classNames.length) newClassNames.push(...classNames);
 

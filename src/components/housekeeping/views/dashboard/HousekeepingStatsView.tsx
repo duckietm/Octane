@@ -56,7 +56,7 @@ const HousekeepingBarChart: FC<{
                         <span className="text-zinc-500">{LocalizeText('housekeeping.dashboard.chart.total', ['count'], [String(total)])}</span>
                     )}
                 </div>
-                <div aria-hidden="true" className="flex h-20 items-end gap-[2px] border-b border-zinc-300" onMouseLeave={() => setHovered(null)}>
+                <div aria-hidden="true" className="flex h-20 items-end gap-0.5 border-b border-zinc-300" onMouseLeave={() => setHovered(null)}>
                     {points.map((point, index) => (
                         <div key={point.bucket} className="flex h-full min-w-0 flex-1 cursor-default items-end" onMouseEnter={() => setHovered(index)}>
                             <div

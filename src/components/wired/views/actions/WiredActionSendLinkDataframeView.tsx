@@ -301,11 +301,7 @@ export const WiredActionSendLinkDataframeView: FC<{}> = () => {
                 )}
                 <div className="flex items-center justify-between gap-2">
                     <Text bold>{localizeWithFallback('wiredfurni.params.link.row_count', 'Row count')}</Text>
-                    <Select
-                        className="form-select form-select-sm w-[70px]"
-                        value={rows.length}
-                        onChange={(event) => setCount(parseInt(event.target.value, 10))}
-                    >
+                    <Select className="form-select form-select-sm w-17.5" value={rows.length} onChange={(event) => setCount(parseInt(event.target.value, 10))}>
                         {Array.from({ length: LINK_DATAFRAME_MAX_ROWS + 1 }, (_, count) => (
                             <option key={count} value={count}>
                                 {count}
@@ -333,7 +329,7 @@ export const WiredActionSendLinkDataframeView: FC<{}> = () => {
                                         onChange={(event) => updateRow(index, { key: event.target.value })}
                                     />
                                     <Select
-                                        className="form-select form-select-sm w-[120px]"
+                                        className="form-select form-select-sm w-30"
                                         value={modeChoice(row)}
                                         onChange={(event) => updateRow(index, { mode: parseInt(event.target.value, 10) })}
                                     >

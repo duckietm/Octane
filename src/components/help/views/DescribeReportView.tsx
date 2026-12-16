@@ -51,7 +51,7 @@ export const DescribeReportView: FC<{}> = (props) => {
                     <Text>{LocalizeText('help.cfh.input.text')}</Text>
                 </div>
                 <textarea
-                    className="min-h-[calc(1.5em+ .5rem+2px)] px-[.5rem] py-[.25rem]  rounded-[.2rem] h-full"
+                    className="min-h-[calc(1.5em+ .5rem+2px)] px-2 py-1  rounded-[.2rem] h-full"
                     value={message}
                     onChange={(event) => setMessage(event.target.value)}
                 />

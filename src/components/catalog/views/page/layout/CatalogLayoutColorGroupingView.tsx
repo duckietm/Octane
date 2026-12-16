@@ -184,7 +184,7 @@ const CatalogLayoutColorGroupingGridView: FC<CatalogLayoutColorGroupViewProps> =
                                 </Button>
                             )}
                         </div>
-                        <div className="w-full max-w-[360px] flex flex-col gap-2 px-1">
+                        <div className="w-full max-w-90 flex flex-col gap-2 px-1">
                             <CatalogLimitedItemWidgetView />
                             <Text truncate>{currentOffer.localizationName}</Text>
                             <div className="flex justify-between items-center">

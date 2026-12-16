@@ -760,7 +760,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                             {chestData.chestName}
                         </Text>
                     )}
-                    <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                    <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                 </div>
             )}
             {handheld && !!chestData?.chestName && (
@@ -822,7 +822,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                             )}
                         </Flex>
                     </Flex>
-                    <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                    <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                 </div>
             )}
             {avatarInfo.description && descriptionsEnabled && (
@@ -830,7 +830,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                     <Text fullWidth wrap textBreak variant="white" small>
                         {avatarInfo.description}
                     </Text>
-                    <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                    <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                 </Column>
             )}
             {chestData && (
@@ -838,7 +838,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                     <Text fullWidth wrap small className="octane-infostand-chest-count" variant="white">
                         {chestData.countText}
                     </Text>
-                    <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                    <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                 </Column>
             )}
             <div className="flex flex-col gap-1">
@@ -905,7 +905,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
             </div>
             {(isJukeBox || isSongDisk) && (
                 <div className="flex flex-col gap-1">
-                    <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                    <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                     {songId === -1 && (
                         <Text small wrap variant="white">
                             {LocalizeText('infostand.jukebox.text.not.playing')}
@@ -932,7 +932,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
             <div className="flex flex-col gap-1">
                 {isCrackable && (
                     <>
-                        <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                        <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                         <Text small wrap variant="white">
                             {LocalizeText(
                                 'infostand.crackable_furni.hits_remaining',
@@ -944,7 +944,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                 )}
                 {isPlant && (
                     <>
-                        <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                        <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                         {plantDead ? (
                             <Text small wrap variant="danger">
                                 {LocalizeText('infostand.plant.dead')}
@@ -973,7 +973,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                 )}
                 {avatarInfo.groupId > 0 && (
                     <>
-                        <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                        <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                         <Flex pointer alignItems="center" gap={2} onClick={() => GetGroupInformation(avatarInfo.groupId)}>
                             {!!groupBadge && <LayoutBadgeImageView badgeCode={groupBadge} isGroup={true} />}
                             <Text underline variant="white">
@@ -984,7 +984,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                 )}
                 {(showLocation || showIds) && (
                     <>
-                        <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                        <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                         <div className="grid grid-cols-2 gap-x-1.5 gap-y-1">
                             {showLocation && (
                                 <>
@@ -1025,7 +1025,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                 )}
                 {rareValue && rareValue.points > 0 && (
                     <>
-                        <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                        <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                         <Flex alignItems="center" gap={2}>
                             <Text small variant="white">
                                 {LocalizeText('rarevalues.infostand.label')}
@@ -1041,7 +1041,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                 )}
                 {(showEditFurni || showBuildtools) && (
                     <>
-                        <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                        <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                         {!handheld && (showEditFurni || showBuildtools) && (
                             <div className="flex gap-1 w-full">
                                 {showEditFurni && (
@@ -1199,7 +1199,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                         )}
                         {furniKeys.length > 0 && (
                             <>
-                                <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                                <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                                 <div className="flex flex-col gap-1">
                                     {furniKeys.map((key, index) => {
                                         const range = BRANDING_NUMBER_RANGES[key];
@@ -1238,7 +1238,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                 )}
                 {customKeys.length > 0 && (
                     <>
-                        <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                        <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                         <div className="flex flex-col gap-1">
                             {customKeys.map((key, index) => {
                                 const label = infostandCustomVariableLabel(key);

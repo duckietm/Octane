@@ -205,7 +205,7 @@ export const WiredChestsTabView: FC<{}> = () => {
                         <div className="flex items-center justify-between gap-2">
                             <Text bold>{localizeWithFallback('wiredmenu.chests.room_logs.title', 'Room transaction log')}</Text>
                             <Select
-                                className="rounded border border-[#7f7f7f] bg-[#ece9e1] px-2 py-[2px] text-[12px] text-[#333]"
+                                className="rounded border border-[#7f7f7f] bg-[#ece9e1] px-2 py-0.5 text-[12px] text-[#333]"
                                 value={filter}
                                 onChange={(event) => setFilter(parseInt(event.target.value, 10))}
                             >
@@ -216,7 +216,7 @@ export const WiredChestsTabView: FC<{}> = () => {
                                 ))}
                             </Select>
                         </div>
-                        <div className="max-h-[180px] overflow-y-auto border border-[#d1ccbf] rounded">{renderPreviewBody()}</div>
+                        <div className="max-h-45 overflow-y-auto border border-[#d1ccbf] rounded">{renderPreviewBody()}</div>
                         <div className="flex items-center justify-between gap-2">
                             <span className="text-[12px] text-[#6b6659] tabular-nums">
                                 {localizeWithFallback('wiredmenu.chests.room_logs.total', '%count% transactions', ['count'], [String(totalRows)])}

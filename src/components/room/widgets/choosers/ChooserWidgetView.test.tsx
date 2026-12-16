@@ -47,11 +47,11 @@ afterEach(cleanup);
 describe('ChooserWidgetView', () => {
     it('takes the size of the official window for its kind', () => {
         render(<ChooserWidgetView items={[user(1, 'Alice')]} onClose={() => undefined} selectItem={() => undefined} title="Users" type="users" />);
-        expect(screen.getByTestId('card').className).toContain('w-[290px]');
+        expect(screen.getByTestId('card').className).toContain('w-72.5');
 
         cleanup();
         render(<ChooserWidgetView items={[furni(1, 'Lamp', 'Bob')]} onClose={() => undefined} selectItem={() => undefined} title="Furni" type="furni" />);
-        expect(screen.getByTestId('card').className).toContain('w-[413px]');
+        expect(screen.getByTestId('card').className).toContain('w-103.25');
     });
 
     it('lists the users with their type, counts them, and a search can be cleared with its cross', () => {

@@ -62,7 +62,7 @@ export const WiredIconRadioGroup: FC<WiredIconRadioGroupProps> = (props) => {
             {options.map((option) => (
                 <label
                     key={`${name}-${option.value}`}
-                    className="flex items-center gap-[2px] cursor-pointer"
+                    className="flex items-center gap-0.5 cursor-pointer"
                     data-value={option.value}
                     style={option.newLine ? { gridColumn: '1 / -1' } : undefined}
                 >
@@ -88,7 +88,7 @@ export const WiredIconCheckboxGroup: FC<WiredIconCheckboxGroupProps> = (props) =
     return (
         <div className="grid gap-x-2 gap-y-1 w-fit" style={{ gridTemplateColumns: `repeat(${columns}, auto)` }}>
             {options.map((option) => (
-                <label key={option.value} className="flex items-center gap-[2px] cursor-pointer" data-value={option.value}>
+                <label key={option.value} className="flex items-center gap-0.5 cursor-pointer" data-value={option.value}>
                     <Checkbox checked={isChecked(option.value)} onCheckedChange={(checked) => onChange(option.value, checked)} />
                     <OptionContent option={option} />
                 </label>

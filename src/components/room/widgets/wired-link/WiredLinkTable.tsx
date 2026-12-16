@@ -20,12 +20,12 @@ interface WiredLinkTableProps<T> {
 
 /** AIR TableView: a bold heading row, then alternating rows with the columns at fixed ratios. */
 export const WiredLinkTable = <T,>(props: WiredLinkTableProps<T>) => {
-    const { columns, rows, getRowId, getCell, emptyText = '', bodyClassName = 'h-[180px]' } = props;
+    const { columns, rows, getRowId, getCell, emptyText = '', bodyClassName = 'h-45' } = props;
     const template = { gridTemplateColumns: columns.map((column) => `${column.fraction}fr`).join(' ') };
 
     return (
         <div className="flex flex-col rounded border border-[#b8b2a4] bg-white text-[12px]" role="table">
-            <div className="grid border-b border-[#d6d1c4] px-1 py-[3px] font-bold" role="row" style={template}>
+            <div className="grid border-b border-[#d6d1c4] px-1 py-0.75 font-bold" role="row" style={template}>
                 {columns.map((column) => (
                     <div key={column.id} className={`truncate px-1 ${column.left ? 'text-left' : 'text-center'}`} role="columnheader">
                         {column.title}
@@ -37,7 +37,7 @@ export const WiredLinkTable = <T,>(props: WiredLinkTableProps<T>) => {
                 {rows.map((row, index) => (
                     <div
                         key={getRowId(row)}
-                        className="grid items-center px-1 py-[2px]"
+                        className="grid items-center px-1 py-0.5"
                         role="row"
                         style={{ ...template, backgroundColor: index % 2 ? '#f9f9f9' : '#eaeaea' }}
                     >

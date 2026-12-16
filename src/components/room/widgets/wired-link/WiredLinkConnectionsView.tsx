@@ -104,7 +104,7 @@ const WiredLinkConnectionsWindow: FC<{ networkId: string }> = ({ networkId }) =>
         <NativeTextTree>
             <OctaneCardView
                 handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
-                className="octane-wired-link-connections w-[660px]"
+                className="octane-wired-link-connections w-165"
                 theme="primary-slim"
                 uniqueKey="wired-link-connections"
             >
@@ -114,7 +114,7 @@ const WiredLinkConnectionsWindow: FC<{ networkId: string }> = ({ networkId }) =>
                 />
                 <OctaneCardContentView gap={2}>
                     <WiredLinkTable
-                        bodyClassName="h-[150px]"
+                        bodyClassName="h-37.5"
                         columns={columns}
                         emptyText={loading ? '' : localizeWithFallback('wiredlink.empty.connections', '')}
                         getCell={getCell}

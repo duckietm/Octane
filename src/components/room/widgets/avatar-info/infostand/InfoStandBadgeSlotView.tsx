@@ -40,12 +40,12 @@ const BadgeMiniPicker: FC<{
                 {badgeCodes.length === 0 ? (
                     <span className="text-xs text-white/40 text-center py-2 block">{LocalizeText('generic.loading')}</span>
                 ) : (
-                    <div className="grid grid-cols-4 gap-1 max-h-[160px] overflow-y-auto">
+                    <div className="grid grid-cols-4 gap-1 max-h-40 overflow-y-auto">
                         {filtered.slice(0, 40).map((code) => (
                             <BaseButton
                                 type="button"
                                 key={code}
-                                className="flex items-center justify-center w-[36px] h-[36px] cursor-pointer rounded border border-transparent hover:border-white/40 hover:bg-white/10 transition-all"
+                                className="flex items-center justify-center w-9 h-9 cursor-pointer rounded border border-transparent hover:border-white/40 hover:bg-white/10 transition-all"
                                 onClick={() => onSelect(code)}
                             >
                                 <LayoutBadgeImageView badgeCode={code} />
@@ -164,7 +164,7 @@ export const InfoStandBadgeSlotView: FC<InfoStandBadgeSlotProps> = ({ slotIndex,
         <div className="relative">
             <div
                 ref={slotRef}
-                className={`octane-infostand__badge-slot flex items-center justify-center relative h-[42px] w-[42px] bg-no-repeat bg-center
+                className={`octane-infostand__badge-slot flex items-center justify-center relative h-10.5 w-10.5 bg-no-repeat bg-center
                     ${isOwnUser && badgeCode ? 'cursor-grab active:cursor-grabbing' : ''}
                     ${isOwnUser && !badgeCode ? 'is-empty cursor-pointer' : ''}
                     ${isDragging ? 'opacity-30' : ''}
@@ -193,8 +193,8 @@ export const InfoStandBadgeSlotView: FC<InfoStandBadgeSlotProps> = ({ slotIndex,
                 <PopoverContent
                     align="start"
                     anchor={slotRef}
-                    className="z-[9999] bg-[rgba(28,28,32,0.97)] border border-white/20 rounded-md p-2 shadow-lg min-w-[160px] w-[180px]"
-                    positionerClassName="z-[9999]"
+                    className="z-9999 bg-[rgba(28,28,32,0.97)] border border-white/20 rounded-md p-2 shadow-lg min-w-40 w-45"
+                    positionerClassName="z-9999"
                     side="right"
                     sideOffset={8}
                 >

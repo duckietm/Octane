@@ -131,7 +131,7 @@ export const FortuneWheelSettingsView: FC<FortuneWheelSettingsViewProps> = ({ on
 
     return (
         <NativeTextTree>
-            <OctaneCard className="w-[480px] h-[520px]" uniqueKey="fortune-wheel-settings">
+            <OctaneCard className="w-120 h-130" uniqueKey="fortune-wheel-settings">
                 <OctaneCard.Header headerText={LocalizeText('wheel.settings.title')} onCloseClick={onClose} />
                 <OctaneCard.Content>
                     <Column gap={1} className="h-full p-1">

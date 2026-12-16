@@ -95,7 +95,7 @@ export const SanctionSatusView: FC<{}> = (props) => {
             >
                 <OctaneCardHeaderView headerText={LocalizeText('help.sanction.info.title')} onCloseClick={() => setSanctionInfo(null)} />
                 <OctaneCardContentView className="text-black">
-                    <div className="flex min-h-[170px] flex-col">
+                    <div className="flex min-h-42.5 flex-col">
                         <div className="octane-sanction-info__body flex flex-col gap-1">
                             {sanctionInfo.sanctionReason === 'cfh.reason.EMPTY' ? (
                                 <div className="font-bold">{LocalizeText('help.sanction.current.none')}</div>

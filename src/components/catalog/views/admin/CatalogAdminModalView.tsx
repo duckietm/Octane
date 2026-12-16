@@ -11,7 +11,7 @@ interface CatalogAdminModalViewProps {
 }
 
 export const CatalogAdminModalView: FC<CatalogAdminModalViewProps> = (props) => {
-    const { title = null, widthClassName = 'w-[420px]', onClose, children = null } = props;
+    const { title = null, widthClassName = 'w-105', onClose, children = null } = props;
 
     const onCloseMouseDown = (event: MouseEvent<HTMLElement>) => {
         event.stopPropagation();
@@ -19,7 +19,7 @@ export const CatalogAdminModalView: FC<CatalogAdminModalViewProps> = (props) => 
     };
 
     return createPortal(
-        <div className="fixed inset-0 z-[1000] flex items-center justify-center p-2" onClick={onClose}>
+        <div className="fixed inset-0 z-1000 flex items-center justify-center p-2" onClick={onClose}>
             <div className="absolute inset-0 bg-black/30 backdrop-blur-[1px]" />
 
             <div

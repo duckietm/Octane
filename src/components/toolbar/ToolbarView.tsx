@@ -207,7 +207,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
     }, [dockLayout.chatBottom, touchLayout]);
 
     const railMaxWidthClass = isInRoom && !dockLayout.chatRaised ? 'max-w-[calc(50vw-242px)]' : 'max-w-[calc(50vw-12px)]';
-    const chatFramePositionClass = touchLayout ? 'bottom-[90px]' : '';
+    const chatFramePositionClass = touchLayout ? 'bottom-22.5' : '';
     const leftNavVariants = useMemo<Variants>(
         () => ({
             hidden: { opacity: 0, x: isInRoom ? -10 : 0, y: isInRoom ? 0 : 8, pointerEvents: 'none' },

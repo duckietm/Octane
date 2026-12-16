@@ -98,15 +98,15 @@ export const WiredVariableOwnersPanel = (props: WiredVariableOwnersPanelProps) =
     })();
 
     const columns: WiredTableColumn[] = [
-        { id: 'type', title: typeHeader, className: 'w-[90px]', handheld: 'meta' },
-        { id: 'name', title: localizeWithFallback('wiredmenu.variable_management.col.name', 'Name'), className: 'w-[160px]', handheld: 'title' },
-        { id: 'creation_time', title: localizeWithFallback('wiredmenu.variable_management.col.creation_time', 'Creation time'), className: 'w-[150px]' },
+        { id: 'type', title: typeHeader, className: 'w-22.5', handheld: 'meta' },
+        { id: 'name', title: localizeWithFallback('wiredmenu.variable_management.col.name', 'Name'), className: 'w-40', handheld: 'title' },
+        { id: 'creation_time', title: localizeWithFallback('wiredmenu.variable_management.col.creation_time', 'Creation time'), className: 'w-37.5' },
         {
             id: 'last_update_time',
             title: localizeWithFallback('wiredmenu.variable_management.col.last_update_time', 'Last update time'),
-            className: 'w-[150px]'
+            className: 'w-37.5'
         },
-        { id: 'value', title: localizeWithFallback('wiredmenu.variable_management.col.value', 'Value'), className: 'w-[110px]' },
+        { id: 'value', title: localizeWithFallback('wiredmenu.variable_management.col.value', 'Value'), className: 'w-27.5' },
         { id: 'manage', title: localizeWithFallback('wiredmenu.variable_management.col.manage', 'Manage'), handheld: 'action' }
     ];
 

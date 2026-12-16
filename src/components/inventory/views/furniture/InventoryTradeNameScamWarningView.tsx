@@ -106,7 +106,7 @@ export const InventoryTradeNameScamWarningView: FC<{}> = () => {
                         )}
                     </p>
                     <div className="flex items-center gap-2 rounded bg-white p-1">
-                        <div className="h-[64px] w-[48px] shrink-0 overflow-hidden">
+                        <div className="h-16 w-12 shrink-0 overflow-hidden">
                             {warning.figure && <LayoutAvatarImageView direction={2} figure={warning.figure} headOnly />}
                         </div>
                         <div className="flex min-w-0 flex-1 flex-col">
