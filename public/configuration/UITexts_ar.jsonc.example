@@ -2668,10 +2668,10 @@
     // ------------------------------------------------------------------------
     // octane.inventory
     // ------------------------------------------------------------------------
-    "octane.infostand.position.move_up_left": "نقل إلى أعلى اليسار",
-    "octane.infostand.position.move_up_right": "نقل إلى أعلى اليمين",
     "octane.infostand.position.move_down_left": "نقل إلى أسفل اليسار",
     "octane.infostand.position.move_down_right": "نقل إلى أسفل اليمين",
+    "octane.infostand.position.move_up_left": "نقل إلى أعلى اليسار",
+    "octane.infostand.position.move_up_right": "نقل إلى أعلى اليمين",
     "octane.infostand.position.rotate_left": "تدوير لليسار",
     "octane.infostand.position.rotate_right": "تدوير لليمين",
     "octane.inventory.all_rarities": "كل درجات الندرة",

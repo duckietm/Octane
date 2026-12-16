@@ -2668,10 +2668,10 @@
     // ------------------------------------------------------------------------
     // octane.inventory
     // ------------------------------------------------------------------------
-    "octane.infostand.position.move_up_left": "Sposta in alto a sinistra",
-    "octane.infostand.position.move_up_right": "Sposta in alto a destra",
     "octane.infostand.position.move_down_left": "Sposta in basso a sinistra",
     "octane.infostand.position.move_down_right": "Sposta in basso a destra",
+    "octane.infostand.position.move_up_left": "Sposta in alto a sinistra",
+    "octane.infostand.position.move_up_right": "Sposta in alto a destra",
     "octane.infostand.position.rotate_left": "Ruota a sinistra",
     "octane.infostand.position.rotate_right": "Ruota a destra",
     "octane.inventory.all_rarities": "Tutte le rarità",

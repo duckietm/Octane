@@ -2668,10 +2668,10 @@
     // ------------------------------------------------------------------------
     // octane.inventory
     // ------------------------------------------------------------------------
-    "octane.infostand.position.move_up_left": "Sol üste taşı",
-    "octane.infostand.position.move_up_right": "Sağ üste taşı",
     "octane.infostand.position.move_down_left": "Sol alta taşı",
     "octane.infostand.position.move_down_right": "Sağ alta taşı",
+    "octane.infostand.position.move_up_left": "Sol üste taşı",
+    "octane.infostand.position.move_up_right": "Sağ üste taşı",
     "octane.infostand.position.rotate_left": "Sola döndür",
     "octane.infostand.position.rotate_right": "Sağa döndür",
     "octane.inventory.all_rarities": "Tüm nadirlikler",
