@@ -257,7 +257,7 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                                             >
                                                 {count > 0 && groupItem === item && (
                                                     <Button
-                                                        className="bottom-1 inset-e-1 z-[5] min-h-0 text-[8px] px-[2px] py-[1px]"
+                                                        className="bottom-1 inset-e-1 z-5 min-h-0 text-[8px] px-0.5 py-px"
                                                         position="absolute"
                                                         variant="success"
                                                         onClick={(event) => attemptItemOffer(1)}
@@ -273,7 +273,7 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                                 <Grid overflow="hidden">
                                     <Column overflow="hidden" size={6}>
                                         <NumberInput
-                                            className="w-[49px] min-h-[calc(1.5em+ .5rem+2px)] px-[.5rem] py-[.25rem] rounded-[.2rem] form-control-sm"
+                                            className="w-12.25 min-h-[calc(1.5em+ .5rem+2px)] px-2 py-1 rounded-[.2rem] form-control-sm"
                                             disabled={!groupItem}
                                             placeholder={LocalizeText('catalog.bundlewidget.spinner.select.amount')}
                                             value={quantity}
@@ -324,7 +324,7 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                                             >
                                                 {ownGroupItem === item && (
                                                     <Button
-                                                        className="bottom-1 inset-s-1 z-[5] min-h-0 text-[8px] px-[2px] py-[1px]"
+                                                        className="bottom-1 inset-s-1 z-5 min-h-0 text-[8px] px-0.5 py-px"
                                                         position="absolute"
                                                         variant="danger"
                                                         onClick={(event) => removeItem(item)}
@@ -372,7 +372,7 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                         </Grid>
                         {creditWarning && (
                             <div
-                                className="octane-trade-credit-warning mb-1 rounded border border-[#fc9228] bg-[#fc9228] px-[5px] py-[5px] text-xs text-black"
+                                className="octane-trade-credit-warning mb-1 rounded border border-[#fc9228] bg-[#fc9228] px-1.25 py-1.25 text-xs text-black"
                                 role="status"
                             >
                                 {creditWarning}

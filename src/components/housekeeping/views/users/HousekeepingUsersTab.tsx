@@ -168,7 +168,7 @@ export const HousekeepingUsersTab: FC = () => {
                         </HousekeepingButton>
                     </div>
                     {showSuggestionPanel && (
-                        <div className="octane-hk-popover absolute left-0 right-0 top-full z-30 mt-1 max-h-[200px] overflow-y-auto rounded border border-zinc-200 bg-white shadow-lg">
+                        <div className="octane-hk-popover absolute left-0 right-0 top-full z-30 mt-1 max-h-50 overflow-y-auto rounded border border-zinc-200 bg-white shadow-lg">
                             {userSuggestions.length > 0
                                 ? userSuggestions.map((entry) => {
                                       const isChecked = selectedUserIds.includes(entry.id);
