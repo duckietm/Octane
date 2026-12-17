@@ -10,6 +10,7 @@ import {
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { cancelAreaSelecting, IsAnyRoomController, SendMessageComposer } from '../../../../api';
 import { useOctaneEvent } from '../../../events';
+import { useFurniRemovedEvent } from '../../engine';
 import { useRoom } from '../../useRoom';
 import { AreaHideSettings, buildAreaHideValues, canOpenAreaHide } from './useFurnitureAreaHideWidget.helpers';
 
@@ -135,6 +136,13 @@ const useFurnitureAreaHideWidgetState = () => {
         setIsOn(event.isOn);
     });
 
+    // A hider picked up while its window is open closes the window and its selection, as the other furni windows do.
+    useFurniRemovedEvent(objectId !== -1 && category !== -1, (event) => {
+        if (event.id !== objectId || event.category !== category) return;
+
+        onClose();
+    });
+
     // AIR updateAreaSelecting: the area selection is shown only while the area is not hidden.
     useEffect(() => {
         if (objectId === -1) return;
@@ -162,6 +170,10 @@ const useFurnitureAreaHideWidgetState = () => {
         }
 
         setSelectionActive(true);
+
+        // The selection belongs to the room engine, not to this window: left active when the room was left (or another
+        // hider opened), it made every furni of the next room see-through and blocked every other area picker.
+        return () => selection.deactivate();
     }, [objectId, isOn]);
 
     return {

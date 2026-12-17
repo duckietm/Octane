@@ -17,6 +17,7 @@ import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHoo
 import { CopyToClipboard, getRewardTrackResultText, localizeWithFallback, NotificationAlertType, NotificationBubbleType, SendMessageComposer } from '../../api';
 import FREE_CLAIM_ICON from '../../assets/images/reward-track/free-track.png';
 import PREMIUM_CLAIM_ICON from '../../assets/images/reward-track/premium-track.png';
+import { usePendingWatchdog } from '../collectibles/usePendingWatchdog';
 import { useMessageEvent } from '../events';
 import { useNotificationActions } from '../notification';
 
@@ -40,6 +41,11 @@ const useRewardTracksState = () => {
     const requestTracks = useCallback(() => SendMessageComposer(new GetRewardTracksMessageComposer()), []);
 
     const claimPrize = useCallback((trackId: string, rewardId: string) => SendMessageComposer(new ClaimRewardTrackPrizeMessageComposer(trackId, rewardId)), []);
+
+    // A purchase the server never answered (a reconnect, a dropped packet) left Buy and Cancel of its card disabled.
+    const clearPendingPurchase = useCallback(() => setPendingPurchase(null), []);
+
+    usePendingWatchdog(pendingPurchase !== null, clearPendingPurchase);
 
     const purchasePremium = useCallback((trackId: string) => {
         setPendingPurchase(trackId);

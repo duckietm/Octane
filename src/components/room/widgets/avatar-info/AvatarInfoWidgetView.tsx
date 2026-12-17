@@ -7,6 +7,7 @@ import {
     RoomEngineEvent,
     RoomEngineObjectEvent,
     RoomEnterEffect,
+    RoomObjectCategory,
     RoomSessionDanceEvent
 } from '@octane/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
@@ -18,7 +19,8 @@ import {
     GetConfigurationValue,
     IAvatarInfo,
     RoomWidgetUpdateRentableBotChatEvent,
-    RoomWidgetUpdateRentableBotTextSkillEvent
+    RoomWidgetUpdateRentableBotTextSkillEvent,
+    RoomWidgetUpdateRoomObjectEvent
 } from '../../../../api';
 import { Column, LayoutFurniIconImageView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
@@ -121,6 +123,16 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
     useUiEvent<RoomWidgetUpdateRentableBotTextSkillEvent>(RoomWidgetUpdateRentableBotTextSkillEvent.UPDATE_TEXT_SKILL, (event) =>
         setRentableBotTextSkillEvent(event)
     );
+
+    // A bot or pet that leaves the room (picked up, kicked) takes its name / motto / speech window and its rename
+    // window with it: the server ignored their save for a unit that is gone, and the window closed as if it had worked.
+    useUiEvent<RoomWidgetUpdateRoomObjectEvent>(RoomWidgetUpdateRoomObjectEvent.USER_REMOVED, (event) => {
+        if (event.category !== RoomObjectCategory.UNIT) return;
+
+        if (rentableBotChatEvent?.objectId === event.id) setRentableBotChatEvent(null);
+        if (rentableBotTextSkillEvent?.objectId === event.id) setRentableBotTextSkillEvent(null);
+        if (renamingPet?.roomIndex === event.id) setRenamingPet(null);
+    });
 
     useOctaneEvent<RoomEngineObjectEvent>(RoomEngineObjectEvent.REQUEST_PICKUP, (event) => pickupRoomObject(event.objectId, event.category));
 

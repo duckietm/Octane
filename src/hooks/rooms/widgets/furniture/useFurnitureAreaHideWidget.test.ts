@@ -11,6 +11,7 @@ import {
 } from '@octane/renderer';
 import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { RoomWidgetUpdateRoomObjectEvent, UI_EVENT_DISPATCHER } from '../../../../api';
 import { clearMockEventDispatcher, mockEventDispatcher } from '../../../../octane-renderer.mock';
 import { useFurnitureAreaHideWidget } from './useFurnitureAreaHideWidget';
 import { buildAreaHideValues, canOpenAreaHide, getAreaHideControlState } from './useFurnitureAreaHideWidget.helpers';
@@ -83,6 +84,49 @@ describe('useFurnitureAreaHideWidget (AIR AreaHideFurniWidget)', () => {
         selection.activate.mockClear();
         selection.deactivate.mockClear();
         selection.setHighlight.mockClear();
+    });
+
+    it('lets go of the room selection when the window goes away with the room', () => {
+        setUp(0);
+        const { unmount } = renderHook(() => useFurnitureAreaHideWidget());
+
+        open();
+        selection.deactivate.mockClear();
+        unmount();
+
+        expect(selection.deactivate).toHaveBeenCalledTimes(1);
+    });
+
+    it('shows the area of a second hider opened over the first', () => {
+        setUp(0);
+        renderHook(() => useFurnitureAreaHideWidget());
+
+        open();
+        selection.deactivate.mockClear();
+        selection.setHighlight.mockClear();
+        act(() => {
+            mockEventDispatcher.dispatchEvent({
+                type: RoomEngineTriggerWidgetEvent.REQUEST_AREA_HIDE,
+                roomId: 1,
+                objectId: OBJECT_ID + 1,
+                category: 10
+            } as never);
+        });
+
+        expect(selection.deactivate).toHaveBeenCalled();
+        expect(selection.setHighlight).toHaveBeenCalledWith(2, 3, 4, 5);
+    });
+
+    it('closes when its furni is picked up', () => {
+        setUp(0);
+        const { result } = renderHook(() => useFurnitureAreaHideWidget());
+
+        open();
+        act(() => {
+            UI_EVENT_DISPATCHER.dispatchEvent(new RoomWidgetUpdateRoomObjectEvent(RoomWidgetUpdateRoomObjectEvent.FURNI_REMOVED, OBJECT_ID, 10, 1));
+        });
+
+        expect(result.current.objectId).toBe(-1);
     });
 
     it('stays closed for a visitor without rights', () => {

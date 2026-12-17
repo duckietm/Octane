@@ -354,16 +354,18 @@ interface Native0InputProps {
     onChange: (value: string) => void;
     onFocus?: () => void;
     name?: string;
+    maxLength?: number;
 }
 
 /** `input` window with border=true: a 1px black outline, Volter text inside the 2px gutter, white background once active. */
-export const Native0Input: FC<Native0InputProps> = ({ x, y, width, height, value, active, onChange, onFocus, name }) => (
+export const Native0Input: FC<Native0InputProps> = ({ x, y, width, height, value, active, onChange, onFocus, name, maxLength }) => (
     <>
         {/* the white of the active field is drawn apart from its text: text on an opaque background is set with LCD subpixel fringes */}
         {active && <div className="native0-box native0-input-bg" style={rect(x + 1, y + 1, width - 2, height - 2)} />}
         <textarea
             className={`native0-input${active ? ' is-active' : ''}`}
             data-native-name={name}
+            maxLength={maxLength}
             spellCheck={false}
             style={rect(x, y, width, height)}
             value={value}

@@ -1,7 +1,7 @@
 import { DeleteItemMessageComposer } from '@octane/renderer';
 import { FC, useRef, useState } from 'react';
 import { FaCaretLeft, FaCaretRight } from 'react-icons/fa';
-import { FurnitureItem, LocalizeText, localizeWithFallback, ProductTypeEnum, SendMessageComposer } from '../../../../api';
+import { FurnitureItem, getDeletableAmount, LocalizeText, localizeWithFallback, ProductTypeEnum, SendMessageComposer } from '../../../../api';
 import { LayoutFurniImageView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { DeleteItemConfirmEvent } from '../../../../events';
@@ -71,7 +71,8 @@ export const InventoryFurnitureDeleteView: FC<{}> = (props) => {
 
     useUiEvent<DeleteItemConfirmEvent>(DeleteItemConfirmEvent.DELETE_ITEM_CONFIRM, (event) => {
         setItem(event.item);
-        setMaxAmount(event.amount);
+        // A stack over 1000 used to offer an amount the emulator refuses, while the window closed as if it was deleted.
+        setMaxAmount(getDeletableAmount(event.amount));
         setAmount(1);
     });
 

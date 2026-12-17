@@ -1,6 +1,7 @@
 import { BotSkillSaveComposer } from '@octane/renderer';
 import { FC, useState } from 'react';
 import { BotSkillsEnum, GetConfigurationValue, LocalizeText, OpenUrl, RoomWidgetUpdateRentableBotChatEvent, SendMessageComposer } from '../../../../api';
+import { botChatLength, clampBotChatDelay, getBotChatMaxLength } from '../../../../api/room/botChat';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Checkbox } from '../../../../common/Checkbox';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -26,8 +27,16 @@ export const AvatarInfoRentableBotChatView: FC<AvatarInfoRentableBotChatViewProp
 
     const formatChatString = (value: string) => value.replace(/;#;/g, ' ').replace(/\r\n|\r|\n/g, '\r');
 
+    // The emulator keeps one budget of characters over all lines and drops what is past it, so the bot only ever said
+    // the first lines; and it raised a delay under 7 seconds to 7.
+    const chatLength = botChatLength(formatChatString(newText));
+    const chatMaxLength = getBotChatMaxLength();
+    const chatTooLong = chatLength > chatMaxLength;
+
     const save = () => {
-        const delay = parseInt(chatDelay, 10) || 0;
+        if (chatTooLong) return;
+
+        const delay = clampBotChatDelay(parseInt(chatDelay, 10));
         const chatConfiguration = formatChatString(newText) + ';#;' + automaticChat + ';#;' + delay + ';#;' + mixSentences;
 
         SendMessageComposer(new BotSkillSaveComposer(chatEvent.botId, BotSkillsEnum.SETUP_CHAT, chatConfiguration));
@@ -53,6 +62,9 @@ export const AvatarInfoRentableBotChatView: FC<AvatarInfoRentableBotChatViewProp
                     value={newText}
                     onChange={(event) => setNewText(event.target.value)}
                 />
+                <div className="air-bot-skill-label" data-too-long={chatTooLong}>
+                    {chatLength} / {chatMaxLength}
+                </div>
                 <label className="air-bot-skill-row">
                     <span className="air-bot-skill-label">{LocalizeText('bot.skill.chatter.configuration.automatic.chat')}</span>
                     <Checkbox checked={automaticChat} className="air-bot-skill-checkbox" onCheckedChange={(nextChecked) => setAutomaticChat(nextChecked)} />
@@ -74,7 +86,13 @@ export const AvatarInfoRentableBotChatView: FC<AvatarInfoRentableBotChatViewProp
                 <BaseButton className="air-bot-skill-help-link" disabled={!helpUrl} type="button" onClick={() => OpenUrl(helpUrl)}>
                     {LocalizeText('bot.skill.chatter.configuration.help.link')}
                 </BaseButton>
-                <AvatarInfoBotSkillButtonsView cancelLabel={LocalizeText('cancel')} saveLabel={LocalizeText('save')} onCancel={onClose} onSave={save} />
+                <AvatarInfoBotSkillButtonsView
+                    cancelLabel={LocalizeText('cancel')}
+                    saveDisabled={chatTooLong}
+                    saveLabel={LocalizeText('save')}
+                    onCancel={onClose}
+                    onSave={save}
+                />
             </AvatarInfoBotSkillWindowView>
         </NativeTextTree>
     );

@@ -1,3 +1,4 @@
+import { GetPetNameMaxLength } from '../../../../../../api/settings/HotelSettings';
 export interface PetPaletteLike {
     breedId: number;
     paletteId: number;
@@ -46,7 +47,9 @@ export const derivePetPalettes = (
     return derived;
 };
 
-export const getPetNameMaxLength = (petType: number) => (isLegacyPetType(petType) ? 15 : 16);
+// The server takes the same length for every pet type (15 unless the hotel changed it); 16 for the newer types was
+// refused with "name too long".
+export const getPetNameMaxLength = () => GetPetNameMaxLength();
 
 export const filterPetPalettes = <TPalette extends PetPaletteLike>(petType: number, palettes: readonly TPalette[]) =>
     palettes.filter((palette) => palette.sellable && palette.type === petType);

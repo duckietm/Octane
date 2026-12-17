@@ -1,3 +1,6 @@
+import { onSessionReset } from '../../../api/octane/session/SessionLifecycle';
+import { WIRED_RESET_EVENT } from '../../../api/wired/WiredClipboard';
+
 /**
  * The picker's recent tab: per room and per variable target, the most recent selection first, at most 20 entries,
  * kept for the session only. Nothing is stored for room 0.
@@ -32,6 +35,12 @@ export const getWiredVariablePickerHistory = (roomId: number, target: string): s
 };
 
 export const clearWiredVariablePickerHistory = () => history.clear();
+
+// "For the session only": the next player signing in on the tab saw the last one's recent variables per room, and
+// `:wiredreset`, which drops everything else the client kept of the boxes, left them too.
+onSessionReset(clearWiredVariablePickerHistory);
+
+if (typeof window !== 'undefined') window.addEventListener(WIRED_RESET_EVENT, clearWiredVariablePickerHistory);
 
 /**
  * A selection only enters the history when the wired form is saved. Each mounted picker registers its finalizer here

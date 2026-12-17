@@ -9,13 +9,14 @@ import {
     RemoveLinkEventTracker,
     RoomObjectCategory
 } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback, NotificationAlertType, SendMessageComposer } from '../../../../api';
 import { Button, Column, LayoutCurrencyIcon, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { useMessageEvent, useNotificationActions, usePurse, useRoom } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsBAir.css';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { useFurniWindowLifetime } from '../../../../hooks/rooms/widgets/furniture/useFurniWindowLifetime';
 
 interface RentRequest {
     objectId: number;
@@ -38,6 +39,10 @@ export const FurniRentConfirmView: FC = () => {
     const { roomSession = null } = useRoom('roomSession');
     const { getCurrencyAmount = null } = usePurse('getCurrencyAmount');
     const { simpleAlert = null } = useNotificationActions();
+    // A rental that ends while the confirm is open takes its furni out of the room; the server then ignores the
+    // extension, so the window goes with the furni (and with the room).
+    const closeOffer = useCallback(() => setOffer(null), []);
+    useFurniWindowLifetime(offer?.objectId ?? -1, offer?.isWall ? RoomObjectCategory.WALL : RoomObjectCategory.FLOOR, closeOffer);
 
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {

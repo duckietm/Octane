@@ -39,6 +39,9 @@ export const resolveServerLength = (settings: HotelSettings | null, field: Serve
     return server > 0 ? server : configured;
 };
 
+/** The longest pet name the server takes (CheckPetNameEvent.PET_NAME_LENGTH_MAXIMUM, sent as petNameMaxLength). */
+export const GetPetNameMaxLength = (): number => resolveServerLength(GetHotelSettings(), 'petNameMaxLength', 15);
+
 /** The words after @ the server treats as mentions for one scope, else the hotel's configured ones. */
 export const resolveMentionAliases = (settings: HotelSettings | null, scope: keyof HotelSettings['mentionAliases'], configured: string[]): string[] => {
     const server = settings?.mentionAliases[scope] ?? [];

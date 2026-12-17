@@ -3,7 +3,15 @@
 import { RoomObjectCategory } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { AvatarInfoFurni, AvatarInfoPet, AvatarInfoRentableBot, AvatarInfoUser, IAvatarInfo } from '../../../../api';
+import {
+    AvatarInfoFurni,
+    AvatarInfoPet,
+    AvatarInfoRentableBot,
+    AvatarInfoUser,
+    IAvatarInfo,
+    RoomWidgetUpdateRentableBotTextSkillEvent,
+    RoomWidgetUpdateRoomObjectEvent
+} from '../../../../api';
 import { useHandheldStore } from '../../../../state/handheldStore';
 import { AvatarInfoWidgetView } from './AvatarInfoWidgetView';
 
@@ -89,6 +97,7 @@ const localize = (key: string, parameters: string[] = [], values: string[] = [])
 };
 
 const mocks = vi.hoisted(() => ({
+    uiHandlers: new Map<unknown, Map<string, (event: unknown) => void>>(),
     avatarInfo: null as unknown,
     handheld: true,
     canRequestFriend: true,
@@ -264,6 +273,8 @@ vi.mock('../../../../common', async (importOriginal) => {
     };
 });
 
+vi.mock('./AvatarInfoRentableBotTextSkillView', () => ({ AvatarInfoRentableBotTextSkillView: () => <div data-testid="bot-skill-window" /> }));
+
 vi.mock('./infostand/InfoStandBadgeSlotView', () => ({
     InfoStandBadgeSlotView: ({ badgeCode }: { badgeCode?: string }) => <div className="relative h-10.5 w-10.5">{badgeCode && <i className="ph-badge" />}</div>
 }));
@@ -318,7 +329,15 @@ vi.mock('../../../../hooks', () => ({
     useBackgroundTone: () => null,
     useInventoryBadges: () => ({ badgeCodes: [], activeBadgeCodes: [], requestBadges: vi.fn() }),
     useOctaneEvent: vi.fn(),
-    useUiEvent: vi.fn(),
+    useUiEvent: (type: unknown, handler: (event: unknown) => void) => {
+        // Keyed by the registering hook's source, so a child's handler for the same event does not replace the parent's.
+        const owner = new Error().stack?.split('\n')[2] ?? '';
+
+        for (const one of Array.isArray(type) ? type : [type]) {
+            if (!mocks.uiHandlers.has(one)) mocks.uiHandlers.set(one, new Map());
+            mocks.uiHandlers.get(one)?.set(owner, handler);
+        }
+    },
     useMessageEvent: (type: unknown, handler: (event: unknown) => void) => mocks.messageHandlers.set(type, handler)
 }));
 
@@ -432,6 +451,7 @@ beforeEach(() => {
     mocks.showInspect = false;
     mocks.staff = false;
     mocks.messageHandlers.clear();
+    mocks.uiHandlers.clear();
     setOrientation('portrait');
 });
 
@@ -440,6 +460,39 @@ afterEach(() => {
     view = null;
     vi.clearAllMocks();
     act(() => useHandheldStore.setState({ layout: { active: false, orientation: 'landscape' } }));
+});
+
+const fireUi = (type: string, event: unknown) => {
+    for (const handler of mocks.uiHandlers.get(type)?.values() ?? []) handler(event);
+};
+
+describe('bot and pet windows', () => {
+    it('close when their bot leaves the room', () => {
+        select(null);
+
+        act(() =>
+            fireUi(
+                RoomWidgetUpdateRentableBotTextSkillEvent.UPDATE_TEXT_SKILL,
+                new RoomWidgetUpdateRentableBotTextSkillEvent(4, RoomObjectCategory.UNIT, 77, 5, 'Bob')
+            )
+        );
+        expect(screen.queryByTestId('bot-skill-window')).not.toBeNull();
+
+        const removed = (id: number, category: number) =>
+            act(() =>
+                fireUi(
+                    RoomWidgetUpdateRoomObjectEvent.USER_REMOVED,
+                    new RoomWidgetUpdateRoomObjectEvent(RoomWidgetUpdateRoomObjectEvent.USER_REMOVED, id, category, 1)
+                )
+            );
+
+        removed(5, RoomObjectCategory.UNIT);
+        removed(4, RoomObjectCategory.FLOOR);
+        expect(screen.queryByTestId('bot-skill-window')).not.toBeNull();
+
+        removed(4, RoomObjectCategory.UNIT);
+        expect(screen.queryByTestId('bot-skill-window')).toBeNull();
+    });
 });
 
 describe('phone drawer: furni', () => {

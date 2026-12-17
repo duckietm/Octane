@@ -1,6 +1,7 @@
 import { AddSpamWallPostItMessageComposer, GetRoomEngine, RequestSpamWallPostItMessageEvent, RoomObjectCategory } from '@octane/renderer';
 import { useState } from 'react';
 import { SendMessageComposer } from '../../../../api';
+import { clampStickieText } from '../../../../api/room/stickieText';
 import { useMessageEvent } from '../../../events';
 import { useInventoryFurni } from '../../../inventory';
 
@@ -15,7 +16,8 @@ const useFurnitureSpamWallPostItWidgetState = () => {
     const { getWallItemById = null } = useInventoryFurni('getWallItemById');
 
     const onClose = () => {
-        SendMessageComposer(new AddSpamWallPostItMessageComposer(objectId, location, color, text));
+        // The server drops a note over its limit without a word, so the pole would stay empty.
+        SendMessageComposer(new AddSpamWallPostItMessageComposer(objectId, location, color, clampStickieText(text)));
 
         setObjectId(-1);
         setCategory(-1);

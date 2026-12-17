@@ -6,14 +6,14 @@ import {
     RoomObjectVariable,
     TeleportRelinkResultEvent
 } from '@octane/renderer';
-import { FC, useMemo, useState } from 'react';
+import { FC, useState } from 'react';
 import { listTeleportRelinkCandidates, localizeWithFallback, SendMessageComposer, TeleportRelinkObject } from '../../../../api';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import '../../../../css/room/FurniWindowsCAir.css';
-import { useMessageEvent, useTeleportRelinkWidget, useUserDataSnapshot } from '../../../../hooks';
+import { useFurniWindowLifetime, useMessageEvent, useTeleportRelinkWidget, useUserDataSnapshot } from '../../../../hooks';
 
 /** The floor furni of the active room in the form the candidate list reads. */
 const roomTeleportObjects = (): TeleportRelinkObject[] => {
@@ -39,10 +39,11 @@ export const FurnitureTeleportRelinkView: FC = () => {
     const [pendingId, setPendingId] = useState(-1);
     const [error, setError] = useState('');
 
-    const candidates = useMemo(
-        () => (sourceId === -1 ? [] : listTeleportRelinkCandidates(roomTeleportObjects(), userData?.userId ?? 0, sourceId)),
-        [sourceId, userData?.userId]
-    );
+    // Read from the room on every render: kept from the first render, it listed the teleports of the room the window
+    // was opened in (or none, before the next room's furni had loaded).
+    const candidates = sourceId === -1 ? [] : listTeleportRelinkCandidates(roomTeleportObjects(), userData?.userId ?? 0, sourceId);
+
+    useFurniWindowLifetime(sourceId, RoomObjectCategory.FLOOR, close);
 
     useMessageEvent<TeleportRelinkResultEvent>(TeleportRelinkResultEvent, (event) => {
         if (sourceId === -1 || pendingId === -1) return;

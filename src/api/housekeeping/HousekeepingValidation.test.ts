@@ -11,6 +11,7 @@ import {
     parseRoomTags,
     validateAmount,
     validateBanHours,
+    validateGrantQuantity,
     validatePositiveId,
     validateRank,
     validateReason,
@@ -140,5 +141,13 @@ describe('matchesDangerConfirmation', () => {
     it('refuses anything else, and an empty target', () => {
         expect(matchesDangerConfirmation('41', '411')).toBe(false);
         expect(matchesDangerConfirmation('', '')).toBe(false);
+    });
+});
+
+describe('validateGrantQuantity', () => {
+    it('stops at the 100 items the emulator grants per call', () => {
+        expect(validateGrantQuantity(100)).toBe(HousekeepingErrorKey.NONE);
+        expect(validateGrantQuantity(101)).toBe(HousekeepingErrorKey.AMOUNT_TOO_LARGE);
+        expect(validateGrantQuantity(0)).toBe(HousekeepingErrorKey.INVALID_AMOUNT);
     });
 });

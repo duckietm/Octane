@@ -392,7 +392,7 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
                             <span className="relative flex-1">
                                 <input
                                     disabled={controlsDisabled}
-                                    maxLength={getPetNameMaxLength(petIndex)}
+                                    maxLength={getPetNameMaxLength()}
                                     placeholder={LocalizeText('widgets.petpackage.name.title')}
                                     type="text"
                                     value={petName}

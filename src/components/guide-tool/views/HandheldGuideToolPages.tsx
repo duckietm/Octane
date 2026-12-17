@@ -1,5 +1,5 @@
 import { FC, KeyboardEvent, ReactNode, RefObject } from 'react';
-import { LocalizeText, localizeWithFallback, SanitizeHtml } from '../../../api';
+import { GUIDE_CHAT_MAX_LENGTH, LocalizeText, localizeWithFallback, SanitizeHtml } from '../../../api';
 import { LayoutAvatarImageView } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
 import { Checkbox } from '../../../common/Checkbox';
@@ -215,6 +215,7 @@ export const HandheldGuideOngoingPage: FC<HandheldGuideOngoingPageProps> = (prop
                         className="octane-handheld-page__input"
                         data-testid="guide-input"
                         enterKeyHint="send"
+                        maxLength={GUIDE_CHAT_MAX_LENGTH}
                         placeholder={placeholder}
                         type="text"
                         value={messageText}

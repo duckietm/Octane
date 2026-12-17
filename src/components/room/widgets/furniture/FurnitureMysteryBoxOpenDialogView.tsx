@@ -36,14 +36,19 @@ export const FurnitureMysteryBoxOpenDialogView: FC<FurnitureMysteryBoxOpenDialog
     const [prizeData, setPrizeData] = useState<PrizeData>(undefined);
     const isHandheld = useIsHandheld();
     const { userId: sessionUserId } = useUserDataSnapshot();
+    // The owner of the box being opened, kept from the moment the wait starts: clicking another furni meanwhile
+    // changed the prop, and the cancel then went out for that furni's owner, leaving the real waiting open.
+    const [waitOwnerId, setWaitOwnerId] = useState(-1);
+    const boxOwnerId = mode === ViewMode.HIDDEN ? ownerId : waitOwnerId;
 
     const close = () => {
-        if (mode === ViewMode.WAITING) SendMessageComposer(new MysteryBoxWaitingCanceledMessageComposer(ownerId));
+        if (mode === ViewMode.WAITING) SendMessageComposer(new MysteryBoxWaitingCanceledMessageComposer(boxOwnerId));
         setMode(ViewMode.HIDDEN);
         setPrizeData(undefined);
     };
 
     useMessageEvent<ShowMysteryBoxWaitMessageEvent>(ShowMysteryBoxWaitMessageEvent, (event) => {
+        if (mode === ViewMode.HIDDEN) setWaitOwnerId(ownerId);
         setMode(ViewMode.WAITING);
     });
 
@@ -58,7 +63,7 @@ export const FurnitureMysteryBoxOpenDialogView: FC<FurnitureMysteryBoxOpenDialog
         setMode(ViewMode.PRIZE);
     });
 
-    const isOwner = sessionUserId === ownerId;
+    const isOwner = sessionUserId === boxOwnerId;
 
     if (mode === ViewMode.HIDDEN) return null;
 

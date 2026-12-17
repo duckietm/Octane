@@ -6,7 +6,7 @@ import {
     GuideSessionResolvedMessageComposer
 } from '@octane/renderer';
 import { FC, KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react';
-import { GuideToolMessageGroup, LocalizeText, SendMessageComposer, TryVisitRoom } from '../../../api';
+import { canSendGuideChat, GUIDE_CHAT_MAX_LENGTH, GuideToolMessageGroup, LocalizeText, SendMessageComposer, TryVisitRoom } from '../../../api';
 import { Button, Column, Flex, LayoutAvatarImageView, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useGuideSessionTyping, useMessageEvent, useUserDataSnapshot } from '../../../hooks';
@@ -30,6 +30,7 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
     const { isGuide = false, userId = 0, userName = null, userFigure = null, isTyping = false, messageGroups = [], onReport = null } = props;
 
     const [messageText, setMessageText] = useState<string>('');
+    const lastSentAtRef = useRef<number | null>(null);
     const isHandheld = useIsHandheld();
     const { userId: ownUserId, userName: ownUserName, figure: ownFigure } = useUserDataSnapshot();
     const { restart: restartTyping } = useGuideSessionTyping(messageText.length);
@@ -59,6 +60,12 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
     const sendMessage = useCallback(() => {
         if (!messageText || !messageText.length) return;
 
+        // The server drops a line sent within half a second of the last one; it stays in the field to send again.
+        const now = Date.now();
+
+        if (!canSendGuideChat(lastSentAtRef.current, now)) return;
+
+        lastSentAtRef.current = now;
         SendMessageComposer(new GuideSessionMessageMessageComposer(messageText));
         setMessageText('');
         restartTyping();
@@ -182,6 +189,7 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
                     <div className="flex gap-1">
                         <OctaneInput
                             placeholder={LocalizeText('guide.help.request.guide.ongoing.input.empty', ['name'], [userName])}
+                            maxLength={GUIDE_CHAT_MAX_LENGTH}
                             type="text"
                             value={messageText}
                             onChange={(event) => setMessageText(event.target.value)}

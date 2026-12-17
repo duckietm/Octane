@@ -1,13 +1,13 @@
-import { IRoomUserData, PetTrainingMessageParser, PetTrainingPanelMessageEvent } from '@octane/renderer';
+import { IRoomUserData, PetTrainingMessageParser, PetTrainingPanelMessageEvent, RoomObjectCategory } from '@octane/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
-import { LocalizeText } from '../../../../api';
+import { LocalizeText, RoomWidgetUpdateRoomObjectEvent } from '../../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { LayoutPetImageView } from '../../../../common';
 import { DraggableWindow } from '../../../../common/draggable-window';
 import { HandheldDrawerAction, HandheldInfoDrawer } from '../../../../common/handheld/HandheldInfoDrawer';
 import { NativeText } from '../../../../common/native-text/NativeText';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-import { useMessageEvent, useRoom, useSessionInfo } from '../../../../hooks';
+import { useMessageEvent, useRoom, useSessionInfo, useUiEvent } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { Native3Button, Native3Frame } from '../../../mod-tools/native/NativeWindow3';
 
@@ -49,6 +49,14 @@ export const AvatarInfoPetTrainingPanelView: FC<{ /** Phone layout: back to the 
 
         setPetData(roomPetData);
         setPetTrainInformation(parser);
+    });
+
+    // The pet left the room: its commands would only be said as plain chat to nobody.
+    useUiEvent<RoomWidgetUpdateRoomObjectEvent>(RoomWidgetUpdateRoomObjectEvent.USER_REMOVED, (event) => {
+        if (!petData || event.category !== RoomObjectCategory.UNIT || event.id !== petData.roomIndex) return;
+
+        setPetData(null);
+        setPetTrainInformation(null);
     });
 
     useEffect(

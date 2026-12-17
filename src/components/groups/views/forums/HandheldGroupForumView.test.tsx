@@ -73,6 +73,9 @@ vi.mock('../../../../api', () => ({
     ReportType: { THREAD: 'thread', MESSAGE: 'message' },
     SendMessageComposer: (composer: { name: string; args: unknown[] }) => mocks.sent.push({ name: composer.name, args: composer.args })
 }));
+vi.mock('../../../../api/octane/SendMessageComposer', () => ({
+    SendMessageComposer: (composer: { name: string; args: unknown[] }) => mocks.sent.push({ name: composer.name, args: composer.args })
+}));
 vi.mock('../../../../api/utils/LocalizeText', () => ({ LocalizeText: (key: string) => key }));
 
 vi.mock('../../../../hooks', async () => {
@@ -138,6 +141,7 @@ vi.mock('../GroupNativeLayout', () => ({
 }));
 
 import * as renderer from '@octane/renderer';
+import { forumReadMarkers } from '../../../../api/groups/forumReadMarkers';
 import { GroupForumView } from './GroupForumView';
 import { handheldForumPanes } from './HandheldGroupForumView';
 
@@ -261,6 +265,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+    forumReadMarkers.reset();
     cleanup();
     vi.restoreAllMocks();
     act(() => useHandheldStore.setState({ layout: DESKTOP_LAYOUT }));

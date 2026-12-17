@@ -13,12 +13,11 @@ import {
     ILinkEventTracker,
     RemoveLinkEventTracker,
     UnreadForumsCountMessageEvent,
-    UpdateForumReadMarkerEntry,
-    UpdateForumReadMarkerMessageComposer,
     UpdateThreadMessageEvent
 } from '@octane/renderer';
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { GetConfigurationValue, GetGroupInformation, LocalizeText, SendMessageComposer } from '../../../../api';
+import { forumReadMarkers } from '../../../../api/groups/forumReadMarkers';
 import listActive from '../../../../assets/images/groups/native/forum_forum_list0.png';
 import listViewed from '../../../../assets/images/groups/native/forum_forum_list1.png';
 import listMine from '../../../../assets/images/groups/native/forum_forum_list2.png';
@@ -169,11 +168,12 @@ export const GroupForumView: FC<{}> = () => {
         const seen = seenMessageId.current;
 
         if (data && (force || seen > data.lastReadMessageId)) {
-            const entry = force
-                ? new UpdateForumReadMarkerEntry(data.groupId, Math.max(data.totalMessages, seen), seen === 0)
-                : new UpdateForumReadMarkerEntry(data.groupId, seen, false);
-
-            SendMessageComposer(new UpdateForumReadMarkerMessageComposer(entry));
+            // Through the queue: a marker sent within 2 seconds of the last one was dropped by the emulator.
+            forumReadMarkers.push(
+                force
+                    ? { groupId: data.groupId, messageId: Math.max(data.totalMessages, seen), read: seen === 0 }
+                    : { groupId: data.groupId, messageId: seen, read: false }
+            );
         }
 
         seenMessageId.current = 0;
@@ -359,10 +359,10 @@ export const GroupForumView: FC<{}> = () => {
     const markForumsAsRead = useCallback(() => {
         const entries = (forumsListRef.current?.forums ?? [])
             .filter((forum) => forum.unreadMessages > 0)
-            .map((forum) => new UpdateForumReadMarkerEntry(forum.groupId, forum.totalMessages, true));
+            .map((forum) => ({ groupId: forum.groupId, messageId: forum.totalMessages, read: true }));
 
         if (entries.length) {
-            SendMessageComposer(new UpdateForumReadMarkerMessageComposer(...entries));
+            forumReadMarkers.push(...entries);
             setUnreadForumsCount(0);
         }
 

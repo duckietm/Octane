@@ -33,6 +33,18 @@ export const validatePositiveId = (raw: number, kind: 'user' | 'room'): Housekee
     return HousekeepingErrorKey.NONE;
 };
 
+/** The emulator grants at most this many of an item per call and quietly gives fewer (HousekeepingGrantItemEvent). */
+export const HK_MAX_GRANT_ITEM_QUANTITY = 100;
+
+export const validateGrantQuantity = (raw: number): HousekeepingErrorKey => {
+    const amount = validateAmount(raw);
+
+    if (amount !== HousekeepingErrorKey.NONE) return amount;
+    if (raw > HK_MAX_GRANT_ITEM_QUANTITY) return HousekeepingErrorKey.AMOUNT_TOO_LARGE;
+
+    return HousekeepingErrorKey.NONE;
+};
+
 export const validateAmount = (raw: number): HousekeepingErrorKey => {
     if (!Number.isFinite(raw) || !Number.isInteger(raw) || raw <= 0) return HousekeepingErrorKey.INVALID_AMOUNT;
     if (raw > HK_MAX_GIVE_AMOUNT) return HousekeepingErrorKey.AMOUNT_TOO_LARGE;

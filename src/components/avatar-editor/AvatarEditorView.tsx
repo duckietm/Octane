@@ -5,10 +5,11 @@ import {
     GetSessionDataManager,
     ILinkEventTracker,
     RemoveLinkEventTracker,
+    RoomObjectCategory,
     SetClothingChangeDataMessageComposer,
     UserFigureComposer
 } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { FaDice, FaRedo, FaTrash } from 'react-icons/fa';
 import { AVATAR_EDITOR_EFFECTS_TAB, AvatarEditorAction, GetConfigurationValue, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../api';
 import mainEffectsSrc from '../../assets/images/avatareditor/air/main-effects.png';
@@ -30,6 +31,7 @@ import { ToggleButton } from '../../common/ToggleButton';
 import { Hint } from '../../common/Tooltip';
 import { useAvatarEditor, useAvatarEffects, useHotLooks, useNftWardrobe, useUserDataSnapshot } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { useFurniWindowLifetime } from '../../hooks/rooms/widgets/furniture/useFurniWindowLifetime';
 import { AvatarEditorEffectsView } from './AvatarEditorEffectsView';
 import { AvatarEditorFigurePreviewView } from './AvatarEditorFigurePreviewView';
 import { AvatarEditorHotLooksView } from './AvatarEditorHotLooksView';
@@ -115,6 +117,16 @@ export const AvatarEditorView: FC<{}> = (props) => {
         'getFigureString',
         'getValidFigureString'
     );
+
+    // A football gate's look is saved onto that gate: picked up, or the room left, the editor would save it onto a gate
+    // that is gone (or a new furni that took its id), so it closes with it.
+    const closeGateRef = useRef<(() => void) | null>(null);
+    closeGateRef.current = () => {
+        setClothingChangeData?.(null);
+        setIsVisible(false);
+    };
+    const closeGate = useCallback(() => closeGateRef.current?.(), []);
+    useFurniWindowLifetime(clothingChangeData?.objectId ?? -1, RoomObjectCategory.FLOOR, closeGate);
 
     const isPetsOpen = activeModelKey === AvatarEditorFigureCategory.PETS;
     const isNftOpen = activeModelKey === AvatarEditorFigureCategory.NFT;

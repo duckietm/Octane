@@ -1,7 +1,9 @@
 /* @vitest-environment jsdom */
 
+import { RoomObjectCategory } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { RoomWidgetUpdateRoomObjectEvent, UI_EVENT_DISPATCHER } from '../../api';
 import { DESKTOP_LAYOUT } from '../../api/handheld/handheldLayout';
 import { useHandheldStore } from '../../state/handheldStore';
 
@@ -346,5 +348,27 @@ describe('AvatarEditorView on the desktop', () => {
         expect(document.querySelector('.octane-avatar-editor-preview-shell .figure-preview-container')).not.toBeNull();
         expect(document.querySelector('.octane-avatar-editor-secondary-actions')).not.toBeNull();
         expect(document.querySelector('.octane-avatar-editor-save')).not.toBeNull();
+    });
+});
+
+describe('AvatarEditorView for a football gate', () => {
+    const removed = (id: number, category: number) =>
+        act(() => {
+            UI_EVENT_DISPATCHER.dispatchEvent(new RoomWidgetUpdateRoomObjectEvent(RoomWidgetUpdateRoomObjectEvent.FURNI_REMOVED, id, category, 1));
+        });
+
+    it('closes when its gate is picked up, so the look is never saved onto a gate that is gone', () => {
+        open({ clothingChangeData: { objectId: 7, gender: 'M' } });
+        const setClothingChangeData = mocks.editor?.setClothingChangeData;
+        // Opening through the plain link clears the gate in the real store; the mock keeps it.
+        setClothingChangeData.mockClear();
+
+        removed(8, RoomObjectCategory.FLOOR);
+        removed(7, RoomObjectCategory.WALL);
+        expect(setClothingChangeData).not.toHaveBeenCalled();
+
+        removed(7, RoomObjectCategory.FLOOR);
+        expect(setClothingChangeData).toHaveBeenCalledWith(null);
+        expect(document.querySelector('.octane-handheld-looks')).toBeNull();
     });
 });

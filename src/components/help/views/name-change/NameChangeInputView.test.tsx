@@ -17,7 +17,8 @@ vi.mock('../../../../hooks', () => ({ useMessageEvent: (type: unknown, handler: 
 vi.mock('../../../../hooks/handheld/useHandheldLayout', () => ({ useIsHandheld: () => false }));
 vi.mock('./NameChangePreviewView', () => ({ NameChangePreviewView: () => null }));
 
-const answer = (resultCode: number) => act(() => handlers.get(CheckUserNameResultMessageEvent)({ getParser: () => ({ resultCode, nameSuggestions: [] }) }));
+const answer = (resultCode: number, name = '') =>
+    act(() => handlers.get(CheckUserNameResultMessageEvent)({ getParser: () => ({ resultCode, name, nameSuggestions: [] }) }));
 
 describe('NameChangeInputView check answers', () => {
     afterEach(cleanup);
@@ -38,5 +39,23 @@ describe('NameChangeInputView check answers', () => {
         answer(0);
 
         expect(screen.getByText('help.tutorial.name.available')).toBeTruthy();
+    });
+
+    it('matches a late answer to the name it is for', () => {
+        render(<NameChangeInputView onAction={vi.fn()} />);
+        const field = screen.getByRole('textbox');
+
+        fireEvent.change(field, { target: { value: 'abc' } });
+        fireEvent.click(screen.getByText('tutorial.name_change.check'));
+        fireEvent.change(field, { target: { value: 'abcd' } });
+        fireEvent.click(screen.getByText('tutorial.name_change.check'));
+
+        // The answer for "abc" lands after "abcd" was sent: it said free, while "abcd" is taken.
+        answer(0, 'abc');
+        expect(screen.queryByText('help.tutorial.name.available')).toBeNull();
+
+        answer(5, 'abcd');
+        expect(screen.queryByText('help.tutorial.name.available')).toBeNull();
+        expect(screen.getByText('tutorial.name_change.pick').closest('button')).toBeDisabled();
     });
 });

@@ -3,6 +3,7 @@ import {
     IWiredLinkConnection,
     IWiredLinkNetwork,
     RoomEngineEvent,
+    RoomId,
     RoomSessionEvent,
     WiredLinkConfigurationEvent,
     WiredLinkConnectionsEvent,
@@ -236,5 +237,8 @@ export const useWiredLinkEvents = () => {
     });
 
     useOctaneEvent<RoomSessionEvent>([RoomSessionEvent.STARTED, RoomSessionEvent.ENDED], () => useWiredLinkStore.getState().closeWiredLink());
-    useOctaneEvent<RoomEngineEvent>(RoomEngineEvent.DISPOSED, () => useWiredLinkStore.getState().closeWiredLink());
+    // The shop and inventory previews are rooms of their own: closing one used to close the window.
+    useOctaneEvent<RoomEngineEvent>(RoomEngineEvent.DISPOSED, (event) => {
+        if (!RoomId.isRoomPreviewerId(event.roomId)) useWiredLinkStore.getState().closeWiredLink();
+    });
 };

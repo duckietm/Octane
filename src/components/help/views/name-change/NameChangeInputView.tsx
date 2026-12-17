@@ -54,11 +54,16 @@ export const NameChangeInputView: FC<NameChangeLayoutViewProps> = (props) => {
     useMessageEvent<CheckUserNameResultMessageEvent>(CheckUserNameResultMessageEvent, (event) => {
         if (checkedNameRef.current === null) return;
 
-        setIsChecking(false);
-
         const parser = event.getParser();
 
         if (!parser) return;
+
+        // The server names the name it checked: the answer to an earlier check (sent before the text was changed and
+        // checked again) used to enable Pick for the newer name.
+        if (parser.name && parser.name !== checkedNameRef.current) return;
+
+        setIsChecking(false);
+        setCanProceed(parser.resultCode === AVAILABLE);
 
         switch (parser.resultCode) {
             case AVAILABLE:

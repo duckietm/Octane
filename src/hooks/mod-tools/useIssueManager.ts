@@ -13,6 +13,7 @@ import { localizeWithFallback, PlaySound, SendMessageComposer, SoundNames } from
 import { useMessageEvent } from '../events';
 import {
     bundlesFor,
+    forgetPendingPicks,
     ISSUE_STATE_OPEN,
     IssueManagerContext,
     onIssueDeleted,
@@ -96,6 +97,8 @@ export const useIssueManager = (): IssueManagerContext => {
         if (!parser) return;
 
         let heldByOthers = false;
+
+        forgetPendingPicks((parser.issues ?? []).map((issue) => issue.issueId));
 
         for (const issue of parser.issues ?? []) {
             if (issue.pickerUserId !== -1 && issue.pickerUserId !== context.userId) heldByOthers = true;

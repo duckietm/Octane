@@ -24,7 +24,7 @@ import {
 } from '../../../../api';
 import { Button, LayoutColorSwatchView, LayoutFurniImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { Select } from '../../../../common/Select';
-import { useFurnitureRecolorWidget } from '../../../../hooks';
+import { useFurnitureRecolorWidget, useFurniWindowLifetime } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsCAir.css';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -53,6 +53,8 @@ export const FurnitureRecolorView: FC = () => {
     const [selected, setSelected] = useState(NO_RECOLOR);
     const [scope, setScope] = useState(RECOLOR_SCOPE_THIS);
     const isHandheld = useIsHandheld();
+
+    useFurniWindowLifetime(objectId, RoomObjectCategory.FLOOR, close);
 
     useEffect(() => {
         setSelected(NO_RECOLOR);

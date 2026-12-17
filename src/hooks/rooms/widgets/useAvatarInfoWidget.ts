@@ -391,6 +391,10 @@ const useAvatarInfoWidgetState = () => {
             index = productBubbles.findIndex((bubble) => bubble.id === event.id);
 
             if (index > -1) setProductBubbles((prevValue) => prevValue.filter((bubble) => bubble.id !== event.id));
+
+            // The confirm names the pet by its room index: once the pet is gone, Use would go to a pet that left and
+            // the preview click would select whoever gets that index next.
+            if (confirmingProduct && confirmingProduct.id === event.id) setConfirmingProduct(null);
         } else if (event.category === RoomObjectCategory.FLOOR) {
             // The bubbles name the product furni in requestRoomObjectId: comparing their id never matched, so the
             // bubbles and the confirm stayed after the shampoo or the food was picked up.

@@ -5,7 +5,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
     messageHandlers: new Map<unknown, (event: unknown) => void>(),
-    sendMessage: vi.fn()
+    sendMessage: vi.fn(),
+    simpleAlert: vi.fn()
 }));
 
 vi.mock('@octane/renderer', () => ({
@@ -24,7 +25,11 @@ vi.mock('@octane/renderer', () => ({
     RoomWidgetEnum: { CRAFTING: 'crafting' }
 }));
 
-vi.mock('../../../../api', () => ({ LocalizeText: (key: string) => key, SendMessageComposer: mocks.sendMessage }));
+vi.mock('../../../../api', () => ({
+    LocalizeText: (key: string) => key,
+    localizeWithFallback: (_key: string, fallback: string) => fallback,
+    SendMessageComposer: mocks.sendMessage
+}));
 
 vi.mock('../../../events', () => ({
     useMessageEvent: (type: unknown, handler: (event: unknown) => void) => mocks.messageHandlers.set(type, handler),
@@ -32,9 +37,9 @@ vi.mock('../../../events', () => ({
 }));
 
 vi.mock('../../../inventory', () => ({ useInventoryFurni: () => ({}) }));
-vi.mock('./../../../notification', () => ({ useNotificationActions: () => ({}) }));
+vi.mock('./../../../notification', () => ({ useNotificationActions: () => ({ simpleAlert: mocks.simpleAlert }) }));
 
-import { CraftingRecipeEvent } from '@octane/renderer';
+import { CraftingRecipeEvent, LimitedEditionSoldOutEvent } from '@octane/renderer';
 import { useFurnitureCraftingWidget } from './useFurnitureCraftingWidget';
 
 const answer = (ingredients: unknown[]) => act(() => mocks.messageHandlers.get(CraftingRecipeEvent)?.({ getParser: () => ({ ingredients }) }));
@@ -43,6 +48,7 @@ describe('useFurnitureCraftingWidget', () => {
     beforeEach(() => {
         mocks.messageHandlers.clear();
         mocks.sendMessage.mockClear();
+        mocks.simpleAlert.mockClear();
     });
 
     it('files each recipe answer under the recipe it was asked for', () => {
@@ -61,6 +67,27 @@ describe('useFurnitureCraftingWidget', () => {
 
         act(() => result.current.selectRecipe(throne));
         expect(result.current.requiredIngredients).toEqual(['wood x2']);
+    });
+
+    it('a sold-out answer takes its request off the queue', () => {
+        const { result } = renderHook(() => useFurnitureCraftingWidget());
+        const rare = { name: 'rare', localizedName: 'Rare', iconUrl: '' };
+        const chair = { name: 'chair', localizedName: 'Chair', iconUrl: '' };
+
+        act(() => result.current.selectRecipe(rare));
+        act(() => result.current.selectRecipe(chair));
+        act(() => mocks.messageHandlers.get(LimitedEditionSoldOutEvent)?.({}));
+        answer(['stone x1']);
+
+        expect(result.current.requiredIngredients).toEqual(['stone x1']);
+        expect(mocks.simpleAlert).toHaveBeenCalledTimes(1);
+    });
+
+    it('a sold-out packet nothing in the widget asked for stays silent', () => {
+        renderHook(() => useFurnitureCraftingWidget());
+
+        act(() => mocks.messageHandlers.get(LimitedEditionSoldOutEvent)?.({}));
+        expect(mocks.simpleAlert).not.toHaveBeenCalled();
     });
 
     it('ignores an answer nothing asked for', () => {

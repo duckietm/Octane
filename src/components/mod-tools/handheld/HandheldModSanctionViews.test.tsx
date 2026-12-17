@@ -39,6 +39,12 @@ const page = (title: string, sanctionIndex: number, onSanction = vi.fn()) => (
 describe('HandheldModActionView', () => {
     afterEach(cleanup);
 
+    it('takes no longer a message than the server accepts, so a sanction is not dropped', () => {
+        const { getByTestId } = render(page('Action for anna', 1));
+
+        expect(getByTestId('mod-action-text').getAttribute('maxLength')).toBe('1000');
+    });
+
     it('gives each mod action page its own radio group', () => {
         const { container } = render(
             <div className="draggable-window">

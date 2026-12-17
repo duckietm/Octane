@@ -1,5 +1,6 @@
 import { FC, ReactNode } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../../../api';
+import { MANNEQUIN_NAME_MAX_LENGTH } from '../../../../../api/room/mannequinName';
 import exchangeImage from '../../../../../assets/images/room-widgets/exchange-credit/exchange-credit-image.png';
 import coinImage from '../../../../../assets/images/room-widgets/rentablespace-widget/coin.png';
 import habboClubImage from '../../../../../assets/images/room-widgets/rentablespace-widget/habboclub.png';
@@ -186,6 +187,7 @@ export const HandheldMannequinView: FC<HandheldMannequinViewProps> = ({
                     <span className="octane-handheld-fw-card__label">{localizeWithFallback('octane.handheld.furni_widgets.mannequin_name', 'Name')}</span>
                     <input
                         className="octane-handheld-fw-card__input"
+                        maxLength={MANNEQUIN_NAME_MAX_LENGTH}
                         type="text"
                         value={name ?? ''}
                         onBlur={onSaveName}

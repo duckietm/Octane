@@ -60,6 +60,8 @@ vi.mock('@octane/renderer', async (importOriginal) => {
     };
 });
 
+import { RoomObjectCategory } from '@octane/renderer';
+import { RoomWidgetUpdateRoomObjectEvent, UI_EVENT_DISPATCHER } from '../../../../api';
 import { DESKTOP_LAYOUT } from '../../../../api/handheld/handheldLayout';
 import { useHandheldStore } from '../../../../state/handheldStore';
 import { MonsterPlantBreedingView } from './MonsterPlantBreedingView';
@@ -81,6 +83,27 @@ afterEach(() => {
     cleanup();
     h.handlers.clear();
     act(() => useHandheldStore.setState({ layout: DESKTOP_LAYOUT }));
+});
+
+describe('breeding dialog lifetime', () => {
+    it('closes when the nest leaves the room, as it does once the other owner bred', () => {
+        render(<PetBreedingView />);
+        fire('confirm', request);
+
+        act(() => {
+            UI_EVENT_DISPATCHER.dispatchEvent(
+                new RoomWidgetUpdateRoomObjectEvent(RoomWidgetUpdateRoomObjectEvent.FURNI_REMOVED, 5, RoomObjectCategory.FLOOR, 1)
+            );
+        });
+        expect(document.querySelector('.octane-pet-breeding')).not.toBeNull();
+
+        act(() => {
+            UI_EVENT_DISPATCHER.dispatchEvent(
+                new RoomWidgetUpdateRoomObjectEvent(RoomWidgetUpdateRoomObjectEvent.FURNI_REMOVED, 4, RoomObjectCategory.FLOOR, 1)
+            );
+        });
+        expect(document.querySelector('.octane-pet-breeding')).toBeNull();
+    });
 });
 
 describe('breeding on a phone', () => {

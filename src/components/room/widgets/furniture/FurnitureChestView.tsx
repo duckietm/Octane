@@ -19,7 +19,8 @@ import {
     FurnitureFloorUpdateEvent,
     FurnitureListComposer,
     FurnitureType,
-    IChestFurniStoredItem
+    IChestFurniStoredItem,
+    RoomObjectCategory
 } from '@octane/renderer';
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -68,6 +69,7 @@ import { Popover, PopoverContent } from '../../../../common/FloatingPopover';
 import { Select } from '../../../../common/Select';
 import { Hint } from '../../../../common/Tooltip';
 import { useActiveRoomSessionSnapshot, useMessageEvent, usePurse, useUserDataSnapshot } from '../../../../hooks';
+import { useFurniWindowLifetime } from '../../../../hooks/rooms/widgets/furniture/useFurniWindowLifetime';
 import { useWiredToolsState } from '../../../../hooks/wired-tools/useWiredToolsState';
 import { WiredChestTransactionLogView } from '../../../wired-tools/WiredChestTransactionLogView';
 import { ChestButton } from './ChestButton';
@@ -150,6 +152,9 @@ export const FurnitureChestView: FC = () => {
     const lockInfoButtonRef = useRef<HTMLButtonElement>(null);
     const [upgradeResult, setUpgradeResult] = useState('');
     const closeRef = useRef<(() => void) | null>(null);
+    // The chest picked up or deleted while open, or the room left: the window held a chest that is gone.
+    const closeFromLifetime = useCallback(() => closeRef.current?.(), []);
+    useFurniWindowLifetime(itemId, RoomObjectCategory.FLOOR, closeFromLifetime);
     /** null shows the saved capacity; a string is what the owner is typing. */
     const [capacityDraft, setCapacityDraft] = useState<string | null>(null);
     const [furniSearchDraft, setFurniSearchDraft] = useState('');

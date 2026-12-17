@@ -1,6 +1,7 @@
 import { GetRoomEngine, GetSessionDataManager, RoomEngineTriggerWidgetEvent, RoomObjectVariable } from '@octane/renderer';
 import { useState } from 'react';
 import { GetRoomSession, IsAnyRoomController, IsOwnerOfFurniture } from '../../../../api';
+import { clampStickieText } from '../../../../api/room/stickieText';
 import { useOctaneEvent } from '../../../events';
 import { useFurniRemovedEvent } from '../../engine';
 
@@ -29,7 +30,10 @@ const useFurnitureStickieWidgetState = () => {
         GetRoomEngine().modifyRoomObjectData(objectId, category, newColor, text);
     };
 
-    const updateText = (newText: string) => {
+    const updateText = (rawText: string) => {
+        // A note over the server's limit is refused (and logged as a scripter), so the shown text never saved.
+        const newText = clampStickieText(rawText);
+
         setText(newText);
 
         GetRoomEngine().modifyRoomObjectData(objectId, category, color, newText);

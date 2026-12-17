@@ -1,5 +1,6 @@
 import { CSSProperties, FC, ReactNode, useId, useState } from 'react';
 import { GroupBadgePart, IGroupCustomize, LocalizeText, localizeWithFallback } from '../../../../api';
+import { GROUP_DESCRIPTION_MAX_LENGTH, GROUP_NAME_MAX_LENGTH } from '../../../../api/groups/GroupIdentityLimits';
 import badgePartEmpty from '../../../../assets/images/groups/native/badge_part_empty.png';
 import creditIcon from '../../../../assets/images/groups/native/gcreate_icon_credit.png';
 import groupTypeIcon0 from '../../../../assets/images/groups/native/grouptype_icon_0.png';
@@ -93,7 +94,7 @@ export const HandheldGroupIdentityView: FC<HandheldGroupIdentityViewProps> = (pr
                     <input
                         className="octane-handheld-groups__input"
                         id={`${id}-name`}
-                        maxLength={29}
+                        maxLength={GROUP_NAME_MAX_LENGTH}
                         type="text"
                         value={name}
                         onChange={(event) => onName(event.target.value)}
@@ -107,7 +108,7 @@ export const HandheldGroupIdentityView: FC<HandheldGroupIdentityViewProps> = (pr
                     <textarea
                         className="octane-handheld-groups__input is-area"
                         id={`${id}-desc`}
-                        maxLength={254}
+                        maxLength={GROUP_DESCRIPTION_MAX_LENGTH}
                         value={description}
                         onChange={(event) => onDescription(event.target.value)}
                     />
