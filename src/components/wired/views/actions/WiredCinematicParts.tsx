@@ -166,12 +166,5 @@ export const CinematicMergedSource: FC<CinematicMergedSourceProps> = (props) => 
     );
 };
 
-/** Furni sources of a variable's holder: no picked furni (the picks belong to the box's main selection). */
-export const CINEMATIC_HOLDER_FURNI_SOURCES = [
-    { value: 0, label: 'wiredfurni.params.sources.furni.0' },
-    { value: 200, label: 'wiredfurni.params.sources.furni.200' },
-    { value: 201, label: 'wiredfurni.params.sources.furni.201' }
-];
-
 /** "Duration (ms)" and the other shared labels. */
 export const cinematicText = (key: string, fallback: string): string => localizeWithFallback(`wiredfurni.params.cinematic.${key}`, fallback);

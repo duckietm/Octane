@@ -30,7 +30,6 @@ export const CINEMATIC_CATEGORY = { FLOOR: 10, WALL: 20, UNIT: 100 } as const;
 
 /** The letterbox: black bars of 12 % of the height, top and bottom, sliding in and out over 350 ms. */
 export const CINEMATIC_LETTERBOX_RATIO = 0.12;
-export const CINEMATIC_LETTERBOX_MS = 350;
 
 export interface ICinematicOperation {
     readonly code: number;

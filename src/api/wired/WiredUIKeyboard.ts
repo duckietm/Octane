@@ -48,8 +48,6 @@ const WASD_ARROWS: ReadonlyMap<number, number> = new Map([
     [WIRED_UI_KEY.D, WIRED_UI_KEY.RIGHT]
 ]);
 
-export const isWiredUIArrowKey = (code: number): boolean => (ARROWS as readonly number[]).includes(code);
-
 export const isWiredUIWasdKey = (code: number): boolean => WASD_ARROWS.has(code);
 
 /** The arrow a W/A/S/D key stands for, or the code itself. */
