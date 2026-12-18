@@ -646,48 +646,215 @@ textarea.octane-group-native__input {
     display: block;
 }
 
-/* groups_info_window */
-.octane-group-info.octane-card-shell.octane-card-frame-3 {
-    box-sizing: border-box;
-    width: 363px !important;
-    min-width: 363px !important;
-    max-width: 363px !important;
-    height: 268px !important;
-    min-height: 268px !important;
-    max-height: 268px !important;
+/* The group information window: banner (badge, name, type, creator), description, buttons, tiles, footer. */
+.octane-group-info {
+    width: 430px;
+}
+
+.octane-group-info .octane-group-info__content {
     padding: 0 !important;
-    line-height: 1;
+    background: #eeeee7 !important;
+}
+
+.octane-group-info-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.octane-group-info-card__banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 104px;
+    padding: 10px 14px;
+    background: var(--octane-groups-banner-art) right center / 240px 85px repeat-x, #235061;
+    color: #ffffff;
+}
+
+.octane-group-info-card__badge {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 84px;
+    height: 84px;
+}
+
+.octane-group-info-card__identity {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.octane-group-info-card__title {
+    overflow: hidden;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 22px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.octane-group-info-card__type {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px 5px;
+    color: #dce9ed;
+    font-size: 12px;
+}
+
+.octane-group-info-card__type img {
+    display: block;
+    max-width: none;
     image-rendering: pixelated;
 }
 
-.octane-group-info.octane-card-shell.octane-card-frame-3 > .octane-card-header-shell .octane-card-close-button {
-    right: 3px !important;
+.octane-group-info-card__created {
+    color: #dce9ed;
+    font-size: 11px;
 }
 
-.octane-group-info .octane-group-native__box,
-.octane-group-info .octane-group-native__text:not(.is-static),
-.octane-group-info .octane-group-native__button,
-.octane-group-info__badge,
-.octane-group-info__icon {
-    position: absolute;
-    z-index: 1;
+.octane-group-info-card__created b {
+    color: #ffffff;
+    text-decoration: underline;
 }
 
-.octane-group-info .octane-group-native__button {
-    z-index: 2;
+.octane-group-info-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px;
 }
 
-.octane-group-info__badge {
+.octane-group-info-card__description {
+    margin: 0;
+    color: #3c3d36;
+    font-size: 12px;
+    line-height: 15px;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.octane-group-info-card__actions,
+.octane-group-info-card__tiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.octane-groups-window.octane-group-info button.octane-group-info-card__button {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 85px;
-    height: 85px;
+    gap: 6px;
+    min-height: 30px;
+    font-size: 12px;
 }
 
-.octane-group-info__icon {
-    max-width: none;
+.octane-groups-window.octane-group-info button.octane-group-info-card__button.is-primary {
+    border-image-source: var(--habbo-skin-shiny-green) !important;
+    color: #ffffff !important;
+}
+
+.octane-groups-window.octane-group-info button.octane-group-info-card__button.is-primary:hover {
+    border-image-source: var(--habbo-skin-shiny-green-hover) !important;
+}
+
+.octane-groups-window.octane-group-info button.octane-group-info-card__button.is-primary:active {
+    border-image-source: var(--habbo-skin-shiny-green-pressed) !important;
+}
+
+.octane-groups-window.octane-group-info button.octane-group-info-card__button.is-primary:disabled {
+    border-image-source: var(--habbo-skin-shiny-green-disabled) !important;
+}
+
+.octane-groups-window.octane-group-info button.octane-group-info-card__tile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 6px 10px;
+    border: 1px solid #c3c5ba !important;
+    border-image-source: none !important;
+    border-radius: 4px !important;
+    background: #ffffff !important;
+    text-align: left;
+    cursor: pointer;
+}
+
+.octane-groups-window.octane-group-info button.octane-group-info-card__tile:hover {
+    background: #f4f8f9 !important;
+}
+
+.octane-group-info-card__tile-icon {
     display: block;
+    flex: none;
+    max-width: none;
+    image-rendering: pixelated;
+}
+
+.octane-group-info-card__tile-text {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.octane-group-info-card__tile-title {
+    color: #24251f;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.octane-group-info-card__tile-sub {
+    color: #696a60;
+    font-size: 11px;
+}
+
+.octane-group-info-card__chevron {
+    color: #696a60;
+    font-size: 16px;
+}
+
+.octane-group-info-card__footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #d6d6cd;
+}
+
+.octane-group-info-card__status {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    color: #696a60;
+    font-size: 12px;
+}
+
+.octane-groups-window.octane-group-info button.octane-group-info-card__link {
+    min-height: 0;
+    padding: 0;
+    border: 0 !important;
+    border-image-source: none !important;
+    background: transparent !important;
+    color: #1d6f8f !important;
+    font-size: 12px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.octane-groups-window.octane-group-info button.octane-group-info-card__link.is-danger {
+    color: #a83a2f !important;
+}
+
+.octane-groups-window.octane-group-info button.octane-group-info-card__link.is-pending {
+    align-self: flex-start;
+    font-weight: 700;
 }
 
 /* The home room drop menu (dropmenu skin): a caption field over the default skin and its list on the 6px popup skin below it. */

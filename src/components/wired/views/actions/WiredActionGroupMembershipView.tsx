@@ -80,7 +80,7 @@ export const WiredActionGroupMembershipView: FC<{}> = () => {
                 {isRemove && (
                     <label className="flex items-center gap-1 cursor-pointer">
                         <Checkbox checked={cancelInvitation} onCheckedChange={(checked) => setCancelInvitation(!!checked)} />
-                        <Text>{localizeWithFallback('wiredfurni.params.group.cancel_invitation', 'Cancel the group invitation if there is one')}</Text>
+                        <Text>{localizeWithFallback('wiredfurni.params.group.cancel_invitation', 'Cancel group invitation if it exists')}</Text>
                     </label>
                 )}
             </WiredActionBaseView>

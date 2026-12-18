@@ -1297,7 +1297,7 @@
 
 /* Group invitations (AIR GroupInvitationView, GroupInvitationSettingsView, GroupInviteFriendsView). */
 .octane-group-invitation {
-    width: 330px;
+    width: 448px;
 }
 
 .octane-group-invite-friends {
@@ -1307,6 +1307,12 @@
 
 .octane-group-invitation-settings {
     width: 300px;
+}
+
+/* form-select-sm keeps 2rem at the right for a native select's background arrow; the Base UI trigger draws its arrow
+   inside the padding, so that space left it floating in the middle. */
+.octane-group-invitation-settings .octane-select-trigger.form-select-sm {
+    padding: 2px 6px !important;
 }
 
 .octane-group-invitation__content,
@@ -1329,21 +1335,112 @@
     height: 50px;
 }
 
+/* The popup: a tinted panel (badge tile, question, name), Accept / Reject left and Decide later right, then a rule
+   and the "don't show again" row with its scope at the right. */
+.octane-group-invitation .octane-group-invitation__content {
+    gap: 10px;
+    padding: 10px 12px 12px !important;
+}
+
+.octane-group-invitation__panel {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: #d4e2ea;
+}
+
 .octane-group-invitation__badge {
-    width: 86px;
-    height: 86px;
+    width: 60px;
+    height: 60px;
+    border-radius: 6px;
+    background: #ffffff;
 }
 
 .octane-group-invitation__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
     min-width: 0;
+}
+
+.octane-group-invitation__question {
+    color: #3d4d55;
+    font-size: 13px;
+}
+
+.octane-group-invitation__name {
+    overflow: hidden;
+    color: #22323a;
+    font-size: 15px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.octane-group-invitation__inviter {
+    color: #66757c;
+    font-size: 11px;
 }
 
 .octane-group-invitation__error {
     color: #a81a12 !important;
 }
 
-.octane-group-invitation__actions .octane-groups-button {
-    flex: 1 1 0;
+.octane-group-invitation__actions {
+    display: flex;
+    gap: 6px;
+}
+
+.octane-groups-window.octane-group-invitation button.octane-group-invitation__button {
+    min-width: 100px;
+    min-height: 30px;
+    font-size: 12px;
+}
+
+.octane-groups-window.octane-group-invitation button.octane-group-invitation__button.is-later {
+    margin-left: auto;
+}
+
+.octane-groups-window.octane-group-invitation button.octane-group-invitation__button.is-accept {
+    border-image-source: var(--habbo-skin-shiny-green) !important;
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+.octane-groups-window.octane-group-invitation button.octane-group-invitation__button.is-accept:hover {
+    border-image-source: var(--habbo-skin-shiny-green-hover) !important;
+}
+
+.octane-groups-window.octane-group-invitation button.octane-group-invitation__button.is-accept:active {
+    border-image-source: var(--habbo-skin-shiny-green-pressed) !important;
+}
+
+.octane-groups-window.octane-group-invitation button.octane-group-invitation__button.is-accept:disabled {
+    border-image-source: var(--habbo-skin-shiny-green-disabled) !important;
+}
+
+.octane-group-invitation__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #d6d6cd;
+}
+
+.octane-group-invitation__suppress {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #4c4d45;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.octane-group-invitation__scope {
+    width: 136px;
 }
 
 .octane-group-invitations__list {
@@ -1362,26 +1459,33 @@
 }
 
 /* Groups overview (AIR groups_overview, GroupsView / GroupRowView): 706 x 636 frame, the list header across the top, the
-   navigation (170 px) at the left and the search, the rows (474 x 123) and the paging (498 px) at the right. */
+   navigation at the left and the search, the rows and the paging (498 px) at the right. The right column takes what the
+   frame leaves (minmax), so the content never grows wider than the card and no scrollbar appears; the navigation is a
+   little wider than AIR's 170 px because the translated list names are longer. */
 .octane-groups-overview {
-    width: 706px;
+    width: 728px;
 }
 
 .octane-groups-overview .octane-groups-overview__content {
     display: grid;
-    grid-template-columns: 170px 498px;
+    grid-template-columns: 184px minmax(0, 1fr);
     grid-template-rows: 85px 495px;
     column-gap: 12px;
     row-gap: 12px;
     padding: 0 13px 12px 13px !important;
+    overflow: hidden !important;
     background: #eeeee7 !important;
 }
 
 .octane-groups-overview__header {
     grid-column: 1 / -1;
-    margin: 0 -12px;
-    padding: 2px;
-    background: #486f81;
+    margin: 0 -13px;
+    background: #235061;
+}
+
+.octane-groups-window {
+    /* The banner's faint group icons (cup, plus, trophy, heart, cube, peace), drawn once as an SVG tile. */
+    --octane-groups-banner-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='85' viewBox='0 0 240 85' fill='none' stroke='%23ffffff' stroke-opacity='0.13' stroke-width='2'%3E%3Cpath d='M14 10h28l6 10-20 34L8 20z M8 20h40'/%3E%3Ccircle cx='78' cy='58' r='14'/%3E%3Cpath d='M71 58h14M78 51v14'/%3E%3Cpath d='M108 12h22v20a11 11 0 0 1-22 0z M114 52h10M119 43v9'/%3E%3Cpath d='M156 62c-8-6-12-10-12-15a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 5-4 9-12 15z'/%3E%3Cpath d='M184 14l14 8v16l-14 8-14-8V22z M170 22l14 8 14-8M184 30v16'/%3E%3Ccircle cx='222' cy='60' r='12'/%3E%3Cpath d='M222 48v24M222 60l-9 9M222 60l9 9'/%3E%3C/svg%3E");
 }
 
 .octane-groups-overview__header-inner {
@@ -1392,8 +1496,10 @@
     justify-content: center;
     gap: 6px;
     height: 100%;
-    padding: 0 22px;
-    background: #235061;
+    padding: 0 36px;
+    background: var(--octane-groups-banner-art) center / 240px 85px repeat-x, #235061;
+    /* The card colours every span with --octane-card-text (dark), which beats inherited white: set the variable. */
+    --octane-card-text: #ffffff;
     color: #ffffff;
     text-align: center;
 }
@@ -1404,7 +1510,7 @@
     line-height: 21px;
 }
 
-.octane-groups-overview__section-description {
+.octane-groups-overview__header-inner .octane-groups-overview__section-description {
     color: #eaf4f5;
     font-size: 12px;
     line-height: 17px;
@@ -1414,15 +1520,16 @@
 .octane-groups-window.octane-groups-overview button.octane-groups-overview__settings:hover,
 .octane-groups-window.octane-groups-overview button.octane-groups-overview__settings:active {
     position: absolute;
-    top: 4px;
-    right: 5px;
+    top: 6px;
+    right: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 18px;
-    min-height: 18px;
-    height: 18px;
+    width: 25px;
+    min-height: 25px;
+    height: 25px;
     padding: 0;
+    overflow: visible;
     border: 0 !important;
     border-image-source: none !important;
     background: transparent !important;
@@ -1463,9 +1570,9 @@
     display: flex;
     align-items: center;
     gap: 7px;
-    width: 154px;
+    width: 100%;
     min-height: 39px;
-    padding: 0 7px;
+    padding: 4px 7px;
     border: 1px solid #c3c5ba !important;
     border-image-source: none !important;
     border-radius: 6px !important;
@@ -1514,6 +1621,9 @@
 .octane-groups-overview__nav-label {
     flex: 1 1 0;
     min-width: 0;
+    line-height: 14px;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .octane-groups-overview__count {
@@ -1578,7 +1688,10 @@
 
 .octane-groups-window.octane-groups-overview button.octane-groups-overview__reject-all {
     flex: none;
-    width: 98px;
+    width: auto;
+    min-width: 98px;
+    padding: 0 12px;
+    white-space: nowrap;
 }
 
 .octane-groups-overview__list-box {

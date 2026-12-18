@@ -1,8 +1,7 @@
 import { FC, useState } from 'react';
 import { GroupInvitationText, getGroupResultText, getInvitationInviterText } from '../../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
-import { Button, Column, Flex, LayoutBadgeImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
-import { BaseButton } from '../../../../common/BaseButton';
+import { Button, LayoutBadgeImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Select } from '../../../../common/Select';
@@ -14,10 +13,11 @@ import { HandheldGroupInvitationPopupView } from './HandheldGroupInvitationPopup
 export type InvitationSuppressScope = 'room' | 'all';
 
 /**
- * AIR's GroupInvitationView: the popup of a newly pushed invitation, one at a time. Accept / reject answer it (both
- * locked while an answer is in flight), "decide later" (and the close button) leaves it pending and shows the next.
- * "Don't show again this session" stops further popups in this room or everywhere; a failed answer shows its
- * groups.result text inside the popup.
+ * AIR's GroupInvitationView: the popup of a newly pushed invitation, one at a time. A tinted panel with the badge,
+ * the question, the group's name and who invited, Accept / Reject at the left (both locked while an
+ * answer is in flight) and "Decide later" at the right, which (like the close button) leaves it pending and shows the
+ * next. Under a rule, "Don't show again this session" stops further popups in this room or everywhere; a failed
+ * answer shows its groups.result text inside the popup.
  */
 export const GroupInvitationPopupView: FC = () => {
     const invitation = useGroupInvitationsStore(selectPopupInvitation);
@@ -88,37 +88,41 @@ export const GroupInvitationPopupView: FC = () => {
             >
                 <OctaneCardHeaderView headerText={GroupInvitationText.title()} onCloseClick={later} />
                 <OctaneCardContentView className="octane-groups-content octane-group-invitation__content">
-                    <Flex gap={2}>
-                        <div className="group-badge octane-group-invitation__badge">
-                            <LayoutBadgeImageView badgeCode={invitation.badgeCode} isGroup={true} scale={2} />
+                    <div className="octane-group-invitation__panel">
+                        <div className="octane-group-invitation__badge">
+                            <LayoutBadgeImageView badgeCode={invitation.badgeCode} isGroup={true} />
                         </div>
-                        <Column gap={1} className="octane-group-invitation__copy">
-                            <Text bold>{invitation.name}</Text>
-                            {invitation.description && (
-                                <Text small className="octane-group-invitation__description">
-                                    {invitation.description}
-                                </Text>
-                            )}
-                            <Text small italics variant="muted">
-                                {inviterText}
-                            </Text>
-                        </Column>
-                    </Flex>
-                    <Text small>{GroupInvitationText.question()}</Text>
+                        <div className="octane-group-invitation__copy">
+                            <span className="octane-group-invitation__question">{GroupInvitationText.question()}</span>
+                            <span className="octane-group-invitation__name">{invitation.name}</span>
+                            <span className="octane-group-invitation__inviter">{inviterText}</span>
+                        </div>
+                    </div>
                     {errorText && (
                         <Text small className="octane-group-invitation__error" role="alert">
                             {errorText}
                         </Text>
                     )}
-                    <Flex alignItems="center" gap={1} className="octane-group-invitation__suppress">
-                        <label className="flex items-center gap-1">
+                    <div className="octane-group-invitation__actions">
+                        <Button className="octane-group-invitation__button is-accept" disabled={isPending} onClick={() => answer(true)}>
+                            {GroupInvitationText.accept()}
+                        </Button>
+                        <Button className="octane-group-invitation__button" disabled={isPending} onClick={() => answer(false)}>
+                            {GroupInvitationText.reject()}
+                        </Button>
+                        <Button className="octane-group-invitation__button is-later" onClick={later}>
+                            {GroupInvitationText.later()}
+                        </Button>
+                    </div>
+                    <div className="octane-group-invitation__footer">
+                        <label className="octane-group-invitation__suppress">
                             <Checkbox checked={suppress} onCheckedChange={setSuppress} />
-                            <Text small>{GroupInvitationText.suppress()}</Text>
+                            <span>{GroupInvitationText.suppress()}</span>
                         </label>
                         {canScopeRoom && (
                             <Select
                                 aria-label={GroupInvitationText.suppress()}
-                                className="octane-groups-select form-select form-select-sm"
+                                className="octane-groups-select form-select form-select-sm octane-group-invitation__scope"
                                 disabled={!suppress}
                                 value={scope}
                                 onChange={(event) => setScope(event.target.value === 'all' ? 'all' : 'room')}
@@ -127,21 +131,7 @@ export const GroupInvitationPopupView: FC = () => {
                                 <option value="all">{GroupInvitationText.suppressAll()}</option>
                             </Select>
                         )}
-                    </Flex>
-                    <Flex gap={1} justifyContent="between" className="octane-group-invitation__actions">
-                        <Button className="octane-groups-button" disabled={isPending} onClick={() => answer(true)}>
-                            {GroupInvitationText.accept()}
-                        </Button>
-                        <Button className="octane-groups-button" disabled={isPending} onClick={() => answer(false)}>
-                            {GroupInvitationText.reject()}
-                        </Button>
-                        <Button className="octane-groups-button" onClick={later}>
-                            {GroupInvitationText.later()}
-                        </Button>
-                    </Flex>
-                    <Text component={BaseButton} type="button" pointer small underline className="octane-group-invitation__all" onClick={showAll}>
-                        {GroupInvitationText.listTitle()}
-                    </Text>
+                    </div>
                 </OctaneCardContentView>
             </OctaneCardView>
         </NativeTextTree>

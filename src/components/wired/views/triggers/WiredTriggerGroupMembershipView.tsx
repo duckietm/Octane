@@ -77,7 +77,7 @@ export const WiredTriggerGroupMembershipView: FC<{}> = () => {
         <NativeTextTree>
             <WiredTriggerBaseView hasSpecialInput={true} requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE} save={save}>
                 <div className="flex flex-col gap-1">
-                    <Text bold>{localizeWithFallback('wiredfurni.params.groupselection', 'Choose a group:')}</Text>
+                    <Text bold>{localizeWithFallback('wiredfurni.params.groupselection', 'Choose group:')}</Text>
                     {[GROUP_MEMBERSHIP_ROOM_GROUP, GROUP_MEMBERSHIP_PICKED_GROUP].map((value) => (
                         <label key={value} className="flex items-center gap-1 cursor-pointer">
                             <Radio checked={mode === value} name="wiredGroupMembershipMode" onCheckedChange={() => setMode(value)} />

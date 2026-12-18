@@ -70,7 +70,7 @@ describe('WiredActionGroupMembershipView (65 / 66)', () => {
         mocks.trigger = { code: 66, intData: [7, 1], stringData: '', ownedGroups: OWNED };
         render(<WiredActionGroupMembershipView />);
 
-        const box = screen.getByRole('checkbox', { name: 'Cancel the group invitation if there is one' });
+        const box = screen.getByRole('checkbox', { name: 'Cancel group invitation if it exists' });
 
         expect(box.getAttribute('aria-checked')).toBe('true');
         expect(screen.getByRole('combobox', { name: 'Groups you own' }).textContent).toContain('Builders');

@@ -71,6 +71,15 @@ export const GroupsOverviewText = {
     settings: () => localizeWithFallback('groups.settings.title', 'Settings')
 };
 
+/** The texts of the group information window that AIR's group_info layout has no key for; English when the hotel lacks one. */
+export const GroupInformationText = {
+    homeRoom: () => GroupsOverviewText.homeRoom(),
+    members: () => localizeWithFallback('group.info.members', 'Members'),
+    forum: () => localizeWithFallback('group.info.forum', 'Group forum'),
+    forumDescription: () => localizeWithFallback('group.info.forum.description', 'Join discussions'),
+    notMember: () => localizeWithFallback('group.info.not_member', 'Not a member yet')
+};
+
 /** How a row of the overview looks (AIR GroupRowView.updateGroup). */
 export interface GroupsOverviewRowLook {
     /** The role badge: "Invited" on an invitation, else the player's role; null without one. */
