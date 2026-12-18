@@ -20,7 +20,15 @@ import {
     TryVisitRoom
 } from '../../api';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { useGroup, useGroupMemberRemovalSink, useMessageEvent } from '../../hooks';
+import {
+    inviteRoomUserToGroup,
+    openGroupInvitationSettings,
+    openGroupsOverview,
+    requestInviteFriends,
+    useGroup,
+    useGroupMemberRemovalSink,
+    useMessageEvent
+} from '../../hooks';
 import { GroupCreatedView } from './views/GroupCreatedView';
 import { GroupCreatorView } from './views/GroupCreatorView';
 import { GroupHcRequiredView } from './views/GroupHcRequiredView';
@@ -28,6 +36,8 @@ import { GroupInformationStandaloneView } from './views/GroupInformationStandalo
 import { GroupManagerView } from './views/GroupManagerView';
 import { GroupMembersView } from './views/GroupMembersView';
 import { GroupAlert, GroupNativeAlertView } from './views/GroupNativeAlertView';
+import { GroupInvitationsView } from './views/invitations/GroupInvitationsView';
+import { GroupsOverviewView } from './views/overview/GroupsOverviewView';
 
 // HabboGroupsManager.onJoinFailed: reason 4 is "Habbo Club needed for more groups", which opens the HC required window.
 const JOIN_FAIL_HC_REQUIRED = 4;
@@ -94,6 +104,30 @@ export const GroupsView: FC<{}> = (props) => {
                         SendMessageComposer(new GroupSettingsComposer(groupId));
                         return;
                     }
+                    // AIR GroupsController: groups/open is the overview (on the invitations while any are pending),
+                    // groups/invites the overview on the invitations, groups/invite-friends/<id> and
+                    // groups/invite-room/<userId> the invites.
+                    case 'open':
+                        openGroupsOverview(false);
+                        return;
+                    case 'invites':
+                        openGroupsOverview(true);
+                        return;
+                    case 'invitation-settings':
+                        openGroupInvitationSettings();
+                        return;
+                    case 'invite-friends': {
+                        const groupId = parsePositiveId(parts[2]);
+
+                        if (groupId !== null) requestInviteFriends(groupId);
+                        return;
+                    }
+                    case 'invite-room': {
+                        const userId = parsePositiveId(parts[2]);
+
+                        if (userId !== null) inviteRoomUserToGroup(userId);
+                        return;
+                    }
                 }
             },
             eventUrlPrefix: 'groups/'
@@ -126,6 +160,8 @@ export const GroupsView: FC<{}> = (props) => {
                 {!isCreatorVisible && <GroupManagerView />}
                 <GroupMembersView />
                 <GroupInformationStandaloneView />
+                <GroupsOverviewView />
+                <GroupInvitationsView />
                 {joinFailure && <GroupNativeAlertView alert={joinFailure} onClose={() => setJoinFailure(null)} />}
                 {isHcRequiredVisible && <GroupHcRequiredView onClose={() => setHcRequiredVisible(false)} />}
             </>

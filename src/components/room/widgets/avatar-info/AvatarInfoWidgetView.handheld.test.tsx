@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { RoomObjectCategory } from '@octane/renderer';
+import { RoomObjectCategory, WiredContextMenuClickComposer } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -12,6 +12,7 @@ import {
     RoomWidgetUpdateRentableBotTextSkillEvent,
     RoomWidgetUpdateRoomObjectEvent
 } from '../../../../api';
+import { useWiredContextMenuStore } from '../../../../hooks/rooms/widgets/wiredContextMenuStore';
 import { useHandheldStore } from '../../../../state/handheldStore';
 import { AvatarInfoWidgetView } from './AvatarInfoWidgetView';
 
@@ -134,7 +135,10 @@ const mocks = vi.hoisted(() => ({
         sendChatMessage: vi.fn(),
         requestPetCommands: vi.fn(),
         pickupPet: vi.fn(),
-        userDataManager: { getPetData: (id: number) => (id === 5 && mocks.petInRoom ? { name: 'Rex', figure: '0 3 ffffff', roomIndex: 9 } : null) }
+        userDataManager: {
+            getPetData: (id: number) => (id === 5 && mocks.petInRoom ? { name: 'Rex', figure: '0 3 ffffff', roomIndex: 9 } : null),
+            getUserDataByIndex: (index: number) => (index === 5 ? { name: 'Marlowe', type: 'mock:RoomObjectType:USER', webID: 42, roomIndex: 5 } : null)
+        }
     }
 }));
 
@@ -452,6 +456,7 @@ beforeEach(() => {
     mocks.staff = false;
     mocks.messageHandlers.clear();
     mocks.uiHandlers.clear();
+    useWiredContextMenuStore.getState().reset();
     setOrientation('portrait');
 });
 
@@ -829,5 +834,102 @@ describe('desktop', () => {
                 .map((button) => button.textContent)
                 .filter((text) => !/^\d+$/.test(text))
         ).toEqual(['Buy', 'Move', 'Rotate', 'Pick up', 'Use']);
+    });
+});
+
+describe('WIRED context menus', () => {
+    const ITEMS = [
+        { id: 7, text: 'Wave hello', enabled: true },
+        { id: 8, text: 'Locked door', enabled: false }
+    ];
+
+    const sentClicks = () =>
+        mocks.sendMessageComposer.mock.calls
+            .map(([composer]) => composer)
+            .filter((composer) => composer instanceof WiredContextMenuClickComposer)
+            .map((composer) => composer.getMessageArray());
+
+    const receiveUnitMenu = (openMenu: boolean, items = ITEMS) =>
+        act(() => {
+            useWiredContextMenuStore.getState().selectUnit(5);
+            useWiredContextMenuStore.getState().receiveUnitMenu(5, openMenu, items);
+        });
+
+    it('keeps the normal menu while the unit has no WIRED items', () => {
+        select(peer());
+        receiveUnitMenu(true, []);
+
+        expect(actionNames()).toEqual(['Profile', 'Add friend', 'Trade', 'Whisper', 'Respect (3)', 'Ignore', 'Report']);
+    });
+
+    it('replaces the player menu on a phone, clicks an enabled row once and goes back to the normal menu', () => {
+        select(peer());
+        receiveUnitMenu(true);
+
+        expect(actionNames()).toEqual(['Profile', 'Wave hello', 'Locked door', 'Back to the normal menu']);
+        expect(within(drawer()).getByRole('button', { name: 'Locked door' })).toHaveAttribute('aria-disabled', 'true');
+
+        tap('Locked door');
+        expect(sentClicks()).toEqual([]);
+
+        tap('Back to the normal menu');
+        expect(sentClicks()).toEqual([]);
+        expect(actionNames()).toEqual(['Profile', 'Add friend', 'Trade', 'Whisper', 'Respect (3)', 'Ignore', 'Report']);
+
+        receiveUnitMenu(true);
+        tap('Wave hello');
+
+        expect(sentClicks()).toEqual([[true, 5, 7]]);
+        expect(useWiredContextMenuStore.getState().unitMenu).toBeNull();
+        expect(mocks.avatarInfo).toBeNull();
+    });
+
+    it('offers no way back when the server says the normal menu may not open', () => {
+        select(peer());
+        receiveUnitMenu(false);
+
+        expect(actionNames()).toEqual(['Profile', 'Wave hello', 'Locked door']);
+    });
+
+    it('shows the menu in a drawer of its own when nothing else is selected', () => {
+        select(null);
+        receiveUnitMenu(false);
+
+        expect(within(drawer()).getByRole('heading', { name: 'Marlowe' })).toBeInTheDocument();
+        expect(actionNames()).toEqual(['Wave hello', 'Locked door']);
+    });
+
+    it('draws the desktop bubble with the unit name as its title', () => {
+        mocks.handheld = false;
+        act(() => useHandheldStore.setState({ layout: { active: false, orientation: 'landscape' } }));
+        select(peer());
+        receiveUnitMenu(true);
+
+        const menu = screen.getByTestId('wired-context-menu');
+
+        expect(menu).toHaveTextContent('Marlowe');
+        expect([...menu.querySelectorAll('.octane-wired-context-menu__item')].map((row) => row.textContent)).toEqual([
+            'Wave hello',
+            'Locked door',
+            'Back to the normal menu'
+        ]);
+
+        fireEvent.click(within(menu).getByText('Wave hello'));
+        expect(sentClicks()).toEqual([[true, 5, 7]]);
+        expect(screen.queryByTestId('wired-context-menu')).toBeNull();
+    });
+
+    it('puts the furni menu at the top of the furni drawer and sends the signed furni id', () => {
+        select(furni({ category: RoomObjectCategory.WALL }));
+        act(() => {
+            useWiredContextMenuStore.getState().selectFurni(-7);
+            useWiredContextMenuStore.getState().receiveFurniMenu(-7, ITEMS);
+        });
+
+        expect(actionNames()).toEqual(['Wave hello', 'Locked door']);
+
+        tap('Wave hello');
+        expect(sentClicks()).toEqual([[false, -7, 7]]);
+        expect(useWiredContextMenuStore.getState().furniMenu).toBeNull();
     });
 });

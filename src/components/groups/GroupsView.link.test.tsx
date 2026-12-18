@@ -1,7 +1,13 @@
 import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { trackers, sendMessage } = vi.hoisted(() => ({
+const { trackers, sendMessage, hookActions } = vi.hoisted(() => ({
+    hookActions: {
+        inviteRoomUserToGroup: vi.fn(),
+        openGroupInvitationSettings: vi.fn(),
+        openGroupsOverview: vi.fn(),
+        requestInviteFriends: vi.fn()
+    },
     trackers: [] as { linkReceived: (url: string) => void; eventUrlPrefix: string }[],
     sendMessage: vi.fn()
 }));
@@ -35,6 +41,10 @@ vi.mock('../../api', () => ({
 }));
 
 vi.mock('../../hooks', () => ({
+    inviteRoomUserToGroup: hookActions.inviteRoomUserToGroup,
+    openGroupInvitationSettings: hookActions.openGroupInvitationSettings,
+    openGroupsOverview: hookActions.openGroupsOverview,
+    requestInviteFriends: hookActions.requestInviteFriends,
     useGroup: () => ({}),
     useGroupMemberRemovalSink: () => undefined,
     useMessageEvent: () => undefined
@@ -47,6 +57,8 @@ vi.mock('./views/GroupHcRequiredView', () => ({ GroupHcRequiredView: () => <div>
 vi.mock('./views/GroupInformationStandaloneView', () => ({ GroupInformationStandaloneView: () => null }));
 vi.mock('./views/GroupManagerView', () => ({ GroupManagerView: () => null }));
 vi.mock('./views/GroupMembersView', () => ({ GroupMembersView: () => null }));
+vi.mock('./views/invitations/GroupInvitationsView', () => ({ GroupInvitationsView: () => null }));
+vi.mock('./views/overview/GroupsOverviewView', () => ({ GroupsOverviewView: () => null }));
 vi.mock('./views/GroupNativeAlertView', () => ({ GroupNativeAlertView: () => <div>alert</div> }));
 
 import { GroupSettingsComposer } from '@octane/renderer';
@@ -81,5 +93,23 @@ describe('GroupsView links', () => {
         const composer = sendMessage.mock.calls.find(([sent]) => sent instanceof GroupSettingsComposer)?.[0] as { groupId: number } | undefined;
 
         expect(composer?.groupId).toBe(42);
+    });
+
+    it('opens the overview, on the invitations for groups/invites, and the invites behind the AIR group links', () => {
+        Object.values(hookActions).forEach((action) => action.mockClear());
+        render(<GroupsView />);
+
+        act(() => groupsTracker().linkReceived('groups/invites'));
+        act(() => groupsTracker().linkReceived('groups/open'));
+        act(() => groupsTracker().linkReceived('groups/invitation-settings'));
+        act(() => groupsTracker().linkReceived('groups/invite-friends/7'));
+        act(() => groupsTracker().linkReceived('groups/invite-room/44'));
+        act(() => groupsTracker().linkReceived('groups/invite-room/x'));
+
+        expect(hookActions.openGroupsOverview.mock.calls).toEqual([[true], [false]]);
+        expect(hookActions.openGroupInvitationSettings).toHaveBeenCalledTimes(1);
+        expect(hookActions.requestInviteFriends).toHaveBeenCalledWith(7);
+        expect(hookActions.inviteRoomUserToGroup).toHaveBeenCalledTimes(1);
+        expect(hookActions.inviteRoomUserToGroup).toHaveBeenCalledWith(44);
     });
 });

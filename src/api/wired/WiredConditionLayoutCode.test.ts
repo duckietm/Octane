@@ -47,7 +47,13 @@ const OFFICIAL: Record<string, number> = {
     VAR_AGE_MATCH: 43,
     USER_LEVEL: 44,
     CHEST_HAS_ITEMS: 45,
-    CHEST_HAS_ITEM_TYPE: 46
+    CHEST_HAS_ITEM_TYPE: 46,
+    UI_IS_OPEN: 47,
+    UI_NOT_OPEN: 50,
+    USER_HAS_EFFECT: 49,
+    NOT_USER_HAS_EFFECT: 52,
+    CAMERA_IS_CONTROLLED: 48,
+    NOT_CAMERA_IS_CONTROLLED: 51
 };
 
 describe('wired condition codes', () => {

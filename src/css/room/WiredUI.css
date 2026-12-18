@@ -1,0 +1,580 @@
+/*
+ * Wired UI: the player windows a room opens through its WIRED UI furni (dialogs, on-screen keyboard, cutscene
+ * bar), the safety notice and the furni's configuration window. Phone versions: css/handheld/HandheldWiredUI.css.
+ */
+
+/* Dialogs (types 0-2): the window colour comes from the type through --wired-ui-* set on the card. */
+.octane-wired-ui-dialog {
+    --wired-ui-color: #72c681;
+    --wired-ui-title-color: #ffffff;
+    --wired-ui-button-color: #ffffff;
+    --wired-ui-button-text: #000000;
+}
+
+.octane-wired-ui-dialog .octane-wired-ui-dialog__header,
+.octane-wired-ui-dialog__preview-header {
+    background: var(--wired-ui-color);
+    color: var(--wired-ui-title-color);
+}
+
+.octane-wired-ui-dialog__preview-header {
+    display: flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 4px 8px;
+    border-radius: 6px 6px 0 0;
+    font-weight: 700;
+}
+
+.octane-wired-ui-dialog__preview-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.octane-wired-ui-dialog.is-preview {
+    border: 1px solid #000000;
+    border-radius: 7px;
+    background: #ffffff;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.octane-wired-ui-dialog.is-preview .octane-wired-ui-dialog__message,
+.octane-wired-ui-dialog.is-preview .octane-wired-ui-dialog__buttons {
+    padding: 8px;
+}
+
+.octane-wired-ui-dialog__message {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.octane-wired-ui-dialog__body {
+    flex: 1;
+    min-width: 0;
+    max-height: 240px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+}
+
+.octane-wired-ui-dialog__buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.octane-wired-ui-dialog__buttons.is-double > * {
+    flex: 1;
+}
+
+.octane-wired-ui-dialog__button {
+    min-width: 96px;
+    min-height: 26px;
+    padding: 3px 12px;
+    border: 1px solid #000000;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #000000;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.octane-wired-ui-dialog__button.is-primary {
+    background: var(--wired-ui-button-color);
+    color: var(--wired-ui-button-text);
+}
+
+.octane-wired-ui-dialog__button.is-bold {
+    font-weight: 700;
+}
+
+.octane-wired-ui-dialog__button:hover:not(:disabled) {
+    filter: brightness(1.06);
+}
+
+.octane-wired-ui-dialog__button:disabled {
+    cursor: default;
+    opacity: 0.6;
+}
+
+.octane-wired-ui-dialog__button-slot {
+    position: relative;
+    display: flex;
+}
+
+.octane-wired-ui-dialog__button-slot > * {
+    flex: 1;
+}
+
+.octane-wired-ui-dialog__button-remove,
+.octane-wired-ui-dialog__button-add {
+    border: 1px dashed #7a7a7a;
+    border-radius: 5px;
+    background: transparent;
+    color: #555555;
+    cursor: pointer;
+}
+
+.octane-wired-ui-dialog__button-remove {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border-style: solid;
+    border-radius: 50%;
+    background: #ffffff;
+    font-size: 11px;
+    line-height: 14px;
+}
+
+.octane-wired-ui-dialog__button-add {
+    min-height: 26px;
+    padding: 3px 10px;
+}
+
+/* Editable parts of the live preview. */
+.octane-wired-ui-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.octane-wired-ui-editor__hint {
+    display: contents;
+}
+
+.octane-wired-ui-editor .is-editable {
+    cursor: text;
+    outline: 1px dashed transparent;
+    outline-offset: 1px;
+}
+
+.octane-wired-ui-editor .is-editable:hover,
+.octane-wired-ui-editor .is-editable:focus-visible {
+    outline-color: rgba(0, 0, 0, 0.45);
+}
+
+.octane-wired-ui-editor .is-empty {
+    opacity: 0.65;
+    font-style: italic;
+}
+
+.octane-wired-ui-editor .is-editing {
+    width: 100%;
+    min-width: 0;
+    padding: 2px 4px;
+    border: 1px solid #000000;
+    border-radius: 3px;
+    background: #ffffff;
+    color: #000000;
+    font: inherit;
+}
+
+.octane-wired-ui-editor textarea.is-editing {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.octane-wired-ui-icon {
+    flex: none;
+    width: 32px;
+    height: 32px;
+}
+
+/* Keyboard window. */
+.octane-wired-ui-keyboard {
+    transition: opacity 120ms ease;
+}
+
+.octane-wired-ui-keyboard__capture {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    outline: none;
+}
+
+.octane-wired-ui-keyboard.is-captured .octane-wired-ui-keys {
+    box-shadow: 0 0 0 2px #63c5e9;
+}
+
+.octane-wired-ui-keyboard__transparency {
+    margin-left: auto;
+}
+
+.octane-wired-ui-transparency {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+}
+
+.octane-wired-ui-transparency[aria-pressed='true'] {
+    background: #63c5e9;
+}
+
+.octane-wired-ui-keys {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 6px;
+}
+
+.octane-wired-ui-keys__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+
+.octane-wired-ui-keys__clusters {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.octane-wired-ui-keys__cluster {
+    display: grid;
+    grid-template-areas: '. up .' 'left down right';
+    grid-template-columns: repeat(3, 28px);
+    gap: 3px;
+}
+
+.octane-wired-ui-keys__cluster .is-up {
+    grid-area: up;
+}
+
+.octane-wired-ui-keys__cluster .is-left {
+    grid-area: left;
+}
+
+.octane-wired-ui-keys__cluster .is-down {
+    grid-area: down;
+}
+
+.octane-wired-ui-keys__cluster .is-right {
+    grid-area: right;
+}
+
+.octane-wired-ui-key {
+    min-width: 28px;
+    height: 26px;
+    padding: 0 5px;
+    border: 1px solid #000000;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #000000;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    touch-action: none;
+}
+
+.octane-wired-ui-key.is-space {
+    flex: 1;
+    min-width: 120px;
+}
+
+.octane-wired-ui-key.is-enter {
+    min-width: 56px;
+}
+
+.octane-wired-ui-key:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.octane-wired-ui-key.is-pressed,
+.octane-wired-ui-key[aria-pressed='true'],
+.octane-wired-ui-key[data-pressed] {
+    background: #9ed6f2;
+    box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.18);
+}
+
+.octane-wired-ui-key.is-following {
+    background: #d9eef8;
+    border-style: dashed;
+}
+
+/* Cutscene bar: low in the middle of the room view. */
+.octane-wired-ui-cutscene {
+    position: fixed;
+    left: 50%;
+    bottom: 80px;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(520px, calc(100vw - 32px));
+    padding: 10px 12px;
+    border: 1px solid #000000;
+    border-radius: 8px;
+    background: rgba(20, 20, 20, 0.88);
+    color: #ffffff;
+    transform: translateX(-50%);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.octane-wired-ui-cutscene__title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.octane-wired-ui-cutscene__options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.octane-wired-ui-cutscene__option {
+    min-height: 42px;
+    padding: 6px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    text-align: left;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.octane-wired-ui-cutscene__option:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.octane-wired-ui-cutscene__option:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.octane-wired-ui-cutscene__option.is-blank {
+    visibility: hidden;
+}
+
+.octane-wired-ui-cutscene__pager {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+}
+
+.octane-wired-ui-cutscene__page-button {
+    min-width: 32px;
+    height: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 4px;
+    background: transparent;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.octane-wired-ui-cutscene__page-button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.octane-wired-ui-cutscene__page {
+    font-size: 12px;
+}
+
+/* Safety notice. */
+.octane-wired-ui-safety__content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.octane-wired-ui-safety__message {
+    margin: 0;
+    white-space: pre-line;
+    line-height: 1.35;
+}
+
+.octane-wired-ui-safety__session {
+    margin: 0;
+    font-size: 11px;
+    opacity: 0.75;
+}
+
+.octane-wired-ui-safety__button {
+    align-self: center;
+    min-width: 120px;
+    min-height: 26px;
+    border: 1px solid #000000;
+    border-radius: 5px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.octane-wired-ui-safety__button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* Configuration window. */
+.octane-wired-ui-config.is-scrolling .octane-wired-ui-config__content {
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+}
+
+.octane-wired-ui-config__body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.octane-wired-ui-config__group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.octane-wired-ui-config__section-title {
+    font-weight: 700;
+}
+
+.octane-wired-ui-config__help {
+    margin: 0;
+    font-size: 11px;
+    color: #555555;
+}
+
+.octane-wired-ui-config__field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.octane-wired-ui-config__input {
+    width: 100%;
+    min-width: 0;
+    height: 24px;
+    padding: 0 6px;
+    border: 1px solid #000000;
+    border-radius: 3px;
+    background: #ffffff;
+    color: #000000;
+}
+
+.octane-wired-ui-config__check {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    cursor: pointer;
+}
+
+.octane-wired-ui-config__actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.octane-wired-ui-keyboard-editor__keys {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.octane-wired-ui-keyboard-editor__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+
+.octane-wired-ui-cutscene-editor__options {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.octane-wired-ui-cutscene-editor__option {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.octane-wired-ui-cutscene-editor__number {
+    flex: none;
+    width: 20px;
+    text-align: right;
+    font-weight: 700;
+}
+
+.octane-wired-ui-cutscene-editor__text {
+    flex: 2;
+}
+
+.octane-wired-ui-cutscene-editor__id {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+}
+
+.octane-wired-ui-cutscene-editor__remove {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid #000000;
+    border-radius: 3px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.octane-wired-ui-cutscene-editor__remove:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.octane-wired-ui-cutscene-editor__add {
+    align-self: flex-start;
+    min-height: 24px;
+    padding: 2px 10px;
+    border: 1px dashed #7a7a7a;
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* UI input trigger rows. */
+.octane-wired-ui-inputs__remove {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid #000000;
+    border-radius: 3px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.octane-wired-ui-inputs__add {
+    align-self: flex-start;
+    min-height: 22px;
+    padding: 2px 10px;
+    border: 1px dashed #7a7a7a;
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+}

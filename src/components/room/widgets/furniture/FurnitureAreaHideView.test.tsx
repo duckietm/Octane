@@ -1,4 +1,3 @@
-// Ported from plus-emulator/volt (by Dennis, GPL-3.0).
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

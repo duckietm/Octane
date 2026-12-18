@@ -31,7 +31,12 @@ const OFFICIAL: Record<string, number> = {
     TRANSACTION_FAIL: 26,
     ROOM_INITIALIZED: 28,
     RECEIVE_LINK_MESSAGE: 29,
-    RECEIVE_LINK_DATAFRAME: 30
+    RECEIVE_LINK_DATAFRAME: 30,
+    UI_CLOSED: 32,
+    UI_INPUT: 33,
+    GROUP_MEMBERSHIP: 31,
+    CLICK_CONTEXT_MENU: 35,
+    USER_SKIPS_CAMERA_CONTROL: 34
 };
 
 describe('wired trigger codes', () => {

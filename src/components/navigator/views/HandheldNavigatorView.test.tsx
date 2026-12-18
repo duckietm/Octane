@@ -89,7 +89,7 @@ const searchResult = {
             action: 0,
             closed: false,
             mode: 0,
-            rooms: [room(1, 'Welcome', 'dennis', 0), room(2, 'Picnic', 'frank', 12)]
+            rooms: [room(1, 'Welcome', 'Henk', 0), room(2, 'Picnic', 'frank', 12)]
         },
         { code: 'popular', data: 'Popular rooms', action: 1, closed: false, mode: 0, rooms: [room(3, 'Rooftop', 'ann', 25, { doorMode: 1 })] }
     ]
@@ -162,7 +162,7 @@ describe('HandheldNavigatorView', () => {
         const cards = document.querySelectorAll('.octane-handheld-room');
 
         expect(cards).toHaveLength(3);
-        expect(within(cards[0] as HTMLElement).getByText('dennis')).toBeInTheDocument();
+        expect(within(cards[0] as HTMLElement).getByText('Henk')).toBeInTheDocument();
 
         fireEvent.click(within(cards[1] as HTMLElement).getByRole('button', { name: 'Room info' }));
 

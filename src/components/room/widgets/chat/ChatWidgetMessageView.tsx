@@ -1,6 +1,7 @@
 import { GetRoomEngine, RoomChatSettings, RoomObjectCategory } from '@octane/renderer';
 import { CSSProperties, FC, memo, useEffect, useMemo, useRef, useState } from 'react';
 import { ChatBubbleMessage, GetConfigurationValue, GetServerMentionAliases, localizeWithFallback } from '../../../../api';
+import { getSpeechIndicatorColor } from '../../../../api/wired/WiredSpeechVisibility';
 import { UserIdentityView } from '../../../../common';
 import { useOnClickChat } from '../../../../hooks';
 import { useUserDataSnapshot } from '../../../../hooks/session/useSessionSnapshots';
@@ -174,6 +175,7 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
         };
     }, [chat]);
 
+    const speechIndicatorColor = getSpeechIndicatorColor(chat.speechIndicatorColor);
     const messageClassName = `message [overflow-wrap:anywhere] break-words${chat.type === 1 ? ' italic text-[#595959]' : ''}${chat.type === 2 ? ' font-bold' : ''}`;
 
     return (
@@ -191,6 +193,15 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
             <div
                 className={`chat-bubble bubble-${chat.styleId}${chat.soundboard ? ' is-soundboard' : ''} type-${chat.type} ${getBubbleWidth} relative z-1 wrap-break-word min-h-6.5`}
             >
+                {speechIndicatorColor && (
+                    // Wired speech visibility (AIR SpeechVisibilityIndicator): only some users see this message.
+                    <i
+                        aria-hidden
+                        className="octane-speech-indicator"
+                        data-testid="chat-speech-indicator"
+                        style={{ '--speech-indicator-color': speechIndicatorColor } as CSSProperties}
+                    />
+                )}
                 <div className="user-container flex items-center justify-center h-full max-h-6 overflow-hidden">
                     {chat.imageUrl && chat.imageUrl.length > 0 && (
                         <div

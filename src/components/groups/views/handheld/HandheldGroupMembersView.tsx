@@ -1,6 +1,6 @@
 import { GroupMemberParser, GroupMembersParser, GroupRank } from '@octane/renderer';
 import { FC, useState } from 'react';
-import { LocalizeText, localizeWithFallback } from '../../../../api';
+import { GroupInvitationText, LocalizeText, localizeWithFallback } from '../../../../api';
 import { LayoutAvatarImageView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { HandheldCenterCard } from '../../../../common/handheld/HandheldCenterCard';
@@ -15,6 +15,8 @@ export interface HandheldGroupMemberHandlers {
     onUnblock: (member: GroupMemberParser) => void;
     /** Kicks a member or turns a request down (the server's confirm follows for a kick). */
     onRemove: (member: GroupMemberParser) => void;
+    /** Withdraws an invited user's invitation (rank 5). */
+    onCancelInvitation?: (member: GroupMemberParser) => void;
 }
 
 interface HandheldGroupMembersViewProps extends HandheldGroupMemberHandlers {
@@ -34,6 +36,8 @@ interface HandheldGroupMembersViewProps extends HandheldGroupMemberHandlers {
     /** The rights text of a member's rank icon (give / remove rights, owner), as on the desktop. */
     rankDescription: (member: GroupMemberParser) => string;
     onAcceptAll: () => void;
+    onInviteFriends?: () => void;
+    isInvitationPending?: (member: GroupMemberParser) => boolean;
     onClose: () => void;
 }
 
@@ -78,7 +82,15 @@ export const getHandheldMemberActions = (
             tone: 'danger',
             run: () => handlers.onBlock(member)
         });
-    if (member.rank !== GroupRank.OWNER && member.rank !== GroupRank.BLOCKED && !isSelf)
+    if (member.rank === GroupRank.INVITED && handlers.onCancelInvitation)
+        actions.push({
+            id: 'cancel_invitation',
+            icon: 'cross',
+            label: GroupInvitationText.cancel(),
+            tone: 'danger',
+            run: () => handlers.onCancelInvitation?.(member)
+        });
+    if (member.rank !== GroupRank.OWNER && member.rank !== GroupRank.BLOCKED && member.rank !== GroupRank.INVITED && !isSelf)
         actions.push({
             id: 'remove',
             icon: 'cross',
@@ -101,6 +113,8 @@ const rankLabel = (rank: number): [string, string, string] | null => {
             return ['requested', 'octane.handheld.groups.rank.requested', 'Wants to join'];
         case GroupRank.BLOCKED:
             return ['blocked', 'octane.handheld.groups.rank.blocked', 'Blocked'];
+        case GroupRank.INVITED:
+            return ['invited', 'groups.role.invited', 'Invited'];
         default:
             return null;
     }
@@ -128,6 +142,8 @@ export const HandheldGroupMembersView: FC<HandheldGroupMembersViewProps> = (prop
         ownUserId,
         rankDescription,
         onAcceptAll,
+        onInviteFriends,
+        isInvitationPending,
         onClose
     } = props;
     const [menuMember, setMenuMember] = useState<GroupMemberParser>(null);
@@ -138,6 +154,7 @@ export const HandheldGroupMembersView: FC<HandheldGroupMembersViewProps> = (prop
 
     if (membersData.admin) levels.push([2, LocalizeText('group.members.search.pending')]);
     if (membersData.admin && blockingEnabled) levels.push([3, localizeWithFallback('group.members.search.blocked', 'Show blocked users')]);
+    if (membersData.admin) levels.push([4, GroupInvitationText.membersInvited()]);
 
     const actionsOf = (member: GroupMemberParser) => getHandheldMemberActions(member, membersData.admin, blockingEnabled, ownUserId, rankDescription, props);
     const menuActions = menuMember ? actionsOf(menuMember) : [];
@@ -193,6 +210,7 @@ export const HandheldGroupMembersView: FC<HandheldGroupMembersViewProps> = (prop
                         const rank = rankLabel(member.rank);
                         const actions = actionsOf(member);
                         const isRequest = membersData.admin && member.rank === GroupRank.REQUESTED;
+                        const isInvited = membersData.admin && member.rank === GroupRank.INVITED;
 
                         return (
                             <article
@@ -229,13 +247,27 @@ export const HandheldGroupMembersView: FC<HandheldGroupMembersViewProps> = (prop
                                             )}
                                             {member.rank !== GroupRank.REQUESTED && (
                                                 <span className="octane-handheld-groups__member-since">
-                                                    {LocalizeText('group.members.since', ['date'], [member.joinedAt])}
+                                                    {member.rank === GroupRank.INVITED
+                                                        ? GroupInvitationText.since(member.joinedAt)
+                                                        : LocalizeText('group.members.since', ['date'], [member.joinedAt])}
                                                 </span>
                                             )}
                                         </span>
                                     </span>
                                 </BaseButton>
-                                {isRequest ? (
+                                {isInvited ? (
+                                    <span className="octane-handheld-groups__member-answers">
+                                        <BaseButton
+                                            aria-label={`${GroupInvitationText.cancel()}: ${member.name}`}
+                                            className="octane-handheld-groups__round"
+                                            data-tone="danger"
+                                            disabled={isInvitationPending?.(member) ?? false}
+                                            onClick={() => props.onCancelInvitation?.(member)}
+                                        >
+                                            <GroupIcon name="cross" />
+                                        </BaseButton>
+                                    </span>
+                                ) : isRequest ? (
                                     <span className="octane-handheld-groups__member-answers">
                                         {actions
                                             .filter((action) => action.id === 'accept' || action.id === 'remove')
@@ -265,6 +297,12 @@ export const HandheldGroupMembersView: FC<HandheldGroupMembersViewProps> = (prop
                             </article>
                         );
                     })}
+                    {membersData.admin && onInviteFriends && (
+                        <BaseButton className="octane-handheld-groups__row-button" data-testid="group-invite-friends" onClick={onInviteFriends}>
+                            <GroupIcon name="plus" />
+                            <span>{GroupInvitationText.inviteFriendsTitle()}</span>
+                        </BaseButton>
+                    )}
                     {membersData.admin && levelId === 2 && membersData.result.length > 0 && (
                         <BaseButton className="octane-handheld-groups__row-button" data-testid="group-accept-all" onClick={onAcceptAll}>
                             <GroupIcon name="check" />

@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { useGroupInvitationsStore } from '../../state/groupInvitationsStore';
 import { ToolbarMeView } from './ToolbarMeView';
 
 const mocks = vi.hoisted(() => ({
@@ -70,6 +71,7 @@ describe('ToolbarMeView (me_menu_new_view)', () => {
             'Clothes',
             'Badges',
             'Settings',
+            'Groups',
             'Forums'
         ]);
         for (const button of screen.getAllByRole('button')) {
@@ -82,6 +84,13 @@ describe('ToolbarMeView (me_menu_new_view)', () => {
 
         expect(screen.getByRole('button', { name: 'Achievements' })).toHaveTextContent('4');
         expect(screen.getByRole('button', { name: 'Forums' })).toHaveTextContent('2');
+        expect(screen.getByRole('button', { name: 'Groups' })).not.toHaveTextContent(/\d/);
+
+        act(() => useGroupInvitationsStore.getState().setPendingCount(3));
+        expect(screen.getByRole('button', { name: 'Groups' })).toHaveTextContent('3');
+        fireEvent.click(screen.getByRole('button', { name: 'Groups' }));
+        expect(mocks.createLinkEvent).toHaveBeenCalledWith('groups/open');
+        act(() => useGroupInvitationsStore.getState().setPendingCount(0));
 
         fireEvent.click(screen.getByRole('button', { name: 'Clothes' }));
         expect(mocks.createLinkEvent).toHaveBeenCalledWith('avatar-editor/toggle');

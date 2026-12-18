@@ -26,7 +26,8 @@ vi.mock('@octane/renderer', async (importOriginal) => {
         CreateLinkEvent: (link: string) => h.links.push(link),
         AddLinkEventTracker: (tracker: (typeof h.trackers)[number]) => h.trackers.push(tracker),
         RemoveLinkEventTracker: (tracker: (typeof h.trackers)[number]) => h.trackers.splice(h.trackers.indexOf(tracker), 1),
-        GroupRank: { OWNER: 0, ADMIN: 1, MEMBER: 2, REQUESTED: 3, DELETED: 4, BLOCKED: 4 },
+        GroupRank: { OWNER: 0, ADMIN: 1, MEMBER: 2, REQUESTED: 3, DELETED: 4, BLOCKED: 4, INVITED: 5 },
+        GroupInvitationAction: { ACCEPT: 0, REJECT: 1, CANCEL: 2, REJECT_ALL: 3 },
         GetSessionDataManager: () => ({
             userId: 1,
             userName: 'Me',
@@ -180,7 +181,7 @@ const INFO = {
     flag: true
 };
 
-const member = (id: number, rank: number, name = `User${id}`) => ({ id, rank, name, figure: '', joinedAt: '2-2-2026' });
+const member = (id: number, rank: number, name = `User${id}`, invitationId = 0) => ({ id, rank, name, figure: '', joinedAt: '2-2-2026', invitationId });
 
 const MEMBERS = (overrides: Record<string, unknown> = {}) => ({
     groupId: 7,
@@ -495,5 +496,30 @@ describe('groups on a phone', () => {
         fire('GroupSettingsEvent', SETTINGS);
         expect(document.querySelector('.octane-group-native')).not.toBeNull();
         expect(document.querySelector('.octane-handheld-groups')).toBeNull();
+    });
+
+    it('lists the invited users of a group for its managers, each with a cancel', () => {
+        openMembers({ result: [member(5, 5, 'Bob', 81)] });
+
+        const card = screen.getByTestId('group-member-5');
+
+        expect(within(card).getByText('Invited')).toBeInTheDocument();
+        expect(within(card).getByText('Invited on 2-2-2026')).toBeInTheDocument();
+        expect(within(screen.getByRole('group', { name: 'Member lists' })).getByRole('button', { name: 'Show all invited users' })).toBeInTheDocument();
+
+        fireEvent.click(within(card).getByRole('button', { name: 'Cancel invitation: Bob' }));
+
+        expect(sent('CancelGroupInvitationComposer').map((composer) => composer.args)).toEqual([[7, 81]]);
+    });
+
+    it('cancels an invitation from the desktop members window and refreshes on the answer', () => {
+        act(() => useHandheldStore.setState({ layout: DESKTOP_LAYOUT }));
+        openMembers({ result: [member(5, 5, 'Bob', 82)] });
+
+        fireEvent.click(button('Cancel invitation'));
+
+        expect(sent('CancelGroupInvitationComposer').map((composer) => composer.args)).toEqual([[7, 82]]);
+        expect(screen.queryByRole('button', { name: 'group.members.kick' })).toBeNull();
+        expect(button('Invite friends')).toBeInTheDocument();
     });
 });

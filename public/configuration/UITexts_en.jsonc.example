@@ -564,7 +564,7 @@
     "group.blockconfirm.desc": "%user% has %amount% furni in the group home room. Block %user% from the group?",
     "group.blockconfirm_nofurni.desc": "Block %user% from the group? They can't request membership again until unblocked.",
     "group.edit.error.desc.length": "Group descriptions can contain up to 254 characters.",
-    "group.edit.error.name.length": "Group names can contain up to 30 characters.",
+    "group.edit.error.name.length": "Group names can contain up to 29 characters.",
     "group.edit.error.no.badge.base": "Choose a base for the badge.",
     "group.forum.disable.confirm": "Are you sure you want to disable the forum of this group?",
     "group.forum.enable.caption": "Enable / Disable group forum",

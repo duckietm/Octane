@@ -158,6 +158,8 @@ interface WiredValueOrVariableFieldProps {
      * server reads the variable on the box's own holder, so the popup only offers the type selector.
      */
     holderSource?: IWiredValueHolderSource;
+    /** The holder row's title (AIR mergedSelectionTitle); "Variable source:" by default. */
+    holderTitle?: string;
     onIsVariableChange: (isVariable: boolean) => void;
     onLiteralChange: (literal: string) => void;
     onTargetChange: (target: number) => void;
@@ -170,7 +172,19 @@ interface WiredValueOrVariableFieldProps {
  * the value field, and in its popup the holder source with the type selector and the variable picker.
  */
 export const WiredValueOrVariableField: FC<WiredValueOrVariableFieldProps> = (props) => {
-    const { label, isVariable, literal, target, token, targets = null, min = undefined, max = undefined, disabled = false, holderSource = null } = props;
+    const {
+        label,
+        isVariable,
+        literal,
+        target,
+        token,
+        targets = null,
+        min = undefined,
+        max = undefined,
+        disabled = false,
+        holderSource = null,
+        holderTitle = 'wiredfurni.params.sources.merged.title.variables'
+    } = props;
     const { trigger = null } = useWired('trigger');
     const availableUserSources = useAvailableUserSources(trigger, VALUE_USER_SOURCES);
     const targetKey = wiredValueTargetKey(target);
@@ -214,7 +228,7 @@ export const WiredValueOrVariableField: FC<WiredValueOrVariableFieldProps> = (pr
                                       selectionKind="secondary"
                                       selectionLimit={0}
                                       showSelectionToggle={false}
-                                      title="wiredfurni.params.sources.merged.title.variables"
+                                      title={holderTitle}
                                       value={sourceValue}
                                       onChange={(source) => {
                                           if (targetKey === 'furni') holderSource.onFurniSourceChange(source);

@@ -2,6 +2,7 @@ import { GetRoomEngine, RoomObjectCategory, RoomUnitWalkComposer } from '@octane
 import { useEffect, useRef } from 'react';
 import { SendMessageComposer } from '../../api';
 import { useKeyboardMovement } from '../useKeyboardMovement';
+import { isCinematicWalkBlocked, useWiredCinematicStore } from '../wired/wiredCinematicStore';
 import { useRoom } from './useRoom';
 
 const STEPS: Record<string, [number, number]> = {
@@ -55,6 +56,8 @@ export const useRoomKeyboardMovement = () => {
             if (!step) return;
             if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
             if (isTyping()) return;
+            // A wired cinematic that controls the camera without allowing walking (op 76 param 0).
+            if (isCinematicWalkBlocked(useWiredCinematicStore.getState())) return;
 
             event.preventDefault();
             event.stopPropagation();

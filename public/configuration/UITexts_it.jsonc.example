@@ -564,7 +564,7 @@
     "group.blockconfirm.desc": "%user% ha %amount% furni nella stanza del gruppo. Bloccare %user% dal gruppo?",
     "group.blockconfirm_nofurni.desc": "Bloccare %user% dal gruppo? Non potrà richiedere di unirsi finché non verrà sbloccato.",
     "group.edit.error.desc.length": "La descrizione di un gruppo può contenere fino a 254 caratteri.",
-    "group.edit.error.name.length": "Il nome di un gruppo può contenere fino a 30 caratteri.",
+    "group.edit.error.name.length": "Il nome di un gruppo può contenere fino a 29 caratteri.",
     "group.edit.error.no.badge.base": "Scegli una base per il distintivo.",
     "group.forum.disable.confirm": "Vuoi davvero disattivare il forum di questo gruppo?",
     "group.forum.enable.caption": "Abilita/disabilita forum di gruppo",

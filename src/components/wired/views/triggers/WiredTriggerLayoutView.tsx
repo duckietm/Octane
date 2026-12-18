@@ -6,6 +6,8 @@ import { WiredTriggerAvatarWalksOffFurniView } from './WiredTriggerAvatarWalksOf
 import { WiredTriggerAvatarWalksOnFurniView } from './WiredTriggerAvatarWalksOnFurni';
 import { WiredTriggerBotReachedAvatarView } from './WiredTriggerBotReachedAvatarView';
 import { WiredTriggerBotReachedStuffView } from './WiredTriggerBotReachedStuffView';
+import { WiredTriggerCinematicSkipView } from './WiredTriggerCinematicSkipView';
+import { WiredTriggerClickContextMenuView } from './WiredTriggerClickContextMenuView';
 import { WiredTriggerClickFurniView } from './WiredTriggerClickFurniView';
 import { WiredTriggerClickTileView } from './WiredTriggerClickTileView';
 import { WiredTriggerClickUserView } from './WiredTriggerClickUserView';
@@ -19,6 +21,7 @@ import { WiredTriggeExecutePeriodicallyShortView } from './WiredTriggerExecutePe
 import { WiredTriggeExecutePeriodicallyView } from './WiredTriggerExecutePeriodicallyView';
 import { WiredTriggerGameEndsView } from './WiredTriggerGameEndsView';
 import { WiredTriggerGameStartsView } from './WiredTriggerGameStartsView';
+import { WiredTriggerGroupMembershipView } from './WiredTriggerGroupMembershipView';
 import { WiredTriggerPressKeybindView } from './WiredTriggerPressKeybindView';
 import { WiredTriggerReceiveLinkDataframeView } from './WiredTriggerReceiveLinkDataframeView';
 import { WiredTriggerReceiveLinkMessageView } from './WiredTriggerReceiveLinkMessageView';
@@ -28,6 +31,8 @@ import { WiredTriggeScoreAchievedView } from './WiredTriggerScoreAchievedView';
 import { WiredTriggerToggleFurniView } from './WiredTriggerToggleFurniView';
 import { WiredTriggerTransactionCompleteView } from './WiredTriggerTransactionCompleteView';
 import { WiredTriggerTransactionFailView } from './WiredTriggerTransactionFailView';
+import { WiredTriggerUIClosedView } from './WiredTriggerUIClosedView';
+import { WiredTriggerUIInputView } from './WiredTriggerUIInputView';
 import { WiredTriggerUserGetsHandItemView } from './WiredTriggerUserGetsHandItemView';
 import { WiredTriggerUserPerformsActionView } from './WiredTriggerUserPerformsActionView';
 import { WiredTriggerVariableChangedView } from './WiredTriggerVariableChangedView';
@@ -103,6 +108,16 @@ export const WiredTriggerLayoutView = (code: number) => {
             return <WiredTriggerReceiveLinkDataframeView />;
         case WiredTriggerLayout.TRANSACTION_FAIL:
             return <WiredTriggerTransactionFailView />;
+        case WiredTriggerLayout.UI_CLOSED:
+            return <WiredTriggerUIClosedView />;
+        case WiredTriggerLayout.UI_INPUT:
+            return <WiredTriggerUIInputView />;
+        case WiredTriggerLayout.GROUP_MEMBERSHIP:
+            return <WiredTriggerGroupMembershipView />;
+        case WiredTriggerLayout.CLICK_CONTEXT_MENU:
+            return <WiredTriggerClickContextMenuView />;
+        case WiredTriggerLayout.USER_SKIPS_CAMERA_CONTROL:
+            return <WiredTriggerCinematicSkipView />;
     }
 
     return null;

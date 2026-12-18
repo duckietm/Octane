@@ -41,12 +41,13 @@ import {
 } from '../../hooks';
 import { useFriendOnlineNotificationStore } from '../../hooks/friends/friendOnlineNotificationStore';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { useWiredUIKeyboardLayout } from '../../hooks/wired/useWiredUIKeyboardLayout';
 import { AirSettingsVolumeRow } from './AirSettingsVolumeRow';
 import { SoundboardVolumeControl } from './SoundboardVolumeControl';
 import { WordFilterSettingsView } from './WordFilterSettingsView';
 
 type SettingsSection = null | 'audio' | 'chat' | 'other' | 'privacy' | 'wordfilter';
-type VolumeAction = 'system_volume' | 'furni_volume' | 'trax_volume' | 'soundboard_volume';
+type VolumeAction = 'system_volume' | 'furni_volume' | 'trax_volume' | 'wired_volume' | 'soundboard_volume';
 
 interface AirSettingsFrameProps {
     backLabel: string;
@@ -127,6 +128,7 @@ export const UserSettingsView: FC<{}> = () => {
     } = useCatalogDisplayPreferences('density', 'setDensity', 'showTilePrices', 'setShowTilePrices');
     const [chatWindowEnabled, setChatWindowEnabled] = useChatWindow();
     const [keyboardMovement, setKeyboardMovement] = useKeyboardMovement();
+    const [wiredKeyboardLayout, setWiredKeyboardLayout] = useWiredUIKeyboardLayout();
     const { updateWiredWhisperDisabled } = useWiredToolsActions();
     const isHandheld = useIsHandheld();
 
@@ -177,6 +179,9 @@ export const UserSettingsView: FC<{}> = () => {
             case 'trax_volume':
                 clone.volumeTrax = clampVolume(value as number);
                 break;
+            case 'wired_volume':
+                clone.volumeWired = clampVolume(value as number);
+                break;
             case 'soundboard_volume':
                 clone.volumeSoundboard = clampVolume(value as number);
                 break;
@@ -215,7 +220,9 @@ export const UserSettingsView: FC<{}> = () => {
             new UserSettingsSoundComposer(
                 type === 'system_volume' ? committedValue : Math.round(userSettings.volumeSystem),
                 type === 'furni_volume' ? committedValue : Math.round(userSettings.volumeFurni),
-                type === 'trax_volume' ? committedValue : Math.round(userSettings.volumeTrax)
+                type === 'trax_volume' ? committedValue : Math.round(userSettings.volumeTrax),
+                // The official save carries the WIRED volume as a 4th int.
+                type === 'wired_volume' ? committedValue : Math.round(userSettings.volumeWired ?? 100)
             )
         );
     };
@@ -238,6 +245,7 @@ export const UserSettingsView: FC<{}> = () => {
         settingsEvent.volumeSystem = parser.volumeSystem;
         settingsEvent.volumeFurni = parser.volumeFurni;
         settingsEvent.volumeTrax = parser.volumeTrax;
+        settingsEvent.volumeWired = parser.volumeWired ?? 100;
         settingsEvent.volumeSoundboard = parser.volumeSoundboard;
         settingsEvent.oldChat = parser.oldChat;
         settingsEvent.roomInvites = parser.roomInvites;
@@ -429,6 +437,15 @@ export const UserSettingsView: FC<{}> = () => {
                             value={userSettings.volumeTrax}
                             onChange={(value) => processAction('trax_volume', value)}
                             onCommit={(value) => saveVolume('trax_volume', value)}
+                        />
+                        <AirSettingsVolumeRow
+                            id="volumeWired"
+                            label={localizeWithFallback('widget.memenu.settings.volume.wired', 'WIRED')}
+                            maximumLabel={maximumLabel}
+                            muteLabel={muteLabel}
+                            value={userSettings.volumeWired ?? 100}
+                            onChange={(value) => processAction('wired_volume', value)}
+                            onCommit={(value) => saveVolume('wired_volume', value)}
                         />
                         <SoundboardVolumeControl
                             value={userSettings.volumeSoundboard}
@@ -662,6 +679,18 @@ export const UserSettingsView: FC<{}> = () => {
                                 onCheckedChange={(nextChecked) => setKeyboardMovement(nextChecked)}
                             />
                             <span>{localizeWithFallback('memenu.settings.other.keyboard.movement', 'Move with the arrow keys')}</span>
+                        </label>
+                        <label className="air-settings-select-row">
+                            <span>{localizeWithFallback('memenu.settings.other.keyboard_layout', 'Keyboard layout:')}</span>
+                            <Select
+                                aria-label={localizeWithFallback('memenu.settings.other.keyboard_layout', 'Keyboard layout:')}
+                                value={wiredKeyboardLayout}
+                                onChange={(event) => setWiredKeyboardLayout(Number(event.target.value))}
+                            >
+                                <option value={0}>{localizeWithFallback('memenu.settings.other.keyboard_layout.qwerty', 'QWERTY (default)')}</option>
+                                <option value={1}>{localizeWithFallback('memenu.settings.other.keyboard_layout.azerty', 'AZERTY')}</option>
+                                <option value={2}>{localizeWithFallback('memenu.settings.other.keyboard_layout.qwertz', 'QWERTZ')}</option>
+                            </Select>
                         </label>
                     </div>
                     {hasBuiltInAccount() && (

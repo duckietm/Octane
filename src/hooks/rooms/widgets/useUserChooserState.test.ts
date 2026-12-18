@@ -40,7 +40,7 @@ beforeEach(() => {
 describe('useUserChooserState (AIR UserChooserWidgetHandler)', () => {
     it('lists every room unit with user data, room index zero included, sorted by name', () => {
         [
-            [1, 'dennis'],
+            [1, 'Henk'],
             [2, 'Rover'],
             [3, 'Oldbot'],
             [4, 'Robo']
@@ -51,7 +51,7 @@ describe('useUserChooserState (AIR UserChooserWidgetHandler)', () => {
         act(() => result.current.populateChooser());
 
         expect(result.current.items.map((item) => [item.id, item.name, item.type])).toEqual([
-            [0, 'dennis', '1'],
+            [0, 'Henk', '1'],
             [2, 'Oldbot', '3'],
             [3, 'Robo', '4'],
             [1, 'Rover', '2']
@@ -73,7 +73,7 @@ describe('useUserChooserState (AIR UserChooserWidgetHandler)', () => {
 
     it('stays closed while the room disables the chooser for this visitor', () => {
         state.allowed = false;
-        state.users.set(0, { roomIndex: 0, type: 1, name: 'dennis' });
+        state.users.set(0, { roomIndex: 0, type: 1, name: 'Henk' });
 
         const { result } = renderHook(useUserChooserState);
 

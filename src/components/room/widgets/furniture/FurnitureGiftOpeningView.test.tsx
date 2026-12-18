@@ -11,7 +11,7 @@ const present = vi.hoisted(() => ({
     itemType: null as string | null,
     text: 'hi',
     isOwnerOfFurniture: true,
-    senderName: 'dennis',
+    senderName: 'Henk',
     senderFigure: '',
     trustedSender: false,
     placedItemId: -1,

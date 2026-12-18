@@ -564,7 +564,7 @@
     "group.blockconfirm.desc": "%user% tiene %amount% furnis en la sala del grupo. ¿Bloquear a %user% del grupo?",
     "group.blockconfirm_nofurni.desc": "¿Bloquear a %user% del grupo? No podrá volver a solicitar unirse hasta que se le desbloquee.",
     "group.edit.error.desc.length": "La descripción de un grupo puede tener hasta 254 caracteres.",
-    "group.edit.error.name.length": "El nombre de un grupo puede tener hasta 30 caracteres.",
+    "group.edit.error.name.length": "El nombre de un grupo puede tener hasta 29 caracteres.",
     "group.edit.error.no.badge.base": "Elige una base para la placa.",
     "group.forum.disable.confirm": "¿Seguro que quieres desactivar el foro de este grupo?",
     "group.forum.enable.caption": "Activar / Desactivar el foro del grupo",

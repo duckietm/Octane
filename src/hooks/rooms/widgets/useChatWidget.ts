@@ -288,6 +288,7 @@ const useChatWidgetState = () => {
         chatMessage.textSize = getStoredChatTextSize();
         chatMessage.bubbleWidthOverride = (event as RoomSessionChatEvent & { bubbleWidthOverride?: number }).bubbleWidthOverride ?? -1;
         chatMessage.hideUsername = event.hideUsername === true;
+        chatMessage.speechIndicatorColor = event.speechIndicatorColor ?? -1;
 
         if (outgoingTranslation) {
             applyTranslationToBubble(

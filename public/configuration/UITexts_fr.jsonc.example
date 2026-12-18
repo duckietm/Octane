@@ -564,7 +564,7 @@
     "group.blockconfirm.desc": "%user% a %amount% mobis dans l'appart du groupe. Bloquer %user% du groupe ?",
     "group.blockconfirm_nofurni.desc": "Bloquer %user% du groupe ? Il ne pourra plus demander à le rejoindre tant qu'il sera bloqué.",
     "group.edit.error.desc.length": "La description d'un groupe peut contenir jusqu'à 254 caractères.",
-    "group.edit.error.name.length": "Le nom d'un groupe peut contenir jusqu'à 30 caractères.",
+    "group.edit.error.name.length": "Le nom d'un groupe peut contenir jusqu'à 29 caractères.",
     "group.edit.error.no.badge.base": "Choisis une base pour le badge.",
     "group.forum.disable.confirm": "Veux-tu vraiment désactiver le forum de ce groupe ?",
     "group.forum.enable.caption": "Activer / Désactiver le forum du groupe",

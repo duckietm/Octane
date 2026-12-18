@@ -23,4 +23,6 @@ export * from './useRoomQueueWidget';
 export * from './useUserChooserActions';
 export * from './useUserChooserState';
 export * from './useUserChooserWidget';
+export * from './useWiredContextMenuEvents';
 export * from './useWordQuizWidget';
+export * from './wiredContextMenuStore';

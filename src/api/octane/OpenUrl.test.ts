@@ -1,5 +1,4 @@
 /* @vitest-environment jsdom */
-// Ported from plus-emulator/volt (by Dennis, GPL-3.0).
 import { CreateLinkEvent } from '@octane/renderer';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { OpenUrl } from './OpenUrl';

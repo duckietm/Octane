@@ -4,6 +4,7 @@ import {
     CatalogPageName,
     GetGroupManager,
     GetGroupMembers,
+    GroupInvitationText,
     GroupMembershipType,
     GroupType,
     LocalizeText,
@@ -22,6 +23,7 @@ import { LayoutBadgeImageView } from '../../../common';
 import { Hint } from '../../../common/Tooltip';
 import { useGroupLeave, useNotificationActions } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { useGroupInvitationsStore } from '../../../state/groupInvitationsStore';
 import { flatText, GroupBox, GroupButton, GroupText } from './GroupNativeLayout';
 import { HandheldGroupInformationView } from './handheld/HandheldGroupInformationView';
 
@@ -63,6 +65,8 @@ export const GroupInformationNativeView: FC<GroupInformationNativeViewProps> = (
     const leftLinksY = hasPendingLine ? 137 : 121;
     // GroupDetailsCtrl: delete_guild_region shows for the owner, or for staff with security level 5.
     const canDelete = groupInformation.isOwner || GetSessionDataManager().hasSecurity(5);
+    // GroupDetailsCtrl: the invite friends link shows for the owner and the admins of a group.
+    const canInviteFriends = groupInformation.isOwner || groupInformation.isAdmin;
 
     const deleteGroup = () => {
         let isSent = false;
@@ -105,6 +109,11 @@ export const GroupInformationNativeView: FC<GroupInformationNativeViewProps> = (
                 break;
             case 'forum':
                 CreateLinkEvent('groupforum/' + groupInformation.id);
+                break;
+            case 'invite_friends':
+                // GroupDetailsCtrl: invite_friends_link_region, for the group's owner and admins.
+                if (groupInformation.isOwner || groupInformation.isAdmin)
+                    useGroupInvitationsStore.getState().openInviteFriends(groupInformation.id, groupInformation.title, groupInformation.badge);
                 break;
         }
     };
@@ -260,6 +269,19 @@ export const GroupInformationNativeView: FC<GroupInformationNativeViewProps> = (
                     x={BASE_X - 1}
                     y={BASE_Y + leftLinksY + (groupInformation.isOwner ? 16 : 0)}
                     onClick={deleteGroup}
+                />
+            )}
+            {canInviteFriends && (
+                <GroupText
+                    align="center"
+                    background={0xcccccc}
+                    className="is-link"
+                    overrides={flatText(12, { underline: true })}
+                    text={GroupInvitationText.inviteFriendsTitle()}
+                    width={97}
+                    x={BASE_X - 1}
+                    y={BASE_Y + leftLinksY + (groupInformation.isOwner ? 16 : 0) + (canDelete ? 16 : 0)}
+                    onClick={() => handleAction('invite_friends')}
                 />
             )}
             {isMember && !isRealOwner && (

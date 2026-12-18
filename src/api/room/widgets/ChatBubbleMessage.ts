@@ -35,6 +35,8 @@ export class ChatBubbleMessage {
     public bubbleWidthOverride: number = -1;
     /** A wired bot may speak without its name: the bubble keeps its face and pointer but drops the name. */
     public hideUsername: boolean = false;
+    /** Wired speech visibility: the indicator colour (0-8) of a message only some users see; -1 draws none. */
+    public speechIndicatorColor: number = -1;
     /** A soundboard play told in room chat: the system bubble with the soundboard badge. */
     public soundboard: boolean = false;
     // The chat text size when the message arrived. A bubble keeps it for life, so

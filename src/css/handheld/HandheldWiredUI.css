@@ -1,0 +1,419 @@
+/*
+ * Wired UI on a phone: the dialogs and the safety notice as centred cards (the shared HandheldCenterCard, the head in
+ * the window type's colour), the keyboard as a glass pad docked low at the right, the cutscene as a glass bar above the
+ * composer, and the furni's configuration window as a frame sheet. Every rule is scoped to the phone layout and reads
+ * its look from HandheldTokens.css.
+ */
+
+/* ---------------------------------------------------------------- dialogs and the safety notice */
+
+:root[data-handheld] .octane-handheld-wired-ui .octane-handheld-rx-card__head {
+    background: var(--hh-air-count-green);
+    color: var(--hh-air-white);
+    transition: background var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui.is-type-1 .octane-handheld-rx-card__head {
+    background: var(--hh-air-count-yellow);
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui.is-type-2 .octane-handheld-rx-card__head,
+:root[data-handheld] .octane-handheld-wired-ui--safety .octane-handheld-rx-card__head {
+    background: var(--hh-air-blue);
+    color: var(--hh-air-white);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui__icon {
+    flex: none;
+    width: var(--hh-size-xl);
+    height: var(--hh-size-xl);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui__body {
+    max-height: 45vh;
+    overflow-y: auto;
+    color: var(--hh-air-text);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-m);
+    line-height: 1.4;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-wired-ui__message {
+    margin: 0;
+    color: var(--hh-air-text);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-m);
+    line-height: 1.4;
+    white-space: pre-line;
+}
+
+:root[data-handheld] .octane-handheld-wired-ui__note {
+    margin: var(--hh-space-2) 0 0;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui__primary {
+    min-height: var(--hh-touch);
+    border-radius: var(--hh-radius-pill);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui.is-type-1 .octane-handheld-wired-ui__primary {
+    background: var(--hh-air-count-yellow);
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui.is-type-2 .octane-handheld-wired-ui__primary {
+    background: var(--hh-air-blue);
+    color: var(--hh-air-white);
+}
+
+/* ---------------------------------------------------------------- keyboard pad */
+
+:root[data-handheld] .octane-handheld-wired-ui-pad {
+    position: fixed;
+    right: var(--hh-space-3);
+    bottom: calc(var(--hh-touch) * 2 + var(--hh-space-4) + env(safe-area-inset-bottom, 0px));
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+    max-width: calc(100vw - var(--hh-space-3) * 2);
+    max-height: 60vh;
+    padding: var(--hh-space-2);
+    border: 1px solid var(--hh-air-hud-line);
+    border-radius: var(--hh-radius-l);
+    background: var(--hh-air-hud);
+    box-shadow: var(--hh-shadow-float);
+    color: var(--hh-on-dark);
+    backdrop-filter: var(--hh-blur);
+    transition: opacity var(--hh-fast) var(--hh-ease), box-shadow var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-pad.is-captured {
+    box-shadow: var(--hh-shadow-float), 0 0 0 2px var(--hh-air-select);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-pad__head {
+    display: flex;
+    gap: var(--hh-space-2);
+    align-items: center;
+    min-height: var(--hh-size-xl);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-pad__icon {
+    flex: none;
+    width: var(--hh-size-l);
+    height: var(--hh-size-l);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-pad__title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-pad__toggle {
+    flex: none;
+    width: var(--hh-touch);
+    height: var(--hh-touch);
+    border: 1px solid var(--hh-air-hud-line);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-hud-700);
+    color: var(--hh-on-dark);
+    transition: background var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-pad__toggle[aria-pressed='true'] {
+    background: var(--hh-air-select);
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-pad__keys {
+    overflow-y: auto;
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-pad .octane-wired-ui-keys {
+    gap: var(--hh-space-1);
+    padding: 0;
+    box-shadow: none;
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-pad .octane-wired-ui-keys__row {
+    gap: var(--hh-space-1);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-pad .octane-wired-ui-keys__clusters {
+    gap: var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-pad .octane-wired-ui-keys__cluster {
+    grid-template-columns: repeat(3, var(--hh-touch));
+    gap: var(--hh-space-1);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-pad .octane-wired-ui-key {
+    min-width: var(--hh-touch);
+    height: var(--hh-touch);
+    border: 1px solid var(--hh-air-hud-line);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-hud-900);
+    box-shadow: none;
+    color: var(--hh-on-dark);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    transition: background var(--hh-fast) var(--hh-ease), transform var(--hh-fast) var(--hh-ease);
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-pad .octane-wired-ui-key.is-space {
+    min-width: calc(var(--hh-touch) * 3);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-pad .octane-wired-ui-key.is-pressed {
+    background: var(--hh-air-select);
+    color: var(--hh-air-text);
+    transform: scale(0.96);
+}
+
+/* ---------------------------------------------------------------- cutscene bar */
+
+:root[data-handheld] .octane-handheld-wired-ui-bar {
+    position: fixed;
+    left: var(--hh-space-3);
+    right: var(--hh-space-3);
+    bottom: calc(var(--hh-touch) * 2 + var(--hh-space-4) + env(safe-area-inset-bottom, 0px));
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+    max-width: 520px;
+    margin: 0 auto;
+    padding: var(--hh-space-3);
+    border: 1px solid var(--hh-air-hud-line);
+    border-radius: var(--hh-radius-l);
+    background: var(--hh-air-hud-solid);
+    box-shadow: var(--hh-shadow-float);
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-bar__title {
+    margin: 0;
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-bar__options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-bar__option {
+    min-height: var(--hh-touch);
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border: 1px solid var(--hh-air-hud-line);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-hud-700);
+    color: var(--hh-on-dark);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-m);
+    text-align: left;
+    overflow-wrap: anywhere;
+    transition: background var(--hh-fast) var(--hh-ease), transform var(--hh-fast) var(--hh-ease);
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-bar__option:active:not(:disabled) {
+    background: var(--hh-air-blue);
+    transform: scale(0.98);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-bar__option:disabled {
+    opacity: 0.6;
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-bar__option.is-blank {
+    visibility: hidden;
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-bar__pager {
+    display: flex;
+    gap: var(--hh-space-3);
+    align-items: center;
+    justify-content: center;
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-bar__page-button {
+    min-width: var(--hh-touch);
+    min-height: var(--hh-touch);
+    border: 1px solid var(--hh-air-hud-line);
+    border-radius: var(--hh-radius-pill);
+    background: transparent;
+    color: var(--hh-on-dark);
+    font-size: var(--hh-size-l);
+    transition: background var(--hh-fast) var(--hh-ease);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-bar__page-button:disabled {
+    opacity: 0.35;
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-bar__page {
+    color: var(--hh-on-dark-muted);
+    font-size: var(--hh-size-s);
+}
+
+/* ---------------------------------------------------------------- configuration sheet */
+
+:root[data-handheld] .octane-handheld-wired-ui-config__scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: var(--hh-space-3) var(--hh-space-4);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-config .octane-wired-ui-config__input {
+    height: var(--hh-touch);
+    padding: 0 var(--hh-space-3);
+    border: 1px solid var(--hh-air-box-line);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-white);
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-field);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-config .octane-wired-ui-config__check {
+    min-height: var(--hh-touch);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-config .octane-wired-ui-config__help {
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-config .octane-wired-ui-key {
+    min-width: var(--hh-touch);
+    height: var(--hh-touch);
+    border-color: var(--hh-air-box-line);
+    border-radius: var(--hh-radius-s);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-config .octane-wired-ui-cutscene-editor__remove {
+    width: var(--hh-touch);
+    height: var(--hh-touch);
+    border-radius: var(--hh-radius-s);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-config .octane-wired-ui-cutscene-editor__add,
+:root[data-handheld] .octane-handheld-wired-ui-config .octane-wired-ui-dialog__button-add {
+    min-height: var(--hh-touch);
+    border-radius: var(--hh-radius-pill);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-config .octane-wired-ui-dialog__button {
+    min-height: var(--hh-touch);
+    border-radius: var(--hh-radius-pill);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-config .octane-wired-ui-dialog.is-preview {
+    border-color: var(--hh-air-box-line);
+    border-radius: var(--hh-radius-m);
+}
+
+:root[data-handheld] .octane-handheld-wired-ui-config__actions {
+    gap: var(--hh-space-2);
+}
+
+/* ---------------------------------------------------------------- cinematic camera */
+
+:root[data-handheld] .octane-handheld-cinematic-bar {
+    gap: var(--hh-space-3);
+    padding: 0 var(--hh-space-3);
+    padding-left: max(var(--hh-space-3), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--hh-space-3), env(safe-area-inset-right, 0px));
+}
+
+:root[data-handheld] .octane-handheld-cinematic-bar.is-top {
+    padding-top: env(safe-area-inset-top, 0px);
+}
+
+:root[data-handheld] .octane-handheld-cinematic-bar.is-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+:root[data-handheld] .octane-handheld-cinematic-bar__sign {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-2);
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-cinematic-bar__text {
+    font-family: var(--hh-font-bold);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+:root[data-handheld] .octane-handheld-cinematic-bar__skip {
+    pointer-events: auto;
+    min-width: calc(var(--hh-touch) * 2);
+    height: var(--hh-touch);
+    padding: 0 var(--hh-space-4);
+    border: 1px solid var(--hh-on-dark);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-hud);
+    color: var(--hh-on-dark);
+    font-family: var(--hh-font-bold);
+    font-size: 14px;
+    transition: background var(--hh-fast);
+}
+
+:root[data-handheld] .octane-handheld-cinematic-bar__skip:active {
+    background: var(--hh-air-hud-solid);
+}
+
+:root[data-handheld] .octane-wired-cinematic__speeches.is-handheld .octane-wired-cinematic__bubble {
+    gap: var(--hh-space-2);
+    padding: var(--hh-space-2) var(--hh-space-3);
+    border-radius: var(--hh-radius-m);
+    box-shadow: var(--hh-shadow-float);
+}
+
+:root[data-handheld] .octane-wired-cinematic__speeches.is-handheld .octane-wired-cinematic__portrait {
+    flex-basis: var(--hh-touch);
+    width: var(--hh-touch);
+    height: var(--hh-touch);
+    border-radius: var(--hh-radius-s);
+}
+
+:root[data-handheld] .octane-wired-cinematic__speeches.is-handheld .octane-wired-cinematic__speaker {
+    font-family: var(--hh-font-bold);
+}
+
+:root[data-handheld] .octane-wired-cinematic__speeches.is-handheld .octane-wired-cinematic__text {
+    font-family: var(--hh-font);
+}
+
+:root[data-handheld] .octane-wired-cinematic__speeches.is-handheld .octane-wired-cinematic__next {
+    min-width: calc(var(--hh-touch) * 2);
+    height: var(--hh-touch);
+    border-radius: var(--hh-radius-pill);
+    font-size: 14px;
+}
+
+/* The Wired UI cutscene bar stays above the bottom letterbox bar while the camera is controlled. */
+:root[data-handheld] .octane-handheld-wired-ui-bar.is-cinematic {
+    bottom: calc(12vh + var(--hh-space-3));
+}

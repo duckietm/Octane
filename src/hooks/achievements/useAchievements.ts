@@ -12,6 +12,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import { AchievementCategory, AchievementUtilities, GetConfigurationList, SendMessageComposer } from '../../api';
 import { useMessageEvent, useOctaneEvent } from '../events';
+import { useWiredContextMenuStore } from '../rooms/widgets/wiredContextMenuStore';
+import { useWiredUIStore } from '../wired/wiredUIStore';
 
 const copyAchievement = (achievement: AchievementData): AchievementData => Object.assign(Object.create(AchievementData.prototype), achievement);
 
@@ -171,10 +173,20 @@ const useAchievementsState = () => {
         SendMessageComposer(new RequestAchievementsMessageComposer());
     });
 
-    useMessageEvent<WiredEnvironmentEvent>(WiredEnvironmentEvent, (event) => setEnabledWiredAchievements(event.getParser().enabledAchievements));
+    useMessageEvent<WiredEnvironmentEvent>(WiredEnvironmentEvent, (event) => {
+        const parser = event.getParser();
+
+        setEnabledWiredAchievements(parser.enabledAchievements);
+        // The Wired UI part of the environment: the inputs some trigger listens to, and whether the room has player-made windows.
+        useWiredUIStore.getState().applyEnvironment(parser.listenedUIInputs ?? [], !!parser.hasCustomInputUI);
+        // AIR requiresUserClickResponse: selecting a unit asks the server for its WIRED menu (and whether its menu may open).
+        useWiredContextMenuStore.getState().setRequiresUserClickResponse(!!parser.hasClickUserWired);
+    });
 
     useOctaneEvent<RoomSessionEvent>(RoomSessionEvent.ENDED, () => {
         setEnabledWiredAchievements([]);
+        useWiredUIStore.getState().clearEnvironment();
+        useWiredContextMenuStore.getState().reset();
         close();
     });
 

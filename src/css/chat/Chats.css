@@ -2030,3 +2030,20 @@
 .bubble-container:hover .chat-bubble-time {
     opacity: 1;
 }
+
+/* Wired speech visibility (AIR SpeechVisibilityIndicator, bubble offset -3,-2): a small badge in the message's colour on
+   the bubble's top-left corner, drawn with css only (a tinted dot with a shine). Room bubbles on desktop and phone. */
+.chat-bubble > .octane-speech-indicator {
+    position: absolute;
+    top: -4px;
+    left: -3px;
+    z-index: 3;
+    display: block;
+    width: 9px;
+    height: 9px;
+    border: 1px solid rgb(0 0 0 / 55%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 75%) 0 1.5px, transparent 2.5px), var(--speech-indicator-color, #64b5f6);
+    box-shadow: 0 1px 0 rgb(0 0 0 / 25%);
+    pointer-events: none;
+}

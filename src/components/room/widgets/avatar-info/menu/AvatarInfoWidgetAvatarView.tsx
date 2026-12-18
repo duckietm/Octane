@@ -33,6 +33,7 @@ import {
     FaShieldAlt,
     FaThumbsUp,
     FaTools,
+    FaUserFriends,
     FaUserPlus,
     FaUserShield,
     FaVolumeMute,
@@ -46,6 +47,7 @@ import {
     GetConfigurationValue,
     GetOwnRoomObject,
     GetUserProfile,
+    GroupInvitationText,
     getMuteLabelKey,
     getTradeBlockedKey,
     isHousekeepingEnabled,
@@ -62,6 +64,7 @@ import {
 import { Flex } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import {
+    inviteRoomUserToGroup,
     useFriends,
     useHasPermission,
     useHelp,
@@ -140,9 +143,24 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
         return avatarInfo.amIOwner && controllerLevel === RoomControllerLevel.GUEST && !avatarInfo.isGuildRoom;
     }, [avatarInfo, controllerLevel]);
 
+    // AIR AvatarInfoWidgetHandler.canInviteToGroup: a group's room, another user who is not ignored and not in the
+    // group (roomGroupRole 0), and me an admin (1) or the owner (2) of it.
+    const canInviteToGroup = (() => {
+        if (!avatarInfo.isGuildRoom || isBlocked || isIgnored || !roomSession?.userDataManager) return false;
+
+        const ownUserId = GetSessionDataManager().userId;
+
+        if (avatarInfo.webID === ownUserId) return false;
+
+        const target = roomSession.userDataManager.getUserData(avatarInfo.webID);
+        const me = roomSession.userDataManager.getUserData(ownUserId);
+
+        return !!target && !!me && (target.roomGroupRole ?? 0) === 0 && (me.roomGroupRole === 1 || me.roomGroupRole === 2);
+    })();
+
     const moderateMenuHasContent = useMemo(() => {
-        return avatarInfo.canBeKicked || avatarInfo.canBeBanned || avatarInfo.canBeMuted || isShowGiveRights || isShowRemoveRights;
-    }, [isShowGiveRights, isShowRemoveRights, avatarInfo]);
+        return avatarInfo.canBeKicked || avatarInfo.canBeBanned || avatarInfo.canBeMuted || isShowGiveRights || isShowRemoveRights || canInviteToGroup;
+    }, [isShowGiveRights, isShowRemoveRights, avatarInfo, canInviteToGroup]);
 
     // AIR AvatarMenuView: give needs handitem.give.enabled and the room's hand-item flag (ConfigurationItemStates) off.
     const canGiveHandItem = useMemo(() => {
@@ -282,6 +300,9 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                     setControllerLevel(RoomControllerLevel.NONE);
                     hideMenu = false;
                     setMode(MODE_MODERATE);
+                    break;
+                case 'invite_to_group':
+                    inviteRoomUserToGroup(avatarInfo.webID);
                     break;
                 case 'trade':
                     if (tradeBlockedKey) {
@@ -444,17 +465,23 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                     )}
                     {mode === MODE_MODERATE && (
                         <>
-                            <ContextMenuListItemView icon={<FaDoorOpen />} tone="danger" onClick={(event) => processAction('kick')}>
-                                {LocalizeText('infostand.button.kick')}
-                            </ContextMenuListItemView>
-                            <ContextMenuListItemView icon={<FaMicrophoneSlash />} onClick={(event) => processAction('mute')}>
-                                <FaChevronRight className="right fa-icon" />
-                                {LocalizeText('infostand.button.mute')}
-                            </ContextMenuListItemView>
-                            <ContextMenuListItemView icon={<FaBan />} tone="danger" onClick={(event) => processAction('ban')}>
-                                <FaChevronRight className="right fa-icon" />
-                                {LocalizeText('infostand.button.ban')}
-                            </ContextMenuListItemView>
+                            {(avatarInfo.canBeKicked || !canInviteToGroup) && (
+                                <ContextMenuListItemView icon={<FaDoorOpen />} tone="danger" onClick={(event) => processAction('kick')}>
+                                    {LocalizeText('infostand.button.kick')}
+                                </ContextMenuListItemView>
+                            )}
+                            {(avatarInfo.canBeMuted || !canInviteToGroup) && (
+                                <ContextMenuListItemView icon={<FaMicrophoneSlash />} onClick={(event) => processAction('mute')}>
+                                    <FaChevronRight className="right fa-icon" />
+                                    {LocalizeText('infostand.button.mute')}
+                                </ContextMenuListItemView>
+                            )}
+                            {(avatarInfo.canBeBanned || !canInviteToGroup) && (
+                                <ContextMenuListItemView icon={<FaBan />} tone="danger" onClick={(event) => processAction('ban')}>
+                                    <FaChevronRight className="right fa-icon" />
+                                    {LocalizeText('infostand.button.ban')}
+                                </ContextMenuListItemView>
+                            )}
                             {isShowGiveRights && (
                                 <ContextMenuListItemView icon={<FaKey />} onClick={(event) => processAction('give_rights')}>
                                     {LocalizeText('infostand.button.giverights')}
@@ -463,6 +490,11 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                             {isShowRemoveRights && (
                                 <ContextMenuListItemView icon={<FaKey />} tone="danger" onClick={(event) => processAction('remove_rights')}>
                                     {LocalizeText('infostand.button.removerights')}
+                                </ContextMenuListItemView>
+                            )}
+                            {canInviteToGroup && (
+                                <ContextMenuListItemView icon={<FaUserFriends />} onClick={(event) => processAction('invite_to_group')}>
+                                    {GroupInvitationText.inviteToGroup()}
                                 </ContextMenuListItemView>
                             )}
                             <ContextMenuListItemView icon={<FaArrowLeft />} onClick={(event) => processAction('back')}>

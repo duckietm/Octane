@@ -19,7 +19,7 @@ import {
     SongInfoReceivedEvent,
     UpdateFurniturePositionComposer
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { FC, ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FaEraser, FaTimes } from 'react-icons/fa';
 import { GrFormNextLink, GrRotateLeft, GrRotateRight } from 'react-icons/gr';
 import {
@@ -124,7 +124,8 @@ interface InfoStandWidgetFurniViewProps {
     avatarInfo: AvatarInfoFurni;
     onClose: () => void;
     /** Phone layout: the furni is shown in the drawer (HandheldFurniDrawerView) instead of the desktop infostand. */
-    handheld?: { expanded: boolean; onExpandedChange: (expanded: boolean) => void };
+    /** Phone layout: the drawer's fold state, and the furni's WIRED menu (its rows lead the drawer's actions). */
+    handheld?: { expanded: boolean; onExpandedChange: (expanded: boolean) => void; menu?: ReactNode };
 }
 
 export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (props) => {
@@ -1453,6 +1454,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                         avatarInfo={avatarInfo}
                         details={panel}
                         expanded={handheld.expanded}
+                        menu={handheld.menu}
                         ownerText={infostandFurniOwnerText(avatarInfo)}
                         roomId={roomSession.roomId}
                         onClose={onClose}

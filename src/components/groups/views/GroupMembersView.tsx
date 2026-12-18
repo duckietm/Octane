@@ -4,6 +4,8 @@ import {
     GroupAdminGiveComposer,
     GroupAdminTakeComposer,
     GroupConfirmMemberRemoveEvent,
+    GroupInvitationAction,
+    GroupInvitationActionResultEvent,
     GroupMemberParser,
     GroupMembersComposer,
     GroupMembersEvent,
@@ -21,7 +23,15 @@ import {
 } from '@octane/renderer';
 import { FC, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { FaBan, FaChevronLeft, FaChevronRight, FaUndo } from 'react-icons/fa';
-import { GetConfigurationValue, GetUserProfile, LocalizeText, localizeWithFallback, SendMessageComposer, TrailingThrottle } from '../../../api';
+import {
+    GetConfigurationValue,
+    GetUserProfile,
+    GroupInvitationText,
+    LocalizeText,
+    localizeWithFallback,
+    SendMessageComposer,
+    TrailingThrottle
+} from '../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import {
     Button,
@@ -40,9 +50,10 @@ import { NumberInput } from '../../../common/NumberInput';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { Select } from '../../../common/Select';
 import { Hint } from '../../../common/Tooltip';
-import { useGroupMemberRemoval, useMessageEvent, useNotificationActions, useUserDataSnapshot } from '../../../hooks';
+import { cancelGroupInvitation, useGroupMemberRemoval, useMessageEvent, useNotificationActions, useUserDataSnapshot } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { classNames } from '../../../layout';
+import { useGroupInvitationsStore } from '../../../state/groupInvitationsStore';
 import { HandheldGroupMembersView } from './handheld/HandheldGroupMembersView';
 
 const MEMBERS_REQUEST_INTERVAL_MS = 550;
@@ -69,6 +80,7 @@ export const GroupMembersView: FC<{}> = (props) => {
     const blockingEnabled = GetConfigurationValue<boolean>('group.blocking.enabled', true);
     const isHandheld = useIsHandheld();
     const { userId: ownUserId } = useUserDataSnapshot();
+    const pendingInvitationActions = useGroupInvitationsStore((state) => state.pendingActionIds);
 
     // Read by the removal confirmation callback; refreshed before it can run.
     useLayoutEffect(() => {
@@ -149,6 +161,21 @@ export const GroupMembersView: FC<{}> = (props) => {
         SendMessageComposer(new UnblockGroupMemberMessageComposer(membersData.groupId, member.id));
     };
 
+    // An invited row (rank 5, level 4 "invited"): its manager withdraws the invitation (2411).
+    const cancelInvitation = (member: GroupMemberParser) => {
+        if (!membersData.admin || member.rank !== GroupRank.INVITED || member.invitationId <= 0) return;
+
+        cancelGroupInvitation(membersData.groupId, member.invitationId);
+    };
+
+    const openInviteFriends = () => {
+        if (!membersData.admin) return;
+
+        useGroupInvitationsStore.getState().openInviteFriends(membersData.groupId, membersData.groupTitle, membersData.badge);
+    };
+
+    const isInvitationPending = (member: GroupMemberParser) => pendingInvitationActions.includes(member.invitationId);
+
     const acceptAllMemberships = () => {
         if (!membersData.admin || !runOnce('accept_all')) return;
 
@@ -191,6 +218,15 @@ export const GroupMembersView: FC<{}> = (props) => {
 
     useMessageEvent<GroupMemberUpdateEvent>(GroupMemberUpdateEvent, (event) => {
         if (event.getParser().groupId !== groupId) return;
+
+        refreshMembers();
+    });
+
+    // AIR GuildMembersWindowCtrl.invitationRemoved: a cancelled invitation leaves the invited list.
+    useMessageEvent<GroupInvitationActionResultEvent>(GroupInvitationActionResultEvent, (event) => {
+        const parser = event.getParser();
+
+        if (parser.action !== GroupInvitationAction.CANCEL || parser.groupId !== groupId) return;
 
         refreshMembers();
     });
@@ -325,6 +361,9 @@ export const GroupMembersView: FC<{}> = (props) => {
                 onAccept={acceptMembership}
                 onAcceptAll={acceptAllMemberships}
                 onBlock={blockMember}
+                onCancelInvitation={cancelInvitation}
+                onInviteFriends={openInviteFriends}
+                isInvitationPending={isInvitationPending}
                 onClose={() => setGroupId(-1)}
                 onDraft={setPageDraft}
                 onLevel={setLevelId}
@@ -375,6 +414,7 @@ export const GroupMembersView: FC<{}> = (props) => {
                                 {membersData.admin && blockingEnabled && (
                                     <option value="3">{localizeWithFallback('group.members.search.blocked', 'Show blocked users')}</option>
                                 )}
+                                {membersData.admin && <option value="4">{GroupInvitationText.membersInvited()}</option>}
                             </Select>
                         </Column>
                     </div>
@@ -415,7 +455,9 @@ export const GroupMembersView: FC<{}> = (props) => {
                                         </Text>
                                         {member.rank !== GroupRank.REQUESTED && (
                                             <Text italics small variant="muted" className="octane-group-member-row__since">
-                                                {LocalizeText('group.members.since', ['date'], [member.joinedAt])}
+                                                {member.rank === GroupRank.INVITED
+                                                    ? GroupInvitationText.since(member.joinedAt)
+                                                    : LocalizeText('group.members.since', ['date'], [member.joinedAt])}
                                             </Text>
                                         )}
                                     </Column>
@@ -478,9 +520,23 @@ export const GroupMembersView: FC<{}> = (props) => {
                                                     </Hint>
                                                 </Flex>
                                             )}
+                                        {membersData.admin && member.rank === GroupRank.INVITED && (
+                                            <Flex alignItems="center">
+                                                <Hint content={GroupInvitationText.cancel()}>
+                                                    <BaseButton
+                                                        type="button"
+                                                        aria-label={GroupInvitationText.cancel()}
+                                                        className="cursor-pointer octane-friends-spritesheet icon-deny"
+                                                        disabled={isInvitationPending(member)}
+                                                        onClick={() => cancelInvitation(member)}
+                                                    />
+                                                </Hint>
+                                            </Flex>
+                                        )}
                                         {membersData.admin &&
                                             member.rank !== GroupRank.OWNER &&
                                             member.rank !== GroupRank.BLOCKED &&
+                                            member.rank !== GroupRank.INVITED &&
                                             member.id !== ownUserId && (
                                                 <Flex alignItems="center">
                                                     <Hint
@@ -504,6 +560,11 @@ export const GroupMembersView: FC<{}> = (props) => {
                             );
                         })}
                     </Grid>
+                    {membersData.admin && (
+                        <Text component={BaseButton} type="button" pointer small underline className="octane-group-members-invite" onClick={openInviteFriends}>
+                            {GroupInvitationText.inviteFriendsTitle()}
+                        </Text>
+                    )}
                     {membersData.admin && levelId === 2 && membersData.result.length > 0 && (
                         <Button className="octane-groups-button" onClick={acceptAllMemberships}>
                             {localizeWithFallback('group.members.acceptall', 'Accept all')}

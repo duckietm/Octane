@@ -1,6 +1,6 @@
 import { GroupInformationParser } from '@octane/renderer';
 import { FC } from 'react';
-import { GroupMembershipType, GroupType, LocalizeText } from '../../../../api';
+import { GroupInvitationText, GroupMembershipType, GroupType, LocalizeText } from '../../../../api';
 import decorateIcon from '../../../../assets/images/groups/native/group_decorate_icon.png';
 import adminIcon from '../../../../assets/images/groups/native/group_icon_big_admin.png';
 import memberIcon from '../../../../assets/images/groups/native/group_icon_big_member.png';
@@ -14,7 +14,7 @@ import { GroupIcon, HandheldGroupBadge, HandheldGroupRow } from './HandheldGroup
 const TYPE_ICONS: string[] = [typeIconRegular, typeIconExclusive, typeIconPrivate];
 const TYPE_NAMES: string[] = ['regular', 'exclusive', 'private'];
 
-export type HandheldGroupInfoAction = 'members' | 'members_pending' | 'manage' | 'homeroom' | 'furniture' | 'popular_groups' | 'forum';
+export type HandheldGroupInfoAction = 'members' | 'members_pending' | 'manage' | 'homeroom' | 'furniture' | 'popular_groups' | 'forum' | 'invite_friends';
 
 interface HandheldGroupInformationViewProps {
     groupInformation: GroupInformationParser;
@@ -104,6 +104,14 @@ export const HandheldGroupInformationView: FC<HandheldGroupInformationViewProps>
                     <HandheldGroupRow icon="groups" label={LocalizeText('group.showgroups')} onClick={() => onAction('popular_groups')} />
                     {groupInformation.hasForum && (
                         <HandheldGroupRow icon="forum" label={LocalizeText('group.showforum')} testId="group-info-forum" onClick={() => onAction('forum')} />
+                    )}
+                    {(groupInformation.isOwner || groupInformation.isAdmin) && (
+                        <HandheldGroupRow
+                            icon="plus"
+                            label={GroupInvitationText.inviteFriendsTitle()}
+                            testId="group-info-invite-friends"
+                            onClick={() => onAction('invite_friends')}
+                        />
                     )}
                     {isOwner && (
                         <HandheldGroupRow icon="settings" label={LocalizeText('group.manage')} testId="group-info-manage" onClick={() => onAction('manage')} />

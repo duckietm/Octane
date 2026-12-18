@@ -1,0 +1,314 @@
+/*
+ * Wired cinematic camera (AIR CinematicView): the letterbox bars, the WIRED-CAMERA sign, the skip button, the camera
+ * effects, the darkness and the speech bubbles. The layer sits under the purse and the windows and lets every click
+ * through except on its own controls. The effects are CSS approximations of AIR's bitmaps (no assets).
+ */
+
+.octane-wired-cinematic {
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- letterbox */
+
+.octane-wired-cinematic__bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 12%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background: #000000;
+    color: #ffffff;
+    transition: transform 350ms ease-in-out;
+}
+
+.octane-wired-cinematic__bar.is-top {
+    top: 0;
+    transform: translateY(-100%);
+}
+
+.octane-wired-cinematic__bar.is-bottom {
+    bottom: 0;
+    transform: translateY(100%);
+}
+
+.octane-wired-cinematic__bar.is-active {
+    transform: translateY(0);
+}
+
+.octane-wired-cinematic__indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: Ubuntu, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #ffffff;
+}
+
+.octane-wired-cinematic__indicator-text {
+    animation: octane-wired-cinematic-blink 1500ms steps(1, end) infinite;
+}
+
+.octane-wired-cinematic__skip {
+    pointer-events: auto;
+    min-width: 96px;
+    padding: 4px 14px;
+    border: 1px solid #ffffff;
+    border-radius: 4px;
+    background: transparent;
+    color: #ffffff;
+    font-family: Ubuntu, sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.octane-wired-cinematic__skip:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* The camera sign: a body, two turning reels and a blinking lens, drawn in CSS. */
+.octane-wired-cinematic__icon {
+    position: relative;
+    display: inline-block;
+    width: 26px;
+    height: 18px;
+}
+
+.octane-wired-cinematic__icon-reel {
+    position: absolute;
+    top: 0;
+    width: 9px;
+    height: 9px;
+    border: 2px dashed #ffffff;
+    border-radius: 50%;
+    animation: octane-wired-cinematic-reel 1200ms linear infinite;
+}
+
+.octane-wired-cinematic__icon-reel:first-child {
+    left: 1px;
+}
+
+.octane-wired-cinematic__icon-reel:nth-child(2) {
+    left: 10px;
+}
+
+.octane-wired-cinematic__icon-body {
+    position: absolute;
+    left: 1px;
+    bottom: 0;
+    width: 18px;
+    height: 8px;
+    border-radius: 2px;
+    background: #ffffff;
+}
+
+.octane-wired-cinematic__icon-lens {
+    position: absolute;
+    right: 0;
+    bottom: 1px;
+    width: 0;
+    height: 0;
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid transparent;
+    border-right: 6px solid #ffffff;
+}
+
+.octane-wired-cinematic__icon-lens::after {
+    content: '';
+    position: absolute;
+    top: -9px;
+    left: -2px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #e01b1b;
+    animation: octane-wired-cinematic-blink 1000ms steps(1, end) infinite;
+}
+
+@keyframes octane-wired-cinematic-blink {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.25;
+    }
+}
+
+@keyframes octane-wired-cinematic-reel {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------------------------------------------------------------- effects */
+
+.octane-wired-cinematic__fx,
+.octane-wired-cinematic__fx-layer,
+.octane-wired-cinematic__darkness {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.octane-wired-cinematic__fx-layer {
+    opacity: 0;
+}
+
+/* 0 damage: red vignette. */
+.octane-wired-cinematic__fx-layer.is-type-0 {
+    background: radial-gradient(ellipse at center, transparent 45%, rgba(212, 15, 16, 0.75) 100%);
+}
+
+/* 1 poison: green tint and a green vignette. */
+.octane-wired-cinematic__fx-layer.is-type-1 {
+    background:
+        radial-gradient(ellipse at center, transparent 40%, rgba(48, 175, 36, 0.7) 100%),
+        rgba(104, 165, 35, 0.15);
+}
+
+/* 2 dizziness: the room canvas wobbles (WiredCinematicFxView); no layer of its own. */
+
+/* 3 flash: white. */
+.octane-wired-cinematic__fx-layer.is-type-3 {
+    background: #ffffff;
+}
+
+/* 4 heal: soft pink glow. */
+.octane-wired-cinematic__fx-layer.is-type-4 {
+    background: radial-gradient(ellipse at center, rgba(255, 128, 192, 0.12) 40%, rgba(255, 92, 170, 0.7) 100%);
+}
+
+/* 5 shock: blue tint with flickering edges. */
+.octane-wired-cinematic__fx-layer.is-type-5 {
+    background:
+        radial-gradient(ellipse at center, transparent 50%, rgba(80, 160, 255, 0.75) 100%),
+        rgba(60, 120, 255, 0.12);
+    animation: octane-wired-cinematic-flicker 120ms steps(2, end) infinite;
+}
+
+/* 6 low health: dark red vignette. */
+.octane-wired-cinematic__fx-layer.is-type-6 {
+    background: radial-gradient(ellipse at center, transparent 35%, rgba(155, 0, 20, 0.85) 100%);
+}
+
+/* 9 blur: backdrop-filter set per frame by the view. */
+
+@keyframes octane-wired-cinematic-flicker {
+    0% {
+        filter: brightness(1);
+    }
+
+    50% {
+        filter: brightness(1.6);
+    }
+}
+
+/* ---------------------------------------------------------------- speech bubbles */
+
+.octane-wired-cinematic__speeches {
+    position: absolute;
+    inset: 0;
+}
+
+.octane-wired-cinematic__bubble {
+    position: absolute;
+    display: flex;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 2px solid #000000;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #000000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    pointer-events: auto;
+    animation: octane-wired-cinematic-fade 160ms ease-out;
+}
+
+.octane-wired-cinematic__bubble[hidden] {
+    display: none;
+}
+
+.octane-wired-cinematic__bubble.is-right {
+    flex-direction: row-reverse;
+}
+
+.octane-wired-cinematic__portrait {
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: #e8e8e8;
+}
+
+.octane-wired-cinematic__bubble-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.octane-wired-cinematic__speaker {
+    margin: 0;
+    font-family: Ubuntu, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.octane-wired-cinematic__text {
+    margin: 0;
+    font-family: Ubuntu, sans-serif;
+    font-size: inherit;
+    line-height: 1.3;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.octane-wired-cinematic__next {
+    align-self: flex-end;
+    padding: 3px 12px;
+    border: 1px solid #000000;
+    border-radius: 4px;
+    background: #f2c94c;
+    color: #000000;
+    font-family: Ubuntu, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.octane-wired-cinematic__next:hover {
+    background: #ffd966;
+}
+
+@keyframes octane-wired-cinematic-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ---------------------------------------------------------------- restrictions */
+
+/* The Wired UI cutscene bar stays above the bottom letterbox bar while the camera is controlled. */
+.octane-wired-ui-cutscene.is-cinematic {
+    bottom: calc(12vh + 12px);
+}

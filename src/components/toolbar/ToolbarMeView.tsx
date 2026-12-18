@@ -8,6 +8,7 @@ import { GuideToolEvent } from '../../events';
 import { useDailyTasks, useRewardTracks } from '../../hooks';
 import { isCollectiblesEnabled } from '../../hooks/collectibles/useCollectibles';
 import { useGroupForumUnreadStore } from '../../state/groupForumUnreadStore';
+import { useGroupInvitationsStore } from '../../state/groupInvitationsStore';
 
 /** One region of the official me_menu_new_view: a 32x30 icon over its 9 px caption (field_text). */
 const MeMenuItem: FC<{ name: string; iconClassName: string; label: string; count?: number; onClick: () => void }> = ({
@@ -42,6 +43,8 @@ export const ToolbarMeView: FC<
     const rewardTrack = getRewardTrackMenuTarget(rewardTracks);
     // GroupForumController.UNSEEN_FORUMS_COUNT: the reader's forums with unread messages.
     const unreadForumsCount = useGroupForumUnreadStore((state) => state.unreadForumsCount);
+    // MeMenuNewController: the pending group invitations are the unseen count of the "groups" entry.
+    const pendingGroupInvitations = useGroupInvitationsStore((state) => state.pendingCount);
 
     useEffect(() => {
         if (!selectOwnAvatar) return;
@@ -156,6 +159,13 @@ export const ToolbarMeView: FC<
                     iconClassName="octane-icon icon-me-settings"
                     label={localizeWithFallback('widget.memenu.settings', 'Settings')}
                     onClick={() => CreateLinkEvent('user-settings/toggle')}
+                />
+                <MeMenuItem
+                    name="groups"
+                    iconClassName="octane-icon icon-me-groups"
+                    label={localizeWithFallback('widget.memenu.groups', 'Groups')}
+                    count={pendingGroupInvitations}
+                    onClick={() => CreateLinkEvent('groups/open')}
                 />
                 <MeMenuItem
                     name="forums"

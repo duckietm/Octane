@@ -74,7 +74,7 @@ describe('ChatHistoryView room information', () => {
                 id: 2,
                 webId: 7,
                 entityId: 3,
-                name: 'dennis',
+                name: 'Henk',
                 message: 'hallo daar',
                 style: 0,
                 chatType: 0,
@@ -92,7 +92,7 @@ describe('ChatHistoryView room information', () => {
         expect(bubble.className).toContain('relative');
         expect(bubble.className).not.toContain('absolute');
         expect(bubble.querySelector('.chat-bubble').className).toContain('max-w-83.75');
-        expect(screen.getByText('dennis', { exact: false })).toBeInTheDocument();
+        expect(screen.getByText('Henk', { exact: false })).toBeInTheDocument();
     });
 });
 
@@ -132,7 +132,7 @@ describe('ChatHistoryView ignore cross', () => {
 
     it('asks first and ignores the player only after the confirmation', () => {
         ignored.ids = [9];
-        renderVisibleHistory([chatEntry(1, 'me'), chatEntry(7, 'dennis'), chatEntry(9, 'muted')]);
+        renderVisibleHistory([chatEntry(1, 'me'), chatEntry(7, 'Henk'), chatEntry(9, 'muted')]);
 
         const crosses = document.querySelectorAll('.octane-chat-history-ignore');
 
@@ -166,9 +166,9 @@ describe('ChatHistoryView in the phone layout', () => {
         });
     const history = (): IChatEntry[] => [
         roomInfoEntry({ id: 1, name: 'Lobby', roomId: 1, timestamp: '16:17' }),
-        chatLine(2, 7, 'dennis', 'hallo daar'),
+        chatLine(2, 7, 'Henk', 'hallo daar'),
         chatLine(3, 1, 'me', 'hoi'),
-        roomInfoEntry({ id: 4, name: 'Soundboard', message: 'dennis played Bell', roomId: 1, timestamp: '16:19' }),
+        roomInfoEntry({ id: 4, name: 'Soundboard', message: 'Henk played Bell', roomId: 1, timestamp: '16:19' }),
         roomInfoEntry({ id: 5, name: 'Pool', roomId: 2, timestamp: '16:20' }),
         chatLine(6, 9, 'mia', 'splash', '16:21')
     ];
@@ -198,7 +198,7 @@ describe('ChatHistoryView in the phone layout', () => {
         const sections = screen.getAllByRole('region');
 
         expect(sections.map((section) => section.getAttribute('aria-label'))).toEqual(['Lobby', 'Pool']);
-        expect(sections[0]).toHaveTextContent('dennis played Bell');
+        expect(sections[0]).toHaveTextContent('Henk played Bell');
         expect(screen.getByText('hallo daar').closest('.bubble-container').className).toContain('octane-chat-history-bubble');
         // No room column upright.
         expect(screen.queryByRole('navigation')).toBeNull();
@@ -229,7 +229,7 @@ describe('ChatHistoryView in the phone layout', () => {
 
         expect(buttons).toHaveLength(1);
 
-        fireEvent.click(screen.getByRole('button', { name: 'Ignore user: dennis' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Ignore user: Henk' }));
 
         expect(showConfirm).toHaveBeenCalledTimes(1);
         expect(ignoreUser).not.toHaveBeenCalled();
