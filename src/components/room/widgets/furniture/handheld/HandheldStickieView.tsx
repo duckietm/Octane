@@ -1,4 +1,5 @@
 import { CSSProperties, FC, useState } from 'react';
+import { getStickieMaxLength } from '../../../../../api/room/stickieText';
 import { localizeWithFallback } from '../../../../../api/utils/localizeWithFallback';
 import { BaseButton } from '../../../../../common/BaseButton';
 import { HandheldFurniButton, HandheldFurniCard } from './HandheldFurniDialogParts';
@@ -65,6 +66,7 @@ export const HandheldStickieView: FC<HandheldStickieViewProps> = (props) => {
                         aria-label={localizeWithFallback('octane.handheld.furni_dialogs.stickie.title', 'Note')}
                         autoFocus={mode === 'commit'}
                         className="octane-handheld-fd-stickie__field"
+                        maxLength={getStickieMaxLength()}
                         {...(mode === 'live'
                             ? { value: text, onChange: (event) => onText(event.target.value) }
                             : { defaultValue: text, onBlur: (event) => onText(event.target.value) })}

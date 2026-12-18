@@ -14,7 +14,7 @@ export const CatalogLayoutPets3View: FC<CatalogLayoutProps> = (props) => {
             <div className="flex flex-col h-full gap-2">
                 {/* Header card */}
                 <div className="flex items-center gap-3 p-2.5 bg-white rounded border-2 border-card-grid-item-border">
-                    {imageUrl && <img alt="" className="w-[60px] h-[60px] object-contain shrink-0" src={imageUrl} />}
+                    {imageUrl && <img alt="" className="w-15 h-15 object-contain shrink-0" src={imageUrl} />}
                     <div>
                         <div className="flex items-center gap-1.5 mb-0.5">
                             <FaPaw className="text-primary text-xs" />

@@ -1,5 +1,5 @@
 import { FC, ReactNode, useId } from 'react';
-import { localizeWithFallback } from '../../../api';
+import { localizeWithFallback, MOD_TOOL_MESSAGE_MAX_LENGTH } from '../../../api';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../common/Radio';
 import { Select } from '../../../common/Select';
@@ -137,6 +137,7 @@ export const HandheldModActionView: FC<HandheldModActionViewProps> = (props) => 
                     aria-label={infoText}
                     className="octane-handheld-modtools__field is-area"
                     data-testid="mod-action-text"
+                    maxLength={MOD_TOOL_MESSAGE_MAX_LENGTH}
                     value={message}
                     onChange={(event) => onMessage(event.target.value)}
                 />
@@ -187,6 +188,7 @@ export const HandheldModSendMessageView: FC<HandheldModSendMessageViewProps> = (
                     aria-label={placeholder}
                     className="octane-handheld-modtools__field is-area is-tall"
                     data-testid="mod-message-text"
+                    maxLength={MOD_TOOL_MESSAGE_MAX_LENGTH}
                     placeholder={placeholder}
                     value={message}
                     onChange={(event) => onMessage(event.target.value)}

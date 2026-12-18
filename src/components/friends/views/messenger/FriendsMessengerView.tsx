@@ -103,7 +103,7 @@ export const FriendsMessengerView: FC<{}> = (props) => {
     const openProfile = () => activeThread && activeThread.participant && GetUserProfile(activeThread.participant.id);
 
     const send = async () => {
-        if (!activeThread || !messageText.length || sendingRef.current) return;
+        if (!activeThread || !messageText.trim().length || sendingRef.current) return;
 
         stopTyping();
         // Own messages always bring the conversation to its newest line.

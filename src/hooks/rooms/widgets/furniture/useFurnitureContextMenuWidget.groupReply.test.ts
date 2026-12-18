@@ -63,9 +63,21 @@ describe('useFurnitureContextMenuWidget group reply', () => {
         fire('selected', { id: 10, category: RoomObjectCategory.FLOOR });
         fire(GroupFurniContextMenuInfoMessageEvent, groupReply(10));
         // A confirm or a menu left open acted on an object that was gone.
-        fire('removed', { id: 10 });
+        fire('removed', { id: 10, category: RoomObjectCategory.FLOOR });
 
         expect(result.current.mode).toBeNull();
         expect(result.current.objectId).toBe(-1);
+    });
+
+    it('keeps the menu when a wall item with the same id is removed', () => {
+        const { result } = renderHook(() => useFurnitureContextMenuWidget());
+
+        fire('selected', { id: 10, category: RoomObjectCategory.FLOOR });
+        fire(GroupFurniContextMenuInfoMessageEvent, groupReply(10));
+        // Floor and wall items count their ids apart: wall item 10 is another object.
+        fire('removed', { id: 10, category: RoomObjectCategory.WALL });
+
+        expect(result.current.mode).toBe(GROUP_FURNITURE);
+        expect(result.current.objectId).toBe(10);
     });
 });

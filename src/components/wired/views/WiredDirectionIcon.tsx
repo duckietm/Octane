@@ -43,9 +43,7 @@ export const WiredDirectionIcon: FC<WiredDirectionIconProps> = (props) => {
                 {showImage && (
                     <img alt="" className={`h-auto w-auto object-contain ${selected ? 'brightness-100' : 'opacity-90'}`} draggable={false} src={icon} />
                 )}
-                {debugValue !== null && debugValue !== undefined && (
-                    <span className={`${showImage ? 'mt-[1px]' : ''} text-[9px] text-black`}>{debugValue}</span>
-                )}
+                {debugValue !== null && debugValue !== undefined && <span className={`${showImage ? 'mt-0.25' : ''} text-[9px] text-black`}>{debugValue}</span>}
             </span>
         </NativeTextTree>
     );

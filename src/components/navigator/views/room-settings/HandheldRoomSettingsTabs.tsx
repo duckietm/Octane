@@ -1,6 +1,7 @@
 import { BannedUserData, RoomChatSettings, RoomDataParser, RoomModerationSettings } from '@octane/renderer';
 import { FC, useState } from 'react';
 import { IRoomData, LocalizeText, localizeWithFallback, RoomSettingsFieldError, RoomSettingsSaveErrorResult } from '../../../../api';
+import { ROOM_PASSWORD_MAX_LENGTH } from '../../../../api/navigator/roomPassword';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NumberInput } from '../../../../common/NumberInput';
 import { Select } from '../../../../common/Select';
@@ -286,6 +287,7 @@ export const HandheldRoomSettingsAccessView: FC<HandheldRoomSettingsAccessViewPr
                                     className="octane-handheld-rs__input"
                                     placeholder={LocalizeText('navigator.roomsettings.password')}
                                     type="password"
+                                    maxLength={ROOM_PASSWORD_MAX_LENGTH}
                                     value={password}
                                     onChange={(event) => props.onPassword(event.target.value)}
                                     onFocus={props.onTryPassword}
@@ -300,6 +302,7 @@ export const HandheldRoomSettingsAccessView: FC<HandheldRoomSettingsAccessViewPr
                                     className="octane-handheld-rs__input"
                                     placeholder={LocalizeText('navigator.roomsettings.passwordconfirm')}
                                     type="password"
+                                    maxLength={ROOM_PASSWORD_MAX_LENGTH}
                                     value={confirmPassword}
                                     onBlur={props.saveRoomPassword}
                                     onChange={(event) => props.onConfirmPassword(event.target.value)}

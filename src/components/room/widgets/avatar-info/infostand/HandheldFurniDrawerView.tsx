@@ -49,6 +49,8 @@ interface HandheldFurniDrawerViewProps {
     details: ReactNode;
     /** Every action the desktop infostand offers for this furni, most used first. */
     actions: HandheldFurniDrawerAction[];
+    /** The furni's WIRED menu (a context menu, so its rows are drawer buttons); it leads the actions. */
+    menu?: ReactNode;
     expanded: boolean;
     onExpandedChange: (expanded: boolean) => void;
     onClose: () => void;
@@ -99,6 +101,7 @@ export const HandheldFurniDrawerView: FC<HandheldFurniDrawerViewProps> = ({
     ownerText,
     details,
     actions,
+    menu = null,
     expanded,
     onExpandedChange,
     onClose
@@ -132,22 +135,25 @@ export const HandheldFurniDrawerView: FC<HandheldFurniDrawerViewProps> = ({
     return (
         <NativeTextTree>
             <HandheldInfoDrawer
-                actions={(open) =>
-                    open
-                        ? SECTIONS.map((section) => {
-                              const group = actions.filter((action) => action.section === section);
+                actions={(open) => (
+                    <>
+                        {menu}
+                        {open
+                            ? SECTIONS.map((section) => {
+                                  const group = actions.filter((action) => action.section === section);
 
-                              if (!group.length) return null;
+                                  if (!group.length) return null;
 
-                              return (
-                                  <Fragment key={section}>
-                                      <HandheldDrawerSection>{localizeWithFallback(...SECTION_LABELS[section])}</HandheldDrawerSection>
-                                      {group.map(button)}
-                                  </Fragment>
-                              );
-                          })
-                        : actions.slice(0, HANDHELD_DRAWER_PEEK_ACTIONS).map(button)
-                }
+                                  return (
+                                      <Fragment key={section}>
+                                          <HandheldDrawerSection>{localizeWithFallback(...SECTION_LABELS[section])}</HandheldDrawerSection>
+                                          {group.map(button)}
+                                      </Fragment>
+                                  );
+                              })
+                            : actions.slice(0, menu ? 0 : HANDHELD_DRAWER_PEEK_ACTIONS).map(button)}
+                    </>
+                )}
                 details={details}
                 expanded={expanded}
                 kind={avatarInfo.isBuildersClub ? 'builders-club' : avatarInfo.isTemporary ? 'temporary' : undefined}

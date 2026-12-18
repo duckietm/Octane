@@ -87,11 +87,11 @@ describe('UI CSS ownership', () => {
         const hcCenterView = readSource('src/components/hc-center/HcCenterView.tsx');
         const inventoryFurnitureDeleteView = readSource('src/components/inventory/views/furniture/InventoryFurnitureDeleteView.tsx');
 
-        expect(groupCreatorView).not.toContain('border border-[solid] border-[#283F5D]');
+        expect(groupCreatorView).not.toContain('border border-solid border-[#283F5D]');
         expect(catalogView).not.toContain('habbo-swf-window');
         expect(catalogAdminModalView).toContain('createPortal');
         expect(catalogAdminModalView).toContain('octane-card-shell');
-        expect(catalogAdminModalView).toContain('fixed inset-0 z-[1000]');
+        expect(catalogAdminModalView).toContain('fixed inset-0 z-1000');
         expect(catalogAdminModalView).toContain('max-w-[calc(100vw-16px)]');
         expect(catalogAdminModalView).toContain('max-h-[calc(100vh-16px)]');
         expect(catalogAdminModalView).toContain('overflow-hidden');
@@ -102,7 +102,7 @@ describe('UI CSS ownership', () => {
         expect(catalogAdminOfferEditView).toContain('octane-catalog-admin-input');
         expect(catalogAdminOfferEditView).toContain('octane-catalog-admin-form-sheet');
         expect(catalogAdminOfferEditView).toContain('<CatalogAdminModalView');
-        expect(catalogAdminOfferEditView).toContain('widthClassName="w-[500px]"');
+        expect(catalogAdminOfferEditView).toContain('widthClassName="w-125"');
         expect(catalogLayoutColorGroupingView).not.toContain('style={ { maxHeight: 154 } }');
         expect(catalogLayoutSoundMachineView).not.toContain('style={ { height: 140 } }');
         expect(catalogLayoutVipBuyView).not.toContain("backgroundSize: 'contain'");
@@ -111,7 +111,7 @@ describe('UI CSS ownership', () => {
         expect(catalogLayoutTrophiesView).not.toContain('background: trophyText.length');
         expect(catalogLayoutTrophiesView).toContain('octane-catalog-air-trophies__inscription');
         expect(catalogAdminPageEditView).toContain('<CatalogAdminModalView');
-        expect(catalogAdminPageEditView).toContain('widthClassName="w-[540px]"');
+        expect(catalogAdminPageEditView).toContain('widthClassName="w-135"');
         expect(catalogAdminPageEditView).toContain('octane-catalog-admin-form-sheet');
         expect(catalogAdminPageEditView).not.toContain('border-2 border-card-grid-item-border rounded px-2 py-1 bg-white');
         expect(catalogAdminPageEditView).toContain('octane-catalog-admin-input');

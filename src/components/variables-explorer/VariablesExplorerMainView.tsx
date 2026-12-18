@@ -33,7 +33,7 @@ export interface VariablesExplorerMainViewProps {
     onClose: () => void;
 }
 
-const FIELD_CLASS = 'rounded border border-[#b8b2a4] bg-white px-2 py-[3px] text-[12px]';
+const FIELD_CLASS = 'rounded border border-[#b8b2a4] bg-white px-2 py-0.75 text-[12px]';
 
 const emptyPickerText = (scope: 'user' | 'furni' | 'global'): string =>
     localizeWithFallback(
@@ -201,7 +201,7 @@ export const VariablesExplorerMainView: FC<VariablesExplorerMainViewProps> = ({ 
             <>
                 <OctaneCardView
                     handheldScale={HANDHELD_MIN_FRAME_SCALE}
-                    className="min-w-[560px] max-w-[560px] octane-variables-explorer-window"
+                    className="min-w-140 max-w-140 octane-variables-explorer-window"
                     theme="primary-slim"
                     uniqueKey="variables-explorer"
                     windowPosition={DraggableWindowPosition.TOP_LEFT}
@@ -248,7 +248,7 @@ export const VariablesExplorerMainView: FC<VariablesExplorerMainViewProps> = ({ 
                             </Select>
                             <input
                                 aria-label={localizeWithFallback('octane.variables_explorer.holder', 'Holder')}
-                                className={`${FIELD_CLASS} w-[140px]`}
+                                className={`${FIELD_CLASS} w-35`}
                                 type="text"
                                 value={lookupInput}
                                 onChange={(event) => setLookupInput(event.target.value)}
@@ -266,7 +266,7 @@ export const VariablesExplorerMainView: FC<VariablesExplorerMainViewProps> = ({ 
                                 {localizeWithFallback('octane.variables_explorer.global_variables', 'Global variables')}
                             </Button>
                         </div>
-                        <div className="mx-3 mb-3 min-h-[26px]">
+                        <div className="mx-3 mb-3 min-h-6.5">
                             {!!status && (
                                 <div
                                     className={`rounded border px-2 py-1 text-[12px] ${status.isError ? 'border-[#d9a3a3] bg-[#fbeaea] text-[#8c2424]' : 'border-[#a9c9a4] bg-[#e8f4e5] text-[#2a6a24]'}`}

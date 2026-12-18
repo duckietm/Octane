@@ -67,7 +67,7 @@ export const InfoStandWidgetRentableBotView: FC<InfoStandWidgetRentableBotViewPr
                         </div>
                         <div className="flex flex-col gap-1">
                             <Flex alignItems="center" className="bg-light-dark rounded py-1 px-2">
-                                <Text fullWidth small textBreak wrap className="min-h-[18px]" variant="white">
+                                <Text fullWidth small textBreak wrap className="min-h-4.5" variant="white">
                                     {avatarInfo.motto}
                                 </Text>
                             </Flex>

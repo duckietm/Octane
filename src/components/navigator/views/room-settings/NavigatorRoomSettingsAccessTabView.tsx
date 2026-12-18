@@ -1,6 +1,7 @@
 import { GetSessionDataManager, RoomDataParser } from '@octane/renderer';
 import { FC, useEffect, useState } from 'react';
 import { CreateLinkEvent, IRoomData, LocalizeText, localizeWithFallback, RoomSettingsSaveErrorResult } from '../../../../api';
+import { canSaveRoomPassword, ROOM_PASSWORD_MAX_LENGTH } from '../../../../api/navigator/roomPassword';
 import { Button, Column, Flex, Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -24,7 +25,7 @@ export const NavigatorRoomSettingsAccessTabView: FC<NavigatorRoomSettingsTabView
     const isHandheld = useIsHandheld();
 
     const saveRoomPassword = () => {
-        if (!isTryingPassword || password.length <= 0 || confirmPassword.length <= 0 || password !== confirmPassword) return;
+        if (!isTryingPassword || !canSaveRoomPassword(password, confirmPassword)) return;
 
         handleChange('password', password);
 
@@ -141,6 +142,7 @@ export const NavigatorRoomSettingsAccessTabView: FC<NavigatorRoomSettingsTabView
                                         <input
                                             type="password"
                                             className="form-control form-control-sm"
+                                            maxLength={ROOM_PASSWORD_MAX_LENGTH}
                                             value={password}
                                             onChange={(event) => setPassword(event.target.value)}
                                             placeholder={LocalizeText('navigator.roomsettings.password')}
@@ -155,6 +157,7 @@ export const NavigatorRoomSettingsAccessTabView: FC<NavigatorRoomSettingsTabView
                                         <input
                                             type="password"
                                             className="form-control form-control-sm"
+                                            maxLength={ROOM_PASSWORD_MAX_LENGTH}
                                             value={confirmPassword}
                                             onChange={(event) => setConfirmPassword(event.target.value)}
                                             onBlur={saveRoomPassword}

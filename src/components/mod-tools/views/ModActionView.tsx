@@ -11,7 +11,7 @@ import {
     ModTradingLockMessageComposer
 } from '@octane/renderer';
 import { FC, useMemo, useRef, useState } from 'react';
-import { LocalizeText, localizeWithFallback, ModActionDefinition, SendMessageComposer } from '../../../api';
+import { LocalizeText, localizeWithFallback, MOD_TOOL_MESSAGE_MAX_LENGTH, ModActionDefinition, SendMessageComposer } from '../../../api';
 import modActionXml from '../../../assets/mod-tools/xml/modact_summary.xml?raw';
 import { NativeText } from '../../../common/native-text/NativeText';
 import { showModAlert, useMessageEvent, useModTools } from '../../../hooks';
@@ -339,6 +339,7 @@ export const ModActionView: FC<ModActionProps> = ({ userId, userName, settings, 
                     <Native0Input
                         active={inputActive}
                         height={input.height}
+                        maxLength={MOD_TOOL_MESSAGE_MAX_LENGTH}
                         value={message}
                         width={input.width}
                         x={input.x}

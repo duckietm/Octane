@@ -1,8 +1,9 @@
-import { GetRoomEngine, OpenPetPackageMessageComposer, RoomObjectCategory, RoomSessionPetPackageEvent } from '@octane/renderer';
-import { useReducer, useRef } from 'react';
+import { GetRoomEngine, OpenPetPackageMessageComposer, RoomObjectCategory, RoomSessionErrorMessageEvent, RoomSessionPetPackageEvent } from '@octane/renderer';
+import { useCallback, useReducer, useRef } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../api';
 import { useOctaneEvent } from '../../events';
 import { useNotificationActions } from '../../notification';
+import { useFurniWindowLifetime } from './furniture/useFurniWindowLifetime';
 import { getPetPackageNameError } from './usePetPackageWidget.helpers';
 
 export interface PetPackageFigure {
@@ -55,10 +56,28 @@ const usePetPackageWidgetState = () => {
 
     const alertName = (message: string) => simpleAlert?.(message, null, null, null, LocalizeText('widgets.petpackage.alert.petname.title'));
 
-    const onClose = () => {
+    const onClose = useCallback(() => {
         pendingRef.current = false;
         dispatch({ type: 'close' });
-    };
+    }, []);
+
+    // The box picked up (or the room left) while the window is open: nothing is left to open.
+    useFurniWindowLifetime(state.objectId, RoomObjectCategory.FLOOR, onClose);
+
+    // A room without pets, or one at its pet limit, answers the name with a room error instead of a result: the
+    // name is no longer on its way, so Confirm works again (the error itself is shown by the room widgets).
+    useOctaneEvent<RoomSessionErrorMessageEvent>(
+        [
+            RoomSessionErrorMessageEvent.RSEME_PETS_FORBIDDEN_IN_FLAT,
+            RoomSessionErrorMessageEvent.RSEME_PETS_FORBIDDEN_IN_HOTEL,
+            RoomSessionErrorMessageEvent.RSEME_MAX_PETS,
+            RoomSessionErrorMessageEvent.RSEME_MAX_NUMBER_OF_OWN_PETS,
+            RoomSessionErrorMessageEvent.RSEME_NO_FREE_TILES_FOR_PET
+        ],
+        () => {
+            pendingRef.current = false;
+        }
+    );
 
     const onConfirm = () => {
         if (pendingRef.current || state.objectId === -1) return;

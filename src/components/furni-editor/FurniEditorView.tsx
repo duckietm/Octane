@@ -195,11 +195,7 @@ export const FurniEditorView: FC<{}> = () => {
 
     return (
         <NativeTextTree>
-            <OctaneCardView
-                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
-                uniqueKey="furni-editor"
-                className="octane-furni-editor w-[780px] h-[600px] min-w-[720px] min-h-[560px]"
-            >
+            <OctaneCardView handheldScale={HANDHELD_TOUCH_FRAME_SCALE} uniqueKey="furni-editor" className="octane-furni-editor w-195 h-150 min-w-180 min-h-140">
                 <OctaneCardHeaderView headerText={localizeWithFallback('octane.furni_editor.furni_editor', 'Furni Editor')} onCloseClick={handleClose} />
                 <OctaneCardTabsView>
                     <OctaneCardTabsItemView isActive={activeTab === TAB_SEARCH} onClick={() => setActiveTab(TAB_SEARCH)}>

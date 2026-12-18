@@ -27,6 +27,10 @@ vi.mock('../../../../api', () => ({
     SendMessageComposer: mocks.sendMessageComposer
 }));
 
+vi.mock('../../../../api/octane/GetConfigurationValue', () => ({
+    GetConfigurationValue: (_key: string, fallback: unknown) => fallback
+}));
+
 vi.mock('../../../../common', () => ({
     DraggableWindow: ({ children }: { children: ReactNode }) => <div data-testid="draggable">{children}</div>,
     DraggableWindowPosition: { NOTHING: 'NOTHING' }
@@ -52,14 +56,14 @@ describe('AvatarInfoRentableBotChatView', () => {
         }
     });
 
-    it('saves the text, the two switches and the delay', () => {
+    it('saves the text, the two switches and the delay the emulator keeps (at least 7 seconds)', () => {
         const onClose = vi.fn();
 
         render(<AvatarInfoRentableBotChatView chatEvent={chatEvent} onClose={onClose} />);
         fireEvent.click(screen.getByRole('checkbox', { name: 'bot.skill.chatter.configuration.markov' }));
         fireEvent.click(screen.getByRole('button', { name: 'save' }));
 
-        expect(mocks.sendMessageComposer.mock.calls[0][0].args).toEqual([77, 2, 'hello;#;true;#;5;#;true']);
+        expect(mocks.sendMessageComposer.mock.calls[0][0].args).toEqual([77, 2, 'hello;#;true;#;7;#;true']);
         expect(onClose).toHaveBeenCalled();
     });
 });
@@ -72,5 +76,22 @@ describe('AvatarInfoWidgetView mounts a new chat form per bot', () => {
         const view = source.slice(source.indexOf('<AvatarInfoRentableBotChatView'), source.indexOf('chatEvent={rentableBotChatEvent}'));
 
         expect(view).toContain('key={`${rentableBotChatEvent.botId}:${rentableBotChatEvent.chat}`}');
+    });
+
+    it('does not save chat over the emulator budget of 120 characters over all lines', () => {
+        const onClose = vi.fn();
+
+        render(<AvatarInfoRentableBotChatView chatEvent={chatEvent} onClose={onClose} />);
+        fireEvent.change(document.querySelector('textarea') as HTMLTextAreaElement, { target: { value: `${'a'.repeat(80)}\n${'b'.repeat(41)}` } });
+
+        expect(screen.getByText('121 / 120')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'save' })).toBeDisabled();
+        fireEvent.click(screen.getByRole('button', { name: 'save' }));
+        expect(mocks.sendMessageComposer).not.toHaveBeenCalled();
+
+        fireEvent.change(document.querySelector('textarea') as HTMLTextAreaElement, { target: { value: `${'a'.repeat(80)}\n\n${'b'.repeat(40)}` } });
+        expect(screen.getByText('120 / 120')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'save' }));
+        expect(mocks.sendMessageComposer).toHaveBeenCalledTimes(1);
     });
 });

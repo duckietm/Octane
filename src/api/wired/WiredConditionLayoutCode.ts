@@ -50,6 +50,15 @@ export class WiredConditionlayout {
     public static TRG_FURNI_ADJACENT_STATE: number = 1002;
     public static CHEST_HAS_ITEMS: number = 45;
     public static CHEST_HAS_ITEM_TYPE: number = 46;
+    /** Official Wired UI conditions (wf_cnd_ui_is_open, its negative wf_cnd_ui_not_open). */
+    public static UI_IS_OPEN: number = 47;
+    public static UI_NOT_OPEN: number = 50;
+    /** Official wf_cnd_user_has_effect, its negative wf_cnd_not_user_has_effect. */
+    public static USER_HAS_EFFECT: number = 49;
+    public static NOT_USER_HAS_EFFECT: number = 52;
+    /** Official wf_cnd_cine_camera_controlled, its negative wf_cnd_cine_no_camera_control. */
+    public static CAMERA_IS_CONTROLLED: number = 48;
+    public static NOT_CAMERA_IS_CONTROLLED: number = 51;
     public static USER_ATTRIBUTE: number = 1003;
     public static NOT_USER_ATTRIBUTE: number = 1004;
     public static USER_AMOUNT: number = 1005;

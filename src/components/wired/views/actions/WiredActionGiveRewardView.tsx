@@ -328,7 +328,7 @@ export const WiredActionGiveRewardView: FC<{}> = (props) => {
                         <Text>{LocalizeText('wiredfurni.params.prizelimit', ['amount'], [''])}</Text>
                         <OctaneInput
                             aria-label={localizeWithFallback('octane.wired.prize_limit', 'Prize limit')}
-                            className="w-[60px]"
+                            className="w-15"
                             max={MAX_PRIZE_LIMIT}
                             min={MIN_PRIZE_LIMIT}
                             type="number"
@@ -359,7 +359,7 @@ export const WiredActionGiveRewardView: FC<{}> = (props) => {
                         <Text>n =</Text>
                         <OctaneInput
                             aria-label="n ="
-                            className="w-[60px]"
+                            className="w-15"
                             disabled={rewardTime === 0}
                             maxLength={4}
                             value={limitationInterval}
@@ -423,7 +423,7 @@ export const WiredActionGiveRewardView: FC<{}> = (props) => {
                                             </Button>
                                         )}
                                     </div>
-                                    <div className="flex flex-col gap-[2px]">
+                                    <div className="flex flex-col gap-0.5">
                                         <Text small bold>
                                             {getRewardValuePlaceholder(reward.rewardType)}
                                         </Text>
@@ -437,7 +437,7 @@ export const WiredActionGiveRewardView: FC<{}> = (props) => {
                                         />
                                     </div>
                                     <div className="flex gap-1">
-                                        <div className="flex flex-col gap-[2px] min-w-0 grow">
+                                        <div className="flex flex-col gap-0.5 min-w-0 grow">
                                             <Text small bold>
                                                 {localizeWithFallback('octane.wired.chance', 'Chance %')}
                                             </Text>
@@ -459,7 +459,7 @@ export const WiredActionGiveRewardView: FC<{}> = (props) => {
                                             )}
                                         </div>
                                         {reward.rewardType === 'points' && (
-                                            <div className="flex flex-col gap-[2px] min-w-0 grow">
+                                            <div className="flex flex-col gap-0.5 min-w-0 grow">
                                                 <Text small bold>
                                                     {getExtraFieldLabel(reward.rewardType)}
                                                 </Text>

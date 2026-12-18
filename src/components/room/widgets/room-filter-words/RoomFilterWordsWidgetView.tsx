@@ -92,7 +92,7 @@ export const RoomFilterWordsWidgetView: FC<{}> = (props) => {
                         </Button>
                     </Grid>
                     <Column
-                        className="min-h-[calc(1.5em+ .5rem+2px)] px-[.5rem] py-[.25rem] rounded-[.2rem] form-control-sm"
+                        className="min-h-[calc(1.5em+ .5rem+2px)] px-2 py-1 rounded-[.2rem] form-control-sm"
                         gap={0}
                         overflow="auto"
                         style={{ height: '100px' }}

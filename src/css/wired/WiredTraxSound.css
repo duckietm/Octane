@@ -1,0 +1,52 @@
+/* The play trax sound box (wf_act_play_trax_sound): pack icon, pack picker grid and the 3x3 sample preview buttons. */
+.octane-wired-trax__pack-icon {
+    display: inline-block;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    image-rendering: var(--octane-pixel-art, pixelated);
+}
+
+.octane-wired-trax__packs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+    gap: 2px;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.octane-wired-trax__pack {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    padding: 0;
+    border: 1px solid #9a9a9a;
+    border-radius: 3px;
+    background: #fff;
+}
+
+.octane-wired-trax__pack[data-pressed] {
+    border-color: #000;
+    background: #d8ecff;
+}
+
+.octane-wired-trax__samples {
+    display: grid;
+    grid-template-columns: repeat(3, 28px);
+    gap: 2px;
+}
+
+.octane-wired-trax__sample {
+    height: 22px;
+    padding: 0;
+    border: 1px solid #9a9a9a;
+    border-radius: 3px;
+    background: #fff;
+}
+
+.octane-wired-trax__sample[data-pressed] {
+    border-color: #000;
+    background: #d8ecff;
+}

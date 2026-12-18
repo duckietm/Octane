@@ -80,7 +80,7 @@ const DiscordHabboIcon: FC<{ small?: boolean }> = ({ small = false }) => (
         <div
             className={
                 'flex shrink-0 items-center justify-center rounded-[3px] bg-[#ffd829] text-[#5a4100] shadow-[inset_0_2px_#fff178,inset_0_-2px_#c39200] ' +
-                (small ? 'h-[26px] w-[26px] text-[20px]' : 'h-[32px] w-[32px] text-[24px]')
+                (small ? 'h-6.5 w-6.5 text-[20px]' : 'h-8 w-8 text-[24px]')
             }
         >
             <span className="font-black leading-none drop-shadow-[1px_1px_0_#ffffff99]">H</span>
@@ -102,7 +102,7 @@ const DiscordPresencePreview: FC<DiscordPresencePreviewProps> = ({ preferences }
         <NativeTextTree>
             <div className="overflow-hidden rounded-[14px] border border-white/5 bg-[#29292e] text-white shadow-[0_10px_28px_#00000055,inset_0_1px_0_#ffffff0d]">
                 <div className="flex items-center gap-3 px-4 py-3">
-                    <div className="relative flex h-[38px] w-[38px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1f2024]">
+                    <div className="relative flex h-9.5 w-9.5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1f2024]">
                         {userFigure ? (
                             <LayoutAvatarImageView
                                 figure={userFigure}
@@ -113,7 +113,7 @@ const DiscordPresencePreview: FC<DiscordPresencePreviewProps> = ({ preferences }
                         ) : (
                             <FaDiscord className="text-[#5865F2]" size={20} />
                         )}
-                        <span className="absolute bottom-0 right-0 h-[10px] w-[10px] rounded-full border-2 border-[#29292e] bg-[#43b581]" />
+                        <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-[#29292e] bg-[#43b581]" />
                     </div>
                     <div className="min-w-0 flex-1 leading-tight">
                         <div className="truncate text-[15px] font-bold text-white">{userName}</div>
@@ -252,7 +252,7 @@ export const DiscordSettingsView: FC = () => {
         <NativeTextTree>
             <OctaneCardView
                 handheldScale={HANDHELD_PAN_ONLY_SCALE}
-                className="discord-settings-window w-[390px]"
+                className="discord-settings-window w-97.5"
                 theme="primary-slim"
                 uniqueKey="discord-settings"
             >
@@ -262,7 +262,7 @@ export const DiscordSettingsView: FC = () => {
                 />
 
                 <div className="relative flex items-center gap-3 px-3 py-3 bg-[linear-gradient(180deg,#5865F2_0%,#4752c4_100%)] text-white">
-                    <div className="flex items-center justify-center w-[44px] h-[44px] shrink-0 rounded-full bg-white/20 border-2 border-white/40">
+                    <div className="flex items-center justify-center w-11 h-11 shrink-0 rounded-full bg-white/20 border-2 border-white/40">
                         <FaDiscord size={24} />
                     </div>
                     <div className="flex flex-col leading-tight">

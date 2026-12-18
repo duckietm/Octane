@@ -115,8 +115,8 @@ export const WiredInspectionTabView = (props: WiredInspectionTabViewProps) => {
 
     return (
         <NativeTextTree>
-            <div className="p-3 min-h-[360px] flex gap-4">
-                <div className="w-[145px] shrink-0 flex flex-col gap-2">
+            <div className="p-3 min-h-90 flex gap-4">
+                <div className="w-36.25 shrink-0 flex flex-col gap-2">
                     <div className="flex flex-col gap-1">
                         <Text bold>{localizeWithFallback('wiredmenu.inspection.type', 'Element type:')}</Text>
                         <div className="flex gap-1">
@@ -125,10 +125,10 @@ export const WiredInspectionTabView = (props: WiredInspectionTabViewProps) => {
                                     <BaseButton
                                         aria-label={localizeWithFallback(wiredSourceTypeLabelKey(element.key), element.label)}
                                         type="button"
-                                        className={`w-[42px] h-[38px] rounded border flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,.7)] ${inspectionType === element.key ? 'border-[#222] bg-[#d9d6cf]' : 'border-[#7f7f7f] bg-[#ece9e1]'}`}
+                                        className={`w-10.5 h-9.5 rounded border flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,.7)] ${inspectionType === element.key ? 'border-[#222] bg-[#d9d6cf]' : 'border-[#7f7f7f] bg-[#ece9e1]'}`}
                                         onClick={() => setInspectionType(element.key)}
                                     >
-                                        <img alt="" className="w-auto h-auto max-w-[22px] max-h-[22px] object-contain" src={element.icon} />
+                                        <img alt="" className="w-auto h-auto max-w-5.5 max-h-5.5 object-contain" src={element.icon} />
                                     </BaseButton>
                                 </Hint>
                             ))}
@@ -136,7 +136,7 @@ export const WiredInspectionTabView = (props: WiredInspectionTabViewProps) => {
                     </div>
                     <div className="flex flex-col gap-1">
                         <Text bold>{localizeWithFallback('wiredmenu.inspection.preview', 'Preview:')}</Text>
-                        <div className="relative h-[224px] rounded border border-[#c0bdb4] bg-[#d7d7d7] overflow-hidden">
+                        <div className="relative h-56 rounded border border-[#c0bdb4] bg-[#d7d7d7] overflow-hidden">
                             {inspectionType === 'furni' && selectedFurni && roomId !== null && (
                                 <div className="absolute inset-0 flex items-center justify-center p-3">
                                     <LayoutRoomObjectImageView
@@ -179,7 +179,7 @@ export const WiredInspectionTabView = (props: WiredInspectionTabViewProps) => {
                                     <BaseButton
                                         aria-label={LocalizeText('wiredmenu.inspection.highlight_wireds')}
                                         aria-pressed={isHighlightingWireds}
-                                        className={`absolute top-[6px] right-[6px] w-[25px] h-[26px] rounded border flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,.7)] disabled:opacity-50 disabled:cursor-default ${isHighlightingWireds ? 'border-[#222] bg-[#d9d6cf]' : 'border-[#7f7f7f] bg-[#ece9e1]'}`}
+                                        className={`absolute top-1.5 right-1.5 w-6.25 h-6.5 rounded border flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,.7)] disabled:opacity-50 disabled:cursor-default ${isHighlightingWireds ? 'border-[#222] bg-[#d9d6cf]' : 'border-[#7f7f7f] bg-[#ece9e1]'}`}
                                         disabled={!canHighlightWireds}
                                         type="button"
                                         onClick={onToggleHighlightWireds}
@@ -214,7 +214,7 @@ export const WiredInspectionTabView = (props: WiredInspectionTabViewProps) => {
                                 </div>
                             )}
                             {!!displayedVariables.length && (
-                                <div className="max-h-[290px] overflow-y-auto">
+                                <div className="max-h-72.5 overflow-y-auto">
                                     <table className="w-full text-[12px]">
                                         <tbody>
                                             {displayedVariables.map((variable, index) => (
@@ -241,7 +241,7 @@ export const WiredInspectionTabView = (props: WiredInspectionTabViewProps) => {
                                                         {editingVariable === variable.key && (
                                                             <input
                                                                 autoFocus
-                                                                className="w-[170px] rounded border border-[#8d8d8d] px-2 py-1 text-right text-[12px]"
+                                                                className="w-42.5 rounded border border-[#8d8d8d] px-2 py-1 text-right text-[12px]"
                                                                 spellCheck={false}
                                                                 type="text"
                                                                 value={editingValue}
@@ -291,10 +291,10 @@ export const WiredInspectionTabView = (props: WiredInspectionTabViewProps) => {
                     </div>
                     <div className="relative flex justify-between gap-2">
                         {isInspectionGiveOpen && (
-                            <div className="absolute right-0 bottom-full mb-2 w-[210px] rounded border border-[#8d887a] bg-[#efede5] p-3 shadow-[0_2px_8px_rgba(0,0,0,.25)] z-10 flex flex-col gap-2">
+                            <div className="absolute right-0 bottom-full mb-2 w-52.5 rounded border border-[#8d887a] bg-[#efede5] p-3 shadow-[0_2px_8px_rgba(0,0,0,.25)] z-10 flex flex-col gap-2">
                                 <Text bold>{localizeWithFallback('wiredmenu.inspection.select_variable', 'Variable:')}</Text>
                                 <Select
-                                    className="rounded border border-[#b8b2a4] bg-white px-2 py-[3px] text-[12px]"
+                                    className="rounded border border-[#b8b2a4] bg-white px-2 py-0.75 text-[12px]"
                                     value={selectedInspectionGiveDefinition?.itemId ?? 0}
                                     onChange={(event) => onSelectGiveVariable(Number(event.target.value))}
                                 >
@@ -309,7 +309,7 @@ export const WiredInspectionTabView = (props: WiredInspectionTabViewProps) => {
                                 </Select>
                                 <Text bold>{localizeWithFallback('wiredmenu.inspection.select_value', 'Value:')}</Text>
                                 <NumberInput
-                                    className="w-[96px] rounded border border-[#b8b2a4] bg-white px-2 py-[3px] text-[12px] disabled:opacity-60"
+                                    className="w-24 rounded border border-[#b8b2a4] bg-white px-2 py-0.75 text-[12px] disabled:opacity-60"
                                     disabled={!selectedInspectionGiveDefinition?.hasValue}
                                     value={inspectionGiveValue}
                                     onChange={(event) => onInspectionGiveValueChange(event.target.value)}

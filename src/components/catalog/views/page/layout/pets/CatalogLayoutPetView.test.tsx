@@ -149,7 +149,7 @@ beforeEach(() => {
 });
 
 describe('pet catalog layout', () => {
-    it('renders a direct palette grid and the sixteen-character name field for new pets', async () => {
+    it('renders a direct palette grid and the fifteen-character name field the server takes for new pets too', async () => {
         const currentOffer = offer(8);
         vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as any);
         vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(8, 10), palette(7, 11), palette(8, 12, false)] } } as any);
@@ -158,7 +158,7 @@ describe('pet catalog layout', () => {
 
         expect(await screen.findByTestId('pet-image')).toBeInTheDocument();
         expect(screen.queryByTestId('generic-product-preview')).not.toBeInTheDocument();
-        expect(screen.getByRole('textbox')).toHaveAttribute('maxLength', '16');
+        expect(screen.getByRole('textbox')).toHaveAttribute('maxLength', '15');
         // jsdom normalises the hex stops to rgb() from 30.1 on; accept either spelling.
         expect(screen.getByRole('button', { name: 'catalog.pets.choose.color 1' }).style.background).toMatch(
             /^linear-gradient\(135deg, (#00000a|rgb\(0, 0, 10\)) 0 50%, (#00000b|rgb\(0, 0, 11\)) 50% 100%\)$/

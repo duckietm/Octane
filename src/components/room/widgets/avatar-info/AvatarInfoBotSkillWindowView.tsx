@@ -29,6 +29,8 @@ interface AvatarInfoBotSkillWindowViewProps {
 interface AvatarInfoBotSkillButtonsViewProps {
     saveLabel: string;
     cancelLabel: string;
+    /** Save is off while the form holds something the emulator would not keep. */
+    saveDisabled?: boolean;
     onSave: () => void;
     onCancel: () => void;
 }
@@ -89,7 +91,7 @@ export const AvatarInfoBotSkillWindowView: FC<AvatarInfoBotSkillWindowViewProps>
 
 /** The right-aligned cancel (style 3) / save (style 5, green) button_thick pair of both layouts. */
 export const AvatarInfoBotSkillButtonsView: FC<AvatarInfoBotSkillButtonsViewProps> = (props) => {
-    const { saveLabel, cancelLabel, onSave, onCancel } = props;
+    const { saveLabel, cancelLabel, saveDisabled = false, onSave, onCancel } = props;
 
     return (
         <NativeTextTree>
@@ -100,7 +102,7 @@ export const AvatarInfoBotSkillButtonsView: FC<AvatarInfoBotSkillButtonsViewProp
                     </BaseButton>
                 </Hint>
                 <Hint content={saveLabel}>
-                    <BaseButton className="air-bot-skill-button air-bot-skill-button--save" type="button" onClick={onSave}>
+                    <BaseButton className="air-bot-skill-button air-bot-skill-button--save" disabled={saveDisabled} type="button" onClick={onSave}>
                         <span>{saveLabel}</span>
                     </BaseButton>
                 </Hint>

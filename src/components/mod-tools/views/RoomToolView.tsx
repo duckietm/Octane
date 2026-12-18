@@ -9,7 +9,15 @@ import {
     RoomModerationData
 } from '@octane/renderer';
 import { FC, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { isHousekeepingEnabled, localizeWithFallback, OpenUrl, SendMessageComposer, TryVisitRoom } from '../../../api';
+import {
+    isBlankModMessage,
+    isHousekeepingEnabled,
+    localizeWithFallback,
+    MOD_TOOL_MESSAGE_MAX_LENGTH,
+    OpenUrl,
+    SendMessageComposer,
+    TryVisitRoom
+} from '../../../api';
 import roomToolXml from '../../../assets/mod-tools/xml/roomtool_frame.xml?raw';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { showModAlert, useHasPermission, useMessageEvent, useModWindowTrackerStore } from '../../../hooks';
@@ -211,7 +219,7 @@ export const RoomToolView: FC<RoomToolProps> = ({ roomId, x, y, settings, curren
 
         if (sentRef.current || flatId === 0) return;
 
-        if (isPlaceholder || message === '') {
+        if (isPlaceholder || isBlankModMessage(message)) {
             showModAlert(localizeWithFallback('octane.mod_tools.you_must_input_a_message_to', 'You must input a message to the user'));
 
             return;
@@ -433,6 +441,7 @@ export const RoomToolView: FC<RoomToolProps> = ({ roomId, x, y, settings, curren
                         <Native0Input
                             active={inputActive}
                             height={input.height}
+                            maxLength={MOD_TOOL_MESSAGE_MAX_LENGTH}
                             value={message}
                             width={input.width + extra}
                             x={0}

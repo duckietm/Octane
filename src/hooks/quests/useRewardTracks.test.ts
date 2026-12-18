@@ -18,6 +18,14 @@ vi.mock('../events', () => ({
         mocks.handlers.set(type, handler);
     }
 }));
+vi.mock('@octane/renderer', async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    PurchaseRewardTrackPremiumMessageComposer: class {}
+}));
+vi.mock('../../api', async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    SendMessageComposer: () => undefined
+}));
 vi.mock('../notification', () => ({ useNotificationActions: () => ({ showSingleBubble: mocks.bubble, simpleAlert: vi.fn() }) }));
 
 import { useRewardTracks } from './useRewardTracks';
@@ -73,5 +81,26 @@ describe('useRewardTracks claim result', () => {
         await dispatch(RewardTrackClaimResultMessageEvent, { trackId: 'other', rewardId: 'p1', resultCode: 0 });
 
         expect(mocks.bubble).not.toHaveBeenCalled();
+    });
+});
+
+// A premium purchase the server never answered kept the card's Buy and Cancel disabled for good.
+describe('useRewardTracks premium purchase', () => {
+    it('gives the card back after a while without an answer', async () => {
+        vi.useFakeTimers();
+        try {
+            const { result } = renderHook(() => useRewardTracks());
+
+            act(() => result.current.purchasePremium('intro'));
+            expect(result.current.pendingPurchase).toBe('intro');
+
+            act(() => vi.advanceTimersByTime(14_999));
+            expect(result.current.pendingPurchase).toBe('intro');
+
+            act(() => vi.advanceTimersByTime(1));
+            expect(result.current.pendingPurchase).toBeNull();
+        } finally {
+            vi.useRealTimers();
+        }
     });
 });

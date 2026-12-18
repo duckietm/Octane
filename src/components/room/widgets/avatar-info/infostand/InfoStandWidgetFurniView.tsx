@@ -19,7 +19,7 @@ import {
     SongInfoReceivedEvent,
     UpdateFurniturePositionComposer
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { FC, ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FaEraser, FaTimes } from 'react-icons/fa';
 import { GrFormNextLink, GrRotateLeft, GrRotateRight } from 'react-icons/gr';
 import {
@@ -110,11 +110,22 @@ import {
     unsavedCustomVariables
 } from './infostandFurni.helpers';
 
+/** The four position arrows differ only by the rotation that points them, so they share the rest. */
+const MOVE_BUTTON_CLASS =
+    'bg-[#E55959] text-white w-6.25 h-6.25 border border-white cursor-pointer rounded-[3px] flex justify-center items-center transition-[filter] duration-300 hover:brightness-150';
+
+/** The height steppers come in a blue raise / green lower pair for each step size. */
+const RAISE_BUTTON_CLASS =
+    'bg-[#247FD1] text-white w-6 h-6 border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150';
+const LOWER_BUTTON_CLASS =
+    'bg-[#44A750] text-white w-6 h-6 border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150';
+
 interface InfoStandWidgetFurniViewProps {
     avatarInfo: AvatarInfoFurni;
     onClose: () => void;
     /** Phone layout: the furni is shown in the drawer (HandheldFurniDrawerView) instead of the desktop infostand. */
-    handheld?: { expanded: boolean; onExpandedChange: (expanded: boolean) => void };
+    /** Phone layout: the drawer's fold state, and the furni's WIRED menu (its rows lead the drawer's actions). */
+    handheld?: { expanded: boolean; onExpandedChange: (expanded: boolean) => void; menu?: ReactNode };
 }
 
 export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (props) => {
@@ -173,7 +184,9 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
     const [plantWaterSeconds, setPlantWaterSeconds] = useState(0);
     const [plantDeathSeconds, setPlantDeathSeconds] = useState(0);
     const [plantDead, setPlantDead] = useState(false);
-    const plantClassnames = GetConfigurationValue<string[]>('furni.plant.classnames', []) ?? [];
+    // Read once: the configuration does not change while the client runs, and a fresh array every render would
+    // re-run the effect below on every one of them.
+    const plantClassnames = useMemo(() => GetConfigurationValue<string[]>('furni.plant.classnames', []) ?? [], []);
     const [godMode, setGodMode] = useState(false);
     const [canSeeFurniId, setCanSeeFurniId] = useState(false);
     // Official InfoStandFurniView: the group name and badge both come from the group details, not from the stuff data.
@@ -186,10 +199,15 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
     const positionEditorFurni = avatarInfo ? `${avatarInfo.isWallItem ? 'wall' : 'floor'}:${avatarInfo.id}` : '';
 
     // The image position editor belongs to one furni: selecting another one closes it, or the other furni would be
-    // previewed and saved with the first one's offsets.
-    useEffect(() => {
+    // previewed and saved with the first one's offsets. Adjusted while rendering rather than in an effect, so the
+    // editor is never painted once against the furni it does not belong to.
+    const [editorFurni, setEditorFurni] = useState<string>(positionEditorFurni);
+
+    if (editorFurni !== positionEditorFurni) {
+        setEditorFurni(positionEditorFurni);
         setShowPositionEditor(false);
-    }, [positionEditorFurni]);
+    }
+
     const [songId, setSongId] = useState<number>(-1);
     const [songName, setSongName] = useState<string>('');
     const [songCreator, setSongCreator] = useState<string>('');
@@ -519,7 +537,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
         setIsBranded(!!avatarInfo.extraParam && avatarInfo.extraParam.indexOf(RoomWidgetEnumItemExtradataParameter.BRANDING_OPTIONS) === 0);
 
         if (avatarInfo.groupId) SendMessageComposer(new GroupInformationComposer(avatarInfo.groupId, false));
-    }, [roomSession, avatarInfo]);
+    }, [roomSession, avatarInfo, plantClassnames]);
 
     useMessageEvent<GroupInformationEvent>(GroupInformationEvent, (event) => {
         const parser = event.getParser();
@@ -745,7 +763,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
 
     // The panel itself: the desktop infostand frames it, the phone drawer scrolls it between its head and its actions.
     const panel = (
-        <Column className="h-full p-[8px] overflow-auto" gap={1} overflow="visible">
+        <Column className="h-full p-2 overflow-auto" gap={1} overflow="visible">
             {/* The phone drawer names the furni and closes it in its own head. */}
             {!handheld && (
                 <div className="flex flex-col gap-1">
@@ -760,7 +778,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                             {chestData.chestName}
                         </Text>
                     )}
-                    <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                    <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                 </div>
             )}
             {handheld && !!chestData?.chestName && (
@@ -785,7 +803,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                             </div>
                         )}
                         {chestData?.wiredEnabled && (
-                            <div className="octane-infostand-chest-wired absolute inset-e-0 top-0 z-[1] flex items-start gap-[3px]">
+                            <div className="octane-infostand-chest-wired absolute inset-e-0 top-0 z-1 flex items-start gap-0.75">
                                 {chestData.locked && <img alt="" className="[image-rendering:pixelated]" draggable={false} src={chestLockedIcon} />}
                                 <img
                                     alt=""
@@ -795,9 +813,9 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                                 />
                             </div>
                         )}
-                        <Flex center fullWidth className="min-h-[74px] max-h-[86px] overflow-hidden">
+                        <Flex center fullWidth className="min-h-18.5 max-h-21.5 overflow-hidden">
                             {externalImagePhotoUrl ? (
-                                <div className="bg-white p-[3px] pb-[9px] rounded-[2px] border border-[#00000080] shadow-[1px_2px_3px_rgba(0,0,0,0.5)]">
+                                <div className="bg-white p-0.75 pb-2.25 rounded-xs border border-[#00000080] shadow-[1px_2px_3px_rgba(0,0,0,0.5)]">
                                     <img
                                         alt=""
                                         draggable={false}
@@ -822,7 +840,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                             )}
                         </Flex>
                     </Flex>
-                    <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                    <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                 </div>
             )}
             {avatarInfo.description && descriptionsEnabled && (
@@ -830,7 +848,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                     <Text fullWidth wrap textBreak variant="white" small>
                         {avatarInfo.description}
                     </Text>
-                    <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                    <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                 </Column>
             )}
             {chestData && (
@@ -838,7 +856,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                     <Text fullWidth wrap small className="octane-infostand-chest-count" variant="white">
                         {chestData.countText}
                     </Text>
-                    <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                    <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                 </Column>
             )}
             <div className="flex flex-col gap-1">
@@ -905,7 +923,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
             </div>
             {(isJukeBox || isSongDisk) && (
                 <div className="flex flex-col gap-1">
-                    <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                    <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                     {songId === -1 && (
                         <Text small wrap variant="white">
                             {LocalizeText('infostand.jukebox.text.not.playing')}
@@ -932,7 +950,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
             <div className="flex flex-col gap-1">
                 {isCrackable && (
                     <>
-                        <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                        <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                         <Text small wrap variant="white">
                             {LocalizeText(
                                 'infostand.crackable_furni.hits_remaining',
@@ -944,7 +962,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                 )}
                 {isPlant && (
                     <>
-                        <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                        <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                         {plantDead ? (
                             <Text small wrap variant="danger">
                                 {LocalizeText('infostand.plant.dead')}
@@ -973,7 +991,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                 )}
                 {avatarInfo.groupId > 0 && (
                     <>
-                        <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                        <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                         <Flex pointer alignItems="center" gap={2} onClick={() => GetGroupInformation(avatarInfo.groupId)}>
                             {!!groupBadge && <LayoutBadgeImageView badgeCode={groupBadge} isGroup={true} />}
                             <Text underline variant="white">
@@ -984,7 +1002,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                 )}
                 {(showLocation || showIds) && (
                     <>
-                        <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                        <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                         <div className="grid grid-cols-2 gap-x-1.5 gap-y-1">
                             {showLocation && (
                                 <>
@@ -1025,7 +1043,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                 )}
                 {rareValue && rareValue.points > 0 && (
                     <>
-                        <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                        <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                         <Flex alignItems="center" gap={2}>
                             <Text small variant="white">
                                 {LocalizeText('rarevalues.infostand.label')}
@@ -1041,7 +1059,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                 )}
                 {(showEditFurni || showBuildtools) && (
                     <>
-                        <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                        <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                         {!handheld && (showEditFurni || showBuildtools) && (
                             <div className="flex gap-1 w-full">
                                 {showEditFurni && (
@@ -1072,60 +1090,66 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                         {showBuildtools && (
                             <>
                                 {dropdownOpen && !handheld && (
-                                    <div className="octane-infostand-buildtools flex gap-[4px] w-full">
-                                        <div className="flex-1 bg-[#3D5D63] rounded-[6px] border border-white p-[2px] flex flex-col gap-1">
+                                    <div className="octane-infostand-buildtools flex gap-1 w-full">
+                                        <div className="flex-1 bg-[#3D5D63] rounded-md border border-white p-0.5 flex flex-col gap-1">
                                             <Text small variant="white">
                                                 {LocalizeText('group.edit.badge.position')}
                                             </Text>
-                                            <div className="flex flex-col items-center gap-[2px]">
+                                            <div className="flex flex-col items-center gap-0.5">
                                                 <div className="flex gap-[0.6em]">
-                                                    <div
-                                                        className="bg-[#E55959] text-white w-[25px] h-[25px] border border-white cursor-pointer rounded-[3px] flex justify-center items-center transition-[filter] duration-300 hover:brightness-150 rotate-[225deg]"
+                                                    <BaseButton
+                                                        className={`${MOVE_BUTTON_CLASS} rotate-225`}
+                                                        aria-label={localizeWithFallback('octane.infostand.position.move_up_left', 'Move up-left')}
                                                         onClick={() => sendUpdate(-1, 0, furniLocationZ ?? 0, 0)}
                                                     >
                                                         <GrFormNextLink size="1.7em" />
-                                                    </div>
-                                                    <div
-                                                        className="bg-[#E55959] text-white w-[25px] h-[25px] border border-white cursor-pointer rounded-[3px] flex justify-center items-center transition-[filter] duration-300 hover:brightness-150 rotate-[315deg]"
+                                                    </BaseButton>
+                                                    <BaseButton
+                                                        className={`${MOVE_BUTTON_CLASS} rotate-315`}
+                                                        aria-label={localizeWithFallback('octane.infostand.position.move_up_right', 'Move up-right')}
                                                         onClick={() => sendUpdate(0, -1, furniLocationZ ?? 0, 0)}
                                                     >
                                                         <GrFormNextLink size="1.7em" />
-                                                    </div>
+                                                    </BaseButton>
                                                 </div>
                                                 <div className="flex gap-[0.6em]">
-                                                    <div
-                                                        className="bg-[#E55959] text-white w-[25px] h-[25px] border border-white cursor-pointer rounded-[3px] flex justify-center items-center transition-[filter] duration-300 hover:brightness-150 rotate-[135deg]"
+                                                    <BaseButton
+                                                        className={`${MOVE_BUTTON_CLASS} rotate-135`}
+                                                        aria-label={localizeWithFallback('octane.infostand.position.move_down_left', 'Move down-left')}
                                                         onClick={() => sendUpdate(0, 1, furniLocationZ ?? 0, 0)}
                                                     >
                                                         <GrFormNextLink size="1.7em" />
-                                                    </div>
-                                                    <div
-                                                        className="bg-[#E55959] text-white w-[25px] h-[25px] border border-white cursor-pointer rounded-[3px] flex justify-center items-center transition-[filter] duration-300 hover:brightness-150 rotate-[45deg]"
+                                                    </BaseButton>
+                                                    <BaseButton
+                                                        className={`${MOVE_BUTTON_CLASS} rotate-45`}
+                                                        aria-label={localizeWithFallback('octane.infostand.position.move_down_right', 'Move down-right')}
                                                         onClick={() => sendUpdate(1, 0, furniLocationZ ?? 0, 0)}
                                                     >
                                                         <GrFormNextLink size="1.7em" />
-                                                    </div>
+                                                    </BaseButton>
                                                 </div>
                                             </div>
                                             <Text small variant="white">
                                                 {LocalizeText('infostand.button.rotate')}
                                             </Text>
                                             <div className="flex justify-center gap-[0.6em]">
-                                                <div
-                                                    className="bg-[#D1A245] text-black w-[28px] h-[28px] border-2 border-[#eee] cursor-pointer rounded-full flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
+                                                <BaseButton
+                                                    className="bg-[#D1A245] text-black w-7 h-7 border-2 border-[#eee] cursor-pointer rounded-full flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
+                                                    aria-label={localizeWithFallback('octane.infostand.position.rotate_left', 'Rotate left')}
                                                     onClick={() => sendUpdate(0, 0, furniLocationZ ?? 0, -1)}
                                                 >
                                                     <GrRotateLeft size="1.4em" />
-                                                </div>
-                                                <div
-                                                    className="bg-[#D1A245] text-black w-[28px] h-[28px] border-2 border-[#eee] cursor-pointer rounded-full flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
+                                                </BaseButton>
+                                                <BaseButton
+                                                    className="bg-[#D1A245] text-black w-7 h-7 border-2 border-[#eee] cursor-pointer rounded-full flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
+                                                    aria-label={localizeWithFallback('octane.infostand.position.rotate_right', 'Rotate right')}
                                                     onClick={() => sendUpdate(0, 0, furniLocationZ ?? 0, 1)}
                                                 >
                                                     <GrRotateRight size="1.4em" />
-                                                </div>
+                                                </BaseButton>
                                             </div>
                                         </div>
-                                        <div className="flex-1 bg-[#3D5D63] rounded-[6px] border border-white p-[2px] flex flex-col gap-1">
+                                        <div className="flex-1 bg-[#3D5D63] rounded-md border border-white p-0.5 flex flex-col gap-1">
                                             <Text small variant="white">
                                                 {LocalizeText('stack.magic.tile.height.label')}
                                             </Text>
@@ -1140,56 +1164,62 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                                                 step={0.1}
                                             />
                                             <div className="flex justify-center gap-1">
-                                                <div className="flex flex-col items-center gap-[2px]">
-                                                    <div
-                                                        className="bg-[#247FD1] text-white w-[24px] h-[24px] border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
+                                                <div className="flex flex-col items-center gap-0.5">
+                                                    <BaseButton
+                                                        className={RAISE_BUTTON_CLASS}
+                                                        aria-label={`${LocalizeText('stack.magic.tile.height.label')} +1`}
                                                         onClick={() => adjustHeight(1)}
                                                     >
-                                                        ↑
-                                                    </div>
+                                                        <span>↑</span>
+                                                    </BaseButton>
                                                     <Text small variant="white" align="center">
                                                         █
                                                     </Text>
-                                                    <div
-                                                        className="bg-[#44A750] text-white w-[24px] h-[24px] border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
+                                                    <BaseButton
+                                                        className={LOWER_BUTTON_CLASS}
+                                                        aria-label={`${LocalizeText('stack.magic.tile.height.label')} -1`}
                                                         onClick={() => adjustHeight(-1)}
                                                     >
-                                                        ↓
-                                                    </div>
+                                                        <span>↓</span>
+                                                    </BaseButton>
                                                 </div>
-                                                <div className="flex flex-col items-center gap-[2px]">
-                                                    <div
-                                                        className="bg-[#247FD1] text-white w-[24px] h-[24px] border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
+                                                <div className="flex flex-col items-center gap-0.5">
+                                                    <BaseButton
+                                                        className={RAISE_BUTTON_CLASS}
+                                                        aria-label={`${LocalizeText('stack.magic.tile.height.label')} +0.1`}
                                                         onClick={() => adjustHeight(0.1)}
                                                     >
-                                                        ↑
-                                                    </div>
+                                                        <span>↑</span>
+                                                    </BaseButton>
                                                     <Text small variant="white" align="center">
                                                         ▄
                                                     </Text>
-                                                    <div
-                                                        className="bg-[#44A750] text-white w-[24px] h-[24px] border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
+                                                    <BaseButton
+                                                        className={LOWER_BUTTON_CLASS}
+                                                        aria-label={`${LocalizeText('stack.magic.tile.height.label')} -0.1`}
                                                         onClick={() => adjustHeight(-0.1)}
                                                     >
-                                                        ↓
-                                                    </div>
+                                                        <span>↓</span>
+                                                    </BaseButton>
                                                 </div>
-                                                <div className="flex flex-col items-center gap-[2px]">
-                                                    <div
-                                                        className="bg-[#247FD1] text-white w-[24px] h-[24px] border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
+                                                <div className="flex flex-col items-center gap-0.5">
+                                                    <BaseButton
+                                                        className={RAISE_BUTTON_CLASS}
+                                                        aria-label={`${LocalizeText('stack.magic.tile.height.label')} +0.01`}
                                                         onClick={() => adjustHeight(0.01)}
                                                     >
-                                                        ↑
-                                                    </div>
+                                                        <span>↑</span>
+                                                    </BaseButton>
                                                     <Text small variant="white" align="center">
                                                         _
                                                     </Text>
-                                                    <div
-                                                        className="bg-[#44A750] text-white w-[24px] h-[24px] border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
+                                                    <BaseButton
+                                                        className={LOWER_BUTTON_CLASS}
+                                                        aria-label={`${LocalizeText('stack.magic.tile.height.label')} -0.01`}
                                                         onClick={() => adjustHeight(-0.01)}
                                                     >
-                                                        ↓
-                                                    </div>
+                                                        <span>↓</span>
+                                                    </BaseButton>
                                                 </div>
                                             </div>
                                         </div>
@@ -1199,13 +1229,13 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                         )}
                         {furniKeys.length > 0 && (
                             <>
-                                <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                                <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                                 <div className="flex flex-col gap-1">
                                     {furniKeys.map((key, index) => {
                                         const range = BRANDING_NUMBER_RANGES[key];
 
                                         return (
-                                            <Flex key={index} column gap={0}>
+                                            <Flex key={key} column gap={0}>
                                                 <Text small wrap variant="white">
                                                     {key}
                                                 </Text>
@@ -1238,14 +1268,14 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                 )}
                 {customKeys.length > 0 && (
                     <>
-                        <hr className="m-0 bg-[#0003] border-0 opacity-[.5] h-px" />
+                        <hr className="m-0 bg-[#0003] border-0 opacity-50 h-px" />
                         <div className="flex flex-col gap-1">
                             {customKeys.map((key, index) => {
                                 const label = infostandCustomVariableLabel(key);
                                 const unsaved = unsavedCustomVariables(customValues, savedCustomValues)[index];
 
                                 return (
-                                    <Flex key={index} alignItems="center" gap={1}>
+                                    <Flex key={key} alignItems="center" gap={1}>
                                         <Text small wrap align="end" className="col-span-4" variant="white">
                                             {label ? localizeWithFallback(label.textKey, label.fallback) : key}
                                         </Text>
@@ -1424,6 +1454,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                         avatarInfo={avatarInfo}
                         details={panel}
                         expanded={handheld.expanded}
+                        menu={handheld.menu}
                         ownerText={infostandFurniOwnerText(avatarInfo)}
                         roomId={roomSession.roomId}
                         onClose={onClose}
@@ -1440,7 +1471,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
             <Column alignItems="end" gap={1}>
                 <Column
                     className={
-                        'relative min-w-[190px] max-w-[190px] z-30 pointer-events-auto [box-shadow:inset_0_5px_#22222799,inset_0_-4px_#12121599] rounded ' +
+                        'relative min-w-47.5 max-w-47.5 z-30 pointer-events-auto [box-shadow:inset_0_5px_#22222799,inset_0_-4px_#12121599] rounded ' +
                         // Official colours (InfoStandFurniView.update): Builders Club 0x331C00, temporary (Wired) 0x142B44, else dark.
                         infostandFurniPanelClass(avatarInfo)
                     }

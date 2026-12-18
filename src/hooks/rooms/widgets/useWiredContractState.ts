@@ -3,6 +3,7 @@ import {
     GetWiredContractContentsComposer,
     IWiredContractContents,
     RoomEngineEvent,
+    RoomId,
     RoomSessionEvent,
     UpdateWiredContractComposer,
     WiredContractContentsEvent,
@@ -111,5 +112,8 @@ export const useWiredContractEvents = () => {
     });
 
     useOctaneEvent<RoomSessionEvent>([RoomSessionEvent.STARTED, RoomSessionEvent.ENDED], () => useWiredContractStore.getState().close());
-    useOctaneEvent<RoomEngineEvent>(RoomEngineEvent.DISPOSED, () => useWiredContractStore.getState().close());
+    // The shop and inventory previews are rooms of their own: closing one used to throw the draft away.
+    useOctaneEvent<RoomEngineEvent>(RoomEngineEvent.DISPOSED, (event) => {
+        if (!RoomId.isRoomPreviewerId(event.roomId)) useWiredContractStore.getState().close();
+    });
 };

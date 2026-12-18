@@ -148,7 +148,7 @@ export const RoomCompetitionView: FC = () => {
 
     return (
         <NativeTextTree>
-            <div className="octane-room-competition absolute top-[10px] left-1/2 -translate-x-1/2 z-20 pointer-events-auto w-[420px] max-w-[calc(100vw-16px)] rounded-md bg-[rgba(34,34,30,0.92)] text-white px-3 py-2 shadow-lg">
+            <div className="octane-room-competition absolute top-2.5 left-1/2 -translate-x-1/2 z-20 pointer-events-auto w-105 max-w-[calc(100vw-16px)] rounded-md bg-[rgba(34,34,30,0.92)] text-white px-3 py-2 shadow-lg">
                 <div className="flex items-start gap-2">
                     <div className="grow min-w-0">
                         <div className="font-bold text-[13px]">{caption}</div>

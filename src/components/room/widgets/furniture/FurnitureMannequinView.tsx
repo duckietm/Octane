@@ -16,6 +16,7 @@ import { useFurnitureMannequinWidget, useHasPermission } from '../../../../hooks
 import { OctaneInput } from '../../../../layout';
 import '../../../../css/room/FurniWindowsAAir.css';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { MANNEQUIN_NAME_MAX_LENGTH } from '../../../../api/room/mannequinName';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldMannequinMode, HandheldMannequinView } from './handheld/HandheldFurniCardViews';
@@ -151,6 +152,7 @@ export const FurnitureMannequinView: FC<{}> = (props) => {
                                 <>
                                     <OctaneInput
                                         className="octane-mannequin__name-input"
+                                        maxLength={MANNEQUIN_NAME_MAX_LENGTH}
                                         type="text"
                                         value={name}
                                         onBlur={saveName}

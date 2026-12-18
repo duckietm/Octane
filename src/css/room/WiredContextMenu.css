@@ -1,0 +1,116 @@
+/*
+ * AIR WiredContextMenuContents / WiredContextMenuItemView: the WIRED menu of a unit or furni. 107 to 198 px wide, a list
+ * that scrolls past 360 px, rows of at least 26 px with 5 px label padding, buttons 0x2F414E (hover 0x48A4CD), white
+ * text, disabled rows in 0x8BA0B0.
+ */
+.octane-context-menu.octane-wired-context-menu {
+    width: auto;
+    min-width: 107px;
+    max-width: 198px;
+}
+
+.octane-context-menu.octane-wired-context-menu .octane-context-menu-header {
+    padding: 0 6px;
+}
+
+.octane-wired-context-menu .octane-wired-context-menu__list {
+    display: flex;
+    flex-direction: column;
+    max-height: 360px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.octane-context-menu.octane-wired-context-menu .octane-context-menu-item.octane-wired-context-menu__item {
+    height: auto;
+    min-height: 26px;
+    padding: 5px;
+    background: #2f414e;
+    color: #ffffff;
+    line-height: 16px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.octane-context-menu.octane-wired-context-menu .octane-context-menu-item.octane-wired-context-menu__item + .octane-wired-context-menu__item {
+    margin-top: 2px;
+    border-top: 0;
+}
+
+.octane-context-menu.octane-wired-context-menu .octane-context-menu-item.octane-wired-context-menu__item:hover {
+    background: #48a4cd;
+}
+
+.octane-context-menu.octane-wired-context-menu .octane-context-menu-item.octane-wired-context-menu__item.disabled,
+.octane-context-menu.octane-wired-context-menu .octane-context-menu-item.octane-wired-context-menu__item.disabled:hover {
+    background: #2f414e;
+    color: #8ba0b0;
+    cursor: default;
+}
+
+/* The wired context menu item editor: the conditions' floating frame. */
+.octane-wired-context-menu-editor {
+    position: relative;
+}
+
+.octane-wired-context-menu-editor__frame {
+    position: absolute;
+    z-index: 20;
+    top: 0;
+    left: 50%;
+    width: 250px;
+    margin-left: -125px;
+    padding: 6px;
+    border: 1px solid #1c1b1a;
+    border-radius: 4px;
+    background: #e9e7dc;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+    color: #000000;
+}
+
+.octane-wired-context-menu-editor__block-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+/* The count is short ("0 / 3"): never wrapped, never squeezed by the title beside it. */
+.octane-wired-context-menu-editor__count {
+    flex: none;
+    white-space: nowrap;
+}
+
+/* The block's explanation wraps inside the editor instead of running past its right edge. */
+.octane-wired-context-menu-editor .octane-wired-context-menu-editor__note {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.octane-wired-context-menu-editor .octane-wired__button.octane-wired-context-menu-editor__add {
+    align-self: stretch;
+    min-height: 24px !important;
+}
+
+.octane-wired-context-menu-editor .octane-wired__button.octane-wired-context-menu-editor__remove {
+    flex: none;
+    width: 24px;
+    min-width: 24px;
+    padding: 0 !important;
+}
+
+.octane-wired-context-menu-editor__row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.octane-wired-context-menu-editor__summary {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

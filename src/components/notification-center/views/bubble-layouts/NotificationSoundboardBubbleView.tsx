@@ -20,7 +20,7 @@ export const NotificationSoundboardBubbleView: FC<NotificationSoundboardBubbleVi
     return (
         <NativeTextTree>
             <LayoutNotificationBubbleView alignItems="center" gap={2} onClose={onClose}>
-                <Flex center className="w-[36px] h-[36px] shrink-0 rounded-full bg-sky-600/40" data-testid="soundboard-icon">
+                <Flex center className="w-9 h-9 shrink-0 rounded-full bg-sky-600/40" data-testid="soundboard-icon">
                     <FaVolumeUp className="text-white" size={15} />
                 </Flex>
                 <div className="flex flex-col min-w-0">

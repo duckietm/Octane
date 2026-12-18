@@ -365,7 +365,7 @@ export const UserProfileView: FC<{}> = () => {
         <NativeTextTree>
             {!customizeOnly && (
                 <OctaneCard
-                    className={`octane-extended-profile-window w-[640px] h-[720px] max-w-[96vw] max-h-[92vh]${accentColor ? ' has-profile-accent' : ''}${isLightProfileAccent(userProfile.accentId ?? 0) ? ' has-light-accent' : ''}`}
+                    className={`octane-extended-profile-window w-160 h-180 max-w-[96vw] max-h-[92vh]${accentColor ? ' has-profile-accent' : ''}${isLightProfileAccent(userProfile.accentId ?? 0) ? ' has-light-accent' : ''}`}
                     style={accentStyle}
                     uniqueKey="octane-user-profile"
                     handheldSheet
@@ -401,7 +401,7 @@ export const UserProfileView: FC<{}> = () => {
                             </ProfileBannerView>
                         )}
                         {/* Native text reads its colour when it is drawn: a new background tone draws it again. */}
-                        <div key={backgroundTone ?? 'plain'} className="px-[10px] pt-[8px]">
+                        <div key={backgroundTone ?? 'plain'} className="px-2.5 pt-2">
                             <UserContainerView
                                 userBadges={userBadges}
                                 userProfile={userProfile}
@@ -413,7 +413,7 @@ export const UserProfileView: FC<{}> = () => {
                                 onCustomize={() => setIsCustomizing((value) => !value)}
                             />
                         </div>
-                        <div className="octane-extended-profile-window__body octane-extended-profile-window__body--groups flex-1 overflow-hidden px-[10px] pb-[10px] pt-[6px]">
+                        <div className="octane-extended-profile-window__body octane-extended-profile-window__body--groups flex-1 overflow-hidden px-2.5 pb-2.5 pt-1.5">
                             <div className="octane-extended-profile-window__panel h-full p-2">{groupsContent}</div>
                         </div>
                     </OctaneCard.Content>

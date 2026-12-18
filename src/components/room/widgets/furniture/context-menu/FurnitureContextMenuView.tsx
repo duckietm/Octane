@@ -1,6 +1,13 @@
-import { ContextMenuEnum, CustomUserNotificationMessageEvent, GetSessionDataManager, RoomObjectCategory } from '@octane/renderer';
+import {
+    ContextMenuEnum,
+    CustomUserNotificationMessageEvent,
+    GetSessionDataManager,
+    RoomObjectCategory,
+    WiredContextMenuClickComposer
+} from '@octane/renderer';
 import { FC, useState } from 'react';
-import { GetGroupInformation, LocalizeText } from '../../../../../api';
+import { AvatarInfoUtilities, GetGroupInformation, LocalizeText, SendMessageComposer } from '../../../../../api';
+import { buildWiredContextMenuRows } from '../../../../../api/wired/WiredContextMenu';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import {
     EFFECTBOX_OPEN,
@@ -9,13 +16,16 @@ import {
     MYSTERYTROPHY_OPEN_DIALOG,
     PURCHASABLE_CLOTHING_CONFIRMATION,
     useFurnitureContextMenuWidget,
+    useIsHandheld,
     useMessageEvent,
     useNotificationActions,
     useUserDataSnapshot
 } from '../../../../../hooks';
+import { useWiredContextMenuStore } from '../../../../../hooks/rooms/widgets/wiredContextMenuStore';
 import { ContextMenuHeaderView } from '../../context-menu/ContextMenuHeaderView';
 import { ContextMenuListItemView } from '../../context-menu/ContextMenuListItemView';
 import { ContextMenuView } from '../../context-menu/ContextMenuView';
+import { WiredContextMenuView } from '../../context-menu/WiredContextMenuView';
 import { FurnitureMysteryBoxOpenDialogView } from '../FurnitureMysteryBoxOpenDialogView';
 import { FurnitureMysteryTrophyOpenDialogView } from '../FurnitureMysteryTrophyOpenDialogView';
 import { EffectBoxConfirmView } from './EffectBoxConfirmView';
@@ -41,6 +51,9 @@ export const FurnitureContextMenuView: FC<{}> = (props) => {
     const { userId: sessionUserId } = useUserDataSnapshot();
     const [vipRequired, setVipRequired] = useState<VipRequiredKind>(null);
     const [respectFailed, setRespectFailed] = useState<RespectFailedKind>(null);
+    const wiredFurniMenu = useWiredContextMenuStore((state) => state.furniMenu);
+    const isGameMode = useWiredContextMenuStore((state) => state.gameMode);
+    const isHandheld = useIsHandheld();
 
     useMessageEvent<CustomUserNotificationMessageEvent>(CustomUserNotificationMessageEvent, (event) => {
         const parser = event.getParser();
@@ -83,6 +96,41 @@ export const FurnitureContextMenuView: FC<{}> = (props) => {
 
     const isOwner = sessionUserId === objectOwnerId;
 
+    // AIR FurnitureContextMenuWidget: the WIRED menu of the selected furni replaces its context menu (a phone shows it in
+    // the furni's drawer instead).
+    const getWiredFurniMenuView = () => {
+        if (!wiredFurniMenu || isGameMode || isHandheld) return null;
+
+        const isWall = wiredFurniMenu.id < 0;
+        const category = isWall ? RoomObjectCategory.WALL : RoomObjectCategory.FLOOR;
+        const roomObjectId = Math.abs(wiredFurniMenu.id);
+        // The furni's own menu was replaced, not hidden: it goes with the WIRED menu.
+        const close = () => {
+            useWiredContextMenuStore.getState().closeFurniMenu();
+
+            if (objectId === roomObjectId && onClose) onClose();
+        };
+
+        return (
+            <WiredContextMenuView
+                anchorGap={isWall ? -20 : -10}
+                category={category}
+                objectId={roomObjectId}
+                rows={buildWiredContextMenuRows(wiredFurniMenu.items, false, '')}
+                title={AvatarInfoUtilities.getObjectName(roomObjectId, category)?.name ?? ''}
+                onClose={close}
+                onRow={(row) => {
+                    if (!row.enabled) return;
+
+                    SendMessageComposer(new WiredContextMenuClickComposer(false, wiredFurniMenu.id, row.id));
+                    close();
+                }}
+            />
+        );
+    };
+
+    const wiredFurniMenuView = getWiredFurniMenuView();
+
     return (
         <NativeTextTree>
             <>
@@ -93,7 +141,8 @@ export const FurnitureContextMenuView: FC<{}> = (props) => {
                 {confirmMode === EFFECTBOX_OPEN && <EffectBoxConfirmView objectId={confirmingObjectId} onClose={closeConfirm} />}
                 {confirmMode === MYSTERYTROPHY_OPEN_DIALOG && <FurnitureMysteryTrophyOpenDialogView objectId={confirmingObjectId} onClose={closeConfirm} />}
                 <FurnitureMysteryBoxOpenDialogView ownerId={objectOwnerId} />
-                {objectId >= 0 && mode && (
+                {wiredFurniMenuView}
+                {!wiredFurniMenuView && objectId >= 0 && mode && (
                     <ContextMenuView
                         category={RoomObjectCategory.FLOOR}
                         classNames={['octane-avatar-action-menu', 'octane-avatar-action-menu--own']}

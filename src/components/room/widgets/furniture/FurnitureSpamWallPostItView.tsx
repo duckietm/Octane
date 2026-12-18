@@ -5,6 +5,7 @@ import { BaseButton } from '../../../../common/BaseButton';
 import { useFurnitureSpamWallPostItWidget } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsAAir.css';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { getStickieMaxLength } from '../../../../api/room/stickieText';
 import { localizeWithFallback } from '../../../../api/utils/localizeWithFallback';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
@@ -74,7 +75,14 @@ export const FurnitureSpamWallPostItView: FC<{}> = (props) => {
                         <BaseButton type="button" className="flex items-center octane-stickie-image stickie-close header-close" onClick={onClose}></BaseButton>
                     </div>
                     <div className="stickie-context">
-                        <textarea autoFocus className="context-text" tabIndex={0} value={text} onChange={(event) => setText(event.target.value)}></textarea>
+                        <textarea
+                            autoFocus
+                            className="context-text"
+                            maxLength={getStickieMaxLength()}
+                            tabIndex={0}
+                            value={text}
+                            onChange={(event) => setText(event.target.value)}
+                        ></textarea>
                     </div>
                 </div>
             </DraggableWindow>

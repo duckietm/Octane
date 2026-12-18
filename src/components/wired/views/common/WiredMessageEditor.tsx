@@ -36,9 +36,9 @@ export interface WiredMessageEditorProps {
 }
 
 const PREVIEW_WIDTH_CLASS: Record<number, string> = {
-    0: 'max-w-[2000px]',
-    1: 'max-w-[350px]',
-    2: 'max-w-[240px]'
+    0: 'max-w-500',
+    1: 'max-w-87.5',
+    2: 'max-w-60'
 };
 
 const keepFocus = (event: MouseEvent) => event.preventDefault();
@@ -169,7 +169,7 @@ export const WiredMessageEditor: FC<WiredMessageEditorProps> = (props) => {
                                             align="start"
                                             className="octane-wired-message-editor__palette"
                                             initialFocus={false}
-                                            positionerClassName="z-[1100]"
+                                            positionerClassName="z-1100"
                                             sideOffset={2}
                                         >
                                             {WIRED_EDITOR_COLORS.map((entry) => {
@@ -199,7 +199,7 @@ export const WiredMessageEditor: FC<WiredMessageEditorProps> = (props) => {
                                 </div>
                                 <div className="octane-wired-message-editor__group">
                                     <Hint
-                                        className="max-w-[240px]"
+                                        className="max-w-60"
                                         content={localizeWithFallback(
                                             'wiredfurni.params.message_editor.align.tooltip',
                                             'Adds [a] as an align point. Text after matching points is lined up in columns.'
@@ -238,10 +238,10 @@ export const WiredMessageEditor: FC<WiredMessageEditorProps> = (props) => {
                                             style={{ '--chat-text-size': '12px' } as CSSProperties}
                                         >
                                             <div
-                                                className={`chat-bubble bubble-${preview.styleId} type-0 ${PREVIEW_WIDTH_CLASS[preview.bubbleWidth ?? 1] ?? PREVIEW_WIDTH_CLASS[1]} relative z-1 wrap-break-word min-h-[26px]`}
+                                                className={`chat-bubble bubble-${preview.styleId} type-0 ${PREVIEW_WIDTH_CLASS[preview.bubbleWidth ?? 1] ?? PREVIEW_WIDTH_CLASS[1]} relative z-1 wrap-break-word min-h-6.5`}
                                             >
-                                                <div className="user-container flex items-center justify-center h-full max-h-[24px] overflow-hidden" />
-                                                <div className="chat-content py-[5px] px-[6px] ml-[27px] leading-none min-h-[25px]">
+                                                <div className="user-container flex items-center justify-center h-full max-h-6 overflow-hidden" />
+                                                <div className="chat-content py-1.25 px-1.5 ml-6.75 leading-none min-h-6.25">
                                                     {!!preview.username && (
                                                         <span className="username font-bold mr-1 align-middle">{`${preview.username}:`}</span>
                                                     )}

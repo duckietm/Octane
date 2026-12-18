@@ -537,11 +537,11 @@ export const TraxEditorView: FC<{}> = () => {
     const rackCartridges = TraxSoundSets.slice(rackPage * CARTRIDGES_PER_PAGE, (rackPage + 1) * CARTRIDGES_PER_PAGE);
     return (
         <NativeTextTree>
-            <OctaneCard className="w-[920px] max-w-[98vw]" uniqueKey="trax-editor">
+            <OctaneCard className="w-230 max-w-[98vw]" uniqueKey="trax-editor">
                 <OctaneCard.Header headerText={localizeWithFallback('trax.editor.title', 'Trax Machine')} onCloseClick={hideEditor} />
                 <OctaneCard.Content>
                     <div className="relative">
-                        <Column gap={2} className="absolute inset-y-0 left-0 w-[200px] overflow-y-auto">
+                        <Column gap={2} className="absolute inset-y-0 left-0 w-50 overflow-y-auto">
                             <Text bold>{localizeWithFallback('trax.editor.my.songs', 'My songs')}</Text>
                             {loaded &&
                                 songs.map((song) => {
@@ -625,7 +625,7 @@ export const TraxEditorView: FC<{}> = () => {
                         </Column>
                         <Column
                             gap={2}
-                            className="ml-[208px] min-h-[320px] min-w-0 rounded-lg p-2"
+                            className="ml-52 min-h-80 min-w-0 rounded-lg p-2"
                             style={{ background: 'linear-gradient(#55656f, #37444d)', boxShadow: 'inset 0 1px rgba(255,255,255,0.2)' }}
                         >
                             {editingSongId < 0 && (
@@ -658,12 +658,12 @@ export const TraxEditorView: FC<{}> = () => {
                                                         {GetTraxCartridgeUrl(set.cd) ? (
                                                             <img
                                                                 alt=""
-                                                                className="h-[26px] w-[26px] shrink-0 image-rendering-pixelated"
+                                                                className="h-6.5 w-6.5 shrink-0 image-rendering-pixelated"
                                                                 src={GetTraxCartridgeUrl(set.cd)}
                                                             />
                                                         ) : (
                                                             <span
-                                                                className="h-5 w-4 shrink-0 rounded-[2px] border border-black/30"
+                                                                className="h-5 w-4 shrink-0 rounded-xs border border-black/30"
                                                                 style={{ backgroundColor: set.color }}
                                                             />
                                                         )}
@@ -692,7 +692,7 @@ export const TraxEditorView: FC<{}> = () => {
                                                 <div
                                                     key={slot}
                                                     onClick={() => setActiveSlot(slot)}
-                                                    className={`cursor-pointer rounded-[4px] border p-1 ${activeSlot === slot ? 'border-white' : 'border-black/50 opacity-80'}`}
+                                                    className={`cursor-pointer rounded-sm border p-1 ${activeSlot === slot ? 'border-white' : 'border-black/50 opacity-80'}`}
                                                     style={{
                                                         borderTopWidth: 4,
                                                         borderTopColor: CHANNEL_COLORS[slot],
@@ -704,7 +704,7 @@ export const TraxEditorView: FC<{}> = () => {
                                                 >
                                                     <Flex alignItems="center" gap={1} className="mb-1 min-w-0">
                                                         <span
-                                                            className="flex h-4 w-4 shrink-0 items-center justify-center rounded-[2px] text-[10px] font-bold text-white"
+                                                            className="flex h-4 w-4 shrink-0 items-center justify-center rounded-xs text-[10px] font-bold text-white"
                                                             style={{ backgroundColor: CHANNEL_COLORS[slot], textShadow: '0 1px 1px rgba(0, 0, 0, 0.6)' }}
                                                         >
                                                             {slot + 1}
@@ -712,12 +712,12 @@ export const TraxEditorView: FC<{}> = () => {
                                                         {set && GetTraxCartridgeUrl(set.cd) ? (
                                                             <img
                                                                 alt=""
-                                                                className="h-[18px] w-[18px] shrink-0 image-rendering-pixelated"
+                                                                className="h-4.5 w-4.5 shrink-0 image-rendering-pixelated"
                                                                 src={GetTraxCartridgeUrl(set.cd)}
                                                             />
                                                         ) : (
                                                             <span
-                                                                className="h-3 w-3 shrink-0 rounded-[2px] border border-black/40"
+                                                                className="h-3 w-3 shrink-0 rounded-xs border border-black/40"
                                                                 style={{ backgroundColor: set?.color ?? '#CACACA' }}
                                                             />
                                                         )}
@@ -737,7 +737,7 @@ export const TraxEditorView: FC<{}> = () => {
                                                                         event.stopPropagation();
                                                                         selectSample(slot, index);
                                                                     }}
-                                                                    className={`h-6 cursor-pointer rounded-[2px] border text-[9px] font-bold text-white ${slotSamples[slot] === index ? 'border-white' : 'border-black/40'}`}
+                                                                    className={`h-6 cursor-pointer rounded-xs border text-[9px] font-bold text-white ${slotSamples[slot] === index ? 'border-white' : 'border-black/40'}`}
                                                                     style={{
                                                                         backgroundColor: CHANNEL_COLORS[slot],
                                                                         textShadow: '0 1px 2px rgba(0, 0, 0, 0.9)',

@@ -564,7 +564,7 @@
     "group.blockconfirm.desc": "%user% adlı kullanıcının grup ana odasında %amount% mobisi var. %user% gruptan engellensin mi?",
     "group.blockconfirm_nofurni.desc": "%user% gruptan engellensin mi? Engeli kaldırılana kadar tekrar üyelik isteyemez.",
     "group.edit.error.desc.length": "Grup açıklamaları en fazla 254 karakter olabilir.",
-    "group.edit.error.name.length": "Grup adları en fazla 30 karakter olabilir.",
+    "group.edit.error.name.length": "Grup adları en fazla 29 karakter olabilir.",
     "group.edit.error.no.badge.base": "Rozet için bir taban seç.",
     "group.forum.disable.confirm": "Bu grubun forumunu devre dışı bırakmak istediğinden emin misin?",
     "group.forum.enable.caption": "Grup forumunu aç / kapat",
@@ -2668,6 +2668,12 @@
     // ------------------------------------------------------------------------
     // octane.inventory
     // ------------------------------------------------------------------------
+    "octane.infostand.position.move_down_left": "Sol alta taşı",
+    "octane.infostand.position.move_down_right": "Sağ alta taşı",
+    "octane.infostand.position.move_up_left": "Sol üste taşı",
+    "octane.infostand.position.move_up_right": "Sağ üste taşı",
+    "octane.infostand.position.rotate_left": "Sola döndür",
+    "octane.infostand.position.rotate_right": "Sağa döndür",
     "octane.inventory.all_rarities": "Tüm nadirlikler",
     "octane.inventory.all_types": "Tüm türler",
     "octane.inventory.clear_search": "Aramayı temizle",

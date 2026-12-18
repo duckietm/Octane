@@ -9,6 +9,7 @@ import { WiredExtraAchievementEnablerView } from './WiredExtraAchievementEnabler
 import { WiredExtraAnimationTimeView } from './WiredExtraAnimationTimeView';
 import { WiredExtraArrayCaptureView } from './WiredExtraArrayCaptureView';
 import { WiredExtraChestItemTypeScannerView } from './WiredExtraChestItemTypeScannerView';
+import { WiredExtraContextMenuItemView } from './WiredExtraContextMenuItemView';
 import { WiredExtraExecuteInOrderView } from './WiredExtraExecuteInOrderView';
 import { WiredExtraExecutionLimitView } from './WiredExtraExecutionLimitView';
 import { WiredExtraFilterFurniByVariableView } from './WiredExtraFilterFurniByVariableView';
@@ -112,6 +113,8 @@ export const WiredAddonLayoutView = (code: number) => {
             return <WiredExtraVariableWebApiView />;
         case WiredAddonLayoutCode.LINK_SPEAKER:
             return <WiredExtraLinkSpeakerView />;
+        case WiredAddonLayoutCode.CONTEXT_MENU_ITEM:
+            return <WiredExtraContextMenuItemView />;
         case WiredAddonLayoutCode.MOVEMENT_CURVE:
             return <WiredExtraMovementCurveView />;
         case WiredAddonLayoutCode.CURRENCY_CHEST:

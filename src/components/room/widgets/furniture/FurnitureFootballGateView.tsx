@@ -42,7 +42,7 @@ export const FurnitureFootballGateView: FC<{}> = (props) => {
             <OctaneCardView
                 handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
                 handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
-                className="octane-football-gate w-[300px]"
+                className="octane-football-gate w-75"
                 theme="primary-slim"
                 uniqueKey="football-gate"
             >

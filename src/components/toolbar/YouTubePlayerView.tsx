@@ -290,7 +290,7 @@ export const YouTubePlayerView: FC<{}> = () => {
         <OctaneCardView
             handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
             uniqueKey="youtube-player"
-            className={`youtube-player-modal ${isFullscreen ? '!fixed inset-0 w-full h-full z-[9999] rounded-none' : 'w-[550px]'}`}
+            className={`youtube-player-modal ${isFullscreen ? 'fixed! inset-0 w-full h-full z-9999 rounded-none' : 'w-137.5'}`}
         >
             <OctaneCardHeaderView headerText={isRoomMode ? '📺 YouTube TV' : '▶ YouTube'} onCloseClick={() => setIsOpen(false)} />
             <OctaneCardContentView>
@@ -371,7 +371,7 @@ export const YouTubePlayerView: FC<{}> = () => {
                                 onReady={() => addToHistory(videoId)}
                             />
                         ) : (
-                            <div className="h-[280px] flex items-center justify-center bg-gray-800 text-gray-500">
+                            <div className="h-70 flex items-center justify-center bg-gray-800 text-gray-500">
                                 {LocalizeText('widget.furni.video_viewer.no_videos')}
                             </div>
                         )}
@@ -471,7 +471,7 @@ export const YouTubePlayerView: FC<{}> = () => {
                                 {localizeWithFallback('octane.toolbar.playlist_is_empty', 'Playlist is empty')}
                             </div>
                         ) : (
-                            <div className="max-h-[250px] overflow-y-auto space-y-1">
+                            <div className="max-h-62.5 overflow-y-auto space-y-1">
                                 {playlist.map((id, i) => (
                                     <div
                                         key={i}
@@ -512,7 +512,7 @@ export const YouTubePlayerView: FC<{}> = () => {
                                 {localizeWithFallback('octane.toolbar.no_videos_watched_yet', 'No videos watched yet')}
                             </div>
                         ) : (
-                            <div className="max-h-[300px] overflow-y-auto space-y-1">
+                            <div className="max-h-75 overflow-y-auto space-y-1">
                                 {history.map((id, i) => (
                                     <div
                                         key={i}
@@ -606,7 +606,7 @@ export const YouTubePlayerView: FC<{}> = () => {
                                         {localizeWithFallback('octane.toolbar.no_one_is_watching', 'No one is watching')}
                                     </div>
                                 ) : (
-                                    <div className="max-h-[200px] overflow-y-auto space-y-1">
+                                    <div className="max-h-50 overflow-y-auto space-y-1">
                                         {watchers.map((user) => (
                                             <div key={user.id} className="flex items-center gap-2 p-2 bg-gray-700 rounded">
                                                 <div className="shrink-0 overflow-hidden">
@@ -615,7 +615,7 @@ export const YouTubePlayerView: FC<{}> = () => {
                                                         headOnly
                                                         direction={2}
                                                         scale={1}
-                                                        className="!w-[45px] !h-[65px] -mt-[5px] -ml-[5px]"
+                                                        className="w-11.25! h-16.25! -mt-1.25 -ml-1.25"
                                                     />
                                                 </div>
                                                 <span className="text-white text-sm flex-1">{user.name}</span>

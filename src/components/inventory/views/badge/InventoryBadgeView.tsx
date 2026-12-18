@@ -17,6 +17,7 @@ import {
     SendMessageComposer,
     UnseenItemCategory
 } from '../../../../api';
+import { getWornBadgeSlotCount } from '../../../../api/badges/badgeSlots';
 import { LayoutBadgeImageView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -106,7 +107,7 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
     const isHandheld = useIsHandheld();
     const [isDragOverInventory, setIsDragOverInventory] = useState(false);
     const [isDraggingFromActive, setIsDraggingFromActive] = useState(false);
-    const maxSlots = useMemo(() => GetConfigurationValue<number>('user.badges.max.slots', 5), []);
+    const maxSlots = useMemo(() => getWornBadgeSlotCount(), []);
     const [ownCustomBadgeIds, setOwnCustomBadgeIds] = useState<Set<string>>(() => new Set());
     const [page, setPage] = useState(0);
     const [customFilter, setCustomFilter] = useState<'all' | 'custom'>('all');

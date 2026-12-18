@@ -7,7 +7,7 @@ import type { Triggerable } from '@octane/renderer';
  */
 const INLINE_MERGED_SELECTIONS: Record<string, Record<number, Array<[number, number]>>> = {
     // Give / change variable [1,1], chest rewards [1,1], init transaction [2,1], progress achievement [0,1], place furni [2,1],
-    // progress reward track [0,1], and the twelve dataframe rows of the link dataframe sender [i+1,i].
+    // progress reward track [0,1], play trax sound [1,1] (the sample's variable), and the twelve dataframe rows of the link dataframe sender [i+1,i].
     action: {
         39: [[1, 1]],
         41: [[1, 1]],
@@ -17,6 +17,13 @@ const INLINE_MERGED_SELECTIONS: Record<string, Record<number, Array<[number, num
         51: [[0, 1]],
         55: [[2, 1]],
         58: [[0, 1]],
+        85: [[1, 1]],
+        // Cinematic darkness: the amount [0,1] and radius [1,2] variables; cinematic speech: the operand [1,2].
+        79: [
+            [0, 1],
+            [1, 2]
+        ],
+        80: [[1, 2]],
         64: Array.from({ length: 12 }, (_, index): [number, number] => [index + 1, index])
     },
     // Variable value / age [1,1], chest has amount [1,0], chest has item type [2,0].
@@ -79,12 +86,13 @@ export const opensOnConditionQuantifier = (trigger: Triggerable | null, wiredTyp
  * child; ReceiveLinkMessage; CarryUsers, VariablePlaceholderAddon, the chest item type scanner and the furni name
  * placeholder; furni to furni, furni to user, GiveVariable, RemoveVariable, ChangeVariable, user to furni, the chest
  * rewards, initiate transaction, remove furni, MoveAsGroup, the reward track actions, furni transparency and
- * highlight; InNeighborhood and its furni / users children). Their advanced section is always open, with no toggle.
+ * highlight; InNeighborhood and its furni / users children; the six Wired UI boxes: ui closed / ui input, ui is open / not
+ * open, open / close ui; pet move, user walk to furni, move furni towards and speech visibility; the ten cinematic camera actions). Their advanced section is always open, with no toggle.
  */
 const ADVANCED_ALWAYS_VISIBLE: Partial<Record<string, ReadonlySet<number>>> = {
-    trigger: new Set([29]),
-    condition: new Set([8, 38, 40, 42, 43, 45, 46]),
-    action: new Set([34, 35, 39, 40, 41, 43, 45, 46, 47, 56, 57, 58, 59, 61, 62]),
+    trigger: new Set([29, 32, 33]),
+    condition: new Set([8, 38, 40, 42, 43, 45, 46, 47, 50]),
+    action: new Set([34, 35, 39, 40, 41, 43, 45, 46, 47, 56, 57, 58, 59, 61, 62, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 86]),
     addon: new Set([8, 15, 18, 19]),
     selector: new Set([6, 12])
 };

@@ -475,7 +475,7 @@ export const SoundboardView: FC<{}> = () => {
 
     return (
         <NativeTextTree>
-            <OctaneCard className="soundboard-window w-[452px] max-w-[96vw]" uniqueKey="soundboard">
+            <OctaneCard className="soundboard-window w-113 max-w-[96vw]" uniqueKey="soundboard">
                 <OctaneCard.Header headerText={LocalizeText('soundboard.title')} onCloseClick={() => setIsVisible(false)} />
                 <OctaneCardTabsView>
                     {tabs.map((item) => (

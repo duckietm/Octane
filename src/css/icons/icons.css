@@ -183,6 +183,15 @@
     height: 30px;
 }
 
+/* The Me menu's "groups" entry (AIR MeMenuNewController): the group member mark, centred in the 32x30 icon box. */
+.octane-icon.icon-me-groups {
+    background-image: url("@/assets/images/groups/icons/group_icon_big_member.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 32px;
+    height: 30px;
+}
+
 .octane-icon.icon-me-rooms {
     background-image: url("@/assets/images/toolbar/icons/me-menu/my-rooms.png");
     width: 30px;

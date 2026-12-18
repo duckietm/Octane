@@ -204,11 +204,18 @@ const useFurnitureCraftingWidgetState = () => {
     // A limited recipe that sold out meanwhile is refused with only the sold-out packet, no crafting result: the
     // table must not stay busy, and the player hears why.
     useMessageEvent<LimitedEditionSoldOutEvent>(LimitedEditionSoldOutEvent, () => {
-        if (!isCrafting) return;
+        if (!isCrafting) {
+            // Asked for the ingredients of a sold-out recipe, the server answers with this packet instead: the
+            // request is answered, or every later answer was filed under the recipe asked for before it.
+            if (!requestedRecipesRef.current.length) return;
 
-        setIsCrafting(false);
-        setMixerItems([]);
-        setMixerVerdict(null);
+            requestedRecipesRef.current.shift();
+        } else {
+            setIsCrafting(false);
+            setMixerItems([]);
+            setMixerVerdict(null);
+        }
+
         simpleAlert(
             localizeWithFallback('catalog.alert.limited_edition_sold_out.message', 'This limited edition item has sold out.'),
             null,

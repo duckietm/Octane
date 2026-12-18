@@ -63,3 +63,21 @@ describe('useAvatarInfoWidget pet info', () => {
         expect(result.current.avatarInfo).toBeNull();
     });
 });
+
+describe('useAvatarInfoWidget product confirm', () => {
+    it('closes the confirm when the pet it is for leaves the room', async () => {
+        const { RoomWidgetUpdateRoomObjectEvent, UseProductItem } = await import('../../../api');
+        const { result } = renderHook(() => useAvatarInfoWidget());
+        const product = new UseProductItem(8, RoomObjectCategory.UNIT, 'Shampoo', 77, 8, -1, false);
+
+        act(() => result.current.updateConfirmingProduct(product));
+        expect(result.current.confirmingProduct).toBe(product);
+
+        // Another unit leaving changes nothing.
+        fire(RoomWidgetUpdateRoomObjectEvent.USER_REMOVED, { id: 9, category: RoomObjectCategory.UNIT });
+        expect(result.current.confirmingProduct).toBe(product);
+
+        fire(RoomWidgetUpdateRoomObjectEvent.USER_REMOVED, { id: 8, category: RoomObjectCategory.UNIT });
+        expect(result.current.confirmingProduct).toBeNull();
+    });
+});

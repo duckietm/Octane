@@ -148,8 +148,8 @@ export const WiredActionChatView: FC<{}> = (props) => {
                             title={<Text bold>{LocalizeText('wiredfurni.params.show_message.style_selection.title')}</Text>}
                         >
                             <div className="flex items-center gap-2">
-                                <div className="bubble-container relative w-[50px] shrink-0">
-                                    <div className={`relative min-h-[26px] chat-bubble bubble-${bubbleStyle}`} />
+                                <div className="bubble-container relative w-12.5 shrink-0">
+                                    <div className={`relative min-h-6.5 chat-bubble bubble-${bubbleStyle}`} />
                                 </div>
                                 <Select
                                     className="form-select form-select-sm"

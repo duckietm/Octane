@@ -29,6 +29,7 @@ import { Hint } from '../../../../common/Tooltip';
 import { useAchievements, useMessageEvent, useNavigatorData, useOctaneEvent, useRoom, useRoomEnterOnce, useRoomUserListSnapshot } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { useAccountLocalStorage } from '../../../../hooks/useLocalStorage';
+import { selectCinematicControlled, useWiredCinematicStore } from '../../../../hooks/wired/wiredCinematicStore';
 import { classNames } from '../../../../layout';
 import { useRoomZoomIndicatorStore } from '../../../../state/roomZoomIndicatorStore';
 import { getRegisteredPlugins, IOctanePlugin, subscribePlugins } from '../../../plugins/OctanePluginApi';
@@ -55,6 +56,8 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
     const [isToolsOpen, setIsToolsOpen] = useState<boolean>(false);
     // Phone layout: the handle is the room chip at the top left (name, people in the room, like), and it says what it opens.
     const isHandheld = useIsHandheld();
+    // AIR hides the room tools while a cinematic controls the camera.
+    const cinematicControlled = useWiredCinematicStore(selectCinematicControlled);
     const roomUsers = useRoomUserListSnapshot();
     const [isOpenHistory, setIsOpenHistory] = useState<boolean>(false);
     // Per account: kept in one shared key, the next player on this browser saw the rooms the last one had visited.
@@ -278,6 +281,8 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
     const zoomScales = getRoomZoomScales();
     const canZoomIn = getNextZoomScale(zoomScale, 1, zoomScales) !== getNearestZoomScale(zoomScale, zoomScales);
     const canZoomOut = getNextZoomScale(zoomScale, -1, zoomScales) !== getNearestZoomScale(zoomScale, zoomScales);
+
+    if (cinematicControlled) return null;
 
     return (
         <NativeTextTree>

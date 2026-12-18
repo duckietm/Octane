@@ -354,7 +354,7 @@ export const VaultView: FC<{}> = (props) => {
                 uniqueKey="vault"
             >
                 <OctaneCardHeaderView headerText={localizeWithFallback('earnings.title', 'Guadagni')} onCloseClick={() => setIsVisible(false)} />
-                <OctaneCardContentView className="octane-vault-content flex flex-col gap-[3px] text-black">
+                <OctaneCardContentView className="octane-vault-content flex flex-col gap-0.75 text-black">
                     {visibleEarningCategories(entriesByKey).map((category) => {
                         const entry = entriesByKey.get(category.key) ?? null;
                         const canClaim = !!entry && entry.enabled && entry.claimable && !claimingAll && !pendingClaims.has(category.key);
@@ -363,14 +363,14 @@ export const VaultView: FC<{}> = (props) => {
                         return (
                             <div key={category.key} className="flex items-center gap-2">
                                 <div className="flex min-w-0 flex-1 items-center gap-2 rounded-[5px] border border-[#9aa0a8] bg-white px-1.5 py-1">
-                                    <span className="flex h-[24px] w-[24px] shrink-0 items-center justify-center rounded border border-black/15 bg-white">
-                                        <img src={category.img} alt="" className="max-h-[20px] max-w-[20px] object-contain image-rendering-pixelated" />
+                                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-black/15 bg-white">
+                                        <img src={category.img} alt="" className="max-h-5 max-w-5 object-contain image-rendering-pixelated" />
                                     </span>
                                     <Text bold className="truncate octane-vault__label">
                                         {localizeWithFallback(category.textKey, category.label)}
                                     </Text>
                                 </div>
-                                <div className="flex min-w-[92px] shrink-0 items-center justify-end gap-2.5">
+                                <div className="flex min-w-23 shrink-0 items-center justify-end gap-2.5">
                                     {rewards.length > 0
                                         ? rewards.map((reward, index) => {
                                               const currencyType = rewardCurrencyType(reward);

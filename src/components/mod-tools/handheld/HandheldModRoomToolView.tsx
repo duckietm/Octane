@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { localizeWithFallback } from '../../../api';
+import { localizeWithFallback, MOD_TOOL_MESSAGE_MAX_LENGTH } from '../../../api';
 import { Checkbox } from '../../../common/Checkbox';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { Select } from '../../../common/Select';
@@ -179,6 +179,7 @@ export const HandheldModRoomToolView: FC<HandheldModRoomToolViewProps> = (props)
                     aria-label={placeholder}
                     className="octane-handheld-modtools__field is-area"
                     data-testid="mod-room-text"
+                    maxLength={MOD_TOOL_MESSAGE_MAX_LENGTH}
                     placeholder={placeholder}
                     value={message}
                     onChange={(event) => onMessage(event.target.value)}

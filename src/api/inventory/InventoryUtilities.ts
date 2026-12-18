@@ -158,3 +158,9 @@ export const attemptBotPlacement = (botItem: IBotItem, flag: boolean = false) =>
 
     return true;
 };
+
+/** The emulator deletes at most this many of one furni per request and refuses a larger amount (RequestInventoryItemsDelete). */
+export const INVENTORY_DELETE_MAX_AMOUNT = 1000;
+
+/** How many of a stack the delete window may offer. */
+export const getDeletableAmount = (amount: number): number => Math.max(1, Math.min(Math.floor(amount) || 1, INVENTORY_DELETE_MAX_AMOUNT));

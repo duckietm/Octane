@@ -324,7 +324,7 @@ export const FortuneWheelView: FC<{}> = () => {
 
     return (
         <NativeTextTree>
-            <OctaneCard className="wheel-card w-[684px] max-w-[96vw]" uniqueKey="fortune-wheel">
+            <OctaneCard className="wheel-card w-171 max-w-[96vw]" uniqueKey="fortune-wheel">
                 <OctaneCard.Header headerText={LocalizeText('wheel.title')} onCloseClick={() => setIsVisible(false)} />
                 <OctaneCard.Content className="wheel-content">
                     <div className="relative">

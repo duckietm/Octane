@@ -96,7 +96,7 @@ export const FriendBarView: FC<{ onlineFriends: MessengerFriend[]; requestsCount
         <NativeTextTree>
             <motion.div
                 ref={elementRef}
-                className="friend-bar flex h-[40px] items-center gap-[3px] px-[2px] py-[3px]"
+                className="friend-bar flex h-10 items-center gap-0.75 px-0.5 py-0.75"
                 variants={containerVariants}
                 initial="hidden"
                 animate="visible"

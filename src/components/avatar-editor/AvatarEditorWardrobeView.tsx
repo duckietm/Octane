@@ -1,6 +1,7 @@
 import { GetAvatarRenderManager, HabboClubLevelEnum, IAvatarFigureContainer, SaveWardrobeOutfitMessageComposer } from '@octane/renderer';
 import { FC, useCallback, useMemo } from 'react';
-import { GetClubMemberLevel, GetConfigurationValue, LocalizeText, SendMessageComposer } from '../../api';
+import { GetClubMemberLevel, LocalizeText, SendMessageComposer } from '../../api';
+import { getWardrobeSlotCount } from '../../api/avatar/wardrobeSlots';
 import hcIconSrc from '../../assets/images/avatareditor/air/wardrobe-hc.png';
 import emptySlotSrc from '../../assets/images/avatareditor/wardrobe-empty-slot.png';
 import { LayoutAvatarImageView } from '../../common';
@@ -11,7 +12,6 @@ import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 
 const SLOTS_PER_COL = 7;
 const HC_SLOT_LIMIT = 5;
-const DEFAULT_SLOT_COUNT = 10;
 
 const isWardrobeSlotEnabled = (slotId: number): boolean => {
     const level = GetClubMemberLevel();
@@ -29,7 +29,7 @@ export const AvatarEditorWardrobeView: FC<{}> = () => {
         getFigureString = null,
         gender = null
     } = useAvatarEditor('savedFigures', 'setSavedFigures', 'loadAvatarData', 'getFigureString', 'gender');
-    const maxSlots = GetConfigurationValue<number>('avatar.wardrobe.max.slots', DEFAULT_SLOT_COUNT);
+    const maxSlots = getWardrobeSlotCount();
 
     const slots = useMemo(() => {
         return Array.from({ length: maxSlots }, (_, index) => {

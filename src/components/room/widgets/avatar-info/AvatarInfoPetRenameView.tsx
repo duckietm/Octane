@@ -1,12 +1,11 @@
 import { PetRenameResultEvent, RenamePetComposer, RoomObjectCategory } from '@octane/renderer';
 import { FC, useState } from 'react';
-import { AvatarInfoPet, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
+import { AvatarInfoPet, GetPetNameMaxLength, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useMessageEvent } from '../../../../hooks';
 import { AvatarInfoBotSkillButtonsView, AvatarInfoBotSkillWindowView } from './AvatarInfoBotSkillWindowView';
 
 /** The server checks the length too; this only keeps the field from taking more than any hotel allows. */
-const PET_NAME_MAX_LENGTH = 15;
 
 /** The text for a refused rename (result codes of PetRenameResultParser); empty for a rename that went through. */
 export const petRenameErrorText = (result: number): string => {
@@ -87,7 +86,7 @@ export const AvatarInfoPetRenameView: FC<AvatarInfoPetRenameViewProps> = (props)
                     autoFocus
                     aria-label={localizeWithFallback('pet.rename.new.name', 'Choose a new name:')}
                     className="air-bot-skill-input air-bot-skill-name-input"
-                    maxLength={PET_NAME_MAX_LENGTH}
+                    maxLength={GetPetNameMaxLength()}
                     type="text"
                     value={name}
                     onChange={(event) => setName(event.target.value)}

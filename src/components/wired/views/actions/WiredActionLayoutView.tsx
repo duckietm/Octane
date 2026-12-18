@@ -57,7 +57,18 @@ import { WiredActionChangeOpacityView } from './WiredActionChangeOpacityView';
 import { WiredActionChangeVariableValueView } from './WiredActionChangeVariableValueView';
 import { WiredActionChaseView } from './WiredActionChaseView';
 import { WiredActionChatView } from './WiredActionChatView';
+import { WiredActionCinematicCloseSpeechView } from './WiredActionCinematicCloseSpeechView';
+import { WiredActionCinematicControlView } from './WiredActionCinematicControlView';
+import { WiredActionCinematicDarknessView } from './WiredActionCinematicDarknessView';
+import { WiredActionCinematicFollowView } from './WiredActionCinematicFollowView';
+import { WiredActionCinematicFxView } from './WiredActionCinematicFxView';
+import { WiredActionCinematicMoveView } from './WiredActionCinematicMoveView';
+import { WiredActionCinematicShakeView } from './WiredActionCinematicShakeView';
+import { WiredActionCinematicSpeechView } from './WiredActionCinematicSpeechView';
+import { WiredActionCinematicStopView } from './WiredActionCinematicStopView';
+import { WiredActionCinematicZoomView } from './WiredActionCinematicZoomView';
 import { WiredActionClickSettingsView } from './WiredActionClickSettingsView';
+import { WiredActionCloseUIView } from './WiredActionCloseUIView';
 import { WiredActionControlClockView } from './WiredActionControlClockView';
 import { WiredActionFleeView } from './WiredActionFleeView';
 import { WiredActionFreezeView } from './WiredActionFreezeView';
@@ -70,7 +81,10 @@ import { WiredActionGivePointsTypeView } from './WiredActionGivePointsTypeView';
 import { WiredActionGiveRewardView } from './WiredActionGiveRewardView';
 import { WiredActionGiveScoreToPredefinedTeamView } from './WiredActionGiveScoreToPredefinedTeamView';
 import { WiredActionGiveScoreView } from './WiredActionGiveScoreView';
+import { WiredActionGiveUserEffectSandboxView } from './WiredActionGiveUserEffectSandboxView';
+import { WiredActionGiveUserEffectView } from './WiredActionGiveUserEffectView';
 import { WiredActionGiveVariableView } from './WiredActionGiveVariableView';
+import { WiredActionGroupMembershipView } from './WiredActionGroupMembershipView';
 import { WiredActionInitTransactionView } from './WiredActionInitTransactionView';
 import { WiredActionJoinTeamView } from './WiredActionJoinTeamView';
 import { WiredActionKickFromRoomView } from './WiredActionKickFromRoomView';
@@ -80,13 +94,17 @@ import { WiredActionMoveAndRotateFurniView } from './WiredActionMoveAndRotateFur
 import { WiredActionMoveAsGroupView } from './WiredActionMoveAsGroupView';
 import { WiredActionMoveFurniAsGroupView } from './WiredActionMoveFurniAsGroupView';
 import { WiredActionMoveFurniToView } from './WiredActionMoveFurniToView';
+import { WiredActionMoveFurniTowardsView } from './WiredActionMoveFurniTowardsView';
 import { WiredActionMoveFurniView } from './WiredActionMoveFurniView';
 import { WiredActionMoveRotateUserView } from './WiredActionMoveRotateUserView';
 import { WiredActionMuteUserView } from './WiredActionMuteUserView';
 import { WiredActionNegativeCallAnotherStackView } from './WiredActionNegativeCallAnotherStackView';
+import { WiredActionOpenUIView } from './WiredActionOpenUIView';
 import { WiredActionOverrideHeightView } from './WiredActionOverrideHeightView';
+import { WiredActionPetMoveView } from './WiredActionPetMoveView';
 import { WiredActionPlaceFurniView } from './WiredActionPlaceFurniView';
 import { WiredActionPlaceTemporaryFurniView } from './WiredActionPlaceTemporaryFurniView';
+import { WiredActionPlayTraxSoundView } from './WiredActionPlayTraxSoundView';
 import { WiredActionPlayYoutubeView } from './WiredActionPlayYoutubeView';
 import { WiredActionProgressAchievementView } from './WiredActionProgressAchievementView';
 import { WiredActionProgressRewardTrackView } from './WiredActionProgressRewardTrackView';
@@ -105,11 +123,13 @@ import { WiredActionSetFurniStateToView } from './WiredActionSetFurniStateToView
 import { WiredActionSetHighlightView } from './WiredActionSetHighlightView';
 import { WiredActionSetRollerSpeedView } from './WiredActionSetRollerSpeedView';
 import { WiredActionSetRoomAdView } from './WiredActionSetRoomAdView';
+import { WiredActionSpeechVisibilityView } from './WiredActionSpeechVisibilityView';
 import { WiredActionTeleportToRoomView } from './WiredActionTeleportToRoomView';
 import { WiredActionTeleportView } from './WiredActionTeleportView';
 import { WiredActionToggleFurniStateView } from './WiredActionToggleFurniStateView';
 import { WiredActionToggleToRandomStateView } from './WiredActionToggleToRandomStateView';
 import { WiredActionUnfreezeView } from './WiredActionUnfreezeView';
+import { WiredActionUserWalkToFurniView } from './WiredActionUserWalkToFurniView';
 import { WiredActionWriteToLogsView } from './WiredActionWriteToLogsView';
 
 export const WiredActionLayoutView = (code: number) => {
@@ -273,6 +293,47 @@ export const WiredActionLayoutView = (code: number) => {
             return <WiredActionSendLinkMessageView />;
         case WiredActionLayoutCode.SEND_LINK_DATAFRAME:
             return <WiredActionSendLinkDataframeView />;
+        case WiredActionLayoutCode.OPEN_UI:
+            return <WiredActionOpenUIView />;
+        case WiredActionLayoutCode.CLOSE_UI:
+            return <WiredActionCloseUIView />;
+        case WiredActionLayoutCode.INVITE_TO_GROUP:
+        case WiredActionLayoutCode.REMOVE_FROM_GROUP:
+            return <WiredActionGroupMembershipView />;
+        case WiredActionLayoutCode.PET_MOVE:
+            return <WiredActionPetMoveView />;
+        case WiredActionLayoutCode.USER_WALK_TO_FURNI:
+            return <WiredActionUserWalkToFurniView />;
+        case WiredActionLayoutCode.MOVE_FURNI_TOWARDS:
+            return <WiredActionMoveFurniTowardsView />;
+        case WiredActionLayoutCode.SET_SPEECH_VISIBILITY:
+            return <WiredActionSpeechVisibilityView />;
+        case WiredActionLayoutCode.GIVE_USER_EFFECT:
+            return <WiredActionGiveUserEffectView />;
+        case WiredActionLayoutCode.GIVE_USER_EFFECT_SANDBOX:
+            return <WiredActionGiveUserEffectSandboxView />;
+        case WiredActionLayoutCode.PLAY_TRAX_SOUND:
+            return <WiredActionPlayTraxSoundView />;
+        case WiredActionLayoutCode.CONTROL_USER_CAMERA:
+            return <WiredActionCinematicControlView />;
+        case WiredActionLayoutCode.STOP_CAMERA_CONTROL:
+            return <WiredActionCinematicStopView />;
+        case WiredActionLayoutCode.CAMERA_SHAKE:
+            return <WiredActionCinematicShakeView />;
+        case WiredActionLayoutCode.MOVE_CAMERA:
+            return <WiredActionCinematicMoveView />;
+        case WiredActionLayoutCode.CAMERA_FOLLOWS_OBJECT:
+            return <WiredActionCinematicFollowView />;
+        case WiredActionLayoutCode.ZOOM_CAMERA:
+            return <WiredActionCinematicZoomView />;
+        case WiredActionLayoutCode.CAMERA_FX:
+            return <WiredActionCinematicFxView />;
+        case WiredActionLayoutCode.DARKNESS:
+            return <WiredActionCinematicDarknessView />;
+        case WiredActionLayoutCode.CINEMATIC_SPEECH:
+            return <WiredActionCinematicSpeechView />;
+        case WiredActionLayoutCode.CLOSE_CINEMATIC_SPEECH:
+            return <WiredActionCinematicCloseSpeechView />;
     }
 
     return null;

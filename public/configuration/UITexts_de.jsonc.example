@@ -564,7 +564,7 @@
     "group.blockconfirm.desc": "%user% hat %amount% Möbel im Gruppenraum. %user% aus der Gruppe sperren?",
     "group.blockconfirm_nofurni.desc": "%user% aus der Gruppe sperren? Bis zur Entsperrung ist keine neue Beitrittsanfrage möglich.",
     "group.edit.error.desc.length": "Gruppenbeschreibungen dürfen bis zu 254 Zeichen lang sein.",
-    "group.edit.error.name.length": "Gruppennamen dürfen bis zu 30 Zeichen lang sein.",
+    "group.edit.error.name.length": "Gruppennamen dürfen bis zu 29 Zeichen lang sein.",
     "group.edit.error.no.badge.base": "Wähle eine Grundform für das Badge.",
     "group.forum.disable.confirm": "Möchtest du das Forum dieser Gruppe wirklich deaktivieren?",
     "group.forum.enable.caption": "Gruppenforum aktivieren / deaktivieren",
@@ -2668,6 +2668,12 @@
     // ------------------------------------------------------------------------
     // octane.inventory
     // ------------------------------------------------------------------------
+    "octane.infostand.position.move_down_left": "Nach unten links verschieben",
+    "octane.infostand.position.move_down_right": "Nach unten rechts verschieben",
+    "octane.infostand.position.move_up_left": "Nach oben links verschieben",
+    "octane.infostand.position.move_up_right": "Nach oben rechts verschieben",
+    "octane.infostand.position.rotate_left": "Nach links drehen",
+    "octane.infostand.position.rotate_right": "Nach rechts drehen",
     "octane.inventory.all_rarities": "Alle Seltenheiten",
     "octane.inventory.all_types": "Alle Typen",
     "octane.inventory.clear_search": "Suche leeren",

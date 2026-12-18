@@ -60,7 +60,7 @@ export const HousekeepingAuditEntryDetails: FC<{ entry: IHousekeepingActionLogEn
                     <tbody>
                         {fields.map((field, index) => (
                             <tr key={`${field.key}-${index}`} className="border-b border-zinc-100 last:border-b-0">
-                                <td className="w-[110px] px-1.5 py-0.5 align-top font-mono text-[10px] text-zinc-500">
+                                <td className="w-27.5 px-1.5 py-0.5 align-top font-mono text-[10px] text-zinc-500">
                                     {field.key || LocalizeText('housekeeping.audit.detail.note')}
                                 </td>
                                 <td className="break-all px-1.5 py-0.5 text-zinc-800">{field.value}</td>

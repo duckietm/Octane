@@ -177,7 +177,7 @@ export const ChooserWidgetView: FC<ChooserWidgetViewProps> = (props) => {
         <NativeTextTree>
             <OctaneCardView
                 handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
-                className={classNames('octane-chooser', isUsers ? 'w-[290px] h-[357px]' : 'w-[413px] h-[354px]')}
+                className={classNames('octane-chooser', isUsers ? 'w-72.5 h-89.25' : 'w-103.25 h-88.5')}
                 theme="primary-slim"
             >
                 <OctaneCardHeaderView headerText={title} onCloseClick={handleClose} />
@@ -237,12 +237,12 @@ export const ChooserWidgetView: FC<ChooserWidgetViewProps> = (props) => {
                                     ? localizeWithFallback('new_user_chooser.col.name', 'Name')
                                     : localizeWithFallback('new_furni_chooser.col.name', 'Name')}
                             </span>
-                            <span className={classNames('octane-chooser-cell', isUsers ? 'w-[90px]' : 'w-[120px]')}>
+                            <span className={classNames('octane-chooser-cell', isUsers ? 'w-22.5' : 'w-30')}>
                                 {isUsers
                                     ? localizeWithFallback('new_user_chooser.col.type', 'Type')
                                     : localizeWithFallback('new_furni_chooser.col.owner', 'Owner')}
                             </span>
-                            {!isUsers && <span className="octane-chooser-cell w-[90px]">{localizeWithFallback('new_furni_chooser.col.id', 'ID')}</span>}
+                            {!isUsers && <span className="octane-chooser-cell w-22.5">{localizeWithFallback('new_furni_chooser.col.id', 'ID')}</span>}
                         </div>
                         <div className="octane-chooser-body">
                             <InfiniteScroll
@@ -262,10 +262,10 @@ export const ChooserWidgetView: FC<ChooserWidgetViewProps> = (props) => {
                                             />
                                         )}
                                         <span className="octane-chooser-cell grow truncate">{row.name}</span>
-                                        <span className={classNames('octane-chooser-cell truncate', isUsers ? 'w-[90px]' : 'w-[120px]')}>
+                                        <span className={classNames('octane-chooser-cell truncate', isUsers ? 'w-22.5' : 'w-30')}>
                                             {isUsers ? userTypeLabel(row.type) : furniOwnerCell(row)}
                                         </span>
-                                        {!isUsers && <span className="octane-chooser-cell w-[90px] truncate">{row.id}</span>}
+                                        {!isUsers && <span className="octane-chooser-cell w-22.5 truncate">{row.id}</span>}
                                     </div>
                                 )}
                             />

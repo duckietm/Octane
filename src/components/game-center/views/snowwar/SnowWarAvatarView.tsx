@@ -189,5 +189,5 @@ export const SnowWarAvatarView: FC<SnowWarAvatarViewProps> = (props) => {
         if (!(scale % 1)) style.imageRendering = PIXEL_ART_RENDERING;
     }
 
-    return <div className="avatar-image relative w-[90px] h-[130px] bg-no-repeat left-[-2px] pointer-events-none" style={style} />;
+    return <div className="avatar-image relative w-22.5 h-32.5 bg-no-repeat -left-0.5 pointer-events-none" style={style} />;
 };

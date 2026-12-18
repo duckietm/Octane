@@ -24,7 +24,9 @@ vi.mock('@octane/renderer', () => ({
     ModeratorRoomInfoEvent: class {}
 }));
 vi.mock('../../../api', () => ({
+    isBlankModMessage: (message: string) => message.trim().length === 0,
     isHousekeepingEnabled: () => false,
+    MOD_TOOL_MESSAGE_MAX_LENGTH: 1000,
     localizeWithFallback: (key: string, fallback: string) => state.texts.get(key) ?? fallback,
     OpenUrl: () => undefined,
     SendMessageComposer: () => undefined,

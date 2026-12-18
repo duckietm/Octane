@@ -564,7 +564,7 @@
     "group.blockconfirm.desc": "%user% heeft %amount% meubels in de groepskamer. %user% blokkeren voor de groep?",
     "group.blockconfirm_nofurni.desc": "%user% blokkeren voor de groep? Diegene kan pas weer lid worden na deblokkering.",
     "group.edit.error.desc.length": "Een groepsbeschrijving mag maximaal 254 tekens bevatten.",
-    "group.edit.error.name.length": "Een groepsnaam mag maximaal 30 tekens bevatten.",
+    "group.edit.error.name.length": "Een groepsnaam mag maximaal 29 tekens bevatten.",
     "group.edit.error.no.badge.base": "Kies een basis voor de badge.",
     "group.forum.disable.confirm": "Weet je zeker dat je het forum van deze groep wilt uitschakelen?",
     "group.forum.enable.caption": "Groepsforum in-/uitschakelen",
@@ -2668,6 +2668,12 @@
     // ------------------------------------------------------------------------
     // octane.inventory
     // ------------------------------------------------------------------------
+    "octane.infostand.position.move_down_left": "Naar linksonder verplaatsen",
+    "octane.infostand.position.move_down_right": "Naar rechtsonder verplaatsen",
+    "octane.infostand.position.move_up_left": "Naar linksboven verplaatsen",
+    "octane.infostand.position.move_up_right": "Naar rechtsboven verplaatsen",
+    "octane.infostand.position.rotate_left": "Naar links draaien",
+    "octane.infostand.position.rotate_right": "Naar rechts draaien",
     "octane.inventory.all_rarities": "Alle zeldzaamheden",
     "octane.inventory.all_types": "Alle soorten",
     "octane.inventory.clear_search": "Zoekopdracht wissen",

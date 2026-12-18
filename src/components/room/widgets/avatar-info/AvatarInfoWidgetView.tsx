@@ -7,7 +7,10 @@ import {
     RoomEngineEvent,
     RoomEngineObjectEvent,
     RoomEnterEffect,
-    RoomSessionDanceEvent
+    RoomObjectCategory,
+    RoomObjectType,
+    RoomSessionDanceEvent,
+    WiredContextMenuClickComposer
 } from '@octane/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
 import {
@@ -18,12 +21,20 @@ import {
     GetConfigurationValue,
     IAvatarInfo,
     RoomWidgetUpdateRentableBotChatEvent,
-    RoomWidgetUpdateRentableBotTextSkillEvent
+    RoomWidgetUpdateRentableBotTextSkillEvent,
+    RoomWidgetUpdateRoomObjectEvent,
+    SendMessageComposer
 } from '../../../../api';
+import { localizeWithFallback } from '../../../../api/utils/localizeWithFallback';
+import { buildWiredContextMenuRows, IWiredContextMenuRow } from '../../../../api/wired/WiredContextMenu';
 import { Column, LayoutFurniIconImageView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
+import { HandheldInfoDrawer } from '../../../../common/handheld/HandheldInfoDrawer';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useAvatarInfoWidget, useFurniPickupGuard, useIsHandheld, useOctaneEvent, useRoom, useUiEvent, useUserDataSnapshot } from '../../../../hooks';
+import { useWiredContextMenuEvents } from '../../../../hooks/rooms/widgets/useWiredContextMenuEvents';
+import { useWiredContextMenuStore } from '../../../../hooks/rooms/widgets/wiredContextMenuStore';
+import { WiredContextMenuView } from '../context-menu/WiredContextMenuView';
 import { AvatarInfoPetRenameView } from './AvatarInfoPetRenameView';
 import { AvatarInfoPetTrainingPanelView } from './AvatarInfoPetTrainingPanelView';
 import { AvatarInfoRentableBotChatView } from './AvatarInfoRentableBotChatView';
@@ -78,6 +89,10 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
     const { roomSession = null } = useRoom('roomSession');
     const isHandheld = useIsHandheld();
     const { userId: sessionUserId, userName: sessionUserName } = useUserDataSnapshot();
+    const wiredUnitMenu = useWiredContextMenuStore((state) => state.unitMenu);
+    const wiredFurniMenu = useWiredContextMenuStore((state) => state.furniMenu);
+
+    useWiredContextMenuEvents();
 
     const updateAvatarClickControl = (updates: { suppressMenuUntil?: number; suppressRotateUntil?: number }) => {
         const globalScope = globalThis as any;
@@ -121,6 +136,16 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
     useUiEvent<RoomWidgetUpdateRentableBotTextSkillEvent>(RoomWidgetUpdateRentableBotTextSkillEvent.UPDATE_TEXT_SKILL, (event) =>
         setRentableBotTextSkillEvent(event)
     );
+
+    // A bot or pet that leaves the room (picked up, kicked) takes its name / motto / speech window and its rename
+    // window with it: the server ignored their save for a unit that is gone, and the window closed as if it had worked.
+    useUiEvent<RoomWidgetUpdateRoomObjectEvent>(RoomWidgetUpdateRoomObjectEvent.USER_REMOVED, (event) => {
+        if (event.category !== RoomObjectCategory.UNIT) return;
+
+        if (rentableBotChatEvent?.objectId === event.id) setRentableBotChatEvent(null);
+        if (rentableBotTextSkillEvent?.objectId === event.id) setRentableBotTextSkillEvent(null);
+        if (renamingPet?.roomIndex === event.id) setRenamingPet(null);
+    });
 
     useOctaneEvent<RoomEngineObjectEvent>(RoomEngineObjectEvent.REQUEST_PICKUP, (event) => pickupRoomObject(event.objectId, event.category));
 
@@ -181,9 +206,101 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
         else if (avatarInfo.type === AvatarInfoPet.PET_INFO || avatarInfo.type === AvatarInfoRentableBot.RENTABLE_BOT) subPageOriginRef.current = avatarInfo;
     }, [avatarInfo]);
 
+    /**
+     * AIR applyWiredMenuResponse: whether the unit's normal menu is a real menu (not the plain name bubble of a bot;
+     * a rentable bot only when it shows actions), so the WIRED menu may offer the way back to it.
+     */
+    const hasNormalUnitMenu = (roomIndex: number) => {
+        const userData = roomSession?.userDataManager?.getUserDataByIndex(roomIndex);
+
+        switch (userData?.type) {
+            case RoomObjectType.USER:
+            case RoomObjectType.PET:
+                return true;
+            case RoomObjectType.RENTABLE_BOT: {
+                if (!(avatarInfo instanceof AvatarInfoRentableBot) || avatarInfo.roomIndex !== roomIndex) return false;
+
+                return avatarInfo.amIOwner || avatarInfo.amIAnyRoomController || (avatarInfo.botSkillsWithCommands?.length ?? 0) > 0;
+            }
+            default:
+                return false;
+        }
+    };
+
+    /** The WIRED menu of the selected unit, in place of its normal menu (no menus in game mode). */
+    const getWiredUnitMenuView = () => {
+        if (!roomSession || isGameMode || !wiredUnitMenu) return null;
+
+        const { roomIndex } = wiredUnitMenu;
+        const userData = roomSession.userDataManager?.getUserDataByIndex(roomIndex);
+        const rows = buildWiredContextMenuRows(
+            wiredUnitMenu.items,
+            wiredUnitMenu.openMenu && hasNormalUnitMenu(roomIndex),
+            localizeWithFallback('wired.context_menu.normal', 'Back to the normal menu')
+        );
+
+        const closeMenu = () => {
+            useWiredContextMenuStore.getState().closeUnitMenu();
+            setAvatarInfo(null);
+        };
+
+        const onRow = (row: IWiredContextMenuRow) => {
+            // The way back shows the normal menu that waited behind this one.
+            if (row.back) {
+                useWiredContextMenuStore.getState().closeUnitMenu();
+                return;
+            }
+
+            if (!row.enabled) return;
+
+            SendMessageComposer(new WiredContextMenuClickComposer(true, roomIndex, row.id));
+            closeMenu();
+        };
+
+        return (
+            <WiredContextMenuView
+                category={RoomObjectCategory.UNIT}
+                objectId={roomIndex}
+                rows={rows}
+                title={userData?.name ?? ''}
+                userType={userData?.type}
+                onClose={closeMenu}
+                onRow={onRow}
+            />
+        );
+    };
+
+    /** The WIRED menu of the selected furni inside its phone drawer (the desktop bubble is the furniture context menu's). */
+    const getWiredFurniDrawerMenu = () => {
+        if (!roomSession || isGameMode || !wiredFurniMenu || !(avatarInfo instanceof AvatarInfoFurni)) return null;
+
+        const id = avatarInfo.category === RoomObjectCategory.WALL ? -Math.abs(avatarInfo.id) : Math.abs(avatarInfo.id);
+
+        if (id !== wiredFurniMenu.id) return null;
+
+        return (
+            <WiredContextMenuView
+                category={avatarInfo.category}
+                objectId={avatarInfo.id}
+                rows={buildWiredContextMenuRows(wiredFurniMenu.items, false, '')}
+                title={avatarInfo.name}
+                onClose={() => useWiredContextMenuStore.getState().closeFurniMenu()}
+                onRow={(row) => {
+                    if (!row.enabled) return;
+
+                    SendMessageComposer(new WiredContextMenuClickComposer(false, id, row.id));
+                    useWiredContextMenuStore.getState().closeFurniMenu();
+                }}
+            />
+        );
+    };
+
     /** The menu of the selected avatar: the bubble over it on the desktop, the action buttons of the drawer on a phone. */
     const getMenuView = (forDrawer: boolean = false) => {
         if (!roomSession || isGameMode) return null;
+
+        // A unit with WIRED menu items shows that menu instead of its normal one.
+        if (wiredUnitMenu) return isHandheld && !forDrawer ? null : getWiredUnitMenuView();
 
         if (activeNameBubble && !forDrawer) return <AvatarInfoWidgetNameView nameInfo={activeNameBubble} onClose={() => setActiveNameBubble(null)} />;
 
@@ -275,13 +392,30 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
 
     const closeDrawer = () => setAvatarInfo(null);
 
+    /** Phone layout: a unit whose normal menu may not open still shows its WIRED menu, in a drawer of its own. */
+    const getWiredUnitOnlyDrawer = () => {
+        const menu = getMenuView(true);
+
+        if (!menu || !wiredUnitMenu) return null;
+
+        return (
+            <HandheldInfoDrawer
+                actions={menu}
+                actionsLabel={localizeWithFallback('wired.context_menu.title', 'WIRED')}
+                label={localizeWithFallback('octane.handheld.drawer.title', 'Selected in the room')}
+                title={roomSession?.userDataManager?.getUserDataByIndex(wiredUnitMenu.roomIndex)?.name ?? ''}
+                onClose={() => useWiredContextMenuStore.getState().closeUnitMenu()}
+            />
+        );
+    };
+
     /** Phone layout: one drawer for whatever is selected. A furni's infostand builds its own drawer content. */
     const getHandheldDrawer = () => {
         if (avatarInfo.type === AvatarInfoFurni.FURNI)
             return (
                 <InfoStandWidgetFurniView
                     avatarInfo={avatarInfo as AvatarInfoFurni}
-                    handheld={{ expanded: drawerExpanded, onExpandedChange: setDrawerExpanded }}
+                    handheld={{ expanded: drawerExpanded, onExpandedChange: setDrawerExpanded, menu: getWiredFurniDrawerMenu() }}
                     onClose={closeDrawer}
                 />
             );
@@ -332,8 +466,9 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
                 )}
                 {getMenuView()}
                 {avatarInfo && isHandheld && getHandheldDrawer()}
+                {!avatarInfo && isHandheld && getWiredUnitOnlyDrawer()}
                 {avatarInfo && !isHandheld && (
-                    <Column alignItems="end" className="octane-infostand-area absolute right-[10px] bottom-[65px] pointer-events-none z-30 text-white">
+                    <Column alignItems="end" className="octane-infostand-area absolute right-2.5 bottom-16.25 pointer-events-none z-30 text-white">
                         {getInfostandView()}
                     </Column>
                 )}

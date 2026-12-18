@@ -139,7 +139,7 @@ export const OctanepediaView: FC<{}> = (props) => {
             <OctaneCardView
                 handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
                 uniqueKey="octanepedia"
-                className="octanepedia w-[450px] h-[400px] max-w-[90vw] max-h-[85vh]"
+                className="octanepedia w-112.5 h-100 max-w-[90vw] max-h-[85vh]"
                 style={dimensions ? { width: dimensions.width, height: dimensions.height } : {}}
                 theme="primary-slim"
             >

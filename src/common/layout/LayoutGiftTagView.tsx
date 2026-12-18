@@ -21,7 +21,7 @@ export const LayoutGiftTagView: FC<LayoutGiftTagViewProps> = (props) => {
             <div className="flex items-center justify-center gift-face shrink-0">
                 {!userName && <div className="gift-incognito"></div>}
                 {figure && (
-                    <div className="gift-avatar relative w-[52px] h-[52px] shrink-0 overflow-hidden rounded-full bg-[#dfe6ea]">
+                    <div className="gift-avatar relative w-13 h-13 shrink-0 overflow-hidden rounded-full bg-[#dfe6ea]">
                         <LayoutAvatarImageView
                             direction={2}
                             figure={figure}

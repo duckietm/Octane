@@ -30,6 +30,10 @@ const useFurnitureContextMenuWidgetState = () => {
     // The furni selected now. The group menu reply carries no request id, so a late reply for a furni the user has
     // left used to turn the next furni's menu into its group menu, or reopen a menu already closed.
     const selectedFurniIdRef = useRef(-1);
+    const selectedFurniCategoryRef = useRef(-1);
+    // Floor and wall items count their ids apart: a removed wall item must not close a floor item's menu or confirm.
+    const objectCategoryRef = useRef(-1);
+    const confirmingCategoryRef = useRef(-1);
     const { roomSession = null } = useRoom('roomSession');
 
     const onClose = () => {
@@ -53,6 +57,7 @@ const useFurnitureContextMenuWidgetState = () => {
                 case 'use_monsterplant_seed':
                     setConfirmMode(MONSTERPLANT_SEED_CONFIRMATION);
                     setConfirmingObjectId(objectId);
+                    confirmingCategoryRef.current = objectCategoryRef.current;
                     break;
                 case 'use_random_teleport':
                     GetRoomEngine().useRoomObject(objectId, RoomObjectCategory.FLOOR);
@@ -60,6 +65,7 @@ const useFurnitureContextMenuWidgetState = () => {
                 case 'use_purchaseable_clothing':
                     setConfirmMode(PURCHASABLE_CLOTHING_CONFIRMATION);
                     setConfirmingObjectId(objectId);
+                    confirmingCategoryRef.current = objectCategoryRef.current;
                     break;
                 case 'use_mystery_box':
                     roomSession.useMultistateItem(objectId);
@@ -67,6 +73,7 @@ const useFurnitureContextMenuWidgetState = () => {
                 case 'use_mystery_trophy':
                     setConfirmMode(MYSTERYTROPHY_OPEN_DIALOG);
                     setConfirmingObjectId(objectId);
+                    confirmingCategoryRef.current = objectCategoryRef.current;
                     break;
                 case 'join_group':
                     TryJoinGroup(groupData.guildId);
@@ -107,6 +114,7 @@ const useFurnitureContextMenuWidgetState = () => {
                     if (!IsOwnerOfFurniture(object)) return;
 
                     setConfirmingObjectId(object.id);
+                    confirmingCategoryRef.current = event.category;
                     setConfirmMode(MONSTERPLANT_SEED_CONFIRMATION);
 
                     onClose();
@@ -115,6 +123,7 @@ const useFurnitureContextMenuWidgetState = () => {
                     if (!IsOwnerOfFurniture(object)) return;
 
                     setConfirmingObjectId(object.id);
+                    confirmingCategoryRef.current = event.category;
                     setConfirmMode(EFFECTBOX_OPEN);
 
                     onClose();
@@ -123,6 +132,7 @@ const useFurnitureContextMenuWidgetState = () => {
                     if (!IsOwnerOfFurniture(object)) return;
 
                     setConfirmingObjectId(object.id);
+                    confirmingCategoryRef.current = event.category;
                     setConfirmMode(PURCHASABLE_CLOTHING_CONFIRMATION);
 
                     onClose();
@@ -136,6 +146,7 @@ const useFurnitureContextMenuWidgetState = () => {
                     if (!IsOwnerOfFurniture(object)) return;
 
                     setConfirmingObjectId(object.id);
+                    confirmingCategoryRef.current = event.category;
                     setConfirmMode(MYSTERYTROPHY_OPEN_DIALOG);
 
                     onClose();
@@ -146,6 +157,7 @@ const useFurnitureContextMenuWidgetState = () => {
                     setIsGroupMember(false);
                     setMode(null);
                     setObjectId(object.id);
+                    objectCategoryRef.current = event.category;
 
                     switch (event.contextMenu) {
                         case ContextMenuEnum.FRIEND_FURNITURE:
@@ -178,6 +190,7 @@ const useFurnitureContextMenuWidgetState = () => {
 
     useObjectSelectedEvent((event) => {
         selectedFurniIdRef.current = event.category === RoomObjectCategory.FLOOR || event.category === RoomObjectCategory.WALL ? event.id : -1;
+        selectedFurniCategoryRef.current = selectedFurniIdRef.current === -1 ? -1 : event.category;
     });
 
     useObjectDeselectedEvent(() => {
@@ -186,8 +199,8 @@ const useFurnitureContextMenuWidgetState = () => {
 
     // A confirm for a furni that is picked up or deleted meanwhile would act on an object that is gone.
     useFurniRemovedEvent(confirmingObjectId !== -1 || objectId !== -1, (event) => {
-        if (event.id === confirmingObjectId) closeConfirm();
-        if (event.id === objectId) onClose();
+        if (event.id === confirmingObjectId && event.category === confirmingCategoryRef.current) closeConfirm();
+        if (event.id === objectId && event.category === objectCategoryRef.current) onClose();
     });
 
     useMessageEvent<GroupFurniContextMenuInfoMessageEvent>(GroupFurniContextMenuInfoMessageEvent, (event) => {
@@ -196,6 +209,7 @@ const useFurnitureContextMenuWidgetState = () => {
         if (parser.objectId !== selectedFurniIdRef.current) return;
 
         setObjectId(parser.objectId);
+        objectCategoryRef.current = selectedFurniCategoryRef.current;
         setGroupData(parser);
         setIsGroupMember(parser.userIsMember);
         setMode(GROUP_FURNITURE);

@@ -154,9 +154,9 @@ export const WiredRoomLogsView = ({ onClose }: WiredRoomLogsViewProps) => {
     }, [autoRefresh, refreshEpoch]);
 
     const columns: WiredTableColumn[] = [
-        { id: 'timestamp', title: localizeWithFallback('wiredmenu.logs_overview.col.timestamp', 'Timestamp'), className: 'w-[150px]', handheld: 'meta' },
-        { id: 'source', title: localizeWithFallback('wiredmenu.logs_overview.col.source', 'Source'), className: 'w-[150px]', handheld: 'meta' },
-        { id: 'level', title: localizeWithFallback('wiredmenu.logs_overview.col.level', 'Level'), className: 'w-[80px]', handheld: 'meta' },
+        { id: 'timestamp', title: localizeWithFallback('wiredmenu.logs_overview.col.timestamp', 'Timestamp'), className: 'w-37.5', handheld: 'meta' },
+        { id: 'source', title: localizeWithFallback('wiredmenu.logs_overview.col.source', 'Source'), className: 'w-37.5', handheld: 'meta' },
+        { id: 'level', title: localizeWithFallback('wiredmenu.logs_overview.col.level', 'Level'), className: 'w-20', handheld: 'meta' },
         { id: 'message', title: localizeWithFallback('wiredmenu.logs_overview.col.message', 'Message'), handheld: 'title' }
     ];
 

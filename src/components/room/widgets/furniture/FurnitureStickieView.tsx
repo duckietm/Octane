@@ -5,6 +5,7 @@ import { BaseButton } from '../../../../common/BaseButton';
 import { useFurnitureStickieWidget } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsAAir.css';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
+import { getStickieMaxLength } from '../../../../api/room/stickieText';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldStickieView } from './handheld/HandheldStickieView';
@@ -114,6 +115,7 @@ export const FurnitureStickieView: FC<{}> = (props) => {
                                 autoFocus
                                 className="context-text"
                                 defaultValue={text}
+                                maxLength={getStickieMaxLength()}
                                 tabIndex={0}
                                 onBlur={(event) => updateText(event.target.value)}
                             ></textarea>

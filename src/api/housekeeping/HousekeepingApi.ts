@@ -160,9 +160,23 @@ const mapUserDetail = (user: HousekeepingUserDetailData): IHousekeepingUser => (
             : null
 });
 
-const awaitUserDetail = (): Promise<IHousekeepingUser | null> =>
+/**
+ * Every lookup is answered by the same HousekeepingUserDetailEvent, so without a match
+ * two overlapping searches resolve on each other's reply: the search box says one name
+ * while `selectedUser` holds the other, and ban / mute / economy then act on the wrong
+ * account. `matches` ties a detail block back to the request that asked for it. A
+ * not-found reply carries no user to compare, so it settles the waiter it reaches.
+ */
+const awaitUserDetail = (matches: (user: HousekeepingUserDetailData) => boolean): Promise<IHousekeepingUser | null> =>
     awaitMessageEvent<HousekeepingUserDetailEvent, IHousekeepingUser | null>(HousekeepingUserDetailEvent, {
         timeoutMs: 8_000,
+        accept: (event) => {
+            const parser = event.getParser();
+
+            if (!parser || !parser.found || !parser.user) return true;
+
+            return matches(parser.user);
+        },
         select: (event) => {
             const parser = event.getParser();
 
@@ -179,7 +193,8 @@ const findUserByNameViaPacket = async (username: string): Promise<IHousekeepingU
 
     SendMessageComposer(new HousekeepingFindUserByNameComposer(trimmed));
 
-    return awaitUserDetail();
+    // The server resolves the name itself, so compare the way it does: case-insensitively.
+    return awaitUserDetail((user) => user.username.toLowerCase() === trimmed.toLowerCase());
 };
 
 const findUserByIdViaPacket = async (userId: number): Promise<IHousekeepingUser | null> => {
@@ -187,7 +202,7 @@ const findUserByIdViaPacket = async (userId: number): Promise<IHousekeepingUser 
 
     SendMessageComposer(new HousekeepingFindUserByIdComposer(userId));
 
-    return awaitUserDetail();
+    return awaitUserDetail((user) => user.id === userId);
 };
 
 /**
@@ -268,6 +283,15 @@ const findRoomByIdViaPacket = (roomId: number): Promise<IHousekeepingRoom | null
 
     return awaitMessageEvent<HousekeepingRoomDetailEvent, IHousekeepingRoom | null>(HousekeepingRoomDetailEvent, {
         timeoutMs: 8_000,
+        // Same event answers every room lookup: a detail block for another room would
+        // otherwise settle this waiter. A not-found reply has no room to compare.
+        accept: (event) => {
+            const parser = event.getParser();
+
+            if (!parser || !parser.found || !parser.room) return true;
+
+            return parser.room.id === roomId;
+        },
         select: (event) => {
             const parser = event.getParser();
 

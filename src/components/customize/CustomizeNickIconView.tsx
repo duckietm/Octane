@@ -433,7 +433,7 @@ export const CustomizeNickIconView: FC<{}> = () => {
         <NativeTextTree>
             <OctaneCardView
                 handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
-                className="customize-nick-icon-window w-[680px] max-w-[95vw]"
+                className="customize-nick-icon-window w-170 max-w-[95vw]"
                 theme="primary-slim"
                 uniqueKey="customize-nick-icons"
             >
@@ -455,7 +455,7 @@ export const CustomizeNickIconView: FC<{}> = () => {
                 <OctaneCardContentView className="flex max-h-[78vh] flex-col gap-3 overflow-y-auto text-black">
                     <div className="rounded border border-black/10 bg-black/5 p-3">
                         <Text bold>{localizeWithFallback('octane.customize.live_preview', 'Live preview')}</Text>
-                        <div className="mt-2 flex min-h-[54px] items-center justify-center rounded border border-black/10 bg-[#cfe8fb] px-3 py-2 text-[#1f2937]">
+                        <div className="mt-2 flex min-h-13.5 items-center justify-center rounded border border-black/10 bg-[#cfe8fb] px-3 py-2 text-[#1f2937]">
                             <UserIdentityView
                                 displayOrder={displayOrder}
                                 nickIcon={activeIcon?.iconKey || ''}
@@ -487,17 +487,17 @@ export const CustomizeNickIconView: FC<{}> = () => {
                                     return (
                                         <div
                                             key={item.iconKey}
-                                            className={`relative flex min-h-[126px] flex-col items-center justify-between gap-2 rounded border p-3 transition-colors ${item.active ? 'border-[#418db0] bg-[#dff3fb]' : 'border-black/10 bg-black/5'}`}
+                                            className={`relative flex min-h-31.5 flex-col items-center justify-between gap-2 rounded border p-3 transition-colors ${item.active ? 'border-[#418db0] bg-[#dff3fb]' : 'border-black/10 bg-black/5'}`}
                                         >
                                             {item.active && (
                                                 <span className="absolute right-1 top-1 rounded bg-[#418db0] px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">
                                                     {localizeWithFallback('octane.customize.active', 'Active')}
                                                 </span>
                                             )}
-                                            {iconUrl && <img className="h-auto max-h-[28px] w-auto object-contain" src={iconUrl} alt={item.iconKey} />}
+                                            {iconUrl && <img className="h-auto max-h-7 w-auto object-contain" src={iconUrl} alt={item.iconKey} />}
                                             <div className="flex flex-col items-center gap-1 text-center text-[11px]">
                                                 <span>{ownershipLabel(item.owned, item.active)}</span>
-                                                <span className="max-w-[140px] truncate">{item.displayName || `Icon #${item.iconKey}`}</span>
+                                                <span className="max-w-35 truncate">{item.displayName || `Icon #${item.iconKey}`}</span>
                                                 <span className="inline-flex items-center gap-1">
                                                     <LayoutCurrencyIcon type={item.pointsType} />
                                                     {item.points}
@@ -546,7 +546,7 @@ export const CustomizeNickIconView: FC<{}> = () => {
                                         {combinedPrefixes.map((item) => (
                                             <div
                                                 key={`${item.catalogPrefixId || 'custom'}-${item.ownedPrefixId || item.id}`}
-                                                className={`relative flex min-h-[96px] flex-col gap-2 rounded border p-2.5 ${item.active ? 'border-[#418db0] bg-[#dff3fb]' : 'border-black/10 bg-black/5'}`}
+                                                className={`relative flex min-h-24 flex-col gap-2 rounded border p-2.5 ${item.active ? 'border-[#418db0] bg-[#dff3fb]' : 'border-black/10 bg-black/5'}`}
                                             >
                                                 {item.active && (
                                                     <span className="absolute right-1 top-1 rounded bg-[#418db0] px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">
@@ -634,7 +634,7 @@ export const CustomizeNickIconView: FC<{}> = () => {
                                                 {PRESET_COLORS.map((color) => (
                                                     <BaseButton
                                                         key={color}
-                                                        className={`flex h-[28px] items-center justify-center rounded border text-[10px] font-bold uppercase ${customPrefixColor === color ? 'border-[#418db0] ring-1 ring-[#418db0]' : 'border-black/10'}`}
+                                                        className={`flex h-7 items-center justify-center rounded border text-[10px] font-bold uppercase ${customPrefixColor === color ? 'border-[#418db0] ring-1 ring-[#418db0]' : 'border-black/10'}`}
                                                         style={{ backgroundColor: color }}
                                                         type="button"
                                                         onClick={() => setCustomPrefixColor(color)}
@@ -669,7 +669,7 @@ export const CustomizeNickIconView: FC<{}> = () => {
                                                         ))}
                                                     </optgroup>
                                                 </Select>
-                                                <div className="min-w-[130px] rounded border border-black/10 bg-black/5 px-2 py-2 text-center text-[11px] font-bold">
+                                                <div className="min-w-32.5 rounded border border-black/10 bg-black/5 px-2 py-2 text-center text-[11px] font-bold">
                                                     {selectedEffectOption.icon} {selectedEffectOption.label}
                                                     <div className="mt-1 text-[10px] uppercase text-black/60">{selectedEffectOption.tier}</div>
                                                 </div>
@@ -700,7 +700,7 @@ export const CustomizeNickIconView: FC<{}> = () => {
                                                         ))}
                                                     </optgroup>
                                                 </Select>
-                                                <div className="min-w-[130px] rounded border border-black/10 bg-black/5 px-2 py-2 text-center text-[11px] font-bold">
+                                                <div className="min-w-32.5 rounded border border-black/10 bg-black/5 px-2 py-2 text-center text-[11px] font-bold">
                                                     <span className="customize-nick-icon-window__font-sample" style={customPrefixFontStyle}>
                                                         {selectedFontOption.label}
                                                     </span>
@@ -794,8 +794,8 @@ export const CustomizeNickIconView: FC<{}> = () => {
                 </OctaneCardContentView>
                 {showEmojiPicker && (
                     <>
-                        <div className="fixed inset-0 z-[999]" onClick={() => setShowEmojiPicker(false)} />
-                        <div className="fixed left-1/2 top-1/2 z-[1000] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl shadow-2xl">
+                        <div className="fixed inset-0 z-999" onClick={() => setShowEmojiPicker(false)} />
+                        <div className="fixed left-1/2 top-1/2 z-1000 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl shadow-2xl">
                             <LazyEmojiPicker
                                 locale="en"
                                 onEmojiSelect={(emoji: { native: string }) => {

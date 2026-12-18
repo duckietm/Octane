@@ -27,6 +27,7 @@ import {
     resolveServerLength,
     SendMessageComposer
 } from '../../../../../api';
+import { getWornBadgeSlotCount } from '../../../../../api/badges/badgeSlots';
 import homeIcon from '../../../../../assets/images/infostand/home-icon.png';
 import pencilIcon from '../../../../../assets/images/infostand/pencil-icon.png';
 import { Base, Column, Flex, LayoutAvatarImageView, LayoutBadgeImageView, Text, UserIdentityView } from '../../../../../common';
@@ -311,7 +312,7 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
                             )}
                             <div className="octane-infostand__badges">
                                 {(() => {
-                                    const maxSlots = GetConfigurationValue<number>('user.badges.max.slots', 5);
+                                    const maxSlots = getWornBadgeSlotCount();
                                     const showGroup = maxSlots <= 5;
                                     const items: React.ReactNode[] = [];
                                     items.push(<InfoStandBadgeSlotView key={0} slotIndex={0} badgeCode={avatarInfo.badges[0]} isOwnUser={isOwnUser} />);
@@ -323,7 +324,7 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
                                                 disabled={avatarInfo.groupId <= 0}
                                                 key="group"
                                                 center
-                                                className="relative h-[42px] w-[42px] bg-no-repeat bg-center"
+                                                className="relative h-10.5 w-10.5 bg-no-repeat bg-center"
                                                 pointer={avatarInfo.groupId > 0}
                                                 onClick={() => GetGroupInformation(avatarInfo.groupId)}
                                             >

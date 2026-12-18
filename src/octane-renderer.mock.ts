@@ -301,6 +301,8 @@ export class MessageEvent {
 // fire, receiving `ev` — and the implementation reads `ev.getParser()`.
 // ---------------------------------------------------------------------------
 
+export class HousekeepingUserDetailEvent extends MessageEvent {}
+export class HousekeepingRoomDetailEvent extends MessageEvent {}
 export class DoorbellMessageEvent extends MessageEvent {}
 export class RoomDoorbellAcceptedEvent extends MessageEvent {}
 export class FlatAccessDeniedMessageEvent extends MessageEvent {}
@@ -719,6 +721,9 @@ export class HabboWebTools extends StubClass {
 
 // Composers — symbol-only constructors; only their identity matters in the
 // codebase ("did the SUT call SendMessageComposer(new FooComposer(args))").
+export class HousekeepingFindUserByNameComposer extends StubClass {}
+export class HousekeepingFindUserByIdComposer extends StubClass {}
+export class HousekeepingFindRoomByIdComposer extends StubClass {}
 export class JoinQueueMessageComposer extends StubClass {}
 export class PurchaseSnowWarGameTokensOfferComposer extends StubClass {}
 export class Game2GetAccountGameStatusMessageComposer extends StubClass {}
@@ -746,6 +751,59 @@ export class GroupInformationEvent extends MessageEvent {}
 export class GroupInformationParser extends StubClass {}
 export class GroupJoinComposer extends StubClass {}
 export class GroupUnfavoriteComposer extends StubClass {}
+
+// Group invitations (AIR GroupsController): constants as the renderer has them, events, and composers that keep their
+// arguments so a test can read what was sent.
+class GroupInvitationComposerStub {
+    public readonly args: unknown[];
+
+    constructor(...args: unknown[]) {
+        this.args = args;
+    }
+
+    public getMessageArray(): unknown[] {
+        return this.args;
+    }
+
+    public dispose(): void {
+        return;
+    }
+}
+
+export const GroupListType = { ALL: 0, OWNED: 1, ADMINISTRATED: 2, INVITATIONS: 3, TRENDING: 4, NEWEST: 5 } as const;
+export const GroupSummaryRole = { NONE: 0, MEMBER: 1, ADMIN: 2, OWNER: 3 } as const;
+export const GroupInvitationAnswer = { ACCEPT: 0, REJECT: 1 } as const;
+export const GroupInvitationAction = { ACCEPT: 0, REJECT: 1, CANCEL: 2, REJECT_ALL: 3 } as const;
+export const GroupInvitationChangeType = { ADDED: 0, REMOVED: 1 } as const;
+export const GroupInvitationSettingsMode = { FRIENDS: 0, RELATIONSHIP: 1, NOBODY: 2 } as const;
+export class GroupRank {
+    public static readonly OWNER: number = 0;
+    public static readonly ADMIN: number = 1;
+    public static readonly MEMBER: number = 2;
+    public static readonly REQUESTED: number = 3;
+    public static readonly DELETED: number = 4;
+    public static readonly BLOCKED: number = 4;
+    public static readonly INVITED: number = 5;
+}
+export class GroupInvitationActionResultEvent extends MessageEvent {}
+export class GroupInvitationChangedEvent extends MessageEvent {}
+export class GroupInvitationCountEvent extends MessageEvent {}
+export class GroupInvitationSentEvent extends MessageEvent {}
+export class GroupInvitationSettingsEvent extends MessageEvent {}
+export class GroupListResultEvent extends MessageEvent {}
+// The packets after which the groups overview asks its page again (AIR GroupsController).
+export class GuildMembershipsMessageEvent extends MessageEvent {}
+export class GroupMemberUpdateEvent extends MessageEvent {}
+export class GroupDetailsChangedMessageEvent extends MessageEvent {}
+export class HabboGroupDeactivatedMessageEvent extends MessageEvent {}
+export class RespondGroupInvitationComposer extends GroupInvitationComposerStub {}
+export class GetGroupListComposer extends GroupInvitationComposerStub {}
+export class RejectAllGroupInvitationsComposer extends GroupInvitationComposerStub {}
+export class CancelGroupInvitationComposer extends GroupInvitationComposerStub {}
+export class GetGroupInvitationSettingsComposer extends GroupInvitationComposerStub {}
+export class SaveGroupInvitationSettingsComposer extends GroupInvitationComposerStub {}
+export class InviteFriendToGroupComposer extends GroupInvitationComposerStub {}
+export class InviteRoomUserToGroupComposer extends GroupInvitationComposerStub {}
 export class UserProfileComposer extends StubClass {}
 
 // Catalog Studio — keep request arguments observable so provider tests can
@@ -974,6 +1032,22 @@ export const GetCommunication = vi.fn(() => ({
     removeMessageEvent(event: MessageEvent) {
         const wrapper = _msgEventWrappers.get(event);
         if (wrapper) msgListeners.get(event.type)?.delete(wrapper);
+    },
+    // The real manager takes the event class, builds one around the callback and
+    // answers an unsubscribe. awaitMessageEvent is the only caller; keying the
+    // bucket by the class name matches what dispatchEvent looks up.
+    subscribeMessage(eventCtor: new (callBack: (ev: any) => void) => MessageEvent, callBack: (ev: any) => void) {
+        const type = eventCtor.name;
+        let bucket = msgListeners.get(type);
+        if (!bucket) {
+            bucket = new Set();
+            msgListeners.set(type, bucket);
+        }
+        bucket.add(callBack);
+
+        return () => {
+            msgListeners.get(type)?.delete(callBack);
+        };
     },
     // Stub for SendMessageComposer and renderer-owned connection snapshots.
     connection: {
@@ -1249,6 +1323,38 @@ export class WiredSetupExportComposer extends RecordingComposer {}
 export class WiredSetupImportComposer extends RecordingComposer {}
 export class WiredSetupExportResultEvent extends StubClass {}
 export class WiredSetupImportResultEvent extends StubClass {}
+
+// Wired UI (WIRED UI furni): the six server packets, the four composers (arguments recorded) and the data class.
+export class WiredUIOpenConfigurationEvent extends MessageEvent {}
+export class WiredUIConfigurationEvent extends MessageEvent {}
+export class WiredUIUpdateResultEvent extends MessageEvent {}
+export class WiredUIShowEvent extends MessageEvent {}
+export class WiredUICloseEvent extends MessageEvent {}
+export class WiredUIInputResultEvent extends MessageEvent {}
+export class WiredUIGetConfigurationComposer extends RecordingComposer {}
+export class WiredUIUpdateConfigurationComposer extends RecordingComposer {}
+export class WiredUIInputComposer extends RecordingComposer {}
+export class WiredUICloseComposer extends RecordingComposer {}
+export const WiredUIType = { NOTIFICATION: 0, WARNING: 1, CONFIRMATION: 2, KEYBOARD: 3, CUTSCENE: 5 } as const;
+export class WiredUIData {
+    furniId = 0;
+    type = 0;
+    windowGroup = '';
+    title = '';
+    body = '';
+    primaryLabel = '';
+    secondaryLabel = '';
+    hasSecondary = false;
+    keys: number[] = [];
+    bindWasd = false;
+    repeatTrigger = false;
+    identifier = '';
+    options: { id: string; text: string }[] = [];
+    static isSupportedType(type: number): boolean {
+        return [0, 1, 2, 3, 5].includes(type);
+    }
+}
+export class WiredEnvironmentEvent extends MessageEvent {}
 export interface IWiredSetupImportEntry {
     index: number;
     type: string;
@@ -1380,6 +1486,19 @@ export class VariableFxVisualizer {
     }
 }
 export class WiredMenuPermissionsSaveComposer extends RecordingComposer {}
+// The group membership trigger's group list (AIR 1942 / 973).
+export class GetWiredGroupsComposer extends RecordingComposer {}
+export class WiredGroupsEvent extends MessageEvent {}
+// The wired context menu (AIR 3389 with items / 3571 / 1390) and the unit selection that asks for a unit's menu (AIR 1921).
+export class WiredClickUserResponseEvent extends MessageEvent {}
+export class WiredFurniContextMenuEvent extends MessageEvent {}
+export class WiredContextMenuClickComposer extends RecordingComposer {}
+export class WiredUserSelectedComposer extends RecordingComposer {}
+// The wired cinematic camera (AIR 848 operations, 1992 speech completed, 628 skip).
+export class CinematicOperationsEvent extends MessageEvent {}
+export class CinematicSpeechCompletedComposer extends RecordingComposer {}
+export class SkipCameraControlComposer extends RecordingComposer {}
+export const GetSoundManager = vi.fn(stubManager);
 export class WiredRoomStateActionComposer extends RecordingComposer {}
 export class SelfDonationMessageComposer extends RecordingComposer {}
 export class SelfDonationResultMessageEvent extends StubClass {}
@@ -1418,6 +1537,16 @@ export class Triggerable {
     }
     get code() {
         return 0;
+    }
+    // Wired contexts 9 / 12 / 13 (group, speech visibility and user effect boxes): none sent.
+    get ownedGroups(): { groupId: number; name: string }[] | null {
+        return null;
+    }
+    get hasKeywordTrigger(): boolean | null {
+        return null;
+    }
+    get userEffectIds(): number[] | null {
+        return null;
     }
 }
 export class WiredActionDefinition extends Triggerable {

@@ -1,5 +1,4 @@
 /* @vitest-environment jsdom */
-// Ported from plus-emulator/volt (by Dennis, GPL-3.0).
 import { describe, expect, it } from 'vitest';
 import { isCreditFurniExchangeHidden } from './useFurnitureExchangeWidget';
 

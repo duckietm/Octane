@@ -212,6 +212,7 @@ export const HandheldMysteryTrophyView: FC<{
             <textarea
                 aria-label={headline}
                 className="octane-handheld-fd__field is-area"
+                maxLength={200}
                 value={description}
                 onChange={(event) => onDescription(event.target.value)}
             />

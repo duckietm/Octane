@@ -1,7 +1,7 @@
 import { DeleteItemMessageComposer } from '@octane/renderer';
 import { FC, useRef, useState } from 'react';
 import { FaCaretLeft, FaCaretRight } from 'react-icons/fa';
-import { FurnitureItem, LocalizeText, localizeWithFallback, ProductTypeEnum, SendMessageComposer } from '../../../../api';
+import { FurnitureItem, getDeletableAmount, LocalizeText, localizeWithFallback, ProductTypeEnum, SendMessageComposer } from '../../../../api';
 import { LayoutFurniImageView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { DeleteItemConfirmEvent } from '../../../../events';
@@ -71,7 +71,8 @@ export const InventoryFurnitureDeleteView: FC<{}> = (props) => {
 
     useUiEvent<DeleteItemConfirmEvent>(DeleteItemConfirmEvent.DELETE_ITEM_CONFIRM, (event) => {
         setItem(event.item);
-        setMaxAmount(event.amount);
+        // A stack over 1000 used to offer an amount the emulator refuses, while the window closed as if it was deleted.
+        setMaxAmount(getDeletableAmount(event.amount));
         setAmount(1);
     });
 
@@ -103,7 +104,7 @@ export const InventoryFurnitureDeleteView: FC<{}> = (props) => {
                 <OctaneCardHeaderView headerText={localizeWithFallback('inventory.delete.confirm_delete.title', 'Delete furniture')} onCloseClick={onClose} />
                 <div className="bg-[#DFDFDF] p-2">
                     <div className="flex items-center gap-2">
-                        <div className="shrink-0 w-[64px] h-[64px] bg-white rounded flex items-center justify-center">
+                        <div className="shrink-0 w-16 h-16 bg-white rounded flex items-center justify-center">
                             <LayoutFurniImageView
                                 extraData={item.extra.toString()}
                                 productClassId={item.type}
@@ -115,7 +116,7 @@ export const InventoryFurnitureDeleteView: FC<{}> = (props) => {
                             <div className="flex items-center gap-1">
                                 <FaCaretLeft className="cursor-pointer text-black fa-icon shrink-0" onClick={() => updateAmount((amount - 1).toString())} />
                                 <OctaneInput
-                                    className="w-[49px] text-center py-0.5!"
+                                    className="w-12.25 text-center py-0.5!"
                                     type="number"
                                     min={1}
                                     max={maxAmount}

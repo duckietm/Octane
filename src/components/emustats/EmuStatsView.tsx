@@ -739,7 +739,7 @@ export const EmuStatsView: FC<{}> = () => {
         <NativeTextTree>
             <OctaneCardView
                 handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
-                className="octane-emustats-window w-[980px] h-[620px]"
+                className="octane-emustats-window w-245 h-155"
                 isResizable={false}
                 theme="primary-slim"
                 uniqueKey="emu-stats"

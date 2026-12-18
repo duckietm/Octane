@@ -18,6 +18,10 @@ export const clampCatalogPurchaseQuantity = (value: number, maxValue: number = M
     return Math.min(Math.max(Math.trunc(value), MIN_VALUE), Math.max(MIN_VALUE, Math.trunc(maxValue)));
 };
 
+/** The ruleset's largest bundle, never above the 100 the server buys at most (it buys 100 of a larger count). */
+export const getCatalogMaxPurchaseSize = (rulesetMax: number | null | undefined): number =>
+    Math.min(MAX_VALUE, Math.max(MIN_VALUE, Math.trunc(rulesetMax ?? MAX_VALUE)));
+
 export const stepCatalogPurchaseQuantity = (
     value: number,
     direction: QuantityStepDirection,
@@ -37,7 +41,7 @@ export const CatalogSpinnerWidgetView: FC<{}> = () => {
     const { data: bundleDiscountRuleset = null } = useCatalogBundleDiscountRuleset();
     const quantityInputId = useId();
     const quantity = purchaseOptions?.quantity ?? MIN_VALUE;
-    const maxPurchaseSize = Math.max(MIN_VALUE, Math.trunc(bundleDiscountRuleset?.maxPurchaseSize ?? MAX_VALUE));
+    const maxPurchaseSize = getCatalogMaxPurchaseSize(bundleDiscountRuleset?.maxPurchaseSize);
     const freeItemCount = currentOffer?.bundlePurchaseAllowed ? getCatalogBundleDiscountItemCount(quantity, bundleDiscountRuleset) : 0;
     const skippedQuantities = useMemo(
         () => new Set<number>(currentOffer?.bundlePurchaseAllowed ? getCatalogBundleDiscountFlatPriceSteps(bundleDiscountRuleset) : []),

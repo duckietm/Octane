@@ -1,6 +1,6 @@
 /**
  * Official addon codes (AIR AddonCodes, build WIN63-202610131318). Official codes run 0..22,
- * 1000..1005, 1200..1205 and 2000..2003; our own addons start at 3000.
+ * 1000..1005, 1200..1205 and 2000..2004; our own addons start at 3000.
  */
 export class WiredAddonLayoutCode {
     public static CONDITION_EVALUATION: number = 0;
@@ -40,6 +40,8 @@ export class WiredAddonLayoutCode {
     public static ACHIEVEMENT_ENABLER: number = 2001;
     public static VARIABLES_WEB_API: number = 2002;
     public static LINK_SPEAKER: number = 2003;
+    /** Official wf_xtra_context_menu_item: a button of a unit's or furni's WIRED menu. */
+    public static CONTEXT_MENU_ITEM: number = 2004;
     public static CURRENCY_CHEST: number = 3002;
     public static FURNI_CHEST: number = 3003;
     public static CONTRACT_PAYMENT: number = 3004;

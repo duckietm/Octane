@@ -28,7 +28,7 @@ export const HousekeepingHistoryView: FC<{ entries: IHousekeepingActionLogEntry[
                 {entries.length === 0 ? (
                     <HousekeepingEmptyState icon={<FaHistory size={13} />}>{LocalizeText('housekeeping.history.empty')}</HousekeepingEmptyState>
                 ) : (
-                    <ul className="m-0 flex max-h-[260px] list-none flex-col gap-0.5 overflow-y-auto p-0 pr-1">
+                    <ul className="m-0 flex max-h-65 list-none flex-col gap-0.5 overflow-y-auto p-0 pr-1">
                         {entries.map((entry) => (
                             <Collapsible.Root
                                 key={entry.id}

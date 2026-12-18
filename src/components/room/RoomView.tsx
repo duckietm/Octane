@@ -2,6 +2,7 @@ import { CreateLinkEvent, GetEventDispatcher, GetRenderer, GetRoomEngine, RoomOb
 import { AnimatePresence, motion } from 'framer-motion';
 import { FC, useEffect, useRef } from 'react';
 import { DispatchHandheldTouchEvent, DispatchMouseEvent, DispatchTouchEvent } from '../../api';
+import { WidgetErrorBoundary } from '../../common';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useRoom, useRoomKeyboardMovement, useRoomWheelZoom } from '../../hooks';
 import { openFurniAreaMenuAt } from '../../hooks/rooms/widgets/furniAreaMenuStore';
@@ -10,6 +11,7 @@ import { isHandheldActive } from '../../state/handheldStore';
 import { RoomSpectatorView } from './spectator/RoomSpectatorView';
 import { RoomWidgetsView } from './widgets/RoomWidgetsView';
 import { RoomStatsView } from './widgets/room-stats/RoomStatsView';
+import { WiredCinematicEventsView } from './widgets/wired-cinematic/WiredCinematicEventsView';
 import { WiredVariableFxView } from './widgets/wired-fx/WiredVariableFxView';
 import { WiredLabelOverlayView } from './widgets/wired-label/WiredLabelOverlayView';
 import { WiredLeaderboardOverlayView } from './widgets/wired-leaderboard/WiredLeaderboardOverlayView';
@@ -176,6 +178,9 @@ export const RoomView: FC<{}> = (props) => {
                             <WiredLeaderboardOverlayView />
                             <WiredLabelOverlayView />
                             <WiredVariableFxView />
+                            <WidgetErrorBoundary name="WiredCinematicEvents">
+                                <WiredCinematicEventsView />
+                            </WidgetErrorBoundary>
                             <RoomStatsView />
                             {roomSession instanceof RoomSession && (
                                 <>

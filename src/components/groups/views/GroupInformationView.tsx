@@ -4,6 +4,7 @@ import {
     CatalogPageName,
     GetGroupManager,
     GetGroupMembers,
+    GroupInvitationText,
     GroupMembershipType,
     GroupType,
     LocalizeText,
@@ -16,6 +17,7 @@ import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../common/Tooltip';
 import { useGroupLeave, useNotificationActions, useUserDataSnapshot } from '../../../hooks';
+import { useGroupInvitationsStore } from '../../../state/groupInvitationsStore';
 
 const STATES: string[] = ['regular', 'exclusive', 'private'];
 
@@ -132,6 +134,11 @@ export const GroupInformationView: FC<GroupInformationViewProps> = (props) => {
             case 'forum':
                 CreateLinkEvent('groupforum/' + groupInformation.id);
                 break;
+            case 'invite_friends':
+                // GroupDetailsCtrl: invite_friends_link_region, for the group's owner and admins.
+                if (groupInformation.isOwner || groupInformation.isAdmin)
+                    useGroupInvitationsStore.getState().openInviteFriends(groupInformation.id, groupInformation.title, groupInformation.badge);
+                break;
         }
     };
 
@@ -208,6 +215,11 @@ export const GroupInformationView: FC<GroupInformationViewProps> = (props) => {
                         {groupInformation.hasForum && (
                             <Text component={BaseButton} type="button" pointer small underline onClick={() => handleAction('forum')}>
                                 {LocalizeText('group.showforum')}
+                            </Text>
+                        )}
+                        {(groupInformation.isOwner || groupInformation.isAdmin) && (
+                            <Text component={BaseButton} type="button" pointer small underline onClick={() => handleAction('invite_friends')}>
+                                {GroupInvitationText.inviteFriendsTitle()}
                             </Text>
                         )}
                         {groupInformation.isOwner && (

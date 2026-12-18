@@ -19,6 +19,7 @@ vi.mock('@octane/renderer', async (importOriginal) => {
         volumeSystem = 50;
         volumeFurni = 50;
         volumeTrax = 50;
+        volumeWired = 100;
         volumeSoundboard = 50;
         oldChat = false;
         roomInvites = true;
@@ -40,7 +41,8 @@ vi.mock('@octane/renderer', async (importOriginal) => {
             constructor(
                 public a?: unknown,
                 public b?: unknown,
-                public c?: unknown
+                public c?: unknown,
+                public d?: unknown
             ) {}
         };
 
@@ -87,6 +89,8 @@ vi.mock('../../hooks', () => ({
     CUSTOM_FILTER_MAX_WORD_LENGTH: 32
 }));
 
+vi.mock('../../hooks/wired/useWiredUIKeyboardLayout', () => ({ useWiredUIKeyboardLayout: () => [0, () => undefined] }));
+
 vi.mock('./SoundboardVolumeControl', () => ({ SoundboardVolumeControl: () => <div className="soundboard-volume-stub" /> }));
 
 // The window itself is DraggableWindow's business (and tested there); here it is a plain box that shows what it was given.
@@ -98,7 +102,7 @@ vi.mock('../../common', () => ({
     )
 }));
 
-import { UserSettingsEvent, UserSettingsPrivacyComposer } from '@octane/renderer';
+import { UserSettingsEvent, UserSettingsPrivacyComposer, UserSettingsSoundComposer } from '@octane/renderer';
 import { UserSettingsView } from './UserSettingsView';
 
 const phone = (orientation: 'portrait' | 'landscape' = 'portrait') => act(() => useHandheldStore.setState({ layout: { active: true, orientation } }));
@@ -110,6 +114,7 @@ const receiveSettings = () =>
                 volumeSystem: 50,
                 volumeFurni: 60,
                 volumeTrax: 70,
+                volumeWired: 40,
                 volumeSoundboard: 80,
                 oldChat: false,
                 roomInvites: true,
@@ -241,5 +246,38 @@ describe('UserSettingsView on the desktop', () => {
         fireEvent.click(box);
 
         expect(mocks.setRoomWheelZoom).toHaveBeenCalledWith(true);
+    });
+
+    it('has a WIRED volume row that saves the three volumes and the WIRED one as the 4th', () => {
+        openSettings('audio');
+
+        expect(screen.getByText('WIRED')).toBeTruthy();
+        expect(document.querySelector('#volumeWired')).toBeTruthy();
+
+        fireEvent.click(screen.getByRole('button', { name: 'WIRED: Mute' }));
+
+        const composer = mocks.send.mock.calls.at(-1)[0] as InstanceType<typeof UserSettingsSoundComposer> & { a: number; b: number; c: number; d: number };
+
+        expect(composer).toBeInstanceOf(UserSettingsSoundComposer);
+        expect([composer.a, composer.b, composer.c, composer.d]).toEqual([50, 60, 70, 0]);
+    });
+
+    it('keeps the stored WIRED volume when another volume is saved', () => {
+        openSettings('audio');
+
+        fireEvent.click(screen.getByRole('button', { name: 'Trax: Mute' }));
+
+        const composer = mocks.send.mock.calls.at(-1)[0] as { a: number; b: number; c: number; d: number };
+
+        expect([composer.a, composer.b, composer.c, composer.d]).toEqual([50, 60, 0, 40]);
+    });
+});
+
+describe('UserSettingsView sound settings on a phone', () => {
+    it('shows the WIRED volume row on the audio page too', () => {
+        phone();
+        openSettings('audio');
+
+        expect(screen.getByTestId('handheld-settings-page').querySelector('#volumeWired')).toBeTruthy();
     });
 });

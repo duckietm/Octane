@@ -24,6 +24,10 @@ interface HandheldToolbarViewProps {
     hasRoomChat: boolean;
     /** The room chat composer is open: it has the bottom of the screen, so the dock is not drawn. */
     composerOpen?: boolean;
+    /** A wired cinematic controls the camera: the dock is away, only the chat button stays when chat is allowed. */
+    cinematic?: boolean;
+    /** The cinematic lets the player chat. */
+    cinematicChat?: boolean;
     figure: string | null;
     inventoryCount: number;
     /** Everything waiting behind the head: the Me menu's own counts plus those of the extra entries. */
@@ -93,6 +97,8 @@ export const HandheldToolbarView: FC<HandheldToolbarViewProps> = (props) => {
         isInRoom,
         hasRoomChat,
         composerOpen = false,
+        cinematic = false,
+        cinematicChat = false,
         figure,
         inventoryCount,
         meCount,
@@ -110,6 +116,22 @@ export const HandheldToolbarView: FC<HandheldToolbarViewProps> = (props) => {
     const closeMe = () => setMeOpen(false);
 
     if (composerOpen) return null;
+
+    if (cinematic) {
+        if (!cinematicChat) return null;
+
+        return (
+            <NativeTextTree>
+                <div className="octane-handheld-dock is-cinematic">
+                    <div className="octane-handheld-dock__panel" role="toolbar">
+                        <DockButton name="chat" lead label={localizeWithFallback('octane.handheld.hud.chat', 'Chat')} onClick={() => openHandheldChatLine()}>
+                            <ChatBubbleIcon />
+                        </DockButton>
+                    </div>
+                </div>
+            </NativeTextTree>
+        );
+    }
 
     return (
         <NativeTextTree>

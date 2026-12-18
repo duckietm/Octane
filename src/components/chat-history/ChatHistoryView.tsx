@@ -6,6 +6,7 @@ import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Hint } from '../../common/Tooltip';
 import { useChatHistory, useIgnoredUsersSnapshot, useNotificationActions, useUserDataSnapshot } from '../../hooks';
 import { useHandheldKeyboardInset, useHandheldLayout } from '../../hooks/handheld/useHandheldLayout';
+import { selectCinematicControlled, useWiredCinematicStore } from '../../hooks/wired/wiredCinematicStore';
 import { ChatHistoryBubbleView } from './ChatHistoryBubbleView';
 import { HandheldChatHistoryView } from './HandheldChatHistoryView';
 
@@ -27,6 +28,12 @@ export const ChatHistoryView: FC<{}> = (props) => {
     const handheldLayout = useHandheldLayout();
     const isHandheld = handheldLayout.active;
     const keyboardInset = useHandheldKeyboardInset();
+    // AIR disables the chat history while a cinematic controls the camera.
+    const cinematicControlled = useWiredCinematicStore(selectCinematicControlled);
+
+    useEffect(() => {
+        if (cinematicControlled) setIsVisible(false);
+    }, [cinematicControlled]);
 
     const filteredChatHistory = useMemo(() => [...chatHistory], [chatHistory]);
 
@@ -96,7 +103,7 @@ export const ChatHistoryView: FC<{}> = (props) => {
         );
     };
 
-    if (!isVisible) return null;
+    if (!isVisible || cinematicControlled) return null;
 
     const ignoreLabel = localizeWithFallback('chat.ignore_user.confirm.title', 'Ignore user');
 

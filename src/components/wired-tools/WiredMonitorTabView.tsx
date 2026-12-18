@@ -54,7 +54,7 @@ export const WiredMonitorTabView = (props: WiredMonitorTabViewProps) => {
                         <div className="flex items-center justify-between gap-2">
                             <Text bold>{localizeWithFallback('wiredmenu.monitor.statistics', 'Statistics:')}</Text>
                             <BaseButton
-                                className="rounded border border-[#7f7f7f] bg-[#ece9e1] px-2 py-[2px] text-[12px] text-[#333] hover:bg-[#e3ded2]"
+                                className="rounded border border-[#7f7f7f] bg-[#ece9e1] px-2 py-0.5 text-[12px] text-[#333] hover:bg-[#e3ded2]"
                                 type="button"
                                 onClick={onOpenMonitorInfo}
                             >
@@ -68,17 +68,17 @@ export const WiredMonitorTabView = (props: WiredMonitorTabViewProps) => {
                             </div>
                         ))}
                     </div>
-                    <div className="min-h-[140px] flex items-center justify-center px-4">
+                    <div className="min-h-35 flex items-center justify-center px-4">
                         <img
                             alt={localizeWithFallback('octane.wired_tools.monitor_preview', 'Monitor preview')}
-                            className="max-w-full max-h-[180px] object-contain"
+                            className="max-w-full max-h-45 object-contain"
                             src={wiredMonitorImage}
                         />
                     </div>
                 </div>
                 <div className="bg-white rounded border border-[#b9b3a5] p-2 flex flex-col gap-2">
                     <Text bold>{localizeWithFallback('wiredmenu.monitor.log', 'Logs:')}</Text>
-                    <div className="max-h-[180px] overflow-y-auto border border-[#d1ccbf] rounded">
+                    <div className="max-h-45 overflow-y-auto border border-[#d1ccbf] rounded">
                         <table className="w-full text-[12px]">
                             <thead className="bg-[#efede5] sticky top-0">
                                 {/* Official column titles and widths (33 / 22 / 15 / 30 %). */}

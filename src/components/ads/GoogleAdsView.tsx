@@ -194,7 +194,7 @@ export const GoogleAdsView: FC<{}> = () => {
                 {script}
                 <OctaneCardHeaderView headerText={localizeWithFallback('octane.ads.sponsored', 'Sponsored')} onCloseClick={() => setIsOpen(false)} />
                 <OctaneCardContentView>
-                    <div className="flex items-center justify-center w-[300px] h-[250px] bg-white">{slot}</div>
+                    <div className="flex items-center justify-center w-75 h-62.5 bg-white">{slot}</div>
                 </OctaneCardContentView>
             </OctaneCardView>
         </NativeTextTree>

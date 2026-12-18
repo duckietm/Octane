@@ -564,7 +564,7 @@
     "group.blockconfirm.desc": "لدى %user% عدد %amount% من الأثاث في غرفة المجموعة. هل تريد حظر %user% من المجموعة؟",
     "group.blockconfirm_nofurni.desc": "هل تريد حظر %user% من المجموعة؟ لن يتمكن من طلب الانضمام مجددًا حتى يُرفع الحظر.",
     "group.edit.error.desc.length": "يمكن أن يحتوي وصف المجموعة على 254 حرفًا كحد أقصى.",
-    "group.edit.error.name.length": "يمكن أن يحتوي اسم المجموعة على 30 حرفًا كحد أقصى.",
+    "group.edit.error.name.length": "يمكن أن يحتوي اسم المجموعة على 29 حرفًا كحد أقصى.",
     "group.edit.error.no.badge.base": "اختر قاعدة للشارة.",
     "group.forum.disable.confirm": "هل أنت متأكد أنك تريد تعطيل منتدى هذه المجموعة؟",
     "group.forum.enable.caption": "تفعيل / تعطيل منتدى المجموعة",
@@ -2668,6 +2668,12 @@
     // ------------------------------------------------------------------------
     // octane.inventory
     // ------------------------------------------------------------------------
+    "octane.infostand.position.move_down_left": "نقل إلى أسفل اليسار",
+    "octane.infostand.position.move_down_right": "نقل إلى أسفل اليمين",
+    "octane.infostand.position.move_up_left": "نقل إلى أعلى اليسار",
+    "octane.infostand.position.move_up_right": "نقل إلى أعلى اليمين",
+    "octane.infostand.position.rotate_left": "تدوير لليسار",
+    "octane.infostand.position.rotate_right": "تدوير لليمين",
     "octane.inventory.all_rarities": "كل درجات الندرة",
     "octane.inventory.all_types": "كل الأنواع",
     "octane.inventory.clear_search": "مسح البحث",

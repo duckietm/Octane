@@ -177,7 +177,7 @@ export const HousekeepingWordFilterView: FC = () => {
                 )}
 
                 {!error && rows.length > 0 && !isHandheld && (
-                    <div className="max-h-[260px] overflow-auto rounded border border-zinc-200 bg-white">
+                    <div className="max-h-65 overflow-auto rounded border border-zinc-200 bg-white">
                         <table className="w-full border-collapse text-[11px]">
                             <thead className="sticky top-0 bg-zinc-100">
                                 <tr>

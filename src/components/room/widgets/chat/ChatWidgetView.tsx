@@ -1,6 +1,7 @@
 import { FC, useCallback, useEffect, useRef } from 'react';
 import { CHAT_MODE_LINE_BY_LINE, ChatBubbleMessage, GetConfigurationValue, resolveChatBubbleWidth } from '../../../../api';
 import { useChatWidget, useChatWindow } from '../../../../hooks';
+import { selectCinematicRoomSpeechHidden, useWiredCinematicStore } from '../../../../hooks/wired/wiredCinematicStore';
 import IntervalWebWorker from '../../../../workers/IntervalWebWorker';
 import { WorkerBuilder } from '../../../../workers/WorkerBuilder';
 import { CHAT_TEXT_SIZE_EVENT } from '../chat-input/chatTextSize';
@@ -24,6 +25,8 @@ const CHAT_SCROLL_TICK_MS = 250;
 export const ChatWidgetView: FC<{}> = (props) => {
     const { chatMessages = [], setChatMessages = null, chatSettings = null, getScrollSpeed = 6000, chatMode = 0 } = useChatWidget();
     const [chatWindowEnabled] = useChatWindow();
+    // A cinematic that controls the camera without keeping room speech hides the bubbles (they keep their layout).
+    const cinematicSpeechHidden = useWiredCinematicStore(selectCinematicRoomSpeechHidden);
     const elementRef = useRef<HTMLDivElement>(null);
     const isLineByLine = chatMode === CHAT_MODE_LINE_BY_LINE;
     const nextScrollAtRef = useRef(0);
@@ -210,7 +213,8 @@ export const ChatWidgetView: FC<{}> = (props) => {
     return (
         <div
             ref={elementRef}
-            className="absolute flex justify-center items-center w-full top-0 min-h-px z-(--chat-zindex) bg-transparent roundehidden shadow-none pointer-events-none"
+            className={`absolute flex justify-center items-center w-full top-0 min-h-px z-(--chat-zindex) bg-transparent roundehidden shadow-none pointer-events-none${cinematicSpeechHidden ? ' invisible' : ''}`}
+            data-cinematic-hidden={cinematicSpeechHidden || undefined}
         >
             {!chatWindowEnabled &&
                 chatMessages.map((chat) => (

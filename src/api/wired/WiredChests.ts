@@ -11,7 +11,6 @@ export const WIRED_CHEST_KIND_COINS = 'coins';
 export const WIRED_CHEST_KIND_FURNI = 'furni';
 export type WiredChestKind = typeof WIRED_CHEST_KIND_COINS | typeof WIRED_CHEST_KIND_FURNI;
 
-/** Capacity defaults when the hotel config has no wired.<kind>_chest.* values (the PlusEMU rule). */
 export const WIRED_CHEST_STARTER_CAPACITY = 100;
 export const WIRED_CHEST_COINS_CAPACITY_STEP = 5000;
 export const WIRED_CHEST_FURNI_CAPACITY_STEP = 1000;
@@ -85,10 +84,6 @@ export const getWiredChestOptions = (
 
 export const isStarterChest = (className: string): boolean => !!className && className.includes('_starter');
 
-/**
- * Max capacity. AIR reads wired.<coins|furni>_chest.{starter,initial,upgrade}_capacity; without those the PlusEMU rule
- * applies: a starter chest holds 100, otherwise coins 5000 and furni 1000 per capacity level (+1).
- */
 export const getWiredChestMaxCapacity = (
     kind: WiredChestKind,
     starter: boolean,

@@ -33,6 +33,7 @@ import {
     useUserDataSnapshot
 } from '../../../../hooks';
 import { applyComposerMode, parseChatSubmission } from '../../../../hooks/rooms/widgets/chatInputSubmission';
+import { selectCinematicChatHidden, useWiredCinematicStore } from '../../../../hooks/wired/wiredCinematicStore';
 import type { HandheldChatMode } from '../../../../state/handheldChatComposerStore';
 import { useHotelSettingsStore } from '../../../../state/hotelSettingsStore';
 import { ChatInputCommandSelectorView } from './ChatInputCommandSelectorView';
@@ -65,6 +66,8 @@ export const ChatInputView: FC<{}> = (props) => {
         sendChat = null
     } = useChatInputWidget();
     const { roomSession = null } = useRoom('roomSession');
+    // A cinematic that controls the camera without allowing chat hides the composer (AIR CinematicView).
+    const cinematicChatHidden = useWiredCinematicStore(selectCinematicChatHidden);
     const inputRef = useRef<HTMLInputElement>(null);
     const {
         isVisible: commandSelectorVisible,
@@ -374,7 +377,11 @@ export const ChatInputView: FC<{}> = (props) => {
         return () => window.cancelAnimationFrame(frame);
     }, [roomSession, portalTarget]);
 
-    if (!roomSession || roomSession.isSpectator || !portalTarget) return null;
+    useEffect(() => {
+        if (cinematicChatHidden) setIsTyping?.(false);
+    }, [cinematicChatHidden, setIsTyping]);
+
+    if (!roomSession || roomSession.isSpectator || !portalTarget || cinematicChatHidden) return null;
 
     const suggestions = (
         <>

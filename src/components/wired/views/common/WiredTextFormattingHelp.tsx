@@ -44,7 +44,7 @@ export const WiredTextFormattingHelp: FC<{}> = () => {
 
     return (
         <NativeTextTree>
-            <div className="flex flex-col gap-1 rounded bg-black/5 p-1 text-[11px] leading-[14px]">
+            <div className="flex flex-col gap-1 rounded bg-black/5 p-1 text-[11px] leading-3.5">
                 <BaseButton className="w-full text-left" type="button" onClick={() => setIsOpen((value) => !value)}>
                     <Text small bold>
                         {isOpen ? 'Hide format examples' : 'Show format examples'}

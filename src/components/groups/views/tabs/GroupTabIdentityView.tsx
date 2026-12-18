@@ -1,6 +1,13 @@
 import { CreateLinkEvent, GroupSaveInformationComposer } from '@octane/renderer';
 import { Dispatch, FC, SetStateAction, useCallback, useEffect, useState } from 'react';
 import { GetGroupMembers, IGroupData, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
+import {
+    GROUP_DESCRIPTION_MAX_LENGTH,
+    GROUP_NAME_MAX_LENGTH,
+    isBlankGroupName,
+    isGroupDescriptionTooLong,
+    isGroupNameTooLong
+} from '../../../../api/groups/GroupIdentityLimits';
 import { LayoutBadgeImageView } from '../../../../common';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { useGroupAlert } from '../GroupNativeAlertView';
@@ -28,15 +35,15 @@ export const GroupTabIdentityView: FC<GroupTabIdentityViewProps> = (props) => {
 
     const saveIdentity = useCallback(() => {
         if (!groupData) return false;
-        if (isCreator && (!groupName.length || groupHomeroomId <= 0)) {
+        // The emulator refuses a blank name (also one of spaces) and names over 29 characters; editing used to send both.
+        if ((isCreator && groupHomeroomId <= 0) || isBlankGroupName(groupName)) {
             showAlert({ title: LocalizeText('group.edit.error.title'), message: LocalizeText('group.edit.error.no.name.or.room.selected') });
             return false;
         }
-        if (groupName.length > 30 || groupDescription.length >= 255) {
-            const message =
-                groupName.length > 30
-                    ? localizeWithFallback('group.edit.error.name.length', 'Group names can contain up to 30 characters.')
-                    : localizeWithFallback('group.edit.error.desc.length', 'Group descriptions can contain up to 254 characters.');
+        if (isGroupNameTooLong(groupName) || isGroupDescriptionTooLong(groupDescription)) {
+            const message = isGroupNameTooLong(groupName)
+                ? localizeWithFallback('group.edit.error.name.length', 'Group names can contain up to 29 characters.')
+                : localizeWithFallback('group.edit.error.desc.length', 'Group descriptions can contain up to 254 characters.');
             showAlert({ title: LocalizeText('group.edit.error.title'), message: message });
             return false;
         }
@@ -135,7 +142,7 @@ export const GroupTabIdentityView: FC<GroupTabIdentityViewProps> = (props) => {
             <GroupInput
                 height={26}
                 label={LocalizeText('group.edit.name')}
-                maxLength={29}
+                maxLength={GROUP_NAME_MAX_LENGTH}
                 value={groupName}
                 width={247}
                 x={126}
@@ -146,7 +153,7 @@ export const GroupTabIdentityView: FC<GroupTabIdentityViewProps> = (props) => {
             <GroupInput
                 height={80}
                 label={LocalizeText('group.edit.desc')}
-                maxLength={254}
+                maxLength={GROUP_DESCRIPTION_MAX_LENGTH}
                 multiline
                 value={groupDescription}
                 width={247}

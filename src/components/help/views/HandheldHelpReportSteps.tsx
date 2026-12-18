@@ -1,5 +1,6 @@
 import { FC, ReactNode } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../api';
+import { isSendableReportMessage, REPORT_MESSAGE_MAX_LENGTH } from '../../../api/help/ReportMessage';
 import { BaseButton } from '../../../common/BaseButton';
 import { Checkbox } from '../../../common/Checkbox';
 import { LayoutAvatarImageView } from '../../../common/layout/LayoutAvatarImageView';
@@ -242,7 +243,9 @@ interface HandheldDescribeReportViewProps {
 
 /** In your own words: a 16 px text box and how many letters are still needed. */
 export const HandheldDescribeReportView: FC<HandheldDescribeReportViewProps> = ({ message, minimum, backDisabled, onMessage, onBack, onSubmit }) => {
-    const enough = message.length >= minimum;
+    // Counted without the blanks around it, as the emulator counts it.
+    const length = message.trim().length;
+    const enough = length >= minimum && isSendableReportMessage(message);
 
     return (
         <NativeTextTree>
@@ -263,17 +266,18 @@ export const HandheldDescribeReportView: FC<HandheldDescribeReportViewProps> = (
                 <textarea
                     aria-label={LocalizeText('help.cfh.input.text')}
                     className="octane-handheld-help__textarea"
+                    maxLength={REPORT_MESSAGE_MAX_LENGTH}
                     value={message}
                     onChange={(event) => onMessage(event.target.value)}
                 />
                 <p className="octane-handheld-help__hint" data-enough={enough}>
                     {enough
-                        ? localizeWithFallback('octane.handheld.help.describe.enough', '%length% characters', ['length'], [String(message.length)])
+                        ? localizeWithFallback('octane.handheld.help.describe.enough', '%length% characters', ['length'], [String(length)])
                         : localizeWithFallback(
                               'octane.handheld.help.describe.minimum',
                               'At least %minimum% characters (%length% so far)',
                               ['minimum', 'length'],
-                              [String(minimum), String(message.length)]
+                              [String(minimum), String(length)]
                           )}
                 </p>
             </HandheldHelpPage>

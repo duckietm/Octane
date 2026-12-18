@@ -50,4 +50,13 @@ export class WiredTriggerLayout {
     /** Official WIRED Link triggers: a picked Link received a message / a dataframe. */
     public static RECEIVE_LINK_MESSAGE: number = 29;
     public static RECEIVE_LINK_DATAFRAME: number = 30;
+    /** Official Wired UI triggers (wf_trg_ui_closed, wf_trg_ui_input): a picked window closed by its user / one of its inputs. */
+    public static UI_CLOSED: number = 32;
+    public static UI_INPUT: number = 33;
+    /** Official wf_trg_group_membership: a user joins / leaves the room's group or a picked group. */
+    public static GROUP_MEMBERSHIP: number = 31;
+    /** Official wf_trg_click_context_menu (USER_CLICKS_CONTEXT_MENU): a user clicks a WIRED menu button. */
+    public static CLICK_CONTEXT_MENU: number = 35;
+    /** Official wf_trg_cine_skip_camera (USER_SKIPS_CAMERA_CONTROL): a user skips the cinematic camera. */
+    public static USER_SKIPS_CAMERA_CONTROL: number = 34;
 }

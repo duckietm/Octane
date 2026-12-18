@@ -39,8 +39,10 @@ import { RoomFilterWordsWidgetView } from './room-filter-words/RoomFilterWordsWi
 import { RoomThumbnailWidgetView } from './room-thumbnail/RoomThumbnailWidgetView';
 import { RoomToolsWidgetView } from './room-tools/RoomToolsWidgetView';
 import { applyRoomZoom } from './room-tools/roomZoom.helpers';
+import { WiredCinematicView } from './wired-cinematic/WiredCinematicView';
 import { WiredContractWidgetView } from './wired-contract/WiredContractWidgetView';
 import { WiredLinkWidgetView } from './wired-link/WiredLinkWidgetView';
+import { WiredUIWidgetView } from './wired-ui/WiredUIWidgetView';
 import { WordQuizWidgetView } from './word-quiz/WordQuizWidgetView';
 
 const MAX_ZOOM_SHIFT = 3;
@@ -247,7 +249,7 @@ export const RoomWidgetsView: FC<{}> = (props) => {
                     </WidgetErrorBoundary>
                 </div>
                 {adTooltip && (
-                    <div className="octane-room-ad-tooltip absolute left-1/2 top-[40%] -translate-x-1/2 pointer-events-none z-10 max-w-[260px] rounded-md bg-[rgba(34,34,30,0.9)] px-3 py-2 text-center text-[12px] text-white">
+                    <div className="octane-room-ad-tooltip absolute left-1/2 top-[40%] -translate-x-1/2 pointer-events-none z-10 max-w-65 rounded-md bg-[rgba(34,34,30,0.9)] px-3 py-2 text-center text-[12px] text-white">
                         {adTooltip.text}
                     </div>
                 )}
@@ -271,6 +273,12 @@ export const RoomWidgetsView: FC<{}> = (props) => {
                 </WidgetErrorBoundary>
                 <WidgetErrorBoundary name="WiredContractWidget">
                     <WiredContractWidgetView />
+                </WidgetErrorBoundary>
+                <WidgetErrorBoundary name="WiredUIWidget">
+                    <WiredUIWidgetView />
+                </WidgetErrorBoundary>
+                <WidgetErrorBoundary name="WiredCinematic">
+                    <WiredCinematicView />
                 </WidgetErrorBoundary>
                 <WidgetErrorBoundary name="BuildHeightWidget">
                     <BuildHeightWidgetView />

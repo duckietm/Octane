@@ -1,6 +1,6 @@
 import { ModeratorInitData, ModMessageMessageComposer } from '@octane/renderer';
 import { FC, useMemo, useRef, useState } from 'react';
-import { localizeWithFallback, SendMessageComposer } from '../../../api';
+import { isBlankModMessage, localizeWithFallback, MOD_TOOL_MESSAGE_MAX_LENGTH, SendMessageComposer } from '../../../api';
 import sendMessagesXml from '../../../assets/mod-tools/xml/send_msgs.xml?raw';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { showModAlert } from '../../../hooks';
@@ -49,7 +49,7 @@ export const SendMessageView: FC<SendMessageProps> = ({ userId, userName, settin
     const onSend = () => {
         if (sentRef.current) return;
 
-        if (isHint || message === '') {
+        if (isHint || isBlankModMessage(message)) {
             showModAlert(localizeWithFallback('octane.mod_tools.you_must_input_a_message_to', 'You must input a message to the user'));
 
             return;
@@ -107,6 +107,7 @@ export const SendMessageView: FC<SendMessageProps> = ({ userId, userName, settin
                     <Native0Input
                         active={inputActive}
                         height={nativeNumber(input, 'height')}
+                        maxLength={MOD_TOOL_MESSAGE_MAX_LENGTH}
                         value={message}
                         width={nativeNumber(input, 'width')}
                         x={nativeNumber(input, 'x')}

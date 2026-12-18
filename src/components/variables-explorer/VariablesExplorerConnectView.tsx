@@ -29,7 +29,7 @@ export interface VariablesExplorerConnectViewProps {
 }
 
 const LABEL_CLASS = 'text-[11px] font-bold uppercase tracking-[0.08em] text-[#5b5648]';
-const FIELD_CLASS = 'w-full rounded border border-[#b8b2a4] bg-white px-2 py-[5px] text-[12px] text-black';
+const FIELD_CLASS = 'w-full rounded border border-[#b8b2a4] bg-white px-2 py-1.25 text-[12px] text-black';
 
 export const VariablesExplorerConnectView: FC<VariablesExplorerConnectViewProps> = ({ prefill, onConnected, onClose }) => {
     const hotels = useMemo(() => GetWebApiHotels(), []);
@@ -118,7 +118,7 @@ export const VariablesExplorerConnectView: FC<VariablesExplorerConnectViewProps>
         <NativeTextTree>
             <OctaneCardView
                 handheldScale={HANDHELD_MIN_FRAME_SCALE}
-                className="min-w-[380px] max-w-[380px] octane-variables-explorer-window"
+                className="min-w-95 max-w-95 octane-variables-explorer-window"
                 theme="primary-slim"
                 uniqueKey="variables-explorer"
                 windowPosition={DraggableWindowPosition.TOP_LEFT}

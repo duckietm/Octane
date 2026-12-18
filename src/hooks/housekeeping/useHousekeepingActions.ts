@@ -10,6 +10,7 @@ import {
     NotificationBubbleType,
     validateAmount,
     validateBanHours,
+    validateGrantQuantity,
     validatePositiveId,
     validateRank,
     validateReason,
@@ -388,7 +389,7 @@ export const useHousekeepingActions = () => {
         async (userId: number, itemId: number, quantity: number) => {
             if (!validationOr(validatePositiveId(userId, 'user'), markActionDone)) return null;
             if (!validationOr(validatePositiveId(itemId, 'user'), markActionDone)) return null;
-            if (!validationOr(validateAmount(quantity), markActionDone)) return null;
+            if (!validationOr(validateGrantQuantity(quantity), markActionDone)) return null;
 
             return runAction(() => HousekeepingApi.grantItem(userId, itemId, quantity), 'grantItem');
         },

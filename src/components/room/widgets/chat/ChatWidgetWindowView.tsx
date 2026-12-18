@@ -109,7 +109,7 @@ export const ChatWidgetWindowView: FC<{}> = () => {
                     >
                         {hideBalloons && !hideAvatars && (
                             <div
-                                className={`w-[65px] h-[55px] shrink-0 mt-[-18px] rounded-sm bg-no-repeat bg-center scale-70 ${isOwnMessage ? 'order-2' : ''}`}
+                                className={`w-16.25 h-13.75 shrink-0 -mt-4.5 rounded-sm bg-no-repeat bg-center scale-70 ${isOwnMessage ? 'order-2' : ''}`}
                                 style={chat.imageUrl ? { backgroundImage: `url(${chat.imageUrl})` } : undefined}
                             />
                         )}
@@ -120,9 +120,9 @@ export const ChatWidgetWindowView: FC<{}> = () => {
                                     <span className={messageClassName} dangerouslySetInnerHTML={{ __html: SanitizeHtml(chat.message) }} />
                                 )}
                                 {chat.showTranslation && (
-                                    <div className="mt-[2px] flex flex-col gap-[2px]">
+                                    <div className="mt-0.5 flex flex-col gap-0.5">
                                         <div className="flex items-start gap-1 leading-[1.15]">
-                                            <span className="inline-block min-w-[52px] font-bold opacity-75">
+                                            <span className="inline-block min-w-13 font-bold opacity-75">
                                                 {localizeWithFallback('octane.room.original', 'original:')}
                                             </span>
                                             <span
@@ -131,7 +131,7 @@ export const ChatWidgetWindowView: FC<{}> = () => {
                                             />
                                         </div>
                                         <div className="flex items-start gap-1 leading-[1.15]">
-                                            <span className="inline-block min-w-[52px] font-bold opacity-75">
+                                            <span className="inline-block min-w-13 font-bold opacity-75">
                                                 {localizeWithFallback('octane.room.translate', 'translate:')}
                                             </span>
                                             <span
@@ -147,7 +147,7 @@ export const ChatWidgetWindowView: FC<{}> = () => {
                             <div className="bubble-container relative inline-flex items-start">
                                 {chat.style === 0 && (
                                     <div
-                                        className="absolute -top-px left-px w-[30px] h-[calc(100%-0.5px)] rounded-[7px] z-1"
+                                        className="absolute -top-px left-px w-7.5 h-[calc(100%-0.5px)] rounded-[7px] z-1"
                                         style={{ backgroundColor: chat.color }}
                                     />
                                 )}
@@ -155,16 +155,16 @@ export const ChatWidgetWindowView: FC<{}> = () => {
                                     className={`chat-bubble bubble-${chat.style} type-${chat.chatType} relative z-1 wrap-break-word text-[14px]`}
                                     style={{ maxWidth: '100%' }}
                                 >
-                                    <div className="user-container flex items-center justify-center h-full max-h-[24px] overflow-hidden">
+                                    <div className="user-container flex items-center justify-center h-full max-h-6 overflow-hidden">
                                         {!hideAvatars && chat.imageUrl && chat.imageUrl.length > 0 && (
                                             <div
-                                                className={`user-image absolute top-[-15px] w-[45px] h-[65px] bg-no-repeat bg-center ${isOwnMessage ? 'right-[-9.25px]' : 'left-[-9.25px]'}`}
+                                                className={`user-image absolute -top-3.75 w-11.25 h-16.25 bg-no-repeat bg-center ${isOwnMessage ? 'right-[-9.25px]' : 'left-[-9.25px]'}`}
                                                 style={{ backgroundImage: `url(${chat.imageUrl})` }}
                                             />
                                         )}
                                     </div>
                                     <div
-                                        className={`chat-content py-[5px] px-[6px] leading-none min-h-[25px] ${!hideAvatars ? (isOwnMessage ? 'mr-[27px]' : 'ml-[27px]') : ''}`}
+                                        className={`chat-content py-1.25 px-1.5 leading-none min-h-6.25 ${!hideAvatars ? (isOwnMessage ? 'mr-6.75' : 'ml-6.75') : ''}`}
                                     >
                                         <b className="username">{`${chat.name}: `}</b>
                                         {!chat.showTranslation && (
@@ -175,9 +175,9 @@ export const ChatWidgetWindowView: FC<{}> = () => {
                                             />
                                         )}
                                         {chat.showTranslation && (
-                                            <div className="mt-[2px] flex flex-col gap-[2px]" onClick={onClickChat}>
+                                            <div className="mt-0.5 flex flex-col gap-0.5" onClick={onClickChat}>
                                                 <div className="flex items-start gap-1 leading-[1.1]">
-                                                    <span className="inline-block min-w-[52px] font-bold" style={{ opacity: 0.75 }}>
+                                                    <span className="inline-block min-w-13 font-bold" style={{ opacity: 0.75 }}>
                                                         {localizeWithFallback('octane.room.original', 'original:')}
                                                     </span>
                                                     <span
@@ -188,7 +188,7 @@ export const ChatWidgetWindowView: FC<{}> = () => {
                                                     />
                                                 </div>
                                                 <div className="flex items-start gap-1 leading-[1.1]">
-                                                    <span className="inline-block min-w-[52px] font-bold" style={{ opacity: 0.75 }}>
+                                                    <span className="inline-block min-w-13 font-bold" style={{ opacity: 0.75 }}>
                                                         {localizeWithFallback('octane.room.translate', 'translate:')}
                                                     </span>
                                                     <span
@@ -247,7 +247,7 @@ export const ChatWidgetWindowView: FC<{}> = () => {
 
     return (
         <OctaneCardView
-            className="w-[460px] h-[240px]"
+            className="w-115 h-60"
             disableDrag={false}
             style={{ pointerEvents: 'auto' }}
             theme="primary-slim"
@@ -290,7 +290,7 @@ export const ChatWidgetWindowView: FC<{}> = () => {
                     </BaseButton>
                     <div>
                         <input
-                            className="h-[20px] px-1 rounded border border-black/30 bg-white/70 text-[11px] text-black"
+                            className="h-5 px-1 rounded border border-black/30 bg-white/70 text-[11px] text-black"
                             placeholder={localizeWithFallback('octane.room.search', 'Search')}
                             type="text"
                             value={search}

@@ -566,7 +566,7 @@ export const UserAccountSettingsView: FC<{}> = () => {
                 <div className="user-account-settings__hero relative flex items-center gap-3 px-3 py-2 bg-[linear-gradient(180deg,#5ba4c4_0%,#418db0_100%)] text-white">
                     <div className="absolute inset-0 opacity-20 pointer-events-none [background-image:radial-gradient(rgba(255,255,255,0.5)_1px,transparent_1px)] [background-size:6px_6px]" />
                     {session.figure && (
-                        <div className="relative w-[60px] h-[60px] shrink-0 rounded-full bg-white/20 border-2 border-white/40 overflow-hidden">
+                        <div className="relative w-15 h-15 shrink-0 rounded-full bg-white/20 border-2 border-white/40 overflow-hidden">
                             <LayoutAvatarImageView
                                 figure={session.figure}
                                 direction={2}
@@ -698,7 +698,7 @@ export const UserAccountSettingsView: FC<{}> = () => {
                             </div>
 
                             <div className="flex items-start gap-2 rounded-md border border-[#418db0]/30 bg-[#418db0]/10 px-2 py-2 text-[11px] leading-4 text-[#0d3d52]">
-                                <FaInfoCircle className="mt-[2px] shrink-0 text-[#418db0]" />
+                                <FaInfoCircle className="mt-0.5 shrink-0 text-[#418db0]" />
                                 <span>{LocalizeText('usersettings.password.hint', ['count'], [MIN_PASSWORD_LENGTH.toString()])}</span>
                             </div>
 
@@ -792,9 +792,9 @@ export const UserAccountSettingsView: FC<{}> = () => {
                                     className={`flex items-start gap-2 rounded-md border px-2 py-2 text-[11px] leading-4 ${feedback.kind === 'error' ? 'border-[#a81a12]/40 bg-[#a81a12]/10 text-[#7a1109]' : 'border-[#00800b]/40 bg-[#00800b]/10 text-[#005407]'}`}
                                 >
                                     {feedback.kind === 'error' ? (
-                                        <FaExclamationTriangle className="mt-[2px] shrink-0" />
+                                        <FaExclamationTriangle className="mt-0.5 shrink-0" />
                                     ) : (
-                                        <FaCheckCircle className="mt-[2px] shrink-0" />
+                                        <FaCheckCircle className="mt-0.5 shrink-0" />
                                     )}
                                     <span>{feedback.message}</span>
                                 </div>
@@ -847,7 +847,7 @@ export const UserAccountSettingsView: FC<{}> = () => {
                             </div>
 
                             <div className="flex items-start gap-2 rounded-md border border-[#418db0]/30 bg-[#418db0]/10 px-2 py-2 text-[11px] leading-4 text-[#0d3d52]">
-                                <FaInfoCircle className="mt-[2px] shrink-0 text-[#418db0]" />
+                                <FaInfoCircle className="mt-0.5 shrink-0 text-[#418db0]" />
                                 <span>
                                     {localizeWithFallback(
                                         'usersettings.email.hint',
@@ -908,9 +908,9 @@ export const UserAccountSettingsView: FC<{}> = () => {
                                     className={`flex items-start gap-2 rounded-md border px-2 py-2 text-[11px] leading-4 ${feedback.kind === 'error' ? 'border-[#a81a12]/40 bg-[#a81a12]/10 text-[#7a1109]' : 'border-[#00800b]/40 bg-[#00800b]/10 text-[#005407]'}`}
                                 >
                                     {feedback.kind === 'error' ? (
-                                        <FaExclamationTriangle className="mt-[2px] shrink-0" />
+                                        <FaExclamationTriangle className="mt-0.5 shrink-0" />
                                     ) : (
-                                        <FaCheckCircle className="mt-[2px] shrink-0" />
+                                        <FaCheckCircle className="mt-0.5 shrink-0" />
                                     )}
                                     <span>{feedback.message}</span>
                                 </div>
@@ -963,7 +963,7 @@ export const UserAccountSettingsView: FC<{}> = () => {
                             </div>
 
                             <div className="flex items-start gap-2 rounded-md border border-[#ffc107]/50 bg-[#fff8e1] px-2 py-2 text-[11px] leading-4 text-[#5c4400]">
-                                <FaExclamationTriangle className="mt-[2px] shrink-0 text-[#a37800]" />
+                                <FaExclamationTriangle className="mt-0.5 shrink-0 text-[#a37800]" />
                                 <span>
                                     {localizeWithFallback(
                                         'usersettings.username.hint',
@@ -1033,9 +1033,9 @@ export const UserAccountSettingsView: FC<{}> = () => {
                                     className={`flex items-start gap-2 rounded-md border px-2 py-2 text-[11px] leading-4 ${feedback.kind === 'error' ? 'border-[#a81a12]/40 bg-[#a81a12]/10 text-[#7a1109]' : 'border-[#00800b]/40 bg-[#00800b]/10 text-[#005407]'}`}
                                 >
                                     {feedback.kind === 'error' ? (
-                                        <FaExclamationTriangle className="mt-[2px] shrink-0" />
+                                        <FaExclamationTriangle className="mt-0.5 shrink-0" />
                                     ) : (
-                                        <FaCheckCircle className="mt-[2px] shrink-0" />
+                                        <FaCheckCircle className="mt-0.5 shrink-0" />
                                     )}
                                     <span>{feedback.message}</span>
                                 </div>

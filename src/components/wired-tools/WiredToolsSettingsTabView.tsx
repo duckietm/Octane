@@ -245,7 +245,7 @@ export const WiredToolsSettingsTabView: FC<WiredToolsSettingsTabViewProps> = ({ 
 
     return (
         <NativeTextTree>
-            <div className="p-3 min-h-[360px] flex flex-col gap-3">
+            <div className="p-3 min-h-90 flex flex-col gap-3">
                 <Text bold>{localizeWithFallback('wiredmenu.settings.room_settings', 'Room settings:')}</Text>
                 <div className="grid grid-cols-2 gap-3">
                     <div className="rounded bg-[#dfddd7] p-3 flex flex-col gap-2">
@@ -266,7 +266,7 @@ export const WiredToolsSettingsTabView: FC<WiredToolsSettingsTabViewProps> = ({ 
                         </Text>
                         <Select
                             aria-label={localizeWithFallback('octane.wired_tools.timezone', 'Timezone')}
-                            className="w-full rounded border border-[#9d998e] bg-[#f4f0e8] px-2 py-[6px] text-[12px] text-[#555] disabled:opacity-70"
+                            className="w-full rounded border border-[#9d998e] bg-[#f4f0e8] px-2 py-1.5 text-[12px] text-[#555] disabled:opacity-70"
                             disabled={!roomSettings.isLoaded || !canManageSettings}
                             value={selectedTimeZone}
                             onChange={(event) => saveRoomTimezone(event.target.value)}

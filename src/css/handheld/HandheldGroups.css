@@ -1916,3 +1916,70 @@
     height: 40px !important;
     min-height: 40px !important;
 }
+
+/* Group invitations (AIR GroupsController): the invited rank on member cards, the popup card and the badge tiles of the overview sheet. */
+:root[data-handheld] .octane-handheld-groups__rank[data-rank='invited'] {
+    background: var(--hh-air-track-free);
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-groups-overview .octane-handheld-groups__member-head,
+:root[data-handheld] .octane-handheld-groups-invite-friends .octane-handheld-groups__member-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+:root[data-handheld] .octane-handheld-groups-invite-friends .octane-handheld-groups__member > .octane-handheld-groups__button {
+    flex: none;
+    min-width: 96px;
+}
+
+:root[data-handheld] .octane-handheld-groups-card.is-invitation .octane-handheld-groups__members-head {
+    margin-bottom: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-groups-card.is-invitation .octane-handheld-groups__filters {
+    margin-top: var(--hh-space-1);
+}
+
+/* Groups overview (AIR groups_overview): the lists as pills, cards of a badge, the group and its role, the description and
+   the line of the date or the inviter. */
+:root[data-handheld] .octane-handheld-groups-overview .octane-handheld-groups-overview__card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--hh-space-1);
+    padding: var(--hh-space-1) var(--hh-space-2) var(--hh-space-2) var(--hh-space-1);
+}
+
+:root[data-handheld] .octane-handheld-groups-overview__card-head {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-2);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-groups-overview__description {
+    display: -webkit-box;
+    margin: 0 var(--hh-space-1);
+    overflow: hidden;
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+:root[data-handheld] .octane-handheld-groups-overview__metadata {
+    margin: 0 var(--hh-space-1);
+    padding-top: var(--hh-space-1);
+    border-top: 1px solid var(--hh-air-box);
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    line-height: 15px;
+}
+
+:root[data-handheld] .octane-handheld-groups__rank[data-rank='admin'] {
+    background: var(--hh-air-track-light);
+}

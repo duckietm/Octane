@@ -153,7 +153,7 @@ describe('small furni dialogs on a phone', () => {
             objectId: 5,
             text: 'Happy birthday',
             isOwnerOfFurniture: true,
-            senderName: 'dennis',
+            senderName: 'Henk',
             senderFigure: 'hd-1',
             trustedSender: false,
             placedItemId: -1,

@@ -266,7 +266,7 @@ export const FurniEditorSearchView: FC<FurniEditorSearchViewProps> = (props) => 
                     <table className="w-full text-xs border-collapse">
                         <thead>
                             <tr className="sticky top-0 z-10 bg-slate-50 border-b border-slate-200 select-none">
-                                <th className="px-2 py-2 w-[52px]"></th>
+                                <th className="px-2 py-2 w-13"></th>
                                 {COLUMNS.map((c) => (
                                     <th
                                         key={c.field}
@@ -294,11 +294,11 @@ export const FurniEditorSearchView: FC<FurniEditorSearchViewProps> = (props) => 
                                     </td>
                                     <td className="px-2 py-1.5 font-mono text-slate-500">{item.id}</td>
                                     <td className="px-2 py-1.5 font-mono text-slate-500">{item.spriteId}</td>
-                                    <td className="px-2 py-1.5 text-slate-700 font-medium truncate max-w-[160px]" title={note ?? item.itemName}>
+                                    <td className="px-2 py-1.5 text-slate-700 font-medium truncate max-w-40" title={note ?? item.itemName}>
                                         {note && <span aria-label={note} className="inline-block w-1.5 h-1.5 rounded-full bg-[#f59e0b] mr-1.5 align-middle" />}
                                         {item.itemName}
                                     </td>
-                                    <td className="px-2 py-1.5 text-slate-500 truncate max-w-[150px]" title={item.publicName}>
+                                    <td className="px-2 py-1.5 text-slate-500 truncate max-w-37.5" title={item.publicName}>
                                         {item.publicName || '—'}
                                     </td>
                                     <td className="px-2 py-1.5 text-center">

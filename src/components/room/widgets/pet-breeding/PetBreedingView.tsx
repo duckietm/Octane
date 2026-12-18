@@ -3,18 +3,20 @@ import {
     CancelPetBreedingComposer,
     ConfirmPetBreedingComposer,
     RarityCategoryData,
+    RoomObjectCategory,
     RoomSessionConfirmPetBreedingEvent,
     RoomSessionConfirmPetBreedingResultEvent,
     RoomSessionNestBreedingSuccessEvent
 } from '@octane/renderer';
-import { FC, useState } from 'react';
-import { localizeWithFallback, SendMessageComposer } from '../../../../api';
+import { FC, useCallback, useState } from 'react';
+import { GetPetNameMaxLength, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { useOctaneEvent, useRoom } from '../../../../hooks';
 import '../../../../css/room/RoomWidgetsSweepAir.css';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { useFurniWindowLifetime } from '../../../../hooks/rooms/widgets/furniture/useFurniWindowLifetime';
 import { HandheldFurniNoticeView } from '../furniture/handheld/HandheldFurniConfirmViews';
 import { HandheldPetBreedingConfirmView, HandheldPetBreedingSuccessView } from './HandheldPetBreedingView';
 
@@ -24,9 +26,6 @@ interface BreedingRequest {
     pet2: BreedingPetInfo;
     rarities: RarityCategoryData[];
 }
-
-// The server checks the same limit (1-15 characters).
-const MAX_NAME_LENGTH = 15;
 
 const RESULT_OK = 0;
 const RESULT_NO_NEST = 1;
@@ -58,6 +57,15 @@ export const PetBreedingView: FC = () => {
     const [success, setSuccess] = useState<{ petName: string; rarity: number }>(null);
     const { roomSession = null } = useRoom('roomSession');
     const isHandheld = useIsHandheld();
+
+    // Both owners get the naming dialog; once one of them breeds, the nest leaves the room and the server no longer
+    // answers the other's Breed, which then hung in "sending". The dialog goes with its nest (and with the room).
+    const closeRequest = useCallback(() => {
+        setRequest(null);
+        setError('');
+        setIsSending(false);
+    }, []);
+    useFurniWindowLifetime(request?.nestId ?? -1, RoomObjectCategory.FLOOR, closeRequest);
 
     useOctaneEvent<RoomSessionConfirmPetBreedingEvent>(RoomSessionConfirmPetBreedingEvent.CONFIRM_PET_BREEDING, (event) => {
         setRequest({ nestId: event.nestId, pet1: event.pet1, pet2: event.pet2, rarities: event.rarityCategories ?? [] });
@@ -195,7 +203,7 @@ export const PetBreedingView: FC = () => {
                 )}
                 error={error}
                 isSending={isSending}
-                maxNameLength={MAX_NAME_LENGTH}
+                maxNameLength={GetPetNameMaxLength()}
                 parents={[request.pet1, request.pet2].map((pet, index) => ({
                     key: `${index}-${pet.webId}`,
                     figure: pet.figure,
@@ -243,7 +251,7 @@ export const PetBreedingView: FC = () => {
                         </Text>
                         <input
                             className="form-control form-control-sm"
-                            maxLength={MAX_NAME_LENGTH}
+                            maxLength={GetPetNameMaxLength()}
                             type="text"
                             value={babyName}
                             onChange={(event) => setBabyName(event.target.value)}

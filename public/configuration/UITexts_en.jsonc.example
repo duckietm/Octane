@@ -564,7 +564,7 @@
     "group.blockconfirm.desc": "%user% has %amount% furni in the group home room. Block %user% from the group?",
     "group.blockconfirm_nofurni.desc": "Block %user% from the group? They can't request membership again until unblocked.",
     "group.edit.error.desc.length": "Group descriptions can contain up to 254 characters.",
-    "group.edit.error.name.length": "Group names can contain up to 30 characters.",
+    "group.edit.error.name.length": "Group names can contain up to 29 characters.",
     "group.edit.error.no.badge.base": "Choose a base for the badge.",
     "group.forum.disable.confirm": "Are you sure you want to disable the forum of this group?",
     "group.forum.enable.caption": "Enable / Disable group forum",
@@ -2668,6 +2668,12 @@
     // ------------------------------------------------------------------------
     // octane.inventory
     // ------------------------------------------------------------------------
+    "octane.infostand.position.move_down_left": "Move down-left",
+    "octane.infostand.position.move_down_right": "Move down-right",
+    "octane.infostand.position.move_up_left": "Move up-left",
+    "octane.infostand.position.move_up_right": "Move up-right",
+    "octane.infostand.position.rotate_left": "Rotate left",
+    "octane.infostand.position.rotate_right": "Rotate right",
     "octane.inventory.all_rarities": "All rarities",
     "octane.inventory.all_types": "All types",
     "octane.inventory.clear_search": "Clear search",

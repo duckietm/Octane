@@ -1,8 +1,9 @@
 import { BadgeReceivedEvent, BadgesEvent, RequestBadgesComposer, SetActivatedBadgesComposer } from '@octane/renderer';
 import { useEffect, useRef, useState } from 'react';
 import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
-import { GetConfigurationValue, SendMessageComposer, UnseenItemCategory } from '../../api';
+import { SendMessageComposer, UnseenItemCategory } from '../../api';
 import { rememberBadgeRarityFromPacket, rememberReceivedBadgeRarity } from '../../api/badges/badgeRarity';
+import { buildWornBadgePacket, getWornBadgeSlotCount } from '../../api/badges/badgeSlots';
 import { useMessageEvent } from '../events';
 import { useSharedVisibility } from '../useSharedVisibility';
 import { createTrailingSender } from './badgeWearSender';
@@ -22,7 +23,7 @@ const useInventoryBadgesState = () => {
     const { isVisible = false, activate = null, deactivate = null } = useSharedVisibility();
     const { isUnseen = null, resetCategory = null } = useInventoryUnseenTracker('isUnseen', 'resetCategory');
 
-    const maxBadgeCount = GetConfigurationValue<number>('user.badges.max.slots', 5);
+    const maxBadgeCount = getWornBadgeSlotCount();
     const isWearingBadge = (badgeCode: string) => activeBadgeCodes.some((code) => code === badgeCode);
     const canWearBadges = () => activeBadgeCodes.filter(Boolean).length < maxBadgeCount;
 
@@ -38,7 +39,7 @@ const useInventoryBadgesState = () => {
 
     const sendActiveBadges = (badges: (string | null)[]) => {
         const composer = new SetActivatedBadgesComposer();
-        for (let i = 0; i < maxBadgeCount; i++) composer.addActivatedBadge(badges[i] ?? '');
+        for (const code of buildWornBadgePacket(badges, maxBadgeCount)) composer.addActivatedBadge(code);
         SendMessageComposer(composer);
     };
 

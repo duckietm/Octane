@@ -68,6 +68,36 @@ export class WiredActionLayoutCode {
     /** Official WIRED Link actions. */
     public static SEND_LINK_MESSAGE: number = 63;
     public static SEND_LINK_DATAFRAME: number = 64;
+    /** Official Wired UI actions (wf_act_open_ui, wf_act_close_ui). */
+    public static OPEN_UI: number = 67;
+    public static CLOSE_UI: number = 68;
+    /** Official group boxes (wf_act_invite_group, wf_act_remove_group). */
+    public static INVITE_TO_GROUP: number = 65;
+    public static REMOVE_FROM_GROUP: number = 66;
+    /** Official wf_act_pet_move: the named / selected pets walk to the picked furni. */
+    public static PET_MOVE: number = 77;
+    /** Official wf_act_user_walk_to_furni (only while WIRED controls the user's camera); ours is WALK_TO_FURNI (1115). */
+    public static USER_WALK_TO_FURNI: number = 78;
+    /** Official wf_act_move_furni_towards. */
+    public static MOVE_FURNI_TOWARDS: number = 81;
+    /** Official wf_act_set_speech_visibility. */
+    public static SET_SPEECH_VISIBILITY: number = 82;
+    /** Official wf_act_give_user_effect / wf_act_give_user_effect_sandbox. */
+    public static GIVE_USER_EFFECT: number = 83;
+    public static GIVE_USER_EFFECT_SANDBOX: number = 84;
+    /** Official wf_act_play_trax_sound. */
+    public static PLAY_TRAX_SOUND: number = 85;
+    /** Official cinematic camera actions (wf_act_cine_*); the code is also the camera operation's code. */
+    public static STOP_CAMERA_CONTROL: number = 70;
+    public static CAMERA_SHAKE: number = 71;
+    public static MOVE_CAMERA: number = 72;
+    public static CAMERA_FOLLOWS_OBJECT: number = 73;
+    public static ZOOM_CAMERA: number = 74;
+    public static CAMERA_FX: number = 75;
+    public static CONTROL_USER_CAMERA: number = 76;
+    public static DARKNESS: number = 79;
+    public static CINEMATIC_SPEECH: number = 80;
+    public static CLOSE_CINEMATIC_SPEECH: number = 86;
 
     // Ours.
     public static SET_ROLLER_SPEED: number = 1088;

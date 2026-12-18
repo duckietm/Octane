@@ -1,5 +1,6 @@
 import { FC, useState } from 'react';
 import { LocalizeText, ReportState, ReportType } from '../../../api';
+import { isSendableReportMessage, REPORT_MESSAGE_MAX_LENGTH, REPORT_MESSAGE_MIN_LENGTH } from '../../../api/help/ReportMessage';
 import { Button, Flex, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useHelp } from '../../../hooks';
@@ -7,7 +8,6 @@ import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldDescribeReportView } from './HandheldHelpReportSteps';
 
 /** The fewest characters a description of a report may have. */
-const MINIMUM_MESSAGE_LENGTH = 15;
 
 export const DescribeReportView: FC<{}> = (props) => {
     const [message, setMessage] = useState('');
@@ -15,7 +15,7 @@ export const DescribeReportView: FC<{}> = (props) => {
     const isHandheld = useIsHandheld();
 
     const submitMessage = () => {
-        if (message.length < MINIMUM_MESSAGE_LENGTH) return;
+        if (!isSendableReportMessage(message)) return;
 
         setActiveReport((prevValue) => {
             const currentStep = ReportState.REPORT_SUMMARY;
@@ -35,7 +35,7 @@ export const DescribeReportView: FC<{}> = (props) => {
             <HandheldDescribeReportView
                 backDisabled={!(activeReport.reportType === ReportType.BULLY || activeReport.reportType === ReportType.EMERGENCY)}
                 message={message}
-                minimum={MINIMUM_MESSAGE_LENGTH}
+                minimum={REPORT_MESSAGE_MIN_LENGTH}
                 onBack={back}
                 onMessage={setMessage}
                 onSubmit={submitMessage}
@@ -51,7 +51,8 @@ export const DescribeReportView: FC<{}> = (props) => {
                     <Text>{LocalizeText('help.cfh.input.text')}</Text>
                 </div>
                 <textarea
-                    className="min-h-[calc(1.5em+ .5rem+2px)] px-[.5rem] py-[.25rem]  rounded-[.2rem] h-full"
+                    className="min-h-[calc(1.5em+ .5rem+2px)] px-2 py-1  rounded-[.2rem] h-full"
+                    maxLength={REPORT_MESSAGE_MAX_LENGTH}
                     value={message}
                     onChange={(event) => setMessage(event.target.value)}
                 />
@@ -63,7 +64,7 @@ export const DescribeReportView: FC<{}> = (props) => {
                     >
                         {LocalizeText('generic.back')}
                     </Button>
-                    <Button disabled={message.length < MINIMUM_MESSAGE_LENGTH} onClick={submitMessage}>
+                    <Button disabled={!isSendableReportMessage(message)} onClick={submitMessage}>
                         {LocalizeText('help.emergency.main.submit.button')}
                     </Button>
                 </Flex>

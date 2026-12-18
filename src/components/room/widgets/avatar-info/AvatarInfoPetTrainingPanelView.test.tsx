@@ -3,11 +3,15 @@ import { type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AvatarInfoPetTrainingPanelView } from './AvatarInfoPetTrainingPanelView';
 
-const mocks = vi.hoisted(() => ({ handler: null as ((event: unknown) => void) | null, sendChatMessage: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+    handler: null as ((event: unknown) => void) | null,
+    removed: null as ((event: unknown) => void) | null,
+    sendChatMessage: vi.fn()
+}));
 
-vi.mock('@octane/renderer', () => ({ PetTrainingPanelMessageEvent: class {} }));
+vi.mock('@octane/renderer', () => ({ PetTrainingPanelMessageEvent: class {}, RoomObjectCategory: { UNIT: 20, FLOOR: 30 } }));
 
-vi.mock('../../../../api', () => ({ LocalizeText: (key: string) => key }));
+vi.mock('../../../../api', () => ({ LocalizeText: (key: string) => key, RoomWidgetUpdateRoomObjectEvent: { USER_REMOVED: 'user-removed' } }));
 
 vi.mock('../../../../common', () => ({ LayoutPetImageView: () => <div data-testid="pet-image" /> }));
 
@@ -33,14 +37,29 @@ vi.mock('../../../../hooks', () => ({
         mocks.handler = handler;
     },
     useRoom: () => ({
-        roomSession: { userDataManager: { getPetData: () => ({ name: 'Rex', figure: '0 0 ffffff' }) }, sendChatMessage: mocks.sendChatMessage }
+        roomSession: { userDataManager: { getPetData: () => ({ name: 'Rex', figure: '0 0 ffffff', roomIndex: 8 }) }, sendChatMessage: mocks.sendChatMessage }
     }),
-    useSessionInfo: () => ({ chatStyleId: 0 })
+    useSessionInfo: () => ({ chatStyleId: 0 }),
+    useUiEvent: (_type: unknown, handler: (event: unknown) => void) => {
+        mocks.removed = handler;
+    }
 }));
 
 const open = (commands: number[], enabledCommands: number[]) => act(() => mocks.handler?.({ getParser: () => ({ petId: 5, commands, enabledCommands }) }));
 
 describe('AvatarInfoPetTrainingPanelView', () => {
+    it('closes when its pet leaves the room, and not for another unit', () => {
+        render(<AvatarInfoPetTrainingPanelView />);
+        open([0, 1], [0, 1]);
+
+        act(() => mocks.removed?.({ id: 9, category: 20 }));
+        act(() => mocks.removed?.({ id: 8, category: 30 }));
+        expect(screen.queryByRole('dialog')).not.toBeNull();
+
+        act(() => mocks.removed?.({ id: 8, category: 20 }));
+        expect(screen.queryByRole('dialog')).toBeNull();
+    });
+
     beforeEach(() => vi.useFakeTimers());
     afterEach(() => {
         cleanup();

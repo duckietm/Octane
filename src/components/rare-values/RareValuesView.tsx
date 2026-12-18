@@ -137,7 +137,7 @@ export const RareValuesView: FC<{}> = () => {
 
     return (
         <NativeTextTree>
-            <OctaneCard className="octane-rare-values-window w-[460px] h-[520px]" uniqueKey="rare-values">
+            <OctaneCard className="octane-rare-values-window w-115 h-130" uniqueKey="rare-values">
                 <OctaneCard.Header headerText={LocalizeText('rarevalues.title')} onCloseClick={() => setIsVisible(false)} />
                 <OctaneCard.Content>
                     <Column gap={2} className="h-full p-2">

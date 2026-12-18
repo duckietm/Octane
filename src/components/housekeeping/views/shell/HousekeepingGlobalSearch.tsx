@@ -146,7 +146,7 @@ export const HousekeepingGlobalSearch: FC<HousekeepingGlobalSearchProps> = ({ on
                     </div>
                     <Autocomplete.Portal container={listHostRef}>
                         <Autocomplete.Positioner align="start" anchor={boxRef} className="z-40" sideOffset={4}>
-                            <Autocomplete.Popup className="octane-hk-popover w-[260px] overflow-hidden rounded border border-zinc-200 bg-white shadow-lg">
+                            <Autocomplete.Popup className="octane-hk-popover w-65 overflow-hidden rounded border border-zinc-200 bg-white shadow-lg">
                                 {parsed.kind === 'empty' && rows.length > 0 && (
                                     <div className="border-b border-zinc-100 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-zinc-400">
                                         {LocalizeText('housekeeping.user.recent')}
@@ -176,7 +176,7 @@ export const HousekeepingGlobalSearch: FC<HousekeepingGlobalSearchProps> = ({ on
                                                 {row.online !== undefined && (
                                                     <FaCircle className={row.online ? 'text-emerald-500' : 'text-zinc-300'} size={6} />
                                                 )}
-                                                {row.hint && <span className="max-w-[80px] shrink-0 truncate text-[10px] text-zinc-500">{row.hint}</span>}
+                                                {row.hint && <span className="max-w-20 shrink-0 truncate text-[10px] text-zinc-500">{row.hint}</span>}
                                             </Autocomplete.Item>
                                         );
                                     }}

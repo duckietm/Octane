@@ -1294,3 +1294,642 @@
         color: #777777 !important;
     }
 }
+
+/* Group invitations (AIR GroupInvitationView, GroupInvitationSettingsView, GroupInviteFriendsView). */
+.octane-group-invitation {
+    width: 448px;
+}
+
+.octane-group-invite-friends {
+    width: 380px;
+    height: 431px;
+}
+
+.octane-group-invitation-settings {
+    width: 300px;
+}
+
+/* form-select-sm keeps 2rem at the right for a native select's background arrow; the Base UI trigger draws its arrow
+   inside the padding, so that space left it floating in the middle. */
+.octane-group-invitation-settings .octane-select-trigger.form-select-sm {
+    padding: 2px 6px !important;
+}
+
+.octane-group-invitation__content,
+.octane-group-invite-friends__content,
+.octane-group-invitation-settings__content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px !important;
+    background: #eeeee7 !important;
+}
+
+.octane-group-invitation__badge,
+.octane-group-invitations__badge {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+}
+
+/* The popup: a tinted panel (badge tile, question, name), Accept / Reject left and Decide later right, then a rule
+   and the "don't show again" row with its scope at the right. */
+.octane-group-invitation .octane-group-invitation__content {
+    gap: 10px;
+    padding: 10px 12px 12px !important;
+}
+
+.octane-group-invitation__panel {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: #d4e2ea;
+}
+
+.octane-group-invitation__badge {
+    width: 60px;
+    height: 60px;
+    border-radius: 6px;
+    background: #ffffff;
+}
+
+.octane-group-invitation__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.octane-group-invitation__question {
+    color: #3d4d55;
+    font-size: 13px;
+}
+
+.octane-group-invitation__name {
+    overflow: hidden;
+    color: #22323a;
+    font-size: 15px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.octane-group-invitation__inviter {
+    color: #66757c;
+    font-size: 11px;
+}
+
+.octane-group-invitation__error {
+    color: #a81a12 !important;
+}
+
+.octane-group-invitation__actions {
+    display: flex;
+    gap: 6px;
+}
+
+.octane-groups-window.octane-group-invitation button.octane-group-invitation__button {
+    min-width: 100px;
+    min-height: 30px;
+    font-size: 12px;
+}
+
+.octane-groups-window.octane-group-invitation button.octane-group-invitation__button.is-later {
+    margin-left: auto;
+}
+
+.octane-groups-window.octane-group-invitation button.octane-group-invitation__button.is-accept {
+    border-image-source: var(--habbo-skin-shiny-green) !important;
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+.octane-groups-window.octane-group-invitation button.octane-group-invitation__button.is-accept:hover {
+    border-image-source: var(--habbo-skin-shiny-green-hover) !important;
+}
+
+.octane-groups-window.octane-group-invitation button.octane-group-invitation__button.is-accept:active {
+    border-image-source: var(--habbo-skin-shiny-green-pressed) !important;
+}
+
+.octane-groups-window.octane-group-invitation button.octane-group-invitation__button.is-accept:disabled {
+    border-image-source: var(--habbo-skin-shiny-green-disabled) !important;
+}
+
+.octane-group-invitation__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #d6d6cd;
+}
+
+.octane-group-invitation__suppress {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #4c4d45;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.octane-group-invitation__scope {
+    width: 136px;
+}
+
+.octane-group-invitations__list {
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+.octane-group-invitations__row {
+    padding: 4px;
+    border-bottom: 1px solid #cccccc;
+}
+
+.octane-group-members-invite {
+    align-self: flex-start;
+    margin: 0 8px;
+}
+
+/* Groups overview (AIR groups_overview, GroupsView / GroupRowView): 706 x 636 frame, the list header across the top, the
+   navigation at the left and the search, the rows and the paging (498 px) at the right. The right column takes what the
+   frame leaves (minmax), so the content never grows wider than the card and no scrollbar appears; the navigation is a
+   little wider than AIR's 170 px because the translated list names are longer. */
+.octane-groups-overview {
+    width: 728px;
+}
+
+.octane-groups-overview .octane-groups-overview__content {
+    display: grid;
+    grid-template-columns: 184px minmax(0, 1fr);
+    grid-template-rows: 85px 495px;
+    column-gap: 12px;
+    row-gap: 12px;
+    padding: 0 13px 12px 13px !important;
+    overflow: hidden !important;
+    background: #eeeee7 !important;
+}
+
+.octane-groups-overview__header {
+    grid-column: 1 / -1;
+    margin: 0 -13px;
+    background: #235061;
+}
+
+.octane-groups-window {
+    /* The banner's faint group icons (cup, plus, trophy, heart, cube, peace), drawn once as an SVG tile. */
+    --octane-groups-banner-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='85' viewBox='0 0 240 85' fill='none' stroke='%23ffffff' stroke-opacity='0.13' stroke-width='2'%3E%3Cpath d='M14 10h28l6 10-20 34L8 20z M8 20h40'/%3E%3Ccircle cx='78' cy='58' r='14'/%3E%3Cpath d='M71 58h14M78 51v14'/%3E%3Cpath d='M108 12h22v20a11 11 0 0 1-22 0z M114 52h10M119 43v9'/%3E%3Cpath d='M156 62c-8-6-12-10-12-15a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 5-4 9-12 15z'/%3E%3Cpath d='M184 14l14 8v16l-14 8-14-8V22z M170 22l14 8 14-8M184 30v16'/%3E%3Ccircle cx='222' cy='60' r='12'/%3E%3Cpath d='M222 48v24M222 60l-9 9M222 60l9 9'/%3E%3C/svg%3E");
+}
+
+.octane-groups-overview__header-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 100%;
+    padding: 0 36px;
+    background: var(--octane-groups-banner-art) center / 240px 85px repeat-x, #235061;
+    /* The card colours every span with --octane-card-text (dark), which beats inherited white: set the variable. */
+    --octane-card-text: #ffffff;
+    color: #ffffff;
+    text-align: center;
+}
+
+.octane-groups-overview__section-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 21px;
+}
+
+.octane-groups-overview__header-inner .octane-groups-overview__section-description {
+    color: #eaf4f5;
+    font-size: 12px;
+    line-height: 17px;
+}
+
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__settings,
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__settings:hover,
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__settings:active {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    min-height: 25px;
+    height: 25px;
+    padding: 0;
+    overflow: visible;
+    border: 0 !important;
+    border-image-source: none !important;
+    background: transparent !important;
+    cursor: pointer;
+}
+
+.octane-groups-overview__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 8px;
+    border: 1px solid #c3c5ba;
+    border-radius: 6px;
+    background: #e3e4dd;
+}
+
+.octane-groups-overview__nav-heading {
+    padding: 0 3px 4px;
+    color: #55564c;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.octane-groups-overview__nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.octane-groups-overview__nav-rule {
+    height: 1px;
+    margin: 5px 2px 10px;
+    background: #c3c5ba;
+}
+
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__nav-item,
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__nav-item:active {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    min-height: 39px;
+    padding: 4px 7px;
+    border: 1px solid #c3c5ba !important;
+    border-image-source: none !important;
+    border-radius: 6px !important;
+    background: #f6f6f0 !important;
+    color: #45463e !important;
+    font-size: 12px;
+    font-weight: 400;
+    text-align: left;
+    cursor: pointer;
+}
+
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__nav-item:hover {
+    border-image-source: none !important;
+    background: #dce9ed !important;
+}
+
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__nav-item.is-active {
+    background: #377f99 !important;
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__nav-item.is-create {
+    margin-top: auto;
+}
+
+.octane-groups-overview__nav-icon-box {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+}
+
+.octane-groups-overview__nav-icon {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.6;
+}
+
+.octane-groups-overview__nav-label {
+    flex: 1 1 0;
+    min-width: 0;
+    line-height: 14px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.octane-groups-overview__count {
+    flex: none;
+    min-width: 21px;
+    height: 20px;
+    padding: 0 4px;
+    border-radius: 6px;
+    background: #c44a32;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+}
+
+.octane-groups-overview__main {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-height: 0;
+}
+
+.octane-groups-overview__toolbar {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    height: 29px;
+}
+
+.octane-groups-overview__search {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: 7px;
+    padding: 0 8px;
+    border: 1px solid #9c9c94;
+    border-radius: 6px;
+    background: #ffffff;
+}
+
+.octane-groups-overview__search-icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: #77776f;
+    stroke-linecap: round;
+    stroke-width: 1.6;
+}
+
+.octane-groups-window.octane-groups-overview input.octane-groups-overview__search-input {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 20px;
+    padding: 0;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none;
+    outline: none;
+}
+
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__reject-all {
+    flex: none;
+    width: auto;
+    min-width: 98px;
+    padding: 0 12px;
+    white-space: nowrap;
+}
+
+.octane-groups-overview__list-box {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    padding: 7px;
+    overflow-y: auto;
+    border: 1px solid #c3c5ba;
+    border-radius: 6px;
+    background: #d6d7ce;
+}
+
+.octane-groups-overview__list-box[aria-busy='true'] .octane-groups-overview__list {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.octane-groups-overview__list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.octane-groups-overview__status {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    left: 10px;
+    color: #64665a;
+    font-size: 12px;
+    text-align: center;
+    transform: translateY(-50%);
+}
+
+.octane-groups-overview__row {
+    display: flex;
+    flex-direction: column;
+    min-height: 123px;
+    padding: 6px 8px 5px;
+    border: 1px solid #c3c5ba;
+    border-radius: 6px;
+    background: #ffffff;
+}
+
+.octane-groups-overview__row-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__badge,
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__badge:hover,
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__badge:active {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border: 1px solid #c3c5ba !important;
+    border-image-source: none !important;
+    border-radius: 4px !important;
+    background: #efefe7 !important;
+    cursor: pointer;
+}
+
+.octane-groups-overview__heading {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__name,
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__name:hover,
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__name:active {
+    min-height: 0;
+    padding: 0;
+    border: 0 !important;
+    border-image-source: none !important;
+    background: transparent !important;
+    color: #24251f !important;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+
+.octane-groups-overview__members {
+    color: #696a60;
+    font-size: 12px;
+}
+
+.octane-groups-overview__role {
+    flex: none;
+    width: 112px;
+    margin-top: 2px;
+    padding: 1px 4px;
+    border-radius: 6px;
+    background: #e3eddb;
+    color: #46565b;
+    font-size: 12px;
+    text-align: center;
+}
+
+.octane-groups-overview__role[data-role='admin'] {
+    background: #e2ecf8;
+}
+
+.octane-groups-overview__role[data-role='owner'] {
+    background: #fff2cc;
+}
+
+.octane-groups-overview__role[data-role='invited'] {
+    background: #ffedd3;
+}
+
+.octane-groups-overview__description {
+    flex: 1 1 auto;
+    max-height: 71px;
+    margin: 6px 6px 0;
+    overflow: hidden;
+    color: #51524a;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.octane-groups-overview__row-foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 29px;
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px solid #dedfd7;
+}
+
+.octane-groups-overview__answers {
+    display: flex;
+    gap: 6px;
+}
+
+/* AIR's accept (0x478c27) and reject all (0xd94036) are the coloured shiny buttons with white text. */
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__accept,
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__reject-all {
+    color: #ffffff !important;
+}
+
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__accept {
+    border-image-source: var(--habbo-skin-shiny-green) !important;
+}
+
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__accept:hover {
+    border-image-source: var(--habbo-skin-shiny-green-hover) !important;
+}
+
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__accept:active {
+    border-image-source: var(--habbo-skin-shiny-green-pressed) !important;
+}
+
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__accept:disabled {
+    border-image-source: var(--habbo-skin-shiny-green-disabled) !important;
+}
+
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__reject-all {
+    border-image-source: var(--habbo-skin-shiny-red) !important;
+}
+
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__reject-all:hover {
+    border-image-source: var(--habbo-skin-shiny-red-hover) !important;
+}
+
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__reject-all:active {
+    border-image-source: var(--habbo-skin-shiny-red-pressed) !important;
+}
+
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__reject-all:disabled {
+    border-image-source: var(--habbo-skin-shiny-red-disabled) !important;
+}
+
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__home-room,
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__home-room:hover,
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__home-room:active {
+    min-height: 0;
+    padding: 0;
+    border: 0 !important;
+    border-image-source: none !important;
+    background: transparent !important;
+    color: #267b91 !important;
+    font-size: 12px;
+    font-weight: 400;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.octane-groups-overview__metadata {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    color: #4d7545;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.octane-groups-overview__metadata.is-invitation {
+    color: #626457;
+    font-size: 11px;
+}
+
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__details {
+    flex: none;
+    width: 116px;
+    margin-left: auto;
+}
+
+.octane-groups-overview__paging {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 7px;
+    height: 29px;
+}
+
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__page-button {
+    flex: none;
+    width: 91px;
+}
+
+.octane-groups-overview__page-text {
+    flex: 1 1 0;
+    color: #626457;
+    font-size: 12px;
+    text-align: center;
+}

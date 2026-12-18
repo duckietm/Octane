@@ -18,6 +18,7 @@ vi.mock('@octane/renderer', () => ({
 
 vi.mock('../../../../api', () => ({
     GetBotSkillWindowPosition: () => ({ x: 0, y: 0 }),
+    GetPetNameMaxLength: () => 15,
     GetRoomObjectBounds: () => null,
     GetRoomSession: () => null,
     LocalizeText: (key: string) => key,

@@ -38,7 +38,7 @@ export const HousekeepingDangerConfirmView: FC = () => {
                 className="absolute inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
                 onClose={close}
             >
-                <div className="octane-hk-popover flex w-[360px] max-w-full flex-col gap-2 rounded-lg border border-rose-300 p-3 text-black">
+                <div className="octane-hk-popover flex w-90 max-w-full flex-col gap-2 rounded-lg border border-rose-300 p-3 text-black">
                     <div className="flex items-center gap-2 text-sm font-bold text-rose-700">
                         <FaExclamationTriangle size={14} />
                         {LocalizeText('housekeeping.danger.title')}

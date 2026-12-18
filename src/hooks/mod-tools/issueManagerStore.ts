@@ -253,6 +253,7 @@ export const onIssueInfo = (issue: IssueMessageData, context: IssueManagerContex
 
     if (issue.state === ISSUE_STATE_CLOSED) {
         state.issues.delete(issue.issueId);
+        forgetPendingPicks([issue.issueId]);
         touch();
 
         return;
@@ -279,10 +280,13 @@ export const onIssueInfo = (issue: IssueMessageData, context: IssueManagerContex
     }
 
     // an issue the moderator picked is answered with its picked state: its handler opens (or goes away when another moderator got it)
-    if (state.pendingPick.includes(issue.issueId)) {
+    if (state.pendingPick.includes(issue.issueId) && issue.state !== ISSUE_STATE_OPEN) {
         context.openHandler(bundle.id);
 
         if (context.userId !== issue.pickerUserId && issue.state === ISSUE_STATE_PICKED) context.closeHandler(bundle.id);
+
+        // Answered: kept in the list, the open state a release brings reopened the handler of a ticket nobody holds.
+        forgetPendingPicks([issue.issueId]);
     }
 
     // an open issue that belongs to a bundle the moderator holds is picked along with it, unless it was released on purpose
@@ -300,6 +304,15 @@ export const onIssueInfo = (issue: IssueMessageData, context: IssueManagerContex
 
     context.refreshHandler(bundle.id);
     touch();
+};
+
+/** The picks of these issues are answered (or failed): their next answers no longer open the handler. */
+export const forgetPendingPicks = (issueIds: number[]): void => {
+    const state = useIssueManagerStore.getState();
+
+    if (!issueIds.some((issueId) => state.pendingPick.includes(issueId))) return;
+
+    useIssueManagerStore.setState({ pendingPick: state.pendingPick.filter((issueId) => !issueIds.includes(issueId)) });
 };
 
 /** Classic GI `_r60fabbb8ef52a0`: an issue is gone. */

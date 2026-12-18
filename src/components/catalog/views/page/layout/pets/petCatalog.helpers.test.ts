@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { useHotelSettingsStore } from '../../../../../../state/hotelSettingsStore';
 import {
     buildNewPetPaletteChoices,
     buildPalettelessPetChoices,
@@ -25,9 +26,12 @@ describe('pet catalog rules', () => {
         expect(isLegacyPetType(8)).toBe(false);
     });
 
-    it('uses the correct name length for each pet editor', () => {
-        expect(getPetNameMaxLength(7)).toBe(15);
-        expect(getPetNameMaxLength(8)).toBe(16);
+    it("uses the server's pet name length for every pet type", () => {
+        expect(getPetNameMaxLength()).toBe(15);
+
+        useHotelSettingsStore.setState({ settings: { petNameMaxLength: 20 } as never });
+        expect(getPetNameMaxLength()).toBe(20);
+        useHotelSettingsStore.setState({ settings: null });
     });
 
     it('keeps only sellable palettes belonging to the selected pet type', () => {

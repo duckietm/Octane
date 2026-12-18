@@ -9,6 +9,7 @@ import { WiredConditionActorIsWearingEffectView } from './WiredConditionActorIsW
 import { WiredConditionCheckArrayView } from './WiredConditionCheckArrayView';
 import { WiredConditionChestHasItemsView } from './WiredConditionChestHasItemsView';
 import { WiredConditionChestHasItemTypeView } from './WiredConditionChestHasItemTypeView';
+import { WiredConditionCinematicCameraControlledView } from './WiredConditionCinematicCameraControlledView';
 import { WiredConditionCounterTimeMatchesView } from './WiredConditionCounterTimeMatchesView';
 import { WiredConditionDateRangeView } from './WiredConditionDateRangeView';
 import { WiredConditionFurniHasAvatarOnView } from './WiredConditionFurniHasAvatarOnView';
@@ -30,8 +31,10 @@ import { WiredConditionTimeElapsedLessView } from './WiredConditionTimeElapsedLe
 import { WiredConditionTimeElapsedMoreView } from './WiredConditionTimeElapsedMoreView';
 import { WiredConditionTriggererMatchView } from './WiredConditionTriggererMatchView';
 import { WiredConditionTriggerFurniAdjacentStateView } from './WiredConditionTriggerFurniAdjacentStateView';
+import { WiredConditionUIIsOpenView } from './WiredConditionUIIsOpenView';
 import { WiredConditionUserCooldownView } from './WiredConditionUserCooldownView';
 import { WiredConditionUserCountInRoomView } from './WiredConditionUserCountInRoomView';
+import { WiredConditionUserHasEffectView } from './WiredConditionUserHasEffectView';
 import { WiredConditionUserHighscorePointsView } from './WiredConditionUserHighscorePointsView';
 import { WiredConditionUserLevelView } from './WiredConditionUserLevelView';
 import { WiredConditionUserOnceView } from './WiredConditionUserOnceView';
@@ -174,6 +177,15 @@ export const WiredConditionLayoutView = (code: number) => {
             return <WiredConditionUserOnceView daily={true} />;
         case WiredConditionlayout.USER_HIGHSCORE_POINTS:
             return <WiredConditionUserHighscorePointsView />;
+        case WiredConditionlayout.UI_IS_OPEN:
+        case WiredConditionlayout.UI_NOT_OPEN:
+            return <WiredConditionUIIsOpenView />;
+        case WiredConditionlayout.USER_HAS_EFFECT:
+        case WiredConditionlayout.NOT_USER_HAS_EFFECT:
+            return <WiredConditionUserHasEffectView />;
+        case WiredConditionlayout.CAMERA_IS_CONTROLLED:
+        case WiredConditionlayout.NOT_CAMERA_IS_CONTROLLED:
+            return <WiredConditionCinematicCameraControlledView />;
     }
 
     return null;

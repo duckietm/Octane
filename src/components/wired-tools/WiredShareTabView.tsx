@@ -214,7 +214,7 @@ export const WiredShareTabView: FC<{}> = () => {
 
     return (
         <NativeTextTree>
-            <div className="p-3 min-h-[360px] flex flex-col gap-3">
+            <div className="p-3 min-h-90 flex flex-col gap-3">
                 <div className="rounded bg-[#dfddd7] p-3 flex flex-col gap-2">
                     <Text bold small>
                         {localizeWithFallback('wiredmenu.share.export.title', 'Share wired:')}
@@ -251,7 +251,7 @@ export const WiredShareTabView: FC<{}> = () => {
                             <textarea
                                 readOnly
                                 aria-label={localizeWithFallback('octane.wired_tools.wired_code', 'Wired code')}
-                                className="w-full h-[60px] rounded border border-[#9d998e] bg-[#f4f0e8] p-1 text-[10px] font-mono break-all"
+                                className="w-full h-15 rounded border border-[#9d998e] bg-[#f4f0e8] p-1 text-[10px] font-mono break-all"
                                 value={exportCode}
                                 onFocus={(event) => event.target.select()}
                             />
@@ -270,7 +270,7 @@ export const WiredShareTabView: FC<{}> = () => {
                     </Text>
                     <textarea
                         aria-label={localizeWithFallback('octane.wired_tools.wired_code_to_import', 'Wired code to import')}
-                        className="w-full h-[60px] rounded border border-[#9d998e] bg-[#f4f0e8] p-1 text-[10px] font-mono break-all"
+                        className="w-full h-15 rounded border border-[#9d998e] bg-[#f4f0e8] p-1 text-[10px] font-mono break-all"
                         maxLength={WIRED_SHARE_MAX_CODE_LENGTH * 2}
                         placeholder={localizeWithFallback('wiredmenu.share.import.paste', 'Paste the wired code here')}
                         value={importCode}
@@ -354,7 +354,7 @@ export const WiredShareTabView: FC<{}> = () => {
                                           counts
                                       )}
                             </Text>
-                            <div className="max-h-[160px] overflow-y-auto rounded border border-[#9d998e] bg-[#f4f0e8]">
+                            <div className="max-h-40 overflow-y-auto rounded border border-[#9d998e] bg-[#f4f0e8]">
                                 <table className="w-full text-[12px]">
                                     <thead>
                                         <tr className="text-left">

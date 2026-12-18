@@ -36,6 +36,7 @@ import {
     SendMessageComposer,
     sanitizeAvatarFigure
 } from '../../api';
+import { getWardrobeSlotCount } from '../../api/avatar/wardrobeSlots';
 import { useMessageEvent } from '../events';
 import { useFigureData } from './useFigureData';
 
@@ -334,7 +335,7 @@ const useAvatarEditorState = () => {
 
         let i = 0;
 
-        while (i < GetConfigurationValue<number>('avatar.wardrobe.max.slots', 10)) {
+        while (i < getWardrobeSlotCount()) {
             savedFigures.push([null, null]);
 
             i++;
@@ -464,7 +465,7 @@ const useAvatarEditorState = () => {
     useEffect(() => {
         if (!isVisible || savedFigures) return;
 
-        setSavedFigures(new Array(GetConfigurationValue<number>('avatar.wardrobe.max.slots', 10)));
+        setSavedFigures(new Array(getWardrobeSlotCount()));
         SendMessageComposer(new GetWardrobeMessageComposer());
     }, [isVisible, savedFigures]);
 

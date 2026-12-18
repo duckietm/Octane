@@ -1,8 +1,10 @@
+import { RoomObjectCategory } from '@octane/renderer';
 import { FC, useEffect } from 'react';
 import { localizeWithFallback, NotificationAlertType } from '../../../../api';
 import { WIRED_LINK_FALLBACKS } from '../../../../api/wired/WiredLink';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useNotificationActions } from '../../../../hooks';
+import { useFurniWindowLifetime } from '../../../../hooks/rooms/widgets/furniture/useFurniWindowLifetime';
 import { useWiredLinkEvents, useWiredLinkStore } from '../../../../hooks/rooms/widgets/useWiredLinkState';
 import { WiredLinkConnectionsView } from './WiredLinkConnectionsView';
 import { WiredLinkView } from './WiredLinkView';
@@ -17,7 +19,12 @@ export const WiredLinkWidgetView: FC<{}> = () => {
     const isOpen = useWiredLinkStore((state) => state.isOpen);
     const hasConnections = useWiredLinkStore((state) => state.connections !== null);
     const showReceiveLocalInfo = useWiredLinkStore((state) => state.showReceiveLocalInfo);
+    const furniId = useWiredLinkStore((state) => (state.isOpen ? state.furniId : -1));
+    const closeWiredLink = useWiredLinkStore((state) => state.closeWiredLink);
     const { simpleAlert } = useNotificationActions();
+
+    // Saves and Manage went to a Link that was picked up.
+    useFurniWindowLifetime(furniId, RoomObjectCategory.FLOOR, closeWiredLink);
 
     // AIR WiredLinkView.showReceiveLocalInfo: receiving locally without a network is explained once.
     useEffect(() => {

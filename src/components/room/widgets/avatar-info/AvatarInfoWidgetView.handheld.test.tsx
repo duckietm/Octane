@@ -1,9 +1,18 @@
 /* @vitest-environment jsdom */
 
-import { RoomObjectCategory } from '@octane/renderer';
+import { RoomObjectCategory, WiredContextMenuClickComposer } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { AvatarInfoFurni, AvatarInfoPet, AvatarInfoRentableBot, AvatarInfoUser, IAvatarInfo } from '../../../../api';
+import {
+    AvatarInfoFurni,
+    AvatarInfoPet,
+    AvatarInfoRentableBot,
+    AvatarInfoUser,
+    IAvatarInfo,
+    RoomWidgetUpdateRentableBotTextSkillEvent,
+    RoomWidgetUpdateRoomObjectEvent
+} from '../../../../api';
+import { useWiredContextMenuStore } from '../../../../hooks/rooms/widgets/wiredContextMenuStore';
 import { useHandheldStore } from '../../../../state/handheldStore';
 import { AvatarInfoWidgetView } from './AvatarInfoWidgetView';
 
@@ -89,6 +98,7 @@ const localize = (key: string, parameters: string[] = [], values: string[] = [])
 };
 
 const mocks = vi.hoisted(() => ({
+    uiHandlers: new Map<unknown, Map<string, (event: unknown) => void>>(),
     avatarInfo: null as unknown,
     handheld: true,
     canRequestFriend: true,
@@ -125,7 +135,10 @@ const mocks = vi.hoisted(() => ({
         sendChatMessage: vi.fn(),
         requestPetCommands: vi.fn(),
         pickupPet: vi.fn(),
-        userDataManager: { getPetData: (id: number) => (id === 5 && mocks.petInRoom ? { name: 'Rex', figure: '0 3 ffffff', roomIndex: 9 } : null) }
+        userDataManager: {
+            getPetData: (id: number) => (id === 5 && mocks.petInRoom ? { name: 'Rex', figure: '0 3 ffffff', roomIndex: 9 } : null),
+            getUserDataByIndex: (index: number) => (index === 5 ? { name: 'Marlowe', type: 'mock:RoomObjectType:USER', webID: 42, roomIndex: 5 } : null)
+        }
     }
 }));
 
@@ -264,10 +277,10 @@ vi.mock('../../../../common', async (importOriginal) => {
     };
 });
 
+vi.mock('./AvatarInfoRentableBotTextSkillView', () => ({ AvatarInfoRentableBotTextSkillView: () => <div data-testid="bot-skill-window" /> }));
+
 vi.mock('./infostand/InfoStandBadgeSlotView', () => ({
-    InfoStandBadgeSlotView: ({ badgeCode }: { badgeCode?: string }) => (
-        <div className="relative h-[42px] w-[42px]">{badgeCode && <i className="ph-badge" />}</div>
-    )
+    InfoStandBadgeSlotView: ({ badgeCode }: { badgeCode?: string }) => <div className="relative h-10.5 w-10.5">{badgeCode && <i className="ph-badge" />}</div>
 }));
 
 vi.mock('../../../../hooks', () => ({
@@ -320,7 +333,15 @@ vi.mock('../../../../hooks', () => ({
     useBackgroundTone: () => null,
     useInventoryBadges: () => ({ badgeCodes: [], activeBadgeCodes: [], requestBadges: vi.fn() }),
     useOctaneEvent: vi.fn(),
-    useUiEvent: vi.fn(),
+    useUiEvent: (type: unknown, handler: (event: unknown) => void) => {
+        // Keyed by the registering hook's source, so a child's handler for the same event does not replace the parent's.
+        const owner = new Error().stack?.split('\n')[2] ?? '';
+
+        for (const one of Array.isArray(type) ? type : [type]) {
+            if (!mocks.uiHandlers.has(one)) mocks.uiHandlers.set(one, new Map());
+            mocks.uiHandlers.get(one)?.set(owner, handler);
+        }
+    },
     useMessageEvent: (type: unknown, handler: (event: unknown) => void) => mocks.messageHandlers.set(type, handler)
 }));
 
@@ -434,6 +455,8 @@ beforeEach(() => {
     mocks.showInspect = false;
     mocks.staff = false;
     mocks.messageHandlers.clear();
+    mocks.uiHandlers.clear();
+    useWiredContextMenuStore.getState().reset();
     setOrientation('portrait');
 });
 
@@ -442,6 +465,39 @@ afterEach(() => {
     view = null;
     vi.clearAllMocks();
     act(() => useHandheldStore.setState({ layout: { active: false, orientation: 'landscape' } }));
+});
+
+const fireUi = (type: string, event: unknown) => {
+    for (const handler of mocks.uiHandlers.get(type)?.values() ?? []) handler(event);
+};
+
+describe('bot and pet windows', () => {
+    it('close when their bot leaves the room', () => {
+        select(null);
+
+        act(() =>
+            fireUi(
+                RoomWidgetUpdateRentableBotTextSkillEvent.UPDATE_TEXT_SKILL,
+                new RoomWidgetUpdateRentableBotTextSkillEvent(4, RoomObjectCategory.UNIT, 77, 5, 'Bob')
+            )
+        );
+        expect(screen.queryByTestId('bot-skill-window')).not.toBeNull();
+
+        const removed = (id: number, category: number) =>
+            act(() =>
+                fireUi(
+                    RoomWidgetUpdateRoomObjectEvent.USER_REMOVED,
+                    new RoomWidgetUpdateRoomObjectEvent(RoomWidgetUpdateRoomObjectEvent.USER_REMOVED, id, category, 1)
+                )
+            );
+
+        removed(5, RoomObjectCategory.UNIT);
+        removed(4, RoomObjectCategory.FLOOR);
+        expect(screen.queryByTestId('bot-skill-window')).not.toBeNull();
+
+        removed(4, RoomObjectCategory.UNIT);
+        expect(screen.queryByTestId('bot-skill-window')).toBeNull();
+    });
 });
 
 describe('phone drawer: furni', () => {
@@ -778,5 +834,102 @@ describe('desktop', () => {
                 .map((button) => button.textContent)
                 .filter((text) => !/^\d+$/.test(text))
         ).toEqual(['Buy', 'Move', 'Rotate', 'Pick up', 'Use']);
+    });
+});
+
+describe('WIRED context menus', () => {
+    const ITEMS = [
+        { id: 7, text: 'Wave hello', enabled: true },
+        { id: 8, text: 'Locked door', enabled: false }
+    ];
+
+    const sentClicks = () =>
+        mocks.sendMessageComposer.mock.calls
+            .map(([composer]) => composer)
+            .filter((composer) => composer instanceof WiredContextMenuClickComposer)
+            .map((composer) => composer.getMessageArray());
+
+    const receiveUnitMenu = (openMenu: boolean, items = ITEMS) =>
+        act(() => {
+            useWiredContextMenuStore.getState().selectUnit(5);
+            useWiredContextMenuStore.getState().receiveUnitMenu(5, openMenu, items);
+        });
+
+    it('keeps the normal menu while the unit has no WIRED items', () => {
+        select(peer());
+        receiveUnitMenu(true, []);
+
+        expect(actionNames()).toEqual(['Profile', 'Add friend', 'Trade', 'Whisper', 'Respect (3)', 'Ignore', 'Report']);
+    });
+
+    it('replaces the player menu on a phone, clicks an enabled row once and goes back to the normal menu', () => {
+        select(peer());
+        receiveUnitMenu(true);
+
+        expect(actionNames()).toEqual(['Profile', 'Wave hello', 'Locked door', 'Back to the normal menu']);
+        expect(within(drawer()).getByRole('button', { name: 'Locked door' })).toHaveAttribute('aria-disabled', 'true');
+
+        tap('Locked door');
+        expect(sentClicks()).toEqual([]);
+
+        tap('Back to the normal menu');
+        expect(sentClicks()).toEqual([]);
+        expect(actionNames()).toEqual(['Profile', 'Add friend', 'Trade', 'Whisper', 'Respect (3)', 'Ignore', 'Report']);
+
+        receiveUnitMenu(true);
+        tap('Wave hello');
+
+        expect(sentClicks()).toEqual([[true, 5, 7]]);
+        expect(useWiredContextMenuStore.getState().unitMenu).toBeNull();
+        expect(mocks.avatarInfo).toBeNull();
+    });
+
+    it('offers no way back when the server says the normal menu may not open', () => {
+        select(peer());
+        receiveUnitMenu(false);
+
+        expect(actionNames()).toEqual(['Profile', 'Wave hello', 'Locked door']);
+    });
+
+    it('shows the menu in a drawer of its own when nothing else is selected', () => {
+        select(null);
+        receiveUnitMenu(false);
+
+        expect(within(drawer()).getByRole('heading', { name: 'Marlowe' })).toBeInTheDocument();
+        expect(actionNames()).toEqual(['Wave hello', 'Locked door']);
+    });
+
+    it('draws the desktop bubble with the unit name as its title', () => {
+        mocks.handheld = false;
+        act(() => useHandheldStore.setState({ layout: { active: false, orientation: 'landscape' } }));
+        select(peer());
+        receiveUnitMenu(true);
+
+        const menu = screen.getByTestId('wired-context-menu');
+
+        expect(menu).toHaveTextContent('Marlowe');
+        expect([...menu.querySelectorAll('.octane-wired-context-menu__item')].map((row) => row.textContent)).toEqual([
+            'Wave hello',
+            'Locked door',
+            'Back to the normal menu'
+        ]);
+
+        fireEvent.click(within(menu).getByText('Wave hello'));
+        expect(sentClicks()).toEqual([[true, 5, 7]]);
+        expect(screen.queryByTestId('wired-context-menu')).toBeNull();
+    });
+
+    it('puts the furni menu at the top of the furni drawer and sends the signed furni id', () => {
+        select(furni({ category: RoomObjectCategory.WALL }));
+        act(() => {
+            useWiredContextMenuStore.getState().selectFurni(-7);
+            useWiredContextMenuStore.getState().receiveFurniMenu(-7, ITEMS);
+        });
+
+        expect(actionNames()).toEqual(['Wave hello', 'Locked door']);
+
+        tap('Wave hello');
+        expect(sentClicks()).toEqual([[false, -7, 7]]);
+        expect(useWiredContextMenuStore.getState().furniMenu).toBeNull();
     });
 });

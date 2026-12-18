@@ -55,7 +55,7 @@ export const HousekeepingTicketReplyView: FC<{ ticket: IssueMessageData }> = ({ 
                     </Select>
                 </div>
                 <textarea
-                    className={`${HOUSEKEEPING_INPUT_CLASS} min-h-[48px] resize-y`}
+                    className={`${HOUSEKEEPING_INPUT_CLASS} min-h-12 resize-y`}
                     maxLength={REPLY_MAX}
                     placeholder={LocalizeText('housekeeping.support.reply.placeholder')}
                     value={text}

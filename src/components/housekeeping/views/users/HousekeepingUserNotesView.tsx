@@ -74,7 +74,7 @@ export const HousekeepingUserNotesView: FC<{ user: IHousekeepingUser }> = ({ use
             >
                 <div className="text-[10px] text-zinc-500">{LocalizeText('housekeeping.user.notes.hint')}</div>
                 <textarea
-                    className={`${HOUSEKEEPING_INPUT_CLASS} min-h-[60px] resize-y`}
+                    className={`${HOUSEKEEPING_INPUT_CLASS} min-h-15 resize-y`}
                     maxLength={NOTE_MAX}
                     placeholder={LocalizeText('housekeeping.user.notes.placeholder')}
                     value={draft}

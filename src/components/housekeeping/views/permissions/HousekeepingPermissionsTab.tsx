@@ -172,9 +172,9 @@ export const HousekeepingPermissionsTab: FC = () => {
                 )}
 
                 {!error && matrix && rows.length > 0 && !isHandheld && (
-                    <div className="max-h-[420px] overflow-auto rounded border border-zinc-200 bg-white">
+                    <div className="max-h-105 overflow-auto rounded border border-zinc-200 bg-white">
                         <table className="w-full border-collapse text-[11px]">
-                            <thead className="sticky top-0 z-[1] bg-zinc-100">
+                            <thead className="sticky top-0 z-1 bg-zinc-100">
                                 <tr>
                                     <th className="px-1.5 py-1 text-left text-[10px] font-semibold uppercase tracking-wide text-zinc-600">
                                         {LocalizeText('housekeeping.permissions.column.permission')}
@@ -186,7 +186,7 @@ export const HousekeepingPermissionsTab: FC = () => {
                                             title={rank.editable ? rank.name : LocalizeText('housekeeping.permissions.locked', ['rank'], [rank.name])}
                                         >
                                             <div className="flex flex-col items-center gap-0.5">
-                                                <span className="max-w-[72px] truncate">{rank.name || `#${rank.id}`}</span>
+                                                <span className="max-w-18 truncate">{rank.name || `#${rank.id}`}</span>
                                                 <span className="flex items-center gap-0.5 text-[9px] font-normal text-zinc-500">
                                                     {!rank.editable && <FaLock size={7} />}
                                                     {rank.own && <FaExclamationTriangle className="text-amber-600" size={7} />}#{rank.id}
@@ -201,7 +201,7 @@ export const HousekeepingPermissionsTab: FC = () => {
                                     <tr key={row.key} className="border-t border-zinc-100 hover:bg-sky-50/50">
                                         <td className="px-1.5 py-0.5" title={row.comment}>
                                             <div className="font-semibold text-zinc-800">{row.key}</div>
-                                            {row.comment && <div className="max-w-[240px] truncate text-[10px] text-zinc-500">{row.comment}</div>}
+                                            {row.comment && <div className="max-w-60 truncate text-[10px] text-zinc-500">{row.comment}</div>}
                                         </td>
                                         {matrix.ranks.map((rank, rankIndex) => {
                                             const value = row.values[rankIndex] ?? 0;

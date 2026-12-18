@@ -1,5 +1,6 @@
 import { Autocomplete } from '@base-ui/react/autocomplete';
-import { FC, useMemo, useState } from 'react';
+import type { FC } from 'react';
+import { useMemo, useState } from 'react';
 
 export interface SuggestInputProps {
     value: string;
@@ -69,7 +70,7 @@ export const SuggestInput: FC<SuggestInputProps> = ({ value, options, onChange, 
             />
             <Autocomplete.Portal>
                 <Autocomplete.Positioner align="start" className="octane-select-positioner" sideOffset={2}>
-                    <Autocomplete.Popup className="w-[var(--anchor-width)] min-w-[8rem] max-h-40 overflow-y-auto rounded-lg border border-slate-200 bg-[#ffffff] shadow-lg text-[11px] py-0.5">
+                    <Autocomplete.Popup className="w-[var(--anchor-width)] min-w-32 max-h-40 overflow-y-auto rounded-lg border border-slate-200 bg-[#ffffff] shadow-lg text-[11px] py-0.5">
                         <Autocomplete.List>
                             {(option: string) => (
                                 <Autocomplete.Item

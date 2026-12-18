@@ -381,7 +381,7 @@ export const WiredConditionVariableAgeMatchView: FC<{}> = () => {
                             />
                             <Select
                                 aria-label={LocalizeText('wiredfurni.params.variables.duration')}
-                                className="octane-wired__value-row-select rounded border border-[#b8b2a4] bg-white px-2 py-[3px] text-[12px]"
+                                className="octane-wired__value-row-select rounded border border-[#b8b2a4] bg-white px-2 py-0.75 text-[12px]"
                                 value={durationUnit}
                                 onChange={(event) => setDurationUnit(Number(event.target.value))}
                             >

@@ -11,12 +11,12 @@ export const LayoutItemCountView: FC<LayoutItemCountViewProps> = (props) => {
     const getClassNames = useMemo(() => {
         const newClassNames: string[] = [
             'layout-item-count',
-            'inline-block px-[.65em] py-[.35em] text-[.75em] font-bold leading-none text-[#fff] text-center whitespace-nowrap align-baseline rounded-[.25rem]',
-            'border! border-[solid]! border-[#283F5D]!',
+            'inline-block px-[.65em] py-[.35em] text-[.75em] font-bold leading-none text-[#fff] text-center whitespace-nowrap align-baseline rounded-sm',
+            'border! border-solid! border-[#283F5D]!',
             'border-black',
             'bg-danger',
             'px-1',
-            'top-[2px] right-[2px] text-[9.5px] px-[3px] py-[2px]        '
+            'top-0.5 right-0.5 text-[9.5px] px-0.75 py-0.5        '
         ];
 
         if (classNames.length) newClassNames.push(...classNames);

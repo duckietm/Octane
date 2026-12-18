@@ -56,7 +56,7 @@
         ]
     },
 
-    // Number of wardrobe slots in the avatar editor.
+    // Number of wardrobe slots in the avatar editor, 1 to 10 (the emulator saves slots 1 to 10).
     "avatar.wardrobe.max.slots": 10,
 
     // Enables the extra VIP expression 67 in the avatar menu and the :67 command.
@@ -98,7 +98,7 @@
     // Catalog page opened by the buy button of the avatar editor effects tab.
     "avatareditor.effects.buy.button.catalog.page.name": "",
 
-    // Number of badges a user can wear; above 5 the infostand drops the group badge slot.
+    // Number of badges a user can wear, 1 to 5 (the emulator keeps five badge slots).
     "user.badges.max.slots": 5,
 
     // Maximum motto length in characters (users and bots).
@@ -324,8 +324,14 @@
     // Trade window shows the item and credit totals and the credit furni warning.
     "trading.warning.enabled": true,
 
+    // Characters a rentable bot may say over all its chat lines; keep it equal to the emulator's hotel.bot.max.chatlength.
+    "bot.chat.max.length": 120,
+
     // Maximum rentable bot name length in characters.
     "bot.name.max.length": 15,
+
+    // Maximum length of a sticky note; keep it equal to the emulator's postit.charlimit, which refuses longer notes.
+    "postit.charlimit": 366,
 
     // Maximum pet name length in the pet package window.
     "pet.package.name.max.length": 15,

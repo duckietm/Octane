@@ -74,7 +74,7 @@ export const RoomPromoteEditWidgetView: FC<RoomPromoteEditWidgetViewProps> = (pr
                             {LocalizeText('navigator.eventsettings.desc')}
                         </Text>
                         <textarea
-                            className="min-h-[calc(1.5em+ .5rem+2px)] px-[.5rem] py-[.25rem] rounded-[.2rem] form-control-sm"
+                            className="min-h-[calc(1.5em+ .5rem+2px)] px-2 py-1 rounded-[.2rem] form-control-sm"
                             maxLength={64}
                             placeholder={LocalizeText('navigator.eventsettings.desc')}
                             value={newEventDescription}

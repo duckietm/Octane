@@ -285,7 +285,7 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
     return (
         <NativeTextTree>
             <div className={`octane-catalog-pet-layout ${legacyPet ? 'octane-catalog-pet-layout--legacy' : 'octane-catalog-pet-layout--new'}`}>
-                <div className="octane-catalog-pet-preview relative h-[240px] min-h-[240px] overflow-hidden">
+                <div className="octane-catalog-pet-preview relative h-60 min-h-60 overflow-hidden">
                     {selectedPalette && (
                         <div className="octane-catalog-pet-preview-image">
                             <LayoutPetImageView
@@ -392,7 +392,7 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
                             <span className="relative flex-1">
                                 <input
                                     disabled={controlsDisabled}
-                                    maxLength={getPetNameMaxLength(petIndex)}
+                                    maxLength={getPetNameMaxLength()}
                                     placeholder={LocalizeText('widgets.petpackage.name.title')}
                                     type="text"
                                     value={petName}
