@@ -35,7 +35,7 @@ import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldHcCenterView } from './HandheldHcCenterView';
 
-export const HcCenterView: FC<{}> = (props) => {
+export const HcCenterView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [kickbackData, setKickbackData] = useState<ScrKickbackData>(null);
     const [unclaimedGifts, setUnclaimedGifts] = useState(0);

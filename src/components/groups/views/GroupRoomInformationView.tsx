@@ -24,7 +24,7 @@ import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useGroupLeave, useMessageEvent, useRoomEnterOnce, useUserDataSnapshot } from '../../../hooks';
 
-export const GroupRoomInformationView: FC<{}> = (props) => {
+export const GroupRoomInformationView: FC = () => {
     const expectedGroupIdRef = useRef<number>(0);
     const requestRetryCountRef = useRef<number>(0);
     const requestRetryTimeoutRef = useRef<ReturnType<typeof setTimeout>>(null);

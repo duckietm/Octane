@@ -53,7 +53,7 @@ const clampTimeout = (value: number) =>
  * timeout seconds]`, the variable as the definition's variable id; furni slot 0 the chests (first picks), slot 1
  * the contracts (second picks), user slot 0 the trading users.
  */
-export const WiredActionInitTransactionView: FC<{}> = () => {
+export const WiredActionInitTransactionView: FC = () => {
     const {
         trigger = null,
         furniIds = [],

@@ -6,7 +6,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
 import { WiredTriggerBaseView } from './WiredTriggerBaseView';
 
-export const WiredTriggerPressKeybindView: FC<{}> = () => {
+export const WiredTriggerPressKeybindView: FC = () => {
     const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
     const [matchEnabled, setMatchEnabled] = useState(false);
     const [keyCode, setKeyCode] = useState(0);

@@ -37,7 +37,7 @@ const getLogicalRoomZoom = (roomId: number): number => {
 
 const isDefaultRoomZoom = (roomId: number): boolean => Math.abs(getLogicalRoomZoom(roomId) - DEFAULT_ROOM_ZOOM) <= ROOM_ZOOM_EPSILON;
 
-export const CameraWidgetView: FC<{}> = (props) => {
+export const CameraWidgetView: FC = () => {
     const [mode, setMode] = useState<number>(MODE_NONE);
     const [base64Url, setSavedPictureUrl] = useState<string>(null);
     // What the checkout sends when the server renders (camera.render.mode "server"): the photo's scene, effects, zoom.

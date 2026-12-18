@@ -5,7 +5,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useFurniChooserWidget, useRoom } from '../../../../hooks';
 import { ChooserWidgetView } from './ChooserWidgetView';
 
-export const FurniChooserWidgetView: FC<{}> = (props) => {
+export const FurniChooserWidgetView: FC = () => {
     const { items = null, onClose = null, selectItem = null, populateChooser = null } = useFurniChooserWidget();
     const { roomSession = null } = useRoom('roomSession');
 

@@ -20,7 +20,7 @@ import { SelectReportedChatsView } from './views/SelectReportedChatsView';
 import { SelectReportedUserView } from './views/SelectReportedUserView';
 import { SelectTopicView } from './views/SelectTopicView';
 
-export const HelpView: FC<{}> = (props) => {
+export const HelpView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const { activeReport = null, setActiveReport = null, report = null } = useHelp('activeReport', 'setActiveReport', 'report');
     const isHandheld = useIsHandheld();

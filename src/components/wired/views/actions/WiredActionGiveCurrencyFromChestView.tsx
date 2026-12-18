@@ -17,4 +17,4 @@ const EARNINGS_CATEGORY = {
     dropdown: true
 };
 
-export const WiredActionGiveCurrencyFromChestView: FC<{}> = () => <WiredActionChestRewardBaseView extra={EARNINGS_CATEGORY} />;
+export const WiredActionGiveCurrencyFromChestView: FC = () => <WiredActionChestRewardBaseView extra={EARNINGS_CATEGORY} />;

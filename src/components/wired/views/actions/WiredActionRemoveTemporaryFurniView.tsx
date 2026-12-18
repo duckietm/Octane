@@ -13,7 +13,7 @@ const SOURCE_SELECTED = 100;
  * The official "remove furni" (code 56): removes the temporary furni that "place furni" put in the
  * room. Furni somebody owns stays. No int params; one furni source.
  */
-export const WiredActionRemoveTemporaryFurniView: FC<{}> = () => {
+export const WiredActionRemoveTemporaryFurniView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

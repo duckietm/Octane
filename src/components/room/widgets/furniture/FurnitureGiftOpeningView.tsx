@@ -20,7 +20,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldGiftOpeningView } from './handheld/HandheldGiftOpeningView';
 
-export const FurnitureGiftOpeningView: FC<{}> = (props) => {
+export const FurnitureGiftOpeningView: FC = () => {
     const {
         objectId = -1,
         classId = -1,

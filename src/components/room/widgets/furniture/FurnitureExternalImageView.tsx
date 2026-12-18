@@ -12,7 +12,7 @@ import { HandheldExternalImageView } from './handheld/HandheldExternalImageView'
 
 // Official stories_image_widget: the photo in a 1px black outline on a translucent panel, browse arrows
 // either side, date and creator under it, and report / remove / close at the top right.
-export const FurnitureExternalImageView: FC<{}> = (props) => {
+export const FurnitureExternalImageView: FC = () => {
     const {
         objectId = -1,
         currentPhotoIndex = -1,

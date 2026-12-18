@@ -15,7 +15,7 @@ const STEP = 0.1;
 
 const UNDERPASS_MIN_HEIGHT = 1.5;
 
-export const BuildHeightWidgetView: FC<{}> = () => {
+export const BuildHeightWidgetView: FC = () => {
     const { available, minHeight, maxHeight, isOpen, height, underpass, applyHeight, toggleUnderpass, close } = useBuildHeight();
 
     const isHandheld = useIsHandheld();

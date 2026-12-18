@@ -51,7 +51,7 @@ const normalizeVariableName = (value: string) => {
  * a context variable that holds the furni id of the pointed variable's WIRED box while a stack runs. The header
  * selector picks which variable list (furni, user, global, context) the pointer is listed in.
  */
-export const WiredExtraPointerVariableView: FC<{}> = () => {
+export const WiredExtraPointerVariableView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

@@ -20,7 +20,7 @@ import { CalendarView } from './CalendarView';
  */
 export const CALENDAR_DOOR_ANSWER_MS = 5000;
 
-export const CampaignView: FC<{}> = (props) => {
+export const CampaignView: FC = () => {
     const [calendarData, setCalendarData] = useState<CampaignCalendarData>(null);
     const pendingDoorRef = useRef(-1);
     const pendingTimerRef = useRef<ReturnType<typeof setTimeout>>(null);

@@ -91,7 +91,7 @@ const getOfferIconUrl = (offer: IPurchasableOffer): string | null => {
     return product.getIconUrl(offer) ?? null;
 };
 
-export const CatalogAdminManagerView: FC<{}> = () => {
+export const CatalogAdminManagerView: FC = () => {
     const { rootNode = null, currentPage = null, currentOffer = null } = useCatalogData();
     const { setCurrentPage, setCurrentOffer, currentType } = useCatalogUiState();
     const { activateNode = null } = useCatalogActions();

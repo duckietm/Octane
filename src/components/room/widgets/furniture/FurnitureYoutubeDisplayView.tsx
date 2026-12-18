@@ -1,6 +1,6 @@
 import { FC, useRef } from 'react';
 import { LocalizeText, YoutubeVideoPlaybackStateEnum } from '../../../../api';
-import { AutoGrid, AutoGridProps, LayoutGridItem, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
+import { AutoGrid, LayoutGridItem, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { useFurnitureYoutubeWidget } from '../../../../hooks';
 import ReactPlayer from '../../../youtube/YoutubeReactPlayer';
@@ -10,9 +10,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldYoutubeDisplayView } from './handheld/HandheldVideoViews';
 
-interface FurnitureYoutubeDisplayViewProps extends AutoGridProps {}
-
-export const FurnitureYoutubeDisplayView: FC<{}> = (FurnitureYoutubeDisplayViewProps) => {
+export const FurnitureYoutubeDisplayView: FC = () => {
     const {
         objectId = -1,
         videoId = null,

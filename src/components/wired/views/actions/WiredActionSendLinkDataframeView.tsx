@@ -72,7 +72,7 @@ interface IRowState extends ILinkSendRow {
  * value: a number (typed, or a variable's value), a variable's text, or a custom message. Variable rows read their
  * holders from their own furni and user source (AIR mergedSelections: furni slot i + 1, user slot i).
  */
-export const WiredActionSendLinkDataframeView: FC<{}> = () => {
+export const WiredActionSendLinkDataframeView: FC = () => {
     const {
         trigger = null,
         furniIds = [],

@@ -12,7 +12,7 @@ const MAX_PULSES = 1200;
 export const timeElapsedFromParams = (intData: number[]) => (intData?.length > 0 ? Math.max(MIN_PULSES, Math.min(MAX_PULSES, intData[0] - 1)) : MIN_PULSES);
 
 /** Official: a 1..1200 half-second slider (default 1) with the seconds editable in the section header. */
-export const WiredConditionTimeElapsedMoreView: FC<{}> = () => {
+export const WiredConditionTimeElapsedMoreView: FC = () => {
     const [time, setTime] = useState(MIN_PULSES);
     const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
 

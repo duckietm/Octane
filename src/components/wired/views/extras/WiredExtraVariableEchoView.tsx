@@ -125,7 +125,7 @@ export const readEchoEditor = (
  * AIR's echo variable (EchoVariable): the variable's name, then the variable it echoes from the furni, user, global or
  * context list. The name follows the chosen variable while it was empty or still the previous variable's name.
  */
-export const WiredExtraVariableEchoView: FC<{}> = () => {
+export const WiredExtraVariableEchoView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

@@ -104,7 +104,7 @@ const normalizeTargetType = (value: number): VariableTargetType => {
     }
 };
 
-export const WiredTriggerVariableChangedView: FC<{}> = () => {
+export const WiredTriggerVariableChangedView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

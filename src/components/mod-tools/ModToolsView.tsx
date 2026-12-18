@@ -56,7 +56,7 @@ interface SelectedUser {
  * left events, the user button follows the last selected avatar (or a user found by name) and stays enabled after the room is left. Every other moderator window
  * is placed by the window tracker next to the window it was opened from; the `mod-tools/...` links open, close and toggle them from anywhere in the client.
  */
-export const ModToolsView: FC<{}> = () => {
+export const ModToolsView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [currentRoomId, setCurrentRoomId] = useState<number>(-1);
     // the room buttons are enabled by the room entered event and disabled by the room left event; a panel created while a room is already open starts with them disabled

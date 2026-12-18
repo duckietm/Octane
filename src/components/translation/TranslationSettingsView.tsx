@@ -13,7 +13,7 @@ import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldTranslationSettingsView } from './HandheldTranslationSettingsView';
 
-export const TranslationSettingsView: FC<{}> = () => {
+export const TranslationSettingsView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const {
         settings,

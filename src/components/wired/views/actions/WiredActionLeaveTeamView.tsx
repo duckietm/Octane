@@ -6,7 +6,7 @@ import { slotUserSource } from '../WiredSourceSlots';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
 
-export const WiredActionLeaveTeamView: FC<{}> = (props) => {
+export const WiredActionLeaveTeamView: FC = () => {
     const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     /**
      * "All users leave team" walks every habbo in the room, so the source picker never chose its

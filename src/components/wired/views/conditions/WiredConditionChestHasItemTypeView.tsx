@@ -34,7 +34,7 @@ type SelectionMode = 'types' | 'chests';
  * Chest Has Items, furni slot 0 the item types (first picks, `sources.furni.title.item_types`) and slot 1 the chests
  * (second picks, `sources.furni.title.chests`).
  */
-export const WiredConditionChestHasItemTypeView: FC<{}> = () => {
+export const WiredConditionChestHasItemTypeView: FC = () => {
     const {
         trigger = null,
         furniIds = [],

@@ -94,7 +94,7 @@ const TimeFilterSection: FC<TimeFilterSectionProps> = (props) => {
     );
 };
 
-export const WiredConditionMatchTimeView: FC<{}> = () => {
+export const WiredConditionMatchTimeView: FC = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const { roomZone } = useWiredRoomTimezone();
     // The string param is the timezone; a box without one follows the room's.

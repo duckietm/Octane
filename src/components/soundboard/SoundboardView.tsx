@@ -293,7 +293,7 @@ export const SoundboardContentView: FC<SoundboardContentViewProps> = ({
     );
 };
 
-export const SoundboardView: FC<{}> = () => {
+export const SoundboardView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [tab, setTab] = useState<SoundboardTab>('pads');
     const {

@@ -8,7 +8,7 @@ import { slotUserSource } from '../WiredSourceSlots';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
 
-export const WiredActionKickFromRoomView: FC<{}> = (props) => {
+export const WiredActionKickFromRoomView: FC = () => {
     const [message, setMessage] = useState('');
     const {
         trigger = null,

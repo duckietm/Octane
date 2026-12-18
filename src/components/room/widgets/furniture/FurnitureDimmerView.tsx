@@ -266,7 +266,7 @@ const FurnitureDimmerDesktopLayout: FC<FurnitureDimmerLayoutProps> = ({
 };
 
 /** The furni dimmer widget: the presets and state of the dimmer in the room, drawn by FurnitureDimmerLayout. */
-export const FurnitureDimmerView: FC<{}> = () => {
+export const FurnitureDimmerView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const {
         presets = [],

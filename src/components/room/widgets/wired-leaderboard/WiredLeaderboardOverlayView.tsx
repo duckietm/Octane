@@ -8,7 +8,7 @@ import { WiredLeaderboardPanelView } from './WiredLeaderboardPanelView';
  * box is open in the editor its panel shows the draft and can be dragged; an unpublished box gets a
  * preview panel, and the other panels fade.
  */
-export const WiredLeaderboardOverlayView: FC<{}> = () => {
+export const WiredLeaderboardOverlayView: FC = () => {
     const { roomSession = null } = useRoom('roomSession');
     const roomId = roomSession?.roomId ?? 0;
 

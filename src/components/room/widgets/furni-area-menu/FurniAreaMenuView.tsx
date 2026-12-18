@@ -16,7 +16,7 @@ const EDGE = 8;
  * cursor, front-most first, and a row selects its furni as the furni chooser does, so a piece hidden behind
  * another can still be picked.
  */
-export const FurniAreaMenuView: FC<{}> = () => {
+export const FurniAreaMenuView: FC = () => {
     const menu = useFurniAreaMenuStore((state) => state.menu);
     const close = useFurniAreaMenuStore((state) => state.close);
     const { selectItem } = useFurniChooserActions();

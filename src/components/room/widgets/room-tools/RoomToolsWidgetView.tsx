@@ -50,7 +50,7 @@ const ROOM_INFO_TAG_COUNT = 2;
 // Habbo shortens tags on the entry card to 16 characters.
 const trimRoomTag = (tag: string) => (tag.length > ROOM_INFO_TAG_MAX ? `${tag.slice(0, ROOM_INFO_TAG_MAX)}...` : tag);
 
-export const RoomToolsWidgetView: FC<{}> = (props) => {
+export const RoomToolsWidgetView: FC = () => {
     const [zoomScale, setZoomScale] = useState<number>(1);
     const [hasLikedRoom, setHasLikedRoom] = useState<boolean>(false);
     const [isToolsOpen, setIsToolsOpen] = useState<boolean>(false);

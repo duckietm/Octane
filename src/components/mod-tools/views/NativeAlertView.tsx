@@ -59,7 +59,7 @@ export const NativeWindowAlert: FC<{ title: string; message: string; onClose: ()
     );
 };
 
-export const NativeAlertView: FC<{}> = () => {
+export const NativeAlertView: FC = () => {
     const alerts = useModAlertStore((state) => state.alerts);
     const close = useModAlertStore((state) => state.close);
     const isHandheld = useIsHandheld();

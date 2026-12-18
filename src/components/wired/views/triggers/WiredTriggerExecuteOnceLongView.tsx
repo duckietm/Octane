@@ -9,7 +9,7 @@ const STEP_SECONDS = 5;
 
 // Server contract (WiredTriggerAtTimeLong): intData = [time] in 5-second steps, the same shape the long
 // repeater uses; the half-second execute-once dialog cannot reach the delays this box is for.
-export const WiredTriggerExecuteOnceLongView: FC<{}> = () => {
+export const WiredTriggerExecuteOnceLongView: FC = () => {
     const [time, setTime] = useState(1);
     const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
 

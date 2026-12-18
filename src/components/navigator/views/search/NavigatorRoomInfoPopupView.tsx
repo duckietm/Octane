@@ -19,7 +19,7 @@ const getTradeModeText = (tradeMode: number) => {
     }
 };
 
-export const NavigatorRoomInfoPopupView: FC<{}> = () => {
+export const NavigatorRoomInfoPopupView: FC = () => {
     const room = useNavigatorRoomInfoPopupStore((state) => state.room);
     const visible = useNavigatorRoomInfoPopupStore((state) => state.visible);
     const x = useNavigatorRoomInfoPopupStore((state) => state.x);

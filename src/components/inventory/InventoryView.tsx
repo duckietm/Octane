@@ -134,7 +134,7 @@ const RARITY_TO_ID: Record<string, number> = {
     unique: 6
 };
 
-export const InventoryView: FC<{}> = () => {
+export const InventoryView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [currentTab, setCurrentTab] = useState<string>(TABS[0]);
     const [roomSession, setRoomSession] = useState<IRoomSession>(null);

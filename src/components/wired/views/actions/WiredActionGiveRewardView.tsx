@@ -209,7 +209,7 @@ export const validateRewards = (rewards: RewardEntry[], unique: boolean): string
         : null;
 };
 
-export const WiredActionGiveRewardView: FC<{}> = (props) => {
+export const WiredActionGiveRewardView: FC = () => {
     const [limitEnabled, setLimitEnabled] = useState(false);
     const [rewardTime, setRewardTime] = useState(1);
     const [uniqueRewards, setUniqueRewards] = useState(false);

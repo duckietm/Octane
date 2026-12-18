@@ -6,7 +6,7 @@ import { slotFurniSource } from '../WiredSourceSlots';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
 
-export const WiredActionNegativeCallAnotherStackView: FC<{}> = () => {
+export const WiredActionNegativeCallAnotherStackView: FC = () => {
     const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [furniSource, setFurniSource] = useState<number>(() => slotFurniSource(trigger));
 

@@ -10,7 +10,7 @@ import { WiredExtraBaseView } from './WiredExtraBaseView';
  * Official Link Speaker add-on (2003): its picked WIRED Links join the send link boxes of its stack, for the kinds
  * chosen under "speak for". Int params [message, dataframe].
  */
-export const WiredExtraLinkSpeakerView: FC<{}> = () => {
+export const WiredExtraLinkSpeakerView: FC = () => {
     const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
     const [message, setMessage] = useState(true);
     const [dataframe, setDataframe] = useState(true);

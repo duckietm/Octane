@@ -118,7 +118,7 @@ const ElementSection: FC<ElementSectionProps> = ({ half, element, onChange, onVa
  * from a variable, amount, target]`, variable ids `[payment, reward]`; furni slot 0 the payment furni (first picks),
  * slot 1 the reward furni (second picks), each usable only while its element is on and furni.
  */
-export const WiredCustomContractOfficialView: FC<{}> = () => {
+export const WiredCustomContractOfficialView: FC = () => {
     const {
         trigger = null,
         furniIds = [],

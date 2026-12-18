@@ -30,4 +30,4 @@ const ITERATION_TYPE = {
     disabledWhenEverything: true
 };
 
-export const WiredActionGiveFurniFromChestView: FC<{}> = () => <WiredActionChestRewardBaseView extra={ITERATION_TYPE} />;
+export const WiredActionGiveFurniFromChestView: FC = () => <WiredActionChestRewardBaseView extra={ITERATION_TYPE} />;

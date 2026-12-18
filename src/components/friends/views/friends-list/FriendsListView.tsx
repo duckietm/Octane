@@ -40,7 +40,7 @@ const MAXIMUM_BULK_REQUEST_RESPONSES = 100;
 /** The most friends one room invite reaches (InviteFriendsEvent). */
 const MAX_ROOM_INVITE_FRIENDS = 100;
 
-export const FriendsListView: FC<{}> = (props) => {
+export const FriendsListView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [selectedFriendsIds, setSelectedFriendsIds] = useState<number[]>([]);
     const [showRoomInvite, setShowRoomInvite] = useState<boolean>(false);

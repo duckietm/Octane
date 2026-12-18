@@ -5,7 +5,7 @@ import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { CUSTOM_FILTER_MAX_WORD_LENGTH, useCustomWordFilter } from '../../hooks';
 
 /** Personal word filter (official custom_word_filter_settings): words masked in the chat you receive. */
-export const WordFilterSettingsView: FC<{}> = () => {
+export const WordFilterSettingsView: FC = () => {
     const [newWord, setNewWord] = useState('');
     const { words, addWord, removeWord, lastFailed, isFull } = useCustomWordFilter(true);
 

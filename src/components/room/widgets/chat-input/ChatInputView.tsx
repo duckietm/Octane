@@ -46,7 +46,7 @@ import { HandheldChatComposerView } from './HandheldChatComposerView';
 /** RoomObjectType.USER: the entries of the room's unit list that are people. */
 const UNIT_TYPE_PERSON = 1;
 
-export const ChatInputView: FC<{}> = (props) => {
+export const ChatInputView: FC = () => {
     // The phone composer keeps its text in a store (it survives being closed); the desktop field keeps its own.
     const [chatValue, setChatValue] = useChatDraft();
     const isHandheld = useIsHandheld();

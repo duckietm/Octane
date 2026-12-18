@@ -32,7 +32,7 @@ const getEngravingCaption = (type: number) => {
     }
 };
 
-export const FurnitureFriendFurniView: FC<{}> = (props) => {
+export const FurnitureFriendFurniView: FC = () => {
     const {
         objectId = -1,
         type = 0,

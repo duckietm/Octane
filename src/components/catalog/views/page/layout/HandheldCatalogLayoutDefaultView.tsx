@@ -18,7 +18,7 @@ import { HandheldCatalogGridView } from '../widgets/HandheldCatalogGridView';
 import { CatalogLayoutProps } from './CatalogLayout.types';
 
 /** The price of the chosen offer for the chosen quantity, with the bundle discount (the old price struck through). */
-const HandheldCatalogPriceView: FC<{}> = () => {
+const HandheldCatalogPriceView: FC = () => {
     const { currentOffer = null } = useCatalogData();
     const { purchaseOptions = null } = useCatalogUiState();
     const { data: ruleset = null } = useCatalogBundleDiscountRuleset();

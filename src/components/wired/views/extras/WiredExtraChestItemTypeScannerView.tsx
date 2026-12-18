@@ -53,7 +53,7 @@ export const isChestScannerVariableCandidate = (definition: IScannerVariableCand
  * and the collapsed scan options. Ints `[mode]` (0 every item in the chests, 1 only the displayed ones), the
  * variable as the first variable id; furni slot 0 the item types (first picks), slot 1 the chests (second picks).
  */
-export const WiredExtraChestItemTypeScannerView: FC<{}> = () => {
+export const WiredExtraChestItemTypeScannerView: FC = () => {
     const {
         trigger = null,
         furniIds = [],

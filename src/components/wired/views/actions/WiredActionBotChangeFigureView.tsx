@@ -10,7 +10,7 @@ import { WiredActionBaseView } from './WiredActionBaseView';
 
 const normalizeBotSource = (value: number, hasBotName = false) => (BOT_SOURCES.some((option) => option.value === value) ? value : hasBotName ? 100 : 0);
 
-export const WiredActionBotChangeFigureView: FC<{}> = (props) => {
+export const WiredActionBotChangeFigureView: FC = () => {
     const [botName, setBotName] = useState('');
     const [figure, setFigure] = useState('');
     const [botSource, setBotSource] = useState<number>(100);

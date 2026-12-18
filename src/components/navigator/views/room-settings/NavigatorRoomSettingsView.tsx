@@ -20,7 +20,7 @@ const TABS: string[] = [
     'navigator.roomsettings.tab.5'
 ];
 
-export const NavigatorRoomSettingsView: FC<{}> = (props) => {
+export const NavigatorRoomSettingsView: FC = () => {
     const [roomData, setRoomData] = useState<IRoomData>(null);
     const latestRoomData = useRef<IRoomData>(null);
     latestRoomData.current = roomData;

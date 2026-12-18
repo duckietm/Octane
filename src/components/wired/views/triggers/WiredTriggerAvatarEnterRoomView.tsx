@@ -7,7 +7,7 @@ import { useWired } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
 import { WiredTriggerBaseView } from './WiredTriggerBaseView';
 
-export const WiredTriggerAvatarEnterRoomView: FC<{}> = (props) => {
+export const WiredTriggerAvatarEnterRoomView: FC = () => {
     const [username, setUsername] = useState('');
     const [avatarMode, setAvatarMode] = useState(0);
     const { trigger = null, setStringParam = null } = useWired('trigger', 'setStringParam');

@@ -7,7 +7,7 @@ import { useWired } from '../../../../hooks';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 
-export const WiredConditionFurniHasFurniOnView: FC<{}> = (props) => {
+export const WiredConditionFurniHasFurniOnView: FC = () => {
     const [requireAll, setRequireAll] = useState(-1);
     // Official layout: param 0 "all", the furni in the official source slot.
     const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');

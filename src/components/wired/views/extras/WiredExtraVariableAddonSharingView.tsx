@@ -79,11 +79,11 @@ const WiredExtraVariableAddonSharingView: FC<WiredExtraVariableAddonSharingViewP
 };
 
 /** Official Variable Add-on Share (1003): which categories this add-on shares with other rooms. */
-export const WiredExtraVariableAddonShareView: FC<{}> = () => (
+export const WiredExtraVariableAddonShareView: FC = () => (
     <WiredExtraVariableAddonSharingView synchronize={true} usageInfoKey="wiredfurni.params.variables.addon_share.usage_info" />
 );
 
 /** Official Variable Add-on Import (1004): which categories this add-on imports from other rooms. */
-export const WiredExtraVariableAddonImportView: FC<{}> = () => (
+export const WiredExtraVariableAddonImportView: FC = () => (
     <WiredExtraVariableAddonSharingView usageInfoKey="wiredfurni.params.variables.addon_import.usage_info" />
 );

@@ -13,7 +13,7 @@ import { WiredSelectorBaseView } from './WiredSelectorBaseView';
  * options; the buttons stay disabled when it cannot be activated, and "select" while selecting.
  * "Clear" only clears the highlight: the manager then reports the empty area.
  */
-export const WiredSelectorInAreaView: FC<{}> = () => {
+export const WiredSelectorInAreaView: FC = () => {
     const [rootX, setRootX] = useState(0);
     const [rootY, setRootY] = useState(0);
     const [areaWidth, setAreaWidth] = useState(0);

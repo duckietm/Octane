@@ -63,7 +63,7 @@ const persistNavigatorBounds = (element: HTMLElement | null) => {
     });
 };
 
-export const NavigatorView: FC<{}> = () => {
+export const NavigatorView: FC = () => {
     const { topLevelContext, topLevelContexts, navigatorData, navigatorSearches, liftedRooms } = useNavigatorData();
     const { searchResult, isFetching } = useNavigatorSearch();
     const { isVisible, isCreatorOpen, isRoomInfoOpen, isRoomLinkOpen, isOpenSavesSearches, needsInit, currentTabCode, windowHeight } = useNavigatorUiState();

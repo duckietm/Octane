@@ -21,7 +21,7 @@ const normalizeJoinMode = (value: number): number => (value === 1 || value === 2
  * Official: the team (two columns) first, then the team type; [team, team type]. Ours follows: the
  * join mode, as a third int. The user source is the official source slot.
  */
-export const WiredActionJoinTeamView: FC<{}> = () => {
+export const WiredActionJoinTeamView: FC = () => {
     const [selectedTeamType, setSelectedTeamType] = useState(0);
     const [selectedTeam, setSelectedTeam] = useState(1);
     const [joinMode, setJoinMode] = useState(0);

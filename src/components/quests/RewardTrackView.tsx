@@ -276,7 +276,7 @@ const RewardTrackPremiumConfirmView: FC<{ track: RewardTrackData; pending: boole
  * the page buttons, and the profile cut-out over its left edge) and the body (the task list with its
  * filters and tip, the task details with the levels and the hint).
  */
-export const RewardTrackView: FC<{}> = () => {
+export const RewardTrackView: FC = () => {
     const [trackId, setTrackId] = useState<string>(null);
     const [filter, setFilter] = useState<RewardTrackTaskFilter>('all');
     const [selectedTaskId, setSelectedTaskId] = useState<string>(null);

@@ -6,7 +6,7 @@ import { useHelp, useModTools } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldSelectTopicView } from './HandheldHelpReportSteps';
 
-export const SelectTopicView: FC<{}> = (props) => {
+export const SelectTopicView: FC = () => {
     const [selectedCategory, setSelectedCategory] = useState(-1);
     const [selectedTopic, setSelectedTopic] = useState(-1);
     const { setActiveReport = null } = useHelp('setActiveReport');

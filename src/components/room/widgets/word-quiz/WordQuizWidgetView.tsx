@@ -5,7 +5,7 @@ import { useWordQuizWidget } from '../../../../hooks';
 import { WordQuizQuestionView } from './WordQuizQuestionView';
 import { WordQuizVoteView } from './WordQuizVoteView';
 
-export const WordQuizWidgetView: FC<{}> = (props) => {
+export const WordQuizWidgetView: FC = () => {
     const { question = null, answerSent = false, answerCounts = null, userAnswers = null, vote = null } = useWordQuizWidget();
 
     return (

@@ -16,7 +16,7 @@ import { HandheldFirstLoginSetupView } from './HandheldFirstLoginSetupView';
  * screen asks for, offered once in the client. The look opens the avatar editor; the room is one of the hotel's
  * templates or none. "Done" answers the offer; closing the window keeps it for the next login.
  */
-export const FirstLoginSetupView: FC<{}> = () => {
+export const FirstLoginSetupView: FC = () => {
     const { isVisible = false, templates = [], dismiss = null, finish = null } = useFirstLoginSetup();
     const userData = useUserDataSnapshot();
     const [selectedTemplateId, setSelectedTemplateId] = useState<number | null>(null);

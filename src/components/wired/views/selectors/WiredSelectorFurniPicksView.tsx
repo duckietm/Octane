@@ -4,7 +4,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
 import { WiredSelectorBaseView } from './WiredSelectorBaseView';
 
-export const WiredSelectorFurniPicksView: FC<{}> = () => {
+export const WiredSelectorFurniPicksView: FC = () => {
     const { setIntParams = null } = useWired('setIntParams');
 
     const save = useCallback(() => {

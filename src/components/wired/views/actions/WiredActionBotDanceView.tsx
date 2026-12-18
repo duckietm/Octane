@@ -21,7 +21,7 @@ const DANCE_TYPES = [
     { value: 4, key: 'wiredfurni.params.action.dance.4', label: 'The Rollie' }
 ];
 
-export const WiredActionBotDanceView: FC<{}> = (props) => {
+export const WiredActionBotDanceView: FC = () => {
     const [botName, setBotName] = useState<string>('');
     const [danceType, setDanceType] = useState<number>(0);
     const { trigger = null, setStringParam = null, setIntParams = null } = useWired('trigger', 'setStringParam', 'setIntParams');

@@ -41,7 +41,7 @@ const cancelPlacement = () => {
  * the three choices a finger needs (done, rotate, place). A tap in the room only moves the preview there,
  * so an item is never dropped by accident.
  */
-export const HandheldPlacementBarView: FC<{}> = () => {
+export const HandheldPlacementBarView: FC = () => {
     const isHandheld = useIsHandheld();
     const { roomSession = null } = useRoom('roomSession');
     const [isPlacing, setIsPlacing] = useState(false);

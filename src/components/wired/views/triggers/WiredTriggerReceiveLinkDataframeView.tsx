@@ -26,7 +26,7 @@ const LINK_SOURCES = [{ value: 100, label: 'wiredfurni.params.sources.furni.100'
  * Official receive link dataframe (30, AIR ReceiveLinkDataframe / LinkDataframeReceivePreset): up to 12 rows, each a
  * key and where its value goes, a text placeholder of the stack or a writable user-made context variable.
  */
-export const WiredTriggerReceiveLinkDataframeView: FC<{}> = () => {
+export const WiredTriggerReceiveLinkDataframeView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

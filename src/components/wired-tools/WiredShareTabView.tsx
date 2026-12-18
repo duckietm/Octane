@@ -39,7 +39,7 @@ const furniName = (type: string): string => GetSessionDataManager()?.getFloorIte
  * applies it after a confirm. The server validates the whole code and only configures boxes the
  * importer placed, or places from their own inventory; nothing here is trusted.
  */
-export const WiredShareTabView: FC<{}> = () => {
+export const WiredShareTabView: FC = () => {
     const { roomSession = null } = useRoom('roomSession');
     const { showConfirm = null } = useNotificationActions();
     const { roomSettings } = useWiredTools('roomSettings');

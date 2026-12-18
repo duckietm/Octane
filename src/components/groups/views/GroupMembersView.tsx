@@ -59,7 +59,7 @@ import { HandheldGroupMembersView } from './handheld/HandheldGroupMembersView';
 const MEMBERS_REQUEST_INTERVAL_MS = 550;
 const SEARCH_DELAY_MS = 1000;
 
-export const GroupMembersView: FC<{}> = (props) => {
+export const GroupMembersView: FC = () => {
     const [groupId, setGroupId] = useState<number>(-1);
     const [levelId, setLevelId] = useState<number>(-1);
     const [membersData, setMembersData] = useState<GroupMembersParser>(null);

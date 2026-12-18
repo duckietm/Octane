@@ -150,7 +150,7 @@ import { WiredVariablesTabView } from './WiredVariablesTabView';
 import { useWiredCreatorToolsUiStore } from './wiredCreatorToolsUiStore';
 
 /** Our variable types as the official idtype (0 made with a box, 1 internal). */
-export const WiredCreatorToolsView: FC<{}> = () => {
+export const WiredCreatorToolsView: FC = () => {
     const openVariablesExplorer = useVariablesExplorerStore((s) => s.open);
     const isHandheld = useIsHandheld();
     const isVisible = useWiredCreatorToolsUiStore((s) => s.isVisible);

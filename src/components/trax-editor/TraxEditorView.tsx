@@ -72,7 +72,7 @@ const MachineButton: FC<MachineButtonProps> = ({ title = undefined, disabled = f
     </NativeTextTree>
 );
 
-export const TraxEditorView: FC<{}> = () => {
+export const TraxEditorView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [editingSongId, setEditingSongId] = useState(-1);
     const [songName, setSongName] = useState('');

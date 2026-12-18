@@ -31,7 +31,7 @@ const statusText = (report: MyReportStatusData): { state: string; outcome: strin
 };
 
 /** The reports this player filed and what became of them, with an appeal for the ones closed without action. */
-export const MyReportsStatusView: FC<{}> = () => {
+export const MyReportsStatusView: FC = () => {
     const [reports, setReports] = useState<MyReportStatusData[]>(null);
 
     useMessageEvent<MyReportsStatusMessageEvent>(MyReportsStatusMessageEvent, (event) => setReports([...(event.getParser().reports ?? [])]));

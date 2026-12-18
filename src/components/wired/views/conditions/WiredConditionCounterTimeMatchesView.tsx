@@ -34,7 +34,7 @@ const formatSeconds = (halfSeconds: number) => {
     return text.endsWith('.0') ? text.slice(0, -2) : text;
 };
 
-export const WiredConditionCounterTimeMatchesView: FC<{}> = () => {
+export const WiredConditionCounterTimeMatchesView: FC = () => {
     // Official layout: [seconds, minutes, half second, comparison], the counters in the official source slot; the
     // quantifier is the base view's.
     const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');

@@ -21,7 +21,7 @@ const isWardrobeSlotEnabled = (slotId: number): boolean => {
     return level >= HabboClubLevelEnum.VIP;
 };
 
-export const AvatarEditorWardrobeView: FC<{}> = () => {
+export const AvatarEditorWardrobeView: FC = () => {
     const {
         savedFigures = [],
         setSavedFigures = null,

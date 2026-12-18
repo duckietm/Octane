@@ -3,7 +3,7 @@ import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree
 import { useCatalogData } from '../../../../../hooks';
 import { CatalogPriceDisplayWidgetView } from './CatalogPriceDisplayWidgetView';
 
-export const CatalogSimplePriceWidgetView: FC<{}> = (props) => {
+export const CatalogSimplePriceWidgetView: FC = () => {
     const { currentOffer = null } = useCatalogData();
 
     return (

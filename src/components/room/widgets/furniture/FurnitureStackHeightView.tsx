@@ -17,7 +17,7 @@ import { HandheldStackHeightView } from './handheld/HandheldStackHeightView';
  * arrows beside the slider and its input, "above stack" / "floor level", and for a walk tile the
  * multi-walk checkbox row.
  */
-export const FurnitureStackHeightView: FC<{}> = (props) => {
+export const FurnitureStackHeightView: FC = () => {
     const {
         objectId = -1,
         height = 0,

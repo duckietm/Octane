@@ -12,7 +12,7 @@ import { WiredActionBaseView } from './WiredActionBaseView';
 const MODE_GIVE = 0;
 const MODE_TAKE = 1;
 
-export const WiredActionGiveOrTakeFurniView: FC<{}> = (props) => {
+export const WiredActionGiveOrTakeFurniView: FC = () => {
     const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [baseItemId, setBaseItemId] = useState<number>(0);
     const [quantity, setQuantity] = useState<number>(1);

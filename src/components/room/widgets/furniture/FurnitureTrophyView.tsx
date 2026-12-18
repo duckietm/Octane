@@ -4,7 +4,7 @@ import { useFurnitureTrophyWidget } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsAAir.css';
 
 /** Official `TrophyFurniWidget.updateInterface`: the trophy card (the Niko app's trophy views are not part of this client). */
-export const FurnitureTrophyView: FC<{}> = (props) => {
+export const FurnitureTrophyView: FC = () => {
     const { objectId = -1, color = '1', senderName = '', date = '', message = '', onClose = null } = useFurnitureTrophyWidget();
 
     if (objectId === -1) return null;

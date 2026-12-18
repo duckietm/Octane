@@ -144,7 +144,7 @@ const rewardCurrencyType = (reward: IEarningsReward): number | string | null => 
 const ALL_CLAIMS = '*';
 const CLAIM_TIMEOUT_MS = 10000;
 
-export const VaultView: FC<{}> = (props) => {
+export const VaultView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [entries, setEntries] = useState<IEarningsEntry[]>([]);
 

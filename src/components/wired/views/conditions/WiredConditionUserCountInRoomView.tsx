@@ -6,7 +6,7 @@ import { useWired } from '../../../../hooks';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 
-export const WiredConditionUserCountInRoomView: FC<{}> = (props) => {
+export const WiredConditionUserCountInRoomView: FC = () => {
     const [min, setMin] = useState(1);
     const [max, setMax] = useState(0);
     // Official layout: [min, max], the users in the official source slot.

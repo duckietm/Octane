@@ -19,7 +19,7 @@ import { WiredLeaderboardOverlayView } from './widgets/wired-leaderboard/WiredLe
 /** One wheel step per this many ms: a trackpad sends dozens of wheel events per swipe. */
 const ROOM_WHEEL_STEP_MS = 120;
 
-export const RoomView: FC<{}> = (props) => {
+export const RoomView: FC = () => {
     const { roomSession = null } = useRoom('roomSession');
     const elementRef = useRef<HTMLDivElement>(null);
 

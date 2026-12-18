@@ -59,7 +59,7 @@ const AreaHideOption: FC<AreaHideOptionProps> = ({ y, name, label, info, checked
 );
 
 /** The area hider furni window, laid out like AIR's area_hide_ui. */
-export const FurnitureAreaHideView: FC<{}> = () => {
+export const FurnitureAreaHideView: FC = () => {
     const {
         objectId = -1,
         isOn,

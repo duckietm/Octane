@@ -15,7 +15,7 @@ import { QuestEntryView } from './QuestEntryView';
  * The official Quests window (512x448): one row per campaign with the current quest, plus the HC
  * double-duckets footer. `quests/show|hide|toggle|details` and `questengine/quests` open it.
  */
-export const QuestsView: FC<{}> = () => {
+export const QuestsView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [detailsQuest, setDetailsQuest] = useState<QuestMessageData>(null);
     const {

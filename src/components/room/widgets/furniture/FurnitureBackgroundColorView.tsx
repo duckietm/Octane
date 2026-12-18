@@ -10,7 +10,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldBackgroundTonerView } from './handheld/HandheldBackgroundTonerView';
 
-export const FurnitureBackgroundColorView: FC<{}> = (props) => {
+export const FurnitureBackgroundColorView: FC = () => {
     const {
         objectId = -1,
         hue = 0,

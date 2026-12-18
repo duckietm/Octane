@@ -6,7 +6,7 @@ import { WiredUserActionSection } from '../WiredUserActionSection';
 import { WiredTriggerBaseView } from './WiredTriggerBaseView';
 
 /** Official "user performs action" trigger: int params [action], the sign / dance extra in the string. */
-export const WiredTriggerUserPerformsActionView: FC<{}> = () => {
+export const WiredTriggerUserPerformsActionView: FC = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [choice, setChoice] = useState<WiredUserActionChoice>(() => readWiredUserAction([], ''));
 

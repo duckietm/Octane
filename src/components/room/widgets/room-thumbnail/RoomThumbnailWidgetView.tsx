@@ -8,7 +8,7 @@ import { useMessageEvent, useNotificationActions, useRoom, useUiEvent } from '..
 
 const THUMBNAIL_UPLOAD_TIMEOUT_MS = 10_000;
 
-export const RoomThumbnailWidgetView: FC<{}> = (props) => {
+export const RoomThumbnailWidgetView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [isSaving, setIsSaving] = useState(false);
     const uploadTimeoutRef = useRef<ReturnType<typeof setTimeout>>(null);

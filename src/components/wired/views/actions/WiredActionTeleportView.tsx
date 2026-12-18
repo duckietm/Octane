@@ -15,7 +15,7 @@ import { WiredActionBaseView } from './WiredActionBaseView';
  * ints) and move user to furni (official [walk mode], 0 by default). The furni and user sources are
  * the official source slots.
  */
-export const WiredActionTeleportView: FC<{}> = () => {
+export const WiredActionTeleportView: FC = () => {
     const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const isTeleportEffect = trigger?.code === WiredActionLayoutCode.TELEPORT;
     const isUserToFurniEffect = trigger?.code === WiredActionLayoutCode.USER_TO_FURNI;

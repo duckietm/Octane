@@ -79,7 +79,7 @@ const MAIN_TAB_NAMES: Record<string, [key: string, fallback: string]> = {
     [AvatarEditorFigureCategory.PETS]: ['octane.handheld.looks.tab.companions', 'Companions']
 };
 
-export const AvatarEditorView: FC<{}> = (props) => {
+export const AvatarEditorView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [isWardrobeOpen, setIsWardrobeOpen] = useState(false);
     // Phone layout: the editor is a sheet in the phone's own look (HandheldSheetFrame) instead of the AIR window; the

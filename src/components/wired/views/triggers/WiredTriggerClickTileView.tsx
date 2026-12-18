@@ -6,7 +6,7 @@ import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { clickTriggerFurniSources, normalizeClickTriggerFurniSource } from './clickTriggerSources';
 import { WiredTriggerBaseView } from './WiredTriggerBaseView';
 
-export const WiredTriggerClickTileView: FC<{}> = () => {
+export const WiredTriggerClickTileView: FC = () => {
     const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [furniSource, setFurniSource] = useState(100);
     const [storedSource, setStoredSource] = useState(100);

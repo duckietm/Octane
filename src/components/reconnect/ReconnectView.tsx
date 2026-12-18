@@ -97,7 +97,7 @@ const localizeOr = (key: string, fallback: string): string => {
     return !value || value === key ? fallback : value;
 };
 
-export const ReconnectView: FC<{}> = () => {
+export const ReconnectView: FC = () => {
     const connectionState = useConnectionState();
     const { isReconnecting, hasFailed, attempt, maxAttempts } = getReconnectPresentation(connectionState);
     const disconnectReason = connectionState.disconnectReason;

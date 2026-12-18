@@ -133,7 +133,7 @@ const NewFeatureNotificationView: FC<{ entry: NewFeatureNotificationEntry; onOpe
 };
 
 /** AIR's toolbar "new_feature_<key>" extensions, above the other right-side notifications. */
-export const NewFeatureNotificationsView: FC<{}> = () => {
+export const NewFeatureNotificationsView: FC = () => {
     const { notifications = [], open = null, dismiss = null } = useNewFeatureNotifications();
 
     if (!notifications.length) return null;

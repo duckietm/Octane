@@ -232,7 +232,7 @@ const buildPreviewEntries = (mode: number, stepSize: number, maxLevel: number, f
     }
 };
 
-export const WiredExtraVariableLevelUpSystemView: FC<{}> = () => {
+export const WiredExtraVariableLevelUpSystemView: FC = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [mode, setMode] = useState(MODE_LINEAR);
     const [stepSizeInput, setStepSizeInput] = useState(DEFAULT_STEP_SIZE.toString());

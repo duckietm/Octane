@@ -114,7 +114,7 @@ export const resolveCatalogAdminOfferInteraction = (sessionReady: boolean, detai
     return { canSave: true, message: null };
 };
 
-export const CatalogAdminOfferEditView: FC<{}> = () => {
+export const CatalogAdminOfferEditView: FC = () => {
     const { currentPage = null } = useCatalogData();
     const { currentType } = useCatalogUiState();
     const { purse } = usePurse('purse');

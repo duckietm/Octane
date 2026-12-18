@@ -111,7 +111,7 @@ const AirSettingsFrame: FC<AirSettingsFrameProps> = ({ backLabel, children, onBa
 
 const clampVolume = (value: number) => Math.max(0, Math.min(100, Number(value)));
 
-export const UserSettingsView: FC<{}> = () => {
+export const UserSettingsView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [section, setSection] = useState<SettingsSection>(null);
     const [returnToMenu, setReturnToMenu] = useState(false);

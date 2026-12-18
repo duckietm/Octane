@@ -108,7 +108,7 @@ const MatchDateSection: FC<MatchDateSectionProps> = (props) => {
     );
 };
 
-export const WiredConditionMatchDateView: FC<{}> = () => {
+export const WiredConditionMatchDateView: FC = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const { roomZone } = useWiredRoomTimezone();
     // The string param is the timezone; a box without one follows the room's.

@@ -43,7 +43,7 @@ const OPERATION_FALLBACKS: Record<number, string> = {
     10: 'Shuffle the entries'
 };
 
-export const WiredActionModifyArrayView: FC<{}> = () => {
+export const WiredActionModifyArrayView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

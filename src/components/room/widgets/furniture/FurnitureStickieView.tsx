@@ -27,7 +27,7 @@ const getStickieColor = (color: string) => {
 
 const getStickieTypeName = (type: string) => STICKIE_TYPE_NAMES[STICKIE_TYPES.indexOf(type)];
 
-export const FurnitureStickieView: FC<{}> = (props) => {
+export const FurnitureStickieView: FC = () => {
     const {
         objectId = -1,
         color = '0',

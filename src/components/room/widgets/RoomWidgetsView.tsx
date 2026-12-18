@@ -11,7 +11,8 @@ import {
     RoomSessionErrorMessageEvent,
     RoomZoomEvent
 } from '@octane/renderer';
-import { FC, useState } from 'react';
+import type { FC } from 'react';
+import { useState } from 'react';
 import { DispatchUiEvent, LocalizeText, localizeWithFallback, NotificationAlertType, RoomWidgetUpdateRoomObjectEvent } from '../../../api';
 import { WidgetErrorBoundary } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
@@ -47,7 +48,7 @@ import { WordQuizWidgetView } from './word-quiz/WordQuizWidgetView';
 
 const MAX_ZOOM_SHIFT = 3;
 
-export const RoomWidgetsView: FC<{}> = (props) => {
+export const RoomWidgetsView: FC = () => {
     useObjectRemoveConfirm();
 
     const { roomSession = null } = useRoom('roomSession');

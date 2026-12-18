@@ -28,7 +28,7 @@ const MIXER_INFO: Record<CraftingMixerVerdict, [key: string, fallback: string]> 
     nohit: ['crafting.info.mixer.nohit', 'Nothing can be made from these furni.']
 };
 
-export const FurnitureCraftingView: FC<{}> = (props) => {
+export const FurnitureCraftingView: FC = () => {
     const {
         objectId = -1,
         recipes = [],

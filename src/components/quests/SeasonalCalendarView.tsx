@@ -345,7 +345,7 @@ const SeasonalRareTeaserView: FC<{ highestDay: number; imageHost: string; handhe
  * campaign images of `${image.library.url}<prefix>_quest_calendar/`, the catalogue promo of the
  * day and the rare teaser. Clicking today's day opens the quest details from the calendar.
  */
-export const SeasonalCalendarView: FC<{}> = () => {
+export const SeasonalCalendarView: FC = () => {
     const { enabled = false, prefix = '', quests = [], isVisible = false, close = null, goToQuestRoom = null } = useSeasonalCalendar();
     const { acceptQuest = null, rejectQuest = null } = useQuests('acceptQuest', 'rejectQuest');
     const { roomSession = null } = useRoom('roomSession');

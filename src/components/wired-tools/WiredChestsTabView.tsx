@@ -38,7 +38,7 @@ const FILTERS = [
     { value: CHEST_LOG_FILTER_FURNI, key: 'wiredmenu.chests.room_logs.only_furni', fallback: 'Only furni' }
 ];
 
-export const WiredChestsTabView: FC<{}> = () => {
+export const WiredChestsTabView: FC = () => {
     const { roomSession = null } = useRoom('roomSession');
     const { showConfirm = null } = useNotificationActions();
 

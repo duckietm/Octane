@@ -51,7 +51,7 @@ const normalizeOperator = (value: number) => {
     return value;
 };
 
-export const WiredActionSetAltitudeView: FC<{}> = () => {
+export const WiredActionSetAltitudeView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

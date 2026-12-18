@@ -113,7 +113,7 @@ const getFurniName = (item: FurnitureItem): string => {
  * AIR make_marketplace_offer (habbo-inventory-com, MarketplaceView.showMakeOffer): the 300x429 window
  * the inventory's "sell in marketplace" opens once the server says selling is allowed.
  */
-export const MarketplacePostOfferView: FC<{}> = () => {
+export const MarketplacePostOfferView: FC = () => {
     const [item, setItem] = useState<FurnitureItem>(null);
     const [items, setItems] = useState<FurnitureItem[]>([]);
     const [priceText, setPriceText] = useState('');

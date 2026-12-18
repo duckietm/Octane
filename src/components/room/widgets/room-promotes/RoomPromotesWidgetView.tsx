@@ -7,7 +7,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useMessageEvent, useRoomPromote, useUserDataSnapshot } from '../../../../hooks';
 import { RoomPromoteEditWidgetView, RoomPromoteMyOwnEventWidgetView, RoomPromoteOtherEventWidgetView } from './views';
 
-export const RoomPromotesWidgetView: FC<{}> = (props) => {
+export const RoomPromotesWidgetView: FC = () => {
     // The event being edited. The widget never unmounts, so a plain flag stayed on for the next room's event (or
     // another player's), and the editor kept the old event's texts: only the event it was opened for is edited.
     const [editingAdId, setEditingAdId] = useState<number | null>(null);

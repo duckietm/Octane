@@ -18,7 +18,7 @@ const toggleDirection = (mask: number, direction: number, checked: boolean) => {
     return mask & ~(1 << direction);
 };
 
-export const WiredConditionActorDirView: FC<{}> = () => {
+export const WiredConditionActorDirView: FC = () => {
     // Official layout: [direction mask], the users in the official source slot; the quantifier section sits in
     // this view's advanced block.
     const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');

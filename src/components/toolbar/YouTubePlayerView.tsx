@@ -75,7 +75,7 @@ const writeStoredIds = (key: string, ids: string[]) => {
     } catch {}
 };
 
-export const YouTubePlayerView: FC<{}> = () => {
+export const YouTubePlayerView: FC = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [tab, setTab] = useState<'player' | 'playlist' | 'spectators' | 'settings' | 'history' | 'share'>('player');
     const [inputValue, setInputValue] = useState('');

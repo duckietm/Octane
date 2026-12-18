@@ -42,7 +42,7 @@ import { GroupsOverviewView } from './views/overview/GroupsOverviewView';
 // HabboGroupsManager.onJoinFailed: reason 4 is "Habbo Club needed for more groups", which opens the HC required window.
 const JOIN_FAIL_HC_REQUIRED = 4;
 
-export const GroupsView: FC<{}> = (props) => {
+export const GroupsView: FC = () => {
     const [isCreatorVisible, setCreatorVisible] = useState<boolean>(false);
     const [createdGroupId, setCreatedGroupId] = useState<number>(0);
     const [joinFailure, setJoinFailure] = useState<GroupAlert>(null);

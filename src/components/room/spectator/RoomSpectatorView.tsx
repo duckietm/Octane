@@ -1,5 +1,5 @@
 import { FC } from 'react';
 
-export const RoomSpectatorView: FC<{}> = (props) => {
+export const RoomSpectatorView: FC = () => {
     return <div className="room-spectator"></div>;
 };

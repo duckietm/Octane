@@ -13,7 +13,7 @@ const stay = () => undefined;
  * its wired keeps a notice with a switch. Switched on, their own clicks behave as if the room had none, so they
  * can still select the avatars and furni the settings make unclickable.
  */
-export const WiredClickSettingsToggleView: FC<{}> = () => {
+export const WiredClickSettingsToggleView: FC = () => {
     const { roomSettings = null } = useWiredToolsState();
     const canWrite = !!roomSettings?.canModify;
     const userOption = useWiredClickSettingsStore((state) => state.userOption);

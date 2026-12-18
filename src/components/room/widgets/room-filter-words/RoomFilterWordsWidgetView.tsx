@@ -17,7 +17,7 @@ export const MAX_WORD_LENGTH = 25;
 /** The server (RoomChatManager) keeps at most this many words. */
 export const MAX_FILTER_WORDS = 200;
 
-export const RoomFilterWordsWidgetView: FC<{}> = (props) => {
+export const RoomFilterWordsWidgetView: FC = () => {
     const [word, setWord] = useState<string>('bobba');
     const [selectedWord, setSelectedWord] = useState<string>('');
     const [isSelectingWord, setIsSelectingWord] = useState<boolean>(false);

@@ -48,7 +48,7 @@ const splitStringData = (value: string) => {
 
 const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
-export const WiredExtraTextOutputFurniNameView: FC<{}> = () => {
+export const WiredExtraTextOutputFurniNameView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

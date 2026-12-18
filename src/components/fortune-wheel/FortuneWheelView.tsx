@@ -32,7 +32,7 @@ const SETTLE_MS = 550;
 
 type SpinPhase = 'idle' | 'windback' | 'spin' | 'settle';
 
-export const FortuneWheelView: FC<{}> = () => {
+export const FortuneWheelView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [isSettingsOpen, setIsSettingsOpen] = useState(false);
     const { freeSpins, extraSpins, spinCost, spinCostType, prizes, recentWins, pendingPrizeId, isSpinning, isRequestPending, open, spin, buySpin, finishSpin } =

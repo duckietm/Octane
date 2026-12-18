@@ -5,7 +5,7 @@ import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldGuideMessagePage } from './HandheldGuideToolPages';
 
-export const GuideToolUserThanksView: FC<{}> = (props) => {
+export const GuideToolUserThanksView: FC = () => {
     const isHandheld = useIsHandheld();
 
     if (isHandheld)

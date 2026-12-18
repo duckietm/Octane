@@ -30,7 +30,7 @@ import { FurnitureWiredChestRewardView } from './FurnitureWiredChestRewardView';
 import { FurnitureYoutubeDisplayView } from './FurnitureYoutubeDisplayView';
 import { FurniturePlaylistEditorWidgetView } from './playlist-editor/FurniturePlaylistEditorWidgetView';
 
-export const FurnitureWidgetsView: FC<{}> = (props) => {
+export const FurnitureWidgetsView: FC = () => {
     return (
         <NativeTextTree>
             <>

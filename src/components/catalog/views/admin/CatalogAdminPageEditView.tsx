@@ -120,7 +120,7 @@ export const validateCatalogAdminPageForm = (data: IPageEditData): string | null
     return null;
 };
 
-export const CatalogAdminPageEditView: FC<{}> = () => {
+export const CatalogAdminPageEditView: FC = () => {
     const { currentPage = null, rootNode = null } = useCatalogData();
     const { activeNodes = [], currentType = CatalogType.NORMAL } = useCatalogUiState();
     const catalogAdmin = useCatalogAdmin();

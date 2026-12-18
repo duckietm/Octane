@@ -35,7 +35,7 @@ export const stepCatalogPurchaseQuantity = (
     return clampCatalogPurchaseQuantity(nextValue, maxValue);
 };
 
-export const CatalogSpinnerWidgetView: FC<{}> = () => {
+export const CatalogSpinnerWidgetView: FC = () => {
     const { currentOffer = null } = useCatalogData();
     const { currentType = CatalogType.NORMAL, purchaseOptions = null, setPurchaseOptions = null } = useCatalogUiState();
     const { data: bundleDiscountRuleset = null } = useCatalogBundleDiscountRuleset();

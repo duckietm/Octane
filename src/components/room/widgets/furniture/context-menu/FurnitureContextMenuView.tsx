@@ -34,7 +34,7 @@ import { PurchasableClothingConfirmView } from './PurchasableClothingConfirmView
 import { RespectFailedKind, RespectFailedView } from './RespectFailedView';
 import { VipRequiredKind, VipRequiredView } from './VipRequiredView';
 
-export const FurnitureContextMenuView: FC<{}> = (props) => {
+export const FurnitureContextMenuView: FC = () => {
     const {
         closeConfirm = null,
         processAction = null,

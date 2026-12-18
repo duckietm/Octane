@@ -39,7 +39,7 @@ export const WiredTextCounter: FC<WiredTextCounterProps> = (props) => {
     return <Text small>{formatWiredTextCounter(getWiredTextLineCount(value), value.length, maxLength)}</Text>;
 };
 
-export const WiredTextFormattingHelp: FC<{}> = () => {
+export const WiredTextFormattingHelp: FC = () => {
     const [isOpen, setIsOpen] = useState(false);
 
     return (

@@ -92,7 +92,7 @@ const clamp = (value: number, min: number, max: number, fallback: number) =>
 const targetOf = (value: number): VariableTarget => TARGETS.find((target) => target.value === value)?.key ?? 'user';
 const targetValue = (key: VariableTarget) => TARGETS.find((target) => target.key === key)?.value ?? 1;
 
-export const WiredExtraMovementCurveView: FC<{}> = () => {
+export const WiredExtraMovementCurveView: FC = () => {
     const {
         trigger = null,
         furniIds = [],

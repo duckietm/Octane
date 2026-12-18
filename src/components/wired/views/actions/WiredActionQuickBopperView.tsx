@@ -7,7 +7,7 @@ import { Select } from '../../../../common/Select';
 import { useWired } from '../../../../hooks';
 import { WiredActionBaseView } from './WiredActionBaseView';
 
-export const WiredActionQuickBopperView: FC<{}> = (props) => {
+export const WiredActionQuickBopperView: FC = () => {
     const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
     const [playOrStop, setPlayOrStop] = useState<number>(1);
     const [trackIndex, setTrackIndex] = useState<number>(0);

@@ -36,7 +36,7 @@ const HANDHELD_MODES: Record<number, HandheldMannequinMode> = {
     [MODE_WRONG_GENDER]: 'wrong-gender'
 };
 
-export const FurnitureMannequinView: FC<{}> = (props) => {
+export const FurnitureMannequinView: FC = () => {
     const [renderedFigure, setRenderedFigure] = useState<string>(null);
     const [mode, setMode] = useState(MODE_NONE);
     const {

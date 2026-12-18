@@ -26,7 +26,7 @@ const CHOICES: { choice: CursedDragonChoiceValue; side: 'blue' | 'purple'; direc
  * AIR CursedDragonAdoptionView + CursedDragonPreviewView (layout cursed_dragon_adoption, 788 x 593 under the title
  * bar): the introduction over the cave, a dragon on each crate, and an adopt button per dragon behind a confirmation.
  */
-export const CursedDragonAdoptionView: FC<{}> = () => {
+export const CursedDragonAdoptionView: FC = () => {
     const { isVisible = false, claimState = CursedDragonClaimState.UNKNOWN, canClaim = false, close = null, makeClaim = null } = useCursedDragonAdoption();
     const { showConfirm = null } = useNotificationActions();
     const [elapsed, setElapsed] = useState(0);

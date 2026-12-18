@@ -45,7 +45,7 @@ export interface HandheldCatalogViewProps {
 }
 
 /** The credits and activity points beside the title, so a price can be weighed without leaving the shop. */
-const HandheldCatalogPurseView: FC<{}> = () => {
+const HandheldCatalogPurseView: FC = () => {
     const { purse = null } = usePurse('purse');
     const displayedCurrencies = GetConfigurationValue<number[]>('system.currency.types', []);
 

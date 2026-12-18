@@ -38,7 +38,7 @@ const parseIds = (data: string): number[] => {
     return Array.from(ids);
 };
 
-export const WiredActionFurniToFurniView: FC<{}> = () => {
+export const WiredActionFurniToFurniView: FC = () => {
     const [moveSource, setMoveSource] = useState<number>(SOURCE_TRIGGER);
     const [targetSource, setTargetSource] = useState<number>(SOURCE_TRIGGER);
     const [moveFurniIds, setMoveFurniIds] = useState<number[]>([]);

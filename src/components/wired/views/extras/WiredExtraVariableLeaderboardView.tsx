@@ -82,7 +82,7 @@ const retypeColumn = (column: ILeaderboardColumn, type: number): ILeaderboardCol
  * store while the box is open, so the room shows it on the panel (or a preview) as it is edited and
  * dragging the panel moves the location here.
  */
-export const WiredExtraVariableLeaderboardView: FC<{}> = () => {
+export const WiredExtraVariableLeaderboardView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

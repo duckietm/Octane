@@ -40,7 +40,7 @@ const findNameScamWarning = (
 };
 
 /** Warns when the trade partner's name could pass for someone in the room or a friend ("B0b" for "Bob"). */
-export const InventoryTradeNameScamWarningView: FC<{}> = () => {
+export const InventoryTradeNameScamWarningView: FC = () => {
     const [warning, setWarning] = useState<NameScamWarning>(null);
     const [lockSeconds, setLockSeconds] = useState(0);
     const { isTrading = false, otherUser = null } = useInventoryTrade('isTrading', 'otherUser');

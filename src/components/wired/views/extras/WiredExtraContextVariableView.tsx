@@ -39,7 +39,7 @@ const handleVariableNameKeyDown = (event: React.KeyboardEvent<HTMLInputElement>,
     window.requestAnimationFrame(() => input.setSelectionRange(Math.min(start + 1, input.value.length + 1), Math.min(start + 1, input.value.length + 1)));
 };
 
-export const WiredExtraContextVariableView: FC<{}> = () => {
+export const WiredExtraContextVariableView: FC = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [variableName, setVariableName] = useState('');
     const [hasValue, setHasValue] = useState(false);

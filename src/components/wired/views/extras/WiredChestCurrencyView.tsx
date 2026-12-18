@@ -14,7 +14,7 @@ const CURRENCY_OPTIONS: { value: number; label: string }[] = [
     { value: 5, label: 'Diamonds' }
 ];
 
-export const WiredChestCurrencyView: FC<{}> = () => {
+export const WiredChestCurrencyView: FC = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [currencyType, setCurrencyType] = useState(-1);
     const [amount, setAmount] = useState(0);

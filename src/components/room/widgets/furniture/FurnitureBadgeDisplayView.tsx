@@ -3,7 +3,7 @@ import { LayoutTrophyView } from '../../../../common';
 import { useFurnitureBadgeDisplayWidget } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsAAir.css';
 
-export const FurnitureBadgeDisplayView: FC<{}> = (props) => {
+export const FurnitureBadgeDisplayView: FC = () => {
     const { objectId = -1, color = '1', badgeName = '', badgeDesc = '', date = '', senderName = '', onClose = null } = useFurnitureBadgeDisplayWidget();
 
     if (objectId === -1) return null;

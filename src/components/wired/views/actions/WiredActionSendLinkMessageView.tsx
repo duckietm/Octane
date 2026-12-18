@@ -21,7 +21,7 @@ const LINK_SOURCES = [
  * Official send link message (63, AIR SendLinkMessage): a message source ("from WIRED trigger" or a custom message
  * with placeholders, at most 1000 bytes) and the WIRED Links to send through. Int params [source].
  */
-export const WiredActionSendLinkMessageView: FC<{}> = () => {
+export const WiredActionSendLinkMessageView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

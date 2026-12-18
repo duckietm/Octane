@@ -69,7 +69,7 @@ interface PendingThread {
     messageIndex: number;
 }
 
-export const GroupForumView: FC<{}> = () => {
+export const GroupForumView: FC = () => {
     const [isVisible, setIsVisible] = useState<boolean>(false);
     const [mode, setMode] = useState<ForumMode>('threads');
     const [groupId, setGroupId] = useState<number>(0);

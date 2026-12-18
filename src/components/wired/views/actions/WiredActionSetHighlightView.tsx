@@ -32,7 +32,7 @@ const EASING_FALLBACKS = ['Instant', 'Linear', 'Ease in', 'Ease out', 'Ease in a
 const hexColor = (color: number) => `#${(color & 0xffffff).toString(16).padStart(6, '0')}`;
 
 /** Official set furni highlight (62): audience, type, strength, colour, animation and easing, on furni or users. */
-export const WiredActionSetHighlightView: FC<{}> = () => {
+export const WiredActionSetHighlightView: FC = () => {
     const {
         trigger = null,
         setFurniIds = null,

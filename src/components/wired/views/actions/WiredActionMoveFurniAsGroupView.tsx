@@ -11,7 +11,7 @@ import { WiredActionBaseView } from './WiredActionBaseView';
 
 // Server WiredEffectMoveFurniAsGroup: intParams = [direction (0-7, N/NE/E/SE/S/SW/W/NW), furniSource].
 // directionDeltaX/Y handle all 8 compass points, so expose the full grid (was only 0/2/4/6).
-export const WiredActionMoveFurniAsGroupView: FC<{}> = () => {
+export const WiredActionMoveFurniAsGroupView: FC = () => {
     const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [direction, setDirection] = useState(-1);
     const [furniSource, setFurniSource] = useState<number>(() => slotFurniSource(trigger));

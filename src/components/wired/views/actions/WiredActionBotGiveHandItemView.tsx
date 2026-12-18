@@ -29,7 +29,7 @@ const normalizeBotSource = (value: number, hasBotName = false) => (BOT_SOURCE_OP
 
 const BOT_EXTRA_HAND_ITEM_IDS = [1126, 1127, 1128];
 
-export const WiredActionBotGiveHandItemView: FC<{}> = (props) => {
+export const WiredActionBotGiveHandItemView: FC = () => {
     const [botName, setBotName] = useState('');
     const [handItemId, setHandItemId] = useState(-1);
     const {

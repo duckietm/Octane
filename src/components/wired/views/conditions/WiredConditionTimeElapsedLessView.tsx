@@ -10,7 +10,7 @@ const MIN_PULSES = 1;
 const MAX_PULSES = 1200;
 
 /** Official: a 1..1200 half-second slider (default 1) with the seconds editable in the section header. */
-export const WiredConditionTimeElapsedLessView: FC<{}> = () => {
+export const WiredConditionTimeElapsedLessView: FC = () => {
     const [time, setTime] = useState(MIN_PULSES);
     const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
 

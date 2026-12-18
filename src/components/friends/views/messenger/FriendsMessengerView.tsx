@@ -26,7 +26,7 @@ const HANDHELD_MAX_VISIBLE_AVATARS = 16;
 /** How long the window keeps its place for an older history page that was asked for. */
 const OLDER_PAGE_WAIT_MS = 5000;
 
-export const FriendsMessengerView: FC<{}> = (props) => {
+export const FriendsMessengerView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [lastThreadId, setLastThreadId] = useState(-1);
     const [messageText, setMessageText] = useState('');

@@ -8,7 +8,7 @@ import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { GroupInformationNativeView } from './GroupInformationNativeView';
 import { HandheldGroupSheet } from './handheld/HandheldGroupParts';
 
-export const GroupInformationStandaloneView: FC<{}> = (props) => {
+export const GroupInformationStandaloneView: FC = () => {
     const [groupInformation, setGroupInformation] = useState<GroupInformationParser>(null);
     const isHandheld = useIsHandheld();
 

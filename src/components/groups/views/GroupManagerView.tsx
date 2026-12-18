@@ -22,7 +22,7 @@ const TAB_RECTS: [number, number, number][] = [
     [227, 82, 2]
 ];
 
-export const GroupManagerView: FC<{}> = (props) => {
+export const GroupManagerView: FC = () => {
     const [currentTab, setCurrentTab] = useState<number>(1);
     const [closeAction, setCloseAction] = useState<{ action: () => boolean }>(null);
     const [groupData, setGroupData] = useState<IGroupData>(null);

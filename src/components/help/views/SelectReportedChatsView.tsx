@@ -8,7 +8,7 @@ import { useChatHistory, useFriendsState, useHelp, useMessenger } from '../../..
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldSelectReportedChatsView } from './HandheldHelpReportSteps';
 
-export const SelectReportedChatsView: FC<{}> = (props) => {
+export const SelectReportedChatsView: FC = () => {
     const [selectedChats, setSelectedChats] = useState<IChatEntry[]>([]);
     const { activeReport = null, setActiveReport = null } = useHelp('activeReport', 'setActiveReport');
     const { chatHistory = [], messengerHistory = [] } = useChatHistory('chatHistory', 'messengerHistory');

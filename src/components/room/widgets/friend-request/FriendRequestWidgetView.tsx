@@ -2,7 +2,7 @@ import { FC } from 'react';
 import { useFriendRequestWidget, useFriends } from '../../../../hooks';
 import { FriendRequestDialogView } from './FriendRequestDialogView';
 
-export const FriendRequestWidgetView: FC<{}> = (props) => {
+export const FriendRequestWidgetView: FC = () => {
     const { displayedRequests = [], hideFriendRequest = null } = useFriendRequestWidget();
     const {
         requestResponse = null,

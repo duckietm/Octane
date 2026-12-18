@@ -27,7 +27,7 @@ const parsePublisherIdFromAdsTxt = (text: string): string | null => {
     return null;
 };
 
-export const GoogleAdsView: FC<{}> = () => {
+export const GoogleAdsView: FC = () => {
     const adsEnabled = GetConfigurationValue<boolean>('show.google.ads', false);
     // An ad page on another origin keeps the ad script away from the client's session.
     const adsFrameUrl = GetConfigurationValue<string>('ads.frame.url', '');

@@ -10,7 +10,7 @@ import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree
 import { useIsHandheld } from '../../../../../hooks/handheld/useHandheldLayout';
 import { HandheldPlaylistEditorView } from '../handheld/HandheldPlaylistEditorView';
 
-export const FurniturePlaylistEditorWidgetView: FC<{}> = (props) => {
+export const FurniturePlaylistEditorWidgetView: FC = () => {
     const {
         objectId = -1,
         currentPlayingIndex = -1,

@@ -12,7 +12,7 @@ import { Slider } from '../../common/Slider';
 import { Hint } from '../../common/Tooltip';
 import { RadioStation, useRadio } from '../../hooks';
 
-export const RadioView: FC<{}> = () => {
+export const RadioView: FC = () => {
     const { stations, currentId, isPlaying, volume, loadError, play, stop, setVolume } = useRadio();
     const [open, setOpen] = useState(false);
     const [collapsed, setCollapsed] = useState(false);

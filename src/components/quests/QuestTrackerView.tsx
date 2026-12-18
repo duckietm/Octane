@@ -16,7 +16,7 @@ const NEXT_QUEST_TIMEOUT_MS = 600;
  * The quest tracker widget (192x132) the official client attaches to the toolbar while a quest is
  * accepted: quest name, image, description, progress bar and the "more info" link (in room only).
  */
-export const QuestTrackerView: FC<{}> = () => {
+export const QuestTrackerView: FC = () => {
     const {
         trackedQuest = null,
         completion = null,

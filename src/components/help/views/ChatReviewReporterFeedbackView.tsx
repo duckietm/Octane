@@ -14,7 +14,7 @@ import { HandheldGuardianNote, HandheldGuardianNoticeView } from './HandheldHelp
  * report, for the creation result (sent, blocked, no chat, already reported), the reporting
  * status (blocked, too quick) and the verdict of the guardians (valid, invalid).
  */
-export const ChatReviewReporterFeedbackView: FC<{}> = () => {
+export const ChatReviewReporterFeedbackView: FC = () => {
     const { bullyReportFeedback = null, setBullyReportFeedback = null } = useHelp('bullyReportFeedback', 'setBullyReportFeedback');
     const isHandheld = useIsHandheld();
 

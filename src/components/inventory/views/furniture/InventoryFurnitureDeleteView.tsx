@@ -10,7 +10,7 @@ import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { OctaneButton, OctaneInput } from '../../../../layout';
 import { HandheldInventoryFurnitureDeleteView } from './HandheldInventoryFurnitureDeleteView';
 
-export const InventoryFurnitureDeleteView: FC<{}> = (props) => {
+export const InventoryFurnitureDeleteView: FC = () => {
     const [item, setItem] = useState<FurnitureItem>(null);
     const [amount, setAmount] = useState(1);
     const [maxAmount, setMaxAmount] = useState(1);

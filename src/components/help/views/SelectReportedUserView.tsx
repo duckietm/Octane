@@ -7,7 +7,7 @@ import { isGuardiansEnabled, useChatHistory, useHelp, useUserDataSnapshot } from
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldSelectReportedUserView } from './HandheldHelpReportSteps';
 
-export const SelectReportedUserView: FC<{}> = (props) => {
+export const SelectReportedUserView: FC = () => {
     const { chatHistory = [] } = useChatHistory('chatHistory');
     const { activeReport = null, setActiveReport = null } = useHelp('activeReport', 'setActiveReport');
     // AIR bully_report: with the Guardians on, a bully report is only the user, sent for review.

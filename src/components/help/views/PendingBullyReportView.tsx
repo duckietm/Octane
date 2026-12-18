@@ -13,7 +13,7 @@ import { HandheldGuardianNoticeView, HandheldPendingTicket } from './HandheldHel
  * open, so instead of a new one they see who they reported, where and how long ago. A pending tour,
  * question or help case of a guide gets its own title and text, as in AIR.
  */
-export const PendingBullyReportView: FC<{}> = () => {
+export const PendingBullyReportView: FC = () => {
     const { pendingBullyTicket = null, setPendingBullyTicket = null } = useHelp('pendingBullyTicket', 'setPendingBullyTicket');
     const isHandheld = useIsHandheld();
 

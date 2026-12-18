@@ -23,7 +23,7 @@ const NEW_LINE_REGEX = /\n\r|\n|\r/gm;
 /** Help pages shipped in the client's own public folder. */
 const BUNDLED_PAGES = 'habbopages/';
 
-export const OctanepediaView: FC<{}> = (props) => {
+export const OctanepediaView: FC = () => {
     const [content, setContent] = useState<string>(null);
     const [header, setHeader] = useState<string>('');
     const [dimensions, setDimensions] = useState<{ width: number; height: number }>(null);

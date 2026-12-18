@@ -31,7 +31,7 @@ const clampTileCount = (value: number) => {
     return Math.max(MIN_TILE_COUNT, Math.min(MAX_TILE_COUNT, Math.floor(value)));
 };
 
-export const WiredActionMoveRotateUserView: FC<{}> = (props) => {
+export const WiredActionMoveRotateUserView: FC = () => {
     const [movementDirection, setMovementDirection] = useState(-1);
     const [rotationDirection, setRotationDirection] = useState(-1);
     const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');

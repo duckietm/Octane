@@ -59,7 +59,7 @@ const clamp = (value: number, bound: number) => Math.max(-bound, Math.min(bound,
  * -20 context). The two variables are AIR's variable ids [spawn variable, value variable]; an older server wrote
  * them as the string "spawnId\tvalueId".
  */
-export const WiredActionPlaceTemporaryFurniView: FC<{}> = () => {
+export const WiredActionPlaceTemporaryFurniView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

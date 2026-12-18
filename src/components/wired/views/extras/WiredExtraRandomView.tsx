@@ -23,7 +23,7 @@ const normalizeSkipExecutions = (value: number) => clampSlider(value, MIN_SKIP_E
  * AIR's random add-on (class_4185): a picks slider, then a skips slider (leave out what the last N firings picked),
  * neither with a number input; the value shows in the title. Ints `[skips, picks]`.
  */
-export const WiredExtraRandomView: FC<{}> = () => {
+export const WiredExtraRandomView: FC = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [pickAmount, setPickAmount] = useState(MIN_PICK_AMOUNT);
     const [skipExecutions, setSkipExecutions] = useState(MIN_SKIP_EXECUTIONS);

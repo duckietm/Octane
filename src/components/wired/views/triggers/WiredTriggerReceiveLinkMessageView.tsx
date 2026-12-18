@@ -12,7 +12,7 @@ const LINK_SOURCES = [{ value: 100, label: 'wiredfurni.params.sources.furni.100'
  * Official receive link message (29, AIR ReceiveLinkMessage): the picked furni are the WIRED Links the stack
  * listens on; the received message is captured in $(trigger_text). No params.
  */
-export const WiredTriggerReceiveLinkMessageView: FC<{}> = () => {
+export const WiredTriggerReceiveLinkMessageView: FC = () => {
     const { setIntParams = null, setSourceTypes = null } = useWired('setIntParams', 'setSourceTypes');
 
     const save = () => {

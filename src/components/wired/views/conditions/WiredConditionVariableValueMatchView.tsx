@@ -159,7 +159,7 @@ const isGlobalTarget = (targetType: VariableTargetType) => targetType === 'globa
 const isFurniTarget = (targetType: VariableTargetType) => targetType === 'furni';
 const isContextTarget = (targetType: VariableTargetType) => targetType === 'context';
 
-export const WiredConditionVariableValueMatchView: FC<{}> = () => {
+export const WiredConditionVariableValueMatchView: FC = () => {
     // Official layout: [target, comparison, operandIsVariable, operandHigh, operandLow, operandTarget, sameHolder,
     // our reference user source, our reference furni source], the furni and users in the official slots; the quantifier
     // is the base view's.

@@ -90,7 +90,7 @@ export const isChestAmountValid = (state: IChestAmountState, literalValid: boole
  * Chest Has Items (45), AIR ChestHasAmount: one furni source slot for the chests (`mergedSelections [[1, 0]]`,
  * `sources.furni.title.chests`), the picks by default, or the trigger, a selector or a signal.
  */
-export const WiredConditionChestHasItemsView: FC<{}> = () => {
+export const WiredConditionChestHasItemsView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

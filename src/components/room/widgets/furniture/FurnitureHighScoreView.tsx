@@ -11,7 +11,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldHighScoreView } from './handheld/HandheldHighScoreView';
 
-export const FurnitureHighScoreView: FC<{}> = (props) => {
+export const FurnitureHighScoreView: FC = () => {
     const {
         stuffDatas = null,
         getScoreType = null,

@@ -35,7 +35,7 @@ const formatSeconds = (halfSeconds: number) => {
     return text.endsWith('.0') ? text.slice(0, -2) : text;
 };
 
-export const WiredActionAdjustClockView: FC<{}> = () => {
+export const WiredActionAdjustClockView: FC = () => {
     const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [operator, setOperator] = useState(2);
     const [furniSource, setFurniSource] = useState<number>(() => slotFurniSource(trigger));

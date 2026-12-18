@@ -13,7 +13,7 @@ const DESCRIPTION_MAX_LENGTH = 200;
 /** The caption and the description are saved as one string split on a TAB, so a pasted TAB must not reach either. */
 export const withoutTabs = (value: string) => value.replace(/\t/g, ' ');
 
-export const WiredActionSetRoomAdView: FC<{}> = (props) => {
+export const WiredActionSetRoomAdView: FC = () => {
     const { trigger = null, setStringParam = null, setIntParams = null } = useWired('trigger', 'setStringParam', 'setIntParams');
     const [caption, setCaption] = useState<string>('');
     const [description, setDescription] = useState<string>('');

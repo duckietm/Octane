@@ -15,7 +15,7 @@ const errorText = (code: number) => {
 };
 
 /** AIR rentablespace_xml: one 256px frame holding the rent view, the rented view or the error view. */
-export const FurnitureRentableSpaceView: FC<{}> = () => {
+export const FurnitureRentableSpaceView: FC = () => {
     const {
         isOpen = false,
         status = null,

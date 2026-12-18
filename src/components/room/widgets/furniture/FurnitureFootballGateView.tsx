@@ -11,7 +11,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldFootballGateView } from './handheld/HandheldFurniConfirmViews';
 
-export const FurnitureFootballGateView: FC<{}> = (props) => {
+export const FurnitureFootballGateView: FC = () => {
     const { objectId = -1, setObjectId = null, onClose = null } = useFurnitureFootballGateWidget();
     const isHandheld = useIsHandheld();
 

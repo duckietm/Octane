@@ -155,7 +155,7 @@ const WiredLinkConnectionsWindow: FC<{ networkId: string }> = ({ networkId }) =>
     );
 };
 
-export const WiredLinkConnectionsView: FC<{}> = () => {
+export const WiredLinkConnectionsView: FC = () => {
     const networkId = useWiredLinkStore((state) => state.connections?.networkId ?? '');
 
     if (!networkId) return null;

@@ -102,7 +102,7 @@ const actionLabel = (owned: boolean, active: boolean) => {
     return active ? localizeWithFallback('octane.customize.deactivate', 'Deactivate') : localizeWithFallback('octane.customize.activate', 'Activate');
 };
 
-export const CustomizeNickIconView: FC<{}> = () => {
+export const CustomizeNickIconView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [activeTab, setActiveTab] = useState<CustomizeTab>('icons');

@@ -47,7 +47,7 @@ const durationOptions = (durations: readonly number[]) =>
  * card, protection on/off with detection sensitivity, action and ban duration, the guard card, the
  * raid status line and cancel / save. Opened from the room info button (navigator/raidprotection/&lt;id&gt;).
  */
-export const NavigatorRaidProtectionView: FC<{}> = () => {
+export const NavigatorRaidProtectionView: FC = () => {
     const { simpleAlert = null, showConfirm = null, showSingleBubble = null } = useNotificationActions();
     const { navigatorData } = useNavigatorData();
     const visibleRoomId = useRaidProtectionStore((state) => state.visibleRoomId);

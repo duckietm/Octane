@@ -146,7 +146,7 @@ const getTargetDefinitions = (
 const serializePlaceholderString = (placeholderName: string, multiple: boolean, delimiter: string) =>
     multiple ? `${normalizePlaceholderName(placeholderName)}\t${normalizeDelimiter(delimiter)}` : normalizePlaceholderName(placeholderName);
 
-export const WiredExtraTextOutputVariableView: FC<{}> = () => {
+export const WiredExtraTextOutputVariableView: FC = () => {
     const {
         trigger = null,
         furniIds = [],

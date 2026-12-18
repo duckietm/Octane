@@ -96,7 +96,7 @@ const tableImage = (entry: TableItem) =>
  * right, "you offer" (3 x 3 slots) with its item and credit counts, the lock, the splitter, then either "you receive"
  * or, for a payment (every chest deposit), the payment picture, and the accept button with the time left and cancel.
  */
-export const InventoryWiredTradeView: FC<{}> = () => {
+export const InventoryWiredTradeView: FC = () => {
     const {
         requirementType,
         youGetText,

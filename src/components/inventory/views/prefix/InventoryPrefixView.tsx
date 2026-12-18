@@ -51,7 +51,7 @@ const PrefixPreview: FC<{ text: string; color: string; icon: string; effect?: st
 const cellClass = (isSelected: boolean, isActive: boolean) =>
     `octane-inventory-identity-cell${isSelected ? ' is-selected' : ''}${isActive ? ' is-active' : ''}`;
 
-export const InventoryPrefixView: FC<{}> = () => {
+export const InventoryPrefixView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [activeTab, setActiveTab] = useState<InventoryIdentityTab>('prefixes');
     const {

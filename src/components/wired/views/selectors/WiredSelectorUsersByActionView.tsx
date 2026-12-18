@@ -5,7 +5,7 @@ import { useWired } from '../../../../hooks';
 import { WiredUserActionSection } from '../WiredUserActionSection';
 import { WiredSelectorBaseView } from './WiredSelectorBaseView';
 
-export const WiredSelectorUsersByActionView: FC<{}> = () => {
+export const WiredSelectorUsersByActionView: FC = () => {
     const [choice, setChoice] = useState<WiredUserActionChoice>(() => readWiredUserAction([], ''));
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
 

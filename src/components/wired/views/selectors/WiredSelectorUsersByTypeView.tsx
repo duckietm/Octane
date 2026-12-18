@@ -8,7 +8,7 @@ import { WiredSelectorBaseView } from './WiredSelectorBaseView';
 
 const USER_TYPES = [1, 2, 4];
 
-export const WiredSelectorUsersByTypeView: FC<{}> = () => {
+export const WiredSelectorUsersByTypeView: FC = () => {
     const [userType, setUserType] = useState(1);
     const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
 

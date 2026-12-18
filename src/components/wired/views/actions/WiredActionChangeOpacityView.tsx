@@ -34,7 +34,7 @@ const visibilityChoice = (opacity: number): VisibilityChoice =>
  * Official set furni transparency (61): audience, visible / invisible, click handling and easing.
  * Ours on top: an in-between transparency and the transition seconds.
  */
-export const WiredActionChangeOpacityView: FC<{}> = () => {
+export const WiredActionChangeOpacityView: FC = () => {
     const {
         trigger = null,
         setFurniIds = null,

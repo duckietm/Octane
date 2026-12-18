@@ -84,7 +84,7 @@ export const fetchServerPluginScripts = async (
     }
 };
 
-export const ExternalPluginLoader: FC<{}> = () => {
+export const ExternalPluginLoader: FC = () => {
     const [, forceUpdate] = useState(0);
 
     useEffect(() => {

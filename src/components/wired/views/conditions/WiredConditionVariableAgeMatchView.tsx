@@ -126,7 +126,7 @@ const buildCustomVariableEntries = (target: VariableTargetType, definitions: IVa
 
 const getSourceTitle = () => LocalizeText('wiredfurni.params.sources.merged.title.variables');
 
-export const WiredConditionVariableAgeMatchView: FC<{}> = () => {
+export const WiredConditionVariableAgeMatchView: FC = () => {
     // Official layout: [target, comparison, useUpdate, durationHigh, durationLow, unit, fromVariable, durationTarget],
     // "variable\tdurationVariable" in the string, the furni and users in the official slots; the quantifier is the
     // base view's.

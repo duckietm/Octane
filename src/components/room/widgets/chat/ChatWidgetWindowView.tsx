@@ -13,7 +13,7 @@ import { HandheldChatWidgetWindowView } from './HandheldChatWidgetWindowView';
 const BOTTOM_SCROLL_THRESHOLD = 20;
 const ESTIMATED_ROW_HEIGHT = 30;
 
-export const ChatWidgetWindowView: FC<{}> = () => {
+export const ChatWidgetWindowView: FC = () => {
     const contentRef = useRef<HTMLDivElement>(null);
     const lastScrollTop = useRef(0);
     const [isAutoScrollEnabled, setIsAutoScrollEnabled] = useState(true);

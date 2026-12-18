@@ -8,7 +8,7 @@ import { WiredContractRulesEditor } from './WiredContractRulesEditor';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
 
 /** Payment: the player gives something and gets nothing back through the contract itself. */
-export const WiredContractPaymentView: FC<{}> = () => {
+export const WiredContractPaymentView: FC = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [giveRules, setGiveRules] = useState<ContractTermRow[][]>([[emptyRow(CONTRACT_DIR_PAY)]]);
 

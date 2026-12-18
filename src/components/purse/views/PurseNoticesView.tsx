@@ -24,7 +24,7 @@ const SAFETY_LOCK_UNLOCKED = 1;
  * - SafetyLockedNotification (safety_locked_notification_xml, 192 x 80): when the login data says the account is
  *   safety locked, with the unlock link (`link.format.safetylock_unlock`); it goes when the lock is lifted.
  */
-export const PurseNoticesView: FC<{}> = () => {
+export const PurseNoticesView: FC = () => {
     const [clubGiftVisible, setClubGiftVisible] = useState(false);
     const [clubGiftCancelled, setClubGiftCancelled] = useState(false);
     // The login data may have come before this view: start from the session's copy.

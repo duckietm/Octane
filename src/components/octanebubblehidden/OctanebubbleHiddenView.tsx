@@ -1,7 +1,7 @@
 import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
 import { FC, useEffect, useState } from 'react';
 
-export const OctanebubbleHiddenView: FC<{}> = () => {
+export const OctanebubbleHiddenView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {

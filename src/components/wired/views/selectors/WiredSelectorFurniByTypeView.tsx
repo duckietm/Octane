@@ -7,7 +7,7 @@ import { useWired } from '../../../../hooks';
 import { hasWiredAdvancedSources, WiredAdvancedSourceRows } from '../WiredAdvancedSourceRows';
 import { WiredSelectorBaseView } from './WiredSelectorBaseView';
 
-export const WiredSelectorFurniByTypeView: FC<{}> = () => {
+export const WiredSelectorFurniByTypeView: FC = () => {
     const [matchState, setMatchState] = useState(false);
     const [furniSource, setFurniSource] = useState(100);
 

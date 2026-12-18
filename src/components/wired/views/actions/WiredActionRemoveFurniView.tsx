@@ -15,7 +15,7 @@ const SOURCE_SELECTED = 100;
 
 const normalizeFurniSource = (value: number) => (FURNI_SOURCES.some((option) => option.value === value) ? value : SOURCE_SELECTED);
 
-export const WiredActionRemoveFurniView: FC<{}> = () => {
+export const WiredActionRemoveFurniView: FC = () => {
     const {
         trigger = null,
         setFurniIds = null,

@@ -3,7 +3,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
 import { WiredSelectorBaseView } from './WiredSelectorBaseView';
 
-export const WiredSelectorFurniSignalView: FC<{}> = () => {
+export const WiredSelectorFurniSignalView: FC = () => {
     const { setIntParams = null } = useWired('setIntParams');
 
     const save = useCallback(() => {

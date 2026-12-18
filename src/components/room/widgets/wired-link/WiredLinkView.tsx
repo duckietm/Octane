@@ -25,7 +25,7 @@ import { HandheldWiredLinkView } from './HandheldWiredLinkViews';
  * networks (name, connected Links, status, manage), a field to create one, and "receive messages sent by this
  * room". Connect, Clear and Receive save at once, as in AIR.
  */
-export const WiredLinkView: FC<{}> = () => {
+export const WiredLinkView: FC = () => {
     const networks = useWiredLinkStore((state) => state.networks);
     const selectedNetworkId = useWiredLinkStore((state) => state.selectedNetworkId);
     const receiveLocal = useWiredLinkStore((state) => state.receiveLocal);

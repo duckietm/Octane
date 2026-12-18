@@ -105,7 +105,7 @@ const DailyTaskRowView: FC<{ task: DailyTaskData; onClaim: (task: DailyTaskData)
  * The official daily tasks window (428x553, `dailytasks/open`): the tasks of the day, the unclaimed
  * reminder for expired-but-completed tasks and the HC double-duckets footer.
  */
-export const DailyTasksView: FC<{}> = () => {
+export const DailyTasksView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [showUnclaimed, setShowUnclaimed] = useState(false);
     const [, setTick] = useState(0);

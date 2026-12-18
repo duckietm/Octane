@@ -29,7 +29,7 @@ const POINTS_TYPE_OPTIONS = [
     }
 ];
 
-export const WiredActionGivePointsTypeView: FC<{}> = (props) => {
+export const WiredActionGivePointsTypeView: FC = () => {
     const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [pointsType, setPointsType] = useState<number>(0);
     const [amount, setAmount] = useState<number>(1);

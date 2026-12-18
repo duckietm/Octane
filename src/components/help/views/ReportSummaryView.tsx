@@ -13,7 +13,7 @@ import { useHelp, useModTools } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldReportSummaryView } from './HandheldHelpReportSteps';
 
-export const ReportSummaryView: FC<{}> = (props) => {
+export const ReportSummaryView: FC = () => {
     const { activeReport = null, setActiveReport = null } = useHelp('activeReport', 'setActiveReport');
     const { cfhCategories = [] } = useModTools('cfhCategories');
     const isHandheld = useIsHandheld();

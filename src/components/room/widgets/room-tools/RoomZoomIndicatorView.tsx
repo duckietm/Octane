@@ -18,7 +18,7 @@ const isFullSize = (scale: number) => Math.abs(scale - 1) < 0.001;
  * takes room in (or shifts) the purse or any other layout. When the zoom comes back to 100% it shows that for a second
  * and fades out; leaving the room hides it at once.
  */
-export const RoomZoomIndicatorView: FC<{}> = () => {
+export const RoomZoomIndicatorView: FC = () => {
     const scale = useRoomZoomIndicatorStore((state) => state.scale);
     const [shownScale, setShownScale] = useState<number | null>(null);
     const [isFading, setIsFading] = useState(false);

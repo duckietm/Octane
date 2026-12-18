@@ -26,7 +26,7 @@ import { WiredExtraBaseView } from './WiredExtraBaseView';
 const MODE_FALLBACKS = ['Variable value', 'Creation time', 'Last update time'];
 const SUB_VARIABLE_KEY = 'wiredfurni.params.time_util.subvariable.';
 
-export const WiredExtraTimeUtilitiesView: FC<{}> = () => {
+export const WiredExtraTimeUtilitiesView: FC = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [mask, setMask] = useState(0);
     const [mode, setMode] = useState(TIME_UTIL_MODE_VALUE);

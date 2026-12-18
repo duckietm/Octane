@@ -299,7 +299,7 @@ const ValueOrVariable: FC<ValueOrVariableProps> = (props) => {
     );
 };
 
-export const WiredExtraProjectileView: FC<{}> = () => {
+export const WiredExtraProjectileView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

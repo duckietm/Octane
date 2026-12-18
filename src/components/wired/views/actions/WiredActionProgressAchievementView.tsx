@@ -31,7 +31,7 @@ export const clampProgressAmount = (value: number): number =>
 const normalizeMode = (value: number): number =>
     value === PROGRESS_ACHIEVEMENT_MODE_RAISE_TO ? PROGRESS_ACHIEVEMENT_MODE_RAISE_TO : PROGRESS_ACHIEVEMENT_MODE_ADD;
 
-export const WiredActionProgressAchievementView: FC<{}> = () => {
+export const WiredActionProgressAchievementView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

@@ -27,7 +27,7 @@ const normalize = (value: number, options: { value: number }[]) => (options.some
  * The official click-settings action: two dropdowns, what a click on a user does and what a click
  * on a furni does, sent to the selected users' clients.
  */
-export const WiredActionClickSettingsView: FC<{}> = () => {
+export const WiredActionClickSettingsView: FC = () => {
     const [userOption, setUserOption] = useState(0);
     const [furniOption, setFurniOption] = useState(0);
     const [userSource, setUserSource] = useState(0);

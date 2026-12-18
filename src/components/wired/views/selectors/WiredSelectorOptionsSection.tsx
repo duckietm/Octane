@@ -10,7 +10,7 @@ import { useWired } from '../../../../hooks';
  * Filter (`selector_option.0`) and Invert (`selector_option.1`). It reads the box's saved choice and hands
  * every change to the save (`setSelectorOptions`), which also asks before an invert without a filter.
  */
-export const WiredSelectorOptionsSection: FC<{}> = () => {
+export const WiredSelectorOptionsSection: FC = () => {
     const { trigger = null, setSelectorOptions = null } = useWired('trigger', 'setSelectorOptions');
     const [filter, setFilter] = useState(false);
     const [invert, setInvert] = useState(false);

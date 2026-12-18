@@ -13,7 +13,7 @@ import { WiredLinkView } from './WiredLinkView';
  * The WIRED Link windows (AIR WiredLinkController): listens for the link packets so the server can open the
  * window when the owner uses their Link, then shows the networks and, on "Manage", a network's connections.
  */
-export const WiredLinkWidgetView: FC<{}> = () => {
+export const WiredLinkWidgetView: FC = () => {
     useWiredLinkEvents();
 
     const isOpen = useWiredLinkStore((state) => state.isOpen);

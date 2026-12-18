@@ -22,7 +22,7 @@ export const formatServerDate = (text: string): string => {
     return Number.isNaN(date.getTime()) ? text : date.toLocaleString();
 };
 
-export const SanctionSatusView: FC<{}> = (props) => {
+export const SanctionSatusView: FC = () => {
     const { sanctionInfo = null, setSanctionInfo = null } = useHelp('sanctionInfo', 'setSanctionInfo');
     const isHandheld = useIsHandheld();
 

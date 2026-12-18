@@ -6,7 +6,7 @@ import { useWired } from '../../../../hooks';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 
-export const WiredConditionUserOnFurniWithStateView: FC<{}> = () => {
+export const WiredConditionUserOnFurniWithStateView: FC = () => {
     // As user on furni: no int params, the furni and users in the official source slots, the required state in the
     // string; the quantifier is the base view's.
     const {

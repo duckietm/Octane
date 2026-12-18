@@ -31,7 +31,7 @@ const getSearchTerms = (furniture: IFurnitureData): string[] => [
     (GetProductDataForLocalization(furniture.fullName) ?? GetProductDataForLocalization(furniture.className))?.name
 ];
 
-export const CatalogSearchView: FC<{}> = () => {
+export const CatalogSearchView: FC = () => {
     const { rootNode = null, searchResult = null } = useCatalogData();
     const { currentType = null } = useCatalogUiState();
     const { beginCatalogSearch = null, endCatalogSearch = null } = useCatalogActions();

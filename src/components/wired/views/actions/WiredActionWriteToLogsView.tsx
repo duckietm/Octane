@@ -28,7 +28,7 @@ const DEFAULT_LEVEL = 0;
 const normalizeLevel = (value: number): number => (Number.isInteger(value) && value >= 0 && value <= 3 ? value : DEFAULT_LEVEL);
 
 /** Official: [level], the message as typed (one line, 400 characters); the user source is the official slot. */
-export const WiredActionWriteToLogsView: FC<{}> = () => {
+export const WiredActionWriteToLogsView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

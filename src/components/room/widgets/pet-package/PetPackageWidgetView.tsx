@@ -31,7 +31,7 @@ const PET_PACKAGE_PREVIEW: Record<string, PetPackageFigure> = {
  * (280x160) with the pet's picture; any other opens `petpackage_new` (475x250) with the dark header band and the
  * package box. Both name the pet with "pick this name" and an underlined cancel.
  */
-export const PetPackageWidgetView: FC<{}> = () => {
+export const PetPackageWidgetView: FC = () => {
     const {
         isVisible = false,
         petName = '',
