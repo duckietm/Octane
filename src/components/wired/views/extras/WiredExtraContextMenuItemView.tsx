@@ -318,9 +318,9 @@ export const WiredExtraContextMenuItemView: FC<{}> = () => {
 
                         return (
                             <div key={block} className="flex flex-col gap-1" data-testid={`wired-context-menu-${block}`}>
-                                <div className="flex items-center justify-between">
+                                <div className="octane-wired-context-menu-editor__block-head">
                                     <Text bold>{localizeWithFallback(...title)}</Text>
-                                    <Text>
+                                    <Text className="octane-wired-context-menu-editor__count">
                                         {localizeWithFallback(
                                             'wiredfurni.context_menu.conditions.count',
                                             '%count% / %max%',
@@ -329,7 +329,7 @@ export const WiredExtraContextMenuItemView: FC<{}> = () => {
                                         )}
                                     </Text>
                                 </div>
-                                <Text>
+                                <Text className="octane-wired-context-menu-editor__note">
                                     {active.length
                                         ? localizeWithFallback('wiredfurni.context_menu.conditions.all', 'All conditions must be met')
                                         : localizeWithFallback(...empty)}
@@ -349,6 +349,7 @@ export const WiredExtraContextMenuItemView: FC<{}> = () => {
                                             <Hint content={removeLabel}>
                                                 <BaseButton
                                                     aria-label={removeLabel}
+                                                    className="octane-wired__button octane-wired-context-menu-editor__remove"
                                                     data-testid={`wired-context-menu-${block}-remove-${index}`}
                                                     onClick={() => removePredicate(block, index)}
                                                 >
@@ -359,7 +360,11 @@ export const WiredExtraContextMenuItemView: FC<{}> = () => {
                                     );
                                 })}
                                 {active.length < WIRED_CONTEXT_MENU_MAX_PREDICATES && (
-                                    <BaseButton data-testid={`wired-context-menu-${block}-add`} onClick={() => addPredicate(block)}>
+                                    <BaseButton
+                                        className="octane-wired__button octane-wired-context-menu-editor__add"
+                                        data-testid={`wired-context-menu-${block}-add`}
+                                        onClick={() => addPredicate(block)}
+                                    >
                                         {localizeWithFallback('wiredfurni.context_menu.conditions.add', 'Add condition')}
                                     </BaseButton>
                                 )}

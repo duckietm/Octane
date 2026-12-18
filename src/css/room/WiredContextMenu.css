@@ -68,6 +68,38 @@
     color: #000000;
 }
 
+.octane-wired-context-menu-editor__block-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+/* The count is short ("0 / 3"): never wrapped, never squeezed by the title beside it. */
+.octane-wired-context-menu-editor__count {
+    flex: none;
+    white-space: nowrap;
+}
+
+/* The block's explanation wraps inside the editor instead of running past its right edge. */
+.octane-wired-context-menu-editor .octane-wired-context-menu-editor__note {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.octane-wired-context-menu-editor .octane-wired__button.octane-wired-context-menu-editor__add {
+    align-self: stretch;
+    min-height: 24px !important;
+}
+
+.octane-wired-context-menu-editor .octane-wired__button.octane-wired-context-menu-editor__remove {
+    flex: none;
+    width: 24px;
+    min-width: 24px;
+    padding: 0 !important;
+}
+
 .octane-wired-context-menu-editor__row {
     display: flex;
     align-items: center;
