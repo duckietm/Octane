@@ -1,12 +1,9 @@
 import { AddLinkEventTracker, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { type FC, lazy, Suspense, useEffect, useMemo } from 'react';
+import { type FC, Suspense, useEffect, useMemo } from 'react';
 import { HK_TICKET_STATE_OPEN, HousekeepingTabId, HousekeepingUserSection, isHousekeepingEnabled, isHousekeepingTabOpen } from '../../api';
 import { useHasPermission, useHousekeepingStore, useModTools } from '../../hooks';
+import { HousekeepingPanel } from './housekeepingPanelLoader';
 import type { HousekeepingNavGroup } from './views/shell/HousekeepingSidebar';
-
-// The window and its tabs are loaded the first time an operator opens it: this view stays mounted for
-// everyone to listen for the links and permissions, but players never download the staff tools.
-const HousekeepingPanel = lazy(() => import('./HousekeepingPanel').then((module) => ({ default: module.HousekeepingPanel })));
 
 const TAB_IDS: HousekeepingTabId[] = Object.values(HousekeepingTabId);
 
