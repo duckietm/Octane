@@ -27,6 +27,7 @@
         "check:biome": "biome check ./src",
         "format": "biome format --write ./src",
         "lint:hooks": "eslint ./src",
+        "check:native": "node scripts/native-check.mjs",
         "knip": "knip",
         "typecheck": "node node_modules/typescript7/bin/tsc --noEmit",
         "test": "vitest run",
