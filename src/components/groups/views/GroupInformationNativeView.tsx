@@ -14,11 +14,12 @@ import {
     TryJoinGroup,
     TryVisitRoom
 } from '../../../api';
-import forumIcon from '../../../assets/images/groups/native/forum_reply.png';
 import decorateIcon from '../../../assets/images/groups/native/group_decorate_icon.png';
 import typeIconExclusive from '../../../assets/images/groups/native/grouptype_icon_1.png';
 import typeIconPrivate from '../../../assets/images/groups/native/grouptype_icon_2.png';
 import typeIconRegular from '../../../assets/images/groups/native/grouptype_icon_5.png';
+import forumIcon from '../../../assets/images/groups/overview/forum_small_icon.png';
+import membersIcon from '../../../assets/images/groups/overview/groups_small_icon.png';
 import { Button, LayoutBadgeImageView } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
@@ -224,7 +225,7 @@ export const GroupInformationNativeView: FC<GroupInformationNativeViewProps> = (
                     </div>
                     <div className="octane-group-info-card__tiles">
                         <BaseButton className="octane-group-info-card__tile" onClick={() => handleAction('members')}>
-                            <i aria-hidden="true" className="octane-icon icon-group-member" />
+                            <img alt="" className="octane-group-info-card__tile-icon" draggable={false} src={membersIcon} />
                             <span className="octane-group-info-card__tile-text">
                                 <span className="octane-group-info-card__tile-title">{GroupInformationText.members()}</span>
                                 <span className="octane-group-info-card__tile-sub">{GroupsOverviewText.members(groupInformation.membersCount)}</span>

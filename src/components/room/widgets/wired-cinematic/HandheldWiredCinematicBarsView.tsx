@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-import { WiredCinematicBarsProps, WiredCinematicIndicatorIcon } from './WiredCinematicIndicatorIcon';
+import { WiredCinematicBarsProps, WiredCinematicIndicatorIcon, WiredCinematicSkipIcon } from './WiredCinematicIndicatorIcon';
 
 /**
  * The letterbox on a phone (HandheldWiredUI.css): the same 12 % bars, the sign as a glass chip below the notch and the
@@ -18,7 +18,8 @@ export const HandheldWiredCinematicBarsView: FC<WiredCinematicBarsProps> = ({ ac
                     </span>
                     {skipAllowed && (
                         <BaseButton className="octane-handheld-cinematic-bar__skip" data-testid="wired-cinematic-skip" onClick={onSkip}>
-                            {skipLabel}
+                            <WiredCinematicSkipIcon />
+                            <span>{skipLabel}</span>
                         </BaseButton>
                     )}
                 </>

@@ -77,6 +77,8 @@ export interface WiredBaseViewProps {
     selectorOptions?: ReactNode;
     /** A save that must be confirmed first (a box that would lose stored data): the confirmation's texts, or null. */
     confirmSave?: () => { title: string; body: string } | null;
+    /** Official headerOption: a control at the right of the header, such as the variable fx source switch. */
+    headerOption?: ReactNode;
     /**
      * Official element.allowScrolling: the sections scroll between a fixed header and footer, the
      * window capped at the screen height / 1.8 (Place Furni, the link dataframes, variable fx, chests).
@@ -121,6 +123,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
         widthModifier = 1,
         delaySection = null,
         confirmSave = null,
+        headerOption = null,
         allowScrolling = false
     } = props;
     const [wiredName, setWiredName] = useState<string>(null);
@@ -538,6 +541,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
             >
                 {({ startPicking }) => (
                     <div className="octane-wired__sections">
+                        {!!headerOption && <div className="octane-wired__header-option">{headerOption}</div>}
                         {renderSections(
                             picksFurni && showSelection ? <HandheldWiredPickButton count={pickCount} limit={pickLimit} onPick={startPicking} /> : null
                         )}
@@ -648,6 +652,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
                                 </BaseButton>
                             )}
                         </div>
+                        {!!headerOption && <div className="octane-wired__header-option">{headerOption}</div>}
                     </div>
                     <div className="octane-wired__body">
                         {/* The sections; the proto styles draw them inside an inner border (InnerBorderFramePreset). */}

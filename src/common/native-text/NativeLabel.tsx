@@ -143,6 +143,9 @@ const NativeLabelView: FC<NativeLabelProps> = ({ text, stateKey }) => {
 
             return () => observer.disconnect();
         }
+        // A box marked data-native-wrap wraps its raster at its own width even when the browser laid the text out on one line: AIR's
+        // glyphs can run a little wider than the browser's, and a help line must then wrap, not be cut at the edge.
+        const wrapped = lines > 1 || (!!box?.hasAttribute('data-native-wrap') && css.whiteSpace !== 'nowrap');
         const ellipsisBox =
             lines === 1 && !!parentCss && parentCss.textOverflow === 'ellipsis' && parentCss.overflowX !== 'visible' && !parentCss.display.startsWith('inline');
 
@@ -150,11 +153,11 @@ const NativeLabelView: FC<NativeLabelProps> = ({ text, stateKey }) => {
             key,
             font,
             lines,
-            maxWidth: lines > 1 && font?.wrap && host.parentElement ? contentWidth(host.parentElement) + 4 : undefined,
-            outerWidth: lines > 1 && host.parentElement?.parentElement ? contentWidth(host.parentElement.parentElement) : undefined,
+            maxWidth: wrapped && font?.wrap && host.parentElement ? contentWidth(host.parentElement) + 4 : undefined,
+            outerWidth: wrapped && host.parentElement?.parentElement ? contentWidth(host.parentElement.parentElement) : undefined,
             lineHeight: Number.isFinite(lineHeight) ? lineHeight : undefined,
             ellipsisBox,
-            align: lines > 1 ? ALIGN[css.textAlign] : undefined
+            align: wrapped ? ALIGN[css.textAlign] : undefined
         });
     }, [key, measurement?.key, handheldSize]);
 

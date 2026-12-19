@@ -93,10 +93,11 @@ export const WiredUIConfigurationView: FC<WiredUIConfigurationViewProps> = (prop
         draft.type === WIRED_UI_TYPE.CUTSCENE ? null : (
             <CollapsibleSection
                 className="octane-wired-ui-config__group"
+                triggerClassName="octane-wired-ui-config__group-trigger"
                 defaultOpen={!!draft.windowGroup}
                 title={<span className="octane-wired-ui-config__section-title">{localizeWithFallback('wired.ui.window_id', 'Window group')}</span>}
             >
-                <p className="octane-wired-ui-config__help">
+                <p className="octane-wired-ui-config__help" data-native-wrap>
                     {localizeWithFallback('wired.ui.window_id.description', 'Optional: only one window from the same window group can be open at a time')}
                 </p>
                 <input
@@ -154,7 +155,7 @@ export const WiredUIConfigurationView: FC<WiredUIConfigurationViewProps> = (prop
                 <OctaneCardContentView classNames={['octane-wired-ui-config__content']} gap={2}>
                     {body}
                     <div className="octane-wired-ui-config__actions">
-                        <Button disabled={readOnly || saving} fullWidth variant="success" data-testid="wired-ui-configuration-save" onClick={save}>
+                        <Button disabled={readOnly || saving} fullWidth variant="secondary" data-testid="wired-ui-configuration-save" onClick={save}>
                             {LocalizeText('wiredfurni.ready')}
                         </Button>
                         <Button fullWidth variant="secondary" onClick={onClose}>

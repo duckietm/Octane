@@ -1,6 +1,12 @@
 import type { GroupListEntryData } from '@octane/renderer';
 import { FC, KeyboardEvent } from 'react';
 import { GroupInvitationText, GroupsOverviewText, getGroupResultText, getGroupsOverviewRowLook, NotificationBubbleType } from '../../../../api';
+import groupsInvitesIcon from '../../../../assets/images/groups/overview/groups_invites_icon.png';
+import groupsNewIcon from '../../../../assets/images/groups/overview/groups_new_icon.png';
+import groupsSearchIcon from '../../../../assets/images/groups/overview/groups_search_icon.png';
+import groupsSettingsIcon from '../../../../assets/images/groups/overview/groups_settings_icon.png';
+import groupsSmallIcon from '../../../../assets/images/groups/overview/groups_small_icon.png';
+import groupsTrendingIcon from '../../../../assets/images/groups/overview/groups_trending_icon.png';
 import { Button, LayoutBadgeImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -49,23 +55,20 @@ export interface GroupsOverviewModel {
     onClose: () => void;
 }
 
-const ICON_PATHS: Record<number, string> = {
-    [GroupsOverviewList.TRENDING]: 'M2 12 L6 8 L9 10 L14 4 M10 4 H14 V8',
-    [GroupsOverviewList.NEWEST]: 'M8 2 L9.8 6 L14 6.3 L10.8 9.1 L11.8 13.5 L8 11.2 L4.2 13.5 L5.2 9.1 L2 6.3 L6.2 6 Z',
-    [GroupsOverviewList.INVITATIONS]: 'M2 4 H14 V12 H2 Z M2 4 L8 9 L14 4'
+/** AIR's navigation icons (groups_overview: group_groups_*_icon, newnavigator_icon_group_owner / _admin). */
+const LIST_ICONS: Record<number, string> = {
+    [GroupsOverviewList.ALL]: groupsSmallIcon,
+    [GroupsOverviewList.INVITATIONS]: groupsInvitesIcon,
+    [GroupsOverviewList.TRENDING]: groupsTrendingIcon,
+    [GroupsOverviewList.NEWEST]: groupsNewIcon
 };
 
-/** The navigation icon of a list: AIR's group icons where Octane has them, a drawn one for the others. */
+/** The navigation icon of a list. */
 const ListIcon: FC<{ listType: number }> = ({ listType }) => {
-    if (listType === GroupsOverviewList.ALL) return <i aria-hidden="true" className="octane-icon icon-group-member" />;
     if (listType === GroupsOverviewList.OWNED) return <i aria-hidden="true" className="octane-icon icon-group-small-owner" />;
     if (listType === GroupsOverviewList.ADMINISTRATED) return <i aria-hidden="true" className="octane-icon icon-group-small-admin" />;
 
-    return (
-        <svg aria-hidden="true" className="octane-groups-overview__nav-icon" viewBox="0 0 16 16">
-            <path d={ICON_PATHS[listType]} />
-        </svg>
-    );
+    return <img alt="" className="octane-groups-overview__nav-image" draggable={false} src={LIST_ICONS[listType]} />;
 };
 
 /**
@@ -195,7 +198,7 @@ const DesktopGroupsOverviewView: FC<GroupsOverviewModel> = (model) => {
                             <span className="octane-groups-overview__section-description">{GroupsOverviewText.listDescription(listType)}</span>
                             <Hint content={GroupsOverviewText.settings()}>
                                 <BaseButton aria-label={GroupsOverviewText.settings()} className="octane-groups-overview__settings" onClick={model.onSettings}>
-                                    <i aria-hidden="true" className="octane-icon icon-cog" />
+                                    <img alt="" draggable={false} src={groupsSettingsIcon} />
                                 </BaseButton>
                             </Hint>
                         </div>
@@ -214,9 +217,7 @@ const DesktopGroupsOverviewView: FC<GroupsOverviewModel> = (model) => {
                     <section className="octane-groups-overview__main">
                         <div className="octane-groups-overview__toolbar">
                             <label className={`octane-groups-overview__search${isInvitations ? ' is-narrow' : ''}`}>
-                                <svg aria-hidden="true" className="octane-groups-overview__search-icon" viewBox="0 0 16 16">
-                                    <path d="M7 2.5 A4.5 4.5 0 1 0 7 11.5 A4.5 4.5 0 1 0 7 2.5 M10.2 10.2 L14 14" />
-                                </svg>
+                                <img alt="" className="octane-groups-overview__search-icon" draggable={false} src={groupsSearchIcon} />
                                 <input
                                     aria-label={GroupsOverviewText.search()}
                                     className="octane-groups-overview__search-input"

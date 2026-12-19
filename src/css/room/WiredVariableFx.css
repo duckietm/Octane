@@ -1,4 +1,214 @@
-/* Wired variable fx editor. The fx themselves are drawn by the room renderer, not with css. */
+/* Wired variable fx editor, laid out as AIR's (VariableFx*Preset). The fx themselves are drawn by the room renderer. */
+.octane-wired-fx-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.octane-wired-fx-editor .octane-wired-fx-editor__info {
+    color: var(--wired-soft-text, #666666);
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+/* The Illumina ruler between sections. */
+.octane-wired-fx-editor__divider {
+    flex: 0 0 auto;
+    height: 1px;
+    background: var(--wired-splitter, #aaaaaa);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.69);
+}
+
+.octane-wired-fx-editor__section {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+/* The style menu sits beside its title (AIR's headerOptionLeft). */
+.octane-wired-fx-editor__style-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.octane-wired-fx-editor__style-row > :first-child {
+    flex: 0 0 auto;
+    width: auto !important;
+}
+
+.octane-wired-fx-editor__style {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* The bordered frame around the preview and its settings (padding 5). */
+.octane-wired-fx-editor__frame {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 5px;
+    border: 1px solid #8a8a86;
+    border-radius: 4px;
+}
+
+/* AIR's preview block: 112 high, title at 6,6, zoom at the top right, randomize at the bottom right. */
+.octane-wired-fx-editor__preview {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 112px;
+}
+
+.octane-wired-fx-editor .octane-wired-fx-editor__preview-title {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: auto !important;
+    color: var(--wired-soft-text, #666666);
+}
+
+.octane-wired-fx-editor .octane-wired-fx-editor__preview-zoom {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    color: var(--wired-soft-text, #666666);
+    font-size: 12px;
+}
+
+.octane-wired-fx-editor__preview-canvas {
+    width: 280px;
+    max-width: 100%;
+    height: 96px;
+    image-rendering: pixelated;
+}
+
+.octane-wired-fx-editor__preview-randomize {
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    height: 20px;
+    padding: 0;
+    border: 1px solid #8e8e8e;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #ffffff 0%, #dcdcdc 100%);
+    cursor: pointer;
+}
+
+.octane-wired-fx-editor__preview-randomize:hover {
+    filter: brightness(0.96);
+}
+
+.octane-wired-fx-editor__preview-randomize img {
+    width: 15px;
+    height: 14px;
+    image-rendering: var(--octane-pixel-art, pixelated);
+}
+
+/* The nested "Configurations:" box (padding 6,5,6,5). */
+.octane-wired-fx-editor__settings {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 6px 5px;
+    border: 1px solid #8a8a86;
+    border-radius: 4px;
+}
+
+.octane-wired-fx-editor .octane-wired-fx-editor__settings-title {
+    width: auto !important;
+    color: var(--wired-soft-text, #666666);
+    font-size: 12px !important;
+}
+
+/* Named rows whose names share one width (AIR's alignSelectorNames). */
+.octane-wired-fx-editor__named-list {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    gap: 4px 8px;
+}
+
+.octane-wired-fx-editor__named-row {
+    display: contents;
+}
+
+.octane-wired-fx-editor__named-row > :last-child {
+    min-width: 0;
+    width: 100%;
+}
+
+/* Min: [ ] - Max: [ ] */
+.octane-wired-fx-editor__range-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.octane-wired-fx-editor__range-row input {
+    width: 70px;
+}
+
+.octane-wired-fx-editor__collapsible {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* AIR's collapsed sections: the title at the left, the chevron at the right. */
+.octane-wired-fx-editor__collapsible-trigger.octane-collapsible-trigger {
+    justify-content: space-between;
+    width: 100%;
+}
+
+.octane-wired-fx-editor__collapsible-trigger.octane-collapsible-trigger::before {
+    display: none;
+}
+
+.octane-wired-fx-editor__collapsible-trigger.octane-collapsible-trigger::after {
+    content: '';
+    flex: 0 0 auto;
+    width: 6px;
+    height: 6px;
+    margin-right: 4px;
+    border-right: 2px solid #555555;
+    border-bottom: 2px solid #555555;
+    transform: translateY(-2px) rotate(45deg);
+}
+
+.octane-wired-fx-editor__collapsible-trigger.octane-collapsible-trigger[data-panel-open]::after {
+    transform: translateY(2px) rotate(-135deg);
+}
+
+.octane-wired-fx-editor__collapsible-body {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* The update mask, duration and hover box under "when the variable changes". */
+.octane-wired-fx-editor__changes {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-left: 18px;
+    padding: 5px;
+    border: 1px solid #8a8a86;
+    border-radius: 4px;
+}
+
+.octane-wired-fx-editor__changes.is-disabled {
+    opacity: 0.55;
+}
+
 .octane-wired-fx-editor__override .form-select {
     max-width: 100%;
 }

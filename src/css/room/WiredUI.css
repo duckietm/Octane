@@ -144,6 +144,136 @@
     padding: 3px 10px;
 }
 
+/* The editor's live preview (AIR SimpleWiredUIEditorPreset): the type's icon standing on the top left of the coloured
+   header, a close mark at its right, a plain body and AIR buttons centred at the bottom. */
+.octane-wired-ui-dialog-editor .octane-wired-ui-dialog.is-preview {
+    position: relative;
+    margin: 12px 4px 2px;
+    border: 1px solid #2c2c2c;
+    border-radius: 6px;
+    background: #f4f3ef;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+    overflow: visible;
+}
+
+.octane-wired-ui-dialog-editor .octane-wired-ui-dialog__preview-header {
+    position: relative;
+    min-height: 22px;
+    padding: 3px 26px 3px 44px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 5px 5px 0 0;
+    font-size: 12px;
+}
+
+.octane-wired-ui-dialog__preview-icon.octane-wired-ui-icon {
+    position: absolute;
+    top: -13px;
+    left: 6px;
+}
+
+.octane-wired-ui-dialog__preview-close {
+    position: absolute;
+    top: 3px;
+    right: 5px;
+    width: 15px;
+    height: 16px;
+    background: url("@/assets/images/habbo-skin/slices/close-3-default.png") 0 0 / 15px 16px no-repeat;
+}
+
+.octane-wired-ui-dialog-editor .octane-wired-ui-dialog__preview-title {
+    color: var(--wired-ui-title-color);
+    font-weight: 700;
+    text-align: left;
+}
+
+.octane-wired-ui-dialog-editor .octane-wired-ui-dialog.is-preview .octane-wired-ui-dialog__message {
+    min-height: 64px;
+    padding: 10px 12px 6px;
+}
+
+.octane-wired-ui-dialog-editor .octane-wired-ui-dialog__body {
+    color: #1e1e1e;
+    font-size: 12px;
+    text-align: left;
+}
+
+.octane-wired-ui-dialog-editor .octane-wired-ui-dialog.is-preview .octane-wired-ui-dialog__buttons {
+    position: relative;
+    padding: 6px 30px 10px;
+}
+
+.octane-wired-ui-dialog-editor .octane-wired-ui-dialog__buttons.is-double > * {
+    flex: none;
+}
+
+.octane-wired-ui-dialog-editor .octane-wired-ui-dialog__button {
+    min-width: 100px;
+    max-width: 150px;
+    min-height: 22px;
+    padding: 2px 12px;
+    border: 1px solid #2c2c2c;
+    border-radius: 3px;
+    background: linear-gradient(#ffffff, #ffffff 55%, #e2e2e2);
+    box-shadow: inset 0 -2px 0 #c9c9c9;
+    color: #1e1e1e;
+    font-size: 12px;
+}
+
+.octane-wired-ui-dialog-editor .octane-wired-ui-dialog__button.is-primary {
+    background: linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 55%, rgba(0, 0, 0, 0.08)), var(--wired-ui-button-color);
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+    color: var(--wired-ui-button-text);
+}
+
+.octane-wired-ui-dialog-editor .octane-wired-ui-dialog__button-add {
+    position: absolute;
+    bottom: 12px;
+    left: 10px;
+    width: 18px;
+    min-height: 0;
+    height: 18px;
+    padding: 0;
+    border: 1px solid #2c2c2c;
+    border-radius: 3px;
+    background: linear-gradient(#ffffff, #e2e2e2);
+    color: #1e1e1e;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+/* Title and message read as plain text until they are double-clicked. */
+.octane-wired-ui-dialog-editor .octane-wired-ui-dialog__preview-title.is-editable,
+.octane-wired-ui-dialog-editor .octane-wired-ui-dialog__body.is-editable {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    background: transparent;
+    box-shadow: none;
+    font: inherit;
+    font-size: 12px;
+    text-align: left;
+}
+
+.octane-wired-ui-dialog-editor .octane-wired-ui-dialog__preview-title.is-editable {
+    font-weight: 700;
+}
+
+/* The help line wraps inside the window: no sideways scrolling. */
+.octane-wired-ui-config__content {
+    overflow-x: hidden;
+}
+
+.octane-wired-ui-config .octane-wired-ui-config__help {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.octane-wired-ui-editor .octane-wired-ui-config__section-title {
+    font-size: 13px;
+}
+
 /* Editable parts of the live preview. */
 .octane-wired-ui-editor {
     display: flex;
@@ -189,8 +319,14 @@
 
 .octane-wired-ui-icon {
     flex: none;
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
+    object-fit: none;
+    image-rendering: var(--octane-pixel-art, pixelated);
+}
+
+.octane-wired-ui-icon.is-keyboard {
+    width: 38px;
 }
 
 /* Keyboard window. */
@@ -223,6 +359,14 @@
     cursor: pointer;
 }
 
+.octane-wired-ui-transparency img {
+    display: block;
+    width: 11px;
+    height: 11px;
+    margin: auto;
+    image-rendering: var(--octane-pixel-art, pixelated);
+}
+
 .octane-wired-ui-transparency[aria-pressed='true'] {
     background: #63c5e9;
 }
@@ -233,6 +377,8 @@
     gap: 4px;
     padding: 4px;
     border-radius: 6px;
+    /* AIR wired_keyboard_background, tiled behind the keys. */
+    background: url("@/assets/images/wired/ui/keyboard_background.png") 0 0 / 256px 256px repeat;
 }
 
 .octane-wired-ui-keys__row {
@@ -453,8 +599,13 @@
 
 .octane-wired-ui-config__help {
     margin: 0;
-    font-size: 11px;
-    color: #555555;
+    font-size: 12px;
+    color: #8a8a86;
+}
+
+/* The card colours every p and span with --octane-card-text; AIR's help lines are grey. */
+.octane-wired-ui-config .octane-wired-ui-config__help {
+    color: #8a8a86;
 }
 
 .octane-wired-ui-config__field {
@@ -485,18 +636,158 @@
     display: flex;
     gap: 8px;
     justify-content: flex-end;
+    padding-top: 8px;
+    border-top: 1px solid #c8c8c4;
+}
+
+/* The window group: a full-width row between lines, its chevron at the right (AIR). */
+.octane-wired-ui-config__group {
+    padding-top: 8px;
+    border-top: 1px solid #c8c8c4;
+}
+
+.octane-wired-ui-config__group-trigger.octane-collapsible-trigger {
+    justify-content: space-between;
+    width: 100%;
+}
+
+.octane-wired-ui-config__group-trigger.octane-collapsible-trigger::before {
+    display: none;
+}
+
+.octane-wired-ui-config__group-trigger.octane-collapsible-trigger::after {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin-right: 4px;
+    border-right: 2px solid #8a8a86;
+    border-bottom: 2px solid #8a8a86;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.12s ease;
+}
+
+.octane-wired-ui-config__group-trigger.octane-collapsible-trigger[data-panel-open]::after {
+    transform: translateY(2px) rotate(-135deg);
+}
+
+/* The keyboard editor (AIR KeyboardWiredUIEditorPreset): staggered rows like a real keyboard, Enter closing the A row,
+   the arrows as a block at the right with Up over Down. Keys 31x27 at a 36 px pitch. */
+.octane-wired-ui-keyboard-editor__title {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.octane-wired-ui-keyboard-editor__title .octane-wired-ui-config__input {
+    flex: 1 1 0;
 }
 
 .octane-wired-ui-keyboard-editor__keys {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 7px;
+    width: 420px;
+    max-width: 100%;
+    margin: 4px auto;
 }
 
 .octane-wired-ui-keyboard-editor__row {
     display: flex;
-    flex-wrap: wrap;
-    gap: 3px;
+    gap: 5px;
+}
+
+.octane-wired-ui-keyboard-editor__row:nth-child(2) {
+    padding-left: 19px;
+}
+
+.octane-wired-ui-keyboard-editor__row:nth-child(3) {
+    padding-left: 27px;
+}
+
+.octane-wired-ui-keyboard-editor__row:nth-child(4) {
+    padding-left: 45px;
+}
+
+.octane-wired-ui-keyboard-editor__row:nth-child(5) {
+    padding-left: 90px;
+}
+
+.octane-wired-ui-keyboard-editor .octane-wired-ui-key {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 31px;
+    min-width: 0;
+    height: 27px;
+    padding: 0;
+    border: 1px solid #2c2c2c;
+    border-radius: 3px;
+    background: linear-gradient(#ffffff, #ffffff 55%, #e2e2e2);
+    box-shadow:
+        inset 0 -3px 0 #c9c9c9,
+        inset 0 1px 0 #ffffff;
+    color: #1e1e1e;
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 1;
+}
+
+.octane-wired-ui-keyboard-editor .octane-wired-ui-key.is-enter {
+    width: 68px;
+}
+
+.octane-wired-ui-keyboard-editor .octane-wired-ui-key.is-space {
+    flex: none;
+    width: 176px;
+}
+
+.octane-wired-ui-keyboard-editor .octane-wired-ui-key.is-up {
+    margin-left: 45px;
+}
+
+.octane-wired-ui-keyboard-editor .octane-wired-ui-key.is-left {
+    margin-left: 36px;
+}
+
+.octane-wired-ui-keyboard-editor .octane-wired-ui-key[aria-pressed='true'] {
+    background: linear-gradient(#a9d6ec, #8ac6e3 55%, #6fb2d4);
+    box-shadow:
+        inset 0 -3px 0 #5d9fc2,
+        inset 0 1px 0 #c9e7f5;
+}
+
+.octane-wired-ui-keyboard-editor .octane-wired-ui-key.is-following {
+    border-style: solid;
+    border-color: #6e8a96;
+    background: #d3dde1;
+    box-shadow: none;
+    color: #7f959e;
+    cursor: default;
+}
+
+.octane-wired-ui-keyboard-editor .octane-wired-ui-key.is-following[aria-pressed='true'] {
+    background: #7ea3b3;
+    color: #587886;
+}
+
+.octane-wired-ui-keyboard-editor .octane-wired-ui-key.is-reserved {
+    border-color: #9a9a96;
+    background: #c6c6c2;
+    box-shadow: none;
+    color: #8c8c88;
+    cursor: default;
+}
+
+.octane-wired-ui-key__arrow {
+    width: 11px;
+    height: 11px;
+    fill: currentColor;
+}
+
+.octane-wired-ui-config__help.is-indented {
+    padding-left: 26px;
 }
 
 .octane-wired-ui-cutscene-editor__options {
@@ -517,29 +808,44 @@
 .octane-wired-ui-cutscene-editor__number {
     flex: none;
     width: 20px;
-    text-align: right;
     font-weight: 700;
 }
 
 .octane-wired-ui-cutscene-editor__text {
-    flex: 2;
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 .octane-wired-ui-cutscene-editor__id {
     display: flex;
-    flex: 1;
-    min-width: 0;
+    flex: none;
+    gap: 6px;
+    align-items: center;
 }
 
+.octane-wired-ui-cutscene-editor__id .octane-wired-ui-config__input {
+    width: 110px;
+}
+
+/* AIR's input_remove asset button. */
 .octane-wired-ui-cutscene-editor__remove {
+    display: flex;
     flex: none;
-    width: 22px;
-    height: 22px;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
     padding: 0;
-    border: 1px solid #000000;
-    border-radius: 3px;
-    background: #ffffff;
+    border: 0;
+    background: transparent;
     cursor: pointer;
+}
+
+.octane-wired-ui-cutscene-editor__remove img {
+    display: block;
+    width: 11px;
+    height: 12px;
+    image-rendering: var(--octane-pixel-art, pixelated);
 }
 
 .octane-wired-ui-cutscene-editor__remove:disabled {
@@ -547,14 +853,26 @@
     cursor: default;
 }
 
+/* AIR plain button. */
 .octane-wired-ui-cutscene-editor__add {
     align-self: flex-start;
-    min-height: 24px;
-    padding: 2px 10px;
-    border: 1px dashed #7a7a7a;
-    border-radius: 4px;
-    background: transparent;
+    min-width: 100px;
+    min-height: 22px;
+    padding: 2px 12px;
+    border: 1px solid #2c2c2c;
+    border-radius: 3px;
+    background: linear-gradient(#ffffff, #ffffff 55%, #e2e2e2);
+    box-shadow: inset 0 -2px 0 #c9c9c9;
+    color: #1e1e1e;
+    font-size: 12px;
     cursor: pointer;
+}
+
+/* AIR's rounded text fields, in every editor of the configuration window. */
+.octane-wired-ui-config .octane-wired-ui-config__input {
+    height: 24px;
+    border: 1px solid #555555;
+    border-radius: 8px;
 }
 
 /* UI input trigger rows. */
