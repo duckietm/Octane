@@ -33,7 +33,7 @@
 
 /* The client is its own stacking context: multiplied labels need the window surface behind them to blend against. */
 .octane-forum__client::before {
-    content: '';
+    content: "";
     position: absolute;
     left: 0;
     right: 0;
@@ -59,17 +59,17 @@
     margin: 0;
     padding: 0;
     border: 0;
-    background: url('../../assets/images/habbo-skin/slices/help-3-default.png') 0 0 / 19px 20px no-repeat;
+    background: url("../../assets/images/habbo-skin/slices/help-3-default.png") 0 0 / 19px 20px no-repeat;
     cursor: pointer;
     z-index: 3;
 }
 
 .octane-forum__help:hover {
-    background-image: url('../../assets/images/habbo-skin/slices/help-3-hover.png');
+    background-image: url("../../assets/images/habbo-skin/slices/help-3-hover.png");
 }
 
 .octane-forum__help:active {
-    background-image: url('../../assets/images/habbo-skin/slices/help-3-pressed.png');
+    background-image: url("../../assets/images/habbo-skin/slices/help-3-pressed.png");
 }
 
 /* top_part */
@@ -155,7 +155,6 @@
 
 .octane-forum__shortcut {
     position: static;
-    margin-left: -1px;
     margin: 0;
     padding: 0;
     border: 0;
@@ -172,11 +171,11 @@
 }
 
 .octane-forum__list::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     border: 5px solid transparent;
-    border-image: url('../../assets/images/groups/native/forum-list-border.png') 5 fill / 5px stretch;
+    border-image: url("../../assets/images/groups/native/forum-list-border.png") 5 fill / 5px stretch;
     pointer-events: none;
 }
 
@@ -188,7 +187,7 @@
     height: calc(100% - 6px);
 }
 
-.octane-forum__scroll:has(> .octane-classic-scrollbar[data-visible='true']) > .octane-classic-scroll-area-viewport {
+.octane-forum__scroll:has(> .octane-classic-scrollbar[data-visible="true"]) > .octane-classic-scroll-area-viewport {
     width: calc(100% - 17px);
 }
 
@@ -466,7 +465,7 @@
 }
 
 .octane-forum__button::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     border: 5px solid transparent;
@@ -486,35 +485,35 @@
 }
 
 .octane-forum__button.is-grey::before {
-    border-image: url('../../assets/images/groups/native/forum-button-default-dddddd.png') 5 fill / 5px stretch;
+    border-image: url("../../assets/images/groups/native/forum-button-default-dddddd.png") 5 fill / 5px stretch;
 }
 
 .octane-forum__button.is-grey:hover:not(:disabled)::before {
-    border-image-source: url('../../assets/images/groups/native/forum-button-hover-dddddd.png');
+    border-image-source: url("../../assets/images/groups/native/forum-button-hover-dddddd.png");
 }
 
 .octane-forum__button.is-grey:active:not(:disabled)::before {
-    border-image-source: url('../../assets/images/groups/native/forum-button-pressed-dddddd.png');
+    border-image-source: url("../../assets/images/groups/native/forum-button-pressed-dddddd.png");
 }
 
 .octane-forum__button.is-grey:disabled::before {
-    border-image-source: url('../../assets/images/groups/native/forum-button-disabled-dddddd.png');
+    border-image-source: url("../../assets/images/groups/native/forum-button-disabled-dddddd.png");
 }
 
 .octane-forum__button.is-blue::before {
-    border-image: url('../../assets/images/groups/native/forum-button-default-0a9bc5.png') 5 fill / 5px stretch;
+    border-image: url("../../assets/images/groups/native/forum-button-default-0a9bc5.png") 5 fill / 5px stretch;
 }
 
 .octane-forum__button.is-blue:hover:not(:disabled)::before {
-    border-image-source: url('../../assets/images/groups/native/forum-button-hover-0a9bc5.png');
+    border-image-source: url("../../assets/images/groups/native/forum-button-hover-0a9bc5.png");
 }
 
 .octane-forum__button.is-blue:active:not(:disabled)::before {
-    border-image-source: url('../../assets/images/groups/native/forum-button-pressed-0a9bc5.png');
+    border-image-source: url("../../assets/images/groups/native/forum-button-pressed-0a9bc5.png");
 }
 
 .octane-forum__button.is-blue:disabled::before {
-    border-image-source: url('../../assets/images/groups/native/forum-button-disabled-0a9bc5.png');
+    border-image-source: url("../../assets/images/groups/native/forum-button-disabled-0a9bc5.png");
 }
 
 .octane-forum__button.is-plain::before {

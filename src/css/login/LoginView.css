@@ -17,6 +17,7 @@
     font-family: Volter, "Volter (Goldfish)", monospace;
     -webkit-font-smoothing: none;
     -moz-osx-font-smoothing: grayscale;
+    /* biome-ignore lint/correctness/noUnknownProperty: non-standard sibling of the two vendor properties above, kept with them. */
     font-smooth: never;
 }
 
@@ -184,7 +185,7 @@
     align-items: center;
     gap: 22px;
     color: #ffffff;
-    font-family: Ubuntu, 'Helvetica Neue', Arial, sans-serif;
+    font-family: Ubuntu, "Helvetica Neue", Arial, sans-serif;
     text-shadow: 0 2px 2px rgba(0, 0, 0, 0.45);
 }
 
@@ -230,7 +231,9 @@
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: inset 0 1px rgba(255, 255, 255, 0.85), 0 1px 1px rgba(0, 0, 0, 0.35);
+    box-shadow:
+        inset 0 1px rgba(255, 255, 255, 0.85),
+        0 1px 1px rgba(0, 0, 0, 0.35);
     text-shadow: none;
 }
 
@@ -245,7 +248,7 @@
     resize: none !important;
     background: var(--octane-card-frame, #376275);
     color: var(--octane-card-text, #151515);
-    font-family: Ubuntu, 'Helvetica Neue', Arial, sans-serif;
+    font-family: Ubuntu, "Helvetica Neue", Arial, sans-serif;
     box-shadow: var(--octane-card-shadow, 0 4px 4px rgba(0, 0, 0, 0.349));
 }
 
@@ -366,7 +369,9 @@
     font-size: 14px;
     font-weight: 700;
     text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
-    box-shadow: inset 0 1px rgba(255, 255, 255, 0.35), 0 1px rgba(0, 0, 0, 0.15);
+    box-shadow:
+        inset 0 1px rgba(255, 255, 255, 0.35),
+        0 1px rgba(0, 0, 0, 0.15);
 }
 
 .octane-login-card button.ok-button:hover {
@@ -441,7 +446,9 @@
     font-size: 13px;
     font-weight: 700;
     text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
-    box-shadow: inset 0 1px rgba(255, 255, 255, 0.35), 0 1px rgba(0, 0, 0, 0.15);
+    box-shadow:
+        inset 0 1px rgba(255, 255, 255, 0.35),
+        0 1px rgba(0, 0, 0, 0.15);
 }
 
 .octane-login-card .register-card-body .register-link:hover {
@@ -662,6 +669,7 @@
     max-width: 100%;
     max-height: 190px;
     image-rendering: var(--octane-pixel-art, pixelated);
+    /* biome-ignore lint/suspicious/noDuplicateProperties: Firefox reads this one, every other engine the line above. */
     image-rendering: -moz-crisp-edges;
 }
 
@@ -974,7 +982,9 @@
     font-weight: 700;
     color: var(--octane-card-text, #151515);
     cursor: pointer;
-    box-shadow: inset 0 1px rgba(255, 255, 255, 0.8), 0 1px rgba(0, 0, 0, 0.15);
+    box-shadow:
+        inset 0 1px rgba(255, 255, 255, 0.8),
+        0 1px rgba(0, 0, 0, 0.15);
 }
 
 .octane-login-card .server-offline .retry-link:disabled {
@@ -1008,7 +1018,6 @@
     .octane-login-card .registration-wardrobe-editor {
         min-height: 300px;
     }
-
 }
 
 @media (max-width: 1180px) {
@@ -1039,7 +1048,7 @@
     }
 
     .octane-login-view .login-language-select-wrap select,
-.octane-login-view .login-language-select-wrap .octane-select-trigger {
+    .octane-login-view .login-language-select-wrap .octane-select-trigger {
         min-width: 104px;
     }
 }
@@ -1075,7 +1084,7 @@
         inset 0 2px rgba(255, 255, 255, 0.5),
         inset 0 -2px rgba(0, 0, 0, 0.12),
         0 6px 14px rgba(0, 0, 0, 0.35),
-        0 0 0 4px rgba(63, 106, 133, 0.0);
+        0 0 0 4px rgba(63, 106, 133, 0);
     animation: news-glow 3.2s ease-in-out infinite;
 }
 
@@ -1139,8 +1148,7 @@
     right: -24px;
     width: 78px;
     height: 78px;
-    background:
-        radial-gradient(circle at 35% 30%, #fff7c2 0%, #ffd23a 45%, #d97c00 100%);
+    background: radial-gradient(circle at 35% 30%, #fff7c2 0%, #ffd23a 45%, #d97c00 100%);
     color: #5a1900;
     font-weight: 900;
     font-size: 11px;
@@ -1155,11 +1163,7 @@
         inset 0 2px rgba(255, 255, 255, 0.55),
         inset 0 -2px rgba(0, 0, 0, 0.2),
         0 3px 6px rgba(0, 0, 0, 0.35);
-    clip-path: polygon(
-        50% 0%, 61% 35%, 98% 35%, 68% 57%,
-        79% 91%, 50% 70%, 21% 91%, 32% 57%,
-        2% 35%, 39% 35%
-    );
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
     z-index: 4;
     animation: news-badge-spin 2.8s ease-in-out infinite;
     pointer-events: none;
@@ -1224,12 +1228,7 @@
     border: 2px solid #3f6a85;
     border-radius: 4px;
     background:
-        repeating-linear-gradient(
-            45deg,
-            rgba(255, 255, 255, 0.15) 0 6px,
-            rgba(255, 255, 255, 0) 6px 12px
-        ),
-        linear-gradient(180deg, #cfe1ee 0%, #a8c5d6 100%);
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.15) 0 6px, rgba(255, 255, 255, 0) 6px 12px), linear-gradient(180deg, #cfe1ee 0%, #a8c5d6 100%);
     overflow: hidden;
     box-shadow:
         inset 0 2px rgba(255, 255, 255, 0.6),
@@ -1257,6 +1256,7 @@
     height: auto;
     display: block;
     image-rendering: var(--octane-pixel-art, pixelated);
+    /* biome-ignore lint/suspicious/noDuplicateProperties: Firefox reads this one, every other engine the line above. */
     image-rendering: -moz-crisp-edges;
     position: relative;
     z-index: 1;
@@ -1304,7 +1304,9 @@
         inset 0 1px rgba(255, 255, 255, 0.7),
         inset 0 -1px rgba(0, 0, 0, 0.15),
         0 2px 0 rgba(0, 0, 0, 0.2);
-    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    transition:
+        transform 0.12s ease,
+        box-shadow 0.12s ease;
 }
 
 .octane-login-card.octane-news-card .news-link-button:hover {
@@ -1349,38 +1351,71 @@
 }
 
 @keyframes news-pop-in {
-    0%   { opacity: 0; transform: scale(0.85) translateY(8px); }
-    60%  { opacity: 1; transform: scale(1.04) translateY(0); }
-    100% { opacity: 1; transform: scale(1) translateY(0); }
+    0% {
+        opacity: 0;
+        transform: scale(0.85) translateY(8px);
+    }
+    60% {
+        opacity: 1;
+        transform: scale(1.04) translateY(0);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
 }
 
 @keyframes news-glow {
-    0%, 100% { box-shadow:
-        inset 0 2px rgba(255, 255, 255, 0.5),
-        inset 0 -2px rgba(0, 0, 0, 0.12),
-        0 6px 14px rgba(0, 0, 0, 0.35),
-        0 0 0 0 rgba(255, 210, 60, 0.0); }
-    50% { box-shadow:
-        inset 0 2px rgba(255, 255, 255, 0.5),
-        inset 0 -2px rgba(0, 0, 0, 0.12),
-        0 6px 14px rgba(0, 0, 0, 0.35),
-        0 0 18px 4px rgba(255, 210, 60, 0.45); }
+    0%,
+    100% {
+        box-shadow:
+            inset 0 2px rgba(255, 255, 255, 0.5),
+            inset 0 -2px rgba(0, 0, 0, 0.12),
+            0 6px 14px rgba(0, 0, 0, 0.35),
+            0 0 0 0 rgba(255, 210, 60, 0);
+    }
+    50% {
+        box-shadow:
+            inset 0 2px rgba(255, 255, 255, 0.5),
+            inset 0 -2px rgba(0, 0, 0, 0.12),
+            0 6px 14px rgba(0, 0, 0, 0.35),
+            0 0 18px 4px rgba(255, 210, 60, 0.45);
+    }
 }
 
 @keyframes news-ribbon-wobble {
-    0%, 100% { transform: rotate(0deg) translateY(0); }
-    25%      { transform: rotate(-1.2deg) translateY(-1px); }
-    75%      { transform: rotate(1.2deg) translateY(1px); }
+    0%,
+    100% {
+        transform: rotate(0deg) translateY(0);
+    }
+    25% {
+        transform: rotate(-1.2deg) translateY(-1px);
+    }
+    75% {
+        transform: rotate(1.2deg) translateY(1px);
+    }
 }
 
 @keyframes news-badge-spin {
-    0%, 100% { transform: rotate(-8deg) scale(1); }
-    50%      { transform: rotate(8deg) scale(1.08); }
+    0%,
+    100% {
+        transform: rotate(-8deg) scale(1);
+    }
+    50% {
+        transform: rotate(8deg) scale(1.08);
+    }
 }
 
 @keyframes news-sparkle {
-    0%, 100% { opacity: 0.2; transform: scale(0.7) rotate(0deg); }
-    50%      { opacity: 1;   transform: scale(1.2) rotate(20deg); }
+    0%,
+    100% {
+        opacity: 0.2;
+        transform: scale(0.7) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(20deg);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1484,7 +1519,10 @@
     border: 1px solid var(--habbo-tab, #b6bec5);
     border-radius: 4px;
     cursor: pointer;
-    transition: border-color 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    transition:
+        border-color 0.12s ease,
+        box-shadow 0.12s ease,
+        background 0.12s ease;
     color: var(--octane-card-text, #151515);
     user-select: none;
     position: relative;
