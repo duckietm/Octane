@@ -469,8 +469,17 @@
 
 .octane-wired-ui-config__help {
     margin: 0;
-    font-size: 11px;
-    color: #555555;
+    font-size: 12px;
+    color: #8a8a86;
+}
+
+/* The card colours every p and span with --octane-card-text; AIR's help lines are grey. */
+.octane-wired-ui-config .octane-wired-ui-config__help {
+    color: #8a8a86;
+}
+
+.octane-wired-ui-keyboard-editor > .octane-wired-ui-config__section-title {
+    font-size: 13px;
 }
 
 .octane-wired-ui-config__field {
@@ -501,18 +510,161 @@
     display: flex;
     gap: 8px;
     justify-content: flex-end;
+    padding-top: 8px;
+    border-top: 1px solid #c8c8c4;
+}
+
+/* The window group: a full-width row between lines, its chevron at the right (AIR). */
+.octane-wired-ui-config__group {
+    padding-top: 8px;
+    border-top: 1px solid #c8c8c4;
+}
+
+.octane-wired-ui-config__group-trigger.octane-collapsible-trigger {
+    justify-content: space-between;
+    width: 100%;
+}
+
+.octane-wired-ui-config__group-trigger.octane-collapsible-trigger::before {
+    display: none;
+}
+
+.octane-wired-ui-config__group-trigger.octane-collapsible-trigger::after {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin-right: 4px;
+    border-right: 2px solid #8a8a86;
+    border-bottom: 2px solid #8a8a86;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.12s ease;
+}
+
+.octane-wired-ui-config__group-trigger.octane-collapsible-trigger[data-panel-open]::after {
+    transform: translateY(2px) rotate(-135deg);
+}
+
+/* The keyboard editor (AIR KeyboardWiredUIEditorPreset): staggered rows like a real keyboard, Enter closing the A row,
+   the arrows as a block at the right with Up over Down. Keys 31x27 at a 36 px pitch. */
+.octane-wired-ui-keyboard-editor__title {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.octane-wired-ui-keyboard-editor__title .octane-wired-ui-config__input {
+    flex: 1 1 0;
+    height: 24px;
+    border: 1px solid #555555;
+    border-radius: 8px;
 }
 
 .octane-wired-ui-keyboard-editor__keys {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 7px;
+    width: 420px;
+    max-width: 100%;
+    margin: 4px auto;
 }
 
 .octane-wired-ui-keyboard-editor__row {
     display: flex;
-    flex-wrap: wrap;
-    gap: 3px;
+    gap: 5px;
+}
+
+.octane-wired-ui-keyboard-editor__row:nth-child(2) {
+    padding-left: 19px;
+}
+
+.octane-wired-ui-keyboard-editor__row:nth-child(3) {
+    padding-left: 27px;
+}
+
+.octane-wired-ui-keyboard-editor__row:nth-child(4) {
+    padding-left: 45px;
+}
+
+.octane-wired-ui-keyboard-editor__row:nth-child(5) {
+    padding-left: 90px;
+}
+
+.octane-wired-ui-keyboard-editor .octane-wired-ui-key {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 31px;
+    min-width: 0;
+    height: 27px;
+    padding: 0;
+    border: 1px solid #2c2c2c;
+    border-radius: 3px;
+    background: linear-gradient(#ffffff, #ffffff 55%, #e2e2e2);
+    box-shadow:
+        inset 0 -3px 0 #c9c9c9,
+        inset 0 1px 0 #ffffff;
+    color: #1e1e1e;
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 1;
+}
+
+.octane-wired-ui-keyboard-editor .octane-wired-ui-key.is-enter {
+    width: 68px;
+}
+
+.octane-wired-ui-keyboard-editor .octane-wired-ui-key.is-space {
+    flex: none;
+    width: 176px;
+}
+
+.octane-wired-ui-keyboard-editor .octane-wired-ui-key.is-up {
+    margin-left: 45px;
+}
+
+.octane-wired-ui-keyboard-editor .octane-wired-ui-key.is-left {
+    margin-left: 36px;
+}
+
+.octane-wired-ui-keyboard-editor .octane-wired-ui-key[aria-pressed='true'] {
+    background: linear-gradient(#a9d6ec, #8ac6e3 55%, #6fb2d4);
+    box-shadow:
+        inset 0 -3px 0 #5d9fc2,
+        inset 0 1px 0 #c9e7f5;
+}
+
+.octane-wired-ui-keyboard-editor .octane-wired-ui-key.is-following {
+    border-style: solid;
+    border-color: #6e8a96;
+    background: #d3dde1;
+    box-shadow: none;
+    color: #7f959e;
+    cursor: default;
+}
+
+.octane-wired-ui-keyboard-editor .octane-wired-ui-key.is-following[aria-pressed='true'] {
+    background: #7ea3b3;
+    color: #587886;
+}
+
+.octane-wired-ui-keyboard-editor .octane-wired-ui-key.is-reserved {
+    border-color: #9a9a96;
+    background: #c6c6c2;
+    box-shadow: none;
+    color: #8c8c88;
+    cursor: default;
+}
+
+.octane-wired-ui-key__arrow {
+    width: 11px;
+    height: 11px;
+    fill: currentColor;
+}
+
+.octane-wired-ui-config__help.is-indented {
+    padding-left: 26px;
 }
 
 .octane-wired-ui-cutscene-editor__options {
