@@ -1,8 +1,9 @@
 import * as Renderer from '@octane/renderer';
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DESKTOP_LAYOUT } from '../../api/handheld/handheldLayout';
 import { useHandheldStore } from '../../state/handheldStore';
+import { TraxEditorView } from './TraxEditorView';
 
 const music = vi.hoisted(() => ({
     previewSample: vi.fn(() => Promise.resolve()),
@@ -45,9 +46,9 @@ vi.mock('../../hooks', async (importOriginal) => {
     };
 });
 
-const { TraxEditorView } = await import('./TraxEditorView');
-
-const open = () => {
+// The machine itself sits behind a Suspense boundary: its module is fetched on the first open,
+// which is a real import and not a microtask, so the window has to be waited for.
+const open = async () => {
     render(<TraxEditorView />);
 
     const calls = (Renderer.AddLinkEventTracker as unknown as { mock: { calls: { eventUrlPrefix: string; linkReceived: (url: string) => void }[][] } }).mock
@@ -55,11 +56,19 @@ const open = () => {
     const tracker = [...calls].reverse().find(([value]) => value?.eventUrlPrefix === 'trax-editor/')?.[0];
 
     act(() => tracker?.linkReceived('trax-editor/show'));
+
+    // The song list is the first thing both the phone sheet and the desktop window show.
+    await waitFor(() => expect(screen.queryAllByText(/Summer jam/).length).toBeGreaterThan(0));
 };
 
 const phone = () => act(() => useHandheldStore.setState({ layout: { active: true, orientation: 'portrait' } }));
 
 describe('trax machine on a phone', () => {
+    // Load the editor once up front, so the first open is not also waiting for its module.
+    beforeAll(async () => {
+        await import('./TraxEditorPanel');
+    });
+
     beforeEach(() => {
         for (const spy of [...Object.values(music), ...Object.values(editor)]) spy.mockClear();
     });
@@ -69,9 +78,9 @@ describe('trax machine on a phone', () => {
         act(() => useHandheldStore.setState({ layout: DESKTOP_LAYOUT }));
     });
 
-    it('lists the songs first and opens one in the editor, with a way back to the list', () => {
+    it('lists the songs first and opens one in the editor, with a way back to the list', async () => {
         phone();
-        open();
+        await open();
 
         expect(screen.getByTestId('handheld-trax-songs')).toBeInTheDocument();
         fireEvent.click(screen.getByRole('button', { name: /Summer jam/ }));
@@ -83,9 +92,9 @@ describe('trax machine on a phone', () => {
         expect(screen.getByTestId('handheld-trax-songs')).toBeInTheDocument();
     });
 
-    it('places the chosen sound where the track is tapped and saves the song through the same request', () => {
+    it('places the chosen sound where the track is tapped and saves the song through the same request', async () => {
         phone();
-        open();
+        await open();
         fireEvent.click(screen.getByRole('button', { name: /Summer jam/ }));
 
         const save = screen.getByRole('button', { name: 'Save' });
@@ -100,9 +109,9 @@ describe('trax machine on a phone', () => {
         expect(editor.saveSong).toHaveBeenCalledWith(1, 'Summer jam', expect.stringContaining('1:1,2;1,1;0,1;4,4:'));
     });
 
-    it('takes a block away on a tap while Erase is on, and places nothing then', () => {
+    it('takes a block away on a tap while Erase is on, and places nothing then', async () => {
         phone();
-        open();
+        await open();
         fireEvent.click(screen.getByRole('button', { name: /Summer jam/ }));
 
         const track = screen.getByTestId('trax-channel-0');
@@ -115,9 +124,9 @@ describe('trax machine on a phone', () => {
         expect(within(track).queryByText('4')).toBeNull();
     });
 
-    it('loads a sound set from its tile page into the chosen track and auditions a sound of it', () => {
+    it('loads a sound set from its tile page into the chosen track and auditions a sound of it', async () => {
         phone();
-        open();
+        await open();
         fireEvent.click(screen.getByRole('button', { name: /Summer jam/ }));
         fireEvent.click(screen.getByRole('button', { name: /Track 2/ }));
         fireEvent.click(screen.getByTestId('trax-open-sets'));
@@ -131,17 +140,17 @@ describe('trax machine on a phone', () => {
         expect(music.previewSample).toHaveBeenCalledWith(39);
     });
 
-    it('plays the song from the transport bar', () => {
+    it('plays the song from the transport bar', async () => {
         phone();
-        open();
+        await open();
         fireEvent.click(screen.getByRole('button', { name: /Summer jam/ }));
         fireEvent.click(screen.getByRole('button', { name: 'Play' }));
 
         expect(music.previewTraxData).toHaveBeenCalledTimes(1);
     });
 
-    it('keeps the desktop machine when not on a phone', () => {
-        open();
+    it('keeps the desktop machine when not on a phone', async () => {
+        await open();
 
         expect(screen.queryByTestId('handheld-trax-songs')).toBeNull();
         expect(screen.getByText('Summer jam')).toBeInTheDocument();

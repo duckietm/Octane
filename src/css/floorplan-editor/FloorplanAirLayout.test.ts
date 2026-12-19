@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const css = readFileSync(join(process.cwd(), 'src/css/floorplan-editor/FloorplanEditorView.css'), 'utf8');
-const view = readFileSync(join(process.cwd(), 'src/components/floorplan-editor/FloorplanEditorView.tsx'), 'utf8');
+const view = readFileSync(join(process.cwd(), 'src/components/floorplan-editor/FloorplanEditorPanel.tsx'), 'utf8');
 
 const rule = (selector: string) => {
     const start = css.indexOf(`${selector} {`);

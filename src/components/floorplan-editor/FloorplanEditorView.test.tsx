@@ -1,5 +1,5 @@
-import { act, cleanup, fireEvent, render } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Capture handlers registered by useMessageEvent / useOctaneEvent so we can fire fake events.
 const messageHandlers = new Map<unknown, (event: unknown) => void>();
@@ -52,6 +52,11 @@ const findByExactText = (text: string): Element | undefined => {
 };
 
 describe('FloorplanEditorView container', () => {
+    // Load the editor once up front, so the first open is not also waiting for its module.
+    beforeAll(async () => {
+        await import('./FloorplanEditorPanel');
+    });
+
     beforeEach(() => {
         messageHandlers.clear();
         octaneHandlers.clear();
@@ -62,11 +67,16 @@ describe('FloorplanEditorView container', () => {
 
     afterEach(() => cleanup());
 
-    const openEditor = () => {
+    // The editor itself sits behind a Suspense boundary: its module is fetched on the first open,
+    // which is a real import and not a microtask, so the window has to be waited for.
+    const waitForPanel = () => waitFor(() => expect(document.getElementById('draggable-windows-container')?.childElementCount ?? 0).toBeGreaterThan(0));
+
+    const openEditor = async () => {
         render(<FloorplanEditorView />);
         // Trigger link tracker: 'floor-editor/show' to make editor visible
         const tracker = (AddLinkEventTracker as ReturnType<typeof vi.fn>).mock.calls[0][0];
         act(() => tracker.linkReceived('floor-editor/show'));
+        await waitForPanel();
     };
 
     it('registers a link tracker on mount with floor-editor/ prefix', () => {
@@ -76,8 +86,8 @@ describe('FloorplanEditorView container', () => {
         expect(tracker.eventUrlPrefix).toBe('floor-editor/');
     });
 
-    it('has a help button beside the close button that opens the Builders Club info page', () => {
-        openEditor();
+    it('has a help button beside the close button that opens the Builders Club info page', async () => {
+        await openEditor();
         const help = document.querySelector('.fp-header-help') as HTMLElement;
 
         expect(help?.getAttribute('aria-label')).toBe('Help');
@@ -85,22 +95,22 @@ describe('FloorplanEditorView container', () => {
         expect(CreateLinkEvent).toHaveBeenCalledWith('habbopages/builders-club/info');
     });
 
-    it('dispatches GetRoomEntryTileMessageComposer when editor becomes visible', () => {
-        openEditor();
+    it('dispatches GetRoomEntryTileMessageComposer when editor becomes visible', async () => {
+        await openEditor();
         const composers = sendMessageComposer.mock.calls.map((c: unknown[]) => c[0]);
         const entryComposer = composers.find((c: unknown) => c instanceof GetRoomEntryTileMessageComposer);
         expect(entryComposer).toBeTruthy();
     });
 
-    it('dispatches GetOccupiedTilesMessageComposer when editor becomes visible', () => {
-        openEditor();
+    it('dispatches GetOccupiedTilesMessageComposer when editor becomes visible', async () => {
+        await openEditor();
         const composers = sendMessageComposer.mock.calls.map((c: unknown[]) => c[0]);
         const occupiedComposer = composers.find((c: unknown) => c instanceof GetOccupiedTilesMessageComposer);
         expect(occupiedComposer).toBeTruthy();
     });
 
-    it('seeds door from RoomEntryTileMessageEvent', () => {
-        openEditor();
+    it('seeds door from RoomEntryTileMessageEvent', async () => {
+        await openEditor();
         const handler = messageHandlers.get(RoomEntryTileMessageEvent);
         expect(handler).toBeTruthy();
         act(() => handler!({ getParser: () => ({ x: 3, y: 4, direction: 6 }) }));
@@ -123,8 +133,8 @@ describe('FloorplanEditorView container', () => {
         expect(composer.dir).toBe(6);
     });
 
-    it('Save composer carries wallHeight - 1 from the reducer state', () => {
-        openEditor();
+    it('Save composer carries wallHeight - 1 from the reducer state', async () => {
+        await openEditor();
         const fhmHandler = messageHandlers.get(FloorHeightMapEvent);
         // parser.wallHeight = 4 → state.wallHeight = 4 + 1 = 5 → Save sends 5 - 1 = 4
         act(() => fhmHandler!({ getParser: () => ({ model: '0', wallHeight: 4 }) }));
@@ -137,8 +147,8 @@ describe('FloorplanEditorView container', () => {
         expect(composer.wallHeight).toBe(4);
     });
 
-    it('Save composer thickness goes through convertNumbersForSaving', () => {
-        openEditor();
+    it('Save composer thickness goes through convertNumbersForSaving', async () => {
+        await openEditor();
         const fhmHandler = messageHandlers.get(FloorHeightMapEvent);
         act(() => fhmHandler!({ getParser: () => ({ model: '0', wallHeight: 0 }) }));
         const rvsHandler = messageHandlers.get(RoomVisualizationSettingsEvent);
@@ -155,8 +165,8 @@ describe('FloorplanEditorView container', () => {
         expect(composer.thicknessFloor).toBe(1);
     });
 
-    it('RoomOccupiedTilesMessageEvent marks tiles occupied without altering the saved tilemap', () => {
-        openEditor();
+    it('RoomOccupiedTilesMessageEvent marks tiles occupied without altering the saved tilemap', async () => {
+        await openEditor();
         const fhmHandler = messageHandlers.get(FloorHeightMapEvent);
         // 2x2 grid: '00\r00' → rows 0 and 1, each with 2 walkable tiles
         act(() => fhmHandler!({ getParser: () => ({ model: '00\r00', wallHeight: 0 }) }));
@@ -179,8 +189,8 @@ describe('FloorplanEditorView container', () => {
         expect(composer.tilemap.split(/\r/)[0]).toBe('00');
     });
 
-    it('the pick-up switch reaches the save', () => {
-        openEditor();
+    it('the pick-up switch reaches the save', async () => {
+        await openEditor();
         const fhmHandler = messageHandlers.get(FloorHeightMapEvent);
         act(() => fhmHandler!({ getParser: () => ({ model: '00', wallHeight: 0 }) }));
         const saveBtn = findByExactText('floor.plan.editor.save');
@@ -199,10 +209,11 @@ describe('FloorplanEditorView container', () => {
         expect(sendMessageComposer.mock.calls[0][0].autoPickup).toBe(true);
     });
 
-    it('RoomEngineEvent.DISPOSED hides the editor', () => {
+    it('RoomEngineEvent.DISPOSED hides the editor', async () => {
         render(<FloorplanEditorView />);
         const tracker = (AddLinkEventTracker as ReturnType<typeof vi.fn>).mock.calls[0][0];
         act(() => tracker.linkReceived('floor-editor/show'));
+        await waitForPanel();
         // Editor should be visible — OctaneCardHeaderView renders the title
         expect(document.body.textContent).toContain('floor.plan.editor.title');
         const disposeHandler = octaneHandlers.get(RoomEngineEvent.DISPOSED);
@@ -211,10 +222,11 @@ describe('FloorplanEditorView container', () => {
         expect(document.body.textContent).not.toContain('floor.plan.editor.title');
     });
 
-    it('a closed inventory or catalog preview does not hide the editor', () => {
+    it('a closed inventory or catalog preview does not hide the editor', async () => {
         render(<FloorplanEditorView />);
         const tracker = (AddLinkEventTracker as ReturnType<typeof vi.fn>).mock.calls[0][0];
         act(() => tracker.linkReceived('floor-editor/show'));
+        await waitForPanel();
         const disposeHandler = octaneHandlers.get(RoomEngineEvent.DISPOSED);
         act(() => disposeHandler!({ roomId: 0x7fff0001 }));
         expect(document.body.textContent).toContain('floor.plan.editor.title');
@@ -227,7 +239,7 @@ describe('FloorplanEditorView container', () => {
         expect(RemoveLinkEventTracker).toHaveBeenCalledTimes(1);
     });
 
-    it('reuses the editor for an external arena floor plan without room messages', () => {
+    it('reuses the editor for an external arena floor plan without room messages', async () => {
         const onClose = vi.fn();
         const onSave = vi.fn();
 
@@ -246,6 +258,9 @@ describe('FloorplanEditorView container', () => {
             />
         );
 
+        // Same boundary: the external session mounts the editor at once, but through Suspense.
+        await waitForPanel();
+
         expect(document.body.textContent).toContain('SnowStorm Floor Plan Editor');
         expect(queryByTestId('tool-door')).toBeNull();
         expect(AddLinkEventTracker).not.toHaveBeenCalled();
@@ -260,10 +275,10 @@ describe('FloorplanEditorView container', () => {
         expect(sendMessageComposer).not.toHaveBeenCalled();
     });
 
-    it('shows only the flat preview, with no 3D switch (WebGL is too heavy for some devices)', () => {
+    it('shows only the flat preview, with no 3D switch (WebGL is too heavy for some devices)', async () => {
         window.localStorage.setItem('octane.floorplan.preview3d', 'true');
         try {
-            openEditor();
+            await openEditor();
             const container = document.getElementById('draggable-windows-container') ?? document.body;
 
             expect(container.querySelector('[data-testid="floorplan-preview-2d"]')).toBeTruthy();
