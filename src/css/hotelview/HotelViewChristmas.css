@@ -1,0 +1,43 @@
+/* The hotel view's Christmas decoration (HotelViewChristmasView): a see-through PixiJS canvas over the scene's art. It sits
+   above the side artwork and under the drape, the slots' drag handles and every button, and never takes a click. */
+.hotelview-christmas {
+    position: absolute;
+    top: 0;
+    right: 0;
+    /* It ends where the scene stands (above the toolbar), so the snow drift is the scene's ground and not behind the bar. */
+    bottom: var(--hotel-view-scene-bottom, 55px);
+    left: 0;
+    z-index: 4;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.hotelview-christmas__canvas {
+    display: block;
+    /* Pixel art: a canvas shown at a fractional screen ratio is enlarged without smoothing. */
+    image-rendering: pixelated;
+    width: 100%;
+    height: 100%;
+}
+
+/* On a phone it covers the scene's picture, under the fade into the card list. */
+.hotelview-christmas.is-handheld {
+    bottom: 0;
+    z-index: 3;
+}
+
+/* While the decoration is on, the scene's side and drape artwork wears snow on every top surface (HotelViewChristmasView's
+   SVG filter). Not the day and night hotel: its pictures are cut-out pieces of one big artwork laid over each other, so
+   their cut edges would get long white lines that are no roof at all. */
+.hotelview-christmas__filters {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.octane-hotel-view:has(> .hotelview-christmas) .hotelview-edge > img,
+.octane-handheld-hotel__scene:has(> .hotelview-christmas) .octane-handheld-hotel__art {
+    filter: url(#octane-hotelview-snowcap);
+}

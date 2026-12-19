@@ -118,7 +118,8 @@ const SCENE = {
     hallOfFameMode: 'latest_registered',
     hallOfFameCurrencyType: 0,
     hallOfFameUsers: [{ id: 7, username: 'Frank', figure: 'hd-180-1', gender: 'M' }],
-    backgroundUnderToolbar: true
+    backgroundUnderToolbar: true,
+    christmasEnabled: false
 };
 
 const SLOTS = [
@@ -228,6 +229,18 @@ describe('HotelView on a phone', () => {
         expect(screen.queryByTestId('window')).toBeNull();
     });
 
+    it('lays the Christmas decoration over the picture of the scene', () => {
+        phone();
+        render(<HotelView />);
+
+        sendLanding(false, SLOTS, { ...SCENE, christmasEnabled: true });
+
+        const decoration = screen.getByTestId('hotelview-christmas');
+
+        expect(decoration).toHaveClass('is-handheld');
+        expect(decoration.closest('.octane-handheld-hotel__scene')).toBeTruthy();
+    });
+
     it('opens the scene editor from its own pencil, and its close button drops the changes', () => {
         phone('landscape');
         render(<HotelView />);
@@ -298,6 +311,36 @@ describe('HotelView on the desktop', () => {
         const saved = sent().find((message) => message.name === 'saveScene');
 
         expect(saved?.args[0]).toMatchObject({ backgroundUnderToolbar: false, backgroundUrl: 'https://images.example/bg.png' });
+    });
+
+    it('draws the Christmas decoration only when the scene has it on', () => {
+        render(<HotelView />);
+
+        sendLanding(false);
+        expect(screen.queryByTestId('hotelview-christmas')).toBeNull();
+
+        sendLanding(false, SLOTS, { ...SCENE, christmasEnabled: true });
+        expect(screen.getByTestId('hotelview-christmas')).toHaveAttribute('aria-hidden', 'true');
+    });
+
+    it('lets staff switch Christmas on, shows it at once and saves it with the scene', () => {
+        render(<HotelView />);
+
+        sendLanding(true);
+        fireEvent.click(screen.getByRole('button', { name: 'Edit HotelView background' }));
+
+        const toggle = screen.getByRole('checkbox', { name: 'Christmas decoration (snow and lights)' });
+
+        expect(toggle).toHaveAttribute('aria-checked', 'false');
+        expect(screen.queryByTestId('hotelview-christmas')).toBeNull();
+        fireEvent.click(toggle);
+
+        expect(toggle).toHaveAttribute('aria-checked', 'true');
+        expect(screen.getByTestId('hotelview-christmas')).toBeInTheDocument();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+        expect(sent().find((message) => message.name === 'saveScene')?.args[0]).toMatchObject({ christmasEnabled: true });
     });
 });
 

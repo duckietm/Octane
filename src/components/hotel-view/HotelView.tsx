@@ -24,6 +24,7 @@ import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldHotelView } from './HandheldHotelView';
 import { HotelDayNightMomentPicker } from './HotelDayNightMomentPicker';
 import { HotelDayNightSceneView } from './HotelDayNightSceneView';
+import { HotelViewChristmasView } from './HotelViewChristmasView';
 import { useHotelDayNightMomentStore } from './hotelDayNightMomentStore';
 import { HotelViewDragonAdoptionButton } from './widgets/HotelViewDragonAdoptionButton';
 import { HotelViewLiveSlotView } from './widgets/HotelViewLiveSlotView';
@@ -105,7 +106,8 @@ const EMPTY_SCENE: IHotelViewLandingScene = {
     hallOfFameMode: 'latest_registered',
     hallOfFameCurrencyType: 0,
     hallOfFameUsers: [],
-    backgroundUnderToolbar: true
+    backgroundUnderToolbar: true,
+    christmasEnabled: false
 };
 const HOTEL_VIEW_ACTIONS = [
     {
@@ -685,6 +687,8 @@ export const HotelView: FC = () => {
     // The scene can ask for the same on its own (editor: "Background under the toolbar" off); while the editor is
     // open the view follows the checkbox, so the choice is seen before it is saved.
     const sceneEndsAboveToolbar = (editingScene ?? scene).backgroundUnderToolbar === false;
+    // The Christmas decoration follows the editor while it is open, so staff see the switch at work before saving.
+    const showChristmas = (editingScene ?? scene).christmasEnabled === true;
     const toolbarOpaque = GetOptionalConfigurationValue<boolean>('toolbar.transparent', true) === false || sceneEndsAboveToolbar;
     const containerStyle = {
         '--hotel-view-background': backgroundImage,
@@ -1617,6 +1621,13 @@ export const HotelView: FC = () => {
                     />
                     <span>{localizeWithFallback('octane.hotel_view.background_under_toolbar', 'Background under the toolbar')}</span>
                 </label>
+                <label className="hotelview-editor-toggle">
+                    <Checkbox
+                        checked={editingScene.christmasEnabled === true}
+                        onCheckedChange={(nextChecked) => setEditingScene({ ...editingScene, christmasEnabled: nextChecked })}
+                    />
+                    <span>{localizeWithFallback('octane.hotel_view.christmas', 'Christmas decoration (snow and lights)')}</span>
+                </label>
                 {editingScene.hallOfFameEnabled && (
                     <>
                         <label>
@@ -1725,6 +1736,13 @@ export const HotelView: FC = () => {
                         </WidgetErrorBoundary>
                     ) : null
                 }
+                overlay={
+                    showChristmas ? (
+                        <WidgetErrorBoundary name="HotelViewChristmas">
+                            <HotelViewChristmasView className="is-handheld" />
+                        </WidgetErrorBoundary>
+                    ) : null
+                }
                 hallOfFameUsers={scene.hallOfFameEnabled ? scene.hallOfFameUsers : []}
                 canEdit={landingData.canEdit}
                 onEditSlot={(slotId) => {
@@ -1786,6 +1804,11 @@ export const HotelView: FC = () => {
                     <WidgetErrorBoundary name="HotelViewDragonAdoptionButton">
                         <HotelViewDragonAdoptionButton />
                     </WidgetErrorBoundary>
+                    {showChristmas && (
+                        <WidgetErrorBoundary name="HotelViewChristmas">
+                            <HotelViewChristmasView />
+                        </WidgetErrorBoundary>
+                    )}
                     <div ref={containerRef} className="hotelview-frame">
                         {(isDayNight ? showAvatar : !scene.leftUrl) && renderSceneAvatar('hotelview-avatar hotelview-avatar-fallback')}
                         {scene.drapeUrl && (

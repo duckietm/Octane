@@ -73,6 +73,7 @@ import './css/housekeeping/HousekeepingView.css';
 
 import './css/hotelview/HotelView.css';
 import './css/hotelview/HotelDayNightScene.css';
+import './css/hotelview/HotelViewChristmas.css';
 
 import './css/login/LoginView.css';
 
