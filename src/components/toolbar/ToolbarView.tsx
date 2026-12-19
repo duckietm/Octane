@@ -37,6 +37,7 @@ import memenuBgImg from '../../assets/images/toolbar/air/memenu-bg.png';
 import memenuCircleImg from '../../assets/images/toolbar/air/memenu-circle.png';
 import { Flex, LayoutAvatarImageView, LayoutItemCountView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
+import { prefetchOnIntent } from '../../common/lazyPanel';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { SoundboardRoomMessageEvent } from '../../events';
 import {
@@ -63,6 +64,7 @@ import {
 import { selectCinematicChatHidden, selectCinematicControlled, useWiredCinematicStore } from '../../hooks/wired/wiredCinematicStore';
 import { useGroupForumUnreadStore } from '../../state/groupForumUnreadStore';
 import { useGroupInvitationsStore } from '../../state/groupInvitationsStore';
+import { prefetchHousekeeping } from '../housekeeping/housekeepingPanelLoader';
 import { type BottomDockLayout, resolveBottomDockLayout } from './bottomDockLayout';
 import { type HandheldToolbarExtra, HandheldToolbarView } from './HandheldToolbarView';
 import { ToolbarItemView } from './ToolbarItemView';
@@ -395,8 +397,8 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
 
             image.className = 'toolbar-icon-animation';
             image.style.visibility = 'visible';
-            image.style.left = x + 'px';
-            image.style.top = y + 'px';
+            image.style.left = `${x}px`;
+            image.style.top = `${y}px`;
 
             document.body.append(image);
 
@@ -473,8 +475,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
 
     return (
         <NativeTextTree>
-            <>
-                {youtubeEnabled && <YouTubePlayerView />}
+            {youtubeEnabled && <YouTubePlayerView />}
 
                 {isHandheld && (
                     <HandheldToolbarView
@@ -698,7 +699,12 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
                                 )}
                                 {isHk && hkEnabled && (
                                     <motion.div variants={itemVariants} className="tb-slot tb-slot-fit">
-                                        <ToolbarItemView icon="housekeeping" onClick={() => CreateLinkEvent('housekeeping/toggle')} className="tb-icon" />
+                                        <ToolbarItemView
+                                            icon="housekeeping"
+                                            onClick={() => CreateLinkEvent('housekeeping/toggle')}
+                                            className="tb-icon"
+                                            {...prefetchOnIntent(prefetchHousekeeping)}
+                                        />
                                     </motion.div>
                                 )}
                             </>
@@ -910,7 +916,12 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
                     )}
                     {isHk && hkEnabled && (
                         <motion.div variants={itemVariants}>
-                            <ToolbarItemView icon="housekeeping" onClick={() => CreateLinkEvent('housekeeping/toggle')} className="tb-icon" />
+                            <ToolbarItemView
+                                icon="housekeeping"
+                                onClick={() => CreateLinkEvent('housekeeping/toggle')}
+                                className="tb-icon"
+                                {...prefetchOnIntent(prefetchHousekeeping)}
+                            />
                         </motion.div>
                     )}
                     {/* Below the compact breakpoint the right rail's social icons
@@ -952,7 +963,6 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
                         </motion.div>
                     )}
                 </motion.div>
-            </>
         </NativeTextTree>
     );
 };
