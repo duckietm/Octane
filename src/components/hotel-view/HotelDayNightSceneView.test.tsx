@@ -114,7 +114,27 @@ describe('HotelDayNightSceneView', () => {
         expect(container.querySelector('.octane-daynight-moon')).not.toBeNull();
         expect(container.querySelector('.octane-daynight-sun')).toBeNull();
         expect(container.querySelectorAll('.octane-daynight-fireflies > i').length).toBeGreaterThan(10);
-        expect(container.querySelector('.octane-daynight-ghost > img')?.getAttribute('src')).toMatch(/^data:image\/svg\+xml,/);
+        const ghost = container.querySelector<HTMLImageElement>('.octane-daynight-ghost > img');
+
+        expect(ghost?.getAttribute('src')).toContain('daynight_ghosts');
+        expect(Number(ghost?.dataset.ghost)).toBeGreaterThanOrEqual(1);
+        expect(Number(ghost?.dataset.ghost)).toBeLessThanOrEqual(16);
+    });
+
+    it('sends a different ghost on every pass, not on every bob', () => {
+        const { container } = render(<HotelDayNightSceneView slot={2} />);
+        const flight = container.querySelector('.octane-daynight-ghost') as HTMLElement;
+        const picture = () => container.querySelector<HTMLImageElement>('.octane-daynight-ghost > img');
+        const first = picture()?.dataset.ghost;
+
+        // jsdom has no unprefixed animation styles, so React listens for the webkit-prefixed event there.
+        fireEvent(picture() as HTMLImageElement, new Event('webkitAnimationIteration', { bubbles: true }));
+
+        expect(picture()?.dataset.ghost).toBe(first);
+
+        fireEvent(flight, new Event('webkitAnimationIteration', { bubbles: true }));
+
+        expect(picture()?.dataset.ghost).not.toBe(first);
     });
 
     it('shows the sun by day, in the tone of the hour', () => {

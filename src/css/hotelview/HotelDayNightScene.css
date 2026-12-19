@@ -296,20 +296,26 @@
     animation-delay: 10s;
 }
 
-/* Our own pixel ghost (DayNightGhost.ts): it stands on the travelling point and bobs. */
+/* The ghost (one 64 x 64 cell of the sheet in DayNightGhost.ts, picked through object-position): it stands on the
+   travelling point and bobs. A ghost drawn looking right is mirrored (`scale`, so it adds to the bobbing transform). */
 .octane-daynight-ghost > img {
     position: absolute;
     bottom: 0;
-    left: -30px;
+    left: -32px;
     display: block;
-    width: 60px;
-    height: 62px;
+    width: 64px;
+    height: 64px;
+    object-fit: none;
     /* The point it stands on has no width, and Tailwind's base rule (img { max-width: 100% }) would make it 0 wide. */
     max-width: none;
     transform-origin: 50% 100%;
     image-rendering: pixelated;
     filter: drop-shadow(0 0 6px rgb(170 200 255 / 0.6));
     animation: octane-daynight-ghost-bob 2.6s ease-in-out infinite alternate;
+}
+
+.octane-daynight-ghost > img.is-mirrored {
+    scale: -1 1;
 }
 
 @keyframes octane-daynight-ghost-fly {
