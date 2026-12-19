@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { PropsWithChildren } from 'react';
+import { PropsWithChildren, ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { WIRED_FX_CATEGORY } from '../../../../api';
 import { chooseHierarchicalOption } from '../../../../test-utils/chooseHierarchicalOption';
@@ -56,10 +56,20 @@ vi.mock('../../../../common', () => ({
 }));
 
 vi.mock('./WiredExtraBaseView', () => ({
-    WiredExtraBaseView: (props: PropsWithChildren<{ save: () => void; validate?: () => boolean }>) => {
+    WiredExtraBaseView: (props: PropsWithChildren<{ save: () => void; validate?: () => boolean; headerOption?: ReactNode }>) => {
         baseProps = { save: props.save, validate: props.validate };
-        return <div>{props.children}</div>;
+        return (
+            <div>
+                {props.headerOption}
+                {props.children}
+            </div>
+        );
     }
+}));
+
+// jsdom has no canvas; the preview's own drawing is covered by WiredVariableFxPreview.test.ts.
+vi.mock('./WiredVariableFxPreview', () => ({
+    WiredVariableFxPreview: () => <div data-testid="fx-preview" />
 }));
 
 vi.mock('../WiredVariablePicker', () => ({
@@ -110,7 +120,7 @@ describe('WiredExtraVariableFxView', () => {
 
         expect((screen.getByTestId('fx-min') as HTMLInputElement).value).toBe('10');
         expect((screen.getByTestId('fx-max') as HTMLInputElement).value).toBe('250');
-        expect((screen.getByTestId('fx-segments') as HTMLInputElement).value).toBe('4');
+        expect(screen.getByTestId('fx-segments')).toHaveTextContent('4');
         expect(screen.getByTestId('picker-variable-fx-override-min').getAttribute('data-selected')).toBe('custom:300');
 
         fireEvent.change(screen.getByTestId('fx-max'), { target: { value: '300' } });
@@ -199,5 +209,20 @@ describe('WiredExtraVariableFxView', () => {
 
         render(<WiredExtraVariableFxView category={WIRED_FX_CATEGORY.PROGRESS_BAR} />);
         expect(screen.queryByTestId('fx-icon')).toBeNull();
+    });
+
+    it("lays the box out as AIR's: preview, configurations and the user / furni switch", () => {
+        render(<WiredExtraVariableFxView category={WIRED_FX_CATEGORY.NUMBER_DISPLAY} />);
+
+        expect(screen.getByTestId('fx-preview')).toBeTruthy();
+        expect(screen.getByText('Configurations:')).toBeTruthy();
+        // No icon yet: its alignment does not apply.
+        expect(screen.getByText('Not applicable')).toBeTruthy();
+
+        fireEvent.click(screen.getByTestId('fx-source-1'));
+        baseProps.save();
+
+        // The official target for a furni fx is 0.
+        expect((setIntParams.mock.calls[0][0] as number[])[0]).toBe(0);
     });
 });

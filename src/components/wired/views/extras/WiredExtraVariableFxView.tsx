@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { FC, ReactNode, useEffect, useMemo, useState } from 'react';
 import {
     groupWiredFxIcons,
     IWiredVariableFxParams,
@@ -9,11 +9,13 @@ import {
     resolveWiredVariableFxRenderer,
     sanitizeWiredVariableFxAppearance,
     WIRED_FX_CATEGORY,
+    WIRED_FX_COLOR_NOT_APPLICABLE,
     WIRED_FX_ICON_GROUP_NAMES,
     WIRED_FX_ICONS,
     WIRED_FX_LEVEL_BARS,
     WIRED_FX_NUMBER_ALIGNMENTS,
     WIRED_FX_OVERRIDE_TARGET,
+    WIRED_FX_RENDERER,
     WIRED_FX_SEGMENTS_MAX,
     WIRED_FX_SHOW_DURATION_MAX_MS,
     WIRED_FX_SHOW_DURATION_MIN_MS,
@@ -21,6 +23,7 @@ import {
     WIRED_FX_SOURCE,
     WIRED_FX_UPDATE,
     WIRED_FX_VISIBILITY,
+    WIRED_FX_WIDTH,
     WIRED_FX_WIDTH_NAMES,
     WiredFurniType,
     wiredFxIconFallbackName,
@@ -34,11 +37,15 @@ import {
     writeWiredVariableFxParams,
     writeWiredVariableFxTokens
 } from '../../../../api';
+import furniSourceIcon from '../../../../assets/images/wired/var/icon_source_furni.png';
+import userSourceIcon from '../../../../assets/images/wired/var/icon_source_user.png';
 import { Text } from '../../../../common';
+import { BaseButton } from '../../../../common/BaseButton';
 import { Checkbox } from '../../../../common/Checkbox';
 import { CollapsibleSection } from '../../../../common/CollapsibleSection';
 import { HierarchicalDropdown, IHierarchicalDropdownOption } from '../../../../common/HierarchicalDropdown';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Radio } from '../../../../common/Radio';
 import { Select } from '../../../../common/Select';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
@@ -50,14 +57,15 @@ import {
     withoutExecutionContextVariables
 } from '../WiredVariablePickerData';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
+import { WiredVariableFxPreview } from './WiredVariableFxPreview';
 
 export interface WiredExtraVariableFxViewProps {
     category: number;
 }
 
 const SOURCE_OPTIONS = [
-    { value: WIRED_FX_SOURCE.USER, key: 'wiredfurni.params.variablefx.source.user', fallback: 'User variable on this tile' },
-    { value: WIRED_FX_SOURCE.FURNI, key: 'wiredfurni.params.variablefx.source.furni', fallback: 'Furni variable on this tile' }
+    { value: WIRED_FX_SOURCE.USER, icon: userSourceIcon, key: 'wiredfurni.params.sourcetype.users', fallback: 'User' },
+    { value: WIRED_FX_SOURCE.FURNI, icon: furniSourceIcon, key: 'wiredfurni.params.sourcetype.furni', fallback: 'Furni' }
 ];
 
 const VISIBILITY_OPTIONS = [
@@ -100,15 +108,6 @@ const LEVEL_BAR_OPTIONS = [
     { value: WIRED_FX_LEVEL_BARS[1], key: 'wiredfurni.params.variablefx.style.striped', fallback: 'Striped' },
     { value: WIRED_FX_LEVEL_BARS[2], key: 'wiredfurni.params.variablefx.style.arrow', fallback: 'Arrows' }
 ];
-
-const CATEGORY_TITLES: Record<number, { key: string; fallback: string }> = {
-    [WIRED_FX_CATEGORY.HEALTH_POINTS]: { key: 'wiredfurni.params.variablefx.category.health', fallback: 'Health points' },
-    [WIRED_FX_CATEGORY.PROGRESS_BAR]: { key: 'wiredfurni.params.variablefx.category.progress', fallback: 'Progress bar' },
-    [WIRED_FX_CATEGORY.LEVELLING_PROGRESS]: { key: 'wiredfurni.params.variablefx.category.level', fallback: 'Levelling progress' },
-    [WIRED_FX_CATEGORY.STATUS_BAR]: { key: 'wiredfurni.params.variablefx.category.status', fallback: 'Status bar' },
-    [WIRED_FX_CATEGORY.BOSS_BAR]: { key: 'wiredfurni.params.variablefx.category.boss', fallback: 'Boss bar' },
-    [WIRED_FX_CATEGORY.NUMBER_DISPLAY]: { key: 'wiredfurni.params.variablefx.category.number', fallback: 'Number display' }
-};
 
 /** Only user-made variables carry an item id the server can look up; internal ones are left out. */
 const customOnly = (entries: IWiredVariablePickerEntry[]): IWiredVariablePickerEntry[] =>
@@ -192,19 +191,6 @@ export const WiredExtraVariableFxView: FC<WiredExtraVariableFxViewProps> = (prop
         setStringParam(writeWiredVariableFxTokens(tokens));
     };
 
-    const select = (label: string, value: number, options: { value: number; key: string; fallback: string }[], onChange: (value: number) => void) => (
-        <div className="flex flex-col gap-1">
-            <Text bold>{label}</Text>
-            <Select className="form-select form-select-sm" value={value} onChange={(event) => onChange(Number(event.target.value))}>
-                {options.map((option) => (
-                    <option key={option.value} value={option.value}>
-                        {localizeWithFallback(option.key, option.fallback)}
-                    </option>
-                ))}
-            </Select>
-        </div>
-    );
-
     // AIR 1.0.31: the style and icon menus are hierarchical. A campaign's entries sit in a column of their own,
     // opened from the row that names the campaign, in the place of its first entry.
     const groupLabel = (group: string) => localizeWithFallback(`wiredfurni.params.variablefx.icon.${group}`, WIRED_FX_ICON_GROUP_NAMES[group] ?? group);
@@ -261,7 +247,7 @@ export const WiredExtraVariableFxView: FC<WiredExtraVariableFxViewProps> = (prop
         <div className="flex flex-col gap-1 octane-wired-fx-editor__override">
             <label className="flex items-center gap-1 cursor-pointer">
                 <Checkbox checked={enabled} onCheckedChange={(nextChecked) => onChange(nextChecked, target, token)} />
-                <Text bold>{label}</Text>
+                <Text>{label}</Text>
             </label>
             {enabled && (
                 <div className="flex flex-col gap-1 pl-4">
@@ -283,8 +269,94 @@ export const WiredExtraVariableFxView: FC<WiredExtraVariableFxViewProps> = (prop
         </div>
     );
 
-    const title = CATEGORY_TITLES[category] ?? CATEGORY_TITLES[WIRED_FX_CATEGORY.PROGRESS_BAR];
-    const categoryLabel = localizeWithFallback(title.key, title.fallback);
+    const notApplicable = localizeWithFallback('wiredfurni.params.variablefx.not_applicable', 'Not applicable');
+
+    // AIR's VariableFxEditorMetadata.categoryUses*Selector: a row shows when any style of the category uses it,
+    // and is greyed out ("Not applicable") for a style that does not.
+    const categoryAppearances = styles.map((entry) => wiredVariableFxAppearance(category, entry.styleId));
+    const usesColor = categoryAppearances.some((entry) => entry.colors.some((colorId) => colorId !== WIRED_FX_COLOR_NOT_APPLICABLE));
+    const usesWidth = categoryAppearances.some((entry) => entry.widths.some((widthId) => widthId !== WIRED_FX_WIDTH.NOT_APPLICABLE));
+    const usesRenderer = styles.some((entry) => wiredVariableFxRendererOptions(category, entry.styleId).length > 1);
+    const usesSubRenderer = category === WIRED_FX_CATEGORY.LEVELLING_PROGRESS;
+    const usesSegments =
+        usesSubRenderer ||
+        styles.some((entry) => wiredVariableFxRendererOptions(category, entry.styleId).some((id) => wiredVariableFxRendererSupportsSegments(id)));
+    const subRendererApplies = usesSubRenderer && rendererId === WIRED_FX_RENDERER.LEVEL_WITH_PROGRESS;
+    const colorApplies = appearance.colors.some((colorId) => colorId !== WIRED_FX_COLOR_NOT_APPLICABLE);
+    const widthApplies = appearance.widths.some((widthId) => widthId !== WIRED_FX_WIDTH.NOT_APPLICABLE) && !(supportsSegments && params.segments > 0);
+    const segmentOptions = Array.from({ length: WIRED_FX_SEGMENTS_MAX + 1 }, (_, index) => index);
+
+    // The audience: only the holder or their team make sense for a user fx (AIR leaves them out for furni).
+    const audienceOptions = VISIBILITY_OPTIONS.filter(
+        (option) => params.source === WIRED_FX_SOURCE.USER || (option.value !== WIRED_FX_VISIBILITY.ONLY_USER && option.value !== WIRED_FX_VISIBILITY.GAME_TEAM)
+    );
+
+    const namedRow = (label: string, control: ReactNode) => (
+        <div className="octane-wired-fx-editor__named-row">
+            <Text className="octane-wired-fx-editor__name">{label}</Text>
+            {control}
+        </div>
+    );
+
+    const namedSelect = (
+        label: string,
+        value: number,
+        options: { value: number; label: string }[],
+        onChange: (value: number) => void,
+        disabled = false,
+        testId?: string
+    ) =>
+        namedRow(
+            label,
+            <Select
+                className="form-select form-select-sm"
+                data-testid={testId}
+                disabled={disabled || options.length < 2}
+                value={disabled ? WIRED_FX_COLOR_NOT_APPLICABLE : value}
+                onChange={(event) => onChange(Number(event.target.value))}
+            >
+                {disabled ? (
+                    <option value={WIRED_FX_COLOR_NOT_APPLICABLE}>{notApplicable}</option>
+                ) : (
+                    options.map((option) => (
+                        <option key={option.value} value={option.value}>
+                            {option.label}
+                        </option>
+                    ))
+                )}
+            </Select>
+        );
+
+    // AIR keeps the source type in the header: whose variable the fx draws.
+    const sourceSwitch = (
+        <div className="octane-wired__give-var-targets" role="group">
+            {SOURCE_OPTIONS.map((option) => (
+                <BaseButton
+                    key={option.value}
+                    aria-label={localizeWithFallback(option.key, option.fallback)}
+                    aria-pressed={params.source === option.value}
+                    className={`octane-wired__give-var-target octane-wired__give-var-target--${option.value === WIRED_FX_SOURCE.USER ? 'user' : 'furni'} ${params.source === option.value ? 'is-active' : ''}`}
+                    data-testid={`fx-source-${option.value}`}
+                    onClick={() => {
+                        if (params.source === option.value) return;
+
+                        patch({
+                            source: option.value,
+                            ...(option.value === WIRED_FX_SOURCE.FURNI &&
+                            (params.visibility === WIRED_FX_VISIBILITY.ONLY_USER || params.visibility === WIRED_FX_VISIBILITY.GAME_TEAM)
+                                ? { visibility: WIRED_FX_VISIBILITY.EVERYONE }
+                                : {})
+                        });
+                        patchTokens({ overrideMinToken: '', overrideMaxToken: '' });
+                    }}
+                >
+                    <img alt="" src={option.icon} />
+                </BaseButton>
+            ))}
+        </div>
+    );
+
+    const sectionTitle = (key: string, fallback: string) => <Text bold>{localizeWithFallback(key, fallback)}</Text>;
 
     return (
         <NativeTextTree>
@@ -295,219 +367,151 @@ export const WiredExtraVariableFxView: FC<WiredExtraVariableFxViewProps> = (prop
                 validate={validate}
                 widthModifier={1.45}
                 allowScrolling
+                headerOption={sourceSwitch}
             >
-                <div className="flex flex-col gap-2 octane-wired-fx-editor">
-                    <Text small={true}>
-                        {localizeWithFallback(
-                            'wiredfurni.params.variablefx.intro',
-                            `${categoryLabel} drawn over every user or furni holding the variable box on this tile.`,
-                            ['category'],
-                            [categoryLabel]
-                        )}
-                    </Text>
-
-                    {select(localizeWithFallback('wiredfurni.params.variablefx.source', 'Variable shown'), params.source, SOURCE_OPTIONS, (source) => {
-                        patch({ source });
-                        patchTokens({ overrideMinToken: '', overrideMaxToken: '' });
-                    })}
-
-                    {select(
-                        localizeWithFallback('wiredfurni.params.variablefx.visibility', 'Who sees it'),
-                        params.visibility,
-                        VISIBILITY_OPTIONS,
-                        (visibility) => patch({ visibility })
-                    )}
-
-                    {needsAudience && (
-                        <div className="flex flex-col gap-1 pl-4">
-                            <WiredVariablePicker
-                                entries={audienceEntries}
-                                recentScope="variable-fx-audience"
-                                selectedToken={tokens.audienceToken}
-                                onSelect={(entry) => patchTokens({ audienceToken: entry.token })}
-                            />
-                            {params.visibility === WIRED_FX_VISIBILITY.HAS_VARIABLE_WITH_VALUE && (
-                                <div className="flex items-center gap-1">
-                                    <Text>{localizeWithFallback('wiredfurni.params.variablefx.audience_value', 'with value')}</Text>
-                                    <OctaneInput
-                                        type="number"
-                                        inputSize="sm"
-                                        data-testid="fx-audience-value"
-                                        value={params.audienceValue}
-                                        onChange={(event) => patch({ audienceValue: toInt(event.target.value, 0) })}
-                                    />
-                                </div>
+                <div className="octane-wired-fx-editor">
+                    {category === WIRED_FX_CATEGORY.LEVELLING_PROGRESS && (
+                        <Text className="octane-wired-fx-editor__info" data-native-wrap="">
+                            {localizeWithFallback(
+                                'wiredfurni.params.variablefx.levelling_progress.info',
+                                'Levels come from the level-up system addon on the same tile; without one the badge shows level 1.'
                             )}
-                        </div>
+                        </Text>
                     )}
+                    {category === WIRED_FX_CATEGORY.LEVELLING_PROGRESS && <div className="octane-wired-fx-editor__divider" />}
 
-                    {select(localizeWithFallback('wiredfurni.params.variablefx.show', 'Show'), params.showMode, SHOW_MODE_OPTIONS, (showMode) =>
-                        patch({ showMode })
-                    )}
-
-                    {params.showMode === WIRED_FX_SHOW_MODE.WHEN_CHANGES && (
-                        <div className="flex flex-col gap-1 pl-4" data-testid="fx-when-changes">
-                            <Text>{localizeWithFallback('wiredfurni.params.variablefx.update_mask', 'When the variable updates')}</Text>
-                            <div className="grid grid-cols-2 gap-1">
-                                {UPDATE_MASK_OPTIONS.map((option) => (
-                                    <label key={option.bit} className="flex items-center gap-1 cursor-pointer">
-                                        <Checkbox
-                                            checked={(updateMask & option.bit) !== 0}
-                                            onCheckedChange={(nextChecked) =>
-                                                patch({ updateMask: nextChecked ? updateMask | option.bit : updateMask & ~option.bit })
-                                            }
-                                        />
-                                        <Text>{localizeWithFallback(option.key, option.fallback)}</Text>
-                                    </label>
-                                ))}
-                            </div>
-                            <div className="flex items-center gap-1">
-                                <Text>{localizeWithFallback('wiredfurni.params.variablefx.show_duration', 'Duration (milliseconds):')}</Text>
-                                <OctaneInput
-                                    type="number"
-                                    inputSize="sm"
-                                    data-testid="fx-show-duration"
-                                    min={WIRED_FX_SHOW_DURATION_MIN_MS}
-                                    max={WIRED_FX_SHOW_DURATION_MAX_MS}
-                                    step={100}
-                                    value={params.showDurationMs}
-                                    onChange={(event) =>
-                                        patch({
-                                            showDurationMs: Math.max(
-                                                WIRED_FX_SHOW_DURATION_MIN_MS,
-                                                Math.min(WIRED_FX_SHOW_DURATION_MAX_MS, toInt(event.target.value, WIRED_FX_SHOW_DURATION_MIN_MS))
-                                            )
-                                        })
-                                    }
-                                />
-                            </div>
-                            <label className="flex items-center gap-1 cursor-pointer">
-                                <Checkbox
-                                    checked={!!params.showOnHover}
-                                    data-testid="fx-mouse-hover"
-                                    onCheckedChange={(nextChecked) => patch({ showOnHover: nextChecked })}
-                                />
-                                <Text>{localizeWithFallback('wiredfurni.params.variablefx.mouse_hover', 'Show on cursor hover')}</Text>
-                            </label>
-                        </div>
-                    )}
-
-                    <div className="flex flex-col gap-1">
-                        <Text bold>{localizeWithFallback('wiredfurni.params.variablefx.style', 'Style')}</Text>
-                        <HierarchicalDropdown
-                            aria-label={localizeWithFallback('wiredfurni.params.variablefx.style', 'Style')}
-                            data-testid="fx-style"
-                            options={styleOptions}
-                            value={String(params.styleId)}
-                            onChange={(next) => {
-                                const styleId = Number(next);
-
-                                patch({ styleId, ...sanitizeWiredVariableFxAppearance(category, styleId, params.colorId, params.widthId) });
-                            }}
-                        />
-                    </div>
-
-                    {rendererOptions.length > 1 &&
-                        select(
-                            localizeWithFallback('wiredfurni.params.variablefx.renderer', 'Renderer'),
-                            rendererId,
-                            rendererOptions.map((value) => ({ value, key: `wiredfurni.params.variablefx.renderer.${value}`, fallback: String(value) })),
-                            (picked) => patch({ rendererId: picked })
-                        )}
-
-                    {category === WIRED_FX_CATEGORY.LEVELLING_PROGRESS && params.styleId === 0 && (
-                        <div className="pl-4">
-                            {select(
-                                localizeWithFallback('wiredfurni.params.variablefx.level_bar', 'Bar beside the badge'),
-                                params.categoryExtra,
-                                LEVEL_BAR_OPTIONS,
-                                (categoryExtra) => patch({ categoryExtra })
-                            )}
-                        </div>
-                    )}
-
-                    {showsIcon && (
-                        <div className="flex flex-col gap-1">
-                            <Text bold>{localizeWithFallback('wiredfurni.params.variablefx.icon', 'Icon')}</Text>
+                    {/* AIR's VisualizationSettingsPreset: the style beside its title, then the preview and its settings in one frame. */}
+                    <div className="octane-wired-fx-editor__section">
+                        <div className="octane-wired-fx-editor__style-row">
+                            {sectionTitle('wiredfurni.params.variablefx.visualization.style', 'Style:')}
                             <HierarchicalDropdown
-                                aria-label={localizeWithFallback('wiredfurni.params.variablefx.icon', 'Icon')}
-                                data-testid="fx-icon"
-                                options={iconOptions}
-                                value={tokens.icon ?? ''}
-                                onChange={(icon) => patchTokens({ icon })}
-                            />
-                            {category === WIRED_FX_CATEGORY.NUMBER_DISPLAY && tokens.icon && (
-                                <Select
-                                    className="form-select form-select-sm"
-                                    value={params.categoryExtra}
-                                    onChange={(event) => patch({ categoryExtra: Number(event.target.value) })}
-                                >
-                                    {WIRED_FX_NUMBER_ALIGNMENTS.map((alignment, index) => (
-                                        <option key={alignment} value={index}>
-                                            {localizeWithFallback(`wiredfurni.params.variablefx.icon_alignment.${alignment}`, alignment)}
-                                        </option>
-                                    ))}
-                                </Select>
-                            )}
-                        </div>
-                    )}
+                                aria-label={localizeWithFallback('wiredfurni.params.variablefx.visualization.style', 'Style:')}
+                                className="octane-wired-fx-editor__style"
+                                data-testid="fx-style"
+                                options={styleOptions}
+                                value={String(params.styleId)}
+                                onChange={(next) => {
+                                    const styleId = Number(next);
 
-                    <div className="flex gap-2">
-                        <div className="flex flex-col gap-1 flex-1">
-                            <Text bold>{localizeWithFallback('wiredfurni.params.variablefx.color', 'Colour')}</Text>
-                            <Select
-                                className="form-select form-select-sm"
-                                data-testid="fx-color"
-                                value={params.colorId}
-                                onChange={(event) => patch({ colorId: Number(event.target.value) })}
-                            >
-                                {appearance.colors.map((colorId) => (
-                                    <option key={colorId} value={colorId}>
-                                        {wiredVariableFxColorLabel(colorId, (key, fallback) => localizeWithFallback(key, fallback))}
-                                    </option>
-                                ))}
-                            </Select>
+                                    patch({ styleId, ...sanitizeWiredVariableFxAppearance(category, styleId, params.colorId, params.widthId) });
+                                }}
+                            />
                         </div>
-                        <div className="flex flex-col gap-1 flex-1">
-                            <Text bold>{localizeWithFallback('wiredfurni.params.variablefx.width', 'Width')}</Text>
-                            <Select
-                                className="form-select form-select-sm"
-                                data-testid="fx-width"
-                                value={params.widthId}
-                                onChange={(event) => patch({ widthId: Number(event.target.value) })}
-                            >
-                                {appearance.widths.map((widthId) => (
-                                    <option key={widthId} value={widthId}>
-                                        {localizeWithFallback(
-                                            `wiredfurni.params.variablefx.width.${widthId}`,
-                                            WIRED_FX_WIDTH_NAMES[widthId] ?? String(widthId)
+                        <div className="octane-wired-fx-editor__frame">
+                            <WiredVariableFxPreview category={category} params={params} tokens={tokens} />
+                            <div className="octane-wired-fx-editor__settings">
+                                <Text bold className="octane-wired-fx-editor__settings-title">
+                                    {localizeWithFallback('wiredfurni.params.variablefx.visualization', 'Configurations:')}
+                                </Text>
+                                <div className="octane-wired-fx-editor__named-list">
+                                    {usesColor &&
+                                        namedSelect(
+                                            localizeWithFallback('wiredfurni.params.variablefx.visualization.color', 'Colour'),
+                                            params.colorId,
+                                            appearance.colors.map((colorId) => ({
+                                                value: colorId,
+                                                label: wiredVariableFxColorLabel(colorId, (key, fallback) => localizeWithFallback(key, fallback))
+                                            })),
+                                            (colorId) => patch({ colorId }),
+                                            !colorApplies,
+                                            'fx-color'
                                         )}
-                                    </option>
-                                ))}
-                            </Select>
+                                    {usesWidth &&
+                                        namedSelect(
+                                            localizeWithFallback('wiredfurni.params.variablefx.visualization.width', 'Width'),
+                                            params.widthId,
+                                            appearance.widths.map((widthId) => ({
+                                                value: widthId,
+                                                label: localizeWithFallback(
+                                                    `wiredfurni.params.variablefx.width.${widthId}`,
+                                                    WIRED_FX_WIDTH_NAMES[widthId] ?? String(widthId)
+                                                )
+                                            })),
+                                            (widthId) => patch({ widthId }),
+                                            !widthApplies,
+                                            'fx-width'
+                                        )}
+                                    {usesRenderer &&
+                                        namedSelect(
+                                            localizeWithFallback('wiredfurni.params.variablefx.visualization.renderer', 'Renderer'),
+                                            rendererId,
+                                            rendererOptions.map((value) => ({
+                                                value,
+                                                label: localizeWithFallback(`wiredfurni.params.variablefx.renderer.${value}`, String(value))
+                                            })),
+                                            (picked) => patch({ rendererId: picked }),
+                                            rendererOptions.length < 2
+                                        )}
+                                    {usesSubRenderer &&
+                                        namedSelect(
+                                            localizeWithFallback('wiredfurni.params.variablefx.visualization.sub_renderer', 'Bar beside the badge'),
+                                            params.categoryExtra,
+                                            LEVEL_BAR_OPTIONS.map((option) => ({
+                                                value: option.value,
+                                                label: localizeWithFallback(option.key, option.fallback)
+                                            })),
+                                            (categoryExtra) => patch({ categoryExtra }),
+                                            !subRendererApplies
+                                        )}
+                                    {usesSegments &&
+                                        namedSelect(
+                                            localizeWithFallback('wiredfurni.params.variablefx.visualization.segments', 'Segments'),
+                                            params.segments,
+                                            segmentOptions.map((value) => ({
+                                                value,
+                                                label:
+                                                    value === 0
+                                                        ? localizeWithFallback(
+                                                              'wiredfurni.params.variablefx.visualization.segments.not_specified',
+                                                              'Not specified'
+                                                          )
+                                                        : String(value)
+                                            })),
+                                            (segments) => patch({ segments }),
+                                            !supportsSegments,
+                                            'fx-segments'
+                                        )}
+                                    {showsIcon &&
+                                        namedRow(
+                                            localizeWithFallback('wiredfurni.params.variablefx.visualization.icon', 'Icon'),
+                                            <HierarchicalDropdown
+                                                aria-label={localizeWithFallback('wiredfurni.params.variablefx.visualization.icon', 'Icon')}
+                                                data-testid="fx-icon"
+                                                options={iconOptions}
+                                                value={tokens.icon ?? ''}
+                                                onChange={(icon) => patchTokens({ icon })}
+                                            />
+                                        )}
+                                    {category === WIRED_FX_CATEGORY.NUMBER_DISPLAY &&
+                                        namedSelect(
+                                            localizeWithFallback('wiredfurni.params.variablefx.visualization.icon_alignment', 'Icon alignment'),
+                                            params.categoryExtra,
+                                            WIRED_FX_NUMBER_ALIGNMENTS.map((alignment, index) => ({
+                                                value: index,
+                                                label: localizeWithFallback(`wiredfurni.params.variablefx.icon_alignment.${alignment}`, alignment)
+                                            })),
+                                            (categoryExtra) => patch({ categoryExtra }),
+                                            !tokens.icon
+                                        )}
+                                </div>
+                            </div>
                         </div>
                     </div>
-
-                    {supportsSegments && (
-                        <div className="flex items-center gap-1">
-                            <Text bold>{localizeWithFallback('wiredfurni.params.variablefx.segments', 'Segments (0 = continuous)')}</Text>
-                            <OctaneInput
-                                type="number"
-                                inputSize="sm"
-                                data-testid="fx-segments"
-                                min={0}
-                                max={WIRED_FX_SEGMENTS_MAX}
-                                value={params.segments}
-                                onChange={(event) => patch({ segments: Math.max(0, Math.min(WIRED_FX_SEGMENTS_MAX, toInt(event.target.value, 0))) })}
-                            />
-                        </div>
-                    )}
 
                     {usesRange && (
                         <>
-                            <div className="flex gap-2">
-                                <div className="flex flex-col gap-1 flex-1">
-                                    <Text bold>{localizeWithFallback('wiredfurni.params.variablefx.min', 'Minimum')}</Text>
+                            <div className="octane-wired-fx-editor__divider" />
+                            {/* AIR's ValueRangePreset. */}
+                            <div className="octane-wired-fx-editor__section">
+                                {sectionTitle('wiredfurni.params.variablefx.value_range', 'Value range')}
+                                <Text className="octane-wired-fx-editor__info" data-native-wrap="">
+                                    {localizeWithFallback(
+                                        'wiredfurni.params.variablefx.value_range.info',
+                                        'The values drawn as empty and full, unless a variable overrides them.'
+                                    )}
+                                </Text>
+                                <div className="octane-wired-fx-editor__range-row">
+                                    <Text>{localizeWithFallback('wiredfurni.params.variablefx.min', 'Min:')}</Text>
                                     <OctaneInput
                                         type="number"
                                         inputSize="sm"
@@ -515,9 +519,8 @@ export const WiredExtraVariableFxView: FC<WiredExtraVariableFxViewProps> = (prop
                                         value={params.defaultMin}
                                         onChange={(event) => patch({ defaultMin: toInt(event.target.value, 0) })}
                                     />
-                                </div>
-                                <div className="flex flex-col gap-1 flex-1">
-                                    <Text bold>{localizeWithFallback('wiredfurni.params.variablefx.max', 'Maximum')}</Text>
+                                    <Text>-</Text>
+                                    <Text>{localizeWithFallback('wiredfurni.params.variablefx.max', 'Max:')}</Text>
                                     <OctaneInput
                                         type="number"
                                         inputSize="sm"
@@ -526,64 +529,188 @@ export const WiredExtraVariableFxView: FC<WiredExtraVariableFxViewProps> = (prop
                                         onChange={(event) => patch({ defaultMax: toInt(event.target.value, 100) })}
                                     />
                                 </div>
+                                {rangeError && (
+                                    <Text small={true} className="text-red-500">
+                                        {localizeWithFallback('wiredfurni.params.variablefx.validation.range', 'The maximum has to be above the minimum.')}
+                                    </Text>
+                                )}
                             </div>
-                            {rangeError && (
-                                <Text small={true} className="text-red-500">
-                                    {localizeWithFallback('wiredfurni.params.variablefx.validation.range', 'The maximum has to be above the minimum.')}
-                                </Text>
-                            )}
-                            {overrideRow(
-                                localizeWithFallback('wiredfurni.params.variablefx.override_min', 'Take the minimum from a variable'),
-                                params.overrideMinEnabled,
-                                params.overrideMinTarget,
-                                tokens.overrideMinToken,
-                                (enabled, target, token) => {
-                                    patch({ overrideMinEnabled: enabled, overrideMinTarget: target });
-                                    patchTokens({ overrideMinToken: token });
-                                },
-                                'variable-fx-override-min'
-                            )}
-                            {overrideRow(
-                                localizeWithFallback('wiredfurni.params.variablefx.override_max', 'Take the maximum from a variable'),
-                                params.overrideMaxEnabled,
-                                params.overrideMaxTarget,
-                                tokens.overrideMaxToken,
-                                (enabled, target, token) => {
-                                    patch({ overrideMaxEnabled: enabled, overrideMaxTarget: target });
-                                    patchTokens({ overrideMaxToken: token });
-                                },
-                                'variable-fx-override-max'
-                            )}
                         </>
                     )}
 
+                    <div className="octane-wired-fx-editor__divider" />
+
+                    {/* AIR's VisibilitySettingsPreset, collapsed. */}
                     <CollapsibleSection
-                        className="flex flex-col gap-1"
-                        title={<Text bold>{localizeWithFallback('wiredfurni.params.variablefx.stack_order', 'Order in the fx stack')}</Text>}
+                        className="octane-wired-fx-editor__collapsible"
+                        triggerClassName="octane-wired-fx-editor__collapsible-trigger"
+                        title={sectionTitle('wiredfurni.params.variablefx.visibility', 'Visibility settings')}
                     >
-                        <Text small={true}>
-                            {localizeWithFallback(
-                                'wiredfurni.params.variablefx.stack_order.info',
-                                "Higher values place this fx lower in the object's fx stack."
+                        <div className="octane-wired-fx-editor__collapsible-body">
+                            {SHOW_MODE_OPTIONS.map((option) => (
+                                <div key={option.value} className="flex flex-col gap-1">
+                                    <label className="flex items-center gap-1 cursor-pointer">
+                                        <Radio
+                                            checked={params.showMode === option.value}
+                                            name="octane-wired-fx-show-mode"
+                                            value={String(option.value)}
+                                            onCheckedChange={() => patch({ showMode: option.value })}
+                                        />
+                                        <Text>{localizeWithFallback(option.key, option.fallback)}</Text>
+                                    </label>
+                                    {option.value === WIRED_FX_SHOW_MODE.WHEN_CHANGES && (
+                                        <div
+                                            className={`octane-wired-fx-editor__changes ${params.showMode === WIRED_FX_SHOW_MODE.WHEN_CHANGES ? '' : 'is-disabled'}`}
+                                            data-testid="fx-when-changes"
+                                        >
+                                            <div className="grid grid-cols-2 gap-1">
+                                                {UPDATE_MASK_OPTIONS.map((mask) => (
+                                                    <label key={mask.bit} className="flex items-center gap-1 cursor-pointer">
+                                                        <Checkbox
+                                                            checked={(updateMask & mask.bit) !== 0}
+                                                            disabled={params.showMode !== WIRED_FX_SHOW_MODE.WHEN_CHANGES}
+                                                            onCheckedChange={(nextChecked) =>
+                                                                patch({ updateMask: nextChecked ? updateMask | mask.bit : updateMask & ~mask.bit })
+                                                            }
+                                                        />
+                                                        <Text>{localizeWithFallback(mask.key, mask.fallback)}</Text>
+                                                    </label>
+                                                ))}
+                                            </div>
+                                            <div className="octane-wired-fx-editor__divider" />
+                                            <div className="flex items-center gap-1">
+                                                <Text>{localizeWithFallback('wiredfurni.params.variablefx.show_duration', 'Duration (milliseconds):')}</Text>
+                                                <OctaneInput
+                                                    type="number"
+                                                    inputSize="sm"
+                                                    data-testid="fx-show-duration"
+                                                    disabled={params.showMode !== WIRED_FX_SHOW_MODE.WHEN_CHANGES}
+                                                    min={WIRED_FX_SHOW_DURATION_MIN_MS}
+                                                    max={WIRED_FX_SHOW_DURATION_MAX_MS}
+                                                    step={100}
+                                                    value={params.showDurationMs}
+                                                    onChange={(event) =>
+                                                        patch({
+                                                            showDurationMs: Math.max(
+                                                                WIRED_FX_SHOW_DURATION_MIN_MS,
+                                                                Math.min(
+                                                                    WIRED_FX_SHOW_DURATION_MAX_MS,
+                                                                    toInt(event.target.value, WIRED_FX_SHOW_DURATION_MIN_MS)
+                                                                )
+                                                            )
+                                                        })
+                                                    }
+                                                />
+                                            </div>
+                                            <div className="octane-wired-fx-editor__divider" />
+                                            <label className="flex items-center gap-1 cursor-pointer">
+                                                <Checkbox
+                                                    checked={!!params.showOnHover}
+                                                    data-testid="fx-mouse-hover"
+                                                    disabled={params.showMode !== WIRED_FX_SHOW_MODE.WHEN_CHANGES}
+                                                    onCheckedChange={(nextChecked) => patch({ showOnHover: nextChecked })}
+                                                />
+                                                <Text>{localizeWithFallback('wiredfurni.params.variablefx.mouse_hover', 'Show on cursor hover')}</Text>
+                                            </label>
+                                        </div>
+                                    )}
+                                </div>
+                            ))}
+
+                            <div className="octane-wired-fx-editor__named-list">
+                                {namedSelect(
+                                    localizeWithFallback('wiredfurni.params.variablefx.visibility.audience', 'Who sees it'),
+                                    params.visibility,
+                                    audienceOptions.map((option) => ({ value: option.value, label: localizeWithFallback(option.key, option.fallback) })),
+                                    (visibility) => patch({ visibility })
+                                )}
+                            </div>
+
+                            {needsAudience && (
+                                <div className="flex flex-col gap-1 pl-4">
+                                    <WiredVariablePicker
+                                        entries={audienceEntries}
+                                        recentScope="variable-fx-audience"
+                                        selectedToken={tokens.audienceToken}
+                                        onSelect={(entry) => patchTokens({ audienceToken: entry.token })}
+                                    />
+                                    {params.visibility === WIRED_FX_VISIBILITY.HAS_VARIABLE_WITH_VALUE && (
+                                        <div className="flex items-center gap-1">
+                                            <Text>{localizeWithFallback('wiredfurni.params.variablefx.audience_popup.value', 'Value:')}</Text>
+                                            <OctaneInput
+                                                type="number"
+                                                inputSize="sm"
+                                                data-testid="fx-audience-value"
+                                                value={params.audienceValue}
+                                                onChange={(event) => patch({ audienceValue: toInt(event.target.value, 0) })}
+                                            />
+                                        </div>
+                                    )}
+                                </div>
                             )}
-                        </Text>
-                        <OctaneInput
-                            type="number"
-                            inputSize="sm"
-                            data-testid="fx-stack-order"
-                            value={params.stackOrder ?? 0}
-                            onChange={(event) => patch({ stackOrder: Math.max(-2147483648, Math.min(2147483647, toInt(event.target.value, 0))) })}
-                        />
+                        </div>
                     </CollapsibleSection>
 
-                    {category === WIRED_FX_CATEGORY.LEVELLING_PROGRESS && (
-                        <Text small={true}>
-                            {localizeWithFallback(
-                                'wiredfurni.params.variablefx.level_hint',
-                                'Levels come from the level-up system addon on the same tile; without one the badge shows level 1.'
-                            )}
-                        </Text>
+                    {usesRange && (
+                        <>
+                            <div className="octane-wired-fx-editor__divider" />
+                            {/* AIR's AdvancedRangePreset, collapsed. */}
+                            <CollapsibleSection
+                                className="octane-wired-fx-editor__collapsible"
+                                triggerClassName="octane-wired-fx-editor__collapsible-trigger"
+                                title={sectionTitle('wiredfurni.params.variablefx.advanced.range', 'Advanced value range')}
+                            >
+                                <div className="octane-wired-fx-editor__collapsible-body">
+                                    {overrideRow(
+                                        localizeWithFallback('wiredfurni.params.variablefx.advanced.override_min', 'Take the minimum from a variable'),
+                                        params.overrideMinEnabled,
+                                        params.overrideMinTarget,
+                                        tokens.overrideMinToken,
+                                        (enabled, target, token) => {
+                                            patch({ overrideMinEnabled: enabled, overrideMinTarget: target });
+                                            patchTokens({ overrideMinToken: token });
+                                        },
+                                        'variable-fx-override-min'
+                                    )}
+                                    {overrideRow(
+                                        localizeWithFallback('wiredfurni.params.variablefx.advanced.override_max', 'Take the maximum from a variable'),
+                                        params.overrideMaxEnabled,
+                                        params.overrideMaxTarget,
+                                        tokens.overrideMaxToken,
+                                        (enabled, target, token) => {
+                                            patch({ overrideMaxEnabled: enabled, overrideMaxTarget: target });
+                                            patchTokens({ overrideMaxToken: token });
+                                        },
+                                        'variable-fx-override-max'
+                                    )}
+                                </div>
+                            </CollapsibleSection>
+                        </>
                     )}
+
+                    <div className="octane-wired-fx-editor__divider" />
+
+                    <CollapsibleSection
+                        className="octane-wired-fx-editor__collapsible"
+                        triggerClassName="octane-wired-fx-editor__collapsible-trigger"
+                        title={sectionTitle('wiredfurni.params.variablefx.stack_order', 'Order in the fx stack')}
+                    >
+                        <div className="octane-wired-fx-editor__collapsible-body">
+                            <Text className="octane-wired-fx-editor__info" data-native-wrap="">
+                                {localizeWithFallback(
+                                    'wiredfurni.params.variablefx.stack_order.info',
+                                    "Higher values place this fx lower in the object's fx stack."
+                                )}
+                            </Text>
+                            <OctaneInput
+                                type="number"
+                                inputSize="sm"
+                                data-testid="fx-stack-order"
+                                value={params.stackOrder ?? 0}
+                                onChange={(event) => patch({ stackOrder: Math.max(-2147483648, Math.min(2147483647, toInt(event.target.value, 0))) })}
+                            />
+                        </div>
+                    </CollapsibleSection>
                 </div>
             </WiredExtraBaseView>
         </NativeTextTree>

@@ -131,6 +131,29 @@ describe('NativeLabel', () => {
         vi.unstubAllGlobals();
     });
 
+    it('wraps a one-line text at its box in a box marked data-native-wrap', () => {
+        // AIR's glyphs can run wider than the browser's: the browser fits a help line on one line, the raster would not.
+        vi.spyOn(window, 'getComputedStyle').mockReturnValue(computed({ display: 'block' }));
+        vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(() => 300);
+        vi.spyOn(HTMLElement.prototype, 'getClientRects').mockImplementation(() => [{ top: 0 }] as unknown as DOMRectList);
+
+        render(
+            <>
+                <p data-native-wrap>
+                    <NativeLabel text="Dubbelklik op de titel, het bericht of een knoptekst om die te bewerken" />
+                </p>
+                <p>
+                    <NativeLabel text="Plain one-line label" />
+                </p>
+            </>
+        );
+
+        const [marked, plain] = screen.getAllByTestId('native');
+
+        expect(marked).toHaveAttribute('data-max-width', '304');
+        expect(plain).toHaveAttribute('data-max-width', 'undefined');
+    });
+
     it('stays browser text for a font the native renderer lacks', () => {
         vi.spyOn(window, 'getComputedStyle').mockReturnValue(computed({ fontFamily: 'Arial' }));
         render(<NativeLabel text="Arial text" />);

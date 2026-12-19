@@ -89,7 +89,7 @@
     width: 32px;
     height: 26px;
     background: url("@/assets/images/wired/cinematic/camera_indicator.png") 0 0 / 256px 26px no-repeat;
-    image-rendering: pixelated;
+    image-rendering: var(--octane-pixel-art, pixelated);
     animation: octane-wired-cinematic-indicator 1200ms steps(8) infinite;
 }
 
@@ -99,7 +99,7 @@
     width: 18px;
     height: 16px;
     background: url("@/assets/images/wired/cinematic/camera_skip.png") center / 18px 16px no-repeat;
-    image-rendering: pixelated;
+    image-rendering: var(--octane-pixel-art, pixelated);
 }
 
 @keyframes octane-wired-cinematic-indicator {

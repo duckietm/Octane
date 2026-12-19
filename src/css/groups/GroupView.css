@@ -1539,7 +1539,7 @@
     display: block;
     width: 18px;
     height: 18px;
-    image-rendering: pixelated;
+    image-rendering: var(--octane-pixel-art, pixelated);
 }
 
 .octane-groups-overview__nav {
@@ -1617,7 +1617,7 @@
 .octane-groups-overview__nav-image {
     display: block;
     max-width: none;
-    image-rendering: pixelated;
+    image-rendering: var(--octane-pixel-art, pixelated);
 }
 
 .octane-groups-overview__nav-label {
@@ -1671,7 +1671,7 @@
     flex: none;
     width: 16px;
     height: 16px;
-    image-rendering: pixelated;
+    image-rendering: var(--octane-pixel-art, pixelated);
 }
 
 .octane-groups-window.octane-groups-overview input.octane-groups-overview__search-input {

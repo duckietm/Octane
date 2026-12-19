@@ -796,7 +796,7 @@ textarea.octane-group-native__input {
     display: block;
     flex: none;
     max-width: none;
-    image-rendering: pixelated;
+    image-rendering: var(--octane-pixel-art, pixelated);
 }
 
 .octane-group-info-card__tile-text {

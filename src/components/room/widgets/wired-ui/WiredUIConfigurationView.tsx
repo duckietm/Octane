@@ -97,7 +97,7 @@ export const WiredUIConfigurationView: FC<WiredUIConfigurationViewProps> = (prop
                 defaultOpen={!!draft.windowGroup}
                 title={<span className="octane-wired-ui-config__section-title">{localizeWithFallback('wired.ui.window_id', 'Window group')}</span>}
             >
-                <p className="octane-wired-ui-config__help">
+                <p className="octane-wired-ui-config__help" data-native-wrap>
                     {localizeWithFallback('wired.ui.window_id.description', 'Optional: only one window from the same window group can be open at a time')}
                 </p>
                 <input

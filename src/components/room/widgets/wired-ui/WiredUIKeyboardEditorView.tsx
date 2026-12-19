@@ -56,8 +56,8 @@ export const WiredUIKeyboardEditorView: FC<WiredUIEditorProps> = ({ draft, readO
     return (
         <NativeTextTree>
             <div className="octane-wired-ui-editor octane-wired-ui-keyboard-editor">
-                <span className="octane-wired-ui-config__section-title">{localizeWithFallback('wired.ui.editor', 'Window Editor')}</span>
-                <p className="octane-wired-ui-config__help">
+                <span className="octane-wired-ui-config__section-title">{localizeWithFallback('wired.ui.editor.title', 'Window Editor')}</span>
+                <p className="octane-wired-ui-config__help" data-native-wrap>
                     {localizeWithFallback(
                         'wired.ui.keyboard.editor.description',
                         'Select the keys users may press. The chosen keys appear in the keyboard window'
@@ -121,7 +121,7 @@ export const WiredUIKeyboardEditorView: FC<WiredUIEditorProps> = ({ draft, readO
                     />
                     <span>{localizeWithFallback('wired.ui.keyboard.bind_wasd', 'Bind the WASD keys to the arrow keys')}</span>
                 </label>
-                <p className="octane-wired-ui-config__help is-indented">
+                <p className="octane-wired-ui-config__help is-indented" data-native-wrap>
                     {localizeWithFallback(
                         'wired.ui.keyboard.bind_wasd.note',
                         "The input counts as pressing the arrow keys. Users can adapt WASD locally to their keyboard layout in 'Other settings'"
@@ -131,7 +131,7 @@ export const WiredUIKeyboardEditorView: FC<WiredUIEditorProps> = ({ draft, readO
                     <Checkbox checked={draft.repeatTrigger} disabled={readOnly} onCheckedChange={(repeatTrigger) => onChange({ repeatTrigger })} />
                     <span>{localizeWithFallback('wired.ui.keyboard.repeat_trigger', 'Repeat the trigger while a key is held')}</span>
                 </label>
-                <p className="octane-wired-ui-config__help is-indented">
+                <p className="octane-wired-ui-config__help is-indented" data-native-wrap>
                     {localizeWithFallback(
                         'wired.ui.keyboard.repeat_trigger.note',
                         'While a key is held, the input repeats. When this is off, the input fires once per key press'

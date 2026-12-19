@@ -37,6 +37,7 @@ export * from './WiredUserAction';
 export * from './WiredUserVariableHolders';
 export * from './WiredVariableCatalog';
 export * from './WiredVariableFx';
+export * from './WiredVariableFxPreview';
 export * from './WiredVariableFxVisualizer';
 export * from './WiredVariableLayoutCode';
 export * from './WiredVariableTargets';
