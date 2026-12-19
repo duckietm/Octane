@@ -1,5 +1,5 @@
-import { FC, KeyboardEvent, useEffect, useRef } from 'react';
-import { getCatalogNodeKey, handheldCatalogLabel, ICatalogNode, localizeWithFallback, SearchResult } from '../../../../api';
+import { type FC, type KeyboardEvent, useEffect, useRef } from 'react';
+import { getCatalogNodeKey, handheldCatalogLabel, type ICatalogNode, localizeWithFallback, type SearchResult } from '../../../../api';
 import { catalogListHasOverview, catalogListRows, catalogRowOpensList } from '../../../../api/handheld/handheldCatalogBrowse';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

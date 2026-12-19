@@ -1,14 +1,14 @@
-import { FC, useMemo, useState } from 'react';
+import { type FC, useMemo, useState } from 'react';
 import {
     DispatchUiEvent,
     LocalizeText,
-    NotificationAlertItem,
+    type NotificationAlertItem,
     NotificationAlertType,
     OpenUrl,
     RoomWidgetUpdateChatInputContentEvent,
     SanitizeHtml
 } from '../../../../api';
-import { Button, Column, Flex, LayoutNotificationAlertView, LayoutNotificationAlertViewProps } from '../../../../common';
+import { Button, Column, Flex, LayoutNotificationAlertView, type LayoutNotificationAlertViewProps } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 

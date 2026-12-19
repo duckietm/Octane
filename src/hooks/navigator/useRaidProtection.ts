@@ -3,15 +3,15 @@ import {
     RaidProtectionCapabilityEvent,
     RaidProtectionSaveResultEvent,
     RaidProtectionSettingsEvent,
-    RaidProtectionSettingsSnapshot,
+    type RaidProtectionSettingsSnapshot,
     RoomSessionEvent,
     SaveRaidProtectionSettingsComposer
 } from '@octane/renderer';
 import { useRef } from 'react';
 import { GetConfigurationValue, GetRoomSession, SendMessageComposer } from '../../api';
 import {
-    IRaidProtectionEditable,
-    IRaidProtectionSettings,
+    type IRaidProtectionEditable,
+    type IRaidProtectionSettings,
     isValidRaidProtectionSettings,
     parseRaidProtectionLinkRoomId
 } from '../../api/navigator/RaidProtection';

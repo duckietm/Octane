@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../api';
 import { Base, Column, Text } from '../../common';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
@@ -97,7 +97,7 @@ const localizeOr = (key: string, fallback: string): string => {
     return !value || value === key ? fallback : value;
 };
 
-export const ReconnectView: FC<{}> = () => {
+export const ReconnectView: FC = () => {
     const connectionState = useConnectionState();
     const { isReconnecting, hasFailed, attempt, maxAttempts } = getReconnectPresentation(connectionState);
     const disconnectReason = connectionState.disconnectReason;

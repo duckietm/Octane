@@ -1,5 +1,5 @@
-import { RoomDataParser } from '@octane/renderer';
-import { FC, MouseEvent, useRef } from 'react';
+import type { RoomDataParser } from '@octane/renderer';
+import { type FC, type MouseEvent, useRef } from 'react';
 import { LocalizeText } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

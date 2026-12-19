@@ -1,4 +1,4 @@
-import { RefObject, useEffect } from 'react';
+import { type RefObject, useEffect } from 'react';
 import { addRoomCover, isOpaqueBackground } from '../../api/handheld/handheldRoomRendering';
 
 /**

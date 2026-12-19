@@ -19,10 +19,10 @@ import {
     FurnitureFloorUpdateEvent,
     FurnitureListComposer,
     FurnitureType,
-    IChestFurniStoredItem,
+    type IChestFurniStoredItem,
     RoomObjectCategory
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     getWiredChestLayout,
     getWiredChestMaxCapacity,
@@ -37,7 +37,7 @@ import {
     snapChestCapacityDraft,
     WIRED_CHEST_KIND_COINS,
     WIRED_CHEST_KIND_FURNI,
-    WiredChestKind
+    type WiredChestKind
 } from '../../../../api';
 import darkSceneHigh from '../../../../assets/images/chest/dark_coins_chest_balance_high.png';
 import darkSceneLow from '../../../../assets/images/chest/dark_coins_chest_balance_low.png';
@@ -74,7 +74,7 @@ import { useWiredToolsState } from '../../../../hooks/wired-tools/useWiredToolsS
 import { WiredChestTransactionLogView } from '../../../wired-tools/WiredChestTransactionLogView';
 import { ChestButton } from './ChestButton';
 import { ChestAppearanceFields, ChestSelect, ChestSettingsSection } from './ChestSettingsFields';
-import { ChestFurniGroup, groupStoredFurni } from './chestFurniGrouping';
+import { type ChestFurniGroup, groupStoredFurni } from './chestFurniGrouping';
 import { clampUpgradeQuantity } from './chestUpgradeQuantity';
 import { FurniChestGridItem } from './FurniChestGridItem';
 import { FurniChestSearchBar } from './FurniChestSearchBar';
@@ -98,7 +98,7 @@ import {
     plainText,
     readChestObject
 } from './FurnitureChest.helpers';
-import { HandheldChestCheckRow, HandheldChestConfirm, HandheldChestPage, HandheldChestView } from './handheld/HandheldChestView';
+import { HandheldChestCheckRow, type HandheldChestConfirm, type HandheldChestPage, HandheldChestView } from './handheld/HandheldChestView';
 import { HandheldFurniButton, HandheldFurniSection } from './handheld/HandheldFurniDialogParts';
 
 /**

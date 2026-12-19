@@ -1,8 +1,8 @@
 import { BotRemoveComposer, GetRoomEngine, RoomObjectCategory, RoomObjectOperationType } from '@octane/renderer';
-import { FC, useMemo } from 'react';
+import { type FC, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { FaArrowsAlt, FaSyncAlt } from 'react-icons/fa';
-import { AvatarInfoRentableBot, BotSkillsEnum, LocalizeText, SendMessageComposer } from '../../../../../api';
+import { type AvatarInfoRentableBot, BotSkillsEnum, LocalizeText, SendMessageComposer } from '../../../../../api';
 import { Button, Column, Flex, LayoutAvatarImageView, LayoutBadgeImageView, Text, UserProfileIconView } from '../../../../../common';
 import { HandheldDrawerAction, useHandheldDrawer } from '../../../../../common/handheld/HandheldInfoDrawer';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';

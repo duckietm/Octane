@@ -1,13 +1,13 @@
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { wiredUICutscenePage, wiredUIOptionInputName, wiredUIShownTitle } from '../../../../api/wired/WiredUI';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { sendWiredUIInput } from '../../../../hooks/wired/useWiredUIEvents';
 import { selectCinematicControlled, useWiredCinematicStore } from '../../../../hooks/wired/wiredCinematicStore';
-import { IWiredUIWindow } from '../../../../hooks/wired/wiredUIStore';
+import type { IWiredUIWindow } from '../../../../hooks/wired/wiredUIStore';
 import { HandheldWiredUICutsceneView } from './HandheldWiredUICutsceneView';
-import { WiredUICutsceneContent, WiredUICutsceneOptions } from './WiredUICutsceneOptions';
+import { type WiredUICutsceneContent, WiredUICutsceneOptions } from './WiredUICutsceneOptions';
 
 /**
  * The cutscene options window (AIR CutsceneWiredUIDialogView, wired_ui_cutscene_xml): a bar at the bottom of the screen,

@@ -1,5 +1,5 @@
-import { RelationshipStatusEnum, RelationshipStatusInfoMessageParser } from '@octane/renderer';
-import { FC } from 'react';
+import { RelationshipStatusEnum, type RelationshipStatusInfoMessageParser } from '@octane/renderer';
+import type { FC } from 'react';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { InfoStandWidgetUserRelationshipsRelationshipItemView } from './InfoStandWidgetUserRelationshipItemView';
 

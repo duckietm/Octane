@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 import { describe, expect, it, vi } from 'vitest';
-import { initialMessengerState, MessengerState, messengerReducer } from '../../../api';
+import { initialMessengerState, type MessengerState, messengerReducer } from '../../../api';
 import { createMessengerHistoryController } from '.';
 
 describe('messenger controllers', () => {

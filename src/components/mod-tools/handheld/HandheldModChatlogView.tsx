@@ -1,10 +1,10 @@
-import { ChatlineData } from '@octane/renderer';
-import { FC } from 'react';
+import type { ChatlineData } from '@octane/renderer';
+import type { FC } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { chatlineMatches } from '../views/chatlogFilter';
-import { Evidence, headerOf } from '../views/EvidenceChatlogList';
+import { type Evidence, headerOf } from '../views/EvidenceChatlogList';
 import { HandheldModChip, HandheldModNote, HandheldModPage, handheldModLoading } from './HandheldModPage';
 
 interface HandheldModChatlogListProps {

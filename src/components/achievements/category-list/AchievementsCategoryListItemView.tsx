@@ -1,5 +1,5 @@
-import { CSSProperties, FC } from 'react';
-import { AchievementUtilities, IAchievementCategory } from '../../../api';
+import type { CSSProperties, FC } from 'react';
+import { AchievementUtilities, type IAchievementCategory } from '../../../api';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 

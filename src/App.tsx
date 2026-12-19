@@ -20,7 +20,7 @@ import {
     OctaneVersion,
     PrepareRenderer
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import {
     ClearRememberLogin,
     ClearRememberLoginIfStill,
@@ -101,7 +101,7 @@ const asStringArray = (value: unknown): string[] => {
 
 const hasRememberLogin = (): boolean => !!GetRememberLogin();
 
-export const App: FC<{}> = (props) => {
+export const App: FC = () => {
     const connectionState = useConnectionState();
     // Ends a player's session (logout, connection closed for good, another player) for every module that keeps state.
     useSessionLifecycle();

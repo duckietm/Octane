@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect, useState } from 'react';
+import { type FC, useCallback, useEffect, useState } from 'react';
 import { LocalizeText } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -21,7 +21,7 @@ export const limitNamesText = (text: string) =>
         .slice(0, MAX_NAMES_LINES)
         .join('\n');
 
-export const WiredSelectorUsersByNameView: FC<{}> = () => {
+export const WiredSelectorUsersByNameView: FC = () => {
     const [namesText, setNamesText] = useState('');
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
 

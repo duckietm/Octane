@@ -2,7 +2,7 @@ import {
     ContextMenuEnum,
     GetRoomEngine,
     GroupFurniContextMenuInfoMessageEvent,
-    GroupFurniContextMenuInfoMessageParser,
+    type GroupFurniContextMenuInfoMessageParser,
     RoomEngineTriggerWidgetEvent,
     RoomObjectCategory,
     RoomObjectVariable
@@ -52,6 +52,7 @@ const useFurnitureContextMenuWidgetState = () => {
         if (name) {
             switch (name) {
                 case 'use_friend_furni':
+                    // biome-ignore lint/correctness/useHookAtTopLevel: useMultistateItem is a RoomSession method, not a React hook.
                     roomSession.useMultistateItem(objectId);
                     break;
                 case 'use_monsterplant_seed':
@@ -68,6 +69,7 @@ const useFurnitureContextMenuWidgetState = () => {
                     confirmingCategoryRef.current = objectCategoryRef.current;
                     break;
                 case 'use_mystery_box':
+                    // biome-ignore lint/correctness/useHookAtTopLevel: useMultistateItem is a RoomSession method, not a React hook.
                     roomSession.useMultistateItem(objectId);
                     break;
                 case 'use_mystery_trophy':
@@ -138,6 +140,7 @@ const useFurnitureContextMenuWidgetState = () => {
                     onClose();
                     return;
                 case RoomEngineTriggerWidgetEvent.REQUEST_MYSTERYBOX_OPEN_DIALOG:
+                    // biome-ignore lint/correctness/useHookAtTopLevel: useMultistateItem is a RoomSession method, not a React hook.
                     roomSession.useMultistateItem(object.id);
 
                     onClose();

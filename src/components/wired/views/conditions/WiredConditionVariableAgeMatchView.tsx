@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { fromOfficialVariableTarget, LocalizeText, localizeWithFallback, toOfficialVariableTarget, WiredFurniType } from '../../../../api';
 import contextVariableIcon from '../../../../assets/images/wired/var/icon_source_context_clean.png';
 import furniVariableIcon from '../../../../assets/images/wired/var/icon_source_furni.png';
@@ -11,14 +11,14 @@ import { Radio } from '../../../../common/Radio';
 import { Select } from '../../../../common/Select';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
-import { FURNI_SOURCES, sortWiredSourceOptions, USER_SOURCES, useAvailableUserSources, WiredSourceOption } from '../WiredSourcesSelector';
+import { FURNI_SOURCES, sortWiredSourceOptions, USER_SOURCES, useAvailableUserSources, type WiredSourceOption } from '../WiredSourcesSelector';
 import { normalizeWiredValueTarget, variableTokenFromId, WiredValueOrVariableField, wiredValueTargetKey } from '../WiredValueOrVariableField';
 import { readWiredVariableToken, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
 import { WiredVariablePicker } from '../WiredVariablePicker';
 import {
     createFallbackVariableEntry,
     flattenWiredVariablePickerEntries,
-    IWiredVariablePickerEntry,
+    type IWiredVariablePickerEntry,
     normalizeVariableTokenFromWire
 } from '../WiredVariablePickerData';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
@@ -126,7 +126,7 @@ const buildCustomVariableEntries = (target: VariableTargetType, definitions: IVa
 
 const getSourceTitle = () => LocalizeText('wiredfurni.params.sources.merged.title.variables');
 
-export const WiredConditionVariableAgeMatchView: FC<{}> = () => {
+export const WiredConditionVariableAgeMatchView: FC = () => {
     // Official layout: [target, comparison, useUpdate, durationHigh, durationLow, unit, fromVariable, durationTarget],
     // "variable\tdurationVariable" in the string, the furni and users in the official slots; the quantifier is the
     // base view's.

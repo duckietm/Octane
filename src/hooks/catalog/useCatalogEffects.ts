@@ -28,14 +28,14 @@ import {
     Vector3d
 } from '@octane/renderer';
 import { useQueryClient } from '@tanstack/react-query';
-import { FC, useEffect, useRef } from 'react';
+import { type FC, useEffect, useRef } from 'react';
 import {
     CatalogPage,
     CatalogType,
     DispatchUiEvent,
     FurniCategory,
     formatRecolor,
-    ICatalogNode,
+    type ICatalogNode,
     LocalizeText,
     localizeWithFallback,
     NO_RECOLOR,
@@ -73,7 +73,7 @@ import {
     invalidateCatalogPage,
     invalidateCatalogPages,
     isOfferAllowedInCatalogType,
-    ParserPage,
+    type ParserPage,
     prefetchCatalogIndex,
     readCatalogIndex,
     useCatalogIndexQuery,

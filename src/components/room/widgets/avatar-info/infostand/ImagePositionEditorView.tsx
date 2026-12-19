@@ -1,5 +1,5 @@
 import { GetRoomEngine, RoomObjectCategory, RoomObjectVariable } from '@octane/renderer';
-import { FC, PointerEvent as ReactPointerEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { type FC, type PointerEvent as ReactPointerEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { LocalizeText } from '../../../../../api';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../../common';
 import { NumberInput } from '../../../../../common/NumberInput';

@@ -3,7 +3,7 @@ import {
     GetRenderer,
     GetRoomEngine,
     GetStage,
-    IRoomSession,
+    type IRoomSession,
     OctaneAdjustmentFilter,
     OctaneSprite,
     OctaneTexture,
@@ -35,7 +35,7 @@ import {
 import { getRoomRenderResolution } from '../../api/handheld/handheldRoomRendering';
 import { useHandheldStore } from '../../state/handheldStore';
 import { useMessageEvent, useOctaneEvent, useUiEvent } from '../events';
-import { applyRoomDimmerColor, RoomTintTarget, updateRoomTint } from './updateRoomTint';
+import { applyRoomDimmerColor, type RoomTintTarget, updateRoomTint } from './updateRoomTint';
 import { useWiredFurniOpacity } from './useWiredFurniOpacity';
 
 const getViewportSize = () => {

@@ -1,10 +1,10 @@
-import { CSSProperties, FC, KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, type FC, type KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { FaArrowsAlt, FaPlus, FaTrash } from 'react-icons/fa';
-import { ICatalogNode, LocalizeText } from '../../../../api';
+import { type ICatalogNode, LocalizeText } from '../../../../api';
 import { CssNativeText } from '../../../../common/native-text/CssNativeText';
 import { parseCatalogTabLabel } from '../../useCatalogWindowWidth';
 import { CatalogIconView } from '../catalog-icon/CatalogIconView';
-import { CatalogNavigationRuntime } from './CatalogNavigationRuntime';
+import type { CatalogNavigationRuntime } from './CatalogNavigationRuntime';
 import { CatalogNavigationSetView } from './CatalogNavigationSetView';
 
 export interface CatalogNavigationItemViewProps {

@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion';
-import { FC } from 'react';
+import type { FC } from 'react';
 import { LocalizeBadgeName, LocalizeText, localizeWithFallback } from '../../../../api';
 import eventIcon from '../../../../assets/images/friends/air/friend_bar_event_notification_icon.png';
 import gameIcon from '../../../../assets/images/friends/air/game_center_snowball_notification_icon.png';
 import messengerIcon from '../../../../assets/images/friends/swf/friendlist_messenger.png';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-import { FriendBarNotification, FriendNotificationType } from '../../../../hooks/friends/friendBarNotifications.helpers';
+import { type FriendBarNotification, FriendNotificationType } from '../../../../hooks/friends/friendBarNotifications.helpers';
 
 export const isGameNotification = (notification: FriendBarNotification): boolean => notification.type === FriendNotificationType.PLAYING_GAME;
 

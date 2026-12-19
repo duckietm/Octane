@@ -1,7 +1,7 @@
 /* @vitest-environment jsdom */
 
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const state = vi.hoisted(() => ({
@@ -52,7 +52,7 @@ vi.mock('../native/NativeWindow0', () => ({
         )
 }));
 
-import { ModeratorInitData, ModeratorUserInfoEvent } from '@octane/renderer';
+import { type ModeratorInitData, ModeratorUserInfoEvent } from '@octane/renderer';
 import { UserInfoPanel } from './UserInfoPanel';
 
 const settings = { alertPermission: true, kickPermission: true, banPermission: true, chatlogsPermission: true } as unknown as ModeratorInitData;

@@ -1,5 +1,5 @@
 import { CitizenshipVipOfferPromoEnabledEvent, StartCampaignMessageComposer } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { GetConfigurationValue, GetOptionalConfigurationValue, localizeWithFallback, SendMessageComposer } from '../../../api';
 import { TALENT_LIBRARY_IMAGES } from '../../../assets/images/talent/library';
 import { BaseButton } from '../../../common/BaseButton';

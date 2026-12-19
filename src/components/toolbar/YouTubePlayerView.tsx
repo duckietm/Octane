@@ -7,7 +7,7 @@ import {
     YouTubeRoomWatchersEvent,
     YouTubeRoomWatchingComposer
 } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 import {
     CopyToClipboard,
     GetRoomSession,
@@ -75,7 +75,7 @@ const writeStoredIds = (key: string, ids: string[]) => {
     } catch {}
 };
 
-export const YouTubePlayerView: FC<{}> = () => {
+export const YouTubePlayerView: FC = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [tab, setTab] = useState<'player' | 'playlist' | 'spectators' | 'settings' | 'history' | 'share'>('player');
     const [inputValue, setInputValue] = useState('');
@@ -420,7 +420,7 @@ export const YouTubePlayerView: FC<{}> = () => {
                                 value={inputValue}
                                 onChange={(e) => setInputValue(e.target.value)}
                                 disabled={!!broadcastVideo && !isMyRoom}
-                                className={`flex-1 p-2 rounded text-white text-sm ${!!broadcastVideo && !isMyRoom ? 'bg-gray-800' : 'bg-gray-700'}`}
+                                className={`flex-1 p-2 rounded text-white text-sm ${broadcastVideo && !isMyRoom ? 'bg-gray-800' : 'bg-gray-700'}`}
                                 placeholder={localizeWithFallback('octane.toolbar.youtube_url_video_id', 'YouTube URL / video ID')}
                             />
                             {isMyRoom && youtubeEnabled && videoId && (

@@ -1,7 +1,7 @@
 import { CreateLinkEvent, GetSessionDataManager } from '@octane/renderer';
 import { useEffect } from 'react';
 import { GetConfigurationValue, GetOptionalConfigurationValue, localizeWithFallback } from '../../api';
-import { firstNewUserPromo, hasRoomPromo, NewUserPromo, newUserPromoLink, ROOM_PROMO } from '../../api/nux/NewUserPromos';
+import { firstNewUserPromo, hasRoomPromo, type NewUserPromo, newUserPromoLink, ROOM_PROMO } from '../../api/nux/NewUserPromos';
 
 const SHOWN_KEY = 'octane.new_user_promos.shown';
 

@@ -1,6 +1,6 @@
 import { EMPTY_DOOR, MAX_NUM_TILE_PER_AXIS, MAX_WALL_HEIGHT, MIN_WALL_HEIGHT } from './constants';
 import { parseTilemap } from './encoding';
-import { FloorplanAction, FloorplanState, Tile } from './types';
+import type { FloorplanAction, FloorplanState, Tile } from './types';
 
 export const initialState: FloorplanState = {
     tiles: [],
@@ -220,7 +220,7 @@ export const reducer = (state: FloorplanState, action: FloorplanAction): Floorpl
             return next;
         }
         case 'APPLY_REMOTE_DIFF': {
-            let next: FloorplanState = { ...state, seq: action.seq };
+            const next: FloorplanState = { ...state, seq: action.seq };
             if (action.diff.tiles) {
                 let tiles = next.tiles;
                 for (const e of action.diff.tiles) {

@@ -1,7 +1,7 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import {
-    IWiredContextMenuPredicate,
+    type IWiredContextMenuPredicate,
     WIRED_CONTEXT_MENU_SOURCE_CLICKED_UNIT,
     WIRED_CONTEXT_MENU_SOURCE_VIEWER,
     WIRED_PREDICATE_COMPARATORS,
@@ -24,7 +24,7 @@ import { Select } from '../../../../common/Select';
 import { ToggleButton } from '../../../../common/ToggleButton';
 import { fromWiredVariableId, toWiredVariableIdOnTarget } from '../WiredVariableIds';
 import { WiredVariablePicker } from '../WiredVariablePicker';
-import { IWiredVariablePickerEntry } from '../WiredVariablePickerData';
+import type { IWiredVariablePickerEntry } from '../WiredVariablePickerData';
 
 /** The labels of the official variable targets. */
 export const WIRED_CONTEXT_MENU_TARGET_LABELS: Record<number, { key: string; fallback: string }> = {

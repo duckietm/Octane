@@ -1,8 +1,8 @@
-import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, MouseEvent as ReactMouseEvent, TouchEvent as ReactTouchEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AddLinkEventTracker, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
+import { type FC, type MouseEvent as ReactMouseEvent, type TouchEvent as ReactTouchEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LocalizeText } from '../../api';
 import {
-    CustomBadgeRecord,
+    type CustomBadgeRecord,
     createCustomBadge,
     deleteCustomBadge,
     ensureCustomBadgeTexts,
@@ -228,7 +228,7 @@ const loadGridFromUrl = (url: string): Promise<Uint32Array> =>
         image.src = url + (url.includes('?') ? '&' : '?') + 't=' + Date.now();
     });
 
-export const BadgeCreatorView: FC<{}> = () => {
+export const BadgeCreatorView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [grid, setGrid] = useState<Uint32Array>(() => emptyGrid());
     const [selectedColor, setSelectedColor] = useState<number>(PALETTE[0]);

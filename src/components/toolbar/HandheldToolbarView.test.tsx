@@ -1,8 +1,8 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useHandheldHudStore } from '../../state/handheldHudStore';
-import { HandheldToolbarExtra, HandheldToolbarView } from './HandheldToolbarView';
+import { type HandheldToolbarExtra, HandheldToolbarView } from './HandheldToolbarView';
 import { ToolbarMeView } from './ToolbarMeView';
 
 const mocks = vi.hoisted(() => ({

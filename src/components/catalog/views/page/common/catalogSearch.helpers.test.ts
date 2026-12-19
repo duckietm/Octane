@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 import { describe, expect, it } from 'vitest';
-import { CatalogNode, CatalogType, FurnitureOffer, ICatalogNode } from '../../../../../api';
+import { CatalogNode, CatalogType, FurnitureOffer, type ICatalogNode } from '../../../../../api';
 import {
     CATALOG_SEARCH_DEBOUNCE_MS,
     CATALOG_SEARCH_MIN_LENGTH,

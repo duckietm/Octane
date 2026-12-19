@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredFurniType, WiredSelectionVisualizer } from '../../../../api';
 import {
     CUSTOM_CONTRACT_COINS,
@@ -7,7 +7,7 @@ import {
     CUSTOM_CONTRACT_GLOBAL_TARGET,
     CUSTOM_CONTRACT_MAX_AMOUNT,
     CUSTOM_CONTRACT_MIN_AMOUNT,
-    CustomContractElement,
+    type CustomContractElement,
     emptyCustomContractElement,
     readCustomContractElement,
     writeCustomContractElement
@@ -18,7 +18,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
-import { FURNI_SOURCES, sortWiredSourceOptions, WiredSourceOption } from '../WiredSourcesSelector';
+import { FURNI_SOURCES, sortWiredSourceOptions, type WiredSourceOption } from '../WiredSourcesSelector';
 import { variableTokenFromId, WIRED_FIXED_HOLDER_SOURCE, WiredValueOrVariableField } from '../WiredValueOrVariableField';
 import { toWiredVariableIdOnTarget, wiredVariableIdList } from '../WiredVariableIds';
 import { getCustomVariableItemId } from '../WiredVariablePickerData';
@@ -118,7 +118,7 @@ const ElementSection: FC<ElementSectionProps> = ({ half, element, onChange, onVa
  * from a variable, amount, target]`, variable ids `[payment, reward]`; furni slot 0 the payment furni (first picks),
  * slot 1 the reward furni (second picks), each usable only while its element is on and furni.
  */
-export const WiredCustomContractOfficialView: FC<{}> = () => {
+export const WiredCustomContractOfficialView: FC = () => {
     const {
         trigger = null,
         furniIds = [],

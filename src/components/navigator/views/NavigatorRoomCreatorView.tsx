@@ -1,6 +1,6 @@
 import { CreateFlatMessageComposer } from '@octane/renderer';
-import { FC, useMemo, useRef, useState } from 'react';
-import { CreateLinkEvent, GetConfigurationValue, GetRenamedSwitch, IRoomModel, LocalizeText, SendMessageComposer } from '../../../api';
+import { type FC, useMemo, useRef, useState } from 'react';
+import { CreateLinkEvent, GetConfigurationValue, GetRenamedSwitch, type IRoomModel, LocalizeText, SendMessageComposer } from '../../../api';
 import dropmenuArrow from '../../../assets/images/habbo-skin/slices/dropmenu-default-arrow.png';
 import vipIconBig from '../../../assets/images/navigator/air/icon-vip-big.png';
 import vipIconSmall from '../../../assets/images/navigator/air/icon-vip-small.png';

@@ -1,4 +1,4 @@
-import { IWiredVariableData } from '@octane/renderer';
+import type { IWiredVariableData } from '@octane/renderer';
 import { localizeWithFallback } from '../../api';
 import { WIRED_VARIABLE_TYPE_CREATED, WIRED_VARIABLE_TYPE_INTERNAL, wiredVariableBoxId, wiredVariableTextValues } from '../../api/wired/WiredVariableCatalog';
 import {
@@ -7,7 +7,7 @@ import {
     WIRED_OFFICIAL_TARGET_GLOBAL,
     WIRED_OFFICIAL_TARGET_USER
 } from '../../api/wired/WiredVariableTargets';
-import { VariableDefinition, VariablesElementType } from './WiredCreatorTools.types';
+import type { VariableDefinition, VariablesElementType } from './WiredCreatorTools.types';
 
 /** The official variable target of each picker type. */
 export const VARIABLES_TYPE_TARGET: Readonly<Record<VariablesElementType, number>> = {

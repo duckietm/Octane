@@ -1,4 +1,4 @@
-import { GetCommunication, IConnectionStateSnapshot, OctaneEventType } from '@octane/renderer';
+import { GetCommunication, type IConnectionStateSnapshot, OctaneEventType } from '@octane/renderer';
 import { useCallback, useState } from 'react';
 import { useOctaneEvent } from './useOctaneEvent';
 

@@ -1,12 +1,12 @@
-import { RefObject, useCallback, useEffect, useRef, useState } from 'react';
+import { type RefObject, useCallback, useEffect, useRef, useState } from 'react';
 import {
-    IWiredUIKeyboardSettings,
+    type IWiredUIKeyboardSettings,
     resolveWiredUIKeyPress,
     WIRED_UI_CHAT_KEY,
     WIRED_UI_KEY,
     WIRED_UI_REPEAT_DELAY_MS,
     WIRED_UI_REPEAT_INTERVAL_MS,
-    WiredUIKeyboardLayout,
+    type WiredUIKeyboardLayout,
     wiredUIKeyInputName
 } from '../../api/wired/WiredUIKeyboard';
 

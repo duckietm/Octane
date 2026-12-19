@@ -1,5 +1,5 @@
-import { FC, useEffect, useRef } from 'react';
-import { CommandDefinition } from '../../../../api';
+import { type FC, useEffect, useRef } from 'react';
+import type { CommandDefinition } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 interface ChatInputCommandSelectorViewProps {

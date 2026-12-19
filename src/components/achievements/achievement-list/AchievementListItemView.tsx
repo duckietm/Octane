@@ -1,5 +1,5 @@
-import { AchievementData } from '@octane/renderer';
-import { CSSProperties, FC } from 'react';
+import type { AchievementData } from '@octane/renderer';
+import type { CSSProperties, FC } from 'react';
 import { AchievementUtilities } from '../../../api';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';

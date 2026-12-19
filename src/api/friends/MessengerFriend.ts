@@ -1,4 +1,4 @@
-import { FriendParser } from '@octane/renderer';
+import type { FriendParser } from '@octane/renderer';
 
 /**
  * The friend list sends the gender as 0 (male) / 1 (female) (FriendsComposer, UpdateFriendComposer), while user search

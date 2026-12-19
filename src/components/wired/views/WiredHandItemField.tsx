@@ -1,5 +1,5 @@
 import { RoomObjectVariable } from '@octane/renderer';
-import { FC, useMemo } from 'react';
+import { type FC, useMemo } from 'react';
 import { GetOwnRoomObject, LocalizeText } from '../../../api';
 import { Button, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';

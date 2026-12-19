@@ -1,4 +1,4 @@
-import { FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 import { localizeWithFallback } from '../api';
 import { formatHexColor, HEX_COLOR_MAX_LENGTH, parseHexColor } from '../api/utils/HexColor';
 

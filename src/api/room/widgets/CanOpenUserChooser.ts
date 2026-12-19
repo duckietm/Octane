@@ -1,4 +1,4 @@
-import { GetRoomEngine, IRoomSession, RoomControllerLevel } from '@octane/renderer';
+import { GetRoomEngine, type IRoomSession, RoomControllerLevel } from '@octane/renderer';
 
 /**
  * AIR `ChatInputWidgetHandler` `:chooser` + `UserChooserWidgetHandler.isChooserDisabled`: while the room's

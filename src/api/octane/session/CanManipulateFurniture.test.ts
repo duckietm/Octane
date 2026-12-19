@@ -1,4 +1,4 @@
-import { GetRoomEngine, GetSessionDataManager, IRoomSession } from '@octane/renderer';
+import { GetRoomEngine, GetSessionDataManager, type IRoomSession } from '@octane/renderer';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CanManipulateFurniture } from './CanManipulateFurniture';
 

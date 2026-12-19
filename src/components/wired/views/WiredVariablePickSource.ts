@@ -1,4 +1,4 @@
-import { Triggerable } from '@octane/renderer';
+import type { Triggerable } from '@octane/renderer';
 
 /** The picked furni source of a variable reference, as the AIR editor offers it. */
 export const VARIABLE_PICK_SOURCE = 100;

@@ -1,4 +1,4 @@
-import { KEEP_PROFILE_AVATAR_POSE, KEEP_PROFILE_CUSTOMIZATION, RoomUnitBackgroundComposer, UserProfileParser } from '@octane/renderer';
+import { KEEP_PROFILE_AVATAR_POSE, KEEP_PROFILE_CUSTOMIZATION, RoomUnitBackgroundComposer, type UserProfileParser } from '@octane/renderer';
 import type { CSSProperties } from 'react';
 import { configFileUrl } from '../../secure-assets';
 import { useProfileCustomizeStore } from '../../state/profileCustomizeStore';

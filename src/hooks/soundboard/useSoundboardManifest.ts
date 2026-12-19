@@ -2,7 +2,13 @@ import { loadGamedata } from '@octane/renderer';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { GetConfigurationValue } from '../../api';
-import { EMPTY_SOUNDBOARD_MANIFEST, mergeSoundboardManifests, normalizeSoundboardManifest, SoundboardManifest, withFileTemplate } from './soundboardManifest';
+import {
+    EMPTY_SOUNDBOARD_MANIFEST,
+    mergeSoundboardManifests,
+    normalizeSoundboardManifest,
+    type SoundboardManifest,
+    withFileTemplate
+} from './soundboardManifest';
 
 const DEFAULT_MANIFEST_URL = 'nitro-assets/gamedata/SoundData.json';
 

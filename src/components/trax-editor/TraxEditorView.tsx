@@ -1,5 +1,12 @@
-import { AddLinkEventTracker, GetSoundManager, ILinkEventTracker, ITraxEditorSong, RemoveLinkEventTracker, SoundManagerEvent } from '@octane/renderer';
-import { FC, MouseEvent, PointerEvent, ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {
+    AddLinkEventTracker,
+    GetSoundManager,
+    type ILinkEventTracker,
+    type ITraxEditorSong,
+    RemoveLinkEventTracker,
+    SoundManagerEvent
+} from '@octane/renderer';
+import { type FC, type MouseEvent, type PointerEvent, type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { GetDiskColor, localizeWithFallback } from '../../api';
 import { GetTraxCartridgeUrl } from '../../assets/images/trax';
 import { Button, Column, Flex, LayoutCurrencyIcon, Text } from '../../common';
@@ -13,14 +20,14 @@ import { OctaneCard, OctaneInput } from '../../layout';
 import { HANDHELD_TRAX_CELL_WIDTH, HandheldTraxEditorView } from './HandheldTraxEditorView';
 import {
     CreateEmptyChannels,
-    ITraxPlacement,
+    type ITraxPlacement,
     ParseTraxSong,
     SerializeTraxSong,
     TRAX_CHANNEL_COUNT,
     TRAX_DEFAULT_UNITS,
     TRAX_MAX_UNITS,
     TRAX_MIN_UNITS,
-    TraxChannels
+    type TraxChannels
 } from './TraxSongData';
 import { GetTraxSampleId, GetTraxSoundSetForSample, TraxSoundSets } from './TraxSoundSets';
 
@@ -72,7 +79,7 @@ const MachineButton: FC<MachineButtonProps> = ({ title = undefined, disabled = f
     </NativeTextTree>
 );
 
-export const TraxEditorView: FC<{}> = () => {
+export const TraxEditorView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [editingSongId, setEditingSongId] = useState(-1);
     const [songName, setSongName] = useState('');

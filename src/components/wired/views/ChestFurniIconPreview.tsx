@@ -1,5 +1,5 @@
 import { GetSessionDataManager } from '@octane/renderer';
-import { FC, useMemo } from 'react';
+import { type FC, useMemo } from 'react';
 import { localizeWithFallback, ProductTypeEnum } from '../../../api';
 import { LayoutFurniImageView, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';

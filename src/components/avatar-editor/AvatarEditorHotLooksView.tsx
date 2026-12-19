@@ -1,9 +1,9 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { localizeWithFallback } from '../../api';
 import { LayoutAvatarImageView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { HotLook } from '../../hooks';
+import type { HotLook } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 
 interface AvatarEditorHotLooksViewProps {

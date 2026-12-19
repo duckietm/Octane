@@ -1,4 +1,4 @@
-import { FC, MouseEvent, PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, type MouseEvent, type PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GetSessionDataManager, getCountdownFrame, getExplosionAssetName, getScoreFlashFrame, SNOWWAR_EXPLOSION_OFFSETS } from '../../../../api';
 import {
     findSnowWarOfficialBackdrop,
@@ -26,8 +26,16 @@ import { useIsHandheld, useNotificationActions, useSnowWar } from '../../../../h
 import { isTextEntryTarget } from '../../../../hooks/rooms/useRoomKeyboardMovement';
 import { FloorplanEditorView } from '../../../floorplan-editor/FloorplanEditorView';
 import { HandheldSnowWarHudView } from './HandheldSnowWarHudView';
-import { EditItem, EditorGesture, EditorWalk, findEditorPath, SNOWWAR_EDITOR_MAX_ITEMS, SNOWWAR_EDITOR_STEP_MS, tileDirection } from './SnowWarArenaEditor';
-import { getAirTrajectory, getKeyboardDirection, getTouchTrajectory, isClassicItem, isThrowInRange, SnowWarTouchThrowMode } from './SnowWarArenaInput';
+import {
+    type EditItem,
+    type EditorGesture,
+    type EditorWalk,
+    findEditorPath,
+    SNOWWAR_EDITOR_MAX_ITEMS,
+    SNOWWAR_EDITOR_STEP_MS,
+    tileDirection
+} from './SnowWarArenaEditor';
+import { getAirTrajectory, getKeyboardDirection, getTouchTrajectory, isClassicItem, isThrowInRange, type SnowWarTouchThrowMode } from './SnowWarArenaInput';
 import { SnowWarArenaEditorPanel, SnowWarEditorHud, SnowWarOfficialHud } from './SnowWarArenaPanels';
 import {
     CAMERA_DEADZONE,
@@ -54,7 +62,7 @@ import {
 } from './SnowWarArenaScene';
 import { SnowWarAvatarView } from './SnowWarAvatarView';
 import { SnowWarClassicPropSprite } from './SnowWarClassicPropSprite';
-import { canPlaceSnowWarEditorItem, getSnowWarEditorArea, isSnowWarFloorTile, SnowWarEditorTile } from './SnowWarEditorTools';
+import { canPlaceSnowWarEditorItem, getSnowWarEditorArea, isSnowWarFloorTile, type SnowWarEditorTile } from './SnowWarEditorTools';
 import { SnowWarSnowmanView } from './SnowWarSnowmanView';
 
 export const SnowWarArenaView: FC = () => {

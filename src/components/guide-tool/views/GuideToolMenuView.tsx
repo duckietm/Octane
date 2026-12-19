@@ -1,5 +1,5 @@
 import { CreateLinkEvent } from '@octane/renderer';
-import { FC } from 'react';
+import type { FC } from 'react';
 import { GetConfigurationValue, LocalizeText, SanitizeHtml } from '../../../api';
 import { Button, Column, Flex, Text } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';

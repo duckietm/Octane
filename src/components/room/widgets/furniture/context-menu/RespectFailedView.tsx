@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { GetConfigurationValue, localizeWithFallback } from '../../../../../api';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../../api/handheld/handheldWindowFit';
 import audiencePicture from '../../../../../assets/images/notifications/habbo_talent_show_audience.png';

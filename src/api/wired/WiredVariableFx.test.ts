@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
     defaultWiredVariableFxParams,
     groupWiredFxIcons,
-    IWiredVariableFxConfigLike,
+    type IWiredVariableFxConfigLike,
     readWiredVariableFxParams,
     readWiredVariableFxTokens,
     resolveWiredVariableFxRenderer,

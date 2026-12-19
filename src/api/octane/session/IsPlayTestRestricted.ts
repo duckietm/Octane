@@ -1,4 +1,4 @@
-import { GetRoomEngine, IRoomSession } from '@octane/renderer';
+import { GetRoomEngine, type IRoomSession } from '@octane/renderer';
 
 /**
  * Playtest mode (the wired menu preference) for the building rights the hotel refuses on top of AIR:

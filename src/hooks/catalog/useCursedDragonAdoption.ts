@@ -4,7 +4,7 @@ import {
     ClaimProductResultEvent,
     GetHasClaimedProductComposer,
     HasClaimedProductEvent,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     RemoveLinkEventTracker
 } from '@octane/renderer';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -12,9 +12,9 @@ import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { GetConfigurationValue, SendMessageComposer } from '../../api';
 import {
     CURSED_DRAGON_LINK_PREFIX,
-    CursedDragonChoiceValue,
+    type CursedDragonChoiceValue,
     CursedDragonClaimState,
-    CursedDragonClaimStateValue,
+    type CursedDragonClaimStateValue,
     cursedDragonStateAfterCheck,
     cursedDragonStateAfterHasClaimed,
     cursedDragonStateAfterResult,

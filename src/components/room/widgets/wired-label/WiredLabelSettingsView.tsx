@@ -1,11 +1,11 @@
 import {
-    IWiredLabel,
+    type IWiredLabel,
     WIRED_LABEL_COLORS,
     WIRED_LABEL_VISIBILITY_EVERYONE,
     WIRED_LABEL_VISIBILITY_WIRED_INSPECTORS,
     WiredLabelSaveSettingsComposer
 } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';

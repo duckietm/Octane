@@ -1,4 +1,4 @@
-import { FC, useActionState, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useActionState, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import {
     ClearRememberLogin,
@@ -29,11 +29,11 @@ import { t, tOrServer } from './utils/i18n';
 import { LOCK_DURATION_MS, LOCK_WINDOW_MS, MAX_ATTEMPTS, readLock, writeLock } from './utils/lockState';
 import {
     applyLocaleSelection,
-    DialogMode,
+    type DialogMode,
     getDefaultLoginImages,
     getLoginLocales,
     interpolate,
-    LoginLocale,
+    type LoginLocale,
     readCachedLocale,
     resolveAuthApiUrl
 } from './utils/loginLocale';

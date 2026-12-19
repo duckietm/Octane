@@ -1,5 +1,5 @@
-import { NavigatorDeleteSavedSearchComposer, NavigatorSavedSearch } from '@octane/renderer';
-import { FC, MouseEvent } from 'react';
+import { NavigatorDeleteSavedSearchComposer, type NavigatorSavedSearch } from '@octane/renderer';
+import type { FC, MouseEvent } from 'react';
 import { LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ICatalogNode } from '../../api/catalog/ICatalogNode';
+import type { ICatalogNode } from '../../api/catalog/ICatalogNode';
 import {
     catalogListOf,
     catalogListUpTarget,
     catalogRowOpensList,
     catalogTabOf,
-    HandheldCatalogStep,
+    type HandheldCatalogStep,
     resolveHandheldCatalogFollow,
     visibleCatalogChildren
 } from '../../api/handheld/handheldCatalogBrowse';

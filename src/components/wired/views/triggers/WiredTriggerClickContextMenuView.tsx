@@ -1,7 +1,7 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import {
-    IWiredContextMenuOptionLike,
+    type IWiredContextMenuOptionLike,
     readWiredContextMenuTriggerType,
     WIRED_CONTEXT_MENU_TYPE_FURNI,
     WIRED_CONTEXT_MENU_TYPE_USER,

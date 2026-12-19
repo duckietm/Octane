@@ -2,17 +2,17 @@ import type { IWiredVariableHolder } from '@octane/renderer';
 import { localizeWithFallback } from '../utils/localizeWithFallback';
 import {
     VariablesWebApiError,
-    WebApiEntry,
-    WebApiFurniTargetKind,
-    WebApiHolderScope,
-    WebApiProfile,
-    WebApiSortField,
-    WebApiSortOrder,
-    WebApiTargetKind,
-    WebApiUserTargetKind,
-    WebApiVariable
+    type WebApiEntry,
+    type WebApiFurniTargetKind,
+    type WebApiHolderScope,
+    type WebApiProfile,
+    type WebApiSortField,
+    type WebApiSortOrder,
+    type WebApiTargetKind,
+    type WebApiUserTargetKind,
+    type WebApiVariable
 } from './variablesWebApi';
-import { normalizeWebApiBaseUrl, WebApiHotel } from './WiredWebApi';
+import { normalizeWebApiBaseUrl, type WebApiHotel } from './WiredWebApi';
 
 /** Pure pieces of the Variables Explorer window. */
 

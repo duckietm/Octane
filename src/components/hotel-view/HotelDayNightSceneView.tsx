@@ -1,12 +1,12 @@
-import { CSSProperties, FC, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type CSSProperties, type FC, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { CreateLinkEvent, GetConfigurationValue, localizeWithFallback } from '../../api';
 import { DAY_NIGHT_FIREFLIES, DAY_NIGHT_STARS, getDayNightAmbience } from '../../api/hotel-view/DayNightAmbience';
 import { DAY_NIGHT_GHOST_SHEET, getDayNightGhostCell, pickDayNightGhost } from '../../api/hotel-view/DayNightGhost';
 import {
     DAY_NIGHT_ROOMS,
-    DayNightFit,
-    DayNightLayer,
-    DayNightRoomId,
+    type DayNightFit,
+    type DayNightLayer,
+    type DayNightRoomId,
     getDayNightAssetUrl,
     getDayNightDetailScale,
     getDayNightFit,

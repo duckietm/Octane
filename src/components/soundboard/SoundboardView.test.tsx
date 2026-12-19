@@ -2,7 +2,7 @@
 
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { DisplaySoundboardSound } from '../../hooks/soundboard/soundboardPresentation';
+import type { DisplaySoundboardSound } from '../../hooks/soundboard/soundboardPresentation';
 import { SoundboardContentView } from './SoundboardView';
 
 vi.mock('@octane/renderer', () => ({

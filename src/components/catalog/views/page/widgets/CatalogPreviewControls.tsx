@@ -1,5 +1,5 @@
-import { RoomPreviewer } from '@octane/renderer';
-import { FC, MouseEvent, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import type { RoomPreviewer } from '@octane/renderer';
+import { type FC, type MouseEvent, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { localizeWithFallback, ProductTypeEnum } from '../../../../../api';
 import previewArrowLeft from '../../../../../assets/images/catalog/air/preview-arrow-left.png';
 import previewArrowRight from '../../../../../assets/images/catalog/air/preview-arrow-right.png';

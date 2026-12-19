@@ -1,5 +1,5 @@
 import { GetAvatarRenderManager, GetSessionDataManager, HabboClubLevelEnum, RoomControllerLevel } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { GetClubMemberLevel, GetRoomSession, LocalizeText, MannequinUtilities } from '../../../../api';
 import {
     Button,
@@ -19,7 +19,7 @@ import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../
 import { MANNEQUIN_NAME_MAX_LENGTH } from '../../../../api/room/mannequinName';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
-import { HandheldMannequinMode, HandheldMannequinView } from './handheld/HandheldFurniCardViews';
+import { type HandheldMannequinMode, HandheldMannequinView } from './handheld/HandheldFurniCardViews';
 
 const MODE_NONE: number = -1;
 const MODE_CONTROLLER: number = 0;
@@ -36,7 +36,7 @@ const HANDHELD_MODES: Record<number, HandheldMannequinMode> = {
     [MODE_WRONG_GENDER]: 'wrong-gender'
 };
 
-export const FurnitureMannequinView: FC<{}> = (props) => {
+export const FurnitureMannequinView: FC = () => {
     const [renderedFigure, setRenderedFigure] = useState<string>(null);
     const [mode, setMode] = useState(MODE_NONE);
     const {

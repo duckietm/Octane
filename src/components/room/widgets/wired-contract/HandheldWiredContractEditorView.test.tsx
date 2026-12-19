@@ -1,7 +1,7 @@
 /* @vitest-environment jsdom */
-import { IWiredContractContents } from '@octane/renderer';
+import type { IWiredContractContents } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { selectOption } from '../../../../test-utils/selectOption';
 

@@ -1,5 +1,5 @@
 import { GetConfigurationValue } from '../../api';
-import { SoundboardManifest } from './soundboardManifest';
+import type { SoundboardManifest } from './soundboardManifest';
 
 const DEFAULT_ASSET_TEMPLATE = 'nitro-assets/sounds/soundboard/%file%';
 

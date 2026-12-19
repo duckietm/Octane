@@ -1,13 +1,13 @@
 import {
     GetRoomCameraWidgetManager,
     InitCameraMessageEvent,
-    IRoomCameraWidgetEffect,
+    type IRoomCameraWidgetEffect,
     RequestCameraConfigurationComposer,
     RoomCameraWidgetManagerEvent
 } from '@octane/renderer';
 import { useEffect, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
-import { CameraPicture, SendMessageComposer } from '../../api';
+import { type CameraPicture, SendMessageComposer } from '../../api';
 import { useMessageEvent, useOctaneEvent } from '../events';
 
 const CAMERA_EFFECTS_LOAD_DELAY_MS = 10000;

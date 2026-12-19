@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { AIR_PREVIEW_ENTRY, AIR_PREVIEW_TILE_SIZE, layoutAirPreview } from './airPreview';
-import { Tile } from './types';
+import type { Tile } from './types';
 
 /** Rows of heights, 'x' for a void tile. */
 const grid = (...rows: string[]): Tile[][] =>

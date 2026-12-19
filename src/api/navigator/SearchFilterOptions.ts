@@ -1,6 +1,6 @@
 import { LocalizeText } from '../utils/LocalizeText';
 import { localizeWithFallback } from '../utils/localizeWithFallback';
-import { INavigatorSearchFilter } from './INavigatorSearchFilter';
+import type { INavigatorSearchFilter } from './INavigatorSearchFilter';
 
 export const SearchFilterOptions: INavigatorSearchFilter[] = [
     {

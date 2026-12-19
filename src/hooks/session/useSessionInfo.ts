@@ -1,4 +1,4 @@
-import { GetSessionDataManager, RoomUnitChatStyleComposer, UserInfoDataParser, UserInfoEvent, UserSettingsEvent } from '@octane/renderer';
+import { GetSessionDataManager, RoomUnitChatStyleComposer, type UserInfoDataParser, UserInfoEvent, UserSettingsEvent } from '@octane/renderer';
 import { useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { SendMessageComposer } from '../../api';

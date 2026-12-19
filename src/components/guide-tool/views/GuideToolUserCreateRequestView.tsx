@@ -1,5 +1,5 @@
 import { GuideSessionCreateMessageComposer } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../api';
 import { Button, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';

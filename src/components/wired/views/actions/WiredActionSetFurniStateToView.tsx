@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
@@ -8,7 +8,7 @@ import { slotFurniSource } from '../WiredSourceSlots';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
 
-export const WiredActionSetFurniStateToView: FC<{}> = (props) => {
+export const WiredActionSetFurniStateToView: FC = () => {
     const [stateFlag, setStateFlag] = useState(0);
     const [directionFlag, setDirectionFlag] = useState(0);
     const [positionFlag, setPositionFlag] = useState(0);

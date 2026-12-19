@@ -1,6 +1,6 @@
-import { UserProfileParser } from '@octane/renderer';
-import { FC } from 'react';
-import { ProfileBannerEntry } from '../../api';
+import type { UserProfileParser } from '@octane/renderer';
+import type { FC } from 'react';
+import type { ProfileBannerEntry } from '../../api';
 import { ProfileBannerMoveButton } from './ProfileBannerMoveButton';
 import { ProfileBannerView } from './ProfileBannerView';
 

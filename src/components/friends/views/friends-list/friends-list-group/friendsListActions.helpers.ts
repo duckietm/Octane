@@ -1,4 +1,4 @@
-import { MessengerFriend } from '../../../../../api';
+import type { MessengerFriend } from '../../../../../api';
 import { isStaffChatIdentity } from '../../../staffChatIdentity';
 
 /** AIR refreshFriendEntry: follow shows when the friend allows following (only sent for an online friend). */

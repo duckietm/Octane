@@ -1,5 +1,5 @@
 import { NumberField } from '@base-ui/react/number-field';
-import { InputHTMLAttributes, MouseEvent as ReactMouseEvent, Ref, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type InputHTMLAttributes, type MouseEvent as ReactMouseEvent, type Ref, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 export interface NumberChangeEvent {

@@ -1,7 +1,7 @@
-import { FC, useEffect, useRef } from 'react';
+import { type FC, useEffect, useRef } from 'react';
 import { localizeWithFallback, SanitizeHotelHtml } from '../../../../../api';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
-import { CatalogLayoutProps } from './CatalogLayout.types';
+import type { CatalogLayoutProps } from './CatalogLayout.types';
 
 export const CatalogLayoutInformationView: FC<CatalogLayoutProps> = ({ page, hideNavigation }) => {
     const images = Array.from({ length: 4 }, (_, index) => page.localization.getImage(index)).filter(Boolean);

@@ -1,8 +1,8 @@
-import { GetSessionDataManager, IFurnitureData } from '@octane/renderer';
+import { GetSessionDataManager, type IFurnitureData } from '@octane/renderer';
 import { isMarketplaceCollectibleClass } from '../catalog/MarketplaceCollectibles';
 import { LocalizeText } from '../utils';
 import { FurniCategory } from './FurniCategory';
-import { GroupItem } from './GroupItem';
+import type { GroupItem } from './GroupItem';
 
 export const FURNI_MAIN_FILTER = {
     ALL: 'all',

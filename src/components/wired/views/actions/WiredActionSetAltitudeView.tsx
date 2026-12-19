@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Slider, Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -51,7 +51,7 @@ const normalizeOperator = (value: number) => {
     return value;
 };
 
-export const WiredActionSetAltitudeView: FC<{}> = () => {
+export const WiredActionSetAltitudeView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

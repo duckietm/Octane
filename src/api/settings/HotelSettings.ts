@@ -1,5 +1,5 @@
 import { GetCommunication, HotelSettingsEvent } from '@octane/renderer';
-import { HotelSettings, useHotelSettingsStore } from '../../state/hotelSettingsStore';
+import { type HotelSettings, useHotelSettingsStore } from '../../state/hotelSettingsStore';
 
 const listening = { registered: false };
 

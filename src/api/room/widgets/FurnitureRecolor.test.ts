@@ -1,4 +1,4 @@
-import { FurnitureType, IFurnitureData } from '@octane/renderer';
+import { FurnitureType, type IFurnitureData } from '@octane/renderer';
 import { describe, expect, it } from 'vitest';
 import { recolorSwatch } from './FurnitureRecolor';
 

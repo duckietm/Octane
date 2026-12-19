@@ -1,5 +1,5 @@
 import { OctaneLogger } from '@octane/renderer';
-import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
+import { type Dispatch, type SetStateAction, useEffect, useRef, useState } from 'react';
 import { GetLocalStorage, SetLocalStorage } from '../api';
 import { useUserDataSnapshot } from './session/useSessionSnapshots';
 

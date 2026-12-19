@@ -1,4 +1,4 @@
-import { RoomEventCancelEvent, RoomEventEvent, RoomEventMessageParser } from '@octane/renderer';
+import { RoomEventCancelEvent, RoomEventEvent, type RoomEventMessageParser } from '@octane/renderer';
 import { useState } from 'react';
 import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import { useMessageEvent } from '../../events';

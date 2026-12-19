@@ -1,5 +1,5 @@
-import { GroupInformationEvent, GroupInformationParser, HabboGroupDeactivatedMessageEvent } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { GroupInformationEvent, type GroupInformationParser, HabboGroupDeactivatedMessageEvent } from '@octane/renderer';
+import { type FC, useState } from 'react';
 import { LocalizeText } from '../../../api';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../common';
@@ -8,7 +8,7 @@ import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { GroupInformationNativeView } from './GroupInformationNativeView';
 import { HandheldGroupSheet } from './handheld/HandheldGroupParts';
 
-export const GroupInformationStandaloneView: FC<{}> = (props) => {
+export const GroupInformationStandaloneView: FC = () => {
     const [groupInformation, setGroupInformation] = useState<GroupInformationParser>(null);
     const isHandheld = useIsHandheld();
 

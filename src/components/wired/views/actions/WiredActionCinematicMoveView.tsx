@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import {
     CINEMATIC_EASING_FALLBACKS,
     CINEMATIC_EASINGS,
@@ -14,7 +14,7 @@ import { WiredActionBaseView } from './WiredActionBaseView';
 import {
     CinematicTargetSourcesFooter,
     cinematicTargetRequiresFurni,
-    ICinematicTargetSources,
+    type ICinematicTargetSources,
     readCinematicTargetSources,
     writeCinematicTargetSources
 } from './WiredActionCinematicTargetView';

@@ -1,5 +1,5 @@
-import { CSSProperties, ElementType, FC, Fragment, ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { NativeTextStyleName } from '../../../common/native-text/NativeTextStyles';
+import { type CSSProperties, type ElementType, type FC, Fragment, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { NativeTextStyleName } from '../../../common/native-text/NativeTextStyles';
 import '../../../css/mod-tools/NativeWindow0.css';
 import { localizeWithFallback } from '../../../api';
 import blueAtlas from '../../../assets/mod-tools/skins/habbo-blue-skin.png';
@@ -18,7 +18,7 @@ import scrollbar3Xml from '../../../assets/mod-tools/skins/skin-scrollbar_3.xml?
 import { BaseButton } from '../../../common/BaseButton';
 import { ListSelect } from '../../../common/ListSelect';
 import { ToggleButton } from '../../../common/ToggleButton';
-import { NativeSkin, parseNativeSkin } from './NativeSkin';
+import { type NativeSkin, parseNativeSkin } from './NativeSkin';
 import { NativeSkinView } from './NativeSkinView';
 
 // Legacy window-manager style 0 (habbo_element_description_xml): blue frame 0xff418db0, white border, default button, checkbox, dropmenu, close button.

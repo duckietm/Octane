@@ -2,7 +2,7 @@ import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { describe, expect, it } from 'vitest';
 import { NativeTextRenderer, prepareNativeBundle } from './NativeTextRenderer';
-import { NativeRenderOptions, RasterCache } from './NativeTextTypes';
+import type { NativeRenderOptions, RasterCache } from './NativeTextTypes';
 
 const font = prepareNativeBundle(JSON.parse(readFileSync(resolve(__dirname, '../../assets/native-fonts/ubuntu_regular.json'), 'utf8')));
 const options: NativeRenderOptions = {

@@ -1,5 +1,5 @@
-import { CreateLinkEvent, GroupDeleteComposer, GroupInformationParser } from '@octane/renderer';
-import { FC } from 'react';
+import { CreateLinkEvent, GroupDeleteComposer, type GroupInformationParser } from '@octane/renderer';
+import type { FC } from 'react';
 import {
     CatalogPageName,
     GetGroupManager,

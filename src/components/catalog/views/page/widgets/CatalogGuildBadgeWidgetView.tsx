@@ -1,6 +1,6 @@
-import { StringDataType } from '@octane/renderer';
-import { FC, useMemo } from 'react';
-import { BaseProps, LayoutBadgeImageView } from '../../../../../common';
+import type { StringDataType } from '@octane/renderer';
+import { type FC, useMemo } from 'react';
+import { type BaseProps, LayoutBadgeImageView } from '../../../../../common';
 import { useCatalogData, useCatalogUiState } from '../../../../../hooks';
 
 interface CatalogGuildBadgeWidgetViewProps extends BaseProps<HTMLDivElement> {}

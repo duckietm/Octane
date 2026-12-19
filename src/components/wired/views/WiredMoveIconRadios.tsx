@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 import iconMove0 from '../../../assets/images/wired/move/move_0.png';
 import iconMove1 from '../../../assets/images/wired/move/move_1.png';
 import iconMove2 from '../../../assets/images/wired/move/move_2.png';

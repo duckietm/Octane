@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import {
     fromOfficialComparison,
     fromOfficialVariableTarget,
@@ -18,7 +18,14 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../../common/Radio';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
-import { CLICKED_USER_SOURCE, FURNI_SOURCES, sortWiredSourceOptions, USER_SOURCES, useAvailableUserSources, WiredSourceOption } from '../WiredSourcesSelector';
+import {
+    CLICKED_USER_SOURCE,
+    FURNI_SOURCES,
+    sortWiredSourceOptions,
+    USER_SOURCES,
+    useAvailableUserSources,
+    type WiredSourceOption
+} from '../WiredSourcesSelector';
 import { isWiredSameHolderEligible, WiredValueOrVariableInput } from '../WiredValueOrVariableInput';
 import { readWiredVariableToken, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
 import { WiredVariablePicker } from '../WiredVariablePicker';
@@ -27,7 +34,7 @@ import {
     createFallbackVariableEntry,
     flattenWiredVariablePickerEntries,
     normalizeVariableTokenFromWire,
-    WiredVariablePickerTarget
+    type WiredVariablePickerTarget
 } from '../WiredVariablePickerData';
 import { WiredSelectorBaseView } from './WiredSelectorBaseView';
 

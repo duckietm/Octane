@@ -1,15 +1,15 @@
-import { FC, useCallback, useEffect, useRef } from 'react';
+import { type FC, useCallback, useEffect, useRef } from 'react';
 import { FaCubes, FaSave, FaSpinner, FaTrash, FaUndo } from 'react-icons/fa';
-import { CatalogType, GetConfigurationValue, IPurchasableOffer, LocalizeText, localizeWithFallback, ProductTypeEnum } from '../../../../api';
+import { CatalogType, GetConfigurationValue, type IPurchasableOffer, LocalizeText, localizeWithFallback, ProductTypeEnum } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Checkbox } from '../../../../common/Checkbox';
 import { NumberInput } from '../../../../common/NumberInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Select } from '../../../../common/Select';
 import { useCatalogData, useCatalogUiState, usePurse } from '../../../../hooks';
-import { CatalogStudioOfferSnapshot } from '../../admin/studio/CatalogStudioTypes';
+import type { CatalogStudioOfferSnapshot } from '../../admin/studio/CatalogStudioTypes';
 import { useCatalogStudio } from '../../admin/studio/useCatalogStudio';
-import { IEditingOfferDetails, IOfferEditData, useCatalogAdmin } from '../../CatalogAdminContext';
+import { type IEditingOfferDetails, type IOfferEditData, useCatalogAdmin } from '../../CatalogAdminContext';
 import { claimCatalogAdminHydration } from './CatalogAdminFormHydration';
 import { CatalogAdminModalView } from './CatalogAdminModalView';
 import { CatalogAdminOfferPriceView } from './CatalogAdminOfferPriceView';
@@ -114,7 +114,7 @@ export const resolveCatalogAdminOfferInteraction = (sessionReady: boolean, detai
     return { canSave: true, message: null };
 };
 
-export const CatalogAdminOfferEditView: FC<{}> = () => {
+export const CatalogAdminOfferEditView: FC = () => {
     const { currentPage = null } = useCatalogData();
     const { currentType } = useCatalogUiState();
     const { purse } = usePurse('purse');

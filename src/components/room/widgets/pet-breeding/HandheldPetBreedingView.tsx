@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 import { localizeWithFallback } from '../../../../api/utils/localizeWithFallback';
 import { LayoutPetImageView } from '../../../../common/layout/LayoutPetImageView';
 import { HandheldFurniButton, HandheldFurniCard, HandheldFurniHero } from '../furniture/handheld/HandheldFurniDialogParts';

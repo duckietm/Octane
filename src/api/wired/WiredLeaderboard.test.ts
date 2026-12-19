@@ -5,7 +5,7 @@ import {
     encodeLeaderboardConfig,
     formatLeaderboardTime,
     formatLeaderboardValue,
-    ILeaderboardConfig,
+    type ILeaderboardConfig,
     isCanonicalLeaderboardLiteral,
     leaderboardDesiredChunks,
     leaderboardGlobalVariableId,

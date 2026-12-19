@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -20,7 +20,7 @@ const COMPARISON_EQUAL = 1;
  * with its number input, then the three-way comparison. A variable stored by older saves is dropped on the next save;
  * the server no longer reads it.
  */
-export const WiredConditionUserLevelView: FC<{}> = () => {
+export const WiredConditionUserLevelView: FC = () => {
     // Official layout: [level, comparison], the users in the official source slot; the quantifier is the base view's.
     const {
         trigger = null,

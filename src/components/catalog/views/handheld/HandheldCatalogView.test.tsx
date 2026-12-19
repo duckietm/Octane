@@ -1,7 +1,7 @@
 /* @vitest-environment jsdom */
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { CatalogNode, ICatalogNode } from '../../../../api';
+import { CatalogNode, type ICatalogNode } from '../../../../api';
 import { INITIAL_CATALOG_UI_STATE, useCatalogStore } from '../../../../hooks/catalog/catalogStore';
 
 vi.mock('../../../../api', async (importOriginal) => ({

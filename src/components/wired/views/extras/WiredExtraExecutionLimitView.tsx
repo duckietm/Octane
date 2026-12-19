@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Slider, Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -33,7 +33,7 @@ const formatTimeWindow = (value: number) => {
     return Number.isInteger(seconds) ? seconds.toString() : seconds.toFixed(1);
 };
 
-export const WiredExtraExecutionLimitView: FC<{}> = () => {
+export const WiredExtraExecutionLimitView: FC = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [executions, setExecutions] = useState(DEFAULT_EXECUTIONS);
     const [timeWindowMs, setTimeWindowMs] = useState(DEFAULT_TIME_WINDOW_MS);

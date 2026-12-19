@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import contextVariableIcon from '../../../../assets/images/wired/var/icon_source_context_clean.png';
 import furniVariableIcon from '../../../../assets/images/wired/var/icon_source_furni.png';
@@ -12,7 +12,7 @@ import { Select } from '../../../../common/Select';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
-import { sortWiredSourceOptions, USER_SOURCES, useAvailableUserSources, WiredSourceOption } from '../WiredSourcesSelector';
+import { sortWiredSourceOptions, USER_SOURCES, useAvailableUserSources, type WiredSourceOption } from '../WiredSourcesSelector';
 import { readWiredVariableToken, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
 import { WiredVariablePicker } from '../WiredVariablePicker';
 import {
@@ -20,7 +20,7 @@ import {
     createFallbackVariableEntry,
     flattenWiredVariablePickerEntries,
     normalizeVariableTokenFromWire,
-    WiredVariablePickerTarget
+    type WiredVariablePickerTarget
 } from '../WiredVariablePickerData';
 import { toEditorPickSource, toWirePickSource, VARIABLE_PICK_SOURCE } from '../WiredVariablePickSource';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
@@ -92,7 +92,7 @@ const clamp = (value: number, min: number, max: number, fallback: number) =>
 const targetOf = (value: number): VariableTarget => TARGETS.find((target) => target.value === value)?.key ?? 'user';
 const targetValue = (key: VariableTarget) => TARGETS.find((target) => target.key === key)?.value ?? 1;
 
-export const WiredExtraMovementCurveView: FC<{}> = () => {
+export const WiredExtraMovementCurveView: FC = () => {
     const {
         trigger = null,
         furniIds = [],

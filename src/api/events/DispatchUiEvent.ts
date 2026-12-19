@@ -1,4 +1,4 @@
-import { OctaneEvent } from '@octane/renderer';
+import type { OctaneEvent } from '@octane/renderer';
 import { DispatchEvent } from './DispatchEvent';
 import { UI_EVENT_DISPATCHER } from './UI_EVENT_DISPATCHER';
 

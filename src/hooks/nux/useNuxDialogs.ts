@@ -1,7 +1,7 @@
 import {
     AddLinkEventTracker,
     GetSessionDataManager,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     NewUserExperienceGetGiftsComposer,
     NewUserExperienceGetGiftsSelection,
     NewUserExperienceGiftOfferMessageEvent,
@@ -11,7 +11,7 @@ import {
     RoomSessionEvent
 } from '@octane/renderer';
 import { useEffect, useRef, useState } from 'react';
-import { GetConfigurationValue, INuxGiftSelection, INuxGiftStep, SendMessageComposer, selectNuxGift } from '../../api';
+import { GetConfigurationValue, type INuxGiftSelection, type INuxGiftStep, SendMessageComposer, selectNuxGift } from '../../api';
 import { useMessageEvent, useOctaneEvent } from '../events';
 import { useNavigatorData } from '../navigator';
 

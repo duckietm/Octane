@@ -1,4 +1,4 @@
-import { GroupBadgePart } from './GroupBadgePart';
+import type { GroupBadgePart } from './GroupBadgePart';
 
 export interface IGroupData {
     groupId: number;

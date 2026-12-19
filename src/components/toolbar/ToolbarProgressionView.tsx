@@ -1,5 +1,5 @@
-import { CreateLinkEvent, RewardTrackData } from '@octane/renderer';
-import { Dispatch, FC, SetStateAction, useEffect, useRef } from 'react';
+import { CreateLinkEvent, type RewardTrackData } from '@octane/renderer';
+import { type Dispatch, type FC, type SetStateAction, useEffect, useRef } from 'react';
 import { GetConfigurationValue, GetRenamedSwitch, getRewardTrackClaimableCount, localizeWithFallback } from '../../api';
 import { Flex, LayoutItemCountView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';

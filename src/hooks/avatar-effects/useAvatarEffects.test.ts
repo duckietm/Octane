@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 import { describe, expect, it } from 'vitest';
-import { effectEndsAt, effectSecondsLeft, mergeAddedEffect, needsActivation, OwnedAvatarEffect } from './useAvatarEffects';
+import { effectEndsAt, effectSecondsLeft, mergeAddedEffect, needsActivation, type OwnedAvatarEffect } from './useAvatarEffects';
 
 const effect = (overrides: Partial<OwnedAvatarEffect> = {}): OwnedAvatarEffect => ({
     type: 10,

@@ -1,4 +1,4 @@
-import { FC, useEffect, useRef } from 'react';
+import { type FC, useEffect, useRef } from 'react';
 import { GetConfigurationValue, localizeWithFallback } from '../../../api';
 import wiredGlobalPlaceholderImage from '../../../assets/images/wiredtools/wired_global_placeholder.png';
 import { LayoutAvatarImageView, LayoutPetImageView, LayoutRoomObjectImageView } from '../../../common';
@@ -8,8 +8,8 @@ import { Select } from '../../../common/Select';
 import { ToggleButton } from '../../../common/ToggleButton';
 import { INSPECTION_ELEMENTS, PACKED_WIRED_VARIABLE_KEYS } from '../WiredCreatorTools.constants';
 import { wiredSourceTypeLabelKey } from '../WiredCreatorTools.helpers';
-import { InspectionElementType } from '../WiredCreatorTools.types';
-import { isFlashRestrictedValue, WiredInspectionTabViewProps } from '../WiredInspectionTabView';
+import type { InspectionElementType } from '../WiredCreatorTools.types';
+import { isFlashRestrictedValue, type WiredInspectionTabViewProps } from '../WiredInspectionTabView';
 import { useWiredCreatorToolsUiStore } from '../wiredCreatorToolsUiStore';
 import { HandheldWiredButton, HandheldWiredCard, HandheldWiredChoices, HandheldWiredEmpty, HandheldWiredField } from './HandheldWiredParts';
 

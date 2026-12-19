@@ -1,5 +1,5 @@
-import { CSSProperties, FC, RefObject } from 'react';
-import { IWiredUIKeyboardLayoutModel, WIRED_UI_KEYBOARD_TRANSPARENT_OPACITY, WiredUIKeyboardLayout } from '../../../../api/wired/WiredUIKeyboard';
+import type { CSSProperties, FC, RefObject } from 'react';
+import { type IWiredUIKeyboardLayoutModel, WIRED_UI_KEYBOARD_TRANSPARENT_OPACITY, type WiredUIKeyboardLayout } from '../../../../api/wired/WiredUIKeyboard';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { WiredUIDialogIcon } from './WiredUIDialogIcon';
 import { WiredUIKeyboardKeys, WiredUIKeyboardTransparencyToggle } from './WiredUIKeyboardKeys';

@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { figureUnderOverlay, PROFILE_AVATAR_DEFAULT_DIRECTION, profileAvatarOffsetStyle, profileOverlayOffsetStyle } from '../../api';
 import { Base, LayoutAvatarImageView } from '../../common';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';

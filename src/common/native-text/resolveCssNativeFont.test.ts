@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CssFontSource, resolveCssNativeFont } from './resolveCssNativeFont';
+import { type CssFontSource, resolveCssNativeFont } from './resolveCssNativeFont';
 
 const css = (overrides: Partial<CssFontSource> = {}): CssFontSource => ({
     fontFamily: 'HabboAirUbuntu, UbuntuRegular, sans-serif',

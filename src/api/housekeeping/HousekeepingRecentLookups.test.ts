@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { pushRecentLookup, RECENT_LOOKUPS_LIMIT, RecentLookupEntry, sanitizeRecentLookups } from './HousekeepingRecentLookups';
+import { pushRecentLookup, RECENT_LOOKUPS_LIMIT, type RecentLookupEntry, sanitizeRecentLookups } from './HousekeepingRecentLookups';
 
 const entry = (over: Partial<RecentLookupEntry> = {}): RecentLookupEntry => ({
     kind: 'user',

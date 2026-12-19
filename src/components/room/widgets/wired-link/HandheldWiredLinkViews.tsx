@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { Checkbox } from '../../../../common/Checkbox';
 import { DraggableWindow } from '../../../../common/draggable-window/DraggableWindow';

@@ -1,5 +1,5 @@
-import { AchievementData } from '@octane/renderer';
-import { CSSProperties, FC, useState } from 'react';
+import type { AchievementData } from '@octane/renderer';
+import { type CSSProperties, type FC, useState } from 'react';
 import {
     AchievementUtilities,
     getAchievementLevelRatio,
@@ -7,7 +7,7 @@ import {
     getAchievementShowsProgress,
     getAchievementShowsReward,
     getProgressRatio,
-    IAchievementCategory,
+    type IAchievementCategory,
     LocalizeBadgeDescription,
     LocalizeBadgeName,
     LocalizeText,

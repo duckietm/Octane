@@ -1,11 +1,11 @@
-import { CreateLinkEvent, FurnitureListAddOrUpdateEvent, FurnitureListItemParser, FurnitureListRemovedEvent } from '@octane/renderer';
+import { CreateLinkEvent, type FurnitureListAddOrUpdateEvent, type FurnitureListItemParser, type FurnitureListRemovedEvent } from '@octane/renderer';
 import {
     addFurnitureItem,
     attemptItemPlacement,
     CloneObject,
     cancelRoomObjectPlacement,
     FurnitureItem,
-    GroupItem,
+    type GroupItem,
     getAllItemIds,
     getPlacingItemId,
     UnseenItemCategory

@@ -1,4 +1,4 @@
-import { IPollQuestion } from '@octane/renderer';
+import type { IPollQuestion } from '@octane/renderer';
 
 /** Habbo's poll question types; 5 (rating) and 6 (binary) are skipped like the official client does. */
 export const POLL_QUESTION_RADIO = 1;

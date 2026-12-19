@@ -1,7 +1,7 @@
 // WIRED Link window state (AIR WiredLinkController / WiredLinkView / WiredLinkConnectionsView).
 import {
-    IWiredLinkConnection,
-    IWiredLinkNetwork,
+    type IWiredLinkConnection,
+    type IWiredLinkNetwork,
     RoomEngineEvent,
     RoomId,
     RoomSessionEvent,

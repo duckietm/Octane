@@ -1,4 +1,4 @@
-import { GetSessionDataManager, IWheelPrize } from '@octane/renderer';
+import { GetSessionDataManager, type IWheelPrize } from '@octane/renderer';
 import { localizeWithFallback } from '../../api';
 
 export type WheelPrizeLike = Pick<IWheelPrize, 'type' | 'amount' | 'pointsType' | 'label'> & Partial<Pick<IWheelPrize, 'spriteId'>>;

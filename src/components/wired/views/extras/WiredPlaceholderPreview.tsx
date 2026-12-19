@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { SanitizeHtml } from '../../../../api';
 import { Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';

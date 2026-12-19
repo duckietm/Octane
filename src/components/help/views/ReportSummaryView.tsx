@@ -5,7 +5,7 @@ import {
     CallForHelpFromPhotoMessageComposer,
     CallForHelpMessageComposer
 } from '@octane/renderer';
-import { FC } from 'react';
+import type { FC } from 'react';
 import { ChatEntryPlainText, GoToDesktop, LocalizeText, localizeWithFallback, ReportType, SendMessageComposer } from '../../../api';
 import { Button, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
@@ -13,7 +13,7 @@ import { useHelp, useModTools } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldReportSummaryView } from './HandheldHelpReportSteps';
 
-export const ReportSummaryView: FC<{}> = (props) => {
+export const ReportSummaryView: FC = () => {
     const { activeReport = null, setActiveReport = null } = useHelp('activeReport', 'setActiveReport');
     const { cfhCategories = [] } = useModTools('cfhCategories');
     const isHandheld = useIsHandheld();

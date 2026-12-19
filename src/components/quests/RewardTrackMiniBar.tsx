@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { rewardTrackColorToCss } from '../../api';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useRewardTrackProgressBar } from '../../hooks/quests/useRewardTrackProgressBar';

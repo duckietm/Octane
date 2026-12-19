@@ -1,6 +1,6 @@
-import { NavigatorSearchComposer, NavigatorSearchResultSet } from '@octane/renderer';
-import { FC, FormEvent, KeyboardEvent, useEffect, useState } from 'react';
-import { getSearchFilterLabel, INavigatorSearchFilter, LocalizeText, SearchFilterOptions, SendMessageComposer } from '../../../../api';
+import { NavigatorSearchComposer, type NavigatorSearchResultSet } from '@octane/renderer';
+import { type FC, type FormEvent, type KeyboardEvent, useEffect, useState } from 'react';
+import { getSearchFilterLabel, type INavigatorSearchFilter, LocalizeText, SearchFilterOptions, SendMessageComposer } from '../../../../api';
 import refreshIcon from '../../../../assets/images/navigator/air/refresh-search.png';
 import searchCloseIcon from '../../../../assets/images/navigator/air/search-close.png';
 import searchPenIcon from '../../../../assets/images/navigator/air/search-pen.png';

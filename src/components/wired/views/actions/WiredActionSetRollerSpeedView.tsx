@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NumberInput } from '../../../../common/NumberInput';
@@ -6,7 +6,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
 import { WiredActionBaseView } from './WiredActionBaseView';
 
-export const WiredActionSetRollerSpeedView: FC<{}> = (props) => {
+export const WiredActionSetRollerSpeedView: FC = () => {
     const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
     const [speed, setSpeed] = useState<number>(() => ((trigger?.intData?.length ?? 0) > 0 ? trigger.intData[0] : 2));
 

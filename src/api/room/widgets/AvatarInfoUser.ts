@@ -1,4 +1,4 @@
-import { IAvatarInfo } from './IAvatarInfo';
+import type { IAvatarInfo } from './IAvatarInfo';
 
 export class AvatarInfoUser implements IAvatarInfo {
     public static OWN_USER: string = 'IUI_OWN_USER';

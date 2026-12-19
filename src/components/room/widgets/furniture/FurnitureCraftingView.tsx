@@ -1,5 +1,5 @@
 import { GetRoomEngine, RoomObjectCategory } from '@octane/renderer';
-import { FC, ReactElement, useEffect, useMemo, useState } from 'react';
+import { type FC, type ReactElement, useEffect, useMemo, useState } from 'react';
 import { IsOwnerOfFurniture, LocalizeText, localizeWithFallback } from '../../../../api';
 import {
     AutoGrid,
@@ -13,12 +13,17 @@ import {
 } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { useFurnitureCraftingWidget, useRoom } from '../../../../hooks';
-import { CraftingMixerVerdict, canCraftMixerVerdict, countInMixer, MIXER_CAPACITY } from '../../../../hooks/rooms/widgets/furniture/furnitureCraftingMixer';
+import {
+    type CraftingMixerVerdict,
+    canCraftMixerVerdict,
+    countInMixer,
+    MIXER_CAPACITY
+} from '../../../../hooks/rooms/widgets/furniture/furnitureCraftingMixer';
 import '../../../../css/room/FurniWindowsCAir.css';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
-import { HandheldCraftingAction, HandheldCraftingNeededTile, HandheldCraftingView } from './handheld/HandheldCraftingView';
+import { type HandheldCraftingAction, type HandheldCraftingNeededTile, HandheldCraftingView } from './handheld/HandheldCraftingView';
 
 /** The official info texts of the free mixer, with English for a hotel whose texts lack them. */
 const MIXER_INFO: Record<CraftingMixerVerdict, [key: string, fallback: string]> = {
@@ -28,7 +33,7 @@ const MIXER_INFO: Record<CraftingMixerVerdict, [key: string, fallback: string]> 
     nohit: ['crafting.info.mixer.nohit', 'Nothing can be made from these furni.']
 };
 
-export const FurnitureCraftingView: FC<{}> = (props) => {
+export const FurnitureCraftingView: FC = () => {
     const {
         objectId = -1,
         recipes = [],

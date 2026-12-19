@@ -1,8 +1,8 @@
 /* @vitest-environment jsdom */
 
-import { AddLinkEventTracker, CreateLinkEvent, ILinkEventTracker } from '@octane/renderer';
+import { AddLinkEventTracker, CreateLinkEvent, type ILinkEventTracker } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const config = vi.hoisted(() => ({
@@ -54,7 +54,7 @@ vi.mock('../../common/draggable-window', async (importOriginal) => ({
 
 import { DESKTOP_LAYOUT } from '../../api/handheld/handheldLayout';
 import { useHandheldStore } from '../../state/handheldStore';
-import { HandheldHcCenterView, HandheldHcCenterViewProps } from './HandheldHcCenterView';
+import { HandheldHcCenterView, type HandheldHcCenterViewProps } from './HandheldHcCenterView';
 import { HcCenterView } from './HcCenterView';
 
 const phone = (orientation: 'portrait' | 'landscape' = 'portrait') => act(() => useHandheldStore.setState({ layout: { active: true, orientation } }));

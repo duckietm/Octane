@@ -3,23 +3,23 @@ import {
     BadgePointLimitsEvent,
     GetLocalizationManager,
     GetRoomEngine,
-    ILinkEventTracker,
-    IRoomSession,
+    type ILinkEventTracker,
+    type IRoomSession,
     RemoveLinkEventTracker,
     RoomEngineObjectEvent,
-    RoomEngineObjectPlacedEvent,
+    type RoomEngineObjectPlacedEvent,
     RoomPreviewer,
     RoomSessionEvent
 } from '@octane/renderer';
-import { FC, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useEffect, useMemo, useRef, useState } from 'react';
 import {
     ensureBadgeLeaderboardLoaded,
     FURNI_MAIN_FILTER,
-    FurniMainFilter,
-    FurnitureSection,
+    type FurniMainFilter,
+    type FurnitureSection,
     filterFurnitureGroupItems,
     getCachedBadgeRarityStat,
-    InventoryFurniSort,
+    type InventoryFurniSort,
     inFurnitureSection,
     isInventoryFurniSort,
     isObjectMoverRequested,
@@ -134,7 +134,7 @@ const RARITY_TO_ID: Record<string, number> = {
     unique: 6
 };
 
-export const InventoryView: FC<{}> = () => {
+export const InventoryView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [currentTab, setCurrentTab] = useState<string>(TABS[0]);
     const [roomSession, setRoomSession] = useState<IRoomSession>(null);

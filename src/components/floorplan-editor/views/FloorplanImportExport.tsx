@@ -1,9 +1,9 @@
-import { Dispatch, FC, useState } from 'react';
+import { type Dispatch, type FC, useState } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../api';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { serializeTilemap } from '../state/encoding';
-import { FloorplanAction, FloorplanState } from '../state/types';
+import type { FloorplanAction, FloorplanState } from '../state/types';
 
 type Props = {
     state: FloorplanState;

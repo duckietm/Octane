@@ -1,5 +1,5 @@
-import { FC } from 'react';
-import { MessengerFriend } from '../../../../../api';
+import type { FC } from 'react';
+import type { MessengerFriend } from '../../../../../api';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { FriendsListGroupItemView } from './FriendsListGroupItemView';
 

@@ -1,5 +1,5 @@
-import { IFurnitureData } from '@octane/renderer';
-import { CSSProperties, Dispatch, FC, SetStateAction } from 'react';
+import type { IFurnitureData } from '@octane/renderer';
+import type { CSSProperties, Dispatch, FC, SetStateAction } from 'react';
 import { getLoopFrame, getPingPongFrame } from '../../../../api';
 import {
     getPveEnemiesText,
@@ -8,15 +8,15 @@ import {
     getPveWaveText,
     INITIAL_SNOWBALL_COUNT,
     SNOWWAR_STATE_CREATING,
-    SnowWarAvatarState,
-    SnowWarSnowmanState
+    type SnowWarAvatarState,
+    type SnowWarSnowmanState
 } from '../../../../api/snowwar';
 import { LayoutAvatarImageView, LayoutFurniImageView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Checkbox } from '../../../../common/Checkbox';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../../common/Tooltip';
-import { EDITOR_PALETTE, EditItem } from './SnowWarArenaEditor';
+import { EDITOR_PALETTE, type EditItem } from './SnowWarArenaEditor';
 import { getHudAssetUrl, localizeWithFallback } from './SnowWarArenaScene';
 import { SnowWarStrokeText } from './SnowWarStrokeText';
 

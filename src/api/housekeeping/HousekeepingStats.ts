@@ -1,4 +1,4 @@
-import { IHousekeepingList } from './IHousekeepingTypes';
+import type { IHousekeepingList } from './IHousekeepingTypes';
 
 export interface HousekeepingStatPoint {
     /** Unix seconds at the start of the bucket. */

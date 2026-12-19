@@ -4,13 +4,13 @@ import {
     GetConfiguration,
     ModAlertMessageComposer,
     ModBanMessageComposer,
-    ModeratorInitData,
+    type ModeratorInitData,
     ModKickMessageComposer,
     ModMessageMessageComposer,
     ModMuteMessageComposer,
     ModTradingLockMessageComposer
 } from '@octane/renderer';
-import { FC, useMemo, useRef, useState } from 'react';
+import { type FC, useMemo, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback, MOD_TOOL_MESSAGE_MAX_LENGTH, ModActionDefinition, SendMessageComposer } from '../../../api';
 import modActionXml from '../../../assets/mod-tools/xml/modact_summary.xml?raw';
 import { NativeText } from '../../../common/native-text/NativeText';
@@ -18,7 +18,7 @@ import { showModAlert, useMessageEvent, useModTools } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldModActionView } from '../handheld/HandheldModSanctionViews';
 import { Native100Dropmenu } from '../native/NativeDropmenu100';
-import { findNativeNode, NativeNode, nativeCaption, nativeNumber, parseNativeLayout } from '../native/NativeLayout';
+import { findNativeNode, type NativeNode, nativeCaption, nativeNumber, parseNativeLayout } from '../native/NativeLayout';
 import { Native0Button, Native0Dropmenu, Native0Frame, Native0Input, Native0Text } from '../native/NativeWindow0';
 import { NativeWindowShell } from '../native/NativeWindowShell';
 import { ModConfirmView } from './ModConfirmView';

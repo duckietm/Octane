@@ -1,17 +1,17 @@
-import { CSSProperties, FC, RefObject, useState } from 'react';
+import { type CSSProperties, type FC, type RefObject, useState } from 'react';
 import {
     getPveEnemiesText,
     getPveHealthPercent,
     getPveHealthTone,
     getPveWaveText,
     INITIAL_SNOWBALL_COUNT,
-    SnowWarAvatarState,
-    SnowWarSnowmanState
+    type SnowWarAvatarState,
+    type SnowWarSnowmanState
 } from '../../../../api/snowwar';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../../../common/ToggleButton';
-import { SNOWWAR_TOUCH_THROW_MODES, SnowWarTouchThrowMode } from './SnowWarArenaInput';
+import { SNOWWAR_TOUCH_THROW_MODES, type SnowWarTouchThrowMode } from './SnowWarArenaInput';
 import { localizeWithFallback } from './SnowWarErrorTexts';
 
 /** A player's energy runs from 0 to 5 (AIR's ui_me_health_0..5). */

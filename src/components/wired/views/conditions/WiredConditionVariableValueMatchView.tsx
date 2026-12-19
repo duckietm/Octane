@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     fromOfficialComparison,
     fromOfficialVariableTarget,
@@ -19,7 +19,14 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../../common/Radio';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
-import { CLICKED_USER_SOURCE, FURNI_SOURCES, sortWiredSourceOptions, USER_SOURCES, useAvailableUserSources, WiredSourceOption } from '../WiredSourcesSelector';
+import {
+    CLICKED_USER_SOURCE,
+    FURNI_SOURCES,
+    sortWiredSourceOptions,
+    USER_SOURCES,
+    useAvailableUserSources,
+    type WiredSourceOption
+} from '../WiredSourcesSelector';
 import { isWiredSameHolderEligible, WiredValueOrVariableInput } from '../WiredValueOrVariableInput';
 import { readWiredVariableToken, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
 import { WiredVariablePicker } from '../WiredVariablePicker';
@@ -159,7 +166,7 @@ const isGlobalTarget = (targetType: VariableTargetType) => targetType === 'globa
 const isFurniTarget = (targetType: VariableTargetType) => targetType === 'furni';
 const isContextTarget = (targetType: VariableTargetType) => targetType === 'context';
 
-export const WiredConditionVariableValueMatchView: FC<{}> = () => {
+export const WiredConditionVariableValueMatchView: FC = () => {
     // Official layout: [target, comparison, operandIsVariable, operandHigh, operandLow, operandTarget, sameHolder,
     // our reference user source, our reference furni source], the furni and users in the official slots; the quantifier
     // is the base view's.

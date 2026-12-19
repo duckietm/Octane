@@ -1,11 +1,11 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { VALUE_KEY_DISLIKE, VALUE_KEY_LIKE } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWordQuizWidget } from '../../../../hooks';
 import { WordQuizQuestionView } from './WordQuizQuestionView';
 import { WordQuizVoteView } from './WordQuizVoteView';
 
-export const WordQuizWidgetView: FC<{}> = (props) => {
+export const WordQuizWidgetView: FC = () => {
     const { question = null, answerSent = false, answerCounts = null, userAnswers = null, vote = null } = useWordQuizWidget();
 
     return (

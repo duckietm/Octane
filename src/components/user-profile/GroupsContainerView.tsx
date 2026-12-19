@@ -1,9 +1,9 @@
-import { CreateLinkEvent, GroupInformationComposer, GroupInformationEvent, GroupInformationParser, HabboGroupEntryData } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { CreateLinkEvent, GroupInformationComposer, GroupInformationEvent, type GroupInformationParser, type HabboGroupEntryData } from '@octane/renderer';
+import { type FC, useEffect, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback, SanitizeHtml, SendMessageComposer, ToggleFavoriteGroup } from '../../api';
 import groupPicture from '../../assets/images/groups/swf/ext_profile_grouppic.png';
 import groupBaseIcon from '../../assets/images/groups/swf/group_base_icon.png';
-import { Column, GridProps, LayoutBadgeImageView, LayoutGridItem } from '../../common';
+import { Column, type GridProps, LayoutBadgeImageView, LayoutGridItem } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useMessageEvent } from '../../hooks';

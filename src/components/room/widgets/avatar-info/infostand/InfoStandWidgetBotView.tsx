@@ -1,5 +1,5 @@
-import { FC } from 'react';
-import { AvatarInfoUser, LocalizeText } from '../../../../../api';
+import type { FC } from 'react';
+import { type AvatarInfoUser, LocalizeText } from '../../../../../api';
 import { Column, Flex, LayoutAvatarImageView, LayoutBadgeImageView, Text } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { InfoStandHeaderView } from './InfoStandHeaderView';

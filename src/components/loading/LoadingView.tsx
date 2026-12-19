@@ -1,5 +1,5 @@
 import { GetConfiguration } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { AIR_SPLASH_BG, AIR_SPLASH_TOP, AIR_USER_PHOTOS } from '@/assets/images/loading/air';
 import octaneLogo from '@/assets/images/loading/octane-logo.png';
 import '@/css/loading/LoadingView.css';

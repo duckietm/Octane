@@ -1,5 +1,5 @@
 import {
-    IWiredVariableDiffEntry,
+    type IWiredVariableDiffEntry,
     RoomSessionEvent,
     WiredAllVariablesDiffEvent,
     WiredAllVariablesHashEvent,

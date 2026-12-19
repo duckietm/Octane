@@ -1,4 +1,4 @@
-import { classifyMentionToken, MENTION_ROOM_ALIASES, MentionKind } from './mentionTokens';
+import { classifyMentionToken, MENTION_ROOM_ALIASES, type MentionKind } from './mentionTokens';
 
 export interface MentionSegment {
     text: string;

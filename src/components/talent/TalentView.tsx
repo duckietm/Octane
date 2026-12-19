@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { isTalentPromoVisible, localizeWithFallback } from '../../api';
 import citizenshipIcon from '../../assets/images/talent/toolbar_citizenship_icon.png';
 import { BaseButton } from '../../common/BaseButton';

@@ -1,12 +1,12 @@
-import { IWiredLeaderboardContext } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
+import type { IWiredLeaderboardContext } from '@octane/renderer';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import {
     decodeLeaderboardConfig,
     defaultLeaderboardColumn,
     encodeLeaderboardConfig,
-    ILeaderboardColumn,
-    ILeaderboardConfig,
+    type ILeaderboardColumn,
+    type ILeaderboardConfig,
     LEADERBOARD_COLUMN_DEFAULT_LABELS,
     LEADERBOARD_COLUMN_KEYS,
     LEADERBOARD_COLUMN_MENU,
@@ -82,7 +82,7 @@ const retypeColumn = (column: ILeaderboardColumn, type: number): ILeaderboardCol
  * store while the box is open, so the room shows it on the panel (or a preview) as it is edited and
  * dragging the panel moves the location here.
  */
-export const WiredExtraVariableLeaderboardView: FC<{}> = () => {
+export const WiredExtraVariableLeaderboardView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

@@ -1,5 +1,5 @@
-import { IWheelPrize } from '@octane/renderer';
-import { FC, useEffect } from 'react';
+import type { IWheelPrize } from '@octane/renderer';
+import { type FC, useEffect } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../api';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';

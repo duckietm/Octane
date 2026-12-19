@@ -4,7 +4,7 @@ export class ColorUtils {
     }
 
     public static makeColorNumberHex(color: number): string {
-        let val = color.toString(16);
+        const val = color.toString(16);
         return '#' + val.padStart(6, '0');
     }
 

@@ -1,5 +1,5 @@
-import { RefObject, useLayoutEffect, useRef, useState } from 'react';
-import { fitHandheldFrame, HANDHELD_WINDOW_MARGIN, HandheldFrameFit, handheldUsableArea, readSafeInsets } from '../../api/handheld/handheldWindowFit';
+import { type RefObject, useLayoutEffect, useRef, useState } from 'react';
+import { fitHandheldFrame, HANDHELD_WINDOW_MARGIN, type HandheldFrameFit, handheldUsableArea, readSafeInsets } from '../../api/handheld/handheldWindowFit';
 import { useHandheldStore } from '../../state/handheldStore';
 
 const sameFit = (a: HandheldFrameFit | null, b: HandheldFrameFit | null): boolean =>

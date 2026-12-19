@@ -1,7 +1,7 @@
-import { CSSProperties, FC, useEffect, useMemo } from 'react';
+import { type CSSProperties, type FC, useEffect, useMemo } from 'react';
 import {
     formatRecolor,
-    IPurchasableOffer,
+    type IPurchasableOffer,
     isRecolorableClass,
     localizeWithFallback,
     NO_RECOLOR,
@@ -24,7 +24,7 @@ import { CatalogGridOfferView } from '../common/CatalogGridOfferView';
 import { CatalogPreviewControls } from '../widgets/CatalogPreviewControls';
 import { CatalogPurchaseWidgetView } from '../widgets/CatalogPurchaseWidgetView';
 import { CatalogViewProductWidgetView } from '../widgets/CatalogViewProductWidgetView';
-import { CatalogLayoutProps } from './CatalogLayout.types';
+import type { CatalogLayoutProps } from './CatalogLayout.types';
 
 /**
  * AIR's layout_recolorable_furniture (Builders Club): the preview (150 px), the furni grid, then the palette of the

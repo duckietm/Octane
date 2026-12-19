@@ -1,10 +1,10 @@
-import { FC, useCallback, useEffect, useState } from 'react';
+import { type FC, useCallback, useEffect, useState } from 'react';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
 import { WiredHandItemField } from '../WiredHandItemField';
 import { WiredSelectorBaseView } from './WiredSelectorBaseView';
 
-export const WiredSelectorUsersHandItemView: FC<{}> = () => {
+export const WiredSelectorUsersHandItemView: FC = () => {
     const [handItemId, setHandItemId] = useState(0);
     const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
 

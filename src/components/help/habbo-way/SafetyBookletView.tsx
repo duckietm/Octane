@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { GetConfigurationValue, GetRenamedSwitch, localizeWithFallback, SAFETY_BOOKLET_FINAL_PAGE, SAFETY_QUIZ_CODE } from '../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import infoIcon from '../../../assets/images/help/habboway/common_info_icon_grey.png';

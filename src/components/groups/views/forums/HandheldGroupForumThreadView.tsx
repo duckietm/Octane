@@ -1,5 +1,5 @@
-import { MessageData } from '@octane/renderer';
-import { FC, RefObject } from 'react';
+import type { MessageData } from '@octane/renderer';
+import type { FC, RefObject } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../../api';
 import { LayoutAvatarImageView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';

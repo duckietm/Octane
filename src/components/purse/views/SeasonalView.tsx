@@ -1,5 +1,5 @@
 import { CreateLinkEvent } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { GetConfigurationValue, GetOptionalConfigurationValue, localizeWithFallback } from '../../../api';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeText } from '../../../common/native-text/NativeText';

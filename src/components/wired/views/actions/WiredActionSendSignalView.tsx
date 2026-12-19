@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredFurniType, WiredSelectionVisualizer } from '../../../../api';
 import { Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
@@ -29,7 +29,7 @@ const parseForwardIds = (data: string): number[] => {
     return Array.from(ids);
 };
 
-export const WiredActionSendSignalView: FC<{}> = () => {
+export const WiredActionSendSignalView: FC = () => {
     const [furniSource, setFurniSource] = useState<number>(SOURCE_TRIGGER);
     const [userSource, setUserSource] = useState<number>(SOURCE_TRIGGER);
     const [signalPerFurni, setSignalPerFurni] = useState(false);

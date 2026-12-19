@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { LocalizeText, localizeWithFallback, ProductTypeEnum } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { DraggableWindow } from '../../../../common/draggable-window';

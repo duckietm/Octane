@@ -1,4 +1,4 @@
-import { CSSProperties, FC, KeyboardEvent, useState } from 'react';
+import { type CSSProperties, type FC, type KeyboardEvent, useState } from 'react';
 import { localizeWithFallback, RoomChatFormatter } from '../../../../api';
 import {
     WIRED_UI_LIMITS,

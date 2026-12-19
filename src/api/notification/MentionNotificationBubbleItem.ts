@@ -1,4 +1,4 @@
-import { IMentionEntry } from '../mentions';
+import type { IMentionEntry } from '../mentions';
 import { NotificationBubbleItem } from './NotificationBubbleItem';
 import { NotificationBubbleType } from './NotificationBubbleType';
 

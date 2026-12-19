@@ -1,4 +1,4 @@
-import { RefObject, useCallback, useMemo } from 'react';
+import { type RefObject, useCallback, useMemo } from 'react';
 import { TILE_SIZE } from '../state/constants';
 
 const X_OFFSET = 1024;

@@ -5,7 +5,7 @@ import {
     DropBounce,
     EaseOut,
     FindNewFriendsMessageComposer,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     JumpBy,
     Motions,
     OctaneToolbarAnimateIconEvent,
@@ -16,8 +16,8 @@ import {
     Wait,
     YouTubeRoomSettingsEvent
 } from '@octane/renderer';
-import { AnimatePresence, motion, Variants } from 'framer-motion';
-import { CSSProperties, FC, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion, type Variants } from 'framer-motion';
+import { type CSSProperties, type FC, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
     GetConfigurationValue,
     GetOptionalConfigurationValue,
@@ -63,8 +63,8 @@ import {
 import { selectCinematicChatHidden, selectCinematicControlled, useWiredCinematicStore } from '../../hooks/wired/wiredCinematicStore';
 import { useGroupForumUnreadStore } from '../../state/groupForumUnreadStore';
 import { useGroupInvitationsStore } from '../../state/groupInvitationsStore';
-import { BottomDockLayout, resolveBottomDockLayout } from './bottomDockLayout';
-import { HandheldToolbarExtra, HandheldToolbarView } from './HandheldToolbarView';
+import { type BottomDockLayout, resolveBottomDockLayout } from './bottomDockLayout';
+import { type HandheldToolbarExtra, HandheldToolbarView } from './HandheldToolbarView';
 import { ToolbarItemView } from './ToolbarItemView';
 import { ToolbarMeView } from './ToolbarMeView';
 import { ToolbarNavigatorItemView } from './ToolbarNavigatorItemView';

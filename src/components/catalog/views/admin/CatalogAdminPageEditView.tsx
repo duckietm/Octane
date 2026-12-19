@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 import { FaLanguage, FaSave, FaSpinner, FaTrash, FaUndo } from 'react-icons/fa';
 import { CatalogType, LocalizeText, localizeWithFallback } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
@@ -9,7 +9,7 @@ import { Select } from '../../../../common/Select';
 import { Hint } from '../../../../common/Tooltip';
 import { useCatalogData, useCatalogUiState, useTranslationActions, useTranslationState } from '../../../../hooks';
 import { useCatalogStudio } from '../../admin/studio/useCatalogStudio';
-import { IEditingPageDetails, IPageEditData, useCatalogAdmin } from '../../CatalogAdminContext';
+import { type IEditingPageDetails, type IPageEditData, useCatalogAdmin } from '../../CatalogAdminContext';
 import { parseCatalogTabLabel } from '../../useCatalogWindowWidth';
 import { CatalogIconView } from '../catalog-icon/CatalogIconView';
 import { CATALOG_STUDIO_LAYOUT_CODES, isCatalogStudioLayoutCode, isReadOnlyCatalogAdminLayout } from '../page/layout/catalogLayoutRegistry';
@@ -120,7 +120,7 @@ export const validateCatalogAdminPageForm = (data: IPageEditData): string | null
     return null;
 };
 
-export const CatalogAdminPageEditView: FC<{}> = () => {
+export const CatalogAdminPageEditView: FC = () => {
     const { currentPage = null, rootNode = null } = useCatalogData();
     const { activeNodes = [], currentType = CatalogType.NORMAL } = useCatalogUiState();
     const catalogAdmin = useCatalogAdmin();

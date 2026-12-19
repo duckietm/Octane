@@ -9,7 +9,7 @@ import {
 } from '@octane/renderer';
 import { useEffect, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
-import { IPrefixItem, reselectInventoryItem, SendMessageComposer, UnseenItemCategory } from '../../api';
+import { type IPrefixItem, reselectInventoryItem, SendMessageComposer, UnseenItemCategory } from '../../api';
 import { useMessageEvent } from '../events';
 import { useSharedVisibility } from '../useSharedVisibility';
 import { useInventoryUnseenTracker } from './useInventoryUnseenTracker';

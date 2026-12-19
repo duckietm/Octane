@@ -1,4 +1,4 @@
-import { CSSProperties, FC } from 'react';
+import type { CSSProperties, FC } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { HandheldCenterCard } from '../../../../common/handheld/HandheldCenterCard';

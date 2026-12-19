@@ -1,4 +1,4 @@
-import { ElementType, FC, FormEvent, ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import { type ElementType, type FC, type FormEvent, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { FaBolt, FaChartLine, FaCircle, FaCrown, FaExclamationTriangle, FaHome, FaPaperPlane, FaServer, FaSync, FaTicketAlt, FaUsers } from 'react-icons/fa';
 import {
     formatCompactNumber,

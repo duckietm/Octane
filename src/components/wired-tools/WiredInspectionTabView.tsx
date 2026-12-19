@@ -1,4 +1,4 @@
-import { KeyboardEvent } from 'react';
+import type { KeyboardEvent } from 'react';
 import { GetConfigurationValue, LocalizeText, localizeWithFallback } from '../../api';
 import wiredGlobalPlaceholderImage from '../../assets/images/wiredtools/wired_global_placeholder.png';
 import { Button, LayoutAvatarImageView, LayoutPetImageView, LayoutRoomObjectImageView, Text } from '../../common';
@@ -10,7 +10,7 @@ import { Select } from '../../common/Select';
 import { Hint } from '../../common/Tooltip';
 import { INSPECTION_ELEMENTS, PACKED_WIRED_VARIABLE_KEYS } from './WiredCreatorTools.constants';
 import { wiredSourceTypeLabelKey } from './WiredCreatorTools.helpers';
-import { InspectionFurniSelection, InspectionUserSelection, InspectionVariable } from './WiredCreatorTools.types';
+import type { InspectionFurniSelection, InspectionUserSelection, InspectionVariable } from './WiredCreatorTools.types';
 import { useWiredCreatorToolsUiStore } from './wiredCreatorToolsUiStore';
 
 /**

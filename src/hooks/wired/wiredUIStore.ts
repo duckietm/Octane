@@ -1,6 +1,6 @@
 import { onSessionReset } from '../../api/octane/session/SessionLifecycle';
 import {
-    IWiredUIWindowData,
+    type IWiredUIWindowData,
     isSupportedWiredUIType,
     isWiredUIDialogType,
     toWiredUIWindowData,

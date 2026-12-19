@@ -1,6 +1,6 @@
 import { BotSkillSaveComposer } from '@octane/renderer';
-import { FC, useState } from 'react';
-import { BotSkillsEnum, GetConfigurationValue, LocalizeText, OpenUrl, RoomWidgetUpdateRentableBotChatEvent, SendMessageComposer } from '../../../../api';
+import { type FC, useState } from 'react';
+import { BotSkillsEnum, GetConfigurationValue, LocalizeText, OpenUrl, type RoomWidgetUpdateRentableBotChatEvent, SendMessageComposer } from '../../../../api';
 import { botChatLength, clampBotChatDelay, getBotChatMaxLength } from '../../../../api/room/botChat';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Checkbox } from '../../../../common/Checkbox';

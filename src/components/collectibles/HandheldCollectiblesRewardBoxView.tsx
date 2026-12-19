@@ -1,5 +1,5 @@
-import { CollectibleProductData } from '@octane/renderer';
-import { CSSProperties, FC } from 'react';
+import type { CollectibleProductData } from '@octane/renderer';
+import type { CSSProperties, FC } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../api';
 import { BaseButton } from '../../common/BaseButton';
 import { DraggableWindow } from '../../common/draggable-window';

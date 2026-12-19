@@ -1,4 +1,4 @@
-import { FriendCategoryData } from '@octane/renderer';
+import type { FriendCategoryData } from '@octane/renderer';
 import { MessengerSettings } from './MessengerSettings';
 
 export const withUpdatedFriendCategories = (settings: MessengerSettings, categories: FriendCategoryData[]): MessengerSettings => {

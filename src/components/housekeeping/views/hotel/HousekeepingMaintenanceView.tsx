@@ -1,5 +1,5 @@
 import { HousekeepingMaintenanceStatusEvent } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { FaBan, FaHourglassHalf, FaPlay, FaPowerOff, FaTools } from 'react-icons/fa';
 import {
     formatHousekeepingCountdown,
@@ -8,7 +8,7 @@ import {
     HOUSEKEEPING_MAINTENANCE_PRESETS,
     HousekeepingApi,
     housekeepingFailureKey,
-    IHousekeepingMaintenanceStatus,
+    type IHousekeepingMaintenanceStatus,
     LocalizeText,
     readMaintenanceStatus
 } from '../../../../api';

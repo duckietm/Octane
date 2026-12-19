@@ -1,5 +1,5 @@
 import { RoomSettingsComposer, UpdateHomeRoomMessageComposer } from '@octane/renderer';
-import { FC } from 'react';
+import type { FC } from 'react';
 import { FriendlyTime, GetConfigurationValue, GetGroupInformation, GetUserProfile, LocalizeText, ReportType, SendMessageComposer } from '../../../../api';
 import { LayoutBadgeImageView, LayoutRoomThumbnailView, UserProfileIconView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
@@ -19,7 +19,7 @@ const getTradeModeText = (tradeMode: number) => {
     }
 };
 
-export const NavigatorRoomInfoPopupView: FC<{}> = () => {
+export const NavigatorRoomInfoPopupView: FC = () => {
     const room = useNavigatorRoomInfoPopupStore((state) => state.room);
     const visible = useNavigatorRoomInfoPopupStore((state) => state.visible);
     const x = useNavigatorRoomInfoPopupStore((state) => state.x);

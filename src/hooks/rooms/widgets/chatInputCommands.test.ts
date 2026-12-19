@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ChatCommandEnv, runOfficialChatCommand } from './chatInputCommands';
+import { type ChatCommandEnv, runOfficialChatCommand } from './chatInputCommands';
 
 const makeEnv = (over: Partial<ChatCommandEnv> = {}, sessionOver: Record<string, unknown> = {}) => {
     const calls: string[] = [];

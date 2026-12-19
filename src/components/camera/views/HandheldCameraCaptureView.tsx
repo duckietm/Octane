@@ -1,5 +1,5 @@
-import { FC, RefObject } from 'react';
-import { CameraPicture, LocalizeText, localizeWithFallback } from '../../../api';
+import type { FC, RefObject } from 'react';
+import { type CameraPicture, LocalizeText, localizeWithFallback } from '../../../api';
 import { BaseButton } from '../../../common/BaseButton';
 import { DraggableWindow } from '../../../common/draggable-window';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';

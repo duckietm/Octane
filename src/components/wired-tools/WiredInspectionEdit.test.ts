@@ -8,7 +8,7 @@ import {
     WiredUserInspectMoveComposer
 } from '@octane/renderer';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { commitInspectionVariableEdit, InspectionVariableEdit } from './WiredInspectionEdit';
+import { commitInspectionVariableEdit, type InspectionVariableEdit } from './WiredInspectionEdit';
 
 const sent = vi.hoisted(() => [] as unknown[]);
 

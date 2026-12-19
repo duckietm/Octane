@@ -1,5 +1,5 @@
-import { AddLinkEventTracker, FollowFriendMessageComposer, GetSessionDataManager, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, KeyboardEvent, UIEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { AddLinkEventTracker, FollowFriendMessageComposer, GetSessionDataManager, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
+import { type FC, type KeyboardEvent, type UIEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { FaTimes } from 'react-icons/fa';
 import { GetUserProfile, LocalizeText, ReportType, SendMessageComposer, useHabbiconCatalog } from '../../../../api';
 import { HabbiconsDmIcon } from '../../../../assets/images/habbicons';
@@ -26,7 +26,7 @@ const HANDHELD_MAX_VISIBLE_AVATARS = 16;
 /** How long the window keeps its place for an older history page that was asked for. */
 const OLDER_PAGE_WAIT_MS = 5000;
 
-export const FriendsMessengerView: FC<{}> = (props) => {
+export const FriendsMessengerView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [lastThreadId, setLastThreadId] = useState(-1);
     const [messageText, setMessageText] = useState('');

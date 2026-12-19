@@ -1,5 +1,5 @@
 import { GetGiftWrappingConfigurationComposer, GiftWrappingConfigurationEvent } from '@octane/renderer';
-import { UseQueryResult } from '@tanstack/react-query';
+import type { UseQueryResult } from '@tanstack/react-query';
 import { GiftWrappingConfiguration } from '../../api';
 import { useOctaneQuery } from '../../api/octane-query';
 

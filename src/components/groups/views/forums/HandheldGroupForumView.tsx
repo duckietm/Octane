@@ -1,10 +1,10 @@
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../../api';
-import { HandheldOrientation } from '../../../../api/handheld/handheldLayout';
+import type { HandheldOrientation } from '../../../../api/handheld/handheldLayout';
 import { LayoutBadgeImageView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { DraggableWindow } from '../../../../common/draggable-window';
-import { HandheldSheetFrame, HandheldSheetTab } from '../../../../common/handheld/HandheldSheetFrame';
+import { HandheldSheetFrame, type HandheldSheetTab } from '../../../../common/handheld/HandheldSheetFrame';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { stripTags } from './GroupForumLayout';
 import { ForumIcon } from './HandheldGroupForumParts';

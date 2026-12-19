@@ -11,9 +11,9 @@ import {
 import { IsPlayTestRestricted, SendMessageComposer } from '../octane';
 import { onSessionReset } from '../octane/session/SessionLifecycle';
 import { FurniCategory } from './FurniCategory';
-import { GroupItem } from './GroupItem';
-import { IBotItem } from './IBotItem';
-import { IPetItem } from './IPetItem';
+import type { GroupItem } from './GroupItem';
+import type { IBotItem } from './IBotItem';
+import type { IPetItem } from './IPetItem';
 
 let objectMoverRequested = false;
 let itemIdInPlacing = -1;

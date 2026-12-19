@@ -1,5 +1,5 @@
 import { GetCfhStatusMessageComposer, GetMyReportsStatusMessageComposer } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import {
     CreateLinkEvent,
     DispatchUiEvent,
@@ -23,7 +23,7 @@ import { HandheldHelpIndexView } from './HandheldHelpIndexView';
 
 /* Official main_help: a 420 px page of sections, each headed by its title: the help of the guides,
    the report of a bully, the self-help links, and the emergency box with its way out of the room. */
-export const HelpIndexView: FC<{}> = () => {
+export const HelpIndexView: FC = () => {
     const { setActiveReport = null, startBullyReport = null } = useHelp('setActiveReport', 'startBullyReport');
     const [leaveRoom, setLeaveRoom] = useState(false);
     const isHandheld = useIsHandheld();

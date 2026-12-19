@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 
 /** RoomObjectType.USER: the entries of the room's unit list that are people (not pets, bots or rentable bots). */
 const UNIT_TYPE_PERSON = 1;

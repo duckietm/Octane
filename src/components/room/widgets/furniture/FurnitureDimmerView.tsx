@@ -1,5 +1,5 @@
 import { RoomEngineTriggerWidgetEvent } from '@octane/renderer';
-import { CSSProperties, FC, KeyboardEvent, PointerEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, type FC, type KeyboardEvent, type PointerEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { ColorUtils, FurnitureDimmerUtilities, GetConfigurationValue, LocalizeText, localizeWithFallback } from '../../../../api';
 import colorButton from '../../../../assets/images/room-widgets/dimmer-widget/air-color_button.png';
 import colorFrame from '../../../../assets/images/room-widgets/dimmer-widget/air-color_frame.png';
@@ -266,7 +266,7 @@ const FurnitureDimmerDesktopLayout: FC<FurnitureDimmerLayoutProps> = ({
 };
 
 /** The furni dimmer widget: the presets and state of the dimmer in the room, drawn by FurnitureDimmerLayout. */
-export const FurnitureDimmerView: FC<{}> = () => {
+export const FurnitureDimmerView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const {
         presets = [],

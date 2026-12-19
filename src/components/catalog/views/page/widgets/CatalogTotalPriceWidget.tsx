@@ -1,5 +1,5 @@
-import { FC } from 'react';
-import { Column, ColumnProps } from '../../../../../common';
+import type { FC } from 'react';
+import { Column, type ColumnProps } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useCatalogData } from '../../../../../hooks';
 import { CatalogPriceDisplayWidgetView } from './CatalogPriceDisplayWidgetView';

@@ -1,12 +1,12 @@
-import { CSSProperties, FC, ReactNode, useState } from 'react';
+import { type CSSProperties, type FC, type ReactNode, useState } from 'react';
 import { NativeText } from '../../../common/native-text/NativeText';
-import { NativeTextStyleName } from '../../../common/native-text/NativeTextStyles';
+import type { NativeTextStyleName } from '../../../common/native-text/NativeTextStyles';
 import '../../../css/mod-tools/NativeLayout.css';
 import { localizeWithFallback } from '../../../api';
 import borderSunkAtlas from '../../../assets/mod-tools/skins/border-sunk.png';
 import borderSunkXml from '../../../assets/mod-tools/skins/border-sunk.xml?raw';
 import { BaseButton } from '../../../common/BaseButton';
-import { NativeNode, nativeCaption, nativeNumber } from './NativeLayout';
+import { type NativeNode, nativeCaption, nativeNumber } from './NativeLayout';
 import { parseNativeSkin } from './NativeSkin';
 import { NativeSkinView } from './NativeSkinView';
 

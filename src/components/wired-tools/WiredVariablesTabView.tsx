@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { localizeWithFallback } from '../../api';
 import deleteIcon from '../../assets/images/groups/native/forum_forum_hide.png';
 import { Button } from '../../common';
@@ -7,7 +7,7 @@ import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Hint } from '../../common/Tooltip';
 import { VARIABLES_ELEMENTS } from './WiredCreatorTools.constants';
 import { contextVariablesNote, wiredSourceTypeLabelKey } from './WiredCreatorTools.helpers';
-import { VariableDefinition, VariablesElementButton, VariablesElementType, VariableTextValue } from './WiredCreatorTools.types';
+import type { VariableDefinition, VariablesElementButton, VariablesElementType, VariableTextValue } from './WiredCreatorTools.types';
 import { useWiredCreatorToolsUiStore } from './wiredCreatorToolsUiStore';
 
 export interface WiredVariablesTabViewProps {

@@ -1,8 +1,8 @@
-import { IObjectData, IRoomEngine } from '@octane/renderer';
+import type { IObjectData, IRoomEngine } from '@octane/renderer';
 import { LocalizeText } from '../utils';
 import { FurniCategory } from './FurniCategory';
-import { FurnitureItem } from './FurnitureItem';
-import { IFurnitureItem } from './IFurnitureItem';
+import type { FurnitureItem } from './FurnitureItem';
+import type { IFurnitureItem } from './IFurnitureItem';
 
 export class GroupItem {
     private _type: number;
@@ -166,7 +166,7 @@ export class GroupItem {
         let index = 0;
 
         while (index < items.length) {
-            let existingItem = items[index];
+            const existingItem = items[index];
 
             if (existingItem.id === k) {
                 items.splice(index, 1);

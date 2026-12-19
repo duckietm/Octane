@@ -1,4 +1,4 @@
-import { FC, useMemo } from 'react';
+import { type FC, useMemo } from 'react';
 import { GetConfigurationValue } from '../../../../api';
 
 export interface CatalogIconViewProps {

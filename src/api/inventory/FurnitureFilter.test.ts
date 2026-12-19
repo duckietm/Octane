@@ -2,7 +2,7 @@
 import { GetSessionDataManager } from '@octane/renderer';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FURNI_MAIN_FILTER, FURNI_TYPE_OPTIONS, filterFurnitureGroupItems } from './FurnitureFilter';
-import { GroupItem } from './GroupItem';
+import type { GroupItem } from './GroupItem';
 
 const classes: Record<string, string> = { 'floor:1': 'nft_dragon', 'floor:2': 'throne', 'wall:3': 'nft_poster', 'wall:4': 'window_basic' };
 

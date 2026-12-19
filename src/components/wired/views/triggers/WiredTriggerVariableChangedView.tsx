@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { fromOfficialVariableTarget, LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import furniVariableIcon from '../../../../assets/images/wired/var/icon_source_furni.png';
 import globalVariableIcon from '../../../../assets/images/wired/var/icon_source_global.png';
@@ -17,7 +17,7 @@ import {
     createFallbackVariableEntry,
     flattenWiredVariablePickerEntries,
     getCustomVariableItemId,
-    IWiredVariablePickerEntry,
+    type IWiredVariablePickerEntry,
     normalizeVariableTokenFromWire,
     withoutExecutionContextVariables
 } from '../WiredVariablePickerData';
@@ -104,7 +104,7 @@ const normalizeTargetType = (value: number): VariableTargetType => {
     }
 };
 
-export const WiredTriggerVariableChangedView: FC<{}> = () => {
+export const WiredTriggerVariableChangedView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

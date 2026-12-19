@@ -1,7 +1,7 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { HandheldModButton, HandheldModFact, HandheldModFacts, HandheldModNote, useHandheldModPageTitle } from './HandheldModPage';
+import { HandheldModButton, type HandheldModFact, HandheldModFacts, HandheldModNote, useHandheldModPageTitle } from './HandheldModPage';
 
 export interface HandheldModUserAction {
     id: string;

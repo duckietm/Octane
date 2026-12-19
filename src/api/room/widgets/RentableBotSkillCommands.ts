@@ -1,4 +1,4 @@
-import { AvatarInfoRentableBot, IRentableBotSkillCommand } from './AvatarInfoRentableBot';
+import { AvatarInfoRentableBot, type IRentableBotSkillCommand } from './AvatarInfoRentableBot';
 import { BotSkillsEnum } from './BotSkillsEnum';
 
 /** A data-driven button of the rentable bot menu (AIR RentableBotMenuView links and NUX proceed buttons). */

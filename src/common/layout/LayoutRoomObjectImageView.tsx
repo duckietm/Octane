@@ -1,6 +1,6 @@
-import { GetRoomEngine, IImageResult, Vector3d } from '@octane/renderer';
-import { CSSProperties, FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Base, BaseProps } from '../Base';
+import { GetRoomEngine, type IImageResult, Vector3d } from '@octane/renderer';
+import { type CSSProperties, type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Base, type BaseProps } from '../Base';
 import { PIXEL_ART_RENDERING } from './PixelArtRendering';
 
 interface LayoutRoomObjectImageViewProps extends BaseProps<HTMLDivElement> {

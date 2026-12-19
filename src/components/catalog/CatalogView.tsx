@@ -1,5 +1,5 @@
-import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AddLinkEventTracker, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
+import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FaBars, FaCog } from 'react-icons/fa';
 import { CatalogType, GetConfigurationValue, isBuildersClubEnabled, LocalizeShortNumber, LocalizeText, localizeWithFallback, SanitizeHtml } from '../../api';
 import { LayoutCurrencyIcon, OctaneCardContentView, OctaneCardHeaderView, OctaneCardTabsItemView, OctaneCardTabsView, OctaneCardView } from '../../common';
@@ -28,7 +28,7 @@ import { GetCatalogLayout } from './views/page/layout/GetCatalogLayout';
 import { MarketplacePostOfferView } from './views/page/layout/marketplace/MarketplacePostOfferView';
 import { VipBenefitsView } from './views/vip-benefits/VipBenefitsView';
 
-const CatalogViewInner: FC<{}> = () => {
+const CatalogViewInner: FC = () => {
     const { rootNode = null, currentPage = null, searchResult = null, isBusy = false, catalogLoadError = null } = useCatalogData();
     const {
         isVisible = false,
@@ -385,7 +385,7 @@ const CatalogViewInner: FC<{}> = () => {
     );
 };
 
-export const CatalogView: FC<{}> = () => {
+export const CatalogView: FC = () => {
     const { catalogLocalizationVersion = 0 } = useCatalogData();
     const { isVisible = false } = useCatalogUiState();
 

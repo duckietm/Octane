@@ -1,6 +1,6 @@
-import { FC, useMemo } from 'react';
+import { type FC, useMemo } from 'react';
 import { getOctaneAboutText, NotificationAlertItem, NotificationAlertType, OpenUrl, octaneVersions } from '../../../../api';
-import { LayoutNotificationAlertViewProps } from '../../../../common';
+import type { LayoutNotificationAlertViewProps } from '../../../../common';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldOctaneAboutAlertView } from './HandheldOctaneAboutAlertView';
 import { NotificationDefaultAlertView } from './NotificationDefaultAlertView';

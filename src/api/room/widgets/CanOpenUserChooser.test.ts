@@ -1,4 +1,4 @@
-import { GetRoomEngine, IRoomSession } from '@octane/renderer';
+import { GetRoomEngine, type IRoomSession } from '@octane/renderer';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CanOpenUserChooser } from './CanOpenUserChooser';
 

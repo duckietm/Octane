@@ -1,5 +1,5 @@
-import { FC } from 'react';
-import { BaseProps, LayoutBadgeImageView } from '../../../../../common';
+import type { FC } from 'react';
+import { type BaseProps, LayoutBadgeImageView } from '../../../../../common';
 import { useCatalogData } from '../../../../../hooks';
 
 interface CatalogAddOnBadgeWidgetViewProps extends BaseProps<HTMLDivElement> {}

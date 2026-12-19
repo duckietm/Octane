@@ -1,4 +1,4 @@
-import { IFurnitureData } from '@octane/renderer';
+import type { IFurnitureData } from '@octane/renderer';
 
 /** The swatch of an indexed-colour furni variant: its last non-white colour. */
 export const recolorSwatch = (data: IFurnitureData): number => {

@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { guardianText, reporterFeedbackText, SanitizeHtml } from '../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import bullyIllustration from '../../../assets/images/guide-tool/chat-review/illustrations-bully.png';
@@ -14,7 +14,7 @@ import { HandheldGuardianNote, HandheldGuardianNoticeView } from './HandheldHelp
  * report, for the creation result (sent, blocked, no chat, already reported), the reporting
  * status (blocked, too quick) and the verdict of the guardians (valid, invalid).
  */
-export const ChatReviewReporterFeedbackView: FC<{}> = () => {
+export const ChatReviewReporterFeedbackView: FC = () => {
     const { bullyReportFeedback = null, setBullyReportFeedback = null } = useHelp('bullyReportFeedback', 'setBullyReportFeedback');
     const isHandheld = useIsHandheld();
 

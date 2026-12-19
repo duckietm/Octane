@@ -8,7 +8,7 @@ import {
     RoomObjectVariable,
     RoomUnitDropHandItemComposer
 } from '@octane/renderer';
-import { Dispatch, FC, SetStateAction, useState } from 'react';
+import { type Dispatch, type FC, type SetStateAction, useState } from 'react';
 import {
     FaArrowLeft,
     FaBed,
@@ -31,7 +31,7 @@ import {
     FaTshirt
 } from 'react-icons/fa';
 import {
-    AvatarInfoUser,
+    type AvatarInfoUser,
     DispatchUiEvent,
     GetCanStandUp,
     GetConfigurationValue,
@@ -205,12 +205,6 @@ export const AvatarInfoWidgetOwnAvatarView: FC<AvatarInfoWidgetOwnAvatarViewProp
                         break;
                     case 'inspect':
                         openInspectionForUser(avatarInfo.roomIndex);
-                        break;
-                    case 'customize_nick':
-                        CreateLinkEvent('customize/show');
-                        break;
-                    case 'badge_leaderboard':
-                        CreateLinkEvent('badge-leaderboard/show');
                         break;
                 }
             }

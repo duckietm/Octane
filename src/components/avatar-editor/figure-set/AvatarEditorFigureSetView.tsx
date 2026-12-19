@@ -1,5 +1,5 @@
-import { FC } from 'react';
-import { IAvatarEditorCategory, IAvatarEditorCategoryPartItem } from '../../../api';
+import type { FC } from 'react';
+import type { IAvatarEditorCategory, IAvatarEditorCategoryPartItem } from '../../../api';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useAvatarEditor } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';

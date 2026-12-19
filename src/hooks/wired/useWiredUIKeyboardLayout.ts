@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { LocalStorageKeys } from '../../api/utils/LocalStorageKeys';
-import { normalizeWiredUIKeyboardLayout, WIRED_UI_KEYBOARD_LAYOUT, WiredUIKeyboardLayout } from '../../api/wired/WiredUIKeyboard';
+import { normalizeWiredUIKeyboardLayout, WIRED_UI_KEYBOARD_LAYOUT, type WiredUIKeyboardLayout } from '../../api/wired/WiredUIKeyboard';
 import { useLocalStorage } from '../useLocalStorage';
 
 const useWiredUIKeyboardLayoutState = () => {

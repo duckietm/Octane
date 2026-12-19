@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { Text } from '../../../../common';
 import { NumberInput } from '../../../../common/NumberInput';
@@ -6,7 +6,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../../common/Radio';
 import { Select } from '../../../../common/Select';
 import { ChestFurniIconPreview } from '../ChestFurniIconPreview';
-import { CONTRACT_KIND_CURRENCY, CONTRACT_KIND_FURNI, ContractTermRow, CURRENCY_OPTIONS } from './contractTermWire';
+import { CONTRACT_KIND_CURRENCY, CONTRACT_KIND_FURNI, type ContractTermRow, CURRENCY_OPTIONS } from './contractTermWire';
 
 interface WiredContractTermRowProps {
     row: ContractTermRow;

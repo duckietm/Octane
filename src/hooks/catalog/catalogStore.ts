@@ -1,24 +1,24 @@
 import {
     CreateLinkEvent,
-    FrontPageItem,
+    type FrontPageItem,
     GetRoomEngine,
     GetSessionDataManager,
     RoomObjectPlacementSource,
     RoomObjectVariable,
-    RoomPreviewer
+    type RoomPreviewer
 } from '@octane/renderer';
 import {
     BuilderFurniPlaceableStatus,
     CatalogPage,
     CatalogType,
     GetRoomSession,
-    ICatalogNode,
-    ICatalogPage,
-    IPurchasableOffer,
-    IPurchaseOptions,
+    type ICatalogNode,
+    type ICatalogPage,
+    type IPurchasableOffer,
+    type IPurchaseOptions,
     IsPlayTestRestricted,
     Offer,
-    PlacedObjectPurchaseData,
+    type PlacedObjectPurchaseData,
     ProductTypeEnum,
     SearchResult
 } from '../../api';

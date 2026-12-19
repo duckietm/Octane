@@ -1,5 +1,5 @@
-import { FC } from 'react';
-import { HousekeepingListChoice, HousekeepingListView } from '../common/HousekeepingListView';
+import type { FC } from 'react';
+import { type HousekeepingListChoice, HousekeepingListView } from '../common/HousekeepingListView';
 
 const LIVE_LISTS: HousekeepingListChoice[] = [
     { key: 'hotel.online', labelKey: 'housekeeping.list.hotel.online' },

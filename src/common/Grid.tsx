@@ -1,7 +1,7 @@
-import { CSSProperties, FC, useMemo } from 'react';
-import { Base, BaseProps } from './Base';
+import { type CSSProperties, type FC, useMemo } from 'react';
+import { Base, type BaseProps } from './Base';
 import { GridContextProvider } from './GridContext';
-import { AlignItemType, AlignSelfType, JustifyContentType, SpacingType } from './types';
+import type { AlignItemType, AlignSelfType, JustifyContentType, SpacingType } from './types';
 
 export interface GridProps extends BaseProps<HTMLDivElement> {
     inline?: boolean;

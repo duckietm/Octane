@@ -1,38 +1,86 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
-	"vcs": {
-		"enabled": true,
-		"clientKind": "git",
-		"useIgnoreFile": true
-	},
-	"files": {
-		"includes": ["src/**/*.ts", "src/**/*.tsx", "*.js", "*.mjs", "*.json", "*.jsonc", "public/configuration/*.example", "!!dist"]
-	},
-	"formatter": {
-		"enabled": true,
-		"indentStyle": "space",
-		"indentWidth": 4,
-		"lineWidth": 160
-	},
-	"linter": {
-		"enabled": true,
-		"rules": {
-			"preset": "none"
-		}
-	},
-	"javascript": {
-		"formatter": {
-			"quoteStyle": "single",
-			"semicolons": "always",
-			"trailingCommas": "none"
-		}
-	},
-	"assist": {
-		"enabled": true,
-		"actions": {
-			"source": {
-				"organizeImports": "on"
-			}
-		}
-	}
+    "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+    "vcs": {
+        "enabled": true,
+        "clientKind": "git",
+        "useIgnoreFile": true
+    },
+    "files": {
+        "includes": [
+            "src/**/*.ts",
+            "src/**/*.tsx",
+            "src/**/*.css",
+            "src/**/*.json",
+            "src/**/*.jsonc",
+            "*.js",
+            "*.mjs",
+            "*.json",
+            "*.jsonc",
+            "public/configuration/*.example",
+            "!!dist"
+        ]
+    },
+    "formatter": {
+        "enabled": true,
+        "indentStyle": "space",
+        "indentWidth": 4,
+        "lineWidth": 160
+    },
+    "linter": {
+        "enabled": true,
+        "rules": {
+            "preset": "recommended",
+            "a11y": {
+                "noAriaHiddenOnFocusable": "warn",
+                "noAutofocus": "warn",
+                "noLabelWithoutControl": "warn",
+                "noStaticElementInteractions": "warn",
+                "noSvgWithoutTitle": "warn",
+                "useAriaPropsSupportedByRole": "warn",
+                "useButtonType": "warn",
+                "useFocusableInteractive": "warn",
+                "useKeyWithClickEvents": "warn",
+                "useSemanticElements": "warn"
+            },
+            "correctness": {
+                "noComponentHookFactories": "warn",
+                "useExhaustiveDependencies": "warn"
+            },
+            "security": {
+                "noDangerouslySetInnerHtml": "warn"
+            },
+            "suspicious": {
+                "noArrayIndexKey": "warn",
+                "noAssignInExpressions": "warn",
+                "noDoubleEquals": "warn",
+                "useIterableCallbackReturn": "warn"
+            }
+        }
+    },
+    "javascript": {
+        "formatter": {
+            "quoteStyle": "single",
+            "semicolons": "always",
+            "trailingCommas": "none"
+        }
+    },
+    "css": {
+        "parser": {
+            "tailwindDirectives": true
+        },
+        "formatter": {
+            "enabled": true
+        },
+        "linter": {
+            "enabled": true
+        }
+    },
+    "assist": {
+        "enabled": true,
+        "actions": {
+            "source": {
+                "organizeImports": "on"
+            }
+        }
+    }
 }

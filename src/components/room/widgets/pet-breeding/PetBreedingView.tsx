@@ -1,14 +1,14 @@
 import {
-    BreedingPetInfo,
+    type BreedingPetInfo,
     CancelPetBreedingComposer,
     ConfirmPetBreedingComposer,
-    RarityCategoryData,
+    type RarityCategoryData,
     RoomObjectCategory,
     RoomSessionConfirmPetBreedingEvent,
     RoomSessionConfirmPetBreedingResultEvent,
     RoomSessionNestBreedingSuccessEvent
 } from '@octane/renderer';
-import { FC, useCallback, useState } from 'react';
+import { type FC, useCallback, useState } from 'react';
 import { GetPetNameMaxLength, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { useOctaneEvent, useRoom } from '../../../../hooks';

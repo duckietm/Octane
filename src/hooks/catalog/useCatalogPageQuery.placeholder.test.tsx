@@ -1,10 +1,10 @@
 /* @vitest-environment jsdom */
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, renderHook, waitFor } from '@testing-library/react';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { CatalogType } from '../../api';
-import { CatalogPageData, catalogPageKey, dropCatalogCache, lastShownCatalogPage, useCatalogPageQuery } from './useCatalogQueries';
+import { type CatalogPageData, catalogPageKey, dropCatalogCache, lastShownCatalogPage, useCatalogPageQuery } from './useCatalogQueries';
 
 let client: QueryClient;
 

@@ -1,5 +1,5 @@
 import { FurnitureStackHeightComposer } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { FaCaretDown, FaCaretUp } from 'react-icons/fa';
 import { LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { Button, Checkbox, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Slider, Text } from '../../../../common';
@@ -17,7 +17,7 @@ import { HandheldStackHeightView } from './handheld/HandheldStackHeightView';
  * arrows beside the slider and its input, "above stack" / "floor level", and for a walk tile the
  * multi-walk checkbox row.
  */
-export const FurnitureStackHeightView: FC<{}> = (props) => {
+export const FurnitureStackHeightView: FC = () => {
     const {
         objectId = -1,
         height = 0,

@@ -1,5 +1,5 @@
 import { GetRoomEngine, RoomObjectCategory } from '@octane/renderer';
-import { RoomObjectItem } from '../../../api';
+import type { RoomObjectItem } from '../../../api';
 import { createOctaneStore } from '../../../state/createOctaneStore';
 import { buildFloorItem, buildWallItem } from './useFurniChooserState';
 import { buildUserItem } from './useUserChooserState';

@@ -1,5 +1,5 @@
 import { AvatarScaleType, AvatarSetType, GetAvatarRenderManager } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 
 export const InventoryBotImageView: FC<{ figure: string; gender: string; preview?: boolean }> = ({ figure, gender, preview = false }) => {
     const [imageUrl, setImageUrl] = useState<string>(null);

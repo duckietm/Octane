@@ -1,5 +1,5 @@
-import { FC } from 'react';
-import { getTalentTaskAction, getTalentTaskActionKey, hasTaskProgressDisplay, ITalentTask, localizeWithFallback } from '../../api';
+import type { FC } from 'react';
+import { getTalentTaskAction, getTalentTaskActionKey, hasTaskProgressDisplay, type ITalentTask, localizeWithFallback } from '../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import frankTips from '../../assets/images/reward-track/frank-tips.png';
 import frankGreeting from '../../assets/images/talent/help_frank_greeting.png';

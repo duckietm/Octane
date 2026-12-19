@@ -1,4 +1,4 @@
-import { IMentionEntry } from '../../api/mentions';
+import type { IMentionEntry } from '../../api/mentions';
 import { createOctaneStore } from '../../state/createOctaneStore';
 
 /** idle: nothing asked yet, loading: waiting for the server, ready: the list arrived, error: it never did. */

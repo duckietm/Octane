@@ -1,7 +1,7 @@
-import { AchievementData } from '@octane/renderer';
-import { FC } from 'react';
+import type { AchievementData } from '@octane/renderer';
+import type { FC } from 'react';
 import { AchievementUtilities } from '../../api';
-import { BaseProps, LayoutBadgeImageView } from '../../common';
+import { type BaseProps, LayoutBadgeImageView } from '../../common';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 
 interface AchievementBadgeViewProps extends BaseProps<HTMLDivElement> {

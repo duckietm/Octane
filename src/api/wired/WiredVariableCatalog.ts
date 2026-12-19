@@ -1,4 +1,4 @@
-import { IWiredVariableData, IWiredVariableDiffEntry } from '@octane/renderer';
+import type { IWiredVariableData, IWiredVariableDiffEntry } from '@octane/renderer';
 
 /**
  * The room's wired variable catalogue as the official client keeps it (AIR WiredVariablesSynchronizer): every

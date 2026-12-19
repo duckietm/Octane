@@ -1,7 +1,7 @@
 /* @vitest-environment jsdom */
 
 import { act, cleanup, render } from '@testing-library/react';
-import { ReactNode, useEffect } from 'react';
+import { type ReactNode, useEffect } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 // Every button label is drawn 6 px per character: enough to show whether the buttons and the window make room for a longer (translated) label.
@@ -48,7 +48,7 @@ vi.mock('../native/NativeWindow0', () => ({
     }
 }));
 
-import { ModeratorInitData, ModeratorUserInfoEvent } from '@octane/renderer';
+import { type ModeratorInitData, ModeratorUserInfoEvent } from '@octane/renderer';
 import { UserInfoView } from './UserInfoView';
 
 const settings = { alertPermission: true, chatlogsPermission: true } as unknown as ModeratorInitData;

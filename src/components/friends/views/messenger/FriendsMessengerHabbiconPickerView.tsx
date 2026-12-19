@@ -1,5 +1,5 @@
-import { FC, useEffect, useMemo, useRef, useState } from 'react';
-import { HABBICON_GRID_COLUMNS, HabbiconEntry, localizeHabbiconName, localizeWithFallback, padHabbiconRow, useHabbiconCatalog } from '../../../../api';
+import { type FC, useEffect, useMemo, useRef, useState } from 'react';
+import { HABBICON_GRID_COLUMNS, type HabbiconEntry, localizeHabbiconName, localizeWithFallback, padHabbiconRow, useHabbiconCatalog } from '../../../../api';
 import { LayoutHabbiconImageView, LayoutItemCountView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { InlineDialog } from '../../../../common/InlineDialog';

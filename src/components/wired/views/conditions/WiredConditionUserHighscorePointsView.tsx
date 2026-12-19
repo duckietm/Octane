@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NumberInput } from '../../../../common/NumberInput';
@@ -16,7 +16,7 @@ const clampPoints = (value: number) => (Number.isNaN(value) ? MIN_POINTS : Math.
 // Server contract (WiredConditionHabboHasHighscorePoints): intData = [points, comparison], the users in the
 // official source slot and the quantifier in its slot (the base view's), plus the picked scoreboards. The user's best score across them is what
 // gets compared; a user with no entry has zero points, and a box with no scoreboard never passes.
-export const WiredConditionUserHighscorePointsView: FC<{}> = () => {
+export const WiredConditionUserHighscorePointsView: FC = () => {
     const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [points, setPoints] = useState(MIN_POINTS);
     const [comparison, setComparison] = useState(WIRED_CMP_GREATER_EQUAL);

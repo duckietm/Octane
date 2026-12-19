@@ -1,12 +1,12 @@
-import { FC, useMemo } from 'react';
+import { type FC, useMemo } from 'react';
 import { FaPlay, FaVolumeMute } from 'react-icons/fa';
 import { LocalizeText } from '../../api';
 import { BaseButton } from '../../common/BaseButton';
 import { Button } from '../../common/Button';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Hint } from '../../common/Tooltip';
-import { SoundboardActivityEntry } from '../../hooks/soundboard/soundboardActivityStore';
-import { DisplaySoundboardSound } from '../../hooks/soundboard/soundboardPresentation';
+import type { SoundboardActivityEntry } from '../../hooks/soundboard/soundboardActivityStore';
+import type { DisplaySoundboardSound } from '../../hooks/soundboard/soundboardPresentation';
 
 export interface SoundboardActivityViewProps {
     entries: SoundboardActivityEntry[];

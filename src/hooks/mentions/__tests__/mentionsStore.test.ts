@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { IMentionEntry } from '../../../api/mentions';
+import type { IMentionEntry } from '../../../api/mentions';
 import {
     addMention,
     appendMentions,

@@ -1,9 +1,9 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Slider, Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
-import { WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
+import { type WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredTriggerBaseView } from './WiredTriggerBaseView';
 
 const MINUTES_MIN = 0;
@@ -26,7 +26,7 @@ const formatSeconds = (halfSeconds: number) => {
     return text.endsWith('.0') ? text.slice(0, -2) : text;
 };
 
-export const WiredTriggerClockCounterView: FC<{}> = () => {
+export const WiredTriggerClockCounterView: FC = () => {
     const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [furniSource, setFurniSource] = useState<number>(() => normalizeFurniSource(trigger?.furniSourceTypes?.[0] ?? 100));
     const [minutes, setMinutes] = useState(0);

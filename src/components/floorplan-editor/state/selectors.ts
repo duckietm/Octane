@@ -1,5 +1,5 @@
 import { COLORMAP, HEIGHT_SCHEME } from './constants';
-import { Tile } from './types';
+import type { Tile } from './types';
 
 export const areaCount = (tiles: Tile[][]): { total: number; walkable: number } => {
     let total = 0;

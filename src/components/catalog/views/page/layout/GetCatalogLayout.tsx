@@ -1,6 +1,6 @@
-import { FC } from 'react';
-import { ICatalogPage } from '../../../../../api';
-import { CatalogLayoutProps } from './CatalogLayout.types';
+import type { FC } from 'react';
+import type { ICatalogPage } from '../../../../../api';
+import type { CatalogLayoutProps } from './CatalogLayout.types';
 import { CatalogLayoutInfoRentablesView, CatalogLayoutMonkeyView, CatalogLayoutRecyclerInfoView } from './CatalogLayoutAirInfoPagesView';
 import { CatalogLayoutBadgeDisplayView } from './CatalogLayoutBadgeDisplayView';
 import { CatalogLayoutBuildersClubBuyView } from './CatalogLayoutBuildersClubBuyView';
@@ -25,7 +25,7 @@ import { CatalogLayoutSpacesView } from './CatalogLayoutSpacesView';
 import { CatalogLayoutTrophiesView } from './CatalogLayoutTrophiesView';
 import { CatalogLayoutUnavailableView } from './CatalogLayoutUnavailableView';
 import { CatalogLayoutVipBuyView } from './CatalogLayoutVipBuyView';
-import { CatalogLayoutRenderer, getCatalogLayoutDefinition } from './catalogLayoutRegistry';
+import { type CatalogLayoutRenderer, getCatalogLayoutDefinition } from './catalogLayoutRegistry';
 import { CatalogLayoutFrontpage4View } from './frontpage4/CatalogLayoutFrontpage4View';
 import { CatalogLayoutMarketplaceOwnItemsView } from './marketplace/CatalogLayoutMarketplaceOwnItemsView';
 import { CatalogLayoutMarketplacePublicItemsView } from './marketplace/CatalogLayoutMarketplacePublicItemsView';

@@ -3,7 +3,7 @@ import { createOctaneStore } from '../../state/createOctaneStore';
 import {
     dismissViewedNotifications,
     emptyFriendBarNotifications,
-    FriendBarNotificationsState,
+    type FriendBarNotificationsState,
     pruneFriendNotifications,
     receiveFriendNotification,
     removeFriendNotificationType

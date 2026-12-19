@@ -2,15 +2,15 @@ import {
     holderScopeOfKind,
     localizeWithFallback,
     targetKindLabel,
-    WebApiHolderScope,
-    WebApiProfile,
-    WebApiTargetKind,
-    WebApiUserTargetKind,
-    WebApiVariable,
-    WebApiVariableScope
+    type WebApiHolderScope,
+    type WebApiProfile,
+    type WebApiTargetKind,
+    type WebApiUserTargetKind,
+    type WebApiVariable,
+    type WebApiVariableScope
 } from '../../api';
 import { VARIABLES_ELEMENTS } from '../wired-tools/WiredCreatorTools.constants';
-import { VariableDefinition, VariablesElementButton, VariablesElementType } from '../wired-tools/WiredCreatorTools.types';
+import type { VariableDefinition, VariablesElementButton, VariablesElementType } from '../wired-tools/WiredCreatorTools.types';
 
 /** The API exposes no context variables. */
 export const EXPLORER_VARIABLE_ELEMENTS: VariablesElementButton[] = VARIABLES_ELEMENTS.filter((element) => element.key !== 'context');

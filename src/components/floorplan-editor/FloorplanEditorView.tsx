@@ -6,7 +6,7 @@ import {
     FloorHeightMapEvent,
     GetOccupiedTilesMessageComposer,
     GetRoomEntryTileMessageComposer,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     RemoveLinkEventTracker,
     RoomEngineEvent,
     RoomEntryTileMessageEvent,
@@ -15,7 +15,7 @@ import {
     RoomVisualizationSettingsEvent,
     UpdateFloorPropertiesMessageComposer
 } from '@octane/renderer';
-import { FC, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useEffect, useMemo, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback, SendMessageComposer } from '../../api';
 import { Base, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
@@ -29,7 +29,7 @@ import { MAX_WALL_HEIGHT, MIN_WALL_HEIGHT } from './state/constants';
 import { serializeTilemap } from './state/encoding';
 import { localizeOr } from './state/localize';
 import { areaCount } from './state/selectors';
-import { EntryDir, ThicknessLevel } from './state/types';
+import type { EntryDir, ThicknessLevel } from './state/types';
 import { FloorplanAirPreview } from './views/FloorplanAirPreview';
 import { FloorplanCanvasSVG } from './views/FloorplanCanvasSVG';
 import { FloorplanHeightPicker } from './views/FloorplanHeightPicker';

@@ -1,6 +1,6 @@
-import { FC, useMemo } from 'react';
+import { type FC, useMemo } from 'react';
 import { LocalizeText } from '../../api';
-import { Base, BaseProps } from '../Base';
+import { Base, type BaseProps } from '../Base';
 
 interface LayoutCounterTimeViewProps extends BaseProps<HTMLDivElement> {
     day: string;

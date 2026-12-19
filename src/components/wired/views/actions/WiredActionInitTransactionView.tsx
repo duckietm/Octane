@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 import { localizeWithFallback, WiredFurniType, WiredSelectionVisualizer } from '../../../../api';
 import { Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
@@ -7,7 +7,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
-import { FURNI_SOURCES, sortWiredSourceOptions, WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
+import { FURNI_SOURCES, sortWiredSourceOptions, type WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
 import { variableTokenFromId, WIRED_FIXED_HOLDER_SOURCE, WiredValueOrVariableField } from '../WiredValueOrVariableField';
 import { toWiredVariableIdOnTarget } from '../WiredVariableIds';
 import { getCustomVariableItemId } from '../WiredVariablePickerData';
@@ -53,7 +53,7 @@ const clampTimeout = (value: number) =>
  * timeout seconds]`, the variable as the definition's variable id; furni slot 0 the chests (first picks), slot 1
  * the contracts (second picks), user slot 0 the trading users.
  */
-export const WiredActionInitTransactionView: FC<{}> = () => {
+export const WiredActionInitTransactionView: FC = () => {
     const {
         trigger = null,
         furniIds = [],

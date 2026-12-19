@@ -21,6 +21,7 @@ const useFurnitureBackgroundColorWidgetState = () => {
 
     const applyToner = () => SendMessageComposer(new ApplyTonerComposer(objectId, hue, saturation, lightness));
 
+    // biome-ignore lint/correctness/useHookAtTopLevel: useMultistateItem is a RoomSession method, not a React hook.
     const toggleToner = () => roomSession.useMultistateItem(objectId);
 
     const onClose = () => {

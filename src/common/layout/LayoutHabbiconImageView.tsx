@@ -1,5 +1,5 @@
 import { HabbiconAssetManager } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { PIXEL_ART_RENDERING } from './PixelArtRendering';
 
 export const LayoutHabbiconImageView: FC<{ id: number; collection?: boolean; outlined?: boolean; size?: number; className?: string; mirror?: boolean }> = ({

@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useEffect, useMemo, useRef, useState } from 'react';
 import tile0 from '../../../assets/images/floorplaneditor/preview/tile_preview_0.png';
 import tile1 from '../../../assets/images/floorplaneditor/preview/tile_preview_1.png';
 import tile2 from '../../../assets/images/floorplaneditor/preview/tile_preview_2.png';
@@ -18,7 +18,7 @@ import tileEntry from '../../../assets/images/floorplaneditor/preview/tile_previ
 import tileF from '../../../assets/images/floorplaneditor/preview/tile_preview_f.png';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { layoutAirPreview } from '../state/airPreview';
-import { FloorplanState } from '../state/types';
+import type { FloorplanState } from '../state/types';
 
 /** AIR's preview tiles in picture order: the 16 neighbour masks, then the door. */
 const TILE_SOURCES = [tile0, tile1, tile2, tile3, tile4, tile5, tile6, tile7, tile8, tile9, tileA, tileB, tileC, tileD, tileE, tileF, tileEntry];

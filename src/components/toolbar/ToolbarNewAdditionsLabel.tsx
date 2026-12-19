@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { localizeWithFallback } from '../../api';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useCatalogNewAdditionsStore } from '../../hooks/catalog/catalogNewAdditionsStore';

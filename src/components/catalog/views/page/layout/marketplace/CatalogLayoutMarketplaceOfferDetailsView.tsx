@@ -1,12 +1,12 @@
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import {
     collectiblesMarketplaceText,
     getMarketplaceOfferText,
     getMarketplaceStatsCategory,
     isMarketplaceChartAvailable,
     localizeWithFallback,
-    MarketplaceChartType,
-    MarketplaceOfferData,
+    type MarketplaceChartType,
+    type MarketplaceOfferData,
     ProductTypeEnum
 } from '../../../../../../api';
 import { Button, LayoutFurniImageView, LayoutLimitedEditionCompactPlateView, Text } from '../../../../../../common';

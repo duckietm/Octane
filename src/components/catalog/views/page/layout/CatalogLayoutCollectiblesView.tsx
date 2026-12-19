@@ -1,10 +1,10 @@
 import { CreateLinkEvent } from '@octane/renderer';
-import { FC } from 'react';
+import type { FC } from 'react';
 import { GetConfigurationValue, localizeWithFallback, OpenUrl } from '../../../../../api';
 import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { isCollectiblesEnabled } from '../../../../../hooks/collectibles/useCollectibles';
-import { CatalogLayoutProps } from './CatalogLayout.types';
+import type { CatalogLayoutProps } from './CatalogLayout.types';
 import { CatalogLayoutInformationView } from './CatalogLayoutInformationView';
 
 /**

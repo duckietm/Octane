@@ -1,7 +1,7 @@
 import type { IRoomObjectVariableFxEntry, IWiredVariableFxConfig } from '@octane/renderer';
 import { wiredVariableFxStackOrder, wiredVariableFxVisibleUntil } from '../../api/wired/WiredVariableFx';
 import { WiredVariableFxVisualizer } from '../../api/wired/WiredVariableFxVisualizer';
-import { IWiredVariableFxStatusEntry, wiredVariableFxHolderKey } from './wiredVariableFxStore';
+import { type IWiredVariableFxStatusEntry, wiredVariableFxHolderKey } from './wiredVariableFxStore';
 
 export interface IWiredVariableFxDrawn {
     entry: IWiredVariableFxStatusEntry;

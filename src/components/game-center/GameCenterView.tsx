@@ -2,7 +2,7 @@ import {
     AddLinkEventTracker,
     Game2GetAccountGameStatusMessageComposer,
     GetGameStatusMessageComposer,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     RemoveLinkEventTracker
 } from '@octane/renderer';
 import { useEffect } from 'react';

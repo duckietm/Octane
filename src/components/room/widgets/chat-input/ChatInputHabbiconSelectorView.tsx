@@ -1,9 +1,9 @@
 import { HabbiconAssetManager, TriggerHabbiconComposer } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import {
     HABBICON_CELL_SIZE,
     HABBICON_GRID_COLUMNS,
-    HabbiconEntry,
+    type HabbiconEntry,
     localizeHabbiconName,
     localizeWithFallback,
     padHabbiconRow,

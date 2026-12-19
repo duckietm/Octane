@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
@@ -15,7 +15,7 @@ const rotationOptions: number[] = [0, 1, 2, 3, 4, 5, 6];
 // Official: the start directions 0..7 as move_* icons, 4 per row in order.
 const START_DIRECTION_OPTIONS = WIRED_SEQUENTIAL_DIRECTIONS.map((direction) => ({ value: direction, icon: WIRED_MOVE_ICONS[direction] }));
 
-export const WiredActionMoveAndRotateFurniView: FC<{}> = (props) => {
+export const WiredActionMoveAndRotateFurniView: FC = () => {
     const [movement, setMovement] = useState(0);
     const [rotation, setRotation] = useState(0);
     const [blockOnUserCollision, setBlockOnUserCollision] = useState(false);

@@ -1,10 +1,10 @@
-import { Dispatch, FC } from 'react';
+import type { Dispatch, FC } from 'react';
 import { FaRedo, FaUndo } from 'react-icons/fa';
 import { LocalizeText, localizeWithFallback } from '../../../api';
 import { Base } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { FloorActionMode, FloorplanAction, FloorplanState } from '../state/types';
+import type { FloorActionMode, FloorplanAction, FloorplanState } from '../state/types';
 
 type Props = {
     state: FloorplanState;

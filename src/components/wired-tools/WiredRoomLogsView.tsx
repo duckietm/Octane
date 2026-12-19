@@ -1,4 +1,4 @@
-import { IWiredLogEntry, WiredLogPageEvent, WiredRoomLogsPageComposer } from '@octane/renderer';
+import { type IWiredLogEntry, WiredLogPageEvent, WiredRoomLogsPageComposer } from '@octane/renderer';
 import { useEffect, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../api';
 import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
@@ -10,7 +10,7 @@ import { useMessageEvent } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { useWiredPageRequests } from '../../hooks/wired-tools/useWiredPageRequests';
 import { HandheldWiredButton, HandheldWiredCard, HandheldWiredField, HandheldWiredPage } from './handheld/HandheldWiredParts';
-import { WiredPagedTable, WiredTableCell, WiredTableColumn } from './WiredPagedTable';
+import { WiredPagedTable, type WiredTableCell, type WiredTableColumn } from './WiredPagedTable';
 import { calculateLastPage, NO_PAGE } from './WiredPaging.helpers';
 
 /** Rows per page, as the official log list shows them. */

@@ -1,5 +1,5 @@
-import { AvatarDirectionAngle, GetAvatarRenderManager, IPartColor } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
+import { AvatarDirectionAngle, GetAvatarRenderManager, type IPartColor } from '@octane/renderer';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { AvatarEditorThumbnailsHelper } from '../../../api';
 import faceTabIcon from '../../../assets/images/wardrobe/hd.png';
 import headTabIcon from '../../../assets/images/wardrobe/head.png';

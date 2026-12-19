@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredDateToString, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -37,7 +37,7 @@ export const dateRangeParams = (startText: string, endText: string): number[] =>
 /** A stored date as AIR shows it (yyyy/MM/dd HH:mm); empty when there is none. */
 const dateText = (seconds: number | undefined) => (seconds && seconds > 0 ? WiredDateToString(new Date(seconds * 1000)) : '');
 
-export const WiredConditionDateRangeView: FC<{}> = () => {
+export const WiredConditionDateRangeView: FC = () => {
     const [startDate, setStartDate] = useState('');
     const [endDate, setEndDate] = useState('');
     const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');

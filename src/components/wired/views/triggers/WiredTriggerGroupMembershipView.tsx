@@ -1,12 +1,12 @@
 import { GetWiredGroupsComposer, WiredGroupsEvent } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer, WiredFurniType } from '../../../../api';
 import {
     GROUP_MEMBERSHIP_JOINED,
     GROUP_MEMBERSHIP_LEFT,
     GROUP_MEMBERSHIP_PICKED_GROUP,
     GROUP_MEMBERSHIP_ROOM_GROUP,
-    IWiredGroupOption,
+    type IWiredGroupOption,
     readGroupMembershipTrigger,
     writeGroupMembershipTriggerString
 } from '../../../../api/wired/WiredGroupMembership';

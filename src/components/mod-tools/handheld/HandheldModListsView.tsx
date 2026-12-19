@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { HandheldModButton, HandheldModFacts, HandheldModNote, HandheldModPage, handheldModLoading } from './HandheldModPage';

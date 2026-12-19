@@ -1,5 +1,5 @@
-import { NodeData, RoomControllerLevel, RoomObjectCategory, RoomObjectType } from '@octane/renderer';
-import { BuilderFurniPlaceableStatus, CatalogNode, CatalogPage, CatalogType, ICatalogNode, ICatalogPage, IPurchasableOffer } from '../../api';
+import { type NodeData, RoomControllerLevel, RoomObjectCategory, RoomObjectType } from '@octane/renderer';
+import { BuilderFurniPlaceableStatus, CatalogNode, CatalogPage, CatalogType, type ICatalogNode, type ICatalogPage, type IPurchasableOffer } from '../../api';
 
 export const normalizeCatalogType = (type?: string): string => {
     if (type === CatalogType.BUILDER) return CatalogType.BUILDER;

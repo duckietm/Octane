@@ -4,11 +4,11 @@ import {
     GetModeratorRoomInfoMessageComposer,
     ModerateRoomMessageComposer,
     ModeratorActionMessageComposer,
-    ModeratorInitData,
+    type ModeratorInitData,
     ModeratorRoomInfoEvent,
-    RoomModerationData
+    type RoomModerationData
 } from '@octane/renderer';
-import { FC, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
     isBlankModMessage,
     isHousekeepingEnabled,
@@ -23,7 +23,7 @@ import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { showModAlert, useHasPermission, useMessageEvent, useModWindowTrackerStore } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldModRoomToolView } from '../handheld/HandheldModRoomToolView';
-import { findNativeNode, NativeNode, nativeCaption, nativeNumber, parseNativeLayout } from '../native/NativeLayout';
+import { findNativeNode, type NativeNode, nativeCaption, nativeNumber, parseNativeLayout } from '../native/NativeLayout';
 import { Native0Border, Native0Button, Native0Checkbox, Native0Dropmenu, Native0Frame, Native0Input, Native0Text } from '../native/NativeWindow0';
 import { NativeWindowShell } from '../native/NativeWindowShell';
 

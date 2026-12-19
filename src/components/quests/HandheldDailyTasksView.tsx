@@ -1,5 +1,5 @@
 import { DailyTaskData } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { formatFriendlySeconds, getDailyTaskImageUrl, getDailyTaskRewardIcon, getDailyTaskStyle, localizeWithFallback } from '../../api';
 import { LayoutBadgeImageView, LayoutCurrencyIcon, LayoutFurniIconImageView } from '../../common';
 import { HandheldPageButton, HandheldProgressBar } from '../../common/handheld/HandheldPageParts';

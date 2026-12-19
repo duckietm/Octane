@@ -1,12 +1,12 @@
 import { ChangeUserNameMessageComposer, CheckUserNameResultMessageEvent, GetSessionDataManager, UserNameChangeMessageEvent } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useMessageEvent } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldNameChangeConfirmationView } from './HandheldNameChangeViews';
-import { NameChangeLayoutViewProps } from './NameChangeView.types';
+import type { NameChangeLayoutViewProps } from './NameChangeView.types';
 
 export const NameChangeConfirmationView: FC<NameChangeLayoutViewProps> = (props) => {
     const { username = '', onAction = null } = props;

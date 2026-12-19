@@ -1,6 +1,6 @@
-import { FC, MouseEvent } from 'react';
+import type { FC, MouseEvent } from 'react';
 import { FaFlag } from 'react-icons/fa';
-import { Base, Column, ColumnProps, Flex } from '..';
+import { Base, Column, type ColumnProps, Flex } from '..';
 import { nativeTextChildren } from '../native-text/nativeTextChildren';
 
 interface OctaneCardHeaderViewProps extends ColumnProps {

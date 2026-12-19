@@ -1,4 +1,4 @@
-import { FC, Ref } from 'react';
+import type { FC, Ref } from 'react';
 import { DraggableWindow } from '../../common/draggable-window';
 import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 

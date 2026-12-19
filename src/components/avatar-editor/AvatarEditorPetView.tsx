@@ -1,10 +1,10 @@
 import { AvatarFigurePartType } from '@octane/renderer';
-import { FC, SyntheticEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, type SyntheticEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     AvatarEditorThumbnailsHelper,
     CreateLinkEvent,
     GetClubMemberLevel,
-    IAvatarEditorCategory,
+    type IAvatarEditorCategory,
     IAvatarEditorCategoryPartItem,
     localizeWithFallback
 } from '../../api';

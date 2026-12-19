@@ -1,4 +1,4 @@
-import { GroupItem } from '../../../../../../api';
+import type { GroupItem } from '../../../../../../api';
 
 export interface RecyclerInventoryChoice {
     iconUrl: string;

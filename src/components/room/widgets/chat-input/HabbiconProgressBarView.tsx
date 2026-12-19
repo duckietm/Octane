@@ -1,5 +1,5 @@
 import { Progress } from '@base-ui/react/progress';
-import { FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 
 type HabbiconProgressBarProps = {
     completed: number;

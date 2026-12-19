@@ -1,4 +1,4 @@
-import { FC, ReactNode, useId } from 'react';
+import { type FC, type ReactNode, useId } from 'react';
 import { localizeWithFallback, MOD_TOOL_MESSAGE_MAX_LENGTH } from '../../../api';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../common/Radio';

@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useEffect, useMemo, useRef, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import contextVariableIcon from '../../../../assets/images/wired/var/icon_source_context_clean.png';
 import furniVariableIcon from '../../../../assets/images/wired/var/icon_source_furni.png';
@@ -18,7 +18,7 @@ import {
     createInternalVariableToken,
     flattenWiredVariablePickerEntries,
     getCustomVariableItemId,
-    IWiredVariablePickerEntry
+    type IWiredVariablePickerEntry
 } from '../WiredVariablePickerData';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
 
@@ -125,7 +125,7 @@ export const readEchoEditor = (
  * AIR's echo variable (EchoVariable): the variable's name, then the variable it echoes from the furni, user, global or
  * context list. The name follows the chosen variable while it was empty or still the previous variable's name.
  */
-export const WiredExtraVariableEchoView: FC<{}> = () => {
+export const WiredExtraVariableEchoView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

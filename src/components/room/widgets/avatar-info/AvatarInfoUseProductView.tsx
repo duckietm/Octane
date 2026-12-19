@@ -1,6 +1,6 @@
 import { RoomObjectCategory, RoomObjectType } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
-import { FurniCategory, GetUseProductFurniData, LocalizeText, UseProductItem } from '../../../../api';
+import { type FC, useEffect, useState } from 'react';
+import { FurniCategory, GetUseProductFurniData, LocalizeText, type UseProductItem } from '../../../../api';
 import { useRoom } from '../../../../hooks';
 import { ContextMenuHeaderView } from '../context-menu/ContextMenuHeaderView';
 import { ContextMenuListItemView } from '../context-menu/ContextMenuListItemView';

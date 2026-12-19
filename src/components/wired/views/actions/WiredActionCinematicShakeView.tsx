@@ -1,6 +1,6 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { WiredFurniType } from '../../../../api';
-import { CINEMATIC_LIMITS, IWiredCinematicShakeBox, readWiredCinematicShake, writeWiredCinematicShake } from '../../../../api/wired/WiredCinematicBoxes';
+import { CINEMATIC_LIMITS, type IWiredCinematicShakeBox, readWiredCinematicShake, writeWiredCinematicShake } from '../../../../api/wired/WiredCinematicBoxes';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
 import { slotUserSource } from '../WiredSourceSlots';

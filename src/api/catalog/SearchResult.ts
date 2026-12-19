@@ -1,5 +1,5 @@
-import { ICatalogNode } from './ICatalogNode';
-import { IPurchasableOffer } from './IPurchasableOffer';
+import type { ICatalogNode } from './ICatalogNode';
+import type { IPurchasableOffer } from './IPurchasableOffer';
 
 /** A navigator row while searching: the node and the item template depth it is drawn with. */
 export interface SearchResultNode {

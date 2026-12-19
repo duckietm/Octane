@@ -1,5 +1,5 @@
-import { IWheelAdminPrize, IWheelAdminPrizeEdit } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import type { IWheelAdminPrize, IWheelAdminPrizeEdit } from '@octane/renderer';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText } from '../../api';
 import { Button, Column, Flex, Text } from '../../common';
 import { NumberInput } from '../../common/NumberInput';

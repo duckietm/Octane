@@ -1,5 +1,5 @@
 import { CreateLinkEvent, GetRoomEngine, GetSessionDataManager, RoomObjectCategory } from '@octane/renderer';
-import { Dispatch, FC, PropsWithChildren, SetStateAction, useEffect, useRef } from 'react';
+import { type Dispatch, type FC, type PropsWithChildren, type SetStateAction, useEffect, useRef } from 'react';
 import { DispatchUiEvent, GetConfigurationValue, GetRoomSession, GetUserProfile, getRewardTrackMenuTarget, localizeWithFallback } from '../../api';
 import { Flex, LayoutItemCountView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';

@@ -1,4 +1,4 @@
-import { normalizeWiredStyle, WiredStyleName } from './WiredStyle';
+import { normalizeWiredStyle, type WiredStyleName } from './WiredStyle';
 
 /** The wired menu preferences the server stores (the official WiredMenuController ones). */
 export interface WiredMenuStoredPreferences {

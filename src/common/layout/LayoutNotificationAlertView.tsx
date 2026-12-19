@@ -1,6 +1,6 @@
-import { FC, useEffect, useMemo, useRef } from 'react';
+import { type FC, useEffect, useMemo, useRef } from 'react';
 import { NotificationAlertType } from '../../api';
-import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, OctaneCardViewProps } from '../card';
+import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, type OctaneCardViewProps } from '../card';
 
 export interface LayoutNotificationAlertViewProps extends OctaneCardViewProps {
     title?: string;

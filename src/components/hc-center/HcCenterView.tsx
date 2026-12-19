@@ -3,13 +3,13 @@ import {
     ClubGiftInfoEvent,
     CreateLinkEvent,
     GetClubGiftInfo,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     RemoveLinkEventTracker,
     ScrGetKickbackInfoMessageComposer,
-    ScrKickbackData,
+    type ScrKickbackData,
     ScrSendKickbackInfoMessageEvent
 } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { ClubStatus, EscapeHtml, FriendlyTime, GetClubBadge, GetConfigurationRecord, LocalizeText, SanitizeHtml, SendMessageComposer } from '../../api';
 import benefitsBg from '../../assets/images/hc-center/benefits.png';
 import clockIcon from '../../assets/images/hc-center/clock.png';
@@ -35,7 +35,7 @@ import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldHcCenterView } from './HandheldHcCenterView';
 
-export const HcCenterView: FC<{}> = (props) => {
+export const HcCenterView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [kickbackData, setKickbackData] = useState<ScrKickbackData>(null);
     const [unclaimedGifts, setUnclaimedGifts] = useState(0);

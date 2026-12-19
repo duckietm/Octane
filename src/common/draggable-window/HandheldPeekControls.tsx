@@ -1,6 +1,6 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { createPortal } from 'react-dom';
-import { HandheldPeekOptions, HandheldPeekState } from '../../api/handheld/handheldPeek';
+import type { HandheldPeekOptions, HandheldPeekState } from '../../api/handheld/handheldPeek';
 import { localizeWithFallback } from '../../api/utils/localizeWithFallback';
 import { BaseButton } from '../BaseButton';
 

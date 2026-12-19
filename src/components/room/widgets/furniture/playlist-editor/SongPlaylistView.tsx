@@ -1,5 +1,5 @@
-import { ISongInfo } from '@octane/renderer';
-import { FC, useState } from 'react';
+import type { ISongInfo } from '@octane/renderer';
+import { type FC, useState } from 'react';
 import { GetConfigurationValue, GetDiskColor, LocalizeText } from '../../../../../api';
 import { Button, Text } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';

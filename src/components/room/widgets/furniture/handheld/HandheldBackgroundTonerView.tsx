@@ -1,6 +1,6 @@
-import { CSSProperties, FC, useState } from 'react';
+import { type CSSProperties, type FC, useState } from 'react';
 import { LocalizeText } from '../../../../../api';
-import { BackgroundTonerChannel, BackgroundTonerToRgb, backgroundTonerTrackGradient } from '../../../../../api/room/widgets/BackgroundTonerTracks';
+import { type BackgroundTonerChannel, type BackgroundTonerToRgb, backgroundTonerTrackGradient } from '../../../../../api/room/widgets/BackgroundTonerTracks';
 import { HexColorField } from '../../../../../common/HexColorField';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { HandheldFurniButton, HandheldFurniSlider, HandheldFurniToolPanel } from './HandheldFurniWidgetParts';

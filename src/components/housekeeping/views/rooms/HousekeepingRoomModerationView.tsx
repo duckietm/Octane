@@ -1,6 +1,6 @@
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { FaDoorOpen, FaExchangeAlt, FaLock, FaShieldAlt, FaTrash, FaUserSlash, FaVolumeMute } from 'react-icons/fa';
-import { IHousekeepingRoom, LocalizeText } from '../../../../api';
+import { type IHousekeepingRoom, LocalizeText } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useHousekeeping, useHousekeepingConfirm, useHousekeepingDangerConfirm } from '../../../../hooks';
 import { HousekeepingButton, HousekeepingNumberField, HousekeepingSection } from '../common/HousekeepingParts';

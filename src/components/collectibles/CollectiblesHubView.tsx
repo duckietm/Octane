@@ -1,4 +1,4 @@
-import { FC, useEffect } from 'react';
+import { type FC, useEffect } from 'react';
 import { GetConfigurationValue, localizeWithFallback } from '../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import emeraldIcon from '../../assets/images/collectibles/pursearea_mid_emerald_icon.png';

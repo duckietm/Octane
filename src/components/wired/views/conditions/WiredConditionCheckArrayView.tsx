@@ -1,7 +1,7 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import {
     findWiredArrayDefinition,
-    IWiredCheckArrayPayload,
+    type IWiredCheckArrayPayload,
     localizeWithFallback,
     parseWiredCheckArrayPayload,
     serializeWiredCheckArrayPayload,
@@ -63,7 +63,7 @@ const STATE_OPTIONS: Array<{ fallback: string; value: number }> = [
     { fallback: 'how many slots are free', value: WIRED_ARRAY_STATE_AVAILABLE_INDEXES }
 ];
 
-export const WiredConditionCheckArrayView: FC<{}> = () => {
+export const WiredConditionCheckArrayView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

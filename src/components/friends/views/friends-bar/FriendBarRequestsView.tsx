@@ -1,6 +1,6 @@
 import { MouseEventType } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
-import { GetUserProfile, LocalizeText, MessengerRequest } from '../../../../api';
+import { type FC, useEffect, useRef, useState } from 'react';
+import { GetUserProfile, LocalizeText, type MessengerRequest } from '../../../../api';
 import addFriendsIcon from '../../../../assets/images/friends/swf/add_friends_icon.png';
 import { LayoutAvatarImageView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';

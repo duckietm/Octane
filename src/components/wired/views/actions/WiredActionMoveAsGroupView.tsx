@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import sourceFurniIcon from '../../../../assets/images/wired/source_furni.png';
 import sourceUserIcon from '../../../../assets/images/wired/source_user.png';
@@ -43,7 +43,7 @@ const clampOffset = (value: number) => Math.max(-MAX_OFFSET, Math.min(MAX_OFFSET
  * target (a user, or a furni of the second slot) plus an x/y offset of -64..64. Int params
  * [targetIsUser, offsetX, offsetY]; furni sources [group, target furni], user sources [target user].
  */
-export const WiredActionMoveAsGroupView: FC<{}> = () => {
+export const WiredActionMoveAsGroupView: FC = () => {
     const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [targetIsUser, setTargetIsUser] = useState(true);
     const [offsetX, setOffsetX] = useState(0);

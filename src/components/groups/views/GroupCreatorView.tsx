@@ -7,8 +7,8 @@ import {
     GuildEditFailedMessageEvent,
     PurchaseErrorMessageEvent
 } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
-import { CreateLinkEvent, GroupBadgePart, HasHabboClub, IGroupData, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../api';
+import { type FC, useEffect, useRef, useState } from 'react';
+import { CreateLinkEvent, GroupBadgePart, HasHabboClub, type IGroupData, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../api';
 import creditIcon from '../../../assets/images/groups/native/gcreate_icon_credit.png';
 import vipIcon from '../../../assets/images/groups/native/icon-vip-square.png';
 import { useMessageEvent, useNotificationActions } from '../../../hooks';

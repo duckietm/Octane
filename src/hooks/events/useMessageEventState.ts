@@ -1,4 +1,4 @@
-import { IMessageEvent, MessageEvent } from '@octane/renderer';
+import type { IMessageEvent, MessageEvent } from '@octane/renderer';
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { useMessageEvent } from './useMessageEvent';
 

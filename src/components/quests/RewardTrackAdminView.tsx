@@ -1,9 +1,9 @@
 import { Collapsible } from '@base-ui/react/collapsible';
-import { RewardTrackAdminPrize, RewardTrackAdminTask, RewardTrackAdminTrack } from '@octane/renderer';
-import { FC, ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import type { RewardTrackAdminPrize, RewardTrackAdminTask, RewardTrackAdminTrack } from '@octane/renderer';
+import { type FC, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import {
     localizeWithFallback,
-    RewardTrackFieldErrors,
+    type RewardTrackFieldErrors,
     reorderRewardTrackEntries,
     validateRewardTrackInput,
     validateRewardTrackPrizeInput,
@@ -16,7 +16,13 @@ import { NumberInput } from '../../common/NumberInput';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Select } from '../../common/Select';
 import { Hint } from '../../common/Tooltip';
-import { RewardTrackAdminEntity, RewardTrackAdminPrizeInput, RewardTrackAdminTaskInput, RewardTrackAdminTrackInput, useRewardTrackAdmin } from '../../hooks';
+import {
+    type RewardTrackAdminEntity,
+    type RewardTrackAdminPrizeInput,
+    type RewardTrackAdminTaskInput,
+    type RewardTrackAdminTrackInput,
+    useRewardTrackAdmin
+} from '../../hooks';
 import { RewardTrackAdminModalView } from './RewardTrackAdminModalView';
 
 const text = (key: string, fallback: string) => localizeWithFallback(`reward_track.admin.${key}`, fallback);

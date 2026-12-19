@@ -1,8 +1,8 @@
-import { FC, useMemo } from 'react';
+import { type FC, useMemo } from 'react';
 import {
     LocalizeText,
     localizeWithFallback,
-    NotificationAlertItem,
+    type NotificationAlertItem,
     NotificationAlertType,
     OpenUrl,
     parseOctaneInfo as parseInfoSections,
@@ -10,7 +10,7 @@ import {
     OCTANE_INFO_SECTION_ICON as sectionIcon,
     splitInfoLine as splitLabel
 } from '../../../../api';
-import { Button, Column, Flex, LayoutAvatarImageView, LayoutNotificationAlertView, LayoutNotificationAlertViewProps, Text } from '../../../../common';
+import { Button, Column, Flex, LayoutAvatarImageView, LayoutNotificationAlertView, type LayoutNotificationAlertViewProps, Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldOctaneInfoAlertView } from './HandheldOctaneInfoAlertView';

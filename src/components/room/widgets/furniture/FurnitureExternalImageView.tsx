@@ -1,5 +1,5 @@
 import { GetRoomEngine, RoomControllerLevel, RoomObjectCategory, RoomObjectVariable } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { formatCameraPhotoDate, GetAllowedCameraPhotoUrl, GetUserProfile, LocalizeText, ReportType } from '../../../../api';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { DraggableWindow } from '../../../../common';
@@ -12,7 +12,7 @@ import { HandheldExternalImageView } from './handheld/HandheldExternalImageView'
 
 // Official stories_image_widget: the photo in a 1px black outline on a translucent panel, browse arrows
 // either side, date and creator under it, and report / remove / close at the top right.
-export const FurnitureExternalImageView: FC<{}> = (props) => {
+export const FurnitureExternalImageView: FC = () => {
     const {
         objectId = -1,
         currentPhotoIndex = -1,

@@ -2,7 +2,7 @@ import { FirstLoginSetupChooseComposer, FirstLoginSetupEvent } from '@octane/ren
 import { useCallback, useRef, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { SendMessageComposer } from '../../api';
-import { FirstLoginSetupTemplate, firstLoginAnswer, usableFirstLoginTemplates } from '../../api/user/FirstLoginSetup';
+import { type FirstLoginSetupTemplate, firstLoginAnswer, usableFirstLoginTemplates } from '../../api/user/FirstLoginSetup';
 import { useMessageEvent } from '../events';
 
 /**

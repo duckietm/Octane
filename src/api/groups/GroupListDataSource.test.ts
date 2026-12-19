@@ -2,8 +2,8 @@ import type { GroupListEntryData } from '@octane/renderer';
 import { describe, expect, it } from 'vitest';
 import {
     createGroupListSource,
-    GroupListResult,
-    GroupListSource,
+    type GroupListResult,
+    type GroupListSource,
     getGroupListPageCount,
     invalidateGroupListSource,
     normalizeGroupListQuery,

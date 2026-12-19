@@ -1,8 +1,8 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { ButtonHTMLAttributes, PropsWithChildren } from 'react';
+import type { ButtonHTMLAttributes, PropsWithChildren } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import * as explorer from '../../api/wired/variablesExplorer';
-import * as webApi from '../../api/wired/variablesWebApi';
+import type * as explorer from '../../api/wired/variablesExplorer';
+import type * as webApi from '../../api/wired/variablesWebApi';
 
 const fetchMock = vi.fn();
 

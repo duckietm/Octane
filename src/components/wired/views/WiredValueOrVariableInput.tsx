@@ -1,4 +1,4 @@
-import { FC, ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { LocalizeText, localizeWithFallback } from '../../../api';
 import contextVariableIcon from '../../../assets/images/wired/var/icon_source_context_clean.png';
@@ -12,7 +12,7 @@ import { Checkbox } from '../../../common/Checkbox';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../common/Tooltip';
 import { WiredVariablePicker } from './WiredVariablePicker';
-import { flattenWiredVariablePickerEntries, IWiredVariablePickerEntry, WiredVariablePickerTarget } from './WiredVariablePickerData';
+import { flattenWiredVariablePickerEntries, type IWiredVariablePickerEntry, type WiredVariablePickerTarget } from './WiredVariablePickerData';
 
 /*
  * AIR WIN63-202610131318-860371703, roomevents/wired_setup/uibuilder/presets:

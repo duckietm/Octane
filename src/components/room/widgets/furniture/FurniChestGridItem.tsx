@@ -1,11 +1,11 @@
 import { FurnitureType } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { ProductImageUtility } from '../../../../api';
 import { LayoutLimitedEditionStyledNumberView, LayoutRarityLevelView, PIXEL_ART_RENDERING } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../../common/Tooltip';
-import { ChestFurniGroup } from './chestFurniGrouping';
+import type { ChestFurniGroup } from './chestFurniGrouping';
 
 const BORDER_IDLE = '#cbcbcb';
 const BORDER_HOVER = '#d69586';

@@ -1,10 +1,10 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { getCatalogNodeKey, LocalizeText } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useCatalogActions, useCatalogUiState } from '../../../../hooks';
 
-export const CatalogBreadcrumbView: FC<{}> = () => {
+export const CatalogBreadcrumbView: FC = () => {
     const { activeNodes = [] } = useCatalogUiState();
     const { activateNode } = useCatalogActions();
 

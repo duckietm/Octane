@@ -1,4 +1,4 @@
-import { GroupFavoriteComposer, GroupUnfavoriteComposer, HabboGroupEntryData } from '@octane/renderer';
+import { GroupFavoriteComposer, GroupUnfavoriteComposer, type HabboGroupEntryData } from '@octane/renderer';
 import { SendMessageComposer } from '../octane';
 
 export const ToggleFavoriteGroup = (group: HabboGroupEntryData) => {

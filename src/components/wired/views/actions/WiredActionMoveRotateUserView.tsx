@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredActionLayoutCode, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -10,7 +10,7 @@ import {
     WIRED_ROTATE_CW_ICON,
     WIRED_SEQUENTIAL_DIRECTIONS,
     WiredIconRadioGroup,
-    WiredIconRadioOption
+    type WiredIconRadioOption
 } from '../WiredMoveIconRadios';
 import { slotUserSource } from '../WiredSourceSlots';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
@@ -31,7 +31,7 @@ const clampTileCount = (value: number) => {
     return Math.max(MIN_TILE_COUNT, Math.min(MAX_TILE_COUNT, Math.floor(value)));
 };
 
-export const WiredActionMoveRotateUserView: FC<{}> = (props) => {
+export const WiredActionMoveRotateUserView: FC = () => {
     const [movementDirection, setMovementDirection] = useState(-1);
     const [rotationDirection, setRotationDirection] = useState(-1);
     const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');

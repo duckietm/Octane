@@ -1,8 +1,8 @@
-import { FC, ReactNode, useEffect, useRef, useState } from 'react';
+import { type FC, type ReactNode, useEffect, useRef, useState } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { BaseButton } from '../../../common/BaseButton';
 import { DraggableWindow } from '../../../common/draggable-window';
-import { HandheldSheetFrame, HandheldSheetTab } from '../../../common/handheld/HandheldSheetFrame';
+import { HandheldSheetFrame, type HandheldSheetTab } from '../../../common/handheld/HandheldSheetFrame';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 
 /** Why the sheet is out of the way: a furni or user is picked in the room, or the room is just looked at. */

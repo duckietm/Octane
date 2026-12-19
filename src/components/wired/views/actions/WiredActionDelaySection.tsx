@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import {
     encodeWiredDelay,
     formatWiredDelaySeconds,
@@ -11,8 +11,8 @@ import {
 import {
     restrictWiredNumberInput,
     validateWiredNumberInput,
-    WiredNumberInputError,
-    WiredNumberInputRange,
+    type WiredNumberInputError,
+    type WiredNumberInputRange,
     wiredNumberInputMessage
 } from '../../../../api/wired/WiredNumberInput';
 import delayPreciseIcon from '../../../../assets/images/wired/delay/delay_precise.png';

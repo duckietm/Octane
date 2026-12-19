@@ -14,11 +14,8 @@ vi.mock('../../../../../api', () => ({
 vi.mock('../../../../../common', () => ({
     Column: ({ children, ...props }: any) => <div {...props}>{children}</div>,
     Grid: ({ children, ...props }: any) => <div {...props}>{children}</div>,
-    Text: ({ children, dangerouslySetInnerHTML, ...props }: any) => (
-        <span {...props} dangerouslySetInnerHTML={dangerouslySetInnerHTML}>
-            {children}
-        </span>
-    )
+    Text: ({ children, dangerouslySetInnerHTML, ...props }: any) =>
+        dangerouslySetInnerHTML ? <span {...props} dangerouslySetInnerHTML={dangerouslySetInnerHTML} /> : <span {...props}>{children}</span>
 }));
 
 vi.mock('../../../../../hooks', () => ({

@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import sourceFurniIcon from '../../../../assets/images/wired/source_furni.png';
 import sourceUserIcon from '../../../../assets/images/wired/source_user.png';
@@ -54,7 +54,7 @@ const normalizeSourceType = (value: number, allowed: number[]) => {
     return allowed.includes(value) ? value : SOURCE_TRIGGER;
 };
 
-export const WiredConditionSelectionQuantityView: FC<{}> = () => {
+export const WiredConditionSelectionQuantityView: FC = () => {
     // Official layout: [merged, amount, comparison], what is counted in the official furni or user source slot.
     const {
         trigger = null,

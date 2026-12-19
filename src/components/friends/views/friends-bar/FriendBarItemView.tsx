@@ -1,7 +1,7 @@
 import { CreateLinkEvent, FindNewFriendsMessageComposer, MouseEventType } from '@octane/renderer';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CSSProperties, FC, useEffect, useRef, useState } from 'react';
-import { GetUserProfile, LocalizeText, localizeWithFallback, MessengerFriend, OpenMessengerChat, SendMessageComposer } from '../../../../api';
+import { type CSSProperties, type FC, useEffect, useRef, useState } from 'react';
+import { GetUserProfile, LocalizeText, localizeWithFallback, type MessengerFriend, OpenMessengerChat, SendMessageComposer } from '../../../../api';
 import gameIcon from '../../../../assets/images/friends/air/game_center_snowball_notification_icon.png';
 import staffChatFrankIcon from '../../../../assets/images/friends/staff-chat-frank.svg';
 import addFriendsIcon from '../../../../assets/images/friends/swf/add_friends_icon.png';
@@ -13,7 +13,7 @@ import { LayoutAvatarImageView, LayoutBadgeImageView } from '../../../../common'
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useFriends } from '../../../../hooks';
-import { FriendBarNotification, FriendNotificationType } from '../../../../hooks/friends/friendBarNotifications.helpers';
+import { type FriendBarNotification, FriendNotificationType } from '../../../../hooks/friends/friendBarNotifications.helpers';
 import { useFriendBarNotificationsStore } from '../../../../hooks/friends/friendBarNotificationsStore';
 import { StaffChatFrankIconView } from '../../StaffChatFrankIconView';
 import { isStaffChatIdentity } from '../../staffChatIdentity';

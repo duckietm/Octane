@@ -1,6 +1,6 @@
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 import { FaUser } from 'react-icons/fa';
-import { AvatarInfoPet, AvatarInfoRentableBot, AvatarInfoUser, GetUserProfile, IAvatarInfo, LocalizeText, localizeWithFallback } from '../../../../../api';
+import { AvatarInfoPet, AvatarInfoRentableBot, AvatarInfoUser, GetUserProfile, type IAvatarInfo, LocalizeText, localizeWithFallback } from '../../../../../api';
 import { LayoutAvatarImageView, LayoutPetImageView } from '../../../../../common';
 import { HandheldDrawerAction, HandheldInfoDrawer } from '../../../../../common/handheld/HandheldInfoDrawer';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';

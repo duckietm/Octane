@@ -1,6 +1,6 @@
 import { GetRenderer } from '@octane/renderer';
-import { FC, useEffect, useRef } from 'react';
-import { CINEMATIC_FX, cinematicFxLevel, ICinematicFx } from '../../../../api/wired/WiredCinematic';
+import { type FC, useEffect, useRef } from 'react';
+import { CINEMATIC_FX, cinematicFxLevel, type ICinematicFx } from '../../../../api/wired/WiredCinematic';
 import { useWiredCinematicStore } from '../../../../hooks/wired/wiredCinematicStore';
 
 /** The pulse of poison and the heartbeat of low health (AIR CinematicCameraView). */

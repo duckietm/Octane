@@ -1,5 +1,5 @@
-import { FC } from 'react';
-import { localizeWithFallback, OCTANE_INFO_SECTION_ICON, OctaneInfoSection, splitInfoLine } from '../../../../api';
+import type { FC } from 'react';
+import { localizeWithFallback, OCTANE_INFO_SECTION_ICON, type OctaneInfoSection, splitInfoLine } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { HandheldCenterCard } from '../../../../common/handheld/HandheldCenterCard';
 import { LayoutAvatarImageView } from '../../../../common/layout/LayoutAvatarImageView';

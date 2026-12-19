@@ -1,6 +1,6 @@
-import { FC } from 'react';
-import { IPurchasableOffer } from '../../../../../api';
-import { getCatalogBundlePrice, ICatalogBundlePrice } from '../../../../../api/catalog/CatalogBundleDiscount';
+import type { FC } from 'react';
+import type { IPurchasableOffer } from '../../../../../api';
+import { getCatalogBundlePrice, type ICatalogBundlePrice } from '../../../../../api/catalog/CatalogBundleDiscount';
 import { LayoutCurrencyIcon, Text } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useCatalogBundleDiscountRuleset, useCatalogUiState } from '../../../../../hooks';

@@ -1,4 +1,11 @@
-import { FurnitureType, IFurnitureData, IWiredContractContents, IWiredContractItemType, IWiredContractNode, IWiredContractRule } from '@octane/renderer';
+import {
+    FurnitureType,
+    type IFurnitureData,
+    type IWiredContractContents,
+    type IWiredContractItemType,
+    type IWiredContractNode,
+    type IWiredContractRule
+} from '@octane/renderer';
 
 /** AIR contract types (WiredContractController): payment, trade, reward. */
 export const WIRED_CONTRACT_PAYMENT = 0;

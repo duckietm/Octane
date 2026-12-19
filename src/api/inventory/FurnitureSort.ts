@@ -1,4 +1,4 @@
-import { GroupItem } from './GroupItem';
+import type { GroupItem } from './GroupItem';
 
 /**
  * Build 116's furni inventory sort menu (`sort.options`, `FurniGridView.compareItems`), in the order the menu lists

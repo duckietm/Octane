@@ -1,5 +1,5 @@
-import { GetRecyclerPrizesMessageComposer, RecyclerPrizeLevel, RecyclerPrizesMessageEvent } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { GetRecyclerPrizesMessageComposer, type RecyclerPrizeLevel, RecyclerPrizesMessageEvent } from '@octane/renderer';
+import { type FC, useEffect, useState } from 'react';
 import {
     GetFurnitureData,
     GetImageIconUrlForProduct,
@@ -12,7 +12,7 @@ import { LayoutFurniImageView } from '../../../../../../common';
 import { BaseButton } from '../../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../../common/native-text/NativeTextTree';
 import { useMessageEvent } from '../../../../../../hooks';
-import { CatalogLayoutProps } from '../CatalogLayout.types';
+import type { CatalogLayoutProps } from '../CatalogLayout.types';
 
 /** AIR RecyclerPrizesCatalogWidget STAR_LEVELS, as colours (the star_small_* images are not shipped). */
 const STAR_COLOURS = ['#cd7f32', '#c0c0c0', '#ffcc00', '#9ee7ff', '#e0115f', '#ff8fd6', '#3fbf3f', '#8c8c8c'];

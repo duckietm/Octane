@@ -2,13 +2,26 @@ import {
     CreateLinkEvent,
     GetSessionDataManager,
     RelationshipStatusInfoEvent,
-    RelationshipStatusInfoMessageParser,
+    type RelationshipStatusInfoMessageParser,
     RoomSessionFavoriteGroupUpdateEvent,
     RoomSessionUserBadgesEvent,
     RoomSessionUserFigureUpdateEvent,
     UserRelationshipsComposer
 } from '@octane/renderer';
-import React, { Dispatch, FC, FocusEvent, Fragment, KeyboardEvent, SetStateAction, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type React from 'react';
+import {
+    type Dispatch,
+    type FC,
+    type FocusEvent,
+    Fragment,
+    type KeyboardEvent,
+    type SetStateAction,
+    useCallback,
+    useEffect,
+    useLayoutEffect,
+    useRef,
+    useState
+} from 'react';
 import {
     AvatarInfoUser,
     CloneObject,

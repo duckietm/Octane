@@ -1,4 +1,4 @@
-import { FurnitureType, IFurnitureData, IWiredContractContents } from '@octane/renderer';
+import { FurnitureType, type IFurnitureData, type IWiredContractContents } from '@octane/renderer';
 import { describe, expect, it } from 'vitest';
 import {
     canShowWiredContract,

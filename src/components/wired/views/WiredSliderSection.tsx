@@ -1,9 +1,9 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import {
     formatWiredNumber,
     restrictWiredNumberInput,
     validateWiredNumberInput,
-    WiredNumberInputError,
+    type WiredNumberInputError,
     wiredNumberInputMessage
 } from '../../../api/wired/WiredNumberInput';
 import { Slider, Text } from '../../../common';

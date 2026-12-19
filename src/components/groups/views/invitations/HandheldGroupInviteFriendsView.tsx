@@ -1,8 +1,8 @@
-import { FC } from 'react';
-import { GroupInvitationText, MessengerFriend } from '../../../../api';
+import type { FC } from 'react';
+import { GroupInvitationText, type MessengerFriend } from '../../../../api';
 import { LayoutAvatarImageView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
-import { FriendInviteState, FriendInviteStateValue } from '../../../../state/groupInvitationsStore';
+import { FriendInviteState, type FriendInviteStateValue } from '../../../../state/groupInvitationsStore';
 import { GroupIcon, HandheldGroupBadge, HandheldGroupSheet } from '../handheld/HandheldGroupParts';
 import { getInviteButtonText } from './GroupInviteFriendsView';
 

@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { WiredExtraFilterAmountView } from './WiredExtraFilterAmountView';
 
-export const WiredExtraFilterFurniView: FC<{}> = () => <WiredExtraFilterAmountView />;
+export const WiredExtraFilterFurniView: FC = () => <WiredExtraFilterAmountView />;

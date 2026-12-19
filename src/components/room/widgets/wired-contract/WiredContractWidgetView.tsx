@@ -1,4 +1,4 @@
-import { FC, useEffect } from 'react';
+import { type FC, useEffect } from 'react';
 import { LocalizeText, NotificationAlertType } from '../../../../api';
 import { useNotificationActions } from '../../../../hooks';
 import { saveWiredContract, useWiredContractEvents, useWiredContractStore } from '../../../../hooks/rooms/widgets/useWiredContractState';
@@ -10,7 +10,7 @@ import { WiredContractElementEditorView } from './WiredContractElementEditorView
  * The official contract editor (AIR WiredContractController): the server opens it when a payment, trade or reward
  * contract is used; it fetches the contract, edits it in its own window and saves it with its own packet.
  */
-export const WiredContractWidgetView: FC<{}> = () => {
+export const WiredContractWidgetView: FC = () => {
     useWiredContractEvents();
 
     const contents = useWiredContractStore((state) => state.contents);

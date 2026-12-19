@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { localizeWithFallback } from '../../../api';
 
 /** AIR `inventory.xml` loading_container: the download arrow a tab shows until its first list arrives. */

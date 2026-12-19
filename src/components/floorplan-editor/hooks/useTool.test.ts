@@ -2,7 +2,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { initialState } from '../state/reducer';
-import { FloorplanAction, FloorplanState } from '../state/types';
+import type { FloorplanAction, FloorplanState } from '../state/types';
 import { useTool } from './useTool';
 
 const withBrush = (action: FloorplanState['brush']['action'], h = 0): FloorplanState => ({ ...initialState, brush: { h, action } });

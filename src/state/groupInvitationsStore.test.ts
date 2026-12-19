@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { resetSession } from '../api/octane/session/SessionLifecycle';
-import { FriendInviteState, GroupInvitation, selectPopupInvitation, useGroupInvitationsStore } from './groupInvitationsStore';
+import { FriendInviteState, type GroupInvitation, selectPopupInvitation, useGroupInvitationsStore } from './groupInvitationsStore';
 
 const invitation = (invitationId: number, roomId = 55, overrides: Partial<GroupInvitation> = {}): GroupInvitation => ({
     invitationId,

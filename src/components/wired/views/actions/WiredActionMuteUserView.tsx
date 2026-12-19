@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -12,7 +12,7 @@ import { WiredActionBaseView } from './WiredActionBaseView';
 const MESSAGE_MAX_LENGTH = 100;
 
 /** Official: the message (100 characters) first, then the minutes slider (0..10, 1 by default); [minutes]. */
-export const WiredActionMuteUserView: FC<{}> = () => {
+export const WiredActionMuteUserView: FC = () => {
     const [time, setTime] = useState(1);
     const [message, setMessage] = useState('');
     const {

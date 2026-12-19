@@ -1,4 +1,4 @@
-import { CSSProperties, FC, useState } from 'react';
+import { type CSSProperties, type FC, useState } from 'react';
 import {
     GetConfigurationValue,
     getCurrentLevelIndex,
@@ -6,9 +6,9 @@ import {
     getTalentProductImageUrl,
     getTalentTrackProgress,
     hasTaskProgressDisplay,
-    ITalentLevel,
-    ITalentTask,
-    ITalentTrack,
+    type ITalentLevel,
+    type ITalentTask,
+    type ITalentTrack,
     localizeWithFallback,
     SanitizeHtml,
     TALENT_STATE_ACHIEVED,

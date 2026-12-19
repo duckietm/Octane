@@ -1,5 +1,5 @@
 import { UpdateRoomFilterMessageComposer } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../../api';
 import { Button, Column, Flex, Grid, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
@@ -17,7 +17,7 @@ export const MAX_WORD_LENGTH = 25;
 /** The server (RoomChatManager) keeps at most this many words. */
 export const MAX_FILTER_WORDS = 200;
 
-export const RoomFilterWordsWidgetView: FC<{}> = (props) => {
+export const RoomFilterWordsWidgetView: FC = () => {
     const [word, setWord] = useState<string>('bobba');
     const [selectedWord, setSelectedWord] = useState<string>('');
     const [isSelectingWord, setIsSelectingWord] = useState<boolean>(false);

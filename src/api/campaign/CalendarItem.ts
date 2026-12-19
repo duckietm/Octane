@@ -1,4 +1,4 @@
-import { ICalendarItem, ICalendarRewardContents } from './ICalendarItem';
+import type { ICalendarItem, ICalendarRewardContents } from './ICalendarItem';
 
 export class CalendarItem implements ICalendarItem {
     private _productName: string;

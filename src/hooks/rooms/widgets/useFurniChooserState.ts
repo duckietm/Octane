@@ -1,4 +1,4 @@
-import { GetRoomEngine, GetSessionDataManager, IRoomObject, RoomObjectCategory, RoomObjectVariable } from '@octane/renderer';
+import { GetRoomEngine, GetSessionDataManager, type IRoomObject, RoomObjectCategory, RoomObjectVariable } from '@octane/renderer';
 import { useState } from 'react';
 import { GetRoomSession, IsBuildersClubFurniId, IsTemporaryFurniId, LocalizeText, localizeWithFallback, RoomObjectItem } from '../../../api';
 import { useFurniAddedEvent, useFurniRemovedEvent } from '../engine';

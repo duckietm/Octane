@@ -1,4 +1,4 @@
-import { CSSProperties, FC, PropsWithChildren, ReactNode } from 'react';
+import type { CSSProperties, FC, PropsWithChildren, ReactNode } from 'react';
 import { hasWiredQuantifier, WiredFurniType } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';

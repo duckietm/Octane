@@ -1,5 +1,5 @@
-import { IPollQuestion } from '@octane/renderer';
-import { FC, useState } from 'react';
+import type { IPollQuestion } from '@octane/renderer';
+import { type FC, useState } from 'react';
 import {
     buildPollAnswers,
     countPollPages,
@@ -10,7 +10,7 @@ import {
     POLL_CURSOR_START,
     POLL_QUESTION_CHECKBOX,
     POLL_QUESTION_RADIO,
-    PollCursor,
+    type PollCursor,
     RoomWidgetPollUpdateEvent
 } from '../../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';

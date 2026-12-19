@@ -1,4 +1,4 @@
-import { FC, useMemo, useState } from 'react';
+import { type FC, useMemo, useState } from 'react';
 import { LocalizeText } from '../../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
@@ -15,7 +15,7 @@ const INIT: string = 'INIT';
 const INPUT: string = 'INPUT';
 const CONFIRMATION: string = 'CONFIRMATION';
 
-export const NameChangeView: FC<{}> = (props) => {
+export const NameChangeView: FC = () => {
     const [isVisible, setIsVisible] = useState<boolean>(false);
     const [layout, setLayout] = useState<string>(INIT);
     const [newUsername, setNewUsername] = useState<string>('');

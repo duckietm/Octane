@@ -1,4 +1,4 @@
-import { CSSProperties, FC, useState } from 'react';
+import { type CSSProperties, type FC, useState } from 'react';
 import { getStickieMaxLength } from '../../../../../api/room/stickieText';
 import { localizeWithFallback } from '../../../../../api/utils/localizeWithFallback';
 import { BaseButton } from '../../../../../common/BaseButton';

@@ -1,6 +1,6 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-import { WiredUICutsceneContent, WiredUICutsceneOptions } from './WiredUICutsceneOptions';
+import { type WiredUICutsceneContent, WiredUICutsceneOptions } from './WiredUICutsceneOptions';
 
 /**
  * The cutscene options on a phone (HandheldWiredUI.css): a glass bar above the composer, as wide as the screen allows,

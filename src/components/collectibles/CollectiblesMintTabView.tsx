@@ -1,5 +1,5 @@
-import { CollectibleMintableData, GetSessionDataManager } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type CollectibleMintableData, GetSessionDataManager } from '@octane/renderer';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { FriendlyTime, localizeWithFallback, ProductTypeEnum } from '../../api';
 import lockClosed from '../../assets/images/collectibles/collectables_lock_closed.png';
 import lockOpen from '../../assets/images/collectibles/collectables_lock_open.png';

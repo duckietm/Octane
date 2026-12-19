@@ -1,6 +1,6 @@
 import { GroupSaveColorsComposer } from '@octane/renderer';
-import { Dispatch, FC, SetStateAction, useCallback, useEffect, useState } from 'react';
-import { IGroupData, LocalizeText, SendMessageComposer } from '../../../../api';
+import { type Dispatch, type FC, type SetStateAction, useCallback, useEffect, useState } from 'react';
+import { type IGroupData, LocalizeText, SendMessageComposer } from '../../../../api';
 import { useGroup } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { GroupColorChip } from '../GroupBadgeCreatorView';

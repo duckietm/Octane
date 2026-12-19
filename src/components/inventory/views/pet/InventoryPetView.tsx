@@ -1,5 +1,5 @@
-import { DeletePetMessageComposer, IRoomSession, PetType, RoomPreviewer } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
+import { DeletePetMessageComposer, type IRoomSession, PetType, type RoomPreviewer } from '@octane/renderer';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { FaTrashAlt } from 'react-icons/fa';
 import { attemptPetPlacement, LocalizeText, localizeWithFallback, SendMessageComposer, UnseenItemCategory } from '../../../../api';
 import { LayoutRarityLevelView } from '../../../../common';

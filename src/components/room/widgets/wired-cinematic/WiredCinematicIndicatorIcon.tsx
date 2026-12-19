@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 
 export interface WiredCinematicBarsProps {
     /** The bars are in (they slide in and out over 350 ms). */

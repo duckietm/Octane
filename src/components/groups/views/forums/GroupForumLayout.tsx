@@ -1,5 +1,5 @@
-import { MessageData } from '@octane/renderer';
-import { CSSProperties, FC, ReactNode } from 'react';
+import type { MessageData } from '@octane/renderer';
+import type { CSSProperties, FC, ReactNode } from 'react';
 import { FriendlyTime, LocalizeText } from '../../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import settingsIcon from '../../../../assets/images/groups/native/pursearea_settings_icon.png';

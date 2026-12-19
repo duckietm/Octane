@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
@@ -12,7 +12,7 @@ import { WiredConditionQuantifierSection } from './WiredConditionQuantifierSecti
 const TEAM_OPTIONS = [0, 1, 2, 3, 4];
 const PLACEMENT_OPTIONS = [1, 2, 3, 4];
 
-export const WiredConditionTeamHasRankView: FC<{}> = () => {
+export const WiredConditionTeamHasRankView: FC = () => {
     const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
     const [team, setTeam] = useState(1);
     const [placement, setPlacement] = useState(1);

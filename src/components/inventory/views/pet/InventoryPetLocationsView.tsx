@@ -1,6 +1,6 @@
 import type { PetLocationData } from '@octane/renderer';
 import { CreateLinkEvent } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Select } from '../../../../common/Select';

@@ -1,7 +1,7 @@
 import {
     AddLinkEventTracker,
     CustomPrefixPurchaseFailedEvent,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     PurchaseCatalogPrefixComposer,
     PurchaseNickIconComposer,
     PurchasePrefixComposer,
@@ -12,12 +12,12 @@ import {
     SetDisplayOrderComposer,
     UserNickIconsEvent
 } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import {
     getPrefixEffectStyle,
     getPrefixFontStyle,
-    INickIconItem,
-    IPrefixItem,
+    type INickIconItem,
+    type IPrefixItem,
     localizeWithFallback,
     PRESET_PREFIX_EFFECTS,
     PRESET_PREFIX_FONTS,
@@ -102,7 +102,7 @@ const actionLabel = (owned: boolean, active: boolean) => {
     return active ? localizeWithFallback('octane.customize.deactivate', 'Deactivate') : localizeWithFallback('octane.customize.activate', 'Activate');
 };
 
-export const CustomizeNickIconView: FC<{}> = () => {
+export const CustomizeNickIconView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [activeTab, setActiveTab] = useState<CustomizeTab>('icons');

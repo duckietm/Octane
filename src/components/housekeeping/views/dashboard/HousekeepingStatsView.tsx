@@ -1,13 +1,13 @@
-import { FC, ReactNode, useEffect, useState } from 'react';
+import { type FC, type ReactNode, useEffect, useState } from 'react';
 import { FaBan, FaDoorOpen } from 'react-icons/fa';
 import {
     HOUSEKEEPING_DAY,
     HOUSEKEEPING_HOUR,
     HOUSEKEEPING_STATS_LIST,
     HousekeepingApi,
-    HousekeepingStatPoint,
+    type HousekeepingStatPoint,
     housekeepingFailureKey,
-    IHousekeepingList,
+    type IHousekeepingList,
     LocalizeText,
     readHousekeepingStatSeries
 } from '../../../../api';

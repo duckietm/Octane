@@ -1,5 +1,5 @@
 import { CreateLinkEvent, GetRoomEngine, PetRespectComposer, PetType, RoomObjectCategory, RoomObjectOperationType } from '@octane/renderer';
-import { FC, ReactNode, useCallback, useEffect, useState } from 'react';
+import { type FC, type ReactNode, useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { FaArrowsAlt, FaBoxOpen, FaCookieBite, FaGraduationCap, FaPaw, FaRecycle, FaShoppingBasket, FaSyncAlt } from 'react-icons/fa';
 import { ConvertSeconds, confirmCompostPlant, GetConfigurationRecord, IsAnyRoomController, LocalizeText, SendMessageComposer } from '../../../../../api';

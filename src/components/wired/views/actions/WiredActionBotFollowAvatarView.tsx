@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -11,7 +11,7 @@ import { WiredActionBaseView } from './WiredActionBaseView';
 
 const normalizeBotSource = (value: number, hasBotName = false) => (BOT_SOURCES.some((option) => option.value === value) ? value : hasBotName ? 100 : 0);
 
-export const WiredActionBotFollowAvatarView: FC<{}> = (props) => {
+export const WiredActionBotFollowAvatarView: FC = () => {
     const [botName, setBotName] = useState('');
     const [followMode, setFollowMode] = useState(1);
     const {

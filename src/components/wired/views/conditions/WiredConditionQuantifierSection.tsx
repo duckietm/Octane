@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { hasWiredQuantifier, LocalizeText, resolveWiredQuantifier, WIRED_QUANTIFIER_ALL, WIRED_QUANTIFIER_ANY, wiredQuantifierLabelKey } from '../../../../api';
 import { Text } from '../../../../common';
 import { Radio } from '../../../../common/Radio';

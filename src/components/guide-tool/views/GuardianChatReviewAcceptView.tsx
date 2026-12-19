@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { guardianText } from '../../../api';
 import acceptIcon from '../../../assets/images/guide-tool/chat-review/accept-icon.png';
 import perpetratorImage from '../../../assets/images/guide-tool/chat-review/perpetrator.png';

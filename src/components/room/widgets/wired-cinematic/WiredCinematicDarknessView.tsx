@@ -1,7 +1,7 @@
 import { GetRoomEngine } from '@octane/renderer';
-import { FC, useEffect, useRef } from 'react';
+import { type FC, useEffect, useRef } from 'react';
 import { GetRoomObjectBounds } from '../../../../api';
-import { cinematicDarknessFrame, cinematicDarknessInnerRatio, cinematicDarknessRadiusPx, ICinematicDarkness } from '../../../../api/wired/WiredCinematic';
+import { cinematicDarknessFrame, cinematicDarknessInnerRatio, cinematicDarknessRadiusPx, type ICinematicDarkness } from '../../../../api/wired/WiredCinematic';
 import { useWiredCinematicStore } from '../../../../hooks/wired/wiredCinematicStore';
 
 const ROOM_CANVAS_ID = 1;

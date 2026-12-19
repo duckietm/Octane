@@ -1,5 +1,5 @@
-import { FC, useLayoutEffect, useRef, useState } from 'react';
-import { NativeText, NativeTextProps } from './NativeText';
+import { type FC, useLayoutEffect, useRef, useState } from 'react';
+import { NativeText, type NativeTextProps } from './NativeText';
 
 /** `rgb(r, g, b)` / `rgba(r, g, b, a)` as 0xRRGGBB; anything else (a transparent colour, an empty jsdom value) is null. */
 export const parseCssTextColor = (value: string): number | null => {

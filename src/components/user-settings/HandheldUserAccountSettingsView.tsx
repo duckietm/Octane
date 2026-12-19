@@ -1,4 +1,4 @@
-import { FC, KeyboardEvent, ReactNode } from 'react';
+import type { FC, KeyboardEvent, ReactNode } from 'react';
 import { FaCheckCircle, FaEnvelope, FaExclamationTriangle, FaEye, FaEyeSlash, FaIdBadge, FaInfoCircle, FaKey, FaShieldAlt } from 'react-icons/fa';
 import { localizeWithFallback } from '../../api';
 import { LayoutAvatarImageView } from '../../common';

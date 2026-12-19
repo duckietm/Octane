@@ -7,7 +7,7 @@ vi.mock('../../../api', () => ({
 }));
 
 import { WiredVariablePicker } from './WiredVariablePicker';
-import { buildWiredVariablePickerEntries, IWiredVariablePickerEntry } from './WiredVariablePickerData';
+import { buildWiredVariablePickerEntries, type IWiredVariablePickerEntry } from './WiredVariablePickerData';
 import { clearWiredVariablePickerHistory, finalizeWiredVariablePickers } from './WiredVariablePickerHistory';
 
 const variable = (itemId: number, name: string, variableType = 0, hasValue = true) => ({

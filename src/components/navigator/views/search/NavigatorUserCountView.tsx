@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { getNavigatorUserCountColor } from '../../../../api';
 import userCountIcon from '../../../../assets/images/navigator/air/icon-usercount.png';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

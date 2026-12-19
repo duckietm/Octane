@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { FC, useRef } from 'react';
+import { type FC, useRef } from 'react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { loginWindowStorageKey, useDraggableLoginWindow } from './useDraggableLoginWindow';
 

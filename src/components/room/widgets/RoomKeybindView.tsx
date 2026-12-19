@@ -1,5 +1,5 @@
 import { PressKeybindComposer } from '@octane/renderer';
-import { FC, useEffect } from 'react';
+import { type FC, useEffect } from 'react';
 import { SendMessageComposer } from '../../../api';
 import { isTextEntryTarget } from '../../../hooks/rooms/useRoomKeyboardMovement';
 
@@ -18,7 +18,7 @@ import { isTextEntryTarget } from '../../../hooks/rooms/useRoomKeyboardMovement'
  * chat once it focuses. Best paired with non-printable keys; if you want a printable key, consider
  * gating on a modifier (Ctrl/Alt) here after testing. See docs/plans/press-keybind-implementation-plan.md.
  */
-export const RoomKeybindView: FC<{}> = () => {
+export const RoomKeybindView: FC = () => {
     useEffect(() => {
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.repeat) return;

@@ -1,5 +1,5 @@
-import { FC, useMemo } from 'react';
-import { Flex, FlexProps } from '../../../../common';
+import { type FC, useMemo } from 'react';
+import { Flex, type FlexProps } from '../../../../common';
 import { useHandheldDrawer } from '../../../../common/handheld/HandheldInfoDrawer';
 
 export const ContextMenuHeaderView: FC<FlexProps> = (props) => {

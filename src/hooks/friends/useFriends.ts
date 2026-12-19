@@ -7,7 +7,7 @@ import {
     FriendListFragmentEvent,
     FriendListUpdateComposer,
     FriendListUpdateEvent,
-    FriendParser,
+    type FriendParser,
     FriendRequestsEvent,
     GetFriendRequestsComposer,
     MessageErrorEvent,

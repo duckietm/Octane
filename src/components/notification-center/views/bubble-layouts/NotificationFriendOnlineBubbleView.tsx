@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { FC, useEffect, useLayoutEffect, useRef } from 'react';
-import { NotificationBubbleItem, OpenMessengerChat } from '../../../../api';
+import { type FC, useEffect, useLayoutEffect, useRef } from 'react';
+import { type NotificationBubbleItem, OpenMessengerChat } from '../../../../api';
 import friendOnlineCircle from '../../../../assets/images/notifications/friendonline/friendonline_circle.png';
 import friendOnlineCircleInner from '../../../../assets/images/notifications/friendonline/friendonline_circle_inner.png';
 import friendOnlineLeft from '../../../../assets/images/notifications/friendonline/friendonline_left.png';

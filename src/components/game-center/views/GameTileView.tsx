@@ -1,5 +1,5 @@
-import { GameConfigurationData, JoinQueueMessageComposer, PurchaseSnowWarGameTokensOfferComposer, SnowWarGameTokenOffer } from '@octane/renderer';
-import { CSSProperties, FC, useEffect, useRef, useState } from 'react';
+import { type GameConfigurationData, JoinQueueMessageComposer, PurchaseSnowWarGameTokensOfferComposer, type SnowWarGameTokenOffer } from '@octane/renderer';
+import { type CSSProperties, type FC, useEffect, useRef, useState } from 'react';
 import {
     applySnowWarPlural,
     ColorUtils,
