@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Capture handlers registered by useMessageEvent / useOctaneEvent so we can fire fake events.
 const messageHandlers = new Map<unknown, (event: unknown) => void>();
@@ -52,6 +52,11 @@ const findByExactText = (text: string): Element | undefined => {
 };
 
 describe('FloorplanEditorView container', () => {
+    // Load the editor once up front, so the first open is not also waiting for its module.
+    beforeAll(async () => {
+        await import('./FloorplanEditorPanel');
+    });
+
     beforeEach(() => {
         messageHandlers.clear();
         octaneHandlers.clear();
@@ -64,10 +69,7 @@ describe('FloorplanEditorView container', () => {
 
     // The editor itself sits behind a Suspense boundary: its module is fetched on the first open,
     // which is a real import and not a microtask, so the window has to be waited for.
-    // The first open transforms and loads the editor's whole view tree, which takes longer than the
-    // one second waitFor allows by default.
-    const waitForPanel = () =>
-        waitFor(() => expect(document.getElementById('draggable-windows-container')?.childElementCount ?? 0).toBeGreaterThan(0), { timeout: 15000 });
+    const waitForPanel = () => waitFor(() => expect(document.getElementById('draggable-windows-container')?.childElementCount ?? 0).toBeGreaterThan(0));
 
     const openEditor = async () => {
         render(<FloorplanEditorView />);
