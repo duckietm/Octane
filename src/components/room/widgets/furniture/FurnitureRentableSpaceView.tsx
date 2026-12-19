@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { formatQuestWaitTime, localizeWithFallback } from '../../../../api';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { RENTABLE_SPACE_ERROR_TEXTS, useFurnitureRentableSpaceWidget } from '../../../../hooks';
@@ -15,7 +15,7 @@ const errorText = (code: number) => {
 };
 
 /** AIR rentablespace_xml: one 256px frame holding the rent view, the rented view or the error view. */
-export const FurnitureRentableSpaceView: FC<{}> = () => {
+export const FurnitureRentableSpaceView: FC = () => {
     const {
         isOpen = false,
         status = null,

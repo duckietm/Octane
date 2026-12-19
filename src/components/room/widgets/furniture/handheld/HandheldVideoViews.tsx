@@ -1,4 +1,4 @@
-import { FC, KeyboardEvent, ReactNode } from 'react';
+import type { FC, KeyboardEvent, ReactNode } from 'react';
 import { FaStepBackward, FaStepForward } from 'react-icons/fa';
 import { LocalizeText, localizeWithFallback } from '../../../../../api';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';

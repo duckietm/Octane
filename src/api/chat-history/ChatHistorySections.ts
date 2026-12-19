@@ -1,5 +1,5 @@
 import { ChatEntryType } from './ChatEntryType';
-import { IChatEntry } from './IChatEntry';
+import type { IChatEntry } from './IChatEntry';
 
 export interface ChatHistorySectionRow {
     entry: IChatEntry;

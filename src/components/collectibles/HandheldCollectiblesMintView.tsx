@@ -1,5 +1,5 @@
-import { CollectibleMintableData, CollectibleMintTokenOfferData } from '@octane/renderer';
-import { CSSProperties, FC, useState } from 'react';
+import type { CollectibleMintableData, CollectibleMintTokenOfferData } from '@octane/renderer';
+import { type CSSProperties, type FC, useState } from 'react';
 import { FriendlyTime, localizeWithFallback, ProductTypeEnum } from '../../api';
 import lockClosed from '../../assets/images/collectibles/collectables_lock_closed.png';
 import lockOpen from '../../assets/images/collectibles/collectables_lock_open.png';

@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { LocalizeText } from '../../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';

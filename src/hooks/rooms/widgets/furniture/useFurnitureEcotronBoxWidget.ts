@@ -1,7 +1,7 @@
 import {
     GetRoomEngine,
     GetSessionDataManager,
-    IFurnitureData,
+    type IFurnitureData,
     RoomEngineTriggerWidgetEvent,
     RoomObjectVariable,
     RoomSessionPresentEvent

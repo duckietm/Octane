@@ -1,5 +1,5 @@
-import { IWiredLeaderboardDescriptor, IWiredLeaderboardRow } from '@octane/renderer';
-import { ILeaderboardConfig, LEADERBOARD_CHUNK_SIZE, LEADERBOARD_MAX_CHOICES } from '../../api/wired/WiredLeaderboard';
+import type { IWiredLeaderboardDescriptor, IWiredLeaderboardRow } from '@octane/renderer';
+import { type ILeaderboardConfig, LEADERBOARD_CHUNK_SIZE, LEADERBOARD_MAX_CHOICES } from '../../api/wired/WiredLeaderboard';
 import { createOctaneStore } from '../../state/createOctaneStore';
 
 /** What this player looks at on one panel: the variable, the page and the rows received for it. */

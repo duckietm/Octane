@@ -1,4 +1,4 @@
-import { CSSProperties, FC, ReactNode } from 'react';
+import type { CSSProperties, FC, ReactNode } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../common/Radio';

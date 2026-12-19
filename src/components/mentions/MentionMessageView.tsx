@@ -1,4 +1,4 @@
-import { FC, Fragment } from 'react';
+import { type FC, Fragment } from 'react';
 import { segmentMentionText } from '../../api/mentions/mentionSegments';
 import { GetServerMentionAliases } from '../../api/settings/HotelSettings';
 

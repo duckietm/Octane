@@ -50,6 +50,7 @@ export const utf8Length = (text: string): number => new TextEncoder().encode(tex
 export const normalizeLinkKey = (key: string): string =>
     (key ?? '')
         .replace(/_/g, ' ')
+        // biome-ignore lint/suspicious/noControlCharactersInRegex: the dataframe pads its fields with control characters.
         .replace(/^[\x00- ]+|[\x00- ]+$/g, '')
         .replace(/ /g, '_')
         .toLowerCase();

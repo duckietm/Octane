@@ -1,5 +1,5 @@
-import { IFurnitureData, RoomObjectCategory } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type IFurnitureData, RoomObjectCategory } from '@octane/renderer';
+import { type FC, useEffect, useState } from 'react';
 import { FurniCategory, GetFurnitureDataForRoomObject, LocalizeText } from '../../../../../api';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../../api/handheld/handheldWindowFit';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../../common';

@@ -1,4 +1,4 @@
-import { GetCommunication, IMessageEvent, MessageEvent } from '@octane/renderer';
+import { GetCommunication, type IMessageEvent, type MessageEvent } from '@octane/renderer';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 /**
@@ -43,7 +43,7 @@ export const useMessageEventReducer = <S, T extends IMessageEvent>(
         const communication = GetCommunication();
 
         const registered = types.map((t) => {
-            //@ts-ignore
+            //@ts-expect-error
             const event = new t(handler);
 
             communication.registerMessageEvent(event);

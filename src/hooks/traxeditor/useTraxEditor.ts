@@ -1,6 +1,6 @@
 import {
     GetTraxEditorSongsComposer,
-    ITraxEditorSong,
+    type ITraxEditorSong,
     TraxEditorBuySongComposer,
     TraxEditorDeleteSongComposer,
     TraxEditorErrorEvent,

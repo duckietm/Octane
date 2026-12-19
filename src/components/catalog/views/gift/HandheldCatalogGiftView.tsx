@@ -1,4 +1,4 @@
-import { ChangeEvent, CSSProperties, FC, ReactNode, RefObject } from 'react';
+import type { ChangeEvent, CSSProperties, FC, ReactNode, RefObject } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import giftSmallCoinImage from '../../../../assets/images/catalog/air/gift/small-coin.png';
 import { BaseButton } from '../../../../common/BaseButton';

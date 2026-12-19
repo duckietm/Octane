@@ -1,4 +1,4 @@
-import { GetSessionDataManager, IRoomObject, RoomObjectVariable } from '@octane/renderer';
+import { GetSessionDataManager, type IRoomObject, RoomObjectVariable } from '@octane/renderer';
 
 export function IsOwnerOfFurniture(roomObject: IRoomObject): boolean {
     if (!roomObject || !roomObject.model) return false;

@@ -1,7 +1,14 @@
 import { GetSessionDataManager } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { FaPlus, FaStickyNote, FaTrash } from 'react-icons/fa';
-import { formatHousekeepingDateTime, HousekeepingApi, housekeepingFailureKey, IHousekeepingList, IHousekeepingUser, LocalizeText } from '../../../../api';
+import {
+    formatHousekeepingDateTime,
+    HousekeepingApi,
+    housekeepingFailureKey,
+    type IHousekeepingList,
+    type IHousekeepingUser,
+    LocalizeText
+} from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../../common/Tooltip';

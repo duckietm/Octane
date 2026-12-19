@@ -1,6 +1,6 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { FaVolumeUp } from 'react-icons/fa';
-import { localizeWithFallback, NotificationBubbleItem, SanitizeHtml } from '../../../../api';
+import { localizeWithFallback, type NotificationBubbleItem, SanitizeHtml } from '../../../../api';
 import { Flex, LayoutNotificationBubbleView, Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 

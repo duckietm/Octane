@@ -1,4 +1,4 @@
-import { CSSProperties, FC, MouseEvent, PropsWithChildren, useRef } from 'react';
+import { type CSSProperties, type FC, type MouseEvent, type PropsWithChildren, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useHandheldFrameFit } from '../hooks/handheld/useHandheldFrameFit';
 import { useHandheldStore } from '../state/handheldStore';

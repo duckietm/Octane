@@ -5,7 +5,7 @@ import {
     FurnitureWallUpdateEvent,
     GetRoomEngine,
     GetSessionDataManager,
-    IRoomSession,
+    type IRoomSession,
     RoomControllerLevel,
     RoomObjectCategory,
     RoomObjectType,

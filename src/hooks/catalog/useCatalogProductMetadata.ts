@@ -1,4 +1,4 @@
-import { CatalogProductMetadataComposer, CatalogProductMetadataEntry, CatalogProductMetadataEvent } from '@octane/renderer';
+import { CatalogProductMetadataComposer, type CatalogProductMetadataEntry, CatalogProductMetadataEvent } from '@octane/renderer';
 import { useEffect, useRef, useState } from 'react';
 import { SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';

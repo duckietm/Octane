@@ -1,5 +1,5 @@
 import { Select as BaseSelect } from '@base-ui/react/select';
-import { Children, CSSProperties, FC, Fragment, isValidElement, ReactElement, ReactNode, useState } from 'react';
+import { Children, type CSSProperties, type FC, Fragment, isValidElement, type ReactElement, type ReactNode, useState } from 'react';
 import { nativeTextChildren } from './native-text/nativeTextChildren';
 import { isNativeTextEnabled } from './native-text/nativeTextEnabled';
 

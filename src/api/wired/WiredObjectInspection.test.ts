@@ -8,7 +8,7 @@ import {
     WIRED_INSPECTION_OBJECT_TYPE_FURNI,
     WIRED_INSPECTION_OBJECT_TYPE_GLOBAL,
     WIRED_INSPECTION_OBJECT_TYPE_USER,
-    WiredObjectInspectionData
+    type WiredObjectInspectionData
 } from './WiredObjectInspection';
 
 const furniData = (objectId: number, values: Record<string, number> = {}, configuredInWireds: number[] = []): WiredObjectInspectionData => ({

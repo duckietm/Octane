@@ -1,4 +1,4 @@
-import { FC, useLayoutEffect, useRef, useState } from 'react';
+import { type FC, useLayoutEffect, useRef, useState } from 'react';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import { localizeWithFallback } from '../../../api/utils/localizeWithFallback';
 import { DraggableWindow } from '../../../common/draggable-window';
@@ -59,7 +59,7 @@ export const NativeWindowAlert: FC<{ title: string; message: string; onClose: ()
     );
 };
 
-export const NativeAlertView: FC<{}> = () => {
+export const NativeAlertView: FC = () => {
     const alerts = useModAlertStore((state) => state.alerts);
     const close = useModAlertStore((state) => state.close);
     const isHandheld = useIsHandheld();

@@ -1,12 +1,12 @@
 import { onSessionReset } from '../../api/octane/session/SessionLifecycle';
 import {
     applyCinematicOperations,
-    CinematicSpeakerCheck,
+    type CinematicSpeakerCheck,
     cinematicDarknessFrame,
     cinematicObjectRemoved,
-    ICinematicApplyResult,
-    ICinematicOperation,
-    ICinematicState,
+    type ICinematicApplyResult,
+    type ICinematicOperation,
+    type ICinematicState,
     INITIAL_CINEMATIC_STATE,
     isCinematicChatHidden,
     isCinematicRoomSpeechHidden,

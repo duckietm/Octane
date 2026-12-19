@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import {
     localizeWithFallback,
     WIRED_USER_ACTION_DANCE,
@@ -6,7 +6,7 @@ import {
     WIRED_USER_ACTION_SIGN,
     WIRED_USER_ACTION_SIGNS,
     WIRED_USER_ACTIONS,
-    WiredUserActionChoice
+    type WiredUserActionChoice
 } from '../../../api';
 import { Text } from '../../../common';
 import { Checkbox } from '../../../common/Checkbox';

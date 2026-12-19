@@ -1,5 +1,5 @@
 import { Collapsible } from '@base-ui/react/collapsible';
-import { FC, PropsWithChildren, useEffect, useMemo, useState } from 'react';
+import { type FC, type PropsWithChildren, useEffect, useMemo, useState } from 'react';
 import { FaChevronDown, FaChevronUp } from 'react-icons/fa';
 import {
     clampProjectileParam,
@@ -48,7 +48,7 @@ import { Radio } from '../../../../common/Radio';
 import { Select } from '../../../../common/Select';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { WiredFurniSelectorView } from '../WiredFurniSelectorView';
-import { sortWiredSourceOptions, USER_SOURCES, useAvailableUserSources, WiredSourceOption } from '../WiredSourcesSelector';
+import { sortWiredSourceOptions, USER_SOURCES, useAvailableUserSources, type WiredSourceOption } from '../WiredSourcesSelector';
 import { readWiredVariableToken, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
 import { WiredVariablePicker } from '../WiredVariablePicker';
 import {
@@ -56,7 +56,7 @@ import {
     createFallbackVariableEntry,
     flattenWiredVariablePickerEntries,
     normalizeVariableTokenFromWire,
-    WiredVariablePickerTarget
+    type WiredVariablePickerTarget
 } from '../WiredVariablePickerData';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
 import { WiredProjectileDirectionGrid } from './WiredProjectileDirectionGrid';
@@ -299,7 +299,7 @@ const ValueOrVariable: FC<ValueOrVariableProps> = (props) => {
     );
 };
 
-export const WiredExtraProjectileView: FC<{}> = () => {
+export const WiredExtraProjectileView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

@@ -12,7 +12,7 @@ vi.mock('../../../api', async (importOriginal) => ({
     SendMessageComposer: (composer: unknown) => mocks.sent.push(composer)
 }));
 
-import { IPurse } from '../../../api';
+import type { IPurse } from '../../../api';
 import { ClubPromoView, isClubPromoVisible } from './ClubPromoView';
 
 const purse = (patch: Partial<IPurse> = {}) => ({ isExpiring: true, clubLevel: 1, minutesUntilExpiration: 5000, ...patch }) as IPurse;

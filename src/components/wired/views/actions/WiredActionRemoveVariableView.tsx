@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import contextVariableIcon from '../../../../assets/images/wired/var/icon_source_context_clean.png';
@@ -57,7 +57,7 @@ const getTargetValue = (value: VariableTargetType) => {
     }
 };
 
-export const WiredActionRemoveVariableView: FC<{}> = () => {
+export const WiredActionRemoveVariableView: FC = () => {
     const {
         trigger = null,
         furniIds = [],

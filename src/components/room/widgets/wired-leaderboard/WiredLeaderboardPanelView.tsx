@@ -1,5 +1,5 @@
-import { IWiredLeaderboardChoice, IWiredLeaderboardColumn, IWiredLeaderboardRow } from '@octane/renderer';
-import { FC, MouseEvent as ReactMouseEvent, useEffect, useRef, useState } from 'react';
+import type { IWiredLeaderboardChoice, IWiredLeaderboardColumn, IWiredLeaderboardRow } from '@octane/renderer';
+import { type FC, type MouseEvent as ReactMouseEvent, useEffect, useRef, useState } from 'react';
 import { AddAnimationTickerCallback, GetRoomTileScreenLocation, GetUserProfile, localizeWithFallback } from '../../../../api';
 import {
     formatLeaderboardTime,

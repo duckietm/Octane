@@ -1,11 +1,11 @@
-import { CatalogPageMessageOfferData, SelectClubGiftComposer } from '@octane/renderer';
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type CatalogPageMessageOfferData, SelectClubGiftComposer } from '@octane/renderer';
+import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../../../../api';
 import { NativeTextTree } from '../../../../../../common/native-text/NativeTextTree';
 import { useClubGifts, usePurse } from '../../../../../../hooks';
-import { CatalogLayoutProps } from '../CatalogLayout.types';
+import type { CatalogLayoutProps } from '../CatalogLayout.types';
 import { ClubGiftConfirmView } from './ClubGiftConfirmView';
-import { ClubGiftText, getGiftRequirementText, getPastClubDaysText } from './clubGifts.helpers';
+import { type ClubGiftText, getGiftRequirementText, getPastClubDaysText } from './clubGifts.helpers';
 import { VipGiftItem } from './VipGiftItemView';
 
 /** How long a gift pick waits for the server's fresh gift info before another pick is allowed. */

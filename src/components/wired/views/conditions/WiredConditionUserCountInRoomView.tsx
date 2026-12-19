@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Slider, Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -6,7 +6,7 @@ import { useWired } from '../../../../hooks';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 
-export const WiredConditionUserCountInRoomView: FC<{}> = (props) => {
+export const WiredConditionUserCountInRoomView: FC = () => {
     const [min, setMin] = useState(1);
     const [max, setMax] = useState(0);
     // Official layout: [min, max], the users in the official source slot.

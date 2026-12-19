@@ -1,4 +1,4 @@
-import { GetRoomEngine, GetSessionDataManager, RoomEngineObjectEvent, RoomObjectVariable } from '@octane/renderer';
+import { GetRoomEngine, GetSessionDataManager, type RoomEngineObjectEvent, RoomObjectVariable } from '@octane/renderer';
 import { IsAnyRoomController } from '../session/HasSessionPermission';
 
 export function IsFurnitureSelectionDisabled(event: RoomEngineObjectEvent): boolean {

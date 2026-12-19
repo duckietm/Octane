@@ -1,5 +1,5 @@
-import { FC, useState } from 'react';
-import { GetUserProfile, GroupInvitationText, MessengerFriend } from '../../../../api';
+import { type FC, useState } from 'react';
+import { GetUserProfile, GroupInvitationText, type MessengerFriend } from '../../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import {
     Button,
@@ -16,7 +16,7 @@ import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useFriends, useGroupInvitationActions } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
-import { FriendInviteState, FriendInviteStateValue, friendInviteKey, useGroupInvitationsStore } from '../../../../state/groupInvitationsStore';
+import { FriendInviteState, type FriendInviteStateValue, friendInviteKey, useGroupInvitationsStore } from '../../../../state/groupInvitationsStore';
 import { HandheldGroupInviteFriendsView } from './HandheldGroupInviteFriendsView';
 
 /** Rows per page of AIR's invite-friends window. */

@@ -1,5 +1,5 @@
 import { CreateLinkEvent } from '@octane/renderer';
-import { FC, ReactNode, useState } from 'react';
+import { type FC, type ReactNode, useState } from 'react';
 import { GetConfigurationValue, localizeWithFallback } from '../../../api';
 import { isPromoArticleButtonVisible, PROMO_LINK_INTERNAL, PROMO_LINK_URL, wrapPromoArticleIndex } from '../../../api/hotel-view/LandingViewWidgets';
 import { BaseButton } from '../../../common/BaseButton';

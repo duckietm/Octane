@@ -1,14 +1,14 @@
 import { MessengerMessageType } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import {
     FriendlyTime,
     GetGroupChatData,
     LocalizeText,
     localizeWithFallback,
     MessengerGroupType,
-    MessengerThread,
+    type MessengerThread,
     MessengerThreadChat,
-    MessengerThreadChatGroup,
+    type MessengerThreadChatGroup,
     useHabbiconCatalog
 } from '../../../../../api';
 import MessengerCautionIcon from '../../../../../assets/images/friends/messenger_caution.png';

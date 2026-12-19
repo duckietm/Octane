@@ -1,6 +1,6 @@
 import { OctaneLogger } from '@octane/renderer';
-import { FC, ReactNode } from 'react';
-import { ErrorBoundary, FallbackProps } from 'react-error-boundary';
+import type { FC, ReactNode } from 'react';
+import { ErrorBoundary, type FallbackProps } from 'react-error-boundary';
 
 interface WidgetErrorBoundaryProps {
     name?: string;

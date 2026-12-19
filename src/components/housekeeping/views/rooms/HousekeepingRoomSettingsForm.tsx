@@ -1,4 +1,4 @@
-import { FC, useMemo, useState } from 'react';
+import { type FC, useMemo, useState } from 'react';
 import { FaSave, FaSlidersH, FaUndo } from 'react-icons/fa';
 import {
     HK_ROOM_DESCRIPTION_MAX,
@@ -6,8 +6,8 @@ import {
     HK_ROOM_MIN_USERS,
     HK_ROOM_NAME_MAX,
     HousekeepingErrorKey,
-    IHousekeepingRoom,
-    IHousekeepingRoomSettingsInput,
+    type IHousekeepingRoom,
+    type IHousekeepingRoomSettingsInput,
     LocalizeText,
     parseRoomTags,
     validateRoomSettings

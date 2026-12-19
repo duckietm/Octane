@@ -1,7 +1,7 @@
-import { FC, useMemo } from 'react';
+import { type FC, useMemo } from 'react';
 import { Base } from '../Base';
 import { BaseButton } from '../BaseButton';
-import { Column, ColumnProps } from '../Column';
+import { Column, type ColumnProps } from '../Column';
 import { LayoutItemCountView } from './LayoutItemCountView';
 import { LayoutLimitedEditionStyledNumberView } from './limited-edition';
 

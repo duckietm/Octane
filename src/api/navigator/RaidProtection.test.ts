@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-    IRaidProtectionEditable,
+    type IRaidProtectionEditable,
     isValidRaidProtectionSettings,
     parseRaidProtectionLinkRoomId,
     raidProtectionNeedsConfirmation,

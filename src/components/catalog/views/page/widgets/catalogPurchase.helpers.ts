@@ -1,4 +1,4 @@
-import { IPurchasableOffer } from '../../../../../api';
+import type { IPurchasableOffer } from '../../../../../api';
 
 /**
  * Whether the offer can be bought: any offer the server has resolved. A search result that is still being looked

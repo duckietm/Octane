@@ -1,5 +1,5 @@
-import { FC } from 'react';
-import { HousekeepingTabId, LocalizeText } from '../../api';
+import type { FC } from 'react';
+import { type HousekeepingTabId, LocalizeText } from '../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, WidgetErrorBoundary } from '../../common';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
@@ -8,7 +8,7 @@ import { HandheldHousekeepingView } from './HandheldHousekeepingView';
 import { HousekeepingDangerConfirmView } from './HousekeepingDangerConfirmView';
 import { HousekeepingPasswordReveal } from './HousekeepingPasswordReveal';
 import { HousekeepingStatusBanner } from './HousekeepingStatusBanner';
-import { HousekeepingNavGroup, HousekeepingSidebar } from './views/shell/HousekeepingSidebar';
+import { type HousekeepingNavGroup, HousekeepingSidebar } from './views/shell/HousekeepingSidebar';
 import { HousekeepingTabContent } from './views/shell/HousekeepingTabContent';
 
 export interface HousekeepingPanelProps {

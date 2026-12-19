@@ -2,7 +2,7 @@ import { GetConfiguration, GetSessionDataManager } from '@octane/renderer';
 import { getAccessToken } from '../auth';
 import { localizeWithFallback } from '../utils/localizeWithFallback';
 import { GetUserProfile } from './GetUserProfile';
-import { ProfileImageKind } from './profileImageCrop';
+import type { ProfileImageKind } from './profileImageCrop';
 
 const interpolate = (value: string): string => {
     try {

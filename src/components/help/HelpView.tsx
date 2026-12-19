@@ -1,5 +1,5 @@
-import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { AddLinkEventTracker, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
+import { type FC, useEffect, useState } from 'react';
 import { getHelpReportProgress, LocalizeText, ReportState, ReportType } from '../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { Column, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
@@ -20,7 +20,7 @@ import { SelectReportedChatsView } from './views/SelectReportedChatsView';
 import { SelectReportedUserView } from './views/SelectReportedUserView';
 import { SelectTopicView } from './views/SelectTopicView';
 
-export const HelpView: FC<{}> = (props) => {
+export const HelpView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const { activeReport = null, setActiveReport = null, report = null } = useHelp('activeReport', 'setActiveReport', 'report');
     const isHandheld = useIsHandheld();

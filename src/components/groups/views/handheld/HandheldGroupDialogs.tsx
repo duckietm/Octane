@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { LocalizeText } from '../../../../api';
 import welcomeImage from '../../../../assets/images/groups/native/group_welcome_info.png';
 import vipIcon from '../../../../assets/images/groups/native/icon-vip-square.png';

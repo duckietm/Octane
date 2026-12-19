@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { IRaidProtectionSettings } from '../../api/navigator/RaidProtection';
+import type { IRaidProtectionSettings } from '../../api/navigator/RaidProtection';
 import { useRaidProtectionStore } from './raidProtectionStore';
 
 const settings = (roomId: number, patch: Partial<IRaidProtectionSettings> = {}): IRaidProtectionSettings => ({

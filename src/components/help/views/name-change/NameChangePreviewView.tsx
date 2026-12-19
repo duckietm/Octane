@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { LayoutAvatarImageView } from '../../../../common/layout/LayoutAvatarImageView';
 import { useUserDataSnapshot } from '../../../../hooks/session/useSessionSnapshots';

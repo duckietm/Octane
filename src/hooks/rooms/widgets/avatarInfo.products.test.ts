@@ -5,8 +5,8 @@ import {
     collectUseProductBubbles,
     isInventoryPetProduct,
     isUseProductFromInventory,
-    UseProductCandidate,
-    UseProductUnit,
+    type UseProductCandidate,
+    type UseProductUnit,
     useProductRequestId
 } from './avatarInfo.products';
 

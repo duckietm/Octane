@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
@@ -107,7 +107,7 @@ const groupByRoom = (shared: IReferenceSharedVariable[]): IReferenceRoom[] => {
  * Ints `[readOnly]`, string the name, variable ids `[shared variable]`. The name follows the chosen variable while it was
  * empty or still the previous variable's name.
  */
-export const WiredExtraVariableReferenceView: FC<{}> = () => {
+export const WiredExtraVariableReferenceView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

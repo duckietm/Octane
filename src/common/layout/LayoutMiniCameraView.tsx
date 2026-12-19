@@ -1,5 +1,5 @@
-import { GetRoomEngine, OctaneRectangle, OctaneTexture } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { GetRoomEngine, type OctaneRectangle, type OctaneTexture } from '@octane/renderer';
+import { type FC, useEffect, useRef, useState } from 'react';
 import { blitRoomCanvasToViewfinder, getViewfinderRoomFrame, LocalizeText, PlaySound, SoundNames } from '../../api';
 import { BaseButton } from '../BaseButton';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../card';

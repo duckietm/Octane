@@ -1,4 +1,4 @@
-import { FC, ReactNode, useId } from 'react';
+import { type FC, type ReactNode, useId } from 'react';
 import { localizeWithFallback } from '../../api/utils/localizeWithFallback';
 import { BaseButton } from '../BaseButton';
 import { NativeTextTree } from '../native-text/NativeTextTree';

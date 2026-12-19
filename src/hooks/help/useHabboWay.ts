@@ -1,7 +1,7 @@
 import {
     AddLinkEventTracker,
     GetQuizQuestionsComposer,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     PostQuizAnswersComposer,
     QuizDataMessageEvent,
     QuizResultsMessageEvent,
@@ -14,7 +14,7 @@ import {
     getQuizAnswersToPost,
     getQuizAnswerTexts,
     HABBO_WAY_QUIZ_CODE,
-    IQuizState,
+    type IQuizState,
     LocalizeText,
     moveQuizQuestion,
     SAFETY_QUIZ_CODE,

@@ -1,4 +1,4 @@
-import { CSSProperties, FC, useEffect, useState } from 'react';
+import { type CSSProperties, type FC, useEffect, useState } from 'react';
 import { ColorUtils } from '../../../../api';
 import { DraggableWindow, DraggableWindowPosition } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
@@ -27,7 +27,7 @@ const getStickieColor = (color: string) => {
 
 const getStickieTypeName = (type: string) => STICKIE_TYPE_NAMES[STICKIE_TYPES.indexOf(type)];
 
-export const FurnitureStickieView: FC<{}> = (props) => {
+export const FurnitureStickieView: FC = () => {
     const {
         objectId = -1,
         color = '0',

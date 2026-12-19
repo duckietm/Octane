@@ -1,5 +1,5 @@
-import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, useCallback, useEffect, useState } from 'react';
+import { AddLinkEventTracker, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
+import { type FC, useCallback, useEffect, useState } from 'react';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardTabsItemView, OctaneCardTabsView, OctaneCardView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { useHasPermission } from '../../hooks';
@@ -17,7 +17,7 @@ import { HandheldFurniEditorView } from './views/HandheldFurniEditorView';
 const TAB_SEARCH = 0;
 const TAB_EDIT = 1;
 
-export const FurniEditorView: FC<{}> = () => {
+export const FurniEditorView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [activeTab, setActiveTab] = useState(TAB_SEARCH);
 

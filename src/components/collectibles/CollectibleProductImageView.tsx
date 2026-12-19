@@ -1,5 +1,5 @@
-import { CollectibleProductData } from '@octane/renderer';
-import { FC } from 'react';
+import type { CollectibleProductData } from '@octane/renderer';
+import type { FC } from 'react';
 import { ProductTypeEnum } from '../../api';
 import unknownIcon from '../../assets/images/collectibles/collectables_icon_curator_stamp_small.png';
 import unknownImage from '../../assets/images/collectibles/image_frank_dont_know.png';

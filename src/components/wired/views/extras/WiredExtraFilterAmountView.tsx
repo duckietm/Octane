@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
@@ -23,7 +23,7 @@ const clampValue = (value: number) => {
  * Official layout: [N, N from a variable, variable target], variable ids [N variable], no string; ours follow:
  * [random pick]. The variable is read on the triggering holder.
  */
-export const WiredExtraFilterAmountView: FC<{}> = () => {
+export const WiredExtraFilterAmountView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

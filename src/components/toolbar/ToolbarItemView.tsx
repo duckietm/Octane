@@ -1,5 +1,5 @@
 import { CreateLinkEvent } from '@octane/renderer';
-import { DetailedHTMLProps, HTMLAttributes, PropsWithChildren, Ref } from 'react';
+import type { DetailedHTMLProps, HTMLAttributes, PropsWithChildren, Ref } from 'react';
 import { classNames } from '../../layout';
 
 type ToolbarItemViewProps = PropsWithChildren<{

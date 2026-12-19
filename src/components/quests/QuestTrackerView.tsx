@@ -1,5 +1,5 @@
 import { CreateLinkEvent } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { getQuestDescription, getQuestImageUrl, getQuestName, getQuestProgressPercent, getQuestWaitSecondsLeft, localizeWithFallback } from '../../api';
 import { LayoutProgressBar } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
@@ -16,7 +16,7 @@ const NEXT_QUEST_TIMEOUT_MS = 600;
  * The quest tracker widget (192x132) the official client attaches to the toolbar while a quest is
  * accepted: quest name, image, description, progress bar and the "more info" link (in room only).
  */
-export const QuestTrackerView: FC<{}> = () => {
+export const QuestTrackerView: FC = () => {
     const {
         trackedQuest = null,
         completion = null,

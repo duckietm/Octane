@@ -1,5 +1,5 @@
 import { RoomObjectCategory } from '@octane/renderer';
-import { FC, useEffect } from 'react';
+import { type FC, useEffect } from 'react';
 import { localizeWithFallback, NotificationAlertType } from '../../../../api';
 import { WIRED_LINK_FALLBACKS } from '../../../../api/wired/WiredLink';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -13,7 +13,7 @@ import { WiredLinkView } from './WiredLinkView';
  * The WIRED Link windows (AIR WiredLinkController): listens for the link packets so the server can open the
  * window when the owner uses their Link, then shows the networks and, on "Manage", a network's connections.
  */
-export const WiredLinkWidgetView: FC<{}> = () => {
+export const WiredLinkWidgetView: FC = () => {
     useWiredLinkEvents();
 
     const isOpen = useWiredLinkStore((state) => state.isOpen);

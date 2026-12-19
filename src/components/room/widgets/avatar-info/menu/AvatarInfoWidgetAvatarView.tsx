@@ -11,7 +11,7 @@ import {
     SetRelationshipStatusComposer,
     TradingOpenComposer
 } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import {
     FaArrowLeft,
     FaBan,
@@ -41,7 +41,7 @@ import {
 } from 'react-icons/fa';
 import {
     AMBASSADOR_MUTE_MINUTES,
-    AvatarInfoUser,
+    type AvatarInfoUser,
     canReplenishRespect,
     DispatchUiEvent,
     GetConfigurationValue,

@@ -1,4 +1,4 @@
-import { CatalogPageMessageOfferData, ClubGiftData, ClubGiftInfoEvent, ClubGiftInfoParser, GetClubGiftInfo } from '@octane/renderer';
+import { type CatalogPageMessageOfferData, type ClubGiftData, ClubGiftInfoEvent, type ClubGiftInfoParser, GetClubGiftInfo } from '@octane/renderer';
 import { useEffect, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { SendMessageComposer } from '../../api';

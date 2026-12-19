@@ -2,8 +2,8 @@
 
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { DisplaySoundboardSound } from '../../hooks/soundboard/soundboardPresentation';
-import { SoundboardActivityView, SoundboardActivityViewProps } from './SoundboardActivityView';
+import type { DisplaySoundboardSound } from '../../hooks/soundboard/soundboardPresentation';
+import { SoundboardActivityView, type SoundboardActivityViewProps } from './SoundboardActivityView';
 
 vi.mock('../../api', () => ({
     LocalizeText: (key: string, _keys?: string[], values?: string[]) => (values?.length ? `${key} ${values.join(' ')}` : key)

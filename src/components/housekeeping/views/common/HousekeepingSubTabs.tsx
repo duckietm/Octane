@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { TabBar, TabBarTab } from '../../../../common/TabBar';
 
 export interface HousekeepingSubTab<T extends string> {

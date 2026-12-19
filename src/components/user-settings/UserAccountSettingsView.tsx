@@ -1,5 +1,5 @@
-import { AddLinkEventTracker, CreateLinkEvent, GetSessionDataManager, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, KeyboardEvent, useEffect, useMemo, useState } from 'react';
+import { AddLinkEventTracker, CreateLinkEvent, GetSessionDataManager, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
+import { type FC, type KeyboardEvent, useEffect, useMemo, useState } from 'react';
 import {
     FaArrowLeft,
     FaCheckCircle,
@@ -29,7 +29,7 @@ import { BaseButton } from '../../common/BaseButton';
 import { DraggableWindow } from '../../common/draggable-window';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
-import { HandheldAccountForm, HandheldUserAccountSettingsView } from './HandheldUserAccountSettingsView';
+import { type HandheldAccountForm, HandheldUserAccountSettingsView } from './HandheldUserAccountSettingsView';
 
 const MIN_PASSWORD_LENGTH = 8;
 const MAX_PASSWORD_LENGTH = 128;
@@ -62,7 +62,7 @@ const passwordStrength = (value: string): { score: number; labelKey: string; col
     return { score: 4, labelKey: 'usersettings.strength.strong', color: 'bg-[#00800b]' };
 };
 
-export const UserAccountSettingsView: FC<{}> = () => {
+export const UserAccountSettingsView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [section, setSection] = useState<Section>('menu');
     const [currentPassword, setCurrentPassword] = useState('');

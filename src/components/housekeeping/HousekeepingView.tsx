@@ -1,5 +1,5 @@
-import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, lazy, Suspense, useEffect, useMemo } from 'react';
+import { AddLinkEventTracker, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
+import { type FC, lazy, Suspense, useEffect, useMemo } from 'react';
 import { HK_TICKET_STATE_OPEN, HousekeepingTabId, HousekeepingUserSection, isHousekeepingEnabled, isHousekeepingTabOpen } from '../../api';
 import { useHasPermission, useHousekeepingStore, useModTools } from '../../hooks';
 import type { HousekeepingNavGroup } from './views/shell/HousekeepingSidebar';

@@ -1,5 +1,5 @@
-import { FC, useState } from 'react';
-import { ExplorerConnection, WebApiVariable } from '../../api';
+import { type FC, useState } from 'react';
+import type { ExplorerConnection, WebApiVariable } from '../../api';
 import { WidgetErrorBoundary } from '../../common/error-boundary/WidgetErrorBoundary';
 import { useVariablesExplorerStore } from '../../state/variablesExplorer';
 import { VariablesExplorerConnectView } from './VariablesExplorerConnectView';

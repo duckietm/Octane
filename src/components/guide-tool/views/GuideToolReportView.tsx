@@ -1,5 +1,5 @@
 import { GuideSessionReportMessageComposer } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../../api';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_PAN_ONLY_SCALE } from '../../../api/handheld/handheldWindowFit';
 import { BaseButton, Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../common';

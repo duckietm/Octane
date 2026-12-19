@@ -2,9 +2,9 @@ import {
     AddLinkEventTracker,
     CreateLinkEvent,
     HabboSearchComposer,
-    HabboSearchResultData,
+    type HabboSearchResultData,
     HabboSearchResultEvent,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     RemoveLinkEventTracker,
     RoomEngineEvent,
     RoomId,
@@ -12,7 +12,7 @@ import {
     RoomObjectType,
     UserClassificationMessageEvent
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { GetRoomSession, isModUserSearchAnswer, LocalizeText, localizeWithFallback, SendMessageComposer, TryVisitRoom } from '../../api';
 import { activeModPage, backModPage, focusModPage, modPageId, openedModPages } from '../../api/mod-tools/handheldModPages';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
@@ -40,9 +40,9 @@ import { RoomToolView } from './views/RoomToolView';
 import { RoomVisitsView } from './views/RoomVisitsView';
 import { SendMessageView } from './views/SendMessageView';
 import { StartPanelView } from './views/StartPanelView';
-import { UserClassificationEntry, UserClassificationView } from './views/UserClassificationView';
+import { type UserClassificationEntry, UserClassificationView } from './views/UserClassificationView';
 import { UserInfoView } from './views/UserInfoView';
-import { UserRecordKind, UserRecordsView } from './views/UserRecordsView';
+import { type UserRecordKind, UserRecordsView } from './views/UserRecordsView';
 
 interface SelectedUser {
     userId: number;
@@ -56,7 +56,7 @@ interface SelectedUser {
  * left events, the user button follows the last selected avatar (or a user found by name) and stays enabled after the room is left. Every other moderator window
  * is placed by the window tracker next to the window it was opened from; the `mod-tools/...` links open, close and toggle them from anywhere in the client.
  */
-export const ModToolsView: FC<{}> = () => {
+export const ModToolsView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [currentRoomId, setCurrentRoomId] = useState<number>(-1);
     // the room buttons are enabled by the room entered event and disabled by the room left event; a panel created while a room is already open starts with them disabled

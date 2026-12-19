@@ -2,7 +2,7 @@ import { GetNftMarketplaceItemStatsComposer, NftMarketplaceItemStatsEvent } from
 import { useEffect, useRef, useState } from 'react';
 import { SendMessageComposer, sortMarketplaceHistory } from '../../api';
 import { useMessageEvent } from '../events';
-import { MarketplaceItemStats } from './useMarketplaceItemStats';
+import type { MarketplaceItemStats } from './useMarketplaceItemStats';
 
 /**
  * AIR's Collectibles marketplace item stats (MarketPlaceLogic / MarketplaceModel.getNftItemStats): asks for a

@@ -6,11 +6,11 @@ import {
     GroupInvitationCountEvent,
     GroupInvitationSentEvent,
     GroupInvitationSettingsEvent,
-    GroupListEntryData,
-    GroupSummaryData
+    type GroupListEntryData,
+    type GroupSummaryData
 } from '@octane/renderer';
 import { GroupInvitationText, getGroupResultText, getInviteFriendsResultText, NotificationBubbleType } from '../../api';
-import { GroupInvitation, useGroupInvitationsStore } from '../../state/groupInvitationsStore';
+import { type GroupInvitation, useGroupInvitationsStore } from '../../state/groupInvitationsStore';
 import { useGroupsOverviewStore } from '../../state/groupsOverviewStore';
 import { useMessageEvent } from '../events';
 import { useNotificationActions } from '../notification';

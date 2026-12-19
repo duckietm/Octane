@@ -1,5 +1,5 @@
-import { FurnitureType, IWiredChestTransactionDetailItem, IWiredChestTransactionRow } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { FurnitureType, type IWiredChestTransactionDetailItem, type IWiredChestTransactionRow } from '@octane/renderer';
+import { type FC, useState } from 'react';
 import { localizeWithFallback, ProductImageUtility } from '../../api';
 import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';

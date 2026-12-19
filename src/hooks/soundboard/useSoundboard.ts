@@ -1,7 +1,7 @@
 import {
     GetSessionDataManager,
     GetSoundManager,
-    ISoundboardSound,
+    type ISoundboardSound,
     SoundboardPlayComposer,
     SoundboardPlayDeniedEvent,
     SoundboardPlayEvent,
@@ -20,7 +20,7 @@ import { useSoundboardActivityStore } from './soundboardActivityStore';
 import { loadFavoriteIds, saveFavoriteIds, toggleFavoriteId } from './soundboardFavorites';
 import { useSoundboardFeedStore } from './soundboardFeedStore';
 import { missingManifestClassnames } from './soundboardManifest';
-import { DisplaySoundboardSound, mergeSoundboardPresentation, pushRecentSound, soundboardPlayOptions } from './soundboardPresentation';
+import { type DisplaySoundboardSound, mergeSoundboardPresentation, pushRecentSound, soundboardPlayOptions } from './soundboardPresentation';
 import {
     addSilencedUserId,
     loadSilencedUserIds,

@@ -1,4 +1,4 @@
-import { CSSProperties, FC } from 'react';
+import type { CSSProperties, FC } from 'react';
 import { figureUnderOverlay, PROFILE_AVATAR_DEFAULT_DIRECTION, profileAvatarOffsetStyle, profileOverlayOffsetStyle } from '../../api';
 import { LayoutAvatarImageView } from '../../common';
 

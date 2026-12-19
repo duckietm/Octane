@@ -1,4 +1,4 @@
-import { CSSProperties, FC, ReactNode } from 'react';
+import type { CSSProperties, FC, ReactNode } from 'react';
 import { LocalizeText } from '../../api/utils/LocalizeText';
 import { BaseButton } from '../BaseButton';
 import { NativeTextTree } from '../native-text/NativeTextTree';

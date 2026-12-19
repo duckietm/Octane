@@ -1,7 +1,7 @@
 /* @vitest-environment jsdom */
 import { describe, expect, it } from 'vitest';
 import { inFurnitureSection } from './FurnitureFilter';
-import { GroupItem } from './GroupItem';
+import type { GroupItem } from './GroupItem';
 
 const make = (over: { rentable?: boolean; uniqueNumber?: number }) =>
     ({ getLastItem: () => ({ rentable: !!over.rentable, stuffData: { uniqueNumber: over.uniqueNumber ?? 0 } }) }) as unknown as GroupItem;

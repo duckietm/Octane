@@ -1,9 +1,9 @@
-import { CSSProperties, FC, useState } from 'react';
+import { type CSSProperties, type FC, useState } from 'react';
 import illuminaAtlas from '../../../assets/mod-tools/skins/habbo-illumina-light-skin.png';
 import dropmenuXml from '../../../assets/mod-tools/skins/skin-illumina-dropmenu.xml?raw';
 import { ListSelect } from '../../../common/ListSelect';
 import { NativeText } from '../../../common/native-text/NativeText';
-import { NativeSkin, parseNativeSkin } from './NativeSkin';
+import { type NativeSkin, parseNativeSkin } from './NativeSkin';
 import { NativeSkinView } from './NativeSkinView';
 
 const SKIN = parseNativeSkin(dropmenuXml);

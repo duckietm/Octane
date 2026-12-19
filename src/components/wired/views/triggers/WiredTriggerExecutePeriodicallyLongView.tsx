@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { FriendlyTime, LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
@@ -9,7 +9,7 @@ const TO_SECONDS = (value: number) => value * 5;
 const FROM_SECONDS = (seconds: number) => Math.round(seconds / 5);
 
 /** Official: [v], 1..120 steps of 5 seconds, the seconds editable in the section header. */
-export const WiredTriggeExecutePeriodicallyLongView: FC<{}> = () => {
+export const WiredTriggeExecutePeriodicallyLongView: FC = () => {
     const [time, setTime] = useState(1);
     const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
 

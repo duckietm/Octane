@@ -1,5 +1,5 @@
-import { FC, ReactNode } from 'react';
-import { ExplorerConnectField, localizeWithFallback } from '../../api';
+import type { FC, ReactNode } from 'react';
+import { type ExplorerConnectField, localizeWithFallback } from '../../api';
 import { Checkbox } from '../../common/Checkbox';
 import { DraggableWindow } from '../../common/draggable-window/DraggableWindow';
 import { HandheldCenterCard } from '../../common/handheld/HandheldCenterCard';
@@ -8,7 +8,7 @@ import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Select } from '../../common/Select';
 import { HandheldWiredButton, HandheldWiredCard, HandheldWiredField } from '../wired-tools/handheld/HandheldWiredParts';
 import { HandheldWiredVariablesTab } from '../wired-tools/handheld/HandheldWiredVariablesTab';
-import { WiredVariablesTabViewProps } from '../wired-tools/WiredVariablesTabView';
+import type { WiredVariablesTabViewProps } from '../wired-tools/WiredVariablesTabView';
 import { explorerAccessLabel, explorerRoomLabel } from './VariablesExplorer.helpers';
 
 const explorerTitle = () => localizeWithFallback('wiredmenu.variables_explorer.title', 'Variables Explorer');

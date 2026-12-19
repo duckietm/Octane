@@ -1,5 +1,5 @@
 import {
-    IWiredPermanentVariable,
+    type IWiredPermanentVariable,
     WiredPermanentVariableSetComposer,
     WiredPermanentVariablesRequestComposer,
     WiredUserPermanentVariablesListEvent

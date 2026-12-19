@@ -1,6 +1,6 @@
-import { CSSProperties, FC } from 'react';
-import { NotificationAlertType, NotificationConfirmItem } from '../../../../api';
-import { Button, LayoutNotificationAlertView, LayoutNotificationAlertViewProps } from '../../../../common';
+import type { CSSProperties, FC } from 'react';
+import { NotificationAlertType, type NotificationConfirmItem } from '../../../../api';
+import { Button, LayoutNotificationAlertView, type LayoutNotificationAlertViewProps } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 

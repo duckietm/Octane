@@ -1,14 +1,14 @@
 import {
     AddLinkEventTracker,
-    CampaignCalendarData,
+    type CampaignCalendarData,
     CampaignCalendarDataMessageEvent,
     CampaignCalendarDoorOpenedMessageEvent,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     OpenCampaignCalendarDoorAsStaffComposer,
     OpenCampaignCalendarDoorComposer,
     RemoveLinkEventTracker
 } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 import { CalendarItem, SendMessageComposer } from '../../api';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useMessageEvent } from '../../hooks';
@@ -20,7 +20,7 @@ import { CalendarView } from './CalendarView';
  */
 export const CALENDAR_DOOR_ANSWER_MS = 5000;
 
-export const CampaignView: FC<{}> = (props) => {
+export const CampaignView: FC = () => {
     const [calendarData, setCalendarData] = useState<CampaignCalendarData>(null);
     const pendingDoorRef = useRef(-1);
     const pendingTimerRef = useRef<ReturnType<typeof setTimeout>>(null);

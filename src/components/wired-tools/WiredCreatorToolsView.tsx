@@ -8,7 +8,7 @@ import {
     WiredErrorLogsClearComposer,
     WiredFurniRuntimeStateRequestComposer
 } from '@octane/renderer';
-import { FC, KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     AddAnimationTickerCallback,
     canHighlightWiredBoxesFor,
@@ -102,7 +102,7 @@ import {
     resolveMonitorRoomCounters,
     WIRED_MONITOR_CLEAR_LOGS_TIMEOUT_MS
 } from './WiredCreatorTools.helpers';
-import {
+import type {
     InspectionVariable,
     MonitorLog,
     MonitorLogDetails,
@@ -144,13 +144,13 @@ import {
     managedHolderWarningText as managedHolderWarningTextOf,
     variableManageCategoryHeader as variableManageCategoryHeaderOf
 } from './WiredVariableManage.helpers';
-import { HOLDER_TYPE_FURNI, HOLDER_TYPE_USER, WiredHolderDescription, WiredVariableOwnersView } from './WiredVariableOwnersView';
+import { HOLDER_TYPE_FURNI, HOLDER_TYPE_USER, type WiredHolderDescription, WiredVariableOwnersView } from './WiredVariableOwnersView';
 import type { WiredVariablesTabViewProps } from './WiredVariablesTabView';
 import { WiredVariablesTabView } from './WiredVariablesTabView';
 import { useWiredCreatorToolsUiStore } from './wiredCreatorToolsUiStore';
 
 /** Our variable types as the official idtype (0 made with a box, 1 internal). */
-export const WiredCreatorToolsView: FC<{}> = () => {
+export const WiredCreatorToolsView: FC = () => {
     const openVariablesExplorer = useVariablesExplorerStore((s) => s.open);
     const isHandheld = useIsHandheld();
     const isVisible = useWiredCreatorToolsUiStore((s) => s.isVisible);

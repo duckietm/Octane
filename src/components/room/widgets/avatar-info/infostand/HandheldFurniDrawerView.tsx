@@ -1,4 +1,4 @@
-import { FC, Fragment, ReactNode } from 'react';
+import { type FC, Fragment, type ReactNode } from 'react';
 import {
     FaArrowsAlt,
     FaBoxOpen,
@@ -20,9 +20,9 @@ import {
     FaTag,
     FaTools
 } from 'react-icons/fa';
-import { AvatarInfoFurni, localizeWithFallback } from '../../../../../api';
+import { type AvatarInfoFurni, localizeWithFallback } from '../../../../../api';
 import { LayoutRoomObjectImageView } from '../../../../../common';
-import { HandheldDrawerAction, HandheldDrawerSection, HandheldDrawerTone, HandheldInfoDrawer } from '../../../../../common/handheld/HandheldInfoDrawer';
+import { HandheldDrawerAction, HandheldDrawerSection, type HandheldDrawerTone, HandheldInfoDrawer } from '../../../../../common/handheld/HandheldInfoDrawer';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 
 export type HandheldFurniDrawerSection = 'item' | 'shop' | 'wired' | 'staff';

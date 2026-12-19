@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { WiredActionCinematicTargetView } from './WiredActionCinematicTargetView';
 
 /** Official wf_act_cine_follow_object (73, AIR CameraFollowsObject): the camera follows the target; no inputs. */

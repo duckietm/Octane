@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { localizeWithFallback } from '../../../api';
 import doveOn from '../../../assets/images/help/habboway/help_habboway_dove_on.png';
 import bullyImage from '../../../assets/images/help/help-bully.png';

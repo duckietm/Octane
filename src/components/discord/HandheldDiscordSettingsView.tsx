@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 import { FaDiscord } from 'react-icons/fa';
 import { HandheldCheckRow, HandheldPageButton } from '../../common/handheld/HandheldPageParts';
 import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';

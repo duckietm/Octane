@@ -1,5 +1,5 @@
 import { Slider as BaseSlider } from '@base-ui/react/slider';
-import { CSSProperties, FC, ReactNode, useState } from 'react';
+import { type CSSProperties, type FC, type ReactNode, useState } from 'react';
 import { FaAngleLeft, FaAngleRight } from 'react-icons/fa';
 import { Button } from './Button';
 import { Flex } from './Flex';

@@ -4,13 +4,13 @@ import {
     CHEST_LOG_FILTER_FURNI,
     CHEST_LOG_LIST_CHEST,
     CHEST_LOG_LIST_ROOM,
-    IWiredChestTransactionRow,
+    type IWiredChestTransactionRow,
     WiredChestRoomLogsComposer,
     WiredChestRoomLogsEvent,
     WiredChestTransactionDetailsComposer,
     WiredChestTransactionDetailsEvent
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../api';
 import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
@@ -21,9 +21,9 @@ import { useMessageEvent } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { useWiredPageRequests } from '../../hooks/wired-tools/useWiredPageRequests';
 import { HandheldWiredButton, HandheldWiredCard, HandheldWiredField, HandheldWiredPage, HandheldWiredPair } from './handheld/HandheldWiredParts';
-import { WiredChestTransactionDetails, WiredChestTransactionDetailsView } from './WiredChestTransactionDetailsView';
+import { type WiredChestTransactionDetails, WiredChestTransactionDetailsView } from './WiredChestTransactionDetailsView';
 import { chestTransactionMethodText, lastChestLogPage, summarizeChestTransaction } from './WiredChestTransactions.helpers';
-import { WiredPagedTable, WiredTableCell, WiredTableColumn } from './WiredPagedTable';
+import { WiredPagedTable, type WiredTableCell, type WiredTableColumn } from './WiredPagedTable';
 import { NO_PAGE } from './WiredPaging.helpers';
 
 /** Rows per page, the size the chests tab asks for too. */

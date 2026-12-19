@@ -1,5 +1,5 @@
 import { AdvancedMap } from '@octane/renderer';
-import { GroupItem } from './GroupItem';
+import type { GroupItem } from './GroupItem';
 
 export class TradeUserData {
     constructor(

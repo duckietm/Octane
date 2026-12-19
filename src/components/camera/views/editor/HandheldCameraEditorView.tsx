@@ -1,6 +1,6 @@
-import { IRoomCameraWidgetEffect, IRoomCameraWidgetSelectedEffect } from '@octane/renderer';
-import { CSSProperties, FC } from 'react';
-import { CameraPictureThumbnail, LocalizeText, localizeWithFallback } from '../../../../api';
+import type { IRoomCameraWidgetEffect, IRoomCameraWidgetSelectedEffect } from '@octane/renderer';
+import type { CSSProperties, FC } from 'react';
+import { type CameraPictureThumbnail, LocalizeText, localizeWithFallback } from '../../../../api';
 import { Slider } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { DraggableWindow } from '../../../../common/draggable-window';

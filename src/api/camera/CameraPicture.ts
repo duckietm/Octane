@@ -1,4 +1,4 @@
-import { OctaneTexture, RenderRoomMessageComposer } from '@octane/renderer';
+import type { OctaneTexture, RenderRoomMessageComposer } from '@octane/renderer';
 
 export class CameraPicture {
     constructor(

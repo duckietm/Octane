@@ -1,4 +1,4 @@
-import { ChangeEvent, FC, useEffect, useRef, useState } from 'react';
+import { type ChangeEvent, type FC, useEffect, useRef, useState } from 'react';
 import { FaDownload, FaFileImport, FaUpload } from 'react-icons/fa';
 import { localizeWithFallback } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';

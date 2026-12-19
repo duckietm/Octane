@@ -14,7 +14,7 @@ import {
     validateExplorerConnect,
     webApiEntryToHolder
 } from './variablesExplorer';
-import { VariablesWebApiError, WebApiVariable } from './variablesWebApi';
+import { VariablesWebApiError, type WebApiVariable } from './variablesWebApi';
 
 const HOTELS = [{ name: 'Main', url: 'https://main.example' }];
 const KEY = 'A1_b-'.repeat(8) + 'xyz';

@@ -1,5 +1,5 @@
-import { AddLinkEventTracker, ILinkEventTracker, IWheelPrize, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, TransitionEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { AddLinkEventTracker, type ILinkEventTracker, type IWheelPrize, RemoveLinkEventTracker } from '@octane/renderer';
+import { type FC, type TransitionEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../api';
 import { Button, LayoutAvatarImageView, LayoutCurrencyIcon } from '../../common';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
@@ -32,7 +32,7 @@ const SETTLE_MS = 550;
 
 type SpinPhase = 'idle' | 'windback' | 'spin' | 'settle';
 
-export const FortuneWheelView: FC<{}> = () => {
+export const FortuneWheelView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [isSettingsOpen, setIsSettingsOpen] = useState(false);
     const { freeSpins, extraSpins, spinCost, spinCostType, prizes, recentWins, pendingPrizeId, isSpinning, isRequestPending, open, spin, buySpin, finishSpin } =

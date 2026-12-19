@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { GetConfigurationValue } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 

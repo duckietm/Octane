@@ -1,6 +1,6 @@
 import { AvailableCommandsEvent, GetCommunication } from '@octane/renderer';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { CommandDefinition, LocalizeText } from '../../../api';
+import { type CommandDefinition, LocalizeText } from '../../../api';
 import { createOctaneStore } from '../../../state/createOctaneStore';
 import { useMessageEvent } from '../../events';
 

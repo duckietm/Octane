@@ -1,6 +1,6 @@
-import { IPartColor } from '@octane/renderer';
-import { CSSProperties, FC } from 'react';
-import { IAvatarEditorCategory } from '../../../api';
+import type { IPartColor } from '@octane/renderer';
+import type { CSSProperties, FC } from 'react';
+import type { IAvatarEditorCategory } from '../../../api';
 import { useAvatarEditor } from '../../../hooks';
 import { AvatarEditorPaletteSetItem } from './AvatarEditorPaletteSetItemView';
 

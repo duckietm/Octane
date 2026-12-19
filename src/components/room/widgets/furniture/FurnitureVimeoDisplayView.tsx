@@ -1,4 +1,4 @@
-import { FC, KeyboardEvent, useState } from 'react';
+import { type FC, type KeyboardEvent, useState } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { OctaneCardHeaderView, OctaneCardView } from '../../../../common';

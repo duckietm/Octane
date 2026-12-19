@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { FaArrowDown, FaArrowLeft, FaArrowRight, FaArrowUp } from 'react-icons/fa';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Slider, Text } from '../../../../common';
@@ -28,7 +28,7 @@ const normalizeDistance = (value: number) => {
     return Math.max(0, Math.min(MAX_DISTANCE, value));
 };
 
-export const WiredActionRelativeMoveView: FC<{}> = () => {
+export const WiredActionRelativeMoveView: FC = () => {
     const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
 
     const [horizontalDirection, setHorizontalDirection] = useState(1);

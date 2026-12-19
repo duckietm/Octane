@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { getActivityPointName, LocalizeText, localizeWithFallback, OpenUrl } from '../../../../api';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { useFurnitureExchangeWidget } from '../../../../hooks';
@@ -40,7 +40,7 @@ export const exchangeText = (isNft: boolean, value: number, currency = -1): stri
 /** The official window links to `widget.furni.info.url` only when it is a web address. */
 export const exchangeReadMoreUrl = (url: string): string | null => (url && url.startsWith('http') ? url : null);
 
-export const FurnitureExchangeCreditView: FC<{}> = (props) => {
+export const FurnitureExchangeCreditView: FC = () => {
     const { objectId = -1, value = 0, currency = -1, isNft = false, onClose = null, redeem = null } = useFurnitureExchangeWidget();
 
     const isHandheld = useIsHandheld();

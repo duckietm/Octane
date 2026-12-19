@@ -1,4 +1,4 @@
-import { CSSProperties, FC, KeyboardEvent, MouseEvent, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, type FC, type KeyboardEvent, type MouseEvent, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { GetRoomSession, LocalizeText } from '../../../api';
 import cancelSearchIcon from '../../../assets/images/wired/var/ar_picker_cancel_search.png';
@@ -15,8 +15,8 @@ import {
     buildWiredVariableNodes,
     canSelectWiredVariableNode,
     flattenWiredVariablePickerEntries,
-    IWiredVariableNode,
-    IWiredVariablePickerEntry,
+    type IWiredVariableNode,
+    type IWiredVariablePickerEntry,
     isWiredVariableNodeDisabled,
     WIRED_VARIABLE_TYPE_DYNAMIC,
     WIRED_VARIABLE_TYPE_INTERNAL,

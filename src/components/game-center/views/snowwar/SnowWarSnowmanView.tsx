@@ -1,5 +1,5 @@
-import { FC } from 'react';
-import { getPveHealthPercent, getPveHealthTone, SnowWarSnowmanState } from '../../../../api/snowwar';
+import type { FC } from 'react';
+import { getPveHealthPercent, getPveHealthTone, type SnowWarSnowmanState } from '../../../../api/snowwar';
 
 export interface SnowWarSnowmanViewProps {
     snowman: SnowWarSnowmanState;

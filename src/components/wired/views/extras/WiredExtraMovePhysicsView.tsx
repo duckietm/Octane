@@ -1,10 +1,10 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
-import { WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
+import { type WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
 
 const SOURCE_ALL_ROOM = 900;
@@ -27,7 +27,7 @@ const USER_SOURCES: WiredSourceOption[] = [
 const normalizeSource = (value: number, options: WiredSourceOption[]) => (options.some((option) => option.value === value) ? value : DEFAULT_SOURCE);
 const getFlag = (value: number) => value === 1;
 
-export const WiredExtraMovePhysicsView: FC<{}> = () => {
+export const WiredExtraMovePhysicsView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

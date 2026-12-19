@@ -1,10 +1,10 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import {
     CINEMATIC_LIMITS,
     CINEMATIC_SPEECH_REASONS,
     clampCinematicSpeechText,
-    IWiredCinematicSpeechBox,
+    type IWiredCinematicSpeechBox,
     readWiredCinematicSpeech,
     toggleCinematicReason,
     writeWiredCinematicSpeech

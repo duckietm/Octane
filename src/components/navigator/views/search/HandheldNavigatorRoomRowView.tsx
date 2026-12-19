@@ -1,5 +1,5 @@
-import { RoomDataParser } from '@octane/renderer';
-import { CSSProperties, FC, MouseEvent } from 'react';
+import type { RoomDataParser } from '@octane/renderer';
+import type { CSSProperties, FC, MouseEvent } from 'react';
 import { getNavigatorUserCountLevel } from '../../../../api';
 import { LayoutRoomThumbnailView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';

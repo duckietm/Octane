@@ -1,5 +1,5 @@
 import { CreateLinkEvent } from '@octane/renderer';
-import { MouseEvent } from 'react';
+import type { MouseEvent } from 'react';
 import { SanitizeHotelHtml } from './SanitizeHtml';
 
 /** Where an `event:` link waits after sanitising: a fragment link the sanitizer keeps. */

@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { BaseButton } from '../../../../common/BaseButton';
 import { HandheldCenterCard } from '../../../../common/handheld/HandheldCenterCard';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

@@ -4,10 +4,10 @@ import {
     GroupPurchasedEvent,
     GroupSettingsComposer,
     HabboGroupJoinFailedMessageEvent,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     RemoveLinkEventTracker
 } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import {
     GetGroupInformation,
     GetRoomSession,
@@ -35,19 +35,19 @@ import { GroupHcRequiredView } from './views/GroupHcRequiredView';
 import { GroupInformationStandaloneView } from './views/GroupInformationStandaloneView';
 import { GroupManagerView } from './views/GroupManagerView';
 import { GroupMembersView } from './views/GroupMembersView';
-import { GroupAlert, GroupNativeAlertView } from './views/GroupNativeAlertView';
+import { type GroupAlert, GroupNativeAlertView } from './views/GroupNativeAlertView';
 import { GroupInvitationsView } from './views/invitations/GroupInvitationsView';
 import { GroupsOverviewView } from './views/overview/GroupsOverviewView';
 
 // HabboGroupsManager.onJoinFailed: reason 4 is "Habbo Club needed for more groups", which opens the HC required window.
 const JOIN_FAIL_HC_REQUIRED = 4;
 
-export const GroupsView: FC<{}> = (props) => {
+export const GroupsView: FC = () => {
     const [isCreatorVisible, setCreatorVisible] = useState<boolean>(false);
     const [createdGroupId, setCreatedGroupId] = useState<number>(0);
     const [joinFailure, setJoinFailure] = useState<GroupAlert>(null);
     const [isHcRequiredVisible, setHcRequiredVisible] = useState<boolean>(false);
-    const {} = useGroup();
+    useGroup();
 
     useGroupMemberRemovalSink();
 

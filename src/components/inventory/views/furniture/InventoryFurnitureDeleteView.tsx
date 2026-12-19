@@ -1,7 +1,7 @@
 import { DeleteItemMessageComposer } from '@octane/renderer';
-import { FC, useRef, useState } from 'react';
+import { type FC, useRef, useState } from 'react';
 import { FaCaretLeft, FaCaretRight } from 'react-icons/fa';
-import { FurnitureItem, getDeletableAmount, LocalizeText, localizeWithFallback, ProductTypeEnum, SendMessageComposer } from '../../../../api';
+import { type FurnitureItem, getDeletableAmount, LocalizeText, localizeWithFallback, ProductTypeEnum, SendMessageComposer } from '../../../../api';
 import { LayoutFurniImageView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { DeleteItemConfirmEvent } from '../../../../events';
@@ -10,7 +10,7 @@ import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { OctaneButton, OctaneInput } from '../../../../layout';
 import { HandheldInventoryFurnitureDeleteView } from './HandheldInventoryFurnitureDeleteView';
 
-export const InventoryFurnitureDeleteView: FC<{}> = (props) => {
+export const InventoryFurnitureDeleteView: FC = () => {
     const [item, setItem] = useState<FurnitureItem>(null);
     const [amount, setAmount] = useState(1);
     const [maxAmount, setMaxAmount] = useState(1);

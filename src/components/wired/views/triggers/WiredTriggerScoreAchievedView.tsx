@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -10,7 +10,7 @@ import { WiredTriggerBaseView } from './WiredTriggerBaseView';
 const TEAM_TYPES = [0, 1, 2, 3, 4];
 
 /** Official: the team (two columns) first, then the points slider; [points, team]. */
-export const WiredTriggeScoreAchievedView: FC<{}> = () => {
+export const WiredTriggeScoreAchievedView: FC = () => {
     const [points, setPoints] = useState(1);
     const [teamType, setTeamType] = useState(0);
     const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');

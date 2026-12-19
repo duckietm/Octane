@@ -1,6 +1,6 @@
 import { CreateLinkEvent } from '@octane/renderer';
 import { useMemo } from 'react';
-import { IMentionEntry } from '../../api';
+import type { IMentionEntry } from '../../api';
 import { deleteMention, markAllMentionsRead, markMentionRead } from './mentionsRequests';
 
 export interface MentionActions {

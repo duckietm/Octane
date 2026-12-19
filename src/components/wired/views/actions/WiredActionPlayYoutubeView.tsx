@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -24,7 +24,7 @@ const PLAYBACK_OPTIONS = [
     }
 ];
 
-export const WiredActionPlayYoutubeView: FC<{}> = (props) => {
+export const WiredActionPlayYoutubeView: FC = () => {
     const [videoId, setVideoId] = useState<string>('');
     const [autoStart, setAutoStart] = useState<number>(1);
     const { trigger = null, setStringParam = null, setIntParams = null } = useWired('trigger', 'setStringParam', 'setIntParams');

@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { WIRED_UI_LIMITS } from '../../../../api/wired/WiredUI';
 import {

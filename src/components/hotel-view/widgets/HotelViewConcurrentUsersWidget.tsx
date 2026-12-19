@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 import { GetConfigurationValue, localizeWithFallback } from '../../../api';
 import { CONCURRENT_USERS_DISABLED, getConcurrentUsersView } from '../../../api/hotel-view/LandingViewWidgets';
 import { BaseButton } from '../../../common/BaseButton';

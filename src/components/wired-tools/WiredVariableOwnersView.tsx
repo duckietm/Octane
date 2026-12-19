@@ -1,13 +1,13 @@
-import { IWiredVariableHolder, WiredVariableHoldersPageComposer, WiredVariableHoldersPageEvent } from '@octane/renderer';
+import { type IWiredVariableHolder, WiredVariableHoldersPageComposer, WiredVariableHoldersPageEvent } from '@octane/renderer';
 import { useEffect, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../api';
 import { GetUserProfile } from '../../api/user/GetUserProfile';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useMessageEvent } from '../../hooks';
 import { useWiredPageRequests } from '../../hooks/wired-tools/useWiredPageRequests';
-import { VariableManageEntry, VariablesElementType } from './WiredCreatorTools.types';
+import type { VariableManageEntry, VariablesElementType } from './WiredCreatorTools.types';
 import { calculateLastPage, NO_PAGE } from './WiredPaging.helpers';
-import { HOLDER_TYPE_FURNI, HOLDER_TYPE_ROOM, HOLDER_TYPE_USER, WiredHolderDescription, WiredVariableOwnersPanel } from './WiredVariableOwnersPanel';
+import { HOLDER_TYPE_FURNI, HOLDER_TYPE_ROOM, HOLDER_TYPE_USER, type WiredHolderDescription, WiredVariableOwnersPanel } from './WiredVariableOwnersPanel';
 
 export type { WiredHolderDescription };
 /** @public */

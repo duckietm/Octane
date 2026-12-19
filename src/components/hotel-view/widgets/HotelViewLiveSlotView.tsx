@@ -1,5 +1,5 @@
 import type { IHotelViewLandingSlot } from '@octane/renderer';
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 import { WidgetErrorBoundary } from '../../../common/error-boundary/WidgetErrorBoundary';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { HotelViewBonusRareWidget } from './HotelViewBonusRareWidget';

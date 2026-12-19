@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { WiredActionChestRewardBaseView } from './WiredActionChestRewardBaseView';
 
@@ -30,4 +30,4 @@ const ITERATION_TYPE = {
     disabledWhenEverything: true
 };
 
-export const WiredActionGiveFurniFromChestView: FC<{}> = () => <WiredActionChestRewardBaseView extra={ITERATION_TYPE} />;
+export const WiredActionGiveFurniFromChestView: FC = () => <WiredActionChestRewardBaseView extra={ITERATION_TYPE} />;

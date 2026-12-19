@@ -1,4 +1,4 @@
-import { IPollQuestion } from '@octane/renderer';
+import type { IPollQuestion } from '@octane/renderer';
 import { describe, expect, it } from 'vitest';
 import { buildPollAnswers, countPollPages, nextPollQuestion, POLL_CURSOR_START } from './PollFlow';
 

@@ -1,4 +1,4 @@
-import { IFigurePartSet, IStructureData } from '@octane/renderer';
+import type { IFigurePartSet, IStructureData } from '@octane/renderer';
 
 export interface SanitizeFigureOptions {
     gender: string;

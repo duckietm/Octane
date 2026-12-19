@@ -1,7 +1,7 @@
 import { GroupBadgePartsComposer, GroupBadgePartsEvent } from '@octane/renderer';
 import { useEffect, useState } from 'react';
 import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
-import { IGroupCustomize, SendMessageComposer } from '../../api';
+import { type IGroupCustomize, SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';
 
 const useGroupState = () => {

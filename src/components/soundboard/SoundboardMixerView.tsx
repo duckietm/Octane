@@ -1,5 +1,5 @@
 import { Slider } from '@base-ui/react/slider';
-import { FC } from 'react';
+import type { FC } from 'react';
 import { FaStop, FaVolumeMute, FaVolumeUp } from 'react-icons/fa';
 import { LocalizeText } from '../../api';
 import { BaseButton } from '../../common/BaseButton';

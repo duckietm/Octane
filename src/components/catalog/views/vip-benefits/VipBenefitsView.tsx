@@ -1,5 +1,5 @@
-import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { AddLinkEventTracker, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
+import { type FC, useEffect, useState } from 'react';
 import { flashFontTagsToSpans, GetConfigurationValue, localizeWithFallback, SanitizeHotelHtml } from '../../../../api';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -25,7 +25,7 @@ const html = (key: string): { __html: string } => ({ __html: SanitizeHotelHtml(f
  * CatalogUtils.showVipBenefits opens from the VIP buy page link and the VIP required window. The header and
  * teaser images come from the image library, as in AIR (`${image.library.url}directVipBuy/...`).
  */
-export const VipBenefitsView: FC<{}> = () => {
+export const VipBenefitsView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const isHandheld = useIsHandheld();
 

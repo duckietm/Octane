@@ -1,7 +1,7 @@
 import { Collapsible } from '@base-ui/react/collapsible';
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { FaHistory, FaInfoCircle, FaSync } from 'react-icons/fa';
-import { formatRelativePast, IHousekeepingActionLogEntry, LocalizeText, localizeHousekeepingAction } from '../../../../api';
+import { formatRelativePast, type IHousekeepingActionLogEntry, LocalizeText, localizeHousekeepingAction } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useHousekeepingStore } from '../../../../hooks';
 import { HousekeepingAuditEntryDetails } from './HousekeepingAuditEntryDetails';

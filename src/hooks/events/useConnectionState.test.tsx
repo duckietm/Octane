@@ -1,4 +1,4 @@
-import { GetCommunication, IConnectionStateSnapshot, OctaneEventType } from '@octane/renderer';
+import { GetCommunication, type IConnectionStateSnapshot, OctaneEventType } from '@octane/renderer';
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { clearMockEventDispatcher, mockEventDispatcher } from '../../octane-renderer.mock';

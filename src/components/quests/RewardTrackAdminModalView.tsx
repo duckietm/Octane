@@ -1,4 +1,4 @@
-import { FC, MouseEvent, ReactNode } from 'react';
+import type { FC, MouseEvent, ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { BaseButton } from '../../common/BaseButton';
 

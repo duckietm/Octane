@@ -1,5 +1,5 @@
-import { CSSProperties, FC, useEffect, useRef } from 'react';
-import { NativeSkin, NativeSkinRect, planNativeSkin } from './NativeSkin';
+import { type CSSProperties, type FC, useEffect, useRef } from 'react';
+import { type NativeSkin, type NativeSkinRect, planNativeSkin } from './NativeSkin';
 
 const images = new Map<string, Promise<HTMLImageElement>>();
 

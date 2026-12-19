@@ -1,5 +1,5 @@
-import { FurnitureType, IWiredContractContents, IWiredContractNode, IWiredContractRule } from '@octane/renderer';
-import { FC, PropsWithChildren, ReactNode, useState } from 'react';
+import { FurnitureType, type IWiredContractContents, type IWiredContractNode, type IWiredContractRule } from '@octane/renderer';
+import { type FC, type PropsWithChildren, type ReactNode, useState } from 'react';
 import { LocalizeText } from '../../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import {

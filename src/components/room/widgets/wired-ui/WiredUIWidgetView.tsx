@@ -1,4 +1,4 @@
-import { FC, useEffect } from 'react';
+import { type FC, useEffect } from 'react';
 import { localizeWithFallback, NotificationAlertType } from '../../../../api';
 import { WIRED_UI_TYPE, wiredUIErrorText } from '../../../../api/wired/WiredUI';
 import { useNotificationActions } from '../../../../hooks';

@@ -1,5 +1,5 @@
-import { FC, useEffect, useRef } from 'react';
-import { CalendarItemState, getCalendarRewardImageUrl, ICalendarItem, localizeWithFallback } from '../../api';
+import { type FC, useEffect, useRef } from 'react';
+import { CalendarItemState, getCalendarRewardImageUrl, type ICalendarItem, localizeWithFallback } from '../../api';
 import dayActivated from '../../assets/images/campaign/day_generic_activated.png';
 import dayButton from '../../assets/images/campaign/day_generic_button.png';
 import lockIcon from '../../assets/images/campaign/generic_lock.png';

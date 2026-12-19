@@ -8,7 +8,7 @@ import {
     PrivateMarketplaceOffersEvent
 } from '@octane/renderer';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { GetConfigurationValue, GroupItem, localizeWithFallback, SendMessageComposer } from '../../api';
+import { GetConfigurationValue, type GroupItem, localizeWithFallback, SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';
 
 /** Result codes of a private offer (PrivateMarketplaceOfferResultParser). */

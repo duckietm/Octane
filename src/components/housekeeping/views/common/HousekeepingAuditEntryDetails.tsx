@@ -1,9 +1,9 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { FaCheck, FaExclamationCircle, FaExternalLinkAlt } from 'react-icons/fa';
 import {
     formatHousekeepingDateTime,
     HousekeepingTabId,
-    IHousekeepingActionLogEntry,
+    type IHousekeepingActionLogEntry,
     LocalizeText,
     localizeHousekeepingAction,
     parseAuditDetail,

@@ -1,4 +1,4 @@
-import { TargetedOfferData } from '@octane/renderer';
+import type { TargetedOfferData } from '@octane/renderer';
 import { FriendlyTime, GetConfigurationValue } from '../../../../api';
 import { LayoutNotificationBubbleView, Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

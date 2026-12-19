@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -24,7 +24,7 @@ const normalizeControl = (value: number) => {
     return value;
 };
 
-export const WiredActionControlClockView: FC<{}> = () => {
+export const WiredActionControlClockView: FC = () => {
     const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [control, setControl] = useState(0);
     const [furniSource, setFurniSource] = useState<number>(() => slotFurniSource(trigger));

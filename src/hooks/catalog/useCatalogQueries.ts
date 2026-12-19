@@ -1,15 +1,22 @@
-import { CatalogPageMessageEvent, CatalogPagesListEvent, FrontPageItem, GetCatalogIndexComposer, GetCatalogPageComposer, NodeData } from '@octane/renderer';
-import { QueryClient, UseQueryResult } from '@tanstack/react-query';
+import {
+    CatalogPageMessageEvent,
+    CatalogPagesListEvent,
+    type FrontPageItem,
+    GetCatalogIndexComposer,
+    GetCatalogPageComposer,
+    type NodeData
+} from '@octane/renderer';
+import type { QueryClient, UseQueryResult } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import {
     CatalogPage,
     CatalogType,
     GetFurnitureData,
     GetProductDataForLocalization,
-    ICatalogNode,
-    ICatalogPage,
-    IProduct,
-    IPurchasableOffer,
+    type ICatalogNode,
+    type ICatalogPage,
+    type IProduct,
+    type IPurchasableOffer,
     Offer,
     PageLocalization,
     Product

@@ -1,7 +1,7 @@
-import { FC, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useEffect, useMemo, useRef, useState } from 'react';
 import {
-    IWiredVariableFxParams,
-    IWiredVariableFxTokens,
+    type IWiredVariableFxParams,
+    type IWiredVariableFxTokens,
     localizeWithFallback,
     randomizeWiredVariableFxPreview,
     WIRED_FX_PREVIEW_HEIGHT,

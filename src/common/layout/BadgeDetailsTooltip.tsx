@@ -1,4 +1,4 @@
-import { FC, RefObject, useLayoutEffect, useRef, useState } from 'react';
+import { type FC, type RefObject, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { LocalizeText } from '../../api';
 import { formatBadgeOwnerCount, getBadgeRarityLabelKey, getBadgeRarityTagColor, shouldShowBadgeOwnerCount } from '../../api/badges/badgeRarity';

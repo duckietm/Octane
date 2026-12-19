@@ -3,16 +3,16 @@ export function LocalizeShortNumber(number: number): string {
 
     let abs = Math.abs(number);
 
-    const rounder = Math.pow(10, 1);
+    const rounder = 10 ** 1;
     const isNegative = number < 0;
 
     let key = '';
 
     const powers = [
-        { key: 'Q', value: Math.pow(10, 15) },
-        { key: 'T', value: Math.pow(10, 12) },
-        { key: 'B', value: Math.pow(10, 9) },
-        { key: 'M', value: Math.pow(10, 6) },
+        { key: 'Q', value: 10 ** 15 },
+        { key: 'T', value: 10 ** 12 },
+        { key: 'B', value: 10 ** 9 },
+        { key: 'M', value: 10 ** 6 },
         { key: 'K', value: 1000 }
     ];
 

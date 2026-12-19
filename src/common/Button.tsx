@@ -1,7 +1,7 @@
-import { FC, useMemo } from 'react';
+import { type FC, useMemo } from 'react';
 import { BaseButton } from './BaseButton';
-import { Flex, FlexProps } from './Flex';
-import { ButtonSizeType, ColorVariantType } from './types';
+import { Flex, type FlexProps } from './Flex';
+import type { ButtonSizeType, ColorVariantType } from './types';
 
 export interface ButtonProps extends FlexProps {
     variant?: ColorVariantType;

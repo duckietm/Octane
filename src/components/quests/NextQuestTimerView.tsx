@@ -1,5 +1,5 @@
 import { CreateLinkEvent } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 import {
     formatQuestWaitTime,
     getNextQuestTimerCaption,
@@ -22,7 +22,7 @@ import { useQuests } from '../../hooks';
  * campaign's `delayedmsg` and, inside a room, the "more info" link. When the wait is over the quest
  * goes back to the tracker.
  */
-export const NextQuestTimerView: FC<{}> = () => {
+export const NextQuestTimerView: FC = () => {
     const {
         trackedQuest = null,
         isInRoom = false,

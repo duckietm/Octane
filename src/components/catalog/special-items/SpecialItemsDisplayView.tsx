@@ -1,10 +1,10 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { localizeWithFallback, ProductTypeEnum } from '../../../api';
 import { LayoutFurniIconImageView, LayoutFurniImageView, OctaneCardHeaderView, OctaneCardView } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../../common/ToggleButton';
-import { carouselElementLayout, claimButtonFor, SpecialItem, spotlightBlendFor } from '../../../hooks/catalog/specialItemsDisplay.helpers';
+import { carouselElementLayout, claimButtonFor, type SpecialItem, spotlightBlendFor } from '../../../hooks/catalog/specialItemsDisplay.helpers';
 import { useSpecialItemsDisplay } from '../../../hooks/catalog/useSpecialItemsDisplay';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldSpecialItemsDisplayView } from './HandheldSpecialItemsDisplayView';

@@ -7,7 +7,7 @@ import {
     GetSessionDataManager,
     UserInfoEvent
 } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { GetConfigurationRecord, GetOptionalConfigurationValue, localizeWithFallback, OpenUrl, SendMessageComposer } from '../../../api';
 import hcIcon from '../../../assets/images/purse-swf/icons/1801_hc_icon_png$2f8b554609e9c5cbbdc46bcbe5764be5-210881771.png';
 import { BaseButton } from '../../../common/BaseButton';
@@ -24,7 +24,7 @@ const SAFETY_LOCK_UNLOCKED = 1;
  * - SafetyLockedNotification (safety_locked_notification_xml, 192 x 80): when the login data says the account is
  *   safety locked, with the unlock link (`link.format.safetylock_unlock`); it goes when the lock is lifted.
  */
-export const PurseNoticesView: FC<{}> = () => {
+export const PurseNoticesView: FC = () => {
     const [clubGiftVisible, setClubGiftVisible] = useState(false);
     const [clubGiftCancelled, setClubGiftCancelled] = useState(false);
     // The login data may have come before this view: start from the session's copy.

@@ -1,5 +1,5 @@
-import { RefObject, useEffect, useState } from 'react';
-import { BackgroundTone, measureBackground, Rgb, toneOf } from '../api';
+import { type RefObject, useEffect, useState } from 'react';
+import { type BackgroundTone, measureBackground, type Rgb, toneOf } from '../api';
 
 /**
  * Whether the background a player chose for an element is dark or light, measured once the element is

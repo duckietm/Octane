@@ -1,5 +1,5 @@
 import { render } from '@testing-library/react';
-import { CSSProperties, FC, useRef } from 'react';
+import { type CSSProperties, type FC, useRef } from 'react';
 import { describe, expect, it } from 'vitest';
 import { isRoomCovered } from '../../api/handheld/handheldRoomRendering';
 import { useHandheldRoomCover } from './useHandheldRoomCover';

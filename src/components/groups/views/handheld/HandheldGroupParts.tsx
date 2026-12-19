@@ -1,9 +1,9 @@
-import { FC, Fragment, ReactNode } from 'react';
+import { type FC, Fragment, type ReactNode } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { LayoutBadgeImageView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { DraggableWindow } from '../../../../common/draggable-window';
-import { HandheldSheetFrame, HandheldSheetTab } from '../../../../common/handheld/HandheldSheetFrame';
+import { HandheldSheetFrame, type HandheldSheetTab } from '../../../../common/handheld/HandheldSheetFrame';
 import { NumberInput } from '../../../../common/NumberInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { parseHtml } from '../GroupRichText';

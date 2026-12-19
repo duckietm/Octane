@@ -1,12 +1,12 @@
 import { BotSkillSaveComposer } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import {
     BotSkillsEnum,
     GetConfigurationValue,
     GetHotelSettings,
     LocalizeText,
     localizeWithFallback,
-    RoomWidgetUpdateRentableBotTextSkillEvent,
+    type RoomWidgetUpdateRentableBotTextSkillEvent,
     resolveServerLength,
     SendMessageComposer
 } from '../../../../api';

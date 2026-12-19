@@ -1,4 +1,4 @@
-import { Key, PointerEvent, RefObject, useEffect, useRef } from 'react';
+import { type Key, type PointerEvent, type RefObject, useEffect, useRef } from 'react';
 
 const windowSizes = new Map<Key, Partial<Record<'width' | 'height', number>>>();
 

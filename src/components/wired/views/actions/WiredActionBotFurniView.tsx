@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -14,7 +14,7 @@ const normalizeBotSource = (value: number) => (BOT_SOURCES.some((option) => opti
  * Bot teleport / bot move to furni. Official: the bot name, always shown and sent, no int params; the
  * furni source and the bots (user slot 0) are the official source slots.
  */
-export const WiredActionBotFurniView: FC<{}> = () => {
+export const WiredActionBotFurniView: FC = () => {
     const [botName, setBotName] = useState('');
     const [botSource, setBotSource] = useState<number>(100);
     const {

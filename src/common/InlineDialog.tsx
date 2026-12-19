@@ -1,5 +1,5 @@
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
-import { ComponentProps, FC, ReactNode, useCallback, useState } from 'react';
+import { type ComponentProps, type FC, type ReactNode, useCallback, useState } from 'react';
 
 export interface InlineDialogProps extends Omit<ComponentProps<typeof BaseDialog.Popup>, 'children' | 'render'> {
     /** Called when the dialog asks to close (Escape by default). The caller unmounts it. */

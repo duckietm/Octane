@@ -1,4 +1,4 @@
-import { GetRoomEngine, IRoomSession, IWiredPermanentVariable, RoomObjectCategory, RoomObjectType, RoomObjectVariable } from '@octane/renderer';
+import { GetRoomEngine, type IRoomSession, type IWiredPermanentVariable, RoomObjectCategory, RoomObjectType, RoomObjectVariable } from '@octane/renderer';
 import { localizeWithFallback } from '../../api/utils/localizeWithFallback';
 import { decodeUserVariableHolder, findUserVariableHolderData } from '../../api/wired/WiredUserVariableHolders';
 import { permanentVariableItemId } from '../../hooks/wired-tools/useWiredPermanentVariables';

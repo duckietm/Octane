@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { RoomChatFormatter } from '../utils/RoomChatFormatter';
 import { ChatEntryPlainText } from './ChatEntryPlainText';
 import { ChatEntryType } from './ChatEntryType';
-import { IChatEntry } from './IChatEntry';
+import type { IChatEntry } from './IChatEntry';
 
 const entry = (partial: Partial<IChatEntry>): IChatEntry => ({
     id: 1,

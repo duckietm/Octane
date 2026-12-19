@@ -1,4 +1,4 @@
-import { ButtonHTMLAttributes, DetailedHTMLProps, PropsWithChildren, Ref } from 'react';
+import type { ButtonHTMLAttributes, DetailedHTMLProps, PropsWithChildren, Ref } from 'react';
 import { BaseButton } from '../common/BaseButton';
 import { classNames } from './classNames';
 

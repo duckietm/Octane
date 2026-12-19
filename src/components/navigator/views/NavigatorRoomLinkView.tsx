@@ -1,4 +1,4 @@
-import { FC, useMemo, useState } from 'react';
+import { type FC, useMemo, useState } from 'react';
 import { FaCheck, FaCopy } from 'react-icons/fa';
 import { CopyToClipboard, GetConfigurationValue, LocalizeText } from '../../../api';
 import { Button, LayoutRoomThumbnailView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../common';

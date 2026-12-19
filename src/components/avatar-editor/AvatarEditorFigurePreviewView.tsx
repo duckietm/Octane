@@ -1,5 +1,5 @@
 import { AvatarDirectionAngle } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { localizeWithFallback } from '../../api';
 import rotateSrc from '../../assets/images/avatareditor/air/rotate.png';
 import { LayoutAvatarImageView } from '../../common';

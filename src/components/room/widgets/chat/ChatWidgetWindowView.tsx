@@ -1,6 +1,6 @@
 import { GetSessionDataManager, RoomObjectType } from '@octane/renderer';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { FC, UIEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, type UIEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChatEntryType, LocalizeText, localizeWithFallback, SanitizeHtml } from '../../../../api';
 import { DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
@@ -13,7 +13,7 @@ import { HandheldChatWidgetWindowView } from './HandheldChatWidgetWindowView';
 const BOTTOM_SCROLL_THRESHOLD = 20;
 const ESTIMATED_ROW_HEIGHT = 30;
 
-export const ChatWidgetWindowView: FC<{}> = () => {
+export const ChatWidgetWindowView: FC = () => {
     const contentRef = useRef<HTMLDivElement>(null);
     const lastScrollTop = useRef(0);
     const [isAutoScrollEnabled, setIsAutoScrollEnabled] = useState(true);

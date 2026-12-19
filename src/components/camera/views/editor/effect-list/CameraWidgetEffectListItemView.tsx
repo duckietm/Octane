@@ -1,5 +1,5 @@
-import { IRoomCameraWidgetEffect } from '@octane/renderer';
-import { FC } from 'react';
+import type { IRoomCameraWidgetEffect } from '@octane/renderer';
+import type { FC } from 'react';
 import { FaTimes } from 'react-icons/fa';
 import { LocalizeText } from '../../../../../api';
 import { BaseButton } from '../../../../../common/BaseButton';

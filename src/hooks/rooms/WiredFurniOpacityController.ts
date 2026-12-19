@@ -1,4 +1,4 @@
-import { RoomObjectCategory, RoomObjectVariable, WiredFurniOpacityUpdate } from '@octane/renderer';
+import { RoomObjectCategory, RoomObjectVariable, type WiredFurniOpacityUpdate } from '@octane/renderer';
 
 export interface WiredOpacityObjectModel {
     getValue<T>(key: string): T;
@@ -50,9 +50,9 @@ export const wiredOpacityEasing = (progress: number, easing: number): number => 
         case 2:
             return normalized * normalized * normalized;
         case 3:
-            return 1 - Math.pow(1 - normalized, 3);
+            return 1 - (1 - normalized) ** 3;
         case 4:
-            return normalized < 0.5 ? 4 * normalized * normalized * normalized : 1 - Math.pow(-2 * normalized + 2, 3) / 2;
+            return normalized < 0.5 ? 4 * normalized * normalized * normalized : 1 - (-2 * normalized + 2) ** 3 / 2;
         case 1:
         default:
             return normalized;

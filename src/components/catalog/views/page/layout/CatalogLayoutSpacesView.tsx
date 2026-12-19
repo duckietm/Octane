@@ -1,6 +1,6 @@
 import { GetSessionDataManager, Vector3d } from '@octane/renderer';
-import { FC, useEffect, useMemo, useRef, useState } from 'react';
-import { IPurchasableOffer, LocalizeText } from '../../../../../api';
+import { type FC, useEffect, useMemo, useRef, useState } from 'react';
+import { type IPurchasableOffer, LocalizeText } from '../../../../../api';
 import { AutoGrid, LayoutRoomPreviewerView } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
@@ -8,7 +8,7 @@ import { useCatalogData, useCatalogUiState, useInventoryFurni } from '../../../.
 import { CatalogGridOfferView } from '../common/CatalogGridOfferView';
 import { CatalogPurchaseWidgetView } from '../widgets/CatalogPurchaseWidgetView';
 import { CatalogTotalPriceWidget } from '../widgets/CatalogTotalPriceWidget';
-import { CatalogLayoutProps } from './CatalogLayout.types';
+import type { CatalogLayoutProps } from './CatalogLayout.types';
 import { groupSpacesOffers, SPACES_GROUPS } from './catalogSpaces.helpers';
 
 const PREVIEW_LIFT = 21;

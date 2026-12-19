@@ -1,4 +1,4 @@
-import { ComponentProps, createContext, FC, MouseEvent, PointerEvent, ReactNode, useContext, useMemo, useRef, useState } from 'react';
+import { type ComponentProps, createContext, type FC, type MouseEvent, type PointerEvent, type ReactNode, useContext, useMemo, useRef, useState } from 'react';
 import { FaChevronDown, FaChevronLeft, FaChevronUp, FaTimes } from 'react-icons/fa';
 import { sheetDragIntent, sheetPullDistance } from '../../api/handheld/handheldSheet';
 import { localizeWithFallback } from '../../api/utils/localizeWithFallback';

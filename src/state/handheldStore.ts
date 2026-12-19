@@ -1,4 +1,4 @@
-import { DESKTOP_LAYOUT, HandheldLayout, sameHandheldLayout } from '../api/handheld/handheldLayout';
+import { DESKTOP_LAYOUT, type HandheldLayout, sameHandheldLayout } from '../api/handheld/handheldLayout';
 import { createOctaneStore } from './createOctaneStore';
 
 /**

@@ -1,5 +1,5 @@
-import { RelationshipStatusEnum, RelationshipStatusInfo } from '@octane/renderer';
-import { FC } from 'react';
+import { RelationshipStatusEnum, type RelationshipStatusInfo } from '@octane/renderer';
+import type { FC } from 'react';
 import { GetUserProfile, LocalizeText, localizeWithFallback } from '../../../../../api';
 import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';

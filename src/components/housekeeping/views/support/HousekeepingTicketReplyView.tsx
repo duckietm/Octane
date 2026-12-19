@@ -1,5 +1,5 @@
-import { CloseIssuesMessageComposer, IssueMessageData, ModMessageMessageComposer } from '@octane/renderer';
-import { FC, useMemo, useState } from 'react';
+import { CloseIssuesMessageComposer, type IssueMessageData, ModMessageMessageComposer } from '@octane/renderer';
+import { type FC, useMemo, useState } from 'react';
 import { FaReply } from 'react-icons/fa';
 import { getHousekeepingTicketReplies, LocalizeText, localizeTicketReply, SendMessageComposer } from '../../../../api';
 import { Checkbox } from '../../../../common/Checkbox';

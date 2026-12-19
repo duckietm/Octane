@@ -1,7 +1,7 @@
 import { HotelSettingsEvent } from '@octane/renderer';
 import { describe, expect, it } from 'vitest';
 import { mockEventDispatcher } from '../../octane-renderer.mock';
-import { HotelSettings, useHotelSettingsStore } from '../../state/hotelSettingsStore';
+import { type HotelSettings, useHotelSettingsStore } from '../../state/hotelSettingsStore';
 import { GetServerMentionAliases, ListenForHotelSettings, resolveMentionAliases, resolveServerLength } from './HotelSettings';
 
 const settings = (overrides: Partial<HotelSettings> = {}): HotelSettings => ({

@@ -1,5 +1,5 @@
 import { GetRoomEngine, GetSessionDataManager, RoomObjectCategory, RoomObjectVariable } from '@octane/renderer';
-import { FC, KeyboardEvent, ReactNode, useMemo, useState } from 'react';
+import { type FC, type KeyboardEvent, type ReactNode, useMemo, useState } from 'react';
 import {
     GetRoomSession,
     giveableVariables,
@@ -7,8 +7,8 @@ import {
     localizeWithFallback,
     parseInt32,
     profileToEntries,
-    VariablesWebApiClient,
-    WebApiVariable
+    type VariablesWebApiClient,
+    type WebApiVariable
 } from '../../api';
 import wiredGlobalPlaceholderImage from '../../assets/images/wiredtools/wired_global_placeholder.png';
 import { Button, LayoutAvatarImageView, LayoutPetImageView, LayoutRoomObjectImageView } from '../../common';
@@ -16,7 +16,7 @@ import { NumberInput } from '../../common/NumberInput';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useVariablesExplorerProfile } from '../../hooks/variables-explorer/useVariablesExplorerProfile';
 import { WiredVariableHolderPanelView } from '../wired-tools/WiredVariableHolderPanelView';
-import { EXPLORER_VARIABLE_ELEMENTS, ExplorerHolderTarget, holderInfoLines, holderPanelTitle, resolvedEntityId } from './VariablesExplorer.helpers';
+import { EXPLORER_VARIABLE_ELEMENTS, type ExplorerHolderTarget, holderInfoLines, holderPanelTitle, resolvedEntityId } from './VariablesExplorer.helpers';
 
 export interface VariablesExplorerHolderViewProps {
     client: VariablesWebApiClient;

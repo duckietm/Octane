@@ -1,6 +1,6 @@
-import { FC, useEffect, useState } from 'react';
-import { LocalizeText, NotificationAlertItem, OpenUrl } from '../../../../api';
-import { AutoGrid, Button, Column, Flex, LayoutNotificationAlertView, LayoutNotificationAlertViewProps } from '../../../../common';
+import { type FC, useEffect, useState } from 'react';
+import { LocalizeText, type NotificationAlertItem, OpenUrl } from '../../../../api';
+import { AutoGrid, Button, Column, Flex, LayoutNotificationAlertView, type LayoutNotificationAlertViewProps } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { OctaneInput } from '../../../../layout';
 

@@ -1,10 +1,10 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import {
     GLOBAL_PLACEHOLDER_FROM_ANOTHER_ROOM,
     GLOBAL_PLACEHOLDER_FROM_VALUE,
     GLOBAL_PLACEHOLDER_NAME_MAX_LENGTH,
     GLOBAL_PLACEHOLDER_VALUE_MAX_LENGTH,
-    IGlobalPlaceholderForm,
+    type IGlobalPlaceholderForm,
     isGlobalPlaceholderValid,
     LocalizeText,
     localizeWithFallback,
@@ -28,7 +28,7 @@ const EMPTY_FORM: IGlobalPlaceholderForm = { name: '', mode: GLOBAL_PLACEHOLDER_
 
 const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
-export const WiredExtraGlobalPlaceholderView: FC<{}> = () => {
+export const WiredExtraGlobalPlaceholderView: FC = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [form, setForm] = useState<IGlobalPlaceholderForm>(EMPTY_FORM);
 

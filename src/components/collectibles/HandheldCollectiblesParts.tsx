@@ -1,5 +1,5 @@
-import { CollectibleProductData } from '@octane/renderer';
-import { CSSProperties, FC, ReactNode } from 'react';
+import type { CollectibleProductData } from '@octane/renderer';
+import type { CSSProperties, FC, ReactNode } from 'react';
 import { localizeWithFallback } from '../../api';
 import { BaseButton } from '../../common/BaseButton';
 import { PRODUCT_TYPE_FALLBACKS, productTypeKey } from '../../hooks/collectibles/collectibles.helpers';

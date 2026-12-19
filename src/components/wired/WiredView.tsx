@@ -7,7 +7,7 @@ import { useWired } from '../../hooks';
 // being opened, but a player who never edits wired never pays for the editor.
 const WiredPanel = lazy(() => import('./WiredPanel').then((module) => ({ default: module.WiredPanel })));
 
-export const WiredView: FC<{}> = (props) => {
+export const WiredView: FC = () => {
     const { trigger = null } = useWired('trigger');
 
     if (!trigger) return null;

@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { GetWiredTimeLocale, LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
@@ -6,7 +6,7 @@ import { PULSES_TO_SECONDS, SECONDS_TO_PULSES, WiredSliderSection } from '../Wir
 import { WiredTriggerBaseView } from './WiredTriggerBaseView';
 
 /** Official: [pulses], 1..1200 half seconds, the seconds editable in the section header. */
-export const WiredTriggeExecuteOnceView: FC<{}> = () => {
+export const WiredTriggeExecuteOnceView: FC = () => {
     const [time, setTime] = useState(1);
     const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
 

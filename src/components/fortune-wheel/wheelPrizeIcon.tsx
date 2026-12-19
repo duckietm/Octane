@@ -1,5 +1,5 @@
-import { GetRoomEngine, IWheelPrize } from '@octane/renderer';
-import { ReactNode } from 'react';
+import { GetRoomEngine, type IWheelPrize } from '@octane/renderer';
+import type { ReactNode } from 'react';
 import { LayoutBadgeImageView, LayoutCurrencyIcon, LayoutImage } from '../../common';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 

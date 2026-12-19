@@ -1,4 +1,4 @@
-import { GetCommunication, IMessageEvent } from '@octane/renderer';
+import { GetCommunication, type IMessageEvent } from '@octane/renderer';
 
 export interface AwaitMessageEventInit<T extends IMessageEvent, R = T> {
     timeoutMs?: number;

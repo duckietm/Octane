@@ -1,10 +1,10 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { BaseButton } from '../../../common/BaseButton';
 import { Select } from '../../../common/Select';
 import { useHandheldLayout } from '../../../hooks/handheld/useHandheldLayout';
-import { MonitorLogDetails } from '../WiredCreatorTools.types';
-import { WiredMonitorTabViewProps } from '../WiredMonitorTabView';
+import type { MonitorLogDetails } from '../WiredCreatorTools.types';
+import type { WiredMonitorTabViewProps } from '../WiredMonitorTabView';
 import {
     HandheldWiredBack,
     HandheldWiredButton,

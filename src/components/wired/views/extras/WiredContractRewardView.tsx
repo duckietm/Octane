@@ -1,14 +1,14 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
-import { CONTRACT_DIR_RECEIVE, ContractTermRow, emptyRow, parseContractRules, serializeContractRules } from './contractTermWire';
+import { CONTRACT_DIR_RECEIVE, type ContractTermRow, emptyRow, parseContractRules, serializeContractRules } from './contractTermWire';
 import { WiredContractRulesEditor } from './WiredContractRulesEditor';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
 
 /** Reward: the player is handed something and asked for nothing, so there is nothing to negotiate. */
-export const WiredContractRewardView: FC<{}> = () => {
+export const WiredContractRewardView: FC = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [getRule, setGetRule] = useState<ContractTermRow[]>([emptyRow(CONTRACT_DIR_RECEIVE)]);
 

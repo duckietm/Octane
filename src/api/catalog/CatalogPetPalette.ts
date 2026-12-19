@@ -1,4 +1,4 @@
-import { SellablePetPaletteData } from '@octane/renderer';
+import type { SellablePetPaletteData } from '@octane/renderer';
 
 export class CatalogPetPalette {
     constructor(

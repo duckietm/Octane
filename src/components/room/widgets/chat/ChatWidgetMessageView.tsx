@@ -1,11 +1,11 @@
 import { GetRoomEngine, RoomChatSettings, RoomObjectCategory } from '@octane/renderer';
-import { CSSProperties, FC, memo, useEffect, useMemo, useRef, useState } from 'react';
-import { ChatBubbleMessage, GetConfigurationValue, GetServerMentionAliases, localizeWithFallback } from '../../../../api';
+import { type CSSProperties, type FC, memo, useEffect, useMemo, useRef, useState } from 'react';
+import { type ChatBubbleMessage, GetConfigurationValue, GetServerMentionAliases, localizeWithFallback } from '../../../../api';
 import { getSpeechIndicatorColor } from '../../../../api/wired/WiredSpeechVisibility';
 import { UserIdentityView } from '../../../../common';
 import { useOnClickChat } from '../../../../hooks';
 import { useUserDataSnapshot } from '../../../../hooks/session/useSessionSnapshots';
-import { CHAT_TEXT_SIZE_EVENT, CHAT_TEXT_SIZE_PIXELS, ChatTextSize, getStoredChatTextSize } from '../chat-input/chatTextSize';
+import { CHAT_TEXT_SIZE_EVENT, CHAT_TEXT_SIZE_PIXELS, type ChatTextSize, getStoredChatTextSize } from '../chat-input/chatTextSize';
 import { ChatNativeContent } from './ChatNativeContent';
 import { measureBubbleVisualOffsets } from './chatBubbleMetrics';
 import { highlightMentions } from './highlightMentions';

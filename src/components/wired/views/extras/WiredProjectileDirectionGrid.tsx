@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { isFourWayProjectileSystem, resolveProjectileDirection } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 

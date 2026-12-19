@@ -1,4 +1,4 @@
-import { ITraxEditorSong } from '@octane/renderer';
+import type { ITraxEditorSong } from '@octane/renderer';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 type PendingAction = 'buy' | 'save' | null;

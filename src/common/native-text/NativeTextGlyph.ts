@@ -18,10 +18,10 @@ import type {
 
 export type AdvancedPixelSetup = ReturnType<typeof deriveAdvancedPixelSetup>;
 export function reduceLcdColor(red: number, green: number, blue: number, amount = 0.5) {
-    for (let [channel, value] of Object.entries({ red: red, green: green, blue: blue }))
+    for (const [channel, value] of Object.entries({ red: red, green: green, blue: blue }))
         if (!Number.isInteger(value) || value < 0 || value > 255) throw new RangeError(`${channel} must be an 8-bit integer`);
     if (!isFiniteNumber(amount)) throw new TypeError('amount must be finite');
-    let threshold = Math.trunc((1 - amount) * 64),
+    const threshold = Math.trunc((1 - amount) * 64),
         luminance = Math.floor(red * 0.299) + Math.floor(green * 0.587) + Math.floor(blue * 0.114),
         distance = Math.abs(red - luminance) + Math.abs(green - luminance) + Math.abs(blue - luminance);
     return distance <= threshold
@@ -29,9 +29,9 @@ export function reduceLcdColor(red: number, green: number, blue: number, amount 
         : [red, green, blue].map((channel) => luminance + Math.trunc(((channel - luminance) * threshold) / distance));
 }
 export function air32ColorType(color: TextColor, globalAlpha = 255) {
-    let [red, green, blue] = normalizeRgb(color);
+    const [red, green, blue] = normalizeRgb(color);
     if (!Number.isInteger(globalAlpha) || globalAlpha < 0 || globalAlpha > 255) throw new RangeError('globalAlpha must be an 8-bit integer');
-    let alphaScale = globalAlpha + 1,
+    const alphaScale = globalAlpha + 1,
         scaledRed = Math.floor((red * alphaScale) / 256),
         scaledGreen = Math.floor((green * alphaScale) / 256),
         scaledBlue = Math.floor((blue * alphaScale) / 256);
@@ -61,8 +61,8 @@ export function air32TransformAndFlattenImp1(glyph: Imp1Glyph, matrix: readonly 
         }),
         commands = [],
         previous = { x: 0, y: 0 };
-    for (let command of glyph.commands) {
-        let point = transform(command.x, command.y);
+    for (const command of glyph.commands) {
+        const point = transform(command.x, command.y);
         if (command.opcode === 0) {
             commands.push({ opcode: 0, type: 'move', ...point }), (previous = point);
             continue;
@@ -80,7 +80,7 @@ export function air32TransformAndFlattenImp1(glyph: Imp1Glyph, matrix: readonly 
             step = fround(1 / segments),
             progress = step;
         for (let segment = 1; segment < segments; ++segment) {
-            let inverse = fround(1 - progress),
+            const inverse = fround(1 - progress),
                 startWeight = fround(inverse * inverse),
                 controlWeight = fround((progress + progress) * inverse),
                 endWeight = fround(progress * progress);
@@ -100,8 +100,8 @@ export function air32FlattenedPathToLines(path: FlattenedPath) {
     if (!path || !isArray(path.commands)) throw new TypeError('path must contain flattened commands');
     let lines = [],
         previous = null;
-    for (let command of path.commands) {
-        let point = { x: command.x, y: command.y };
+    for (const command of path.commands) {
+        const point = { x: command.x, y: command.y };
         if (command.opcode === 0) previous = point;
         else if (command.opcode === 1) {
             if (previous === null) throw new Error('line command precedes a move');
@@ -116,18 +116,18 @@ var defaultQuadraticFlatness = 0.4,
     lcdSampleWidth = Math.fround(1 / 3);
 export function rasterizeImp1(glyph: Imp1Glyph, setup: Imp1RasterSetup) {
     validateSetup(setup);
-    let lines =
+    const lines =
             setup.quadraticFlatness === void 0 && setup.flatnessMode === void 0
                 ? air32FlattenedPathToLines(air32TransformAndFlattenImp1(glyph, setup.matrix))
                 : transformAndFlattenImp1(glyph, setup.matrix, setup.quadraticFlatness ?? defaultQuadraticFlatness, setup.flatnessMode ?? defaultFlatnessMode),
         rowStride = setup.rowStride ?? setup.width * 4;
     if (!isSafeInteger(rowStride) || rowStride < setup.width * 4) throw new RangeError('rowStride is too small for BGRA8 output');
-    let distances = rasterizeAdfDistances(lines, setup),
+    const distances = rasterizeAdfDistances(lines, setup),
         pixels = new Uint8Array(rowStride * setup.height);
     for (let row = 0; row < setup.height; row++)
         for (let column = 0; column < setup.width; column++) {
-            let masks = lcdSampleOffsets.map((l, _) => {
-                    let h = column * 3 + _ - 1,
+            const masks = lcdSampleOffsets.map((l, _) => {
+                    const h = column * 3 + _ - 1,
                         p = h < 0 ? -1e3 : distances.values[row * distances.width + h]!;
                     return air32DistanceToMask(p, setup.outsideCutoff, setup.insideCutoff);
                 }),
@@ -155,15 +155,15 @@ export function transformAndFlattenImp1(glyph: Imp1Glyph, matrix: readonly numbe
         }),
         lines = [],
         previous = null;
-    for (let command of glyph.commands) {
-        let point = transform(command.x, command.y);
+    for (const command of glyph.commands) {
+        const point = transform(command.x, command.y);
         if (command.opcode === 0) previous = point;
         else if (command.opcode === 1) {
             if (!previous) throw new Error('IMP1 line occurs before a move');
             lines.push({ from: previous, to: point }), (previous = point);
         } else if (command.opcode === 2) {
             if (!previous) throw new Error('IMP1 quadratic occurs before a move');
-            let control = transform(command.controlX, command.controlY);
+            const control = transform(command.controlX, command.controlY);
             flattenQuadratic(lines, previous, control, point, tolerance, flatnessMode, 0), (previous = point);
         } else throw new Error(`unsupported IMP1 opcode ${command.opcode}`);
     }
@@ -182,7 +182,7 @@ export function flattenQuadratic(
         lines.push({ from: from, to: to });
         return;
     }
-    let leftMidpoint = midpoint(from, control),
+    const leftMidpoint = midpoint(from, control),
         rightMidpoint = midpoint(control, to),
         center = midpoint(leftMidpoint, rightMidpoint);
     flattenQuadratic(lines, from, leftMidpoint, center, tolerance, mode, depth + 1),
@@ -190,7 +190,7 @@ export function flattenQuadratic(
 }
 export function quadraticFlatness(from: RasterPoint, control: RasterPoint, to: RasterPoint, mode: string) {
     if (mode === 'perpendicular') return Math.sqrt(pointLineSquaredDistance(control.x, control.y, from, to));
-    let dx = from.x - 2 * control.x + to.x,
+    const dx = from.x - 2 * control.x + to.x,
         dy = from.y - 2 * control.y + to.y;
     return mode === 'second-euclidean' ? Math.hypot(dx, dy) : mode === 'second-max' ? Math.max(Math.abs(dx), Math.abs(dy)) : Math.abs(dx) + Math.abs(dy);
 }
@@ -198,7 +198,7 @@ export function midpoint(from: RasterPoint, to: RasterPoint) {
     return { x: Math.fround(Math.fround(from.x + to.x) * 0.5), y: Math.fround(Math.fround(from.y + to.y) * 0.5) };
 }
 export function pointLineSquaredDistance(x: number, y: number, from: RasterPoint, to: RasterPoint) {
-    let dx = to.x - from.x,
+    const dx = to.x - from.x,
         dy = to.y - from.y,
         lengthSquared = dx * dx + dy * dy,
         projection = lengthSquared === 0 ? 0 : Math.max(0, Math.min(1, ((x - from.x) * dx + (y - from.y) * dy) / lengthSquared)),
@@ -209,7 +209,7 @@ export function pointLineSquaredDistance(x: number, y: number, from: RasterPoint
 export function validateSetup(setup: DistanceSetup) {
     if (!setup || !isSafeInteger(setup.width) || setup.width < 1 || !isSafeInteger(setup.height) || setup.height < 1)
         throw new TypeError('setup must contain positive integer width and height');
-    for (let e of ['outsideCutoff', 'insideCutoff'] as const) if (!isFiniteNumber(setup[e]!)) throw new TypeError(`setup.${e} must be finite`);
+    for (const e of ['outsideCutoff', 'insideCutoff'] as const) if (!isFiniteNumber(setup[e]!)) throw new TypeError(`setup.${e} must be finite`);
 }
 var lcdAxisBias = 1 / 3,
     lcdImagePadding = 5 / 3,
@@ -225,16 +225,16 @@ export function deriveAdvancedPixelSetup(glyph: Imp1Glyph, options: AdvancedSetu
     )
         throw new TypeError('imp1 must contain the parsed native ADF attributes');
     if (glyph.pathType !== 0 || ((glyph.sazMask ?? 0) & -4) !== 0) throw new RangeError('the exact setup currently covers filled glyphs');
-    let pointSize = Math.fround(finitePositive(options?.pointSize, 'pointSize')),
+    const pointSize = Math.fround(finitePositive(options?.pointSize, 'pointSize')),
         dpi = options?.dpi ?? 72;
     if (!isSafeInteger(dpi) || dpi <= 0) throw new RangeError('dpi must be a positive integer');
-    let displayScaleX = Math.fround(options?.scaleX ?? 1),
+    const displayScaleX = Math.fround(options?.scaleX ?? 1),
         displayScaleY = Math.fround(options?.scaleY ?? 1);
     if (displayScaleX !== 1 || displayScaleY !== 1) throw new RangeError('only an identity display scale is currently exact');
-    let penX = options?.fittedPenX,
+    const penX = options?.fittedPenX,
         penY = options?.fittedPenY;
     if (!isFiniteNumber(penX) || !isFiniteNumber(penY)) throw new TypeError('fittedPenX and fittedPenY must be finite');
-    let fround = Math.fround,
+    const fround = Math.fround,
         pixelSize = dpi === 72 ? pointSize : fround((pointSize * dpi) / 72),
         scale = fround(pixelSize / glyph.normalizedEm),
         zones = decodeStandardAlignmentZones(glyph),
@@ -265,7 +265,7 @@ export function deriveAdvancedPixelSetup(glyph: Imp1Glyph, options: AdvancedSetu
         width = Math.trunc(fittedScaleX + lcdImagePadding),
         height = Math.trunc(fittedScaleY + 1);
     if (width < 1 || height < 1 || width > 65535 || height > 65535) throw new RangeError('derived native glyph image is outside uint16 bounds');
-    let normalizedPixelScale = fround(scale * glyph.normalizationFactor),
+    const normalizedPixelScale = fround(scale * glyph.normalizationFactor),
         normalizedScaleX = fround(fittedScaleX * glyph.normalizationFactor),
         normalizedScaleY = fround(fittedScaleY * glyph.normalizationFactor),
         matrix = Object.freeze([fittedScaleX, 0, xAxis.translation, 0, fittedScaleY, yAxis.translation, 0, 0, 1]),
@@ -313,7 +313,7 @@ export function deriveAdvancedPixelSetup(glyph: Imp1Glyph, options: AdvancedSetu
     };
 }
 export function deriveAdvancedRetainedSetup(glyph: Imp1Glyph, options: AdvancedSetupOptions) {
-    let setup = deriveAdvancedPixelSetup(glyph, options),
+    const setup = deriveAdvancedPixelSetup(glyph, options),
         xAxis =
             (setup.standardAlignmentZones.mask & 1) === 0
                 ? setupAxis(Math.fround(options.fittedPenX), setup.scaleX, glyph.referenceX, !1)
@@ -327,7 +327,7 @@ export function deriveAdvancedRetainedSetup(glyph: Imp1Glyph, options: AdvancedS
                   }),
         width = Math.trunc(setup.scaleX + 1);
     if (width < 1 || width > 65535) throw new RangeError('derived retained glyph image is outside uint16 bounds');
-    let matrix = Object.freeze([setup.scaleX, 0, xAxis.translation, 0, setup.scaleY, setup.matrix[5]!, 0, 0, 1]);
+    const matrix = Object.freeze([setup.scaleX, 0, xAxis.translation, 0, setup.scaleY, setup.matrix[5]!, 0, 0, 1]);
     return {
         ...setup,
         matrix: matrix,
@@ -343,7 +343,7 @@ export function deriveAdvancedRetainedSetup(glyph: Imp1Glyph, options: AdvancedS
 }
 export function decodeStandardAlignmentZones(glyph: Imp1Glyph) {
     if (!isArray(glyph?.encodedSaz) || glyph.encodedSaz.length !== 4) throw new TypeError('imp1 must contain four encoded SAZ words');
-    let zones = glyph.encodedSaz.map(float32FromBits),
+    const zones = glyph.encodedSaz.map(float32FromBits),
         mask = glyph.sazMask ?? 0;
     return Object.freeze({
         mask: mask,
@@ -354,15 +354,15 @@ export function decodeStandardAlignmentZones(glyph: Imp1Glyph) {
     });
 }
 export function fitStandardAlignmentZoneScale(scale: number, normalizedEm: number, span: number, bias: number) {
-    let fround = Math.fround;
+    const fround = Math.fround;
     if (span === 0) return fround(scale);
-    let zoneSpan = fround(normalizedEm * span),
+    const zoneSpan = fround(normalizedEm * span),
         pixelSpan = fround(fround(scale) * zoneSpan),
         fittedSpan = bias === 0.5 ? roundTiesEven(pixelSpan) : Math.trunc(pixelSpan + bias);
     return fittedSpan <= 0 ? fround(scale) : fround(fround(scale) * (fittedSpan / pixelSpan));
 }
 export function setupStandardAlignmentZoneAxis({ pen, scale, normalizedEm, reference, emCoordinate, lcd }: AlignmentZoneAxis) {
-    let fround = Math.fround,
+    const fround = Math.fround,
         zoneCoordinate = fround(reference + normalizedEm * emCoordinate),
         scaledReference = fround(scale * reference),
         centeredPen = fround(fround(pen - scaledReference) - 0.5),
@@ -396,7 +396,7 @@ export function setupAxis(
     reference: number,
     lcd: boolean
 ): { scaledReference: number; biasedPen: number; offset: number; translation: number; residual?: number } {
-    let fround = Math.fround,
+    const fround = Math.fround,
         scaledReference = fround(scale * reference),
         biasedPen = fround(pen - scaledReference),
         offset = Math.floor(biasedPen - (lcd ? lcdAxisBias : 0)),
@@ -408,18 +408,18 @@ export function finitePositive(value: number, name: string) {
     return value;
 }
 export function parseImp1(input: ArrayBuffer | ArrayBufferView) {
-    let bytes = asUint8Array(input);
+    const bytes = asUint8Array(input);
     if (bytes.byteLength < 80) throw new RangeError('IMP1 block is shorter than its 0x50-byte header');
-    let view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
     if (view.getUint32(0, !0) !== 1229803569) throw new Error('invalid IMP1 magic');
-    let totalBytes = view.getUint32(4, !0),
+    const totalBytes = view.getUint32(4, !0),
         headerBytes = view.getUint32(8, !0),
         commandCount = view.getUint32(12, !0);
     if (headerBytes !== 80) throw new Error(`unsupported IMP1 header size ${headerBytes}`);
-    let expectedBytes = headerBytes + commandCount * 20;
+    const expectedBytes = headerBytes + commandCount * 20;
     if (totalBytes !== expectedBytes || totalBytes > bytes.byteLength)
         throw new Error(`inconsistent IMP1 size: header declares ${totalBytes}, commands require ${expectedBytes}`);
-    let glyph: Imp1Glyph = {
+    const glyph: Imp1Glyph = {
         magic: 'IMP1',
         totalBytes: totalBytes,
         headerBytes: headerBytes,
@@ -443,7 +443,7 @@ export function parseImp1(input: ArrayBuffer | ArrayBufferView) {
     };
     if (glyph.pathType !== 0 && glyph.pathType !== 1) throw new Error(`unsupported IMP1 path type ${glyph.pathType}`);
     for (let index = 0; index < commandCount; index++) {
-        let offset = headerBytes + index * 20,
+        const offset = headerBytes + index * 20,
             opcode = view.getUint32(offset, !0);
         if (opcode > 2) throw new Error(`unsupported IMP1 opcode ${opcode}`);
         glyph.commands.push({
@@ -465,14 +465,14 @@ export function asUint8Array(input: ArrayBuffer | ArrayBufferView) {
 }
 export function prepareNativeProfile(profile: RawNativeProfile) {
     if (!profile || !isArray(profile.glyphs)) throw new TypeError('native profile must contain a glyphs array');
-    let glyphs = new Map<number, NativeGlyph>();
-    for (let record of profile.glyphs) {
+    const glyphs = new Map<number, NativeGlyph>();
+    for (const record of profile.glyphs) {
         if (!isSafeInteger(record.codepoint) || typeof record.imp1Base64 != 'string')
             throw new TypeError('native glyph records require codepoint and imp1Base64');
-        let imp1 = parseImp1(decodeBase64(record.imp1Base64));
+        const imp1 = parseImp1(decodeBase64(record.imp1Base64));
         if (imp1.userId !== record.codepoint) throw new Error(`IMP1 user id does not match U+${record.codepoint.toString(16)}`);
-        let renders = (record.renders ?? []).map((render) => {
-            let rawImage = render.rawImageBase64 ? decodeBase64(render.rawImageBase64) : null;
+        const renders = (record.renders ?? []).map((render) => {
+            const rawImage = render.rawImageBase64 ? decodeBase64(render.rawImageBase64) : null;
             if (rawImage && rawImage.length !== render.rowStride * render.imageHeight)
                 throw new Error(`raw mapper image has an invalid size for U+${record.codepoint.toString(16)}`);
             return { ...render, rawImage: rawImage };
@@ -483,7 +483,7 @@ export function prepareNativeProfile(profile: RawNativeProfile) {
 }
 export function decodeBase64(text: string) {
     if (typeof globalThis.atob == 'function') {
-        let binary = globalThis.atob(text),
+        const binary = globalThis.atob(text),
             bytes = new Uint8Array(binary.length);
         for (let index = 0; index < binary.length; index++) bytes[index]! = binary.charCodeAt(index);
         return bytes;

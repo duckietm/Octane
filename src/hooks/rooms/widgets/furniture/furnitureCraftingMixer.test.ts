@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { CraftingMixerItem, canCraftMixerVerdict, countInMixer, craftingMixerVerdict, MIXER_CAPACITY, pickMixerInventoryId } from './furnitureCraftingMixer';
+import {
+    type CraftingMixerItem,
+    canCraftMixerVerdict,
+    countInMixer,
+    craftingMixerVerdict,
+    MIXER_CAPACITY,
+    pickMixerInventoryId
+} from './furnitureCraftingMixer';
 
 const item = (name: string, inventoryId: number): CraftingMixerItem => ({ name, inventoryId, iconUrl: '' });
 

@@ -1,4 +1,4 @@
-import { FC, KeyboardEvent, ReactNode, RefObject } from 'react';
+import type { FC, KeyboardEvent, ReactNode, RefObject } from 'react';
 import { GUIDE_CHAT_MAX_LENGTH, LocalizeText, localizeWithFallback, SanitizeHtml } from '../../../api';
 import { LayoutAvatarImageView } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';

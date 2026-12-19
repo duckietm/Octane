@@ -1,4 +1,4 @@
-import { GroupItem } from '../api';
+import type { GroupItem } from '../api';
 import { createOctaneStore } from './createOctaneStore';
 
 /**

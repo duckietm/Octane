@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../api';
 import { LayoutLoadingSpinnerView } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';

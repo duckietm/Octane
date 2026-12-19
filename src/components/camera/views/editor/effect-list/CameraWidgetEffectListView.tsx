@@ -1,6 +1,6 @@
-import { IRoomCameraWidgetEffect, IRoomCameraWidgetSelectedEffect } from '@octane/renderer';
-import { FC } from 'react';
-import { CameraPictureThumbnail } from '../../../../../api';
+import type { IRoomCameraWidgetEffect, IRoomCameraWidgetSelectedEffect } from '@octane/renderer';
+import type { FC } from 'react';
+import type { CameraPictureThumbnail } from '../../../../../api';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { CameraWidgetEffectListItemView } from './CameraWidgetEffectListItemView';
 

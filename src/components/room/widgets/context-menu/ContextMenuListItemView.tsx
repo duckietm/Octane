@@ -1,7 +1,7 @@
-import { FC, MouseEvent, ReactNode, useMemo } from 'react';
-import { Flex, FlexProps } from '../../../../common';
+import { type FC, type MouseEvent, type ReactNode, useMemo } from 'react';
+import { Flex, type FlexProps } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
-import { HandheldDrawerAction, HandheldDrawerTone, useHandheldDrawer } from '../../../../common/handheld/HandheldInfoDrawer';
+import { HandheldDrawerAction, type HandheldDrawerTone, useHandheldDrawer } from '../../../../common/handheld/HandheldInfoDrawer';
 
 interface ContextMenuListItemViewProps extends FlexProps {
     disabled?: boolean;

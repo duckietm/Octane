@@ -1,7 +1,7 @@
 import { RequestNickIconsComposer, SetActiveNickIconComposer, UserNickIconsEvent } from '@octane/renderer';
 import { useEffect, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
-import { INickIconItem, reselectInventoryItem, SendMessageComposer } from '../../api';
+import { type INickIconItem, reselectInventoryItem, SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';
 import { useSharedVisibility } from '../useSharedVisibility';
 

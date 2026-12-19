@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 import { HandheldCenterCard } from '../../../common/handheld/HandheldCenterCard';
 import { LayoutAvatarImageView } from '../../../common/layout/LayoutAvatarImageView';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';

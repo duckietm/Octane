@@ -3,10 +3,10 @@ import {
     GetRoomSessionManager,
     GetSessionDataManager,
     GetSoundManager,
-    IRoomSessionSnapshot,
-    IRoomUserData,
-    ISoundVolumesSnapshot,
-    IUserDataSnapshot,
+    type IRoomSessionSnapshot,
+    type IRoomUserData,
+    type ISoundVolumesSnapshot,
+    type IUserDataSnapshot,
     OctaneEventType
 } from '@octane/renderer';
 import { useMemo } from 'react';

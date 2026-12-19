@@ -1,10 +1,10 @@
 import { Collapsible } from '@base-ui/react/collapsible';
-import { FC, useMemo, useState } from 'react';
+import { type FC, useMemo, useState } from 'react';
 import { FaCaretDown, FaCaretRight, FaCheck, FaExclamationCircle, FaFilter, FaInfoCircle, FaStopwatch, FaSync, FaTrash } from 'react-icons/fa';
 import {
     formatRelativePast,
     GetConfigurationValue,
-    IHousekeepingActionLogEntry,
+    type IHousekeepingActionLogEntry,
     LocalizeText,
     localizeHousekeepingAction,
     resolveHousekeepingTarget,

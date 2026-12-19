@@ -1,6 +1,6 @@
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { localizeWithFallback } from '../../api';
-import { DAY_NIGHT_MOMENTS, DayNightMoment } from '../../api/hotel-view/DayNightScene';
+import { DAY_NIGHT_MOMENTS, type DayNightMoment } from '../../api/hotel-view/DayNightScene';
 import { BaseButton, ToggleButton } from '../../common';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useHotelDayNightMomentStore } from './hotelDayNightMomentStore';

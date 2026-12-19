@@ -5,7 +5,7 @@ import {
     CONTRACT_KIND_CURRENCY,
     CONTRACT_KIND_FURNI,
     CONTRACT_RULES_FORMAT,
-    ContractTermRow,
+    type ContractTermRow,
     parseContractRules,
     serializeContractRules
 } from './contractTermWire';

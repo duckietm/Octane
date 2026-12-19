@@ -4,7 +4,7 @@ import {
     getTreasureHuntName,
     getTreasureHuntUpdateText,
     getTreasureHuntWinnerText,
-    TreasureHuntLocalizer
+    type TreasureHuntLocalizer
 } from './TreasureHuntNotifications';
 
 const fill = (text: string, parameters: string[] = [], replacements: string[] = []) =>

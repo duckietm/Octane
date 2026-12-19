@@ -1,5 +1,5 @@
 import { MessengerGroupType } from './MessengerGroupType';
-import { MessengerThreadChat } from './MessengerThreadChat';
+import type { MessengerThreadChat } from './MessengerThreadChat';
 
 export class MessengerThreadChatGroup {
     private _userId: number;

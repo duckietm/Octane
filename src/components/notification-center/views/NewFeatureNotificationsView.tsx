@@ -1,4 +1,4 @@
-import { CSSProperties, FC, useEffect, useState } from 'react';
+import { type CSSProperties, type FC, useEffect, useState } from 'react';
 import {
     getNewFeatureCountdownUnits,
     localizeWithFallback,
@@ -13,7 +13,7 @@ import freeTrackIcon from '../../../assets/images/reward-track/free-track.png';
 import premiumTrackIcon from '../../../assets/images/reward-track/premium-track.png';
 import rewardTrackSmallIcon from '../../../assets/images/reward-track/small-icon.png';
 import { BaseButton } from '../../../common/BaseButton';
-import { NewFeatureNotificationEntry, useNewFeatureNotifications } from '../../../hooks/notification/useNewFeatureNotifications';
+import { type NewFeatureNotificationEntry, useNewFeatureNotifications } from '../../../hooks/notification/useNewFeatureNotifications';
 
 /** AIR asset names a hotel can put in notifications.new_feature.image.<key>, bundled here. */
 const NEW_FEATURE_IMAGES: Record<string, string> = {
@@ -133,7 +133,7 @@ const NewFeatureNotificationView: FC<{ entry: NewFeatureNotificationEntry; onOpe
 };
 
 /** AIR's toolbar "new_feature_<key>" extensions, above the other right-side notifications. */
-export const NewFeatureNotificationsView: FC<{}> = () => {
+export const NewFeatureNotificationsView: FC = () => {
     const { notifications = [], open = null, dismiss = null } = useNewFeatureNotifications();
 
     if (!notifications.length) return null;

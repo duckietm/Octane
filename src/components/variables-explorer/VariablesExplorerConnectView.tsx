@@ -1,8 +1,8 @@
-import { FC, useMemo, useState } from 'react';
+import { type FC, useMemo, useState } from 'react';
 import {
     createVariablesWebApiClient,
-    ExplorerConnectField,
-    ExplorerConnection,
+    type ExplorerConnectField,
+    type ExplorerConnection,
     explorerErrorMessage,
     GetWebApiHotels,
     loadRememberedKeys,
@@ -10,7 +10,7 @@ import {
     sanitizeRoomIdInput,
     saveRememberedKeys,
     validateExplorerConnect,
-    WebApiVariable
+    type WebApiVariable
 } from '../../api';
 import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { Button, DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../common';
@@ -19,7 +19,7 @@ import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Select } from '../../common/Select';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { useUserDataSnapshot } from '../../hooks/session/useSessionSnapshots';
-import { VariablesExplorerPrefill } from '../../state/variablesExplorer';
+import type { VariablesExplorerPrefill } from '../../state/variablesExplorer';
 import { HandheldVariablesExplorerConnect } from './HandheldVariablesExplorerViews';
 
 export interface VariablesExplorerConnectViewProps {

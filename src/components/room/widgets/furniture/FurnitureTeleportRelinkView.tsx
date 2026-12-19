@@ -6,8 +6,8 @@ import {
     RoomObjectVariable,
     TeleportRelinkResultEvent
 } from '@octane/renderer';
-import { FC, useState } from 'react';
-import { listTeleportRelinkCandidates, localizeWithFallback, SendMessageComposer, TeleportRelinkObject } from '../../../../api';
+import { type FC, useState } from 'react';
+import { listTeleportRelinkCandidates, localizeWithFallback, SendMessageComposer, type TeleportRelinkObject } from '../../../../api';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';

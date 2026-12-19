@@ -1,8 +1,8 @@
 import {
-    FC,
-    MouseEvent as ReactMouseEvent,
-    ReactNode,
-    PointerEvent as ReactPointerEvent,
+    type FC,
+    type MouseEvent as ReactMouseEvent,
+    type ReactNode,
+    type PointerEvent as ReactPointerEvent,
     useCallback,
     useEffect,
     useLayoutEffect,

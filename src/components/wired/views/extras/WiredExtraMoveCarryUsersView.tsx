@@ -1,10 +1,10 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
-import { WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
+import { type WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
 
 const CARRY_MODE_DIRECT = 0;
@@ -21,7 +21,7 @@ const USER_SOURCES: WiredSourceOption[] = [
 const normalizeCarryMode = (value: number) => (value === CARRY_MODE_SAME_TILE ? CARRY_MODE_SAME_TILE : CARRY_MODE_DIRECT);
 const normalizeUserSource = (value: number) => (USER_SOURCES.some((option) => option.value === value) ? value : SOURCE_ALL_ROOM_USERS);
 
-export const WiredExtraMoveCarryUsersView: FC<{}> = () => {
+export const WiredExtraMoveCarryUsersView: FC = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [carryMode, setCarryMode] = useState(CARRY_MODE_DIRECT);
     const [userSource, setUserSource] = useState(SOURCE_ALL_ROOM_USERS);

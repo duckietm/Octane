@@ -6,7 +6,7 @@ import {
     getTalentTaskAction,
     getTalentTrackProgress,
     hasTaskProgressDisplay,
-    ITalentLevel,
+    type ITalentLevel,
     isTalentPromoVisible,
     prepareTalentTrack,
     shouldShowTalentLevelUp,

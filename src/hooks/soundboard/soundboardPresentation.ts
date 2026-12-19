@@ -1,5 +1,5 @@
-import { ISoundboardPlayOptions, ISoundboardSound } from '@octane/renderer';
-import { EMPTY_SOUNDBOARD_MANIFEST, SoundboardManifest } from './soundboardManifest';
+import type { ISoundboardPlayOptions, ISoundboardSound } from '@octane/renderer';
+import { EMPTY_SOUNDBOARD_MANIFEST, type SoundboardManifest } from './soundboardManifest';
 
 export const SOUNDBOARD_TONES = ['blue', 'green', 'gold', 'purple'] as const;
 

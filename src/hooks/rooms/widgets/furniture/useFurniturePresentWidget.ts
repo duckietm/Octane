@@ -1,8 +1,8 @@
 import {
     GetRoomEngine,
     GetSessionDataManager,
-    IFurnitureData,
-    IGetImageListener,
+    type IFurnitureData,
+    type IGetImageListener,
     PetFigureData,
     RoomEngineTriggerWidgetEvent,
     RoomObjectCategory,
@@ -114,7 +114,7 @@ const useFurniturePresentWidgetState = () => {
             if (roomObject) isOwnerOfFurni = IsOwnerOfFurniture(roomObject);
         }
 
-        let giftImage: string = null;
+        const giftImage: string = null;
 
         switch (event.itemType) {
             case ProductTypeEnum.WALL: {
@@ -122,7 +122,7 @@ const useFurniturePresentWidgetState = () => {
                     switch (furniData.className) {
                         case FLOOR:
                         case LANDSCAPE:
-                        case WALLPAPER:
+                        case WALLPAPER: {
                             let imageType = null;
                             let message = null;
 
@@ -140,6 +140,7 @@ const useFurniturePresentWidgetState = () => {
                             setText(message);
                             //setImageUrl(getGiftImageUrl(imageType));
                             break;
+                        }
                         case POSTER: {
                             const productCode = event.productCode;
 

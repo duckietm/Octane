@@ -2,21 +2,21 @@ import {
     CreateLinkEvent,
     GetConfiguration,
     GetModeratorUserInfoMessageComposer,
-    ModeratorInitData,
-    ModeratorUserInfoData,
+    type ModeratorInitData,
+    type ModeratorUserInfoData,
     ModeratorUserInfoEvent
 } from '@octane/renderer';
-import { FC, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useEffect, useMemo, useRef, useState } from 'react';
 import { isHousekeepingEnabled, localizeWithFallback, OpenUrl, SendMessageComposer } from '../../../api';
 import userInfoXml from '../../../assets/mod-tools/xml/user_info.xml?raw';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useHasPermission, useMessageEvent, useRoomUserListSnapshot } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
-import { HandheldModFact } from '../handheld/HandheldModPage';
+import type { HandheldModFact } from '../handheld/HandheldModPage';
 import { HandheldModUserInfoPanel } from '../handheld/HandheldModUserInfoView';
-import { findNativeNode, NativeNode, nativeCaption, nativeNumber, parseNativeLayout } from '../native/NativeLayout';
+import { findNativeNode, type NativeNode, nativeCaption, nativeNumber, parseNativeLayout } from '../native/NativeLayout';
 import { Native0Border, Native0Button, Native0Text } from '../native/NativeWindow0';
-import { USER_RECORD_KIND, UserRecordKind } from './UserRecordsView';
+import { USER_RECORD_KIND, type UserRecordKind } from './UserRecordsView';
 
 const rectOf = (node: NativeNode) => ({
     x: nativeNumber(node, 'x'),

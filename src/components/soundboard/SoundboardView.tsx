@@ -1,6 +1,6 @@
 import { Progress } from '@base-ui/react/progress';
-import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import { AddLinkEventTracker, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
+import { type FC, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { FaChevronLeft, FaChevronRight, FaSearch } from 'react-icons/fa';
 import { LocalizeText } from '../../api';
 import { OctaneCardTabsItemView, OctaneCardTabsView } from '../../common';
@@ -12,7 +12,7 @@ import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { isTextEntryTarget } from '../../hooks/rooms/useRoomKeyboardMovement';
 import { useSoundboardActivityStore } from '../../hooks/soundboard/soundboardActivityStore';
 import { useSoundboardFeedStore } from '../../hooks/soundboard/soundboardFeedStore';
-import { DisplaySoundboardSound, filterSoundboardSounds, SoundboardCategory } from '../../hooks/soundboard/soundboardPresentation';
+import { type DisplaySoundboardSound, filterSoundboardSounds, type SoundboardCategory } from '../../hooks/soundboard/soundboardPresentation';
 import { OctaneCard } from '../../layout';
 import { HandheldSoundboardContentView, HandheldSoundboardView } from './HandheldSoundboardView';
 import { SoundboardActivityView } from './SoundboardActivityView';
@@ -293,7 +293,7 @@ export const SoundboardContentView: FC<SoundboardContentViewProps> = ({
     );
 };
 
-export const SoundboardView: FC<{}> = () => {
+export const SoundboardView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [tab, setTab] = useState<SoundboardTab>('pads');
     const {

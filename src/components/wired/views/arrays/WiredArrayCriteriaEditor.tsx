@@ -1,8 +1,8 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import {
     createWiredArrayCriterion,
-    IWiredArrayCriterion,
-    IWiredArrayEditorDefinition,
+    type IWiredArrayCriterion,
+    type IWiredArrayEditorDefinition,
     localizeWithFallback,
     WIRED_ARRAY_COMPARISONS,
     WIRED_ARRAY_MAX_FIELDS,

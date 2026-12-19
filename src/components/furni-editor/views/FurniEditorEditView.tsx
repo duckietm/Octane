@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { Button, Flex, Text } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
@@ -8,30 +8,30 @@ import { SuggestInput } from '../../../common/SuggestInput';
 import { TabBar, TabBarTab } from '../../../common/TabBar';
 import { ToggleButton } from '../../../common/ToggleButton';
 import { Hint } from '../../../common/Tooltip';
-import { CatalogRef, FurniDetail, FurniItem } from '../../../hooks/furni-editor';
-import { AssetPresence, AssetPresenceReport, checkAssetPresence } from '../furniAssetPresence';
+import type { CatalogRef, FurniDetail, FurniItem } from '../../../hooks/furni-editor';
+import { type AssetPresence, type AssetPresenceReport, checkAssetPresence } from '../furniAssetPresence';
 import { readAssetStateCount } from '../furniAssetStates';
 import {
     expectationsForType,
     multiheightMismatch,
-    RelatedRow,
+    type RelatedRow,
     relateRows,
-    Suggestion,
+    type Suggestion,
     spriteIdMismatch,
     suggestFromFurnidata,
     suggestFromSiblings,
     suggestInteractionType
 } from '../furniEditorSuggestions';
 import {
-    EditField,
-    EditForm,
+    type EditField,
+    type EditForm,
     editableForm,
     FIELD_GROUP,
     FIELD_LABELS,
     formatPrice,
     formatValue,
     GROUPS,
-    GroupId,
+    type GroupId,
     JUMP_FIELD_LABELS,
     PERM_GROUPS,
     validateForm

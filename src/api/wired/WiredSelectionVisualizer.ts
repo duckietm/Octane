@@ -1,4 +1,4 @@
-import { GetRoomEngine, IRoomObject, IRoomObjectSpriteVisualization, RoomObjectCategory, WiredFilter } from '@octane/renderer';
+import { GetRoomEngine, type IRoomObject, type IRoomObjectSpriteVisualization, RoomObjectCategory, WiredFilter } from '@octane/renderer';
 
 /*
  * The official picked-furni look (RoomObjectHighLighter): a colour matrix that keeps a quarter of the furni's colour

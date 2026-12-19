@@ -1,13 +1,13 @@
-import { FC, useMemo, useState } from 'react';
+import { type FC, useMemo, useState } from 'react';
 import { FaComments, FaHistory, FaHome, FaMapMarkerAlt, FaSearch, FaShieldAlt, FaSlidersH } from 'react-icons/fa';
-import { HousekeepingRoomSection, IHousekeepingRoom, isAuditEntryAboutRoom, LocalizeText } from '../../../../api';
+import { HousekeepingRoomSection, type IHousekeepingRoom, isAuditEntryAboutRoom, LocalizeText } from '../../../../api';
 import { NumberInput } from '../../../../common/NumberInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useHousekeeping, useRoom } from '../../../../hooks';
 import { HousekeepingHistoryView } from '../common/HousekeepingHistoryView';
-import { HousekeepingListChoice, HousekeepingListView } from '../common/HousekeepingListView';
+import { type HousekeepingListChoice, HousekeepingListView } from '../common/HousekeepingListView';
 import { HousekeepingButton, HousekeepingEmptyState } from '../common/HousekeepingParts';
-import { HousekeepingSubTab, HousekeepingSubTabs } from '../common/HousekeepingSubTabs';
+import { type HousekeepingSubTab, HousekeepingSubTabs } from '../common/HousekeepingSubTabs';
 import { HousekeepingRoomCard } from './HousekeepingRoomCard';
 import { HousekeepingRoomModerationView } from './HousekeepingRoomModerationView';
 import { HousekeepingRoomSettingsForm } from './HousekeepingRoomSettingsForm';

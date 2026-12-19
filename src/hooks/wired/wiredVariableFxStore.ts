@@ -1,4 +1,4 @@
-import { IWiredVariableFxConfig, IWiredVariableFxStatus, IWiredVariableFxStatusKey, wiredVariableFxStatusKey } from '@octane/renderer';
+import { type IWiredVariableFxConfig, type IWiredVariableFxStatus, type IWiredVariableFxStatusKey, wiredVariableFxStatusKey } from '@octane/renderer';
 import { wiredVariableFxUpdateKind } from '../../api/wired/WiredVariableFx';
 import { createOctaneStore } from '../../state/createOctaneStore';
 

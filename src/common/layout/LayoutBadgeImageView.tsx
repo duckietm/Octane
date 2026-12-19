@@ -1,7 +1,7 @@
 import { BadgeImageReadyEvent, GetEventDispatcher, GetSessionDataManager, OctaneSprite, TextureUtils } from '@octane/renderer';
-import { CSSProperties, FC, useEffect, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, type FC, useEffect, useMemo, useRef, useState } from 'react';
 import {
-    BadgeLeaderboardStat,
+    type BadgeLeaderboardStat,
     ensureBadgeLeaderboardLoaded,
     GetConfigurationValue,
     getCachedBadgeRarityStat,
@@ -10,7 +10,7 @@ import {
     LocalizeText
 } from '../../api';
 import { getBadgeRarityFromPacket, getBadgeRarityGlowColor, getBadgeRarityTier, isBadgeRarityStandaloneTier } from '../../api/badges/badgeRarity';
-import { Base, BaseProps } from '../Base';
+import { Base, type BaseProps } from '../Base';
 import { BadgeDetailsTooltip } from './BadgeDetailsTooltip';
 import { PIXEL_ART_RENDERING } from './PixelArtRendering';
 

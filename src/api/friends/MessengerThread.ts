@@ -1,5 +1,5 @@
 import { GetGroupChatData } from './GetGroupChatData';
-import { MessengerFriend } from './MessengerFriend';
+import type { MessengerFriend } from './MessengerFriend';
 import { MessengerGroupType } from './MessengerGroupType';
 import { MessengerThreadChat } from './MessengerThreadChat';
 import { MessengerThreadChatGroup } from './MessengerThreadChatGroup';

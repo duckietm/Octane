@@ -1,10 +1,10 @@
-import { FurnitureType, GetSessionDataManager, IWiredContractItemType, IWiredContractNode } from '@octane/renderer';
-import { FC, useMemo, useState } from 'react';
+import { FurnitureType, GetSessionDataManager, type IWiredContractItemType, type IWiredContractNode } from '@octane/renderer';
+import { type FC, useMemo, useState } from 'react';
 import { LocalizeText } from '../../../../api';
 import {
     createWiredContractNode,
     filterWiredContractCandidates,
-    IWiredContractCandidate,
+    type IWiredContractCandidate,
     validateWiredContractElement,
     WIRED_CONTRACT_COIN,
     WIRED_CONTRACT_FURNI,

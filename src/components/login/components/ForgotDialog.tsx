@@ -1,4 +1,4 @@
-import { FC, useActionState, useCallback, useState } from 'react';
+import { type FC, useActionState, useCallback, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';

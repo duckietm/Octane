@@ -1,5 +1,5 @@
-import { IObjectData, OctaneEvent } from '@octane/renderer';
-import { IPurchasableOffer } from '../../api';
+import { type IObjectData, OctaneEvent } from '@octane/renderer';
+import type { IPurchasableOffer } from '../../api';
 
 export class SetRoomPreviewerStuffDataEvent extends OctaneEvent {
     public static UPDATE_STUFF_DATA: string = 'SRPSA_UPDATE_STUFF_DATA';

@@ -1,4 +1,4 @@
-import { CSSProperties, FC, useMemo } from 'react';
+import { type CSSProperties, type FC, useMemo } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { Slider } from '../../../common/Slider';
 import { HEIGHT_BRUSH_MAX, HEIGHT_BRUSH_MIN } from '../state/constants';

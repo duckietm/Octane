@@ -1,5 +1,5 @@
-import { CreateLinkEvent, GetSoundManager, IAdvancedMap, MusicPriorities } from '@octane/renderer';
-import { FC, MouseEvent, useCallback, useEffect, useState } from 'react';
+import { CreateLinkEvent, GetSoundManager, type IAdvancedMap, MusicPriorities } from '@octane/renderer';
+import { type FC, type MouseEvent, useCallback, useEffect, useState } from 'react';
 import { CatalogPageName, GetConfigurationValue, GetDiskColor, LocalizeText, localizeWithFallback } from '../../../../../api';
 import { AutoGrid, Button, Flex, LayoutGridItem, Text } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';

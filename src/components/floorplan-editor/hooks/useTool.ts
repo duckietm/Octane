@@ -1,6 +1,6 @@
-import { Dispatch, PointerEvent, useCallback, useRef } from 'react';
-import { FloorplanAction, FloorplanState } from '../state/types';
-import { PointerProjection } from './usePointerToTile';
+import { type Dispatch, type PointerEvent, useCallback, useRef } from 'react';
+import type { FloorplanAction, FloorplanState } from '../state/types';
+import type { PointerProjection } from './usePointerToTile';
 
 type Handlers = {
     onPointerDown: (e: PointerEvent<Element>) => void;

@@ -1,11 +1,11 @@
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { BaseButton } from '../../../common/BaseButton';
 import { useHandheldLayout } from '../../../hooks/handheld/useHandheldLayout';
 import { VARIABLES_ELEMENTS } from '../WiredCreatorTools.constants';
 import { contextVariablesNote, wiredSourceTypeLabelKey } from '../WiredCreatorTools.helpers';
-import { VariablesElementType } from '../WiredCreatorTools.types';
-import { WiredVariablesTabViewProps } from '../WiredVariablesTabView';
+import type { VariablesElementType } from '../WiredCreatorTools.types';
+import type { WiredVariablesTabViewProps } from '../WiredVariablesTabView';
 import { useWiredCreatorToolsUiStore } from '../wiredCreatorToolsUiStore';
 import {
     HandheldWiredBack,

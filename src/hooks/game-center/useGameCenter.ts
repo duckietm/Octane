@@ -1,17 +1,17 @@
 import {
     Game2AccountGameStatusMessageEvent,
-    Game2AccountGameStatusMessageParser,
+    type Game2AccountGameStatusMessageParser,
     Game2CheckGameDirectoryStatusMessageComposer,
     Game2GameDirectoryStatusMessageEvent,
     Game2UserBlockedMessageEvent,
-    GameConfigurationData,
+    type GameConfigurationData,
     GameListMessageEvent,
     GameStatusMessageEvent,
     GetGameListMessageComposer,
     GetSnowWarGameTokensOfferComposer,
     LoadGameUrlEvent,
     RoomEnterEvent,
-    SnowWarGameTokenOffer,
+    type SnowWarGameTokenOffer,
     SnowWarGameTokensMessageEvent
 } from '@octane/renderer';
 import { useCallback, useEffect, useState } from 'react';
@@ -60,7 +60,7 @@ const useGameCenterState = () => {
     });
 
     useMessageEvent<GameListMessageEvent>(GameListMessageEvent, (event) => {
-        let parser = event.getParser();
+        const parser = event.getParser();
 
         if (!parser || (parser && !parser.games.length)) return;
 
@@ -70,7 +70,7 @@ const useGameCenterState = () => {
     });
 
     useMessageEvent<Game2AccountGameStatusMessageEvent>(Game2AccountGameStatusMessageEvent, (event) => {
-        let parser = event.getParser();
+        const parser = event.getParser();
 
         if (!parser) return;
 
@@ -78,7 +78,7 @@ const useGameCenterState = () => {
     });
 
     useMessageEvent<GameStatusMessageEvent>(GameStatusMessageEvent, (event) => {
-        let parser = event.getParser();
+        const parser = event.getParser();
 
         if (!parser) return;
 
@@ -94,7 +94,7 @@ const useGameCenterState = () => {
     useMessageEvent<RoomEnterEvent>(RoomEnterEvent, onRoomEnter);
 
     useMessageEvent<LoadGameUrlEvent>(LoadGameUrlEvent, (event) => {
-        let parser = event.getParser();
+        const parser = event.getParser();
 
         if (!parser) return;
 

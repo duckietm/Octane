@@ -1,5 +1,5 @@
-import { FC, useState } from 'react';
-import { localizeWithFallback, RoomObjectItem } from '../../../../api';
+import { type FC, useState } from 'react';
+import { localizeWithFallback, type RoomObjectItem } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Checkbox } from '../../../../common/Checkbox';
 import { DraggableWindow } from '../../../../common/draggable-window';

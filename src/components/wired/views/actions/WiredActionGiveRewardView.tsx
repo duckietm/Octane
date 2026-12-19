@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { FaTrash } from 'react-icons/fa';
 import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Button, Text } from '../../../../common';
@@ -209,7 +209,7 @@ export const validateRewards = (rewards: RewardEntry[], unique: boolean): string
         : null;
 };
 
-export const WiredActionGiveRewardView: FC<{}> = (props) => {
+export const WiredActionGiveRewardView: FC = () => {
     const [limitEnabled, setLimitEnabled] = useState(false);
     const [rewardTime, setRewardTime] = useState(1);
     const [uniqueRewards, setUniqueRewards] = useState(false);

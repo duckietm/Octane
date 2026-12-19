@@ -9,7 +9,7 @@ import {
 } from '@octane/renderer';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
-import { CloneObject, ClubStatus, GetRenamedSwitch, IPurse, PlaySound, Purse, SendMessageComposer, SoundNames } from '../../api';
+import { CloneObject, ClubStatus, GetRenamedSwitch, type IPurse, PlaySound, Purse, SendMessageComposer, SoundNames } from '../../api';
 import { useMessageEvent } from '../events';
 
 const usePurseState = () => {

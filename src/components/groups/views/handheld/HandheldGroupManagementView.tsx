@@ -1,4 +1,4 @@
-import { FC, ReactNode, useState } from 'react';
+import { type FC, type ReactNode, useState } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../../api';
 import creditIcon from '../../../../assets/images/groups/native/gcreate_icon_credit.png';
 import headerBadge from '../../../../assets/images/groups/native/group_UI_badge.png';
@@ -7,7 +7,7 @@ import headerIdentity from '../../../../assets/images/groups/native/group_UI_ide
 import headerReady from '../../../../assets/images/groups/native/group_UI_ready.png';
 import vipIcon from '../../../../assets/images/groups/native/icon-vip-square.png';
 import { BaseButton } from '../../../../common/BaseButton';
-import { GroupAlert, GroupAlertContext, GroupNativeAlertView } from '../GroupNativeAlertView';
+import { type GroupAlert, GroupAlertContext, GroupNativeAlertView } from '../GroupNativeAlertView';
 import { GroupIcon, HandheldGroupSheet } from './HandheldGroupParts';
 
 const HEADER_IMAGES: Record<number, string> = { 1: headerIdentity, 2: headerBadge, 3: headerColors, 4: headerReady, 5: headerReady };

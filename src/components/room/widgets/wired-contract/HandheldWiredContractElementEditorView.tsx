@@ -1,8 +1,8 @@
-import { FurnitureType, IWiredContractItemType } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { FurnitureType, type IWiredContractItemType } from '@octane/renderer';
+import { type FC, useState } from 'react';
 import { LocalizeText } from '../../../../api';
 import {
-    IWiredContractCandidate,
+    type IWiredContractCandidate,
     WIRED_CONTRACT_COIN,
     WIRED_CONTRACT_FURNI,
     WIRED_CONTRACT_MAX_COINS,

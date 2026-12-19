@@ -1,5 +1,5 @@
-import { FC, useEffect, useMemo, useState } from 'react';
-import { ChatBubbleMessage, ChatBubbleUtilities, IChatEntry, SanitizeHtml } from '../../api';
+import { type FC, useEffect, useMemo, useState } from 'react';
+import { ChatBubbleMessage, ChatBubbleUtilities, type IChatEntry, SanitizeHtml } from '../../api';
 import { ChatWidgetMessageView } from '../room/widgets/chat/ChatWidgetMessageView';
 
 /**

@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { WiredActionBotTalkBaseView } from './WiredActionBotTalkBaseView';
 
-export const WiredActionBotTalkToAvatarView: FC<{}> = () => <WiredActionBotTalkBaseView toAvatar={true} />;
+export const WiredActionBotTalkToAvatarView: FC = () => <WiredActionBotTalkBaseView toAvatar={true} />;

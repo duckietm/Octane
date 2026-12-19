@@ -11,7 +11,7 @@ import { useEffect } from 'react';
 import { RoomWidgetUpdateRoomObjectEvent } from '../../api';
 import { SendMessageComposer } from '../../api/octane/SendMessageComposer';
 import { GetRoomSession } from '../../api/octane/session/GetRoomSession';
-import { CINEMATIC_CATEGORY, CinematicEngineCall, ICinematicApplyResult } from '../../api/wired/WiredCinematic';
+import { CINEMATIC_CATEGORY, type CinematicEngineCall, type ICinematicApplyResult } from '../../api/wired/WiredCinematic';
 import { useMessageEvent, useOctaneEvent, useUiEvent } from '../events';
 import { useWiredCinematicStore } from './wiredCinematicStore';
 

@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import {
     isValidTeleportRoomId,
     localizeWithFallback,
@@ -19,7 +19,7 @@ const PICKED_SOURCE = 100;
  * Habbo's "teleport to room": sends the users to the room a picked room linker, room link or
  * teleporter leads to, arriving on the linker's or teleporter's pair, or else to the typed room.
  */
-export const WiredActionTeleportToRoomView: FC<{}> = () => {
+export const WiredActionTeleportToRoomView: FC = () => {
     const {
         trigger = null,
         furniIds = [],

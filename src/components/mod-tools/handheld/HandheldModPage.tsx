@@ -1,4 +1,4 @@
-import { createContext, FC, ReactNode, useContext, useEffect } from 'react';
+import { createContext, type FC, type ReactNode, useContext, useEffect } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../api';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';

@@ -1,8 +1,8 @@
 import { GetSessionDataManager } from '@octane/renderer';
-import { FC, MutableRefObject, useEffect, useState } from 'react';
+import { type FC, type MutableRefObject, useEffect, useState } from 'react';
 import { GetOptionalConfigurationValue, localizeWithFallback } from '../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
-import { buildErrorReport, ErrorReport } from '../../api/utils/ErrorReport';
+import { buildErrorReport, type ErrorReport } from '../../api/utils/ErrorReport';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { Checkbox } from '../../common/Checkbox';

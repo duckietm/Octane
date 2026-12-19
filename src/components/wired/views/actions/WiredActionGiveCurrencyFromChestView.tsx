@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { WiredActionChestRewardBaseView } from './WiredActionChestRewardBaseView';
 
@@ -17,4 +17,4 @@ const EARNINGS_CATEGORY = {
     dropdown: true
 };
 
-export const WiredActionGiveCurrencyFromChestView: FC<{}> = () => <WiredActionChestRewardBaseView extra={EARNINGS_CATEGORY} />;
+export const WiredActionGiveCurrencyFromChestView: FC = () => <WiredActionChestRewardBaseView extra={EARNINGS_CATEGORY} />;

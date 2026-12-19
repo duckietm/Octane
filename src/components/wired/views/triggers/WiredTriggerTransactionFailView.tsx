@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { CreateLinkEvent, LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Button, Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

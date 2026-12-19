@@ -1,4 +1,4 @@
-import { CatalogStudioMutationResult, CatalogStudioOfferSnapshot, CatalogStudioPageSnapshot, CatalogStudioSession } from './CatalogStudioTypes';
+import type { CatalogStudioMutationResult, CatalogStudioOfferSnapshot, CatalogStudioPageSnapshot, CatalogStudioSession } from './CatalogStudioTypes';
 
 export const applyCatalogStudioMutation = (session: CatalogStudioSession, mutation: CatalogStudioMutationResult): CatalogStudioSession => {
     if (mutation.entityType === 'PAGE') {

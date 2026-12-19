@@ -1,4 +1,4 @@
-import { KeyboardEvent, ReactNode, useEffect, useId, useRef, useState } from 'react';
+import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import arrowImage from '../../assets/images/habbo-skin/slices/dropmenu-arrow.png';
 import { BaseButton } from '../BaseButton';
 
@@ -113,10 +113,12 @@ export const UbuntuDropmenuView = <T extends string | number>({
                 <img className="ubuntu-dropmenu__arrow" src={arrowImage} alt="" />
             </BaseButton>
             {open && (
+                // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: a listbox built from ul/li keeps the list semantics the CSS and the markup rely on.
                 <ul id={`${id}-list`} role="listbox" aria-label={label} className="ubuntu-dropmenu__list">
                     {options.map((option, index) => (
                         <li
                             key={String(option.value)}
+                            // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: an ARIA listbox owns option children; li is the right element for them.
                             role="option"
                             aria-selected={index === selectedIndex}
                             className={`ubuntu-dropmenu__item${index === active ? ' is-active' : ''}${index === selectedIndex ? ' is-selected' : ''}`}

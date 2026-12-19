@@ -1,5 +1,5 @@
-import { HabboSearchResultData } from '@octane/renderer';
-import { FC, useMemo } from 'react';
+import type { HabboSearchResultData } from '@octane/renderer';
+import { type FC, useMemo } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import userIcon from '../../../assets/mod-tools/images/placeholder_avatar_small_head_cropped_png.png';
@@ -15,7 +15,7 @@ import { useFittedNativeText } from '../../../common/native-text/useFittedNative
 import { resolveAvatarFigure } from '../../friends/views/friends-list/resolveAvatarFigure';
 import { resolveAvatarGender } from '../../friends/views/friends-list/resolveAvatarGender';
 import { nativeNumber, parseNativeLayout } from '../native/NativeLayout';
-import { NativeFrameView, NativeNodeHandlers, NativeNodeStates } from '../native/NativeLayoutView';
+import { NativeFrameView, type NativeNodeHandlers, type NativeNodeStates } from '../native/NativeLayoutView';
 
 const IMAGES: Record<string, string> = {
     roomtools_history_open_icon: roomToolIcon,

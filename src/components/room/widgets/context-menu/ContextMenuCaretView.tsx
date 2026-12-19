@@ -1,6 +1,6 @@
-import { FC, useMemo } from 'react';
+import { type FC, useMemo } from 'react';
 import { FaCaretDown, FaCaretUp } from 'react-icons/fa';
-import { Flex, FlexProps } from '../../../../common';
+import { Flex, type FlexProps } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 interface CaretViewProps extends FlexProps {

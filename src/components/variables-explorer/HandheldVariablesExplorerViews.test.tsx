@@ -1,8 +1,8 @@
 /* @vitest-environment jsdom */
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import * as explorer from '../../api/wired/variablesExplorer';
-import * as webApi from '../../api/wired/variablesWebApi';
+import type * as explorer from '../../api/wired/variablesExplorer';
+import type * as webApi from '../../api/wired/variablesWebApi';
 
 vi.mock('../../api', async (orig) => {
     const actual = await orig<Record<string, unknown>>();

@@ -1,4 +1,4 @@
-import { IEventDispatcher, OctaneEvent } from '@octane/renderer';
+import type { IEventDispatcher, OctaneEvent } from '@octane/renderer';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 
 /**

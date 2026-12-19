@@ -1,7 +1,7 @@
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../../api';
 import { DraggableWindow } from '../../../../common/draggable-window';
-import { HandheldSheetFrame, HandheldSheetTab } from '../../../../common/handheld/HandheldSheetFrame';
+import { HandheldSheetFrame, type HandheldSheetTab } from '../../../../common/handheld/HandheldSheetFrame';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HandheldRsHelpButton } from './HandheldRoomSettingsParts';
 

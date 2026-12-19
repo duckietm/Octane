@@ -1,7 +1,7 @@
 import { MouseEventType } from '@octane/renderer';
-import { FC, KeyboardEvent, MouseEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { CatalogType, GetConfigurationValue, GetProductIconUrl, IPurchasableOffer, Offer, ProductTypeEnum } from '../../../../../api';
-import { LayoutAvatarImageView, LayoutChatStyleImageView, LayoutGridItem, LayoutGridItemProps, LayoutHabbiconImageView } from '../../../../../common';
+import { type FC, type KeyboardEvent, type MouseEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { CatalogType, GetConfigurationValue, GetProductIconUrl, type IPurchasableOffer, Offer, ProductTypeEnum } from '../../../../../api';
+import { LayoutAvatarImageView, LayoutChatStyleImageView, LayoutGridItem, type LayoutGridItemProps, LayoutHabbiconImageView } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../../../common/Tooltip';
 import { isAirBaseCatalogOffer } from './catalogAirGrid.helpers';
@@ -135,6 +135,7 @@ export const CatalogOfferTileView: FC<CatalogOfferTileViewProps> = (props) => {
                 >
                     {iconUrl && product.productType !== ProductTypeEnum.HABBICON && product.productType !== ProductTypeEnum.ROBOT && (
                         <img
+                            alt=""
                             className="octane-catalog-grid-offer-icon"
                             src={iconUrl}
                             draggable={false}
@@ -170,7 +171,7 @@ export const CatalogOfferTileView: FC<CatalogOfferTileViewProps> = (props) => {
                                     {index > 0 && <span className="octane-catalog-grid-price-plus">+</span>}
                                     <span className="octane-catalog-grid-price-amount">{price.amount}</span>
                                     {!!getCurrencyIconUrl(price.type) && (
-                                        <img className="octane-catalog-grid-price-currency" src={getCurrencyIconUrl(price.type)} draggable={false} />
+                                        <img alt="" className="octane-catalog-grid-price-currency" src={getCurrencyIconUrl(price.type)} draggable={false} />
                                     )}
                                 </span>
                             ))}

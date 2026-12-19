@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import chatStyleBackgroundSrc from '../../../../../assets/images/catalog/air/catalogue-chatstyle-background.png';
 import { LayoutChatStyleImageView } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';

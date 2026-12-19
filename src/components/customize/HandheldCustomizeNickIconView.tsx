@@ -1,5 +1,5 @@
-import { CSSProperties, FC } from 'react';
-import { INickIconItem, IPrefixItem, localizeWithFallback, PrefixFontOption } from '../../api';
+import type { CSSProperties, FC } from 'react';
+import { type INickIconItem, type IPrefixItem, localizeWithFallback, type PrefixFontOption } from '../../api';
 import { GetNickIconUrl } from '../../assets/images/user_custom/nick_icons';
 import { UserIdentityView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';

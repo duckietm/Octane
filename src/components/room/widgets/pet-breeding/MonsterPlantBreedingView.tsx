@@ -3,15 +3,15 @@ import {
     BreedPetsMessageComposer,
     GetRoomEngine,
     GetSessionDataManager,
-    ILinkEventTracker,
-    IPetBreedingResultData,
+    type ILinkEventTracker,
+    type IPetBreedingResultData,
     RemoveLinkEventTracker,
     RoomObjectCategory,
     RoomObjectType,
     RoomSessionPetBreedingEvent,
     RoomSessionPetBreedingResultEvent
 } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { Button, LayoutFurniImageView, LayoutPetImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { useOctaneEvent, useRoom, useUserDataSnapshot } from '../../../../hooks';

@@ -4,14 +4,14 @@ import {
     ClaimEarningsRewardComposer,
     EarningsCenterEvent,
     EarningsClaimResultEvent,
-    IEarningsEntry,
-    IEarningsReward,
-    ILinkEventTracker,
+    type IEarningsEntry,
+    type IEarningsReward,
+    type ILinkEventTracker,
     IncomeRewardNotificationEvent,
     RemoveLinkEventTracker,
     RequestEarningsCenterComposer
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GetConfigurationValue, LocalizeText, NotificationBubbleType, SendMessageComposer } from '../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import imgAchievements from '../../assets/images/vault/achievements.png';
@@ -144,7 +144,7 @@ const rewardCurrencyType = (reward: IEarningsReward): number | string | null => 
 const ALL_CLAIMS = '*';
 const CLAIM_TIMEOUT_MS = 10000;
 
-export const VaultView: FC<{}> = (props) => {
+export const VaultView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [entries, setEntries] = useState<IEarningsEntry[]>([]);
 

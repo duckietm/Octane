@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -6,7 +6,7 @@ import { useWired } from '../../../../hooks';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 
-export const WiredConditionUserOnFurniWithStateView: FC<{}> = () => {
+export const WiredConditionUserOnFurniWithStateView: FC = () => {
     // As user on furni: no int params, the furni and users in the official source slots, the required state in the
     // string; the quantifier is the base view's.
     const {

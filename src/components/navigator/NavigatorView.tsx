@@ -4,7 +4,7 @@ import {
     ForwardToSomeRoomMessageComposer,
     GetCategoriesWithUserCountMessageComposer,
     HabboWebTools,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     LegacyExternalInterface,
     NavigatorInitComposer,
     NavigatorSettingsEvent,
@@ -12,7 +12,7 @@ import {
     RoomNetworkOpenConnectionMessageComposer,
     RoomSessionEvent
 } from '@octane/renderer';
-import { CSSProperties, FC, PointerEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type CSSProperties, type FC, type PointerEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { CreateLinkEvent, LocalizeText, localizeWithFallback, NAVIGATOR_LIFTED_VIEW_CODE, SendMessageComposer, TryVisitRoom } from '../../api';
 import { parseNavigatorSearchLink } from '../../api/navigator/NavigatorSearchLink';
 import createRoomImg from '../../assets/images/navigator/air/create-room.png';
@@ -63,7 +63,7 @@ const persistNavigatorBounds = (element: HTMLElement | null) => {
     });
 };
 
-export const NavigatorView: FC<{}> = () => {
+export const NavigatorView: FC = () => {
     const { topLevelContext, topLevelContexts, navigatorData, navigatorSearches, liftedRooms } = useNavigatorData();
     const { searchResult, isFetching } = useNavigatorSearch();
     const { isVisible, isCreatorOpen, isRoomInfoOpen, isRoomLinkOpen, isOpenSavesSearches, needsInit, currentTabCode, windowHeight } = useNavigatorUiState();

@@ -1,4 +1,4 @@
-import { GetRoomEngine, GetSessionDataManager, IRoomSession, RoomControllerLevel } from '@octane/renderer';
+import { GetRoomEngine, GetSessionDataManager, type IRoomSession, RoomControllerLevel } from '@octane/renderer';
 import { IsAnyRoomController } from './HasSessionPermission';
 import { IsOwnerOfFurniture } from './IsOwnerOfFurniture';
 

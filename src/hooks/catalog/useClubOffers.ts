@@ -1,4 +1,4 @@
-import { ClubOfferData, GetClubOffersMessageComposer, HabboClubOffersMessageEvent } from '@octane/renderer';
+import { type ClubOfferData, GetClubOffersMessageComposer, HabboClubOffersMessageEvent } from '@octane/renderer';
 import { useEffect } from 'react';
 import { SendMessageComposer } from '../../api';
 import { onSessionReset } from '../../api/octane/session/SessionLifecycle';

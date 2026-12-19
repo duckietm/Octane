@@ -1,4 +1,4 @@
-import { FC, useMemo } from 'react';
+import { type FC, useMemo } from 'react';
 import {
     GetConfigurationList,
     GetConfigurationValue,
@@ -17,7 +17,7 @@ import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Select } from '../../common/Select';
 import { useNotificationActions, useRoom, useWiredTools } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
-import { HandheldWiredCheckRow, HandheldWiredSettingsTab } from './handheld/HandheldWiredRoomTabs';
+import { type HandheldWiredCheckRow, HandheldWiredSettingsTab } from './handheld/HandheldWiredRoomTabs';
 
 const WIRED_ACCESS_EVERYONE = 1;
 const WIRED_ACCESS_USERS_WITH_RIGHTS = 2;

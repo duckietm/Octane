@@ -1,4 +1,4 @@
-import { HandheldLayout } from '../../api/handheld/handheldLayout';
+import type { HandheldLayout } from '../../api/handheld/handheldLayout';
 import { useHandheldStore } from '../../state/handheldStore';
 
 /** The phone layout (active + orientation). Desktop until the watcher decides otherwise. */

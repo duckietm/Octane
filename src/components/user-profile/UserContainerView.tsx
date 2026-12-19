@@ -1,5 +1,5 @@
-import { CreateLinkEvent, RelationshipStatusInfoMessageParser, RequestFriendComposer, UserProfileParser } from '@octane/renderer';
-import { FC, ReactNode, useEffect, useMemo, useState } from 'react';
+import { CreateLinkEvent, type RelationshipStatusInfoMessageParser, RequestFriendComposer, type UserProfileParser } from '@octane/renderer';
+import { type FC, type ReactNode, useEffect, useMemo, useState } from 'react';
 import {
     ensureBadgeLeaderboardLoaded,
     FriendlyTime,

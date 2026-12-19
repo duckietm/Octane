@@ -36,7 +36,7 @@ import {
 } from '../../api';
 import { useMessageEvent } from '../events';
 import { useNotificationActions } from '../notification';
-import { IResolvedTranslation, useTranslation } from '../translation';
+import { type IResolvedTranslation, useTranslation } from '../translation';
 import { FriendNotificationType } from './friendBarNotifications.helpers';
 import { useFriendBarNotificationsStore } from './friendBarNotificationsStore';
 import { useMessengerHistory, useMessengerRealtime } from './messenger';

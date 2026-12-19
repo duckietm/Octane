@@ -1,18 +1,25 @@
-import { FC, useMemo, useState } from 'react';
-import { createVariablesWebApiClient, ExplorerConnection, explorerErrorMessage, GetWebApiHotels, localizeWithFallback, WebApiVariable } from '../../api';
+import { type FC, useMemo, useState } from 'react';
+import {
+    createVariablesWebApiClient,
+    type ExplorerConnection,
+    explorerErrorMessage,
+    GetWebApiHotels,
+    localizeWithFallback,
+    type WebApiVariable
+} from '../../api';
 import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { Button, DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../common';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Select } from '../../common/Select';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
-import { WiredVariablesTabView, WiredVariablesTabViewProps } from '../wired-tools/WiredVariablesTabView';
+import { WiredVariablesTabView, type WiredVariablesTabViewProps } from '../wired-tools/WiredVariablesTabView';
 import { HandheldVariablesExplorerMain } from './HandheldVariablesExplorerViews';
 import {
     EXPLORER_LOOKUP_KINDS,
     EXPLORER_VARIABLE_ELEMENTS,
-    ExplorerHolderTarget,
-    ExplorerLookupKind,
-    ExplorerVariablesType,
+    type ExplorerHolderTarget,
+    type ExplorerLookupKind,
+    type ExplorerVariablesType,
     explorerAccessLabel,
     explorerBulkDeleted,
     explorerLookupError,

@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NumberInput } from '../../../../common/NumberInput';
@@ -11,7 +11,7 @@ import { WiredActionBaseView } from './WiredActionBaseView';
 const MODE_THIS_TILE = 0;
 const MODE_STORED_XY = 1;
 
-export const WiredActionPlaceFurniView: FC<{}> = () => {
+export const WiredActionPlaceFurniView: FC = () => {
     const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
     const [baseItemId, setBaseItemId] = useState<number>(0);
     const [quantity, setQuantity] = useState<number>(1);

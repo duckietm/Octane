@@ -1,5 +1,5 @@
 import { CreateLinkEvent } from '@octane/renderer';
-import { FC, ReactNode, useEffect, useState } from 'react';
+import { type FC, type ReactNode, useEffect, useState } from 'react';
 import { GetConfigurationValue, localizeWithFallback } from '../../../api';
 import {
     COMMUNITY_GOAL_METER_BUILDUP_MS,

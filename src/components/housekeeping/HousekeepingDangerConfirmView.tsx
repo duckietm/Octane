@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { FaExclamationTriangle } from 'react-icons/fa';
 import { LocalizeText, matchesDangerConfirmation } from '../../api';
 import { InlineDialog } from '../../common/InlineDialog';

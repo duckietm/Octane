@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { WiredActionBotFurniView } from './WiredActionBotFurniView';
 
-export const WiredActionBotTeleportView: FC<{}> = () => <WiredActionBotFurniView />;
+export const WiredActionBotTeleportView: FC = () => <WiredActionBotFurniView />;

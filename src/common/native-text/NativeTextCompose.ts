@@ -18,17 +18,17 @@ export function rasterizeNormalImp1(glyph: Imp1Glyph, { sampleMasks, width, heig
         glyph.pathType !== 0)
     )
         throw new RangeError('exact AIR32 NORMAL rasterization currently supports filled IMP1 paths');
-    let scale = (20 * (size / emSquare)) / glyph.normalizationFactor,
+    const scale = (20 * (size / emSquare)) / glyph.normalizationFactor,
         lines = transformLineCommands(glyph, originX, baselineY, scale);
     if (lines.length === 0) return sampleMasks;
-    let { firstX: firstX, lastX: lastX, firstY: firstY, lastY: lastY } = rasterBounds(lines, width, height);
+    const { firstX, lastX, firstY, lastY } = rasterBounds(lines, width, height);
     for (let row = firstY; row < lastY; row++)
         for (let column = firstX; column < lastX; column++) {
             let mask = 0,
                 bit = 1;
-            for (let sampleY of normalSampleOffsets) {
-                let y = row + sampleY;
-                for (let sampleX of normalSampleOffsets) hasNonZeroWinding(lines, column + sampleX, y) && (mask |= bit), (bit <<= 1);
+            for (const sampleY of normalSampleOffsets) {
+                const y = row + sampleY;
+                for (const sampleX of normalSampleOffsets) hasNonZeroWinding(lines, column + sampleX, y) && (mask |= bit), (bit <<= 1);
             }
             sampleMasks[row * width + column]! |= mask;
         }
@@ -45,12 +45,12 @@ export function rasterizeAirLowNormalImp1(glyph: Imp1Glyph, { coverage, width, h
         emSquare: emSquare
     }),
         validateLineOnlyImp1(glyph);
-    let scale = (20 * (size / emSquare)) / glyph.normalizationFactor,
+    const scale = (20 * (size / emSquare)) / glyph.normalizationFactor,
         lines = transformLineCommands(glyph, originX, baselineY, scale);
     if (lines.length === 0) return coverage;
-    let { firstX: firstX, lastX: lastX, firstY: firstY, lastY: lastY } = rasterBounds(lines, width, height);
+    const { firstX, lastX, firstY, lastY } = rasterBounds(lines, width, height);
     for (let row = firstY; row < lastY; row++) {
-        let y = row + 0.5;
+        const y = row + 0.5;
         for (let column = firstX; column < lastX; column++) hasNonZeroWinding(lines, column + 0.5, y) && (coverage[row * width + column]! = 255);
     }
     return coverage;
@@ -68,8 +68,8 @@ export function normalSampleMaskCount(mask: number) {
 export function transformLineCommands(glyph: Imp1Glyph, originX: number, baselineY: number, scale: number) {
     let lines = [],
         previous = null;
-    for (let command of glyph.commands) {
-        let point = { x: originX + (command.x - glyph.referenceX) * scale, y: baselineY + (glyph.referenceY - command.y) * scale };
+    for (const command of glyph.commands) {
+        const point = { x: originX + (command.x - glyph.referenceX) * scale, y: baselineY + (glyph.referenceY - command.y) * scale };
         if (command.opcode === 0) {
             previous = point;
             continue;
@@ -86,7 +86,7 @@ export function rasterBounds(lines: NormalRasterLine[], width: number, height: n
         maxX = -1 / 0,
         minY = 1 / 0,
         maxY = -1 / 0;
-    for (let line of lines)
+    for (const line of lines)
         (minX = Math.min(minX, line.fromX, line.toX)),
             (maxX = Math.max(maxX, line.fromX, line.toX)),
             (minY = Math.min(minY, line.fromY, line.toY)),
@@ -100,8 +100,8 @@ export function rasterBounds(lines: NormalRasterLine[], width: number, height: n
 }
 export function hasNonZeroWinding(lines: NormalRasterLine[], x: number, y: number) {
     let winding = 0;
-    for (let line of lines) {
-        let dx = line.toX - line.fromX,
+    for (const line of lines) {
+        const dx = line.toX - line.fromX,
             dy = line.toY - line.fromY,
             crossProduct = dx * (y - line.fromY) - (x - line.fromX) * dy;
         line.fromY <= y ? line.toY > y && crossProduct > 0 && winding++ : line.toY <= y && crossProduct < 0 && winding--;
@@ -118,10 +118,10 @@ export function validateRasterArguments(glyph: Imp1Glyph, setup: NormalSampleSet
         !isFiniteNumber(glyph.referenceY)
     )
         throw new TypeError('imp1 must be a parsed, normalized IMP1 glyph');
-    let { sampleMasks: r, width: t, height: i } = setup;
+    const { sampleMasks: r, width: t, height: i } = setup;
     if (!(r instanceof Uint16Array) || !isSafeInteger(t) || t <= 0 || !isSafeInteger(i) || i <= 0 || r.length !== t * i)
         throw new TypeError('sampleMasks must be a width-by-height Uint16Array');
-    for (let s of ['originX', 'baselineY', 'size', 'emSquare'] as const) if (!isFiniteNumber(setup[s]!)) throw new TypeError(`${s} must be finite`);
+    for (const s of ['originX', 'baselineY', 'size', 'emSquare'] as const) if (!isFiniteNumber(setup[s]!)) throw new TypeError(`${s} must be finite`);
     if (setup.size <= 0 || setup.emSquare <= 0) throw new RangeError('size and emSquare must be positive');
 }
 export function validateLowRasterArguments(glyph: Imp1Glyph, setup: LowNormalSetup) {
@@ -134,10 +134,10 @@ export function validateLowRasterArguments(glyph: Imp1Glyph, setup: LowNormalSet
         !isFiniteNumber(glyph.referenceY)
     )
         throw new TypeError('imp1 must be a parsed, normalized IMP1 glyph');
-    let { coverage: r, width: t, height: i } = setup;
+    const { coverage: r, width: t, height: i } = setup;
     if (!(r instanceof Uint8Array) || !isSafeInteger(t) || t <= 0 || !isSafeInteger(i) || i <= 0 || r.length !== t * i)
         throw new TypeError('coverage must be a width-by-height Uint8Array');
-    for (let s of ['originX', 'baselineY', 'size', 'emSquare'] as const) if (!isFiniteNumber(setup[s]!)) throw new TypeError(`${s} must be finite`);
+    for (const s of ['originX', 'baselineY', 'size', 'emSquare'] as const) if (!isFiniteNumber(setup[s]!)) throw new TypeError(`${s} must be finite`);
     if (setup.size <= 0 || setup.emSquare <= 0) throw new RangeError('size and emSquare must be positive');
 }
 export function validateLineOnlyImp1(glyph: Imp1Glyph) {
@@ -153,7 +153,7 @@ export function compositeRetainedCoverage(destination: BytePixels, offset: numbe
     if (!isSafeInteger(offset) || offset < 0 || offset + 3 >= destination.length) throw new RangeError('retained destination offset is out of bounds');
     if (!Number.isInteger(coverage) || coverage < 0 || coverage > 255) throw new RangeError('coverage must be an 8-bit integer');
     if (coverage === 0) return;
-    let premultiplied = premultiplyColor(color),
+    const premultiplied = premultiplyColor(color),
         alpha = premultiplied[3]!;
     for (let channel = 0; channel < 3; channel++)
         destination[offset + channel]! = blendComponent(destination[offset + channel]!, premultiplied[channel]!, alpha, coverage);
@@ -164,7 +164,7 @@ export function setNormalRetainedCoverage(destination: BytePixels, offset: numbe
     if (!isSafeInteger(offset) || offset < 0 || offset + 3 >= destination.length) throw new RangeError('retained destination offset is out of bounds');
     if (!Number.isInteger(coverage) || coverage < 0 || coverage > 255) throw new RangeError('coverage must be an 8-bit integer');
     if (coverage === 0) return;
-    let foreground = normalizeOpaqueForeground(color);
+    const foreground = normalizeOpaqueForeground(color);
     (destination[offset]! = (foreground[0]! * (coverage + 1)) >> 8),
         (destination[offset + 1]! = (foreground[1]! * (coverage + 1)) >> 8),
         (destination[offset + 2]! = (foreground[2]! * (coverage + 1)) >> 8),
@@ -173,10 +173,10 @@ export function setNormalRetainedCoverage(destination: BytePixels, offset: numbe
 export function compositeRetainedToOpaque(retained: BytePixels, background: ColorChannels) {
     if (!(retained instanceof Uint8Array || retained instanceof Uint8ClampedArray) || retained.length % 4 !== 0)
         throw new TypeError('retained must contain premultiplied RGBA bytes');
-    let channels = normalizeOpaqueBackground(background),
+    const channels = normalizeOpaqueBackground(background),
         pixels = new Uint8ClampedArray(retained.length);
     for (let offset = 0; offset < retained.length; offset += 4) {
-        let inverseAlpha = 256 - retained[offset + 3]!;
+        const inverseAlpha = 256 - retained[offset + 3]!;
         for (let channel = 0; channel < 3; channel++)
             pixels[offset + channel]! = Math.min(255, retained[offset + channel]! + ((channels[channel]! * inverseAlpha) >> 8));
         pixels[offset + 3]! = 255;

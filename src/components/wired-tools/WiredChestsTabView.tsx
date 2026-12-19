@@ -3,13 +3,13 @@ import {
     CHEST_LOG_FILTER_CURRENCY,
     CHEST_LOG_FILTER_FURNI,
     CHEST_LOG_LIST_ROOM,
-    IWiredChestTransactionRow,
+    type IWiredChestTransactionRow,
     RoomControllerLevel,
     WiredChestLockComposer,
     WiredChestRoomLogsComposer,
     WiredChestRoomLogsEvent
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../api';
 import { Button, Text } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
@@ -38,7 +38,7 @@ const FILTERS = [
     { value: CHEST_LOG_FILTER_FURNI, key: 'wiredmenu.chests.room_logs.only_furni', fallback: 'Only furni' }
 ];
 
-export const WiredChestsTabView: FC<{}> = () => {
+export const WiredChestsTabView: FC = () => {
     const { roomSession = null } = useRoom('roomSession');
     const { showConfirm = null } = useNotificationActions();
 

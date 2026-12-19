@@ -1,5 +1,5 @@
 import { Select as BaseSelect } from '@base-ui/react/select';
-import { CSSProperties, FC, ReactNode, RefObject, useRef, useState } from 'react';
+import { type CSSProperties, type FC, type ReactNode, type RefObject, useRef, useState } from 'react';
 import { nativeTextChildren } from './native-text/nativeTextChildren';
 
 export interface ListSelectOption {

@@ -3,8 +3,8 @@
 import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { serializeTilemap } from '../../../components/floorplan-editor/state/encoding';
-import { FloorplanState } from '../../../components/floorplan-editor/state/types';
-import { LivePreviewPayload, livePreviewPayloadsEqual, useFloorplanLiveSync } from './useFloorplanLiveSync';
+import type { FloorplanState } from '../../../components/floorplan-editor/state/types';
+import { type LivePreviewPayload, livePreviewPayloadsEqual, useFloorplanLiveSync } from './useFloorplanLiveSync';
 
 // Spy on the renderer hook seam — we hand back a manager that
 // records calls to applyFloorModelLocally so we can assert what

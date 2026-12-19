@@ -1,5 +1,5 @@
 import { RoomObjectCategory } from '@octane/renderer';
-import { FC, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -16,7 +16,7 @@ const EDGE = 8;
  * cursor, front-most first, and a row selects its furni as the furni chooser does, so a piece hidden behind
  * another can still be picked.
  */
-export const FurniAreaMenuView: FC<{}> = () => {
+export const FurniAreaMenuView: FC = () => {
     const menu = useFurniAreaMenuStore((state) => state.menu);
     const close = useFurniAreaMenuStore((state) => state.close);
     const { selectItem } = useFurniChooserActions();

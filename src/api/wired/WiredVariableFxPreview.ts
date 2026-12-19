@@ -1,8 +1,8 @@
 import {
-    IWiredVariableFxConfigLike,
-    IWiredVariableFxParams,
-    IWiredVariableFxStatusLike,
-    IWiredVariableFxTokens,
+    type IWiredVariableFxConfigLike,
+    type IWiredVariableFxParams,
+    type IWiredVariableFxStatusLike,
+    type IWiredVariableFxTokens,
     resolveWiredVariableFxRenderer,
     WIRED_FX_CATEGORY,
     WIRED_FX_COLOR,

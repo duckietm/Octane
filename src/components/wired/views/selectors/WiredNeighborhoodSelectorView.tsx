@@ -1,5 +1,5 @@
 import { GetRoomEngine } from '@octane/renderer';
-import { CSSProperties, FC, JSX, PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, type FC, type JSX, type PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FaCompress, FaCrosshairs, FaExpand, FaMinus, FaPlus } from 'react-icons/fa';
 import {
     decodeNeighborhood,
@@ -9,7 +9,7 @@ import {
     NEIGHBORHOOD_MAX_ROOT,
     NEIGHBORHOOD_RADIUS,
     NEIGHBORHOOD_SMALL_RADIUS,
-    NeighborhoodTile,
+    type NeighborhoodTile,
     neighborhoodFitsSmall,
     WiredFurniType
 } from '../../../../api';
@@ -210,7 +210,7 @@ export const NeighborhoodFloor: FC<NeighborhoodFloorProps> = ({ radius, tiles, r
     );
 };
 
-export const WiredNeighborhoodSelectorView: FC<{}> = () => {
+export const WiredNeighborhoodSelectorView: FC = () => {
     const { trigger = null, furniIds = [], setIntParams, setSourceTypes } = useWired('trigger', 'furniIds', 'setIntParams', 'setSourceTypes');
     const [isUser, setIsUser] = useState(false);
     const [source, setSource] = useState(SOURCE_TRIGGER);

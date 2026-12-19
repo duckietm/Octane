@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { DESKTOP_LAYOUT } from '../../api/handheld/handheldLayout';
-import { DisplaySoundboardSound } from '../../hooks/soundboard/soundboardPresentation';
+import type { DisplaySoundboardSound } from '../../hooks/soundboard/soundboardPresentation';
 import { useHandheldStore } from '../../state/handheldStore';
 import { SoundboardContentView } from './SoundboardView';
 

@@ -1,5 +1,5 @@
 import { AppealReportMessageComposer, MyReportStatusData, MyReportsStatusMessageEvent } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../common';
@@ -31,7 +31,7 @@ const statusText = (report: MyReportStatusData): { state: string; outcome: strin
 };
 
 /** The reports this player filed and what became of them, with an appeal for the ones closed without action. */
-export const MyReportsStatusView: FC<{}> = () => {
+export const MyReportsStatusView: FC = () => {
     const [reports, setReports] = useState<MyReportStatusData[]>(null);
 
     useMessageEvent<MyReportsStatusMessageEvent>(MyReportsStatusMessageEvent, (event) => setReports([...(event.getParser().reports ?? [])]));

@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { buildUserEffectOptions, USER_EFFECT_FROM_FX_FURNI, USER_EFFECT_NONE } from '../../../api/wired/WiredUserEffect';
 import { Text } from '../../../common';

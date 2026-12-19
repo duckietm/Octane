@@ -1,4 +1,4 @@
-import { GetHotLooksComposer, HotLooksEvent, IHotLookInfo } from '@octane/renderer';
+import { GetHotLooksComposer, HotLooksEvent, type IHotLookInfo } from '@octane/renderer';
 import { useEffect, useState } from 'react';
 import { SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';

@@ -1,6 +1,6 @@
-import { FC, ReactNode, useLayoutEffect, useRef, useState } from 'react';
-import { layoutNativeRuns, NativeRunsLayout } from '../../../../common/native-text/layoutNativeRuns';
-import { loadNativeFont, measureNativeText, NativeFontStyle, peekNativeFont, supportsNativeText } from '../../../../common/native-text/NativeFont';
+import { type FC, type ReactNode, useLayoutEffect, useRef, useState } from 'react';
+import { layoutNativeRuns, type NativeRunsLayout } from '../../../../common/native-text/layoutNativeRuns';
+import { loadNativeFont, measureNativeText, type NativeFontStyle, peekNativeFont, supportsNativeText } from '../../../../common/native-text/NativeFont';
 import { NativeText } from '../../../../common/native-text/NativeText';
 import { resolveLineMetrics } from '../../../../common/native-text/NativeTextRenderer';
 import { isNativeTextEnabled } from '../../../../common/native-text/nativeTextEnabled';

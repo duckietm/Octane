@@ -1,4 +1,4 @@
-import { CSSProperties, FC } from 'react';
+import type { CSSProperties, FC } from 'react';
 import { ColorUtils } from '../../../../api';
 import { DraggableWindow, DraggableWindowPosition } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
@@ -21,7 +21,7 @@ const getStickieColor = (color: string) => {
     return ColorUtils.makeColorHex(color);
 };
 
-export const FurnitureSpamWallPostItView: FC<{}> = (props) => {
+export const FurnitureSpamWallPostItView: FC = () => {
     const { objectId = -1, color = '0', setColor = null, text = '', setText = null, canModify = false, onClose = null } = useFurnitureSpamWallPostItWidget();
     const isHandheld = useIsHandheld();
 

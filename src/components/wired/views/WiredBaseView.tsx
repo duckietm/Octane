@@ -4,14 +4,14 @@ import {
     ConditionDefinition,
     GetRoomEngine,
     GetSessionDataManager,
-    Triggerable,
+    type Triggerable,
     TriggerDefinition,
     WiredActionDefinition,
     WiredAddonDefinition,
     WiredSelectorDefinition,
     WiredVariableDefinition
 } from '@octane/renderer';
-import { CSSProperties, FC, PropsWithChildren, ReactNode, useEffect, useState } from 'react';
+import { type CSSProperties, type FC, type PropsWithChildren, type ReactNode, useEffect, useState } from 'react';
 import {
     CreateLinkEvent,
     GetWebApiDocsUrl,
@@ -26,8 +26,8 @@ import {
     WIRED_HEADER_BUTTON_KEYS,
     WIRED_STYLE_TOKENS,
     WiredFurniType,
-    WiredHeaderButtonMode,
-    WiredHolderKind,
+    type WiredHeaderButtonMode,
+    type WiredHolderKind,
     WiredSelectionVisualizer,
     wiredStyleClassName,
     wiredStyleVariables

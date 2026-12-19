@@ -1,5 +1,5 @@
 import { GetSessionDataManager } from '@octane/renderer';
-import { RefObject, useCallback, useMemo, useState } from 'react';
+import { type RefObject, useCallback, useMemo, useState } from 'react';
 import { GetConfigurationValue, LocalizeText, resolveMentionAliases } from '../../../api';
 import { useHotelSettingsStore } from '../../../state/hotelSettingsStore';
 import { useRoomUserListSnapshot } from '../../session/useSessionSnapshots';
@@ -9,9 +9,9 @@ import {
     MENTION_ALIAS_CONFIG_KEY,
     MENTION_ALIAS_DEFAULTS,
     MENTION_ALIAS_DESCRIPTION_KEY,
-    MentionAlias,
-    MentionAliasScope,
-    MentionSuggestion,
+    type MentionAlias,
+    type MentionAliasScope,
+    type MentionSuggestion,
     sanitizeAliasList
 } from './useChatMentions.helpers';
 

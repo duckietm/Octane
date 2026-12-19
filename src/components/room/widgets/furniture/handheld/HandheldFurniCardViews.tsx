@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../../../api';
 import { MANNEQUIN_NAME_MAX_LENGTH } from '../../../../../api/room/mannequinName';
 import exchangeImage from '../../../../../assets/images/room-widgets/exchange-credit/exchange-credit-image.png';

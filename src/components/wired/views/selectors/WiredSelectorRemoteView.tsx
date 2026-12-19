@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect, useState } from 'react';
+import { type FC, useCallback, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NumberInput } from '../../../../common/NumberInput';
@@ -15,7 +15,7 @@ const MAX_PICK_COUNT = 20;
  * filter / invert are the official selector fields. Without a picked selector it falls back to the
  * signal's furni or the picks (ours).
  */
-export const WiredSelectorRemoteView: FC<{}> = () => {
+export const WiredSelectorRemoteView: FC = () => {
     const [intersect, setIntersect] = useState(false);
     const [pickCount, setPickCount] = useState(0);
     const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');

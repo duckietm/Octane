@@ -1,5 +1,5 @@
 import { CreateLinkEvent, GetSessionDataManager } from '@octane/renderer';
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { getBonusRareProgressPercent } from '../../../api/hotel-view/LandingViewWidgets';
 import { LayoutFurniImageView } from '../../../common';

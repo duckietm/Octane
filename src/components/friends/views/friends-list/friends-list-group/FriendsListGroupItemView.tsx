@@ -1,4 +1,4 @@
-import { FC, MouseEvent, useState } from 'react';
+import { type FC, type MouseEvent, useState } from 'react';
 import { GetConfigurationValue, LocalizeText, MessengerFriend, OpenMessengerChat } from '../../../../../api';
 import { LayoutAvatarImageView, Popover, PopoverContent, PopoverTrigger, UserProfileIconView } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';

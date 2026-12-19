@@ -1,5 +1,5 @@
-import { AchievementData } from '@octane/renderer';
-import { FC } from 'react';
+import type { AchievementData } from '@octane/renderer';
+import type { FC } from 'react';
 import {
     AchievementUtilities,
     getAchievementShowsProgress,

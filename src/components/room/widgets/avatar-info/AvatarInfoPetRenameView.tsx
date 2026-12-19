@@ -1,6 +1,6 @@
 import { PetRenameResultEvent, RenamePetComposer, RoomObjectCategory } from '@octane/renderer';
-import { FC, useState } from 'react';
-import { AvatarInfoPet, GetPetNameMaxLength, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
+import { type FC, useState } from 'react';
+import { type AvatarInfoPet, GetPetNameMaxLength, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useMessageEvent } from '../../../../hooks';
 import { AvatarInfoBotSkillButtonsView, AvatarInfoBotSkillWindowView } from './AvatarInfoBotSkillWindowView';

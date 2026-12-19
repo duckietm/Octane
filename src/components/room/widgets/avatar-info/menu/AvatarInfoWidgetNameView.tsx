@@ -1,5 +1,5 @@
-import { FC, useMemo } from 'react';
-import { AvatarInfoName, MessengerFriend } from '../../../../../api';
+import { type FC, useMemo } from 'react';
+import { type AvatarInfoName, MessengerFriend } from '../../../../../api';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useUserDataSnapshot } from '../../../../../hooks';
 import { ContextMenuView } from '../../context-menu/ContextMenuView';

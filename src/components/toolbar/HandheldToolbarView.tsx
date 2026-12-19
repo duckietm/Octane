@@ -1,5 +1,5 @@
 import { CreateLinkEvent } from '@octane/renderer';
-import { Dispatch, FC, MouseEvent, PropsWithChildren, SetStateAction } from 'react';
+import type { Dispatch, FC, MouseEvent, PropsWithChildren, SetStateAction } from 'react';
 import { localizeWithFallback } from '../../api';
 import { LayoutAvatarImageView, LayoutItemCountView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';

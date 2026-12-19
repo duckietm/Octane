@@ -1,5 +1,5 @@
 import { GetSessionDataManager, RoomDataParser } from '@octane/renderer';
-import { FC, KeyboardEvent, MouseEvent } from 'react';
+import type { FC, KeyboardEvent, MouseEvent } from 'react';
 import { CreateRoomSession, DoorStateType, TryVisitRoom } from '../../../../api';
 import { LayoutBadgeImageView, LayoutRoomThumbnailView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

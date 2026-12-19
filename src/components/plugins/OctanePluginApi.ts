@@ -2,7 +2,7 @@ import { FurnitureStackHeightComposer, GetRoomEngine, TextureUtils } from '@octa
 import {
     CreateLinkEvent,
     GetRoomSession,
-    PluginChannelListener,
+    type PluginChannelListener,
     SendMessageComposer,
     sendPluginChannel,
     subscribePluginChannel,

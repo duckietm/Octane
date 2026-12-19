@@ -3,13 +3,13 @@ import {
     AvatarEditorFigureCategory,
     AvatarFigurePartType,
     GetSessionDataManager,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     RemoveLinkEventTracker,
     RoomObjectCategory,
     SetClothingChangeDataMessageComposer,
     UserFigureComposer
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 import { FaDice, FaRedo, FaTrash } from 'react-icons/fa';
 import { AVATAR_EDITOR_EFFECTS_TAB, AvatarEditorAction, GetConfigurationValue, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../api';
 import mainEffectsSrc from '../../assets/images/avatareditor/air/main-effects.png';
@@ -79,7 +79,7 @@ const MAIN_TAB_NAMES: Record<string, [key: string, fallback: string]> = {
     [AvatarEditorFigureCategory.PETS]: ['octane.handheld.looks.tab.companions', 'Companions']
 };
 
-export const AvatarEditorView: FC<{}> = (props) => {
+export const AvatarEditorView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [isWardrobeOpen, setIsWardrobeOpen] = useState(false);
     // Phone layout: the editor is a sheet in the phone's own look (HandheldSheetFrame) instead of the AIR window; the

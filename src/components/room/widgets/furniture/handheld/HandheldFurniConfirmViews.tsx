@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 import { LocalizeText } from '../../../../../api/utils/LocalizeText';
 import effectPicture from '../../../../../assets/images/avatareditor/air/effects-fx.png';
 import trophyPicture from '../../../../../assets/images/mysterytrophy/frank_mystery_trophy.png';

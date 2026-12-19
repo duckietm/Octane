@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { LocalizeShortNumber } from '../../../../api';
 import { LayoutCurrencyIcon } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

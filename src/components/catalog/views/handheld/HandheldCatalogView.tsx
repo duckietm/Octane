@@ -1,14 +1,14 @@
-import { FC, ReactNode, useMemo } from 'react';
+import { type FC, type ReactNode, useMemo } from 'react';
 import { FaCog } from 'react-icons/fa';
 import {
     GetConfigurationValue,
     handheldCatalogLabel,
-    ICatalogNode,
-    ICatalogPage,
+    type ICatalogNode,
+    type ICatalogPage,
     LocalizeShortNumber,
     LocalizeText,
     localizeWithFallback,
-    SearchResult,
+    type SearchResult,
     visibleCatalogChildren
 } from '../../../../api';
 import { LayoutCurrencyIcon } from '../../../../common';
@@ -45,7 +45,7 @@ export interface HandheldCatalogViewProps {
 }
 
 /** The credits and activity points beside the title, so a price can be weighed without leaving the shop. */
-const HandheldCatalogPurseView: FC<{}> = () => {
+const HandheldCatalogPurseView: FC = () => {
     const { purse = null } = usePurse('purse');
     const displayedCurrencies = GetConfigurationValue<number[]>('system.currency.types', []);
 

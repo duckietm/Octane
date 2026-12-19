@@ -1,11 +1,11 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import {
     activeWiredContextMenuPredicates,
     createWiredContextMenuItemConfig,
     createWiredContextMenuPredicate,
-    IWiredContextMenuItemConfig,
-    IWiredContextMenuPredicate,
+    type IWiredContextMenuItemConfig,
+    type IWiredContextMenuPredicate,
     normalizeWiredContextMenuButtonId,
     readWiredContextMenuItem,
     retargetWiredContextMenuItem,
@@ -22,7 +22,7 @@ import {
     WIRED_PREDICATE_REFERENCE_CONSTANT,
     WIRED_PREDICATE_TARGET_FURNI,
     WIRED_PREDICATE_TARGET_GLOBAL,
-    WiredContextMenuBlock,
+    type WiredContextMenuBlock,
     wiredContextMenuTargets,
     wiredContextMenuUserSources,
     writeWiredContextMenuItem
@@ -40,7 +40,7 @@ import { fromWiredVariableId } from '../WiredVariableIds';
 import {
     buildWiredVariablePickerEntries,
     flattenWiredVariablePickerEntries,
-    IWiredVariablePickerEntry,
+    type IWiredVariablePickerEntry,
     withoutExecutionContextVariables
 } from '../WiredVariablePickerData';
 import { WiredContextMenuPredicateFrame, wiredContextMenuComparatorLabel, wiredContextMenuModeLabel } from './WiredContextMenuPredicateFrame';

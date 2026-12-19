@@ -1,13 +1,13 @@
 import { InfiniteGrid } from '@layout/InfiniteGrid';
-import { GetRoomEngine, GetSessionDataManager, IRoomSession, RoomEngineUseProductEvent, RoomPreviewer, Vector3d } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
+import { GetRoomEngine, GetSessionDataManager, type IRoomSession, RoomEngineUseProductEvent, type RoomPreviewer, Vector3d } from '@octane/renderer';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { FaTrashAlt } from 'react-icons/fa';
 import {
     attemptItemPlacement,
     DispatchMainEvent,
     DispatchUiEvent,
     FurniCategory,
-    GroupItem,
+    type GroupItem,
     getGroupItemKey,
     inventoryPageOfSelection,
     isCollectiblesMarketplaceEnabled,
@@ -25,7 +25,7 @@ import { useInventoryFurni, useInventoryUnseenTracker, useMarketplaceConfigurati
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { isInventoryPetProduct } from '../../../../hooks/rooms/widgets/avatarInfo.products';
 import { OctaneButton } from '../../../../layout';
-import { HandheldInventoryAction, HandheldInventorySelectionView } from '../HandheldInventorySelectionView';
+import { type HandheldInventoryAction, HandheldInventorySelectionView } from '../HandheldInventorySelectionView';
 import { InventoryCategoryEmptyView } from '../InventoryCategoryEmptyView';
 import { InventoryCategoryLoadingView } from '../InventoryCategoryLoadingView';
 import { InventoryFurnitureItemView } from './InventoryFurnitureItemView';
@@ -186,7 +186,7 @@ export const InventoryFurnitureView: FC<{
         const actions: HandheldInventoryAction[] = [];
 
         if (selectedItem) {
-            if (!!roomSession?.isPrivateRoom && isInventoryPetProduct(selectedItem.category)) {
+            if (roomSession?.isPrivateRoom && isInventoryPetProduct(selectedItem.category)) {
                 actions.push({
                     key: 'use',
                     label: LocalizeText('inventory.furni.use'),

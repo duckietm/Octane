@@ -1,4 +1,4 @@
-import { DetailedHTMLProps, FC, HTMLAttributes } from 'react';
+import type { DetailedHTMLProps, FC, HTMLAttributes } from 'react';
 
 export interface LayoutImageProps extends DetailedHTMLProps<HTMLAttributes<HTMLImageElement>, HTMLImageElement> {
     imageUrl?: string;

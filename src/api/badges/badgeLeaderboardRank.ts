@@ -1,4 +1,4 @@
-import { BadgeLeaderboardResponse } from './BadgeLeaderboardApi';
+import type { BadgeLeaderboardResponse } from './BadgeLeaderboardApi';
 
 /**
  * A user's place on the total-badges leaderboard, as the official infostand

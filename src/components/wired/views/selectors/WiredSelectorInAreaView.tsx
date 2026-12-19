@@ -1,5 +1,5 @@
 import { GetRoomEngine, RoomAreaSelectionManager } from '@octane/renderer';
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 import { cancelAreaSelecting, LocalizeText } from '../../../../api';
 import { Button, Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -13,7 +13,7 @@ import { WiredSelectorBaseView } from './WiredSelectorBaseView';
  * options; the buttons stay disabled when it cannot be activated, and "select" while selecting.
  * "Clear" only clears the highlight: the manager then reports the empty area.
  */
-export const WiredSelectorInAreaView: FC<{}> = () => {
+export const WiredSelectorInAreaView: FC = () => {
     const [rootX, setRootX] = useState(0);
     const [rootY, setRootY] = useState(0);
     const [areaWidth, setAreaWidth] = useState(0);

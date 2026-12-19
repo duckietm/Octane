@@ -1,10 +1,10 @@
 import {
-    CSSProperties,
-    FC,
-    Key,
-    MouseEvent as ReactMouseEvent,
-    ReactNode,
-    TouchEvent as ReactTouchEvent,
+    type CSSProperties,
+    type FC,
+    type Key,
+    type MouseEvent as ReactMouseEvent,
+    type ReactNode,
+    type TouchEvent as ReactTouchEvent,
     useCallback,
     useEffect,
     useLayoutEffect,
@@ -12,13 +12,13 @@ import {
     useState
 } from 'react';
 import { createPortal } from 'react-dom';
-import { GetLocalStorage, SetLocalStorage, WindowSaveOptions } from '../../api';
-import { HandheldPeekOptions, resolveHandheldPeek } from '../../api/handheld/handheldPeek';
+import { GetLocalStorage, SetLocalStorage, type WindowSaveOptions } from '../../api';
+import { type HandheldPeekOptions, resolveHandheldPeek } from '../../api/handheld/handheldPeek';
 import {
     fitAboveKeyboard,
     fitHandheldFrame,
     HANDHELD_WINDOW_MARGIN,
-    HandheldWindowMode,
+    type HandheldWindowMode,
     handheldUsableArea,
     placeHandheldWindow,
     readSafeInsets

@@ -1,5 +1,5 @@
-import { GroupInformationParser } from '@octane/renderer';
-import { FC } from 'react';
+import type { GroupInformationParser } from '@octane/renderer';
+import type { FC } from 'react';
 import { GroupInvitationText, GroupMembershipType, GroupType, LocalizeText } from '../../../../api';
 import decorateIcon from '../../../../assets/images/groups/native/group_decorate_icon.png';
 import adminIcon from '../../../../assets/images/groups/native/group_icon_big_admin.png';

@@ -1,12 +1,12 @@
 import { useVirtualizer } from '@tanstack/react-virtual';
 import {
-    ComponentPropsWithoutRef,
-    CSSProperties,
+    type ComponentPropsWithoutRef,
+    type CSSProperties,
     Fragment,
-    ReactElement,
-    ReactNode,
-    Ref,
-    RefObject,
+    type ReactElement,
+    type ReactNode,
+    type Ref,
+    type RefObject,
     useEffect,
     useLayoutEffect,
     useRef,

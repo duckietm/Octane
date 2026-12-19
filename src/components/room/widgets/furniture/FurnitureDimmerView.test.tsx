@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { FurnitureDimmerLayout, FurnitureDimmerLayoutProps } from './FurnitureDimmerView';
+import { FurnitureDimmerLayout, type FurnitureDimmerLayoutProps } from './FurnitureDimmerView';
 
 afterEach(() => cleanup());
 

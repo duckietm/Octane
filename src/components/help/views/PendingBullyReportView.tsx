@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { FriendlyTime, guardianText, pendingTicketWindow } from '../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import bullyIllustration from '../../../assets/images/guide-tool/chat-review/illustrations-bully.png';
@@ -13,7 +13,7 @@ import { HandheldGuardianNoticeView, HandheldPendingTicket } from './HandheldHel
  * open, so instead of a new one they see who they reported, where and how long ago. A pending tour,
  * question or help case of a guide gets its own title and text, as in AIR.
  */
-export const PendingBullyReportView: FC<{}> = () => {
+export const PendingBullyReportView: FC = () => {
     const { pendingBullyTicket = null, setPendingBullyTicket = null } = useHelp('pendingBullyTicket', 'setPendingBullyTicket');
     const isHandheld = useIsHandheld();
 
@@ -40,7 +40,7 @@ export const PendingBullyReportView: FC<{}> = () => {
                 {showsTicket && (
                     <HandheldPendingTicket
                         details={[
-                            kind === 'bully' && !!pendingBullyTicket.roomName
+                            kind === 'bully' && pendingBullyTicket.roomName
                                 ? guardianText('guide.pending.bully.room', ['room'], [pendingBullyTicket.roomName])
                                 : '',
                             kind === 'instructions' ? (pendingBullyTicket.description ?? '') : '',

@@ -1,5 +1,5 @@
-import { IWheelPrize, IWheelRecentWin } from '@octane/renderer';
-import { CSSProperties, FC, ReactNode, RefObject } from 'react';
+import type { IWheelPrize, IWheelRecentWin } from '@octane/renderer';
+import type { CSSProperties, FC, ReactNode, RefObject } from 'react';
 import { localizeWithFallback } from '../../api';
 import { LayoutAvatarImageView, LayoutCurrencyIcon } from '../../common';
 import { BaseButton } from '../../common/BaseButton';

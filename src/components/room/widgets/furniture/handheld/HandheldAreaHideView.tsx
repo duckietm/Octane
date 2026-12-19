@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../../../api';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { HandheldFurniButton, HandheldFurniCheckRow, HandheldFurniToolPanel } from './HandheldFurniWidgetParts';

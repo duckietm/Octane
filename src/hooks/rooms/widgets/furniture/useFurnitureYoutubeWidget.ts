@@ -8,7 +8,7 @@ import {
     SecurityLevel,
     SetYoutubeDisplayPlaylistMessageComposer,
     YoutubeControlVideoMessageEvent,
-    YoutubeDisplayPlaylist,
+    type YoutubeDisplayPlaylist,
     YoutubeDisplayPlaylistsEvent,
     YoutubeDisplayVideoMessageEvent
 } from '@octane/renderer';

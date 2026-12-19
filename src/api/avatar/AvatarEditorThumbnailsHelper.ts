@@ -3,10 +3,10 @@ import {
     AvatarScaleType,
     AvatarSetType,
     GetAvatarRenderManager,
-    IAvatarImage,
-    IFigurePart,
-    IGraphicAsset,
-    IPartColor,
+    type IAvatarImage,
+    type IFigurePart,
+    type IGraphicAsset,
+    type IPartColor,
     OctaneAlphaFilter,
     OctaneContainer,
     OctaneSprite,
@@ -20,7 +20,7 @@ import {
     ThumbnailUrlCache,
     trimCanvasToOpaqueBounds
 } from './avatarThumbnailUrls';
-import { IAvatarEditorCategoryPartItem } from './IAvatarEditorCategoryPartItem';
+import type { IAvatarEditorCategoryPartItem } from './IAvatarEditorCategoryPartItem';
 
 const MAX_CACHE_BYTES = 48 * 1024 * 1024;
 

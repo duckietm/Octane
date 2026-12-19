@@ -1,6 +1,6 @@
 import { GetRoomEngine, GetSessionDataManager, RoomObjectCategory, RoomObjectVariable } from '@octane/renderer';
 import { GetConfigurationValue, GetRoomSession, LocalizeText, readWiredChestStuffData } from '../../../../api';
-import { ChestFurniGroup, chestFurniDisplayName } from './chestFurniGrouping';
+import { type ChestFurniGroup, chestFurniDisplayName } from './chestFurniGrouping';
 import '../../../../css/room/FurniWindowsCAir.css';
 
 /** The wired chest window's limits and costs, and how it names furni and reads the chest from the room engine. */

@@ -1,4 +1,4 @@
-import { MentionNotificationBubbleItem, NotificationBubbleItem, NotificationBubbleType } from '../../../../api';
+import { type MentionNotificationBubbleItem, type NotificationBubbleItem, NotificationBubbleType } from '../../../../api';
 import { NotificationBadgeReceivedBubbleView } from './NotificationBadgeReceivedBubbleView';
 import { NotificationCaptionBubbleView } from './NotificationCaptionBubbleView';
 import { NotificationClubGiftBubbleView } from './NotificationClubGiftBubbleView';

@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -13,7 +13,7 @@ import { WiredExtraBaseView } from './WiredExtraBaseView';
 
 export const ACHIEVEMENT_ENABLER_MAX_LENGTH = 2000;
 
-export const WiredExtraAchievementEnablerView: FC<{}> = () => {
+export const WiredExtraAchievementEnablerView: FC = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [text, setText] = useState('');
 

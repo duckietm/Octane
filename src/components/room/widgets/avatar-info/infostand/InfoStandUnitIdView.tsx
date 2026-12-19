@@ -1,5 +1,5 @@
 import { RoomControllerLevel } from '@octane/renderer';
-import { FC } from 'react';
+import type { FC } from 'react';
 import { Text } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useHasPermission, useRoom, useUserDataSnapshot } from '../../../../../hooks';

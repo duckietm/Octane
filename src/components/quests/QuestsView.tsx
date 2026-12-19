@@ -1,5 +1,5 @@
-import { AddLinkEventTracker, CreateLinkEvent, ILinkEventTracker, QuestMessageData, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, useCallback, useEffect, useState } from 'react';
+import { AddLinkEventTracker, CreateLinkEvent, type ILinkEventTracker, type QuestMessageData, RemoveLinkEventTracker } from '@octane/renderer';
+import { type FC, useCallback, useEffect, useState } from 'react';
 import { localizeWithFallback } from '../../api';
 import { Button, DraggableWindowPosition, Text } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
@@ -15,7 +15,7 @@ import { QuestEntryView } from './QuestEntryView';
  * The official Quests window (512x448): one row per campaign with the current quest, plus the HC
  * double-duckets footer. `quests/show|hide|toggle|details` and `questengine/quests` open it.
  */
-export const QuestsView: FC<{}> = () => {
+export const QuestsView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [detailsQuest, setDetailsQuest] = useState<QuestMessageData>(null);
     const {

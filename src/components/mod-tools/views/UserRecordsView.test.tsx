@@ -1,7 +1,7 @@
 /* @vitest-environment jsdom */
 
 import { act, cleanup, render, screen } from '@testing-library/react';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const state = vi.hoisted(() => ({
@@ -41,7 +41,7 @@ vi.mock('../native/NativeWindow0', () => ({
 }));
 
 import { ModeratorUserRecordsEvent } from '@octane/renderer';
-import { formatRecordTime, UserRecordKind, UserRecordsView } from './UserRecordsView';
+import { formatRecordTime, type UserRecordKind, UserRecordsView } from './UserRecordsView';
 
 const record = (overrides: Partial<Record<string, string | number>> = {}) => ({
     timestamp: 1_700_000_000,

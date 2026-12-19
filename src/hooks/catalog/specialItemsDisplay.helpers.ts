@@ -31,9 +31,7 @@ export interface SpecialItem {
     furniName: string;
 }
 
-export interface SpecialItemsFurniLookup {
-    (className: string): { id: number; name?: string } | null | undefined;
-}
+export type SpecialItemsFurniLookup = (className: string) => { id: number; name?: string } | null | undefined;
 
 /** `special_items_display/<key>` -> `<key>`; null for anything else. */
 export const parseSpecialItemsLink = (link: string): string | null => {

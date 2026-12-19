@@ -1,4 +1,4 @@
-import { IRaidProtectionSettings } from '../../api/navigator/RaidProtection';
+import type { IRaidProtectionSettings } from '../../api/navigator/RaidProtection';
 import { createOctaneStore } from '../../state/createOctaneStore';
 
 /**

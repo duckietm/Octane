@@ -1,9 +1,9 @@
-import { FC, useEffect, useState } from 'react';
-import { LocalizeText, readWiredUserAction, WiredFurniType, WiredUserActionChoice, wiredUserActionExtra } from '../../../../api';
+import { type FC, useEffect, useState } from 'react';
+import { LocalizeText, readWiredUserAction, WiredFurniType, type WiredUserActionChoice, wiredUserActionExtra } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
-import { WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
+import { type WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredUserActionSection } from '../WiredUserActionSection';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 import { WiredConditionQuantifierSection } from './WiredConditionQuantifierSection';

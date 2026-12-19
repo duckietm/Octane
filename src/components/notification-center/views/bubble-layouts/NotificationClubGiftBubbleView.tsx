@@ -1,7 +1,7 @@
-import { FC } from 'react';
-import { LocalizeText, NotificationBubbleItem, OpenUrl } from '../../../../api';
+import type { FC } from 'react';
+import { LocalizeText, type NotificationBubbleItem, OpenUrl } from '../../../../api';
 import clubIcon from '../../../../assets/images/notifications/club_icon_square.png';
-import { LayoutNotificationBubbleView, LayoutNotificationBubbleViewProps } from '../../../../common';
+import { LayoutNotificationBubbleView, type LayoutNotificationBubbleViewProps } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 

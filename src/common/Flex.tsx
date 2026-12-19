@@ -1,6 +1,6 @@
-import { FC, useMemo } from 'react';
-import { Base, BaseProps } from './Base';
-import { AlignItemType, AlignSelfType, JustifyContentType, SpacingType } from './types';
+import { type FC, useMemo } from 'react';
+import { Base, type BaseProps } from './Base';
+import type { AlignItemType, AlignSelfType, JustifyContentType, SpacingType } from './types';
 
 export interface FlexProps extends BaseProps<HTMLDivElement> {
     column?: boolean;

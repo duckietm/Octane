@@ -1,6 +1,6 @@
 import type { IHotelViewHallOfFameUser } from '@octane/renderer';
 import { CreateLinkEvent } from '@octane/renderer';
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 import { localizeWithFallback } from '../../api';
 import { LayoutAvatarImageView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';

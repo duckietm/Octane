@@ -1,6 +1,6 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { FaArrowsAlt } from 'react-icons/fa';
-import { IPurchasableOffer } from '../../../../../api/catalog/IPurchasableOffer';
+import type { IPurchasableOffer } from '../../../../../api/catalog/IPurchasableOffer';
 import { localizeWithFallback } from '../../../../../api/utils/localizeWithFallback';
 import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';

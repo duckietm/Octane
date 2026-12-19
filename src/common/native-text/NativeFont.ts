@@ -1,5 +1,5 @@
 import { layoutNativeText, layoutNormalText, NativeTextRenderer, prepareNativeBundle, swfGlyphHasInk } from './NativeTextRenderer';
-import { NativeBundle, NativeFont, RasterCache } from './NativeTextTypes';
+import type { NativeBundle, NativeFont, RasterCache } from './NativeTextTypes';
 
 const fontAssets = {
     regular: new URL('../../assets/native-fonts/ubuntu_regular.json', import.meta.url).href,

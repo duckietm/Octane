@@ -304,8 +304,7 @@ const MOMENT_SLOTS: Readonly<Record<DayNightMoment, number>> = {
 
 export const DAY_NIGHT_MOMENTS = Object.keys(MOMENT_SLOTS) as ReadonlyArray<DayNightMoment>;
 
-export const isDayNightMoment = (value: unknown): value is DayNightMoment =>
-    typeof value === 'string' && Object.prototype.hasOwnProperty.call(MOMENT_SLOTS, value);
+export const isDayNightMoment = (value: unknown): value is DayNightMoment => typeof value === 'string' && Object.hasOwn(MOMENT_SLOTS, value);
 
 /** The half hour drawn for a picked time of day. */
 export const getDayNightMomentSlot = (moment: DayNightMoment): number => MOMENT_SLOTS[moment];

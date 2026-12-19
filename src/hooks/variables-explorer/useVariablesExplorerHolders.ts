@@ -5,9 +5,9 @@ import {
     explorerErrorMessage,
     sortOptionById,
     targetKindsOf,
-    VariablesWebApiClient,
-    WebApiHolderScope,
-    WebApiTargetKind,
+    type VariablesWebApiClient,
+    type WebApiHolderScope,
+    type WebApiTargetKind,
     webApiEntryToHolder
 } from '../../api';
 import { calculateLastPage, NO_PAGE } from '../../components/wired-tools/WiredPaging.helpers';

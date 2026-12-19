@@ -1,9 +1,9 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
-import { WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
+import { type WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredTriggerBaseView } from './WiredTriggerBaseView';
 
 const FURNI_SOURCE_OPTIONS: WiredSourceOption[] = [
@@ -13,7 +13,7 @@ const FURNI_SOURCE_OPTIONS: WiredSourceOption[] = [
 
 const normalizeFurniSource = (value: number) => (FURNI_SOURCE_OPTIONS.some((option) => option.value === value) ? value : 100);
 
-export const WiredTriggerReceiveSignalView: FC<{}> = () => {
+export const WiredTriggerReceiveSignalView: FC = () => {
     const [senderCount, setSenderCount] = useState(0);
     const [channel, setChannel] = useState(0);
     const [furniSource, setFurniSource] = useState(100);

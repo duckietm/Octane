@@ -1,7 +1,7 @@
 import { RoomObjectCategory } from '@octane/renderer';
-import { FC } from 'react';
+import type { FC } from 'react';
 import { VALUE_KEY_DISLIKE } from '../../../../api';
-import { BaseProps } from '../../../../common';
+import type { BaseProps } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { ObjectLocationView } from '../object-location/ObjectLocationView';
 

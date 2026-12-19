@@ -1,11 +1,11 @@
-import { FC, useCallback, useEffect, useState } from 'react';
-import { readWiredUserAction, WiredUserActionChoice, wiredUserActionExtra } from '../../../../api';
+import { type FC, useCallback, useEffect, useState } from 'react';
+import { readWiredUserAction, type WiredUserActionChoice, wiredUserActionExtra } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
 import { WiredUserActionSection } from '../WiredUserActionSection';
 import { WiredSelectorBaseView } from './WiredSelectorBaseView';
 
-export const WiredSelectorUsersByActionView: FC<{}> = () => {
+export const WiredSelectorUsersByActionView: FC = () => {
     const [choice, setChoice] = useState<WiredUserActionChoice>(() => readWiredUserAction([], ''));
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
 

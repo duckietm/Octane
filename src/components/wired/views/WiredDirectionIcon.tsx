@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import iconWiredDirE from '../../../assets/images/wired/icon_wired_dir_e.png';
 import iconWiredDirN from '../../../assets/images/wired/icon_wired_dir_n.png';
 import iconWiredDirNe from '../../../assets/images/wired/icon_wired_dir_ne.png';

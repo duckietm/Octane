@@ -1,11 +1,11 @@
-import { GetSessionDataManager, IFurnitureData } from '@octane/renderer';
-import { ChangeEvent, FC, KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { GetSessionDataManager, type IFurnitureData } from '@octane/renderer';
+import { type ChangeEvent, type FC, type KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { FaTimes } from 'react-icons/fa';
 import {
     CatalogPage,
     FurnitureOffer,
     GetProductDataForLocalization,
-    IPurchasableOffer,
+    type IPurchasableOffer,
     LocalizeText,
     localizeWithFallback,
     PageLocalization,
@@ -31,7 +31,7 @@ const getSearchTerms = (furniture: IFurnitureData): string[] => [
     (GetProductDataForLocalization(furniture.fullName) ?? GetProductDataForLocalization(furniture.className))?.name
 ];
 
-export const CatalogSearchView: FC<{}> = () => {
+export const CatalogSearchView: FC = () => {
     const { rootNode = null, searchResult = null } = useCatalogData();
     const { currentType = null } = useCatalogUiState();
     const { beginCatalogSearch = null, endCatalogSearch = null } = useCatalogActions();

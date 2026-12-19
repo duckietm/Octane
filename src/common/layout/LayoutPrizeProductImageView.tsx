@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { ProductTypeEnum } from '../../api';
 import { LayoutBadgeImageView } from './LayoutBadgeImageView';
 import { LayoutChatStyleImageView } from './LayoutChatStyleImageView';
