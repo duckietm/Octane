@@ -217,7 +217,7 @@ export const mountApp = (): void => {
                         <LoadingView
                             isError={true}
                             message={`Something went wrong.\n${(error as Error)?.message ?? 'Unknown error'}`}
-                            homeUrl={window.location.origin + '/'}
+                            homeUrl={`${window.location.origin}/`}
                         />
                     )}
                 >

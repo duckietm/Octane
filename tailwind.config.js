@@ -18,7 +18,6 @@ const colors = {
     'card-grid-item-border': '#B6BEC5',
     'card-grid-item-border-active': '#FFFFFF',
     'loading': '#393A85',
-    'muted': 'rgba(182, 190, 197)',
     'blue': '#0d6efd',
     'indigo': '#6610f2',
     'pink': '#d63384',

@@ -121,24 +121,22 @@ export const CampaignView: FC = () => {
 
     return (
         <NativeTextTree>
-            <>
-                {calendarData && isCalendarOpen && (
-                    <CalendarView
-                        campaignName={calendarData.campaignName}
-                        currentDay={calendarData.currentDay}
-                        missedDays={calendarData.missedDays}
-                        numDays={calendarData.campaignDays}
-                        openedDays={calendarData.openedDays}
-                        openedRewards={calendarData.openedRewards}
-                        openPackage={openPackage}
-                        receivedProducts={receivedProducts}
-                        onClose={() => {
-                            clearPendingDoor();
-                            setCalendarOpen(false);
-                        }}
-                    />
-                )}
-            </>
+            {calendarData && isCalendarOpen && (
+                <CalendarView
+                    campaignName={calendarData.campaignName}
+                    currentDay={calendarData.currentDay}
+                    missedDays={calendarData.missedDays}
+                    numDays={calendarData.campaignDays}
+                    openedDays={calendarData.openedDays}
+                    openedRewards={calendarData.openedRewards}
+                    openPackage={openPackage}
+                    receivedProducts={receivedProducts}
+                    onClose={() => {
+                        clearPendingDoor();
+                        setCalendarOpen(false);
+                    }}
+                />
+            )}
         </NativeTextTree>
     );
 };

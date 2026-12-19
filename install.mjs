@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 import { spawn } from 'node:child_process';
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync, readdirSync } from 'node:fs';
-import { basename, dirname, isAbsolute, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { platform } from 'node:os';
-import * as readline from 'node:readline/promises';
+import { basename, dirname, isAbsolute, join, resolve } from 'node:path';
 import { stdin as input, stdout as output } from 'node:process';
-import { DEFAULT_JSON_MODE, normalizeJsonModeAnswer, VALID_JSON_MODES } from './scripts/json-mode.mjs';
+import * as readline from 'node:readline/promises';
+import { fileURLToPath } from 'node:url';
 import { splitConfiguration } from './scripts/config-split.mjs';
+import { DEFAULT_JSON_MODE, normalizeJsonModeAnswer, VALID_JSON_MODES } from './scripts/json-mode.mjs';
 import {
     buildIniSnippet,
     cleanPathAnswer,
