@@ -122,12 +122,14 @@ export const WiredUIDialogEditorView: FC<WiredUIEditorProps> = ({ draft, readOnl
 
     return (
         <NativeTextTree>
-            <div className="octane-wired-ui-editor">
-                <p className="octane-wired-ui-config__help">
+            <div className="octane-wired-ui-editor octane-wired-ui-dialog-editor">
+                <span className="octane-wired-ui-config__section-title">{localizeWithFallback('wired.ui.editor.title', 'Window Editor')}</span>
+                <p className="octane-wired-ui-config__help" data-native-wrap>
                     {localizeWithFallback('wired.ui.editor.description', 'Double-click the title, the message or a button text to edit it')}
                 </p>
                 <div className={`octane-wired-ui-dialog is-preview is-type-${draft.type}`} style={style}>
                     <div className="octane-wired-ui-dialog__preview-header">
+                        <WiredUIDialogIcon className="octane-wired-ui-dialog__preview-icon" type={draft.type} />
                         <EditableField
                             className="octane-wired-ui-dialog__preview-title"
                             label={localizeWithFallback('wired.ui.title', 'Title')}
@@ -139,9 +141,9 @@ export const WiredUIDialogEditorView: FC<WiredUIEditorProps> = ({ draft, readOnl
                             value={draft.title}
                             onCommit={(title) => onChange({ title })}
                         />
+                        <span aria-hidden="true" className="octane-wired-ui-dialog__preview-close" />
                     </div>
                     <div className="octane-wired-ui-dialog__message">
-                        <WiredUIDialogIcon type={draft.type} />
                         <Hint content={editHint}>
                             <span className="octane-wired-ui-editor__hint">
                                 <EditableField

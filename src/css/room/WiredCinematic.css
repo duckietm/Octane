@@ -70,67 +70,42 @@
     cursor: pointer;
 }
 
+.octane-wired-cinematic__skip,
+.octane-handheld-cinematic-bar__skip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
 .octane-wired-cinematic__skip:hover {
     background: rgba(255, 255, 255, 0.18);
 }
 
-/* The camera sign: a body, two turning reels and a blinking lens, drawn in CSS. */
+/* The camera sign: AIR's cinematic_camera_indicator strip, 8 frames of 32x26 at 150 ms a frame. */
 .octane-wired-cinematic__icon {
-    position: relative;
     display: inline-block;
-    width: 26px;
-    height: 18px;
+    flex: none;
+    width: 32px;
+    height: 26px;
+    background: url("@/assets/images/wired/cinematic/camera_indicator.png") 0 0 / 256px 26px no-repeat;
+    image-rendering: var(--octane-pixel-art, pixelated);
+    animation: octane-wired-cinematic-indicator 1200ms steps(8) infinite;
 }
 
-.octane-wired-cinematic__icon-reel {
-    position: absolute;
-    top: 0;
-    width: 9px;
-    height: 9px;
-    border: 2px dashed #ffffff;
-    border-radius: 50%;
-    animation: octane-wired-cinematic-reel 1200ms linear infinite;
-}
-
-.octane-wired-cinematic__icon-reel:first-child {
-    left: 1px;
-}
-
-.octane-wired-cinematic__icon-reel:nth-child(2) {
-    left: 10px;
-}
-
-.octane-wired-cinematic__icon-body {
-    position: absolute;
-    left: 1px;
-    bottom: 0;
+.octane-wired-cinematic__skip-icon {
+    display: inline-block;
+    flex: none;
     width: 18px;
-    height: 8px;
-    border-radius: 2px;
-    background: #ffffff;
+    height: 16px;
+    background: url("@/assets/images/wired/cinematic/camera_skip.png") center / 18px 16px no-repeat;
+    image-rendering: var(--octane-pixel-art, pixelated);
 }
 
-.octane-wired-cinematic__icon-lens {
-    position: absolute;
-    right: 0;
-    bottom: 1px;
-    width: 0;
-    height: 0;
-    border-top: 3px solid transparent;
-    border-bottom: 3px solid transparent;
-    border-right: 6px solid #ffffff;
-}
-
-.octane-wired-cinematic__icon-lens::after {
-    content: '';
-    position: absolute;
-    top: -9px;
-    left: -2px;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: #e01b1b;
-    animation: octane-wired-cinematic-blink 1000ms steps(1, end) infinite;
+@keyframes octane-wired-cinematic-indicator {
+    to {
+        background-position: -256px 0;
+    }
 }
 
 @keyframes octane-wired-cinematic-blink {
@@ -143,11 +118,6 @@
     }
 }
 
-@keyframes octane-wired-cinematic-reel {
-    to {
-        transform: rotate(360deg);
-    }
-}
 
 /* ---------------------------------------------------------------- effects */
 

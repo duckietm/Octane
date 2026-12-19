@@ -20,6 +20,7 @@ export interface WiredExtraBaseViewProps {
     allowScrolling?: boolean;
     showSelection?: boolean;
     confirmSave?: () => { title: string; body: string } | null;
+    headerOption?: ReactNode;
 }
 
 export const WiredExtraBaseView: FC<PropsWithChildren<WiredExtraBaseViewProps>> = (props) => {
@@ -36,7 +37,8 @@ export const WiredExtraBaseView: FC<PropsWithChildren<WiredExtraBaseViewProps>> 
         widthModifier = 1,
         allowScrolling = false,
         showSelection = true,
-        confirmSave = null
+        confirmSave = null,
+        headerOption = null
     } = props;
     const { trigger = null, setActionDelay = null } = useWired('trigger', 'setActionDelay');
 
@@ -60,6 +62,7 @@ export const WiredExtraBaseView: FC<PropsWithChildren<WiredExtraBaseViewProps>> 
                 allowScrolling={allowScrolling}
                 showSelection={showSelection}
                 confirmSave={confirmSave}
+                headerOption={headerOption}
             >
                 {children}
             </WiredBaseView>

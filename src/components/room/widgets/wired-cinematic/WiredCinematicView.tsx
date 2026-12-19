@@ -11,7 +11,7 @@ import { useWiredToolsState } from '../../../../hooks/wired-tools';
 import { HandheldWiredCinematicBarsView } from './HandheldWiredCinematicBarsView';
 import { WiredCinematicDarknessView } from './WiredCinematicDarknessView';
 import { WiredCinematicFxView } from './WiredCinematicFxView';
-import { WiredCinematicBarsProps, WiredCinematicIndicatorIcon } from './WiredCinematicIndicatorIcon';
+import { WiredCinematicBarsProps, WiredCinematicIndicatorIcon, WiredCinematicSkipIcon } from './WiredCinematicIndicatorIcon';
 import { WiredCinematicSpeechView } from './WiredCinematicSpeechView';
 
 /** The letterbox of the desktop: the indicator at the left of the top bar, the skip button in its middle. */
@@ -26,7 +26,8 @@ const WiredCinematicBars: FC<WiredCinematicBarsProps> = ({ active, indicator, sk
                     </span>
                     {skipAllowed && (
                         <BaseButton className="octane-wired-cinematic__skip" data-testid="wired-cinematic-skip" onClick={onSkip}>
-                            {skipLabel}
+                            <WiredCinematicSkipIcon />
+                            <span>{skipLabel}</span>
                         </BaseButton>
                     )}
                 </>

@@ -1,14 +1,15 @@
 import { FC } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { IWiredUIOption, normalizeWiredUIIdentifier, WIRED_UI_LIMITS } from '../../../../api/wired/WiredUI';
+import removeIcon from '../../../../assets/images/wired/ui/input_remove.png';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../../common/Tooltip';
 import type { WiredUIEditorProps } from './WiredUIConfigurationView';
 
 /**
- * The cutscene options window's editor (AIR CutsceneWiredUIEditorPreset / CutsceneOptionRowPreset): the window id
- * (unique among the room's options windows), the title and 1 to 20 options, each a text and an optional id (empty: its
+ * The cutscene options window's editor (AIR CutsceneWiredUIEditorPreset / CutsceneOptionRowPreset, in its order: a
+ * label, its field, its note): the window id (unique among the room's options windows), the title and 1 to 20 options, each a text and an optional id (empty: its
  * position). Removing a row moves the later ones up; the last row cannot go.
  */
 export const WiredUICutsceneEditorView: FC<WiredUIEditorProps> = ({ draft, readOnly, onChange }) => {
@@ -33,9 +34,6 @@ export const WiredUICutsceneEditorView: FC<WiredUIEditorProps> = ({ draft, readO
             <div className="octane-wired-ui-editor octane-wired-ui-cutscene-editor">
                 <label className="octane-wired-ui-config__field">
                     <span className="octane-wired-ui-config__section-title">{localizeWithFallback('wired.ui.cutscene.identifier', 'Window ID')}</span>
-                    <span className="octane-wired-ui-config__help">
-                        {localizeWithFallback('wired.ui.cutscene.identifier.description', 'Choose an ID that is unique among the options windows in this room')}
-                    </span>
                     <input
                         className="octane-wired-ui-config__input"
                         data-testid="wired-ui-cutscene-identifier"
@@ -47,6 +45,9 @@ export const WiredUICutsceneEditorView: FC<WiredUIEditorProps> = ({ draft, readO
                         value={draft.identifier}
                         onChange={(event) => onChange({ identifier: normalizeWiredUIIdentifier(event.target.value, WIRED_UI_LIMITS.IDENTIFIER) })}
                     />
+                    <span className="octane-wired-ui-config__help" data-native-wrap>
+                        {localizeWithFallback('wired.ui.cutscene.identifier.description', 'Choose an ID that is unique among the options windows in this room')}
+                    </span>
                 </label>
                 <label className="octane-wired-ui-config__field">
                     <span className="octane-wired-ui-config__section-title">{localizeWithFallback('wired.ui.title', 'Title')}</span>
@@ -65,9 +66,7 @@ export const WiredUICutsceneEditorView: FC<WiredUIEditorProps> = ({ draft, readO
                 <ol className="octane-wired-ui-cutscene-editor__options" data-testid="wired-ui-cutscene-options">
                     {options.map((option, index) => (
                         <li key={index} className="octane-wired-ui-cutscene-editor__option">
-                            <span className="octane-wired-ui-cutscene-editor__number">
-                                {localizeWithFallback('wired.ui.cutscene.option', 'Option %number%', ['number'], [String(index + 1)])}
-                            </span>
+                            <span className="octane-wired-ui-cutscene-editor__number">{index + 1}</span>
                             <input
                                 aria-label={localizeWithFallback('wired.ui.cutscene.option_text', 'Option text')}
                                 className="octane-wired-ui-config__input octane-wired-ui-cutscene-editor__text"
@@ -100,7 +99,7 @@ export const WiredUICutsceneEditorView: FC<WiredUIEditorProps> = ({ draft, readO
                                     disabled={readOnly || options.length <= 1}
                                     onClick={() => removeOption(index)}
                                 >
-                                    &times;
+                                    <img alt="" aria-hidden="true" draggable={false} src={removeIcon} />
                                 </BaseButton>
                             </Hint>
                         </li>

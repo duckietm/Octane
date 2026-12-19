@@ -9,11 +9,8 @@ export interface WiredCinematicBarsProps {
     onSkip: () => void;
 }
 
-/** The "WIRED-CAMERA" sign: a small camera whose lens blinks (AIR cinematic_camera_indicator, 150 ms a frame), drawn in CSS. */
-export const WiredCinematicIndicatorIcon: FC = () => (
-    <span aria-hidden="true" className="octane-wired-cinematic__icon">
-        <span className="octane-wired-cinematic__icon-reel" />
-        <span className="octane-wired-cinematic__icon-body" />
-        <span className="octane-wired-cinematic__icon-lens" />
-    </span>
-);
+/** The "WIRED-CAMERA" sign: AIR's cinematic_camera_indicator, 8 frames of 32x26 played at 150 ms a frame (CSS sprite steps). */
+export const WiredCinematicIndicatorIcon: FC = () => <span aria-hidden="true" className="octane-wired-cinematic__icon" />;
+
+/** AIR's cinematic_camera_skip icon in front of the skip label. */
+export const WiredCinematicSkipIcon: FC = () => <span aria-hidden="true" className="octane-wired-cinematic__skip-icon" />;

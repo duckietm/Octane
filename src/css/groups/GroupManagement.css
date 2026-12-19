@@ -667,7 +667,11 @@ textarea.octane-group-native__input {
     gap: 14px;
     min-height: 104px;
     padding: 10px 14px;
-    background: var(--octane-groups-banner-art) right center / 240px 85px repeat-x, #235061;
+    /* AIR: #235061 under group_groups_details_header_pattern at blend 0.4. */
+    background:
+        linear-gradient(rgba(35, 80, 97, 0.6), rgba(35, 80, 97, 0.6)),
+        url("@/assets/images/groups/overview/groups_details_header_pattern.png") left top / 424px 320px no-repeat,
+        #235061;
     color: #ffffff;
 }
 
@@ -792,7 +796,7 @@ textarea.octane-group-native__input {
     display: block;
     flex: none;
     max-width: none;
-    image-rendering: pixelated;
+    image-rendering: var(--octane-pixel-art, pixelated);
 }
 
 .octane-group-info-card__tile-text {
