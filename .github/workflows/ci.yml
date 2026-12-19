@@ -180,6 +180,17 @@ jobs:
         working-directory: octane
         run: yarn knip
 
+      # Native-control gate: a control written without its src/common wrapper, or a file
+      # restored from an older copy, loses the skin, the keyboard behaviour and the ARIA the
+      # wrappers carry - and nothing else here notices, because a <select> type-checks and
+      # tests fine. Deliberate exceptions live in scripts/native-allow.json with their reason;
+      # an exception that matches nothing fails too, so the list cannot outlive its subject.
+      - name: Native control gate
+        working-directory: octane
+        run: |
+          node --test scripts/native-check.test.mjs
+          yarn check:native
+
       - name: Vitest
         working-directory: octane
         run: yarn test --run

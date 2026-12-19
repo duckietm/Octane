@@ -1,0 +1,15 @@
+{
+    "about": "Native controls that stay on purpose, read by native-check.mjs. One entry per file and kind, with the reason. An entry that no longer matches anything is reported as stale and fails the gate, so the list cannot outlive what it excuses.",
+    "allow": [
+        {
+            "file": "src/components/friends/views/friends-list/friends-list-group/FriendsListGroupItemView.tsx",
+            "kind": "role",
+            "reason": "the row holds its own relationship button, and a button cannot contain a button"
+        },
+        {
+            "file": "src/components/navigator/views/search/NavigatorSearchResultItemView.tsx",
+            "kind": "role",
+            "reason": "the row and the tile hold the info BaseButton, and a button cannot contain a button"
+        }
+    ]
+}
