@@ -1483,11 +1483,6 @@
     background: #235061;
 }
 
-.octane-groups-window {
-    /* The banner's faint group icons (cup, plus, trophy, heart, cube, peace), drawn once as an SVG tile. */
-    --octane-groups-banner-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='85' viewBox='0 0 240 85' fill='none' stroke='%23ffffff' stroke-opacity='0.13' stroke-width='2'%3E%3Cpath d='M14 10h28l6 10-20 34L8 20z M8 20h40'/%3E%3Ccircle cx='78' cy='58' r='14'/%3E%3Cpath d='M71 58h14M78 51v14'/%3E%3Cpath d='M108 12h22v20a11 11 0 0 1-22 0z M114 52h10M119 43v9'/%3E%3Cpath d='M156 62c-8-6-12-10-12-15a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 5-4 9-12 15z'/%3E%3Cpath d='M184 14l14 8v16l-14 8-14-8V22z M170 22l14 8 14-8M184 30v16'/%3E%3Ccircle cx='222' cy='60' r='12'/%3E%3Cpath d='M222 48v24M222 60l-9 9M222 60l9 9'/%3E%3C/svg%3E");
-}
-
 .octane-groups-overview__header-inner {
     position: relative;
     display: flex;
@@ -1497,7 +1492,11 @@
     gap: 6px;
     height: 100%;
     padding: 0 36px;
-    background: var(--octane-groups-banner-art) center / 240px 85px repeat-x, #235061;
+    /* AIR: #235061 under group_groups_header_pattern at blend 0.4. */
+    background:
+        linear-gradient(rgba(35, 80, 97, 0.6), rgba(35, 80, 97, 0.6)),
+        url("@/assets/images/groups/overview/groups_header_pattern.png") center top / 700px 81px no-repeat,
+        #235061;
     /* The card colours every span with --octane-card-text (dark), which beats inherited white: set the variable. */
     --octane-card-text: #ffffff;
     color: #ffffff;
@@ -1534,6 +1533,13 @@
     border-image-source: none !important;
     background: transparent !important;
     cursor: pointer;
+}
+
+.octane-groups-window.octane-groups-overview button.octane-groups-overview__settings img {
+    display: block;
+    width: 18px;
+    height: 18px;
+    image-rendering: pixelated;
 }
 
 .octane-groups-overview__nav {
@@ -1608,14 +1614,10 @@
     height: 20px;
 }
 
-.octane-groups-overview__nav-icon {
-    width: 16px;
-    height: 16px;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.6;
+.octane-groups-overview__nav-image {
+    display: block;
+    max-width: none;
+    image-rendering: pixelated;
 }
 
 .octane-groups-overview__nav-label {
@@ -1669,10 +1671,7 @@
     flex: none;
     width: 16px;
     height: 16px;
-    fill: none;
-    stroke: #77776f;
-    stroke-linecap: round;
-    stroke-width: 1.6;
+    image-rendering: pixelated;
 }
 
 .octane-groups-window.octane-groups-overview input.octane-groups-overview__search-input {
@@ -1932,4 +1931,9 @@
     color: #626457;
     font-size: 12px;
     text-align: center;
+}
+
+/* AIR group_groups_search_icon at x8 y7 of the invite window's search border. */
+.octane-groups-input.octane-group-invite-friends__search {
+    background: #ffffff url("@/assets/images/groups/overview/groups_search_icon.png") 8px center / 16px 16px no-repeat;
 }

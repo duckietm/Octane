@@ -189,8 +189,14 @@
 
 .octane-wired-ui-icon {
     flex: none;
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
+    object-fit: none;
+    image-rendering: pixelated;
+}
+
+.octane-wired-ui-icon.is-keyboard {
+    width: 38px;
 }
 
 /* Keyboard window. */
@@ -223,6 +229,14 @@
     cursor: pointer;
 }
 
+.octane-wired-ui-transparency img {
+    display: block;
+    width: 11px;
+    height: 11px;
+    margin: auto;
+    image-rendering: pixelated;
+}
+
 .octane-wired-ui-transparency[aria-pressed='true'] {
     background: #63c5e9;
 }
@@ -233,6 +247,8 @@
     gap: 4px;
     padding: 4px;
     border-radius: 6px;
+    /* AIR wired_keyboard_background, tiled behind the keys. */
+    background: url("@/assets/images/wired/ui/keyboard_background.png") 0 0 / 256px 256px repeat;
 }
 
 .octane-wired-ui-keys__row {

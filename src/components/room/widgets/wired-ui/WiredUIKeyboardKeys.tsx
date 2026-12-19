@@ -1,6 +1,7 @@
 import { FC, PointerEvent } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { IWiredUIKeyboardLayoutModel, WIRED_UI_KEY, WiredUIKeyboardLayout, wiredUIKeyForLayout, wiredUIKeyLabel } from '../../../../api/wired/WiredUIKeyboard';
+import transparencyIcon from '../../../../assets/images/wired/ui/transparency.png';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../../../common/ToggleButton';
@@ -147,10 +148,7 @@ export const WiredUIKeyboardTransparencyToggle: FC<{ transparent: boolean; class
                 pressed={transparent}
                 onPressedChange={onToggle}
             >
-                <svg aria-hidden="true" viewBox="0 0 16 16">
-                    <circle cx="8" cy="8" r="6" />
-                    <path d="M8 2a6 6 0 0 1 0 12z" />
-                </svg>
+                <img alt="" aria-hidden="true" draggable={false} src={transparencyIcon} />
             </ToggleButton>
         </Hint>
     );
