@@ -1,6 +1,6 @@
 import { GetSessionDataManager, RoomObjectType } from '@octane/renderer';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { FC, UIEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, type UIEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChatEntryType, LocalizeText, localizeWithFallback, SanitizeHtml } from '../../../../api';
 import { DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';

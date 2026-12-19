@@ -3,13 +3,13 @@ import {
     ClubGiftInfoEvent,
     CreateLinkEvent,
     GetClubGiftInfo,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     RemoveLinkEventTracker,
     ScrGetKickbackInfoMessageComposer,
-    ScrKickbackData,
+    type ScrKickbackData,
     ScrSendKickbackInfoMessageEvent
 } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { ClubStatus, EscapeHtml, FriendlyTime, GetClubBadge, GetConfigurationRecord, LocalizeText, SanitizeHtml, SendMessageComposer } from '../../api';
 import benefitsBg from '../../assets/images/hc-center/benefits.png';
 import clockIcon from '../../assets/images/hc-center/clock.png';

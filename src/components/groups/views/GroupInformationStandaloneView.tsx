@@ -1,5 +1,5 @@
-import { GroupInformationEvent, GroupInformationParser, HabboGroupDeactivatedMessageEvent } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { GroupInformationEvent, type GroupInformationParser, HabboGroupDeactivatedMessageEvent } from '@octane/renderer';
+import { type FC, useState } from 'react';
 import { LocalizeText } from '../../../api';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../common';

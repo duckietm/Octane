@@ -1,7 +1,7 @@
 import { GetRoomEngine, GetRoomMessageHandler } from '@octane/renderer';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { parseTilemap, serializeTilemap } from '../../../components/floorplan-editor/state/encoding';
-import { FloorplanState } from '../../../components/floorplan-editor/state/types';
+import type { FloorplanState } from '../../../components/floorplan-editor/state/types';
 import { useActiveRoomSessionSnapshot } from '../../session/useSessionSnapshots';
 
 const normalizeTilemap = (raw: string): string => serializeTilemap(parseTilemap(raw));

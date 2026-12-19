@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DESKTOP_LAYOUT } from '../../../../api/handheld/handheldLayout';
-import { IRaidProtectionSettings } from '../../../../api/navigator/RaidProtection';
+import type { IRaidProtectionSettings } from '../../../../api/navigator/RaidProtection';
 import { useRaidProtectionStore } from '../../../../hooks/navigator/raidProtectionStore';
 import { useHandheldStore } from '../../../../state/handheldStore';
 import { selectOption } from '../../../../test-utils/selectOption';

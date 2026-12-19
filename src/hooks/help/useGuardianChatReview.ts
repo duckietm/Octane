@@ -9,7 +9,7 @@ import {
     ChatReviewSessionVotingStatusMessageEvent
 } from '@octane/renderer';
 import { useCallback, useReducer } from 'react';
-import { GuideSessionState, IChatReviewRecord, parseChatReviewRecord, SendMessageComposer } from '../../api';
+import { GuideSessionState, type IChatReviewRecord, parseChatReviewRecord, SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';
 
 /**

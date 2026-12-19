@@ -1,4 +1,4 @@
-import { FC, useMemo, useState } from 'react';
+import { type FC, useMemo, useState } from 'react';
 import { LocalizeText } from '../../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';

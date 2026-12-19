@@ -2,15 +2,15 @@ import {
     AddLinkEventTracker,
     GetRoomEngine,
     GetSessionDataManager,
-    ILinkEventTracker,
-    IRoomCameraWidgetSelectedEffect,
+    type ILinkEventTracker,
+    type IRoomCameraWidgetSelectedEffect,
     RemoveLinkEventTracker,
     RoomEngineEvent,
     RoomGeometry,
     RoomSessionEvent
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useMemo, useState } from 'react';
-import { CameraPicture, GetConfigurationValue, LocalizeText } from '../../api';
+import { type FC, useCallback, useEffect, useMemo, useState } from 'react';
+import { type CameraPicture, GetConfigurationValue, LocalizeText } from '../../api';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useAchievements, useCamera, useNotificationActions, useOctaneEvent, useRoom } from '../../hooks';
 import { getCameraAchievementLevel } from './CameraAirUtilities';

@@ -1,6 +1,6 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { localizeWithFallback } from '../../../../api';
-import { IWiredUIOption, normalizeWiredUIIdentifier, WIRED_UI_LIMITS } from '../../../../api/wired/WiredUI';
+import { type IWiredUIOption, normalizeWiredUIIdentifier, WIRED_UI_LIMITS } from '../../../../api/wired/WiredUI';
 import removeIcon from '../../../../assets/images/wired/ui/input_remove.png';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

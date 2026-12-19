@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { readSpeechVisibilityColor, SPEECH_INDICATOR_COLORS } from '../../../../api/wired/WiredSpeechVisibility';
 import { Text } from '../../../../common';

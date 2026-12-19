@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
@@ -8,8 +8,8 @@ import { Select } from '../../../../common/Select';
 import { useWired, useWiredToolsState } from '../../../../hooks';
 import {
     availableTimeUtilModes,
-    ITimeUtilSubVariable,
-    ITimeUtilVariableCapabilities,
+    type ITimeUtilSubVariable,
+    type ITimeUtilVariableCapabilities,
     isTimeUtilModeWritable,
     isTimeUtilSubVariableSelected,
     normalizeTimeUtilMask,

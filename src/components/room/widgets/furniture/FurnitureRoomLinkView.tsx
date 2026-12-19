@@ -1,8 +1,8 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { useFurnitureRoomLinkWidget } from '../../../../hooks';
 
 export const FurnitureRoomLinkView: FC = () => {
-    const {} = useFurnitureRoomLinkWidget();
+    useFurnitureRoomLinkWidget();
 
     return null;
 };

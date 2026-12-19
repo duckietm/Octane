@@ -1,12 +1,12 @@
-import { ModeratorInitData, ModMessageMessageComposer } from '@octane/renderer';
-import { FC, useMemo, useRef, useState } from 'react';
+import { type ModeratorInitData, ModMessageMessageComposer } from '@octane/renderer';
+import { type FC, useMemo, useRef, useState } from 'react';
 import { isBlankModMessage, localizeWithFallback, MOD_TOOL_MESSAGE_MAX_LENGTH, SendMessageComposer } from '../../../api';
 import sendMessagesXml from '../../../assets/mod-tools/xml/send_msgs.xml?raw';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { showModAlert } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldModSendMessageView } from '../handheld/HandheldModSanctionViews';
-import { findNativeNode, NativeNode, nativeCaption, nativeNumber, parseNativeLayout } from '../native/NativeLayout';
+import { findNativeNode, type NativeNode, nativeCaption, nativeNumber, parseNativeLayout } from '../native/NativeLayout';
 import { Native0Button, Native0Dropmenu, Native0Frame, Native0Input, Native0Text } from '../native/NativeWindow0';
 import { NativeWindowShell } from '../native/NativeWindowShell';
 

@@ -6,22 +6,22 @@ import {
     GroupConfirmMemberRemoveEvent,
     GroupInvitationAction,
     GroupInvitationActionResultEvent,
-    GroupMemberParser,
+    type GroupMemberParser,
     GroupMembersComposer,
     GroupMembersEvent,
     GroupMembershipAcceptComposer,
     GroupMembershipDeclineComposer,
-    GroupMembersParser,
+    type GroupMembersParser,
     GroupMembersRefreshEvent,
     GroupMemberUpdateEvent,
     GroupRank,
     GroupRemoveMemberComposer,
     HabboGroupDeactivatedMessageEvent,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     RemoveLinkEventTracker,
     UnblockGroupMemberMessageComposer
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { FaBan, FaChevronLeft, FaChevronRight, FaUndo } from 'react-icons/fa';
 import {
     GetConfigurationValue,

@@ -1,5 +1,5 @@
-import { ClubOfferData, CreateLinkEvent, NotEnoughBalanceMessageEvent, PurchaseFromCatalogComposer } from '@octane/renderer';
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type ClubOfferData, CreateLinkEvent, NotEnoughBalanceMessageEvent, PurchaseFromCatalogComposer } from '@octane/renderer';
+import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     CatalogPurchaseState,
     DispatchUiEvent,
@@ -16,7 +16,7 @@ import { Button, LayoutCurrencyIcon, LayoutLoadingSpinnerView } from '../../../.
 import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import {
-    CatalogEvent,
+    type CatalogEvent,
     CatalogInitGiftEvent,
     CatalogPurchasedEvent,
     CatalogPurchaseFailureEvent,
@@ -36,7 +36,7 @@ import {
     useUiEvent
 } from '../../../../../hooks';
 import { CatalogClubPurchaseConfirmView } from './CatalogClubPurchaseConfirmView';
-import { CatalogLayoutProps } from './CatalogLayout.types';
+import type { CatalogLayoutProps } from './CatalogLayout.types';
 import { clubOffersWindowId, getClubMembershipSummary, groupClubOffers, isVipPurchaseLayout } from './clubPurchase.helpers';
 
 /** How long a purchase may wait for the server's answer before the buttons unlock again. */

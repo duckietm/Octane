@@ -1,11 +1,11 @@
-import { GroupMemberParser, GroupMembersParser, GroupRank } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { type GroupMemberParser, type GroupMembersParser, GroupRank } from '@octane/renderer';
+import { type FC, useState } from 'react';
 import { GroupInvitationText, LocalizeText, localizeWithFallback } from '../../../../api';
 import { LayoutAvatarImageView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { HandheldCenterCard } from '../../../../common/handheld/HandheldCenterCard';
 import { ToggleButton } from '../../../../common/ToggleButton';
-import { GroupIcon, GroupIconName, HandheldGroupBadge, HandheldGroupPager, HandheldGroupSheet } from './HandheldGroupParts';
+import { GroupIcon, type GroupIconName, HandheldGroupBadge, HandheldGroupPager, HandheldGroupSheet } from './HandheldGroupParts';
 
 export interface HandheldGroupMemberHandlers {
     onProfile: (member: GroupMemberParser) => void;

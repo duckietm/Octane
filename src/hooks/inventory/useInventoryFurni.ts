@@ -3,13 +3,13 @@ import {
     FurnitureListComposer,
     FurnitureListEvent,
     FurnitureListInvalidateEvent,
-    FurnitureListItemParser,
+    type FurnitureListItemParser,
     FurnitureListRemovedEvent,
     FurnitureListRemoveMultipleEvent
 } from '@octane/renderer';
-import { SetStateAction, useCallback, useEffect, useRef, useState } from 'react';
+import { type SetStateAction, useCallback, useEffect, useRef, useState } from 'react';
 import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
-import { DispatchUiEvent, GroupItem, getGroupItemKey, mergeFurniFragments, SendMessageComposer, UnseenItemCategory } from '../../api';
+import { DispatchUiEvent, type GroupItem, getGroupItemKey, mergeFurniFragments, SendMessageComposer, UnseenItemCategory } from '../../api';
 import { InventoryFurniAddedEvent } from '../../events';
 import { useMessageEvent } from '../events';
 import { useSharedVisibility } from '../useSharedVisibility';
@@ -19,7 +19,7 @@ import {
     applyFurnitureListRemovedMany,
     applyMergedFurnitureList,
     clearUnseenFlags,
-    FurniReducerContext,
+    type FurniReducerContext,
     refreshGroupItemsLocalization
 } from './useInventoryFurni.reducers';
 import { useInventoryUnseenTracker } from './useInventoryUnseenTracker';

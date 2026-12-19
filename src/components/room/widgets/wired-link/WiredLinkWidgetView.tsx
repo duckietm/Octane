@@ -1,5 +1,5 @@
 import { RoomObjectCategory } from '@octane/renderer';
-import { FC, useEffect } from 'react';
+import { type FC, useEffect } from 'react';
 import { localizeWithFallback, NotificationAlertType } from '../../../../api';
 import { WIRED_LINK_FALLBACKS } from '../../../../api/wired/WiredLink';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

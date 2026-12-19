@@ -1,21 +1,21 @@
 import {
     AddLinkEventTracker,
     CreateLinkEvent,
-    ExtendedForumData,
-    ForumData,
+    type ExtendedForumData,
+    type ForumData,
     ForumDataMessageEvent,
     ForumsListMessageEvent,
     GetForumStatsMessageComposer,
     GetForumsListMessageComposer,
     GetThreadMessageComposer,
     GetUnreadForumsCountMessageComposer,
-    GuildForumThread,
-    ILinkEventTracker,
+    type GuildForumThread,
+    type ILinkEventTracker,
     RemoveLinkEventTracker,
     UnreadForumsCountMessageEvent,
     UpdateThreadMessageEvent
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 import { GetConfigurationValue, GetGroupInformation, LocalizeText, SendMessageComposer } from '../../../../api';
 import { forumReadMarkers } from '../../../../api/groups/forumReadMarkers';
 import listActive from '../../../../assets/images/groups/native/forum_forum_list0.png';
@@ -27,7 +27,7 @@ import { useHandheldLayout } from '../../../../hooks/handheld/useHandheldLayout'
 import { useGroupForumUnreadStore } from '../../../../state/groupForumUnreadStore';
 import { GroupForumComposeView } from './GroupForumComposeView';
 import { FORUM_PAGE_SIZE, ForumFrame, ForumHeader, ForumShortcuts } from './GroupForumLayout';
-import { GroupForumListView, GroupForumsListData } from './GroupForumListView';
+import { GroupForumListView, type GroupForumsListData } from './GroupForumListView';
 import { GroupForumSettingsView } from './GroupForumSettingsView';
 import { GroupForumThreadListView } from './GroupForumThreadListView';
 import { GroupForumThreadView } from './GroupForumThreadView';

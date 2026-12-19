@@ -1,6 +1,6 @@
 import { RoomObjectCategory } from '@octane/renderer';
-import { FC } from 'react';
-import { AvatarInfoUser, localizeWithFallback } from '../../../../../api';
+import type { FC } from 'react';
+import { type AvatarInfoUser, localizeWithFallback } from '../../../../../api';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { ContextMenuView } from '../../context-menu/ContextMenuView';
 

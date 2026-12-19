@@ -3,20 +3,20 @@ import {
     CreateLinkEvent,
     GetGuestRoomResultEvent,
     GetRoomEngine,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     RateFlatMessageComposer,
     RemoveLinkEventTracker,
     RoomEngineEvent,
     RoomGeometry
 } from '@octane/renderer';
 import { AnimatePresence, motion } from 'framer-motion';
-import { FC, useEffect, useEffectEvent, useRef, useState } from 'react';
+import { type FC, useEffect, useEffectEvent, useRef, useState } from 'react';
 import {
     addRoomToHistory,
     GetConfigurationValue,
     LocalizeText,
     ROOM_HISTORY_KEY,
-    RoomHistoryEntry,
+    type RoomHistoryEntry,
     SendMessageComposer,
     sanitizeRoomHistory,
     TryVisitRoom
@@ -32,7 +32,7 @@ import { useAccountLocalStorage } from '../../../../hooks/useLocalStorage';
 import { selectCinematicControlled, useWiredCinematicStore } from '../../../../hooks/wired/wiredCinematicStore';
 import { classNames } from '../../../../layout';
 import { useRoomZoomIndicatorStore } from '../../../../state/roomZoomIndicatorStore';
-import { getRegisteredPlugins, IOctanePlugin, subscribePlugins } from '../../../plugins/OctanePluginApi';
+import { getRegisteredPlugins, type IOctanePlugin, subscribePlugins } from '../../../plugins/OctanePluginApi';
 import { HandheldRoomChipView } from './HandheldRoomChipView';
 import { RoomZoomIndicatorView } from './RoomZoomIndicatorView';
 import { applyRoomZoom, getNearestZoomScale, getNextZoomScale, getRoomZoomScales, getZoomText } from './roomZoom.helpers';
@@ -169,14 +169,16 @@ export const RoomToolsWidgetView: FC = () => {
             case 'room_history':
                 if (roomHistory.length > 0) setIsOpenHistory((prev) => !prev);
                 return;
-            case 'room_history_back':
+            case 'room_history_back': {
                 const prevIndex = roomHistory.findIndex((room) => room.roomId === navigatorData.currentRoomId) - 1;
                 if (prevIndex >= 0) TryVisitRoom(roomHistory[prevIndex].roomId);
                 return;
-            case 'room_history_next':
+            }
+            case 'room_history_next': {
                 const nextIndex = roomHistory.findIndex((room) => room.roomId === navigatorData.currentRoomId) + 1;
                 if (nextIndex < roomHistory.length) TryVisitRoom(roomHistory[nextIndex].roomId);
                 return;
+            }
         }
     };
 

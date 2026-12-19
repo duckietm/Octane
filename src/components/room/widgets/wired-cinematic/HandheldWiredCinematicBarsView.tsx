@@ -1,7 +1,7 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-import { WiredCinematicBarsProps, WiredCinematicIndicatorIcon, WiredCinematicSkipIcon } from './WiredCinematicIndicatorIcon';
+import { type WiredCinematicBarsProps, WiredCinematicIndicatorIcon, WiredCinematicSkipIcon } from './WiredCinematicIndicatorIcon';
 
 /**
  * The letterbox on a phone (HandheldWiredUI.css): the same 12 % bars, the sign as a glass chip below the notch and the

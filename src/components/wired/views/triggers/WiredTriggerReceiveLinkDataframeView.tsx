@@ -1,8 +1,8 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import {
     emptyReceiveRow,
-    ILinkReceiveRow,
+    type ILinkReceiveRow,
     LINK_DATAFRAME_MAX_KEY_LENGTH,
     LINK_DATAFRAME_MAX_ROWS,
     LINK_RECEIVE_PLACEHOLDER,
@@ -17,7 +17,7 @@ import { Select } from '../../../../common/Select';
 import { useNotificationActions, useWired, useWiredTools } from '../../../../hooks';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredVariablePicker } from '../WiredVariablePicker';
-import { buildWiredVariablePickerEntries, IWiredVariablePickerEntry, normalizeVariableTokenFromWire } from '../WiredVariablePickerData';
+import { buildWiredVariablePickerEntries, type IWiredVariablePickerEntry, normalizeVariableTokenFromWire } from '../WiredVariablePickerData';
 import { WiredTriggerBaseView } from './WiredTriggerBaseView';
 
 const LINK_SOURCES = [{ value: 100, label: 'wiredfurni.params.sources.furni.100' }];

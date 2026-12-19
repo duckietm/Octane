@@ -1,5 +1,5 @@
-import { Triggerable } from '@octane/renderer';
-import { FC } from 'react';
+import type { Triggerable } from '@octane/renderer';
+import type { FC } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { Select } from '../../../common/Select';

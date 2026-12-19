@@ -1,5 +1,5 @@
-import { ComponentProps, FC, ReactNode } from 'react';
-import { HelpReportProgress } from '../../api/help/HelpReportProgress';
+import type { ComponentProps, FC, ReactNode } from 'react';
+import type { HelpReportProgress } from '../../api/help/HelpReportProgress';
 import { localizeWithFallback } from '../../api/utils/localizeWithFallback';
 import { BaseButton } from '../../common/BaseButton';
 import { DraggableWindow } from '../../common/draggable-window';

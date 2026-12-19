@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { LocalizeText, Offer, ProductTypeEnum, SanitizeHotelHtml } from '../../../../../api';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { getCatalogGridMetrics, useCatalogData, useCatalogDisplayPreferences } from '../../../../../hooks';
@@ -12,7 +12,7 @@ import { CatalogProductDetailsView } from '../widgets/CatalogProductDetailsView'
 import { CatalogPurchaseWidgetView } from '../widgets/CatalogPurchaseWidgetView';
 import { CatalogTotalPriceWidget } from '../widgets/CatalogTotalPriceWidget';
 import { CatalogViewProductWidgetView } from '../widgets/CatalogViewProductWidgetView';
-import { CatalogLayoutProps } from './CatalogLayout.types';
+import type { CatalogLayoutProps } from './CatalogLayout.types';
 
 /**
  * AIR layout_badge_display (360 x 460): the product view (0,0 360 x 240) with the limited plaque over it, the page's

@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import frankImage from '@/assets/images/notifications/frank.gif';
 import { LocalizeText, PlaySound, SoundNames } from '../../../api';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';

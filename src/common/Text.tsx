@@ -1,7 +1,7 @@
-import { FC, useMemo } from 'react';
-import { Base, BaseProps } from './Base';
+import { type FC, useMemo } from 'react';
+import { Base, type BaseProps } from './Base';
 import { nativeTextChildren } from './native-text/nativeTextChildren';
-import { ColorVariantType, FontSizeType, FontWeightType, TextAlignType } from './types';
+import type { ColorVariantType, FontSizeType, FontWeightType, TextAlignType } from './types';
 
 export interface TextProps extends BaseProps<HTMLDivElement> {
     variant?: ColorVariantType;

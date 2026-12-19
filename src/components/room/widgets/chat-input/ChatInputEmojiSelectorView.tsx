@@ -1,4 +1,4 @@
-import { FC, useCallback, useMemo, useState } from 'react';
+import { type FC, useCallback, useMemo, useState } from 'react';
 import { GetConfigurationValue, localizeWithFallback } from '../../../../api';
 import { Popover, PopoverContent, PopoverTrigger } from '../../../../common/FloatingPopover';
 import { LazyEmojiPicker } from '../../../../common/LazyEmojiPicker';

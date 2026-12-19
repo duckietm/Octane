@@ -1,6 +1,6 @@
 import { GetSessionDataManager, RoomDataParser } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
-import { CreateLinkEvent, IRoomData, LocalizeText, localizeWithFallback, RoomSettingsSaveErrorResult } from '../../../../api';
+import { type FC, useEffect, useState } from 'react';
+import { CreateLinkEvent, type IRoomData, LocalizeText, localizeWithFallback, type RoomSettingsSaveErrorResult } from '../../../../api';
 import { canSaveRoomPassword, ROOM_PASSWORD_MAX_LENGTH } from '../../../../api/navigator/roomPassword';
 import { Button, Column, Flex, Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';

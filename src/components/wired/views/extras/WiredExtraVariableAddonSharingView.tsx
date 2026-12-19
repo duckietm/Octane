@@ -1,5 +1,5 @@
 import { WiredAddonShareSynchronizeComposer } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, SendMessageComposer, WiredFurniType } from '../../../../api';
 import { Button, Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';

@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
@@ -7,7 +7,7 @@ import { useWired } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
 import { WiredHandItemField } from '../WiredHandItemField';
 import { slotUserSource } from '../WiredSourceSlots';
-import { CLICKED_USER_SOURCE_VALUE, REACHED_USER_SOURCE_VALUE, WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
+import { CLICKED_USER_SOURCE_VALUE, REACHED_USER_SOURCE_VALUE, type WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
 
 const USER_SOURCE_OPTIONS: WiredSourceOption[] = [

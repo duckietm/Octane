@@ -1,4 +1,4 @@
-import { FC, ReactNode, useEffect, useState } from 'react';
+import { type FC, type ReactNode, useEffect, useState } from 'react';
 import { WiredFurniType } from '../../../../api';
 import { readWiredCinematicTargetIsUser, writeWiredCinematicTargetIsUser } from '../../../../api/wired/WiredCinematicBoxes';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

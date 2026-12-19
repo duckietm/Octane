@@ -5,8 +5,8 @@ import {
     GuideSessionRequesterRoomMessageEvent,
     GuideSessionResolvedMessageComposer
 } from '@octane/renderer';
-import { FC, KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react';
-import { canSendGuideChat, GUIDE_CHAT_MAX_LENGTH, GuideToolMessageGroup, LocalizeText, SendMessageComposer, TryVisitRoom } from '../../../api';
+import { type FC, type KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { canSendGuideChat, GUIDE_CHAT_MAX_LENGTH, type GuideToolMessageGroup, LocalizeText, SendMessageComposer, TryVisitRoom } from '../../../api';
 import { Button, Column, Flex, LayoutAvatarImageView, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useGuideSessionTyping, useMessageEvent, useUserDataSnapshot } from '../../../hooks';

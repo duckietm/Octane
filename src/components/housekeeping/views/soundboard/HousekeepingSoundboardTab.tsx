@@ -1,5 +1,5 @@
-import { GetSoundManager, ISoundboardCatalogSound } from '@octane/renderer';
-import { DragEvent, FC, useEffect, useMemo, useRef, useState } from 'react';
+import { GetSoundManager, type ISoundboardCatalogSound } from '@octane/renderer';
+import { type DragEvent, type FC, useEffect, useMemo, useRef, useState } from 'react';
 import { LocalizeText } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Checkbox } from '../../../../common/Checkbox';
@@ -13,8 +13,8 @@ import {
     MAX_PAD_COOLDOWN_SECONDS,
     mergeCatalogOrder,
     reorderCatalog,
-    SoundboardCatalogDraft,
-    SoundboardCatalogFilter,
+    type SoundboardCatalogDraft,
+    type SoundboardCatalogFilter,
     validateCatalogDraft
 } from '../../../../hooks/soundboard/soundboardCatalogState';
 import { resolveSoundboardSoundUrl } from '../../../../hooks/soundboard/soundboardUrl';

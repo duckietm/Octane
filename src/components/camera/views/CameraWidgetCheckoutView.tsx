@@ -7,17 +7,17 @@ import {
     GetEventDispatcher,
     GetRoomEngine,
     GetSessionDataManager,
-    IRoomCameraWidgetEffect,
-    IRoomCameraWidgetSelectedEffect,
+    type IRoomCameraWidgetEffect,
+    type IRoomCameraWidgetSelectedEffect,
     OctaneToolbarAnimateIconEvent,
     PhotoCompetitionMessageComposer,
     PublishPhotoMessageComposer,
     PurchasePhotoMessageComposer,
     ToolbarIconEnum
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-    CameraPicture,
+    type CameraPicture,
     FinishCameraRenderMessage,
     GetCameraEffectDataJson,
     GetCameraRenderMode,

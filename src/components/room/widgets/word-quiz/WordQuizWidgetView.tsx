@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { VALUE_KEY_DISLIKE, VALUE_KEY_LIKE } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWordQuizWidget } from '../../../../hooks';

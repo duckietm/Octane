@@ -1,6 +1,6 @@
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { FaCrown, FaGift, FaPiggyBank } from 'react-icons/fa';
-import { IHousekeepingUser, LocalizeText } from '../../../../api';
+import { type IHousekeepingUser, LocalizeText } from '../../../../api';
 import { LayoutCurrencyIcon } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useHousekeeping } from '../../../../hooks';

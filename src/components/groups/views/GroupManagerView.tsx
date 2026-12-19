@@ -1,6 +1,6 @@
 import { GroupInformationEvent, GroupSettingsEvent, HabboGroupDeactivatedMessageEvent } from '@octane/renderer';
-import { FC, useState } from 'react';
-import { GroupBadgePart, IGroupData, LocalizeText } from '../../../api';
+import { type FC, useState } from 'react';
+import { GroupBadgePart, type IGroupData, LocalizeText } from '../../../api';
 import { BaseButton } from '../../../common/BaseButton';
 import { useMessageEvent } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';

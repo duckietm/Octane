@@ -1,4 +1,4 @@
-import { FC, useId } from 'react';
+import { type FC, useId } from 'react';
 import { localizeWithFallback } from '../../api';
 import { DraggableWindow, LayoutAvatarImageView } from '../../common';
 import { HandheldActionBar, HandheldPageButton } from '../../common/handheld/HandheldPageParts';

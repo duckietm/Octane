@@ -38,9 +38,9 @@ export type CachedGlyphRaster = NativeGlyphRaster & { originOffsetX: number; ori
 export function compositeNormalCoverage(masks: Uint16Array, pixels: BytePixels, color: ColorChannels) {
     if (color[3]! !== 255) throw new RangeError('exact AIR32 NORMAL compositing currently requires opaque text');
     for (let index = 0; index < masks.length; index++) {
-        let mask = masks[index]!;
+        const mask = masks[index]!;
         if (mask === 0) continue;
-        let density = normalSampleCountToDensity(normalSampleMaskCount(mask)),
+        const density = normalSampleCountToDensity(normalSampleMaskCount(mask)),
             offset = index * 4;
         for (let channel = 0; channel < 3; channel++)
             pixels[offset + channel]! = blendNormalOpaqueComponent(pixels[offset + channel]!, color[channel]!, density);
@@ -49,9 +49,9 @@ export function compositeNormalCoverage(masks: Uint16Array, pixels: BytePixels, 
 export function compositeNormalRetainedCoverage(masks: Uint16Array, pixels: BytePixels, color: ColorChannels) {
     if (color[3]! !== 255) throw new RangeError('exact AIR32 NORMAL retained rendering requires opaque text');
     for (let index = 0; index < masks.length; index++) {
-        let mask = masks[index]!;
+        const mask = masks[index]!;
         if (mask === 0) continue;
-        let density = normalSampleCountToDensity(normalSampleMaskCount(mask));
+        const density = normalSampleCountToDensity(normalSampleMaskCount(mask));
         setNormalRetainedCoverage(pixels, index * 4, color, density);
     }
 }
@@ -59,7 +59,7 @@ export function compositeLowNormalCoverage(coverage: Uint8Array, pixels: BytePix
     requireOpaqueNormalForeground(color, 'LOW NORMAL');
     for (let index = 0; index < coverage.length; index++) {
         if (coverage[index]! === 0) continue;
-        let offset = index * 4;
+        const offset = index * 4;
         (pixels[offset]! = color[0]!), (pixels[offset + 1]! = color[1]!), (pixels[offset + 2]! = color[2]!);
     }
 }
@@ -74,17 +74,17 @@ export function lowNormalItalicOverhang(size: number) {
     return Math.floor(size * 0.8) / 2;
 }
 export function air51AdvancedItalicOverhang(size: number) {
-    let overhang = size * Math.fround(0.28) + Math.fround(1.04);
+    const overhang = size * Math.fround(0.28) + Math.fround(1.04);
     return Math.floor(overhang * 20) / 20;
 }
 export function blendNormalOpaqueComponent(destination: number, foreground: number, coverage: number) {
     if (coverage === 255) return foreground;
-    let difference = foreground - destination,
+    const difference = foreground - destination,
         scaledDifference = (Math.abs(difference) * coverage) / 256;
     return destination + Math.sign(difference) * Math.ceil(scaledDifference);
 }
 export function requireNativeGlyph(font: NativeFont, codepoint: number) {
-    let glyph = font.profile.glyphs.get(codepoint);
+    const glyph = font.profile.glyphs.get(codepoint);
     if (!glyph) throw new RangeError(`native profile has no rendered IMP1 glyph for U+${codepoint.toString(16).padStart(4, '0')}`);
     return glyph;
 }
@@ -92,13 +92,13 @@ export function swfGlyphHasInk(font: NativeFont, glyph: SwfGlyph, codepoint: num
     return (
         glyph.hasInk ??
         (font.profile.glyphs.has(codepoint) ||
-            glyph.shape?.contours?.length! > 0 ||
+            (glyph.shape?.contours?.length ?? 0) > 0 ||
             glyph.bounds?.xMin !== glyph.bounds?.xMax ||
             glyph.bounds?.yMin !== glyph.bounds?.yMax)
     );
 }
 export function prepareOccurrence(glyph: NativeGlyph, placement: GlyphPlacement, metrics: NativeLineMetrics, padding: number) {
-    let penX = padding + 2 + placement.maskPenX + 0.5,
+    const penX = padding + 2 + placement.maskPenX + 0.5,
         penY = -(padding + metrics.baseline);
     return {
         setup: deriveAdvancedPixelSetup(glyph.imp1, { pointSize: metrics.size, fittedPenX: penX, fittedPenY: penY }),
@@ -107,7 +107,7 @@ export function prepareOccurrence(glyph: NativeGlyph, placement: GlyphPlacement,
     };
 }
 export function prepareRetainedOccurrence(glyph: NativeGlyph, placement: GlyphPlacement, metrics: NativeLineMetrics, padding: number) {
-    let penX = padding + 2 + placement.maskPenX + 0.5,
+    const penX = padding + 2 + placement.maskPenX + 0.5,
         penY = -(padding + metrics.baseline);
     return {
         setup: deriveAdvancedRetainedSetup(glyph.imp1, { pointSize: metrics.size, fittedPenX: penX, fittedPenY: penY }),
@@ -116,7 +116,7 @@ export function prepareRetainedOccurrence(glyph: NativeGlyph, placement: GlyphPl
     };
 }
 export function rasterizeOccurrence(glyph: NativeGlyph, setup: AdvancedPixelSetup, cutoffs: CsmCutoffs) {
-    let fround = Math.fround;
+    const fround = Math.fround;
     return {
         ...rasterizeImp1(glyph.imp1, {
             width: setup.width,
@@ -135,13 +135,13 @@ export function rasterizeOccurrence(glyph: NativeGlyph, setup: AdvancedPixelSetu
     };
 }
 export function rasterizeRetainedOccurrence(glyph: NativeGlyph, setup: AdvancedPixelSetup, cutoffs: CsmCutoffs) {
-    let outside = Math.fround(cutoffs.outside),
+    const outside = Math.fround(cutoffs.outside),
         inside = Math.fround(cutoffs.inside),
         lines = air32FlattenedPathToLines(air32TransformAndFlattenImp1(glyph.imp1, setup.matrix)),
         distances = rasterizeGrayscaleAdfDistances(lines, { width: setup.width, height: setup.height, outsideCutoff: outside, insideCutoff: inside }),
         coverage = new Uint8Array(distances.values.length);
     for (let index = 0; index < coverage.length; index++) {
-        let distance = distances.values[index]!;
+        const distance = distances.values[index]!;
         coverage[index]! =
             distance < outside ? 0 : distance >= inside || outside === inside ? 255 : Math.trunc((255 * (distance - outside)) / (inside - outside));
     }
@@ -149,39 +149,39 @@ export function rasterizeRetainedOccurrence(glyph: NativeGlyph, setup: AdvancedP
 }
 export function compositeRetainedUnderline(pixels: BytePixels, width: number, height: number, x: number, y: number, length: number, color: ColorChannels) {
     if (y < 0 || y >= height || length <= 0) return;
-    let wholePixels = Math.floor(length);
+    const wholePixels = Math.floor(length);
     for (let index = 0; index < wholePixels; index++) {
-        let pixelX = x + index;
+        const pixelX = x + index;
         if (pixelX < 0 || pixelX >= width) continue;
-        let offset = (y * width + pixelX) * 4;
+        const offset = (y * width + pixelX) * 4;
         color[3]! === 255
             ? ((pixels[offset]! = color[0]!), (pixels[offset + 1]! = color[1]!), (pixels[offset + 2]! = color[2]!), (pixels[offset + 3]! = 255))
             : compositeRetainedCoverage(pixels, offset, color, 255);
     }
-    let fraction = length - wholePixels;
+    const fraction = length - wholePixels;
     if (fraction <= 0) return;
-    let lastX = x + wholePixels;
+    const lastX = x + wholePixels;
     if (lastX < 0 || lastX >= width) return;
-    let coverage = Math.round(fraction * 256);
+    const coverage = Math.round(fraction * 256);
     compositeRetainedCoverage(pixels, (y * width + lastX) * 4, color, coverage);
 }
 export function glyphRunCacheKey(codepoint: number, phase: number | undefined, setup: AdvancedPixelSetup, cutoffs: CsmCutoffs) {
     return [codepoint, phase, ...setup.nativeKeyWords, float32Bits(Math.fround(cutoffs.outside)), float32Bits(Math.fround(cutoffs.inside))].join(':');
 }
 export function compositeNativeGlyph(glyph: NativeGlyphRaster, pixels: BytePixels, width: number, height: number, x: number, y: number, color: ColorChannels) {
-    let premultiplied = premultiplyColor(color),
+    const premultiplied = premultiplyColor(color),
         alpha = premultiplied[3]!;
     for (let row = 0; row < glyph.height; row++) {
-        let targetY = y + row;
+        const targetY = y + row;
         if (targetY < 0 || targetY >= height) continue;
-        let sourceRow = glyph.height - 1 - row;
+        const sourceRow = glyph.height - 1 - row;
         for (let column = 0; column < glyph.width; column++) {
-            let targetX = x + column;
+            const targetX = x + column;
             if (targetX < 0 || targetX >= width) continue;
-            let sourceOffset = sourceRow * glyph.rowStride + column * 4,
+            const sourceOffset = sourceRow * glyph.rowStride + column * 4,
                 coverage = [glyph.pixels[sourceOffset + 2]!, glyph.pixels[sourceOffset + 1]!, glyph.pixels[sourceOffset]!];
             if ((coverage[0]! | coverage[1]! | coverage[2]!) === 0) continue;
-            let targetOffset = (targetY * width + targetX) * 4;
+            const targetOffset = (targetY * width + targetX) * 4;
             for (let channel = 0; channel < 3; channel++)
                 pixels[targetOffset + channel]! = blendComponent(pixels[targetOffset + channel]!, premultiplied[channel]!, alpha, coverage[channel]!);
         }
@@ -196,7 +196,7 @@ export function compositeRetainedNativeGlyph(
     y: number,
     premultipliedColor: ColorChannels
 ) {
-    let red = premultipliedColor[0]!,
+    const red = premultipliedColor[0]!,
         green = premultipliedColor[1]!,
         blue = premultipliedColor[2]!,
         alpha = premultipliedColor[3]!,
@@ -209,9 +209,9 @@ export function compositeRetainedNativeGlyph(
             sourceOffset = (glyph.height - 1 - row) * glyph.width + firstX,
             targetOffset = (targetY * width + x + firstX) * 4;
         for (let column = firstX; column < lastX; column++, sourceOffset++, targetOffset += 4) {
-            let coverage = glyph.coverage[sourceOffset]!;
+            const coverage = glyph.coverage[sourceOffset]!;
             if (coverage === 0) continue;
-            let destinationRed = pixels[targetOffset]!,
+            const destinationRed = pixels[targetOffset]!,
                 destinationGreen = pixels[targetOffset + 1]!,
                 destinationBlue = pixels[targetOffset + 2]!,
                 destinationAlpha = pixels[targetOffset + 3]!;
@@ -223,7 +223,7 @@ export function compositeRetainedNativeGlyph(
     }
 }
 export function normalizeTextColor(color: TextColor, alpha: number | undefined) {
-    let channels;
+    let channels: number[];
     if (isSafeInteger(color) && color >= 0 && color <= 16777215) channels = [color >>> 16, (color >>> 8) & 255, color & 255, 255];
     else if (
         (isArray(color) || ArrayBuffer.isView(color)) &&
@@ -241,7 +241,7 @@ export function normalizeTextColor(color: TextColor, alpha: number | undefined) 
 export function normalizeArgbColor(color: number | string, name: string) {
     let argb = color;
     if (typeof argb == 'string') {
-        let match = /^#?([0-9a-f]{8})$/i.exec(argb);
+        const match = /^#?([0-9a-f]{8})$/i.exec(argb);
         if (!match) throw new RangeError(`${name} must be an 8-digit ARGB color`);
         argb = Number.parseInt(match[1]!, 16);
     }

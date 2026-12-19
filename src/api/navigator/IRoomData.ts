@@ -1,5 +1,5 @@
-import { IRoomChatSettings } from './IRoomChatSettings';
-import { IRoomModerationSettings } from './IRoomModerationSettings';
+import type { IRoomChatSettings } from './IRoomChatSettings';
+import type { IRoomModerationSettings } from './IRoomModerationSettings';
 
 export interface IRoomData {
     roomId: number;

@@ -1,12 +1,12 @@
-import { AddLinkEventTracker, GetSessionDataManager, ILinkEventTracker, PrivateMarketplaceOfferData, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { AddLinkEventTracker, GetSessionDataManager, type ILinkEventTracker, type PrivateMarketplaceOfferData, RemoveLinkEventTracker } from '@octane/renderer';
+import { type FC, useEffect, useState } from 'react';
 import { GetImageIconUrlForProduct, localizeWithFallback, NotificationAlertType } from '../../../../api';
 import { BaseButton, LayoutImage, Select, ToggleButton } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { SuggestInput } from '../../../../common/SuggestInput';
 import {
     PRIVATE_OFFER_FRIEND_SUGGESTIONS,
-    PrivateOfferSort,
+    type PrivateOfferSort,
     privateOfferFriendNames,
     privateOfferItems,
     privateOfferTimeText,

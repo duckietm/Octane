@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { useTranslation } from '../../hooks';
 
 /** Mounts the translation source; it reads only the settings, so the rest of the store does not re-render it. */

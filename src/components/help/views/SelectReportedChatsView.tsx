@@ -1,6 +1,6 @@
 import { RoomObjectType } from '@octane/renderer';
-import { FC, useMemo, useState } from 'react';
-import { ChatEntryPlainText, ChatEntryType, IChatEntry, LocalizeText, localizeWithFallback, ReportState, ReportType } from '../../../api';
+import { type FC, useMemo, useState } from 'react';
+import { ChatEntryPlainText, ChatEntryType, type IChatEntry, LocalizeText, localizeWithFallback, ReportState, ReportType } from '../../../api';
 import { AutoGrid, Button, Column, Flex, LayoutAvatarImageView, LayoutGridItem, Text } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';

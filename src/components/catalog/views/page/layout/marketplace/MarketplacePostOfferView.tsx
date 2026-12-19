@@ -8,12 +8,12 @@ import {
     MarketplaceCanMakeOfferResult,
     NotEnoughBalanceMessageEvent
 } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 import {
     checkMarketplaceOfferPrice,
     collectiblesMarketplaceText,
     FurniCategory,
-    FurnitureItem,
+    type FurnitureItem,
     GetConfigurationValue,
     getCollectibleOfferDays,
     getCollectibleOfferRevenue,

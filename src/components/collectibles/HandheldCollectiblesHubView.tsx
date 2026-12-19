@@ -1,11 +1,11 @@
-import { CSSProperties, FC, ReactNode } from 'react';
+import type { CSSProperties, FC, ReactNode } from 'react';
 import { localizeWithFallback } from '../../api';
 import emeraldIcon from '../../assets/images/collectibles/pursearea_mid_emerald_icon.png';
 import silverIcon from '../../assets/images/collectibles/pursearea_mid_silver_icon.png';
 import { DraggableWindow } from '../../common/draggable-window';
 import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { CollectiblesTab, TAB_CAPTIONS } from '../../hooks/collectibles/collectibles.helpers';
+import { type CollectiblesTab, TAB_CAPTIONS } from '../../hooks/collectibles/collectibles.helpers';
 
 export interface HandheldCollectiblesHubViewProps {
     tabs: CollectiblesTab[];

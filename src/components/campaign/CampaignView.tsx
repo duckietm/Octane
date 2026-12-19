@@ -1,14 +1,14 @@
 import {
     AddLinkEventTracker,
-    CampaignCalendarData,
+    type CampaignCalendarData,
     CampaignCalendarDataMessageEvent,
     CampaignCalendarDoorOpenedMessageEvent,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     OpenCampaignCalendarDoorAsStaffComposer,
     OpenCampaignCalendarDoorComposer,
     RemoveLinkEventTracker
 } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 import { CalendarItem, SendMessageComposer } from '../../api';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useMessageEvent } from '../../hooks';

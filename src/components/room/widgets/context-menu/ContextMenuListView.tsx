@@ -1,5 +1,5 @@
-import { FC, useMemo } from 'react';
-import { Column, ColumnProps } from '../../../../common';
+import { type FC, useMemo } from 'react';
+import { Column, type ColumnProps } from '../../../../common';
 
 export const ContextMenuListView: FC<ColumnProps> = (props) => {
     const { classNames = [], ...rest } = props;

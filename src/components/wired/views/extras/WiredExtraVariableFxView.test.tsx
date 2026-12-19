@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { PropsWithChildren, ReactNode } from 'react';
+import type { PropsWithChildren, ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { WIRED_FX_CATEGORY } from '../../../../api';
 import { chooseHierarchicalOption } from '../../../../test-utils/chooseHierarchicalOption';

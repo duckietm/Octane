@@ -12,18 +12,18 @@ import {
     GuideSessionOnDutyUpdateMessageComposer,
     GuideSessionPartnerIsTypingMessageEvent,
     GuideSessionStartedMessageEvent,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     PerkAllowancesMessageEvent,
     PerkEnum,
     RemoveLinkEventTracker
 } from '@octane/renderer';
-import { FC, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { type FC, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import {
     appendGuideToolMessage,
     GetConfigurationValue,
     GuideSessionState,
     GuideToolMessage,
-    GuideToolMessageGroup,
+    type GuideToolMessageGroup,
     guardianText,
     isSafeExternalUrl,
     LocalizeText,
@@ -341,7 +341,7 @@ export const GuideToolView: FC = () => {
                     setUserRequest('');
                     setSessionState(GuideSessionState.GUIDE_TOOL_MENU);
                     return;
-                case 'toggle_duty':
+                case 'toggle_duty': {
                     if (!isHandlingBullyReports && !isHandlingGuideRequests && !isHandlingHelpRequests) {
                         simpleAlert(
                             LocalizeText('guide.help.guide.tool.noqueueselected.message'),
@@ -368,7 +368,8 @@ export const GuideToolView: FC = () => {
                     );
 
                     return;
-                case 'forum_link':
+                }
+                case 'forum_link': {
                     const url: string = GetConfigurationValue<string>('group.homepage.url', '').replace(
                         '%groupid%',
                         String(GetConfigurationValue<number>('guide.help.alpha.groupid', 0))
@@ -376,6 +377,7 @@ export const GuideToolView: FC = () => {
                     // A hotel without a group homepage set opened an empty tab; only a web URL is opened.
                     if (isSafeExternalUrl(url)) window.open(url, '_blank', 'noopener,noreferrer');
                     return;
+                }
             }
         },
         [isHandlingBullyReports, isHandlingGuideRequests, isHandlingHelpRequests, simpleAlert]

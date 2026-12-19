@@ -1,5 +1,5 @@
 import { FurnitureStackHeightComposer } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { FaCaretDown, FaCaretUp } from 'react-icons/fa';
 import { LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { Button, Checkbox, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Slider, Text } from '../../../../common';

@@ -3,7 +3,7 @@
 import { AddLinkEventTracker } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { BadgeLeaderboardResponse } from '../../api';
+import type { BadgeLeaderboardResponse } from '../../api';
 import { BadgeLeaderboardView } from './BadgeLeaderboardView';
 
 const board = { entries: [], totalPlayers: 0 };

@@ -1,5 +1,5 @@
-import { FC } from 'react';
-import { Base, BaseProps } from '../Base';
+import type { FC } from 'react';
+import { Base, type BaseProps } from '../Base';
 
 export const LayoutLoadingSpinnerView: FC<BaseProps<HTMLDivElement>> = (props) => {
     const { ...rest } = props;

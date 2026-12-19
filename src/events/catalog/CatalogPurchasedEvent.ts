@@ -1,4 +1,4 @@
-import { OctaneEvent, PurchaseOKMessageOfferData } from '@octane/renderer';
+import { OctaneEvent, type PurchaseOKMessageOfferData } from '@octane/renderer';
 
 export class CatalogPurchasedEvent extends OctaneEvent {
     public static PURCHASE_SUCCESS: string = 'CPE_PURCHASE_SUCCESS';

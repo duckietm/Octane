@@ -1,7 +1,7 @@
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback, NotificationBubbleType } from '../../../../api';
 import {
-    IRaidProtectionEditable,
+    type IRaidProtectionEditable,
     RAID_PROTECTION_ACTION_KICK,
     RAID_PROTECTION_BAN_DURATIONS,
     RAID_PROTECTION_DURATION_FALLBACKS,

@@ -1,4 +1,4 @@
-import { CSSProperties, FC, ReactNode } from 'react';
+import type { CSSProperties, FC, ReactNode } from 'react';
 import { localizeWithFallback } from '../../api/utils/localizeWithFallback';
 import { BaseButton } from '../BaseButton';
 import { Checkbox } from '../Checkbox';

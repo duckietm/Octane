@@ -1,6 +1,6 @@
 import type { GroupListEntryData } from '@octane/renderer';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { GroupListRequest } from '../api/groups/GroupListDataSource';
+import type { GroupListRequest } from '../api/groups/GroupListDataSource';
 import { resetSession } from '../api/octane/session/SessionLifecycle';
 import { GroupsOverviewList, useGroupsOverviewStore } from './groupsOverviewStore';
 

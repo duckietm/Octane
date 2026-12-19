@@ -1,6 +1,6 @@
-import { FC, useMemo, useRef } from 'react';
-import { Column, ColumnProps } from '..';
-import { DraggableWindow, DraggableWindowPosition, DraggableWindowProps } from '../draggable-window';
+import { type FC, useMemo, useRef } from 'react';
+import { Column, type ColumnProps } from '..';
+import { DraggableWindow, DraggableWindowPosition, type DraggableWindowProps } from '../draggable-window';
 import { CardResizeHandle } from './CardResizeHandle';
 import { OctaneCardContextProvider } from './OctaneCardContext';
 

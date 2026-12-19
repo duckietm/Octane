@@ -1,4 +1,4 @@
-import { FlatCreatedEvent, NavigatorSearchComposer, NavigatorSearchEvent, NavigatorSearchResultSet, RoomSettingsSavedEvent } from '@octane/renderer';
+import { FlatCreatedEvent, NavigatorSearchComposer, NavigatorSearchEvent, type NavigatorSearchResultSet, RoomSettingsSavedEvent } from '@octane/renderer';
 import { useEffect, useRef, useState } from 'react';
 import { SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';

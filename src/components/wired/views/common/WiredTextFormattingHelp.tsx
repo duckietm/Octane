@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';

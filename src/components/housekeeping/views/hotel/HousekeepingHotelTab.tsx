@@ -1,4 +1,4 @@
-import { FC, ReactNode, useState } from 'react';
+import { type FC, type ReactNode, useState } from 'react';
 import { FaBullhorn, FaFilter, FaShieldAlt, FaSync, FaTools } from 'react-icons/fa';
 import { LocalizeText } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

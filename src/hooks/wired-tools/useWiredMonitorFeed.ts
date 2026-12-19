@@ -1,5 +1,5 @@
 import {
-    IRoomSession,
+    type IRoomSession,
     WiredErrorLogsEvent,
     WiredErrorLogsRequestComposer,
     WiredMonitorDataEvent,

@@ -1,4 +1,4 @@
-import { BadgeRarityKey } from './BadgeLeaderboardApi';
+import type { BadgeRarityKey } from './BadgeLeaderboardApi';
 
 /**
  * Badge rarity tiers as the official client numbers them

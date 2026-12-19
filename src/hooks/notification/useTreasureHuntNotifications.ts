@@ -5,7 +5,7 @@ import {
     TreasureHuntFailMessageEvent,
     TreasureHuntFirstWinnerMessageEvent,
     TreasureHuntUpdateMessageEvent,
-    TreasureHuntWinnerInfo
+    type TreasureHuntWinnerInfo
 } from '@octane/renderer';
 import { useCallback, useEffect, useRef } from 'react';
 import { getTreasureHuntFailText, getTreasureHuntUpdateText, getTreasureHuntWinnerText, LocalizeText, NotificationBubbleType } from '../../api';

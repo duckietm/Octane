@@ -3,9 +3,9 @@ import {
     GetUserEventCatsMessageComposer,
     PurchaseRoomAdMessageComposer,
     RoomAdPurchaseInfoEvent,
-    RoomEntryData
+    type RoomEntryData
 } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback, NotificationAlertType, SendMessageComposer } from '../../../../../api';
 import { Button } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
@@ -13,7 +13,7 @@ import { Select } from '../../../../../common/Select';
 import { useCatalogUiState, useMessageEvent, useNavigatorData, useNotificationActions, useRoomPromote } from '../../../../../hooks';
 import { OctaneInput } from '../../../../../layout';
 import { CatalogPriceDisplayWidgetView } from '../widgets/CatalogPriceDisplayWidgetView';
-import { CatalogLayoutProps } from './CatalogLayout.types';
+import type { CatalogLayoutProps } from './CatalogLayout.types';
 
 export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
     const { page = null } = props;

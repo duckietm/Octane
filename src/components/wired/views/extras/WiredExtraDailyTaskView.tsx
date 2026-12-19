@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { DAILY_TASK_NAME_MAX_LENGTH } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { WiredExtraNamedCodeVariableView } from './WiredExtraNamedCodeVariableView';

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
     canOfferToWiredTrade,
     groupWiredTradeItems,
-    IWiredTradeCandidate,
+    type IWiredTradeCandidate,
     isWiredTradePaymentOnly,
     WIRED_TRADE_ANY,
     WIRED_TRADE_ANY_COINS,

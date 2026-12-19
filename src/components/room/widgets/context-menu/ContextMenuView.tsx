@@ -1,7 +1,7 @@
-import { GetStage, OctaneRectangle, RoomObjectType } from '@octane/renderer';
-import { CSSProperties, FC, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { GetStage, type OctaneRectangle, RoomObjectType } from '@octane/renderer';
+import { CSSProperties, type FC, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AddAnimationTickerCallback, FixedSizeStack, GetRoomObjectBounds, GetRoomObjectScreenLocation, GetRoomSession } from '../../../../api';
-import { BaseProps } from '../../../../common';
+import type { BaseProps } from '../../../../common';
 import { useHandheldDrawer } from '../../../../common/handheld/HandheldInfoDrawer';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { ContextMenuCaretView } from './ContextMenuCaretView';

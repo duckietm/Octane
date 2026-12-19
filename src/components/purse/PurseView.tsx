@@ -1,5 +1,5 @@
 import { CreateLinkEvent, DisconnectMessageComposer, GetCommunication, LegacyExternalInterface } from '@octane/renderer';
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     ClearRememberLogin,
     clearAccessToken,
@@ -30,7 +30,7 @@ import { useEarningsIndicatorStore } from '../../state/earningsIndicatorStore';
 import { ClubExtendView } from './views/ClubExtendView';
 import { ClubPromoView, isClubPromoVisible } from './views/ClubPromoView';
 import { CurrencyView } from './views/CurrencyView';
-import { HandheldPurseBalance, HandheldPurseView } from './views/HandheldPurseView';
+import { type HandheldPurseBalance, HandheldPurseView } from './views/HandheldPurseView';
 import { SeasonalView } from './views/SeasonalView';
 import { useVipQuestsPromo, VipQuestsPromoView } from './views/VipQuestsPromoView';
 

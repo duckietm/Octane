@@ -1,4 +1,4 @@
-import { FC, useEffect } from 'react';
+import { type FC, useEffect } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../api';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Slider } from '../../../common';
 import { Checkbox } from '../../../common/Checkbox';

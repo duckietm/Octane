@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { FaLock, FaLockOpen, FaShieldAlt } from 'react-icons/fa';
 import { HousekeepingApi, housekeepingFailureKey, LocalizeText } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

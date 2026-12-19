@@ -1,5 +1,5 @@
 import { DesktopViewEvent } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { FaChevronDown, FaChevronUp } from 'react-icons/fa';
 import { Flex, Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';

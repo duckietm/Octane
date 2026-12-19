@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { FaCheck, FaCopy, FaKey, FaTimes } from 'react-icons/fa';
 import { LocalizeText } from '../../api';
 import { BaseButton } from '../../common/BaseButton';

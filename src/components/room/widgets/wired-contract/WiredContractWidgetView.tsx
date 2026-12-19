@@ -1,4 +1,4 @@
-import { FC, useEffect } from 'react';
+import { type FC, useEffect } from 'react';
 import { LocalizeText, NotificationAlertType } from '../../../../api';
 import { useNotificationActions } from '../../../../hooks';
 import { saveWiredContract, useWiredContractEvents, useWiredContractStore } from '../../../../hooks/rooms/widgets/useWiredContractState';

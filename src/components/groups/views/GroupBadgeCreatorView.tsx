@@ -1,4 +1,4 @@
-import { CSSProperties, Dispatch, FC, PointerEvent, SetStateAction, useState } from 'react';
+import { type CSSProperties, type Dispatch, type FC, type PointerEvent, type SetStateAction, useState } from 'react';
 import { GroupBadgePart, LocalizeText } from '../../../api';
 import { pointerInElement } from '../../../api/handheld/handheldPointer';
 import badgePartAdd from '../../../assets/images/groups/native/badge_part_add.png';

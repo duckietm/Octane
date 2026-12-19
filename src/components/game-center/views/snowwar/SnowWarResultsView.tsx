@@ -1,5 +1,5 @@
 import { Game2GetAccountGameStatusMessageComposer } from '@octane/renderer';
-import { CSSProperties, FC, useEffect, useMemo, useState } from 'react';
+import { type CSSProperties, type FC, useEffect, useMemo, useState } from 'react';
 import {
     CreateLinkEvent,
     GetConfigurationRecord,

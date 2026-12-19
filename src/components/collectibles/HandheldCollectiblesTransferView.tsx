@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { localizeWithFallback } from '../../api';
 import silverIcon from '../../assets/images/collectibles/pursearea_mid_silver_icon.png';
 import { BaseButton } from '../../common/BaseButton';

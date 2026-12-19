@@ -1,4 +1,4 @@
-import { FC, ReactNode, useId } from 'react';
+import { type FC, type ReactNode, useId } from 'react';
 import { GetUserProfile, LocalizeText, localizeWithFallback } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Checkbox } from '../../../../common/Checkbox';

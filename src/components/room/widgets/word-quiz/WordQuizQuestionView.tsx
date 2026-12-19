@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { VALUE_KEY_DISLIKE, VALUE_KEY_LIKE } from '../../../../api';
 import { Column, Flex, Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';

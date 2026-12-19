@@ -1,9 +1,9 @@
 import { GetSessionDataManager, GetSoundManager } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { GetImageIconUrlForProduct, localizeWithFallback, WiredFurniType } from '../../../../api';
 import {
     getWiredTraxSampleId,
-    IWiredTraxSoundState,
+    type IWiredTraxSoundState,
     readWiredTraxSound,
     WIRED_TRAX_AUDIENCE_CUSTOM,
     WIRED_TRAX_AUDIENCE_EVERYONE,

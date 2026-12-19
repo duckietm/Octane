@@ -1,6 +1,6 @@
-import { FC } from 'react';
-import { LocalizeText, NotificationAlertItem, SanitizeHtml } from '../../../../api';
-import { Button, LayoutNotificationAlertView, LayoutNotificationAlertViewProps } from '../../../../common';
+import type { FC } from 'react';
+import { LocalizeText, type NotificationAlertItem, SanitizeHtml } from '../../../../api';
+import { Button, LayoutNotificationAlertView, type LayoutNotificationAlertViewProps } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 interface NotificationMotdAlertViewProps extends LayoutNotificationAlertViewProps {

@@ -1,12 +1,12 @@
 import { GetSessionDataManager } from '@octane/renderer';
-import { FC } from 'react';
+import type { FC } from 'react';
 import { LocalizeText } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useUserDataSnapshot } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldNameChangeInitView } from './HandheldNameChangeViews';
-import { NameChangeLayoutViewProps } from './NameChangeView.types';
+import type { NameChangeLayoutViewProps } from './NameChangeView.types';
 
 export const NameChangeInitView: FC<NameChangeLayoutViewProps> = (props) => {
     const { onAction = null } = props;

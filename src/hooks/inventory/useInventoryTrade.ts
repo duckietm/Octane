@@ -24,7 +24,7 @@ import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHoo
 import {
     CloneObject,
     GetRoomSession,
-    GroupItem,
+    type GroupItem,
     LocalizeText,
     parseTradeItems,
     SendMessageComposer,

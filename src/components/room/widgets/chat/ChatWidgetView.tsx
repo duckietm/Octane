@@ -1,5 +1,5 @@
-import { FC, useCallback, useEffect, useRef } from 'react';
-import { CHAT_MODE_LINE_BY_LINE, ChatBubbleMessage, GetConfigurationValue, resolveChatBubbleWidth } from '../../../../api';
+import { type FC, useCallback, useEffect, useRef } from 'react';
+import { CHAT_MODE_LINE_BY_LINE, type ChatBubbleMessage, GetConfigurationValue, resolveChatBubbleWidth } from '../../../../api';
 import { useChatWidget, useChatWindow } from '../../../../hooks';
 import { selectCinematicRoomSpeechHidden, useWiredCinematicStore } from '../../../../hooks/wired/wiredCinematicStore';
 import IntervalWebWorker from '../../../../workers/IntervalWebWorker';

@@ -1,8 +1,8 @@
-import { GetProductOfferComposer, IFurnitureData } from '@octane/renderer';
+import { GetProductOfferComposer, type IFurnitureData } from '@octane/renderer';
 import { GetProductDataForLocalization, SendMessageComposer } from '../octane';
-import { ICatalogPage } from './ICatalogPage';
-import { IProduct } from './IProduct';
-import { IPurchasableOffer } from './IPurchasableOffer';
+import type { ICatalogPage } from './ICatalogPage';
+import type { IProduct } from './IProduct';
+import type { IPurchasableOffer } from './IPurchasableOffer';
 import { Offer } from './Offer';
 import { Product } from './Product';
 

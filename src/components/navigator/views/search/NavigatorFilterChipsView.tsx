@@ -1,4 +1,4 @@
-import { FC, useRef, useState } from 'react';
+import { type FC, useRef, useState } from 'react';
 import { getSearchFilterLabel, LocalizeText, SearchFilterOptions } from '../../../../api';
 import dropmenuArrow from '../../../../assets/images/habbo-skin/slices/dropmenu-default-arrow.png';
 import magnifierIcon from '../../../../assets/images/navigator/air/magnifier.png';

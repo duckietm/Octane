@@ -1,5 +1,5 @@
-import { AddLinkEventTracker, ILinkEventTracker, IWheelPrize, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, TransitionEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { AddLinkEventTracker, type ILinkEventTracker, type IWheelPrize, RemoveLinkEventTracker } from '@octane/renderer';
+import { type FC, type TransitionEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../api';
 import { Button, LayoutAvatarImageView, LayoutCurrencyIcon } from '../../common';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';

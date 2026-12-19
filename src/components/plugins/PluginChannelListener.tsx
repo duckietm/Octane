@@ -1,5 +1,5 @@
 import { PluginChannelMessageEvent } from '@octane/renderer';
-import { FC, useCallback } from 'react';
+import { type FC, useCallback } from 'react';
 import { publishPluginChannel } from '../../api';
 import { useMessageEvent } from '../../hooks';
 

@@ -4,10 +4,10 @@ import {
     GroupPurchasedEvent,
     GroupSettingsComposer,
     HabboGroupJoinFailedMessageEvent,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     RemoveLinkEventTracker
 } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import {
     GetGroupInformation,
     GetRoomSession,
@@ -35,7 +35,7 @@ import { GroupHcRequiredView } from './views/GroupHcRequiredView';
 import { GroupInformationStandaloneView } from './views/GroupInformationStandaloneView';
 import { GroupManagerView } from './views/GroupManagerView';
 import { GroupMembersView } from './views/GroupMembersView';
-import { GroupAlert, GroupNativeAlertView } from './views/GroupNativeAlertView';
+import { type GroupAlert, GroupNativeAlertView } from './views/GroupNativeAlertView';
 import { GroupInvitationsView } from './views/invitations/GroupInvitationsView';
 import { GroupsOverviewView } from './views/overview/GroupsOverviewView';
 
@@ -47,7 +47,7 @@ export const GroupsView: FC = () => {
     const [createdGroupId, setCreatedGroupId] = useState<number>(0);
     const [joinFailure, setJoinFailure] = useState<GroupAlert>(null);
     const [isHcRequiredVisible, setHcRequiredVisible] = useState<boolean>(false);
-    const {} = useGroup();
+    useGroup();
 
     useGroupMemberRemovalSink();
 

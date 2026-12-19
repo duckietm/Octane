@@ -1,6 +1,6 @@
 import { CreateLinkEvent } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
-import { getPrefixEffectStyle, getPrefixFontStyle, IPrefixItem, LocalizeText, localizeWithFallback, parsePrefixColors } from '../../../../api';
+import { type FC, useEffect, useMemo, useState } from 'react';
+import { getPrefixEffectStyle, getPrefixFontStyle, type IPrefixItem, LocalizeText, localizeWithFallback, parsePrefixColors } from '../../../../api';
 import { GetNickIconUrl } from '../../../../assets/images/user_custom/nick_icons';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

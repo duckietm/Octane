@@ -60,7 +60,7 @@ vi.mock('../../../hooks', async () => {
     };
 });
 
-import { HandheldNavigatorView, HandheldNavigatorViewProps } from './HandheldNavigatorView';
+import { HandheldNavigatorView, type HandheldNavigatorViewProps } from './HandheldNavigatorView';
 
 const room = (roomId: number, roomName: string, ownerName: string, userCount: number, extra: object = {}) =>
     ({

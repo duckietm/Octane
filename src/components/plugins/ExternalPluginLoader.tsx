@@ -1,7 +1,7 @@
 import { GetConfiguration } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { GetOptionalConfigurationValue } from '../../api/octane/GetConfigurationValue';
-import { PluginEntry, PluginScript, resolvePluginScripts, serverPluginEntries } from '../../api/utils/resolvePluginScripts';
+import { type PluginEntry, type PluginScript, resolvePluginScripts, serverPluginEntries } from '../../api/utils/resolvePluginScripts';
 import { subscribePlugins } from './OctanePluginApi';
 
 import './OctanePluginApi';

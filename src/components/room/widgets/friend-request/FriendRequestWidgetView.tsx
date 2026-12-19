@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { useFriendRequestWidget, useFriends } from '../../../../hooks';
 import { FriendRequestDialogView } from './FriendRequestDialogView';
 

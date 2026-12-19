@@ -1,4 +1,4 @@
-import { FC, ReactNode, useState } from 'react';
+import { type FC, type ReactNode, useState } from 'react';
 import { localizeWithFallback } from '../../../api';
 import roomIcon from '../../../assets/mod-tools/images/room_icon.png';
 import userIcon from '../../../assets/mod-tools/images/user_icon.png';
@@ -7,8 +7,8 @@ import { Checkbox } from '../../../common/Checkbox';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { Select } from '../../../common/Select';
 import { ToggleButton } from '../../../common/ToggleButton';
-import { IssueTab } from '../../../hooks';
-import { Evidence } from '../views/EvidenceChatlogList';
+import type { IssueTab } from '../../../hooks';
+import type { Evidence } from '../views/EvidenceChatlogList';
 import { HandheldModChatlogList } from './HandheldModChatlogView';
 import { HandheldModButton, HandheldModHeading, HandheldModNote, HandheldModPage, useHandheldModPageTitle } from './HandheldModPage';
 

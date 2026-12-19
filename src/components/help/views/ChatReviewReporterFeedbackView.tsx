@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { guardianText, reporterFeedbackText, SanitizeHtml } from '../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import bullyIllustration from '../../../assets/images/guide-tool/chat-review/illustrations-bully.png';

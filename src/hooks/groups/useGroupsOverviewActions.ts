@@ -1,5 +1,5 @@
 import { CreateLinkEvent, GetGroupListComposer, HabboClubLevelEnum } from '@octane/renderer';
-import { GetClubMemberLevel, GetGroupInformation, GroupListRequest, SendMessageComposer, TryVisitRoom } from '../../api';
+import { GetClubMemberLevel, GetGroupInformation, type GroupListRequest, SendMessageComposer, TryVisitRoom } from '../../api';
 import { onSessionReset } from '../../api/octane/session/SessionLifecycle';
 import { useGroupInvitationsStore } from '../../state/groupInvitationsStore';
 import { useGroupsOverviewStore } from '../../state/groupsOverviewStore';

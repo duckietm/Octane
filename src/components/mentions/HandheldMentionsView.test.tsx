@@ -1,10 +1,10 @@
 /* @vitest-environment jsdom */
 
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DESKTOP_LAYOUT } from '../../api/handheld/handheldLayout';
-import { IMentionEntry } from '../../api/mentions';
+import type { IMentionEntry } from '../../api/mentions';
 import { useHandheldStore } from '../../state/handheldStore';
 
 const requestMentions = vi.fn();

@@ -1,5 +1,5 @@
 import { CreateLinkEvent, GetRoomEngine, RoomObjectCategory, RoomObjectOperationType } from '@octane/renderer';
-import { FC } from 'react';
+import type { FC } from 'react';
 import { attemptItemPlacement, CatalogPageName, LocalizeText, localizeWithFallback, ProductTypeEnum } from '../../../../api';
 import { isAccountRewardPresent } from '../../../../api/inventory/PresentCurrency';
 import {

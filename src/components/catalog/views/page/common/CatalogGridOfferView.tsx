@@ -1,6 +1,6 @@
-import { FC } from 'react';
-import { IPurchasableOffer } from '../../../../../api';
-import { LayoutGridItemProps } from '../../../../../common';
+import type { FC } from 'react';
+import type { IPurchasableOffer } from '../../../../../api';
+import type { LayoutGridItemProps } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useCatalogActions, useCatalogUiState } from '../../../../../hooks';
 import { CatalogOfferTileView } from './CatalogOfferTileView';

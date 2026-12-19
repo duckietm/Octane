@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useEffect, useMemo, useRef, useState } from 'react';
 import { GetConfigurationList, LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -19,7 +19,7 @@ import {
     WIRED_HIGHLIGHT_COLORS,
     WIRED_HIGHLIGHT_SELECTED_FURNI_SOURCE,
     WIRED_HIGHLIGHT_TYPES,
-    WiredActionSetHighlightState,
+    type WiredActionSetHighlightState,
     wiredHighlightAnimations,
     wiredHighlightDarkenLevels,
     wiredHighlightHasColor,

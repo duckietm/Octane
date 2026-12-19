@@ -1,19 +1,19 @@
-import { FC, useMemo } from 'react';
+import { type FC, useMemo } from 'react';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useWired, useWiredTools } from '../../../hooks';
 import { WiredFurniSelectionSourceRow } from './WiredFurniSelectionSourceRow';
-import { sortWiredSourceOptions, useAvailableUserSources, WiredSourceOption } from './WiredSourcesSelector';
+import { sortWiredSourceOptions, useAvailableUserSources, type WiredSourceOption } from './WiredSourcesSelector';
 import { WiredValueOrVariableInput } from './WiredValueOrVariableInput';
 import {
     buildWiredVariablePickerEntries,
     createCustomVariableToken,
     createFallbackVariableEntry,
     flattenWiredVariablePickerEntries,
-    IWiredVariableDefinitionLike,
-    IWiredVariablePickerEntry,
+    type IWiredVariableDefinitionLike,
+    type IWiredVariablePickerEntry,
     isCustomVariableToken,
-    WiredVariablePickerTarget,
-    WiredVariablePickerUsage
+    type WiredVariablePickerTarget,
+    type WiredVariablePickerUsage
 } from './WiredVariablePickerData';
 
 /** Where an official value variable is read, with the official variable target ids. */

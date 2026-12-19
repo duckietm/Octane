@@ -1,4 +1,4 @@
-import { CSSProperties, FC, useState } from 'react';
+import { type CSSProperties, type FC, useState } from 'react';
 import { ColorUtils, FurnitureDimmerUtilities, LocalizeText, localizeWithFallback } from '../../../../../api';
 import offImage from '../../../../../assets/images/room-widgets/dimmer-widget/air-info.png';
 import { HexColorField } from '../../../../../common/HexColorField';

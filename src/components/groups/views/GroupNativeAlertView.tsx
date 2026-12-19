@@ -1,4 +1,4 @@
-import { createContext, FC, useContext } from 'react';
+import { createContext, type FC, useContext } from 'react';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import { OctaneCardHeaderView, OctaneCardView } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';

@@ -1,7 +1,7 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { Button, Text } from '../../../../common';
-import { CONTRACT_MAX_NODES, CONTRACT_MAX_RULES, ContractTermRow, emptyRow } from './contractTermWire';
+import { CONTRACT_MAX_NODES, CONTRACT_MAX_RULES, type ContractTermRow, emptyRow } from './contractTermWire';
 import { WiredContractTermRow } from './WiredContractTermRow';
 
 interface WiredContractRulesEditorProps {

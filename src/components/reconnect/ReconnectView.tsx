@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../api';
 import { Base, Column, Text } from '../../common';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';

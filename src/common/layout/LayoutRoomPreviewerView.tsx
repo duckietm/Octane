@@ -1,5 +1,5 @@
-import { GetRenderer, GetTicker, OctaneLogger, OctaneTicker, RoomPreviewer, TextureUtils } from '@octane/renderer';
-import { FC, useEffect, useRef } from 'react';
+import { GetRenderer, GetTicker, OctaneLogger, type OctaneTicker, type RoomPreviewer, TextureUtils } from '@octane/renderer';
+import { type FC, useEffect, useRef } from 'react';
 import { GetAnimationFrameInterval } from '../../api/octane/room/AddAnimationTickerCallback';
 import { PIXEL_ART_RENDERING } from './PixelArtRendering';
 

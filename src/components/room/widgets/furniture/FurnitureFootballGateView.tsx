@@ -1,5 +1,5 @@
 import { AvatarFigurePartType, CreateLinkEvent } from '@octane/renderer';
-import { FC } from 'react';
+import type { FC } from 'react';
 import { LocalizeText } from '../../../../api';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { useFurnitureFootballGateWidget } from '../../../../hooks';

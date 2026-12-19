@@ -1,6 +1,6 @@
 import { GuildEditFailedMessageEvent, GuildMemberMgmtFailedMessageEvent } from '@octane/renderer';
 import { registerSharedHook } from '@/state/useSharedHook';
-import { GroupFailureKind, getGroupFailureFallback, getGroupFailureTextKey, getGroupFailureTitleKey, localizeWithFallback } from '../../api';
+import { type GroupFailureKind, getGroupFailureFallback, getGroupFailureTextKey, getGroupFailureTitleKey, localizeWithFallback } from '../../api';
 import { useMessageEvent } from '../events';
 import { useNotificationActions } from '../notification';
 

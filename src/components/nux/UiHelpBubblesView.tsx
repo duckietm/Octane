@@ -1,6 +1,6 @@
-import { FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { HELP_BUBBLE_ANCHORS, IHelpBubbleRect, localizeWithFallback, placeHelpBubble } from '../../api';
+import { HELP_BUBBLE_ANCHORS, type IHelpBubbleRect, localizeWithFallback, placeHelpBubble } from '../../api';
 import { BaseButton } from '../../common/BaseButton';
 import { useHelpBubbles } from '../../hooks';
 

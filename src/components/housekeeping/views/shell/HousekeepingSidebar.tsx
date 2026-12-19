@@ -1,5 +1,5 @@
-import { FC, ReactNode } from 'react';
-import { HousekeepingTabId, LocalizeText } from '../../../../api';
+import type { FC, ReactNode } from 'react';
+import { type HousekeepingTabId, LocalizeText } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { HousekeepingGlobalSearch } from './HousekeepingGlobalSearch';

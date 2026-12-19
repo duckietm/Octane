@@ -1,5 +1,5 @@
-import { FC, useCallback, useEffect, useState } from 'react';
-import { readWiredUserAction, WiredUserActionChoice, wiredUserActionExtra } from '../../../../api';
+import { type FC, useCallback, useEffect, useState } from 'react';
+import { readWiredUserAction, type WiredUserActionChoice, wiredUserActionExtra } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
 import { WiredUserActionSection } from '../WiredUserActionSection';

@@ -1,5 +1,5 @@
 import { CreateLinkEvent, GetSessionDataManager } from '@octane/renderer';
-import { FC, ReactNode, useEffect, useState } from 'react';
+import { type FC, type ReactNode, useEffect, useState } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { getCountdownParts, getNextLimitedRareMode, getSecondsLeft, padCountdown } from '../../../api/hotel-view/LandingViewWidgets';
 import { BaseButton } from '../../../common/BaseButton';

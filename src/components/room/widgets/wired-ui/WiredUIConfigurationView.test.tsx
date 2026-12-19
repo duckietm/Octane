@@ -7,7 +7,7 @@ const mocks = vi.hoisted(() => ({ handheld: false }));
 
 vi.mock('../../../../hooks/handheld/useHandheldLayout', () => ({ useIsHandheld: () => mocks.handheld }));
 
-import { IWiredUIWindowData, toWiredUIWindowData } from '../../../../api/wired/WiredUI';
+import { type IWiredUIWindowData, toWiredUIWindowData } from '../../../../api/wired/WiredUI';
 import { WiredUIConfigurationView } from './WiredUIConfigurationView';
 
 const setup = (initial: Partial<IWiredUIWindowData>, canWrite = true) => {

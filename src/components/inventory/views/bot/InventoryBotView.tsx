@@ -1,5 +1,5 @@
-import { IRoomSession, RoomPreviewer } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import type { IRoomSession, RoomPreviewer } from '@octane/renderer';
+import { type FC, useEffect, useState } from 'react';
 import { attemptBotPlacement, LocalizeText, UnseenItemCategory } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { ClassicScrollAreaView } from '../../../../common/scroll-area/ClassicScrollAreaView';

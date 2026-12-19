@@ -5,7 +5,7 @@ import {
     NotEnoughBalanceMessageEvent,
     PurchaseFromCatalogComposer
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     BuilderFurniPlaceableStatus,
     CatalogPurchaseState,
@@ -27,7 +27,7 @@ import { LayoutLoadingSpinnerView, Text } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import {
-    CatalogEvent,
+    type CatalogEvent,
     CatalogInitGiftEvent,
     CatalogPurchasedEvent,
     CatalogPurchaseFailureEvent,

@@ -1,5 +1,5 @@
 import { CreateLinkEvent } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { getQuestDescription, getQuestImageUrl, getQuestName, getQuestProgressPercent, getQuestWaitSecondsLeft, localizeWithFallback } from '../../api';
 import { LayoutProgressBar } from '../../common';
 import { BaseButton } from '../../common/BaseButton';

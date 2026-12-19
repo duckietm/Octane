@@ -1,11 +1,11 @@
-import { AddLinkEventTracker, GetSessionDataManager, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { CSSProperties, FC, useEffect, useMemo, useState } from 'react';
+import { AddLinkEventTracker, GetSessionDataManager, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
+import { type CSSProperties, type FC, useEffect, useMemo, useState } from 'react';
 import {
-    BadgeLeaderboardBoard,
-    BadgeLeaderboardEntry,
-    BadgeLeaderboardLinkTarget,
-    BadgeLeaderboardResponse,
-    BadgeRarityKey,
+    type BadgeLeaderboardBoard,
+    type BadgeLeaderboardEntry,
+    type BadgeLeaderboardLinkTarget,
+    type BadgeLeaderboardResponse,
+    type BadgeRarityKey,
     fetchBadgeLeaderboard,
     getCachedBadgeLeaderboard,
     LocalizeText,

@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { CatalogType, GetConfigurationValue, LocalizeText, ProductTypeEnum, SanitizeHotelHtml } from '../../../../../api';
 import { findActiveCatalogNode, isCatalogHeadingPage } from '../../../../../api/catalog/CatalogCategoryIndex';
 import { LayoutChatStyleImageView, Text } from '../../../../../common';
@@ -18,7 +18,7 @@ import { CatalogPurchaseWidgetView } from '../widgets/CatalogPurchaseWidgetView'
 import { CatalogSpinnerWidgetView } from '../widgets/CatalogSpinnerWidgetView';
 import { CatalogTotalPriceWidget } from '../widgets/CatalogTotalPriceWidget';
 import { CatalogViewProductWidgetView } from '../widgets/CatalogViewProductWidgetView';
-import { CatalogLayoutProps } from './CatalogLayout.types';
+import type { CatalogLayoutProps } from './CatalogLayout.types';
 import { CatalogLayoutCategoryIndexView } from './CatalogLayoutCategoryIndexView';
 import { HandheldCatalogLayoutDefaultView } from './HandheldCatalogLayoutDefaultView';
 

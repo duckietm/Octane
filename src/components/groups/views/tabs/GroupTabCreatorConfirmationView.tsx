@@ -1,5 +1,5 @@
-import { Dispatch, FC, SetStateAction } from 'react';
-import { IGroupData, LocalizeText } from '../../../../api';
+import type { Dispatch, FC, SetStateAction } from 'react';
+import { type IGroupData, LocalizeText } from '../../../../api';
 import { LayoutBadgeImageView } from '../../../../common';
 import { useGroup } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';

@@ -7,7 +7,7 @@ vi.mock('../../api', () => ({
     LocalizeText: (key: string, _keys?: string[], values?: string[]) => (values?.length ? `${key} ${values.join(' ')}` : key)
 }));
 
-import { DisplaySoundboardSound } from '../../hooks/soundboard/soundboardPresentation';
+import type { DisplaySoundboardSound } from '../../hooks/soundboard/soundboardPresentation';
 import { SoundboardPadView } from './SoundboardPadView';
 
 const sound: DisplaySoundboardSound = {

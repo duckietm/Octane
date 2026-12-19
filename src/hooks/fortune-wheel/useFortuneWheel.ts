@@ -1,8 +1,8 @@
 import {
-    IWheelAdminPrize,
-    IWheelAdminPrizeEdit,
-    IWheelPrize,
-    IWheelRecentWin,
+    type IWheelAdminPrize,
+    type IWheelAdminPrizeEdit,
+    type IWheelPrize,
+    type IWheelRecentWin,
     WheelAdminGetPrizesComposer,
     WheelAdminPrizesEvent,
     WheelAdminSavePrizesComposer,

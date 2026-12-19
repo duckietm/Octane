@@ -15,7 +15,7 @@ import {
     bundlesFor,
     forgetPendingPicks,
     ISSUE_STATE_OPEN,
-    IssueManagerContext,
+    type IssueManagerContext,
     onIssueDeleted,
     onIssueInfo,
     pickNext,

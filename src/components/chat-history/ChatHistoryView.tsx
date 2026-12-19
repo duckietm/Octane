@@ -1,6 +1,6 @@
-import { AddLinkEventTracker, GetSessionDataManager, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, useEffect, useMemo, useRef, useState } from 'react';
-import { ChatEntryType, IChatEntry, LocalizeText, localizeWithFallback } from '../../api';
+import { AddLinkEventTracker, GetSessionDataManager, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
+import { type FC, useEffect, useMemo, useRef, useState } from 'react';
+import { ChatEntryType, type IChatEntry, LocalizeText, localizeWithFallback } from '../../api';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Hint } from '../../common/Tooltip';

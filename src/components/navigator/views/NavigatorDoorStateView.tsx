@@ -1,11 +1,11 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { CreateRoomSession, DoorStateType, GoToDesktop, LocalizeText } from '../../../api';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useDoorState } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { OctaneInput } from '../../../layout';
-import { HandheldDoorMode, HandheldDoorStateView } from './HandheldDoorStateView';
+import { type HandheldDoorMode, HandheldDoorStateView } from './HandheldDoorStateView';
 
 const VISIBLE_STATES = [
     DoorStateType.START_DOORBELL,

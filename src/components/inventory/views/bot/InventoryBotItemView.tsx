@@ -1,6 +1,6 @@
 import { MouseEventType } from '@octane/renderer';
-import { FC, MouseEvent, PropsWithChildren, useState } from 'react';
-import { attemptBotPlacement, IBotItem, UnseenItemCategory } from '../../../../api';
+import { type FC, type MouseEvent, type PropsWithChildren, useState } from 'react';
+import { attemptBotPlacement, type IBotItem, UnseenItemCategory } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useInventoryBots, useInventoryUnseenTracker } from '../../../../hooks';
 import { InventoryBotImageView } from './InventoryBotImageView';

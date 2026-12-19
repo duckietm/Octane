@@ -6,8 +6,8 @@ import {
     ChatHistoryCurrentDate,
     GetConfigurationValue,
     GetRoomSession,
-    IChatEntry,
-    IRoomHistoryEntry,
+    type IChatEntry,
+    type IRoomHistoryEntry,
     MessengerHistoryCurrentDate,
     ROOM_HISTORY_KEY
 } from '../../api';

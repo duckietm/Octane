@@ -1,5 +1,5 @@
-import { AddLinkEventTracker, GetRoomEngine, GetSessionDataManager, ILinkEventTracker, IRareValue, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, useEffect, useMemo, useRef, useState } from 'react';
+import { AddLinkEventTracker, GetRoomEngine, GetSessionDataManager, type ILinkEventTracker, type IRareValue, RemoveLinkEventTracker } from '@octane/renderer';
+import { type FC, useEffect, useMemo, useRef, useState } from 'react';
 import { LocalizeFormattedNumber, LocalizeText } from '../../api';
 import { Column, Flex, LayoutCurrencyIcon, LayoutImage, Text } from '../../common';
 import { useRareValues } from '../../hooks';

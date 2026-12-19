@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { explorerErrorMessage, VariablesWebApiClient, WebApiProfile } from '../../api';
+import { explorerErrorMessage, type VariablesWebApiClient, type WebApiProfile } from '../../api';
 import type { ExplorerHolderTarget } from '../../components/variables-explorer/VariablesExplorer.helpers';
 
 const fetchProfile = (client: VariablesWebApiClient, target: ExplorerHolderTarget): Promise<WebApiProfile> => {

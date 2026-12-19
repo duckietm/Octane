@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction, useEffect, useState } from 'react';
+import { type Dispatch, type SetStateAction, useEffect, useState } from 'react';
 import { useHandheldChatComposerStore } from '../../state/handheldChatComposerStore';
 import { useHandheldHudStore } from '../../state/handheldHudStore';
 import { useIsHandheld } from './useHandheldLayout';

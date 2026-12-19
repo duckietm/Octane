@@ -1,4 +1,4 @@
-import { CSSProperties, FC } from 'react';
+import type { CSSProperties, FC } from 'react';
 import { getHabbiconsBaseUrl } from '../../api/habbicons/habbiconCatalog';
 import { PIXEL_ART_RENDERING } from '../../common';
 

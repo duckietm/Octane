@@ -1,6 +1,6 @@
 import { RoomObjectCategory } from '@octane/renderer';
-import { FC } from 'react';
-import { GetUserProfile, LocalizeText, MessengerRequest } from '../../../../api';
+import type { FC } from 'react';
+import { GetUserProfile, LocalizeText, type MessengerRequest } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { ObjectLocationView } from '../object-location/ObjectLocationView';

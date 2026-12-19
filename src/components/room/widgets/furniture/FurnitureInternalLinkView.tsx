@@ -1,8 +1,8 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { useFurnitureInternalLinkWidget } from '../../../../hooks';
 
 export const FurnitureInternalLinkView: FC = () => {
-    const {} = useFurnitureInternalLinkWidget();
+    useFurnitureInternalLinkWidget();
 
     return null;
 };

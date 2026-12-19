@@ -1,5 +1,5 @@
-import { GetRoomEngine, IWiredLabel, RoomObjectCategory, WiredLabelSaveTextComposer } from '@octane/renderer';
-import { FC, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { GetRoomEngine, type IWiredLabel, RoomObjectCategory, WiredLabelSaveTextComposer } from '@octane/renderer';
+import { type FC, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AddAnimationTickerCallback, GetRoomObjectBounds, GetRoomObjectScreenLocation, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 

@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { GroupInvitationText, GroupsOverviewText, getGroupsOverviewRowLook } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { GROUPS_OVERVIEW_NAVIGATION, GroupsOverviewList } from '../../../../state/groupsOverviewStore';

@@ -1,6 +1,6 @@
 import type { CollectibleProductData, WornCollectibleData } from '@octane/renderer';
 import { GetWornCollectiblesComposer, WornCollectiblesEvent } from '@octane/renderer';
-import { FC, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { GetConfigurationValue, localizeWithFallback, SendMessageComposer } from '../../../../../api';
 import { BaseButton } from '../../../../../common/BaseButton';

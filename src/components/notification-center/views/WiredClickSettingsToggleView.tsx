@@ -1,5 +1,5 @@
 import { GetRoomEngine } from '@octane/renderer';
-import { FC, useEffect } from 'react';
+import { type FC, useEffect } from 'react';
 import { localizeWithFallback } from '../../../api/utils/localizeWithFallback';
 import { Checkbox, LayoutNotificationBubbleView } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';

@@ -1,14 +1,14 @@
-import { FC, ReactNode, useMemo } from 'react';
+import { type FC, type ReactNode, useMemo } from 'react';
 import { FaCog } from 'react-icons/fa';
 import {
     GetConfigurationValue,
     handheldCatalogLabel,
-    ICatalogNode,
-    ICatalogPage,
+    type ICatalogNode,
+    type ICatalogPage,
     LocalizeShortNumber,
     LocalizeText,
     localizeWithFallback,
-    SearchResult,
+    type SearchResult,
     visibleCatalogChildren
 } from '../../../../api';
 import { LayoutCurrencyIcon } from '../../../../common';

@@ -1,5 +1,5 @@
-import { CreateLinkEvent, ForumData } from '@octane/renderer';
-import { FC } from 'react';
+import { CreateLinkEvent, type ForumData } from '@octane/renderer';
+import type { FC } from 'react';
 import { GetGroupInformation, LocalizeText } from '../../../../api';
 import { ClassicScrollAreaView, LayoutBadgeImageView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';

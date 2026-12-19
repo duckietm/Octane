@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ICatalogNode } from '../catalog/ICatalogNode';
+import type { ICatalogNode } from '../catalog/ICatalogNode';
 import {
     catalogListHasOverview,
     catalogListOf,

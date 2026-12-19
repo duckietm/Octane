@@ -565,9 +565,7 @@ const useTranslationStore = () => {
                 await applyTextTranslationLocale('');
                 setLastError((error as Error)?.message || 'Unable to load translated UI texts.');
             } finally {
-                if (disposed || localizationRequestRef.current !== requestId) return;
-
-                setLocalizationTextsLoading(false);
+                if (!disposed && localizationRequestRef.current === requestId) setLocalizationTextsLoading(false);
             }
         };
 

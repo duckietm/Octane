@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../../api';
 import panicIcon from '../../../../assets/images/inventory/trade-minimized-panic.png';
 import { BaseButton } from '../../../../common/BaseButton';

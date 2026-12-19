@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { getActivityPointName, LocalizeText, localizeWithFallback, OpenUrl } from '../../../../api';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { useFurnitureExchangeWidget } from '../../../../hooks';

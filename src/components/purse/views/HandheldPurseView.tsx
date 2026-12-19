@@ -1,4 +1,4 @@
-import { FC, MouseEvent, PropsWithChildren, useState } from 'react';
+import { type FC, type MouseEvent, type PropsWithChildren, useState } from 'react';
 import { LocalizeShortNumber, localizeWithFallback } from '../../../api';
 import creditsIcon from '../../../assets/images/purse/air/credits.png';
 import diamondIcon from '../../../assets/images/purse/air/diamond.png';

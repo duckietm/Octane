@@ -1,11 +1,11 @@
-import { FC, useCallback, useMemo } from 'react';
-import { CatalogType, getCatalogNodeKey, ICatalogNode, LocalizeText, localizeWithFallback } from '../../../../api';
+import { type FC, useCallback, useMemo } from 'react';
+import { CatalogType, getCatalogNodeKey, type ICatalogNode, LocalizeText, localizeWithFallback } from '../../../../api';
 import { ClassicScrollAreaView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useCatalogActions, useCatalogData } from '../../../../hooks';
 import { useCatalogAdmin } from '../../CatalogAdminContext';
 import { CatalogNavigationItemView } from './CatalogNavigationItemView';
-import { CatalogNavigationRuntime } from './CatalogNavigationRuntime';
+import type { CatalogNavigationRuntime } from './CatalogNavigationRuntime';
 import { CatalogNavigationSetView } from './CatalogNavigationSetView';
 
 export interface CatalogNavigationViewProps {

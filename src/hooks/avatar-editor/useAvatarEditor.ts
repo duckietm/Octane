@@ -7,13 +7,13 @@ import {
     GetRoomEngine,
     GetSessionDataManager,
     GetWardrobeMessageComposer,
-    IAvatarFigureContainer,
-    IFigurePartSet,
-    IPalette,
-    IPartColor,
+    type IAvatarFigureContainer,
+    type IFigurePartSet,
+    type IPalette,
+    type IPartColor,
     RoomObjectCategory,
     RoomObjectVariable,
-    SetType,
+    type SetType,
     UserWardrobePageEvent
 } from '@octane/renderer';
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
@@ -29,8 +29,8 @@ import {
     getFootballGateLook,
     getFootballGatePartSets,
     getFootballGateSetTypes,
-    IAvatarEditorCategory,
-    IAvatarEditorCategoryPartItem,
+    type IAvatarEditorCategory,
+    type IAvatarEditorCategoryPartItem,
     isListedInAvatarEditor,
     Randomizer,
     SendMessageComposer,
@@ -341,7 +341,7 @@ const useAvatarEditorState = () => {
             i++;
         }
 
-        for (let [index, [look, gender]] of parser.looks.entries()) {
+        for (const [index, [look, gender]] of parser.looks.entries()) {
             const container = GetAvatarRenderManager().createFigureContainer(look);
 
             savedFigures[index - 1] = [container, gender];
@@ -381,7 +381,7 @@ const useAvatarEditorState = () => {
                 for (let i = 0; i < MAX_PALETTES; i++) colorItems[i].push(partColor);
             }
 
-            let mandatorySetIds: string[] = GetAvatarRenderManager().getMandatoryAvatarPartSetIds(gender, GetClubMemberLevel());
+            const mandatorySetIds: string[] = GetAvatarRenderManager().getMandatoryAvatarPartSetIds(gender, GetClubMemberLevel());
 
             const isntMandatorySet = mandatorySetIds.indexOf(setType) === -1;
 

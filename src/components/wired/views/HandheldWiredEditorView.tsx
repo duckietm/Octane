@@ -1,7 +1,7 @@
 import { Menu } from '@base-ui/react/menu';
-import { CSSProperties, FC, MouseEvent, ReactNode, useState } from 'react';
+import { type CSSProperties, type FC, type MouseEvent, type ReactNode, useState } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../api';
-import { HandheldPeekOptions } from '../../../api/handheld/handheldPeek';
+import type { HandheldPeekOptions } from '../../../api/handheld/handheldPeek';
 import { BaseButton } from '../../../common/BaseButton';
 import { DraggableWindow } from '../../../common/draggable-window/DraggableWindow';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';

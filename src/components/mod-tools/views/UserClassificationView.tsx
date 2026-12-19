@@ -1,10 +1,10 @@
-import { FC, useMemo, useState } from 'react';
+import { type FC, useMemo, useState } from 'react';
 import { localizeWithFallback } from '../../../api';
 import userClassificationXml from '../../../assets/mod-tools/xml/userclassification_frame.xml?raw';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldModClassificationView } from '../handheld/HandheldModListsView';
-import { findNativeNode, NativeNode, nativeCaption, nativeNumber, parseNativeLayout } from '../native/NativeLayout';
+import { findNativeNode, type NativeNode, nativeCaption, nativeNumber, parseNativeLayout } from '../native/NativeLayout';
 import { Native0Frame, Native0Rows, Native0Scrollbar, Native0Text } from '../native/NativeWindow0';
 import { NativeWindowShell } from '../native/NativeWindowShell';
 

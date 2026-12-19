@@ -1,4 +1,4 @@
-import { FC, useEffect } from 'react';
+import { type FC, useEffect } from 'react';
 import { GetConfigurationValue, localizeWithFallback } from '../../../api';
 import { showsCursedDragonButton } from '../../../api/catalog/CursedDragonAdoption';
 import { BaseButton } from '../../../common/BaseButton';

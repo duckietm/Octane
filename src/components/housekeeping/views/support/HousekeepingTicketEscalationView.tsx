@@ -1,11 +1,11 @@
-import { IssueMessageData } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
+import type { IssueMessageData } from '@octane/renderer';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { FaGavel } from 'react-icons/fa';
 import {
     getHousekeepingEscalationSteps,
     getHousekeepingSanctionTemplates,
     HousekeepingApi,
-    HousekeepingSanctionTemplate,
+    type HousekeepingSanctionTemplate,
     HousekeepingSanctionType,
     LocalizeText,
     localizeSanctionTemplate,

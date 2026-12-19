@@ -2,7 +2,7 @@ import {
     GetRoomEngine,
     HabboWebTools,
     RoomControllerLevel,
-    RoomEngineObjectEvent,
+    type RoomEngineObjectEvent,
     RoomEngineRoomAdEvent,
     RoomEngineTriggerWidgetEvent,
     RoomEngineUseProductEvent,
@@ -124,7 +124,7 @@ export const RoomWidgetsView: FC = () => {
             const objectId = event.objectId;
             const category = event.category;
 
-            let updateEvent: RoomWidgetUpdateRoomObjectEvent = null;
+            const updateEvent: RoomWidgetUpdateRoomObjectEvent = null;
 
             switch (event.type) {
                 case RoomEngineTriggerWidgetEvent.REQUEST_TEASER:

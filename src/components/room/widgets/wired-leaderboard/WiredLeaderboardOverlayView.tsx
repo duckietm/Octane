@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useRoom, useWiredLeaderboardEvents, useWiredLeaderboardStore } from '../../../../hooks';
 import { WiredLeaderboardPanelView } from './WiredLeaderboardPanelView';

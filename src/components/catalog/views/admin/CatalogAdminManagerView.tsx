@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect, useMemo, useState } from 'react';
+import { type FC, useCallback, useEffect, useMemo, useState } from 'react';
 import {
     FaArrowDown,
     FaArrowsAlt,
@@ -17,7 +17,7 @@ import {
     FaTrash,
     FaWrench
 } from 'react-icons/fa';
-import { GetConfigurationValue, ICatalogNode, IPurchasableOffer, LocalizeText, localizeWithFallback, ProductTypeEnum } from '../../../../api';
+import { GetConfigurationValue, type ICatalogNode, type IPurchasableOffer, LocalizeText, localizeWithFallback, ProductTypeEnum } from '../../../../api';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -28,7 +28,7 @@ import { replaceCatalogPageOffers } from '../../../../hooks/catalog/useCatalog.h
 import { getCatalogStudioCommandState, getCatalogStudioWorkspaceTabs } from '../../admin/studio/CatalogStudioCommandCenter';
 import { CatalogStudioProblemsHistoryPanel } from '../../admin/studio/CatalogStudioProblemsHistoryPanel';
 import { CatalogStudioTransferPanel } from '../../admin/studio/CatalogStudioTransferPanel';
-import { CatalogStudioValidationIssue } from '../../admin/studio/CatalogStudioTypes';
+import type { CatalogStudioValidationIssue } from '../../admin/studio/CatalogStudioTypes';
 import { useCatalogStudio } from '../../admin/studio/useCatalogStudio';
 import { useCatalogAdmin } from '../../CatalogAdminContext';
 import { parseCatalogTabLabel } from '../../useCatalogWindowWidth';
@@ -36,7 +36,7 @@ import { CatalogIconView } from '../catalog-icon/CatalogIconView';
 import { isReadOnlyCatalogAdminLayout } from '../page/layout/catalogLayoutRegistry';
 import {
     buildCatalogAdminDraftTree,
-    CatalogAdminPageDropPosition,
+    type CatalogAdminPageDropPosition,
     planCatalogAdminPageDrop,
     resolveCatalogAdminPageDropPosition
 } from './CatalogAdminDraftTree';

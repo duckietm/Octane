@@ -1,7 +1,7 @@
 import { VariableFxVisualizer } from '@octane/renderer';
 import { describe, expect, it, vi } from 'vitest';
 import { WIRED_FX_CATEGORY, WIRED_FX_RENDERER } from './WiredVariableFx';
-import { IWiredVariableFxPainter, WiredVariableFxVisualizer } from './WiredVariableFxVisualizer';
+import { type IWiredVariableFxPainter, WiredVariableFxVisualizer } from './WiredVariableFxVisualizer';
 
 const config = () => ({
     category: WIRED_FX_CATEGORY.PROGRESS_BAR,

@@ -1,4 +1,4 @@
-import { GetRoomEngine, IRoomObjectVariableFxEntry, RoomEngineObjectEvent, RoomObjectCategory } from '@octane/renderer';
+import { GetRoomEngine, type IRoomObjectVariableFxEntry, RoomEngineObjectEvent, RoomObjectCategory } from '@octane/renderer';
 import { useEffect, useState } from 'react';
 import { useOctaneEvent } from '../events';
 import { WiredVariableFxRoomDrawing } from './wiredVariableFxRoomDrawing';

@@ -1,5 +1,5 @@
-import { DetailedHTMLProps, InputHTMLAttributes, PropsWithChildren, Ref } from 'react';
-import { NumberInput, NumberInputProps } from '../common/NumberInput';
+import type { DetailedHTMLProps, InputHTMLAttributes, PropsWithChildren, Ref } from 'react';
+import { NumberInput, type NumberInputProps } from '../common/NumberInput';
 import { classNames } from './classNames';
 
 const classes = {

@@ -1,6 +1,6 @@
 import {
     BotAddedToInventoryEvent,
-    BotData,
+    type BotData,
     BotInventoryMessageEvent,
     BotRemovedFromInventoryEvent,
     CreateLinkEvent,
@@ -8,7 +8,7 @@ import {
 } from '@octane/renderer';
 import { useEffect, useRef, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
-import { cancelRoomObjectPlacement, getPlacingItemId, IBotItem, SendMessageComposer, UnseenItemCategory } from '../../api';
+import { cancelRoomObjectPlacement, getPlacingItemId, type IBotItem, SendMessageComposer, UnseenItemCategory } from '../../api';
 import { useMessageEvent } from '../events';
 import { useSharedVisibility } from '../useSharedVisibility';
 import { useInventoryUnseenTracker } from './useInventoryUnseenTracker';

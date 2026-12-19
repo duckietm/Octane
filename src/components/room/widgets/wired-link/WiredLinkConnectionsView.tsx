@@ -1,5 +1,5 @@
-import { IWiredLinkConnection } from '@octane/renderer';
-import { FC, useState } from 'react';
+import type { IWiredLinkConnection } from '@octane/renderer';
+import { type FC, useState } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { WIRED_LINK_FALLBACKS } from '../../../../api/wired/WiredLink';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
@@ -7,7 +7,7 @@ import { BaseButton } from '../../../../common/BaseButton';
 import { useNotificationActions } from '../../../../hooks';
 import { deleteWiredLinkNetwork, renameWiredLinkNetwork, visitWiredLinkRoom } from '../../../../hooks/rooms/widgets/useWiredLinkActions';
 import { useWiredLinkStore } from '../../../../hooks/rooms/widgets/useWiredLinkState';
-import { WiredLinkAction, WiredLinkColumn, WiredLinkTable } from './WiredLinkTable';
+import { WiredLinkAction, type WiredLinkColumn, WiredLinkTable } from './WiredLinkTable';
 import '../../../../css/room/RoomWidgetsSweepAir.css';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

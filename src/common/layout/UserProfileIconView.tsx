@@ -1,6 +1,6 @@
-import { FC, useMemo } from 'react';
+import { type FC, useMemo } from 'react';
 import { GetUserProfile } from '../../api';
-import { Base, BaseProps } from '../Base';
+import { Base, type BaseProps } from '../Base';
 
 export interface UserProfileIconViewProps extends BaseProps<HTMLDivElement> {
     userId?: number;

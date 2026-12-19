@@ -1,5 +1,5 @@
-import { AddLinkEventTracker, ILinkEventTracker, OctaneLogger, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { AddLinkEventTracker, type ILinkEventTracker, OctaneLogger, RemoveLinkEventTracker } from '@octane/renderer';
+import { type FC, useEffect, useRef, useState } from 'react';
 import {
     GetConfigurationValue,
     GetOptionalConfigurationValue,

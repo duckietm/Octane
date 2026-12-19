@@ -1,4 +1,4 @@
-import { FC, useEffect } from 'react';
+import { type FC, useEffect } from 'react';
 import { LayoutRoomPreviewerView } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useCatalogData } from '../../../../../hooks';
@@ -7,7 +7,7 @@ import { CatalogProductDetailsView } from '../widgets/CatalogProductDetailsView'
 import { CatalogPurchaseSelectionPrompt } from '../widgets/CatalogPurchaseSelectionPrompt';
 import { CatalogPurchaseWidgetView } from '../widgets/CatalogPurchaseWidgetView';
 import { CatalogTotalPriceWidget } from '../widgets/CatalogTotalPriceWidget';
-import { CatalogLayoutProps } from './CatalogLayout.types';
+import type { CatalogLayoutProps } from './CatalogLayout.types';
 import { buildPetCustomizationPreviewFigure, PET_CUSTOMIZATION_DEFAULT_FIGURE } from './petCustomization.helpers';
 
 export const CatalogLayoutPetCustomizationView: FC<CatalogLayoutProps> = ({ page }) => {

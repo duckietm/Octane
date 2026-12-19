@@ -1,6 +1,6 @@
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { FaSearch, FaTimes, FaTrashAlt } from 'react-icons/fa';
-import { formatMentionTime, IMentionEntry, LocalizeText, localizeWithFallback, MentionDateGroup, MentionType } from '../../api';
+import { formatMentionTime, type IMentionEntry, LocalizeText, localizeWithFallback, type MentionDateGroup, MentionType } from '../../api';
 import { LayoutAvatarImageView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { DraggableWindow } from '../../common/draggable-window';

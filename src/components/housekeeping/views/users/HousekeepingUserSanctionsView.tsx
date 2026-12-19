@@ -1,10 +1,10 @@
-import { Dispatch, FC, SetStateAction, useMemo } from 'react';
+import { type Dispatch, type FC, type SetStateAction, useMemo } from 'react';
 import { FaBan, FaBolt, FaGavel, FaLock, FaPlug, FaUndo, FaUserSlash, FaVolumeMute } from 'react-icons/fa';
 import {
     findTemplateById,
     getHousekeepingSanctionTemplates,
     HousekeepingSanctionType,
-    IHousekeepingUser,
+    type IHousekeepingUser,
     LocalizeText,
     localizeSanctionTemplate
 } from '../../../../api';

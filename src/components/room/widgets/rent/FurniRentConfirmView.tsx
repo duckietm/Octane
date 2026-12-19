@@ -5,11 +5,11 @@ import {
     GetRentOrBuyoutOfferMessageComposer,
     GetRoomEngine,
     GetSessionDataManager,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     RemoveLinkEventTracker,
     RoomObjectCategory
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback, NotificationAlertType, SendMessageComposer } from '../../../../api';
 import { Button, Column, LayoutCurrencyIcon, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { useMessageEvent, useNotificationActions, usePurse, useRoom } from '../../../../hooks';

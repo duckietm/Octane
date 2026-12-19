@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { CatalogType, GetConfigurationValue, LocalizeText } from '../../../../../api';
 import { getCatalogBundleDiscountFlatPriceSteps, getCatalogBundleDiscountItemCount } from '../../../../../api/catalog/CatalogBundleDiscount';
 import { BaseButton } from '../../../../../common/BaseButton';

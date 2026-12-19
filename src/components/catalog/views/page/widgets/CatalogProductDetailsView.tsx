@@ -1,5 +1,5 @@
-import { FC } from 'react';
-import { CatalogType, getAvatarEffectDurationText, IPurchasableOffer, LocalizeText, localizeWithFallback, ProductTypeEnum } from '../../../../../api';
+import type { FC } from 'react';
+import { CatalogType, getAvatarEffectDurationText, type IPurchasableOffer, LocalizeText, localizeWithFallback, ProductTypeEnum } from '../../../../../api';
 import noRecycleIcon from '../../../../../assets/images/catalog/air/inventory-furni-no-recycle.png';
 import noTradeIcon from '../../../../../assets/images/catalog/air/inventory-furni-no-trade.png';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';

@@ -1,4 +1,4 @@
-import { ComponentType, FC, lazy, Suspense } from 'react';
+import { type ComponentType, type FC, lazy, Suspense } from 'react';
 
 type EmojiPickerProps = Record<string, unknown>;
 

@@ -4,24 +4,24 @@ import {
     ClaimCollectionBonusComposer,
     ClaimCollectionRewardComposer,
     CollectibleClaimAllResultEvent,
-    CollectibleCollectionData,
+    type CollectibleCollectionData,
     CollectibleCollectionsEvent,
     CollectibleEmeraldBalanceEvent,
-    CollectibleInventoryItemData,
-    CollectibleMintableData,
+    type CollectibleInventoryItemData,
+    type CollectibleMintableData,
     CollectibleMintablesEvent,
     CollectibleMintingEnabledEvent,
     CollectibleMintResultEvent,
-    CollectibleMintTokenOfferData,
+    type CollectibleMintTokenOfferData,
     CollectibleMintTokenOffersEvent,
     CollectibleMintTokensEvent,
-    CollectibleProductData,
+    type CollectibleProductData,
     CollectiblePurchaseResultEvent,
     CollectibleRewardBoxOpenedEvent,
     CollectibleRewardBoxResultEvent,
-    CollectibleRewardClaimData,
+    type CollectibleRewardClaimData,
     CollectibleRewardClaimsEvent,
-    CollectibleShopOfferData,
+    type CollectibleShopOfferData,
     CollectibleShopOffersEvent,
     CollectibleSilverBalanceEvent,
     CollectiblesInventoryEvent,
@@ -44,7 +44,7 @@ import {
     GetMintTokensComposer,
     GetRoomEngine,
     GetSessionDataManager,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     MintCollectibleComposer,
     NftEmeraldConvertResultEvent,
     OpenCollectibleRewardBoxComposer,
@@ -61,7 +61,14 @@ import { GetConfigurationValue, IsOwnerOfFurniture, LocalizeBadgeName, localizeW
 import curatorStampLarge from '../../assets/images/collectibles/collectables_icon_curator_stamp_large.png';
 import { useMessageEvent, useOctaneEvent } from '../events';
 import { useNotificationActions } from '../notification';
-import { applyCollectiblesUpdate, COLLECTIBLES_LINK_PREFIX, CollectiblesTab, collectibleProductName, PendingClaims, rarityColor } from './collectibles.helpers';
+import {
+    applyCollectiblesUpdate,
+    COLLECTIBLES_LINK_PREFIX,
+    type CollectiblesTab,
+    collectibleProductName,
+    type PendingClaims,
+    rarityColor
+} from './collectibles.helpers';
 import { usePendingWatchdog } from './usePendingWatchdog';
 
 /** Whether the hotel runs collectibles (`collectibles.enabled`, the server needs `hotel.collectibles.enabled`). */

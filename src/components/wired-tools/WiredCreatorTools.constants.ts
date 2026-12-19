@@ -2,7 +2,7 @@ import contextInspectionIcon from '../../assets/images/wiredtools/context.png';
 import furniInspectionIcon from '../../assets/images/wiredtools/furni.png';
 import globalInspectionIcon from '../../assets/images/wiredtools/global.png';
 import userInspectionIcon from '../../assets/images/wiredtools/user.png';
-import { InspectionElementButton, VariablesElementButton, WiredToolsTab } from './WiredCreatorTools.types';
+import type { InspectionElementButton, VariablesElementButton, WiredToolsTab } from './WiredCreatorTools.types';
 
 export const TABS: Array<{ key: WiredToolsTab; label: string }> = [
     { key: 'monitor', label: 'Monitor' },

@@ -1,11 +1,11 @@
 import { GetConfigurationValue } from '../octane';
 import { HousekeepingTabId } from './HousekeepingActionType';
-import { HousekeepingSanctionTemplate, resolveSanctionTemplates } from './HousekeepingSanctionTemplates';
+import { type HousekeepingSanctionTemplate, resolveSanctionTemplates } from './HousekeepingSanctionTemplates';
 import {
     HOUSEKEEPING_ESCALATION_KEY,
     HOUSEKEEPING_TICKET_REPLIES_KEY,
-    HousekeepingEscalationStep,
-    HousekeepingTicketReply,
+    type HousekeepingEscalationStep,
+    type HousekeepingTicketReply,
     resolveEscalationSteps,
     resolveTicketReplies
 } from './HousekeepingTicketTools';

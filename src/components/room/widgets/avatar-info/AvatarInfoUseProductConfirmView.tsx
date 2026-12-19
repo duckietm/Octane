@@ -1,15 +1,15 @@
 import {
     GetRoomEngine,
-    IFurnitureData,
-    IPetCustomPart,
-    IRoomUserData,
+    type IFurnitureData,
+    type IPetCustomPart,
+    type IRoomUserData,
     PetCustomPart,
     PetFigureData,
     RoomObjectCategory,
     RoomObjectVariable
 } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
-import { FurniCategory, GetUseProductFurniData, LocalizeText, UseProductItem } from '../../../../api';
+import { type FC, useEffect, useMemo, useState } from 'react';
+import { FurniCategory, GetUseProductFurniData, LocalizeText, type UseProductItem } from '../../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { Button, LayoutPetImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';

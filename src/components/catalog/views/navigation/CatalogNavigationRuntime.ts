@@ -1,4 +1,4 @@
-import { ICatalogNode } from '../../../../api';
+import type { ICatalogNode } from '../../../../api';
 
 export interface CatalogNavigationRuntime {
     activateNode: (node: ICatalogNode) => void;

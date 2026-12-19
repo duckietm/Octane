@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import loadingIcon from '../../assets/images/collectibles/loading.png';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 

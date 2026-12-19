@@ -1,4 +1,4 @@
-import { FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Slider, Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
@@ -20,7 +20,7 @@ import {
     WIRED_OPACITY_SELECTED_FURNI_SOURCE,
     WIRED_OPACITY_VISIBILITY_EVERYONE,
     WIRED_OPACITY_VISIBILITY_SOURCE_USERS,
-    WiredActionChangeOpacityState
+    type WiredActionChangeOpacityState
 } from './WiredActionChangeOpacityState';
 
 const EASING_FALLBACKS = ['Instant', 'Linear', 'Ease in', 'Ease out', 'Ease in and out'];

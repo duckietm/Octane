@@ -1,5 +1,5 @@
-import { GetGuestRoomMessageComposer, GetRoomEngine, OctaneRectangle, OctaneRenderTexture, ThumbnailStatusMessageEvent } from '@octane/renderer';
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { GetGuestRoomMessageComposer, GetRoomEngine, type OctaneRectangle, type OctaneRenderTexture, ThumbnailStatusMessageEvent } from '@octane/renderer';
+import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 import { CaptureCameraRenderMessage, GetCameraRenderMode, LocalizeText, RefreshRoomThumbnail, SendMessageComposer } from '../../../../api';
 import { LayoutMiniCameraView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

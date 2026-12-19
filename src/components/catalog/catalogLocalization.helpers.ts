@@ -1,4 +1,4 @@
-import { IPageLocalization } from '../../api';
+import type { IPageLocalization } from '../../api';
 
 const DEFAULT_TEXT_FIELDS = ['catalog.header.description', 'ctlg_description', 'ctlg_special_txt', 'ctlg_text_1', 'ctlg_text_2'];
 

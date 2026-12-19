@@ -1,4 +1,4 @@
-import { IWiredVariableHolderValue, WiredVariableHoldersEvent, WiredVariableHoldersRequestComposer } from '@octane/renderer';
+import { type IWiredVariableHolderValue, WiredVariableHoldersEvent, WiredVariableHoldersRequestComposer } from '@octane/renderer';
 import { useEffect, useRef, useState } from 'react';
 import { SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';

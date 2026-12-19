@@ -1,4 +1,4 @@
-import { CSSProperties, forwardRef, lazy, Suspense, SyntheticEvent, useCallback, useEffect, useRef } from 'react';
+import { type CSSProperties, forwardRef, lazy, Suspense, type SyntheticEvent, useCallback, useEffect, useRef } from 'react';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 
 const YoutubeElement = lazy(() => import('youtube-video-element/react'));

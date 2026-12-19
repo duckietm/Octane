@@ -5,7 +5,7 @@ import {
     CallForHelpFromPhotoMessageComposer,
     CallForHelpMessageComposer
 } from '@octane/renderer';
-import { FC } from 'react';
+import type { FC } from 'react';
 import { ChatEntryPlainText, GoToDesktop, LocalizeText, localizeWithFallback, ReportType, SendMessageComposer } from '../../../api';
 import { Button, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';

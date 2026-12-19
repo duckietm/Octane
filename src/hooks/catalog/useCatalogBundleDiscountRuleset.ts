@@ -1,5 +1,5 @@
-import { BundleDiscountRuleset, BundleDiscountRulesetMessageEvent, GetBundleDiscountRulesetComposer } from '@octane/renderer';
-import { UseQueryResult } from '@tanstack/react-query';
+import { type BundleDiscountRuleset, BundleDiscountRulesetMessageEvent, GetBundleDiscountRulesetComposer } from '@octane/renderer';
+import type { UseQueryResult } from '@tanstack/react-query';
 import { useOctaneQuery } from '../../api/octane-query';
 
 export const useCatalogBundleDiscountRuleset = (options: { enabled?: boolean } = {}): UseQueryResult<BundleDiscountRuleset> =>

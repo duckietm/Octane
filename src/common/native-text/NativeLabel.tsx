@@ -1,11 +1,11 @@
-import { CSSProperties, DetailedHTMLProps, FC, HTMLAttributes, memo, useLayoutEffect, useRef, useState } from 'react';
+import { type CSSProperties, type DetailedHTMLProps, type FC, type HTMLAttributes, memo, useLayoutEffect, useRef, useState } from 'react';
 import { HANDHELD_FIXED_FRAME_SELECTOR, handheldVolterSize } from '../../api/handheld/handheldTextSize';
 import { isHandheldActive } from '../../state/handheldStore';
 import { fitNativeText } from './fitNativeText';
 import { loadNativeFont, measureNativeText, peekNativeFont } from './NativeFont';
 import { NativeText } from './NativeText';
 import { isNativeTextEnabled } from './nativeTextEnabled';
-import { CssNativeFont, resolveCssNativeFont } from './resolveCssNativeFont';
+import { type CssNativeFont, resolveCssNativeFont } from './resolveCssNativeFont';
 
 // The host is a custom element: a window's generic `span` / `i` rules (colours, sizes) would otherwise land on it instead of
 // letting it inherit the text's own style.

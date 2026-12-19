@@ -1,8 +1,8 @@
-import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, MouseEvent as ReactMouseEvent, TouchEvent as ReactTouchEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AddLinkEventTracker, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
+import { type FC, type MouseEvent as ReactMouseEvent, type TouchEvent as ReactTouchEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LocalizeText } from '../../api';
 import {
-    CustomBadgeRecord,
+    type CustomBadgeRecord,
     createCustomBadge,
     deleteCustomBadge,
     ensureCustomBadgeTexts,

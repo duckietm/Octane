@@ -1,7 +1,7 @@
 /* @vitest-environment jsdom */
 
 import { cleanup, render } from '@testing-library/react';
-import { ReactNode, useEffect } from 'react';
+import { type ReactNode, useEffect } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 // Every text and button label is drawn 6 px per character: wide enough to show whether the layout makes room for longer (translated) texts.
@@ -78,7 +78,7 @@ vi.mock('../native/NativeWindow0', () => ({
     Native0Dropmenu: () => null
 }));
 
-import { ModeratorInitData } from '@octane/renderer';
+import type { ModeratorInitData } from '@octane/renderer';
 import { RoomToolView } from './RoomToolView';
 
 const DUTCH: Record<string, string> = {

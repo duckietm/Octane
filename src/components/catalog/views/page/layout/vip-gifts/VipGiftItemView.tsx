@@ -1,5 +1,5 @@
-import { CatalogPageMessageOfferData, GetSessionDataManager } from '@octane/renderer';
-import { FC } from 'react';
+import { type CatalogPageMessageOfferData, GetSessionDataManager } from '@octane/renderer';
+import type { FC } from 'react';
 import { LocalizeText, ProductImageUtility } from '../../../../../../api';
 import vipIcon from '../../../../../../assets/images/catalog/air/vip-icon-medium.png';
 import { LayoutImage } from '../../../../../../common';

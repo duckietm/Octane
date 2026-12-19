@@ -12,7 +12,7 @@ import { cancelAreaSelecting, IsAnyRoomController, SendMessageComposer } from '.
 import { useOctaneEvent } from '../../../events';
 import { useFurniRemovedEvent } from '../../engine';
 import { useRoom } from '../../useRoom';
-import { AreaHideSettings, buildAreaHideValues, canOpenAreaHide } from './useFurnitureAreaHideWidget.helpers';
+import { type AreaHideSettings, buildAreaHideValues, canOpenAreaHide } from './useFurnitureAreaHideWidget.helpers';
 
 const EMPTY_SETTINGS: AreaHideSettings = {
     rootX: 0,

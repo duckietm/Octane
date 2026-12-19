@@ -1,4 +1,4 @@
-import { DetailedHTMLProps, HTMLAttributes, PropsWithChildren, Ref } from 'react';
+import type { DetailedHTMLProps, HTMLAttributes, PropsWithChildren, Ref } from 'react';
 import waSelectedIcon from '../../assets/images/avatareditor/air/bottom-accessories.png';
 import waIcon from '../../assets/images/avatareditor/air/bottom-accessories-off.png';
 import shSelectedIcon from '../../assets/images/avatareditor/air/bottom-shoes.png';

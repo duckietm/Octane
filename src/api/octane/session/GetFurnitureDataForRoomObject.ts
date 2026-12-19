@@ -1,4 +1,4 @@
-import { GetRoomEngine, GetSessionDataManager, IFurnitureData, RoomObjectCategory, RoomObjectVariable } from '@octane/renderer';
+import { GetRoomEngine, GetSessionDataManager, type IFurnitureData, RoomObjectCategory, RoomObjectVariable } from '@octane/renderer';
 
 export function GetFurnitureDataForRoomObject(roomId: number, objectId: number, category: number): IFurnitureData {
     const roomObject = GetRoomEngine().getRoomObject(roomId, objectId, category);

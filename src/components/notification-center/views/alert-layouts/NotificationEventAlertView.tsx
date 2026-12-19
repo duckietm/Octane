@@ -1,6 +1,6 @@
-import { FC, useMemo, useState } from 'react';
-import { LocalizeText, NotificationAlertItem, OpenUrl } from '../../../../api';
-import { Button, LayoutAvatarImageView, LayoutNotificationAlertView, LayoutNotificationAlertViewProps } from '../../../../common';
+import { type FC, useMemo, useState } from 'react';
+import { LocalizeText, type NotificationAlertItem, OpenUrl } from '../../../../api';
+import { Button, LayoutAvatarImageView, LayoutNotificationAlertView, type LayoutNotificationAlertViewProps } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 interface NotificationEventAlertViewProps extends LayoutNotificationAlertViewProps {

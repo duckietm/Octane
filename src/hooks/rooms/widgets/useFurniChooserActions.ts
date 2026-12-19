@@ -1,5 +1,5 @@
 import { GetRoomEngine } from '@octane/renderer';
-import { GetRoomSession, RoomObjectItem } from '../../../api';
+import { GetRoomSession, type RoomObjectItem } from '../../../api';
 
 /**
  * Imperative actions for the Furni chooser. Stateless — split from

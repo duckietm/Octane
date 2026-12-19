@@ -3,12 +3,12 @@ import {
     GetCommunication,
     GetRoomSessionManager,
     HabboWebTools,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     RemoveLinkEventTracker,
     RoomSessionEvent
 } from '@octane/renderer';
 import { AnimatePresence, motion } from 'framer-motion';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { GetConfigurationValue, IsTouchDevice, OpenUrl } from '../api';
 import { WidgetErrorBoundary } from '../common/error-boundary/WidgetErrorBoundary';
 import { NativeTextTree } from '../common/native-text/NativeTextTree';

@@ -1,10 +1,10 @@
-import { ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { localizeWithFallback } from '../../api';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Hint } from '../../common/Tooltip';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
-import { WiredPageRequests } from '../../hooks/wired-tools/useWiredPageRequests';
+import type { WiredPageRequests } from '../../hooks/wired-tools/useWiredPageRequests';
 import { HandheldWiredPagedList } from './handheld/HandheldWiredPagedList';
 import { clampInputPage, DEFAULT_PAGING_TEXT, NO_PAGE, parseInputPage, restrictPageInput, splitPagingText } from './WiredPaging.helpers';
 

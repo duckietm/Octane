@@ -1,4 +1,4 @@
-import { AvatarInfoFurni, LocalizeText } from '../../../../../api';
+import { type AvatarInfoFurni, LocalizeText } from '../../../../../api';
 
 type FurniKind = Pick<AvatarInfoFurni, 'isBuildersClub' | 'isTemporary'>;
 
@@ -88,7 +88,7 @@ export const INTERNAL_LINK_VARIABLE = 'internalLink';
 export const infostandCustomVariables = (declared: string[] | null | undefined, data: { [key: string]: string } | null | undefined): string[] => {
     if (declared && declared.length) return declared;
 
-    return data && Object.prototype.hasOwnProperty.call(data, INTERNAL_LINK_VARIABLE) ? [INTERNAL_LINK_VARIABLE] : [];
+    return data && Object.hasOwn(data, INTERNAL_LINK_VARIABLE) ? [INTERNAL_LINK_VARIABLE] : [];
 };
 
 /** The text key and English fallback of the label staff see for a custom variable, or null to show its key. */

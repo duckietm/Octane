@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ChatEntryType } from './ChatEntryType';
 import { buildChatHistorySections, isChatHistoryRoomEntry } from './ChatHistorySections';
-import { IChatEntry } from './IChatEntry';
+import type { IChatEntry } from './IChatEntry';
 
 let nextId = 0;
 

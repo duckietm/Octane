@@ -1,6 +1,6 @@
 import { GroupSavePreferencesComposer } from '@octane/renderer';
-import { Dispatch, FC, SetStateAction, useCallback, useEffect, useState } from 'react';
-import { IGroupData, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
+import { type Dispatch, type FC, type SetStateAction, useCallback, useEffect, useState } from 'react';
+import { type IGroupData, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import groupTypeIcon0 from '../../../../assets/images/groups/native/grouptype_icon_0.png';
 import groupTypeIcon1 from '../../../../assets/images/groups/native/grouptype_icon_1.png';
 import groupTypeIcon2 from '../../../../assets/images/groups/native/grouptype_icon_2.png';

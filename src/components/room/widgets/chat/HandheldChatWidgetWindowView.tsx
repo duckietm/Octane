@@ -1,4 +1,4 @@
-import { FC, ReactNode, RefObject, UIEvent, useState } from 'react';
+import { type FC, type ReactNode, type RefObject, type UIEvent, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { LocalizeText, localizeWithFallback } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';

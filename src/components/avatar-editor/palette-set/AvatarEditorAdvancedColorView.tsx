@@ -1,6 +1,6 @@
-import { IPartColor } from '@octane/renderer';
-import { FC, useCallback, useEffect, useMemo, useRef } from 'react';
-import { ColorUtils, GetClubMemberLevel, IAvatarEditorCategory } from '../../../api';
+import type { IPartColor } from '@octane/renderer';
+import { type FC, useCallback, useEffect, useMemo, useRef } from 'react';
+import { ColorUtils, GetClubMemberLevel, type IAvatarEditorCategory } from '../../../api';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useAvatarEditor } from '../../../hooks';
 

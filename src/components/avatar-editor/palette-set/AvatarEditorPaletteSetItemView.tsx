@@ -1,5 +1,5 @@
-import { IPartColor } from '@octane/renderer';
-import { ButtonHTMLAttributes, CSSProperties, FC } from 'react';
+import type { IPartColor } from '@octane/renderer';
+import type { ButtonHTMLAttributes, CSSProperties, FC } from 'react';
 import { ColorUtils, GetClubMemberLevel, GetRenamedSwitch } from '../../../api';
 import hcSmallSrc from '../../../assets/images/avatareditor/air/hc-small.png';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';

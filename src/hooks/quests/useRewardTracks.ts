@@ -5,7 +5,7 @@ import {
     GetSessionDataManager,
     PurchaseRewardTrackPremiumMessageComposer,
     RewardTrackClaimResultMessageEvent,
-    RewardTrackData,
+    type RewardTrackData,
     RewardTrackPremiumPurchaseResultMessageEvent,
     RewardTrackProgressMessageEvent,
     RewardTracksMessageEvent,

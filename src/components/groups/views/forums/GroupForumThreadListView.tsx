@@ -1,13 +1,13 @@
 import {
-    ExtendedForumData,
+    type ExtendedForumData,
     GetThreadsMessageComposer,
-    GuildForumThread,
+    type GuildForumThread,
     GuildForumThreadsEvent,
     ModerateThreadMessageComposer,
     UpdateThreadMessageComposer,
     UpdateThreadMessageEvent
 } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, ReportType, SendMessageComposer } from '../../../../api';
 import hideIcon from '../../../../assets/images/groups/native/forum_forum_hide.png';
 import lockedIcon from '../../../../assets/images/groups/native/forum_forum_locked.png';

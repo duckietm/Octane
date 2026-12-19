@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FORUM_READ_MARKER_MAX_BATCH, ForumReadMarkerQueue, IForumReadMarker } from './ForumReadMarkerQueue';
+import { FORUM_READ_MARKER_MAX_BATCH, ForumReadMarkerQueue, type IForumReadMarker } from './ForumReadMarkerQueue';
 
 const createQueue = () => {
     let time = 10_000;

@@ -1,7 +1,7 @@
 /* @vitest-environment jsdom */
-import { AddLinkEventTracker, ILinkEventTracker } from '@octane/renderer';
+import { AddLinkEventTracker, type ILinkEventTracker } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { FurniItem } from '../../../hooks/furni-editor';
 

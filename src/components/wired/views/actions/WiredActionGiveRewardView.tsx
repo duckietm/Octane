@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { FaTrash } from 'react-icons/fa';
 import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Button, Text } from '../../../../common';

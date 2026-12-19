@@ -1,4 +1,4 @@
-import { FC, useEffect } from 'react';
+import { type FC, useEffect } from 'react';
 import { FaCheckCircle, FaExclamationTriangle, FaTimes } from 'react-icons/fa';
 import { LocalizeText } from '../../api';
 import { BaseButton } from '../../common/BaseButton';

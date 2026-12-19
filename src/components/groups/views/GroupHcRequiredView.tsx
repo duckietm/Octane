@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { CatalogPageName, CreateLinkEvent, LocalizeText } from '../../../api';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import vipIcon from '../../../assets/images/groups/native/icon-vip-square.png';

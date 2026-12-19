@@ -1,10 +1,10 @@
-import { CSSProperties, FC, useLayoutEffect, useRef, useState } from 'react';
+import { type CSSProperties, type FC, useLayoutEffect, useRef, useState } from 'react';
 import { renderCanvasSpacedText, supportsCanvasSpacedText } from './CanvasSpacedText';
-import { loadNativeFont, measureNativeText, NativeFontStyle, peekNativeFont, supportsNativeText, unpremultiplyPixels } from './NativeFont';
+import { loadNativeFont, measureNativeText, type NativeFontStyle, peekNativeFont, supportsNativeText, unpremultiplyPixels } from './NativeFont';
 import { nativeTextRasterCache } from './NativeTextRasterCache';
 import { compositeRetainedToOpaque, resolveLineMetrics } from './NativeTextRenderer';
 import { getTransformedRasterScale, getTransformedSpacedScale, useNativeTextRasterScale, useNativeTextSampling, useNativeTextScale } from './NativeTextScale';
-import { NativeTextStyleName, nativeTextStyles } from './NativeTextStyles';
+import { type NativeTextStyleName, nativeTextStyles } from './NativeTextStyles';
 import { measureNativeTextTransformScale, nativeTextTransformScaleAt, useNativeTextTransform } from './NativeTextTransformScale';
 
 /** A drawn raster handed to `onRaster`: the 1x or display-scale canvas, the text it shows and the surface colour it was composited against (null: transparent). */

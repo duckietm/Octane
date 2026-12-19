@@ -1,5 +1,5 @@
-import { CollectibleCollectionData, CollectibleProductData } from '@octane/renderer';
-import { CSSProperties, FC, ReactNode, useState } from 'react';
+import type { CollectibleCollectionData, CollectibleProductData } from '@octane/renderer';
+import { type CSSProperties, type FC, type ReactNode, useState } from 'react';
 import { FriendlyTime, localizeWithFallback, SanitizeHtml } from '../../api';
 import checkmarkIcon from '../../assets/images/collectibles/icon_checkmark_small.png';
 import { Select } from '../../common';
@@ -7,7 +7,7 @@ import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../common/ToggleButton';
 import {
-    CollectionPreview,
+    type CollectionPreview,
     collectionOwnedCount,
     collectionProgressColor,
     formatCollectibleDate,

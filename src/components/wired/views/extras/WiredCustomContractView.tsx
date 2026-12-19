@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { isOfficialCustomContractParams } from '../../../../api/wired/WiredCustomContract';
 import { useWired } from '../../../../hooks';
 import { WiredCustomContractFreeFormView } from './WiredCustomContractFreeFormView';

@@ -1,6 +1,6 @@
 import { LocalizeText } from '../utils/LocalizeText';
 import { localizeWithFallback } from '../utils/localizeWithFallback';
-import { HousekeepingSanctionTemplate } from './HousekeepingSanctionTemplates';
+import type { HousekeepingSanctionTemplate } from './HousekeepingSanctionTemplates';
 
 /** A canned answer to the reporter of a ticket; the text files translate it by id. */
 export interface HousekeepingTicketReply {

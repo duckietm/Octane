@@ -10,13 +10,13 @@ import {
     RecyclerFinishedMessageEvent,
     RecyclerStatusMessageEvent
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
     CreateLinkEvent,
     cancelRoomObjectPlacement,
     GetConfigurationValue,
-    GroupItem,
+    type GroupItem,
     LocalizeText,
     localizeWithFallback,
     SendMessageComposer
@@ -41,7 +41,7 @@ import {
 } from '../../../../../../hooks';
 import { useRecyclerEngineAnimation } from '../../../../../../hooks/catalog/useRecyclerEngineAnimation';
 import { useRecyclerSessionStore } from '../../../../../../state/recyclerSessionStore';
-import { CatalogLayoutProps } from '../CatalogLayout.types';
+import type { CatalogLayoutProps } from '../CatalogLayout.types';
 import {
     addRecyclerSlot,
     getRecyclerEligibleItemIds,
@@ -50,7 +50,7 @@ import {
     normalizeRecyclerSlotCount,
     pickRecyclerChoiceForPlacedItem,
     placeRecyclerSlot,
-    RecyclerInventoryChoice,
+    type RecyclerInventoryChoice,
     reconcileRecyclerSlots
 } from './recycler.helpers';
 

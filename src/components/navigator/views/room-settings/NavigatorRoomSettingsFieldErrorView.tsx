@@ -1,5 +1,5 @@
-import { FC } from 'react';
-import { localizeWithFallback, RoomSettingsFieldError } from '../../../../api';
+import type { FC } from 'react';
+import { localizeWithFallback, type RoomSettingsFieldError } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 

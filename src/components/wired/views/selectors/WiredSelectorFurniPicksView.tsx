@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { type FC, useCallback } from 'react';
 import { WiredFurniType } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';

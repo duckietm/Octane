@@ -1,7 +1,7 @@
 /* @vitest-environment jsdom */
 
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const permission = vi.hoisted(() => ({ moderator: false }));
@@ -24,7 +24,7 @@ import { CalendarItemState } from '../../api';
 import { DESKTOP_LAYOUT } from '../../api/handheld/handheldLayout';
 import { useHandheldStore } from '../../state/handheldStore';
 import { CalendarView } from './CalendarView';
-import { HandheldCalendarView, HandheldCalendarViewProps } from './HandheldCalendarView';
+import { HandheldCalendarView, type HandheldCalendarViewProps } from './HandheldCalendarView';
 
 const phone = () => act(() => useHandheldStore.setState({ layout: { active: true, orientation: 'portrait' } }));
 

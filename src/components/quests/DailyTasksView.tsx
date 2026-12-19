@@ -1,5 +1,5 @@
-import { AddLinkEventTracker, CreateLinkEvent, DailyTaskData, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { AddLinkEventTracker, CreateLinkEvent, DailyTaskData, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
+import { type FC, useEffect, useState } from 'react';
 import {
     getDailyTaskImageUrl,
     getDailyTaskProgressPercent,

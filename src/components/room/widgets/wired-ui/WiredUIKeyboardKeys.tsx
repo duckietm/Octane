@@ -1,6 +1,12 @@
-import { FC, PointerEvent } from 'react';
+import type { FC, PointerEvent } from 'react';
 import { localizeWithFallback } from '../../../../api';
-import { IWiredUIKeyboardLayoutModel, WIRED_UI_KEY, WiredUIKeyboardLayout, wiredUIKeyForLayout, wiredUIKeyLabel } from '../../../../api/wired/WiredUIKeyboard';
+import {
+    type IWiredUIKeyboardLayoutModel,
+    WIRED_UI_KEY,
+    type WiredUIKeyboardLayout,
+    wiredUIKeyForLayout,
+    wiredUIKeyLabel
+} from '../../../../api/wired/WiredUIKeyboard';
 import transparencyIcon from '../../../../assets/images/wired/ui/transparency.png';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

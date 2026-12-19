@@ -1,13 +1,13 @@
 import {
     CreateLinkEvent,
     GetRoomCameraWidgetManager,
-    IRoomCameraWidgetEffect,
-    IRoomCameraWidgetSelectedEffect,
+    type IRoomCameraWidgetEffect,
+    type IRoomCameraWidgetSelectedEffect,
     OctaneLogger,
     RoomCameraWidgetSelectedEffect
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CameraEditorTabs, CameraPicture, CameraPictureThumbnail, LocalizeText } from '../../../../api';
+import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { CameraEditorTabs, type CameraPicture, CameraPictureThumbnail, LocalizeText } from '../../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { OctaneCardView, Slider } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';

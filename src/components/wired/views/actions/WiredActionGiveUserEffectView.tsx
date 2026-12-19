@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { readUserEffectSelection, USER_EFFECT_FROM_FX_FURNI, writeUserEffectSelection } from '../../../../api/wired/WiredUserEffect';
 import { Text } from '../../../../common';

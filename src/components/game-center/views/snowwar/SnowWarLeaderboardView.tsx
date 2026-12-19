@@ -1,4 +1,4 @@
-import { CSSProperties, FC, useEffect, useMemo, useState } from 'react';
+import { type CSSProperties, type FC, useEffect, useMemo, useState } from 'react';
 import {
     GetGroupInformation,
     GetSessionDataManager,
@@ -6,7 +6,7 @@ import {
     getLeaderboardRows,
     getLeaderboardTarget,
     LocalizeText,
-    SnowWarLeaderboardAction
+    type SnowWarLeaderboardAction
 } from '../../../../api';
 import { SNOWWAR_AIR_ASSETS } from '../../../../assets/images/snowstorm/air';
 import { LayoutAvatarImageView, LayoutBadgeImageView } from '../../../../common';

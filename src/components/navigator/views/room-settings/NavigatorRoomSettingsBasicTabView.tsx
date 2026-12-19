@@ -1,14 +1,14 @@
 import { RoomDeleteComposer, YouTubeRoomSettingsComposer, YouTubeRoomSettingsEvent } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { FaTimes } from 'react-icons/fa';
 import {
     CreateLinkEvent,
     GetMaxVisitorsList,
     getYoutubeRoomEnabled,
-    IRoomData,
+    type IRoomData,
     LocalizeText,
     localizeWithFallback,
-    RoomSettingsSaveErrorResult,
+    type RoomSettingsSaveErrorResult,
     SendMessageComposer,
     setYoutubeRoomEnabled
 } from '../../../../api';
@@ -19,7 +19,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Select } from '../../../../common/Select';
 import { useActiveRoomSessionSnapshot, useMessageEvent, useNavigatorData, useNotificationActions, useSoundboard } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
-import { HandheldRoomSettingsBasicView, RoomDeleteConfirm } from './HandheldRoomSettingsTabs';
+import { HandheldRoomSettingsBasicView, type RoomDeleteConfirm } from './HandheldRoomSettingsTabs';
 import { NavigatorRoomSettingsFieldErrorView } from './NavigatorRoomSettingsFieldErrorView';
 
 const ROOM_NAME_MIN_LENGTH = 3;

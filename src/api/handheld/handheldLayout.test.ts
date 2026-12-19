@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HandheldEnvironment, isMobileUserAgent, parseHandheldForce, resolveHandheldLayout, resolveKeyboardInset } from './handheldLayout';
+import { type HandheldEnvironment, isMobileUserAgent, parseHandheldForce, resolveHandheldLayout, resolveKeyboardInset } from './handheldLayout';
 
 const phone = (overrides: Partial<HandheldEnvironment> = {}): HandheldEnvironment => ({
     width: 390,

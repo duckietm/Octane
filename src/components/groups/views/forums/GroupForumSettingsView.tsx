@@ -1,5 +1,5 @@
-import { ExtendedForumData, UpdateForumSettingsMessageComposer } from '@octane/renderer';
-import { FC, useRef, useState } from 'react';
+import { type ExtendedForumData, UpdateForumSettingsMessageComposer } from '@octane/renderer';
+import { type FC, useRef, useState } from 'react';
 import { CreateLinkEvent, LocalizeText, SendMessageComposer } from '../../../../api';
 import { LayoutBadgeImageView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';

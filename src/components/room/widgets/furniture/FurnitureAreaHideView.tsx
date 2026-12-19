@@ -1,4 +1,4 @@
-import { CSSProperties, FC, useState } from 'react';
+import { type CSSProperties, type FC, useState } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../../api';
 import { DraggableWindow } from '../../../../common/draggable-window';
 import { NativeText } from '../../../../common/native-text/NativeText';

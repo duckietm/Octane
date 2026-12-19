@@ -51,6 +51,7 @@ export const isAllowedCatalogClassname = (value: string): boolean => CLASSNAME_P
 
 const isAllowedCatalogUrl = (value: string): boolean => {
     const url = value?.trim() ?? '';
+    // biome-ignore lint/suspicious/noControlCharactersInRegex: rejecting control characters in a URL is the point of the check.
     if (!url || url.length > 255 || /[\u0000-\u0020]/.test(url)) return false;
 
     try {

@@ -8,7 +8,7 @@ import {
     Game2TotalLeaderboardEvent,
     Game2WeeklyFriendsLeaderboardEvent,
     Game2WeeklyGroupLeaderboardEvent,
-    Game2WeeklyGroupLeaderboardParser,
+    type Game2WeeklyGroupLeaderboardParser,
     Game2WeeklyLeaderboardEvent,
     GetCommunication,
     OctaneEventType,
@@ -60,7 +60,7 @@ import { CreateRoomSession, PlaySound, SendMessageComposer, SoundNames, TryVisit
 import {
     consumeSnowWarReturnRoom,
     SNOWWAR_EVENT_MACHINE_TRANSFER,
-    SnowWarSimEvent,
+    type SnowWarSimEvent,
     SnowWarSimulation,
     SUBTURN_MS,
     SUBTURNS_PER_TICK,

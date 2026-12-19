@@ -1,12 +1,12 @@
-import { AddLinkEventTracker, GetSessionDataManager, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { CSSProperties, FC, MouseEvent as ReactMouseEvent, ReactNode, useEffect, useMemo, useState } from 'react';
+import { AddLinkEventTracker, GetSessionDataManager, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
+import { type CSSProperties, type FC, type MouseEvent as ReactMouseEvent, type ReactNode, useEffect, useMemo, useState } from 'react';
 import {
-    EmuStatsMemoryPoint,
-    EmuStatsRoomRow,
-    EmuStatsSnapshot,
-    EmuStatsUserRow,
-    EmuStatsWiredRow,
-    EmuStatsWiredTopRoomRow,
+    type EmuStatsMemoryPoint,
+    type EmuStatsRoomRow,
+    type EmuStatsSnapshot,
+    type EmuStatsUserRow,
+    type EmuStatsWiredRow,
+    type EmuStatsWiredTopRoomRow,
     fetchEmuStats,
     getCachedEmuStats,
     localizeWithFallback

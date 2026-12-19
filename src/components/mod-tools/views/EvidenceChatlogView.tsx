@@ -1,4 +1,4 @@
-import { FC, useMemo, useState } from 'react';
+import { type FC, useMemo, useState } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
@@ -6,7 +6,7 @@ import { HandheldModChatlogPageView } from '../handheld/HandheldModChatlogView';
 import { Native0Frame, Native0Input, Native0Text } from '../native/NativeWindow0';
 import { NativeWindowShell } from '../native/NativeWindowShell';
 import { chatlineMatches } from './chatlogFilter';
-import { EvidenceChatlogKind, EvidenceChatlogList, useEvidence } from './EvidenceChatlogList';
+import { type EvidenceChatlogKind, EvidenceChatlogList, useEvidence } from './EvidenceChatlogList';
 
 export type { EvidenceChatlogKind };
 

@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import {
     CalendarItemState,
     getCalendarDayState,
@@ -6,7 +6,7 @@ import {
     getCalendarListWidth,
     getCalendarRewardName,
     getCalendarSpinnerLayout,
-    ICalendarItem,
+    type ICalendarItem,
     LocalizeText
 } from '../../api';
 import { localizeWithFallback } from '../../api/utils/localizeWithFallback';

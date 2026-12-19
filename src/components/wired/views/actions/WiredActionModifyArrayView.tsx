@@ -1,9 +1,9 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import {
     createWiredArrayReference,
     findWiredArrayDefinition,
-    IWiredArrayReference,
-    IWiredModifyArrayPayload,
+    type IWiredArrayReference,
+    type IWiredModifyArrayPayload,
     localizeWithFallback,
     parseWiredModifyArrayPayload,
     serializeWiredModifyArrayPayload,

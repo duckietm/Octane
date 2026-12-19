@@ -1,14 +1,14 @@
-import { IObjectData, TradingListAddItemComposer, TradingListAddItemsComposer } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type IObjectData, TradingListAddItemComposer, TradingListAddItemsComposer } from '@octane/renderer';
+import { type FC, useEffect, useState } from 'react';
 import { FaChevronLeft, FaChevronRight, FaLock, FaUnlock } from 'react-icons/fa';
 import {
     FurniCategory,
     GetConfigurationValue,
-    GroupItem,
+    type GroupItem,
     getGroupItemKey,
     getGuildFurniType,
     getTradeOfferSummary,
-    IFurnitureItem,
+    type IFurnitureItem,
     isTradeOfferingCredits,
     LocalizeText,
     localizeWithFallback,

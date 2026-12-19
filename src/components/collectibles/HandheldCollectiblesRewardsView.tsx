@@ -1,10 +1,10 @@
-import { CollectibleRewardClaimData } from '@octane/renderer';
-import { CSSProperties, FC } from 'react';
+import type { CollectibleRewardClaimData } from '@octane/renderer';
+import type { CSSProperties, FC } from 'react';
 import { localizeWithFallback } from '../../api';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { collectorLevelColor, formatCollectibleDate, toHexColor } from '../../hooks/collectibles/collectibles.helpers';
-import { CollectorScore, getCollectibleProductName } from '../../hooks/collectibles/useCollectibles';
+import { type CollectorScore, getCollectibleProductName } from '../../hooks/collectibles/useCollectibles';
 import { CollectibleProductImageView } from './CollectibleProductImageView';
 import { HandheldCollectiblesActions } from './HandheldCollectiblesParts';
 

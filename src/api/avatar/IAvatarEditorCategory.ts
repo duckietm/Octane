@@ -1,5 +1,5 @@
-import { IPartColor } from '@octane/renderer';
-import { IAvatarEditorCategoryPartItem } from './IAvatarEditorCategoryPartItem';
+import type { IPartColor } from '@octane/renderer';
+import type { IAvatarEditorCategoryPartItem } from './IAvatarEditorCategoryPartItem';
 
 export interface IAvatarEditorCategory {
     setType: string;

@@ -5,7 +5,7 @@ import {
     RoomObjectCategory,
     WiredContextMenuClickComposer
 } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { AvatarInfoUtilities, GetGroupInformation, LocalizeText, SendMessageComposer } from '../../../../../api';
 import { buildWiredContextMenuRows } from '../../../../../api/wired/WiredContextMenu';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
@@ -31,8 +31,8 @@ import { FurnitureMysteryTrophyOpenDialogView } from '../FurnitureMysteryTrophyO
 import { EffectBoxConfirmView } from './EffectBoxConfirmView';
 import { MonsterPlantSeedConfirmView } from './MonsterPlantSeedConfirmView';
 import { PurchasableClothingConfirmView } from './PurchasableClothingConfirmView';
-import { RespectFailedKind, RespectFailedView } from './RespectFailedView';
-import { VipRequiredKind, VipRequiredView } from './VipRequiredView';
+import { type RespectFailedKind, RespectFailedView } from './RespectFailedView';
+import { type VipRequiredKind, VipRequiredView } from './VipRequiredView';
 
 export const FurnitureContextMenuView: FC = () => {
     const {

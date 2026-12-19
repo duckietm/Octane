@@ -1,10 +1,10 @@
 import { Collapsible } from '@base-ui/react/collapsible';
-import { FC, useMemo, useState } from 'react';
+import { type FC, useMemo, useState } from 'react';
 import { FaChevronDown, FaChevronRight, FaExclamationTriangle, FaHistory, FaSyncAlt, FaUndo } from 'react-icons/fa';
 import { localizeWithFallback } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { InlineDialog } from '../../../../common/InlineDialog';
-import { CatalogStudioHistoryGroup, CatalogStudioValidationIssue } from './CatalogStudioTypes';
+import type { CatalogStudioHistoryGroup, CatalogStudioValidationIssue } from './CatalogStudioTypes';
 
 interface CatalogStudioProblemsHistoryPanelProps {
     issues: CatalogStudioValidationIssue[];

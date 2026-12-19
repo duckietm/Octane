@@ -1,5 +1,5 @@
 import { applySnowWarPlural } from './SnowWarGamesUi';
-import { SNOWWAR_PVE_LOSS, SNOWWAR_PVE_WIN, SnowWarSnowmanState } from './SnowWarSimulation';
+import { SNOWWAR_PVE_LOSS, SNOWWAR_PVE_WIN, type SnowWarSnowmanState } from './SnowWarSimulation';
 
 /**
  * The cooperative "Snowman defence" mode: everyone on one team keeps a

@@ -1,5 +1,5 @@
 import { CreateLinkEvent, GetRoomEngine } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { FaCheck, FaSyncAlt } from 'react-icons/fa';
 import {
     CommitHandheldPlacement,

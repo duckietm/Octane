@@ -1,4 +1,4 @@
-import { ICatalogPage } from '../../../../../api';
+import type { ICatalogPage } from '../../../../../api';
 
 export interface CatalogLayoutProps {
     page: ICatalogPage;

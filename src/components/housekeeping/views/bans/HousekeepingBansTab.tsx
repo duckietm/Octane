@@ -1,11 +1,11 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { FaBan, FaExternalLinkAlt, FaEye, FaEyeSlash, FaInfinity, FaSync, FaUndo, FaUserSlash } from 'react-icons/fa';
 import {
     formatHousekeepingListCell,
     HousekeepingApi,
     HousekeepingTabId,
     housekeepingFailureKey,
-    IHousekeepingList,
+    type IHousekeepingList,
     isPermanentHousekeepingBan,
     LocalizeText
 } from '../../../../api';

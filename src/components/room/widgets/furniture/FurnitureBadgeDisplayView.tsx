@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { LayoutTrophyView } from '../../../../common';
 import { useFurnitureBadgeDisplayWidget } from '../../../../hooks';
 import '../../../../css/room/FurniWindowsAAir.css';

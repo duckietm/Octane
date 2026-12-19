@@ -4,7 +4,7 @@ import {
     formatMonitorHistoryOccurrence,
     normalizeMonitorReason,
     resolveMonitorErrorDescription,
-    resolveMonitorRoomCounters,
+    type resolveMonitorRoomCounters,
     splitMonitorStatLine,
     WIRED_MONITOR_COLOR,
     WIRED_MONITOR_THRESHOLDS,

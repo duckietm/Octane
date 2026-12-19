@@ -1,12 +1,12 @@
 import {
     GetSessionDataManager,
-    IWiredSetupImportReport,
+    type IWiredSetupImportReport,
     WiredSetupExportComposer,
     WiredSetupExportResultEvent,
     WiredSetupImportComposer,
     WiredSetupImportResultEvent
 } from '@octane/renderer';
-import { ChangeEvent, FC, useRef, useState } from 'react';
+import { type ChangeEvent, type FC, useRef, useState } from 'react';
 import {
     CopyToClipboard,
     isWiredShareCode,

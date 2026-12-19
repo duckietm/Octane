@@ -53,7 +53,7 @@ vi.mock('../../../../hooks', async () => ({
 
 import {
     AchievementResolutionCompletedMessageEvent,
-    AchievementResolutionData,
+    type AchievementResolutionData,
     AchievementResolutionProgressMessageEvent,
     AchievementResolutionsMessageEvent
 } from '@octane/renderer';

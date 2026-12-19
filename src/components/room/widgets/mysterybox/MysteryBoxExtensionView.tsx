@@ -1,5 +1,5 @@
 import { MysteryBoxKeysUpdateEvent } from '@octane/renderer';
-import { CSSProperties, FC, useState } from 'react';
+import { type CSSProperties, type FC, useState } from 'react';
 import { ColorUtils, GetOptionalConfigurationValue, LocalizeText, OpenUrl } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

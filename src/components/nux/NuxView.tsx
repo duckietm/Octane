@@ -1,12 +1,12 @@
 import { CreateLinkEvent, GetSessionDataManager } from '@octane/renderer';
-import { FC } from 'react';
+import type { FC } from 'react';
 import {
     decodeNuxGiftSeparator,
     GetConfigurationValue,
     getNuxGiftCaption,
     getNuxGiftOptionName,
     getNuxGiftThumbnailUrl,
-    INuxGiftProduct,
+    type INuxGiftProduct,
     LocalizeText,
     localizeWithFallback
 } from '../../api';

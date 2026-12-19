@@ -1,4 +1,4 @@
-import { FC, ReactNode, useEffect, useState } from 'react';
+import { type FC, type ReactNode, useEffect, useState } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { BaseButton } from '../../../common/BaseButton';
 import { DraggableWindow } from '../../../common/draggable-window';
@@ -6,7 +6,7 @@ import { HandheldSheetFrame } from '../../../common/handheld/HandheldSheetFrame'
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../../common/ToggleButton';
 import { useHandheldLayout } from '../../../hooks/handheld/useHandheldLayout';
-import { WiredPageRequests } from '../../../hooks/wired-tools/useWiredPageRequests';
+import type { WiredPageRequests } from '../../../hooks/wired-tools/useWiredPageRequests';
 import { clampInputPage, DEFAULT_PAGING_TEXT, NO_PAGE, parseInputPage, restrictPageInput, splitPagingText } from '../WiredPaging.helpers';
 
 /** The chevron of a row that opens a page, and of the Back pill. */

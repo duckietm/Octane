@@ -1,5 +1,5 @@
-import { FC } from 'react';
-import { formatMentionTime, IMentionEntry, LocalizeText, localizeWithFallback, MentionType } from '../../api';
+import type { FC } from 'react';
+import { formatMentionTime, type IMentionEntry, LocalizeText, localizeWithFallback, MentionType } from '../../api';
 import { LayoutAvatarImageView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';

@@ -1,4 +1,4 @@
-import { createContext, FC, ReactNode, RefObject, useContext, useMemo } from 'react';
+import { createContext, type FC, type ReactNode, type RefObject, useContext, useMemo } from 'react';
 
 /**
  * The CSS transform scale of a stage and the element it is set on. A view that zooms a whole stage with `transform: scale()` (the
@@ -28,7 +28,7 @@ export const combineNativeTextTransformScale = (parent: number, scale: number): 
 export const nativeTextTransformScaleAt = (transform: NativeTextTransform, element: Element | null): number => {
     const stage = transform.stage?.current;
 
-    return transform.scale !== 1 && !!stage && !!element && stage.contains(element) ? transform.scale : 1;
+    return transform.scale !== 1 && stage && element && stage.contains(element) ? transform.scale : 1;
 };
 
 /**

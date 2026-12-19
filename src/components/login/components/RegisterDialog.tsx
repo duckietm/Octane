@@ -1,5 +1,5 @@
 import { GetConfiguration } from '@octane/renderer';
-import { FC, useActionState, useCallback, useEffect, useMemo, useState } from 'react';
+import { type FC, useActionState, useCallback, useEffect, useMemo, useState } from 'react';
 import { FaDice } from 'react-icons/fa';
 import { GetConfigurationValue } from '../../../api';
 import { BaseButton } from '../../../common/BaseButton';

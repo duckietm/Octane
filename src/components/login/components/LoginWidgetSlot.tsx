@@ -1,4 +1,4 @@
-import { FC, useRef } from 'react';
+import { type FC, useRef } from 'react';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useDraggableLoginWindow } from '../hooks/useDraggableLoginWindow';

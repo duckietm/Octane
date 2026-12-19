@@ -1,6 +1,6 @@
 import { ChatReviewSessionCreateMessageComposer, RoomObjectType } from '@octane/renderer';
-import { FC, useMemo, useState } from 'react';
-import { ChatEntryType, GetRoomSession, guardianText, IReportedUser, LocalizeText, ReportState, ReportType, SendMessageComposer } from '../../../api';
+import { type FC, useMemo, useState } from 'react';
+import { ChatEntryType, GetRoomSession, guardianText, type IReportedUser, LocalizeText, ReportState, ReportType, SendMessageComposer } from '../../../api';
 import { AutoGrid, Button, Column, Flex, LayoutAvatarImageView, LayoutGridItem, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { isGuardiansEnabled, useChatHistory, useHelp, useUserDataSnapshot } from '../../../hooks';
@@ -93,7 +93,7 @@ export const SelectReportedUserView: FC = () => {
                     )}
                 </div>
                 <Column gap={1} overflow="hidden">
-                    {!!!availableUsers.length && <Text>{LocalizeText('report.user.error.nolist')}</Text>}
+                    {!availableUsers.length && <Text>{LocalizeText('report.user.error.nolist')}</Text>}
                     {availableUsers.length > 0 && (
                         <AutoGrid columnCount={1} columnMinHeight={25} gap={1}>
                             {availableUsers.map((user, index) => {

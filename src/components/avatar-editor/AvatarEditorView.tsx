@@ -3,13 +3,13 @@ import {
     AvatarEditorFigureCategory,
     AvatarFigurePartType,
     GetSessionDataManager,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     RemoveLinkEventTracker,
     RoomObjectCategory,
     SetClothingChangeDataMessageComposer,
     UserFigureComposer
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 import { FaDice, FaRedo, FaTrash } from 'react-icons/fa';
 import { AVATAR_EDITOR_EFFECTS_TAB, AvatarEditorAction, GetConfigurationValue, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../api';
 import mainEffectsSrc from '../../assets/images/avatareditor/air/main-effects.png';

@@ -1,4 +1,4 @@
-import { ComponentProps, FC, ReactNode } from 'react';
+import type { ComponentProps, FC, ReactNode } from 'react';
 import { LocalizeText } from '../../../../api';
 import { LayoutCurrencyIcon } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';

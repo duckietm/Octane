@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { BaseButton } from '../../../../common/BaseButton';
 
 export interface WiredLinkColumn {

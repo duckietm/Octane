@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { FC, MouseEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { Flex, FlexProps } from '../Flex';
+import { type FC, type MouseEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { Flex, type FlexProps } from '../Flex';
 
 // Official notification view config: time_fade_in / time_display / time_fade_out.
 export const NOTIFICATION_FADE_IN_MS = 1000;

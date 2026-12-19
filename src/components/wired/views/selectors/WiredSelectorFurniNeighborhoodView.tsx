@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { WiredNeighborhoodSelectorView } from './WiredNeighborhoodSelectorView';
 
 export const WiredSelectorFurniNeighborhoodView: FC = () => <WiredNeighborhoodSelectorView />;

@@ -1,13 +1,13 @@
 import {
-    BannedUserData,
+    type BannedUserData,
     BannedUsersFromRoomEvent,
     RoomBannedUsersComposer,
     RoomModerationSettings,
     RoomUnbanUserComposer,
     UserUnbannedFromRoomEvent
 } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
-import { IRoomData, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
+import { type FC, useEffect, useState } from 'react';
+import { type IRoomData, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { BaseButton, Button, Column, Flex, Grid, Text, UserProfileIconView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Select } from '../../../../common/Select';

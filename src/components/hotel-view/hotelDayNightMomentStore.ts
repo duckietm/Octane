@@ -1,4 +1,4 @@
-import { DayNightMoment, isDayNightMoment } from '../../api/hotel-view/DayNightScene';
+import { type DayNightMoment, isDayNightMoment } from '../../api/hotel-view/DayNightScene';
 import { createOctaneStore } from '../../state/createOctaneStore';
 
 /** Where the player's own choice of the time of day is kept, on this device. */

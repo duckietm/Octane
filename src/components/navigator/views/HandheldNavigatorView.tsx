@@ -1,6 +1,6 @@
-import { NavigatorSearchResultSet, NavigatorTopLevelContext } from '@octane/renderer';
-import { FC, RefObject } from 'react';
-import { CreateLinkEvent, INavigatorLiftedRoom, LocalizeText, localizeWithFallback, NAVIGATOR_LIFTED_VIEW_CODE } from '../../../api';
+import type { NavigatorSearchResultSet, NavigatorTopLevelContext } from '@octane/renderer';
+import type { FC, RefObject } from 'react';
+import { CreateLinkEvent, type INavigatorLiftedRoom, LocalizeText, localizeWithFallback, NAVIGATOR_LIFTED_VIEW_CODE } from '../../../api';
 import { WidgetErrorBoundary } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';

@@ -1,5 +1,5 @@
 import { GetRoomContentLoader } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { GetConfigurationValue, GetHotelSettings, LocalizeText, resolveServerLength } from '../../../../api';
 import smallPenIcon from '../../../../assets/images/catalog/navigation/small_pen.png';
 import { Button, LayoutPetImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
@@ -9,7 +9,7 @@ import '../../../../css/room/FurniWindowsBAir.css';
 import '../../../../css/room/PetPackageWidget.css';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { usePetPackageWidget } from '../../../../hooks';
-import { PetPackageFigure } from '../../../../hooks/rooms/widgets/usePetPackageWidget';
+import type { PetPackageFigure } from '../../../../hooks/rooms/widgets/usePetPackageWidget';
 
 /** The pet in the packages that do not say what they hold: the picture AIR gets from the package's figure. */
 const PET_PACKAGE_PREVIEW: Record<string, PetPackageFigure> = {

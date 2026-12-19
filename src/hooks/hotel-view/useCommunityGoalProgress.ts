@@ -1,5 +1,5 @@
 import {
-    CommunityGoalData,
+    type CommunityGoalData,
     CommunityGoalProgressMessageEvent,
     CommunityGoalVoteMessageComposer,
     CommunityGoalVoteMessageEvent,

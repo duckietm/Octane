@@ -1,4 +1,4 @@
-import { FC, PointerEvent, useEffect, useRef, useState, WheelEvent } from 'react';
+import { type FC, type PointerEvent, useEffect, useRef, useState, type WheelEvent } from 'react';
 import {
     clampPlacement,
     drawProfileImage,
@@ -9,8 +9,8 @@ import {
     localizeWithFallback,
     PROFILE_IMAGE_MAX_ZOOM,
     PROFILE_IMAGE_SIZE,
-    ProfileImageKind,
-    ProfileImagePlacement,
+    type ProfileImageKind,
+    type ProfileImagePlacement,
     snapPixelScale,
     zoomPlacement
 } from '../../api';
@@ -168,7 +168,7 @@ export const ProfileImageEditorView: FC<ProfileImageEditorViewProps> = ({
 
     // The slider is logarithmic, so the step from fit to fill feels as long as the step from fill to the maximum.
     const toSlider = (scale: number) => Math.round((Math.log(scale / minScale) / Math.log(maxScale / minScale)) * 1000);
-    const fromSlider = (value: number) => minScale * Math.pow(maxScale / minScale, value / 1000);
+    const fromSlider = (value: number) => minScale * (maxScale / minScale) ** (value / 1000);
 
     return (
         <div className={`octane-profile-image-editor octane-profile-image-editor--${kind}`}>

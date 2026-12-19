@@ -1,5 +1,5 @@
-import { GuildForumThread } from '@octane/renderer';
-import { FC, useState } from 'react';
+import type { GuildForumThread } from '@octane/renderer';
+import { type FC, useState } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

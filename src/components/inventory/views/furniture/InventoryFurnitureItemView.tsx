@@ -1,6 +1,6 @@
 import { MouseEventType } from '@octane/renderer';
-import { FC, MouseEvent, useState } from 'react';
-import { attemptItemPlacement, GroupItem, getWiredChestOverlayColor } from '../../../../api';
+import { type FC, type MouseEvent, useState } from 'react';
+import { attemptItemPlacement, type GroupItem, getWiredChestOverlayColor } from '../../../../api';
 import { LayoutLimitedEditionStyledNumberView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { classNames, InfiniteGrid } from '../../../../layout';

@@ -1,8 +1,8 @@
-import { FC, ReactNode, useCallback } from 'react';
+import { type FC, type ReactNode, useCallback } from 'react';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import { DraggableWindow } from '../../../common/draggable-window';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { ModWindowType, useModWindowTrackerStore } from '../../../hooks';
+import { type ModWindowType, useModWindowTrackerStore } from '../../../hooks';
 
 interface NativeWindowShellProps {
     type: ModWindowType;

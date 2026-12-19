@@ -1,4 +1,4 @@
-import { IWiredContractContents } from '@octane/renderer';
+import type { IWiredContractContents } from '@octane/renderer';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const sent = vi.hoisted(() => [] as unknown[]);

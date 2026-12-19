@@ -1,4 +1,4 @@
-import { IRoomChatSettings } from '../../navigator';
+import type { IRoomChatSettings } from '../../navigator';
 
 const NORMAL = 1;
 const KNOWN_VALUES = new Set([0, 1, 2]);

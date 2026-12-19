@@ -1,5 +1,5 @@
-import { AddLinkEventTracker, CreateLinkEvent, ILinkEventTracker, QuestMessageData, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, useCallback, useEffect, useState } from 'react';
+import { AddLinkEventTracker, CreateLinkEvent, type ILinkEventTracker, type QuestMessageData, RemoveLinkEventTracker } from '@octane/renderer';
+import { type FC, useCallback, useEffect, useState } from 'react';
 import { localizeWithFallback } from '../../api';
 import { Button, DraggableWindowPosition, Text } from '../../common';
 import { BaseButton } from '../../common/BaseButton';

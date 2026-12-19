@@ -2,7 +2,7 @@
 
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { MessengerFriend } from '../../../../api';
+import type { MessengerFriend } from '../../../../api';
 import { useFriends } from '../../../../hooks';
 import { FriendNotificationType } from '../../../../hooks/friends/friendBarNotifications.helpers';
 import { useFriendBarNotificationsStore } from '../../../../hooks/friends/friendBarNotificationsStore';

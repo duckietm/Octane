@@ -1,5 +1,5 @@
-import { FC, useMemo } from 'react';
-import { Column, ColumnProps } from '..';
+import { type FC, useMemo } from 'react';
+import { Column, type ColumnProps } from '..';
 
 export const OctaneCardContentView: FC<ColumnProps> = (props) => {
     const { overflow = 'auto', classNames = [], ...rest } = props;

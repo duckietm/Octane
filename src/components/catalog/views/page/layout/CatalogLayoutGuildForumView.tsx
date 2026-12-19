@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { GetConfigurationValue, LocalizeText, SanitizeHotelHtml } from '../../../../../api';
 import { Column, Flex, Grid } from '../../../../../common';
 import { LayoutImage } from '../../../../../common/layout/LayoutImage';
@@ -9,7 +9,7 @@ import { CatalogGuildBadgeWidgetView } from '../widgets/CatalogGuildBadgeWidgetV
 import { CatalogGuildSelectorWidgetView } from '../widgets/CatalogGuildSelectorWidgetView';
 import { CatalogPurchaseWidgetView } from '../widgets/CatalogPurchaseWidgetView';
 import { CatalogTotalPriceWidget } from '../widgets/CatalogTotalPriceWidget';
-import { CatalogLayoutProps } from './CatalogLayout.types';
+import type { CatalogLayoutProps } from './CatalogLayout.types';
 
 export const CatalogLayouGuildForumView: FC<CatalogLayoutProps> = (props) => {
     const { page = null } = props;

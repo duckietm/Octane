@@ -1,5 +1,5 @@
-import { ClubOfferData } from '@octane/renderer';
-import { FC, MutableRefObject, useEffect, useMemo, useState } from 'react';
+import type { ClubOfferData } from '@octane/renderer';
+import { type FC, type MutableRefObject, useEffect, useMemo, useState } from 'react';
 import { GetConfigurationValue, LocalizeText } from '../../../../../api';
 import { LayoutCurrencyIcon, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';

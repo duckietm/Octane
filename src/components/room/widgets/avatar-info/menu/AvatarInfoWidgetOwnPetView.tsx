@@ -7,7 +7,7 @@ import {
     RoomObjectVariable,
     RoomUnitGiveHandItemPetComposer
 } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import {
     FaBoxOpen,
     FaCookieBite,
@@ -25,7 +25,7 @@ import {
     FaWalking
 } from 'react-icons/fa';
 import {
-    AvatarInfoPet,
+    type AvatarInfoPet,
     confirmCompostPlant,
     GetConfigurationRecord,
     GetConfigurationValue,

@@ -7,7 +7,7 @@ import {
     SubmitRoomToCompetitionMessageComposer,
     VoteForRoomMessageComposer
 } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { chooseHierarchicalOption } from '../test-utils/chooseHierarchicalOption';
-import { findHierarchicalDropdownPath, HierarchicalDropdown, IHierarchicalDropdownOption } from './HierarchicalDropdown';
+import { findHierarchicalDropdownPath, HierarchicalDropdown, type IHierarchicalDropdownOption } from './HierarchicalDropdown';
 
 const OPTIONS: IHierarchicalDropdownOption[] = [
     { label: 'None', value: '' },

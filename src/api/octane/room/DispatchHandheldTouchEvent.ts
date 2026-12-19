@@ -1,5 +1,5 @@
 import { CreateLinkEvent, GetRoomEngine, MouseEventType, RoomAreaSelectionManager, RoomObjectCategory, RoomObjectOperationType } from '@octane/renderer';
-import { pickSmallestContaining, RoomGestureIntent, RoomTouchGesture, toTouchPoints } from '../../handheld/roomTouchGesture';
+import { pickSmallestContaining, type RoomGestureIntent, RoomTouchGesture, toTouchPoints } from '../../handheld/roomTouchGesture';
 
 /**
  * Room input in the phone layout. The finger rules live in `RoomTouchGesture`; this file only turns its

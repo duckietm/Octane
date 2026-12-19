@@ -1,5 +1,5 @@
 import { GetCfhStatusMessageComposer, GetMyReportsStatusMessageComposer } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import {
     CreateLinkEvent,
     DispatchUiEvent,

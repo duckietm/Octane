@@ -1,5 +1,5 @@
 import { PressKeybindComposer } from '@octane/renderer';
-import { FC, useEffect } from 'react';
+import { type FC, useEffect } from 'react';
 import { SendMessageComposer } from '../../../api';
 import { isTextEntryTarget } from '../../../hooks/rooms/useRoomKeyboardMovement';
 

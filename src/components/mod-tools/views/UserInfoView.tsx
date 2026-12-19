@@ -1,5 +1,5 @@
-import { ModeratorInitData } from '@octane/renderer';
-import { FC, useMemo, useState } from 'react';
+import type { ModeratorInitData } from '@octane/renderer';
+import { type FC, useMemo, useState } from 'react';
 import { localizeWithFallback } from '../../../api';
 import userInfoXml from '../../../assets/mod-tools/xml/user_info.xml?raw';
 import userInfoFrameXml from '../../../assets/mod-tools/xml/user_info_frame.xml?raw';
@@ -10,7 +10,7 @@ import { nativeNumber, parseNativeLayout } from '../native/NativeLayout';
 import { Native0Frame } from '../native/NativeWindow0';
 import { NativeWindowShell } from '../native/NativeWindowShell';
 import { UserInfoPanel } from './UserInfoPanel';
-import { UserRecordKind } from './UserRecordsView';
+import type { UserRecordKind } from './UserRecordsView';
 
 export interface UserInfoProps {
     userId: number;

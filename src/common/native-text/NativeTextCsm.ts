@@ -95,15 +95,15 @@ var defaultCsmTable = Object.freeze({
 export function interpolateCsmTable(pixelSize: number, table: readonly CsmRecord[] = defaultDarkCsmTable) {
     if ((assertFinite('pixelSize', pixelSize), pixelSize < 0)) throw new RangeError('pixelSize must be non-negative');
     if (!isArray(table) || table.length === 0) throw new TypeError('CSM table must contain at least one record');
-    let fround = Math.fround,
+    const fround = Math.fround,
         roundedSize = fround(pixelSize);
     if (roundedSize <= table[0]!.pixelSize) return { ...table[0]! };
-    let last = table.at(-1)!;
+    const last = table.at(-1)!;
     if (roundedSize >= last.pixelSize) return { ...last };
     for (let index = 1; index < table.length; index++) {
-        let upper = table[index]!;
+        const upper = table[index]!;
         if (roundedSize <= upper.pixelSize) {
-            let lower = table[index - 1]!,
+            const lower = table[index - 1]!,
                 fraction = fround((roundedSize - lower.pixelSize) / (upper.pixelSize - lower.pixelSize));
             return {
                 pixelSize: roundedSize,
@@ -121,7 +121,7 @@ export function applyTextFieldControlsToCutoffs(base: CsmCutoffs, pixelSize: num
         assertFinite('pixelSize', pixelSize),
         assertFinite('thickness', thickness),
         assertFinite('sharpness', sharpness);
-    let sharpnessScale = Math.max(-400, Math.min(400, sharpness)) / 1e4,
+    const sharpnessScale = Math.max(-400, Math.min(400, sharpness)) / 1e4,
         thicknessScale = Math.max(-200, Math.min(200, thickness)) / 1e4;
     return {
         outside: base.outside + pixelSize * (sharpnessScale / 2 - thicknessScale),
@@ -131,7 +131,7 @@ export function applyTextFieldControlsToCutoffs(base: CsmCutoffs, pixelSize: num
 }
 export function resolveTextFieldCsm(pixelSize: number, thickness = 0, sharpness = 0, colorType = 'dark', csmTableHint = 0) {
     if (!Number.isInteger(csmTableHint) || csmTableHint < 0 || csmTableHint >= csmTables.length) throw new RangeError('csmTableHint must be 0, 1, or 2');
-    let table = csmTables[csmTableHint]![colorType]!;
+    const table = csmTables[csmTableHint]![colorType]!;
     if (!table) throw new RangeError('colorType must be dark or light');
     return applyTextFieldControlsToCutoffs(interpolateCsmTable(pixelSize, table), pixelSize, thickness, sharpness);
 }

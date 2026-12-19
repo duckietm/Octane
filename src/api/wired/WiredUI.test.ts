@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
     buildWiredUIInputOptions,
-    IWiredUIWindowData,
+    type IWiredUIWindowData,
     isValidWiredUIInputSelection,
     joinWiredUIInputSelection,
     normalizeWiredUIIdentifier,

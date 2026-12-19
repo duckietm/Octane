@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useFriends } from '../../hooks';

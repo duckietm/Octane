@@ -1,12 +1,12 @@
-import { IWiredLeaderboardContext } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
+import type { IWiredLeaderboardContext } from '@octane/renderer';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import {
     decodeLeaderboardConfig,
     defaultLeaderboardColumn,
     encodeLeaderboardConfig,
-    ILeaderboardColumn,
-    ILeaderboardConfig,
+    type ILeaderboardColumn,
+    type ILeaderboardConfig,
     LEADERBOARD_COLUMN_DEFAULT_LABELS,
     LEADERBOARD_COLUMN_KEYS,
     LEADERBOARD_COLUMN_MENU,

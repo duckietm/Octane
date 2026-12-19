@@ -1,4 +1,4 @@
-import { FC, ImgHTMLAttributes } from 'react';
+import type { FC, ImgHTMLAttributes } from 'react';
 import nextIcon from '../../../assets/images/help/habboway/help_habboway_next.png';
 import prevIcon from '../../../assets/images/help/habboway/help_habboway_prev.png';
 import { BaseButton } from '../../../common/BaseButton';

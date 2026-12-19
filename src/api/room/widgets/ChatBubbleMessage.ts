@@ -9,7 +9,9 @@ const flushPlacements = (): void => {
 
     // The setters write the element's style; a bubble that left in the meantime has no element any more.
     for (const bubble of bubbles) {
+        // biome-ignore lint/correctness/noSelfAssign: assigning through the setter is what re-applies the style.
         bubble.left = bubble.left;
+        // biome-ignore lint/correctness/noSelfAssign: assigning through the setter is what re-applies the style.
         bubble.top = bubble.top;
     }
 };

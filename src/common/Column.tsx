@@ -1,7 +1,7 @@
-import { FC, useMemo } from 'react';
-import { Flex, FlexProps } from './Flex';
+import { type FC, useMemo } from 'react';
+import { Flex, type FlexProps } from './Flex';
 import { useGridContext } from './GridContext';
-import { ColumnSizesType } from './types';
+import type { ColumnSizesType } from './types';
 
 export interface ColumnProps extends FlexProps {
     size?: ColumnSizesType;

@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { WidgetErrorBoundary } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { FurnitureContextMenuView } from './context-menu/FurnitureContextMenuView';

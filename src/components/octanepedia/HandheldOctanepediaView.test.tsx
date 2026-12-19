@@ -1,8 +1,8 @@
 /* @vitest-environment jsdom */
 
-import { AddLinkEventTracker, ILinkEventTracker } from '@octane/renderer';
+import { AddLinkEventTracker, type ILinkEventTracker } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const opened = vi.hoisted(() => ({ urls: [] as string[] }));

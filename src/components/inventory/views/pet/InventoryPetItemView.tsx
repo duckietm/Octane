@@ -1,6 +1,6 @@
 import { MouseEventType } from '@octane/renderer';
-import { FC, MouseEvent, PropsWithChildren, useState } from 'react';
-import { attemptPetPlacement, IPetItem, UnseenItemCategory } from '../../../../api';
+import { type FC, type MouseEvent, type PropsWithChildren, useState } from 'react';
+import { attemptPetPlacement, type IPetItem, UnseenItemCategory } from '../../../../api';
 import { LayoutRarityLevelView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useInventoryPets, useInventoryUnseenTracker } from '../../../../hooks';

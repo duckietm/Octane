@@ -1,5 +1,5 @@
 import { RoomSettingsComposer, UpdateHomeRoomMessageComposer } from '@octane/renderer';
-import { FC } from 'react';
+import type { FC } from 'react';
 import { FriendlyTime, GetConfigurationValue, GetGroupInformation, GetUserProfile, LocalizeText, ReportType, SendMessageComposer } from '../../../../api';
 import { LayoutBadgeImageView, LayoutRoomThumbnailView, UserProfileIconView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';

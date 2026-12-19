@@ -1,6 +1,6 @@
-import { CreateLinkEvent, PetData } from '@octane/renderer';
+import { CreateLinkEvent, type PetData } from '@octane/renderer';
 import { cancelRoomObjectPlacement, getPlacingItemId } from './InventoryUtilities';
-import { IPetItem } from './IPetItem';
+import type { IPetItem } from './IPetItem';
 import { UnseenItemCategory } from './UnseenItemCategory';
 
 export const getAllPetIds = (petItems: IPetItem[]) => petItems.map((item) => item.petData.id);

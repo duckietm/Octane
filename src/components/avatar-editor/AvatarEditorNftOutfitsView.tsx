@@ -1,9 +1,9 @@
-import { CSSProperties, FC } from 'react';
+import type { CSSProperties, FC } from 'react';
 import { localizeWithFallback } from '../../api';
 import { LayoutAvatarImageView } from '../../common';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../common/ToggleButton';
-import { formatNftOutfitLabel, getNftCollectionStyle, NftOutfit } from '../../hooks';
+import { formatNftOutfitLabel, getNftCollectionStyle, type NftOutfit } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 
 interface AvatarEditorNftOutfitsViewProps {

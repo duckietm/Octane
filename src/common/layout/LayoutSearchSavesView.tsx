@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import quicklinkAdd from '../../assets/images/navigator/air/quicklink-add.png';
 import { BaseButton } from '../BaseButton';
 import { Hint } from '../Tooltip';

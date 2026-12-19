@@ -3,23 +3,23 @@ import {
     BadgePointLimitsEvent,
     GetLocalizationManager,
     GetRoomEngine,
-    ILinkEventTracker,
-    IRoomSession,
+    type ILinkEventTracker,
+    type IRoomSession,
     RemoveLinkEventTracker,
     RoomEngineObjectEvent,
-    RoomEngineObjectPlacedEvent,
+    type RoomEngineObjectPlacedEvent,
     RoomPreviewer,
     RoomSessionEvent
 } from '@octane/renderer';
-import { FC, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useEffect, useMemo, useRef, useState } from 'react';
 import {
     ensureBadgeLeaderboardLoaded,
     FURNI_MAIN_FILTER,
-    FurniMainFilter,
-    FurnitureSection,
+    type FurniMainFilter,
+    type FurnitureSection,
     filterFurnitureGroupItems,
     getCachedBadgeRarityStat,
-    InventoryFurniSort,
+    type InventoryFurniSort,
     inFurnitureSection,
     isInventoryFurniSort,
     isObjectMoverRequested,

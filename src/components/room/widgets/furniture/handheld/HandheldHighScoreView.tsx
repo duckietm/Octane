@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { FaChevronDown, FaChevronUp, FaTrophy } from 'react-icons/fa';
 import { localizeWithFallback } from '../../../../../api';
 import { BaseButton } from '../../../../../common/BaseButton';

@@ -1,9 +1,9 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { GetConfigurationValue, localizeWithFallback } from '../../../api';
 import {
     CURSED_DRAGON_DEFAULT_PET_TYPE,
     CursedDragonChoice,
-    CursedDragonChoiceValue,
+    type CursedDragonChoiceValue,
     CursedDragonClaimState,
     cursedDragonPosture
 } from '../../../api/catalog/CursedDragonAdoption';

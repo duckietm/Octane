@@ -1,5 +1,5 @@
 import { AppealReportMessageComposer, MyReportStatusData, MyReportsStatusMessageEvent } from '@octane/renderer';
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../common';

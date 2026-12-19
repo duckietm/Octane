@@ -1,10 +1,10 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import {
     GLOBAL_PLACEHOLDER_FROM_ANOTHER_ROOM,
     GLOBAL_PLACEHOLDER_FROM_VALUE,
     GLOBAL_PLACEHOLDER_NAME_MAX_LENGTH,
     GLOBAL_PLACEHOLDER_VALUE_MAX_LENGTH,
-    IGlobalPlaceholderForm,
+    type IGlobalPlaceholderForm,
     isGlobalPlaceholderValid,
     LocalizeText,
     localizeWithFallback,

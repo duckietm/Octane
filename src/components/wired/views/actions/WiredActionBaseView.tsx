@@ -1,5 +1,5 @@
-import { WiredActionDefinition } from '@octane/renderer';
-import { CSSProperties, FC, PropsWithChildren, ReactNode, useEffect } from 'react';
+import type { WiredActionDefinition } from '@octane/renderer';
+import { type CSSProperties, type FC, type PropsWithChildren, type ReactNode, useEffect } from 'react';
 import { WiredFurniType } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';

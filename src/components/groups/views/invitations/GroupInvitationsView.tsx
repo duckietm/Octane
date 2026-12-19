@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { useGroupInvitationEvents } from '../../../../hooks';
 import { GroupInvitationPopupView } from './GroupInvitationPopupView';
 import { GroupInvitationSettingsView } from './GroupInvitationSettingsView';

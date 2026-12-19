@@ -1,5 +1,5 @@
-import { IRoomUserData, PetTrainingMessageParser, PetTrainingPanelMessageEvent, RoomObjectCategory } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { type IRoomUserData, type PetTrainingMessageParser, PetTrainingPanelMessageEvent, RoomObjectCategory } from '@octane/renderer';
+import { type FC, useEffect, useRef, useState } from 'react';
 import { LocalizeText, RoomWidgetUpdateRoomObjectEvent } from '../../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { LayoutPetImageView } from '../../../../common';

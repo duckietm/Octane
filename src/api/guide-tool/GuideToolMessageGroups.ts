@@ -1,4 +1,4 @@
-import { GuideToolMessage } from './GuideToolMessage';
+import type { GuideToolMessage } from './GuideToolMessage';
 import { GuideToolMessageGroup } from './GuideToolMessageGroup';
 
 /**

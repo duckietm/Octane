@@ -1,5 +1,5 @@
-import { IFurnitureData } from '@octane/renderer';
-import { CatalogType, ICatalogNode } from '../../../../../api';
+import type { IFurnitureData } from '@octane/renderer';
+import { CatalogType, type ICatalogNode } from '../../../../../api';
 
 /*
  * AIR HabboCatalog search (WIN63-202610151745-318700621): onSearchInputEvent starts a 50ms timer from three characters

@@ -1,8 +1,8 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import {
     GetConfigurationValue,
     getNavigatorLiftedImageUrl,
-    INavigatorLiftedRoom,
+    type INavigatorLiftedRoom,
     localizeServerText,
     localizeWithFallback,
     TryVisitRoom

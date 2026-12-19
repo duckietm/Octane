@@ -24,10 +24,10 @@ import {
     AvatarInfoUtilities,
     applyRentableBotSkillList,
     CanManipulateFurniture,
-    IAvatarInfo,
+    type IAvatarInfo,
     IsOwnerOfFurniture,
     RoomWidgetUpdateRoomObjectEvent,
-    UseProductItem
+    type UseProductItem
 } from '../../../api';
 import { useMessageEvent, useOctaneEvent, useUiEvent } from '../../events';
 import { useFriends } from '../../friends';
@@ -193,7 +193,7 @@ const useAvatarInfoWidgetState = () => {
     useOctaneEvent<RoomSessionUserDataUpdateEvent>(RoomSessionUserDataUpdateEvent.USER_DATA_UPDATED, (event) => {
         if (!event.addedUsers.length) return;
 
-        let addedNameBubbles: AvatarInfoName[] = [];
+        const addedNameBubbles: AvatarInfoName[] = [];
 
         event.addedUsers.forEach((user) => {
             if (user.type !== RoomObjectType.USER) return;

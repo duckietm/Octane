@@ -1,4 +1,4 @@
-import { FC, useEffect } from 'react';
+import { type FC, useEffect } from 'react';
 import { useCatalogData, useCatalogUiState } from '../../../../../hooks';
 
 export const CatalogFirstProductSelectorWidgetView: FC = () => {

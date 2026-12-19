@@ -2,17 +2,17 @@ import {
     ExtendedProfileChangedMessageEvent,
     GetSessionDataManager,
     RelationshipStatusInfoEvent,
-    RelationshipStatusInfoMessageParser,
+    type RelationshipStatusInfoMessageParser,
     RoomEngineObjectEvent,
     RoomObjectCategory,
     RoomObjectType,
     UserCurrentBadgesComposer,
     UserCurrentBadgesEvent,
     UserProfileEvent,
-    UserProfileParser,
+    type UserProfileParser,
     UserRelationshipsComposer
 } from '@octane/renderer';
-import { CSSProperties, FC, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, type FC, useEffect, useRef, useState } from 'react';
 import {
     applyUserAccent,
     CreateLinkEvent,
@@ -27,7 +27,7 @@ import {
     loadProfileCustomizationData,
     localizeWithFallback,
     PROFILE_FEATURE_BANNER,
-    ProfileBannerEntry,
+    type ProfileBannerEntry,
     parseProfileBackgroundStyle,
     profileBackgroundStyleCss,
     profileImageUrl,

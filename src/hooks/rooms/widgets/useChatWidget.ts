@@ -26,7 +26,7 @@ import {
     GetConfigurationRecord,
     GetConfigurationValue,
     GetRoomObjectScreenLocation,
-    IRoomChatSettings,
+    type IRoomChatSettings,
     LocalizeText,
     loadEmojiShortcodes,
     PlaySound,
@@ -40,7 +40,7 @@ import { useMessageEvent, useOctaneEvent, useUiEvent } from '../../events';
 import { useUserDataSnapshot } from '../../session/useSessionSnapshots';
 import { useTranslation } from '../../translation';
 import { useRoom } from '../useRoom';
-import { ChatBubblePacer, createChatBubblePacer } from './chatBubblePacer';
+import { type ChatBubblePacer, createChatBubblePacer } from './chatBubblePacer';
 
 const CHAT_MESSAGES_MAX = 250;
 
@@ -181,7 +181,7 @@ const useChatWidgetState = () => {
         let avatarColor = 0;
         const imageUrl: string = null;
         let imageRequest: Promise<string> = null;
-        let chatType = event.chatType;
+        const chatType = event.chatType;
         let styleId = event.style;
         let userType = 0;
         let petType = -1;

@@ -1,4 +1,4 @@
-import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
+import { AddLinkEventTracker, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
 import { useEffect, useRef } from 'react';
 import { LocalizeText, NotificationAlertType } from '../../api';
 import { TABS } from '../../components/wired-tools/WiredCreatorTools.constants';

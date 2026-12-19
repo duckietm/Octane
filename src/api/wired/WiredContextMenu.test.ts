@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
     buildWiredContextMenuRows,
     createWiredContextMenuItemConfig,
-    IWiredContextMenuItemConfig,
+    type IWiredContextMenuItemConfig,
     normalizeWiredContextMenuButtonId,
     readWiredContextMenuItem,
     readWiredContextMenuTriggerType,
@@ -13,7 +13,7 @@ import {
     WIRED_CONTEXT_MENU_TYPE_FURNI,
     WIRED_CONTEXT_MENU_TYPE_USER,
     WIRED_CONTEXT_MENU_VARIABLE_COUNT,
-    WiredContextMenuVariableLookup,
+    type WiredContextMenuVariableLookup,
     wiredContextMenuFurniId,
     wiredContextMenuPredicateOffset,
     wiredContextMenuPredicateSlot,

@@ -1,21 +1,21 @@
-import { CallForHelpCategoryData, CloseIssueDefaultActionMessageComposer, CloseIssuesMessageComposer, ModeratorInitData } from '@octane/renderer';
-import { FC, useMemo, useRef, useState } from 'react';
+import { type CallForHelpCategoryData, CloseIssueDefaultActionMessageComposer, CloseIssuesMessageComposer, type ModeratorInitData } from '@octane/renderer';
+import { type FC, useMemo, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../../api';
 import { centredCaptionX } from '../../../api/mod-tools/ModToolsCaption';
 import issueHandlerXml from '../../../assets/mod-tools/xml/issue_handler.xml?raw';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { IssueManagerContext, issueOpenTime, pickNext, releaseBundle, showModAlert, useIssueManagerStore, useModTools } from '../../../hooks';
+import { type IssueManagerContext, issueOpenTime, pickNext, releaseBundle, showModAlert, useIssueManagerStore, useModTools } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldModNote, HandheldModPage } from '../handheld/HandheldModPage';
 import { HandheldModIssueHandlerView } from '../handheld/HandheldModTicketsView';
 import { Native100Dropmenu } from '../native/NativeDropmenu100';
-import { findNativeNode, NativeNode, nativeCaption, nativeNumber, parseNativeLayout } from '../native/NativeLayout';
+import { findNativeNode, type NativeNode, nativeCaption, nativeNumber, parseNativeLayout } from '../native/NativeLayout';
 import { Native0Button, Native0Checkbox, Native0Frame, Native0Rows, Native0Scrollbar, Native0Text } from '../native/NativeWindow0';
 import { NativeWindowShell } from '../native/NativeWindowShell';
 import { EvidenceChatlogList, useEvidence } from './EvidenceChatlogList';
 import { UserInfoPanel } from './UserInfoPanel';
-import { UserRecordKind } from './UserRecordsView';
+import type { UserRecordKind } from './UserRecordsView';
 
 const rectOf = (node: NativeNode) => ({
     x: nativeNumber(node, 'x'),

@@ -1,6 +1,6 @@
 import {
     ConditionDefinition,
-    Triggerable,
+    type Triggerable,
     TriggerDefinition,
     WiredActionDefinition,
     WiredAddonDefinition,

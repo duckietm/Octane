@@ -1,9 +1,9 @@
 import { CreateLinkEvent } from '@octane/renderer';
-import { FC } from 'react';
+import type { FC } from 'react';
 import { handleInternalLinkClick, localizeWithFallback, SanitizeHtmlWithInternalLinks } from '../../../../../api';
 import { Button } from '../../../../../common/Button';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
-import { CatalogLayoutProps } from './CatalogLayout.types';
+import type { CatalogLayoutProps } from './CatalogLayout.types';
 
 /**
  * AIR layout_guild_frontpage_xml, in AIR's order but stretched over the whole catalog page: the title

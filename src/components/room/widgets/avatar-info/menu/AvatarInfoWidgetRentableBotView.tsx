@@ -10,10 +10,10 @@ import {
     RoomObjectCategory,
     RoomObjectType
 } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { FaBoxOpen, FaCocktail, FaCommentDots, FaGlassCheers, FaMusic, FaPen, FaQuoteRight, FaSearch, FaSyncAlt, FaTshirt, FaWalking } from 'react-icons/fa';
 import {
-    AvatarInfoRentableBot,
+    type AvatarInfoRentableBot,
     BotSkillsEnum,
     DispatchUiEvent,
     getRentableBotCommandButtons,

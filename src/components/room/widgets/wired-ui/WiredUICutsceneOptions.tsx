@@ -1,5 +1,5 @@
-import { FC } from 'react';
-import { IWiredUIOption } from '../../../../api/wired/WiredUI';
+import type { FC } from 'react';
+import type { IWiredUIOption } from '../../../../api/wired/WiredUI';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 

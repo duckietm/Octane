@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 import { LocalizeText } from '../../../../../api/utils/LocalizeText';
 import { localizeWithFallback } from '../../../../../api/utils/localizeWithFallback';
 import { BaseButton } from '../../../../../common/BaseButton';

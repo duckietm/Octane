@@ -10,7 +10,7 @@ import {
     MarketplaceOwnOffersEvent,
     RedeemMarketplaceOfferCreditsMessageComposer
 } from '@octane/renderer';
-import { FC, KeyboardEvent, useEffect, useRef, useState } from 'react';
+import { type FC, type KeyboardEvent, useEffect, useRef, useState } from 'react';
 import {
     filterMarketplaceOwnOffers,
     getMarketplaceListStatusText,
@@ -30,7 +30,7 @@ import { BaseButton, ClassicScrollAreaView } from '../../../../../../common';
 import { UbuntuDropmenuView } from '../../../../../../common/dropmenu/UbuntuDropmenuView';
 import { NativeTextTree } from '../../../../../../common/native-text/NativeTextTree';
 import { isPrivateMarketplaceEnabled, useMessageEvent, useNotificationActions } from '../../../../../../hooks';
-import { CatalogLayoutProps } from '../CatalogLayout.types';
+import type { CatalogLayoutProps } from '../CatalogLayout.types';
 import { CatalogLayoutMarketplaceItemView, OWN_OFFER } from './CatalogLayoutMarketplaceItemView';
 
 /** English fallbacks for the page texts, used only when the external texts lack the key. */

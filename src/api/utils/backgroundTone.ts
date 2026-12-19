@@ -17,7 +17,7 @@ const DARK_TEXT: Rgb = { r: 17, g: 17, b: 17 };
 const channel = (value: number) => {
     const c = value / 255;
 
-    return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
 };
 
 /** WCAG relative luminance, 0 (black) to 1 (white). */

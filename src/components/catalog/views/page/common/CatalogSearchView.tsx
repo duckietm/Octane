@@ -1,11 +1,11 @@
-import { GetSessionDataManager, IFurnitureData } from '@octane/renderer';
-import { ChangeEvent, FC, KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { GetSessionDataManager, type IFurnitureData } from '@octane/renderer';
+import { type ChangeEvent, type FC, type KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { FaTimes } from 'react-icons/fa';
 import {
     CatalogPage,
     FurnitureOffer,
     GetProductDataForLocalization,
-    IPurchasableOffer,
+    type IPurchasableOffer,
     LocalizeText,
     localizeWithFallback,
     PageLocalization,

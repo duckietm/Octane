@@ -1,6 +1,6 @@
-import { CSSProperties, FC, useMemo } from 'react';
+import { type CSSProperties, type FC, useMemo } from 'react';
 import { GetConfigurationValue } from '../../api';
-import { Base, BaseProps } from '../Base';
+import { Base, type BaseProps } from '../Base';
 
 export interface CurrencyIconProps extends BaseProps<HTMLDivElement> {
     type: number | string;

@@ -1,4 +1,4 @@
-import { FC, KeyboardEvent, useEffect, useState } from 'react';
+import { type FC, type KeyboardEvent, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';

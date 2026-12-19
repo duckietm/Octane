@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildChatMentionSuggestions, computeMentionContext, MentionAlias } from './useChatMentions.helpers';
+import { buildChatMentionSuggestions, computeMentionContext, type MentionAlias } from './useChatMentions.helpers';
 
 const ALIASES: MentionAlias[] = [
     { key: 'all', scope: 'everyone', description: '' },

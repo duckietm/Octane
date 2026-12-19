@@ -2,9 +2,9 @@ import {
     AddLinkEventTracker,
     CreateLinkEvent,
     HabboSearchComposer,
-    HabboSearchResultData,
+    type HabboSearchResultData,
     HabboSearchResultEvent,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     RemoveLinkEventTracker,
     RoomEngineEvent,
     RoomId,
@@ -12,7 +12,7 @@ import {
     RoomObjectType,
     UserClassificationMessageEvent
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { GetRoomSession, isModUserSearchAnswer, LocalizeText, localizeWithFallback, SendMessageComposer, TryVisitRoom } from '../../api';
 import { activeModPage, backModPage, focusModPage, modPageId, openedModPages } from '../../api/mod-tools/handheldModPages';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
@@ -40,9 +40,9 @@ import { RoomToolView } from './views/RoomToolView';
 import { RoomVisitsView } from './views/RoomVisitsView';
 import { SendMessageView } from './views/SendMessageView';
 import { StartPanelView } from './views/StartPanelView';
-import { UserClassificationEntry, UserClassificationView } from './views/UserClassificationView';
+import { type UserClassificationEntry, UserClassificationView } from './views/UserClassificationView';
 import { UserInfoView } from './views/UserInfoView';
-import { UserRecordKind, UserRecordsView } from './views/UserRecordsView';
+import { type UserRecordKind, UserRecordsView } from './views/UserRecordsView';
 
 interface SelectedUser {
     userId: number;

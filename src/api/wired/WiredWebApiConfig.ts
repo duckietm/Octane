@@ -1,5 +1,5 @@
 import { GetConfigurationValue, GetRenamedConfigurationValue } from '../octane';
-import { normalizeWebApiBaseUrl, resolveWebApiDocsUrl, resolveWebApiHotels, WebApiHotel, webApiBaseFromSocketUrl } from './WiredWebApi';
+import { normalizeWebApiBaseUrl, resolveWebApiDocsUrl, resolveWebApiHotels, type WebApiHotel, webApiBaseFromSocketUrl } from './WiredWebApi';
 
 /** `wired.webapi.url`, else the websocket's host and port. */
 export const GetDefaultWebApiBaseUrl = (): string | null =>

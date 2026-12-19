@@ -1,4 +1,4 @@
-import { Children, FC, isValidElement, ReactNode } from 'react';
+import { Children, type FC, isValidElement, type ReactNode } from 'react';
 import { ListSelect } from '../../../common/ListSelect';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 

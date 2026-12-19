@@ -1,5 +1,5 @@
-import { CreateLinkEvent, GetSessionDataManager, QuestMessageData } from '@octane/renderer';
-import { CSSProperties, FC, PointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { CreateLinkEvent, GetSessionDataManager, type QuestMessageData } from '@octane/renderer';
+import { type CSSProperties, type FC, type PointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     adjustSeasonalBrightness,
     buildSeasonalCalendarDays,
@@ -24,7 +24,7 @@ import {
     SEASONAL_FLASH_MAX_BRIGHTNESS,
     SEASONAL_HOVER_BRIGHTEN,
     SEASONAL_INDICATOR_COLORS,
-    SeasonalCalendarDay,
+    type SeasonalCalendarDay,
     toCssColor
 } from '../../api';
 import arrowBackActive from '../../assets/images/quests/seasonal-calendar/arrow_back_active.png';

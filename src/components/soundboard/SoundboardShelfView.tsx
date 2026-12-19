@@ -1,8 +1,8 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Hint } from '../../common/Tooltip';
-import { DisplaySoundboardSound } from '../../hooks/soundboard/soundboardPresentation';
+import type { DisplaySoundboardSound } from '../../hooks/soundboard/soundboardPresentation';
 import { SOUNDBOARD_TONE_CLASSES } from './SoundboardPadView';
 
 interface SoundboardShelfViewProps {

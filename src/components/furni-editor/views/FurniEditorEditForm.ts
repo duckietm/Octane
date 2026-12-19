@@ -1,5 +1,5 @@
 import { localizeWithFallback } from '../../../api';
-import { CatalogRef, FurniDetail } from '../../../hooks/furni-editor';
+import type { CatalogRef, FurniDetail } from '../../../hooks/furni-editor';
 
 /** The furni editor's form: the editable fields of an item, their labels, tips and groups, validation and how values and prices are shown. */
 

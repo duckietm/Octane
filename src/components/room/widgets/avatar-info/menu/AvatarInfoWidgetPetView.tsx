@@ -7,9 +7,9 @@ import {
     RoomObjectVariable,
     RoomUnitGiveHandItemPetComposer
 } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { FaBoxOpen, FaCookieBite, FaHandHolding, FaHorse, FaPaw, FaSearch, FaWalking } from 'react-icons/fa';
-import { AvatarInfoPet, GetConfigurationValue, GetOwnRoomObject, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../../api';
+import { type AvatarInfoPet, GetConfigurationValue, GetOwnRoomObject, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../../api';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useHasPermission, useRoom, useSessionInfo, useWiredTools } from '../../../../../hooks';
 import { ContextMenuHeaderView } from '../../context-menu/ContextMenuHeaderView';

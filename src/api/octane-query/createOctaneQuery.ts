@@ -1,5 +1,5 @@
-import { GetCommunication, IMessageComposer, IMessageEvent, MessageEvent } from '@octane/renderer';
-import { QueryKey, UseQueryOptions, UseQueryResult, useQuery } from '@tanstack/react-query';
+import { GetCommunication, type IMessageComposer, type IMessageEvent, type MessageEvent } from '@octane/renderer';
+import { type QueryKey, type UseQueryOptions, type UseQueryResult, useQuery } from '@tanstack/react-query';
 import { SendMessageComposer } from '../octane/SendMessageComposer';
 
 export interface OctaneQueryConfig<TParser extends IMessageEvent, TData> {
@@ -94,7 +94,7 @@ export const awaitOctaneResponse = <TParser extends IMessageEvent, TData>(
 
         let settled = false;
         let timeoutHandle: ReturnType<typeof setTimeout> | null = null;
-        let listener: IMessageEvent | undefined = undefined;
+        let listener: IMessageEvent | undefined;
 
         const cleanup = () => {
             if (timeoutHandle !== null) clearTimeout(timeoutHandle);

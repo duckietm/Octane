@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { FaCheck, FaCopy } from 'react-icons/fa';
 import { LocalizeText } from '../../../api';
 import { LayoutRoomThumbnailView } from '../../../common';

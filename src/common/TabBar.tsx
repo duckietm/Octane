@@ -1,5 +1,5 @@
 import { Tabs } from '@base-ui/react/tabs';
-import { CSSProperties, ReactNode, Ref } from 'react';
+import type { CSSProperties, ReactNode, Ref } from 'react';
 
 export interface TabBarProps {
     /** The selected tab's value, or null when no tab is selected. */

@@ -1,6 +1,6 @@
 import { RoomObjectCategory, RoomObjectUserType } from '@octane/renderer';
 import { useEffect, useMemo, useState } from 'react';
-import { GetRoomSession, MessengerRequest } from '../../../api';
+import { GetRoomSession, type MessengerRequest } from '../../../api';
 import { useFriends } from '../../friends';
 import { useUserAddedEvent, useUserRemovedEvent } from '../engine';
 

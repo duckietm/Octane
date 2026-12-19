@@ -1,9 +1,9 @@
 import {
     FurnitureType,
     GetSessionDataManager,
-    ItemDataStructure,
-    IWiredTradeNode,
-    IWiredTradeRule,
+    type ItemDataStructure,
+    type IWiredTradeNode,
+    type IWiredTradeRule,
     WIRED_TRADE_NODE_FURNI,
     WIRED_TRADE_REQUIREMENT_ANY,
     WIRED_TRADE_REQUIREMENT_ANY_COINS,
@@ -12,14 +12,14 @@ import {
     WIRED_TRADE_RULES_AUTO,
     WIRED_TRADE_RULES_MULTIPLIER
 } from '@octane/renderer';
-import { FC, Fragment, useEffect, useMemo, useState } from 'react';
+import { type FC, Fragment, useEffect, useMemo, useState } from 'react';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import {
     canOfferToWiredTrade,
     FurniCategory,
-    GroupItem,
+    type GroupItem,
     groupWiredTradeItems,
-    IWiredTradeSlot,
+    type IWiredTradeSlot,
     isWiredTradePaymentOnly,
     LocalizeText,
     localizeWithFallback,

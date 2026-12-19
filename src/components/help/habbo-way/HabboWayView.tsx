@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { GetConfigurationValue, HABBO_WAY_DEFAULT_PAGE_COUNT, HABBO_WAY_QUIZ_CODE, localizeWithFallback } from '../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import correctIcon from '../../../assets/images/help/habboway/help_habboway_correct.png';

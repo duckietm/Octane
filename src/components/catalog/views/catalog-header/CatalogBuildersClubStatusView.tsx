@@ -1,5 +1,5 @@
 import { GetTickerTime } from '@octane/renderer';
-import { FC, ReactNode, useEffect, useMemo, useState } from 'react';
+import { type FC, type ReactNode, useEffect, useMemo, useState } from 'react';
 import { CatalogType, FriendlyTime, isBuildersClubEnabled, LocalizeText, localizeWithFallback } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useCatalogData, useCatalogUiState } from '../../../../hooks';
@@ -9,6 +9,7 @@ import { useCatalogData, useCatalogUiState } from '../../../../hooks';
  * The line is localized with a marker per value and each marker becomes that orange bold value.
  */
 export const highlightBuilderValues = (text: string, values: string[]): ReactNode[] =>
+    // biome-ignore lint/suspicious/noControlCharactersInRegex: \u0001 is the separator the hotel wraps its numbers in.
     text.split(/\u0001(\d+)\u0001/).map((part, index) =>
         index % 2 ? (
             <span key={index} className="octane-catalog-builder-header-value">

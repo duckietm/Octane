@@ -1,10 +1,10 @@
-import { FC, useId } from 'react';
+import { type FC, useId } from 'react';
 import { GroupInvitationText } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Checkbox } from '../../../../common/Checkbox';
 import { HandheldCenterCard } from '../../../../common/handheld/HandheldCenterCard';
 import { ToggleButton } from '../../../../common/ToggleButton';
-import { GroupInvitation } from '../../../../state/groupInvitationsStore';
+import type { GroupInvitation } from '../../../../state/groupInvitationsStore';
 import { HandheldGroupBadge } from '../handheld/HandheldGroupParts';
 import type { InvitationSuppressScope } from './GroupInvitationPopupView';
 

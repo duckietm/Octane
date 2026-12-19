@@ -20,7 +20,7 @@ import {
     OctaneVersion,
     PrepareRenderer
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import {
     ClearRememberLogin,
     ClearRememberLoginIfStill,

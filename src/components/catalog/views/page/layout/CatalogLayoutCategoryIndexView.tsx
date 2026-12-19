@@ -1,5 +1,5 @@
-import { FC } from 'react';
-import { ICatalogNode, SanitizeHotelHtml } from '../../../../../api';
+import type { FC } from 'react';
+import { type ICatalogNode, SanitizeHotelHtml } from '../../../../../api';
 import { catalogCategoryChildren } from '../../../../../api/catalog/CatalogCategoryIndex';
 import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';

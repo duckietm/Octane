@@ -1,5 +1,5 @@
 import { GetRoomEngine, RoomAreaSelectionManager } from '@octane/renderer';
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 import { cancelAreaSelecting, LocalizeText } from '../../../../api';
 import { Button, Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

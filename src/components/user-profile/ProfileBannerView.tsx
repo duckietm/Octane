@@ -1,6 +1,6 @@
-import { UserProfileParser } from '@octane/renderer';
-import { CSSProperties, FC, PropsWithChildren } from 'react';
-import { findProfileBanner, ProfileBannerEntry, profileGalleryBannerStyle, profileImageUrl } from '../../api';
+import type { UserProfileParser } from '@octane/renderer';
+import type { CSSProperties, FC, PropsWithChildren } from 'react';
+import { findProfileBanner, type ProfileBannerEntry, profileGalleryBannerStyle, profileImageUrl } from '../../api';
 
 interface ProfileBannerViewProps {
     userProfile: UserProfileParser;

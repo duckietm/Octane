@@ -1,4 +1,4 @@
-import { CatalogType, IPurchasableOffer } from '../../../../../api';
+import { CatalogType, type IPurchasableOffer } from '../../../../../api';
 
 export const AIR_CATALOG_GRID_HORIZONTAL_SPACING = 3;
 export const AIR_GRID_WINDOW_OVERSCAN = 120;

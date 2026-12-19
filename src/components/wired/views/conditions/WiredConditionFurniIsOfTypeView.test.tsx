@@ -1,5 +1,5 @@
 import { cleanup, render } from '@testing-library/react';
-import { PropsWithChildren, ReactNode } from 'react';
+import type { PropsWithChildren, ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const setFurniIds = vi.fn();

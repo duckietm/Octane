@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { WiredExtraNamedCodeVariableView } from './WiredExtraNamedCodeVariableView';
 
 /** AIR's quest variable (QuestVariable): the variable's name and the quest's code (500 characters). */

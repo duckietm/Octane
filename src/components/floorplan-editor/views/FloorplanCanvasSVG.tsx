@@ -1,15 +1,15 @@
 import {
-    Dispatch,
-    FC,
-    ReactElement,
-    PointerEvent as ReactPointerEvent,
+    type Dispatch,
+    type FC,
+    type ReactElement,
+    type PointerEvent as ReactPointerEvent,
     useCallback,
     useEffect,
     useLayoutEffect,
     useMemo,
     useRef,
     useState,
-    WheelEvent
+    type WheelEvent
 } from 'react';
 import { FaCrosshairs, FaExpand, FaMinus, FaPlus, FaSyncAlt } from 'react-icons/fa';
 import { localizeWithFallback } from '../../../api';
@@ -20,8 +20,8 @@ import { useHandheldStore } from '../../../state/handheldStore';
 import { tileToScreen, usePointerToTile } from '../hooks/usePointerToTile';
 import { useTool } from '../hooks/useTool';
 import { MAX_NUM_TILE_PER_AXIS, TILE_SIZE } from '../state/constants';
-import { movePinch, PinchAnchor, PinchPoint, startPinch, TOUCH_DRAW_DELAY_MS, TOUCH_DRAW_SLOP } from '../state/pinch';
-import { FloorplanAction, FloorplanState } from '../state/types';
+import { movePinch, type PinchAnchor, type PinchPoint, startPinch, TOUCH_DRAW_DELAY_MS, TOUCH_DRAW_SLOP } from '../state/pinch';
+import type { FloorplanAction, FloorplanState } from '../state/types';
 import { FloorplanTile } from './FloorplanTile';
 
 type Props = {

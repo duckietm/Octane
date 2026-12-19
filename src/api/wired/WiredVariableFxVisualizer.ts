@@ -1,6 +1,6 @@
 import type { IRoomObjectVariableFxFrame, IRoomObjectVariableFxVisualizer } from '@octane/renderer';
 import { VariableFxStatusData, VariableFxVisualizer } from '@octane/renderer';
-import { IWiredVariableFxConfigLike, IWiredVariableFxStatusLike } from './WiredVariableFx';
+import type { IWiredVariableFxConfigLike, IWiredVariableFxStatusLike } from './WiredVariableFx';
 
 /** What paints one value: the room renderer's port of AIR's painters (VariableFxVisualizer). */
 export interface IWiredVariableFxPainter extends IRoomObjectVariableFxVisualizer {

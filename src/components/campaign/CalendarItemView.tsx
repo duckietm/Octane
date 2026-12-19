@@ -1,5 +1,5 @@
-import { FC } from 'react';
-import { CalendarItemState, getCalendarRewardImageUrl, ICalendarItem } from '../../api';
+import type { FC } from 'react';
+import { CalendarItemState, getCalendarRewardImageUrl, type ICalendarItem } from '../../api';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 

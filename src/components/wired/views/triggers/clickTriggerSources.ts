@@ -1,4 +1,4 @@
-import { WiredSourceOption } from '../WiredSourcesSelector';
+import type { WiredSourceOption } from '../WiredSourcesSelector';
 
 /**
  * Furni sources of the Click Furni and Click Tile triggers. The server's InputSourcesConf lists only the picks (100)

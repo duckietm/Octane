@@ -1,6 +1,6 @@
-import { IRoomUserData, RoomObjectType } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
-import { findLookalikeNames, GetUserProfile, localizeWithFallback, MessengerFriend } from '../../../../api';
+import { type IRoomUserData, RoomObjectType } from '@octane/renderer';
+import { type FC, useEffect, useState } from 'react';
+import { findLookalikeNames, GetUserProfile, localizeWithFallback, type MessengerFriend } from '../../../../api';
 import { LayoutAvatarImageView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useFriendsState, useInventoryTrade, useRoomUserListSnapshot } from '../../../../hooks';

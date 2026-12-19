@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { guardianResultText, guardianStatusIcon, guardianStatusText, guardianText, isAnimatedStatus, statusFromVote } from '../../../api';
 import decisionBad from '../../../assets/images/guide-tool/chat-review/decision-bad.png';
 import decisionOk from '../../../assets/images/guide-tool/chat-review/decision-ok.png';

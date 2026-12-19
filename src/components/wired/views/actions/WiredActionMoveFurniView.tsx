@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -11,7 +11,7 @@ import {
     WIRED_ROTATE_CCW_ICON,
     WIRED_ROTATE_CW_ICON,
     WiredIconRadioGroup,
-    WiredIconRadioOption
+    type WiredIconRadioOption
 } from '../WiredMoveIconRadios';
 import { slotFurniSource } from '../WiredSourceSlots';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';

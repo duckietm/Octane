@@ -2,15 +2,15 @@ import { Collapsible } from '@base-ui/react/collapsible';
 import {
     AcceptFriendResultEvent,
     AddLinkEventTracker,
-    HabboSearchResultData,
+    type HabboSearchResultData,
     HabboSearchResultEvent,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     RemoveFriendComposer,
     RemoveLinkEventTracker,
     SendRoomInviteComposer
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { GetConfigurationValue, GetUserProfile, LocalizeText, MessengerFriend, MessengerRequest, SendMessageComposer } from '../../../../api';
+import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { GetConfigurationValue, GetUserProfile, LocalizeText, type MessengerFriend, type MessengerRequest, SendMessageComposer } from '../../../../api';
 import { DraggableWindow, DraggableWindowPosition } from '../../../../common';
 import { bulkAcceptRequestIds, useFriends, useMessageEvent, useNotificationActions } from '../../../../hooks';
 import './FriendsListView.css';
@@ -24,7 +24,7 @@ import { FriendsListGroupView } from './friends-list-group/FriendsListGroupView'
 import { FriendsListRequestView } from './friends-list-request/FriendsListRequestView';
 import {
     clearAnsweredFriendRequestRows,
-    FriendRequestRow,
+    type FriendRequestRow,
     failFriendRequestRows,
     markFriendRequestRows,
     mergeFriendRequestRows

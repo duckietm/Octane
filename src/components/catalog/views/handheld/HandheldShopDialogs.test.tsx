@@ -7,7 +7,7 @@ import { DESKTOP_LAYOUT } from '../../../../api/handheld/handheldLayout';
 import { useHandheldStore } from '../../../../state/handheldStore';
 import { HandheldSpecialItemsDisplayView } from '../../special-items/HandheldSpecialItemsDisplayView';
 import { CatalogPurchaseConfirmView } from '../CatalogPurchaseConfirmView';
-import { HandheldCatalogGiftView, HandheldCatalogGiftViewProps } from '../gift/HandheldCatalogGiftView';
+import { HandheldCatalogGiftView, type HandheldCatalogGiftViewProps } from '../gift/HandheldCatalogGiftView';
 import { CatalogClubPurchaseConfirmView } from '../page/layout/CatalogClubPurchaseConfirmView';
 import { MarketplaceBuyTokensView, MarketplaceNoCreditsView } from '../page/layout/marketplace/MarketplaceTokenDialogsView';
 import { HandheldMarketplacePostOfferView, HandheldOfferWindowView } from './HandheldShopSheetViews';

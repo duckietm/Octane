@@ -4,7 +4,7 @@ import adventCoins from '../../assets/images/campaign/advent_extras_coins.png';
 import adventDucket from '../../assets/images/campaign/advent_extras_ducket.png';
 import adventHc from '../../assets/images/campaign/advent_extras_hc.png';
 import { GetConfigurationValue } from '../octane';
-import { ICalendarItem } from './ICalendarItem';
+import type { ICalendarItem } from './ICalendarItem';
 
 /** The inventory icon of a floor or wall furni by classname, or null when furnidata does not know it. */
 export const getFurnitureIconUrl = (className: string): string => {

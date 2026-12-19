@@ -14,7 +14,7 @@ import {
     WiredUIUpdateResultEvent
 } from '@octane/renderer';
 import { SendMessageComposer } from '../../api/octane/SendMessageComposer';
-import { IWiredUIWindowData, toWiredUIWindowData, WIRED_UI_TYPE } from '../../api/wired/WiredUI';
+import { type IWiredUIWindowData, toWiredUIWindowData, WIRED_UI_TYPE } from '../../api/wired/WiredUI';
 import { useMessageEvent, useOctaneEvent } from '../events';
 import { useWiredUIStore } from './wiredUIStore';
 

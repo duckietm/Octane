@@ -1,5 +1,5 @@
-import { FC, PropsWithChildren } from 'react';
-import { LayoutNotificationBubbleView, LayoutNotificationBubbleViewProps } from '../../../../common';
+import type { FC, PropsWithChildren } from 'react';
+import { LayoutNotificationBubbleView, type LayoutNotificationBubbleViewProps } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 interface NotificationItemLayoutViewProps extends LayoutNotificationBubbleViewProps {

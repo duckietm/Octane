@@ -1,5 +1,5 @@
 import { RoomObjectCategory } from '@octane/renderer';
-import { Dispatch, FC, SetStateAction } from 'react';
+import type { Dispatch, FC, SetStateAction } from 'react';
 import { LocalizeText } from '../../../../../api';
 import { ContextMenuListItemView } from '../../context-menu/ContextMenuListItemView';
 import { ContextMenuView } from '../../context-menu/ContextMenuView';

@@ -7,7 +7,7 @@ import {
     HotelViewLandingSaveSceneComposer,
     HotelViewLandingVoteComposer
 } from '@octane/renderer';
-import { CSSProperties, FC, FormEvent, PointerEvent, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, type FC, type FormEvent, type PointerEvent, useEffect, useRef, useState } from 'react';
 import { GetConfigurationValue, GetOptionalConfigurationValue, localizeWithFallback, OpenUrl, SendMessageComposer } from '../../api';
 import { getDayNightMomentSlot } from '../../api/hotel-view/DayNightScene';
 import { LayoutAvatarImageView } from '../../common';

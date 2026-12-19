@@ -1,6 +1,6 @@
 import type { FurniRoomData } from '@octane/renderer';
 import { CreateLinkEvent } from '@octane/renderer';
-import { FC, useMemo, useState } from 'react';
+import { type FC, useMemo, useState } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { ClassicScrollAreaView } from '../../../../common/scroll-area/ClassicScrollAreaView';

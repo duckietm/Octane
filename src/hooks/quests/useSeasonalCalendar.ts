@@ -1,13 +1,13 @@
 import {
     AddLinkEventTracker,
-    CatalogPageMessageOfferData,
+    type CatalogPageMessageOfferData,
     CatalogPublishedMessageEvent,
     CreateLinkEvent,
     GetSeasonalCalendarDailyOfferComposer,
     GetSeasonalQuestsOnlyMessageComposer,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     QuestCompletedMessageEvent,
-    QuestMessageData,
+    type QuestMessageData,
     RemoveLinkEventTracker,
     SeasonalCalendarDailyOfferMessageEvent,
     SeasonalQuestsMessageEvent

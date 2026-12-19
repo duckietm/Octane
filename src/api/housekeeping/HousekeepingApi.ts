@@ -28,7 +28,7 @@ import {
     HousekeepingRequestListComposer,
     HousekeepingResetUserPasswordComposer,
     HousekeepingRevokeBanComposer,
-    HousekeepingRoomData,
+    type HousekeepingRoomData,
     HousekeepingRoomDetailEvent,
     HousekeepingRoomListEvent,
     HousekeepingRoomStateComposer,
@@ -41,18 +41,18 @@ import {
     HousekeepingTradeLockUserComposer,
     HousekeepingTransferRoomOwnershipComposer,
     HousekeepingUnbanUserComposer,
-    HousekeepingUserDetailData,
+    type HousekeepingUserDetailData,
     HousekeepingUserDetailEvent,
     HousekeepingUserNoteComposer,
     HousekeepingWordFilterComposer,
-    IMessageComposer
+    type IMessageComposer
 } from '@octane/renderer';
 import { awaitMessageEvent } from '../octane/awaitMessageEvent';
 import { SendMessageComposer } from '../octane/SendMessageComposer';
 import { SerialRequestChannel } from '../octane/SerialRequestChannel';
-import { HousekeepingReloadTarget } from './HousekeepingActionType';
-import { HousekeepingMaintenanceAction } from './HousekeepingHotelTools';
-import {
+import type { HousekeepingReloadTarget } from './HousekeepingActionType';
+import type { HousekeepingMaintenanceAction } from './HousekeepingHotelTools';
+import type {
     IHousekeepingActionLogEntry,
     IHousekeepingActionResult,
     IHousekeepingDashboard,

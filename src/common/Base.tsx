@@ -1,5 +1,14 @@
-import { CSSProperties, DetailedHTMLProps, ElementType, FC, HTMLAttributes, MutableRefObject, ReactNode, useMemo } from 'react';
-import { ColorVariantType, DisplayType, FloatType, OverflowType, PositionType } from './types';
+import {
+    type CSSProperties,
+    type DetailedHTMLProps,
+    type ElementType,
+    type FC,
+    type HTMLAttributes,
+    type MutableRefObject,
+    type ReactNode,
+    useMemo
+} from 'react';
+import type { ColorVariantType, DisplayType, FloatType, OverflowType, PositionType } from './types';
 
 export interface BaseProps<T = HTMLElement> extends DetailedHTMLProps<HTMLAttributes<T>, T> {
     innerRef?: MutableRefObject<T>;

@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { WiredActionLayoutCode } from '../../../../api/wired/WiredActionLayoutCode';
 import { Text } from '../../../../common';

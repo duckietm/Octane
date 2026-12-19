@@ -3,11 +3,11 @@ import {
     GetGuestRoomResultEvent,
     GroupInformationComposer,
     GroupInformationEvent,
-    GroupInformationParser,
+    type GroupInformationParser,
     HabboGroupDeactivatedMessageEvent,
     RoomEntryInfoMessageEvent
 } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 import {
     GetGroupInformation,
     GetGroupManager,

@@ -1,8 +1,8 @@
 import { CreateLinkEvent, HabboClubLevelEnum, SecurityLevel } from '@octane/renderer';
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
-    ChatStyleConfigEntry,
+    type ChatStyleConfigEntry,
     GetClubMemberLevel,
     GetConfigurationValue,
     GetRenamedConfigurationValue,
@@ -219,6 +219,7 @@ export const ChatInputView: FC = () => {
                         event.preventDefault();
                         moveDown();
                         return;
+                    // biome-ignore lint/suspicious/noFallthroughSwitchClause: Tab accepts the highlighted suggestion exactly like Enter.
                     case 'Tab':
                         event.preventDefault();
                     case 'NumpadEnter':

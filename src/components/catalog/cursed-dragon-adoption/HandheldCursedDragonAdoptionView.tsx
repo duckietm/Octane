@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 import { HandheldShopButton, HandheldShopSection, HandheldShopSheet } from '../views/handheld/HandheldShopDialogParts';
 
 export interface HandheldCursedDragonChoice {

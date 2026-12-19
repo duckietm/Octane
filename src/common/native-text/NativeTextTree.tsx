@@ -1,4 +1,4 @@
-import { cloneElement, FC, Fragment, isValidElement, ReactElement, ReactNode } from 'react';
+import { cloneElement, type FC, Fragment, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { NativeLabel } from './NativeLabel';
 import { isNativeTextEnabled } from './nativeTextEnabled';
 

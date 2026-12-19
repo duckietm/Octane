@@ -1,4 +1,4 @@
-import { SOUNDBOARD_TONES, SoundboardCategory, SoundboardTone } from './soundboardPresentation';
+import { SOUNDBOARD_TONES, type SoundboardCategory, type SoundboardTone } from './soundboardPresentation';
 
 /**
  * One entry of `gamedata/SoundData.json`.

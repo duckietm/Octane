@@ -1,5 +1,5 @@
-import { FindNewFriendsMessageComposer, RelationshipStatusEnum, RelationshipStatusInfoMessageParser } from '@octane/renderer';
-import { FC } from 'react';
+import { FindNewFriendsMessageComposer, RelationshipStatusEnum, type RelationshipStatusInfoMessageParser } from '@octane/renderer';
+import type { FC } from 'react';
 import { GetUserProfile, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../api';
 import { Flex, LayoutAvatarImageView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';

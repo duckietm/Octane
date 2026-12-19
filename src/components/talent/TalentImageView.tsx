@@ -1,4 +1,4 @@
-import { FC, ImgHTMLAttributes, useState } from 'react';
+import { type FC, type ImgHTMLAttributes, useState } from 'react';
 import { GetConfigurationValue, talentImageSources, talentProductIconUrl } from '../../api';
 import { TALENT_LIBRARY_IMAGES } from '../../assets/images/talent/library';
 

@@ -1,8 +1,8 @@
-import { FC } from 'react';
-import { MessengerRequest } from '../../../../../api';
+import type { FC } from 'react';
+import type { MessengerRequest } from '../../../../../api';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { FriendsListRequestItemView } from './FriendsListRequestItemView';
-import { FriendRequestRow } from './friendRequestRows';
+import type { FriendRequestRow } from './friendRequestRows';
 
 interface FriendsListRequestViewProps {
     rows: FriendRequestRow[];

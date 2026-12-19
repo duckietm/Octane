@@ -1,4 +1,4 @@
-import { NotificationConfirmItem } from '../../../../api';
+import type { NotificationConfirmItem } from '../../../../api';
 import { NotificationDefaultConfirmView } from './NotificationDefaultConfirmView';
 
 export const GetConfirmLayout = (item: NotificationConfirmItem, onClose: () => void) => {

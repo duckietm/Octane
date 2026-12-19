@@ -3,13 +3,13 @@ import {
     CHEST_LOG_FILTER_CURRENCY,
     CHEST_LOG_FILTER_FURNI,
     CHEST_LOG_LIST_ROOM,
-    IWiredChestTransactionRow,
+    type IWiredChestTransactionRow,
     RoomControllerLevel,
     WiredChestLockComposer,
     WiredChestRoomLogsComposer,
     WiredChestRoomLogsEvent
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../api';
 import { Button, Text } from '../../common';
 import { BaseButton } from '../../common/BaseButton';

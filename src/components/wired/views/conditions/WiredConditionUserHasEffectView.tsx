@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { WiredFurniType } from '../../../../api';
 import { readUserEffectSelection, USER_EFFECT_FROM_FX_FURNI, writeUserEffectSelection } from '../../../../api/wired/WiredUserEffect';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

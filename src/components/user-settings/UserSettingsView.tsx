@@ -1,7 +1,7 @@
 import {
     AddLinkEventTracker,
     CreateLinkEvent,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     OctaneSettingsEvent,
     RemoveLinkEventTracker,
     RoomChatSettings,
@@ -15,7 +15,7 @@ import {
     UserSettingsRoomInvitesComposer,
     UserSettingsSoundComposer
 } from '@octane/renderer';
-import { FC, ReactNode, useEffect, useState } from 'react';
+import { type FC, type ReactNode, useEffect, useState } from 'react';
 import { useUserChatPreferencesStore } from '@/state/userChatPreferences';
 import { DispatchMainEvent, DispatchUiEvent, getAccessToken, localizeWithFallback, SendMessageComposer } from '../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';

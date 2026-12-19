@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
-    EditableFields,
+    type EditableFields,
     expectationsForType,
     lineQueryFor,
     multiheightMismatch,
-    RelatedRow,
+    type RelatedRow,
     relateRows,
     spriteIdMismatch,
     suggestFromFurnidata,

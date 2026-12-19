@@ -1,5 +1,5 @@
-import { GetAvatarRenderManager, HabboClubLevelEnum, IAvatarFigureContainer, SaveWardrobeOutfitMessageComposer } from '@octane/renderer';
-import { FC, useCallback, useMemo } from 'react';
+import { GetAvatarRenderManager, HabboClubLevelEnum, type IAvatarFigureContainer, SaveWardrobeOutfitMessageComposer } from '@octane/renderer';
+import { type FC, useCallback, useMemo } from 'react';
 import { GetClubMemberLevel, LocalizeText, SendMessageComposer } from '../../api';
 import { getWardrobeSlotCount } from '../../api/avatar/wardrobeSlots';
 import hcIconSrc from '../../assets/images/avatareditor/air/wardrobe-hc.png';

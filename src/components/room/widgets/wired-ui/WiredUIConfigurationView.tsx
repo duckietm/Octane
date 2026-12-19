@@ -1,6 +1,12 @@
-import { FC, ReactNode, useState } from 'react';
+import { type FC, type ReactNode, useState } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../../api';
-import { IWiredUIWindowData, normalizeWiredUIIdentifier, validateWiredUIConfiguration, WIRED_UI_LIMITS, WIRED_UI_TYPE } from '../../../../api/wired/WiredUI';
+import {
+    type IWiredUIWindowData,
+    normalizeWiredUIIdentifier,
+    validateWiredUIConfiguration,
+    WIRED_UI_LIMITS,
+    WIRED_UI_TYPE
+} from '../../../../api/wired/WiredUI';
 import { sanitizeWiredUIEditorKeys, WIRED_UI_SUPPORTED_KEYS } from '../../../../api/wired/WiredUIKeyboard';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { CollapsibleSection } from '../../../../common/CollapsibleSection';

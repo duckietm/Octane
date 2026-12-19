@@ -1,4 +1,4 @@
-import { GetSessionDataManager, IRoomSession, RoomControllerLevel, SecurityLevel } from '@octane/renderer';
+import { GetSessionDataManager, type IRoomSession, RoomControllerLevel, SecurityLevel } from '@octane/renderer';
 
 /** permission_definitions key for the ranks that may open `:furni` without room rights. */
 export const FURNI_CHOOSER_PERMISSION = 'acc_furni_chooser';

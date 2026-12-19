@@ -1,11 +1,11 @@
-import { FC, Fragment } from 'react';
+import { type FC, Fragment } from 'react';
 import { GetConfigurationValue, getTalentLevelUpImageUrl, getTalentProductImageUrl, localizeWithFallback } from '../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import vipReward from '../../assets/images/talent/talent_vip_reward.png';
 import { LayoutBadgeImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { ITalentLevelUp } from '../../hooks';
+import type { ITalentLevelUp } from '../../hooks';
 import { TalentImageView } from './TalentImageView';
 
 interface TalentLevelUpViewProps {

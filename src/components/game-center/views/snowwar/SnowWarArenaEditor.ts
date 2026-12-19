@@ -1,4 +1,4 @@
-import { isSnowWarFloorTile, SnowWarEditorTile } from './SnowWarEditorTools';
+import { isSnowWarFloorTile, type SnowWarEditorTile } from './SnowWarEditorTools';
 
 /** The in-arena layout editor: its item and gesture types, the preview walker's steps and path finding, and the palette. */
 

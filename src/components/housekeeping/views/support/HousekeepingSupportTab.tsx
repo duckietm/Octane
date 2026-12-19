@@ -1,5 +1,5 @@
-import { CloseIssuesMessageComposer, IssueMessageData, PickIssuesMessageComposer, ReleaseIssuesMessageComposer } from '@octane/renderer';
-import { FC } from 'react';
+import { CloseIssuesMessageComposer, type IssueMessageData, PickIssuesMessageComposer, ReleaseIssuesMessageComposer } from '@octane/renderer';
+import type { FC } from 'react';
 import { FaCheck, FaHandPaper, FaInbox, FaTimes, FaUndo, FaUser, FaUserShield } from 'react-icons/fa';
 import { groupHousekeepingTickets, HousekeepingTabId, LocalizeText, SendMessageComposer } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
