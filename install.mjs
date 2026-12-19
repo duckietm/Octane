@@ -36,22 +36,20 @@ const IS_WINDOWS = platform() === 'win32';
 const MIN_NODE_MAJOR = 18;
 
 const KEY_SPECS = {
-    'socket.url':           { type: 'url',       schemes: ['ws:', 'wss:'],     flag: 'socket-url' },
-    'api.url':              { type: 'url',       schemes: ['http:', 'https:'], flag: 'api-url' },
-    'asset.url':            { type: 'url',       schemes: ['http:', 'https:'], flag: 'asset-url' },
-    'image.library.url':    { type: 'url',       schemes: ['http:', 'https:'], flag: 'image-library-url' },
-    'camera.url':           { type: 'url',       schemes: ['http:', 'https:'], flag: 'camera-url' },
-    'thumbnails.url':       { type: 'url',       schemes: ['http:', 'https:'], flag: 'thumbnails-url' },
-    'url.prefix':           { type: 'pathOrUrl', schemes: ['http:', 'https:'], flag: 'url-prefix' },
-    'habbopages.url':       { type: 'pathOrUrl', schemes: ['http:', 'https:'], flag: 'habbopages-url' },
-    'apiBaseUrl':           { type: 'url',       schemes: ['http:', 'https:'], flag: 'api-base-url' },
-    'plainConfigBaseUrl':   { type: 'url',       schemes: ['http:', 'https:'], flag: 'plain-config-base-url' },
-    'plainGamedataBaseUrl': { type: 'url',       schemes: ['http:', 'https:'], flag: 'plain-gamedata-base-url' }
+    'socket.url': { type: 'url', schemes: ['ws:', 'wss:'], flag: 'socket-url' },
+    'api.url': { type: 'url', schemes: ['http:', 'https:'], flag: 'api-url' },
+    'asset.url': { type: 'url', schemes: ['http:', 'https:'], flag: 'asset-url' },
+    'image.library.url': { type: 'url', schemes: ['http:', 'https:'], flag: 'image-library-url' },
+    'camera.url': { type: 'url', schemes: ['http:', 'https:'], flag: 'camera-url' },
+    'thumbnails.url': { type: 'url', schemes: ['http:', 'https:'], flag: 'thumbnails-url' },
+    'url.prefix': { type: 'pathOrUrl', schemes: ['http:', 'https:'], flag: 'url-prefix' },
+    'habbopages.url': { type: 'pathOrUrl', schemes: ['http:', 'https:'], flag: 'habbopages-url' },
+    apiBaseUrl: { type: 'url', schemes: ['http:', 'https:'], flag: 'api-base-url' },
+    plainConfigBaseUrl: { type: 'url', schemes: ['http:', 'https:'], flag: 'plain-config-base-url' },
+    plainGamedataBaseUrl: { type: 'url', schemes: ['http:', 'https:'], flag: 'plain-gamedata-base-url' }
 };
 
-const FLAG_TO_KEY = Object.fromEntries(
-    Object.entries(KEY_SPECS).map(([key, spec]) => [spec.flag, key])
-);
+const FLAG_TO_KEY = Object.fromEntries(Object.entries(KEY_SPECS).map(([key, spec]) => [spec.flag, key]));
 
 // config.jsonc lists the configuration files; each URL below lives in the file named here.
 const CONFIG_FILES = [
@@ -99,19 +97,27 @@ const summary = {
 
 const useColor = !process.env.NO_COLOR && process.stdout.isTTY;
 const c = {
-    reset:  useColor ? '\x1b[0m'  : '',
-    bold:   useColor ? '\x1b[1m'  : '',
-    dim:    useColor ? '\x1b[2m'  : '',
-    red:    useColor ? '\x1b[31m' : '',
-    green:  useColor ? '\x1b[32m' : '',
+    reset: useColor ? '\x1b[0m' : '',
+    bold: useColor ? '\x1b[1m' : '',
+    dim: useColor ? '\x1b[2m' : '',
+    red: useColor ? '\x1b[31m' : '',
+    green: useColor ? '\x1b[32m' : '',
     yellow: useColor ? '\x1b[33m' : '',
-    cyan:   useColor ? '\x1b[36m' : ''
+    cyan: useColor ? '\x1b[36m' : ''
 };
 
-function info(msg) { console.log(c.cyan   + '[i]' + c.reset + ' ' + msg); }
-function ok(msg)   { console.log(c.green  + '[+]' + c.reset + ' ' + msg); }
-function warn(msg) { console.log(c.yellow + '[!]' + c.reset + ' ' + msg); }
-function err(msg)  { console.error(c.red  + '[x]' + c.reset + ' ' + msg); }
+function info(msg) {
+    console.log(c.cyan + '[i]' + c.reset + ' ' + msg);
+}
+function ok(msg) {
+    console.log(c.green + '[+]' + c.reset + ' ' + msg);
+}
+function warn(msg) {
+    console.log(c.yellow + '[!]' + c.reset + ' ' + msg);
+}
+function err(msg) {
+    console.error(c.red + '[x]' + c.reset + ' ' + msg);
+}
 
 function step(label) {
     currentStep += 1;
@@ -125,10 +131,10 @@ function step(label) {
 function runShell(cmdString, cwd) {
     return new Promise((resolveFn, rejectFn) => {
         const child = spawn(cmdString, { shell: true, cwd, stdio: 'inherit' });
-        child.on('error', e => rejectFn(new Error("'" + cmdString + "' (cwd: " + cwd + ") failed to start: " + e.message)));
-        child.on('exit', code => {
+        child.on('error', (e) => rejectFn(new Error("'" + cmdString + "' (cwd: " + cwd + ') failed to start: ' + e.message)));
+        child.on('exit', (code) => {
             if (code === 0) resolveFn();
-            else rejectFn(new Error("'" + cmdString + "' (cwd: " + cwd + ") exited with code " + code));
+            else rejectFn(new Error("'" + cmdString + "' (cwd: " + cwd + ') exited with code ' + code));
         });
     });
 }
@@ -138,10 +144,14 @@ function runCapture(cmdString) {
         const child = spawn(cmdString, { shell: true, stdio: ['ignore', 'pipe', 'pipe'] });
         let stdout = '';
         let stderr = '';
-        child.stdout.on('data', d => { stdout += d.toString(); });
-        child.stderr.on('data', d => { stderr += d.toString(); });
-        child.on('error', e => rejectFn(new Error("'" + cmdString + "' failed to start: " + e.message)));
-        child.on('exit', code => {
+        child.stdout.on('data', (d) => {
+            stdout += d.toString();
+        });
+        child.stderr.on('data', (d) => {
+            stderr += d.toString();
+        });
+        child.on('error', (e) => rejectFn(new Error("'" + cmdString + "' failed to start: " + e.message)));
+        child.on('exit', (code) => {
             if (code === 0) resolveFn(stdout.trim());
             else rejectFn(new Error("'" + cmdString + "' exited with code " + code + (stderr ? ': ' + stderr.trim() : '')));
         });
@@ -163,7 +173,7 @@ function validateValue(value, spec) {
         return { valid: false, error: 'not a valid URL' };
     }
     if (spec.schemes.length > 0 && !spec.schemes.includes(parsed.protocol)) {
-        const allowed = spec.schemes.map(s => s.replace(':', '')).join(', ');
+        const allowed = spec.schemes.map((s) => s.replace(':', '')).join(', ');
         return { valid: false, error: 'scheme must be one of: ' + allowed };
     }
     return { valid: true };
@@ -184,21 +194,27 @@ function parseArgs() {
         emulatorConfig: null,
         urlOverrides: {}
     };
-    const builtinFlags = new Set([
-        '--non-interactive', '--skip-prompts',
-        '--skip-build', '--skip-clone', '--skip-link',
-        '--help', '-h'
-    ]);
+    const builtinFlags = new Set(['--non-interactive', '--skip-prompts', '--skip-build', '--skip-clone', '--skip-link', '--help', '-h']);
     for (const arg of process.argv.slice(2)) {
         if (builtinFlags.has(arg)) {
             switch (arg) {
                 case '--non-interactive':
-                case '--skip-prompts': opts.interactive = false; break;
-                case '--skip-build':   opts.skipBuild = true; break;
-                case '--skip-clone':   opts.skipClone = true; break;
-                case '--skip-link':    opts.skipLink = true; break;
+                case '--skip-prompts':
+                    opts.interactive = false;
+                    break;
+                case '--skip-build':
+                    opts.skipBuild = true;
+                    break;
+                case '--skip-clone':
+                    opts.skipClone = true;
+                    break;
+                case '--skip-link':
+                    opts.skipLink = true;
+                    break;
                 case '--help':
-                case '-h':             opts.help = true; break;
+                case '-h':
+                    opts.help = true;
+                    break;
             }
             continue;
         }
@@ -215,12 +231,18 @@ function parseArgs() {
                 continue;
             }
             if (flagName === 'renderer-dir') {
-                if (value.length === 0) { warn('Empty --renderer-dir ignored'); continue; }
+                if (value.length === 0) {
+                    warn('Empty --renderer-dir ignored');
+                    continue;
+                }
                 opts.rendererDir = value;
                 continue;
             }
             if (flagName === 'renderer-repo') {
-                if (value.length === 0) { warn('Empty --renderer-repo ignored'); continue; }
+                if (value.length === 0) {
+                    warn('Empty --renderer-repo ignored');
+                    continue;
+                }
                 opts.rendererRepo = value;
                 continue;
             }
@@ -234,7 +256,10 @@ function parseArgs() {
                 continue;
             }
             if (flagName === 'emulator-config') {
-                if (value.length === 0) { warn('Empty --emulator-config ignored'); continue; }
+                if (value.length === 0) {
+                    warn('Empty --emulator-config ignored');
+                    continue;
+                }
                 opts.emulatorConfig = value;
                 continue;
             }
@@ -253,42 +278,52 @@ function printUsage() {
     const flagList = Object.entries(KEY_SPECS)
         .map(([key, spec]) => '  --' + spec.flag + '=<value>' + ' '.repeat(Math.max(1, 32 - spec.flag.length)) + 'Set ' + key)
         .join('\n');
-    console.log([
-        'Octane cross-platform installer',
-        '',
-        'Usage: node install.mjs [flags]',
-        '',
-        'Workflow flags:',
-        '  --non-interactive, --skip-prompts   Keep default URLs unless overridden by --<key>=<value>',
-        '  --json-mode=<jsonc|legacy|auto>     Choose the JSON parsing mode without prompting',
-        '  --renderer-dir=<path>               Renderer folder (absolute, or relative to the parent dir).',
-        '                                      Default: auto-detect ' + RENDERER_DIR_CANDIDATES.join(' / ') + ', else "' + DEFAULT_RENDERER_DIR_NAME + '". Env: OCTANE_RENDERER_DIR',
-        '  --renderer-repo=<url>               Git URL to clone the renderer from (default: duckietm/Octane-Renderer)',
-        '  --secure=<on|off>                   Encrypted config/gamedata (/nitro-sec/file) and /api. Without the flag the step',
-        '                                      asks, and --non-interactive leaves the current state untouched',
-        '  --secure-api=<on|off>               Encrypt /api calls on their own (default: follows --secure)',
-        '  --emulator-config=<path>            Emulator config.ini to patch (a backup is written first).',
-        '                                      Without it the values are printed to paste into config.ini',
-        '  --skip-build                        Skip the final yarn build',
-        '  --skip-clone                        Skip cloning the renderer',
-        '  --skip-link                         Skip yarn link calls (useful when re-running)',
-        '  --help, -h                          Show this help and exit',
-        '',
-        'URL override flags (override interactive prompts; combine with --non-interactive for fully automated runs):',
-        flagList,
-        '',
-        'Steps performed:',
-        '  1. Check Node >= ' + MIN_NODE_MAJOR + ', yarn, git',
-        '  2. Resolve the renderer dir (--renderer-dir / OCTANE_RENDERER_DIR / interactive prompt / auto-detect ' + RENDERER_DIR_CANDIDATES.join(' or ') + '), cloning to ../' + DEFAULT_RENDERER_DIR_NAME + ' if absent',
-        '  3. yarn install + yarn link in the renderer',
-        '  4. yarn install + yarn link "@octane/renderer" in this project',
-        '  5. Copy the configuration examples to their real names (keeps existing files)',
-        '  6. Choose JSON parsing mode (jsonc recommended) -> writes .octane-build.json',
-        '  7. Prompt for URLs and patch the JSON config files',
-        '  8. Secure mode: patch client-mode.json, generate the emulator master key, check /nitro-sec/bootstrap',
-        '  9. yarn build (honours the JSON mode chosen at step 6)',
-        ''
-    ].join('\n'));
+    console.log(
+        [
+            'Octane cross-platform installer',
+            '',
+            'Usage: node install.mjs [flags]',
+            '',
+            'Workflow flags:',
+            '  --non-interactive, --skip-prompts   Keep default URLs unless overridden by --<key>=<value>',
+            '  --json-mode=<jsonc|legacy|auto>     Choose the JSON parsing mode without prompting',
+            '  --renderer-dir=<path>               Renderer folder (absolute, or relative to the parent dir).',
+            '                                      Default: auto-detect ' +
+                RENDERER_DIR_CANDIDATES.join(' / ') +
+                ', else "' +
+                DEFAULT_RENDERER_DIR_NAME +
+                '". Env: OCTANE_RENDERER_DIR',
+            '  --renderer-repo=<url>               Git URL to clone the renderer from (default: duckietm/Octane-Renderer)',
+            '  --secure=<on|off>                   Encrypted config/gamedata (/nitro-sec/file) and /api. Without the flag the step',
+            '                                      asks, and --non-interactive leaves the current state untouched',
+            '  --secure-api=<on|off>               Encrypt /api calls on their own (default: follows --secure)',
+            '  --emulator-config=<path>            Emulator config.ini to patch (a backup is written first).',
+            '                                      Without it the values are printed to paste into config.ini',
+            '  --skip-build                        Skip the final yarn build',
+            '  --skip-clone                        Skip cloning the renderer',
+            '  --skip-link                         Skip yarn link calls (useful when re-running)',
+            '  --help, -h                          Show this help and exit',
+            '',
+            'URL override flags (override interactive prompts; combine with --non-interactive for fully automated runs):',
+            flagList,
+            '',
+            'Steps performed:',
+            '  1. Check Node >= ' + MIN_NODE_MAJOR + ', yarn, git',
+            '  2. Resolve the renderer dir (--renderer-dir / OCTANE_RENDERER_DIR / interactive prompt / auto-detect ' +
+                RENDERER_DIR_CANDIDATES.join(' or ') +
+                '), cloning to ../' +
+                DEFAULT_RENDERER_DIR_NAME +
+                ' if absent',
+            '  3. yarn install + yarn link in the renderer',
+            '  4. yarn install + yarn link "@octane/renderer" in this project',
+            '  5. Copy the configuration examples to their real names (keeps existing files)',
+            '  6. Choose JSON parsing mode (jsonc recommended) -> writes .octane-build.json',
+            '  7. Prompt for URLs and patch the JSON config files',
+            '  8. Secure mode: patch client-mode.json, generate the emulator master key, check /nitro-sec/bootstrap',
+            '  9. yarn build (honours the JSON mode chosen at step 6)',
+            ''
+        ].join('\n')
+    );
 }
 
 async function checkPrereqs() {
@@ -323,7 +358,7 @@ async function checkPrereqs() {
 // A chosen/explicit path may be absolute or relative to the parent of the client.
 async function resolveRendererDir(opts) {
     const parent = resolve(ROOT, '..');
-    const toAbs = p => (isAbsolute(p) ? resolve(p) : resolve(parent, p));
+    const toAbs = (p) => (isAbsolute(p) ? resolve(p) : resolve(parent, p));
 
     if (opts.rendererDir) {
         const dir = toAbs(opts.rendererDir);
@@ -341,7 +376,10 @@ async function resolveRendererDir(opts) {
     let detected = null;
     for (const name of RENDERER_DIR_CANDIDATES) {
         const candidate = resolve(parent, name);
-        if (existsSync(candidate)) { detected = candidate; break; }
+        if (existsSync(candidate)) {
+            detected = candidate;
+            break;
+        }
     }
     const suggested = detected || resolve(parent, DEFAULT_RENDERER_DIR_NAME);
 
@@ -367,9 +405,19 @@ async function cloneRenderer(opts) {
     RENDERER_DIR = await resolveRendererDir(opts);
     ok('Renderer dir: ' + RENDERER_DIR);
     if (!RENDERER_DIR_CANDIDATES.includes(basename(RENDERER_DIR))) {
-        warn('Custom renderer folder "' + basename(RENDERER_DIR) + '": vite.config resolves it via path alias, but ui/tsconfig.json only lists [' + RENDERER_DIR_CANDIDATES.join(', ') + ']. Add this path under "paths" there so tsc/IDE type-resolution works.');
+        warn(
+            'Custom renderer folder "' +
+                basename(RENDERER_DIR) +
+                '": vite.config resolves it via path alias, but ui/tsconfig.json only lists [' +
+                RENDERER_DIR_CANDIDATES.join(', ') +
+                ']. Add this path under "paths" there so tsc/IDE type-resolution works.'
+        );
     }
-    if (opts.skipClone) { info('--skip-clone: not cloning the renderer'); summary.rendererSkipped = true; return; }
+    if (opts.skipClone) {
+        info('--skip-clone: not cloning the renderer');
+        summary.rendererSkipped = true;
+        return;
+    }
     if (existsSync(RENDERER_DIR)) {
         warn('Renderer already present at ' + RENDERER_DIR + ' - skipping clone (yarn install/link will still run).');
         summary.rendererSkipped = true;
@@ -385,7 +433,10 @@ async function setupRenderer(opts) {
         throw new Error('Renderer directory not found: ' + RENDERER_DIR + '. Re-run without --skip-clone or clone it manually.');
     }
     await runShell('yarn install', RENDERER_DIR);
-    if (opts.skipLink) { info('--skip-link: skipping yarn link in renderer'); return; }
+    if (opts.skipLink) {
+        info('--skip-link: skipping yarn link in renderer');
+        return;
+    }
     try {
         await runShell('yarn link', RENDERER_DIR);
     } catch (e) {
@@ -395,7 +446,10 @@ async function setupRenderer(opts) {
 
 async function setupClient(opts) {
     await runShell('yarn install', ROOT);
-    if (opts.skipLink) { info('--skip-link: skipping yarn link in client'); return; }
+    if (opts.skipLink) {
+        info('--skip-link: skipping yarn link in client');
+        return;
+    }
     try {
         await runShell('yarn link "@octane/renderer"', ROOT);
     } catch (e) {
@@ -448,11 +502,9 @@ async function chooseJsonMode(opts) {
         while (chosen === null) {
             const defaultLabel = existing || '1=JSONC';
             const answer = (await rl.question('  Choice [' + defaultLabel + ']: ')).trim().toLowerCase();
-            chosen = answer.length === 0
-                ? (existing || DEFAULT_JSON_MODE)
-                : normalizeJsonModeAnswer(answer);
+            chosen = answer.length === 0 ? existing || DEFAULT_JSON_MODE : normalizeJsonModeAnswer(answer);
 
-            if(chosen === null) warn('Invalid choice. Enter 1, 2, jsonc, json, legacy, or auto.');
+            if (chosen === null) warn('Invalid choice. Enter 1, 2, jsonc, json, legacy, or auto.');
         }
     } finally {
         activeReadline = null;
@@ -513,7 +565,8 @@ async function copyConfigs() {
             summary.configsCreated.push(target);
         }
     }
-    if (summary.configsKept.length) warn(summary.configsKept.length + ' configuration file(s) already exist - kept as they are (URL overrides will still patch them).');
+    if (summary.configsKept.length)
+        warn(summary.configsKept.length + ' configuration file(s) already exist - kept as they are (URL overrides will still patch them).');
     if (summary.configsCreated.length) ok('Created ' + summary.configsCreated.length + ' configuration file(s)');
 }
 
@@ -531,7 +584,7 @@ async function applyOverridesNonInteractive(opts) {
         }
         let changed = false;
         for (const key of entry.keys) {
-            if (Object.prototype.hasOwnProperty.call(opts.urlOverrides, key)) {
+            if (Object.hasOwn(opts.urlOverrides, key)) {
                 const value = opts.urlOverrides[key];
                 const result = validateValue(value, KEY_SPECS[key]);
                 if (!result.valid) {
@@ -565,7 +618,7 @@ async function promptConfigs(opts) {
     }
     info('Press Enter to keep the current value shown in [brackets]. URLs are validated.');
     if (overrideKeys.length > 0) {
-        info('CLI overrides take precedence and skip prompts: ' + overrideKeys.map(k => '--' + KEY_SPECS[k].flag).join(', '));
+        info('CLI overrides take precedence and skip prompts: ' + overrideKeys.map((k) => '--' + KEY_SPECS[k].flag).join(', '));
     }
     const rl = readline.createInterface({ input, output });
     activeReadline = rl;
@@ -585,13 +638,17 @@ async function promptConfigs(opts) {
             let changed = false;
             for (const key of entry.keys) {
                 const spec = KEY_SPECS[key];
-                if (Object.prototype.hasOwnProperty.call(opts.urlOverrides, key)) {
+                if (Object.hasOwn(opts.urlOverrides, key)) {
                     const value = opts.urlOverrides[key];
                     const result = validateValue(value, spec);
                     if (!result.valid) {
                         throw new Error('Invalid value for --' + spec.flag + '=' + JSON.stringify(value) + ': ' + result.error);
                     }
-                    if (obj[key] !== value) { obj[key] = value; text = setJsoncString(text, key, value); changed = true; }
+                    if (obj[key] !== value) {
+                        obj[key] = value;
+                        text = setJsoncString(text, key, value);
+                        changed = true;
+                    }
                     console.log('    ' + c.dim + key + ' = ' + value + '  (from --' + spec.flag + ')' + c.reset);
                     continue;
                 }
@@ -717,7 +774,8 @@ async function applySecure(opts, rl) {
         const { 'nitro.secure.master_key': generated, ...withoutKey } = values;
         console.log('\n  Add this to the emulator config.ini:\n');
         console.log(buildIniSnippet(withoutKey).replace(/^/gm, '    '));
-        if (generated) warn('No master key was printed: pass --emulator-config=<path> so one is generated and written there, or set nitro.secure.master_key yourself.');
+        if (generated)
+            warn('No master key was printed: pass --emulator-config=<path> so one is generated and written there, or set nitro.secure.master_key yourself.');
         console.log('');
     }
 
@@ -730,13 +788,20 @@ async function applySecure(opts, rl) {
             const probe = await probeBootstrap(apiBase);
             summary.secure.probe = probe.state;
             if (probe.state === 'ready') ok('Emulator at ' + apiBase + ' answers /nitro-sec/bootstrap (fp ' + (probe.fingerprint || 'n/a') + ')');
-            else warn('Bootstrap check at ' + apiBase + ': ' + probe.state + ' (' + probe.detail + '). Expected until the emulator runs with the new config.ini.');
+            else
+                warn(
+                    'Bootstrap check at ' + apiBase + ': ' + probe.state + ' (' + probe.detail + '). Expected until the emulator runs with the new config.ini.'
+                );
         }
     }
 }
 
 async function runBuild(opts) {
-    if (opts.skipBuild) { info('--skip-build: skipping yarn build'); summary.buildSkipped = true; return; }
+    if (opts.skipBuild) {
+        info('--skip-build: skipping yarn build');
+        summary.buildSkipped = true;
+        return;
+    }
     await runShell('yarn build', ROOT);
     summary.buildRan = true;
 }
@@ -749,17 +814,22 @@ function printSummary() {
     console.log(c.bold + '================================================================' + c.reset);
     console.log(' Renderer:   ' + RENDERER_DIR + (summary.rendererCloned ? '  (cloned)' : '  (already present)'));
     if (summary.configsCreated.length) console.log(' Created:    ' + summary.configsCreated.join(', '));
-    if (summary.configsKept.length)    console.log(' Kept:       ' + summary.configsKept.join(', '));
+    if (summary.configsKept.length) console.log(' Kept:       ' + summary.configsKept.join(', '));
     if (summary.configsPatched.length) console.log(' Patched:    ' + summary.configsPatched.join(', '));
-    if (summary.jsonMode)              console.log(' JSON mode:  ' + summary.jsonMode + (summary.jsonModeSource ? '  (' + summary.jsonModeSource + ')' : ''));
+    if (summary.jsonMode) console.log(' JSON mode:  ' + summary.jsonMode + (summary.jsonModeSource ? '  (' + summary.jsonModeSource + ')' : ''));
     if (summary.secure) {
         const s = summary.secure;
-        console.log(' Secure:     assets=' + s.assets + ', api=' + s.api
-            + (s.iniPatched ? ', config.ini patched' : ', config.ini values printed above')
-            + (s.probe ? ', bootstrap ' + s.probe : ''));
+        console.log(
+            ' Secure:     assets=' +
+                s.assets +
+                ', api=' +
+                s.api +
+                (s.iniPatched ? ', config.ini patched' : ', config.ini values printed above') +
+                (s.probe ? ', bootstrap ' + s.probe : '')
+        );
     }
-    if (summary.buildRan)              console.log(' Build:      ' + c.green + 'OK' + c.reset + ' -> ' + distPath);
-    else if (summary.buildSkipped)     console.log(' Build:      skipped');
+    if (summary.buildRan) console.log(' Build:      ' + c.green + 'OK' + c.reset + ' -> ' + distPath);
+    else if (summary.buildSkipped) console.log(' Build:      skipped');
     console.log('');
     console.log(' Next steps:');
     console.log('   - Development:  yarn start');
@@ -773,28 +843,43 @@ function printSummary() {
 
 async function main() {
     const opts = parseArgs();
-    if (opts.help) { printUsage(); process.exit(0); }
+    if (opts.help) {
+        printUsage();
+        process.exit(0);
+    }
 
     RENDERER_REPO_URL = opts.rendererRepo || DEFAULT_RENDERER_REPO_URL;
 
     console.log(c.bold + 'Octane installer' + c.reset + ' (' + (IS_WINDOWS ? 'Windows' : platform()) + ')');
     console.log('Project root: ' + ROOT);
 
-    step(STEPS[0]); await checkPrereqs();
-    step(STEPS[1]); await cloneRenderer(opts);
-    step(STEPS[2]); await setupRenderer(opts);
-    step(STEPS[3]); await setupClient(opts);
-    step(STEPS[4]); await copyConfigs();
-    step(STEPS[5]); await chooseJsonMode(opts);
-    step(STEPS[6]); await promptConfigs(opts);
-    step(STEPS[7]); await configureSecure(opts);
-    step(STEPS[8]); await runBuild(opts);
-    step(STEPS[9]); printSummary();
+    step(STEPS[0]);
+    await checkPrereqs();
+    step(STEPS[1]);
+    await cloneRenderer(opts);
+    step(STEPS[2]);
+    await setupRenderer(opts);
+    step(STEPS[3]);
+    await setupClient(opts);
+    step(STEPS[4]);
+    await copyConfigs();
+    step(STEPS[5]);
+    await chooseJsonMode(opts);
+    step(STEPS[6]);
+    await promptConfigs(opts);
+    step(STEPS[7]);
+    await configureSecure(opts);
+    step(STEPS[8]);
+    await runBuild(opts);
+    step(STEPS[9]);
+    printSummary();
 }
 
 process.on('SIGINT', () => {
     if (activeReadline) {
-        try { activeReadline.close(); } catch {}
+        try {
+            activeReadline.close();
+        } catch {}
         activeReadline = null;
     }
     const label = STEPS[currentStep - 1] || 'startup';
@@ -803,7 +888,7 @@ process.on('SIGINT', () => {
     process.exit(130);
 });
 
-main().catch(e => {
+main().catch((e) => {
     const label = STEPS[currentStep - 1] || 'startup';
     err('');
     err('Step ' + currentStep + ' (' + label + ') failed:');

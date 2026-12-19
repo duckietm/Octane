@@ -27,7 +27,8 @@ vi.mock('../../api', () => ({
 vi.mock('../../hooks', () => ({
     useCatalogActions: () => ({ refreshIndex: mocks.refreshIndex, refreshCurrentPage: mocks.refreshCurrentPage }),
     useCatalogUiState: () => ({ currentType: 'NORMAL' }),
-    useMessageEvent: (eventType: any, handler: (event: any) => void) => mocks.handlers.set(`${eventType?.name ?? 'anonymous'}-${mocks.handlers.size}`, handler),
+    useMessageEvent: (eventType: { name?: string } | undefined, handler: (event: AdminMessageEvent) => void) =>
+        mocks.handlers.set(`${eventType?.name ?? 'anonymous'}-${mocks.handlers.size}`, handler),
     useNotificationActions: () => ({ simpleAlert: null })
 }));
 
@@ -57,7 +58,11 @@ const Probe = ({ action }: { action: PageMutationAction }) => {
         }
     };
 
-    return <button type="button" onClick={mutate}>{action}</button>;
+    return (
+        <button type="button" onClick={mutate}>
+            {action}
+        </button>
+    );
 };
 
 const OfferProbe = () => {
@@ -125,7 +130,7 @@ const emitAdminResult = (parser: Record<string, unknown>) => {
 };
 
 describe('CatalogAdminProvider page mutations', () => {
-    let studio: Record<string, any>;
+    let studio: Record<string, unknown>;
 
     beforeEach(() => {
         mocks.applyMutation.mockReset();
