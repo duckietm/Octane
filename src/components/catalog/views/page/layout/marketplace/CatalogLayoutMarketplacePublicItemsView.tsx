@@ -6,11 +6,12 @@ import {
     MarketplaceBuyOfferResultEvent,
     NftMarketplaceBuyResultEvent
 } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import type { FC } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { IMarketplaceSearchOptions } from '../../../../../../api';
 import {
     collectiblesMarketplaceText,
     getMarketplaceListStatusText,
-    IMarketplaceSearchOptions,
     isCollectiblesMarketplaceEnabled,
     LocalizeText,
     localizeWithFallback,
@@ -28,12 +29,11 @@ import {
 import { BaseButton, ClassicScrollAreaView } from '../../../../../../common';
 import { NativeTextTree } from '../../../../../../common/native-text/NativeTextTree';
 import { useMarketplaceConfiguration, useMessageEvent, useNotificationActions, usePurse } from '../../../../../../hooks';
-import { CatalogLayoutProps } from '../CatalogLayout.types';
+import type { CatalogLayoutProps } from '../CatalogLayout.types';
 import { CatalogLayoutMarketplaceItemView, PUBLIC_OFFER } from './CatalogLayoutMarketplaceItemView';
 import { CatalogLayoutMarketplaceOfferDetailsView } from './CatalogLayoutMarketplaceOfferDetailsView';
-import { MarketplaceSearchFormState, SearchFormView } from './CatalogLayoutMarketplaceSearchFormView';
-
-export interface CatalogLayoutMarketplacePublicItemsViewProps extends CatalogLayoutProps {}
+import type { MarketplaceSearchFormState } from './CatalogLayoutMarketplaceSearchFormView';
+import { SearchFormView } from './CatalogLayoutMarketplaceSearchFormView';
 
 /** AIR search_selector: button_group_left / center / right, 107 + 106 + 107 wide. */
 const SEARCH_TABS: { type: number; key: string; fallback: string; position: string }[] = [
@@ -60,8 +60,8 @@ type SearchRequest = IMarketplaceSearchOptions & { combineUniques: boolean; offe
  * 360x120 search_container, the status line at y 155 and the 340x58 offer rows from y 170. "Meubi Info"
  * hides all of it under marketplace_offer_details.
  */
-export const CatalogLayoutMarketplacePublicItemsView: FC<CatalogLayoutMarketplacePublicItemsViewProps> = () => {
-    const [searchType, setSearchType] = useState(MarketplaceSearchType.BY_ACTIVITY);
+export const CatalogLayoutMarketplacePublicItemsView: FC<CatalogLayoutProps> = () => {
+    const [searchType, setSearchType] = useState<number>(MarketplaceSearchType.BY_ACTIVITY);
     const [sortType, setSortType] = useState(MARKETPLACE_SORT_TYPES[MarketplaceSearchType.BY_ACTIVITY][0]);
     const [combineUniques, setCombineUniques] = useState(true);
     const [form, setForm] = useState<MarketplaceSearchFormState>(EMPTY_FORM);
@@ -79,7 +79,7 @@ export const CatalogLayoutMarketplacePublicItemsView: FC<CatalogLayoutMarketplac
     const sortTypes = MARKETPLACE_SORT_TYPES[searchType];
 
     // AIR MarketPlaceLogic.requestOffers: remember the search so a purchase can refresh it.
-    const requestOffers = (options: SearchRequest) => {
+    const requestOffers = useCallback((options: SearchRequest) => {
         lastSearchRef.current = options;
         setSearching(true);
         SendMessageComposer(
@@ -92,7 +92,7 @@ export const CatalogLayoutMarketplacePublicItemsView: FC<CatalogLayoutMarketplac
                 options.offerSource ?? MarketplaceOfferSource.ALL
             )
         );
-    };
+    }, []);
 
     // AIR doSearch: the inputs of the current panel (only the advanced one has them), the sort and the combine box.
     const doSearch = (
@@ -114,7 +114,7 @@ export const CatalogLayoutMarketplacePublicItemsView: FC<CatalogLayoutMarketplac
     // AIR displayMainView: select "by activity" and search once.
     useEffect(() => {
         requestOffers({ minPrice: -1, maxPrice: -1, query: '', type: MARKETPLACE_SORT_TYPES[MarketplaceSearchType.BY_ACTIVITY][0], combineUniques: true });
-    }, []);
+    }, [requestOffers]);
 
     // AIR selectSearchCategory: a fresh search panel with the first sort selected; the simple tabs search right away.
     const selectSearchType = (type: number) => {
@@ -152,11 +152,11 @@ export const CatalogLayoutMarketplacePublicItemsView: FC<CatalogLayoutMarketplac
     // buying until the page was opened again.
     const buyTimeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
 
-    const releaseBuy = () => {
+    const releaseBuy = useCallback(() => {
         isBuyingRef.current = false;
         if (buyTimeoutRef.current) clearTimeout(buyTimeoutRef.current);
         buyTimeoutRef.current = null;
-    };
+    }, []);
 
     const sendBuy = (offerId: number) => {
         if (isBuyingRef.current) return;
@@ -184,7 +184,7 @@ export const CatalogLayoutMarketplacePublicItemsView: FC<CatalogLayoutMarketplac
             collectiblesMarketplaceText('catalog.alert.notenough.emeralds.title')
         );
 
-    useEffect(() => () => releaseBuy(), []);
+    useEffect(() => () => releaseBuy(), [releaseBuy]);
 
     const purchaseItem = (offerData: MarketplaceOfferData) => {
         // A collectible costs emeralds: the server checks the balance and answers NOT_ENOUGH_EMERALDS.
