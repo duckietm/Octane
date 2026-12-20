@@ -30,7 +30,7 @@ export const HousekeepingRoomsTab: FC = () => {
     const history = useMemo(() => (selectedRoom ? actionLog.filter((entry) => isAuditEntryAboutRoom(entry, selectedRoom.id)) : []), [actionLog, selectedRoom]);
 
     const submitLookup = () => {
-        const idFromQuery = parseInt(query.trim());
+        const idFromQuery = parseInt(query.trim(), 10);
         const id = Number.isFinite(idFromQuery) && idFromQuery > 0 ? idFromQuery : currentRoomId;
 
         if (id > 0) lookupRoomById(id);

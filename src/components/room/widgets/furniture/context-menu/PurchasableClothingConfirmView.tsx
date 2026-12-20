@@ -48,11 +48,11 @@ export const PurchasableClothingConfirmView: FC<PurchasableClothingConfirmViewPr
         if (roomSession && objectId >= 0) {
             const furniData = GetFurnitureDataForRoomObject(roomSession.roomId, objectId, RoomObjectCategory.FLOOR);
 
-            if (furniData && furniData.customParams && furniData.customParams.length) {
+            if (furniData?.customParams?.length) {
                 const setIds = furniData.customParams
                     .split(',')
-                    .map((part) => parseInt(part))
-                    .filter((id) => !isNaN(id));
+                    .map((part) => parseInt(part, 10))
+                    .filter((id) => !Number.isNaN(id));
 
                 for (const setId of setIds) {
                     if (GetAvatarRenderManager().isValidFigureSetForGender(setId, gender)) validSets.push(setId);
