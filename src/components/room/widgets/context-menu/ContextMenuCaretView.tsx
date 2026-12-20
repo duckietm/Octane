@@ -21,8 +21,8 @@ export const ContextMenuCaretView: FC<CaretViewProps> = (props) => {
     return (
         <NativeTextTree>
             <Flex alignItems={alignItems} classNames={getClassNames} justifyContent={justifyContent} {...rest}>
-                {showIcon && !collapsed && <FaCaretDown className="fa-icon align-self-center" />}
-                {showIcon && collapsed && <FaCaretUp className="fa-icon align-self-center" />}
+                {showIcon && !collapsed && <FaCaretDown className="fa-icon self-center" />}
+                {showIcon && collapsed && <FaCaretUp className="fa-icon self-center" />}
             </Flex>
         </NativeTextTree>
     );
