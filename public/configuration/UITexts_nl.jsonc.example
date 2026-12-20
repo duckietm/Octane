@@ -2891,6 +2891,7 @@
     "octane.toolbar.no_videos_watched_yet": "Nog geen video's bekeken",
     "octane.toolbar.play_this_video_for_everyone_in": "Speel deze video voor iedereen in de kamer",
     "octane.toolbar.playlist_is_empty": "De afspeellijst is leeg",
+    "octane.toolbar.queue": "Wachtrij:",
     "octane.toolbar.quick_share": "📋 Snel delen",
     "octane.toolbar.select_a_video_first_to_share": "Kies eerst een video om te delen",
     "octane.toolbar.share_video": "📤 Video delen",

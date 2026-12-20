@@ -2891,6 +2891,7 @@
     "octane.toolbar.no_videos_watched_yet": "لم تُشاهَد أي فيديوهات بعد",
     "octane.toolbar.play_this_video_for_everyone_in": "تشغيل هذا الفيديو للجميع في الغرفة",
     "octane.toolbar.playlist_is_empty": "قائمة التشغيل فارغة",
+    "octane.toolbar.queue": "قائمة الانتظار:",
     "octane.toolbar.quick_share": "📋 مشاركة سريعة",
     "octane.toolbar.select_a_video_first_to_share": "اختر فيديو أولًا لمشاركته",
     "octane.toolbar.share_video": "📤 مشاركة الفيديو",
