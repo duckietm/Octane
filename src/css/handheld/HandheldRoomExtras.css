@@ -486,7 +486,7 @@
 }
 
 /* On its side there is little height: the card may use the strip of the toolbar too. */
-:root[data-handheld='landscape'] .octane-handheld-rx-scrim {
+:root[data-handheld="landscape"] .octane-handheld-rx-scrim {
     padding-top: max(var(--hh-space-2), var(--octane-safe-top, 0px));
     padding-bottom: max(var(--hh-space-2), var(--octane-safe-bottom, 0px));
 }
@@ -510,7 +510,7 @@
     line-height: 18px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-card {
+:root[data-handheld="landscape"] .octane-handheld-rx-card {
     width: min(100%, 440px);
 }
 
@@ -529,7 +529,7 @@
     background: linear-gradient(180deg, var(--hh-air-blue-header-line) 0%, var(--hh-air-blue-header) 100%);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-card__head {
+:root[data-handheld="landscape"] .octane-handheld-rx-card__head {
     height: 46px;
 }
 
@@ -603,7 +603,7 @@
     overscroll-behavior: contain;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-card__body {
+:root[data-handheld="landscape"] .octane-handheld-rx-card__body {
     gap: var(--hh-space-2);
     padding: var(--hh-space-3) var(--hh-space-4);
 }
@@ -615,7 +615,7 @@
     padding: 0 var(--hh-space-4) var(--hh-space-4);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-card__actions {
+:root[data-handheld="landscape"] .octane-handheld-rx-card__actions {
     padding-bottom: var(--hh-space-3);
 }
 
@@ -658,7 +658,6 @@
 :root[data-handheld] .octane-handheld-rx-door__dots i:nth-child(3) {
     animation-delay: 0.4s;
 }
-
 
 /* The room link: picture and texts, the link field and its copy button. */
 :root[data-handheld] .octane-handheld-rx-link__hero {
@@ -732,13 +731,13 @@
     flex: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-quest__hero {
+:root[data-handheld="landscape"] .octane-handheld-rx-quest__hero {
     flex-direction: row;
     justify-content: center;
     gap: var(--hh-space-3);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-quest__icon {
+:root[data-handheld="landscape"] .octane-handheld-rx-quest__icon {
     width: 84px;
     height: 72px;
     background-size: contain;
@@ -788,7 +787,7 @@
     transition: height var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-dock {
+:root[data-handheld="landscape"] .octane-handheld-rx-dock {
     top: 0;
     bottom: 0;
     left: auto;
@@ -803,7 +802,7 @@
     max-height: calc(100dvh - var(--octane-keyboard-inset, 0px) - var(--octane-safe-top, 0px));
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-dock .octane-handheld-sheet {
+:root[data-handheld="landscape"] .octane-handheld-rx-dock .octane-handheld-sheet {
     padding-right: var(--octane-safe-right, 0px);
 }
 
@@ -1001,16 +1000,16 @@
 }
 
 /* On its side the height is short: no shelf (its chips "Favourites" / "Recent" hold the same sounds), lower pads. */
-:root[data-handheld='landscape'] .octane-handheld-rx-sb__shelf {
+:root[data-handheld="landscape"] .octane-handheld-rx-sb__shelf {
     display: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-sb__pad-play {
+:root[data-handheld="landscape"] .octane-handheld-rx-sb__pad-play {
     min-height: 72px;
     padding-top: var(--hh-space-2);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-sb__pad-icon {
+:root[data-handheld="landscape"] .octane-handheld-rx-sb__pad-icon {
     width: 28px;
     height: 28px;
 }
@@ -1098,7 +1097,7 @@
     list-style: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-rares__list {
+:root[data-handheld="landscape"] .octane-handheld-rx-rares__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -1186,7 +1185,7 @@
     gap: var(--hh-space-3);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-raid__cards {
+:root[data-handheld="landscape"] .octane-handheld-rx-raid__cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
 }
@@ -1299,15 +1298,15 @@
     animation: pulseGlowRed 1.2s ease-in-out infinite;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-raid .octane-handheld-rx__bar {
+:root[data-handheld="landscape"] .octane-handheld-rx-raid .octane-handheld-rx__bar {
     flex-wrap: nowrap;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-raid__status {
+:root[data-handheld="landscape"] .octane-handheld-rx-raid__status {
     flex: 1 1 auto;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-raid .octane-handheld-rx__bar-actions {
+:root[data-handheld="landscape"] .octane-handheld-rx-raid .octane-handheld-rx__bar-actions {
     flex: 0 0 300px;
 }
 
@@ -1320,16 +1319,16 @@
     min-height: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-seasonal__layout[data-page="days"] {
+:root[data-handheld="landscape"] .octane-handheld-rx-seasonal__layout[data-page="days"] {
     flex-direction: row;
     gap: var(--hh-space-3);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-seasonal__main {
+:root[data-handheld="landscape"] .octane-handheld-rx-seasonal__main {
     margin-right: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-seasonal__side {
+:root[data-handheld="landscape"] .octane-handheld-rx-seasonal__side {
     flex: 0 0 min(320px, 42%);
     margin-left: 0;
 }
@@ -1469,7 +1468,6 @@
     outline: 3px solid var(--hh-air-blue-deep);
     animation: none;
 }
-
 
 :root[data-handheld] .octane-handheld-rx-seasonal__extras {
     display: grid;
@@ -1632,7 +1630,10 @@
     font-size: var(--hh-size-m);
 }
 
-:root[data-handheld] .octane-handheld-rx-seasonal__details .octane-quest-entry[data-accepted="true"] :is(.octane-quest-campaign, .octane-quest-campaign-header) {
+:root[data-handheld]
+    .octane-handheld-rx-seasonal__details
+    .octane-quest-entry[data-accepted="true"]
+    :is(.octane-quest-campaign, .octane-quest-campaign-header) {
     background: var(--hh-air-count-yellow);
     color: var(--hh-air-text);
 }
@@ -1681,7 +1682,7 @@
     gap: var(--hh-space-2);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-trax__songs {
+:root[data-handheld="landscape"] .octane-handheld-rx-trax__songs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -1840,13 +1841,13 @@
     min-height: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-trax__editor {
+:root[data-handheld="landscape"] .octane-handheld-rx-trax__editor {
     display: grid;
     grid-template-columns: minmax(240px, 34%) minmax(0, 1fr);
     gap: var(--hh-space-3);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-trax__left {
+:root[data-handheld="landscape"] .octane-handheld-rx-trax__left {
     margin-right: 0;
     gap: var(--hh-space-2);
 }
@@ -1865,23 +1866,23 @@
 }
 
 /* On its side the tools are their icons (their names stay their labels). */
-:root[data-handheld='landscape'] .octane-handheld-rx-trax__tools {
+:root[data-handheld="landscape"] .octane-handheld-rx-trax__tools {
     flex-wrap: nowrap;
     padding: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-trax__tool-text {
+:root[data-handheld="landscape"] .octane-handheld-rx-trax__tool-text {
     display: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-trax__tools .octane-handheld-rx__chip {
+:root[data-handheld="landscape"] .octane-handheld-rx-trax__tools .octane-handheld-rx__chip {
     justify-content: center;
     width: var(--hh-touch);
     height: var(--hh-touch);
     padding: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-trax__tools .octane-handheld-rx__chip::after {
+:root[data-handheld="landscape"] .octane-handheld-rx-trax__tools .octane-handheld-rx__chip::after {
     content: none;
 }
 
@@ -1957,7 +1958,7 @@
     gap: 6px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-trax__tracks {
+:root[data-handheld="landscape"] .octane-handheld-rx-trax__tracks {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -2009,7 +2010,7 @@
     white-space: nowrap;
 }
 
-:root[data-handheld='portrait'] .octane-handheld-rx-trax__track .octane-handheld-rx-trax__cartridge {
+:root[data-handheld="portrait"] .octane-handheld-rx-trax__track .octane-handheld-rx-trax__cartridge {
     display: none;
 }
 
@@ -2096,7 +2097,7 @@
     gap: 6px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-trax__samples {
+:root[data-handheld="landscape"] .octane-handheld-rx-trax__samples {
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
@@ -2301,15 +2302,15 @@
     background-color: var(--hh-air-hud-line);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-trax__ruler {
+:root[data-handheld="landscape"] .octane-handheld-rx-trax__ruler {
     height: 36px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-trax__channel {
+:root[data-handheld="landscape"] .octane-handheld-rx-trax__channel {
     height: 36px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-trax__timeline {
+:root[data-handheld="landscape"] .octane-handheld-rx-trax__timeline {
     padding: 6px;
 }
 
@@ -2358,7 +2359,7 @@
     gap: 6px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-trax__transport {
+:root[data-handheld="landscape"] .octane-handheld-rx-trax__transport {
     margin: 0;
     padding: 0;
     border: 0;
@@ -2402,7 +2403,7 @@
     color: var(--hh-on-primary);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rx-trax__key.is-play {
+:root[data-handheld="landscape"] .octane-handheld-rx-trax__key.is-play {
     flex-basis: 48px;
     width: 48px;
     height: 48px;

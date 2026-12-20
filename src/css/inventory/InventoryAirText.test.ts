@@ -1,8 +1,7 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { readStylesheet } from '../../test-utils/readStylesheet';
 
-const read = (name: string) => readFileSync(join(process.cwd(), 'src/css/inventory', name), 'utf8');
+const read = (name: string) => readStylesheet(`${'src/css/inventory'}/${name}`);
 const rule = (css: string, selector: string) => css.match(new RegExp(`${selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\{([^}]+)\\}`))?.[1] ?? '';
 
 describe('inventory text (AIR inventory layout)', () => {
@@ -16,7 +15,7 @@ describe('inventory text (AIR inventory layout)', () => {
         const css = read('InventoryView.css');
 
         expect(css).toMatch(
-            /\.octane-inventory-animal-place, \.octane-inventory-btn-wear, \.octane-inventory-empty-shop\):not\(:disabled\) \{\s*color: #000000 !important;/
+            /\.octane-inventory-animal-place, \.octane-inventory-btn-wear, \.octane-inventory-empty-shop\):not\(\s*:disabled\s*\) \{\s*color: #000000 !important;/
         );
         expect(rule(css, '.octane-inventory-window .octane-inventory-empty-shop')).toContain('font-weight: 400 !important');
     });

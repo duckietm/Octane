@@ -53,9 +53,9 @@
 .octane-catalog-window img,
 .octane-catalog-window canvas,
 .octane-catalog-window .octane-icon,
-.octane-catalog-window [class*='octane-catalog-standard-button'],
-.octane-catalog-window [class*='octane-catalog-standard-buy-button'],
-.octane-catalog-window [class*='octane-catalog-standard-gift-button'] {
+.octane-catalog-window [class*="octane-catalog-standard-button"],
+.octane-catalog-window [class*="octane-catalog-standard-buy-button"],
+.octane-catalog-window [class*="octane-catalog-standard-gift-button"] {
     image-rendering: var(--octane-pixel-art, pixelated);
 }
 
@@ -87,8 +87,19 @@
 }
 
 @keyframes octanePublishPulse {
-    0%, 100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(0, 0, 0, 0.25), 0 0 0 rgba(61, 204, 69, 0); }
-    50%      { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(0, 0, 0, 0.25), 0 0 8px rgba(61, 204, 69, 0.75); }
+    0%,
+    100% {
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.35),
+            inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+            0 0 0 rgba(61, 204, 69, 0);
+    }
+    50% {
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.35),
+            inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+            0 0 8px rgba(61, 204, 69, 0.75);
+    }
 }
 
 .octane-catalog-window .octane-catalog-default-admin {
@@ -216,7 +227,9 @@
 
 .octane-catalog-admin-modal :where(.bg-white, .bg-gray-50, .bg-card-grid-item) {
     background: linear-gradient(180deg, var(--catalog-admin-panel-top) 0%, var(--catalog-admin-panel) 100%) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.76), 0 1px 0 rgba(0, 0, 0, 0.08) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.76),
+        0 1px 0 rgba(0, 0, 0, 0.08) !important;
 }
 
 .octane-catalog-admin-modal :where(.border, .border-card-grid-item-border, .border-primary\/40) {
@@ -241,12 +254,16 @@
     background: #fffdf4 !important;
     border-color: var(--catalog-admin-border-dark) !important;
     color: var(--catalog-admin-text) !important;
-    box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.55) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(0, 0, 0, 0.16),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.55) !important;
 }
 
 .octane-catalog-admin-modal :where(input:focus, select:focus, .octane-select-trigger:focus, textarea:focus) {
     border-color: var(--catalog-admin-blue) !important;
-    box-shadow: 0 0 0 2px rgba(99, 197, 233, 0.35), inset 0 1px 0 rgba(0, 0, 0, 0.16) !important;
+    box-shadow:
+        0 0 0 2px rgba(99, 197, 233, 0.35),
+        inset 0 1px 0 rgba(0, 0, 0, 0.16) !important;
 }
 
 .octane-catalog-admin-modal :where(input::placeholder, textarea::placeholder) {
@@ -280,7 +297,9 @@
     color: var(--catalog-admin-text);
     font-size: 11px;
     line-height: 1.2;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
 }
 
 .octane-catalog-admin-input::placeholder {
@@ -290,7 +309,9 @@
 .octane-catalog-admin-input:focus {
     border-color: var(--catalog-admin-blue);
     outline: none;
-    box-shadow: 0 0 0 2px rgba(99, 197, 233, 0.35), inset 0 1px 0 rgba(0, 0, 0, 0.16);
+    box-shadow:
+        0 0 0 2px rgba(99, 197, 233, 0.35),
+        inset 0 1px 0 rgba(0, 0, 0, 0.16);
 }
 
 .octane-catalog-admin-panel,
@@ -298,7 +319,9 @@
     border: 2px solid var(--catalog-admin-border);
     border-radius: 4px;
     background: linear-gradient(180deg, var(--catalog-admin-panel-top) 0%, var(--catalog-admin-panel) 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.76), 0 1px 0 rgba(0, 0, 0, 0.08);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.76),
+        0 1px 0 rgba(0, 0, 0, 0.08);
 }
 
 .octane-catalog-admin-panel {
@@ -470,7 +493,10 @@
     font-weight: 600;
     cursor: pointer;
     user-select: none;
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
 }
 
 .octane-catalog-admin-form-toggle:has(input:checked),
@@ -523,11 +549,19 @@
     font-size: 9px;
 }
 
-.octane-catalog-admin-savebar.is-dirty .octane-catalog-admin-savebar-status { color: #865a05; }
-.octane-catalog-admin-savebar.is-saving .octane-catalog-admin-savebar-status { color: #296786; }
+.octane-catalog-admin-savebar.is-dirty .octane-catalog-admin-savebar-status {
+    color: #865a05;
+}
+.octane-catalog-admin-savebar.is-saving .octane-catalog-admin-savebar-status {
+    color: #296786;
+}
 .octane-catalog-admin-savebar.is-error .octane-catalog-admin-savebar-status,
-.octane-catalog-admin-savebar.is-conflict .octane-catalog-admin-savebar-status { color: #a83232; }
-.octane-catalog-admin-savebar.is-saved .octane-catalog-admin-savebar-status { color: #397046; }
+.octane-catalog-admin-savebar.is-conflict .octane-catalog-admin-savebar-status {
+    color: #a83232;
+}
+.octane-catalog-admin-savebar.is-saved .octane-catalog-admin-savebar-status {
+    color: #397046;
+}
 
 .octane-catalog-admin-savebar-actions {
     display: flex;
@@ -828,7 +862,9 @@
     border-radius: 3px !important;
     background: #fffdf4 !important;
     color: var(--catalog-standard-text) !important;
-    box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.55) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(0, 0, 0, 0.16),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.55) !important;
     font-size: 11px !important;
 }
 
@@ -1217,7 +1253,12 @@
     display: none;
     content: "";
     border: 1px solid var(--catalog-standard-select-outer);
-    background: linear-gradient(180deg, var(--catalog-standard-select-outer) 0 2px, var(--catalog-standard-select) 2px calc(100% - 2px), var(--catalog-standard-select-outer) calc(100% - 2px));
+    background: linear-gradient(
+        180deg,
+        var(--catalog-standard-select-outer) 0 2px,
+        var(--catalog-standard-select) 2px calc(100% - 2px),
+        var(--catalog-standard-select-outer) calc(100% - 2px)
+    );
 }
 
 .octane-catalog-navigation-list.is-builders-club .octane-catalog-navigation-item::before {
@@ -1496,9 +1537,7 @@
     transition: transform 180ms ease-out;
 }
 
-.octane-catalog-offer-preview:has(.octane-catalog-preview-zoom-btn[aria-pressed="true"])
-    > .shadow-room-previewer
-    > .shadow-room-previewer-canvas {
+.octane-catalog-offer-preview:has(.octane-catalog-preview-zoom-btn[aria-pressed="true"]) > .shadow-room-previewer > .shadow-room-previewer-canvas {
     transform: translateY(-41px) scale(2);
 }
 
@@ -1628,7 +1667,9 @@
         border: 1px solid #aeb4aa !important;
         border-radius: 0 !important;
         background: #d9ddd5 !important;
-        box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.75), inset -1px -1px 0 rgba(0, 0, 0, 0.12) !important;
+        box-shadow:
+            inset 1px 1px 0 rgba(255, 255, 255, 0.75),
+            inset -1px -1px 0 rgba(0, 0, 0, 0.12) !important;
         overflow: hidden !important;
     }
 
@@ -1639,7 +1680,9 @@
     .octane-catalog-window .octane-catalog-badge-tile.is-grid-active {
         border-color: #222 !important;
         background: #fff !important;
-        box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px #222 !important;
+        box-shadow:
+            inset 0 0 0 2px #fff,
+            inset 0 0 0 3px #222 !important;
     }
 }
 
@@ -2047,7 +2090,9 @@
     font-weight: 700 !important;
     line-height: 20px !important;
     text-shadow: 0 1px 0 #ffffff !important;
-    box-shadow: inset 0 0 0 1px #ffffff, 0 1px 0 rgba(0, 0, 0, 0.16) !important;
+    box-shadow:
+        inset 0 0 0 1px #ffffff,
+        0 1px 0 rgba(0, 0, 0, 0.16) !important;
 }
 
 .octane-catalog-sound-listen-button:hover:not(:disabled) {
@@ -2126,7 +2171,6 @@
 .octane-catalog-offer-info div {
     color: inherit;
 }
-
 
 .octane-catalog-welcome {
     position: relative;
@@ -2368,10 +2412,7 @@
 
 /* AIR gridItem_with_price: multiContainer is painted after the 36px image at
    icon-local x=18/y=21, so the quantity badge sits above its lower-right edge. */
-.octane-catalog-window
-    .octane-catalog-grid-density-standard
-    .layout-grid-item:not(.uses-base-grid-template):not(.unique-item)
-    > .layout-item-count {
+.octane-catalog-window .octane-catalog-grid-density-standard .layout-grid-item:not(.uses-base-grid-template):not(.unique-item) > .layout-item-count {
     top: 23px !important;
     right: auto !important;
     left: 26px !important;
@@ -2389,17 +2430,11 @@
     line-height: 11px !important;
 }
 
-.octane-catalog-window
-    .octane-catalog-grid-density-standard
-    .layout-grid-item:not(.uses-base-grid-template):not(.unique-item)
-    > .layout-item-count::before {
+.octane-catalog-window .octane-catalog-grid-density-standard .layout-grid-item:not(.uses-base-grid-template):not(.unique-item) > .layout-item-count::before {
     content: "x";
 }
 
-.octane-catalog-window
-    .octane-catalog-grid-density-standard
-    .layout-grid-item.uses-base-grid-template:not(.unique-item)
-    > .layout-item-count {
+.octane-catalog-window .octane-catalog-grid-density-standard .layout-grid-item.uses-base-grid-template:not(.unique-item) > .layout-item-count {
     top: 21px !important;
     right: auto !important;
     left: 18px !important;
@@ -2525,7 +2560,6 @@
     height: 34px;
     min-height: 34px;
 }
-
 
 .octane-catalog-grid-price {
     display: flex;
@@ -3017,7 +3051,28 @@
    corner alpha of the 7px discount slot. */
 @supports not (-webkit-mask-box-image-source: none) {
     .octane-catalog-standard-spinner-discount::before {
-        clip-path: polygon(2px 0, calc(100% - 2px) 0, calc(100% - 2px) 1px, calc(100% - 1px) 1px, calc(100% - 1px) 2px, 100% 2px, 100% calc(100% - 2px), calc(100% - 1px) calc(100% - 2px), calc(100% - 1px) calc(100% - 1px), calc(100% - 2px) calc(100% - 1px), calc(100% - 2px) 100%, 2px 100%, 2px calc(100% - 1px), 1px calc(100% - 1px), 1px calc(100% - 2px), 0 calc(100% - 2px), 0 2px, 1px 2px, 1px 1px, 2px 1px);
+        clip-path: polygon(
+            2px 0,
+            calc(100% - 2px) 0,
+            calc(100% - 2px) 1px,
+            calc(100% - 1px) 1px,
+            calc(100% - 1px) 2px,
+            100% 2px,
+            100% calc(100% - 2px),
+            calc(100% - 1px) calc(100% - 2px),
+            calc(100% - 1px) calc(100% - 1px),
+            calc(100% - 2px) calc(100% - 1px),
+            calc(100% - 2px) 100%,
+            2px 100%,
+            2px calc(100% - 1px),
+            1px calc(100% - 1px),
+            1px calc(100% - 2px),
+            0 calc(100% - 2px),
+            0 2px,
+            1px 2px,
+            1px 1px,
+            2px 1px
+        );
     }
 }
 
@@ -3745,7 +3800,10 @@
     outline: 0;
     background: #f9fbfc;
     color: #203844;
-    font: 700 10px Ubuntu, Arial, sans-serif;
+    font:
+        700 10px Ubuntu,
+        Arial,
+        sans-serif;
 }
 
 .octane-catalog-admin-preview-persona input:focus,
@@ -3756,7 +3814,7 @@
 .octane-catalog-admin-import-toolbar .octane-select-trigger:focus,
 .octane-catalog-admin-import-export textarea:focus {
     border-color: #3e83b5;
-    box-shadow: 0 0 0 2px rgba(62, 131, 181, .18);
+    box-shadow: 0 0 0 2px rgba(62, 131, 181, 0.18);
 }
 
 .octane-catalog-admin-preview-persona input[type="checkbox"],
@@ -3844,7 +3902,10 @@
     background: #f8fafb;
     color: #243945;
     resize: vertical;
-    font: 11px/1.45 Consolas, "Courier New", monospace;
+    font:
+        11px / 1.45 Consolas,
+        "Courier New",
+        monospace;
     tab-size: 2;
 }
 
@@ -3858,20 +3919,28 @@
     border-bottom: 1px solid #9eafb8;
     background: linear-gradient(180deg, #f4f8fa 0%, #dce8ed 100%);
     color: #203b49;
-    box-shadow: inset 4px 0 0 #7e949f, inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    box-shadow:
+        inset 4px 0 0 #7e949f,
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .octane-catalog-admin-command-bar.is-draft {
-    box-shadow: inset 4px 0 0 #d99a24, inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    box-shadow:
+        inset 4px 0 0 #d99a24,
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .octane-catalog-admin-command-bar.is-blocked {
-    box-shadow: inset 4px 0 0 #bd5149, inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    box-shadow:
+        inset 4px 0 0 #bd5149,
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .octane-catalog-admin-command-bar.is-clean,
 .octane-catalog-admin-command-bar.is-ready {
-    box-shadow: inset 4px 0 0 #4f9a67, inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    box-shadow:
+        inset 4px 0 0 #4f9a67,
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .octane-catalog-admin-command-title {
@@ -3915,7 +3984,9 @@
     font-size: 10px;
     font-weight: 700;
     line-height: 1;
-    box-shadow: 0 1px 1px rgba(36, 62, 75, 0.08), inset 0 1px 0 #ffffff;
+    box-shadow:
+        0 1px 1px rgba(36, 62, 75, 0.08),
+        inset 0 1px 0 #ffffff;
 }
 
 .octane-catalog-admin-command-stats > span.is-revision {
@@ -4825,7 +4896,9 @@
     border: 1px solid #9fafb8;
     border-radius: 7px;
     background: linear-gradient(180deg, #f7fafb 0%, #eaf1f4 100%);
-    box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(36, 62, 75, 0.08);
+    box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 1px 2px rgba(36, 62, 75, 0.08);
     overflow-y: auto;
 }
 
@@ -5265,7 +5338,9 @@
     border: 1px solid #8a8882;
     border-radius: 4px;
     background: #d9d9d5;
-    box-shadow: inset 1px 1px #ffffff, inset -1px -1px #b0aea8;
+    box-shadow:
+        inset 1px 1px #ffffff,
+        inset -1px -1px #b0aea8;
 }
 
 /* Show at most 5 rows of items; scroll when the bundle holds more. Rows are pinned
@@ -5321,7 +5396,10 @@
     border: 1px solid #000000;
     border-radius: 9px;
     background: #b7b6ae;
-    box-shadow: inset 0 0 0 2px #ffffff, inset 0 6px 0 rgba(255, 255, 255, 0.25), inset 0 -4px 0 rgba(0, 0, 0, 0.12);
+    box-shadow:
+        inset 0 0 0 2px #ffffff,
+        inset 0 6px 0 rgba(255, 255, 255, 0.25),
+        inset 0 -4px 0 rgba(0, 0, 0, 0.12);
 }
 
 /* Gift + Buy share one line at the bottom of the bundle's left column. */
@@ -5492,7 +5570,7 @@
     grid-column: 2;
     align-self: center;
     overflow: hidden;
-    font-family: 'Ubuntu Condensed', Ubuntu, Arial, sans-serif;
+    font-family: "Ubuntu Condensed", Ubuntu, Arial, sans-serif;
     font-size: 16px;
     font-weight: 700;
     line-height: 19px;
@@ -5785,11 +5863,11 @@
     grid-template-columns: minmax(157px, 45%) minmax(0, 1fr);
     grid-template-rows: auto auto minmax(0, 1fr) auto auto;
     grid-template-areas:
-        'description description'
-        'teaser special'
-        'teaser grid'
-        'footer footer'
-        'purchase purchase';
+        "description description"
+        "teaser special"
+        "teaser grid"
+        "footer footer"
+        "purchase purchase";
     gap: 5px 8px;
     width: 100%;
     height: 100%;
@@ -5931,15 +6009,15 @@
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto auto auto auto auto minmax(60px, 1fr) auto auto auto;
     grid-template-areas:
-        'text text'
-        'categories categories'
-        'name-label name-label'
-        'name name'
-        'description-label description-label'
-        'description description'
-        'room-label room-label'
-        'rooms rooms'
-        'price purchase';
+        "text text"
+        "categories categories"
+        "name-label name-label"
+        "name name"
+        "description-label description-label"
+        "description description"
+        "room-label room-label"
+        "rooms rooms"
+        "price purchase";
     gap: 4px 8px;
     width: 100%;
     height: 100%;
@@ -6034,8 +6112,8 @@
     grid-template-columns: 184px 360px;
     grid-template-rows: 392px 61px;
     grid-template-areas:
-        'first list'
-        'first voucher';
+        "first list"
+        "first voucher";
     gap: 7px 8px;
     width: 552px;
     height: 460px;
@@ -6096,7 +6174,7 @@
     border-radius: 3px;
     background: rgba(0, 0, 0, 0.6);
     color: #ffffff !important;
-    font-family: 'Ubuntu Condensed', Ubuntu, Arial, sans-serif;
+    font-family: "Ubuntu Condensed", Ubuntu, Arial, sans-serif;
     font-size: 16px;
     font-weight: 700;
     line-height: 19px;
@@ -6165,9 +6243,9 @@
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: 200px auto 61px;
         grid-template-areas:
-            'first'
-            'list'
-            'voucher';
+            "first"
+            "list"
+            "voucher";
         width: 100%;
         height: auto;
     }
@@ -6263,9 +6341,9 @@
     top: 85px;
     height: 115px;
     background:
-        url('../../assets/images/catalog/air/recycler/container-left.png') left top no-repeat,
-        url('../../assets/images/catalog/air/recycler/container-right.png') right top no-repeat,
-        url('../../assets/images/catalog/air/recycler/container-slice.png') left top repeat-x;
+        url("../../assets/images/catalog/air/recycler/container-left.png") left top no-repeat,
+        url("../../assets/images/catalog/air/recycler/container-right.png") right top no-repeat,
+        url("../../assets/images/catalog/air/recycler/container-slice.png") left top repeat-x;
     background-origin: border-box;
 }
 
@@ -6296,7 +6374,7 @@
     height: 34px;
     padding: 0;
     border: 0;
-    background: url('../../assets/images/catalog/air/recycler/slot-bg.png') no-repeat;
+    background: url("../../assets/images/catalog/air/recycler/slot-bg.png") no-repeat;
     cursor: pointer;
 }
 
@@ -6613,8 +6691,8 @@
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto minmax(0, 1fr);
     grid-template-areas:
-        'description art'
-        'list art';
+        "description art"
+        "list art";
     gap: 8px 10px;
     box-sizing: border-box;
     width: 100%;
@@ -6630,8 +6708,8 @@
 .octane-catalog-air-bc.is-frontpage {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-        'description'
-        'list';
+        "description"
+        "list";
     padding-right: 15px;
 }
 
@@ -6677,7 +6755,7 @@
     border-radius: 3px;
     background: #afafa9;
     color: #fff;
-    font-family: 'Ubuntu Condensed', Ubuntu, Arial, sans-serif;
+    font-family: "Ubuntu Condensed", Ubuntu, Arial, sans-serif;
     font-size: 15px;
     font-weight: 700;
 }

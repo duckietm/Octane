@@ -60,7 +60,9 @@
     height: 94px;
     border-radius: 4px;
     background: #d9d9d9;
-    box-shadow: inset 1px 1px 0 #9a9a9a, inset -1px -1px 0 #f2f2f2;
+    box-shadow:
+        inset 1px 1px 0 #9a9a9a,
+        inset -1px -1px 0 #f2f2f2;
 }
 
 .octane-special-items-header-scroll {
@@ -222,7 +224,9 @@
     padding: 5px 16px;
     border-radius: 4px;
     background: rgba(217, 217, 217, 0.8);
-    box-shadow: inset 1px 1px 0 rgba(154, 154, 154, 0.8), inset -1px -1px 0 rgba(242, 242, 242, 0.8);
+    box-shadow:
+        inset 1px 1px 0 rgba(154, 154, 154, 0.8),
+        inset -1px -1px 0 rgba(242, 242, 242, 0.8);
 }
 
 .octane-special-items-claim-text {
@@ -256,12 +260,6 @@
 
 .octane-special-items-claim-button:active:not(:disabled) {
     border-image-source: var(--habbo-skin-shiny-black-pressed);
-}
-
-.octane-special-items-claim-button:disabled {
-    border-image-source: var(--habbo-skin-shiny-black-disabled);
-    color: #bbbbbb;
-    cursor: default;
 }
 
 /* Bottom plaque: three stacked dark borders, the face at 13,9 (394x110). */

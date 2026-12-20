@@ -181,20 +181,20 @@
 }
 
 /* On its side: the look in a column at the left, the rooms scroll at the right. */
-:root[data-handheld='landscape'] .octane-handheld-onboarding__columns {
+:root[data-handheld="landscape"] .octane-handheld-onboarding__columns {
     flex-direction: row;
     align-items: flex-start;
     overflow-y: hidden;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-onboarding__aside {
+:root[data-handheld="landscape"] .octane-handheld-onboarding__aside {
     flex: 0 0 min(42%, 320px);
     max-height: 100%;
     overflow-y: auto;
     overscroll-behavior: contain;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-onboarding__rooms {
+:root[data-handheld="landscape"] .octane-handheld-onboarding__rooms {
     flex: 1 1 0;
     align-self: stretch;
     min-height: 0;
@@ -203,11 +203,11 @@
     -webkit-overflow-scrolling: touch;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-onboarding__actions {
+:root[data-handheld="landscape"] .octane-handheld-onboarding__actions {
     justify-content: flex-end;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-onboarding__actions > .octane-handheld-page__button {
+:root[data-handheld="landscape"] .octane-handheld-onboarding__actions > .octane-handheld-page__button {
     flex: 0 0 auto;
     min-width: 200px;
 }
@@ -299,25 +299,25 @@
     font-size: var(--hh-size-m);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-nux.is-gifts {
+:root[data-handheld="landscape"] .octane-handheld-nux.is-gifts {
     width: min(100%, 600px);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-nux__gifts {
+:root[data-handheld="landscape"] .octane-handheld-nux__gifts {
     flex-direction: row;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-nux__gift {
+:root[data-handheld="landscape"] .octane-handheld-nux__gift {
     flex: 1 1 0;
     flex-direction: column;
     text-align: center;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-nux__gift-name {
+:root[data-handheld="landscape"] .octane-handheld-nux__gift-name {
     flex: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-nux__gift-get.octane-handheld-rx__button {
+:root[data-handheld="landscape"] .octane-handheld-nux__gift-get.octane-handheld-rx__button {
     align-self: stretch;
 }
 
@@ -356,6 +356,6 @@
     color: var(--hh-air-red);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-promote-edit__textarea {
+:root[data-handheld="landscape"] .octane-handheld-promote-edit__textarea {
     min-height: 64px;
 }

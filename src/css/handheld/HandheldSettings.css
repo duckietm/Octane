@@ -45,7 +45,7 @@
 
 /* The pill is 36 px; the finger gets 44. */
 :root[data-handheld] .octane-handheld-settings__back::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: -4px 0;
 }
@@ -86,7 +86,17 @@
 }
 
 /* Every list of the desktop window is a column of cards here. */
-:root[data-handheld] .octane-handheld-settings :is(.air-settings-menu__items, .air-settings-chat__list, .air-settings-other__list, .air-settings-other__account, .air-settings-privacy__content, .air-settings-audio__rows, .air-settings-wordfilter) {
+:root[data-handheld]
+    .octane-handheld-settings
+    :is(
+        .air-settings-menu__items,
+        .air-settings-chat__list,
+        .air-settings-other__list,
+        .air-settings-other__account,
+        .air-settings-privacy__content,
+        .air-settings-audio__rows,
+        .air-settings-wordfilter
+    ) {
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
@@ -136,8 +146,8 @@
 }
 
 /* The arrow of a row that opens something. */
-:root[data-handheld] .octane-handheld-settings .air-settings-button:not([type='submit'])::after {
-    content: '';
+:root[data-handheld] .octane-handheld-settings .air-settings-button:not([type="submit"])::after {
+    content: "";
     flex: none;
     width: 8px;
     height: 8px;
@@ -279,11 +289,11 @@
 
 /* The white speakers are for AIR's dark panel; on the light card the coloured ones are drawn. */
 :root[data-handheld] .octane-handheld-settings .air-settings-volume-row__speaker--off {
-    background-image: url('../../assets/images/user-settings/air/sounds-off-color.png');
+    background-image: url("../../assets/images/user-settings/air/sounds-off-color.png");
 }
 
 :root[data-handheld] .octane-handheld-settings .air-settings-volume-row__speaker--on {
-    background-image: url('../../assets/images/user-settings/air/sounds-on-color.png');
+    background-image: url("../../assets/images/user-settings/air/sounds-on-color.png");
 }
 
 /* The slider is ours here: a bar and a round knob a thumb can hold, not AIR's 12 px sprite. */

@@ -119,7 +119,7 @@
 }
 
 .hotel-alert-toast.phase-open .hotel-alert-toast-pill::after {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     bottom: 0;

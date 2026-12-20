@@ -174,7 +174,7 @@
 }
 
 .octane-wired-fx-editor__collapsible-trigger.octane-collapsible-trigger::after {
-    content: '';
+    content: "";
     flex: 0 0 auto;
     width: 6px;
     height: 6px;

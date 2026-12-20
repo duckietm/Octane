@@ -49,7 +49,7 @@
 }
 
 .octane-inventory-badge-cell.is-dragging {
-    opacity: .4;
+    opacity: 0.4;
 }
 
 .octane-inventory-badges-pages {
@@ -184,11 +184,21 @@
     text-shadow: 1px 1px #000;
 }
 
-.octane-inventory-badge-rarity.rarity-rare { border-image-source: url("@/assets/images/habbo-skin/slices/badge-rarity-rare.png"); }
-.octane-inventory-badge-rarity.rarity-epic { border-image-source: url("@/assets/images/habbo-skin/slices/badge-rarity-epic.png"); }
-.octane-inventory-badge-rarity.rarity-mythical { border-image-source: url("@/assets/images/habbo-skin/slices/badge-rarity-mythical.png"); }
-.octane-inventory-badge-rarity.rarity-legendary { border-image-source: url("@/assets/images/habbo-skin/slices/badge-rarity-legendary.png"); }
-.octane-inventory-badge-rarity.rarity-unique { border-image-source: url("@/assets/images/habbo-skin/slices/badge-rarity-unique.png"); }
+.octane-inventory-badge-rarity.rarity-rare {
+    border-image-source: url("@/assets/images/habbo-skin/slices/badge-rarity-rare.png");
+}
+.octane-inventory-badge-rarity.rarity-epic {
+    border-image-source: url("@/assets/images/habbo-skin/slices/badge-rarity-epic.png");
+}
+.octane-inventory-badge-rarity.rarity-mythical {
+    border-image-source: url("@/assets/images/habbo-skin/slices/badge-rarity-mythical.png");
+}
+.octane-inventory-badge-rarity.rarity-legendary {
+    border-image-source: url("@/assets/images/habbo-skin/slices/badge-rarity-legendary.png");
+}
+.octane-inventory-badge-rarity.rarity-unique {
+    border-image-source: url("@/assets/images/habbo-skin/slices/badge-rarity-unique.png");
+}
 
 .octane-inventory-badge-owners {
     color: #555;
@@ -266,9 +276,13 @@
     image-rendering: var(--octane-pixel-art, pixelated);
 }
 
-.octane-inventory-badges-footer .octane-inventory-btn-wear:hover { border-image-source: var(--habbo-skin-shiny-hover) !important; }
-.octane-inventory-badges-footer .octane-inventory-btn-wear:active { border-image-source: var(--habbo-skin-shiny-pressed) !important; }
+.octane-inventory-badges-footer .octane-inventory-btn-wear:hover {
+    border-image-source: var(--habbo-skin-shiny-hover) !important;
+}
+.octane-inventory-badges-footer .octane-inventory-btn-wear:active {
+    border-image-source: var(--habbo-skin-shiny-pressed) !important;
+}
 .octane-inventory-badges-footer .octane-inventory-btn-wear:disabled {
-    border-image-source: url('@/assets/images/habbo-skin/slices/button-shiny-disabled.png') !important;
+    border-image-source: url("@/assets/images/habbo-skin/slices/button-shiny-disabled.png") !important;
     opacity: 1;
 }

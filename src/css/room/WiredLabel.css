@@ -23,7 +23,7 @@
 
 /* The tail pointing at the furni. */
 .octane-wired-label::after {
-    content: '';
+    content: "";
     position: absolute;
     left: 50%;
     bottom: -7px;
@@ -108,13 +108,13 @@
     border: 0;
     border-radius: 0;
     appearance: none;
-    background: url('../../assets/images/wired/label/checkbox-default.png') 0 0 no-repeat;
+    background: url("../../assets/images/wired/label/checkbox-default.png") 0 0 no-repeat;
     box-shadow: none;
     image-rendering: pixelated;
 }
 
 .octane-wired-label-settings__checkbox:checked {
-    background-image: url('../../assets/images/wired/label/checkbox-checked.png');
+    background-image: url("../../assets/images/wired/label/checkbox-checked.png");
 }
 
 .octane-wired-label-settings__checkbox:disabled {
@@ -131,7 +131,7 @@
 }
 
 .octane-wired-label-settings__preview::after {
-    content: '';
+    content: "";
     position: absolute;
     left: 50%;
     bottom: -4px;

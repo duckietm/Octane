@@ -170,18 +170,18 @@
 /* ---------------------------------------------------------------- on its side */
 
 /* The canvas keeps the left, as tall as the sheet allows; the tools, palette, details and badges scroll at the right. */
-:root[data-handheld='landscape'] .octane-handheld-badges__page {
+:root[data-handheld="landscape"] .octane-handheld-badges__page {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-content: start;
     column-gap: var(--hh-space-4);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-badges :is(.badge-creator-main, .badge-creator-main > :first-child) {
+:root[data-handheld="landscape"] .octane-handheld-badges :is(.badge-creator-main, .badge-creator-main > :first-child) {
     display: contents;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-badges .badge-creator-canvas {
+:root[data-handheld="landscape"] .octane-handheld-badges .badge-creator-canvas {
     position: sticky;
     top: 0;
     grid-column: 1;
@@ -191,7 +191,7 @@
     margin: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-badges :is(.badge-creator-tools, .badge-creator-side, .badge-creator-list) {
+:root[data-handheld="landscape"] .octane-handheld-badges :is(.badge-creator-tools, .badge-creator-side, .badge-creator-list) {
     grid-column: 2;
     max-width: 420px;
 }

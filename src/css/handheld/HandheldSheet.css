@@ -47,7 +47,7 @@
 }
 
 /* A flat phone has little height: the header and the tab row are each a little lower. */
-:root[data-handheld='landscape'] .octane-handheld-sheet__caption {
+:root[data-handheld="landscape"] .octane-handheld-sheet__caption {
     flex-basis: 46px;
     height: 46px;
 }
@@ -165,12 +165,12 @@
     transition: background-color var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-sheet__tabs {
+:root[data-handheld="landscape"] .octane-handheld-sheet__tabs {
     flex-basis: 42px;
     height: 42px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-sheet__tab {
+:root[data-handheld="landscape"] .octane-handheld-sheet__tab {
     height: 32px;
     line-height: 32px;
 }
@@ -245,12 +245,12 @@
     background: var(--hh-air-cream);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-sheet__body {
+:root[data-handheld="landscape"] .octane-handheld-sheet__body {
     padding-top: var(--hh-space-2);
 }
 
 /* Focus rings: deep blue on the cream, the selection blue on the header. */
-:root[data-handheld] .octane-handheld-sheet :where(button, [role='option']):focus-visible {
+:root[data-handheld] .octane-handheld-sheet :where(button, [role="option"]):focus-visible {
     outline: var(--hh-focus-on-paper);
     outline-offset: 2px;
 }

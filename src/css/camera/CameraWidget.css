@@ -26,7 +26,7 @@
     height: 462px;
     overflow: hidden;
     flex: 0 0 462px;
-    background: url('../../assets/images/room-widgets/camera-widget/camera-spritesheet.png') -1px -1px no-repeat;
+    background: url("../../assets/images/room-widgets/camera-widget/camera-spritesheet.png") -1px -1px no-repeat;
     cursor: move;
     image-rendering: var(--octane-pixel-art, pixelated);
 }
@@ -37,8 +37,8 @@
     z-index: 3;
     width: 340px;
     height: 462px;
-    background: url('../../assets/images/room-widgets/camera-widget/camera-spritesheet.png') -1px -1px no-repeat;
-    content: '';
+    background: url("../../assets/images/room-widgets/camera-widget/camera-spritesheet.png") -1px -1px no-repeat;
+    content: "";
     pointer-events: none;
     image-rendering: var(--octane-pixel-art, pixelated);
 }
@@ -77,28 +77,28 @@
 
 .octane-camera-capture__help {
     left: 288px;
-    background-image: url('../../assets/images/habbo-skin/slices/help-3-default.png');
+    background-image: url("../../assets/images/habbo-skin/slices/help-3-default.png");
 }
 
 .octane-camera-capture__help:hover {
-    background-image: url('../../assets/images/habbo-skin/slices/help-3-hover.png');
+    background-image: url("../../assets/images/habbo-skin/slices/help-3-hover.png");
 }
 
 .octane-camera-capture__help:active {
-    background-image: url('../../assets/images/habbo-skin/slices/help-3-pressed.png');
+    background-image: url("../../assets/images/habbo-skin/slices/help-3-pressed.png");
 }
 
 .octane-camera-capture__close {
     left: 312px;
-    background-image: url('../../assets/images/habbo-skin/slices/close-3-default.png');
+    background-image: url("../../assets/images/habbo-skin/slices/close-3-default.png");
 }
 
 .octane-camera-capture__close:hover {
-    background-image: url('../../assets/images/habbo-skin/slices/close-3-hover.png');
+    background-image: url("../../assets/images/habbo-skin/slices/close-3-hover.png");
 }
 
 .octane-camera-capture__close:active {
-    background-image: url('../../assets/images/habbo-skin/slices/close-3-pressed.png');
+    background-image: url("../../assets/images/habbo-skin/slices/close-3-pressed.png");
 }
 
 .octane-camera-capture .octane-camera-viewfinder {
@@ -158,7 +158,7 @@
     z-index: 4;
     width: 318px;
     height: 318px;
-    background: url('../../assets/images/room-widgets/camera-widget/camera-spritesheet.png') -343px -1px no-repeat;
+    background: url("../../assets/images/room-widgets/camera-widget/camera-spritesheet.png") -343px -1px no-repeat;
     pointer-events: none;
     image-rendering: var(--octane-pixel-art, pixelated);
 }
@@ -180,8 +180,12 @@
 }
 
 @keyframes octane-camera-flash {
-    from { opacity: 1; }
-    to { opacity: 0; }
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
 }
 
 .octane-camera-capture__preview-actions {
@@ -249,8 +253,8 @@
     left: 3px;
     width: 94px;
     height: 94px;
-    background: url('../../assets/images/room-widgets/camera-widget/camera-spritesheet.png') -343px -321px no-repeat;
-    content: '';
+    background: url("../../assets/images/room-widgets/camera-widget/camera-spritesheet.png") -343px -321px no-repeat;
+    content: "";
     image-rendering: var(--octane-pixel-art, pixelated);
 }
 
@@ -285,7 +289,9 @@
     border: 1px solid #000000;
     border-radius: 0 0 9px 9px;
     background: #bab8b4;
-    box-shadow: inset 1px 0 #ffffff, inset -1px -1px #ffffff;
+    box-shadow:
+        inset 1px 0 #ffffff,
+        inset -1px -1px #ffffff;
     image-rendering: var(--octane-pixel-art, pixelated);
 }
 
@@ -332,8 +338,8 @@
     z-index: 2;
     width: 62px;
     height: 62px;
-    background: url('../../assets/images/room-widgets/camera-widget/air/photo-border.png') 0 0 no-repeat;
-    content: '';
+    background: url("../../assets/images/room-widgets/camera-widget/air/photo-border.png") 0 0 no-repeat;
+    content: "";
     pointer-events: none;
 }
 
@@ -349,7 +355,7 @@
     padding: 0;
     border: 0;
     border-radius: 0;
-    background: url('../../assets/images/room-widgets/camera-widget/air/close.png') 0 0 no-repeat;
+    background: url("../../assets/images/room-widgets/camera-widget/air/close.png") 0 0 no-repeat;
     cursor: pointer;
 }
 
@@ -362,7 +368,7 @@
 /* v75 camera_editor_xml: 586x517 frame 3 (colour 0x555555), content origin (3,36); effect rail 230x410 at (11,51)
    and the 320x320 processed photograph at (249,10). */
 .octane-camera-editor.octane-card-shell.octane-card-frame-3 {
-    --octane-card-frame-3: url('../../assets/images/habbo-skin/slices/frame-ubuntu-3-camera.png');
+    --octane-card-frame-3: url("../../assets/images/habbo-skin/slices/frame-ubuntu-3-camera.png");
     --octane-card-frame-3-title: #484949;
     --octane-card-frame-3-line: #000000;
 
@@ -399,17 +405,17 @@
     height: 20px;
     padding: 0;
     border: 0;
-    background: url('../../assets/images/habbo-skin/slices/help-3-default.png') 0 0 / 19px 20px no-repeat;
+    background: url("../../assets/images/habbo-skin/slices/help-3-default.png") 0 0 / 19px 20px no-repeat;
     cursor: pointer;
     image-rendering: var(--octane-pixel-art, pixelated);
 }
 
 .octane-camera-editor__help:hover {
-    background-image: url('../../assets/images/habbo-skin/slices/help-3-hover.png');
+    background-image: url("../../assets/images/habbo-skin/slices/help-3-hover.png");
 }
 
 .octane-camera-editor__help:active {
-    background-image: url('../../assets/images/habbo-skin/slices/help-3-pressed.png');
+    background-image: url("../../assets/images/habbo-skin/slices/help-3-pressed.png");
 }
 
 .octane-camera-editor__layout {
@@ -430,7 +436,7 @@
     overflow-x: hidden;
     overflow-y: auto;
     border: 5px solid transparent;
-    border-image: url('../../assets/images/habbo-skin/slices/border-2-white.png') 5 fill / 5px stretch;
+    border-image: url("../../assets/images/habbo-skin/slices/border-2-white.png") 5 fill / 5px stretch;
 }
 
 .octane-camera-editor__effect-tabs {
@@ -490,11 +496,11 @@
 }
 
 .octane-camera-editor__effect-tab .icon-camera-colormatrix {
-    background-image: url('../../assets/images/room-widgets/camera-widget/air/type-colormatrix.png');
+    background-image: url("../../assets/images/room-widgets/camera-widget/air/type-colormatrix.png");
 }
 
 .octane-camera-editor__effect-tab .icon-camera-composite {
-    background-image: url('../../assets/images/room-widgets/camera-widget/air/type-composite.png');
+    background-image: url("../../assets/images/room-widgets/camera-widget/air/type-composite.png");
 }
 
 .octane-camera-effect-grid {
@@ -524,7 +530,7 @@
     overflow: hidden;
     border: 0;
     border-radius: 0;
-    background: url('../../assets/images/room-widgets/camera-widget/air/effect-outline.png') 0 0 no-repeat;
+    background: url("../../assets/images/room-widgets/camera-widget/air/effect-outline.png") 0 0 no-repeat;
     cursor: pointer;
 }
 
@@ -543,16 +549,16 @@
     z-index: 2;
     width: 62px;
     height: 62px;
-    content: '';
+    content: "";
     pointer-events: none;
 }
 
 .octane-camera-effect--active::before {
-    background: url('../../assets/images/room-widgets/camera-widget/air/effect-active.png') 0 0 no-repeat;
+    background: url("../../assets/images/room-widgets/camera-widget/air/effect-active.png") 0 0 no-repeat;
 }
 
 .octane-camera-effect--selected::after {
-    background: url('../../assets/images/room-widgets/camera-widget/air/effect-selected.png') 0 0 no-repeat;
+    background: url("../../assets/images/room-widgets/camera-widget/air/effect-selected.png") 0 0 no-repeat;
 }
 
 .octane-camera-effect--locked .octane-camera-effect__select {
@@ -566,7 +572,7 @@
     left: 2px;
     width: 59px;
     height: 60px;
-    background: url('../../assets/images/room-widgets/camera-widget/air/effect-lock.png') 0 0 no-repeat;
+    background: url("../../assets/images/room-widgets/camera-widget/air/effect-lock.png") 0 0 no-repeat;
     font-size: 0;
 }
 
@@ -585,7 +591,7 @@
     overflow: hidden;
     border: 0;
     border-radius: 0;
-    background: url('../../assets/images/room-widgets/camera-widget/air/close.png') 0 0 no-repeat;
+    background: url("../../assets/images/room-widgets/camera-widget/air/close.png") 0 0 no-repeat;
     color: #ffffff;
     cursor: pointer;
 }
@@ -623,11 +629,11 @@
 
 /* slider_bg_border: black border at blend 0.5 */
 .octane-camera-editor__slider-panel::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     border: 5px solid transparent;
-    border-image: url('../../assets/images/habbo-skin/slices/border-2-black.png') 5 fill / 5px stretch;
+    border-image: url("../../assets/images/habbo-skin/slices/border-2-black.png") 5 fill / 5px stretch;
     opacity: 0.5;
     image-rendering: pixelated;
     pointer-events: none;
@@ -677,7 +683,7 @@
     top: 1px;
     left: 2px;
     height: 6px;
-    background: url('../../assets/images/room-widgets/camera-widget/air/slider-track.png') left center / 288px 6px no-repeat;
+    background: url("../../assets/images/room-widgets/camera-widget/air/slider-track.png") left center / 288px 6px no-repeat;
 }
 
 .octane-camera-editor__slider .thumb {
@@ -687,7 +693,7 @@
     padding: 0;
     border: 0;
     border-radius: 0;
-    background: url('../../assets/images/room-widgets/camera-widget/air/slider-thumb.png') 0 0 no-repeat;
+    background: url("../../assets/images/room-widgets/camera-widget/air/slider-thumb.png") 0 0 no-repeat;
     box-shadow: none;
     font-size: 0;
     line-height: 24px;
@@ -707,7 +713,7 @@
     justify-content: center;
     gap: 3px;
     border: 5px solid transparent;
-    border-image: url('../../assets/images/habbo-skin/slices/border-2-c7c6bf.png') 5 fill / 5px stretch;
+    border-image: url("../../assets/images/habbo-skin/slices/border-2-c7c6bf.png") 5 fill / 5px stretch;
     background: none;
     cursor: pointer;
     image-rendering: var(--octane-pixel-art, pixelated);
@@ -737,14 +743,14 @@
     width: 16px;
     height: 16px;
     margin-top: -1px;
-    background-image: url('../../assets/images/room-widgets/camera-widget/air/download.png');
+    background-image: url("../../assets/images/room-widgets/camera-widget/air/download.png");
 }
 
 .octane-camera-editor__tool--zoom .octane-camera-editor__tool-icon {
     width: 13px;
     height: 22px;
     margin-top: -4px;
-    background-image: url('../../assets/images/room-widgets/camera-widget/air/magnifier.png');
+    background-image: url("../../assets/images/room-widgets/camera-widget/air/magnifier.png");
 }
 
 .octane-camera-editor__button-separator {
@@ -779,7 +785,7 @@
 
 /* v75 photo_purchase_confirmation_xml: frame 340 wide (colour 0x555555), list at (10,39), 6px item spacing, boxes 316 wide, buttons 110x27. */
 .octane-camera-checkout.octane-card-shell.octane-card-frame-3 {
-    --octane-card-frame-3: url('../../assets/images/habbo-skin/slices/frame-ubuntu-3-camera.png');
+    --octane-card-frame-3: url("../../assets/images/habbo-skin/slices/frame-ubuntu-3-camera.png");
     --octane-card-frame-3-title: #484949;
     --octane-card-frame-3-line: #000000;
 
@@ -866,11 +872,11 @@
 }
 
 .octane-camera-checkout__box::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     border: 5px solid transparent;
-    border-image: url('../../assets/images/habbo-skin/slices/border-2-c7c6bf.png') 5 fill / 5px stretch;
+    border-image: url("../../assets/images/habbo-skin/slices/border-2-c7c6bf.png") 5 fill / 5px stretch;
     image-rendering: pixelated;
     pointer-events: none;
 }
@@ -880,7 +886,7 @@
 }
 
 .octane-camera-checkout__box.is-competition::before {
-    border-image-source: url('../../assets/images/habbo-skin/slices/border-2-4d1725.png');
+    border-image-source: url("../../assets/images/habbo-skin/slices/border-2-4d1725.png");
 }
 
 .octane-camera-checkout__box.is-purchase.has-inventory-link {
@@ -986,7 +992,7 @@
 }
 
 .octane-camera-button::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     border: 5px solid transparent;
@@ -1001,15 +1007,15 @@
 
 .octane-camera-button.is-gray-dark::before {
     clip-path: none;
-    border-image-source: url('../../assets/images/habbo-skin/slices/button-shiny-default-cccccc.png');
+    border-image-source: url("../../assets/images/habbo-skin/slices/button-shiny-default-cccccc.png");
 }
 
 .octane-camera-button.is-gray-dark:not(:disabled):hover::before {
-    border-image-source: url('../../assets/images/habbo-skin/slices/button-shiny-hover-cccccc.png');
+    border-image-source: url("../../assets/images/habbo-skin/slices/button-shiny-hover-cccccc.png");
 }
 
 .octane-camera-button.is-gray-dark:not(:disabled):active::before {
-    border-image-source: url('../../assets/images/habbo-skin/slices/button-shiny-pressed-cccccc.png');
+    border-image-source: url("../../assets/images/habbo-skin/slices/button-shiny-pressed-cccccc.png");
 }
 
 /* the 0x009e00 window colour darkens the thick skin to 0.9373 */
@@ -1184,7 +1190,7 @@
     height: 30px;
     padding: 0;
     border: 4px solid transparent;
-    border-image: url('../../assets/images/habbo-skin/slices/button-thick-default.png') 4 fill / 4px stretch;
+    border-image: url("../../assets/images/habbo-skin/slices/button-thick-default.png") 4 fill / 4px stretch;
     background: transparent;
     /* button_thick label: button_shiny_bold, 12px bold black regular Ubuntu. */
     color: #000000;
@@ -1196,19 +1202,18 @@
 }
 
 .octane-room-thumbnail-camera__buttons button:hover {
-    border-image-source: url('../../assets/images/habbo-skin/slices/button-thick-hover.png');
+    border-image-source: url("../../assets/images/habbo-skin/slices/button-thick-hover.png");
 }
 
 .octane-room-thumbnail-camera__buttons button:active {
-    border-image-source: url('../../assets/images/habbo-skin/slices/button-thick-pressed.png');
+    border-image-source: url("../../assets/images/habbo-skin/slices/button-thick-pressed.png");
 }
 
 .octane-room-thumbnail-camera__buttons button:disabled {
-    border-image-source: url('../../assets/images/habbo-skin/slices/button-thick-disabled.png');
+    border-image-source: url("../../assets/images/habbo-skin/slices/button-thick-disabled.png");
     color: #777777;
     cursor: default;
 }
-
 
 /* camera_editor, photo_purchase_confirmation and iro_room_thumbnail_camera are AIR (style 3) frames in regular Ubuntu.
    Their captions are NativeText rasters; this keeps any DOM text (and the thumbnail buttons) off the condensed cut. */

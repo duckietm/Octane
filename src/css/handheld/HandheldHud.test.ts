@@ -1,14 +1,11 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { HANDHELD_TOOLBAR_RESERVE } from '../../api/handheld/handheldWindowFit';
+import { readStylesheet } from '../../test-utils/readStylesheet';
 
-const read = (path: string) => readFileSync(join(process.cwd(), path), 'utf8');
-
-const hud = read('src/css/handheld/HandheldHud.css');
-const base = read('src/css/handheld/Handheld.css');
-const roomHud = read('src/css/handheld/HandheldRoomHud.css');
-const tokens = read('src/css/handheld/HandheldTokens.css');
+const hud = readStylesheet('src/css/handheld/HandheldHud.css');
+const base = readStylesheet('src/css/handheld/Handheld.css');
+const roomHud = readStylesheet('src/css/handheld/HandheldRoomHud.css');
+const tokens = readStylesheet('src/css/handheld/HandheldTokens.css');
 
 /** Every selector of the flat stylesheet, split on the commas of its selector lists. */
 const selectorsOf = (css: string): string[] =>
@@ -39,7 +36,7 @@ describe('phone HUD stylesheet', () => {
     });
 
     it('is loaded after the toolbar, purse and room widgets it restyles', () => {
-        const imports = [...read('src/index.tsx').matchAll(/import '([^']+\.css)'/g)].map((match) => match[1]);
+        const imports = [...readStylesheet('src/index.tsx').matchAll(/import '([^']+\.css)'/g)].map((match) => match[1]);
         const sheet = imports.indexOf('./css/handheld/HandheldHud.css');
 
         for (const earlier of [
@@ -136,7 +133,7 @@ describe('phone chat composer frame', () => {
     });
 
     it('is driven by the toolbar from the shared flag', () => {
-        const toolbar = read('src/components/toolbar/ToolbarView.tsx');
+        const toolbar = readStylesheet('src/components/toolbar/ToolbarView.tsx');
 
         expect(toolbar).toContain('const handheldChatOpen = useHandheldChatLine(isInRoom);');
         expect(toolbar).toContain("data-handheld-chat={handheldChatOpen ? 'open' : undefined}");
@@ -146,7 +143,7 @@ describe('phone chat composer frame', () => {
     it('has no chat button left under the room chip', () => {
         expect(hud).not.toContain('octane-handheld-chat-button');
         expect(roomHud).not.toContain('octane-handheld-chat-button');
-        expect(read('src/components/room/widgets/room-tools/RoomToolsWidgetView.tsx')).not.toContain('HandheldChatButtonView');
+        expect(readStylesheet('src/components/room/widgets/room-tools/RoomToolsWidgetView.tsx')).not.toContain('HandheldChatButtonView');
     });
 });
 
@@ -178,7 +175,7 @@ describe('phone room chip and purse chip', () => {
 
 describe('desktop stays as it is', () => {
     it('only mounts the phone dock in the phone layout and keeps the touch bar for tablets', () => {
-        const toolbar = read('src/components/toolbar/ToolbarView.tsx');
+        const toolbar = readStylesheet('src/components/toolbar/ToolbarView.tsx');
 
         expect(toolbar).toMatch(/\{\s*isHandheld &&\s*\(?\s*<HandheldToolbarView/);
         expect(toolbar).toContain("const mobileOnlyClasses = touchLayout && !isHandheld ? '' : 'hidden';");
@@ -187,8 +184,8 @@ describe('desktop stays as it is', () => {
     });
 
     it('keeps the right column and the purse as they were outside the phone layout', () => {
-        const side = read('src/components/right-side/RightSideView.tsx');
-        const purse = read('src/components/purse/PurseView.tsx');
+        const side = readStylesheet('src/components/right-side/RightSideView.tsx');
+        const purse = readStylesheet('src/components/purse/PurseView.tsx');
 
         expect(side).toMatch(
             /\{isHandheld \? \(\s*<div className="octane-handheld-side-widgets" hidden=\{!sideOpen\}>\s*\{widgets\}\s*<\/div>\s*\) : \(\s*widgets\s*\)\}/
@@ -198,8 +195,8 @@ describe('desktop stays as it is', () => {
     });
 
     it('keeps the room tools handle and the Me menu selection on desktop', () => {
-        const tools = read('src/components/room/widgets/room-tools/RoomToolsWidgetView.tsx');
-        const me = read('src/components/toolbar/ToolbarMeView.tsx');
+        const tools = readStylesheet('src/components/room/widgets/room-tools/RoomToolsWidgetView.tsx');
+        const me = readStylesheet('src/components/toolbar/ToolbarMeView.tsx');
 
         expect(tools).toContain("className={isHandheld ? 'octane-handheld-room-chip' : 'room-tools-collapse-toggle'}");
         expect(me).toContain('selectOwnAvatar = true');

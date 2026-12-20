@@ -30,7 +30,9 @@
     line-height: 17px;
     text-align: center;
     overflow-wrap: anywhere;
-    transition: transform var(--hh-fast) var(--hh-ease), background var(--hh-fast) var(--hh-ease);
+    transition:
+        transform var(--hh-fast) var(--hh-ease),
+        background var(--hh-fast) var(--hh-ease);
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -97,7 +99,7 @@
     image-rendering: var(--octane-pixel-art, pixelated);
 }
 
-:root[data-handheld] :is(.octane-handheld-fd-card, .octane-handheld-fd-sheet) :where(button, input, textarea, [role='combobox']):focus-visible {
+:root[data-handheld] :is(.octane-handheld-fd-card, .octane-handheld-fd-sheet) :where(button, input, textarea, [role="combobox"]):focus-visible {
     outline: var(--hh-focus-on-paper);
     outline-offset: 2px;
 }
@@ -203,7 +205,9 @@
 :root[data-handheld] .octane-handheld-fd__hero.is-reveal {
     min-height: 150px;
     background: radial-gradient(circle at 50% 55%, var(--hh-air-white) 0%, var(--hh-air-track-tip) 45%, var(--hh-air-track-free) 100%);
-    box-shadow: inset 0 0 0 1px var(--hh-air-track-tip), var(--hh-edge);
+    box-shadow:
+        inset 0 0 0 1px var(--hh-air-track-tip),
+        var(--hh-edge);
 }
 
 :root[data-handheld] .octane-handheld-fd__hero img,
@@ -219,11 +223,11 @@
     max-height: 66px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-fd__hero {
+:root[data-handheld="landscape"] .octane-handheld-fd__hero {
     min-height: 84px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-fd__hero.is-reveal {
+:root[data-handheld="landscape"] .octane-handheld-fd__hero.is-reveal {
     min-height: 100px;
 }
 
@@ -248,7 +252,9 @@
     padding: var(--hh-space-3);
     border-radius: var(--hh-radius-s);
     background: var(--octane-fd-stickie-color, var(--hh-air-track-tip));
-    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12), 0 6px 14px rgba(0, 0, 0, 0.16);
+    box-shadow:
+        0 1px 0 rgba(0, 0, 0, 0.12),
+        0 6px 14px rgba(0, 0, 0, 0.16);
 }
 
 :root[data-handheld] .octane-handheld-fd-stickie__paper.is-themed {
@@ -303,7 +309,9 @@
     padding: 0;
     border: 2px solid var(--hh-air-white);
     border-radius: var(--hh-radius-pill);
-    box-shadow: 0 0 0 1px var(--hh-air-box), var(--hh-shadow-card);
+    box-shadow:
+        0 0 0 1px var(--hh-air-box),
+        var(--hh-shadow-card);
     cursor: pointer;
     transition: transform var(--hh-fast) var(--hh-ease);
 }
@@ -313,17 +321,19 @@
 }
 
 :root[data-handheld] .octane-handheld-fd-stickie__swatch.is-current {
-    box-shadow: 0 0 0 3px var(--hh-air-blue-deep), var(--hh-shadow-card);
+    box-shadow:
+        0 0 0 3px var(--hh-air-blue-deep),
+        var(--hh-shadow-card);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-fd-stickie__paper,
-:root[data-handheld='landscape'] .octane-handheld-fd-stickie__text,
-:root[data-handheld='landscape'] .octane-handheld-fd-stickie__field {
+:root[data-handheld="landscape"] .octane-handheld-fd-stickie__paper,
+:root[data-handheld="landscape"] .octane-handheld-fd-stickie__text,
+:root[data-handheld="landscape"] .octane-handheld-fd-stickie__field {
     min-height: 108px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-fd-stickie__text,
-:root[data-handheld='landscape'] .octane-handheld-fd-stickie__field {
+:root[data-handheld="landscape"] .octane-handheld-fd-stickie__text,
+:root[data-handheld="landscape"] .octane-handheld-fd-stickie__field {
     min-height: 84px;
 }
 
@@ -485,7 +495,7 @@
     font-size: var(--hh-size-l);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-fd-gate__option {
+:root[data-handheld="landscape"] .octane-handheld-fd-gate__option {
     min-height: 84px;
 }
 
@@ -558,8 +568,8 @@
     white-space: nowrap;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-fd-lock__avatar,
-:root[data-handheld='landscape'] .octane-handheld-fd-lock__avatar > * {
+:root[data-handheld="landscape"] .octane-handheld-fd-lock__avatar,
+:root[data-handheld="landscape"] .octane-handheld-fd-lock__avatar > * {
     height: 90px;
 }
 
@@ -622,7 +632,7 @@
     transition: transform var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld] .octane-handheld-fd-recolor__swatch[aria-pressed='true'] {
+:root[data-handheld] .octane-handheld-fd-recolor__swatch[aria-pressed="true"] {
     box-shadow: 0 0 0 3px var(--hh-air-blue-deep);
 }
 
@@ -805,7 +815,7 @@
     overflow-wrap: anywhere;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-fd-breed__picture {
+:root[data-handheld="landscape"] .octane-handheld-fd-breed__picture {
     height: 64px;
 }
 
@@ -890,7 +900,7 @@
     background: var(--hh-air-panel);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-fd-sheet__bar {
+:root[data-handheld="landscape"] .octane-handheld-fd-sheet__bar {
     padding-bottom: var(--hh-space-2);
 }
 
@@ -938,7 +948,9 @@
 
 :root[data-handheld] .octane-handheld-fd-vault__row.is-claimable {
     background: linear-gradient(90deg, var(--hh-air-track-free) 0%, var(--hh-air-white) 70%);
-    box-shadow: inset 3px 0 0 var(--hh-air-green-mid), var(--hh-shadow-card);
+    box-shadow:
+        inset 3px 0 0 var(--hh-air-green-mid),
+        var(--hh-shadow-card);
 }
 
 :root[data-handheld] .octane-handheld-fd-vault__picture {
@@ -1001,7 +1013,7 @@
     min-width: 88px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-fd-vault__list {
+:root[data-handheld="landscape"] .octane-handheld-fd-vault__list {
     display: grid;
     grid-template-columns: 1fr 1fr;
 }
@@ -1026,7 +1038,7 @@
     min-width: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-fd-chest__columns {
+:root[data-handheld="landscape"] .octane-handheld-fd-chest__columns {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     align-items: start;
@@ -1122,7 +1134,7 @@
     transform: scale(0.95);
 }
 
-:root[data-handheld] .octane-handheld-fd-chest__tile[aria-pressed='true'] {
+:root[data-handheld] .octane-handheld-fd-chest__tile[aria-pressed="true"] {
     border-color: var(--hh-air-select);
     background: var(--hh-air-track-light);
     box-shadow: 0 0 0 2px var(--hh-air-select);
@@ -1249,7 +1261,7 @@
     gap: var(--hh-space-3);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-fd-chest__page {
+:root[data-handheld="landscape"] .octane-handheld-fd-chest__page {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;

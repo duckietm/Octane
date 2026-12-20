@@ -115,7 +115,7 @@
 }
 
 /* ---------- new_chooser_view: search_placeholder 0x666666. ---------- */
-.octane-chooser .octane-chooser-bar input[type='text']::placeholder {
+.octane-chooser .octane-chooser-bar input[type="text"]::placeholder {
     color: #666666;
 }
 
@@ -344,8 +344,7 @@
         border-image-source: var(--habbo-skin-shiny-thick-pressed) !important;
     }
 
-    :is(.octane-wired-label-settings, .octane-image-position-editor)
-        :is(.habbo-btn-secondary:disabled, .habbo-btn-secondary.pointer-events-none),
+    :is(.octane-wired-label-settings, .octane-image-position-editor) :is(.habbo-btn-secondary:disabled, .habbo-btn-secondary.pointer-events-none),
     .octane-widget-rentablespace .habbo-btn-secondary.rentablespace-rent-button:disabled {
         border-image-source: var(--habbo-skin-shiny-thick-disabled) !important;
         color: #777777 !important;
@@ -461,7 +460,7 @@
     width: 12px;
     height: 15px;
     translate: -50% 0 !important;
-    background: url('../../assets/images/user-settings/air/slider-button.png') no-repeat 0 0;
+    background: url("../../assets/images/user-settings/air/slider-button.png") no-repeat 0 0;
     image-rendering: var(--octane-pixel-art, pixelated);
     cursor: grab;
 }

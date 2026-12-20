@@ -48,7 +48,9 @@
     color: var(--hh-air-text-muted);
     font-size: var(--hh-size-s);
     line-height: 16px;
-    transition: background-color var(--hh-fast) var(--hh-ease), color var(--hh-fast) var(--hh-ease);
+    transition:
+        background-color var(--hh-fast) var(--hh-ease),
+        color var(--hh-fast) var(--hh-ease);
 }
 
 :root[data-handheld] .octane-handheld-rs__status-dot {
@@ -59,27 +61,27 @@
     background: var(--hh-air-count-empty);
 }
 
-:root[data-handheld] .octane-handheld-rs__status[data-state='saving'] .octane-handheld-rs__status-dot {
+:root[data-handheld] .octane-handheld-rs__status[data-state="saving"] .octane-handheld-rs__status-dot {
     background: var(--hh-air-count-yellow);
 }
 
-:root[data-handheld] .octane-handheld-rs__status[data-state='saved'] .octane-handheld-rs__status-save {
+:root[data-handheld] .octane-handheld-rs__status[data-state="saved"] .octane-handheld-rs__status-save {
     background: var(--hh-air-track-light);
     color: var(--hh-air-green-deep);
 }
 
-:root[data-handheld] .octane-handheld-rs__status[data-state='saved'] .octane-handheld-rs__status-dot {
+:root[data-handheld] .octane-handheld-rs__status[data-state="saved"] .octane-handheld-rs__status-dot {
     background: var(--hh-air-count-green);
 }
 
-:root[data-handheld] .octane-handheld-rs__status[data-state='error'] .octane-handheld-rs__status-save {
+:root[data-handheld] .octane-handheld-rs__status[data-state="error"] .octane-handheld-rs__status-save {
     background: var(--hh-air-white);
     color: var(--hh-air-red);
     font-family: var(--hh-font-bold);
     font-weight: 700;
 }
 
-:root[data-handheld] .octane-handheld-rs__status[data-state='error'] .octane-handheld-rs__status-dot {
+:root[data-handheld] .octane-handheld-rs__status[data-state="error"] .octane-handheld-rs__status-dot {
     background: var(--hh-air-red);
 }
 
@@ -186,7 +188,7 @@
 
 /* Two long drop-downs side by side do not fit a narrow phone upright: they stack there. */
 @media (max-width: 380px) {
-    :root[data-handheld='portrait'] .octane-handheld-rs__pair:not(.is-tight) {
+    :root[data-handheld="portrait"] .octane-handheld-rs__pair:not(.is-tight) {
         grid-template-columns: minmax(0, 1fr);
     }
 }
@@ -217,7 +219,9 @@
     font-family: var(--hh-font);
     font-size: var(--hh-size-field);
     line-height: 20px;
-    transition: border-color var(--hh-fast) var(--hh-ease), background-color var(--hh-fast) var(--hh-ease);
+    transition:
+        border-color var(--hh-fast) var(--hh-ease),
+        background-color var(--hh-fast) var(--hh-ease);
 }
 
 :root[data-handheld] .octane-handheld-rs .octane-handheld-rs__input:focus {
@@ -231,7 +235,7 @@
     opacity: 1;
 }
 
-:root[data-handheld] .octane-handheld-rs .octane-handheld-rs__input[aria-invalid='true'] {
+:root[data-handheld] .octane-handheld-rs .octane-handheld-rs__input[aria-invalid="true"] {
     border-color: var(--hh-air-red);
 }
 
@@ -305,7 +309,7 @@
     border-bottom: 0;
 }
 
-:root[data-handheld] .octane-handheld-rs__check[data-disabled='true'] .octane-handheld-rs__check-text {
+:root[data-handheld] .octane-handheld-rs__check[data-disabled="true"] .octane-handheld-rs__check-text {
     color: var(--hh-air-text-muted);
 }
 
@@ -340,7 +344,9 @@
     border: 2px solid var(--hh-air-border);
     border-radius: 6px;
     background: var(--hh-air-white);
-    transition: background-color var(--hh-fast) var(--hh-ease), border-color var(--hh-fast) var(--hh-ease);
+    transition:
+        background-color var(--hh-fast) var(--hh-ease),
+        border-color var(--hh-fast) var(--hh-ease);
 }
 
 :root[data-handheld] .octane-handheld-rs .octane-checkbox[data-checked] {
@@ -392,7 +398,7 @@
 }
 
 /* The chosen door mode reads as chosen. */
-:root[data-handheld] .octane-handheld-rs__radio[data-checked='true'] .octane-handheld-rs__check-text {
+:root[data-handheld] .octane-handheld-rs__radio[data-checked="true"] .octane-handheld-rs__check-text {
     font-family: var(--hh-font-bold);
     font-weight: 700;
 }
@@ -441,7 +447,9 @@
     font-size: var(--hh-size-l);
     font-weight: 700;
     line-height: 20px;
-    transition: background-color var(--hh-fast) var(--hh-ease), opacity var(--hh-fast) var(--hh-ease);
+    transition:
+        background-color var(--hh-fast) var(--hh-ease),
+        opacity var(--hh-fast) var(--hh-ease);
 }
 
 :root[data-handheld] .octane-handheld-rs__button.is-primary {
@@ -518,7 +526,9 @@
     border: 0;
     border-radius: var(--hh-radius-m);
     background: var(--hh-air-white);
-    box-shadow: inset 0 0 0 1.5px var(--hh-air-red), var(--hh-shadow-card);
+    box-shadow:
+        inset 0 0 0 1.5px var(--hh-air-red),
+        var(--hh-shadow-card);
     color: var(--hh-air-red);
     cursor: pointer;
     font-family: var(--hh-font-bold);
@@ -632,7 +642,7 @@
     transition: background-color var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld] .octane-handheld-rs__person-action[data-tone='add'] {
+:root[data-handheld] .octane-handheld-rs__person-action[data-tone="add"] {
     background: var(--hh-air-track-light);
     box-shadow: none;
     color: var(--hh-air-blue-header);
@@ -660,25 +670,25 @@
     min-width: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rs__columns {
+:root[data-handheld="landscape"] .octane-handheld-rs__columns {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
 }
 
 /* The basic and access tabs lay their cards out in two columns on its side. */
-:root[data-handheld='landscape'] :is(.octane-handheld-rs__page[data-tab='1'], .octane-handheld-rs__page[data-tab='2']) {
+:root[data-handheld="landscape"] :is(.octane-handheld-rs__page[data-tab="1"], .octane-handheld-rs__page[data-tab="2"]) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-content: start;
     align-items: start;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rs__page[data-tab='1'] > .octane-handheld-rs__section:first-child {
+:root[data-handheld="landscape"] .octane-handheld-rs__page[data-tab="1"] > .octane-handheld-rs__section:first-child {
     grid-row: span 3;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rs__page > .octane-handheld-rs__intro {
+:root[data-handheld="landscape"] .octane-handheld-rs__page > .octane-handheld-rs__intro {
     grid-column: 1 / -1;
 }
 
@@ -1053,7 +1063,7 @@
     background: var(--hh-air-track-light);
 }
 
-:root[data-handheld] .octane-handheld-rs__tool[data-action='open_room_settings'] {
+:root[data-handheld] .octane-handheld-rs__tool[data-action="open_room_settings"] {
     color: var(--hh-air-blue-header);
     font-family: var(--hh-font-bold);
     font-weight: 700;
@@ -1084,17 +1094,17 @@
 }
 
 /* On its side: the room at the left, the links and tools at the right, each scrolling. */
-:root[data-handheld='landscape'] .octane-handheld-rs__info {
+:root[data-handheld="landscape"] .octane-handheld-rs__info {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     align-items: start;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rs__info-picture {
+:root[data-handheld="landscape"] .octane-handheld-rs__info-picture {
     min-height: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rs__info-thumbnail {
+:root[data-handheld="landscape"] .octane-handheld-rs__info-thumbnail {
     margin: var(--hh-space-2) 0;
     zoom: 1;
 }
@@ -1123,14 +1133,14 @@
     padding-top: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rs__creator {
+:root[data-handheld="landscape"] .octane-handheld-rs__creator {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
     overflow: hidden;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rs__creator > .octane-handheld-rs__page {
+:root[data-handheld="landscape"] .octane-handheld-rs__creator > .octane-handheld-rs__page {
     min-height: 0;
     padding-top: var(--hh-space-1);
     overflow-y: auto;
@@ -1159,15 +1169,19 @@
     box-shadow: var(--hh-shadow-card);
     color: var(--hh-air-text);
     cursor: pointer;
-    transition: background-color var(--hh-fast) var(--hh-ease), box-shadow var(--hh-fast) var(--hh-ease);
+    transition:
+        background-color var(--hh-fast) var(--hh-ease),
+        box-shadow var(--hh-fast) var(--hh-ease);
 }
 
 :root[data-handheld] .octane-handheld-rs__model[data-pressed] {
     background: var(--hh-air-track-light);
-    box-shadow: inset 0 0 0 2.5px var(--hh-air-blue-deep), var(--hh-shadow-card);
+    box-shadow:
+        inset 0 0 0 2.5px var(--hh-air-blue-deep),
+        var(--hh-shadow-card);
 }
 
-:root[data-handheld] .octane-handheld-rs__model[data-locked='true'] .octane-handheld-rs__model-picture {
+:root[data-handheld] .octane-handheld-rs__model[data-locked="true"] .octane-handheld-rs__model-picture {
     opacity: 0.55;
 }
 
@@ -1233,7 +1247,7 @@
     flex-grow: 2;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rs__bar {
+:root[data-handheld="landscape"] .octane-handheld-rs__bar {
     grid-column: 1 / -1;
 }
 
@@ -1255,7 +1269,7 @@
     padding: var(--hh-space-1) var(--hh-space-2);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rs.is-filter .octane-handheld-rs__page {
+:root[data-handheld="landscape"] .octane-handheld-rs.is-filter .octane-handheld-rs__page {
     width: min(100%, 560px);
     margin-right: auto;
     margin-left: auto;

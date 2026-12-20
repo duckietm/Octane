@@ -252,7 +252,9 @@
 }
 
 .octane-dimmer__color-tint {
-    background: var(--dimmer-button) no-repeat, var(--dimmer-color);
+    background:
+        var(--dimmer-button) no-repeat,
+        var(--dimmer-color);
     background-blend-mode: multiply;
     -webkit-mask: var(--dimmer-button) no-repeat;
     mask: var(--dimmer-button) no-repeat;
@@ -429,8 +431,8 @@
     font-size: 11px;
 }
 
-.octane-room-widget-background-color .bgcolor-widget-hex-input[aria-invalid='true'],
-.octane-dimmer .octane-dimmer__hex-input[aria-invalid='true'] {
+.octane-room-widget-background-color .bgcolor-widget-hex-input[aria-invalid="true"],
+.octane-dimmer .octane-dimmer__hex-input[aria-invalid="true"] {
     border-color: #c4352b;
 }
 

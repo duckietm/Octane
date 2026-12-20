@@ -68,51 +68,51 @@
     flex: 1 1 0;
     min-width: 107px;
     border-width: 3px 3px 3px 3px;
-    border-image: url('../../assets/images/catalog/air/marketplace/button-group-left-default.png') 3 3 3 3 fill / 3px 3px 3px 3px stretch;
+    border-image: url("../../assets/images/catalog/air/marketplace/button-group-left-default.png") 3 3 3 3 fill / 3px 3px 3px 3px stretch;
 }
 
 .octane-marketplace-group-button.is-left:hover {
-    border-image-source: url('../../assets/images/catalog/air/marketplace/button-group-left-hover.png');
+    border-image-source: url("../../assets/images/catalog/air/marketplace/button-group-left-hover.png");
 }
 
 .octane-marketplace-group-button.is-left.is-selected,
 .octane-marketplace-group-button.is-left:active {
-    border-image-source: url('../../assets/images/catalog/air/marketplace/button-group-left-selected.png');
+    border-image-source: url("../../assets/images/catalog/air/marketplace/button-group-left-selected.png");
 }
 
 .octane-marketplace-group-button.is-center {
     flex: 1 1 0;
     min-width: 106px;
     border-width: 3px 3px 3px 1px;
-    border-image: url('../../assets/images/catalog/air/marketplace/button-group-center-default.png') 3 3 3 1 fill / 3px 3px 3px 1px stretch;
+    border-image: url("../../assets/images/catalog/air/marketplace/button-group-center-default.png") 3 3 3 1 fill / 3px 3px 3px 1px stretch;
 }
 
 .octane-marketplace-group-button.is-center:hover {
-    border-image-source: url('../../assets/images/catalog/air/marketplace/button-group-center-hover.png');
+    border-image-source: url("../../assets/images/catalog/air/marketplace/button-group-center-hover.png");
 }
 
 .octane-marketplace-group-button.is-center.is-selected,
 .octane-marketplace-group-button.is-center:active {
-    border-image-source: url('../../assets/images/catalog/air/marketplace/button-group-center-selected.png');
+    border-image-source: url("../../assets/images/catalog/air/marketplace/button-group-center-selected.png");
 }
 
 .octane-marketplace-group-button.is-right {
     flex: 1 1 0;
     min-width: 107px;
     border-width: 3px 3px 3px 1px;
-    border-image: url('../../assets/images/catalog/air/marketplace/button-group-right-default.png') 3 3 3 1 fill / 3px 3px 3px 1px stretch;
+    border-image: url("../../assets/images/catalog/air/marketplace/button-group-right-default.png") 3 3 3 1 fill / 3px 3px 3px 1px stretch;
 }
 
 /* The hovering right template has a 2px left column. */
 .octane-marketplace-group-button.is-right:hover {
     border-width: 3px 3px 3px 2px;
-    border-image: url('../../assets/images/catalog/air/marketplace/button-group-right-hover.png') 3 3 3 2 fill / 3px 3px 3px 2px stretch;
+    border-image: url("../../assets/images/catalog/air/marketplace/button-group-right-hover.png") 3 3 3 2 fill / 3px 3px 3px 2px stretch;
 }
 
 .octane-marketplace-group-button.is-right.is-selected,
 .octane-marketplace-group-button.is-right:active {
     border-width: 3px 3px 3px 1px;
-    border-image: url('../../assets/images/catalog/air/marketplace/button-group-right-selected.png') 3 3 3 1 fill / 3px 3px 3px 1px stretch;
+    border-image: url("../../assets/images/catalog/air/marketplace/button-group-right-selected.png") 3 3 3 1 fill / 3px 3px 3px 1px stretch;
 }
 
 .octane-marketplace-group-button:focus-visible {
@@ -131,11 +131,11 @@
 
 .octane-marketplace-search-container::before,
 .octane-marketplace-row::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     border: 3px solid transparent;
-    border-image: url('../../assets/images/catalog/air/marketplace/border-etched.png') 3 / 3px stretch;
+    border-image: url("../../assets/images/catalog/air/marketplace/border-etched.png") 3 / 3px stretch;
     image-rendering: var(--octane-pixel-art, pixelated);
     pointer-events: none;
 }
@@ -204,12 +204,12 @@
 
 .marketplace-search-input::before,
 .marketplace-own-search-input::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     z-index: 0;
     border: 6px solid transparent;
-    border-image: url('../../assets/images/catalog/air/gift/image-border-f1f1f1.png') 6 fill / 6px stretch;
+    border-image: url("../../assets/images/catalog/air/gift/image-border-f1f1f1.png") 6 fill / 6px stretch;
     image-rendering: var(--octane-pixel-art, pixelated);
     pointer-events: none;
 }
@@ -425,7 +425,7 @@
     z-index: 0;
     width: 36px;
     height: 36px;
-    background: url('../../assets/images/catalog/air/marketplace/unique-item-label.png') no-repeat;
+    background: url("../../assets/images/catalog/air/marketplace/unique-item-label.png") no-repeat;
     image-rendering: var(--octane-pixel-art, pixelated);
 }
 
@@ -693,7 +693,7 @@
     margin: 0;
     padding: 0;
     border: 0;
-    background: url('../../assets/images/catalog/air/marketplace/icons-close.png') no-repeat 5px 4px;
+    background: url("../../assets/images/catalog/air/marketplace/icons-close.png") no-repeat 5px 4px;
     cursor: pointer;
     image-rendering: var(--octane-pixel-art, pixelated);
 }

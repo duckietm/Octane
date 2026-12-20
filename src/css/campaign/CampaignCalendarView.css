@@ -32,7 +32,7 @@
     width: 47px;
     height: 51px;
     margin: 32px 17px 0 31px;
-    background: url('@/assets/images/campaign/icon_advent.png') no-repeat;
+    background: url("@/assets/images/campaign/icon_advent.png") no-repeat;
 }
 
 /* the info itemlist at (95, 28), 500 px wide, heading over body 3 px apart */
@@ -103,12 +103,12 @@
 
 .octane-campaign-calendar__arrow.is-back {
     left: 4px;
-    background-image: url('@/assets/images/campaign/back.png');
+    background-image: url("@/assets/images/campaign/back.png");
 }
 
 .octane-campaign-calendar__arrow.is-forward {
     right: 4px;
-    background-image: url('@/assets/images/campaign/forward.png');
+    background-image: url("@/assets/images/campaign/forward.png");
 }
 
 .octane-campaign-calendar__arrow:disabled {
@@ -122,7 +122,7 @@
     flex: 0 0 202px;
     width: 202px;
     height: 447px;
-    background: url('@/assets/images/campaign/day_generic_bg.png') no-repeat;
+    background: url("@/assets/images/campaign/day_generic_bg.png") no-repeat;
 }
 
 /* btn_present at (7, 115), 192x192; its pictures are centred (pivot_point=center) */
@@ -148,16 +148,16 @@
 
 /* campaign_calendar_day_generic_button while closed, campaign_calendar_day_generic_activated once opened */
 .octane-calendar-day__bg {
-    background-image: url('@/assets/images/campaign/day_generic_button.png');
+    background-image: url("@/assets/images/campaign/day_generic_button.png");
 }
 
 .octane-calendar-day__bg.is-opened {
-    background-image: url('@/assets/images/campaign/day_generic_activated.png');
+    background-image: url("@/assets/images/campaign/day_generic_activated.png");
 }
 
 /* campaign_calendar_opened */
 .octane-calendar-day__opened {
-    background-image: url('@/assets/images/campaign/opened.png');
+    background-image: url("@/assets/images/campaign/opened.png");
 }
 
 /* bitmap_icon: the received product, centred and lifted 6 px; a 15 px currency icon is drawn at least 30 px */
@@ -181,7 +181,7 @@
     left: 0;
     width: 47px;
     height: 51px;
-    background: url('@/assets/images/campaign/generic_lock.png') no-repeat center;
+    background: url("@/assets/images/campaign/generic_lock.png") no-repeat center;
     pointer-events: none;
 }
 
@@ -191,18 +191,34 @@
 }
 
 @keyframes octane-calendar-wiggle {
-    0% { transform: translateY(-10px); }
-    30% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
-    70% { transform: translateY(0); }
-    85% { transform: translateY(-2px); }
-    100% { transform: translateY(0); }
+    0% {
+        transform: translateY(-10px);
+    }
+    30% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+    70% {
+        transform: translateY(0);
+    }
+    85% {
+        transform: translateY(-2px);
+    }
+    100% {
+        transform: translateY(0);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .octane-campaign-calendar__track,
-    .octane-campaign-calendar__shade { transition: none; }
-    .octane-calendar-day__bg.is-wiggling { animation: none; }
+    .octane-campaign-calendar__shade {
+        transition: none;
+    }
+    .octane-calendar-day__bg.is-wiggling {
+        animation: none;
+    }
 }
 
 /* info_heading */

@@ -471,11 +471,11 @@
 }
 
 /* Upright the body is one column: the main part, the side part (amount, look-alike names), then the note. */
-:root[data-handheld='portrait'] .octane-handheld-invdlg__main {
+:root[data-handheld="portrait"] .octane-handheld-invdlg__main {
     display: contents;
 }
 
-:root[data-handheld='portrait'] .octane-handheld-invdlg__note {
+:root[data-handheld="portrait"] .octane-handheld-invdlg__note {
     order: 1;
 }
 
@@ -489,7 +489,7 @@
 /* ---------------------------------------------------------------- on its side: two columns */
 
 /* The main part at the left; the side part and the buttons at the right, so the card stays low. */
-:root[data-handheld='landscape'] .octane-handheld-invdlg {
+:root[data-handheld="landscape"] .octane-handheld-invdlg {
     display: grid;
     grid-template-areas:
         "head head"
@@ -500,16 +500,16 @@
     width: min(620px, calc(100vw - 24px - var(--octane-safe-left, 0px) - var(--octane-safe-right, 0px)));
 }
 
-:root[data-handheld='landscape'] .octane-handheld-invdlg__head {
+:root[data-handheld="landscape"] .octane-handheld-invdlg__head {
     grid-area: head;
     min-height: 48px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-invdlg__body {
+:root[data-handheld="landscape"] .octane-handheld-invdlg__body {
     display: contents;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-invdlg__main {
+:root[data-handheld="landscape"] .octane-handheld-invdlg__main {
     display: flex;
     grid-area: main;
     flex-direction: column;
@@ -520,7 +520,7 @@
     overscroll-behavior: contain;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-invdlg__side {
+:root[data-handheld="landscape"] .octane-handheld-invdlg__side {
     grid-area: side;
     gap: var(--hh-space-2);
     min-height: 0;
@@ -531,7 +531,7 @@
     background: var(--hh-air-cream);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-invdlg__actions {
+:root[data-handheld="landscape"] .octane-handheld-invdlg__actions {
     grid-area: actions;
     flex-direction: column;
     padding: var(--hh-space-3);
@@ -540,12 +540,12 @@
 }
 
 /* Without a side part the buttons take the whole right column, at its foot. */
-:root[data-handheld='landscape'] .octane-handheld-invdlg:not(:has(.octane-handheld-invdlg__side)) .octane-handheld-invdlg__actions {
+:root[data-handheld="landscape"] .octane-handheld-invdlg:not(:has(.octane-handheld-invdlg__side)) .octane-handheld-invdlg__actions {
     grid-row: 2 / 4;
     justify-content: flex-end;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-invdlg__actions > .octane-handheld-invdlg__button {
+:root[data-handheld="landscape"] .octane-handheld-invdlg__actions > .octane-handheld-invdlg__button {
     flex: none;
 }
 
@@ -557,9 +557,7 @@
     border: 1px solid var(--hh-hairline);
     border-radius: var(--hh-radius-l);
     background: var(--hh-air-hud-solid);
-    box-shadow:
-        var(--hh-edge),
-        var(--hh-shadow-float);
+    box-shadow: var(--hh-edge), var(--hh-shadow-float);
     color: var(--hh-on-dark);
     font-family: var(--hh-font);
     image-rendering: auto;
@@ -709,7 +707,7 @@
 }
 
 /* On its side a column at the left, so the room stays in view at the right. */
-:root[data-handheld='landscape'] .octane-handheld-chatwin {
+:root[data-handheld="landscape"] .octane-handheld-chatwin {
     right: auto;
     width: min(420px, calc(50vw - var(--octane-safe-left, 0px)));
 }
@@ -762,7 +760,7 @@
 }
 
 :root[data-handheld] .octane-handheld-chatwin__icon:active,
-:root[data-handheld] .octane-handheld-chatwin__icon[aria-pressed='true'] {
+:root[data-handheld] .octane-handheld-chatwin__icon[aria-pressed="true"] {
     background: var(--hh-well-pressed);
 }
 
@@ -856,21 +854,21 @@
     background: var(--hh-air-track-light);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-chatwin__filters {
+:root[data-handheld="landscape"] .octane-handheld-chatwin__filters {
     flex-flow: row wrap;
 }
 
-:root[data-handheld='landscape'] input.octane-handheld-chatwin__search {
+:root[data-handheld="landscape"] input.octane-handheld-chatwin__search {
     flex: 1 1 160px;
     width: auto;
     height: 36px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-chatwin__chips {
+:root[data-handheld="landscape"] .octane-handheld-chatwin__chips {
     display: contents;
 }
 
-:root[data-handheld='landscape'] :is(.octane-handheld-chatwin__check, .octane-handheld-chatwin__chip) {
+:root[data-handheld="landscape"] :is(.octane-handheld-chatwin__check, .octane-handheld-chatwin__chip) {
     flex: 0 1 auto;
 }
 
@@ -1014,23 +1012,23 @@
 }
 
 /* On its side the label and close stand beside the ad, so the card is just the ad high. */
-:root[data-handheld='landscape'] .octane-handheld-ads {
+:root[data-handheld="landscape"] .octane-handheld-ads {
     flex-direction: row-reverse;
     align-items: flex-start;
     padding: var(--hh-space-2) var(--hh-space-1) var(--hh-space-2) var(--hh-space-2);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-ads__head {
+:root[data-handheld="landscape"] .octane-handheld-ads__head {
     flex-direction: column-reverse;
     justify-content: flex-end;
     height: 250px;
     padding-left: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-ads__close {
+:root[data-handheld="landscape"] .octane-handheld-ads__close {
     margin-right: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-ads__label {
+:root[data-handheld="landscape"] .octane-handheld-ads__label {
     writing-mode: vertical-rl;
 }

@@ -33,7 +33,7 @@
 }
 
 .octane-badge-leaderboard__frame::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: 86px 95px 41px 95px;
     background: #ece8dc;
@@ -221,16 +221,16 @@
 }
 
 .octane-badge-leaderboard__row.is-even {
-    background-image: url('../../assets/images/leaderboard_badge/leaderboard_entry_even.png');
+    background-image: url("../../assets/images/leaderboard_badge/leaderboard_entry_even.png");
 }
 
 .octane-badge-leaderboard__row.is-odd {
-    background-image: url('../../assets/images/leaderboard_badge/leaderboard_entry_uneven.png');
+    background-image: url("../../assets/images/leaderboard_badge/leaderboard_entry_uneven.png");
 }
 
 .octane-badge-leaderboard__row.is-current-user {
     min-height: 40px;
-    background-image: url('../../assets/images/leaderboard_badge/leaderboard_entry_self.png');
+    background-image: url("../../assets/images/leaderboard_badge/leaderboard_entry_self.png");
 }
 
 .octane-badge-leaderboard__rank {

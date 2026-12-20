@@ -23,24 +23,36 @@
 
 /* Wider windows show the hotel further in, so it stays near the middle. */
 @media (min-width: 1700px) {
-    .octane-daynight-stage { --daynight-hotel-left: 18vw; }
+    .octane-daynight-stage {
+        --daynight-hotel-left: 18vw;
+    }
 }
 
 @media (min-width: 2000px) {
-    .octane-daynight-stage { --daynight-hotel-left: 23vw; }
+    .octane-daynight-stage {
+        --daynight-hotel-left: 23vw;
+    }
 }
 
 @media (min-width: 2500px) {
-    .octane-daynight-stage { --daynight-hotel-left: 28vw; }
+    .octane-daynight-stage {
+        --daynight-hotel-left: 28vw;
+    }
 }
 
 @keyframes octane-daynight-rise {
-    from { transform: translateY(120px); }
-    to { transform: translateY(0); }
+    from {
+        transform: translateY(120px);
+    }
+    to {
+        transform: translateY(0);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .octane-daynight-stage { animation: none; }
+    .octane-daynight-stage {
+        animation: none;
+    }
 }
 
 .octane-daynight-layer,
@@ -82,7 +94,7 @@
     display: none;
     width: 30px;
     height: 42px;
-    background: url('@/assets/images/hotelview/arrow_down.png') no-repeat center;
+    background: url("@/assets/images/hotelview/arrow_down.png") no-repeat center;
     animation: octane-daynight-arrow 1.7s linear infinite;
     pointer-events: none;
 }
@@ -93,12 +105,19 @@
 }
 
 @keyframes octane-daynight-arrow {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(9px); }
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(9px);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .octane-daynight-room-arrow { animation: none; }
+    .octane-daynight-room-arrow {
+        animation: none;
+    }
 }
 
 /* Fitted (the phone's hotel view): the stage is scaled into the box by the view, the whole hotel in sight. Scaled-down
@@ -130,8 +149,12 @@
 }
 
 @keyframes octane-daynight-leave {
-    from { opacity: 1; }
-    to { opacity: 0; }
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
 }
 
 /* ---- the sky's living details (hotelview.daynight.effects.enabled); all behind the hotel, which cuts them off ---- */
@@ -155,21 +178,25 @@
     animation: octane-daynight-twinkle 3.1s ease-in-out infinite alternate;
 }
 
-.octane-daynight-stars > i[data-group='1'] {
+.octane-daynight-stars > i[data-group="1"] {
     width: calc(3px * var(--daynight-detail, 1));
     height: calc(3px * var(--daynight-detail, 1));
     animation-duration: 4.3s;
     animation-delay: -1.7s;
 }
 
-.octane-daynight-stars > i[data-group='2'] {
+.octane-daynight-stars > i[data-group="2"] {
     animation-duration: 5.9s;
     animation-delay: -3.2s;
 }
 
 @keyframes octane-daynight-twinkle {
-    from { opacity: 1; }
-    to { opacity: 0.25; }
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0.25;
+    }
 }
 
 /* A streak that crosses the sky left of the hotel once in a while and is unseen the rest of the time. */
@@ -188,11 +215,24 @@
 }
 
 @keyframes octane-daynight-shoot {
-    0% { opacity: 0; transform: translate(0, 0) rotate(-24deg); }
-    1% { opacity: 1; }
-    6% { opacity: 1; }
-    8% { opacity: 0; transform: translate(-430px, 190px) rotate(-24deg); }
-    100% { opacity: 0; transform: translate(-430px, 190px) rotate(-24deg); }
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(-24deg);
+    }
+    1% {
+        opacity: 1;
+    }
+    6% {
+        opacity: 1;
+    }
+    8% {
+        opacity: 0;
+        transform: translate(-430px, 190px) rotate(-24deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-430px, 190px) rotate(-24deg);
+    }
 }
 
 .octane-daynight-moon,
@@ -210,9 +250,10 @@
     background:
         radial-gradient(circle at 34% 30%, rgb(196 205 228 / 0.9) 0 7px, transparent 8px),
         radial-gradient(circle at 64% 58%, rgb(196 205 228 / 0.8) 0 10px, transparent 11px),
-        radial-gradient(circle at 36% 70%, rgb(196 205 228 / 0.7) 0 5px, transparent 6px),
-        radial-gradient(circle at 40% 36%, #fbfcff, #dfe6f7 70%);
-    box-shadow: 0 0 22px 6px rgb(190 210 255 / 0.45), 0 0 90px 40px rgb(150 180 255 / 0.18);
+        radial-gradient(circle at 36% 70%, rgb(196 205 228 / 0.7) 0 5px, transparent 6px), radial-gradient(circle at 40% 36%, #fbfcff, #dfe6f7 70%);
+    box-shadow:
+        0 0 22px 6px rgb(190 210 255 / 0.45),
+        0 0 90px 40px rgb(150 180 255 / 0.18);
     animation: octane-daynight-glow 6s ease-in-out infinite alternate;
 }
 
@@ -222,23 +263,25 @@
     width: 74px;
     height: 74px;
     background: radial-gradient(circle, #fff 0 30%, var(--daynight-sun) 72%);
-    box-shadow: 0 0 34px 14px var(--daynight-sun-glow), 0 0 150px 70px var(--daynight-sun-glow);
+    box-shadow:
+        0 0 34px 14px var(--daynight-sun-glow),
+        0 0 150px 70px var(--daynight-sun-glow);
     animation: octane-daynight-glow 5s ease-in-out infinite alternate;
 }
 
-.octane-daynight-sun[data-tone='sunrise'] {
+.octane-daynight-sun[data-tone="sunrise"] {
     --daynight-sun: #ffc46b;
     --daynight-sun-glow: rgb(255 190 120 / 0.5);
 }
 
-.octane-daynight-sun[data-tone='sunset'] {
+.octane-daynight-sun[data-tone="sunset"] {
     --daynight-sun: #ff8a3c;
     --daynight-sun-glow: rgb(255 120 50 / 0.55);
 }
 
 /* Slow rays turning around the sun. */
 .octane-daynight-sun::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 50%;
     left: 50%;
@@ -254,12 +297,18 @@
 }
 
 @keyframes octane-daynight-glow {
-    from { filter: brightness(1); }
-    to { filter: brightness(1.12); }
+    from {
+        filter: brightness(1);
+    }
+    to {
+        filter: brightness(1.12);
+    }
 }
 
 @keyframes octane-daynight-rays {
-    to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 /* Fireflies: small lights that wander and fade in the gardens, over the night's tint so they really glow. */
@@ -274,11 +323,23 @@
 }
 
 @keyframes octane-daynight-firefly {
-    0% { opacity: 0; transform: translate(0, 0); }
-    25% { opacity: 1; }
-    60% { opacity: 0.35; }
-    80% { opacity: 1; }
-    100% { opacity: 0; transform: translate(var(--daynight-drift-x, 12px), var(--daynight-drift-y, -10px)); }
+    0% {
+        opacity: 0;
+        transform: translate(0, 0);
+    }
+    25% {
+        opacity: 1;
+    }
+    60% {
+        opacity: 0.35;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--daynight-drift-x, 12px), var(--daynight-drift-y, -10px));
+    }
 }
 
 /* The ghost of the night: unseen most of the time. Then it rises out of the peaceful park (small and faint at first,
@@ -319,28 +380,66 @@
 }
 
 @keyframes octane-daynight-ghost-fly {
-    0% { opacity: 0; transform: translate(0, 0) scale(0.3); animation-timing-function: ease-out; }
-    1% { opacity: 0.7; }
-    4% { opacity: 0.9; transform: translate(-6px, -90px) scale(1); animation-timing-function: ease-in-out; }
-    6% { opacity: 0.9; transform: translate(-20px, -102px) scale(1); animation-timing-function: ease-in; }
-    21% { opacity: 0.9; transform: translate(-960px, -230px) scale(1); animation-timing-function: linear; }
-    24% { opacity: 0; transform: translate(-1120px, -260px) scale(1); }
-    100% { opacity: 0; transform: translate(-1120px, -260px) scale(1); }
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.3);
+        animation-timing-function: ease-out;
+    }
+    1% {
+        opacity: 0.7;
+    }
+    4% {
+        opacity: 0.9;
+        transform: translate(-6px, -90px) scale(1);
+        animation-timing-function: ease-in-out;
+    }
+    6% {
+        opacity: 0.9;
+        transform: translate(-20px, -102px) scale(1);
+        animation-timing-function: ease-in;
+    }
+    21% {
+        opacity: 0.9;
+        transform: translate(-960px, -230px) scale(1);
+        animation-timing-function: linear;
+    }
+    24% {
+        opacity: 0;
+        transform: translate(-1120px, -260px) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-1120px, -260px) scale(1);
+    }
 }
 
 @keyframes octane-daynight-ghost-bob {
-    from { transform: translateY(-7px) scale(min(var(--daynight-detail, 1), 1.8)); }
-    to { transform: translateY(7px) scale(min(var(--daynight-detail, 1), 1.8)); }
+    from {
+        transform: translateY(-7px) scale(min(var(--daynight-detail, 1), 1.8));
+    }
+    to {
+        transform: translateY(7px) scale(min(var(--daynight-detail, 1), 1.8));
+    }
 }
 
 /* Reduced motion (also what a remote desktop asks for): the ghost does not travel. It only fades in above the park,
    hangs there and fades out again. */
 @keyframes octane-daynight-ghost-haunt {
-    0% { opacity: 0; }
-    3% { opacity: 0.9; }
-    18% { opacity: 0.9; }
-    22% { opacity: 0; }
-    100% { opacity: 0; }
+    0% {
+        opacity: 0;
+    }
+    3% {
+        opacity: 0.9;
+    }
+    18% {
+        opacity: 0.9;
+    }
+    22% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -354,14 +453,20 @@
         animation: none;
     }
 
-    .octane-daynight-stack.is-leaving { display: none; }
+    .octane-daynight-stack.is-leaving {
+        display: none;
+    }
 
     .octane-daynight-stars > i,
     .octane-daynight-moon,
     .octane-daynight-sun,
-    .octane-daynight-sun::before { animation: none; }
+    .octane-daynight-sun::before {
+        animation: none;
+    }
 
-    .octane-daynight-shooting-star { display: none; }
+    .octane-daynight-shooting-star {
+        display: none;
+    }
 
     .octane-daynight-fireflies > i {
         opacity: 0.8;

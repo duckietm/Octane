@@ -985,7 +985,9 @@
     position: absolute;
     inset: 0;
     opacity: 0.5;
-    background: url("@/assets/images/collectibles/collectables_score_background_gradient.png") repeat-x left top / auto 100%, rgba(0, 0, 0, 0.5);
+    background:
+        url("@/assets/images/collectibles/collectables_score_background_gradient.png") repeat-x left top / auto 100%,
+        rgba(0, 0, 0, 0.5);
 }
 
 .octane-collectibles-reward-box-title,

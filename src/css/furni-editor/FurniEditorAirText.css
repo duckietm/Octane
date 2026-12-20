@@ -17,9 +17,7 @@
 }
 
 @layer base {
-    .octane-furni-editor
-        .octane-card-content-shell
-        :where(*):not(svg, svg *, .font-mono, .font-mono *) {
+    .octane-furni-editor .octane-card-content-shell :where(*):not(svg, svg *, .font-mono, .font-mono *) {
         font-family: HabboAirUbuntu, UbuntuRegular, sans-serif !important;
     }
 

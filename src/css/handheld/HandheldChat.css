@@ -91,7 +91,7 @@
 
 /* The segments are 30 px; the finger gets 44. */
 :root[data-handheld] .octane-handheld-composer__mode::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: -7px 0;
 }
@@ -112,7 +112,7 @@
     background: var(--hh-well-pressed);
 }
 
-:root[data-handheld] .octane-handheld-composer__mode[aria-pressed='true'] {
+:root[data-handheld] .octane-handheld-composer__mode[aria-pressed="true"] {
     background: var(--hh-air-white);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
     color: var(--hh-air-text);
@@ -142,12 +142,12 @@
 
 :root[data-handheld] .octane-handheld-composer__recipient::after,
 :root[data-handheld] .octane-handheld-composer__close::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: -7px -4px;
 }
 
-:root[data-handheld] .octane-handheld-composer__recipient[aria-expanded='true'] {
+:root[data-handheld] .octane-handheld-composer__recipient[aria-expanded="true"] {
     border-color: var(--hh-air-select);
     background: rgba(99, 197, 233, 0.22);
 }
@@ -240,7 +240,7 @@
     flex: none;
     width: 17px;
     height: 19px;
-    background: url('@/assets/images/chat-input-swf/chat_styles.png') center / auto no-repeat;
+    background: url("@/assets/images/chat-input-swf/chat_styles.png") center / auto no-repeat;
     image-rendering: var(--octane-pixel-art, pixelated);
 }
 
@@ -341,7 +341,7 @@
 
 /* The whole height of the field answers the thumb. */
 :root[data-handheld] .octane-handheld-composer__send::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: -5px -5px -5px -2px;
 }
@@ -384,9 +384,7 @@
     border: 1px solid var(--hh-hairline);
     border-radius: var(--hh-radius-l);
     background: var(--hh-air-hud-solid);
-    box-shadow:
-        var(--hh-edge),
-        var(--hh-shadow-float);
+    box-shadow: var(--hh-edge), var(--hh-shadow-float);
     color: var(--hh-on-dark);
 }
 
@@ -435,7 +433,7 @@
 }
 
 /* The chosen player: the selection blue's tint and a bar of it at the row's start. */
-:root[data-handheld] .octane-handheld-composer__recipients-item[aria-selected='true'] {
+:root[data-handheld] .octane-handheld-composer__recipients-item[aria-selected="true"] {
     background: rgba(99, 197, 233, 0.22);
     box-shadow: inset 3px 0 0 var(--hh-air-select);
     color: var(--hh-air-select-outer);

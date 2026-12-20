@@ -13,7 +13,7 @@
     align-items: center;
 }
 
-.octane-chooser-bar input[type='text'] {
+.octane-chooser-bar input[type="text"] {
     box-sizing: border-box;
     width: 100%;
     height: 25px;
@@ -26,7 +26,7 @@
     font-size: 12px;
 }
 
-.octane-chooser-bar input[type='text']::placeholder {
+.octane-chooser-bar input[type="text"]::placeholder {
     color: #aaaaaa;
 }
 
@@ -40,7 +40,9 @@
     border: 1px solid #000000;
     border-radius: 4px;
     appearance: none;
-    background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='23' viewBox='0 0 24 23'%3E%3Cpath d='M0 0v23' stroke='%23000' stroke-width='1.5'/%3E%3Cpath d='M6 8h12l-6 8z' fill='%23000'/%3E%3C/svg%3E") no-repeat right center;
+    background: #ffffff
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='23' viewBox='0 0 24 23'%3E%3Cpath d='M0 0v23' stroke='%23000' stroke-width='1.5'/%3E%3Cpath d='M6 8h12l-6 8z' fill='%23000'/%3E%3C/svg%3E")
+        no-repeat right center;
     color: #000000;
     font-size: 12px;
     text-overflow: ellipsis;

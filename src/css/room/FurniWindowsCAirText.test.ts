@@ -1,9 +1,8 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { readStylesheet } from '../../test-utils/readStylesheet';
 
-const css = readFileSync(join(process.cwd(), 'src/css/room/FurniWindowsCAir.css'), 'utf8');
-const vimeoCss = readFileSync(join(process.cwd(), 'src/css/room/VimeoDisplay.css'), 'utf8');
+const css = readStylesheet('src/css/room/FurniWindowsCAir.css');
+const vimeoCss = readStylesheet('src/css/room/VimeoDisplay.css');
 
 describe('furni windows text (video_viewer, playlisteditor, craftingwidget, wired chests, boygirl, area_hide_ui)', () => {
     it('sets the Ubuntu windows in regular Ubuntu, also over the condensed face of their children', () => {

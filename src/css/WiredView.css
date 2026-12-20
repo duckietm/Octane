@@ -56,7 +56,7 @@
 
         .octane-card-close-button::before,
         .octane-card-close-button::after {
-            content: '';
+            content: "";
             position: absolute;
             left: 50%;
             top: 50%;
@@ -372,8 +372,8 @@
     .form-check-input,
     .octane-checkbox,
     .octane-radio,
-    input[type='checkbox'],
-    input[type='radio'] {
+    input[type="checkbox"],
+    input[type="radio"] {
         width: 18px;
         height: 18px;
         min-width: 18px;
@@ -388,42 +388,40 @@
     }
 
     .octane-radio,
-    input[type='radio'] {
+    input[type="radio"] {
         border-radius: 50%;
     }
 
     .form-check-input:focus,
     .octane-checkbox:focus,
     .octane-radio:focus,
-    input[type='checkbox']:focus,
-    input[type='radio']:focus {
+    input[type="checkbox"]:focus,
+    input[type="radio"]:focus {
         outline: 1px solid #4b7ea1;
         outline-offset: 1px;
     }
 
-    .form-check-input[type='radio']:checked,
+    .form-check-input[type="radio"]:checked,
     .octane-radio[data-checked],
-    input[type='radio']:checked {
-        background:
-            radial-gradient(circle at center, #4a4a4a 0 34%, transparent 38%),
-            linear-gradient(180deg, #fcfcfc 0%, #ececec 100%);
+    input[type="radio"]:checked {
+        background: radial-gradient(circle at center, #4a4a4a 0 34%, transparent 38%), linear-gradient(180deg, #fcfcfc 0%, #ececec 100%);
         border-color: #767676;
     }
 
-    .form-check-input[type='checkbox']:checked,
+    .form-check-input[type="checkbox"]:checked,
     .octane-checkbox[data-checked],
-    input[type='checkbox']:checked {
+    input[type="checkbox"]:checked {
         background: linear-gradient(180deg, #d9d9d9 0%, #c8c8c8 100%);
         border-color: #767676;
     }
 
-    .form-check-input[type='checkbox']:checked::before,
-    .form-check-input[type='checkbox']:checked::after,
+    .form-check-input[type="checkbox"]:checked::before,
+    .form-check-input[type="checkbox"]:checked::after,
     .octane-checkbox[data-checked]::before,
     .octane-checkbox[data-checked]::after,
-    input[type='checkbox']:checked::before,
-    input[type='checkbox']:checked::after {
-        content: '';
+    input[type="checkbox"]:checked::before,
+    input[type="checkbox"]:checked::after {
+        content: "";
         position: absolute;
         left: 50%;
         top: 50%;
@@ -434,15 +432,15 @@
         transform-origin: center;
     }
 
-    .form-check-input[type='checkbox']:checked::before,
+    .form-check-input[type="checkbox"]:checked::before,
     .octane-checkbox[data-checked]::before,
-    input[type='checkbox']:checked::before {
+    input[type="checkbox"]:checked::before {
         transform: translate(-50%, -50%) rotate(45deg);
     }
 
-    .form-check-input[type='checkbox']:checked::after,
+    .form-check-input[type="checkbox"]:checked::after,
     .octane-checkbox[data-checked]::after,
-    input[type='checkbox']:checked::after {
+    input[type="checkbox"]:checked::after {
         transform: translate(-50%, -50%) rotate(-45deg);
     }
 
@@ -458,8 +456,8 @@
 
     .form-control,
     .form-select,
-    input[type='text'],
-    input[type='number'],
+    input[type="text"],
+    input[type="number"],
     .octane-number-input,
     textarea {
         min-height: 24px;
@@ -484,6 +482,8 @@
         background: linear-gradient(180deg, #fcfcfc 0%, #e8e8e8 46%, #d5d5d5 47%, #efefef 100%) !important;
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
         color: #000 !important;
+        font-weight: 700;
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
         padding-top: 0 !important;
         padding-bottom: 0 !important;
     }
@@ -494,9 +494,13 @@
         filter: brightness(0.98);
     }
 
-    .octane-wired__button--primary,
-    .octane-wired__button--secondary {
-        font-weight: 700;
+    /* The confirm button keeps the blue of the window chrome; the base rule above already
+       gives both modifiers their weight. */
+    .octane-wired__button--primary {
+        border-color: var(--habbo-blue-header, #0e3f52) !important;
+        background: linear-gradient(180deg, #5ba4c4 0%, #418db0 44%, #2e6f8a 100%) !important;
+        color: #fff !important;
+        text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.4);
     }
 
     &.octane-card-shell {
@@ -673,7 +677,9 @@
 
     .octane-wired__give-var-target.is-active {
         border-color: #4d4d4d;
-        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+        box-shadow:
+            inset 0 0 0 1px rgba(255, 255, 255, 0.72),
+            inset 0 1px 0 rgba(255, 255, 255, 0.92);
     }
 
     .octane-wired__give-var-target:disabled {
@@ -934,7 +940,9 @@
         background: linear-gradient(180deg, #fbfbfb 0%, #efefef 100%);
         text-align: left;
         cursor: pointer;
-        transition: background 0.12s ease, border-color 0.12s ease;
+        transition:
+            background 0.12s ease,
+            border-color 0.12s ease;
     }
 
     .octane-wired__placeholder-preview:hover {
@@ -990,7 +998,9 @@
         border-radius: 50%;
         border: 1px solid #7f7f7f;
         background: linear-gradient(180deg, #fefefe 0%, #dadada 100%);
-        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        box-shadow:
+            0 1px 0 rgba(255, 255, 255, 0.85),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 }
 
@@ -1013,13 +1023,15 @@
     color: #2f5f7a !important;
 }
 
-.octane-wired :where(select, .octane-select-trigger, input[type='text'], input[type='number'], .octane-number-input, textarea) {
+.octane-wired :where(select, .octane-select-trigger, input[type="text"], input[type="number"], .octane-number-input, textarea) {
     min-height: 22px;
     border: 1px solid #8b8b8b !important;
     border-radius: 3px !important;
     background: #ffffff !important;
     color: #111111 !important;
-    box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.7) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(0, 0, 0, 0.14),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.7) !important;
     font-size: 11px !important;
 }
 
@@ -1047,7 +1059,6 @@
     border-radius: 0 !important;
     box-shadow: none !important;
 }
-
 
 .octane-wired.octane-wired__vpicker-positioner {
     z-index: 5000;
@@ -1089,7 +1100,7 @@
 }
 
 .octane-wired__vpicker-collapsed .octane-wired__vpicker-input-region::after {
-    content: '';
+    content: "";
     position: absolute;
     top: 8px;
     right: 7px;
@@ -1119,7 +1130,9 @@
     background: transparent !important;
     box-shadow: none !important;
     color: #555 !important;
-    font: 9px/19px Volter, sans-serif !important;
+    font:
+        9px / 19px Volter,
+        sans-serif !important;
     outline: 0;
 }
 
@@ -1156,7 +1169,9 @@
     border-radius: 3px;
     background: #fff;
     color: #555;
-    font: 9px Volter, sans-serif;
+    font:
+        9px Volter,
+        sans-serif;
     overflow: visible;
 }
 
@@ -1206,7 +1221,9 @@
     background: #fff;
     box-shadow: inset -1px -1px 0 #ccc;
     color: #555;
-    font: 9px Volter, sans-serif;
+    font:
+        9px Volter,
+        sans-serif;
 }
 
 .octane-wired__vpicker-node {
@@ -1355,7 +1372,7 @@
 }
 
 .octane-wired__value-input-error::after {
-    content: '';
+    content: "";
     position: absolute;
     top: 100%;
     left: 50%;
@@ -1422,7 +1439,6 @@
     pointer-events: none;
 }
 
-
 /*
  * Official wired window styles (AIR uibuilder/styles and their wired_style_*.xml templates). The
  * colours arrive as variables from api/wired/WiredStyle.ts; these blocks restate what each template
@@ -1445,8 +1461,8 @@
     .octane-wired__button,
     .form-control,
     .form-select,
-    input[type='text'],
-    input[type='number'],
+    input[type="text"],
+    input[type="number"],
     textarea {
         font-size: 9px !important;
         line-height: 13px;
@@ -1526,42 +1542,40 @@
     .form-check-input,
     .octane-checkbox,
     .octane-radio,
-    input[type='checkbox'],
-    input[type='radio'] {
+    input[type="checkbox"],
+    input[type="radio"] {
         border-color: #181818;
         background: linear-gradient(180deg, #626262 0%, #4a4a4a 100%);
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
-    .form-check-input[type='radio']:checked,
+    .form-check-input[type="radio"]:checked,
     .octane-radio[data-checked],
-    input[type='radio']:checked {
-        background:
-            radial-gradient(circle at center, #f4f4f4 0 34%, transparent 38%),
-            linear-gradient(180deg, #626262 0%, #4a4a4a 100%);
+    input[type="radio"]:checked {
+        background: radial-gradient(circle at center, #f4f4f4 0 34%, transparent 38%), linear-gradient(180deg, #626262 0%, #4a4a4a 100%);
         border-color: #181818;
     }
 
-    .form-check-input[type='checkbox']:checked,
+    .form-check-input[type="checkbox"]:checked,
     .octane-checkbox[data-checked],
-    input[type='checkbox']:checked {
+    input[type="checkbox"]:checked {
         background: linear-gradient(180deg, #7a7a7a 0%, #5a5a5a 100%);
         border-color: #181818;
     }
 
-    .form-check-input[type='checkbox']:checked::before,
+    .form-check-input[type="checkbox"]:checked::before,
     .octane-checkbox[data-checked]::before,
-    .form-check-input[type='checkbox']:checked::after,
+    .form-check-input[type="checkbox"]:checked::after,
     .octane-checkbox[data-checked]::after,
-    input[type='checkbox']:checked::before,
-    input[type='checkbox']:checked::after {
+    input[type="checkbox"]:checked::before,
+    input[type="checkbox"]:checked::after {
         background: #f4f4f4;
     }
 
     .form-control,
     .form-select,
-    input[type='text'],
-    input[type='number'],
+    input[type="text"],
+    input[type="number"],
     .octane-number-input,
     textarea {
         border-color: #ffffff !important;
@@ -1627,31 +1641,31 @@
     .form-check-input,
     .octane-checkbox,
     .octane-radio,
-    input[type='checkbox'],
-    input[type='radio'] {
+    input[type="checkbox"],
+    input[type="radio"] {
         border-color: #222222;
         background: #ffffff;
         box-shadow: none;
     }
 
-    .form-check-input[type='radio']:checked,
+    .form-check-input[type="radio"]:checked,
     .octane-radio[data-checked],
-    input[type='radio']:checked {
+    input[type="radio"]:checked {
         background: radial-gradient(circle at center, #222222 0 34%, transparent 38%), #ffffff;
         border-color: #222222;
     }
 
-    .form-check-input[type='checkbox']:checked,
+    .form-check-input[type="checkbox"]:checked,
     .octane-checkbox[data-checked],
-    input[type='checkbox']:checked {
+    input[type="checkbox"]:checked {
         background: #ffeda5;
         border-color: #222222;
     }
 
     .form-control,
     .form-select,
-    input[type='text'],
-    input[type='number'],
+    input[type="text"],
+    input[type="number"],
     .octane-number-input,
     textarea {
         border-color: #222222 !important;

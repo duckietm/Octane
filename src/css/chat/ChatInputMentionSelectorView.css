@@ -58,7 +58,9 @@
     border: 1px solid transparent;
     cursor: pointer;
     background: transparent;
-    transition: background 0.08s linear, border-color 0.08s linear;
+    transition:
+        background 0.08s linear,
+        border-color 0.08s linear;
 }
 
 .chat-input-mention-row:hover {
@@ -81,7 +83,9 @@
     border-radius: 6px;
     border: 1px solid #000;
     background: #cfcfc4;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.12);
     overflow: hidden;
 }
 

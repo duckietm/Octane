@@ -19,11 +19,11 @@
 }
 
 /* Portrait: the campaign card is a strip above its quest, the quest picture beside the text. */
-:root[data-handheld='portrait'] .octane-quest-entry {
+:root[data-handheld="portrait"] .octane-quest-entry {
     flex-direction: column;
 }
 
-:root[data-handheld='portrait'] .octane-quest-campaign {
+:root[data-handheld="portrait"] .octane-quest-campaign {
     width: 100%;
     height: auto;
     min-height: 64px;

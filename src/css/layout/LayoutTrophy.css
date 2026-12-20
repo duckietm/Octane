@@ -6,7 +6,7 @@
     pointer-events: all;
 
     background-position: 0px 0px;
-    background-image: url('@/assets/images/room-widgets/trophy-widget/trophy-spritesheet.png');
+    background-image: url("@/assets/images/room-widgets/trophy-widget/trophy-spritesheet.png");
 
     &.trophy-2 {
         background-position: 0px 173px;

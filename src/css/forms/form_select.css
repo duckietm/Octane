@@ -46,7 +46,7 @@
 }
 
 .octane-select-trigger::after {
-    content: '';
+    content: "";
     flex: 0 0 auto;
     width: 0;
     height: 0;
@@ -191,7 +191,7 @@
 }
 
 .octane-number-step::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 50%;
     left: 50%;

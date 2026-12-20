@@ -1,11 +1,9 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { readStylesheet } from '../../test-utils/readStylesheet';
 
-const read = (path: string) => readFileSync(join(process.cwd(), path), 'utf8');
 const strip = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, '');
 
-const tokens = strip(read('src/css/handheld/HandheldTokens.css'));
+const tokens = strip(readStylesheet('src/css/handheld/HandheldTokens.css'));
 const defined = new Set([...tokens.matchAll(/(--hh-[a-z0-9-]+):/g)].map((match) => match[1]));
 
 /** The phone modules that wear the Octane handheld look, the frame the shop, the inventory, the avatar editor, the profile and the reward track share, and the drawer of whatever is selected in the room. */
@@ -133,7 +131,7 @@ describe('Octane handheld design tokens', () => {
     });
 
     it('are loaded before every phone stylesheet', () => {
-        const imports = [...read('src/index.tsx').matchAll(/import '([^']+\.css)'/g)].map((match) => match[1]);
+        const imports = [...readStylesheet('src/index.tsx').matchAll(/import '([^']+\.css)'/g)].map((match) => match[1]);
         const handheld = imports.filter((sheet) => sheet.startsWith('./css/handheld/'));
 
         expect(handheld[0]).toBe('./css/handheld/HandheldTokens.css');
@@ -141,7 +139,7 @@ describe('Octane handheld design tokens', () => {
 
     it('take the palette from the colours of our AIR windows', () => {
         for (const [file, value, token] of AIR_SOURCES) {
-            expect(read(file).toLowerCase(), `${file}: ${value}`).toContain(value);
+            expect(readStylesheet(file).toLowerCase(), `${file}: ${value}`).toContain(value);
             expect(tokens, token).toContain(`${token};`);
         }
     });
@@ -156,7 +154,7 @@ describe('Octane handheld design tokens', () => {
     });
 
     it.each(SHEETS)('%s reads its look from the tokens', (sheet) => {
-        const css = strip(read(`src/css/handheld/${sheet}`));
+        const css = strip(readStylesheet(`src/css/handheld/${sheet}`));
         const used = [...css.matchAll(/var\((--hh-[a-z0-9-]+)/g)].map((match) => match[1]);
 
         // Every token a sheet asks for exists...
@@ -175,7 +173,7 @@ describe('Octane handheld design tokens', () => {
     });
 
     it.each(PHONE_ONLY)('%s only styles the phone layout, and hides no scrollbar', (sheet) => {
-        const css = strip(read(`src/css/handheld/${sheet}`));
+        const css = strip(readStylesheet(`src/css/handheld/${sheet}`));
         const selectors = [...css.matchAll(/([^{}]+)\{[^{}]*\}/g)].flatMap((match) => match[1].split(/,(?![^()]*\))/)).map((selector) => selector.trim());
 
         expect(selectors.length).toBeGreaterThan(20);
@@ -184,7 +182,7 @@ describe('Octane handheld design tokens', () => {
     });
 
     it.each(SHEETS)('%s keeps its motion on the shared short timing', (sheet) => {
-        const css = strip(read(`src/css/handheld/${sheet}`));
+        const css = strip(readStylesheet(`src/css/handheld/${sheet}`));
         const transitions = [...css.matchAll(/transition:([^;]+);/g)].map((match) => match[1]);
 
         expect(transitions.length).toBeGreaterThan(0);
