@@ -56,7 +56,7 @@ export const AvatarInfoUseProductConfirmView: FC<AvatarInfoUseProductConfirmView
 
         const petFigureData = new PetFigureData(petData.figure);
         const customParts = furniData.customParams.split(' ');
-        const petIndex = parseInt(customParts[0]);
+        const petIndex = parseInt(customParts[0], 10);
 
         switch (furniData.specialType) {
             case FurniCategory.PET_SHAMPOO: {
@@ -69,7 +69,7 @@ export const AvatarInfoUseProductConfirmView: FC<AvatarInfoUseProductConfirmView
 
                 for (const result of possiblePalettes) {
                     if (result.breed === currentPalette.breed) {
-                        paletteId = parseInt(result.id);
+                        paletteId = parseInt(result.id, 10);
 
                         break;
                     }
@@ -92,9 +92,9 @@ export const AvatarInfoUseProductConfirmView: FC<AvatarInfoUseProductConfirmView
 
                 const newCustomParts: IPetCustomPart[] = [];
 
-                const _local_6 = customParts[1].split(',').map((piece) => parseInt(piece));
-                const _local_7 = customParts[2].split(',').map((piece) => parseInt(piece));
-                const _local_8 = customParts[3].split(',').map((piece) => parseInt(piece));
+                const _local_6 = customParts[1].split(',').map((piece) => parseInt(piece, 10));
+                const _local_7 = customParts[2].split(',').map((piece) => parseInt(piece, 10));
+                const _local_8 = customParts[3].split(',').map((piece) => parseInt(piece, 10));
 
                 let _local_10 = 0;
 
@@ -128,8 +128,8 @@ export const AvatarInfoUseProductConfirmView: FC<AvatarInfoUseProductConfirmView
 
                 const newCustomParts: IPetCustomPart[] = [];
 
-                const _local_6 = customParts[1].split(',').map((piece) => parseInt(piece));
-                const _local_8 = customParts[2].split(',').map((piece) => parseInt(piece));
+                const _local_6 = customParts[1].split(',').map((piece) => parseInt(piece, 10));
+                const _local_8 = customParts[2].split(',').map((piece) => parseInt(piece, 10));
 
                 let _local_10 = 0;
 
@@ -163,9 +163,9 @@ export const AvatarInfoUseProductConfirmView: FC<AvatarInfoUseProductConfirmView
 
                 const newCustomParts: IPetCustomPart[] = [];
 
-                const _local_6 = customParts[1].split(',').map((piece) => parseInt(piece));
-                const _local_7 = customParts[2].split(',').map((piece) => parseInt(piece));
-                const _local_8 = customParts[3].split(',').map((piece) => parseInt(piece));
+                const _local_6 = customParts[1].split(',').map((piece) => parseInt(piece, 10));
+                const _local_7 = customParts[2].split(',').map((piece) => parseInt(piece, 10));
+                const _local_8 = customParts[3].split(',').map((piece) => parseInt(piece, 10));
 
                 let _local_10 = 0;
 

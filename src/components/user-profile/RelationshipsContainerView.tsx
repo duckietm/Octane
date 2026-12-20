@@ -35,7 +35,7 @@ export const RelationshipsContainerView: FC<RelationshipsContainerViewProps> = (
         );
 
     const renderRelationship = (type: number) => {
-        const relationshipInfo = relationships && relationships.relationshipStatusMap.hasKey(type) ? relationships.relationshipStatusMap.getValue(type) : null;
+        const relationshipInfo = relationships?.relationshipStatusMap.hasKey(type) ? relationships.relationshipStatusMap.getValue(type) : null;
         const relationshipName = RelationshipStatusEnum.RELATIONSHIP_NAMES[type].toLocaleLowerCase();
 
         return (
@@ -48,7 +48,7 @@ export const RelationshipsContainerView: FC<RelationshipsContainerViewProps> = (
                         <div className="octane-extended-profile__relationship-box">
                             <BaseButton
                                 className="octane-extended-profile__relationship-name"
-                                onClick={(event) =>
+                                onClick={() =>
                                     relationshipInfo && relationshipInfo.randomFriendId >= 1 ? GetUserProfile(relationshipInfo.randomFriendId) : findFriends()
                                 }
                             >
@@ -81,11 +81,9 @@ export const RelationshipsContainerView: FC<RelationshipsContainerViewProps> = (
 
     return (
         <NativeTextTree>
-            <>
-                {renderRelationship(RelationshipStatusEnum.HEART)}
-                {renderRelationship(RelationshipStatusEnum.SMILE)}
-                {renderRelationship(RelationshipStatusEnum.BOBBA)}
-            </>
+            {renderRelationship(RelationshipStatusEnum.HEART)}
+            {renderRelationship(RelationshipStatusEnum.SMILE)}
+            {renderRelationship(RelationshipStatusEnum.BOBBA)}
         </NativeTextTree>
     );
 };

@@ -26,7 +26,7 @@ let notificationQueued = false;
 const emitRegistryChange = () => {
     notificationQueued = false;
     registryVersion++;
-    registryListeners.forEach((listener) => listener());
+    for (const listener of registryListeners) listener();
 };
 
 const queueRegistryChange = () => {
@@ -170,6 +170,7 @@ export const SharedHookRegistry = ({ children, fallback = null }: { children: Re
                 const Host = resource.Host;
 
                 return (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: the set only grows, so a host keeps its position for the whole session.
                     <Suspense fallback={null} key={index}>
                         <ErrorBoundary
                             FallbackComponent={HostFallback}

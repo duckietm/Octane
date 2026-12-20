@@ -84,7 +84,7 @@ const useFurnitureContextMenuWidgetState = () => {
                     break;
                 case 'open_forum':
                     // The "Open forum" button on group furni was drawn but did nothing.
-                    if (groupData) CreateLinkEvent('groupforum/' + groupData.guildId);
+                    if (groupData) CreateLinkEvent(`groupforum/${groupData.guildId}`);
                     break;
             }
         }
