@@ -2891,6 +2891,7 @@
     "octane.toolbar.no_videos_watched_yet": "Aucune vidéo regardée pour l'instant",
     "octane.toolbar.play_this_video_for_everyone_in": "Lire cette vidéo pour tout l'appart",
     "octane.toolbar.playlist_is_empty": "La playlist est vide",
+    "octane.toolbar.queue": "File d'attente :",
     "octane.toolbar.quick_share": "📋 Partage rapide",
     "octane.toolbar.select_a_video_first_to_share": "Choisis d'abord une vidéo à partager",
     "octane.toolbar.share_video": "📤 Partager la vidéo",

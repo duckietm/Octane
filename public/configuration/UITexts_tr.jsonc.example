@@ -2891,6 +2891,7 @@
     "octane.toolbar.no_videos_watched_yet": "Henüz video izlenmedi",
     "octane.toolbar.play_this_video_for_everyone_in": "Bu videoyu odadaki herkes için oynat",
     "octane.toolbar.playlist_is_empty": "Oynatma listesi boş",
+    "octane.toolbar.queue": "Sıra:",
     "octane.toolbar.quick_share": "📋 Hızlı paylaş",
     "octane.toolbar.select_a_video_first_to_share": "Paylaşmak için önce bir video seç",
     "octane.toolbar.share_video": "📤 Videoyu paylaş",
