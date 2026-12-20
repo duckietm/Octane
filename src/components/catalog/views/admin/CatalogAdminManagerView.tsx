@@ -1,4 +1,4 @@
-import { type FC, useCallback, useEffect, useMemo, useState } from 'react';
+import { type FC, useCallback, useEffect, useEffectEvent, useMemo, useState } from 'react';
 import {
     FaArrowDown,
     FaArrowsAlt,
@@ -129,10 +129,12 @@ export const CatalogAdminManagerView: FC = () => {
         loading: studio.loading || !!catalogAdmin?.loading
     });
 
-    useEffect(() => {
+    const onDraftChange = useEffectEvent(() => {
         if (!catalogAdmin?.adminMode || !studio.session) return;
         studio.loadHistory();
-    }, [catalogAdmin?.adminMode, studio.session?.draftVersionId, studio.loadHistory]);
+    });
+
+    useEffect(() => onDraftChange(), [catalogAdmin?.adminMode, studio.session?.draftVersionId, studio.loadHistory]);
 
     useEffect(() => {
         if (activeTab !== 'history' || !commandState.canValidate) return;

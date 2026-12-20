@@ -34,7 +34,7 @@ describe('RoomToolsWidgetView AIR toolbar', () => {
     it('tracks zoom changes triggered outside the toolbar', () => {
         expect(source).toContain('RoomEngineEvent.ROOM_ZOOMED');
         expect(source).toContain('updateZoomScale();');
-        expect(source).toContain('}, [roomSession?.roomId]);');
+        expect(source).toContain('useEffect(() => onRoomChange(), [roomSession?.roomId]);');
     });
 
     it('keeps the collapse handle mounted while the rail is collapsed', () => {

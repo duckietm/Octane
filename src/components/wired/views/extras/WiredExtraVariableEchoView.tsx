@@ -1,4 +1,4 @@
-import { type FC, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import contextVariableIcon from '../../../../assets/images/wired/var/icon_source_context_clean.png';
 import furniVariableIcon from '../../../../assets/images/wired/var/icon_source_furni.png';
@@ -161,7 +161,7 @@ export const WiredExtraVariableEchoView: FC = () => {
         return fallbackEntry ? [fallbackEntry, ...variableEntries] : variableEntries;
     }, [sourceTargetType, sourceVariableToken, variableEntries]);
 
-    useEffect(() => {
+    const onTrigger = useEffectEvent(() => {
         if (!trigger) {
             setVariableName('');
             setSourceTargetType('user');
@@ -177,7 +177,9 @@ export const WiredExtraVariableEchoView: FC = () => {
         setSourceVariableToken(state.token);
         lastAutoName.current = '';
         // The definitions only resolve the target when the editor opens.
-    }, [trigger]);
+    });
+
+    useEffect(() => onTrigger(), [trigger]);
 
     const selectSource = (entry: IWiredVariablePickerEntry) => {
         const previous = flattenWiredVariablePickerEntries(resolvedVariableEntries).find((candidate) => candidate.token === sourceVariableToken);

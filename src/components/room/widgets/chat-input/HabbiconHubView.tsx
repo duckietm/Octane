@@ -1,5 +1,5 @@
 import { Popover } from '@base-ui/react/popover';
-import { type FC, type MouseEvent, useEffect, useRef, useState } from 'react';
+import { type FC, type MouseEvent, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { type HabbiconEntry, localizeHabbiconName, localizeWithFallback, useHabbiconCatalog } from '../../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { HabbiconFavorite, HabbiconHeaderPattern, HabbiconsLogo } from '../../../../assets/images/habbicons';
@@ -47,12 +47,14 @@ export const HabbiconHubView: FC = () => {
     const total = sets.reduce((total, set) => total + set.total + Number(!!set.reward), 0);
     const favoriteEntries = ownedEntries.filter((entry) => entry.favorite);
 
-    useEffect(() => {
+    const onBookVisibility = useEffectEvent(() => {
         if (!catalog.bookVisible) return;
 
         catalog.clearUnseen();
         catalog.refresh();
-    }, [catalog.bookVisible]);
+    });
+
+    useEffect(() => onBookVisibility(), [catalog.bookVisible]);
 
     if (!catalog.enabled || !catalog.bookVisible) return null;
 
