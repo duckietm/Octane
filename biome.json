@@ -35,7 +35,12 @@
             "a11y": {
                 "noAriaHiddenOnFocusable": "warn",
                 "noAutofocus": "warn",
-                "noLabelWithoutControl": "warn",
+                "noLabelWithoutControl": {
+                    "level": "warn",
+                    "options": {
+                        "inputComponents": ["Checkbox", "Radio", "Select", "NumberInput", "Slider", "SuggestInput"]
+                    }
+                },
                 "noStaticElementInteractions": "warn",
                 "noSvgWithoutTitle": "warn",
                 "useAriaPropsSupportedByRole": "warn",
