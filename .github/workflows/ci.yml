@@ -34,7 +34,9 @@ env:
 jobs:
   # Biome only on the files a pull request changes: the rest of src/ is not formatted yet, and a one-off
   # reformat would conflict with every open branch. A touched file is formatted, import-sorted and linted
-  # as a whole, so the clean part grows with each change. Locally:
+  # as a whole, so the clean part grows with each change. This is the only lint gate: the recommended
+  # preset covers the Rules of Hooks (correctness/useHookAtTopLevel), which ESLint used to gate alone.
+  # Locally:
   #   yarn biome check --write --changed --since=origin/Dev
   biome:
     name: Biome (changed files)
@@ -162,14 +164,6 @@ jobs:
       - name: Type check (TypeScript 7)
         working-directory: octane
         run: yarn typecheck
-
-      # Hook-order lint gate — ESLint runs only react-hooks/rules-of-hooks
-      # (Biome does the rest). Catches the
-      # "hook below early-return" pattern that produced two production
-      # crashes this session (CatalogPurchaseWidgetView, CatalogItemGridWidgetView).
-      - name: ESLint (hook-order gate)
-        working-directory: octane
-        run: yarn lint:hooks
 
       # Dead code gate: a file nothing imports, an export no file uses, a
       # package.json entry nothing imports, or an import package.json does not
