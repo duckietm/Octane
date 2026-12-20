@@ -31,7 +31,7 @@ export const PurchasableClothingConfirmView: FC<PurchasableClothingConfirmViewPr
     const { roomSession = null } = useRoom('roomSession');
     const isHandheld = useIsHandheld();
 
-    const useProduct = () => {
+    const confirmUse = () => {
         SendMessageComposer(new RedeemItemClothingComposer(objectId));
         SendMessageComposer(new UserFigureComposer(gender, newFigure));
 
@@ -48,11 +48,11 @@ export const PurchasableClothingConfirmView: FC<PurchasableClothingConfirmViewPr
         if (roomSession && objectId >= 0) {
             const furniData = GetFurnitureDataForRoomObject(roomSession.roomId, objectId, RoomObjectCategory.FLOOR);
 
-            if (furniData && furniData.customParams && furniData.customParams.length) {
+            if (furniData?.customParams?.length) {
                 const setIds = furniData.customParams
                     .split(',')
-                    .map((part) => parseInt(part))
-                    .filter((id) => !isNaN(id));
+                    .map((part) => parseInt(part, 10))
+                    .filter((id) => !Number.isNaN(id));
 
                 for (const setId of setIds) {
                     if (GetAvatarRenderManager().isValidFigureSetForGender(setId, gender)) validSets.push(setId);
@@ -84,7 +84,7 @@ export const PurchasableClothingConfirmView: FC<PurchasableClothingConfirmViewPr
                 figure={newFigure}
                 title={LocalizeText('useproduct.widget.title.bind_clothing')}
                 onCancel={onClose}
-                onConfirm={useProduct}
+                onConfirm={confirmUse}
             />
         );
     }
@@ -114,7 +114,7 @@ export const PurchasableClothingConfirmView: FC<PurchasableClothingConfirmViewPr
                                 <Button variant="danger" onClick={onClose}>
                                     {LocalizeText('useproduct.widget.cancel')}
                                 </Button>
-                                <Button variant="success" onClick={useProduct}>
+                                <Button variant="success" onClick={confirmUse}>
                                     {LocalizeText('useproduct.widget.bind_clothing')}
                                 </Button>
                             </div>

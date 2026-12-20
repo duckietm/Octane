@@ -21,8 +21,7 @@ const useFurnitureBackgroundColorWidgetState = () => {
 
     const applyToner = () => SendMessageComposer(new ApplyTonerComposer(objectId, hue, saturation, lightness));
 
-    // biome-ignore lint/correctness/useHookAtTopLevel: useMultistateItem is a RoomSession method, not a React hook.
-    const toggleToner = () => roomSession.useMultistateItem(objectId);
+    const toggleToner = () => roomSession.activateMultistateItem(objectId);
 
     const onClose = () => {
         DispatchUiEvent(new RoomWidgetUpdateBackgroundColorPreviewEvent(RoomWidgetUpdateBackgroundColorPreviewEvent.CLEAR_PREVIEW));
@@ -43,9 +42,9 @@ const useFurnitureBackgroundColorWidgetState = () => {
 
         setObjectId(event.objectId);
         setCategory(event.category);
-        setHue(parseInt(model.getValue<string>(RoomObjectVariable.FURNITURE_ROOM_BACKGROUND_COLOR_HUE)) || 0);
-        setSaturation(parseInt(model.getValue<string>(RoomObjectVariable.FURNITURE_ROOM_BACKGROUND_COLOR_SATURATION)) || 0);
-        setLightness(parseInt(model.getValue<string>(RoomObjectVariable.FURNITURE_ROOM_BACKGROUND_COLOR_LIGHTNESS)) || 0);
+        setHue(parseInt(model.getValue<string>(RoomObjectVariable.FURNITURE_ROOM_BACKGROUND_COLOR_HUE), 10) || 0);
+        setSaturation(parseInt(model.getValue<string>(RoomObjectVariable.FURNITURE_ROOM_BACKGROUND_COLOR_SATURATION), 10) || 0);
+        setLightness(parseInt(model.getValue<string>(RoomObjectVariable.FURNITURE_ROOM_BACKGROUND_COLOR_LIGHTNESS), 10) || 0);
     });
 
     useFurniRemovedEvent(objectId !== -1 && category !== -1, (event) => {

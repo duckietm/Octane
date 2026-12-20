@@ -23,7 +23,7 @@ import {
 import { getCatalogBundlePrice } from '../../../../../api/catalog/CatalogBundleDiscount';
 import { useHabbiconCatalog } from '../../../../../api/habbicons';
 import { localizeWithFallback } from '../../../../../api/utils/localizeWithFallback';
-import { LayoutLoadingSpinnerView, Text } from '../../../../../common';
+import { LayoutLoadingSpinnerView } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import {
@@ -81,7 +81,7 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
     const rafflingRef = useRef(false);
     const [catalogSkipPurchaseConfirmation] = useCatalogSkipPurchaseConfirmation();
     const { data: bundleDiscountRuleset = null } = useCatalogBundleDiscountRuleset();
-    const { currentOffer = null, currentPage = null } = useCatalogData();
+    const { currentOffer = null } = useCatalogData();
     const {
         currentType = CatalogType.NORMAL,
         giftReceiver = null,
@@ -295,12 +295,12 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
     const isLimitedSoldOut = useMemo(() => {
         if (!currentOffer) return false;
 
-        if (purchaseOptions.extraParamRequired && (!purchaseOptions.extraData || !purchaseOptions.extraData.length)) return false;
+        if (purchaseOptions.extraParamRequired && !purchaseOptions.extraData?.length) return false;
 
         if (currentOffer.pricingModel === Offer.PRICING_MODEL_SINGLE) {
             const product = currentOffer.product;
 
-            if (product && product.isUniqueLimitedItem) return !product.uniqueLimitedItemsLeft;
+            if (product?.isUniqueLimitedItem) return !product.uniqueLimitedItemsLeft;
         }
 
         return false;
@@ -323,7 +323,7 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
 
         if (pageId === -1 && getNodesByOfferId) {
             const nodes = getNodesByOfferId(currentOffer.offerId);
-            if (nodes && nodes.length) pageId = nodes[0].pageId;
+            if (nodes?.length) pageId = nodes[0].pageId;
         }
 
         if (isGift) {
@@ -405,13 +405,13 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
 
     if (!currentOffer) return null;
 
-    const isLimitedEditionOffer = !!(currentOffer.product && currentOffer.product.isUniqueLimitedItem);
+    const isLimitedEditionOffer = !!currentOffer.product?.isUniqueLimitedItem;
     const isOfferUnavailable = !canPurchaseCatalogOffer(currentOffer);
     // A club-locked offer replaces the purchase buttons with the club invitation; either
     // button would only open the club centre for a player below the offer's club level.
     const isClubLocked = !isBuildersClubOffer && !isOfferUnavailable && !habbiconOwned && GetClubMemberLevel() < currentOffer.clubLevel;
 
-    const PurchaseButton = () => {
+    const renderPurchaseButton = () => {
         const standardButtonClassNames = ['octane-catalog-standard-button'];
         const purchaseButtonClassNames = [...standardButtonClassNames, 'octane-catalog-standard-buy-button'];
 
@@ -425,7 +425,7 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
             );
 
         if (isBuildersClubPlaceable) {
-            const hasMissingExtraParam = purchaseOptions.extraParamRequired && (!purchaseOptions.extraData || !purchaseOptions.extraData.length);
+            const hasMissingExtraParam = purchaseOptions.extraParamRequired && !purchaseOptions.extraData?.length;
             // AIR's BuilderCatalogWidget: any status but OKAY disables both buttons and, except a missing offer, shows the
             // error strip (icon + message) over the hint.
             const builderError = BUILDER_ERRORS[builderPlaceableStatus as number] ?? null;
@@ -474,7 +474,7 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
                     <BaseButton type="button" className={purchaseButtonClassNames.join(' ')} disabled>
                         {currentOffer.isLazy
                             ? LocalizeText('generic.loading')
-                            : LocalizeText('catalog.purchase_confirmation.' + (currentOffer.isRentOffer ? 'rent' : 'buy'))}
+                            : LocalizeText(`catalog.purchase_confirmation.${currentOffer.isRentOffer ? 'rent' : 'buy'}`)}
                     </BaseButton>
                 </NativeTextTree>
             );
@@ -493,7 +493,7 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
                 return (
                     <NativeTextTree>
                         <BaseButton type="button" className={`${purchaseButtonClassNames.join(' ')} pointer-events-none`}>
-                            {LocalizeText('catalog.purchase_confirmation.' + (currentOffer.isRentOffer ? 'rent' : 'buy'))}
+                            {LocalizeText(`catalog.purchase_confirmation.${currentOffer.isRentOffer ? 'rent' : 'buy'}`)}
                         </BaseButton>
                     </NativeTextTree>
                 );
@@ -517,18 +517,17 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
                 return (
                     <NativeTextTree>
                         <BaseButton type="button" className={purchaseButtonClassNames.join(' ')}>
-                            {LocalizeText('generic.failed') + ' - ' + LocalizeText('catalog.alert.limited_edition_sold_out.title')}
+                            {`${LocalizeText('generic.failed')} - ${LocalizeText('catalog.alert.limited_edition_sold_out.title')}`}
                         </BaseButton>
                     </NativeTextTree>
                 );
-            case CatalogPurchaseState.NONE:
             default:
                 return (
                     <NativeTextTree>
                         <BaseButton
                             type="button"
                             className={purchaseButtonClassNames.join(' ')}
-                            disabled={disabled || (purchaseOptions.extraParamRequired && (!purchaseOptions.extraData || !purchaseOptions.extraData.length))}
+                            disabled={disabled || (purchaseOptions.extraParamRequired && !purchaseOptions.extraData?.length)}
                             onClick={() => {
                                 if (catalogSkipPurchaseConfirmation && !isLimitedEditionOffer) {
                                     confirmationOpenRef.current = false;
@@ -545,7 +544,7 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
                                 }
                             }}
                         >
-                            {LocalizeText('catalog.purchase_confirmation.' + (currentOffer.isRentOffer ? 'rent' : 'buy'))}
+                            {LocalizeText(`catalog.purchase_confirmation.${currentOffer.isRentOffer ? 'rent' : 'buy'}`)}
                         </BaseButton>
                     </NativeTextTree>
                 );
@@ -554,60 +553,58 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
 
     return (
         <NativeTextTree>
-            <>
-                {isClubLocked && <CatalogClubUpgradeButton />}
-                {!isClubLocked && !isBuildersClubOffer && (
-                    <HandheldCatalogPlaceButtonView isDraggable={isDraggable} offer={currentOffer} onPlace={requestOfferToMover} />
-                )}
-                {!isClubLocked && !isBuildersClubOffer && !noGiftOption && !currentOffer.isRentOffer && (
-                    <BaseButton
-                        type="button"
-                        className="octane-catalog-standard-button octane-catalog-standard-gift-button"
-                        disabled={
-                            disabled ||
-                            purchaseOptions.quantity > 1 ||
-                            isOfferUnavailable ||
-                            !currentOffer.giftable ||
-                            currentOffer.product?.productType === ProductTypeEnum.HABBICON ||
-                            isLimitedSoldOut ||
-                            (purchaseOptions.extraParamRequired && (!purchaseOptions.extraData || !purchaseOptions.extraData.length))
-                        }
-                        onClick={() => {
-                            if (showInsufficientBalanceAlert()) return;
+            {isClubLocked && <CatalogClubUpgradeButton />}
+            {!isClubLocked && !isBuildersClubOffer && (
+                <HandheldCatalogPlaceButtonView isDraggable={isDraggable} offer={currentOffer} onPlace={requestOfferToMover} />
+            )}
+            {!isClubLocked && !isBuildersClubOffer && !noGiftOption && !currentOffer.isRentOffer && (
+                <BaseButton
+                    type="button"
+                    className="octane-catalog-standard-button octane-catalog-standard-gift-button"
+                    disabled={
+                        disabled ||
+                        purchaseOptions.quantity > 1 ||
+                        isOfferUnavailable ||
+                        !currentOffer.giftable ||
+                        currentOffer.product?.productType === ProductTypeEnum.HABBICON ||
+                        isLimitedSoldOut ||
+                        (purchaseOptions.extraParamRequired && !purchaseOptions.extraData?.length)
+                    }
+                    onClick={() => {
+                        if (showInsufficientBalanceAlert()) return;
 
-                            confirmationOpenRef.current = true;
-                            setPurchaseWillBeGift(true);
-                            setPurchaseState(CatalogPurchaseState.CONFIRM);
-                        }}
-                    >
-                        {LocalizeText('catalog.purchase_confirmation.gift')}
-                    </BaseButton>
-                )}
-                {!isClubLocked && <PurchaseButton />}
-                {confirmationOpenRef.current && (purchaseState === CatalogPurchaseState.CONFIRM || purchaseState === CatalogPurchaseState.PURCHASE) && (
-                    <CatalogPurchaseConfirmView
-                        isGift={purchaseWillBeGift}
-                        isRaffling={isRaffling}
-                        isSubmitting={purchaseState === CatalogPurchaseState.PURCHASE}
-                        bundleDiscountRuleset={bundleDiscountRuleset}
-                        offer={currentOffer}
-                        previewStuffData={purchaseOptions.previewStuffData}
-                        quantity={purchaseOptions.quantity}
-                        onCancel={() => {
-                            // The raffle result still arrives later; this dialog just stops waiting for it.
-                            if (rafflingRef.current) resetPurchaseGuard();
+                        confirmationOpenRef.current = true;
+                        setPurchaseWillBeGift(true);
+                        setPurchaseState(CatalogPurchaseState.CONFIRM);
+                    }}
+                >
+                    {LocalizeText('catalog.purchase_confirmation.gift')}
+                </BaseButton>
+            )}
+            {!isClubLocked && renderPurchaseButton()}
+            {confirmationOpenRef.current && (purchaseState === CatalogPurchaseState.CONFIRM || purchaseState === CatalogPurchaseState.PURCHASE) && (
+                <CatalogPurchaseConfirmView
+                    isGift={purchaseWillBeGift}
+                    isRaffling={isRaffling}
+                    isSubmitting={purchaseState === CatalogPurchaseState.PURCHASE}
+                    bundleDiscountRuleset={bundleDiscountRuleset}
+                    offer={currentOffer}
+                    previewStuffData={purchaseOptions.previewStuffData}
+                    quantity={purchaseOptions.quantity}
+                    onCancel={() => {
+                        // The raffle result still arrives later; this dialog just stops waiting for it.
+                        if (rafflingRef.current) resetPurchaseGuard();
 
-                            notifyRaffleOngoing();
-                            confirmationOpenRef.current = false;
-                            resetPlacedOfferData?.();
-                            setPurchaseWillBeGift(false);
-                            // A purchase already sent keeps its spinner until the server answers it.
-                            setPurchaseState(purchasePendingRef.current ? CatalogPurchaseState.PURCHASE : CatalogPurchaseState.NONE);
-                        }}
-                        onConfirm={() => purchase(purchaseWillBeGift)}
-                    />
-                )}
-            </>
+                        notifyRaffleOngoing();
+                        confirmationOpenRef.current = false;
+                        resetPlacedOfferData?.();
+                        setPurchaseWillBeGift(false);
+                        // A purchase already sent keeps its spinner until the server answers it.
+                        setPurchaseState(purchasePendingRef.current ? CatalogPurchaseState.PURCHASE : CatalogPurchaseState.NONE);
+                    }}
+                    onConfirm={() => purchase(purchaseWillBeGift)}
+                />
+            )}
         </NativeTextTree>
     );
 };

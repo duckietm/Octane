@@ -12,10 +12,6 @@ interface RelationshipsContainerViewProps {
     onClose?: () => void;
 }
 
-interface RelationshipsContainerRelationshipViewProps {
-    type: number;
-}
-
 export const RelationshipsContainerView: FC<RelationshipsContainerViewProps> = (props) => {
     const { relationships = null, onClose = null } = props;
     const { showConfirm = null } = useNotificationActions();
@@ -38,8 +34,8 @@ export const RelationshipsContainerView: FC<RelationshipsContainerViewProps> = (
             localizeWithFallback('extendedprofile.add.friends.alert.title', 'Leave the room?')
         );
 
-    const RelationshipComponent = ({ type }: RelationshipsContainerRelationshipViewProps) => {
-        const relationshipInfo = relationships && relationships.relationshipStatusMap.hasKey(type) ? relationships.relationshipStatusMap.getValue(type) : null;
+    const renderRelationship = (type: number) => {
+        const relationshipInfo = relationships?.relationshipStatusMap.hasKey(type) ? relationships.relationshipStatusMap.getValue(type) : null;
         const relationshipName = RelationshipStatusEnum.RELATIONSHIP_NAMES[type].toLocaleLowerCase();
 
         return (
@@ -52,7 +48,7 @@ export const RelationshipsContainerView: FC<RelationshipsContainerViewProps> = (
                         <div className="octane-extended-profile__relationship-box">
                             <BaseButton
                                 className="octane-extended-profile__relationship-name"
-                                onClick={(event) =>
+                                onClick={() =>
                                     relationshipInfo && relationshipInfo.randomFriendId >= 1 ? GetUserProfile(relationshipInfo.randomFriendId) : findFriends()
                                 }
                             >
@@ -85,11 +81,9 @@ export const RelationshipsContainerView: FC<RelationshipsContainerViewProps> = (
 
     return (
         <NativeTextTree>
-            <>
-                <RelationshipComponent type={RelationshipStatusEnum.HEART} />
-                <RelationshipComponent type={RelationshipStatusEnum.SMILE} />
-                <RelationshipComponent type={RelationshipStatusEnum.BOBBA} />
-            </>
+            {renderRelationship(RelationshipStatusEnum.HEART)}
+            {renderRelationship(RelationshipStatusEnum.SMILE)}
+            {renderRelationship(RelationshipStatusEnum.BOBBA)}
         </NativeTextTree>
     );
 };

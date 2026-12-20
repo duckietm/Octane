@@ -10,6 +10,13 @@ interface CatalogPriceDisplayWidgetViewProps {
     separator?: boolean;
 }
 
+const Price = ({ price }: { price: ICatalogBundlePrice }) => (
+    <>
+        {price.hasDiscount && <Text className="octane-catalog-standard-price-original">{price.originalPrice}</Text>}
+        <Text className="octane-catalog-standard-price-text">{price.price}</Text>
+    </>
+);
+
 export const CatalogPriceDisplayWidgetView: FC<CatalogPriceDisplayWidgetViewProps> = (props) => {
     const { offer = null, separator = false } = props;
     const { purchaseOptions = null } = useCatalogUiState();
@@ -20,13 +27,6 @@ export const CatalogPriceDisplayWidgetView: FC<CatalogPriceDisplayWidgetViewProp
 
     const credits = getCatalogBundlePrice(offer.priceInCredits, quantity, offer.bundlePurchaseAllowed, bundleDiscountRuleset);
     const activityPoints = getCatalogBundlePrice(offer.priceInActivityPoints, quantity, offer.bundlePurchaseAllowed, bundleDiscountRuleset);
-
-    const Price = ({ price }: { price: ICatalogBundlePrice }) => (
-        <>
-            {price.hasDiscount && <Text className="octane-catalog-standard-price-original">{price.originalPrice}</Text>}
-            <Text className="octane-catalog-standard-price-text">{price.price}</Text>
-        </>
-    );
 
     return (
         <NativeTextTree>

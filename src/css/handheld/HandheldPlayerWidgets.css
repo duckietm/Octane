@@ -712,7 +712,7 @@
     padding: 0;
 }
 
-:root[data-handheld] .octane-handheld-customize-emoji em-emoji-picker {
+:root[data-handheld] .octane-handheld-customize-emoji emoji-picker {
     width: 100%;
     max-height: 100%;
 }
