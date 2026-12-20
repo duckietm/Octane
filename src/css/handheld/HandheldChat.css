@@ -446,7 +446,7 @@
 }
 
 /* The emoji picker keeps to what is left of the screen above the composer and the keyboard. */
-:root[data-handheld] .swf-chat-emoji-popover em-emoji-picker {
+:root[data-handheld] .swf-chat-emoji-popover emoji-picker {
     max-height: calc(100vh - var(--octane-keyboard-inset, 0px) - 124px - var(--octane-safe-top) - var(--octane-safe-bottom));
     min-height: 0;
 }
