@@ -17,6 +17,8 @@
             "*.json",
             "*.jsonc",
             "public/configuration/*.example",
+            "!src/api/configuration/configurationDefaults.json",
+            "!src/assets/native-fonts/*.json",
             "!!dist"
         ]
     },
@@ -44,6 +46,9 @@
             },
             "complexity": {
                 "noImportantStyles": "off"
+            },
+            "style": {
+                "noDescendingSpecificity": "off"
             },
             "correctness": {
                 "noComponentHookFactories": "warn",
