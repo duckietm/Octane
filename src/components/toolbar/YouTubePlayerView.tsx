@@ -7,7 +7,7 @@ import {
     YouTubeRoomWatchersEvent,
     YouTubeRoomWatchingComposer
 } from '@octane/renderer';
-import { type FC, useEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 import {
     CopyToClipboard,
     GetRoomSession,
@@ -167,7 +167,7 @@ export const YouTubePlayerView: FC = () => {
         []
     );
 
-    const loadRoomUsers = () => {
+    const loadRoomUsers = useCallback(() => {
         try {
             const roomSession = GetRoomSession();
             if (!roomSession) {
@@ -187,11 +187,11 @@ export const YouTubePlayerView: FC = () => {
         } catch (e) {
             setSpectators([]);
         }
-    };
+    }, []);
 
     useEffect(() => {
         if (isOpen) loadRoomUsers();
-    }, [isOpen]);
+    }, [isOpen, loadRoomUsers]);
 
     useEffect(() => {
         if (youtubeObjectId && youtubeObjectId !== -1) {

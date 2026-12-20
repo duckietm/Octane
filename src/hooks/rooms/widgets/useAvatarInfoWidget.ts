@@ -14,7 +14,7 @@ import {
     RoomSessionUserDataUpdateEvent,
     RoomSessionUserFigureUpdateEvent
 } from '@octane/renderer';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
     AvatarInfoFurni,
     AvatarInfoName,
@@ -67,7 +67,7 @@ const useAvatarInfoWidgetState = () => {
     const { selectObjectForWired = null } = useWired('selectObjectForWired');
     const { roomSession = null } = useRoom('roomSession');
 
-    const clearPendingAvatarInfo = () => {
+    const clearPendingAvatarInfo = useCallback(() => {
         // Any other selection, or none, drops the pet whose info is still on its way: its late reply used to replace
         // the card of the user picked next, or reopen the infostand after it was closed.
         setPendingPetId(-1);
@@ -76,7 +76,7 @@ const useAvatarInfoWidgetState = () => {
 
         clearTimeout(pendingAvatarInfoTimeout.current);
         pendingAvatarInfoTimeout.current = null;
-    };
+    }, []);
 
     const isAvatarMenuBlocked = () => {
         const control = getAvatarClickControl();
@@ -440,7 +440,7 @@ const useAvatarInfoWidgetState = () => {
 
     useEffect(() => {
         return () => clearPendingAvatarInfo();
-    }, []);
+    }, [clearPendingAvatarInfo]);
 
     useEffect(() => {
         const refreshFurnitureInfo = () => {

@@ -56,7 +56,11 @@
                     "level": "warn",
                     "options": {
                         "reportUnnecessaryDependencies": false,
-                        "hooks": [{ "name": "useLiveState", "stableResult": [1, 2] }]
+                        "hooks": [
+                            { "name": "useLiveState", "stableResult": [1, 2] },
+                            { "name": "useSoundboardManifest", "stableResult": ["manifestRef"] },
+                            { "name": "useColumnMeasure", "stableResult": ["parentRef"] }
+                        ]
                     }
                 }
             },

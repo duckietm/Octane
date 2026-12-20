@@ -372,7 +372,7 @@ export const CatalogAdminProvider: FC<{ children: ReactNode }> = ({ children }) 
         window.addEventListener('keydown', handleKeyDown);
 
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [adminMode, editingOffer, editingPageData, editingRootPage, editingPageNode]);
+    }, [adminMode, editingOffer, editingPageData, editingRootPage, editingPageNode, setEditingOffer]);
 
     useMessageEvent(CatalogAdminResultEvent, (event: CatalogAdminResultEvent) => {
         const parser = event.getParser();

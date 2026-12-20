@@ -14,7 +14,7 @@ import {
     TalentTrackLevelMessageEvent,
     TalentTrackMessageEvent
 } from '@octane/renderer';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
     GetConfigurationValue,
     GetOptionalConfigurationValue,
@@ -66,7 +66,7 @@ export const useTalentTrack = () => {
 
     isCitizenRef.current = isCitizen;
 
-    const openTrack = (name: string) => {
+    const openTrack = useCallback((name: string) => {
         if (!isTalentTrackEnabled() || !name) return;
 
         const resolved = name === 'current' ? getCurrentTalentTrack(isCitizenshipEnabled(), isCitizenRef.current) : name;
@@ -74,7 +74,7 @@ export const useTalentTrack = () => {
         if (!TALENT_TRACKS.includes(resolved)) return;
 
         SendMessageComposer(new TalentTrackComposer(resolved));
-    };
+    }, []);
 
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {
@@ -89,7 +89,7 @@ export const useTalentTrack = () => {
         AddLinkEventTracker(linkTracker);
 
         return () => RemoveLinkEventTracker(linkTracker);
-    }, []);
+    }, [openTrack]);
 
     useEffect(
         () => () => {
