@@ -2,8 +2,8 @@ import { act, cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const { handlers, on, sent } = vi.hoisted(() => {
-    const handlers = new Map<unknown, (event: any) => void>();
-    const on = (type: unknown, handler: (event: any) => void) => {
+    const handlers = new Map<unknown, (event: unknown) => void>();
+    const on = (type: unknown, handler: (event: unknown) => void) => {
         for (const key of Array.isArray(type) ? type : [type]) handlers.set(key, handler);
     };
     return { handlers, on, sent: [] as unknown[] };
@@ -29,7 +29,7 @@ vi.mock('@octane/renderer', async (importOriginal) => {
     };
     return new Proxy(real, {
         get: (target, prop: string) => (prop in target || prop === 'then' ? target[prop] : stub(prop)),
-        has: (target, prop) => prop !== 'then'
+        has: (_target, prop) => prop !== 'then'
     });
 });
 vi.mock('../../hooks', () => ({
@@ -39,17 +39,18 @@ vi.mock('../../hooks', () => ({
     useOctaneEvent: on
 }));
 vi.mock('../../api', async (importOriginal) => ({
-    ...(await importOriginal<any>()),
+    ...(await importOriginal<Record<string, unknown>>()),
     GetRoomSession: () => null,
     getYoutubeRoomEnabled: () => true,
     SendMessageComposer: (composer: unknown) => sent.push(composer)
 }));
-vi.mock('../../common', async (importOriginal) => ({ ...(await importOriginal<any>()), LayoutAvatarImageView: () => null }));
+vi.mock('../../common', async (importOriginal) => ({ ...(await importOriginal<Record<string, unknown>>()), LayoutAvatarImageView: () => null }));
 
 import { RoomSessionEvent, YouTubeRoomBroadcastEvent, YouTubeRoomWatchingComposer } from '@octane/renderer';
 import { YouTubePlayerView } from './YouTubePlayerView';
 
-const watching = () => sent.filter((composer) => composer instanceof (YouTubeRoomWatchingComposer as any)).map((composer: any) => composer.args[0]);
+const watching = () =>
+    sent.filter((composer) => composer instanceof YouTubeRoomWatchingComposer).map((composer) => (composer as unknown as { args: unknown[] }).args[0]);
 
 afterEach(() => {
     cleanup();

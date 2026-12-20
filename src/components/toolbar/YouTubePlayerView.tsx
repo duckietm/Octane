@@ -411,6 +411,11 @@ export const YouTubePlayerView: FC = () => {
                                         ⏹ {LocalizeText('useproduct.widget.cancel')}
                                     </BaseButton>
                                 )}
+                                {broadcastPlaylist.length > 0 && (
+                                    <span className="text-purple-200 text-xs">
+                                        {localizeWithFallback('octane.toolbar.queue', 'Queue:')} {broadcastPlaylist.length}
+                                    </span>
+                                )}
                             </div>
                         )}
 
@@ -583,16 +588,19 @@ export const YouTubePlayerView: FC = () => {
 
                 {tab === 'spectators' &&
                     (() => {
-                        const watchers: { id: number; name: string; look: string }[] = [];
-                        const rs = GetRoomSession();
-                        if (rs) {
-                            for (const uid of watcherIds) {
-                                const ud = rs.userDataManager.getUserData(uid);
-                                if (ud && ud.name) {
-                                    watchers.push({ id: ud.webID, name: ud.name, look: ud.figure });
-                                }
-                            }
-                        }
+                        // Resolved at render, not from the snapshot `loadRoomUsers` took when the panel
+                        // opened: a watcher who arrives afterwards is counted by the badge, so the list
+                        // has to show them too. The snapshot is the fallback for an id the room session
+                        // cannot resolve.
+                        const watchers = [...watcherIds]
+                            .map((id) => {
+                                const userData = GetRoomSession()?.userDataManager.getUserData(id);
+
+                                return userData?.name
+                                    ? { id: userData.webID, name: userData.name, look: userData.figure }
+                                    : spectators.find((user) => user.id === id);
+                            })
+                            .filter((user) => user !== undefined);
                         return (
                             <div className="p-3 bg-gray-800 rounded">
                                 <div className="flex justify-between items-center mb-2">

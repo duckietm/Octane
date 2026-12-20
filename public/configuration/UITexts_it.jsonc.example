@@ -2895,6 +2895,7 @@
     "octane.toolbar.select_a_video_first_to_share": "Scegli prima un video da condividere",
     "octane.toolbar.share_video": "📤 Condividi video",
     "octane.toolbar.viewers": "👁️ Spettatori:",
+    "octane.toolbar.queue": "In coda:",
     "octane.toolbar.viewing_only": "✕ Solo visione",
     "octane.toolbar.you_are_the_owner": "✓ Sei il proprietario",
     "octane.toolbar.youtube_url_video_id": "URL YouTube / ID del video",
