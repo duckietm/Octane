@@ -53,7 +53,7 @@
             "correctness": {
                 "noComponentHookFactories": "warn",
                 "useExhaustiveDependencies": {
-                    "level": "warn",
+                    "level": "error",
                     "options": {
                         "reportUnnecessaryDependencies": false,
                         "hooks": [
