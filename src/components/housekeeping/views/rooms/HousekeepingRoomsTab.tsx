@@ -36,7 +36,7 @@ export const HousekeepingRoomsTab: FC = () => {
         if (id > 0) lookupRoomById(id);
     };
 
-    const useCurrentRoom = () => {
+    const lookupCurrentRoom = () => {
         if (currentRoomId <= 0) return;
 
         setQuery(String(currentRoomId));
@@ -73,7 +73,7 @@ export const HousekeepingRoomsTab: FC = () => {
                             gap={1}
                             title={LocalizeText('housekeeping.room.here.title', ['id'], [String(currentRoomId)])}
                             variant="secondary"
-                            onClick={useCurrentRoom}
+                            onClick={lookupCurrentRoom}
                         >
                             <FaMapMarkerAlt className="text-sky-500" size={10} />
                             <span>{LocalizeText('housekeeping.room.here')}</span>

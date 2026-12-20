@@ -411,7 +411,7 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
     // button would only open the club centre for a player below the offer's club level.
     const isClubLocked = !isBuildersClubOffer && !isOfferUnavailable && !habbiconOwned && GetClubMemberLevel() < currentOffer.clubLevel;
 
-    const PurchaseButton = () => {
+    const renderPurchaseButton = () => {
         const standardButtonClassNames = ['octane-catalog-standard-button'];
         const purchaseButtonClassNames = [...standardButtonClassNames, 'octane-catalog-standard-buy-button'];
 
@@ -583,7 +583,7 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
                         {LocalizeText('catalog.purchase_confirmation.gift')}
                     </BaseButton>
                 )}
-                {!isClubLocked && <PurchaseButton />}
+                {!isClubLocked && renderPurchaseButton()}
                 {confirmationOpenRef.current && (purchaseState === CatalogPurchaseState.CONFIRM || purchaseState === CatalogPurchaseState.PURCHASE) && (
                     <CatalogPurchaseConfirmView
                         isGift={purchaseWillBeGift}
