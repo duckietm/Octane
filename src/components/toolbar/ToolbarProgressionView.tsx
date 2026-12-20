@@ -41,7 +41,7 @@ export const ToolbarProgressionView: FC<{
 
     useEffect(() => {
         const onClick = (event: MouseEvent) => {
-            if (elementRef.current && elementRef.current.contains(event.target as Node)) return;
+            if (elementRef.current?.contains(event.target as Node)) return;
 
             setExpanded(false);
         };
