@@ -1,5 +1,5 @@
 import { OctaneLogger } from '@octane/renderer';
-import { type Dispatch, type SetStateAction, useEffect, useRef, useState } from 'react';
+import { type Dispatch, type SetStateAction, useCallback, useEffect, useRef, useState } from 'react';
 import { GetLocalStorage, SetLocalStorage } from '../api';
 import { useUserDataSnapshot } from './session/useSessionSnapshots';
 
@@ -160,7 +160,7 @@ const useStoredState = <T>(
         setState(stateRef.current);
     }
 
-    const flushWrite = ({ storageKey: key, value }: StoredState<T>) => {
+    const flushWrite = useCallback(({ storageKey: key, value }: StoredState<T>) => {
         if (typeof window === 'undefined' || !key || key !== storageKeyRef.current) return;
 
         const project = optionsRef.current.toStorage;
@@ -191,7 +191,7 @@ const useStoredState = <T>(
                 /* ignore */
             }
         }
-    };
+    }, []);
 
     // Debounce: high-frequency chat would otherwise trigger one full
     // JSON.stringify + setItem per message. We coalesce bursts into one
@@ -226,7 +226,7 @@ const useStoredState = <T>(
             window.removeEventListener('pagehide', flushOnLeave);
             window.removeEventListener('beforeunload', flushOnLeave);
         };
-    }, []);
+    }, [flushWrite]);
 
     useEffect(() => {
         const reset = () => {

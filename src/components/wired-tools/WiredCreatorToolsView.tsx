@@ -1251,10 +1251,10 @@ export const WiredCreatorToolsView: FC = () => {
         if (done) cancelVariableEdit();
     };
 
-    const cancelVariableEdit = () => {
+    const cancelVariableEdit = useCallback(() => {
         setEditingVariable(null);
         setEditingValue('');
-    };
+    }, []);
     const giveInspectionVariable = useCallback(() => {
         if (!canManageInspectionVariableAssignments || !selectedInspectionGiveDefinition) return;
 
@@ -1307,7 +1307,9 @@ export const WiredCreatorToolsView: FC = () => {
         removeUserVariable,
         selectedFurni,
         removeFurniVariable,
-        refreshObjectInspection
+        refreshObjectInspection,
+        selectedUserHolderKey,
+        cancelVariableEdit
     ]);
 
     const onVariableInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {

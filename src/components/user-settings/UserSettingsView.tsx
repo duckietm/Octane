@@ -15,7 +15,7 @@ import {
     UserSettingsRoomInvitesComposer,
     UserSettingsSoundComposer
 } from '@octane/renderer';
-import { type FC, type ReactNode, useEffect, useState } from 'react';
+import { type FC, type ReactNode, useCallback, useEffect, useState } from 'react';
 import { useUserChatPreferencesStore } from '@/state/userChatPreferences';
 import { DispatchMainEvent, DispatchUiEvent, getAccessToken, localizeWithFallback, SendMessageComposer } from '../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
@@ -132,10 +132,10 @@ export const UserSettingsView: FC = () => {
     const { updateWiredWhisperDisabled } = useWiredToolsActions();
     const isHandheld = useIsHandheld();
 
-    const closeView = () => {
+    const closeView = useCallback(() => {
         setIsVisible(false);
         setReturnToMenu(false);
-    };
+    }, []);
 
     const processAction = (type: string, value?: boolean | number) => {
         if (type === 'close_view') {
@@ -300,7 +300,7 @@ export const UserSettingsView: FC = () => {
         AddLinkEventTracker(linkTracker);
 
         return () => RemoveLinkEventTracker(linkTracker);
-    }, []);
+    }, [closeView]);
 
     useEffect(() => {
         if (userSettings) DispatchUiEvent(userSettings);
