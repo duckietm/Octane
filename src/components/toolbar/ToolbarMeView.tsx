@@ -34,7 +34,7 @@ export const ToolbarMeView: FC<
         selectOwnAvatar?: boolean;
     }>
 > = (props) => {
-    const { useGuideTool = false, unseenAchievementCount = 0, setMeExpanded = null, selectOwnAvatar = true, children = null, ...rest } = props;
+    const { useGuideTool = false, unseenAchievementCount = 0, setMeExpanded = null, selectOwnAvatar = true, children = null } = props;
     const elementRef = useRef<HTMLDivElement>(null);
     const { unseenCount: unseenDailyTaskCount = 0 } = useDailyTasks();
     const { tracks: rewardTracks = [] } = useRewardTracks('tracks');
@@ -58,7 +58,7 @@ export const ToolbarMeView: FC<
 
     useEffect(() => {
         const onClick = (event: MouseEvent) => {
-            if (elementRef.current && elementRef.current.contains(event.target as Node)) return;
+            if (elementRef.current?.contains(event.target as Node)) return;
 
             setMeExpanded(false);
         };
