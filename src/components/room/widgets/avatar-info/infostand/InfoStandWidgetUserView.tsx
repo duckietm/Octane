@@ -18,6 +18,7 @@ import {
     type SetStateAction,
     useCallback,
     useEffect,
+    useEffectEvent,
     useLayoutEffect,
     useRef,
     useState
@@ -224,7 +225,7 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
 
     // Once per user shown: every figure, effect or badge update of the same user is a new avatarInfo object, and
     // keying this on the object closed the motto editor (losing the text) and asked for the relationships again.
-    useEffect(() => {
+    const onUserChange = useEffectEvent(() => {
         setIsEditingMotto(false);
         setMotto(avatarInfo.motto);
 
@@ -233,7 +234,9 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
         return () => {
             setRelationships(null);
         };
-    }, [avatarInfo.webID]);
+    });
+
+    useEffect(() => onUserChange(), [avatarInfo.webID]);
 
     useEffect(() => {
         if (!isEditingMottoRef.current) setMotto(avatarInfo.motto);

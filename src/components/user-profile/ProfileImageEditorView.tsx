@@ -1,4 +1,4 @@
-import { type FC, type PointerEvent, useEffect, useRef, useState, type WheelEvent } from 'react';
+import { type FC, type PointerEvent, useEffect, useEffectEvent, useRef, useState, type WheelEvent } from 'react';
 import {
     clampPlacement,
     drawProfileImage,
@@ -59,7 +59,7 @@ export const ProfileImageEditorView: FC<ProfileImageEditorViewProps> = ({
     /** With sharp pixels on, every zoom lands on a scale that keeps the pixels even. */
     const sharpen = (scale: number) => (pixelated ? snapPixelScale(scale, minScale, maxScale) : scale);
 
-    useEffect(() => {
+    const drawPreview = useEffectEvent(() => {
         const context = canvas.current?.getContext('2d');
 
         if (!context) return;
@@ -79,7 +79,9 @@ export const ProfileImageEditorView: FC<ProfileImageEditorViewProps> = ({
             window.clearInterval(timer);
             image.remove();
         };
-    }, [image, placement, pixelated, animated]);
+    });
+
+    useEffect(() => drawPreview(), [image, placement, pixelated, animated]);
 
     /** Frame pixels per screen pixel: the canvas is drawn at full size and shown smaller. */
     const frameRatio = () => {

@@ -10,7 +10,7 @@ import {
     RoomVisualizationSettingsEvent,
     UpdateFloorPropertiesMessageComposer
 } from '@octane/renderer';
-import { type FC, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback, SendMessageComposer } from '../../api';
 import { Base, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
@@ -77,7 +77,7 @@ export const FloorplanEditorPanel: FC<Props> = ({ externalSession, onHide }) => 
 
     const { setBaseline, mergeBaseline, revert: revertLivePreview } = useFloorplanLiveSync({ enabled: !isExternal && liveSync, state });
 
-    useEffect(() => {
+    const loadExternalSession = useEffectEvent(() => {
         if (!externalSession) return;
 
         const rows = externalSession.tilemap.split(/\r\n|\r|\n/).filter((row) => row.length > 0);
@@ -101,7 +101,9 @@ export const FloorplanEditorPanel: FC<Props> = ({ externalSession, onHide }) => 
         originalRef.current = settings;
         loadFromServer(settings);
         if (externalSession.occupiedTiles) dispatch({ type: 'SET_OCCUPIED_TILES', map: externalSession.occupiedTiles });
-    }, [dispatch, externalSession?.occupiedTiles, externalSession?.tilemap, loadFromServer]);
+    });
+
+    useEffect(() => loadExternalSession(), [dispatch, externalSession?.occupiedTiles, externalSession?.tilemap, loadFromServer]);
 
     useEffect(() => {
         if (isExternal) return;

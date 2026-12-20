@@ -1,4 +1,4 @@
-import { type FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Slider, Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
@@ -46,9 +46,11 @@ export const WiredActionChangeOpacityView: FC = () => {
     const [state, setState] = useState<WiredActionChangeOpacityState>(read);
     const everyoneInfoShown = useRef(false);
 
-    useEffect(() => {
+    const onTrigger = useEffectEvent(() => {
         setState(read());
-    }, [trigger]);
+    });
+
+    useEffect(() => onTrigger(), [trigger]);
 
     const update = (patch: Partial<WiredActionChangeOpacityState>) => setState((current) => ({ ...current, ...patch }));
 
