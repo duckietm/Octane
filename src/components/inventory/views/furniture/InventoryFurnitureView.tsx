@@ -171,7 +171,7 @@ export const InventoryFurnitureView: FC<{
         return <InventoryCategoryEmptyView desc={LocalizeText('inventory.empty.desc')} title={LocalizeText('inventory.empty.title')} />;
     }
 
-    const useSelectedProduct = () => {
+    const applySelectedProduct = () => {
         const item = selectedItem?.getLastItem();
 
         if (!item || !roomSession) return;
@@ -191,7 +191,7 @@ export const InventoryFurnitureView: FC<{
                     key: 'use',
                     label: LocalizeText('inventory.furni.use'),
                     disabled: !selectedItem.getUnlockedCount() || playTestRestricted,
-                    onClick: useSelectedProduct
+                    onClick: applySelectedProduct
                 });
             }
 

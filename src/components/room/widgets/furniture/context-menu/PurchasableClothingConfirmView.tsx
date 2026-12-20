@@ -31,7 +31,7 @@ export const PurchasableClothingConfirmView: FC<PurchasableClothingConfirmViewPr
     const { roomSession = null } = useRoom('roomSession');
     const isHandheld = useIsHandheld();
 
-    const useProduct = () => {
+    const confirmUse = () => {
         SendMessageComposer(new RedeemItemClothingComposer(objectId));
         SendMessageComposer(new UserFigureComposer(gender, newFigure));
 
@@ -84,7 +84,7 @@ export const PurchasableClothingConfirmView: FC<PurchasableClothingConfirmViewPr
                 figure={newFigure}
                 title={LocalizeText('useproduct.widget.title.bind_clothing')}
                 onCancel={onClose}
-                onConfirm={useProduct}
+                onConfirm={confirmUse}
             />
         );
     }
@@ -114,7 +114,7 @@ export const PurchasableClothingConfirmView: FC<PurchasableClothingConfirmViewPr
                                 <Button variant="danger" onClick={onClose}>
                                     {LocalizeText('useproduct.widget.cancel')}
                                 </Button>
-                                <Button variant="success" onClick={useProduct}>
+                                <Button variant="success" onClick={confirmUse}>
                                     {LocalizeText('useproduct.widget.bind_clothing')}
                                 </Button>
                             </div>
