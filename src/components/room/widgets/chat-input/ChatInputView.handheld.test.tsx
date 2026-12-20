@@ -355,4 +355,20 @@ describe('ChatInputView on desktop', () => {
         expect(composer().mode).toBe('shout');
         expect(useHandheldHudStore.getState().chatOpen).toBe(false);
     });
+
+    // The draft lives in a local state on the desktop and in the composer store on a phone, so the setter is a
+    // different function in each layout: a handler that kept the first one would write where nothing reads.
+    it('keeps typing and emoji in the line shown when the layout turns into the phone one while the chat is up', () => {
+        render(<ChatInputView />);
+        phone();
+
+        type('hello');
+
+        expect(composer().draft).toBe('hello');
+        expect(field().value).toBe('hello');
+
+        tap('emoji');
+
+        expect(field().value).toBe('hello🙂');
+    });
 });

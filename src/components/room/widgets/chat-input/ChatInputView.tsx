@@ -125,7 +125,7 @@ export const ChatInputView: FC = () => {
 
             return `${prevValue} ${selectedUsername}`;
         });
-    }, [selectedUsername, chatModeIdWhisper]);
+    }, [selectedUsername, chatModeIdWhisper, setChatValue]);
 
     const sendChatValue = useCallback(
         (value: string, shiftKey: boolean = false) => {
@@ -191,7 +191,7 @@ export const ChatInputView: FC = () => {
 
             setChatValue(value);
         },
-        [setIsTyping, setIsIdle]
+        [setIsTyping, setIsIdle, setChatValue]
     );
 
     const addChatEmoji = useCallback(
@@ -200,7 +200,7 @@ export const ChatInputView: FC = () => {
             setIsTyping(true);
             inputRef.current?.focus();
         },
-        [setIsTyping, inputRef]
+        [setIsTyping, inputRef, setChatValue]
     );
 
     const onKeyDownEvent = useCallback(
@@ -301,7 +301,8 @@ export const ChatInputView: FC = () => {
             selectCurrent,
             closeCommandSelector,
             mention,
-            chatValue
+            chatValue,
+            setChatValue
         ]
     );
 
