@@ -118,7 +118,6 @@
     }
 }
 
-
 /* ---------------------------------------------------------------- effects */
 
 .octane-wired-cinematic__fx,
@@ -142,9 +141,7 @@
 
 /* 1 poison: green tint and a green vignette. */
 .octane-wired-cinematic__fx-layer.is-type-1 {
-    background:
-        radial-gradient(ellipse at center, transparent 40%, rgba(48, 175, 36, 0.7) 100%),
-        rgba(104, 165, 35, 0.15);
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(48, 175, 36, 0.7) 100%), rgba(104, 165, 35, 0.15);
 }
 
 /* 2 dizziness: the room canvas wobbles (WiredCinematicFxView); no layer of its own. */
@@ -161,9 +158,7 @@
 
 /* 5 shock: blue tint with flickering edges. */
 .octane-wired-cinematic__fx-layer.is-type-5 {
-    background:
-        radial-gradient(ellipse at center, transparent 50%, rgba(80, 160, 255, 0.75) 100%),
-        rgba(60, 120, 255, 0.12);
+    background: radial-gradient(ellipse at center, transparent 50%, rgba(80, 160, 255, 0.75) 100%), rgba(60, 120, 255, 0.12);
     animation: octane-wired-cinematic-flicker 120ms steps(2, end) infinite;
 }
 

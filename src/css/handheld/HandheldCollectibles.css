@@ -99,7 +99,7 @@
 }
 
 /* On its side: the list in a column left of what is picked. */
-:root[data-handheld='landscape'] .octane-handheld-collectibles__pane.is-list {
+:root[data-handheld="landscape"] .octane-handheld-collectibles__pane.is-list {
     flex: 0 0 44%;
     border-right: 1px solid var(--hh-air-box);
 }
@@ -299,7 +299,7 @@
 
 /* The pill is 36 px; the finger gets 44. */
 :root[data-handheld] .octane-handheld-collectibles__back::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: -4px 0;
 }
@@ -392,7 +392,7 @@
     --collectibles-bar: var(--hh-air-count-yellow);
 }
 
-:root[data-handheld] .octane-handheld-collectibles__timer[data-expired='true'] .octane-handheld-collectibles__bar {
+:root[data-handheld] .octane-handheld-collectibles__timer[data-expired="true"] .octane-handheld-collectibles__bar {
     --collectibles-bar: var(--hh-air-count-red);
 }
 
@@ -410,12 +410,12 @@
     isolation: isolate;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-collectibles__stage {
+:root[data-handheld="landscape"] .octane-handheld-collectibles__stage {
     height: 120px;
 }
 
 /* A low screen: the action bar is a little lower too. */
-:root[data-handheld='landscape'] .octane-handheld-collectibles__actions {
+:root[data-handheld="landscape"] .octane-handheld-collectibles__actions {
     padding-top: 6px;
     padding-bottom: calc(6px + var(--octane-safe-bottom, 0px));
 }
@@ -579,11 +579,11 @@
         var(--hh-shadow-card);
 }
 
-:root[data-handheld] .octane-handheld-collectibles__tile[data-soldout='true'] {
+:root[data-handheld] .octane-handheld-collectibles__tile[data-soldout="true"] {
     background: var(--hh-air-panel);
 }
 
-:root[data-handheld] .octane-handheld-collectibles__tile[data-soldout='true'] .octane-handheld-collectibles__tile-image {
+:root[data-handheld] .octane-handheld-collectibles__tile[data-soldout="true"] .octane-handheld-collectibles__tile-image {
     opacity: 0.45;
 }
 
@@ -604,7 +604,7 @@
 }
 
 /* An item of a set not collected yet: faded, as on the desktop shelf. */
-:root[data-handheld] .octane-handheld-collectibles__tile[data-owned='false'] .octane-handheld-collectibles__tile-image {
+:root[data-handheld] .octane-handheld-collectibles__tile[data-owned="false"] .octane-handheld-collectibles__tile-image {
     opacity: 0.4;
     filter: grayscale(1);
 }
@@ -685,7 +685,7 @@
 }
 
 :root[data-handheld] .octane-handheld-collectibles__chip::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: -4px 0;
 }
@@ -774,7 +774,7 @@
 }
 
 :root[data-handheld] .octane-select-trigger.octane-handheld-collectibles__select::after {
-    content: '';
+    content: "";
     position: absolute;
     top: 50%;
     right: 14px;
@@ -931,7 +931,7 @@
 }
 
 /* On its side: the collector card in a column left of the rewards. */
-:root[data-handheld='landscape'] .octane-handheld-collectibles__page.is-rewards > .octane-handheld-collectibles__scroll {
+:root[data-handheld="landscape"] .octane-handheld-collectibles__page.is-rewards > .octane-handheld-collectibles__scroll {
     display: grid;
     grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
     align-content: start;
@@ -939,7 +939,7 @@
     gap: var(--hh-space-3);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-collectibles__page.is-rewards .octane-handheld-collectibles__collector {
+:root[data-handheld="landscape"] .octane-handheld-collectibles__page.is-rewards .octane-handheld-collectibles__collector {
     position: sticky;
     top: 0;
 }
@@ -1147,7 +1147,7 @@
 }
 
 /* On its side: what it does left, the name field right. */
-:root[data-handheld='landscape'] .octane-handheld-collectibles__page.is-transfer > .octane-handheld-collectibles__scroll {
+:root[data-handheld="landscape"] .octane-handheld-collectibles__page.is-transfer > .octane-handheld-collectibles__scroll {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-content: start;
@@ -1155,7 +1155,7 @@
     gap: var(--hh-space-3);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-collectibles__safe {
+:root[data-handheld="landscape"] .octane-handheld-collectibles__safe {
     max-width: 220px;
 }
 
@@ -1223,7 +1223,7 @@
 }
 
 :root[data-handheld] .octane-handheld-collectibles-box__close::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: -4px;
 }
@@ -1321,7 +1321,7 @@
 }
 
 /* On its side the card is wide and low: the prize left of what it is. */
-:root[data-handheld='landscape'] .octane-handheld-collectibles-box {
+:root[data-handheld="landscape"] .octane-handheld-collectibles-box {
     display: grid;
     grid-template-areas:
         "head head"
@@ -1330,24 +1330,24 @@
     width: min(560px, calc(100vw - 24px - var(--octane-safe-left, 0px) - var(--octane-safe-right, 0px)));
 }
 
-:root[data-handheld='landscape'] .octane-handheld-collectibles-box__head {
+:root[data-handheld="landscape"] .octane-handheld-collectibles-box__head {
     grid-area: head;
     height: 46px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-collectibles-box__prize {
+:root[data-handheld="landscape"] .octane-handheld-collectibles-box__prize {
     grid-area: prize;
     height: auto;
     min-height: 220px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-collectibles-box__body {
+:root[data-handheld="landscape"] .octane-handheld-collectibles-box__body {
     grid-area: body;
     justify-content: center;
 }
 
 /* On its side the list column is low: the relics come first, the stamps and what relics are under them. */
-:root[data-handheld='landscape'] .octane-handheld-collectibles__panes.is-mint .octane-handheld-collectibles__pane.is-list .octane-handheld-collectibles__tiles {
+:root[data-handheld="landscape"] .octane-handheld-collectibles__panes.is-mint .octane-handheld-collectibles__pane.is-list .octane-handheld-collectibles__tiles {
     order: -1;
 }
 

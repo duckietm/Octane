@@ -236,9 +236,9 @@
    drew. The images come from the official client - the checkbox is the two states
    of illumina_light_checkbox_basic, the radio is radio_button_off/on - so the size
    is the artwork's own and must not be scaled. */
-input[type='checkbox'],
+input[type="checkbox"],
 .octane-checkbox,
-.form-check-input[type='checkbox'] {
+.form-check-input[type="checkbox"] {
     width: 19px;
     height: 20px;
     min-width: 19px;
@@ -253,9 +253,9 @@ input[type='checkbox'],
     image-rendering: var(--octane-pixel-art, pixelated);
 }
 
-input[type='checkbox']:checked,
+input[type="checkbox"]:checked,
 .octane-checkbox[data-checked],
-.form-check-input[type='checkbox']:checked {
+.form-check-input[type="checkbox"]:checked {
     background-image: var(--habbo-skin-checkbox-checked);
 }
 
@@ -266,7 +266,8 @@ input[type='checkbox']:checked,
 }
 
 /* Windows that drew a plain native checkbox keep a plain box instead of the Habbo skin. */
-:is(.octane-catalog-admin-modal, .octane-catalog-admin-preview-persona, .octane-catalog-admin-bulk-grid, .octane-reward-track-admin, .octane-room-settings) .octane-checkbox {
+:is(.octane-catalog-admin-modal, .octane-catalog-admin-preview-persona, .octane-catalog-admin-bulk-grid, .octane-reward-track-admin, .octane-room-settings)
+    .octane-checkbox {
     position: relative;
     box-sizing: border-box;
     width: 14px;
@@ -276,8 +277,9 @@ input[type='checkbox']:checked,
     background: #fbfbf9;
 }
 
-:is(.octane-catalog-admin-modal, .octane-catalog-admin-preview-persona, .octane-catalog-admin-bulk-grid, .octane-reward-track-admin, .octane-room-settings) .octane-checkbox[data-checked]::after {
-    content: '';
+:is(.octane-catalog-admin-modal, .octane-catalog-admin-preview-persona, .octane-catalog-admin-bulk-grid, .octane-reward-track-admin, .octane-room-settings)
+    .octane-checkbox[data-checked]::after {
+    content: "";
     position: absolute;
     left: 3px;
     top: 0;
@@ -288,9 +290,9 @@ input[type='checkbox']:checked,
     transform: rotate(45deg);
 }
 
-input[type='radio'],
+input[type="radio"],
 .octane-radio,
-.form-check-input[type='radio'] {
+.form-check-input[type="radio"] {
     width: 11px;
     height: 12px;
     min-width: 11px;
@@ -305,24 +307,24 @@ input[type='radio'],
     image-rendering: var(--octane-pixel-art, pixelated);
 }
 
-input[type='radio']:checked,
+input[type="radio"]:checked,
 .octane-radio[data-checked],
-.form-check-input[type='radio']:checked {
+.form-check-input[type="radio"]:checked {
     background-image: var(--habbo-skin-radio-checked);
 }
 
-input[type='checkbox']:focus-visible,
+input[type="checkbox"]:focus-visible,
 .octane-checkbox:focus-visible,
 .octane-radio:focus-visible,
-input[type='radio']:focus-visible {
+input[type="radio"]:focus-visible {
     outline: 1px solid #4b7ea1;
     outline-offset: 1px;
 }
 
-input[type='checkbox']:disabled,
+input[type="checkbox"]:disabled,
 .octane-checkbox[data-disabled],
 .octane-radio[data-disabled],
-input[type='radio']:disabled {
+input[type="radio"]:disabled {
     opacity: 0.55;
     cursor: not-allowed;
 }
@@ -340,7 +342,8 @@ input[type='radio']:disabled {
 }
 
 /* Windows that drew a plain native radio keep a plain round dot instead of the Habbo skin. */
-:is(.octane-catalog-window, .octane-catalog-admin-modal, .octane-reward-track-admin, .octane-room-settings, .octane-login-card .room-template-option) .octane-radio {
+:is(.octane-catalog-window, .octane-catalog-admin-modal, .octane-reward-track-admin, .octane-room-settings, .octane-login-card .room-template-option)
+    .octane-radio {
     position: relative;
     box-sizing: border-box;
     width: 14px;
@@ -351,8 +354,9 @@ input[type='radio']:disabled {
     background: #fbfbf9;
 }
 
-:is(.octane-catalog-window, .octane-catalog-admin-modal, .octane-reward-track-admin, .octane-room-settings, .octane-login-card .room-template-option) .octane-radio[data-checked]::after {
-    content: '';
+:is(.octane-catalog-window, .octane-catalog-admin-modal, .octane-reward-track-admin, .octane-room-settings, .octane-login-card .room-template-option)
+    .octane-radio[data-checked]::after {
+    content: "";
     position: absolute;
     inset: 3px;
     border-radius: 50%;

@@ -165,7 +165,7 @@
 
 .octane-reward-track-band::before,
 .octane-reward-track-band-cut {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     box-sizing: border-box;
@@ -385,18 +385,18 @@
     --rt-plate: #f9efe0;
 }
 
-.octane-reward-track-prize[data-premium='true'] {
+.octane-reward-track-prize[data-premium="true"] {
     top: 89px;
     height: 104px;
     --rt-plate: #f1def7;
 }
 
 /* WindowUtils.disableSection(window, !enoughPoints, 0.75): dimmed, the shadow (INVIS_ON_DISABLE) hidden */
-.octane-reward-track-prize[data-disabled='true'] {
+.octane-reward-track-prize[data-disabled="true"] {
     opacity: 0.75;
 }
 
-.octane-reward-track-prize[data-disabled='true'] .octane-reward-track-prize-shadow {
+.octane-reward-track-prize[data-disabled="true"] .octane-reward-track-prize-shadow {
     visibility: hidden;
 }
 
@@ -416,11 +416,11 @@
     cursor: pointer;
 }
 
-.octane-reward-track-prize[data-premium='true'] .octane-reward-track-prize-hit {
+.octane-reward-track-prize[data-premium="true"] .octane-reward-track-prize-hit {
     top: 34px;
 }
 
-.octane-reward-track-prize[data-state='claimed'] .octane-reward-track-prize-hit {
+.octane-reward-track-prize[data-state="claimed"] .octane-reward-track-prize-hit {
     cursor: default;
 }
 
@@ -446,7 +446,9 @@
     border: 1px solid color-mix(in srgb, var(--rt-plate) 62%, #000);
     border-radius: 8px;
     background: var(--rt-plate);
-    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), inset 0 -2px 0 color-mix(in srgb, var(--rt-plate) 85%, #000);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.7),
+        inset 0 -2px 0 color-mix(in srgb, var(--rt-plate) 85%, #000);
     filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.28));
 }
 
@@ -472,7 +474,7 @@
     overflow: hidden;
 }
 
-.octane-reward-track-prize-product[data-shifted='true'] {
+.octane-reward-track-prize-product[data-shifted="true"] {
     top: 4px;
 }
 
@@ -513,7 +515,7 @@
     background: rgba(0, 0, 0, 0.2);
 }
 
-.octane-reward-track-prize[data-premium='true'] .octane-reward-track-prize-stem {
+.octane-reward-track-prize[data-premium="true"] .octane-reward-track-prize-stem {
     top: 19px;
 }
 
@@ -523,7 +525,7 @@
     opacity: 0.7;
 }
 
-.octane-reward-track-prize[data-premium='true'] .octane-reward-track-prize-lock {
+.octane-reward-track-prize[data-premium="true"] .octane-reward-track-prize-lock {
     top: 78px;
 }
 
@@ -532,7 +534,7 @@
     top: 4px;
 }
 
-.octane-reward-track-prize[data-premium='true'] .octane-reward-track-prize-check {
+.octane-reward-track-prize[data-premium="true"] .octane-reward-track-prize-check {
     top: 28px;
 }
 
@@ -548,11 +550,11 @@
     filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0.28));
 }
 
-.octane-reward-track-page[data-side='previous'] {
+.octane-reward-track-page[data-side="previous"] {
     left: 53px;
 }
 
-.octane-reward-track-page[data-side='next'] {
+.octane-reward-track-page[data-side="next"] {
     left: 804px;
 }
 
@@ -589,11 +591,11 @@
     pointer-events: none;
 }
 
-.octane-reward-track-unclaimed[data-side='previous'] {
+.octane-reward-track-unclaimed[data-side="previous"] {
     left: 73px;
 }
 
-.octane-reward-track-unclaimed[data-side='next'] {
+.octane-reward-track-unclaimed[data-side="next"] {
     left: 826px;
 }
 
@@ -617,7 +619,7 @@
 }
 
 .octane-reward-track-bulge::before {
-    content: '';
+    content: "";
     position: absolute;
     left: -35px;
     top: -59px;
@@ -872,7 +874,7 @@
 }
 
 /* selected_view: a shiny button in RECOLORABLE_DARK */
-.octane-reward-track-filter[data-active='true'] {
+.octane-reward-track-filter[data-active="true"] {
     border: 1px solid color-mix(in srgb, var(--rt-dark) 70%, #000);
     background: linear-gradient(to bottom, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.08) 50%, rgba(0, 0, 0, 0) 51%), var(--rt-dark);
     color: #fff;
@@ -912,7 +914,7 @@
 
 .octane-reward-track-scrollbar::before,
 .octane-reward-track-scrollbar-lift::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     box-sizing: border-box;
@@ -924,7 +926,7 @@
 
 .octane-reward-track-scrollbar::before {
     border-width: 2px 0;
-    border-image: url('../../assets/images/reward-track/scrollbar-track.png') 2 0 fill / 2px 0 stretch;
+    border-image: url("../../assets/images/reward-track/scrollbar-track.png") 2 0 fill / 2px 0 stretch;
 }
 
 .octane-reward-track-scrollbar-lift {
@@ -937,7 +939,7 @@
 
 .octane-reward-track-scrollbar-lift::before {
     border-width: 4px 0;
-    border-image: url('../../assets/images/reward-track/scrollbar-lift.png') 4 0 fill / 4px 0 stretch;
+    border-image: url("../../assets/images/reward-track/scrollbar-lift.png") 4 0 fill / 4px 0 stretch;
 }
 
 .octane-reward-track-task-list-content > .octane-reward-track-task {
@@ -960,7 +962,7 @@
     --rt-panel: var(--rt-light);
 }
 
-.octane-reward-track-task[data-selected='true'] {
+.octane-reward-track-task[data-selected="true"] {
     --rt-panel: var(--rt-active);
 }
 
@@ -1135,7 +1137,9 @@
     box-sizing: border-box;
     border: 1px solid rgba(0, 0, 0, 0.55);
     border-radius: 5px;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.2) 50%, rgba(0, 0, 0, 0) 51%, rgba(0, 0, 0, 0.06)), var(--rt-button, #e2e2e2);
+    background:
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.2) 50%, rgba(0, 0, 0, 0) 51%, rgba(0, 0, 0, 0.06)),
+        var(--rt-button, #e2e2e2);
     color: #000;
     line-height: 14px;
     cursor: pointer;
@@ -1253,7 +1257,7 @@
     --rt-panel: #e3e3e3;
 }
 
-.octane-reward-track-level[data-active='true'] {
+.octane-reward-track-level[data-active="true"] {
     --rt-panel: var(--rt-active);
 }
 

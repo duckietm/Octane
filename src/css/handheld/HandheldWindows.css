@@ -42,7 +42,7 @@
 
 /* The larger touch target around it. */
 :root[data-handheld] .draggable-window[data-handheld-window] > .octane-handheld-peek-button::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: -6px;
 }
@@ -117,13 +117,13 @@
 /* ---------------------------------------------------------------- reflowing windows */
 
 /* Room settings fills the sheet instead of its 341 x 520 desktop box. */
-:root[data-handheld] .draggable-window[data-handheld-window='sheet'] > .octane-room-settings {
+:root[data-handheld] .draggable-window[data-handheld-window="sheet"] > .octane-room-settings {
     width: 100% !important;
     height: 100% !important;
 }
 
-:root[data-handheld] .octane-room-settings :is(input:not([type='checkbox']):not([type='radio']), textarea),
-:root[data-handheld] .draggable-window[data-window-key='floorplan-import-export'] textarea {
+:root[data-handheld] .octane-room-settings :is(input:not([type="checkbox"]):not([type="radio"]), textarea),
+:root[data-handheld] .draggable-window[data-window-key="floorplan-import-export"] textarea {
     font-size: 16px;
 }
 

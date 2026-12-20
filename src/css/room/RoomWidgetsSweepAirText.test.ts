@@ -1,9 +1,7 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { readStylesheet } from '../../test-utils/readStylesheet';
 
-const read = (path: string) => readFileSync(join(process.cwd(), path), 'utf8');
-const css = read('src/css/room/RoomWidgetsSweepAir.css');
+const css = readStylesheet('src/css/room/RoomWidgetsSweepAir.css');
 const widgets = 'src/components/room/widgets/';
 
 describe('room widget sweep A text (AIR)', () => {
@@ -24,7 +22,7 @@ describe('room widget sweep A text (AIR)', () => {
             'avatar-info/infostand/ImagePositionEditorView',
             'furniture/FurnitureRentableSpaceView'
         ]) {
-            expect(read(`${widgets}${view}.tsx`)).toMatch(/import '(\.\.\/)+css\/room\/RoomWidgetsSweepAir\.css';/);
+            expect(readStylesheet(`${widgets}${view}.tsx`)).toMatch(/import '(\.\.\/)+css\/room\/RoomWidgetsSweepAir\.css';/);
         }
     });
 
@@ -36,8 +34,8 @@ describe('room widget sweep A text (AIR)', () => {
     });
 
     it('no longer gives the event edit and word filter windows the Illumina guide-tool texts', () => {
-        expect(read(`${widgets}room-promotes/views/RoomPromoteEditWidgetView.tsx`)).not.toContain('octane-guide-tool');
-        expect(read(`${widgets}room-filter-words/RoomFilterWordsWidgetView.tsx`)).not.toContain('octane-guide-tool');
+        expect(readStylesheet(`${widgets}room-promotes/views/RoomPromoteEditWidgetView.tsx`)).not.toContain('octane-guide-tool');
+        expect(readStylesheet(`${widgets}room-filter-words/RoomFilterWordsWidgetView.tsx`)).not.toContain('octane-guide-tool');
         expect(css).toMatch(/\.octane-room-promote-edit__label \{[^}]*font-size: 12px;[^}]*font-weight: 700/);
         expect(css).toMatch(/\.octane-room-filter-words \.octane-card-content-shell input \{[^}]*font-size: 12px;[^}]*font-weight: 700/);
     });
@@ -89,7 +87,7 @@ describe('room widget sweep A text (AIR)', () => {
             ['room-promotes/views/RoomPromoteEditWidgetView', 2],
             ['furniture/FurnitureRentableSpaceView', 3]
         ] as const) {
-            const source = read(`${widgets}${view}.tsx`);
+            const source = readStylesheet(`${widgets}${view}.tsx`);
 
             expect(source.match(/variant="secondary"/g)?.length ?? 0).toBeGreaterThanOrEqual(count);
             expect(source).not.toMatch(/variant=\{?["'](success|danger)/);
@@ -97,8 +95,10 @@ describe('room widget sweep A text (AIR)', () => {
     });
 
     it('keeps green where AIR has a style 5 button', () => {
-        expect(read(`${widgets}wired-label/WiredLabelSettingsView.tsx`)).toContain('variant="success" className="octane-wired-label-settings__ready"');
-        expect(read(`${widgets}pet-breeding/MonsterPlantBreedingView.tsx`)).toContain('variant="success"');
+        expect(readStylesheet(`${widgets}wired-label/WiredLabelSettingsView.tsx`)).toContain(
+            'variant="success" className="octane-wired-label-settings__ready"'
+        );
+        expect(readStylesheet(`${widgets}pet-breeding/MonsterPlantBreedingView.tsx`)).toContain('variant="success"');
         expect(css).not.toMatch(/\.habbo-btn-primary \{[^}]*border-image-source/);
     });
 });

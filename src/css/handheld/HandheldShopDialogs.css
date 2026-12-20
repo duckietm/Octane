@@ -10,7 +10,7 @@
 /* ================================================================ the card over the shop */
 
 /* The card's window is a full-screen layer of its own (so it is above the shop sheet): no frame colours of a sheet. */
-:root[data-handheld] .draggable-window[data-handheld-window='sheet'][data-handheld-fullscreen]:has(> .octane-handheld-shop-dialog) {
+:root[data-handheld] .draggable-window[data-handheld-window="sheet"][data-handheld-fullscreen]:has(> .octane-handheld-shop-dialog) {
     padding: 0;
     background: transparent;
 }
@@ -22,8 +22,8 @@
     box-sizing: border-box;
     align-items: center;
     justify-content: center;
-    padding: calc(var(--hh-space-4) + var(--octane-safe-top)) calc(var(--hh-space-4) + var(--octane-safe-right)) calc(var(--hh-space-4) + var(--octane-safe-bottom))
-        calc(var(--hh-space-4) + var(--octane-safe-left));
+    padding: calc(var(--hh-space-4) + var(--octane-safe-top)) calc(var(--hh-space-4) + var(--octane-safe-right))
+        calc(var(--hh-space-4) + var(--octane-safe-bottom)) calc(var(--hh-space-4) + var(--octane-safe-left));
     background: var(--hh-air-outline);
     color: var(--hh-air-text);
     font-family: var(--hh-font);
@@ -31,7 +31,7 @@
     line-height: 18px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop-dialog {
+:root[data-handheld="landscape"] .octane-handheld-shop-dialog {
     padding-top: calc(var(--hh-space-2) + var(--octane-safe-top));
     padding-bottom: calc(var(--hh-space-2) + var(--octane-safe-bottom));
 }
@@ -67,7 +67,7 @@
     transition: opacity var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop-dialog__card {
+:root[data-handheld="landscape"] .octane-handheld-shop-dialog__card {
     max-width: 600px;
 }
 
@@ -84,7 +84,7 @@
     box-shadow: var(--hh-edge);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop-dialog__head {
+:root[data-handheld="landscape"] .octane-handheld-shop-dialog__head {
     min-height: 44px;
     padding-top: var(--hh-space-1);
     padding-bottom: var(--hh-space-1);
@@ -162,7 +162,7 @@
 }
 
 /* On its side the picture stands at the left of the texts, so the card stays low. */
-:root[data-handheld='landscape'] .octane-handheld-shop-dialog__main.has-hero {
+:root[data-handheld="landscape"] .octane-handheld-shop-dialog__main.has-hero {
     flex-direction: row;
     align-items: flex-start;
     gap: var(--hh-space-4);
@@ -176,7 +176,7 @@
     justify-content: center;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop-dialog__hero {
+:root[data-handheld="landscape"] .octane-handheld-shop-dialog__hero {
     flex: 0 0 200px;
 }
 
@@ -202,7 +202,7 @@
     box-shadow: inset 0 0 0 1px var(--hh-air-box);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop-dialog__picture {
+:root[data-handheld="landscape"] .octane-handheld-shop-dialog__picture {
     width: 200px;
     height: 160px;
 }
@@ -352,7 +352,7 @@
     border-top: 1px solid var(--hh-air-box);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop-dialog__actions {
+:root[data-handheld="landscape"] .octane-handheld-shop-dialog__actions {
     padding: var(--hh-space-2) var(--hh-space-4) var(--hh-space-3);
 }
 
@@ -471,7 +471,7 @@
     background: var(--hh-air-panel);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop-sheet__bar {
+:root[data-handheld="landscape"] .octane-handheld-shop-sheet__bar {
     padding-bottom: var(--hh-space-2);
 }
 
@@ -622,12 +622,12 @@
 }
 
 /* On its side a sheet uses the width: two columns of cards (each sheet names its own). */
-:root[data-handheld='landscape'] .octane-handheld-shop-market .octane-handheld-shop-sheet__scroll,
-:root[data-handheld='landscape'] .octane-handheld-shop-gift .octane-handheld-shop-sheet__scroll,
-:root[data-handheld='landscape'] .octane-handheld-shop-vip .octane-handheld-shop-sheet__scroll,
-:root[data-handheld='landscape'] .octane-handheld-shop-offer .octane-handheld-shop-sheet__scroll,
-:root[data-handheld='landscape'] .octane-handheld-shop-special .octane-handheld-shop-sheet__scroll,
-:root[data-handheld='landscape'] .octane-handheld-shop-dragon .octane-handheld-shop-sheet__scroll {
+:root[data-handheld="landscape"] .octane-handheld-shop-market .octane-handheld-shop-sheet__scroll,
+:root[data-handheld="landscape"] .octane-handheld-shop-gift .octane-handheld-shop-sheet__scroll,
+:root[data-handheld="landscape"] .octane-handheld-shop-vip .octane-handheld-shop-sheet__scroll,
+:root[data-handheld="landscape"] .octane-handheld-shop-offer .octane-handheld-shop-sheet__scroll,
+:root[data-handheld="landscape"] .octane-handheld-shop-special .octane-handheld-shop-sheet__scroll,
+:root[data-handheld="landscape"] .octane-handheld-shop-dragon .octane-handheld-shop-sheet__scroll {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-content: start;
@@ -766,7 +766,7 @@
     flex: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop-gift__preview {
+:root[data-handheld="landscape"] .octane-handheld-shop-gift__preview {
     height: 96px;
 }
 
@@ -944,7 +944,7 @@
     image-rendering: var(--octane-pixel-art, pixelated);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop-offer__art {
+:root[data-handheld="landscape"] .octane-handheld-shop-offer__art {
     height: 240px;
 }
 
@@ -1110,16 +1110,16 @@
 }
 
 /* On its side the showcase stands at the left, the set's text and the plaque at the right. */
-:root[data-handheld='landscape'] .octane-handheld-shop-special .octane-handheld-shop-sheet__scroll {
+:root[data-handheld="landscape"] .octane-handheld-shop-special .octane-handheld-shop-sheet__scroll {
     grid-template-rows: auto 1fr;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop-special .octane-handheld-shop-special__show {
+:root[data-handheld="landscape"] .octane-handheld-shop-special .octane-handheld-shop-special__show {
     grid-row: 1 / span 2;
     grid-column: 1;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop-special :is(.octane-handheld-shop-special__intro, .octane-handheld-shop-special__plaque) {
+:root[data-handheld="landscape"] .octane-handheld-shop-special :is(.octane-handheld-shop-special__intro, .octane-handheld-shop-special__plaque) {
     grid-column: 2;
 }
 
@@ -1246,20 +1246,20 @@
     flex: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop-dragon__crate {
+:root[data-handheld="landscape"] .octane-handheld-shop-dragon__crate {
     height: 214px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop-dragon__package {
+:root[data-handheld="landscape"] .octane-handheld-shop-dragon__package {
     bottom: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop-dragon__pet {
+:root[data-handheld="landscape"] .octane-handheld-shop-dragon__pet {
     bottom: 114px;
 }
 
 /* On its side the story already asks for the choice: the hint makes room for the crates. */
-:root[data-handheld='landscape'] .octane-handheld-shop-dragon__pick > .octane-handheld-shop-sheet__label {
+:root[data-handheld="landscape"] .octane-handheld-shop-dragon__pick > .octane-handheld-shop-sheet__label {
     display: none;
 }
 

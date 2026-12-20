@@ -73,7 +73,7 @@
 
 /* The bottom of the picture runs into the colour under the list. */
 :root[data-handheld] .octane-handheld-hotel__scene::after {
-    content: '';
+    content: "";
     position: absolute;
     right: 0;
     bottom: 0;
@@ -136,13 +136,13 @@
 }
 
 /* On its side: the scene is the left of the screen, the full height. */
-:root[data-handheld='landscape'] .octane-handheld-hotel__scene {
+:root[data-handheld="landscape"] .octane-handheld-hotel__scene {
     right: calc(var(--octane-hotel-column) + var(--octane-safe-right, 0px));
     bottom: 0;
     height: auto;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-hotel__scene::after {
+:root[data-handheld="landscape"] .octane-handheld-hotel__scene::after {
     top: 0;
     left: auto;
     width: 48px;
@@ -151,7 +151,7 @@
 }
 
 /* The dock lies along the bottom left there: the player stands above it. */
-:root[data-handheld='landscape'] .octane-handheld-hotel__avatar {
+:root[data-handheld="landscape"] .octane-handheld-hotel__avatar {
     bottom: calc(var(--octane-handheld-toolbar) + var(--hh-space-2) + var(--octane-safe-bottom, 0px));
     left: calc(var(--hh-space-4) + var(--hh-space-2) + var(--octane-safe-left, 0px));
 }
@@ -187,7 +187,7 @@
     flex: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-hotel__feed {
+:root[data-handheld="landscape"] .octane-handheld-hotel__feed {
     bottom: calc(var(--hh-space-2) + var(--octane-safe-bottom, 0px));
     left: auto;
     width: calc(var(--octane-hotel-column) + var(--octane-safe-right, 0px));
@@ -217,9 +217,7 @@
     border: 1px solid var(--hh-air-green-border);
     border-radius: var(--hh-radius-pill);
     background: var(--hh-primary);
-    box-shadow:
-        var(--hh-edge),
-        var(--hh-shadow-primary);
+    box-shadow: var(--hh-edge), var(--hh-shadow-primary);
     color: var(--hh-on-primary);
     font-family: var(--hh-font-bold);
     font-size: var(--hh-size-l);
@@ -257,9 +255,7 @@
     border: 1px solid var(--hh-air-outline);
     border-radius: var(--hh-radius-pill);
     background: var(--hh-air-hud);
-    box-shadow:
-        var(--hh-edge),
-        var(--hh-shadow-float);
+    box-shadow: var(--hh-edge), var(--hh-shadow-float);
     color: var(--hh-on-dark);
     cursor: pointer;
     -webkit-backdrop-filter: var(--hh-blur);
@@ -303,9 +299,7 @@
     border-radius: var(--hh-radius-l);
     /* Solid glass: the art behind is busy, the text on the card must not fight it. */
     background: var(--hh-air-hud-solid);
-    box-shadow:
-        var(--hh-edge),
-        var(--hh-shadow-float);
+    box-shadow: var(--hh-edge), var(--hh-shadow-float);
     overflow-wrap: anywhere;
 }
 
@@ -399,9 +393,7 @@
     border: 1px solid var(--hh-air-green-border);
     border-radius: var(--hh-radius-pill);
     background: var(--hh-primary);
-    box-shadow:
-        var(--hh-edge),
-        var(--hh-shadow-primary);
+    box-shadow: var(--hh-edge), var(--hh-shadow-primary);
     color: var(--hh-on-primary);
     font-family: var(--hh-font-bold);
     font-size: var(--hh-size-l);
@@ -556,7 +548,7 @@
 }
 
 :root[data-handheld] .octane-handheld-hotel .hotelview-promo-article-disk::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 50%;
     left: 50%;
@@ -588,7 +580,7 @@
     object-fit: contain;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-hotel .hotelview-promo-article-image {
+:root[data-handheld="landscape"] .octane-handheld-hotel .hotelview-promo-article-image {
     max-height: 112px;
 }
 
@@ -819,9 +811,7 @@
     border: 1px solid var(--hh-air-outline);
     border-radius: var(--hh-radius-l);
     background: var(--hh-air-hud);
-    box-shadow:
-        var(--hh-edge),
-        var(--hh-shadow-float);
+    box-shadow: var(--hh-edge), var(--hh-shadow-float);
     -webkit-backdrop-filter: var(--hh-blur);
     backdrop-filter: var(--hh-blur);
     transition: background-color var(--hh-fast) var(--hh-ease);
@@ -904,7 +894,7 @@
     font-size: var(--hh-size-m);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-hotel-editor {
+:root[data-handheld="landscape"] .octane-handheld-hotel-editor {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -912,7 +902,9 @@
     display: none;
 }
 
-:root[data-handheld] .octane-handheld-hotel-editor > :is(.hotelview-editor-preview, .hotelview-editor-toggle, .hotelview-vote-rewards, .hotelview-reset-votes, .hotelview-editor-avatar-reset, footer) {
+:root[data-handheld]
+    .octane-handheld-hotel-editor
+    > :is(.hotelview-editor-preview, .hotelview-editor-toggle, .hotelview-vote-rewards, .hotelview-reset-votes, .hotelview-editor-avatar-reset, footer) {
     grid-column: 1 / -1;
 }
 
@@ -927,7 +919,7 @@
 }
 
 /* Fields: 44 px and 16 px text, so the phone does not zoom into them. */
-:root[data-handheld] .octane-handheld-hotel-editor :is(input:not([type='checkbox']), textarea, .octane-select-trigger, .octane-number-input) {
+:root[data-handheld] .octane-handheld-hotel-editor :is(input:not([type="checkbox"]), textarea, .octane-select-trigger, .octane-number-input) {
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
@@ -1004,7 +996,7 @@
     height: 160px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-hotel-editor .hotelview-editor-scene-preview {
+:root[data-handheld="landscape"] .octane-handheld-hotel-editor .hotelview-editor-scene-preview {
     height: 112px;
 }
 
@@ -1014,7 +1006,7 @@
     gap: var(--hh-space-3);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-hotel-editor .hotelview-vote-rewards {
+:root[data-handheld="landscape"] .octane-handheld-hotel-editor .hotelview-vote-rewards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -1096,7 +1088,7 @@
     flex: 1 1 0;
 }
 
-:root[data-handheld] .octane-handheld-hotel-editor > footer button[type='submit'] {
+:root[data-handheld] .octane-handheld-hotel-editor > footer button[type="submit"] {
     border-color: var(--hh-air-green-border);
     background: var(--hh-primary);
     box-shadow: var(--hh-shadow-primary);

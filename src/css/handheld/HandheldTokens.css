@@ -123,7 +123,7 @@
 }
 
 /* The frosted glass, opt-in (ui.handheld.glass.blur). */
-:root[data-handheld][data-handheld-glass='blur'] {
+:root[data-handheld][data-handheld-glass="blur"] {
     --hh-blur: blur(12px) saturate(1.2);
 }
 

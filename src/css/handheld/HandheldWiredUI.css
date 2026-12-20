@@ -90,11 +90,15 @@
     box-shadow: var(--hh-shadow-float);
     color: var(--hh-on-dark);
     backdrop-filter: var(--hh-blur);
-    transition: opacity var(--hh-fast) var(--hh-ease), box-shadow var(--hh-fast) var(--hh-ease);
+    transition:
+        opacity var(--hh-fast) var(--hh-ease),
+        box-shadow var(--hh-fast) var(--hh-ease);
 }
 
 :root[data-handheld] .octane-handheld-wired-ui-pad.is-captured {
-    box-shadow: var(--hh-shadow-float), 0 0 0 2px var(--hh-air-select);
+    box-shadow:
+        var(--hh-shadow-float),
+        0 0 0 2px var(--hh-air-select);
 }
 
 :root[data-handheld] .octane-handheld-wired-ui-pad__head {
@@ -132,7 +136,7 @@
     transition: background var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld] .octane-handheld-wired-ui-pad__toggle[aria-pressed='true'] {
+:root[data-handheld] .octane-handheld-wired-ui-pad__toggle[aria-pressed="true"] {
     background: var(--hh-air-select);
     color: var(--hh-air-text);
 }
@@ -170,7 +174,9 @@
     color: var(--hh-on-dark);
     font-family: var(--hh-font-bold);
     font-size: var(--hh-size-m);
-    transition: background var(--hh-fast) var(--hh-ease), transform var(--hh-fast) var(--hh-ease);
+    transition:
+        background var(--hh-fast) var(--hh-ease),
+        transform var(--hh-fast) var(--hh-ease);
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -231,7 +237,9 @@
     font-size: var(--hh-size-m);
     text-align: left;
     overflow-wrap: anywhere;
-    transition: background var(--hh-fast) var(--hh-ease), transform var(--hh-fast) var(--hh-ease);
+    transition:
+        background var(--hh-fast) var(--hh-ease),
+        transform var(--hh-fast) var(--hh-ease);
     -webkit-tap-highlight-color: transparent;
 }
 

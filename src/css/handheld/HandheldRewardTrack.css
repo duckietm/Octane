@@ -70,7 +70,7 @@
 }
 
 /* On its side: two columns that scroll on their own. */
-:root[data-handheld='landscape'] .octane-handheld-rt__layout {
+:root[data-handheld="landscape"] .octane-handheld-rt__layout {
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
     grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
@@ -81,27 +81,27 @@
     border-radius: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rt__layout[data-tab='tasks'] {
+:root[data-handheld="landscape"] .octane-handheld-rt__layout[data-tab="tasks"] {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rt__side {
+:root[data-handheld="landscape"] .octane-handheld-rt__side {
     grid-area: 1 / 1;
     overflow-y: auto;
     overscroll-behavior: contain;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rt__layout[data-tab='tasks'] .octane-handheld-rt__side {
+:root[data-handheld="landscape"] .octane-handheld-rt__layout[data-tab="tasks"] .octane-handheld-rt__side {
     display: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rt__main {
+:root[data-handheld="landscape"] .octane-handheld-rt__main {
     grid-area: 1 / 2 / span 2;
     overflow-y: auto;
     overscroll-behavior: contain;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rt__main.is-tasks {
+:root[data-handheld="landscape"] .octane-handheld-rt__main.is-tasks {
     grid-area: 1 / 1 / span 2;
 }
 
@@ -157,7 +157,7 @@
     background: var(--hh-air-cream);
 }
 
-:root[data-handheld] .octane-handheld-rt__track[data-active='true'] {
+:root[data-handheld] .octane-handheld-rt__track[data-active="true"] {
     border-color: var(--rt-dark, var(--hh-air-track-blue));
     background: var(--rt-dark, var(--hh-air-track-blue));
     box-shadow: var(--hh-shadow-card);
@@ -394,8 +394,8 @@
     column-gap: var(--hh-space-2);
 }
 
-:root[data-handheld] .octane-handheld-rt__main[data-premium='true'] .octane-handheld-rt__lanes,
-:root[data-handheld] .octane-handheld-rt__main[data-premium='true'] .octane-handheld-rt__stop {
+:root[data-handheld] .octane-handheld-rt__main[data-premium="true"] .octane-handheld-rt__lanes,
+:root[data-handheld] .octane-handheld-rt__main[data-premium="true"] .octane-handheld-rt__stop {
     grid-template-columns: 62px minmax(0, 1fr) minmax(0, 1fr);
 }
 
@@ -409,7 +409,7 @@
     background: var(--hh-air-cream);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rt__lanes {
+:root[data-handheld="landscape"] .octane-handheld-rt__lanes {
     top: 0;
     margin: 0;
     padding: 0 0 6px;
@@ -577,13 +577,13 @@
     flex: none;
 }
 
-:root[data-handheld] .octane-handheld-rt__stop[data-reached='true'] .octane-handheld-rt__threshold {
+:root[data-handheld] .octane-handheld-rt__stop[data-reached="true"] .octane-handheld-rt__threshold {
     border-color: var(--hh-air-green-border);
     background: var(--hh-air-count-green);
     color: var(--hh-on-dark);
 }
 
-:root[data-handheld] .octane-handheld-rt__stop[data-current='true'] .octane-handheld-rt__threshold {
+:root[data-handheld] .octane-handheld-rt__stop[data-current="true"] .octane-handheld-rt__threshold {
     box-shadow:
         0 0 0 2px var(--hh-air-white),
         0 0 0 4px var(--hh-air-select);
@@ -625,7 +625,7 @@
     transition: background-color var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld] .octane-handheld-rt__prize[data-premium='true'] {
+:root[data-handheld] .octane-handheld-rt__prize[data-premium="true"] {
     background: var(--hh-air-track-premium);
 }
 
@@ -716,14 +716,14 @@
 }
 
 /* Ready to claim: a green edge and the green "Claim" pill. */
-:root[data-handheld] .octane-handheld-rt__prize[data-state='claimable'] {
+:root[data-handheld] .octane-handheld-rt__prize[data-state="claimable"] {
     border-color: var(--hh-air-green-mid);
     box-shadow:
         0 0 0 1px var(--hh-air-green-mid),
         var(--hh-shadow-card);
 }
 
-:root[data-handheld] .octane-handheld-rt__prize[data-state='claimable'] .octane-handheld-rt__prize-state span {
+:root[data-handheld] .octane-handheld-rt__prize[data-state="claimable"] .octane-handheld-rt__prize-state span {
     flex: 0 1 auto;
     padding: 6px 10px;
     border-radius: var(--hh-radius-pill);
@@ -735,29 +735,29 @@
 }
 
 /* Claimed: flat, with the green check. */
-:root[data-handheld] .octane-handheld-rt__prize[data-state='claimed'] {
+:root[data-handheld] .octane-handheld-rt__prize[data-state="claimed"] {
     box-shadow: none;
 }
 
-:root[data-handheld] .octane-handheld-rt__prize[data-state='claimed'] .octane-handheld-rt__prize-state {
+:root[data-handheld] .octane-handheld-rt__prize[data-state="claimed"] .octane-handheld-rt__prize-state {
     color: var(--hh-air-green-deep);
 }
 
 /* Not enough points yet: flat and faded. */
-:root[data-handheld] .octane-handheld-rt__prize[data-state='not_enough_points'] {
+:root[data-handheld] .octane-handheld-rt__prize[data-state="not_enough_points"] {
     box-shadow: none;
 }
 
-:root[data-handheld] .octane-handheld-rt__prize[data-state='not_enough_points'] .octane-handheld-rt__plate {
+:root[data-handheld] .octane-handheld-rt__prize[data-state="not_enough_points"] .octane-handheld-rt__plate {
     opacity: 0.55;
 }
 
 /* Behind the pass: the lock, in the premium colour. */
-:root[data-handheld] .octane-handheld-rt__prize[data-state='premium_locked'] {
+:root[data-handheld] .octane-handheld-rt__prize[data-state="premium_locked"] {
     border-color: var(--hh-air-premium);
 }
 
-:root[data-handheld] .octane-handheld-rt__prize[data-state='premium_locked'] .octane-handheld-rt__prize-state {
+:root[data-handheld] .octane-handheld-rt__prize[data-state="premium_locked"] .octane-handheld-rt__prize-state {
     color: var(--hh-air-premium);
 }
 
@@ -838,7 +838,7 @@
     background: var(--hh-air-cream);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rt__actions {
+:root[data-handheld="landscape"] .octane-handheld-rt__actions {
     position: static;
     grid-area: 2 / 1;
     margin: 0;
@@ -861,7 +861,7 @@
     background: var(--hh-air-cream);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rt__tasks-head {
+:root[data-handheld="landscape"] .octane-handheld-rt__tasks-head {
     top: 0;
     margin: 0;
     padding: 0 0 var(--hh-space-2);
@@ -912,7 +912,7 @@
     background: var(--hh-air-cream);
 }
 
-:root[data-handheld] .octane-handheld-rt__filter[data-active='true'] {
+:root[data-handheld] .octane-handheld-rt__filter[data-active="true"] {
     border-color: var(--hh-air-blue-header);
     background: var(--hh-air-blue-header);
     box-shadow: var(--hh-shadow-card);
@@ -982,7 +982,7 @@
 }
 
 /* On its side the details stand beside the list, so the list shows which task they belong to. */
-:root[data-handheld='landscape'] .octane-handheld-rt__task[data-selected='true'] {
+:root[data-handheld="landscape"] .octane-handheld-rt__task[data-selected="true"] {
     border-color: var(--hh-air-select);
     background: var(--hh-air-track-light);
 }
@@ -1069,7 +1069,7 @@
 }
 
 /* Nothing opens on its side: the details are already there. */
-:root[data-handheld='landscape'] .octane-handheld-rt__task > .octane-handheld-rt__chevron {
+:root[data-handheld="landscape"] .octane-handheld-rt__task > .octane-handheld-rt__chevron {
     display: none;
 }
 
@@ -1091,7 +1091,7 @@
 }
 
 /* On its side: the right column. */
-:root[data-handheld='landscape'] .octane-handheld-rt__detail {
+:root[data-handheld="landscape"] .octane-handheld-rt__detail {
     position: static;
     grid-area: 1 / 2 / span 2;
     padding: 0;
@@ -1105,7 +1105,7 @@
     gap: var(--hh-space-2);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rt__detail-bar {
+:root[data-handheld="landscape"] .octane-handheld-rt__detail-bar {
     display: none;
 }
 
@@ -1185,7 +1185,7 @@
     border-radius: var(--hh-radius-s);
 }
 
-:root[data-handheld] .octane-handheld-rt__level[data-active='true'] {
+:root[data-handheld] .octane-handheld-rt__level[data-active="true"] {
     background: var(--rt-light, var(--hh-air-track-light));
 }
 
@@ -1269,7 +1269,7 @@
     background: var(--hh-air-outline);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rt__scrim {
+:root[data-handheld="landscape"] .octane-handheld-rt__scrim {
     align-items: center;
 }
 
@@ -1390,11 +1390,11 @@
 }
 
 /* On its side the card is wide and low: what the pass gives stands beside what it is and costs. */
-:root[data-handheld='landscape'] .octane-handheld-rt__scrim {
+:root[data-handheld="landscape"] .octane-handheld-rt__scrim {
     padding: var(--hh-space-2);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rt__confirm {
+:root[data-handheld="landscape"] .octane-handheld-rt__confirm {
     display: grid;
     grid-template-areas:
         "head benefits"
@@ -1406,23 +1406,23 @@
     max-width: 640px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rt__confirm-head {
+:root[data-handheld="landscape"] .octane-handheld-rt__confirm-head {
     grid-area: head;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rt__confirm-desc {
+:root[data-handheld="landscape"] .octane-handheld-rt__confirm-desc {
     grid-area: desc;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rt__benefits {
+:root[data-handheld="landscape"] .octane-handheld-rt__benefits {
     grid-area: benefits;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rt__cost {
+:root[data-handheld="landscape"] .octane-handheld-rt__cost {
     grid-area: cost;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-rt__confirm-buttons {
+:root[data-handheld="landscape"] .octane-handheld-rt__confirm-buttons {
     position: static;
     grid-area: buttons;
     margin: 0;
@@ -1453,12 +1453,12 @@
 }
 
 /* Upright the track list stands above the open track instead of beside it, and the form fields go two abreast. */
-:root[data-handheld='portrait'] .octane-handheld-rt__admin .octane-reward-track-admin-body {
+:root[data-handheld="portrait"] .octane-handheld-rt__admin .octane-reward-track-admin-body {
     grid-template-columns: minmax(0, 1fr);
 }
 
-:root[data-handheld='portrait'] .octane-handheld-rt__admin .octane-reward-track-admin-grid,
-:root[data-handheld='portrait'] .octane-reward-track-admin-modal .octane-reward-track-admin-grid {
+:root[data-handheld="portrait"] .octane-handheld-rt__admin .octane-reward-track-admin-grid,
+:root[data-handheld="portrait"] .octane-reward-track-admin-modal .octane-reward-track-admin-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 

@@ -105,7 +105,7 @@
 }
 
 .octane-group-native__box::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     border: solid transparent;
@@ -114,48 +114,48 @@
 
 .octane-group-native__box.is-white::before {
     border-width: 6px;
-    border-image: url('../../assets/images/habbo-skin/slices/border-white.png') 6 fill / 6px stretch;
+    border-image: url("../../assets/images/habbo-skin/slices/border-white.png") 6 fill / 6px stretch;
 }
 
 .octane-group-native__box.is-outline::before {
     border-width: 5px;
-    border-image: url('../../assets/images/habbo-skin/slices/border-5.png') 5 fill / 5px stretch;
+    border-image: url("../../assets/images/habbo-skin/slices/border-5.png") 5 fill / 5px stretch;
 }
 
 .octane-group-native__box.is-yellow::before {
     border-width: 6px;
-    border-image: url('../../assets/images/groups/native/border-white-ffc300.png') 6 fill / 6px stretch;
+    border-image: url("../../assets/images/groups/native/border-white-ffc300.png") 6 fill / 6px stretch;
 }
 
 .octane-group-native__box.is-red::before {
     border-width: 6px;
-    border-image: url('../../assets/images/groups/native/border-white-cc0000.png') 6 fill / 6px stretch;
+    border-image: url("../../assets/images/groups/native/border-white-cc0000.png") 6 fill / 6px stretch;
 }
 
 .octane-group-native__box.is-cc::before {
     border-width: 6px;
-    border-image: url('../../assets/images/groups/native/border-white-cccccc.png') 6 fill / 6px stretch;
+    border-image: url("../../assets/images/groups/native/border-white-cccccc.png") 6 fill / 6px stretch;
 }
 
 .octane-group-native__box.is-gray::before {
     border-width: 6px;
-    border-image: url('../../assets/images/groups/native/border-white-aaaaaa.png') 6 fill / 6px stretch;
+    border-image: url("../../assets/images/groups/native/border-white-aaaaaa.png") 6 fill / 6px stretch;
 }
 
 /* border style 3 (border_slot) is a white nine-slice; the group layouts tint it per element. */
 .octane-group-native__box.is-slot::before {
     border-width: 3px;
-    border-image: url('../../assets/images/groups/native/border-slot.png') 3 fill / 3px stretch;
+    border-image: url("../../assets/images/groups/native/border-slot.png") 3 fill / 3px stretch;
 }
 
 .octane-group-native__box.is-tan::before {
     border-width: 3px;
-    border-image: url('../../assets/images/groups/native/border-slot-e9e9e1.png') 3 fill / 3px stretch;
+    border-image: url("../../assets/images/groups/native/border-slot-e9e9e1.png") 3 fill / 3px stretch;
 }
 
 .octane-group-native__box.is-dark::before {
     border-width: 3px;
-    border-image: url('../../assets/images/groups/native/border-slot-bebba5.png') 3 fill / 3px stretch;
+    border-image: url("../../assets/images/groups/native/border-slot-bebba5.png") 3 fill / 3px stretch;
 }
 
 .octane-group-native__footer {
@@ -210,7 +210,6 @@
     cursor: default;
 }
 
-
 /* input TextField: 1px black border on white; the glyphs come from the overlay while the input only owns focus, caret and selection. */
 .octane-group-native__field {
     position: absolute;
@@ -248,7 +247,9 @@
     box-shadow: none !important;
     color: #000 !important;
     caret-color: #000;
-    font: 400 13px/16px Ubuntu, sans-serif;
+    font:
+        400 13px / 16px Ubuntu,
+        sans-serif;
     outline: 0 !important;
     resize: none;
     overflow: hidden;
@@ -342,8 +343,8 @@ textarea.octane-group-native__input {
 
 .octane-group-native__color-fill {
     background-color: var(--group-color);
-    -webkit-mask: url('../../assets/images/groups/native/color_chooser_fg.png') 0 0 / 15px 15px no-repeat;
-    mask: url('../../assets/images/groups/native/color_chooser_fg.png') 0 0 / 15px 15px no-repeat;
+    -webkit-mask: url("../../assets/images/groups/native/color_chooser_fg.png") 0 0 / 15px 15px no-repeat;
+    mask: url("../../assets/images/groups/native/color_chooser_fg.png") 0 0 / 15px 15px no-repeat;
 }
 
 .octane-group-native__part-grid {
@@ -404,8 +405,8 @@ textarea.octane-group-native__input {
 
 .octane-group-native__swatch-fill {
     background-color: var(--group-color);
-    -webkit-mask: url('../../assets/images/groups/native/group_guild_color_top.png') 0 0 / 36px 30px no-repeat;
-    mask: url('../../assets/images/groups/native/group_guild_color_top.png') 0 0 / 36px 30px no-repeat;
+    -webkit-mask: url("../../assets/images/groups/native/group_guild_color_top.png") 0 0 / 36px 30px no-repeat;
+    mask: url("../../assets/images/groups/native/group_guild_color_top.png") 0 0 / 36px 30px no-repeat;
 }
 
 .octane-group-native__color-grid {
@@ -511,32 +512,32 @@ textarea.octane-group-native__input {
 
 /* Native scrollbar (style 0): 17px track, 16px arrow buttons and a thumb of top, body, bottom and a centred grip. */
 .octane-group-native__part-scroll > .octane-classic-scrollbar .octane-classic-scrollbar-button.is-up {
-    background-image: url('../../assets/images/habbo-skin/slices/scroll-up.png');
+    background-image: url("../../assets/images/habbo-skin/slices/scroll-up.png");
 }
 
 .octane-group-native__part-scroll > .octane-classic-scrollbar .octane-classic-scrollbar-button.is-up:active {
-    background-image: url('../../assets/images/habbo-skin/slices/scroll-up-pressed.png');
+    background-image: url("../../assets/images/habbo-skin/slices/scroll-up-pressed.png");
 }
 
 .octane-group-native__part-scroll > .octane-classic-scrollbar .octane-classic-scrollbar-button.is-down {
-    background-image: url('../../assets/images/habbo-skin/slices/scroll-down.png');
+    background-image: url("../../assets/images/habbo-skin/slices/scroll-down.png");
 }
 
 .octane-group-native__part-scroll > .octane-classic-scrollbar .octane-classic-scrollbar-button.is-down:active {
-    background-image: url('../../assets/images/habbo-skin/slices/scroll-down-pressed.png');
+    background-image: url("../../assets/images/habbo-skin/slices/scroll-down-pressed.png");
 }
 
 .octane-group-native__part-scroll > .octane-classic-scrollbar .octane-classic-scrollbar-track {
-    background-image: url('../../assets/images/habbo-skin/slices/scroll-track-v.png');
+    background-image: url("../../assets/images/habbo-skin/slices/scroll-track-v.png");
 }
 
 .octane-group-native__part-scroll > .octane-classic-scrollbar .octane-classic-scrollbar-thumb {
     min-height: 0;
     background:
-        url('../../assets/images/groups/native/scroll-thumb-grip.png') center no-repeat,
-        url('../../assets/images/groups/native/scroll-thumb-top.png') top no-repeat,
-        url('../../assets/images/groups/native/scroll-thumb-bottom.png') bottom no-repeat,
-        url('../../assets/images/groups/native/scroll-thumb-body.png') repeat-y;
+        url("../../assets/images/groups/native/scroll-thumb-grip.png") center no-repeat,
+        url("../../assets/images/groups/native/scroll-thumb-top.png") top no-repeat,
+        url("../../assets/images/groups/native/scroll-thumb-bottom.png") bottom no-repeat,
+        url("../../assets/images/groups/native/scroll-thumb-body.png") repeat-y;
 }
 
 .octane-group-native__part-scroll > .octane-classic-scrollbar .octane-classic-scrollbar-thumb::before,
@@ -546,10 +547,10 @@ textarea.octane-group-native__input {
 
 .octane-group-native__part-scroll > .octane-classic-scrollbar .octane-classic-scrollbar-thumb:active {
     background:
-        url('../../assets/images/groups/native/scroll-thumb-grip-pressed.png') center no-repeat,
-        url('../../assets/images/groups/native/scroll-thumb-top-pressed.png') top no-repeat,
-        url('../../assets/images/groups/native/scroll-thumb-bottom-pressed.png') bottom no-repeat,
-        url('../../assets/images/groups/native/scroll-thumb-body-pressed.png') repeat-y;
+        url("../../assets/images/groups/native/scroll-thumb-grip-pressed.png") center no-repeat,
+        url("../../assets/images/groups/native/scroll-thumb-top-pressed.png") top no-repeat,
+        url("../../assets/images/groups/native/scroll-thumb-bottom-pressed.png") bottom no-repeat,
+        url("../../assets/images/groups/native/scroll-thumb-body-pressed.png") repeat-y;
 }
 
 .octane-group-native__text.is-title {
@@ -588,22 +589,22 @@ textarea.octane-group-native__input {
 }
 
 .octane-group-native__tab::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     border: solid transparent;
     border-width: 5px 5px 16px;
-    border-image: url('../../assets/images/groups/native/tab-default.png') 5 5 16 5 fill / 5px 5px 16px 5px stretch;
+    border-image: url("../../assets/images/groups/native/tab-default.png") 5 5 16 5 fill / 5px 5px 16px 5px stretch;
     image-rendering: pixelated;
     pointer-events: none;
 }
 
 .octane-group-native__tab:hover::before {
-    border-image-source: url('../../assets/images/groups/native/tab-hover.png');
+    border-image-source: url("../../assets/images/groups/native/tab-hover.png");
 }
 
 .octane-group-native__tab.is-selected::before {
-    border-image-source: url('../../assets/images/groups/native/tab-selected.png');
+    border-image-source: url("../../assets/images/groups/native/tab-selected.png");
 }
 
 .octane-group-native__tab > .octane-group-native__text {
@@ -624,21 +625,21 @@ textarea.octane-group-native__input {
 .octane-group-native__check.is-radio {
     width: 16px;
     height: 16px;
-    background-image: url('../../assets/images/groups/native/radio-default.png');
+    background-image: url("../../assets/images/groups/native/radio-default.png");
 }
 
 .octane-group-native__check.is-radio.is-checked {
-    background-image: url('../../assets/images/groups/native/radio-checked.png');
+    background-image: url("../../assets/images/groups/native/radio-checked.png");
 }
 
 .octane-group-native__check.is-checkbox {
     width: 15px;
     height: 15px;
-    background-image: url('../../assets/images/groups/native/checkbox-default.png');
+    background-image: url("../../assets/images/groups/native/checkbox-default.png");
 }
 
 .octane-group-native__check.is-checkbox.is-checked {
-    background-image: url('../../assets/images/groups/native/checkbox-checked.png');
+    background-image: url("../../assets/images/groups/native/checkbox-checked.png");
 }
 
 .octane-group-native__type-icon {
@@ -868,7 +869,7 @@ textarea.octane-group-native__input {
     margin: 0;
     padding: 0;
     border: 3px solid transparent;
-    border-image: url('../../assets/images/habbo-skin/slices/dropmenu-default.png') 3 fill / 3px stretch;
+    border-image: url("../../assets/images/habbo-skin/slices/dropmenu-default.png") 3 fill / 3px stretch;
     background: transparent;
     cursor: pointer;
     image-rendering: pixelated;
@@ -909,7 +910,7 @@ textarea.octane-group-native__input {
     padding: 0;
     overflow-y: auto;
     border: 6px solid transparent;
-    border-image: url('../../assets/images/habbo-skin/slices/dropmenu-3.png') 6 fill / 6px stretch;
+    border-image: url("../../assets/images/habbo-skin/slices/dropmenu-3.png") 6 fill / 6px stretch;
     image-rendering: pixelated;
 }
 

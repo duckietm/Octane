@@ -16,7 +16,7 @@
     max-width: 389px !important;
 }
 
-:root[data-handheld] .draggable-window[data-handheld-window='scaled']:has(> .octane-achievements-air) {
+:root[data-handheld] .draggable-window[data-handheld-window="scaled"]:has(> .octane-achievements-air) {
     width: max-content !important;
     min-width: 0 !important;
     max-width: none !important;

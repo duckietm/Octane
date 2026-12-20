@@ -1,8 +1,7 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { readStylesheet } from '../../test-utils/readStylesheet';
 
-const css = readFileSync(join(process.cwd(), 'src/css/mod-tools/NativeLayout.css'), 'utf8');
+const css = readStylesheet('src/css/mod-tools/NativeLayout.css');
 
 describe('mod tools text (start_panel additions)', () => {
     it('sets the find-user row in the regular Ubuntu, not the condensed `Ubuntu` face', () => {

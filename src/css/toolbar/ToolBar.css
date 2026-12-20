@@ -1,5 +1,10 @@
 .tb-frame {
-    transition: bottom 140ms ease-out, background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease, border-radius 220ms ease;
+    transition:
+        bottom 140ms ease-out,
+        background-color 220ms ease,
+        border-color 220ms ease,
+        box-shadow 220ms ease,
+        border-radius 220ms ease;
 }
 
 .octane-toolbar-hobba {
@@ -18,7 +23,7 @@
 
 .octane-toolbar-mobile-hobba {
     min-height: 44px;
-    border: 1px solid rgba(0, 0, 0, 0.50);
+    border: 1px solid rgba(0, 0, 0, 0.5);
     border-radius: 7px;
     background: rgba(46, 45, 44, 0.76);
     box-shadow:
@@ -114,30 +119,127 @@
     padding: 0 4px;
 }
 
-.tb-slot-fit .icon-soundboard { margin: 0 -4px 0 -3px; }
-.tb-slot-fit .icon-modtools { margin: 0 -1px; }
-.tb-slot-fit .icon-buildheight { margin: 0 -6px; }
-.tb-slot-fit .icon-housekeeping { margin: 0 -3px 0 -5px; }
+.tb-slot-fit .icon-soundboard {
+    margin: 0 -4px 0 -3px;
+}
+.tb-slot-fit .icon-modtools {
+    margin: 0 -1px;
+}
+.tb-slot-fit .icon-buildheight {
+    margin: 0 -6px;
+}
+.tb-slot-fit .icon-housekeeping {
+    margin: 0 -3px 0 -5px;
+}
 
 .tb-slot-messenger {
     width: 31px;
     margin-left: -6px;
 }
 
-.tb-nav-clip .tb-slot .icon-habbo { position: absolute; left: 8px; top: 5px; width: 28px; height: 28px; }
-.tb-nav-clip .tb-slot .icon-house { position: absolute; left: 6px; top: 5px; width: 32px; height: 30px; }
-.tb-nav-clip .tb-slot .icon-rooms { position: absolute; left: 0; top: 5px; width: 44px; height: 30px; }
-.tb-nav-clip .tb-slot .icon-progression { position: absolute; left: 0; top: 0; width: 44px; height: 37px; background-position: 6px 1px; }
-.tb-nav-clip .tb-slot .icon-game { position: absolute; left: 6px; top: 0; width: 33px; height: 43px; background-position: 4px 3px; }
-.tb-nav-clip .tb-slot .icon-stories { position: absolute; left: 5px; top: 1px; width: 35px; height: 37px; background-position: 0 -1px; }
-.tb-nav-clip .tb-slot .icon-catalog { position: absolute; left: 4px; top: 1px; width: 37px; height: 37px; }
-.tb-nav-clip .tb-slot .icon-buildersclub { position: absolute; left: 5px; top: 1px; width: 35px; height: 37px; background-position: 1px 2px; }
-.tb-nav-clip .tb-slot .icon-inventory { position: absolute; left: 0; top: 0; width: 44px; height: 41px; }
-.tb-nav-clip .tb-slot .icon-wired-tools { position: absolute; left: 3px; top: 0; width: 38px; height: 45px; background-position: -1px 2px; }
-.tb-nav-clip .tb-slot .icon-camera { position: absolute; left: 3px; top: 0; width: 38px; height: 45px; }
-.tb-nav-clip .tb-slot .icon-friendall { position: absolute; left: 0; top: 4px; width: 32px; height: 33px; }
-.tb-nav-clip .tb-slot .icon-friendsearch { position: absolute; left: 0; top: 4px; width: 29px; height: 33px; }
-.tb-nav-clip .tb-slot .icon-message { position: absolute; left: 0; top: 4px; width: 26px; height: 32px; }
+.tb-nav-clip .tb-slot .icon-habbo {
+    position: absolute;
+    left: 8px;
+    top: 5px;
+    width: 28px;
+    height: 28px;
+}
+.tb-nav-clip .tb-slot .icon-house {
+    position: absolute;
+    left: 6px;
+    top: 5px;
+    width: 32px;
+    height: 30px;
+}
+.tb-nav-clip .tb-slot .icon-rooms {
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 44px;
+    height: 30px;
+}
+.tb-nav-clip .tb-slot .icon-progression {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 44px;
+    height: 37px;
+    background-position: 6px 1px;
+}
+.tb-nav-clip .tb-slot .icon-game {
+    position: absolute;
+    left: 6px;
+    top: 0;
+    width: 33px;
+    height: 43px;
+    background-position: 4px 3px;
+}
+.tb-nav-clip .tb-slot .icon-stories {
+    position: absolute;
+    left: 5px;
+    top: 1px;
+    width: 35px;
+    height: 37px;
+    background-position: 0 -1px;
+}
+.tb-nav-clip .tb-slot .icon-catalog {
+    position: absolute;
+    left: 4px;
+    top: 1px;
+    width: 37px;
+    height: 37px;
+}
+.tb-nav-clip .tb-slot .icon-buildersclub {
+    position: absolute;
+    left: 5px;
+    top: 1px;
+    width: 35px;
+    height: 37px;
+    background-position: 1px 2px;
+}
+.tb-nav-clip .tb-slot .icon-inventory {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 44px;
+    height: 41px;
+}
+.tb-nav-clip .tb-slot .icon-wired-tools {
+    position: absolute;
+    left: 3px;
+    top: 0;
+    width: 38px;
+    height: 45px;
+    background-position: -1px 2px;
+}
+.tb-nav-clip .tb-slot .icon-camera {
+    position: absolute;
+    left: 3px;
+    top: 0;
+    width: 38px;
+    height: 45px;
+}
+.tb-nav-clip .tb-slot .icon-friendall {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 32px;
+    height: 33px;
+}
+.tb-nav-clip .tb-slot .icon-friendsearch {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 29px;
+    height: 33px;
+}
+.tb-nav-clip .tb-slot .icon-message {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 26px;
+    height: 32px;
+}
 
 .tb-memenu-bg,
 .tb-memenu-circle {
@@ -220,12 +322,14 @@
     justify-content: center;
     cursor: pointer;
     border-radius: 9px;
-    background: rgba(18, 16, 14, 0.80);
+    background: rgba(18, 16, 14, 0.8);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
-    transition: background 0.15s, border-color 0.15s;
+    transition:
+        background 0.15s,
+        border-color 0.15s;
 
     &:hover {
         background: rgba(30, 26, 20, 0.88);
@@ -288,7 +392,9 @@
 .tbme-icon {
     opacity: 0.72;
     cursor: pointer;
-    transition: opacity 0.15s ease, transform 0.15s ease;
+    transition:
+        opacity 0.15s ease,
+        transform 0.15s ease;
 
     &:hover {
         opacity: 1;
@@ -431,7 +537,7 @@
     left: 0;
     width: 100%;
     height: 10px;
-    content: '';
+    content: "";
 }
 
 .octane-toolbar-navigator-hover__item {

@@ -10,12 +10,12 @@
 }
 
 .octane-inventory-window .octane-inventory-filter-bar::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
     border: 3px solid transparent;
-    border-image: url('@/assets/images/habbo-skin/slices/inventory-filter-bar-background.png') 3 fill / 3px stretch;
+    border-image: url("@/assets/images/habbo-skin/slices/inventory-filter-bar-background.png") 3 fill / 3px stretch;
 }
 
 .octane-inventory-window .octane-inventory-filter-search {
@@ -29,7 +29,7 @@
 }
 
 .octane-inventory-window .octane-inventory-filter-search::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     border: 6px solid transparent;
@@ -64,7 +64,7 @@
     width: 20px;
     height: 20px;
     padding: 0;
-    background: url('@/assets/images/habbo-skin/slices/inventory-search-clear.png') center no-repeat;
+    background: url("@/assets/images/habbo-skin/slices/inventory-search-clear.png") center no-repeat;
     image-rendering: var(--octane-pixel-art, pixelated);
 }
 
@@ -91,11 +91,11 @@
 }
 
 .octane-inventory-window .octane-inventory-filter-choice::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     border: 3px solid transparent;
-    border-image: url('@/assets/images/habbo-skin/slices/inventory-filter-dropdown-frame.png') 3 fill / 3px stretch;
+    border-image: url("@/assets/images/habbo-skin/slices/inventory-filter-dropdown-frame.png") 3 fill / 3px stretch;
     pointer-events: none;
 }
 
@@ -106,7 +106,7 @@
     height: 21px;
     border: 0 !important;
     padding: 4px 21px 3px 10px;
-    background: url('@/assets/images/habbo-skin/slices/inventory-filter-dropdown-arrow.png') right 5px top 2px / 16px 16px no-repeat transparent !important;
+    background: url("@/assets/images/habbo-skin/slices/inventory-filter-dropdown-arrow.png") right 5px top 2px / 16px 16px no-repeat transparent !important;
     line-height: 14px;
     image-rendering: var(--octane-pixel-art, pixelated);
 }
@@ -147,12 +147,12 @@
 }
 
 .octane-inventory-filter-menu::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
     border: 3px solid transparent;
-    border-image: url('@/assets/images/habbo-skin/slices/inventory-filter-dropdown-frame.png') 3 fill / 3px stretch;
+    border-image: url("@/assets/images/habbo-skin/slices/inventory-filter-dropdown-frame.png") 3 fill / 3px stretch;
     pointer-events: none;
 }
 
@@ -164,7 +164,7 @@
     cursor: pointer;
 }
 
-.octane-inventory-filter-option[aria-selected='true'] {
+.octane-inventory-filter-option[aria-selected="true"] {
     background: #f2f2f2;
 }
 

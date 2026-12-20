@@ -29,7 +29,7 @@
 }
 
 /* On its side the sheet leaves the right part of the room in view. */
-:root[data-handheld='landscape'] .octane-handheld-chat-history {
+:root[data-handheld="landscape"] .octane-handheld-chat-history {
     right: auto;
     width: min(720px, calc(100vw - 16px - var(--octane-safe-left, 0px) - var(--octane-safe-right, 0px)));
 }

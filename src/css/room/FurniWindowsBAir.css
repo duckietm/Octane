@@ -311,7 +311,7 @@
     flex: 0 0 26px;
     width: 26px;
     height: 26px;
-    background: url('../../assets/images/room-widgets/gift/icon-alert-s.png') no-repeat center / contain;
+    background: url("../../assets/images/room-widgets/gift/icon-alert-s.png") no-repeat center / contain;
     image-rendering: pixelated;
 }
 

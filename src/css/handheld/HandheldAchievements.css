@@ -39,7 +39,7 @@
     flex: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-achievements__layout[data-page='category'] .octane-handheld-achievements__pane:not(.is-detail) {
+:root[data-handheld="landscape"] .octane-handheld-achievements__layout[data-page="category"] .octane-handheld-achievements__pane:not(.is-detail) {
     flex: 0 0 55%;
     border-right: 1px solid var(--hh-air-box);
 }
@@ -71,14 +71,14 @@
 }
 
 /* On its side the card is one row, so the tiles get the height. */
-:root[data-handheld='landscape'] .octane-handheld-achievements__summary {
+:root[data-handheld="landscape"] .octane-handheld-achievements__summary {
     flex-direction: row;
     align-items: center;
     gap: var(--hh-space-3);
     padding: var(--hh-space-2) var(--hh-space-3);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-achievements__summary .octane-handheld-achievements__bar.is-large {
+:root[data-handheld="landscape"] .octane-handheld-achievements__summary .octane-handheld-achievements__bar.is-large {
     flex: 1 1 auto;
 }
 
@@ -144,7 +144,7 @@
     gap: var(--hh-space-2);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-achievements__tiles {
+:root[data-handheld="landscape"] .octane-handheld-achievements__tiles {
     grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
 }
 
@@ -266,7 +266,7 @@
 
 /* The pill is 36 px; the finger gets 44. */
 :root[data-handheld] .octane-handheld-achievements__back::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: -4px 0;
 }

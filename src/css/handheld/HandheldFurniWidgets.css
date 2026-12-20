@@ -64,20 +64,20 @@
     cursor: default;
 }
 
-:root[data-handheld] .octane-handheld-fw__button[data-tone='primary'] {
+:root[data-handheld] .octane-handheld-fw__button[data-tone="primary"] {
     border-color: var(--hh-air-green-border);
     background: var(--hh-primary);
     box-shadow: var(--hh-shadow-primary);
     color: var(--hh-on-primary);
 }
 
-:root[data-handheld] .octane-handheld-fw__button[data-tone='danger'] {
+:root[data-handheld] .octane-handheld-fw__button[data-tone="danger"] {
     border-color: var(--hh-air-red-deep);
     background: var(--hh-dismiss);
     color: var(--hh-on-dark);
 }
 
-:root[data-handheld] .octane-handheld-fw__button[data-tone='warning'] {
+:root[data-handheld] .octane-handheld-fw__button[data-tone="warning"] {
     border-color: var(--hh-air-box-line);
     background: var(--hh-air-count-yellow);
     color: var(--hh-air-text);
@@ -90,7 +90,7 @@
 }
 
 /* On cream and on the cards the plain button is the white AIR one. */
-:root[data-handheld] :is(.octane-handheld-fw-sheet, .octane-handheld-fw-card) .octane-handheld-fw__button[data-tone='plain'] {
+:root[data-handheld] :is(.octane-handheld-fw-sheet, .octane-handheld-fw-card) .octane-handheld-fw__button[data-tone="plain"] {
     border-color: var(--hh-air-border);
     background: var(--hh-air-white);
     box-shadow: var(--hh-shadow-card);
@@ -127,13 +127,13 @@
 }
 
 /* On its side the panel at the right edge reads top to bottom too: the controls, then the actions pinned to its foot. */
-:root[data-handheld='landscape'] .octane-handheld-fw-tool .octane-handheld-drawer__details {
+:root[data-handheld="landscape"] .octane-handheld-fw-tool .octane-handheld-drawer__details {
     flex: 1 0 auto;
     order: 0;
     border-top: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-fw-tool .octane-handheld-drawer__actions {
+:root[data-handheld="landscape"] .octane-handheld-fw-tool .octane-handheld-drawer__actions {
     position: sticky;
     bottom: 0;
     z-index: 2;
@@ -346,7 +346,7 @@
 
 /* The finger's reach goes past the drawn disc on a narrow phone. */
 :root[data-handheld] .octane-handheld-fw__swatch::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: -4px;
 }
@@ -450,7 +450,7 @@
 
 /* The knob takes the whole 44 px of a finger. */
 :root[data-handheld] .octane-handheld-fw__slider .octane-slider-bare-thumb::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: -8px;
 }
@@ -550,7 +550,7 @@
     transition: transform var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld] .octane-handheld-fw__key[data-step='up'] {
+:root[data-handheld] .octane-handheld-fw__key[data-step="up"] {
     border-color: var(--hh-air-green-border);
     background: var(--hh-primary);
 }
@@ -803,24 +803,24 @@
 }
 
 /* On its side the video takes the height at the left, the list or the field the rest. */
-:root[data-handheld='landscape'] .octane-handheld-fw-sheet--youtube .octane-handheld-fw-sheet__content,
-:root[data-handheld='landscape'] .octane-handheld-fw-sheet--vimeo .octane-handheld-fw-sheet__content {
+:root[data-handheld="landscape"] .octane-handheld-fw-sheet--youtube .octane-handheld-fw-sheet__content,
+:root[data-handheld="landscape"] .octane-handheld-fw-sheet--vimeo .octane-handheld-fw-sheet__content {
     overflow: hidden;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-fw-video {
+:root[data-handheld="landscape"] .octane-handheld-fw-video {
     flex: 1 1 0;
     flex-direction: row;
     min-height: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-fw-video__screen {
+:root[data-handheld="landscape"] .octane-handheld-fw-video__screen {
     width: auto;
     height: 100%;
     max-width: 62%;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-fw-video__list {
+:root[data-handheld="landscape"] .octane-handheld-fw-video__list {
     flex: 1 1 0;
     min-height: 0;
     overflow-y: auto;
@@ -950,13 +950,13 @@
     color: var(--hh-on-dark);
 }
 
-:root[data-handheld] .octane-handheld-fw-playlist__key[data-tone='primary'] {
+:root[data-handheld] .octane-handheld-fw-playlist__key[data-tone="primary"] {
     border-color: var(--hh-air-green-border);
     background: var(--hh-primary);
     color: var(--hh-on-primary);
 }
 
-:root[data-handheld] .octane-handheld-fw-playlist__key[data-tone='danger'] {
+:root[data-handheld] .octane-handheld-fw-playlist__key[data-tone="danger"] {
     border-color: var(--hh-air-red-deep);
     background: var(--hh-dismiss);
     color: var(--hh-on-dark);
@@ -1107,31 +1107,31 @@
     font-variant-numeric: tabular-nums;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-fw-photo {
+:root[data-handheld="landscape"] .octane-handheld-fw-photo {
     flex: 1 1 auto;
     flex-direction: row;
     justify-content: center;
     gap: var(--hh-space-4);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-fw-photo__mount {
+:root[data-handheld="landscape"] .octane-handheld-fw-photo__mount {
     width: auto;
     max-width: 58%;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-fw-photo__image {
+:root[data-handheld="landscape"] .octane-handheld-fw-photo__image {
     width: auto;
     max-width: 100%;
     height: calc(100dvh - 170px - var(--octane-safe-bottom, 0px));
     max-height: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-fw-photo__info {
+:root[data-handheld="landscape"] .octane-handheld-fw-photo__info {
     flex: 1 1 0;
     align-items: flex-start;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-fw-photo__caption {
+:root[data-handheld="landscape"] .octane-handheld-fw-photo__caption {
     text-align: left;
 }
 
@@ -1274,19 +1274,19 @@
 }
 
 /* On its side the lists and the work card side by side, each scrolling on its own. */
-:root[data-handheld='landscape'] .octane-handheld-fw-sheet--crafting .octane-handheld-fw-sheet__content {
+:root[data-handheld="landscape"] .octane-handheld-fw-sheet--crafting .octane-handheld-fw-sheet__content {
     overflow: hidden;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-fw-craft {
+:root[data-handheld="landscape"] .octane-handheld-fw-craft {
     display: grid;
     flex: 1 1 0;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     min-height: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-fw-craft__lists,
-:root[data-handheld='landscape'] .octane-handheld-fw-craft__work {
+:root[data-handheld="landscape"] .octane-handheld-fw-craft__lists,
+:root[data-handheld="landscape"] .octane-handheld-fw-craft__work {
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -1316,7 +1316,7 @@
     pointer-events: auto;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-fw-score {
+:root[data-handheld="landscape"] .octane-handheld-fw-score {
     top: calc(var(--octane-safe-top, 0px) + var(--hh-space-2));
     right: auto;
     left: calc(var(--hh-space-2) + var(--octane-safe-left, 0px));
@@ -1467,17 +1467,17 @@
     font-weight: 700;
 }
 
-:root[data-handheld] .octane-handheld-fw-score__row[data-rank='1'] .octane-handheld-fw-score__rank {
+:root[data-handheld] .octane-handheld-fw-score__row[data-rank="1"] .octane-handheld-fw-score__rank {
     background: var(--hh-air-count-yellow);
     color: var(--hh-air-text);
 }
 
-:root[data-handheld] .octane-handheld-fw-score__row[data-rank='2'] .octane-handheld-fw-score__rank {
+:root[data-handheld] .octane-handheld-fw-score__row[data-rank="2"] .octane-handheld-fw-score__rank {
     background: var(--hh-air-box);
     color: var(--hh-air-text);
 }
 
-:root[data-handheld] .octane-handheld-fw-score__row[data-rank='3'] .octane-handheld-fw-score__rank {
+:root[data-handheld] .octane-handheld-fw-score__row[data-rank="3"] .octane-handheld-fw-score__rank {
     background: var(--hh-air-track-tip);
     color: var(--hh-air-text);
 }
@@ -1652,6 +1652,6 @@
     outline: none;
 }
 
-:root[data-handheld] .octane-handheld-fw__hex-input[aria-invalid='true'] {
+:root[data-handheld] .octane-handheld-fw__hex-input[aria-invalid="true"] {
     border-color: var(--hh-air-red);
 }

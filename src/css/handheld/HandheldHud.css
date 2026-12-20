@@ -19,7 +19,7 @@
     pointer-events: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-dock {
+:root[data-handheld="landscape"] .octane-handheld-dock {
     left: calc(8px + var(--octane-safe-left));
     transform: none;
 }
@@ -47,9 +47,7 @@
     border: 1px solid var(--hh-air-outline);
     border-radius: var(--hh-radius-pill);
     background: var(--hh-air-hud);
-    box-shadow:
-        var(--hh-edge),
-        var(--hh-shadow-float);
+    box-shadow: var(--hh-edge), var(--hh-shadow-float);
     -webkit-backdrop-filter: var(--hh-blur);
     backdrop-filter: var(--hh-blur);
     pointer-events: auto;
@@ -102,15 +100,13 @@
     height: 52px;
     border: 1px solid var(--hh-air-outline);
     background: var(--hh-air-hud);
-    box-shadow:
-        var(--hh-edge),
-        var(--hh-shadow-float);
+    box-shadow: var(--hh-edge), var(--hh-shadow-float);
     -webkit-backdrop-filter: var(--hh-blur);
     backdrop-filter: var(--hh-blur);
 }
 
 /* ...and the green for the room chat, the one primary action of a room. */
-:root[data-handheld] .octane-handheld-dock__button.is-lead[data-dock='chat'] {
+:root[data-handheld] .octane-handheld-dock__button.is-lead[data-dock="chat"] {
     border-color: var(--hh-air-green-border);
     background: var(--hh-primary);
     box-shadow:
@@ -120,7 +116,7 @@
     backdrop-filter: none;
 }
 
-:root[data-handheld] .octane-handheld-dock__button.is-lead[data-dock='chat']:active {
+:root[data-handheld] .octane-handheld-dock__button.is-lead[data-dock="chat"]:active {
     background: var(--hh-primary-pressed);
 }
 
@@ -177,7 +173,7 @@
 }
 
 /* The Me menu is open: the ring lights up. */
-:root[data-handheld] .octane-handheld-dock__button[aria-expanded='true'] .octane-handheld-dock__head {
+:root[data-handheld] .octane-handheld-dock__button[aria-expanded="true"] .octane-handheld-dock__head {
     box-shadow: 0 0 0 3px rgba(99, 197, 233, 0.45);
 }
 
@@ -210,7 +206,7 @@
     z-index: 2;
 }
 
-:root[data-handheld] .octane-handheld-dock__button[data-dock='me'] .octane-handheld-dock__count {
+:root[data-handheld] .octane-handheld-dock__button[data-dock="me"] .octane-handheld-dock__count {
     top: 0;
     right: -4px;
 }
@@ -245,13 +241,11 @@
     border: 1px solid var(--hh-air-outline);
     border-radius: var(--hh-radius-l);
     background: var(--hh-air-hud-solid);
-    box-shadow:
-        var(--hh-edge),
-        var(--hh-shadow-float);
+    box-shadow: var(--hh-edge), var(--hh-shadow-float);
     pointer-events: auto;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-dock__me {
+:root[data-handheld="landscape"] .octane-handheld-dock__me {
     left: 0;
     width: min(560px, calc(100vw - 16px - var(--octane-safe-left) - var(--octane-safe-right)));
     transform: none;
@@ -346,9 +340,7 @@
     border: 1px solid var(--hh-air-outline);
     border-radius: var(--hh-radius-pill);
     background: var(--hh-air-hud);
-    box-shadow:
-        var(--hh-edge),
-        var(--hh-shadow-float);
+    box-shadow: var(--hh-edge), var(--hh-shadow-float);
     -webkit-backdrop-filter: var(--hh-blur);
     backdrop-filter: var(--hh-blur);
     color: var(--hh-on-dark);
@@ -366,7 +358,7 @@
 }
 
 /* Its menu is open: the capsule is solid and its edge takes the selection blue. */
-:root[data-handheld] .octane-handheld-room-chip[aria-expanded='true'] {
+:root[data-handheld] .octane-handheld-room-chip[aria-expanded="true"] {
     border-color: var(--hh-air-select);
     background: var(--hh-air-hud-solid);
 }
@@ -462,7 +454,7 @@
     transition: transform var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld] .octane-handheld-room-chip[aria-expanded='true'] .octane-handheld-room-chip__arrow {
+:root[data-handheld] .octane-handheld-room-chip[aria-expanded="true"] .octane-handheld-room-chip__arrow {
     transform: rotate(180deg);
 }
 
@@ -471,9 +463,7 @@
     border: 1px solid var(--hh-air-outline);
     border-radius: var(--hh-radius-l);
     background: var(--hh-air-hud-solid);
-    box-shadow:
-        var(--hh-edge),
-        var(--hh-shadow-float);
+    box-shadow: var(--hh-edge), var(--hh-shadow-float);
 }
 
 /* ---------------------------------------------------------------- purse capsule and right column */
@@ -523,16 +513,14 @@
     border: 1px solid var(--hh-air-outline);
     border-radius: 22px;
     background: var(--hh-air-hud);
-    box-shadow:
-        var(--hh-edge),
-        var(--hh-shadow-float);
+    box-shadow: var(--hh-edge), var(--hh-shadow-float);
     -webkit-backdrop-filter: var(--hh-blur);
     backdrop-filter: var(--hh-blur);
     pointer-events: auto;
 }
 
 /* In a room the room capsule has the other side of the top edge. */
-:root[data-handheld='portrait'] .octane-app-root:has(.octane-handheld-room-chip) .octane-handheld-purse__chip {
+:root[data-handheld="portrait"] .octane-app-root:has(.octane-handheld-room-chip) .octane-handheld-purse__chip {
     max-width: calc(58vw - 16px - var(--octane-safe-right));
 }
 
@@ -556,7 +544,7 @@
 }
 
 :root[data-handheld] .octane-handheld-purse__balance + .octane-handheld-purse__balance::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 13px;
     bottom: 13px;
@@ -567,7 +555,7 @@
 
 /* The capsule's border is part of what the finger gets. */
 :root[data-handheld] .octane-handheld-purse__balance::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: -1px 0;
 }
@@ -615,13 +603,13 @@
 
 /* The drawn handle is small; the finger gets a taller target that stops short of the capsule above it. */
 :root[data-handheld] .octane-handheld-purse__toggle::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: -4px -6px -20px;
 }
 
 :root[data-handheld] .octane-handheld-purse__toggle:active,
-:root[data-handheld] .octane-handheld-purse__toggle[aria-expanded='true'] {
+:root[data-handheld] .octane-handheld-purse__toggle[aria-expanded="true"] {
     background: var(--hh-air-hud-solid);
 }
 
@@ -636,7 +624,7 @@
     transition: transform var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld] .octane-handheld-purse__toggle[aria-expanded='true'] svg {
+:root[data-handheld] .octane-handheld-purse__toggle[aria-expanded="true"] svg {
     transform: rotate(180deg);
 }
 
@@ -651,9 +639,7 @@
     border: 1px solid var(--hh-air-outline);
     border-radius: var(--hh-radius-l);
     background: var(--hh-air-hud-solid);
-    box-shadow:
-        var(--hh-edge),
-        var(--hh-shadow-float);
+    box-shadow: var(--hh-edge), var(--hh-shadow-float);
     pointer-events: auto;
 }
 
@@ -679,7 +665,7 @@
 }
 
 :root[data-handheld] .octane-handheld-purse__action:active,
-:root[data-handheld] .octane-handheld-purse__action[aria-expanded='true'] {
+:root[data-handheld] .octane-handheld-purse__action[aria-expanded="true"] {
     background: var(--hh-well-pressed);
 }
 

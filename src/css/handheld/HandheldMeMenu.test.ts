@@ -1,19 +1,17 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { readStylesheet } from '../../test-utils/readStylesheet';
 
-const read = (path: string) => readFileSync(join(process.cwd(), path), 'utf8');
 const strip = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, '');
 const selectorsOf = (css: string): string[] =>
     [...strip(css).matchAll(/([^{}]+)\{[^{}]*\}/g)].flatMap((match) => match[1].split(/,(?![^()]*\))/)).map((selector) => selector.trim());
 
-const frames = strip(read('src/css/handheld/HandheldFrames.css'));
-const windows = strip(read('src/css/handheld/HandheldWindows.css'));
-const progress = strip(read('src/css/handheld/HandheldProgress.css'));
-const settings = strip(read('src/css/handheld/HandheldSettings.css'));
-const badges = strip(read('src/css/handheld/HandheldBadgeCreator.css'));
-const talent = strip(read('src/css/handheld/HandheldTalent.css'));
-const leftovers = strip(read('src/css/handheld/HandheldLeftovers.css'));
+const frames = strip(readStylesheet('src/css/handheld/HandheldFrames.css'));
+const windows = strip(readStylesheet('src/css/handheld/HandheldWindows.css'));
+const progress = strip(readStylesheet('src/css/handheld/HandheldProgress.css'));
+const settings = strip(readStylesheet('src/css/handheld/HandheldSettings.css'));
+const badges = strip(readStylesheet('src/css/handheld/HandheldBadgeCreator.css'));
+const talent = strip(readStylesheet('src/css/handheld/HandheldTalent.css'));
+const leftovers = strip(readStylesheet('src/css/handheld/HandheldLeftovers.css'));
 
 /** The windows behind the toolbar's Me menu, as a phone shows them. */
 describe('phone layout of the Me menu windows', () => {
@@ -26,14 +24,14 @@ describe('phone layout of the Me menu windows', () => {
         'HandheldTalent.css',
         'HandheldLeftovers.css'
     ])('%s only styles the phone layout', (sheet) => {
-        const selectors = selectorsOf(read(`src/css/handheld/${sheet}`));
+        const selectors = selectorsOf(readStylesheet(`src/css/handheld/${sheet}`));
 
         expect(selectors.length).toBeGreaterThan(5);
         expect(selectors.filter((selector) => !selector.startsWith(':root[data-handheld'))).toEqual([]);
     });
 
     it('loads the new sheets after the frame they sit in', () => {
-        const imports = [...read('src/index.tsx').matchAll(/import '([^']+\.css)'/g)].map((match) => match[1]);
+        const imports = [...readStylesheet('src/index.tsx').matchAll(/import '([^']+\.css)'/g)].map((match) => match[1]);
 
         for (const sheet of ['HandheldSettings.css', 'HandheldBadgeCreator.css', 'HandheldTalent.css']) {
             expect(imports.indexOf(`./css/handheld/${sheet}`)).toBeGreaterThan(imports.indexOf('./css/handheld/HandheldSheet.css'));
@@ -109,7 +107,7 @@ describe('phone windows of the Me menu', () => {
         ['src/components/talent/TalentTrackView.tsx', ['if (isHandheld) return <HandheldTalentTrackView']],
         ['src/layout/OctaneCard.tsx', ['className="octane-card-close-hit"']]
     ])('%s fits the phone', (path, parts) => {
-        const source = read(path);
+        const source = readStylesheet(path);
 
         for (const part of parts) expect(source).toContain(part);
     });

@@ -255,12 +255,17 @@
     border-radius: 0 !important;
     background-color: transparent !important;
     background-image:
-        url("@/assets/images/habbo-skin/slices/tab-3-default-left.png"),
-        url("@/assets/images/habbo-skin/slices/tab-3-default-right.png"),
+        url("@/assets/images/habbo-skin/slices/tab-3-default-left.png"), url("@/assets/images/habbo-skin/slices/tab-3-default-right.png"),
         url("@/assets/images/habbo-skin/slices/tab-3-default-mid.png") !important;
     background-repeat: no-repeat, no-repeat, no-repeat !important;
-    background-position: left top, right top, 7px top !important;
-    background-size: 9px 32px, 9px 32px, calc(100% - 14px) 32px !important;
+    background-position:
+        left top,
+        right top,
+        7px top !important;
+    background-size:
+        9px 32px,
+        9px 32px,
+        calc(100% - 14px) 32px !important;
     box-shadow: none !important;
     color: #111 !important;
     font-family: HabboAirUbuntu, UbuntuRegular, Ubuntu, sans-serif;
@@ -276,16 +281,14 @@
 
 .octane-navigator-air__tab:hover {
     background-image:
-        url("@/assets/images/habbo-skin/slices/tab-3-hover-left.png"),
-        url("@/assets/images/habbo-skin/slices/tab-3-hover-right.png"),
+        url("@/assets/images/habbo-skin/slices/tab-3-hover-left.png"), url("@/assets/images/habbo-skin/slices/tab-3-hover-right.png"),
         url("@/assets/images/habbo-skin/slices/tab-3-hover-mid.png") !important;
 }
 
 .octane-navigator-air__tab.is-active,
 .octane-navigator-air__tab.is-active:hover {
     background-image:
-        url("@/assets/images/habbo-skin/slices/tab-3-selected-left.png"),
-        url("@/assets/images/habbo-skin/slices/tab-3-selected-right.png"),
+        url("@/assets/images/habbo-skin/slices/tab-3-selected-left.png"), url("@/assets/images/habbo-skin/slices/tab-3-selected-right.png"),
         url("@/assets/images/habbo-skin/slices/tab-3-selected-mid.png") !important;
 }
 
@@ -409,7 +412,28 @@
     width: 141px;
     height: 21px;
     flex: 0 0 21px;
-    clip-path: polygon(5px 0, calc(100% - 5px) 0, calc(100% - 5px) 1px, calc(100% - 3px) 1px, calc(100% - 3px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 3px, calc(100% - 1px) 3px, calc(100% - 1px) 5px, 100% 5px, 100% 100%, 0 100%, 0 5px, 1px 5px, 1px 3px, 2px 3px, 2px 2px, 3px 2px, 3px 1px, 5px 1px);
+    clip-path: polygon(
+        5px 0,
+        calc(100% - 5px) 0,
+        calc(100% - 5px) 1px,
+        calc(100% - 3px) 1px,
+        calc(100% - 3px) 2px,
+        calc(100% - 2px) 2px,
+        calc(100% - 2px) 3px,
+        calc(100% - 1px) 3px,
+        calc(100% - 1px) 5px,
+        100% 5px,
+        100% 100%,
+        0 100%,
+        0 5px,
+        1px 5px,
+        1px 3px,
+        2px 3px,
+        2px 2px,
+        3px 2px,
+        3px 1px,
+        5px 1px
+    );
     background: var(--navigator-air-orange);
 }
 
@@ -2319,8 +2343,6 @@
     height: 18px;
     image-rendering: var(--octane-pixel-art, pixelated);
 }
-
-
 
 .octane-navigator-air__help {
     right: 24px;

@@ -18,7 +18,7 @@
 }
 
 .octane-inventory-furni-rooms__search::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     border: 6px solid transparent;
@@ -122,9 +122,13 @@
     image-rendering: var(--octane-pixel-art, pixelated);
 }
 
-.octane-inventory-furni-rooms__button:hover { border-image-source: var(--habbo-skin-shiny-hover) !important; }
-.octane-inventory-furni-rooms__button:active { border-image-source: var(--habbo-skin-shiny-pressed) !important; }
+.octane-inventory-furni-rooms__button:hover {
+    border-image-source: var(--habbo-skin-shiny-hover) !important;
+}
+.octane-inventory-furni-rooms__button:active {
+    border-image-source: var(--habbo-skin-shiny-pressed) !important;
+}
 .octane-inventory-furni-rooms__button:disabled {
-    border-image-source: url('@/assets/images/habbo-skin/slices/button-shiny-disabled.png') !important;
+    border-image-source: url("@/assets/images/habbo-skin/slices/button-shiny-disabled.png") !important;
     color: #8a8a8a;
 }

@@ -75,7 +75,7 @@
 
 .octane-chat-history-ignore::before,
 .octane-chat-history-ignore::after {
-    content: '';
+    content: "";
     position: absolute;
     top: 5px;
     left: 0;
@@ -148,12 +148,14 @@
     border: 0;
     border-radius: 0 5px 5px 0;
     background: rgba(30, 31, 28, 0.9);
-    box-shadow: inset 1px 0 rgba(255, 255, 255, 0.12), 1px 1px 0 rgba(0, 0, 0, 0.35);
+    box-shadow:
+        inset 1px 0 rgba(255, 255, 255, 0.12),
+        1px 1px 0 rgba(0, 0, 0, 0.35);
     cursor: pointer;
 }
 
 .octane-chat-history-handle::before {
-    content: '';
+    content: "";
     position: absolute;
     left: 7px;
     top: 15px;

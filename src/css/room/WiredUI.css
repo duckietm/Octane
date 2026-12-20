@@ -367,7 +367,7 @@
     image-rendering: var(--octane-pixel-art, pixelated);
 }
 
-.octane-wired-ui-transparency[aria-pressed='true'] {
+.octane-wired-ui-transparency[aria-pressed="true"] {
     background: #63c5e9;
 }
 
@@ -395,7 +395,7 @@
 
 .octane-wired-ui-keys__cluster {
     display: grid;
-    grid-template-areas: '. up .' 'left down right';
+    grid-template-areas: ". up ." "left down right";
     grid-template-columns: repeat(3, 28px);
     gap: 3px;
 }
@@ -446,7 +446,7 @@
 }
 
 .octane-wired-ui-key.is-pressed,
-.octane-wired-ui-key[aria-pressed='true'],
+.octane-wired-ui-key[aria-pressed="true"],
 .octane-wired-ui-key[data-pressed] {
     background: #9ed6f2;
     box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.18);
@@ -656,7 +656,7 @@
 }
 
 .octane-wired-ui-config__group-trigger.octane-collapsible-trigger::after {
-    content: '';
+    content: "";
     flex: none;
     width: 7px;
     height: 7px;
@@ -751,7 +751,7 @@
     margin-left: 36px;
 }
 
-.octane-wired-ui-keyboard-editor .octane-wired-ui-key[aria-pressed='true'] {
+.octane-wired-ui-keyboard-editor .octane-wired-ui-key[aria-pressed="true"] {
     background: linear-gradient(#a9d6ec, #8ac6e3 55%, #6fb2d4);
     box-shadow:
         inset 0 -3px 0 #5d9fc2,
@@ -767,7 +767,7 @@
     cursor: default;
 }
 
-.octane-wired-ui-keyboard-editor .octane-wired-ui-key.is-following[aria-pressed='true'] {
+.octane-wired-ui-keyboard-editor .octane-wired-ui-key.is-following[aria-pressed="true"] {
     background: #7ea3b3;
     color: #587886;
 }

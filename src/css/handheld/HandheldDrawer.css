@@ -44,7 +44,7 @@
     max-height: calc(100dvh - var(--octane-keyboard-inset, 0px) - var(--octane-safe-top, 0px) - var(--hh-space-3));
 }
 
-:root[data-handheld='landscape'] .octane-handheld-drawer {
+:root[data-handheld="landscape"] .octane-handheld-drawer {
     top: 0;
     right: 0;
     bottom: 0;
@@ -56,7 +56,7 @@
     border-radius: var(--hh-radius-l) 0 0 var(--hh-radius-l);
 }
 
-:root[data-handheld='landscape'][data-handheld-keyboard] .octane-handheld-drawer {
+:root[data-handheld="landscape"][data-handheld-keyboard] .octane-handheld-drawer {
     bottom: var(--octane-keyboard-inset, 0px);
     max-height: none;
 }
@@ -88,13 +88,13 @@
     touch-action: none;
 }
 
-:root[data-handheld] .octane-handheld-drawer[data-kind='builders-club'] .octane-handheld-drawer__head,
-:root[data-handheld] .octane-handheld-drawer[data-kind='temporary'] .octane-handheld-drawer__head {
+:root[data-handheld] .octane-handheld-drawer[data-kind="builders-club"] .octane-handheld-drawer__head,
+:root[data-handheld] .octane-handheld-drawer[data-kind="temporary"] .octane-handheld-drawer__head {
     border-radius: var(--hh-radius-l) var(--hh-radius-l) 0 0;
     box-shadow: inset 0 3px 0 var(--hh-air-count-yellow);
 }
 
-:root[data-handheld] .octane-handheld-drawer[data-kind='temporary'] .octane-handheld-drawer__head {
+:root[data-handheld] .octane-handheld-drawer[data-kind="temporary"] .octane-handheld-drawer__head {
     box-shadow: inset 0 3px 0 var(--hh-air-select);
 }
 
@@ -279,7 +279,7 @@
 }
 
 /* Fields of the infostand (motto, staff values, build height): 16 px, so mobile Safari does not zoom into them. */
-:root[data-handheld] .octane-handheld-drawer__details :where(input:not([type='checkbox']):not([type='radio']), textarea) {
+:root[data-handheld] .octane-handheld-drawer__details :where(input:not([type="checkbox"]):not([type="radio"]), textarea) {
     box-sizing: border-box;
     min-height: var(--hh-touch);
     padding: 0 var(--hh-space-2);
@@ -316,7 +316,7 @@
 }
 
 /* The peek shows one row: the first four buttons, whoever brought them (the infostand's slot, then the menu's rows). */
-:root[data-handheld] .octane-handheld-drawer[data-state='peek'] .octane-handheld-drawer__actions {
+:root[data-handheld] .octane-handheld-drawer[data-state="peek"] .octane-handheld-drawer__actions {
     grid-template-rows: auto;
     grid-auto-rows: 0;
     row-gap: 0;
@@ -326,18 +326,18 @@
     border-top: 0;
 }
 
-:root[data-handheld] .octane-handheld-drawer[data-state='peek'] .octane-handheld-drawer__section {
+:root[data-handheld] .octane-handheld-drawer[data-state="peek"] .octane-handheld-drawer__section {
     display: none;
 }
 
 /* On its side the panel is short: it scrolls as one, the head stays, the actions come before the details. */
-:root[data-handheld='landscape'] .octane-handheld-drawer {
+:root[data-handheld="landscape"] .octane-handheld-drawer {
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-drawer__head {
+:root[data-handheld="landscape"] .octane-handheld-drawer__head {
     position: sticky;
     top: 0;
     z-index: 2;
@@ -345,21 +345,21 @@
     background: var(--hh-air-hud-900);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-drawer__actions {
+:root[data-handheld="landscape"] .octane-handheld-drawer__actions {
     order: 1;
     max-height: none;
     overflow: visible;
     border-top: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-drawer__details {
+:root[data-handheld="landscape"] .octane-handheld-drawer__details {
     flex: 0 0 auto;
     order: 2;
     overflow: visible;
 }
 
 /* A form page keeps its fields on top. */
-:root[data-handheld='landscape'] .octane-handheld-drawer[data-page] .octane-handheld-drawer__details {
+:root[data-handheld="landscape"] .octane-handheld-drawer[data-page] .octane-handheld-drawer__details {
     order: 0;
     border-top: 0;
 }
@@ -467,34 +467,34 @@
 }
 
 /* The one main action: the green button. */
-:root[data-handheld] .octane-handheld-drawer__action[data-tone='primary'] {
+:root[data-handheld] .octane-handheld-drawer__action[data-tone="primary"] {
     border-color: var(--hh-air-green-border);
     background: var(--hh-primary);
     box-shadow: var(--hh-shadow-primary), var(--hh-edge);
     color: var(--hh-on-primary);
 }
 
-:root[data-handheld] .octane-handheld-drawer__action[data-tone='primary']:active {
+:root[data-handheld] .octane-handheld-drawer__action[data-tone="primary"]:active {
     background: var(--hh-primary-pressed);
 }
 
 /* What takes something away (pick up, eject, kick, ban, delete): a red well, apart from the quiet ones. */
-:root[data-handheld] .octane-handheld-drawer__action[data-tone='danger'] {
+:root[data-handheld] .octane-handheld-drawer__action[data-tone="danger"] {
     border-color: var(--hh-air-red);
     background: color-mix(in srgb, var(--hh-air-red) 38%, transparent);
 }
 
-:root[data-handheld] .octane-handheld-drawer__action[data-tone='danger']:active {
+:root[data-handheld] .octane-handheld-drawer__action[data-tone="danger"]:active {
     background: color-mix(in srgb, var(--hh-air-red) 62%, transparent);
 }
 
-:root[data-handheld] .octane-handheld-drawer__action[aria-pressed='true'] {
+:root[data-handheld] .octane-handheld-drawer__action[aria-pressed="true"] {
     border-color: var(--hh-air-white);
     background: var(--hh-air-white);
     color: var(--hh-air-text);
 }
 
-:root[data-handheld] .octane-handheld-drawer__action[aria-disabled='true'] {
+:root[data-handheld] .octane-handheld-drawer__action[aria-disabled="true"] {
     opacity: 0.45;
     cursor: default;
 }
@@ -555,7 +555,7 @@
 }
 
 :root[data-handheld] .octane-handheld-drawer__details .background-edit-icon::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: -9px -4px;
 }
@@ -649,7 +649,7 @@
 
 /* The switch is 38 x 21: the row around it is the finger's target. */
 :root[data-handheld] .octane-handheld-drawer__form .air-bot-skill-row .air-bot-skill-checkbox::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
 }
@@ -752,7 +752,7 @@
     white-space: nowrap;
 }
 
-:root[data-handheld] .octane-handheld-build__group[data-group='height'] {
+:root[data-handheld] .octane-handheld-build__group[data-group="height"] {
     flex: 1 1 140px;
     max-width: 190px;
 }
@@ -816,23 +816,23 @@
     background: var(--hh-air-blue);
 }
 
-:root[data-handheld] .octane-handheld-build__key[data-move='up-left'] > svg {
+:root[data-handheld] .octane-handheld-build__key[data-move="up-left"] > svg {
     transform: rotate(-60deg);
 }
 
-:root[data-handheld] .octane-handheld-build__key[data-move='up-right'] > svg {
+:root[data-handheld] .octane-handheld-build__key[data-move="up-right"] > svg {
     transform: rotate(60deg);
 }
 
-:root[data-handheld] .octane-handheld-build__key[data-move='down-left'] > svg {
+:root[data-handheld] .octane-handheld-build__key[data-move="down-left"] > svg {
     transform: rotate(-120deg);
 }
 
-:root[data-handheld] .octane-handheld-build__key[data-move='down-right'] > svg {
+:root[data-handheld] .octane-handheld-build__key[data-move="down-right"] > svg {
     transform: rotate(120deg);
 }
 
-:root[data-handheld] .octane-handheld-build__key[data-step='up'] {
+:root[data-handheld] .octane-handheld-build__key[data-step="up"] {
     border-color: var(--hh-air-green-border);
     background: var(--hh-primary);
 }
@@ -856,14 +856,14 @@
 
 /* A narrow phone: the groups keep a finger per key and wrap the height under the other two. */
 @media (max-width: 359px) {
-    :root[data-handheld='portrait'] .octane-handheld-build {
+    :root[data-handheld="portrait"] .octane-handheld-build {
         flex-wrap: wrap;
         justify-content: space-around;
     }
 }
 
 /* On its side the build tools are a card in the lower right corner, not the full-height panel: the room keeps its height. */
-:root[data-handheld='landscape'] .octane-handheld-drawer:has(.octane-handheld-build) {
+:root[data-handheld="landscape"] .octane-handheld-drawer:has(.octane-handheld-build) {
     top: auto;
     right: calc(var(--hh-space-2) + var(--octane-safe-right, 0px));
     bottom: calc(var(--hh-space-2) + var(--octane-safe-bottom, 0px));
@@ -873,7 +873,7 @@
     border-radius: var(--hh-radius-l);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-drawer:has(.octane-handheld-build) .octane-handheld-drawer__head {
+:root[data-handheld="landscape"] .octane-handheld-drawer:has(.octane-handheld-build) .octane-handheld-drawer__head {
     position: relative;
     border-bottom: 0;
     border-radius: var(--hh-radius-l) var(--hh-radius-l) 0 0;

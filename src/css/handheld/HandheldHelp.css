@@ -55,19 +55,19 @@
 }
 
 /* On its side a report step reads as two columns: what the step asks at the left, the answer at the right. */
-:root[data-handheld='landscape'] .octane-handheld-help__scroll:has(> .octane-handheld-help__intro) {
+:root[data-handheld="landscape"] .octane-handheld-help__scroll:has(> .octane-handheld-help__intro) {
     flex-direction: row;
     align-items: flex-start;
     gap: var(--hh-space-4);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-help__scroll > .octane-handheld-help__intro {
+:root[data-handheld="landscape"] .octane-handheld-help__scroll > .octane-handheld-help__intro {
     position: sticky;
     top: 0;
     flex: 0 0 34%;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-help__scroll > .octane-handheld-help__content {
+:root[data-handheld="landscape"] .octane-handheld-help__scroll > .octane-handheld-help__content {
     flex: 1 1 0;
 }
 
@@ -112,12 +112,12 @@
     background: var(--hh-air-panel);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-help__bar {
+:root[data-handheld="landscape"] .octane-handheld-help__bar {
     justify-content: flex-end;
     padding-right: calc(var(--hh-space-3) + var(--octane-safe-right, 0px));
 }
 
-:root[data-handheld='landscape'] .octane-handheld-help__bar .octane-handheld-help__button.is-wide {
+:root[data-handheld="landscape"] .octane-handheld-help__bar .octane-handheld-help__button.is-wide {
     flex: 0 1 280px;
 }
 
@@ -133,7 +133,7 @@
     background: var(--hh-air-track-light);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-help__steps {
+:root[data-handheld="landscape"] .octane-handheld-help__steps {
     flex-direction: row;
     align-items: center;
     gap: var(--hh-space-3);
@@ -171,11 +171,11 @@
     transition: background-color var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld] .octane-handheld-help__steps-segment[data-state='done'] {
+:root[data-handheld] .octane-handheld-help__steps-segment[data-state="done"] {
     background: var(--hh-air-track-blue);
 }
 
-:root[data-handheld] .octane-handheld-help__steps-segment[data-state='current'] {
+:root[data-handheld] .octane-handheld-help__steps-segment[data-state="current"] {
     background: var(--hh-air-count-yellow);
 }
 
@@ -227,7 +227,9 @@
     line-height: 20px;
     text-overflow: ellipsis;
     white-space: nowrap;
-    transition: background-color var(--hh-fast) var(--hh-ease), opacity var(--hh-fast) var(--hh-ease);
+    transition:
+        background-color var(--hh-fast) var(--hh-ease),
+        opacity var(--hh-fast) var(--hh-ease);
 }
 
 :root[data-handheld] .octane-handheld-help__button.is-wide {
@@ -239,29 +241,29 @@
     background: var(--hh-air-cream);
 }
 
-:root[data-handheld] .octane-handheld-help__button[data-tone='primary'] {
+:root[data-handheld] .octane-handheld-help__button[data-tone="primary"] {
     border-color: var(--hh-air-green-border);
     background: var(--hh-primary);
     box-shadow: var(--hh-shadow-primary);
     color: var(--hh-on-primary);
 }
 
-:root[data-handheld] .octane-handheld-help__button[data-tone='primary']:active {
+:root[data-handheld] .octane-handheld-help__button[data-tone="primary"]:active {
     background: var(--hh-primary-pressed);
 }
 
-:root[data-handheld] .octane-handheld-help__button[data-tone='danger'] {
+:root[data-handheld] .octane-handheld-help__button[data-tone="danger"] {
     border-color: var(--hh-air-red-deep);
     background: var(--hh-dismiss);
     color: var(--hh-on-dark);
 }
 
-:root[data-handheld] .octane-handheld-help__button[data-tone='danger']:active {
+:root[data-handheld] .octane-handheld-help__button[data-tone="danger"]:active {
     background: var(--hh-air-red-deep);
 }
 
 /* "Get help now!" on the red emergency card: the white button. */
-:root[data-handheld] .octane-handheld-help__button[data-tone='alarm'] {
+:root[data-handheld] .octane-handheld-help__button[data-tone="alarm"] {
     border-color: var(--hh-air-red-deep);
     background: var(--hh-air-white);
     color: var(--hh-air-red);
@@ -421,7 +423,7 @@
     object-fit: contain;
 }
 
-:root[data-handheld] .octane-handheld-help__row-picture[data-kind='glyph'] {
+:root[data-handheld] .octane-handheld-help__row-picture[data-kind="glyph"] {
     border-radius: var(--hh-radius-pill);
     background: var(--hh-air-track-blue);
 }
@@ -467,7 +469,7 @@
 }
 
 /* On its side the cards stand in two columns. */
-:root[data-handheld='landscape'] .octane-handheld-help__index {
+:root[data-handheld="landscape"] .octane-handheld-help__index {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
@@ -525,7 +527,7 @@
     padding: var(--hh-space-2) var(--hh-space-3);
 }
 
-:root[data-handheld] .octane-handheld-help__check.is-row[data-checked='true'] {
+:root[data-handheld] .octane-handheld-help__check.is-row[data-checked="true"] {
     background: var(--hh-air-track-light);
 }
 
@@ -551,7 +553,9 @@
     margin: 0;
     border: 2px solid var(--hh-air-border);
     background: var(--hh-air-white);
-    transition: background-color var(--hh-fast) var(--hh-ease), border-color var(--hh-fast) var(--hh-ease);
+    transition:
+        background-color var(--hh-fast) var(--hh-ease),
+        border-color var(--hh-fast) var(--hh-ease);
 }
 
 :root[data-handheld] :is(.octane-handheld-help, .octane-handheld-help-card) .octane-checkbox {
@@ -735,7 +739,7 @@
     resize: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-help__textarea {
+:root[data-handheld="landscape"] .octane-handheld-help__textarea {
     min-height: 120px;
 }
 
@@ -752,7 +756,7 @@
     font-size: var(--hh-size-s);
 }
 
-:root[data-handheld] .octane-handheld-help__hint[data-enough='true'] {
+:root[data-handheld] .octane-handheld-help__hint[data-enough="true"] {
     color: var(--hh-air-green-deep);
 }
 
@@ -789,7 +793,7 @@
     line-height: 18px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-help-card.is-reports {
+:root[data-handheld="landscape"] .octane-handheld-help-card.is-reports {
     width: min(100%, 600px);
 }
 
@@ -867,16 +871,16 @@
     line-height: 18px;
 }
 
-:root[data-handheld] .octane-handheld-help__pill[data-tone='pending'] {
+:root[data-handheld] .octane-handheld-help__pill[data-tone="pending"] {
     background: var(--hh-air-count-yellow);
 }
 
-:root[data-handheld] .octane-handheld-help__pill[data-tone='decided'] {
+:root[data-handheld] .octane-handheld-help__pill[data-tone="decided"] {
     background: var(--hh-air-count-green);
     color: var(--hh-on-dark);
 }
 
-:root[data-handheld] .octane-handheld-help__pill[data-tone='appealed'] {
+:root[data-handheld] .octane-handheld-help__pill[data-tone="appealed"] {
     background: var(--hh-air-track-blue);
     color: var(--hh-on-dark);
 }
@@ -901,12 +905,12 @@
     border-top: 1px solid var(--hh-air-cream);
 }
 
-:root[data-handheld] .octane-handheld-help__line:not([data-look='plain']) {
+:root[data-handheld] .octane-handheld-help__line:not([data-look="plain"]) {
     font-family: var(--hh-font-bold);
     font-weight: 700;
 }
 
-:root[data-handheld] .octane-handheld-help__line[data-look='alert'] {
+:root[data-handheld] .octane-handheld-help__line[data-look="alert"] {
     background: var(--hh-air-track-free);
     color: var(--hh-air-red);
 }
@@ -1072,12 +1076,12 @@
     text-align: center;
 }
 
-:root[data-handheld] .octane-handheld-help__notice-line[data-tone='error'] {
+:root[data-handheld] .octane-handheld-help__notice-line[data-tone="error"] {
     background: var(--hh-air-red);
     color: var(--hh-on-dark);
 }
 
-:root[data-handheld] .octane-handheld-help__notice-line[data-tone='ok'] {
+:root[data-handheld] .octane-handheld-help__notice-line[data-tone="ok"] {
     background: var(--hh-air-green-mid);
     color: var(--hh-on-dark);
 }
@@ -1141,11 +1145,11 @@
     transition: background-color var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld] .octane-handheld-help__dots-row > span[data-state='done'] {
+:root[data-handheld] .octane-handheld-help__dots-row > span[data-state="done"] {
     background: var(--hh-air-track-blue);
 }
 
-:root[data-handheld] .octane-handheld-help__dots-row > span[data-state='current'] {
+:root[data-handheld] .octane-handheld-help__dots-row > span[data-state="current"] {
     background: var(--hh-air-count-yellow);
 }
 
@@ -1156,7 +1160,7 @@
 }
 
 /* On its side the picture stands at the left of the text. */
-:root[data-handheld='landscape'] .octane-handheld-help__booklet {
+:root[data-handheld="landscape"] .octane-handheld-help__booklet {
     flex-direction: row;
     align-items: flex-start;
 }
@@ -1169,7 +1173,7 @@
     object-fit: contain;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-help__booklet-picture {
+:root[data-handheld="landscape"] .octane-handheld-help__booklet-picture {
     flex: 0 0 auto;
     max-width: 34%;
     max-height: 200px;
@@ -1196,11 +1200,11 @@
     box-shadow: var(--hh-shadow-card);
 }
 
-:root[data-handheld] .octane-handheld-help__rule[data-tone='right'] {
+:root[data-handheld] .octane-handheld-help__rule[data-tone="right"] {
     border-left-color: var(--hh-air-count-green);
 }
 
-:root[data-handheld] .octane-handheld-help__rule[data-tone='wrong'] {
+:root[data-handheld] .octane-handheld-help__rule[data-tone="wrong"] {
     border-left-color: var(--hh-air-count-red);
 }
 
@@ -1256,7 +1260,7 @@
     object-fit: contain;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-help__final-picture {
+:root[data-handheld="landscape"] .octane-handheld-help__final-picture {
     max-height: 130px;
 }
 
@@ -1269,7 +1273,7 @@
     line-height: 32px;
 }
 
-:root[data-handheld] .octane-handheld-help__final[data-tone='success'] .octane-handheld-help__score {
+:root[data-handheld] .octane-handheld-help__final[data-tone="success"] .octane-handheld-help__score {
     color: var(--hh-air-green-deep);
 }
 
@@ -1292,7 +1296,7 @@
     gap: var(--hh-space-2);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-help__answers {
+:root[data-handheld="landscape"] .octane-handheld-help__answers {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -1311,10 +1315,12 @@
     cursor: pointer;
     font-size: var(--hh-size-l);
     line-height: 20px;
-    transition: background-color var(--hh-fast) var(--hh-ease), border-color var(--hh-fast) var(--hh-ease);
+    transition:
+        background-color var(--hh-fast) var(--hh-ease),
+        border-color var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld] .octane-handheld-help__answer[data-checked='true'] {
+:root[data-handheld] .octane-handheld-help__answer[data-checked="true"] {
     border-color: var(--hh-air-blue-deep);
     background: var(--hh-air-track-light);
 }

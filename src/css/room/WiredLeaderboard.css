@@ -27,7 +27,9 @@
 
 .octane-wired-leaderboard--editing {
     border-color: #f5c542;
-    box-shadow: 0 0 0 2px #f5c542, 0 2px 6px rgba(0, 0, 0, 0.45);
+    box-shadow:
+        0 0 0 2px #f5c542,
+        0 2px 6px rgba(0, 0, 0, 0.45);
 }
 
 .octane-wired-leaderboard--editing .octane-wired-leaderboard__head {

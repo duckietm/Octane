@@ -602,7 +602,32 @@
 @supports not (-webkit-mask-box-image-source: none) {
     .octane-purse-seasonal-currency .seasonal-badge,
     .octane-purse-seasonal-currency .seasonal-change {
-        clip-path: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 1px, calc(100% - 2px) 1px, calc(100% - 2px) 2px, calc(100% - 1px) 2px, calc(100% - 1px) 4px, 100% 4px, 100% calc(100% - 3px), calc(100% - 1px) calc(100% - 3px), calc(100% - 1px) calc(100% - 1px), calc(100% - 3px) calc(100% - 1px), calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 1px), 1px calc(100% - 1px), 1px calc(100% - 3px), 0 calc(100% - 3px), 0 4px, 1px 4px, 1px 2px, 2px 2px, 2px 1px, 4px 1px);
+        clip-path: polygon(
+            4px 0,
+            calc(100% - 4px) 0,
+            calc(100% - 4px) 1px,
+            calc(100% - 2px) 1px,
+            calc(100% - 2px) 2px,
+            calc(100% - 1px) 2px,
+            calc(100% - 1px) 4px,
+            100% 4px,
+            100% calc(100% - 3px),
+            calc(100% - 1px) calc(100% - 3px),
+            calc(100% - 1px) calc(100% - 1px),
+            calc(100% - 3px) calc(100% - 1px),
+            calc(100% - 3px) 100%,
+            3px 100%,
+            3px calc(100% - 1px),
+            1px calc(100% - 1px),
+            1px calc(100% - 3px),
+            0 calc(100% - 3px),
+            0 4px,
+            1px 4px,
+            1px 2px,
+            2px 2px,
+            2px 1px,
+            4px 1px
+        );
     }
 }
 
@@ -617,12 +642,24 @@
 }
 
 @keyframes octane-purse-drop-bounce {
-    0% { transform: translateY(-16px); }
-    40% { transform: translateY(0); }
-    60% { transform: translateY(-6px); }
-    80% { transform: translateY(0); }
-    90% { transform: translateY(-2px); }
-    100% { transform: translateY(0); }
+    0% {
+        transform: translateY(-16px);
+    }
+    40% {
+        transform: translateY(0);
+    }
+    60% {
+        transform: translateY(-6px);
+    }
+    80% {
+        transform: translateY(0);
+    }
+    90% {
+        transform: translateY(-2px);
+    }
+    100% {
+        transform: translateY(0);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -725,7 +762,10 @@
     border-image-repeat: stretch;
     background: transparent;
     color: #000000;
-    font: 12px HabboAirUbuntu, UbuntuRegular, sans-serif;
+    font:
+        12px HabboAirUbuntu,
+        UbuntuRegular,
+        sans-serif;
     white-space: nowrap;
     cursor: pointer;
 }
@@ -775,7 +815,10 @@
     border: 0;
     background: transparent;
     color: #ffffff;
-    font: 12px/15px HabboAirUbuntu, UbuntuRegular, sans-serif;
+    font:
+        12px / 15px HabboAirUbuntu,
+        UbuntuRegular,
+        sans-serif;
     text-align: left;
     text-decoration: underline;
     text-shadow: 1px 1px 0 #000000;
@@ -796,8 +839,14 @@
 }
 
 @keyframes octane-purse-club-sweep {
-    from { transform: translateX(0); opacity: 1; }
-    to { transform: translateX(139px); opacity: 0; }
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(139px);
+        opacity: 0;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

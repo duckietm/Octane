@@ -10,13 +10,13 @@
     border: 0 !important;
     border-radius: 0 !important;
     appearance: none;
-    background: url('../../assets/images/guide-tool/duty-switch.png') no-repeat 0 0 !important;
+    background: url("../../assets/images/guide-tool/duty-switch.png") no-repeat 0 0 !important;
     box-shadow: none !important;
     filter: none !important;
     cursor: pointer;
 }
 
-.octane-guide-tool .octane-guide-duty-switch[aria-checked='false'] {
+.octane-guide-tool .octane-guide-duty-switch[aria-checked="false"] {
     background-position: 0 -22px !important;
 }
 

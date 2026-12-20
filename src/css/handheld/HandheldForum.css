@@ -107,35 +107,35 @@
 }
 
 /* A flat phone has little height: the strip is one line, the picture smaller. */
-:root[data-handheld='landscape'] .octane-handheld-forum__heading {
+:root[data-handheld="landscape"] .octane-handheld-forum__heading {
     min-height: 40px;
     padding: 2px var(--hh-space-3);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-forum__heading-badge {
+:root[data-handheld="landscape"] .octane-handheld-forum__heading-badge {
     flex-basis: 36px;
     width: 36px;
     height: 36px;
 }
 
 /* A group badge is 39 px: drawn a little smaller, it keeps its corners in the smaller box. */
-:root[data-handheld='landscape'] .octane-handheld-forum__heading-badge > * {
+:root[data-handheld="landscape"] .octane-handheld-forum__heading-badge > * {
     flex: none;
     transform: scale(0.82);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-forum__heading-text {
+:root[data-handheld="landscape"] .octane-handheld-forum__heading-text {
     display: flex;
     align-items: baseline;
     gap: var(--hh-space-2);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-forum__heading-title {
+:root[data-handheld="landscape"] .octane-handheld-forum__heading-title {
     flex: none;
     max-width: 50%;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-forum__heading-description {
+:root[data-handheld="landscape"] .octane-handheld-forum__heading-description {
     flex: 1 1 0;
     min-width: 0;
     -webkit-line-clamp: 1;
@@ -159,15 +159,15 @@
 }
 
 /* On its side: the thread list is the narrower column, what is read or written beside it the wider one. */
-:root[data-handheld] .octane-handheld-forum__layout[data-columns='2'] > .octane-handheld-forum__pane + .octane-handheld-forum__pane:not([hidden]) {
+:root[data-handheld] .octane-handheld-forum__layout[data-columns="2"] > .octane-handheld-forum__pane + .octane-handheld-forum__pane:not([hidden]) {
     border-left: 1px solid var(--hh-air-box);
 }
 
-:root[data-handheld] .octane-handheld-forum__layout[data-columns='2'] > .octane-handheld-forum__pane[data-pane='threads'] {
+:root[data-handheld] .octane-handheld-forum__layout[data-columns="2"] > .octane-handheld-forum__pane[data-pane="threads"] {
     flex: 0 0 40%;
 }
 
-:root[data-handheld] .octane-handheld-forum__layout[data-columns='2'] > .octane-handheld-forum__pane[data-pane='thread'] ~ .octane-handheld-forum__pane {
+:root[data-handheld] .octane-handheld-forum__layout[data-columns="2"] > .octane-handheld-forum__pane[data-pane="thread"] ~ .octane-handheld-forum__pane {
     flex: 0 0 46%;
 }
 
@@ -203,7 +203,7 @@
     flex: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-forum__scroll {
+:root[data-handheld="landscape"] .octane-handheld-forum__scroll {
     padding: var(--hh-space-2) var(--hh-space-3);
 }
 
@@ -246,7 +246,7 @@
 }
 
 /* A flat phone showing one list alone has the width for two cards beside each other. */
-:root[data-handheld='landscape'] .octane-handheld-forum__layout[data-columns='1'] .octane-handheld-forum__rows {
+:root[data-handheld="landscape"] .octane-handheld-forum__layout[data-columns="1"] .octane-handheld-forum__rows {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
 }
@@ -264,7 +264,7 @@
 }
 
 /* Something new in it: a blue edge and a bold name. */
-:root[data-handheld] .octane-handheld-forum__row[data-unread='true'] {
+:root[data-handheld] .octane-handheld-forum__row[data-unread="true"] {
     border-color: var(--hh-air-track-blue);
     box-shadow:
         inset 4px 0 0 var(--hh-air-track-blue),
@@ -272,7 +272,7 @@
 }
 
 /* The thread shown beside the list. */
-:root[data-handheld] .octane-handheld-forum__row[data-active='true'] {
+:root[data-handheld] .octane-handheld-forum__row[data-active="true"] {
     border-color: var(--hh-air-select);
     background: var(--hh-air-track-light);
     box-shadow:
@@ -281,12 +281,12 @@
 }
 
 /* Hidden by an administrator: greyed. Removed by staff: a red line around it. */
-:root[data-handheld] .octane-handheld-forum__row[data-state='hidden'] {
+:root[data-handheld] .octane-handheld-forum__row[data-state="hidden"] {
     background: var(--hh-air-box);
     box-shadow: none;
 }
 
-:root[data-handheld] .octane-handheld-forum__row[data-state='deleted'] {
+:root[data-handheld] .octane-handheld-forum__row[data-state="deleted"] {
     border-color: var(--hh-air-red);
     background: var(--hh-air-track-free);
     box-shadow: none;
@@ -366,7 +366,7 @@
     white-space: nowrap;
 }
 
-:root[data-handheld] .octane-handheld-forum__row[data-unread='true'] .octane-handheld-forum__row-title {
+:root[data-handheld] .octane-handheld-forum__row[data-unread="true"] .octane-handheld-forum__row-title {
     font-family: var(--hh-font-bold);
     font-weight: 700;
 }
@@ -398,7 +398,7 @@
     line-height: 16px;
 }
 
-:root[data-handheld] .octane-handheld-forum__row[data-unread='true'] .octane-handheld-forum__count.is-unread {
+:root[data-handheld] .octane-handheld-forum__row[data-unread="true"] .octane-handheld-forum__count.is-unread {
     color: var(--hh-air-track-blue);
     font-family: var(--hh-font-bold);
     font-weight: 700;
@@ -422,7 +422,7 @@
     transition: background-color var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld] .octane-handheld-forum__row-more[aria-expanded='true'] {
+:root[data-handheld] .octane-handheld-forum__row-more[aria-expanded="true"] {
     background: var(--hh-air-track-light);
 }
 
@@ -470,7 +470,7 @@
 
 /* The pill is 36 px; the finger gets 44. */
 :root[data-handheld] .octane-handheld-forum__chip::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: -4px 0;
 }
@@ -589,7 +589,7 @@
 
 /* The full-screen sheet already keeps clear of the home indicator (Handheld.css), so the bar adds nothing for it.
    On its side the bar is lower: 36 px buttons whose hit area reaches over the bar's own padding. */
-:root[data-handheld='landscape'] .octane-handheld-forum__bar {
+:root[data-handheld="landscape"] .octane-handheld-forum__bar {
     padding-top: var(--hh-space-1);
     padding-bottom: var(--hh-space-1);
 }
@@ -638,14 +638,14 @@
     box-shadow: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-forum__button {
+:root[data-handheld="landscape"] .octane-handheld-forum__button {
     position: relative;
     height: 36px;
     overflow: visible;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-forum__button::after {
-    content: '';
+:root[data-handheld="landscape"] .octane-handheld-forum__button::after {
+    content: "";
     position: absolute;
     inset: -4px 0;
 }
@@ -664,7 +664,7 @@
 }
 
 /* Not read yet: warm paper and a blue edge. Hidden: greyed. Removed by staff: a red line around it. */
-:root[data-handheld] .octane-handheld-forum__message[data-look='new'] {
+:root[data-handheld] .octane-handheld-forum__message[data-look="new"] {
     border-color: var(--hh-air-track-blue);
     background: var(--hh-air-track-free);
     box-shadow:
@@ -672,12 +672,12 @@
         var(--hh-shadow-card);
 }
 
-:root[data-handheld] .octane-handheld-forum__message[data-look='hidden'] {
+:root[data-handheld] .octane-handheld-forum__message[data-look="hidden"] {
     background: var(--hh-air-box);
     box-shadow: none;
 }
 
-:root[data-handheld] .octane-handheld-forum__message[data-look='deleted'] {
+:root[data-handheld] .octane-handheld-forum__message[data-look="deleted"] {
     border-color: var(--hh-air-red);
     background: var(--hh-air-track-free);
     box-shadow: none;
@@ -737,7 +737,7 @@
 
 /* The name is one line of text; the finger gets the head's height around it. */
 :root[data-handheld] .octane-handheld-forum__author::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: -7px 0;
 }
@@ -821,21 +821,21 @@
     min-width: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-forum__field-group {
+:root[data-handheld="landscape"] .octane-handheld-forum__field-group {
     flex-direction: row;
     align-items: center;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-forum__field-group > .octane-handheld-forum__label {
+:root[data-handheld="landscape"] .octane-handheld-forum__field-group > .octane-handheld-forum__label {
     flex: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-forum__field-group > :is(.octane-handheld-forum__field, .octane-handheld-forum__reply-subject) {
+:root[data-handheld="landscape"] .octane-handheld-forum__field-group > :is(.octane-handheld-forum__field, .octane-handheld-forum__reply-subject) {
     flex: 1 1 0;
     min-width: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-forum__scroll.is-form > .octane-handheld-forum__title {
+:root[data-handheld="landscape"] .octane-handheld-forum__scroll.is-form > .octane-handheld-forum__title {
     display: none;
 }
 
@@ -867,7 +867,7 @@
     resize: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-forum__scroll.is-form > .octane-handheld-forum__field.is-message {
+:root[data-handheld="landscape"] .octane-handheld-forum__scroll.is-form > .octane-handheld-forum__field.is-message {
     flex-basis: 72px;
     padding-top: 6px;
     padding-bottom: 6px;
@@ -891,7 +891,7 @@
     gap: var(--hh-space-2);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-forum__sections {
+:root[data-handheld="landscape"] .octane-handheld-forum__sections {
     grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
     align-items: start;
 }
@@ -932,7 +932,7 @@
 }
 
 /* More open than the group above allows: greyed, not to be picked. */
-:root[data-handheld] .octane-handheld-forum__option[data-locked='true'] {
+:root[data-handheld] .octane-handheld-forum__option[data-locked="true"] {
     background: var(--hh-air-panel);
     color: var(--hh-air-text-muted);
 }
@@ -956,7 +956,7 @@
 }
 
 :root[data-handheld] .octane-handheld-forum__radio::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
 }
@@ -966,7 +966,7 @@
     min-width: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-forum__reply-subject {
+:root[data-handheld="landscape"] .octane-handheld-forum__reply-subject {
     padding: var(--hh-space-1) var(--hh-space-2);
     overflow: hidden;
     text-overflow: ellipsis;

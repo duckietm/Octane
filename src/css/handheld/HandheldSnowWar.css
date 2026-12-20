@@ -18,8 +18,8 @@
     flex-direction: column;
     justify-content: space-between;
     box-sizing: border-box;
-    padding: calc(var(--hh-space-2) + var(--octane-safe-top, 0px)) calc(var(--hh-space-2) + var(--octane-safe-right, 0px)) calc(var(--hh-space-2) + var(--octane-safe-bottom, 0px))
-        calc(var(--hh-space-2) + var(--octane-safe-left, 0px));
+    padding: calc(var(--hh-space-2) + var(--octane-safe-top, 0px)) calc(var(--hh-space-2) + var(--octane-safe-right, 0px))
+        calc(var(--hh-space-2) + var(--octane-safe-bottom, 0px)) calc(var(--hh-space-2) + var(--octane-safe-left, 0px));
     color: var(--hh-on-dark);
     font-family: var(--hh-font);
     font-size: var(--hh-size-s);
@@ -225,8 +225,8 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
     grid-template-areas:
-        'me chat ball'
-        'tap tap ball';
+        "me chat ball"
+        "tap tap ball";
     align-items: end;
 }
 
@@ -384,17 +384,17 @@
 }
 
 /* On its side there is room for one row: energy, chips, chat and the ball. */
-:root[data-handheld='landscape'] .octane-handheld-snowwar-hud__bottom {
+:root[data-handheld="landscape"] .octane-handheld-snowwar-hud__bottom {
     grid-template-columns: auto auto minmax(0, 420px) minmax(0, 1fr) auto;
-    grid-template-areas: 'me chat tap . ball';
+    grid-template-areas: "me chat tap . ball";
 }
 
 /* With the chat line open the chat button is gone: the line takes its column too. */
-:root[data-handheld='landscape'] .octane-handheld-snowwar-hud__chatline {
+:root[data-handheld="landscape"] .octane-handheld-snowwar-hud__chatline {
     grid-column: 2 / 4;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-snowwar-hud__ball {
+:root[data-handheld="landscape"] .octane-handheld-snowwar-hud__ball {
     width: 56px;
     height: 56px;
 }
@@ -447,8 +447,8 @@
 
 :root[data-handheld] .snowwar-teams,
 :root[data-handheld] .snowwar-lobby {
-    padding: calc(var(--hh-space-3) + var(--octane-safe-top, 0px)) calc(var(--hh-space-3) + var(--octane-safe-right, 0px)) calc(var(--hh-space-4) + var(--octane-safe-bottom, 0px))
-        calc(var(--hh-space-3) + var(--octane-safe-left, 0px));
+    padding: calc(var(--hh-space-3) + var(--octane-safe-top, 0px)) calc(var(--hh-space-3) + var(--octane-safe-right, 0px))
+        calc(var(--hh-space-4) + var(--octane-safe-bottom, 0px)) calc(var(--hh-space-3) + var(--octane-safe-left, 0px));
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
 }
@@ -501,7 +501,7 @@
 }
 
 /* The teams under each other instead of side by side. */
-:root[data-handheld='portrait'] .snowwar-teams__board {
+:root[data-handheld="portrait"] .snowwar-teams__board {
     flex-direction: column;
     gap: var(--hh-space-3);
 }
@@ -510,7 +510,7 @@
     max-width: 520px;
 }
 
-:root[data-handheld='landscape'] .snowwar-teams__board {
+:root[data-handheld="landscape"] .snowwar-teams__board {
     max-width: none;
     gap: var(--hh-space-3);
 }
@@ -548,8 +548,8 @@
 /* The card fills the screen and scrolls; its buttons stay at the bottom. */
 :root[data-handheld] .snowwar-results {
     align-items: stretch;
-    padding: calc(var(--hh-space-2) + var(--octane-safe-top, 0px)) calc(var(--hh-space-2) + var(--octane-safe-right, 0px)) calc(var(--hh-space-2) + var(--octane-safe-bottom, 0px))
-        calc(var(--hh-space-2) + var(--octane-safe-left, 0px));
+    padding: calc(var(--hh-space-2) + var(--octane-safe-top, 0px)) calc(var(--hh-space-2) + var(--octane-safe-right, 0px))
+        calc(var(--hh-space-2) + var(--octane-safe-bottom, 0px)) calc(var(--hh-space-2) + var(--octane-safe-left, 0px));
     overflow: hidden;
 }
 
@@ -566,7 +566,7 @@
     -webkit-overflow-scrolling: touch;
 }
 
-:root[data-handheld='portrait'] .snowwar-results__team {
+:root[data-handheld="portrait"] .snowwar-results__team {
     flex: 1 1 100%;
     max-width: none;
 }

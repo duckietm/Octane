@@ -10,14 +10,14 @@
 /* ================================================================ Habbo Club centre */
 
 /* On its side the cards fill two columns; the status card spans both. */
-:root[data-handheld='landscape'] .octane-handheld-club__cards {
+:root[data-handheld="landscape"] .octane-handheld-club__cards {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-content: start;
     align-items: start;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-club__hero {
+:root[data-handheld="landscape"] .octane-handheld-club__hero {
     grid-column: 1 / -1;
 }
 
@@ -309,17 +309,17 @@
         filter var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld] .octane-handheld-calendar__day[data-look='missed'],
-:root[data-handheld] .octane-handheld-calendar__day[data-look='future'] {
+:root[data-handheld] .octane-handheld-calendar__day[data-look="missed"],
+:root[data-handheld] .octane-handheld-calendar__day[data-look="future"] {
     background: var(--hh-air-hud-700);
 }
 
-:root[data-handheld] .octane-handheld-calendar__day[data-look='missed'] .octane-handheld-calendar__present,
-:root[data-handheld] .octane-handheld-calendar__day[data-look='future'] .octane-handheld-calendar__present {
+:root[data-handheld] .octane-handheld-calendar__day[data-look="missed"] .octane-handheld-calendar__present,
+:root[data-handheld] .octane-handheld-calendar__day[data-look="future"] .octane-handheld-calendar__present {
     opacity: 0.45;
 }
 
-:root[data-handheld] .octane-handheld-calendar__day[data-look='available'] {
+:root[data-handheld] .octane-handheld-calendar__day[data-look="available"] {
     background: var(--hh-air-blue-deep);
 }
 

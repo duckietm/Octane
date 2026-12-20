@@ -117,19 +117,19 @@
 }
 
 .octane-caption-notification__treasure-key-base {
-    background-image: url('../../assets/images/notifications/treasurehunt/mysterybox_key_base.png');
+    background-image: url("../../assets/images/notifications/treasurehunt/mysterybox_key_base.png");
 }
 
 .octane-caption-notification__treasure-key-base::after {
     position: absolute;
     inset: 0;
     background-color: #f0b834;
-    content: '';
+    content: "";
     mix-blend-mode: multiply;
-    mask-image: url('../../assets/images/notifications/treasurehunt/mysterybox_key_base.png');
+    mask-image: url("../../assets/images/notifications/treasurehunt/mysterybox_key_base.png");
     mask-repeat: no-repeat;
 }
 
 .octane-caption-notification__treasure-key-overlay {
-    background-image: url('../../assets/images/notifications/treasurehunt/mysterybox_key_overlay.png');
+    background-image: url("../../assets/images/notifications/treasurehunt/mysterybox_key_overlay.png");
 }

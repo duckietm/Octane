@@ -65,14 +65,14 @@
 }
 
 /* On its side a detail page covers the right part of the screen only... */
-:root[data-handheld='landscape'] .draggable-window:has(> .octane-handheld-wired-page.is-side) {
+:root[data-handheld="landscape"] .draggable-window:has(> .octane-handheld-wired-page.is-side) {
     left: 42vw !important;
     width: 58vw !important;
     box-shadow: var(--hh-shadow-float);
 }
 
 /* ...and the sheets under it keep their content in the part still in view. */
-:root[data-handheld='landscape']
+:root[data-handheld="landscape"]
     #draggable-windows-container:has(.octane-handheld-wired-page.is-side)
     .octane-handheld-wired:not(.is-side)
     :is(.octane-handheld-wired__scroll, .octane-handheld-wired__tab, .octane-handheld-wired__page-bar) {
@@ -106,14 +106,14 @@
 }
 
 /* On its side they stand beside each other and each scrolls on its own. */
-:root[data-handheld='landscape'] .octane-handheld-wired__split {
+:root[data-handheld="landscape"] .octane-handheld-wired__split {
     flex-direction: row;
     gap: 0;
     padding: 0;
     overflow: hidden;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-wired__column {
+:root[data-handheld="landscape"] .octane-handheld-wired__column {
     flex: 1 1 0;
     box-sizing: border-box;
     min-height: 0;
@@ -124,19 +124,19 @@
     -webkit-overflow-scrolling: touch;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-wired__column.is-side {
+:root[data-handheld="landscape"] .octane-handheld-wired__column.is-side {
     flex: 0 0 40%;
     border-right: 1px solid var(--hh-air-box);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-wired__column.is-detail {
+:root[data-handheld="landscape"] .octane-handheld-wired__column.is-detail {
     flex: 0 0 48%;
     border-left: 1px solid var(--hh-air-box);
     background: var(--hh-air-panel);
 }
 
 /* Settings, share and chests: two columns of cards on its side. */
-:root[data-handheld='landscape'] .octane-handheld-wired__flow.is-two {
+:root[data-handheld="landscape"] .octane-handheld-wired__flow.is-two {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-content: start;
@@ -149,7 +149,7 @@
     gap: var(--hh-space-3);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-wired__cards {
+:root[data-handheld="landscape"] .octane-handheld-wired__cards {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
 }
@@ -419,11 +419,11 @@
     background: var(--hh-air-cream);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-wired__column > .octane-handheld-wired__bar.is-sticky {
+:root[data-handheld="landscape"] .octane-handheld-wired__column > .octane-handheld-wired__bar.is-sticky {
     bottom: calc(-1 * var(--hh-space-3) - var(--octane-safe-bottom, 0px));
 }
 
-:root[data-handheld='landscape'] .octane-handheld-wired__column.is-detail > .octane-handheld-wired__bar.is-sticky {
+:root[data-handheld="landscape"] .octane-handheld-wired__column.is-detail > .octane-handheld-wired__bar.is-sticky {
     background: var(--hh-air-panel);
 }
 
@@ -453,7 +453,7 @@
 }
 
 :root[data-handheld] .octane-handheld-wired__back::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: -4px 0;
 }
@@ -679,7 +679,9 @@
 /* ---------------------------------------------------------------- fields */
 
 /* 44 px fields with 16 px text, so the phone does not zoom into them. */
-:root[data-handheld] .octane-handheld-wired :is(.octane-handheld-wired__input, .octane-number-input, .octane-handheld-wired__page-input, .octane-handheld-wired__code) {
+:root[data-handheld]
+    .octane-handheld-wired
+    :is(.octane-handheld-wired__input, .octane-number-input, .octane-handheld-wired__page-input, .octane-handheld-wired__code) {
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
@@ -847,7 +849,7 @@
     line-height: 16px;
 }
 
-:root[data-handheld] .octane-handheld-wired__badge[data-severity='WARNING'] {
+:root[data-handheld] .octane-handheld-wired__badge[data-severity="WARNING"] {
     background: var(--hh-air-green-deep);
 }
 
@@ -1069,18 +1071,18 @@
 }
 
 /* The monitor on its side, with no error open: statistics beside the logs. */
-:root[data-handheld='landscape'] .octane-handheld-wired__split[data-page='monitor'] > .octane-handheld-wired__column {
+:root[data-handheld="landscape"] .octane-handheld-wired__split[data-page="monitor"] > .octane-handheld-wired__column {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-content: start;
     align-items: start;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-wired__split[data-page='monitor'] > .octane-handheld-wired__column > .octane-handheld-wired__actions {
+:root[data-handheld="landscape"] .octane-handheld-wired__split[data-page="monitor"] > .octane-handheld-wired__column > .octane-handheld-wired__actions {
     grid-column: 2;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-wired__split[data-page='monitor'] > .octane-handheld-wired__column > :first-child {
+:root[data-handheld="landscape"] .octane-handheld-wired__split[data-page="monitor"] > .octane-handheld-wired__column > :first-child {
     grid-row: 1 / span 3;
 }
 
@@ -1095,7 +1097,7 @@
 }
 
 :root[data-handheld] .octane-handheld-wired__entry-meta > * + *::before {
-    content: '·';
+    content: "·";
     margin-right: var(--hh-space-2);
     color: var(--hh-air-text-muted);
 }
@@ -1140,6 +1142,6 @@
 }
 
 /* While a detail page stands beside it, the list keeps the part in view and its controls step aside. */
-:root[data-handheld='landscape'] #draggable-windows-container:has(.octane-handheld-wired-page.is-side) .octane-handheld-wired__page-aside {
+:root[data-handheld="landscape"] #draggable-windows-container:has(.octane-handheld-wired-page.is-side) .octane-handheld-wired__page-aside {
     display: none;
 }

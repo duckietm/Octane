@@ -54,13 +54,13 @@
 }
 
 /* On its side the list keeps a column at the left and the page takes the rest. */
-:root[data-handheld='landscape'] .octane-handheld-page__layout[data-page] > .octane-handheld-page__list {
+:root[data-handheld="landscape"] .octane-handheld-page__layout[data-page] > .octane-handheld-page__list {
     flex: 0 0 42%;
     border-right: 1px solid var(--hh-air-box);
 }
 
 /* A page of one column (a form) keeps a readable width in the middle of a flat phone. */
-:root[data-handheld='landscape'] .octane-handheld-page__layout.is-single > * {
+:root[data-handheld="landscape"] .octane-handheld-page__layout.is-single > * {
     box-sizing: border-box;
     max-width: 620px;
     margin: 0 auto;
@@ -223,7 +223,7 @@
 
 /* The pill is 36 px; the finger gets 44. */
 :root[data-handheld] .octane-handheld-page__back::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: -4px 0;
 }
@@ -421,7 +421,7 @@
 }
 
 :root[data-handheld] .octane-handheld-page__switch::after {
-    content: '';
+    content: "";
     position: absolute;
     top: 3px;
     left: 3px;
@@ -433,11 +433,11 @@
     transition: transform var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld] [aria-checked='true'] > .octane-handheld-page__switch {
+:root[data-handheld] [aria-checked="true"] > .octane-handheld-page__switch {
     background: var(--hh-air-green-mid);
 }
 
-:root[data-handheld] [aria-checked='true'] > .octane-handheld-page__switch::after {
+:root[data-handheld] [aria-checked="true"] > .octane-handheld-page__switch::after {
     transform: translateX(20px);
 }
 
@@ -490,7 +490,7 @@
     outline-offset: 0;
 }
 
-:root[data-handheld] .octane-handheld-page__input[aria-invalid='true'] {
+:root[data-handheld] .octane-handheld-page__input[aria-invalid="true"] {
     border-color: var(--hh-air-red);
 }
 
@@ -547,17 +547,17 @@
 }
 
 /* The quest the player is on, and (on its side) the one open beside the list. */
-:root[data-handheld] .octane-handheld-quests__card[data-state='accepted'] {
+:root[data-handheld] .octane-handheld-quests__card[data-state="accepted"] {
     border-color: var(--hh-air-track-blue);
 }
 
-:root[data-handheld] .octane-handheld-quests__card[data-active='true'] {
+:root[data-handheld] .octane-handheld-quests__card[data-active="true"] {
     box-shadow:
         0 0 0 2px var(--hh-air-select),
         var(--hh-shadow-card);
 }
 
-:root[data-handheld] .octane-handheld-quests__card[data-state='completed'] {
+:root[data-handheld] .octane-handheld-quests__card[data-state="completed"] {
     background: var(--hh-air-panel);
     box-shadow: none;
 }
@@ -603,13 +603,13 @@
     height: 72px;
 }
 
-:root[data-handheld] [data-state='accepted'] > * > .octane-handheld-quests__picture,
-:root[data-handheld] [data-state='accepted'] > .octane-handheld-quests__picture {
+:root[data-handheld] [data-state="accepted"] > * > .octane-handheld-quests__picture,
+:root[data-handheld] [data-state="accepted"] > .octane-handheld-quests__picture {
     background: var(--hh-air-track-medium);
 }
 
-:root[data-handheld] [data-state='completed'] > * > .octane-handheld-quests__picture,
-:root[data-handheld] [data-state='completed'] > .octane-handheld-quests__picture {
+:root[data-handheld] [data-state="completed"] > * > .octane-handheld-quests__picture,
+:root[data-handheld] [data-state="completed"] > .octane-handheld-quests__picture {
     background: var(--hh-air-cream);
 }
 
@@ -649,7 +649,7 @@
     gap: var(--hh-space-2);
 }
 
-:root[data-handheld] [data-state='completed'] .octane-handheld-page__bar-fill {
+:root[data-handheld] [data-state="completed"] .octane-handheld-page__bar-fill {
     background: var(--hh-air-count-green);
 }
 
@@ -812,7 +812,7 @@
     gap: var(--hh-space-2);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-daily__grid {
+:root[data-handheld="landscape"] .octane-handheld-daily__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -824,20 +824,20 @@
     padding-left: var(--hh-space-4);
 }
 
-:root[data-handheld] .octane-handheld-daily__task[data-style='green'] {
+:root[data-handheld] .octane-handheld-daily__task[data-style="green"] {
     box-shadow:
         inset 4px 0 0 var(--hh-air-count-green),
         var(--hh-shadow-card);
 }
 
-:root[data-handheld] .octane-handheld-daily__task[data-style='yellow'] {
+:root[data-handheld] .octane-handheld-daily__task[data-style="yellow"] {
     background: var(--hh-air-track-premium);
     box-shadow:
         inset 4px 0 0 var(--hh-air-premium),
         var(--hh-shadow-card);
 }
 
-:root[data-handheld] .octane-handheld-daily__task[data-state='claimed'] {
+:root[data-handheld] .octane-handheld-daily__task[data-state="claimed"] {
     background: var(--hh-air-panel);
 }
 
@@ -971,7 +971,7 @@
     box-shadow: var(--hh-shadow-card);
 }
 
-:root[data-handheld] .octane-handheld-guide__duty[data-on='true'] {
+:root[data-handheld] .octane-handheld-guide__duty[data-on="true"] {
     border-color: var(--hh-air-green-mid);
     background: var(--hh-air-white);
     box-shadow:
@@ -1074,7 +1074,7 @@
     max-width: 88%;
 }
 
-:root[data-handheld] .octane-handheld-guide__line[data-own='true'] {
+:root[data-handheld] .octane-handheld-guide__line[data-own="true"] {
     flex-direction: row-reverse;
     align-self: flex-end;
 }
@@ -1110,7 +1110,7 @@
     box-shadow: var(--hh-shadow-card);
 }
 
-:root[data-handheld] [data-own='true'] > .octane-handheld-guide__bubble {
+:root[data-handheld] [data-own="true"] > .octane-handheld-guide__bubble {
     border-color: var(--hh-air-select-outer);
     border-radius: var(--hh-radius-l) var(--hh-radius-l) var(--hh-radius-s) var(--hh-radius-l);
     background: var(--hh-air-track-light);
@@ -1172,11 +1172,11 @@
 
 /* On its side the end of the session sits in the strip on top and the bar goes, so the chat keeps its height. */
 :root[data-handheld] .octane-handheld-guide__resolve-side,
-:root[data-handheld='landscape'] .octane-handheld-guide__page.is-chat > .octane-handheld-page__actions {
+:root[data-handheld="landscape"] .octane-handheld-guide__page.is-chat > .octane-handheld-page__actions {
     display: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-guide__resolve-side {
+:root[data-handheld="landscape"] .octane-handheld-guide__resolve-side {
     display: inline-flex;
 }
 
@@ -1249,12 +1249,12 @@
     flex: none;
 }
 
-:root[data-handheld] .octane-handheld-guide__log-line[data-suspect='true'] .octane-handheld-guide__bubble {
+:root[data-handheld] .octane-handheld-guide__log-line[data-suspect="true"] .octane-handheld-guide__bubble {
     border-color: var(--hh-air-red);
     box-shadow: inset 3px 0 0 var(--hh-air-red);
 }
 
-:root[data-handheld] .octane-handheld-guide__log-line[data-suspect='true'] .octane-handheld-guide__name {
+:root[data-handheld] .octane-handheld-guide__log-line[data-suspect="true"] .octane-handheld-guide__name {
     color: var(--hh-air-red-deep);
 }
 
@@ -1303,16 +1303,16 @@
 }
 
 /* On its side the votes take the row with "I can't decide" beside them, so the log keeps its height. */
-:root[data-handheld='landscape'] .octane-handheld-guide__page.is-review .octane-handheld-guide__votes {
+:root[data-handheld="landscape"] .octane-handheld-guide__page.is-review .octane-handheld-guide__votes {
     flex: 3 1 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-guide__page.is-review .octane-handheld-guide__vote {
+:root[data-handheld="landscape"] .octane-handheld-guide__page.is-review .octane-handheld-guide__vote {
     flex-direction: row;
     min-height: var(--hh-touch);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-guide__page.is-review .octane-handheld-guide__question {
+:root[data-handheld="landscape"] .octane-handheld-guide__page.is-review .octane-handheld-guide__question {
     display: none;
 }
 
@@ -1375,16 +1375,16 @@
 }
 
 /* The round icons of the account rows, each action in its own colour. */
-:root[data-handheld] .octane-handheld-page__row-icon[data-tone='deep'] {
+:root[data-handheld] .octane-handheld-page__row-icon[data-tone="deep"] {
     background: var(--hh-air-blue-header-line);
 }
 
-:root[data-handheld] .octane-handheld-page__row-icon[data-tone='gold'] {
+:root[data-handheld] .octane-handheld-page__row-icon[data-tone="gold"] {
     background: var(--hh-air-count-yellow);
     color: var(--hh-air-text);
 }
 
-:root[data-handheld] .octane-handheld-page__row-icon[data-tone='off'] {
+:root[data-handheld] .octane-handheld-page__row-icon[data-tone="off"] {
     background: var(--hh-air-box);
     box-shadow: none;
     color: var(--hh-air-text-muted);
@@ -1457,19 +1457,19 @@
     transition: background-color var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld] [data-tone='weak'] .octane-handheld-account__strength-bar > [data-on='true'] {
+:root[data-handheld] [data-tone="weak"] .octane-handheld-account__strength-bar > [data-on="true"] {
     background: var(--hh-air-red);
 }
 
-:root[data-handheld] [data-tone='fair'] .octane-handheld-account__strength-bar > [data-on='true'] {
+:root[data-handheld] [data-tone="fair"] .octane-handheld-account__strength-bar > [data-on="true"] {
     background: var(--hh-air-count-yellow);
 }
 
-:root[data-handheld] [data-tone='good'] .octane-handheld-account__strength-bar > [data-on='true'] {
+:root[data-handheld] [data-tone="good"] .octane-handheld-account__strength-bar > [data-on="true"] {
     background: var(--hh-air-blue);
 }
 
-:root[data-handheld] [data-tone='strong'] .octane-handheld-account__strength-bar > [data-on='true'] {
+:root[data-handheld] [data-tone="strong"] .octane-handheld-account__strength-bar > [data-on="true"] {
     background: var(--hh-air-green-mid);
 }
 

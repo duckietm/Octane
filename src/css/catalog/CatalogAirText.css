@@ -13,7 +13,15 @@
 }
 
 .octane-catalog-window
-    :where(*):not(svg, svg *, .layout-item-count, .octane-catalog-air-frontpage__title, .octane-catalog-air-bc__item-head, .octane-catalog-air-info__recycler-title, .octane-catalog-air-info__recycler-title *) {
+    :where(*):not(
+        svg,
+        svg *,
+        .layout-item-count,
+        .octane-catalog-air-frontpage__title,
+        .octane-catalog-air-bc__item-head,
+        .octane-catalog-air-info__recycler-title,
+        .octane-catalog-air-info__recycler-title *
+    ) {
     font-family: inherit !important;
 }
 
@@ -205,7 +213,11 @@
         border-image-source: var(--habbo-skin-shiny-pressed) !important;
     }
 
-    .octane-catalog-window :where(.octane-catalog-redeem-button, .octane-catalog-air-info__guild-buy, .octane-catalog-guild-join-btn).habbo-btn-primary:is(:disabled, .pointer-events-none) {
+    .octane-catalog-window
+        :where(.octane-catalog-redeem-button, .octane-catalog-air-info__guild-buy, .octane-catalog-guild-join-btn).habbo-btn-primary:is(
+            :disabled,
+            .pointer-events-none
+        ) {
         border-image-source: var(--habbo-skin-shiny-disabled) !important;
         color: #777777 !important;
     }

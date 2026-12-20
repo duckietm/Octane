@@ -47,14 +47,14 @@
 }
 
 .octane-avatar-editor-stage::before {
-    content: '';
+    content: "";
     position: absolute;
     left: 1px;
     top: 109px;
     z-index: 1;
     width: 486px;
     height: 365px;
-    background: url('@/assets/images/avatareditor/air/tab-content.png') 0 0 / 486px 365px no-repeat;
+    background: url("@/assets/images/avatareditor/air/tab-content.png") 0 0 / 486px 365px no-repeat;
     image-rendering: var(--octane-pixel-art, pixelated);
     pointer-events: none;
 }
@@ -126,18 +126,18 @@
     padding: 0 !important;
     border: 0 !important;
     border-radius: 0 !important;
-    background: url('@/assets/images/avatareditor/air/tab-default.png') 0 0 / 52px 32px no-repeat !important;
+    background: url("@/assets/images/avatareditor/air/tab-default.png") 0 0 / 52px 32px no-repeat !important;
     box-shadow: none !important;
     image-rendering: var(--octane-pixel-art, pixelated);
 }
 
 .octane-avatar-editor .avatar-editor-tabs .octane-avatar-editor-main-tab:hover {
-    background-image: url('@/assets/images/avatareditor/air/tab-hover.png') !important;
+    background-image: url("@/assets/images/avatareditor/air/tab-hover.png") !important;
 }
 
 .octane-avatar-editor .avatar-editor-tabs .octane-avatar-editor-main-tab.octane-card-tab-item-active {
     z-index: 2;
-    background-image: url('@/assets/images/avatareditor/air/tab-selected.png') !important;
+    background-image: url("@/assets/images/avatareditor/air/tab-selected.png") !important;
     box-shadow: none !important;
 }
 
@@ -388,12 +388,12 @@
 }
 
 .octane-avatar-editor .avatar-parts::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     z-index: 0;
     display: none;
-    background: url('@/assets/images/avatareditor/air/part-highlight.png') center no-repeat;
+    background: url("@/assets/images/avatareditor/air/part-highlight.png") center no-repeat;
     image-rendering: var(--octane-pixel-art, pixelated);
     pointer-events: none;
 }
@@ -409,11 +409,11 @@
 }
 
 .octane-avatar-editor .avatar-parts.is-loading::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     z-index: 2;
-    background: url('@/assets/images/avatareditor/air/download.png') center no-repeat;
+    background: url("@/assets/images/avatareditor/air/download.png") center no-repeat;
     background-size: auto;
     animation: none;
     image-rendering: var(--octane-pixel-art, pixelated);
@@ -630,23 +630,23 @@
 }
 
 .avatar-editor-palette-color {
-    background-image: url('@/assets/images/avatareditor/air/palette-color.png');
+    background-image: url("@/assets/images/avatareditor/air/palette-color.png");
     background-repeat: no-repeat;
     background-position: center;
     background-blend-mode: multiply;
-    -webkit-mask: url('@/assets/images/avatareditor/air/palette-color.png') center / 13px 21px no-repeat;
-    mask: url('@/assets/images/avatareditor/air/palette-color.png') center / 13px 21px no-repeat;
+    -webkit-mask: url("@/assets/images/avatareditor/air/palette-color.png") center / 13px 21px no-repeat;
+    mask: url("@/assets/images/avatareditor/air/palette-color.png") center / 13px 21px no-repeat;
     image-rendering: var(--octane-pixel-art, pixelated);
 }
 
 .avatar-editor-palette-frame {
-    background: url('@/assets/images/avatareditor/air/palette-default.png') center no-repeat;
+    background: url("@/assets/images/avatareditor/air/palette-default.png") center no-repeat;
     image-rendering: var(--octane-pixel-art, pixelated);
 }
 
 .avatar-editor-palette-item:hover .avatar-editor-palette-frame,
 .avatar-editor-palette-item.is-selected .avatar-editor-palette-frame {
-    background-image: url('@/assets/images/avatareditor/air/palette-selected.png');
+    background-image: url("@/assets/images/avatareditor/air/palette-selected.png");
 }
 
 .avatar-editor-palette-item.is-locked {
@@ -718,7 +718,7 @@
 }
 
 .octane-avatar-editor .figure-preview-container::after {
-    content: '';
+    content: "";
     position: absolute;
     top: 75%;
     right: 0;
@@ -914,13 +914,13 @@
 }
 
 .octane-avatar-editor-wardrobe-slots::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     z-index: 2;
     box-sizing: border-box;
     border: 6px solid transparent;
-    border-image-source: url('@/assets/images/avatareditor/wardrobe-slots-border.png');
+    border-image-source: url("@/assets/images/avatareditor/wardrobe-slots-border.png");
     border-image-slice: 6;
     border-image-width: 6px;
     border-image-repeat: stretch;
@@ -970,14 +970,14 @@
 .octane-avatar-editor-wardrobe-slot-set {
     left: 3px;
     top: 3px;
-    background-image: url('@/assets/images/avatareditor/wardrobe-arrow-save.png');
+    background-image: url("@/assets/images/avatareditor/wardrobe-arrow-save.png");
     background-position: center 12px;
 }
 
 .octane-avatar-editor-wardrobe-slot-get {
     left: 2px;
     top: 28px;
-    background-image: url('@/assets/images/avatareditor/wardrobe-arrow-wear.png');
+    background-image: url("@/assets/images/avatareditor/wardrobe-arrow-wear.png");
     background-position: center 3px;
 }
 
@@ -1302,14 +1302,14 @@
     cursor: pointer;
 }
 
-.octane-avatar-editor-nft-outfit[aria-pressed='true'],
+.octane-avatar-editor-nft-outfit[aria-pressed="true"],
 .octane-avatar-editor-nft-outfit:focus-visible {
     outline: 2px solid #ffffff;
     outline-offset: 1px;
 }
 
 .octane-avatar-editor-nft-outfit.is-worn::after {
-    content: '';
+    content: "";
     position: absolute;
     right: 2px;
     bottom: 2px;

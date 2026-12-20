@@ -6,7 +6,7 @@
 
     .track {
         height: 3px;
-        border-radius: .25rem;
+        border-radius: 0.25rem;
         overflow: hidden;
 
         &.track-0 {
@@ -38,16 +38,14 @@
         }
 
         &.degree {
-
             &:after {
-                content: '\00b0'
+                content: "\00b0";
             }
         }
 
         &.percent {
-
             &:after {
-                content: '\0025'
+                content: "\0025";
             }
         }
     }

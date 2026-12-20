@@ -41,7 +41,7 @@
 }
 
 /* Under the settings page the wheel stays drawn (hidden, not removed), so a spin that runs ends and lands. */
-:root[data-handheld] .octane-handheld-wheel__page.is-wheel[data-covered='true'] {
+:root[data-handheld] .octane-handheld-wheel__page.is-wheel[data-covered="true"] {
     position: absolute;
     inset: 0;
     visibility: hidden;
@@ -286,7 +286,7 @@
         var(--hh-shadow-card);
 }
 
-:root[data-handheld] .octane-handheld-wheel__prize[data-tier='rare'] {
+:root[data-handheld] .octane-handheld-wheel__prize[data-tier="rare"] {
     background: linear-gradient(180deg, var(--hh-air-white) 0%, var(--hh-air-track-tip) 100%);
 }
 
@@ -316,12 +316,12 @@
     -webkit-line-clamp: 2;
 }
 
-:root[data-handheld] .octane-handheld-wheel__prize[data-tier='rare'] .octane-handheld-wheel__prize-label {
+:root[data-handheld] .octane-handheld-wheel__prize[data-tier="rare"] .octane-handheld-wheel__prize-label {
     font-family: var(--hh-font-bold);
     font-weight: 700;
 }
 
-:root[data-handheld] .octane-handheld-wheel__prize[data-tier='none'] .octane-handheld-wheel__prize-label {
+:root[data-handheld] .octane-handheld-wheel__prize[data-tier="none"] .octane-handheld-wheel__prize-label {
     color: var(--hh-air-text-muted);
 }
 
@@ -575,7 +575,7 @@
     -webkit-overflow-scrolling: touch;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-wheel-settings__list {
+:root[data-handheld="landscape"] .octane-handheld-wheel-settings__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -685,7 +685,7 @@
 }
 
 :root[data-handheld] .octane-select-trigger.octane-handheld-wheel-settings__input::after {
-    content: '';
+    content: "";
     position: absolute;
     top: 50%;
     right: 16px;
@@ -743,7 +743,7 @@
 /* ---------------------------------------------------------------- on its side */
 
 /* The wheel at the left, as high as the sheet; the button, the spins, the prizes and the winners scroll at the right. */
-:root[data-handheld='landscape'] .octane-handheld-wheel__page.is-wheel {
+:root[data-handheld="landscape"] .octane-handheld-wheel__page.is-wheel {
     display: grid;
     grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
     gap: var(--hh-space-4);
@@ -751,14 +751,14 @@
     overflow: hidden;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-wheel__stage {
+:root[data-handheld="landscape"] .octane-handheld-wheel__stage {
     height: 100%;
     min-height: 0;
     padding-bottom: var(--hh-space-2);
     overflow: hidden;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-wheel__side {
+:root[data-handheld="landscape"] .octane-handheld-wheel__side {
     min-height: 0;
     padding: var(--hh-space-3) var(--hh-space-3) var(--hh-space-4) 0;
     overflow-x: hidden;

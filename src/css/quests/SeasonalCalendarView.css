@@ -96,7 +96,10 @@
     overflow: hidden;
     max-width: 62px;
     color: #fff;
-    font: 700 13px Ubuntu, Arial, sans-serif;
+    font:
+        700 13px Ubuntu,
+        Arial,
+        sans-serif;
     line-height: 16px;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -187,7 +190,7 @@
     inset: 2px;
     border-radius: 3px;
     background: linear-gradient(#95dfe4 0 46px, #70d7dd 46px);
-    content: '';
+    content: "";
 }
 
 .octane-seasonal-promo-preview {
@@ -209,7 +212,10 @@
 }
 
 .octane-seasonal-promo-header {
-    font: 700 12px Ubuntu, Arial, sans-serif;
+    font:
+        700 12px Ubuntu,
+        Arial,
+        sans-serif;
 }
 
 .octane-seasonal-promo-name {
@@ -249,7 +255,7 @@
     inset: 2px;
     border-radius: 3px;
     background: linear-gradient(#d4e4e8 0 46px, #c6d7dd 46px);
-    content: '';
+    content: "";
 }
 
 .octane-seasonal-teaser-header,
@@ -320,7 +326,7 @@
     border: 3px solid #5f7076;
     border-bottom: 0;
     border-radius: 5px 5px 0 0;
-    content: '';
+    content: "";
 }
 
 .octane-seasonal-teaser-info {

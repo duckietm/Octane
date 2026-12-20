@@ -191,7 +191,7 @@
 }
 
 :root[data-handheld] .octane-handheld-about__credits li::before {
-    content: '★ ';
+    content: "★ ";
     color: var(--hh-air-premium);
 }
 
@@ -222,21 +222,21 @@
 
 /* ---------------------------------------------------------------- on its side: the band beside the sections */
 
-:root[data-handheld='landscape'] .octane-handheld-about__hero {
+:root[data-handheld="landscape"] .octane-handheld-about__hero {
     min-height: 72px;
     padding: var(--hh-space-2) var(--hh-space-3);
     gap: var(--hh-space-2);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-about__section {
+:root[data-handheld="landscape"] .octane-handheld-about__section {
     padding: var(--hh-space-2) var(--hh-space-3);
     gap: var(--hh-space-1);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-about__section-title {
+:root[data-handheld="landscape"] .octane-handheld-about__section-title {
     font-size: var(--hh-size-m);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-about__avatar {
+:root[data-handheld="landscape"] .octane-handheld-about__avatar {
     height: 72px;
 }

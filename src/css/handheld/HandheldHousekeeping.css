@@ -36,12 +36,12 @@
     padding-left: var(--hh-space-3);
 }
 
-:root[data-handheld] .octane-handheld-hk__status [role='status'] {
+:root[data-handheld] .octane-handheld-hk__status [role="status"] {
     min-height: var(--hh-touch);
     font-size: var(--hh-size-m);
 }
 
-:root[data-handheld] .octane-handheld-hk__status [role='status'] button {
+:root[data-handheld] .octane-handheld-hk__status [role="status"] button {
     width: var(--hh-touch);
     height: var(--hh-touch);
     margin-right: calc(var(--hh-space-2) * -1);
@@ -52,12 +52,12 @@
     font-size: var(--hh-size-field);
 }
 
-:root[data-handheld] .octane-handheld-hk__status [role='status'] > div > input {
+:root[data-handheld] .octane-handheld-hk__status [role="status"] > div > input {
     flex: 1 1 0;
     min-width: 0;
 }
 
-:root[data-handheld] .octane-handheld-hk__status [role='status'] > div > button:not([aria-label]) {
+:root[data-handheld] .octane-handheld-hk__status [role="status"] > div > button:not([aria-label]) {
     flex: none;
     width: auto;
     height: var(--hh-touch);
@@ -94,14 +94,14 @@
     flex: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-hk__menu {
+:root[data-handheld="landscape"] .octane-handheld-hk__menu {
     flex: 0 0 272px;
     gap: var(--hh-space-2);
     padding-top: var(--hh-space-2);
     border-right: 1px solid var(--hh-air-box);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-hk__page {
+:root[data-handheld="landscape"] .octane-handheld-hk__page {
     padding-top: var(--hh-space-2);
 }
 
@@ -132,14 +132,14 @@
 }
 
 /* The search's list hangs under the box, as wide as the card. */
-:root[data-handheld] .octane-handheld-hk__root .octane-hk-popover[role='listbox'],
+:root[data-handheld] .octane-handheld-hk__root .octane-hk-popover[role="listbox"],
 :root[data-handheld] .octane-handheld-hk__search .octane-hk-popover {
     width: calc(100vw - 2 * var(--hh-space-4));
     max-width: 360px;
     border-radius: var(--hh-radius-m);
 }
 
-:root[data-handheld] .octane-handheld-hk__search .octane-hk-popover [role='option'] {
+:root[data-handheld] .octane-handheld-hk__search .octane-hk-popover [role="option"] {
     min-height: var(--hh-touch);
     padding: 0 var(--hh-space-3);
     font-size: var(--hh-size-m);
@@ -196,11 +196,11 @@
     background: var(--hh-air-track-light);
 }
 
-:root[data-handheld] .octane-handheld-hk__row[data-active='true'] {
+:root[data-handheld] .octane-handheld-hk__row[data-active="true"] {
     background: var(--hh-air-track-active);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-hk__row {
+:root[data-handheld="landscape"] .octane-handheld-hk__row {
     min-height: var(--hh-touch);
 }
 
@@ -302,7 +302,7 @@
 
 /* The pill is 36 px; the finger gets 44. */
 :root[data-handheld] .octane-handheld-hk__back::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: -4px 0;
 }
@@ -356,17 +356,17 @@
 }
 
 /* Two or more columns of fields and facts: two on a phone held upright, one for a field beside a wide one. */
-:root[data-handheld='portrait'] .octane-handheld-hk__content :is(.grid-cols-3, .grid-cols-4) {
+:root[data-handheld="portrait"] .octane-handheld-hk__content :is(.grid-cols-3, .grid-cols-4) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-:root[data-handheld='portrait'] .octane-handheld-hk__content :is(.grid-cols-\[180px_1fr\], .grid-cols-\[110px_1fr\]) {
+:root[data-handheld="portrait"] .octane-handheld-hk__content :is(.grid-cols-\[180px_1fr\], .grid-cols-\[110px_1fr\]) {
     grid-template-columns: minmax(0, 1fr);
 }
 
 /* Fields beside their button (currencies, timed sanctions) and side-by-side cards take one line each upright. */
-:root[data-handheld='portrait'] .octane-handheld-hk__content .grid:has(> * > label .octane-number-input),
-:root[data-handheld='portrait'] .octane-handheld-hk__content .grid-cols-2:has(> section) {
+:root[data-handheld="portrait"] .octane-handheld-hk__content .grid:has(> * > label .octane-number-input),
+:root[data-handheld="portrait"] .octane-handheld-hk__content .grid-cols-2:has(> section) {
     grid-template-columns: minmax(0, 1fr);
 }
 
@@ -375,7 +375,7 @@
 }
 
 /* Forms of labelled fields: one field per line upright, each as wide as the line. */
-:root[data-handheld='portrait'] .octane-handheld-hk__content .grid-cols-2:has(> label :is(input, textarea, .octane-select-trigger)) {
+:root[data-handheld="portrait"] .octane-handheld-hk__content .grid-cols-2:has(> label :is(input, textarea, .octane-select-trigger)) {
     grid-template-columns: minmax(0, 1fr);
 }
 
@@ -389,7 +389,7 @@
 }
 
 /* The timed sanctions: number and button on one line each. */
-:root[data-handheld='portrait'] .octane-handheld-hk__content section > .grid-cols-2:has(.octane-number-input) {
+:root[data-handheld="portrait"] .octane-handheld-hk__content section > .grid-cols-2:has(.octane-number-input) {
     grid-template-columns: minmax(0, 1fr);
 }
 
@@ -428,7 +428,7 @@
 }
 
 /* Fields: 16 px so the phone does not zoom, a finger high. */
-:root[data-handheld] .octane-handheld-hk__root :is(input:not([type='checkbox'], [type='radio'], [type='range'], [aria-hidden='true']), textarea) {
+:root[data-handheld] .octane-handheld-hk__root :is(input:not([type="checkbox"], [type="radio"], [type="range"], [aria-hidden="true"]), textarea) {
     box-sizing: border-box;
     min-height: var(--hh-touch);
     border-radius: var(--hh-radius-s);
@@ -552,7 +552,18 @@
 }
 
 /* Small icon-only buttons of the desktop rows (open user, clear, remove) get a finger-sized box. */
-:root[data-handheld] .octane-handheld-hk__content button:not(.hk-btn, .octane-handheld-hk__card, .octane-handheld-hk__back, .hk-segmented__item, .octane-select-trigger, .octane-checkbox, [role='spinbutton'] button, .octane-number-input button) {
+:root[data-handheld]
+    .octane-handheld-hk__content
+    button:not(
+        .hk-btn,
+        .octane-handheld-hk__card,
+        .octane-handheld-hk__back,
+        .hk-segmented__item,
+        .octane-select-trigger,
+        .octane-checkbox,
+        [role="spinbutton"] button,
+        .octane-number-input button
+    ) {
     min-width: 36px;
     min-height: 36px;
 }
@@ -622,16 +633,16 @@
 }
 
 /* The soundboard rows: name and facts over the actions. */
-:root[data-handheld] .octane-handheld-hk__content [data-testid^='soundboard-catalog-row-'] {
+:root[data-handheld] .octane-handheld-hk__content [data-testid^="soundboard-catalog-row-"] {
     grid-template-columns: minmax(0, 1fr);
     border-radius: var(--hh-radius-m);
 }
 
-:root[data-handheld] .octane-handheld-hk__content [data-testid^='soundboard-catalog-row-'] > div:last-child {
+:root[data-handheld] .octane-handheld-hk__content [data-testid^="soundboard-catalog-row-"] > div:last-child {
     gap: var(--hh-space-2);
 }
 
-:root[data-handheld] .octane-handheld-hk__content [data-testid^='soundboard-catalog-row-'] button {
+:root[data-handheld] .octane-handheld-hk__content [data-testid^="soundboard-catalog-row-"] button {
     min-width: var(--hh-touch);
     min-height: var(--hh-touch);
     font-size: var(--hh-size-m);
@@ -809,7 +820,7 @@
     margin-top: var(--hh-space-1);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-hk__ranks {
+:root[data-handheld="landscape"] .octane-handheld-hk__ranks {
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
@@ -825,11 +836,11 @@
     background: var(--hh-air-panel);
 }
 
-:root[data-handheld] .octane-handheld-hk__rank[data-own='true'] {
+:root[data-handheld] .octane-handheld-hk__rank[data-own="true"] {
     background: var(--hh-air-track-tip);
 }
 
-:root[data-handheld] .octane-handheld-hk__rank[data-locked='true'] {
+:root[data-handheld] .octane-handheld-hk__rank[data-locked="true"] {
     color: var(--hh-air-text-muted);
 }
 
@@ -876,7 +887,7 @@
 /* ---------------------------------------------------------------- the typed danger confirmation */
 
 /* A centred card over the whole sheet. */
-:root[data-handheld] .octane-handheld-hk__root [aria-modal='true'] {
+:root[data-handheld] .octane-handheld-hk__root [aria-modal="true"] {
     position: absolute;
     inset: 0;
     z-index: 60;
@@ -887,7 +898,7 @@
     background: var(--hh-air-outline);
 }
 
-:root[data-handheld] .octane-handheld-hk__root [aria-modal='true'] > .octane-hk-popover {
+:root[data-handheld] .octane-handheld-hk__root [aria-modal="true"] > .octane-hk-popover {
     box-sizing: border-box;
     gap: var(--hh-space-3);
     width: 100%;
@@ -900,25 +911,25 @@
     font-size: var(--hh-size-m);
 }
 
-:root[data-handheld] .octane-handheld-hk__root [aria-modal='true'] > .octane-hk-popover > div:first-child {
+:root[data-handheld] .octane-handheld-hk__root [aria-modal="true"] > .octane-hk-popover > div:first-child {
     color: var(--hh-air-red);
     font-family: var(--hh-font-bold);
     font-size: var(--hh-size-l);
 }
 
-:root[data-handheld] .octane-handheld-hk__root [aria-modal='true'] p {
+:root[data-handheld] .octane-handheld-hk__root [aria-modal="true"] p {
     font-size: var(--hh-size-m);
     line-height: 18px;
 }
 
-:root[data-handheld] .octane-handheld-hk__root [aria-modal='true'] label {
+:root[data-handheld] .octane-handheld-hk__root [aria-modal="true"] label {
     font-size: var(--hh-size-s);
 }
 
-:root[data-handheld] .octane-handheld-hk__root [aria-modal='true'] .justify-end {
+:root[data-handheld] .octane-handheld-hk__root [aria-modal="true"] .justify-end {
     flex-wrap: nowrap;
 }
 
-:root[data-handheld] .octane-handheld-hk__root [aria-modal='true'] .justify-end > button {
+:root[data-handheld] .octane-handheld-hk__root [aria-modal="true"] .justify-end > button {
     flex: 1 1 0;
 }

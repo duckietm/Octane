@@ -326,7 +326,7 @@
     border: 5px solid transparent;
     border-right-color: #a3201d;
     transform: translateY(-50%);
-    content: '';
+    content: "";
 }
 
 .octane-guardian-results__footer {
