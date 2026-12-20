@@ -52,7 +52,13 @@
             },
             "correctness": {
                 "noComponentHookFactories": "warn",
-                "useExhaustiveDependencies": "warn"
+                "useExhaustiveDependencies": {
+                    "level": "warn",
+                    "options": {
+                        "reportUnnecessaryDependencies": false,
+                        "hooks": [{ "name": "useLiveState", "stableResult": [1, 2] }]
+                    }
+                }
             },
             "security": {
                 "noDangerouslySetInnerHtml": "warn"
