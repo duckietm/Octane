@@ -46,15 +46,15 @@ const FALLBACK_VIEW = { w: 340, h: Math.round((340 * WORLD_H) / WORLD_W) };
 
 const clampZoom = (z: number): number => Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, z));
 
-const computeRoomBounds = (state: FloorplanState): { x: number; y: number; w: number; h: number } | null => {
+const computeRoomBounds = (tiles: FloorplanState['tiles']): { x: number; y: number; w: number; h: number } | null => {
     let minX = Infinity;
     let minY = Infinity;
     let maxX = -Infinity;
     let maxY = -Infinity;
     let found = false;
 
-    for (let r = 0; r < state.tiles.length; r++) {
-        const row = state.tiles[r];
+    for (let r = 0; r < tiles.length; r++) {
+        const row = tiles[r];
 
         if (!row) continue;
 
@@ -104,7 +104,7 @@ export const FloorplanCanvasSVG: FC<Props> = ({ state, dispatch, panMode }) => {
     const pendingCenterRef = useRef<{ x: number; y: number } | null>(null);
     const [centerTick, setCenterTick] = useState(0);
 
-    const roomBounds = useMemo(() => computeRoomBounds(state), [state.tiles]);
+    const roomBounds = useMemo(() => computeRoomBounds(state.tiles), [state.tiles]);
 
     const scale = zoom * BASE_SCALE;
     const visW = viewport.w / scale;

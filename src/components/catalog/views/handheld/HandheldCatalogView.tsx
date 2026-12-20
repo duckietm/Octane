@@ -1,4 +1,4 @@
-import { type FC, type ReactNode, useMemo } from 'react';
+import { type FC, type ReactNode, useCallback, useMemo } from 'react';
 import { FaCog } from 'react-icons/fa';
 import {
     GetConfigurationValue,
@@ -101,13 +101,16 @@ export const HandheldCatalogView: FC<HandheldCatalogViewProps> = (props) => {
         [rootNode, useTabs]
     );
     const activeTab = tabs.find((tab) => tab.node === browser.tabNode)?.id ?? null;
-    const nameOf = (node: ICatalogNode | null) => (!node || node === rootNode ? title : handheldCatalogLabel(node.localization));
+    const nameOf = useCallback(
+        (node: ICatalogNode | null) => (!node || node === rootNode ? title : handheldCatalogLabel(node.localization)),
+        [rootNode, title]
+    );
     const showsSearchPage = !!searchResult && (currentPage?.pageId ?? -1) === -1;
     const pageNode = activeNodes?.length ? activeNodes[activeNodes.length - 1] : null;
     const pageTitle = showsSearchPage ? LocalizeText('catalog.search.header') : handheldCatalogLabel(pageNode?.localization ?? title);
     const pageContext = useMemo(
         () => ({ pageTitle, backLabel: nameOf(browser.listNode), onBack: browser.goBack }),
-        [pageTitle, browser.listNode, browser.goBack, rootNode, title]
+        [pageTitle, browser.listNode, browser.goBack, nameOf]
     );
     // The default page carries the strip in its own bottom panel; any other layout gets it from here.
     const pageOwnsStrip = handheldCatalogPageHasPanel(currentPage, activeNodes, adminMode);
