@@ -11,7 +11,10 @@ const art = (name: string) => existsSync(resolve(__dirname, '../../assets/images
 // The official styles added with client build 135: WIRED Link Speaker, gold bar, recycled, paint splatter.
 describe('chat bubble styles 253, 1028, 10000 and 10001', () => {
     it.each([253, 1028, 10000, 10001])('style %i has its bubble rule and its art', (styleId) => {
-        expect(css).toContain(`&.bubble-${styleId} {\n            border-image-source: url('@/assets/images/chat/chatbubbles/bubble_${styleId}.png');`);
+        // The quotes around the url are the CSS formatter's to choose, so the rule is matched without them.
+        expect(css).toMatch(
+            new RegExp(`&\\.bubble-${styleId} \\{\\n\\s+border-image-source: url\\(["']@/assets/images/chat/chatbubbles/bubble_${styleId}\\.png["']\\);`)
+        );
         expect(art(`bubble_${styleId}.png`)).toBe(true);
     });
 

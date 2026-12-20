@@ -17,7 +17,7 @@
 
 /* The window of the viewfinder covers the screen but draws nothing itself and lets the touches through; the layer inside
    decides where they go (the full-screen sheet rule would paint the header blue and the cream behind the notch). */
-:root[data-handheld] .draggable-window[data-handheld-window='sheet']:has(> .octane-handheld-camera) {
+:root[data-handheld] .draggable-window[data-handheld-window="sheet"]:has(> .octane-handheld-camera) {
     padding: 0;
     background: none;
     pointer-events: none;
@@ -30,10 +30,10 @@
     display: grid;
     box-sizing: border-box;
     grid-template-areas:
-        'top'
-        'stage'
-        'roll'
-        'actions';
+        "top"
+        "stage"
+        "roll"
+        "actions";
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto auto;
     width: 100%;
@@ -149,6 +149,7 @@
     grid-template-columns: minmax(0, 1fr) 320px minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) 320px minmax(0, 1fr);
     /* On whole pixels where the browser can round: the capture frame is read from this place and rounded to whole pixels. */
+    /* biome-ignore lint/suspicious/noDuplicateProperties: the pair above is the fallback for engines without round(). */
     grid-template-columns: max(0px, round(down, (100% - 320px) / 2, 1px)) 320px minmax(0, 1fr);
     grid-template-rows: max(0px, round(down, (100% - 320px) / 2, 1px)) 320px minmax(0, 1fr);
     min-width: 0;
@@ -298,7 +299,8 @@
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
     gap: var(--hh-space-3);
-    padding: var(--hh-space-2) calc(var(--hh-space-4) + var(--octane-safe-right, 0px)) calc(var(--hh-space-3) + var(--octane-safe-bottom, 0px)) calc(var(--hh-space-4) + var(--octane-safe-left, 0px));
+    padding: var(--hh-space-2) calc(var(--hh-space-4) + var(--octane-safe-right, 0px)) calc(var(--hh-space-3) + var(--octane-safe-bottom, 0px))
+        calc(var(--hh-space-4) + var(--octane-safe-left, 0px));
     background: var(--octane-camera-glass);
     pointer-events: auto;
     -webkit-backdrop-filter: var(--hh-blur);
@@ -394,15 +396,15 @@
 /* ---------------------------------------------------------------- viewfinder on its side */
 
 /* The roll a column at the left, the viewfinder in the middle, title and buttons a column at the right. */
-:root[data-handheld='landscape'] .octane-handheld-camera {
+:root[data-handheld="landscape"] .octane-handheld-camera {
     grid-template-areas:
-        'roll stage top'
-        'roll stage actions';
+        "roll stage top"
+        "roll stage actions";
     grid-template-columns: auto minmax(0, 1fr) calc(148px + var(--octane-safe-right, 0px));
     grid-template-rows: auto minmax(0, 1fr);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-camera__top {
+:root[data-handheld="landscape"] .octane-handheld-camera__top {
     justify-content: flex-end;
     min-height: 52px;
     padding: calc(var(--hh-space-2) + var(--octane-safe-top, 0px)) calc(var(--hh-space-2) + var(--octane-safe-right, 0px)) var(--hh-space-2) var(--hh-space-2);
@@ -410,45 +412,46 @@
 }
 
 /* The column is narrow: the toolbar icon and the round buttons are enough to say what this is. */
-:root[data-handheld='landscape'] .octane-handheld-camera__title {
+:root[data-handheld="landscape"] .octane-handheld-camera__title {
     display: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-camera__mark {
+:root[data-handheld="landscape"] .octane-handheld-camera__mark {
     margin-right: auto;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-camera__roll {
+:root[data-handheld="landscape"] .octane-handheld-camera__roll {
     flex-direction: column;
     padding: var(--hh-space-3) var(--hh-space-3) var(--hh-space-3) calc(var(--hh-space-3) + var(--octane-safe-left, 0px));
 }
 
-:root[data-handheld='landscape'] .octane-handheld-camera__actions {
+:root[data-handheld="landscape"] .octane-handheld-camera__actions {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
     justify-items: center;
-    padding: var(--hh-space-2) calc(var(--hh-space-3) + var(--octane-safe-right, 0px)) calc(var(--hh-space-3) + var(--octane-safe-bottom, 0px)) var(--hh-space-3);
+    padding: var(--hh-space-2) calc(var(--hh-space-3) + var(--octane-safe-right, 0px)) calc(var(--hh-space-3) + var(--octane-safe-bottom, 0px))
+        var(--hh-space-3);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-camera__side {
+:root[data-handheld="landscape"] .octane-handheld-camera__side {
     width: 100%;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-camera__side.is-start {
+:root[data-handheld="landscape"] .octane-handheld-camera__side.is-start {
     align-self: end;
     order: 3;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-camera__side.is-end {
+:root[data-handheld="landscape"] .octane-handheld-camera__side.is-end {
     align-self: start;
     order: 1;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-camera__shutter {
+:root[data-handheld="landscape"] .octane-handheld-camera__shutter {
     order: 2;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-camera__side .octane-handheld-camera__pill {
+:root[data-handheld="landscape"] .octane-handheld-camera__side .octane-handheld-camera__pill {
     width: 100%;
 }
 
@@ -491,7 +494,7 @@
     transition: opacity var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld] .octane-handheld-camera-editor__picture[aria-busy='true'] img {
+:root[data-handheld] .octane-handheld-camera-editor__picture[aria-busy="true"] img {
     opacity: 0.7;
 }
 
@@ -559,8 +562,8 @@
     flex: none;
     box-sizing: border-box;
     grid-template-areas:
-        'name remove'
-        'slider remove';
+        "name remove"
+        "slider remove";
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     column-gap: var(--hh-space-3);
@@ -673,7 +676,7 @@
         transform var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld] .octane-handheld-camera-editor__tile img {
+:root[data-handheld] :where(.octane-handheld-camera-editor__tile img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -798,12 +801,12 @@
 /* ---------------------------------------------------------------- editor on its side */
 
 /* The picture at the left as high as the sheet, everything else beside it. */
-:root[data-handheld='landscape'] .octane-handheld-camera-editor__layout {
+:root[data-handheld="landscape"] .octane-handheld-camera-editor__layout {
     flex-direction: row;
     gap: var(--hh-space-3);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-camera-editor__picture {
+:root[data-handheld="landscape"] .octane-handheld-camera-editor__picture {
     align-self: flex-start;
     width: auto;
     height: 100%;
@@ -816,8 +819,8 @@
     display: grid;
     flex: 1 1 0;
     grid-template-areas:
-        'cards'
-        'bar';
+        "cards"
+        "bar";
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
     gap: var(--hh-space-2);
@@ -848,7 +851,7 @@
     box-shadow: var(--hh-shadow-card);
 }
 
-:root[data-handheld] .octane-handheld-camera-checkout__picture img {
+:root[data-handheld] :where(.octane-handheld-camera-checkout__picture img) {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -892,15 +895,15 @@
 }
 
 /* Upright: the picture and the status on top, the cards scrolling under them, the bar at the bottom. */
-:root[data-handheld='portrait'] .octane-handheld-camera-checkout__layout {
+:root[data-handheld="portrait"] .octane-handheld-camera-checkout__layout {
     grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-areas:
-        'picture'
-        'cards'
-        'bar';
+        "picture"
+        "cards"
+        "bar";
 }
 
-:root[data-handheld='portrait'] .octane-handheld-camera-checkout__picture-column {
+:root[data-handheld="portrait"] .octane-handheld-camera-checkout__picture-column {
     grid-area: picture;
 }
 
@@ -1046,19 +1049,19 @@
 /* ---------------------------------------------------------------- checkout on its side */
 
 /* The picture and the status at the left, the cards scrolling at the right, the bar under the cards. */
-:root[data-handheld='landscape'] .octane-handheld-camera-checkout__layout {
+:root[data-handheld="landscape"] .octane-handheld-camera-checkout__layout {
     grid-template-areas:
-        'picture cards'
-        'picture bar';
+        "picture cards"
+        "picture bar";
     grid-template-columns: auto minmax(0, 1fr);
     column-gap: var(--hh-space-3);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-camera-checkout__picture-column {
+:root[data-handheld="landscape"] .octane-handheld-camera-checkout__picture-column {
     grid-area: picture;
     width: 220px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-camera-checkout__picture {
+:root[data-handheld="landscape"] .octane-handheld-camera-checkout__picture {
     width: 100%;
 }
