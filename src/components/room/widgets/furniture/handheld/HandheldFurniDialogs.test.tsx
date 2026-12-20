@@ -203,7 +203,7 @@ describe('small furni dialogs on a phone', () => {
     });
 
     it('uses an effect box from its card', () => {
-        const roomSession = { useMultistateItem: vi.fn() };
+        const roomSession = { activateMultistateItem: vi.fn() };
         const onClose = vi.fn();
         h.hooks.useRoom = { roomSession };
         goHandheld();
@@ -211,7 +211,7 @@ describe('small furni dialogs on a phone', () => {
         render(<EffectBoxConfirmView objectId={9} onClose={onClose} />);
         fireEvent.click(screen.getByRole('button', { name: 'generic.ok' }));
 
-        expect(roomSession.useMultistateItem).toHaveBeenCalledWith(9);
+        expect(roomSession.activateMultistateItem).toHaveBeenCalledWith(9);
         expect(onClose).toHaveBeenCalledTimes(1);
     });
 
