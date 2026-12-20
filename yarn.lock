@@ -2729,7 +2729,7 @@ __metadata:
     strip-json-comments: "npm:^5.1.0"
     tailwindcss: "npm:^4.3.5"
     typescript: "npm:^6.0.3"
-    typescript7: "npm:typescript@^7.1.2"
+    typescript7: "npm:typescript@^7.0.2"
     vite: "npm:^8.4.2"
     vitest: "npm:^5.1.2"
     youtube-video-element: "npm:^1.9.1"
@@ -3453,7 +3453,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript7@npm:typescript@^7.1.2":
+"typescript7@npm:typescript@^7.0.2":
   version: 7.1.2
   resolution: "typescript@npm:7.1.2"
   dependencies:
