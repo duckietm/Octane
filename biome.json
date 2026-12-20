@@ -36,7 +36,12 @@
             "a11y": {
                 "noAriaHiddenOnFocusable": "warn",
                 "noAutofocus": "warn",
-                "noLabelWithoutControl": "warn",
+                "noLabelWithoutControl": {
+                    "level": "warn",
+                    "options": {
+                        "inputComponents": ["Checkbox", "Radio", "Select", "NumberInput", "Slider", "SuggestInput"]
+                    }
+                },
                 "noStaticElementInteractions": "warn",
                 "noSvgWithoutTitle": "warn",
                 "useAriaPropsSupportedByRole": "warn",
@@ -52,8 +57,18 @@
                 "noDescendingSpecificity": "off"
             },
             "correctness": {
-                "noComponentHookFactories": "warn",
-                "useExhaustiveDependencies": "warn"
+                "noComponentHookFactories": "error",
+                "useExhaustiveDependencies": {
+                    "level": "error",
+                    "options": {
+                        "reportUnnecessaryDependencies": false,
+                        "hooks": [
+                            { "name": "useLiveState", "stableResult": [1, 2] },
+                            { "name": "useSoundboardManifest", "stableResult": ["manifestRef"] },
+                            { "name": "useColumnMeasure", "stableResult": ["parentRef"] }
+                        ]
+                    }
+                }
             },
             "security": {
                 "noDangerouslySetInnerHtml": "warn"
@@ -84,6 +99,18 @@
             "enabled": true
         }
     },
+    "overrides": [
+        {
+            "includes": ["src/**/*.test.tsx"],
+            "linter": {
+                "rules": {
+                    "correctness": {
+                        "noComponentHookFactories": "off"
+                    }
+                }
+            }
+        }
+    ],
     "assist": {
         "enabled": true,
         "actions": {

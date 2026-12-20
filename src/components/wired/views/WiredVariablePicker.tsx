@@ -1,4 +1,4 @@
-import { type CSSProperties, type FC, type KeyboardEvent, type MouseEvent, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, type FC, type KeyboardEvent, type MouseEvent, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { GetRoomSession, LocalizeText } from '../../../api';
 import cancelSearchIcon from '../../../assets/images/wired/var/ar_picker_cancel_search.png';
@@ -280,6 +280,8 @@ const WiredVariableNodeList: FC<INodeListProps> = ({ nodes, width, isRoot, posit
     );
 };
 
+const roomId = () => GetRoomSession()?.roomId ?? 0;
+
 export const WiredVariablePicker: FC<WiredVariablePickerProps> = (props) => {
     const {
         entries = [],
@@ -313,7 +315,6 @@ export const WiredVariablePicker: FC<WiredVariablePickerProps> = (props) => {
     );
     const selected = useMemo(() => leaves.find((entry) => entry.token === selectedToken) ?? null, [leaves, selectedToken]);
     const variableTarget = selected?.target ?? leaves[0]?.target ?? '';
-    const roomId = () => GetRoomSession()?.roomId ?? 0;
 
     const latestSelected = useRef(selected);
     latestSelected.current = selected;
@@ -390,9 +391,11 @@ export const WiredVariablePicker: FC<WiredVariablePickerProps> = (props) => {
     };
 
     // An embedded picker is its owner's open popup: expanded for as long as it is mounted.
-    useLayoutEffect(() => {
+    const onMount = useEffectEvent(() => {
         if (embedded) expand();
-    }, []);
+    });
+
+    useLayoutEffect(() => onMount(), []);
 
     // The single input moves between the collapsed and the expanded wrapper and keeps focus (NewVariablePicker.as:375-376, 413-419).
     useLayoutEffect(() => {

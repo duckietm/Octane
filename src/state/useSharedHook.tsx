@@ -72,6 +72,7 @@ const createSharedHookResource = <T,>(useSourceHook: SourceHook<T>): SharedHookR
         store
     };
 
+    // biome-ignore lint/correctness/noComponentHookFactories: one host per source hook, built once and kept in `resources`.
     const SharedHookHost = () => {
         const snapshot = useSourceHook();
 
@@ -152,6 +153,7 @@ export interface SharedFieldsHook<T extends object> {
  * `useFoo('a', 'b')` returns only those fields and re-renders only when one of them changes.
  */
 export const createSharedFieldsHook = <T extends object>(useSourceHook: SourceHook<T>): SharedFieldsHook<T> => {
+    // biome-ignore lint/correctness/noComponentHookFactories: the factory runs once at module scope and its result is the hook.
     function useSharedFields<K extends keyof T>(...keys: K[]): T | Pick<T, K> {
         return useSharedHookFields(useSourceHook, keys);
     }

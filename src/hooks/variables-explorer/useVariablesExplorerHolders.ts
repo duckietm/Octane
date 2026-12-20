@@ -1,5 +1,5 @@
 import type { IWiredVariableHolder } from '@octane/renderer';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import {
     EXPLORER_SORT_OPTIONS,
     explorerErrorMessage,
@@ -64,14 +64,16 @@ export const useVariablesExplorerHolders = (client: VariablesWebApiClient, scope
         }
     };
 
-    useEffect(() => {
+    const onQueryChange = useEffectEvent(() => {
         const kind = targetKindsOf(scope)[0];
 
         setTargetKind(kind);
         setSortId(EXPLORER_SORT_OPTIONS[0].id);
         setPage(null);
         void load(1, kind, EXPLORER_SORT_OPTIONS[0].id);
-    }, [client, scope, name]);
+    });
+
+    useEffect(() => onQueryChange(), [client, scope, name]);
 
     const currentPage = page?.page ?? NO_PAGE;
     const lastPage = page ? calculateLastPage(page.total, VARIABLES_EXPLORER_PAGE_SIZE) : NO_PAGE;

@@ -1,4 +1,4 @@
-import { type FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useEffectEvent, useMemo, useState } from 'react';
 import { FaSearch } from 'react-icons/fa';
 import { getMentionDateGroup, type IMentionEntry, LocalizeText, localizeWithFallback, type MentionDateGroup, MentionType } from '../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
@@ -75,10 +75,12 @@ export const MentionsView: FC<MentionsViewProps> = (props) => {
     }, []);
 
     // The list is asked for once at startup; opening the panel only asks again when that never worked.
-    useEffect(() => {
+    const onMount = useEffectEvent(() => {
         if (status === 'idle' || status === 'error') requestMentions();
         // Only the state at the moment it opens matters here.
-    }, []);
+    });
+
+    useEffect(() => onMount(), []);
 
     const groups = useMemo(() => {
         const buckets: Record<MentionDateGroup, IMentionEntry[]> = { today: [], yesterday: [], older: [] };

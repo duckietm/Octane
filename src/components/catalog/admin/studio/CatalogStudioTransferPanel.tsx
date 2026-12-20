@@ -1,4 +1,4 @@
-import { type ChangeEvent, type FC, useEffect, useRef, useState } from 'react';
+import { type ChangeEvent, type FC, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { FaDownload, FaFileImport, FaUpload } from 'react-icons/fa';
 import { localizeWithFallback } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
@@ -22,7 +22,7 @@ export const CatalogStudioTransferPanel: FC = () => {
     const downloadPending = useRef(false);
     const result = studio.documentResult?.format === 'SQL' ? studio.documentResult : null;
 
-    useEffect(() => {
+    const onExportResult = useEffectEvent(() => {
         if (result?.code !== 'EXPORTED' || !result.document) return;
 
         setDocument(result.document);
@@ -30,7 +30,9 @@ export const CatalogStudioTransferPanel: FC = () => {
             downloadPending.current = false;
             downloadDocument(result.document);
         }
-    }, [result?.operationId]);
+    });
+
+    useEffect(() => onExportResult(), [result?.operationId]);
 
     const importFile = (event: ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0];

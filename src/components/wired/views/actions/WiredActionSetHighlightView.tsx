@@ -1,4 +1,4 @@
-import { type FC, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { GetConfigurationList, LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -45,13 +45,15 @@ export const WiredActionSetHighlightView: FC = () => {
     const [state, setState] = useState<WiredActionSetHighlightState>(read);
     const everyoneInfoShown = useRef(false);
 
-    useEffect(() => {
+    const onTrigger = useEffectEvent(() => {
         const next = read();
 
         // Official: a box already showing to everyone does not explain it again.
         if (next.audience === WIRED_HIGHLIGHT_AUDIENCE_EVERYONE) everyoneInfoShown.current = true;
         setState(next);
-    }, [trigger]);
+    });
+
+    useEffect(() => onTrigger(), [trigger]);
 
     const update = (patch: Partial<WiredActionSetHighlightState>) => setState((current) => ({ ...current, ...patch }));
 

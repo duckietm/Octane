@@ -12,7 +12,7 @@ import {
     RoomSessionDanceEvent,
     WiredContextMenuClickComposer
 } from '@octane/renderer';
-import { type FC, useEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 import {
     AvatarInfoFurni,
     AvatarInfoPet,
@@ -94,7 +94,7 @@ export const AvatarInfoWidgetView: FC = () => {
 
     useWiredContextMenuEvents();
 
-    const updateAvatarClickControl = (updates: { suppressMenuUntil?: number; suppressRotateUntil?: number }) => {
+    const updateAvatarClickControl = useCallback((updates: { suppressMenuUntil?: number; suppressRotateUntil?: number }) => {
         const globalScope = globalThis as any;
 
         if (!globalScope.__octaneAvatarClickControl) {
@@ -105,7 +105,7 @@ export const AvatarInfoWidgetView: FC = () => {
         }
 
         Object.assign(globalScope.__octaneAvatarClickControl, updates);
-    };
+    }, []);
 
     useOctaneEvent<RoomEngineEvent>(RoomEngineEvent.NORMAL_MODE, (event) => {
         if (isGameMode) setGameMode(false);
@@ -191,7 +191,7 @@ export const AvatarInfoWidgetView: FC = () => {
         AddLinkEventTracker(linkTracker);
 
         return () => RemoveLinkEventTracker(linkTracker);
-    }, [roomSession, setActiveNameBubble, setAvatarInfo]);
+    }, [roomSession, setActiveNameBubble, setAvatarInfo, updateAvatarClickControl]);
 
     useEffect(() => {
         if (avatarInfo?.type !== AvatarInfoFurni.FURNI) {

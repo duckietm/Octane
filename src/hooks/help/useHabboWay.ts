@@ -30,6 +30,8 @@ const localizeOrEmpty = (key: string): string => {
     return value && value !== key ? value : '';
 };
 
+const startQuiz = (quizCode: string) => SendMessageComposer(new GetQuizQuestionsComposer(quizCode));
+
 /**
  * AIR help/HabboWayController, SafetyBookletController and HabboWayQuizController: the paged
  * Habbo Way and safety booklet windows and the quiz they lead to. Opened by `help/habboway`,
@@ -39,8 +41,6 @@ export const useHabboWay = () => {
     const [habboWayPage, setHabboWayPage] = useState<number>(-1);
     const [bookletPage, setBookletPage] = useState<number>(-1);
     const [quiz, setQuiz] = useState<IQuizState>(null);
-
-    const startQuiz = (quizCode: string) => SendMessageComposer(new GetQuizQuestionsComposer(quizCode));
 
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {

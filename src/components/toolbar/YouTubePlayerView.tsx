@@ -7,7 +7,7 @@ import {
     YouTubeRoomWatchersEvent,
     YouTubeRoomWatchingComposer
 } from '@octane/renderer';
-import { type FC, useEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 import {
     CopyToClipboard,
     GetRoomSession,
@@ -167,7 +167,7 @@ export const YouTubePlayerView: FC = () => {
         []
     );
 
-    const loadRoomUsers = () => {
+    const loadRoomUsers = useCallback(() => {
         try {
             const roomSession = GetRoomSession();
             if (!roomSession) {
@@ -187,11 +187,11 @@ export const YouTubePlayerView: FC = () => {
         } catch (e) {
             setSpectators([]);
         }
-    };
+    }, []);
 
     useEffect(() => {
         if (isOpen) loadRoomUsers();
-    }, [isOpen]);
+    }, [isOpen, loadRoomUsers]);
 
     useEffect(() => {
         if (youtubeObjectId && youtubeObjectId !== -1) {
@@ -274,7 +274,7 @@ export const YouTubePlayerView: FC = () => {
     const roomSession = GetRoomSession();
     const isMyRoom = isModerator || (roomSession && roomSession.isRoomOwner);
 
-    const QuickVolumeButton = ({ value, label }: { value: number; label: string }) => (
+    const renderQuickVolumeButton = (value: number, label: string) => (
         <BaseButton
             onClick={() => {
                 setVolume(value);
@@ -659,11 +659,11 @@ export const YouTubePlayerView: FC = () => {
                                 />
                             )}
                             <div className="flex gap-1 mt-2">
-                                <QuickVolumeButton value={0} label="🔇" />
-                                <QuickVolumeButton value={25} label="25%" />
-                                <QuickVolumeButton value={50} label="50%" />
-                                <QuickVolumeButton value={75} label="75%" />
-                                <QuickVolumeButton value={100} label="100%" />
+                                {renderQuickVolumeButton(0, '🔇')}
+                                {renderQuickVolumeButton(25, '25%')}
+                                {renderQuickVolumeButton(50, '50%')}
+                                {renderQuickVolumeButton(75, '75%')}
+                                {renderQuickVolumeButton(100, '100%')}
                             </div>
                         </div>
 

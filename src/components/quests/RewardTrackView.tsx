@@ -8,7 +8,7 @@ import {
     type RewardTrackTaskData,
     SecurityLevel
 } from '@octane/renderer';
-import { type CSSProperties, type FC, useCallback, useEffect, useMemo, useState } from 'react';
+import { type CSSProperties, type FC, useCallback, useEffect, useEffectEvent, useMemo, useState } from 'react';
 import { FaCog } from 'react-icons/fa';
 import {
     buildRewardTrackLayout,
@@ -363,7 +363,7 @@ export const RewardTrackView: FC = () => {
         if (trackId && !track && tracks.length && !tracks.some((existing) => existing.id === trackId)) setTrackId(tracks[0].id);
     }, [trackId, track, tracks]);
 
-    useEffect(() => {
+    const loadTrack = useEffectEvent(() => {
         if (reloadCount > 0 && trackId && simpleAlert) {
             simpleAlert(
                 localizeWithFallback('reward_track.reload.desc', 'The reward track was updated and has been reloaded.'),
@@ -374,7 +374,9 @@ export const RewardTrackView: FC = () => {
             );
         }
         // the alert belongs to the reload, not to the open track
-    }, [reloadCount]);
+    });
+
+    useEffect(() => loadTrack(), [reloadCount]);
 
     useEffect(() => {
         if (pendingPurchase === null) setPremiumConfirm(false);

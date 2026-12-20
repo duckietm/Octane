@@ -1,4 +1,4 @@
-import { type CSSProperties, type ElementType, type FC, Fragment, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type CSSProperties, type ElementType, type FC, Fragment, type ReactNode, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import type { NativeTextStyleName } from '../../../common/native-text/NativeTextStyles';
 import '../../../css/mod-tools/NativeWindow0.css';
 import { localizeWithFallback } from '../../../api';
@@ -712,7 +712,9 @@ export const Native0Scrollbar: FC<Native0ScrollbarProps> = ({
 
     // A hold that ends without a pointerup (a cancelled touch, the window losing focus) or a scrollbar that unmounts
     // mid-hold used to keep scrolling a dead view from its interval.
-    useEffect(() => clearTimers, []);
+    const onUnmount = useEffectEvent(() => clearTimers());
+
+    useEffect(() => () => onUnmount(), []);
 
     // An arrow steps once on press and, held for 400ms, keeps stepping.
     const hold = (direction: 1 | -1, which: 'up' | 'down') => {
