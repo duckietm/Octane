@@ -238,7 +238,6 @@ file at a time; single files keep working.
 | Preview the production build | `yarn preview` |
 | Type-check | `yarn typecheck` |
 | Lint | `yarn lint` (Biome) |
-| Hook-order lint | `yarn lint:hooks` |
 | Tests | `yarn test` |
 
 During development, game assets are served from a sibling `Nitro-Files/` folder (`/nitro-assets` and `/swf`), so you
