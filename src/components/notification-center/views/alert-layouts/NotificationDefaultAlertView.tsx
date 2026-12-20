@@ -150,7 +150,7 @@ export const NotificationDefaultAlertView: FC<NotificationDefaultAlertViewProps>
                     {item.imageUrl && !imageFailed && (
                         <img
                             alt={item.title}
-                            className="align-self-baseline"
+                            className="self-baseline"
                             src={item.imageUrl}
                             onError={() => {
                                 setImageFailed(true);
@@ -193,7 +193,7 @@ export const NotificationDefaultAlertView: FC<NotificationDefaultAlertViewProps>
                         {item.clickUrl && item.clickUrl.length > 0 && item.imageUrl && !imageFailed && (
                             <>
                                 <hr className="my-2 w-full" />
-                                <Button className="align-self-center px-3" onClick={visitUrl}>
+                                <Button className="self-center px-3" onClick={visitUrl}>
                                     {LocalizeText(item.clickUrlText)}
                                 </Button>
                             </>
