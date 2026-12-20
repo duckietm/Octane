@@ -35,17 +35,17 @@ export const useTooltip = (options: TooltipOptions) => {
     const [anchor, setAnchor] = useState<Element | null>(null);
     const timerRef = useRef<number | null>(null);
 
-    const clearTimer = () => {
+    const clearTimer = useCallback(() => {
         if (timerRef.current === null) return;
 
         window.clearTimeout(timerRef.current);
         timerRef.current = null;
-    };
+    }, []);
 
     const hide = useCallback(() => {
         clearTimer();
         setAnchor(null);
-    }, []);
+    }, [clearTimer]);
 
     const show = useCallback(
         (target: Element) => {
@@ -59,10 +59,10 @@ export const useTooltip = (options: TooltipOptions) => {
             if (delay > 0) timerRef.current = window.setTimeout(open, delay);
             else open();
         },
-        [delay]
+        [delay, clearTimer]
     );
 
-    useEffect(() => clearTimer, []);
+    useEffect(() => clearTimer, [clearTimer]);
 
     useEffect(() => {
         if (disabled) hide();

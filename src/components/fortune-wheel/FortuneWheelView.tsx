@@ -1,5 +1,5 @@
 import { AddLinkEventTracker, type ILinkEventTracker, type IWheelPrize, RemoveLinkEventTracker } from '@octane/renderer';
-import { type FC, type TransitionEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, type TransitionEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../api';
 import { Button, LayoutAvatarImageView, LayoutCurrencyIcon } from '../../common';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
@@ -55,10 +55,10 @@ export const FortuneWheelView: FC = () => {
 
     const reducedMotion = useMemo(() => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches, []);
 
-    const setSpinPhase = (next: SpinPhase) => {
+    const setSpinPhase = useCallback((next: SpinPhase) => {
         phaseRef.current = next;
         setPhase(next);
-    };
+    }, []);
 
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {
@@ -161,7 +161,7 @@ export const FortuneWheelView: FC = () => {
         const back = current - WINDBACK_DEG;
         rotationRef.current = back;
         setRotation(back);
-    }, [pendingPrizeId, finishSpin, reducedMotion, isVisible]);
+    }, [pendingPrizeId, finishSpin, reducedMotion, isVisible, setSpinPhase]);
 
     const finishReveal = () => {
         setSpinPhase('idle');

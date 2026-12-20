@@ -7,7 +7,7 @@ import {
     HabboGroupDeactivatedMessageEvent,
     RoomEntryInfoMessageEvent
 } from '@octane/renderer';
-import { type FC, useEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 import {
     GetGroupInformation,
     GetGroupManager,
@@ -31,12 +31,12 @@ export const GroupRoomInformationView: FC = () => {
     const [groupInformation, setGroupInformation] = useState<GroupInformationParser>(null);
     const [isOpen, setIsOpen] = useState<boolean>(true);
 
-    const clearRequestRetryTimeout = () => {
+    const clearRequestRetryTimeout = useCallback(() => {
         if (!requestRetryTimeoutRef.current) return;
 
         clearTimeout(requestRetryTimeoutRef.current);
         requestRetryTimeoutRef.current = null;
-    };
+    }, []);
 
     const scheduleGroupInfoRetry = (groupId: number) => {
         if (requestRetryCountRef.current >= 2) return;
@@ -118,7 +118,7 @@ export const GroupRoomInformationView: FC = () => {
         setGroupInformation(parser);
     });
 
-    useEffect(() => () => clearRequestRetryTimeout(), []);
+    useEffect(() => () => clearRequestRetryTimeout(), [clearRequestRetryTimeout]);
 
     // The official leave: ask the server what leaving costs, then confirm (shared with the group windows).
     const leaveGroup = useGroupLeave(groupInformation?.id ?? 0);

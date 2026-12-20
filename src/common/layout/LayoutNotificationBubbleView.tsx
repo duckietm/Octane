@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { type FC, type MouseEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, type MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Flex, type FlexProps } from '../Flex';
 
 // Official notification view config: time_fade_in / time_display / time_fade_out.
@@ -46,12 +46,12 @@ export const LayoutNotificationBubbleView: FC<LayoutNotificationBubbleViewProps>
         return newClassNames;
     }, [classNames]);
 
-    const fadeOut = () => {
+    const fadeOut = useCallback(() => {
         if (closingRef.current) return;
 
         closingRef.current = true;
         setIsVisible(false);
-    };
+    }, []);
 
     // Like the official client, the display time does not run out while hovered.
     useEffect(() => {
@@ -64,7 +64,7 @@ export const LayoutNotificationBubbleView: FC<LayoutNotificationBubbleViewProps>
         }, NOTIFICATION_FADE_IN_MS + timeoutMs);
 
         return () => clearTimeout(timeout);
-    }, [fadesOut, timeoutMs]);
+    }, [fadesOut, timeoutMs, fadeOut]);
 
     const handleClick = (event: MouseEvent<HTMLDivElement>) => {
         onClick?.(event);

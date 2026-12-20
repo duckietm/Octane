@@ -1,5 +1,5 @@
 import { AddLinkEventTracker, CreateLinkEvent, GetSessionDataManager, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { type FC, type KeyboardEvent, useEffect, useMemo, useState } from 'react';
+import { type FC, type KeyboardEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import {
     FaArrowLeft,
     FaCheckCircle,
@@ -94,7 +94,7 @@ export const UserAccountSettingsView: FC = () => {
 
     const strength = useMemo(() => passwordStrength(newPassword), [newPassword]);
 
-    const resetForm = () => {
+    const resetForm = useCallback(() => {
         setCurrentPassword('');
         setNewPassword('');
         setConfirmPassword('');
@@ -107,14 +107,14 @@ export const UserAccountSettingsView: FC = () => {
         setNewUsername('');
         setShowUsernamePassword(false);
         setFeedback(null);
-    };
+    }, []);
 
-    const close = () => {
+    const close = useCallback(() => {
         setIsVisible(false);
         setSection('menu');
         resetForm();
         setSubmitting(false);
-    };
+    }, [resetForm]);
 
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {
@@ -144,7 +144,7 @@ export const UserAccountSettingsView: FC = () => {
         AddLinkEventTracker(linkTracker);
 
         return () => RemoveLinkEventTracker(linkTracker);
-    }, []);
+    }, [resetForm, close]);
 
     const submitPasswordChange = async () => {
         if (submitting) return;
