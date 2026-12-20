@@ -300,12 +300,12 @@ export const CatalogLayoutRecyclerView: FC<CatalogLayoutProps> = () => {
     const slotsLocked = processing || engine.busy || !enabled;
 
     // The furni being placed from the inventory, if any (AIR roomEngine.getSelectedObjectData).
-    const getHeldObject = () => {
+    const getHeldObject = useCallback(() => {
         const roomEngine = GetRoomEngine();
         const data = roomEngine?.getSelectedRoomObjectData?.(roomEngine.activeRoomId);
 
         return data && typeof data.operation === 'string' ? data : null;
-    };
+    }, []);
 
     const alertUser = (key: string) => simpleAlert?.(LocalizeText(key), null, null, null, LocalizeText('generic.alert.title'));
 
@@ -411,7 +411,7 @@ export const CatalogLayoutRecyclerView: FC<CatalogLayoutProps> = () => {
         document.addEventListener('mousemove', onMove);
 
         return () => document.removeEventListener('mousemove', onMove);
-    }, []);
+    }, [getHeldObject]);
 
     const choose = (choice: RecyclerInventoryChoice) => {
         addChoice(choice);

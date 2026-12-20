@@ -226,13 +226,13 @@ export const FloorplanCanvasSVG: FC<Props> = ({ state, dispatch, panMode }) => {
         tool.onPointerDown(toolEvent(pending.pointerId, pending.x, pending.y));
     };
 
-    const cancelPendingDraw = () => {
+    const cancelPendingDraw = useCallback(() => {
         if (pendingDrawRef.current) window.clearTimeout(pendingDrawRef.current.timer);
 
         pendingDrawRef.current = null;
-    };
+    }, []);
 
-    useEffect(() => () => cancelPendingDraw(), []);
+    useEffect(() => () => cancelPendingDraw(), [cancelPendingDraw]);
 
     /** True when the touch was taken by the phone gestures (the drawing tool and the mouse pan must not see it). */
     const touchDown = (e: ReactPointerEvent<SVGSVGElement>): boolean => {

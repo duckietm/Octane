@@ -490,7 +490,7 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
 
     const checkEmailUrl = GetConfigurationValue<string>('login.check-email.endpoint', '/api/auth/check-email');
     const checkUsernameUrl = GetConfigurationValue<string>('login.check-username.endpoint', '/api/auth/check-username');
-    const interpretAvailability = (ok: boolean, status: number, payload: Record<string, unknown>): { available: boolean; error?: string } => {
+    const interpretAvailability = useCallback((ok: boolean, status: number, payload: Record<string, unknown>): { available: boolean; error?: string } => {
         const isTrue = (v: unknown) => v === true || v === 'true' || v === 1 || v === '1';
         const isFalse = (v: unknown) => v === false || v === 'false' || v === 0 || v === '0';
 
@@ -506,7 +506,7 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
         if (status === 409) return { available: false, error: localizeServerMessage(payload.error) || undefined };
 
         return { available: true };
-    };
+    }, []);
 
     const checkEmailAvailable = useCallback(
         async (email: string): Promise<{ available: boolean; error?: string }> => {
@@ -519,7 +519,7 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
                 return { available: true };
             }
         },
-        [checkEmailUrl, postJson]
+        [checkEmailUrl, postJson, interpretAvailability]
     );
 
     const checkUsernameAvailable = useCallback(
@@ -533,7 +533,7 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
                 return { available: true };
             }
         },
-        [checkUsernameUrl, postJson]
+        [checkUsernameUrl, postJson, interpretAvailability]
     );
 
     const handleRegisterSubmit = useCallback(
