@@ -83,7 +83,7 @@ export const HandheldCalendarView: FC<HandheldCalendarViewProps> = (props) => {
 
     // The selected day (today when the calendar opens) is brought into view.
     useEffect(() => {
-        gridRef.current?.querySelector<HTMLElement>('[data-selected]')?.scrollIntoView?.({ block: 'nearest' });
+        gridRef.current?.querySelector<HTMLElement>(`[data-testid="calendar-day-${selectedDay + 1}"]`)?.scrollIntoView?.({ block: 'nearest' });
     }, [selectedDay]);
 
     return (
