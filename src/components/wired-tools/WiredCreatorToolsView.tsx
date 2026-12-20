@@ -8,7 +8,7 @@ import {
     WiredErrorLogsClearComposer,
     WiredFurniRuntimeStateRequestComposer
 } from '@octane/renderer';
-import { type FC, type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, type KeyboardEvent, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import {
     AddAnimationTickerCallback,
     canHighlightWiredBoxesFor,
@@ -535,7 +535,8 @@ export const WiredCreatorToolsView: FC = () => {
             selectedFurniCustomVariableDefinitions,
             selectedFurniAssignmentMap,
             selectedFurniRuntimeState,
-            furniInternalRevision
+            furniInternalRevision,
+            getFurniLiveState
         ]
     );
     const canEditSelectedUser = useMemo(() => {
@@ -587,7 +588,8 @@ export const WiredCreatorToolsView: FC = () => {
             tradeOwnUser,
             tradeOtherUser,
             selectedUserCustomVariableDefinitions,
-            selectedUserAssignmentMap
+            selectedUserAssignmentMap,
+            getUserLiveState
         ]
     );
     const globalVariables = useMemo(
@@ -1382,7 +1384,7 @@ export const WiredCreatorToolsView: FC = () => {
         setInspectionGiveValue('0');
     }, [inspectionType, selectedUser?.userId, selectedFurni?.objectId]);
 
-    useEffect(() => {
+    const syncFurniLiveState = useEffectEvent(() => {
         if (inspectionType !== 'furni' || !selectedFurni) {
             setSelectedFurniLiveState(null);
 
@@ -1390,17 +1392,21 @@ export const WiredCreatorToolsView: FC = () => {
         }
 
         setSelectedFurniLiveState(getFurniLiveState(selectedFurni.objectId, selectedFurni.category));
-    }, [inspectionType, selectedFurni?.objectId, selectedFurni?.category]);
+    });
 
-    useEffect(() => {
+    useEffect(() => syncFurniLiveState(), [inspectionType, selectedFurni?.objectId, selectedFurni?.category]);
+
+    const requestFurniRuntimeState = useEffectEvent(() => {
         setSelectedFurniRuntimeState(null);
         if (!isVisible || inspectionType !== 'furni' || !roomSettings.canInspect || !selectedFurni || selectedFurni.category !== RoomObjectCategory.FLOOR)
             return;
 
         SendMessageComposer(new WiredFurniRuntimeStateRequestComposer(selectedFurni.objectId, WIRED_FURNI_RUNTIME_ACTION_READ, '@gravity', 0));
-    }, [isVisible, inspectionType, roomSettings.canInspect, selectedFurni?.objectId, selectedFurni?.category]);
+    });
 
-    useEffect(() => {
+    useEffect(() => requestFurniRuntimeState(), [isVisible, inspectionType, roomSettings.canInspect, selectedFurni?.objectId, selectedFurni?.category]);
+
+    const syncUserLiveState = useEffectEvent(() => {
         if (inspectionType !== 'user' || !selectedUser) {
             setSelectedUserLiveState(null);
 
@@ -1408,7 +1414,9 @@ export const WiredCreatorToolsView: FC = () => {
         }
 
         setSelectedUserLiveState(getUserLiveState(selectedUser.roomIndex));
-    }, [inspectionType, selectedUser?.roomIndex]);
+    });
+
+    useEffect(() => syncUserLiveState(), [inspectionType, selectedUser?.roomIndex]);
 
     if (!isVisible) return null;
 
