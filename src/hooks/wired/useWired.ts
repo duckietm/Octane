@@ -459,9 +459,7 @@ export const useWiredState = () => {
     }, []);
 
     /** Saves the box and keeps the window open, so the next change starts from what was saved. */
-    const saveWiredAndKeepOpen = useCallback(() => {
-        saveWired(null, true);
-    }, [saveWired]);
+    const saveWiredAndKeepOpen = () => saveWired(null, true);
 
     /**
      * The open box as the editor has it now: what the view last pushed into the hook, and what the

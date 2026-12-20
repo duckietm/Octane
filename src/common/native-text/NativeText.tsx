@@ -1,4 +1,4 @@
-import { type CSSProperties, type FC, useLayoutEffect, useRef, useState } from 'react';
+import { type CSSProperties, type FC, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { renderCanvasSpacedText, supportsCanvasSpacedText } from './CanvasSpacedText';
 import { loadNativeFont, measureNativeText, type NativeFontStyle, peekNativeFont, supportsNativeText, unpremultiplyPixels } from './NativeFont';
 import { nativeTextRasterCache } from './NativeTextRasterCache';
@@ -98,8 +98,10 @@ export const NativeText: FC<NativeTextProps> = ({
 }) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const [size, setSize] = useState<{ width: number; height: number }>(null);
-    const fontStyle = { ...nativeTextStyles[textStyle], ...overrides, background: background ?? undefined };
-    const styleKey = JSON.stringify(fontStyle);
+    const liveStyle = { ...nativeTextStyles[textStyle], ...overrides, background: background ?? undefined };
+    const styleKey = JSON.stringify(liveStyle);
+    // One object per distinct style: the overrides are a new object on every render, the style they add up to rarely changes.
+    const fontStyle = useMemo(() => JSON.parse(styleKey) as typeof liveStyle, [styleKey]);
     const displayScale = useNativeTextScale();
     const rasterScale = useNativeTextRasterScale();
     const sampling = useNativeTextSampling(nativeResolution);
@@ -263,7 +265,7 @@ export const NativeText: FC<NativeTextProps> = ({
         return () => {
             disposed = true;
         };
-    }, [text, textStyle, styleKey, maxWidth, leading, cssLineHeight, align, nativeResolution, rasterScale, displayScale, transform]);
+    }, [text, textStyle, styleKey, fontStyle, background, maxWidth, leading, cssLineHeight, align, nativeResolution, rasterScale, displayScale, transform]);
 
     return (
         <span

@@ -158,13 +158,15 @@ export const CatalogLayoutRecyclerView: FC<CatalogLayoutProps> = () => {
         return clearOperationTimeout;
     }, [clearOperationTimeout]);
 
+    const isCountingDown = secondsLeft > 0;
+
     useEffect(() => {
-        if (secondsLeft <= 0) return;
+        if (!isCountingDown) return;
 
         const timer = setInterval(() => setSecondsLeft((value) => Math.max(0, value - 1)), 1000);
 
         return () => clearInterval(timer);
-    }, [secondsLeft > 0]);
+    }, [isCountingDown]);
 
     useEffect(() => {
         // Only when a slot really loses its furni: the eligible ids follow the slots, so a new array each time would

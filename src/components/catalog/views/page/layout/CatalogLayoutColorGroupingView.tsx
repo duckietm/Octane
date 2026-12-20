@@ -26,6 +26,29 @@ export const CatalogLayoutColorGroupingView: FC<CatalogLayoutColorGroupViewProps
     return <CatalogLayoutColorGroupingGridView {...props} />;
 };
 
+const sortyByFurnitureClassName = (a: IPurchasableOffer, b: IPurchasableOffer) => {
+    if (a.product.furnitureData.className > b.product.furnitureData.className) {
+        return 1;
+    }
+    if (a == b) {
+        return 0;
+    }
+    return -1;
+};
+
+const sortByColorIndex = (a: IPurchasableOffer, b: IPurchasableOffer) => {
+    if (!a.product.furnitureData.colorIndex || !b.product.furnitureData.colorIndex) {
+        return 1;
+    }
+    if (a.product.furnitureData.colorIndex > b.product.furnitureData.colorIndex) {
+        return 1;
+    }
+    if (a == b) {
+        return 0;
+    }
+    return -1;
+};
+
 const CatalogLayoutColorGroupingGridView: FC<CatalogLayoutColorGroupViewProps> = (props) => {
     const { page = null } = props;
     const [colorableItems, setColorableItems] = useState<Map<string, number[]>>(new Map<string, number[]>());
@@ -33,29 +56,6 @@ const CatalogLayoutColorGroupingGridView: FC<CatalogLayoutColorGroupViewProps> =
     const { setCurrentOffer = null } = useCatalogUiState();
     const { isVisible: inventoryVisible = false } = useInventoryFurni('isVisible');
     const [colorsShowing, setColorsShowing] = useState<boolean>(false);
-
-    const sortByColorIndex = (a: IPurchasableOffer, b: IPurchasableOffer) => {
-        if (!a.product.furnitureData.colorIndex || !b.product.furnitureData.colorIndex) {
-            return 1;
-        }
-        if (a.product.furnitureData.colorIndex > b.product.furnitureData.colorIndex) {
-            return 1;
-        }
-        if (a == b) {
-            return 0;
-        }
-        return -1;
-    };
-
-    const sortyByFurnitureClassName = (a: IPurchasableOffer, b: IPurchasableOffer) => {
-        if (a.product.furnitureData.className > b.product.furnitureData.className) {
-            return 1;
-        }
-        if (a == b) {
-            return 0;
-        }
-        return -1;
-    };
 
     const selectOffer = (offer: IPurchasableOffer) => {
         offer.activate();
