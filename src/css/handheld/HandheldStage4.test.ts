@@ -90,7 +90,7 @@ describe('phone layout, stage 4 windows', () => {
         ['src/components/wired-tools/WiredArrayInspectorView.tsx', [WIDE]],
         ['src/components/wired-tools/WiredSelfDonationView.tsx', [WIDE]],
         ['src/components/variables-explorer/VariablesExplorerMainView.tsx', [WIDE]],
-        ['src/components/floorplan-editor/FloorplanEditorView.tsx', ['handheldSheet', 'handheldPeek=']],
+        ['src/components/floorplan-editor/FloorplanEditorPanel.tsx', ['handheldSheet', 'handheldPeek=']],
         ['src/components/groups/views/GroupManagementWindow.tsx', [TOUCH, ENLARGE]],
         ['src/components/groups/views/forums/GroupForumLayout.tsx', [TOUCH]],
         ['src/components/mod-tools/native/NativeWindowShell.tsx', [TOUCH]],
