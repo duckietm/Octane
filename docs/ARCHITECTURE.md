@@ -337,6 +337,8 @@ The current branch (**`feat/react19-modernization`**, PR #2) has applied:
 - Biome for lint and format, on the `recommended` preset — the Rules of Hooks included
   (`correctness/useHookAtTopLevel`). ESLint was retired on 2026-12-19.
 - Vite 8 + React Compiler 1.0 (`babel-plugin-react-compiler`).
+- Emoji: `emoji-picker-element` since 2026-12-20, replacing the unmaintained emoji-mart;
+  data is checked in and built by `yarn emoji:data` (see `CLAUDE.md` → Stack snapshot).
 - `<StrictMode>` mounted; `App.tsx` made idempotent for the double-mount.
 
 ### React 19 idioms

@@ -481,8 +481,6 @@ export const HandheldCustomizeNickIconView: FC<HandheldCustomizeNickIconViewProp
                             onEmojiOpen(false);
                         }}
                         perLine={7}
-                        previewPosition="none"
-                        set="native"
                         theme="light"
                     />
                 </HandheldCenterCard>
