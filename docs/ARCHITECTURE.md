@@ -117,8 +117,8 @@ information when forced into a single selector.
   activation does not replace the application with a Suspense fallback.
   Regression guards live in `src/hooks/session/useSessionSnapshots.test.tsx`
   and `src/state/useSharedHook.test.tsx`. CI gate:
-  `yarn lint:hooks` (`eslint.config.mjs` →
-  `react-hooks/rules-of-hooks: error`) wired into
+  `yarn lint` (Biome's `correctness/useHookAtTopLevel`), run on every file a
+  pull request touches by the `Biome (changed files)` job in
   `.github/workflows/ci.yml`.
 
 For state owned outside the listener (the `useState` + `setState(prev =>
@@ -333,9 +333,9 @@ The current branch (**`feat/react19-modernization`**, PR #2) has applied:
 
 ### Toolchain
 - React 19.2 / `react-dom` 19.2 / `@types/react` 19.2.
-- TS 6 for the ESLint parser + **TS 7** (`typescript7` alias) for `yarn typecheck`.
-- Biome for lint and format; ESLint 10 + `@typescript-eslint/parser` 8 + `eslint-plugin-react-hooks@7`
-  only for the Rules of Hooks gate.
+- TS 6 (`typescript`) for the tooling that reads it + **TS 7** (`typescript7` alias) for `yarn typecheck`.
+- Biome for lint and format, on the `recommended` preset — the Rules of Hooks included
+  (`correctness/useHookAtTopLevel`). ESLint was retired on 2026-12-19.
 - Vite 8 + React Compiler 1.0 (`babel-plugin-react-compiler`).
 - `<StrictMode>` mounted; `App.tsx` made idempotent for the double-mount.
 
