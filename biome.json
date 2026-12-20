@@ -42,6 +42,9 @@
                 "useKeyWithClickEvents": "warn",
                 "useSemanticElements": "warn"
             },
+            "complexity": {
+                "noImportantStyles": "off"
+            },
             "correctness": {
                 "noComponentHookFactories": "warn",
                 "useExhaustiveDependencies": "warn"
