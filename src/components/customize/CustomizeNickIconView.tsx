@@ -802,8 +802,6 @@ export const CustomizeNickIconView: FC = () => {
                                     setCustomPrefixIcon(emoji.native);
                                     setShowEmojiPicker(false);
                                 }}
-                                previewPosition="none"
-                                set="native"
                                 theme="dark"
                             />
                         </div>

@@ -41,7 +41,7 @@ export const collectUseProductBubbles = (
     inventoryStripId: number = -1
 ): UseProductItem[] | null => {
     const parts = furniData.customParams.split(' ');
-    const part = parts.length ? parseInt(parts[0]) : -1;
+    const part = parts.length ? parseInt(parts[0], 10) : -1;
 
     if (part === -1) return null;
 
@@ -52,7 +52,7 @@ export const collectUseProductBubbles = (
 
         const replace = userData.hasSaddle && furniData.specialType === FurniCategory.PET_SADDLE;
         const figureParts = userData.figure.split(' ');
-        const figurePart = figureParts.length ? parseInt(figureParts[0]) : -1;
+        const figurePart = figureParts.length ? parseInt(figureParts[0], 10) : -1;
 
         if (figurePart !== part) continue;
 
@@ -76,7 +76,7 @@ export const isUseProductFromInventory = (item: Pick<UseProductItem, 'requestInv
     !!item && item.requestInventoryStripId !== -1;
 
 /** The id the server is asked to use: the inventory item's, or the room object's. */
-export const useProductRequestId = (item: Pick<UseProductItem, 'requestInventoryStripId' | 'requestRoomObjectId'>): number =>
+export const productRequestId = (item: Pick<UseProductItem, 'requestInventoryStripId' | 'requestRoomObjectId'>): number =>
     isUseProductFromInventory(item) ? item.requestInventoryStripId : item.requestRoomObjectId;
 
 /** The furni kinds AIR's inventory offers "Use" for in a private room: pet shampoo, parts, saddle and plant revival. */
