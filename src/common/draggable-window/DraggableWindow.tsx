@@ -7,6 +7,7 @@ import {
     type TouchEvent as ReactTouchEvent,
     useCallback,
     useEffect,
+    useEffectEvent,
     useLayoutEffect,
     useRef,
     useState
@@ -300,7 +301,7 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
         return () => untrackWindow(element);
     }, [handleSelector, windowPosition, uniqueKey, disableDrag, offsetLeft, offsetTop, bringToTop]);
 
-    useLayoutEffect(() => {
+    const placeWindow = useEffectEvent(() => {
         const element = elementRef.current as HTMLElement;
         if (!element) return;
 
@@ -351,21 +352,26 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
         setIsPositioned(true);
         if (hasInitialPosition && (clampedPos.x !== initialX || clampedPos.y !== initialY)) onPositionChange?.(clampedPos);
         // handheldMode is only read to clear it when the phone layout ends; it is no dependency, so it never re-places the window.
-    }, [
-        handleSelector,
-        windowPosition,
-        uniqueKey,
-        disableDrag,
-        offsetLeft,
-        offsetTop,
-        clampPosition,
-        initialX,
-        initialY,
-        hasInitialPosition,
-        onPositionChange,
-        handheldActive,
-        placeForHandheld
-    ]);
+    });
+
+    useLayoutEffect(
+        () => placeWindow(),
+        [
+            handleSelector,
+            windowPosition,
+            uniqueKey,
+            disableDrag,
+            offsetLeft,
+            offsetTop,
+            clampPosition,
+            initialX,
+            initialY,
+            hasInitialPosition,
+            onPositionChange,
+            handheldActive,
+            placeForHandheld
+        ]
+    );
 
     useEffect(() => {
         if (!dragHandler || handheldActive) return;

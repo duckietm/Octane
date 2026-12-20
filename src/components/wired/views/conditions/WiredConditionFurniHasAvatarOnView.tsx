@@ -1,4 +1,4 @@
-import { type FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useEffectEvent, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -19,14 +19,16 @@ export const WiredConditionFurniHasAvatarOnView: FC<WiredConditionFurniHasAvatar
     const [requireAll, setRequireAll] = useState(options[0]);
     const [furniSource, setFurniSource] = useState<number>(() => trigger?.furniSourceTypes?.[0] ?? ((trigger?.selectedItems?.length ?? 0) > 0 ? 100 : 0));
 
-    useEffect(() => {
+    const onTrigger = useEffectEvent(() => {
         if (!trigger) return;
 
         const stored = trigger.intData?.[0];
 
         setRequireAll(stored === 0 || stored === 1 ? stored : options[0]);
         setFurniSource(trigger.furniSourceTypes?.[0] ?? ((trigger.selectedItems?.length ?? 0) > 0 ? 100 : 0));
-    }, [trigger]);
+    });
+
+    useEffect(() => onTrigger(), [trigger]);
 
     const onChangeFurniSource = (next: number) => setFurniSource(next);
 

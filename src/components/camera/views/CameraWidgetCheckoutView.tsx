@@ -15,7 +15,7 @@ import {
     PurchasePhotoMessageComposer,
     ToolbarIconEnum
 } from '@octane/renderer';
-import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import {
     type CameraPicture,
     FinishCameraRenderMessage,
@@ -338,7 +338,7 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
     };
 
     // AIR sends the photo data once, when the purchase dialog opens.
-    useEffect(() => {
+    const sendPhoto = useEffectEvent(() => {
         if (GetCameraRenderMode() === 'server') {
             // The scene captured at the shutter, now with the editor's effects (frames last) and zoom; the server renders it.
             const composer = picture?.renderRoomMessage ?? null;
@@ -358,7 +358,9 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
 
         GetRoomEngine().saveBase64AsScreenshot(base64Url);
         // Sent once per opened dialog, like AIR; the other inputs belong to the same checkout.
-    }, [base64Url]);
+    });
+
+    useEffect(() => sendPhoto(), [base64Url]);
 
     useEffect(() => {
         if (publishCooldown <= 0) return;

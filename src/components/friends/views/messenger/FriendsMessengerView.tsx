@@ -1,5 +1,5 @@
 import { AddLinkEventTracker, FollowFriendMessageComposer, GetSessionDataManager, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { type FC, type KeyboardEvent, type UIEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type FC, type KeyboardEvent, type UIEvent, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import { FaTimes } from 'react-icons/fa';
 import { GetUserProfile, LocalizeText, ReportType, SendMessageComposer, useHabbiconCatalog } from '../../../../api';
 import { HabbiconsDmIcon } from '../../../../assets/images/habbicons';
@@ -238,11 +238,13 @@ export const FriendsMessengerView: FC = () => {
     // Stop typing when the conversation changes, not on every update of it (a clone after each line or receipt).
     const activeThreadId = activeThread?.threadId ?? -1;
 
-    useEffect(() => {
+    const onThreadChange = useEffectEvent(() => {
         return () => {
             stopTyping();
         };
-    }, [activeThreadId]);
+    });
+
+    useEffect(() => onThreadChange(), [activeThreadId]);
 
     useEffect(() => setWindowOpen?.(isVisible), [isVisible, setWindowOpen]);
 

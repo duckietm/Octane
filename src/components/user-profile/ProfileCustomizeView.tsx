@@ -1,5 +1,5 @@
 import type { UserProfileParser } from '@octane/renderer';
-import { type ChangeEvent, type CSSProperties, type FC, type ReactNode, useEffect, useRef, useState } from 'react';
+import { type ChangeEvent, type CSSProperties, type FC, type ReactNode, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { FaArrowDown, FaArrowLeft, FaArrowRight, FaArrowUp, FaLock, FaRedo, FaTimes, FaUndo } from 'react-icons/fa';
 import {
     clampProfileAvatarOffset,
@@ -351,13 +351,15 @@ export const ProfileCustomizeView: FC<ProfileCustomizeViewProps> = ({ userProfil
         }
     };
 
-    useEffect(() => {
+    const onMoveBannerRequest = useEffectEvent(() => {
         if (moveBannerRequest === handledMoveRequest.current) return;
 
         handledMoveRequest.current = moveBannerRequest;
         setActiveTab('banner');
         void moveBanner();
-    }, [moveBannerRequest]);
+    });
+
+    useEffect(() => onMoveBannerRequest(), [moveBannerRequest]);
 
     const pickFile = (kind: ProfileImageKind) => {
         uploadKind.current = kind;

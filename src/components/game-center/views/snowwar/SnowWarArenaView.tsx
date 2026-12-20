@@ -1,4 +1,4 @@
-import { type FC, type MouseEvent, type PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, type MouseEvent, type PointerEvent as ReactPointerEvent, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { GetSessionDataManager, getCountdownFrame, getExplosionAssetName, getScoreFlashFrame, SNOWWAR_EXPLOSION_OFFSETS } from '../../../../api';
 import {
     findSnowWarOfficialBackdrop,
@@ -221,7 +221,7 @@ export const SnowWarArenaView: FC = () => {
 
     // Seed the working copy from the current level snapshot when the editor
     // opens; the game furni become editable items.
-    useEffect(() => {
+    const loadLevel = useEffectEvent(() => {
         if (!editing) return;
         setEditItems(
             (levelData?.items ?? []).map((item) => {
@@ -276,7 +276,9 @@ export const SnowWarArenaView: FC = () => {
             }
         }
         editorWalkRef.current = start ? { path: [start], startMs: 0, endDir: 4 } : null;
-    }, [editing, levelData?.mapId]);
+    });
+
+    useEffect(() => loadLevel(), [editing, levelData?.mapId]);
 
     // Current walker tile (rounded) at call time - used to path from where it
     // stands right now, whether idle or mid-step.

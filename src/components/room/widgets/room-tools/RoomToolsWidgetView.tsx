@@ -92,11 +92,13 @@ export const RoomToolsWidgetView: FC = () => {
     const roomId = roomSession?.roomId ?? null;
 
     // Read from the engine, not the state: on entering another room the state still holds the last room's zoom.
-    useEffect(() => {
+    const syncIndicatorScale = useEffectEvent(() => {
         if (roomId === null) return;
 
         setIndicatorScale(GetConfigurationValue('room.zoom.enabled', true) ? getLogicalZoomScale() : zoomScale);
-    }, [roomId, zoomScale, setIndicatorScale]);
+    });
+
+    useEffect(() => syncIndicatorScale(), [roomId, zoomScale, setIndicatorScale]);
 
     useEffect(() => {
         if (roomId === null) return;
@@ -231,10 +233,12 @@ export const RoomToolsWidgetView: FC = () => {
         CreateLinkEvent(`navigator/tag/${tag}`);
     };
 
-    useEffect(() => {
+    const onRoomChange = useEffectEvent(() => {
         setHasLikedRoom(false);
         updateZoomScale();
-    }, [roomSession?.roomId]);
+    });
+
+    useEffect(() => onRoomChange(), [roomSession?.roomId]);
 
     // Ctrl + mouse wheel over the room zooms through the same steps as the buttons.
     const onZoomLink = useEffectEvent((action: string) => handleToolClick(action));

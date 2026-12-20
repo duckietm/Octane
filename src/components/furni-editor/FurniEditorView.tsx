@@ -1,5 +1,5 @@
 import { AddLinkEventTracker, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { type FC, useCallback, useEffect, useState } from 'react';
+import { type FC, useCallback, useEffect, useEffectEvent, useState } from 'react';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardTabsItemView, OctaneCardTabsView, OctaneCardView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { useHasPermission } from '../../hooks';
@@ -86,9 +86,11 @@ export const FurniEditorView: FC = () => {
         return () => RemoveLinkEventTracker(linkTracker);
     }, [isMod]);
 
-    useEffect(() => {
+    const onVisibilityChange = useEffectEvent(() => {
         if (isVisible) loadInteractions();
-    }, [isVisible]);
+    });
+
+    useEffect(() => onVisibilityChange(), [isVisible]);
 
     // Escape to close
     useEffect(() => {
@@ -123,9 +125,11 @@ export const FurniEditorView: FC = () => {
     }, [isMod, loadBySpriteId]);
 
     // Every open furni gets a probe for its line: siblings and duplicates come from it.
-    useEffect(() => {
+    const probeSelectedLine = useEffectEvent(() => {
         probeRelated(selectedItem ? lineQueryFor(selectedItem.itemName) : '');
-    }, [selectedItem?.id, selectedItem?.itemName, probeRelated]);
+    });
+
+    useEffect(() => probeSelectedLine(), [selectedItem?.id, selectedItem?.itemName, probeRelated]);
 
     const handleSelect = useCallback(
         (id: number) => {
