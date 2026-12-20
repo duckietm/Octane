@@ -1,28 +1,74 @@
 /**
  * `:sob:` and `:)` in chat become the emoji they stand for, the way the old
- * emoji-toolkit conversion did. The names and smileys come from emoji-mart's
- * data, the same set the chat bar picker shows, and that bundle is fetched on
- * demand the first time a room needs it, so nothing lands in the initial
- * payload. Until it arrives, text passes through untouched.
+ * emoji-toolkit conversion did.
+ *
+ * The `:shortcode:` names live in `emojiShortcodes.data.json`, built by
+ * `scripts/build-emoji-shortcodes.mjs` from emojibase — the same set the picker
+ * shows. The file is checked in and imported on demand the first time a room needs
+ * it, so nothing lands in the initial payload; until it arrives, text passes through
+ * untouched.
+ *
+ * The smileys are NOT taken from that data. Every emoji set spells them differently
+ * (emojibase maps `:'(` to 😢 and has no `:-)` at all), so a data refresh would quietly
+ * change what people type. They are frozen in `EMOTICONS` below instead, and only a
+ * commit moves them.
  */
 
-type EmojiMartEmoji = { id: string; emoticons?: string[]; skins: { native: string }[] };
-type EmojiMartData = { emojis: Record<string, EmojiMartEmoji>; aliases?: Record<string, string> };
+type ShortcodeMap = Record<string, string>;
 
 /**
- * Several emoji claim the same smiley in the data; pick the one people mean.
+ * The smileys the chat accepts, and what each one sends. Keep this list explicit.
  */
-const PREFERRED_EMOTICONS: Record<string, string> = {
-    ':)': 'slightly_smiling_face',
-    ':-)': 'slightly_smiling_face',
-    '(:': 'slightly_smiling_face',
-    ':D': 'smile',
-    ':-D': 'smile',
-    ':(': 'disappointed',
-    ':-(': 'disappointed',
-    '):': 'disappointed',
-    ":'(": 'sob',
-    '<3': 'heart'
+const EMOTICONS: ShortcodeMap = {
+    '-_-': '😑',
+    ';-)': '😉',
+    ';-b': '😜',
+    ';-p': '😜',
+    ';-P': '😜',
+    ';)': '😉',
+    ';b': '😜',
+    ';p': '😜',
+    ';P': '😜',
+    ':-(': '😞',
+    ':-)': '🙂',
+    ':-*': '😘',
+    ':-/': '😕',
+    ':-\\': '😕',
+    ':->': '😆',
+    ':-|': '😐',
+    ':-b': '😛',
+    ':-D': '😄',
+    ':-o': '😮',
+    ':-O': '😮',
+    ':-p': '😛',
+    ':-P': '😛',
+    ":'(": '😭',
+    ':(': '😞',
+    ':)': '🙂',
+    ':*': '😘',
+    ':/': '😕',
+    ':\\': '😕',
+    ':>': '😆',
+    ':|': '😐',
+    ':b': '😛',
+    ':D': '😄',
+    ':o': '😮',
+    ':O': '😮',
+    ':o)': '🐵',
+    ':p': '😛',
+    ':P': '😛',
+    '(:': '🙂',
+    '):': '😞',
+    '</3': '💔',
+    '<3': '❤️',
+    '=-)': '😃',
+    '=)': '😃',
+    '>:-(': '😠',
+    '>:(': '😠',
+    '8)': '😎',
+    'c:': '😄',
+    'C:': '😄',
+    'D:': '😧'
 };
 
 const SHORTCODE_PATTERN = /:([a-z0-9_+-]+):/gi;
@@ -32,32 +78,15 @@ let shortcodes: Map<string, string> = null;
 let emoticons: Map<string, string> = null;
 let loading: Promise<void> = null;
 
-export const registerEmojiShortcodes = (data: EmojiMartData): void => {
+export const registerEmojiShortcodes = (data: ShortcodeMap): void => {
     const nextShortcodes = new Map<string, string>();
-    const nextEmoticons = new Map<string, string>();
 
-    for (const emoji of Object.values(data.emojis ?? {})) {
-        const native = emoji.skins?.[0]?.native;
-
-        if (!native) continue;
-
-        nextShortcodes.set(emoji.id.toLowerCase(), native);
-
-        for (const emoticon of emoji.emoticons ?? []) {
-            const preferred = PREFERRED_EMOTICONS[emoticon];
-
-            if (preferred ? preferred === emoji.id : !nextEmoticons.has(emoticon)) nextEmoticons.set(emoticon, native);
-        }
-    }
-
-    for (const [alias, id] of Object.entries(data.aliases ?? {})) {
-        const native = nextShortcodes.get(id.toLowerCase());
-
-        if (native && !nextShortcodes.has(alias.toLowerCase())) nextShortcodes.set(alias.toLowerCase(), native);
+    for (const [code, native] of Object.entries(data ?? {})) {
+        if (native) nextShortcodes.set(code.toLowerCase(), native);
     }
 
     shortcodes = nextShortcodes;
-    emoticons = nextEmoticons;
+    emoticons = new Map(Object.entries(EMOTICONS));
 };
 
 export const resetEmojiShortcodes = (): void => {
@@ -72,8 +101,10 @@ export const loadEmojiShortcodes = (): Promise<void> => {
     if (shortcodes) return Promise.resolve();
 
     if (!loading) {
-        loading = import('@emoji-mart/data')
-            .then((module) => registerEmojiShortcodes(((module as { default?: EmojiMartData }).default ?? module) as EmojiMartData))
+        // `?raw`, not a JSON import: bundling the JSON as a module escapes every emoji to
+        // `\uD83D\uDE2D` and nearly doubles the chunk (133 kB against 73 kB).
+        loading = import('./emojiShortcodes.data.json?raw')
+            .then((module) => registerEmojiShortcodes(JSON.parse((module as { default: string }).default) as ShortcodeMap))
             .catch(() => {
                 loading = null;
             });

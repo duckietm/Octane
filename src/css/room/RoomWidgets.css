@@ -892,17 +892,21 @@
         4px 4px 0 rgba(0, 0, 0, 0.45);
 }
 
-.swf-chat-emoji-popover em-emoji-picker {
-    --rgb-background: 31, 31, 31;
-    --rgb-input: 20, 20, 20;
-    --rgb-color: 210, 210, 210;
-    --rgb-accent: 255, 255, 255;
-    --color-border: rgba(255, 255, 255, 0.08);
-    --color-border-over: rgba(255, 255, 255, 0.16);
+.swf-chat-emoji-popover emoji-picker {
+    --background: #1f1f1f;
+    --border-color: rgba(255, 255, 255, 0.08);
     --border-radius: 6px;
-    --shadow: none;
-    --font-family: inherit;
-    --font-size: 12px;
+    --button-active-background: rgba(255, 255, 255, 0.12);
+    --button-hover-background: rgba(255, 255, 255, 0.06);
+    --category-font-color: #d2d2d2;
+    --category-font-size: 12px;
+    --indicator-color: #fff;
+    --input-border-color: rgba(255, 255, 255, 0.16);
+    --input-border-radius: 6px;
+    --input-font-color: #d2d2d2;
+    --input-font-size: 12px;
+    --input-placeholder-color: rgba(210, 210, 210, 0.5);
+    --outline-color: #fff;
 }
 
 .octane-mobile-furni-infostand-trigger {
