@@ -15,7 +15,7 @@ import { Button, LayoutPetImageView, OctaneCardContentView, OctaneCardHeaderView
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useRoom } from '../../../../hooks';
-import { useProductRequestId } from '../../../../hooks/rooms/widgets/avatarInfo.products';
+import { productRequestId } from '../../../../hooks/rooms/widgets/avatarInfo.products';
 
 interface AvatarInfoUseProductConfirmViewProps {
     item: UseProductItem;
@@ -44,9 +44,9 @@ export const AvatarInfoUseProductConfirmView: FC<AvatarInfoUseProductConfirmView
         GetRoomEngine().selectRoomObject(roomSession.roomId, petData.roomIndex, RoomObjectCategory.UNIT);
     };
 
-    const useProduct = () => {
+    const confirmUse = () => {
         // A product used from the inventory is named by its inventory item id.
-        roomSession.usePetProduct(useProductRequestId(item), petData.webID);
+        roomSession.applyPetProduct(productRequestId(item), petData.webID);
 
         onClose();
     };
@@ -328,7 +328,7 @@ export const AvatarInfoUseProductConfirmView: FC<AvatarInfoUseProductConfirmView
                             <Button variant="secondary" onClick={onClose}>
                                 {LocalizeText('useproduct.widget.cancel')}
                             </Button>
-                            <Button variant="success" onClick={useProduct}>
+                            <Button variant="success" onClick={confirmUse}>
                                 {LocalizeText(plantCopy.save)}
                             </Button>
                         </div>
@@ -371,7 +371,7 @@ export const AvatarInfoUseProductConfirmView: FC<AvatarInfoUseProductConfirmView
                     <BaseButton className="octane-plant-seed-confirm__cancel" onClick={onClose}>
                         {LocalizeText('useproduct.widget.cancel')}
                     </BaseButton>
-                    <Button className="octane-plant-seed-confirm__save" variant="success" onClick={useProduct}>
+                    <Button className="octane-plant-seed-confirm__save" variant="success" onClick={confirmUse}>
                         {LocalizeText('useproduct.widget.use')}
                     </Button>
                 </OctaneCardContentView>

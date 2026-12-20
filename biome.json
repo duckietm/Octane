@@ -56,7 +56,7 @@
                 "noDescendingSpecificity": "off"
             },
             "correctness": {
-                "noComponentHookFactories": "warn",
+                "noComponentHookFactories": "error",
                 "useExhaustiveDependencies": {
                     "level": "error",
                     "options": {
@@ -98,6 +98,18 @@
             "enabled": true
         }
     },
+    "overrides": [
+        {
+            "includes": ["src/**/*.test.tsx"],
+            "linter": {
+                "rules": {
+                    "correctness": {
+                        "noComponentHookFactories": "off"
+                    }
+                }
+            }
+        }
+    ],
     "assist": {
         "enabled": true,
         "actions": {

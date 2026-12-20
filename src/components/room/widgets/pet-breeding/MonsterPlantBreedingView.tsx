@@ -156,7 +156,7 @@ export const MonsterPlantBreedingView: FC = () => {
         setConfirm(null);
     };
 
-    const useConfirm = () => {
+    const startBreeding = () => {
         if (!confirm || !confirmFirst || !confirmSecond) return;
 
         send(BreedPetsMessageComposer.STATE_START, confirm);
@@ -247,7 +247,7 @@ export const MonsterPlantBreedingView: FC = () => {
                             }
                             title={LocalizeText('breedpets.widget.title', ['name'], [confirmFirst.name])}
                             onCancel={cancelConfirm}
-                            onConfirm={confirm.requested ? acceptConfirm : useConfirm}
+                            onConfirm={confirm.requested ? acceptConfirm : startBreeding}
                         />
                     )}
                     {waiting && (
@@ -355,7 +355,7 @@ export const MonsterPlantBreedingView: FC = () => {
                                         {LocalizeText('breedpets.widget.accept')}
                                     </Button>
                                 ) : (
-                                    <Button variant="success" onClick={useConfirm}>
+                                    <Button variant="success" onClick={startBreeding}>
                                         {LocalizeText('breedpets.widget.use')}
                                     </Button>
                                 )}
