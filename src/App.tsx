@@ -141,7 +141,7 @@ export const App: FC = () => {
         return fallback;
     }, []);
     const bumpProgress = useCallback((value: number, task?: string) => {
-        setLoadingProgress((prev) => (value > prev ? value : prev));
+        setLoadingProgress((prev) => Math.max(value, prev));
         if (task !== undefined) setLoadingTask(task);
     }, []);
     // Each boot step runs once and is shared; a step that failed is dropped, so the next login retries it.

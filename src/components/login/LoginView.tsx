@@ -83,10 +83,10 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
     const submitTimeRef = useRef(0);
     const preloadedLoginImagesRef = useRef<Set<string>>(new Set());
 
-    const configuredLoginImages = useMemo<Record<string, string>>(() => (loginViewConfig?.['images'] as Record<string, string>) ?? {}, [loginViewConfig]);
+    const configuredLoginImages = useMemo<Record<string, string>>(() => (loginViewConfig?.images as Record<string, string>) ?? {}, [loginViewConfig]);
     const loginImages = useMemo<Record<string, string>>(() => ({ ...getDefaultLoginImages(), ...configuredLoginImages }), [configuredLoginImages]);
 
-    const configuredLoginWidgets = useMemo<Record<string, unknown>>(() => (loginViewConfig?.['widgets'] as Record<string, unknown>) ?? {}, [loginViewConfig]);
+    const configuredLoginWidgets = useMemo<Record<string, unknown>>(() => (loginViewConfig?.widgets as Record<string, unknown>) ?? {}, [loginViewConfig]);
 
     const loginWidgetSlots = useMemo(() => {
         return Object.entries(configuredLoginWidgets)
@@ -104,12 +104,12 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
     // getDefaultLoginImages() always sets background.colour; the AIR blue is only for a hotel that blanks it in loginview.images.
     const backgroundColor = loginImages['background.colour'] || '#6eadc8';
     // The flat login_* keys are the older names of loginview.images.
-    const background = interpolate(loginImages['background'] || GetOptionalConfigurationValue<string>('login_background', ''));
-    const sun = interpolate(loginImages['sun'] || GetOptionalConfigurationValue<string>('login_sun', ''));
-    const drape = interpolate(loginImages['drape'] || GetOptionalConfigurationValue<string>('login_drape', ''));
-    const left = interpolate(loginImages['left'] || GetOptionalConfigurationValue<string>('login_left', ''));
+    const background = interpolate(loginImages.background || GetOptionalConfigurationValue<string>('login_background', ''));
+    const sun = interpolate(loginImages.sun || GetOptionalConfigurationValue<string>('login_sun', ''));
+    const drape = interpolate(loginImages.drape || GetOptionalConfigurationValue<string>('login_drape', ''));
+    const left = interpolate(loginImages.left || GetOptionalConfigurationValue<string>('login_left', ''));
     const rightRepeat = interpolate(loginImages['right.repeat'] || GetOptionalConfigurationValue<string>('login_right.repeat', ''));
-    const right = interpolate(loginImages['right'] || GetOptionalConfigurationValue<string>('login_right', ''));
+    const right = interpolate(loginImages.right || GetOptionalConfigurationValue<string>('login_right', ''));
     const widgetImageUrls = useMemo(
         () => loginWidgetSlots.map((slot) => (typeof slot.conf.image === 'string' ? interpolate(slot.conf.image) : '')).filter(Boolean),
         [loginWidgetSlots]

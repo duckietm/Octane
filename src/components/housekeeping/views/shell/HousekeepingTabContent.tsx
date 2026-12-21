@@ -36,7 +36,6 @@ export const HousekeepingTabContent: FC<{ activeTab: HousekeepingTabId; canManag
         case HousekeepingTabId.USERS:
         case HousekeepingTabId.ECONOMY:
             return <HousekeepingUsersTab />;
-        case HousekeepingTabId.DASHBOARD:
         default:
             return <HousekeepingDashboardTab />;
     }

@@ -28,11 +28,11 @@ export const WiredConditionActorIsGroupMemberView: FC = () => {
     useEffect(() => {
         if (!trigger) return;
 
-        const groupId = parseInt((trigger.stringData ?? '').trim(), 10);
+        const groupId = parseInt((trigger.stringData ?? '').trim(), 10) || 0;
 
         setUserSource(trigger.userSourceTypes?.[0] ?? 0);
         setGroupType(groupId > 0 ? GROUP_SELECTED : GROUP_CURRENT_ROOM);
-        setSelectedGroupId(groupId > 0 ? groupId : 0);
+        setSelectedGroupId(Math.max(groupId, 0));
     }, [trigger]);
 
     useEffect(() => {

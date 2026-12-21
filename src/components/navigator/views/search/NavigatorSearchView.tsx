@@ -55,7 +55,7 @@ export const NavigatorSearchView: FC<NavigatorSearchViewProps> = (props) => {
 
         if (!filter) filter = SearchFilterOptions[0];
 
-        setSearchFilterIndex(SearchFilterOptions.findIndex((option) => option === filter));
+        setSearchFilterIndex(SearchFilterOptions.indexOf(filter));
         setInputText(value);
     }, [resultCode, resultData]);
 

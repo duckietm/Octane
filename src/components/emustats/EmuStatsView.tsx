@@ -649,7 +649,6 @@ export const EmuStatsView: FC = () => {
                         />
                     </NativeTextTree>
                 );
-            case 'overview':
             default:
                 return (
                     <NativeTextTree>

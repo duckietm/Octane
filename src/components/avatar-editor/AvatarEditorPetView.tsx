@@ -36,8 +36,8 @@ export const AvatarEditorPetView: FC<{
     const isHandheld = useIsHandheld();
 
     const petCategory = categories.length ? categories[0] : null;
-    const selectedPetSetId = selectedParts?.['pt'] ?? null;
-    const selectedPetColors = selectedColorParts?.['pt'] ?? null;
+    const selectedPetSetId = selectedParts?.pt ?? null;
+    const selectedPetColors = selectedColorParts?.pt ?? null;
     const hasColors = !!petCategory?.colorItems?.[0]?.length;
 
     const selectedPartItem = useMemo(() => {
@@ -51,7 +51,7 @@ export const AvatarEditorPetView: FC<{
     useEffect(() => {
         if (!petCategory) return;
 
-        const selectedPalettes = selectedColorParts?.['pt'];
+        const selectedPalettes = selectedColorParts?.pt;
 
         if (!selectedPalettes?.length) selectEditorColor?.('pt', 0, getFirstSelectableColor?.('pt'));
     }, [petCategory, selectedColorParts, selectEditorColor, getFirstSelectableColor]);
