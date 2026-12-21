@@ -7,8 +7,8 @@ import { useInventoryFurni } from '../../../inventory';
 
 const useFurnitureSpamWallPostItWidgetState = () => {
     const [objectId, setObjectId] = useState(-1);
-    const [category, setCategory] = useState(-1);
-    const [itemType, setItemType] = useState('');
+    const [, setCategory] = useState(-1);
+    const [, setItemType] = useState('');
     const [location, setLocation] = useState('');
     const [color, setColor] = useState('0');
     const [text, setText] = useState('');

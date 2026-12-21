@@ -121,9 +121,6 @@ export const RoomWidgetsView: FC = () => {
         (event) => {
             if (!roomSession) return;
 
-            const objectId = event.objectId;
-            const category = event.category;
-
             const updateEvent: RoomWidgetUpdateRoomObjectEvent = null;
 
             switch (event.type) {

@@ -11,9 +11,7 @@ export const FurniChooserWidgetView: FC = () => {
 
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {
-            linkReceived: (url: string) => {
-                const parts = url.split('/');
-
+            linkReceived: () => {
                 populateChooser();
             },
             eventUrlPrefix: 'furni-chooser/'

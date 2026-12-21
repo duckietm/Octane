@@ -76,7 +76,7 @@ import { WiredView } from './wired/WiredView';
 import { WiredCreatorToolsView } from './wired-tools/WiredCreatorToolsView';
 
 export const MainView: FC = () => {
-    const [isReady, setIsReady] = useState(false);
+    const [, setIsReady] = useState(false);
     const [localizationVersion, setLocalizationVersion] = useState(0);
     const [mentionsVisible, setMentionsVisible] = useState(false);
 

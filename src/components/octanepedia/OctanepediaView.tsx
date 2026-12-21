@@ -58,7 +58,7 @@ export const OctanepediaView: FC = () => {
                 });
 
                 setContent(SanitizePageHtml(splitData.join('')));
-            } catch (error) {
+            } catch {
                 if (signal.aborted) return;
 
                 OctaneLogger.error(`Failed to fetch help page ${links[0]}`);

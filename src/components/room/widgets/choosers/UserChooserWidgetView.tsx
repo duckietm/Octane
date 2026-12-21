@@ -10,9 +10,7 @@ export const UserChooserWidgetView: FC = () => {
 
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {
-            linkReceived: (url: string) => {
-                const parts = url.split('/');
-
+            linkReceived: () => {
                 populateChooser();
             },
             eventUrlPrefix: 'user-chooser/'

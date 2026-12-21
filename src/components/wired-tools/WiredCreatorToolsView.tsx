@@ -140,8 +140,7 @@ import {
     managedHolderFurniCategory as managedHolderFurniCategoryOf,
     managedHolderInfoLines as managedHolderInfoLinesOf,
     managedHolderPanelTitle as managedHolderPanelTitleOf,
-    managedHolderWarningText as managedHolderWarningTextOf,
-    variableManageCategoryHeader as variableManageCategoryHeaderOf
+    managedHolderWarningText as managedHolderWarningTextOf
 } from './WiredVariableManage.helpers';
 import { HOLDER_TYPE_FURNI, HOLDER_TYPE_USER, type WiredHolderDescription, WiredVariableOwnersView } from './WiredVariableOwnersView';
 import type { WiredVariablesTabViewProps } from './WiredVariablesTabView';
@@ -243,7 +242,6 @@ export const WiredCreatorToolsView: FC = () => {
         furniVariableAssignments,
         roomVariableDefinitions,
         roomVariableAssignments,
-        contextVariableDefinitions,
         requestUserVariables,
         assignUserVariable,
         removeUserVariable,
@@ -261,7 +259,6 @@ export const WiredCreatorToolsView: FC = () => {
         'furniVariableAssignments',
         'roomVariableDefinitions',
         'roomVariableAssignments',
-        'contextVariableDefinitions',
         'requestUserVariables',
         'assignUserVariable',
         'removeUserVariable',
@@ -988,7 +985,6 @@ export const WiredCreatorToolsView: FC = () => {
 
         return availableManagedHolderDefinitions.find((definition) => definition.itemId === managedGiveVariableItemId) ?? availableManagedHolderDefinitions[0];
     }, [availableManagedHolderDefinitions, managedGiveVariableItemId]);
-    const variableManageCategoryHeader = useMemo(() => variableManageCategoryHeaderOf(variablesType), [variablesType]);
     const managedHolderPanelTitle = useMemo(() => managedHolderPanelTitleOf(variablesType), [variablesType]);
     const managedHolderInfoLines = useMemo(
         () => managedHolderInfoLinesOf(variablesType, selectedManagedVariableEntry, roomSession),

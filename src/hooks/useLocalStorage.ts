@@ -119,7 +119,7 @@ const readStoredValue = <T>(storageKey: string | null, initialValue: T): T => {
         if (item === null || item === undefined) return initialValue;
 
         return matchesInitialShape(item, initialValue) ? item : initialValue;
-    } catch (error) {
+    } catch {
         return initialValue;
     }
 };
