@@ -25,8 +25,8 @@ import { AvatarInfoPet } from './AvatarInfoPet';
 import { AvatarInfoRentableBot } from './AvatarInfoRentableBot';
 import { AvatarInfoUser } from './AvatarInfoUser';
 
-export const AvatarInfoUtilities = {
-    getObjectName(objectId: number, category: number): AvatarInfoName {
+export class AvatarInfoUtilities {
+    public static getObjectName(objectId: number, category: number): AvatarInfoName {
         const roomSession = GetRoomSession();
 
         let id = -1;
@@ -74,9 +74,9 @@ export const AvatarInfoUtilities = {
         if (!name?.length) return null;
 
         return new AvatarInfoName(objectId, category, id, name, userType);
-    },
+    }
 
-    getFurniInfo(objectId: number, category: number): AvatarInfoFurni {
+    public static getFurniInfo(objectId: number, category: number): AvatarInfoFurni {
         const roomSession = GetRoomSession();
         const roomObject = GetRoomEngine().getRoomObject(roomSession.roomId, objectId, category);
 
@@ -179,7 +179,7 @@ export const AvatarInfoUtilities = {
         return furniInfo;
     }
 
-    getUserInfo(category: number, userData: IRoomUserData): AvatarInfoUser {
+    public static getUserInfo(category: number, userData: IRoomUserData): AvatarInfoUser {
         const roomSession = GetRoomSession();
 
         const userInfo = new AvatarInfoUser(userData.webID === GetSessionDataManager().userId ? AvatarInfoUser.OWN_USER : AvatarInfoUser.PEER);
@@ -198,7 +198,7 @@ export const AvatarInfoUtilities = {
         userInfo.standId = userData.stand;
         userInfo.overlayId = userData.overlay;
         userInfo.cardBackgroundId = userData.cardBackground ?? 0;
-        userInfo.borderId = (userData as IRoomUserData & { borderId?: number }).borderId ?? 0;
+        userInfo.borderId = (userData as any).borderId ?? 0;
         userInfo.avatarDirection = userData.avatarDirection ?? 2;
         userInfo.avatarOffsetX = userData.avatarOffsetX ?? 0;
         userInfo.avatarOffsetY = userData.avatarOffsetY ?? 0;
@@ -223,9 +223,9 @@ export const AvatarInfoUtilities = {
         if (userInfo.type === AvatarInfoUser.PEER) {
             if (roomObject) {
                 userInfo.targetRoomControllerLevel = roomObject.model.getValue<number>(RoomObjectVariable.FIGURE_FLAT_CONTROL);
-                userInfo.canBeMuted = canBeMuted(userInfo);
-                userInfo.canBeKicked = canBeKicked(userInfo);
-                userInfo.canBeBanned = canBeBanned(userInfo);
+                userInfo.canBeMuted = this.canBeMuted(userInfo);
+                userInfo.canBeKicked = this.canBeKicked(userInfo);
+                userInfo.canBeBanned = this.canBeBanned(userInfo);
             }
 
             userInfo.isIgnored = GetSessionDataManager().isUserIgnored(userData.webID);
@@ -282,7 +282,7 @@ export const AvatarInfoUtilities = {
         return userInfo;
     }
 
-    getBotInfo(category: number, userData: IRoomUserData): AvatarInfoUser {
+    public static getBotInfo(category: number, userData: IRoomUserData): AvatarInfoUser {
         const roomSession = GetRoomSession();
         const userInfo = new AvatarInfoUser(AvatarInfoUser.BOT);
 
@@ -307,7 +307,7 @@ export const AvatarInfoUtilities = {
         return userInfo;
     }
 
-    getRentableBotInfo(category: number, userData: IRoomUserData): AvatarInfoRentableBot {
+    public static getRentableBotInfo(category: number, userData: IRoomUserData): AvatarInfoRentableBot {
         const roomSession = GetRoomSession();
         const botInfo = new AvatarInfoRentableBot(AvatarInfoRentableBot.RENTABLE_BOT);
 
@@ -332,7 +332,7 @@ export const AvatarInfoUtilities = {
         return botInfo;
     }
 
-    getPetInfo(petData: IRoomPetData): AvatarInfoPet {
+    public static getPetInfo(petData: IRoomPetData): AvatarInfoPet {
         const roomSession = GetRoomSession();
         const userData = roomSession.userDataManager.getPetData(petData.id);
 
@@ -392,65 +392,64 @@ export const AvatarInfoUtilities = {
         return petInfo;
     }
 
-};
+    private static checkGuildSetting(userInfo: AvatarInfoUser): boolean {
+        if (userInfo.isGuildRoom) return userInfo.roomControllerLevel >= RoomControllerLevel.GUILD_ADMIN;
 
-function checkGuildSetting(userInfo: AvatarInfoUser): boolean {
-    if (userInfo.isGuildRoom) return userInfo.roomControllerLevel >= RoomControllerLevel.GUILD_ADMIN;
+        return userInfo.roomControllerLevel >= RoomControllerLevel.GUEST;
+    }
 
-    return userInfo.roomControllerLevel >= RoomControllerLevel.GUEST;
-}
+    private static isValidSetting(userInfo: AvatarInfoUser, checkSetting: (userInfo: AvatarInfoUser, moderation: IRoomModerationSettings) => boolean): boolean {
+        const roomSession = GetRoomSession();
 
-function isValidSetting(userInfo: AvatarInfoUser, checkSetting: (userInfo: AvatarInfoUser, moderation: IRoomModerationSettings) => boolean): boolean {
-    const roomSession = GetRoomSession();
+        if (!roomSession.isPrivateRoom) return false;
 
-    if (!roomSession.isPrivateRoom) return false;
+        const moderation = roomSession.moderationSettings;
 
-    const moderation = roomSession.moderationSettings;
+        let flag = false;
 
-    let flag = false;
+        if (moderation) flag = checkSetting(userInfo, moderation);
 
-    if (moderation) flag = checkSetting(userInfo, moderation);
+        return flag && userInfo.targetRoomControllerLevel < RoomControllerLevel.ROOM_OWNER;
+    }
 
-    return flag && userInfo.targetRoomControllerLevel < RoomControllerLevel.ROOM_OWNER;
-}
+    private static canBeMuted(userInfo: AvatarInfoUser): boolean {
+        const checkSetting = (userInfo: AvatarInfoUser, moderation: IRoomModerationSettings) => {
+            switch (moderation.allowMute) {
+                case RoomModerationSettings.MODERATION_LEVEL_USER_WITH_RIGHTS:
+                    return this.checkGuildSetting(userInfo);
+                default:
+                    return userInfo.roomControllerLevel >= RoomControllerLevel.ROOM_OWNER;
+            }
+        };
 
-function canBeMuted(userInfo: AvatarInfoUser): boolean {
-    const checkSetting = (userInfo: AvatarInfoUser, moderation: IRoomModerationSettings) => {
-        switch (moderation.allowMute) {
-            case RoomModerationSettings.MODERATION_LEVEL_USER_WITH_RIGHTS:
-                return checkGuildSetting(userInfo);
-            default:
-                return userInfo.roomControllerLevel >= RoomControllerLevel.ROOM_OWNER;
-        }
-    };
+        return this.isValidSetting(userInfo, checkSetting);
+    }
 
-    return isValidSetting(userInfo, checkSetting);
-}
+    private static canBeKicked(userInfo: AvatarInfoUser): boolean {
+        const checkSetting = (userInfo: AvatarInfoUser, moderation: IRoomModerationSettings) => {
+            switch (moderation.allowKick) {
+                case RoomModerationSettings.MODERATION_LEVEL_ALL:
+                    return true;
+                case RoomModerationSettings.MODERATION_LEVEL_USER_WITH_RIGHTS:
+                    return this.checkGuildSetting(userInfo);
+                default:
+                    return userInfo.roomControllerLevel >= RoomControllerLevel.ROOM_OWNER;
+            }
+        };
 
-function canBeKicked(userInfo: AvatarInfoUser): boolean {
-    const checkSetting = (userInfo: AvatarInfoUser, moderation: IRoomModerationSettings) => {
-        switch (moderation.allowKick) {
-            case RoomModerationSettings.MODERATION_LEVEL_ALL:
-                return true;
-            case RoomModerationSettings.MODERATION_LEVEL_USER_WITH_RIGHTS:
-                return checkGuildSetting(userInfo);
-            default:
-                return userInfo.roomControllerLevel >= RoomControllerLevel.ROOM_OWNER;
-        }
-    };
+        return this.isValidSetting(userInfo, checkSetting);
+    }
 
-    return isValidSetting(userInfo, checkSetting);
-}
+    private static canBeBanned(userInfo: AvatarInfoUser): boolean {
+        const checkSetting = (userInfo: AvatarInfoUser, moderation: IRoomModerationSettings) => {
+            switch (moderation.allowBan) {
+                case RoomModerationSettings.MODERATION_LEVEL_USER_WITH_RIGHTS:
+                    return this.checkGuildSetting(userInfo);
+                default:
+                    return userInfo.roomControllerLevel >= RoomControllerLevel.ROOM_OWNER;
+            }
+        };
 
-function canBeBanned(userInfo: AvatarInfoUser): boolean {
-    const checkSetting = (userInfo: AvatarInfoUser, moderation: IRoomModerationSettings) => {
-        switch (moderation.allowBan) {
-            case RoomModerationSettings.MODERATION_LEVEL_USER_WITH_RIGHTS:
-                return checkGuildSetting(userInfo);
-            default:
-                return userInfo.roomControllerLevel >= RoomControllerLevel.ROOM_OWNER;
-        }
-    };
-
-    return isValidSetting(userInfo, checkSetting);
+        return this.isValidSetting(userInfo, checkSetting);
+    }
 }
