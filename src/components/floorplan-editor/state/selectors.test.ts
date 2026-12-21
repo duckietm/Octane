@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { HEIGHT_SCHEME } from './constants';
 import { areaCount, tileFill } from './selectors';
 
 describe('areaCount', () => {

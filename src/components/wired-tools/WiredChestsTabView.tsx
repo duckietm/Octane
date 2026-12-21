@@ -12,10 +12,8 @@ import {
 import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../api';
 import { Button, Text } from '../../common';
-import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Select } from '../../common/Select';
-import { Hint } from '../../common/Tooltip';
 import { useMessageEvent, useNotificationActions, useRoom } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldWiredChestsTab } from './handheld/HandheldWiredRoomTabs';

@@ -1,4 +1,3 @@
-import { RoomObjectCategory } from '@octane/renderer';
 import type { FC } from 'react';
 import { LocalizeText } from '../../../../api';
 import { Column, DraggableWindow, Text } from '../../../../common';

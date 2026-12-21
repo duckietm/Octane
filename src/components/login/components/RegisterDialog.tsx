@@ -9,7 +9,6 @@ import { Hint } from '../../../common/Tooltip';
 import { configFileUrl } from '../../../secure-assets';
 import { TurnstileWidget } from '../TurnstileWidget';
 import { t } from '../utils/i18n';
-import { interpolate } from '../utils/loginLocale';
 import { clearRegistrationDraft, loadRegistrationDraft, saveRegistrationDraft } from '../utils/registrationDraft';
 import type { DialogSharedProps } from './LoginDialogShared';
 import { LoginModal } from './LoginModal';

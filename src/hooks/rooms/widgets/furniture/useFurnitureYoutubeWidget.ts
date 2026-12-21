@@ -1,7 +1,6 @@
 import {
     ControlYoutubeDisplayPlaybackMessageComposer,
     GetRoomEngine,
-    GetSessionDataManager,
     GetYoutubeDisplayStatusMessageComposer,
     RoomEngineTriggerWidgetEvent,
     RoomId,

@@ -4,8 +4,6 @@ import {
     direction360To8,
     fastSqrt,
     getAngleFromComponents,
-    getBaseVelX,
-    getBaseVelY,
     moveTowards,
     SERVER_TICK_MS,
     SUBTURN_MS,

@@ -1,13 +1,6 @@
 import { AvatarFigurePartType } from '@octane/renderer';
 import { type FC, type SyntheticEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-    AvatarEditorThumbnailsHelper,
-    CreateLinkEvent,
-    GetClubMemberLevel,
-    type IAvatarEditorCategory,
-    IAvatarEditorCategoryPartItem,
-    localizeWithFallback
-} from '../../api';
+import { AvatarEditorThumbnailsHelper, CreateLinkEvent, GetClubMemberLevel, type IAvatarEditorCategory, localizeWithFallback } from '../../api';
 import { slotImageFit } from '../../api/avatar/avatarThumbnailUrls';
 import { LayoutCurrencyIcon } from '../../common';
 import { BaseButton } from '../../common/BaseButton';

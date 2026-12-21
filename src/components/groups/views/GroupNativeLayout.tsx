@@ -1,4 +1,4 @@
-import { type CSSProperties, type ElementType, type FC, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type CSSProperties, type ElementType, type FC, type ReactNode, useLayoutEffect, useRef, useState } from 'react';
 import guildColorBottom from '../../../assets/images/groups/native/group_guild_color_btm.png';
 import dropmenuArrow from '../../../assets/images/habbo-skin/slices/dropmenu-default-arrow.png';
 import { BaseButton } from '../../../common/BaseButton';

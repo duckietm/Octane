@@ -1,5 +1,4 @@
 import { convertEmojiShortcodes } from './emojiShortcodes';
-import { LocalizeText } from './LocalizeText';
 
 const allowedColours: Map<string, string> = new Map();
 

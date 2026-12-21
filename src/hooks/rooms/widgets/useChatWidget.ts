@@ -1,7 +1,6 @@
 import {
     GetGuestRoomResultEvent,
     GetRoomEngine,
-    GetSessionDataManager,
     PetFigureData,
     RoomChatSettings,
     RoomChatSettingsEvent,

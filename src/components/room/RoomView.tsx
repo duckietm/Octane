@@ -6,7 +6,6 @@ import { WidgetErrorBoundary } from '../../common';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useRoom, useRoomKeyboardMovement, useRoomWheelZoom } from '../../hooks';
 import { openFurniAreaMenuAt } from '../../hooks/rooms/widgets/furniAreaMenuStore';
-import { classNames } from '../../layout';
 import { isHandheldActive } from '../../state/handheldStore';
 import { RoomSpectatorView } from './spectator/RoomSpectatorView';
 import { RoomWidgetsView } from './widgets/RoomWidgetsView';
