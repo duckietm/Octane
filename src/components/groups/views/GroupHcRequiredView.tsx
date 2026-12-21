@@ -16,7 +16,7 @@ export const GroupHcRequiredView: FC<{ onClose: () => void }> = ({ onClose }) =>
     const isHandheld = useIsHandheld();
     const openClubCentre = () => CreateLinkEvent('habboUI/open/hccenter');
     const joinClub = () => {
-        CreateLinkEvent('catalog/open/' + CatalogPageName.HC_MEMBERSHIP);
+        CreateLinkEvent(`catalog/open/${CatalogPageName.HC_MEMBERSHIP}`);
         onClose();
     };
 

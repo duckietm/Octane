@@ -381,7 +381,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
         const furniData = GetSessionDataManager().getFloorItemData(spriteId);
 
         if (!furniData) {
-            setWiredName('NAME: ' + spriteId);
+            setWiredName(`NAME: ${spriteId}`);
         } else {
             setWiredName(furniData.name);
         }

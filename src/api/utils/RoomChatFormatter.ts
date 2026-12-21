@@ -209,7 +209,7 @@ const formatAlignedLines = (content: string) => {
     return parts.reduce((html, part, index) => {
         if (!index) return part;
 
-        return html + '<br />' + part;
+        return `${html}<br />${part}`;
     }, '');
 };
 
@@ -235,7 +235,7 @@ export const RoomChatFormatter = (content: string) => {
                 result = text;
             } else {
                 const color = allowedColours.get(colorName);
-                result = '<span style="color: ' + color + '">' + text + '</span>';
+                result = `<span style="color: ${color}">${text}</span>`;
             }
             break;
         }

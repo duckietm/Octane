@@ -443,7 +443,7 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
                             <>
                                 <div className="octane-infostand__rule" />
                                 <Text small wrap variant="white">
-                                    {LocalizeText('infostand.text.handitem', ['item'], [LocalizeText('handitem' + avatarInfo.carryItem)])}
+                                    {LocalizeText('infostand.text.handitem', ['item'], [LocalizeText(`handitem${avatarInfo.carryItem}`)])}
                                 </Text>
                             </>
                         )}

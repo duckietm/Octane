@@ -53,7 +53,7 @@ export const NavigatorSearchResultView: FC<NavigatorSearchResultViewProps> = (pr
         if (!name || !name.length) return '';
         if (name.startsWith('${')) return localizeServerText(name);
 
-        return localizeWithFallback('navigator.searchcode.title.' + name, name);
+        return localizeWithFallback(`navigator.searchcode.title.${name}`, name);
     };
 
     const toggleDisplayMode = () => {

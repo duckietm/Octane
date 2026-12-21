@@ -37,7 +37,7 @@ export const AvatarInfoRentableBotChatView: FC<AvatarInfoRentableBotChatViewProp
         if (chatTooLong) return;
 
         const delay = clampBotChatDelay(parseInt(chatDelay, 10));
-        const chatConfiguration = formatChatString(newText) + ';#;' + automaticChat + ';#;' + delay + ';#;' + mixSentences;
+        const chatConfiguration = `${formatChatString(newText)};#;${automaticChat};#;${delay};#;${mixSentences}`;
 
         SendMessageComposer(new BotSkillSaveComposer(chatEvent.botId, BotSkillsEnum.SETUP_CHAT, chatConfiguration));
 

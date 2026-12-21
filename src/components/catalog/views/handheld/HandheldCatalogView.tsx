@@ -93,7 +93,7 @@ export const HandheldCatalogView: FC<HandheldCatalogViewProps> = (props) => {
         () =>
             useTabs
                 ? visibleCatalogChildren(rootNode).map((node) => ({
-                      id: String(node.pageId) + ':' + node.pageName,
+                      id: `${String(node.pageId)}:${node.pageName}`,
                       label: handheldCatalogLabel(node.localization),
                       node
                   }))

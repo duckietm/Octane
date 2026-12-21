@@ -114,7 +114,7 @@ export const HandheldGroupForumThreadView: FC<HandheldGroupForumThreadViewProps>
                                             </span>
                                         </div>
                                     </div>
-                                    <span className="octane-handheld-forum__message-number">{'#' + (message.messageIndex + 1)}</span>
+                                    <span className="octane-handheld-forum__message-number">{`#${message.messageIndex + 1}`}</span>
                                 </header>
                                 {notice && <div className="octane-handheld-forum__notice">{notice}</div>}
                                 {!look.isModerationMessage && !!message.messageText && (

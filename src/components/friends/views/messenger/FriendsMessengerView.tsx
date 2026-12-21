@@ -351,9 +351,7 @@ export const FriendsMessengerView: FC = () => {
                                             <TabBarTab
                                                 value={thread.threadId}
                                                 data-participant-id={thread.participant.id}
-                                                className={
-                                                    'messenger-avatar-tab' + (activeThread === thread ? ' active' : '') + (thread.unread ? ' unread' : '')
-                                                }
+                                                className={`messenger-avatar-tab${activeThread === thread ? ' active' : ''}${thread.unread ? ' unread' : ''}`}
                                                 aria-label={thread.participant.name}
                                                 onClick={() => setActiveThreadId(thread.threadId)}
                                             >

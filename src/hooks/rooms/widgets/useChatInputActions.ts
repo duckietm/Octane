@@ -92,7 +92,7 @@ export const useChatInputActions = () => {
 
                         if (userData) {
                             secondPart = userData.name;
-                            text = text.replace(' x', ' ' + userData.name);
+                            text = text.replace(' x', ` ${userData.name}`);
                         }
                     }
                 }

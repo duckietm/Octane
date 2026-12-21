@@ -209,7 +209,7 @@ const InfiniteGridVirtualized = <T,>(props: Props<T>) => {
 
     const content = virtualItems.map((virtualRow) => (
         <div
-            key={virtualRow.key + 'a'}
+            key={`${virtualRow.key}a`}
             ref={virtualizer.measureElement}
             className={`grid ${fixedColsClass} gap-1 absolute top-0 left-0 last:pb-0 w-full`}
             data-index={virtualRow.index}
@@ -225,7 +225,7 @@ const InfiniteGridVirtualized = <T,>(props: Props<T>) => {
                 const index = i + virtualRow.index * columnCount;
                 const item = items[index];
 
-                if (!item) return <Fragment key={virtualRow.index + i + 'b'} />;
+                if (!item) return <Fragment key={`${virtualRow.index + i}b`} />;
 
                 return <Fragment key={itemKey ? itemKey(item, index) : i}>{itemRender(item, index)}</Fragment>;
             })}

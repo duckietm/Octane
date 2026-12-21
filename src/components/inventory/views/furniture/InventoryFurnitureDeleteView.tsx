@@ -49,7 +49,7 @@ export const InventoryFurnitureDeleteView: FC = () => {
         confirmOpenRef.current = true;
         setConfirming(true);
 
-        const furniTitle = LocalizeText(item.isWallItem ? 'wallItem.name.' + item.type : 'roomItem.name.' + item.type);
+        const furniTitle = LocalizeText(item.isWallItem ? `wallItem.name.${item.type}` : `roomItem.name.${item.type}`);
 
         showConfirm(
             localizeWithFallback(
@@ -78,7 +78,7 @@ export const InventoryFurnitureDeleteView: FC = () => {
 
     if (!item) return null;
 
-    const furniTitle = LocalizeText(item.isWallItem ? 'wallItem.name.' + item.type : 'roomItem.name.' + item.type);
+    const furniTitle = LocalizeText(item.isWallItem ? `wallItem.name.${item.type}` : `roomItem.name.${item.type}`);
 
     // A phone gets a centred card with the same amount rule, confirm and packet.
     if (isHandheld)

@@ -61,7 +61,7 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
         let type = spriteId.toString();
 
         if (category === FurniCategory.POSTER) {
-            type = type + 'poster' + stuffData.getLegacyString();
+            type = `${type}poster${stuffData.getLegacyString()}`;
         } else {
             if (category === FurniCategory.GUILD_FURNI) {
                 type = getGuildFurniType(spriteId, stuffData);

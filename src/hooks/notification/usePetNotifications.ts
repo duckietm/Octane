@@ -31,7 +31,7 @@ export const usePetNotifications = (simpleAlert: SimpleAlert, showSingleBubble: 
     useMessageEvent<PetReceivedMessageEvent>(PetReceivedMessageEvent, async (event) => {
         const parser = event.getParser();
 
-        const text = LocalizeText('notifications.text.' + (parser.boughtAsGift ? 'petbought' : 'petreceived'));
+        const text = LocalizeText(`notifications.text.${parser.boughtAsGift ? 'petbought' : 'petreceived'}`);
 
         let imageUrl: string = null;
 

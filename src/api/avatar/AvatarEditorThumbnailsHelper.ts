@@ -103,7 +103,7 @@ export class AvatarEditorThumbnailsHelper {
         let key = `${setType}-${part.partSet.id}${framing === 'drawing' ? '-t' : ''}`;
 
         if (partColors?.length) {
-            key += '-' + partColors.map((c) => c?.rgb?.toString(16) ?? '0').join(',');
+            key += `-${partColors.map((c) => c?.rgb?.toString(16) ?? '0').join(',')}`;
         }
 
         if (isDisabled) key += '-d';

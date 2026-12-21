@@ -108,7 +108,7 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
                 messageText={messageText}
                 partnerName={userName}
                 placeholder={LocalizeText('guide.help.request.guide.ongoing.input.empty', ['name'], [userName])}
-                resolveLabel={LocalizeText('guide.help.request.' + (isGuide ? 'guide' : 'user') + '.ongoing.close.link')}
+                resolveLabel={LocalizeText(`guide.help.request.${isGuide ? 'guide' : 'user'}.ongoing.close.link`)}
                 onInvite={invite}
                 onKeyDown={onKeyDown}
                 onMessageText={setMessageText}
@@ -202,7 +202,7 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
                     {isTyping && <Text className="octane-guide-tool__typing">{LocalizeText('guide.help.common.typing')}</Text>}
                 </div>
                 <Button fullWidth variant="success" onClick={resolve}>
-                    {LocalizeText('guide.help.request.' + (isGuide ? 'guide' : 'user') + '.ongoing.close.link')}
+                    {LocalizeText(`guide.help.request.${isGuide ? 'guide' : 'user'}.ongoing.close.link`)}
                 </Button>
             </Column>
         </NativeTextTree>

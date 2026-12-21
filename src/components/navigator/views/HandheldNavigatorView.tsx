@@ -88,7 +88,7 @@ export const HandheldNavigatorView: FC<HandheldNavigatorViewProps> = (props) => 
                                 useNavigatorUiStore.getState().setTab(context.code);
                             }}
                         >
-                            <span className="octane-handheld-nav__tab-label">{LocalizeText('navigator.toplevelview.' + context.code)}</span>
+                            <span className="octane-handheld-nav__tab-label">{LocalizeText(`navigator.toplevelview.${context.code}`)}</span>
                         </TabBarTab>
                     ))}
                 </TabBar>

@@ -277,14 +277,14 @@ const pluginApi: IOctanePluginApi = {
             offsetX = e.clientX - rect.left;
             offsetY = e.clientY - rect.top;
             overlay.style.transform = 'none';
-            overlay.style.left = rect.left + 'px';
-            overlay.style.top = rect.top + 'px';
+            overlay.style.left = `${rect.left}px`;
+            overlay.style.top = `${rect.top}px`;
         };
 
         const onMouseMove = (e: MouseEvent) => {
             if (!isDragging) return;
-            overlay.style.left = e.clientX - offsetX + 'px';
-            overlay.style.top = e.clientY - offsetY + 'px';
+            overlay.style.left = `${e.clientX - offsetX}px`;
+            overlay.style.top = `${e.clientY - offsetY}px`;
         };
 
         const onMouseUp = () => {

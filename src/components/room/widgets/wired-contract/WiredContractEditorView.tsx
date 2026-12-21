@@ -214,7 +214,7 @@ export const ContractRuleView: FC<ContractRuleViewProps> = ({ title, rule, onEdi
                     <BaseButton
                         type="button"
                         className="wired-contract__remove-node"
-                        aria-label={LocalizeText('wiredcontracts.edit_element.title') + ' x'}
+                        aria-label={`${LocalizeText('wiredcontracts.edit_element.title')} x`}
                         onClick={() => onChange({ nodes: rule.nodes.filter((unused, position) => position !== index) })}
                     >
                         <CloseIcon />

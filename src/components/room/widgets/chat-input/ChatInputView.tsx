@@ -228,7 +228,7 @@ export const ChatInputView: FC = () => {
 
                         if (selected) {
                             event.preventDefault();
-                            setChatValue(':' + selected.key + ' ');
+                            setChatValue(`:${selected.key} `);
                             return;
                         }
                         break;
@@ -392,7 +392,7 @@ export const ChatInputView: FC = () => {
                     commands={filteredCommands}
                     selectedIndex={selectedIndex}
                     onSelect={(cmd) => {
-                        setChatValue(':' + cmd.key + ' ');
+                        setChatValue(`:${cmd.key} `);
                         inputRef.current?.focus();
                     }}
                     onHover={setSelectedIndex}

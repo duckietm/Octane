@@ -10,7 +10,7 @@ export const t = (key: string, fallback: string, params?: string[], replacements
     if (!params || !replacements) return fallback;
     let out = fallback;
     for (let i = 0; i < params.length; i++) {
-        if (replacements[i] !== undefined) out = out.replace('%' + params[i] + '%', replacements[i]);
+        if (replacements[i] !== undefined) out = out.replace(`%${params[i]}%`, replacements[i]);
     }
     return out;
 };

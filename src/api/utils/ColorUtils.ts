@@ -1,11 +1,11 @@
 export class ColorUtils {
     public static makeColorHex(color: string): string {
-        return '#' + color;
+        return `#${color}`;
     }
 
     public static makeColorNumberHex(color: number): string {
         const val = color.toString(16);
-        return '#' + val.padStart(6, '0');
+        return `#${val.padStart(6, '0')}`;
     }
 
     public static convertFromHex(color: string): number {
@@ -52,6 +52,6 @@ export class ColorUtils {
         const r = (color & 0xff0000) >>> 16;
         const a = ((color & 0xff000000) >>> 24) / 255;
 
-        return 'rgba(' + [r, g, b, 1].join(',') + ')';
+        return `rgba(${[r, g, b, 1].join(',')})`;
     }
 }

@@ -7,7 +7,7 @@ vi.mock('@octane/renderer', () => ({ FurniturePickupAllComposer: class {}, RoomO
 vi.mock('../../../../api', () => ({
     chooserSelectionVisualizer: { clearAll: vi.fn(), show: vi.fn(), hide: vi.fn() },
     localizeWithFallback: (_key: string, fallback: string, names?: string[], values?: string[]) =>
-        (names ?? []).reduce((text, name, index) => text.replace('${' + name + '}', values[index]), fallback),
+        (names ?? []).reduce((text, name, index) => text.replace(`\${${name}}`, values[index]), fallback),
     LocalizeText: (key: string) => key,
     SendMessageComposer: vi.fn()
 }));

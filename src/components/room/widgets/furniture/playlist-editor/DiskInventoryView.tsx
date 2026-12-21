@@ -35,7 +35,7 @@ export const DiskInventoryView: FC<DiskInventoryViewProps> = (props) => {
     );
 
     const openCatalogPage = () => {
-        CreateLinkEvent('catalog/open/' + CatalogPageName.TRAX_SONGS);
+        CreateLinkEvent(`catalog/open/${CatalogPageName.TRAX_SONGS}`);
     };
 
     const isHandheld = useIsHandheld();
@@ -80,7 +80,7 @@ export const DiskInventoryView: FC<DiskInventoryViewProps> = (props) => {
         <NativeTextTree>
             <>
                 <div className="flex justify-center py-3 rounded bg-success container-fluid">
-                    <img alt="" className="my-music" src={GetConfigurationValue('image.library.url') + 'playlist/title_mymusic.gif'} />
+                    <img alt="" className="my-music" src={`${GetConfigurationValue('image.library.url')}playlist/title_mymusic.gif`} />
                     <h2 className="octane-playlist__title ms-4">{LocalizeText('playlist.editor.my.music')}</h2>
                 </div>
                 <div className="h-full py-2 mt-4 overflow-y-scroll">

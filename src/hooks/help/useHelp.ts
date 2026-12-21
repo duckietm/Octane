@@ -163,7 +163,7 @@ const useHelpState = () => {
     useMessageEvent<IssueCloseNotificationMessageEvent>(IssueCloseNotificationMessageEvent, (event) => {
         const parser = event.getParser();
 
-        const message = parser.messageText.length === 0 ? LocalizeText('help.cfh.closed.' + GetCloseReasonKey(parser.closeReason)) : parser.messageText;
+        const message = parser.messageText.length === 0 ? LocalizeText(`help.cfh.closed.${GetCloseReasonKey(parser.closeReason)}`) : parser.messageText;
 
         simpleAlert(message, NotificationAlertType.MODERATION, null, null, LocalizeText('mod.alert.title'));
     });
@@ -173,7 +173,7 @@ const useHelpState = () => {
 
         if (parser.count > 0) {
             showConfirm(
-                LocalizeText('help.emergency.pending.title') + '\n' + parser.pendingCalls[0].message,
+                `${LocalizeText('help.emergency.pending.title')}\n${parser.pendingCalls[0].message}`,
                 () => {
                     SendMessageComposer(new DeletePendingCallsForHelpMessageComposer());
                 },

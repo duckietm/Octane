@@ -197,7 +197,7 @@ export const FurnitureContextMenuView: FC = () => {
                                 <ContextMenuHeaderView>{LocalizeText('mysterybox.context.title')}</ContextMenuHeaderView>
                                 <div className="air-avatar-menu-buttons">
                                     <ContextMenuListItemView onClick={(event) => processAction('use_mystery_box')}>
-                                        {LocalizeText('mysterybox.context.' + (isOwner ? 'owner' : 'other') + '.use')}
+                                        {LocalizeText(`mysterybox.context.${isOwner ? 'owner' : 'other'}.use`)}
                                     </ContextMenuListItemView>
                                 </div>
                             </>

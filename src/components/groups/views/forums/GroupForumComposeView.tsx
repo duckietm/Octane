@@ -62,7 +62,7 @@ export const GroupForumComposeView: FC<GroupForumComposeViewProps> = ({
 
     // ComposeMessageView.focus: a quote added while the window is open goes under the text so far, unless a post is on its way.
     useEffect(() => {
-        if (quote && quoteSeq > 0 && !postSent.current) setMessage((previous) => (previous ? previous + '\n\n' + quote : quote));
+        if (quote && quoteSeq > 0 && !postSent.current) setMessage((previous) => (previous ? `${previous}\n\n${quote}` : quote));
     }, [quote, quoteSeq]);
 
     // The window validates once a second, so the cooldown counts down and the first check clears the reply hint.

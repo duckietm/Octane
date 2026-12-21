@@ -5,7 +5,7 @@ import { GoToDesktop } from './GoToDesktop';
 export const VisitDesktop = () => {
     if (!GetRoomSession()) return;
 
-    OctaneLogger.log('[VisitDesktop] Called (isReconnecting=' + GetRoomSessionManager().isReconnecting + ')');
+    OctaneLogger.log(`[VisitDesktop] Called (isReconnecting=${GetRoomSessionManager().isReconnecting})`);
 
     GoToDesktop();
     GetRoomSessionManager().removeSession(-1);
