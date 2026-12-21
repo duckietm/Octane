@@ -82,7 +82,7 @@ const usePetPackageWidgetState = () => {
     const onConfirm = () => {
         if (pendingRef.current || state.objectId === -1) return;
 
-        if (!state.petName || !state.petName.length) {
+        if (!state.petName?.length) {
             alertName(LocalizeText('catalog.alert.petname.short'));
 
             return;

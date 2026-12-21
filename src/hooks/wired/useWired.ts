@@ -277,7 +277,7 @@ export const useWiredState = () => {
         };
 
         const isAllowedInteraction = (furniData: any): boolean => {
-            if (!allowedInteractionTypes || !allowedInteractionTypes.length) return true;
+            if (!allowedInteractionTypes?.length) return true;
 
             const comparableNames = getComparableInteractionNames(furniData);
             if (!comparableNames.length) return true;
@@ -376,7 +376,7 @@ export const useWiredState = () => {
             return;
         }
 
-        if (category === RoomObjectCategory.FLOOR && ((allowedInteractionTypes && allowedInteractionTypes.length) || allowedFurniCheck)) {
+        if (category === RoomObjectCategory.FLOOR && (allowedInteractionTypes?.length || allowedFurniCheck)) {
             const roomId = GetRoomSession().roomId;
             const clickedObject = GetRoomEngine().getRoomObject(roomId, objectId, RoomObjectCategory.FLOOR);
 
@@ -630,7 +630,7 @@ export const useWiredState = () => {
     useMessageEvent<WiredValidationErrorEvent>(WiredValidationErrorEvent, (event) => {
         const parser = event.getParser();
 
-        if (parser.info && parser.info.length) {
+        if (parser.info?.length) {
             const message = /^[a-z0-9_.]+$/i.test(parser.info) ? localizeWiredError(parser.info, parser.parameters ?? []) : parser.info;
 
             // Official: the save failed alert is titled wiredfurni.error.title.
@@ -705,7 +705,7 @@ export const useWiredState = () => {
             setStringParam('');
             setActionDelay(0);
             setFurniIds((prevValue) => {
-                if (prevValue && prevValue.length) WiredSelectionVisualizer.clearSelectionShaderFromFurni(prevValue);
+                if (prevValue?.length) WiredSelectionVisualizer.clearSelectionShaderFromFurni(prevValue);
 
                 return [];
             });

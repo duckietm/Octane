@@ -37,7 +37,7 @@ export class GroupBadgePart {
      * is padded with empty symbol layers. No parts means the server sent no default.
      */
     public static fromBadgeSettings(parts: ReadonlyArray<{ key: number; color: number; position: number }>): GroupBadgePart[] {
-        if (!parts || !parts.length) return [];
+        if (!parts?.length) return [];
 
         const layers: GroupBadgePart[] = [];
 
@@ -55,7 +55,7 @@ export class GroupBadgePart {
      * default badge carry colour 0) shows, and is saved with, the palette's first colour.
      */
     public static withPaletteColors(parts: GroupBadgePart[], colorIds: ReadonlyArray<number>): GroupBadgePart[] {
-        if (!parts || !colorIds || !colorIds.length) return parts;
+        if (!parts || !colorIds?.length) return parts;
 
         return parts.map((part) => (colorIds.includes(part.color) ? part : new GroupBadgePart(part.type, part.key, colorIds[0], part.position)));
     }
@@ -69,7 +69,7 @@ export class GroupBadgePart {
      * triple as the base, so a badge without a base (a symbol would move into the base slot) is refused with null.
      */
     public static serialize(parts: GroupBadgePart[]): number[] | null {
-        if (!parts || !parts.length || parts[0].type !== GroupBadgePart.BASE || !parts[0].previewCode) return null;
+        if (!parts?.length || parts[0].type !== GroupBadgePart.BASE || !parts[0].previewCode) return null;
 
         const badge: number[] = [];
 

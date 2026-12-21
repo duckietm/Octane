@@ -31,7 +31,7 @@ export const FurnitureRentableSpaceView: FC = () => {
 
     if (!isOpen || !status) return null;
 
-    const rentErrorText = rentView && rentView.errorCode ? errorText(rentView.errorCode) : '';
+    const rentErrorText = rentView?.errorCode ? errorText(rentView.errorCode) : '';
 
     if (isHandheld)
         return (

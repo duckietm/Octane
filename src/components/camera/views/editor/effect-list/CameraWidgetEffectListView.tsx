@@ -29,7 +29,7 @@ export const CameraWidgetEffectListView: FC<CameraWidgetEffectListViewProps> = (
                             <CameraWidgetEffectListItemView
                                 key={effect.name}
                                 effect={effect}
-                                thumbnailUrl={(thumbnailUrl && thumbnailUrl.thumbnailUrl) || null}
+                                thumbnailUrl={thumbnailUrl?.thumbnailUrl || null}
                                 isActive={isActive}
                                 isLocked={effect.minLevel > myLevel}
                                 isSelected={selectedEffectName === effect.name}

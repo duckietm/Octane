@@ -16,7 +16,7 @@ export const CatalogGuildBadgeWidgetView: FC<CatalogGuildBadgeWidgetViewProps> =
 
         const badgeCode = (previewStuffData as StringDataType).getValue(2);
 
-        if (!badgeCode || !badgeCode.length) return null;
+        if (!badgeCode?.length) return null;
 
         return badgeCode;
     }, [currentOffer, previewStuffData]);

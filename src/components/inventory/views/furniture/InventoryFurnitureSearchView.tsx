@@ -14,11 +14,11 @@ export const InventoryFurnitureSearchView: FC<{
     useEffect(() => {
         let filteredGroupItems = [...groupItems];
 
-        if (searchValue && searchValue.length) {
+        if (searchValue?.length) {
             const comparison = searchValue.toLocaleLowerCase();
 
             filteredGroupItems = groupItems.filter((item) => {
-                if (comparison && comparison.length) {
+                if (comparison?.length) {
                     if (item.name.toLocaleLowerCase().includes(comparison)) return item;
                 }
 

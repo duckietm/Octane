@@ -62,7 +62,7 @@ export const GroupsContainerView: FC<GroupsContainerViewProps> = (props) => {
     }, [selectedGroupId]);
 
     useEffect(() => {
-        if (!groups || !groups.length) {
+        if (!groups?.length) {
             setGroupInformation(null);
             return;
         }
@@ -83,7 +83,7 @@ export const GroupsContainerView: FC<GroupsContainerViewProps> = (props) => {
         setSelectedGroupId(target);
     }, [groups]);
 
-    if (!groups || !groups.length) return <NoGroupsView itsMe={!!itsMe} />;
+    if (!groups?.length) return <NoGroupsView itsMe={!!itsMe} />;
 
     return (
         <NativeTextTree>

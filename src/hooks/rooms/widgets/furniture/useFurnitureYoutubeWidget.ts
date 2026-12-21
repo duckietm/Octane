@@ -51,13 +51,10 @@ const useFurnitureYoutubeWidgetState = () => {
     const next = () => SendMessageComposer(new ControlYoutubeDisplayPlaybackMessageComposer(objectId, CONTROL_COMMAND_NEXT_VIDEO));
 
     const pause = () =>
-        hasControl && videoId && videoId.length && SendMessageComposer(new ControlYoutubeDisplayPlaybackMessageComposer(objectId, CONTROL_COMMAND_PAUSE_VIDEO));
+        hasControl && videoId?.length && SendMessageComposer(new ControlYoutubeDisplayPlaybackMessageComposer(objectId, CONTROL_COMMAND_PAUSE_VIDEO));
 
     const play = () =>
-        hasControl &&
-        videoId &&
-        videoId.length &&
-        SendMessageComposer(new ControlYoutubeDisplayPlaybackMessageComposer(objectId, CONTROL_COMMAND_CONTINUE_VIDEO));
+        hasControl && videoId?.length && SendMessageComposer(new ControlYoutubeDisplayPlaybackMessageComposer(objectId, CONTROL_COMMAND_CONTINUE_VIDEO));
 
     const selectVideo = (video: string) => {
         if (selectedVideo === video) {

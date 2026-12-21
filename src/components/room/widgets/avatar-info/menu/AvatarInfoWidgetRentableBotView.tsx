@@ -204,17 +204,16 @@ export const AvatarInfoWidgetRentableBotView: FC<AvatarInfoWidgetRentableBotView
             >
                 <ContextMenuHeaderView>{avatarInfo.name}</ContextMenuHeaderView>
                 <div className="air-avatar-menu-buttons">
-                    {dialogue && dialogue.text && <div className="air-avatar-menu-dialogue">{dialogue.text}</div>}
-                    {dialogue &&
-                        dialogue.options.map((option, index) => (
-                            <ContextMenuListItemView
-                                key={`${dialogue.nonce}-${index}`}
-                                classNames={['air-avatar-menu-dialogue-option']}
-                                onClick={() => chooseOption(index)}
-                            >
-                                {option}
-                            </ContextMenuListItemView>
-                        ))}
+                    {dialogue?.text && <div className="air-avatar-menu-dialogue">{dialogue.text}</div>}
+                    {dialogue?.options.map((option, index) => (
+                        <ContextMenuListItemView
+                            key={`${dialogue.nonce}-${index}`}
+                            classNames={['air-avatar-menu-dialogue-option']}
+                            onClick={() => chooseOption(index)}
+                        >
+                            {option}
+                        </ContextMenuListItemView>
+                    ))}
                     {canControl && (
                         <>
                             {avatarInfo.botSkills.indexOf(BotSkillsEnum.DONATE_TO_ALL) >= 0 && (

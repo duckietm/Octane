@@ -52,7 +52,7 @@ interface IQueuedOutgoingTranslation extends IResolvedTranslation {
 }
 
 const normalizeLanguageCode = (value: string) => {
-    if (!value || !value.trim().length) return '';
+    if (!value?.trim().length) return '';
 
     const normalized = value.trim().replace('_', '-');
     const parts = normalized.split('-');
@@ -93,7 +93,7 @@ const resolveTextTranslationLocale = (value: string) => {
 };
 
 const interpolateTranslationUrl = (template: string, file: string) => {
-    if (!template || !template.length) return '';
+    if (!template?.length) return '';
 
     return GetConfiguration().interpolate(template.replace(/%locale%/gi, file).replace(/%timestamp%/gi, Date.now().toString()));
 };

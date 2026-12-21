@@ -55,7 +55,7 @@ import { usePetNotifications } from './usePetNotifications';
 import { useRecyclerNotifications } from './useRecyclerNotifications';
 import { useWiredTransactionNotifications } from './useWiredTransactionNotifications';
 
-const cleanText = (text: string) => (text && text.length ? text.replace(/\\r/g, '\r') : '');
+const cleanText = (text: string) => (text?.length ? text.replace(/\\r/g, '\r') : '');
 
 const HOTEL_ALERT_TOAST_MAX_LENGTH = 240;
 
@@ -184,9 +184,9 @@ const useNotificationStore = () => {
         ) => {
             countSimpleAlert();
 
-            if (!title || !title.length) title = LocalizeText('notifications.broadcast.title');
+            if (!title?.length) title = LocalizeText('notifications.broadcast.title');
 
-            if (!type || !type.length) type = NotificationAlertType.DEFAULT;
+            if (!type?.length) type = NotificationAlertType.DEFAULT;
 
             const alertItem = new NotificationAlertItem([cleanText(message)], type, clickUrl, clickUrlText, title, imageUrl, timeoutSeconds, data);
 
@@ -277,11 +277,11 @@ const useNotificationStore = () => {
             type: string = null,
             titleBarColor: string = null
         ) => {
-            if (!confirmText || !confirmText.length) confirmText = LocalizeText('generic.confirm');
+            if (!confirmText?.length) confirmText = LocalizeText('generic.confirm');
 
-            if (!cancelText || !cancelText.length) cancelText = LocalizeText('generic.cancel');
+            if (!cancelText?.length) cancelText = LocalizeText('generic.cancel');
 
-            if (!title || !title.length) title = LocalizeText('notifications.broadcast.title');
+            if (!title?.length) title = LocalizeText('notifications.broadcast.title');
 
             const confirmItem = new NotificationConfirmItem(type, message, onConfirm, onCancel, confirmText, cancelText, title, titleBarColor);
 
@@ -531,7 +531,7 @@ const useNotificationStore = () => {
     useMessageEvent<ClubGiftSelectedEvent>(ClubGiftSelectedEvent, (event) => {
         const parser = event.getParser();
 
-        if (!parser.products || !parser.products.length) return;
+        if (!parser.products?.length) return;
 
         const productData = parser.products[0];
 

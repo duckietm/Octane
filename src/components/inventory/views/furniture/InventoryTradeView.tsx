@@ -79,7 +79,7 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
 
         const tradeItems = target.getTradeItems(count);
 
-        if (!tradeItems || !tradeItems.length) return;
+        if (!tradeItems?.length) return;
 
         let coreItem: IFurnitureItem = null;
         const itemIds: number[] = [];

@@ -86,7 +86,7 @@ export const GroupCreatorView: FC<GroupCreatorViewProps> = (props) => {
     };
 
     const previousStep = () => {
-        if (closeAction && closeAction.action) {
+        if (closeAction?.action) {
             if (!closeAction.action()) return;
         }
 
@@ -100,7 +100,7 @@ export const GroupCreatorView: FC<GroupCreatorViewProps> = (props) => {
     };
 
     const nextStep = () => {
-        if (closeAction && closeAction.action) {
+        if (closeAction?.action) {
             if (!closeAction.action()) return;
         }
 

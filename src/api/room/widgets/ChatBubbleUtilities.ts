@@ -70,7 +70,7 @@ export class ChatBubbleUtilities {
 
             // Keyed by the figure the caller asked for, which is what the chat
             // widget looks the colour up with afterwards.
-            this.AVATAR_COLOR_CACHE.set(figure, (color && color.rgb) || 16777215);
+            this.AVATAR_COLOR_CACHE.set(figure, color?.rgb || 16777215);
             this.AVATAR_IMAGE_CACHE.set(figure, imageUrl);
 
             this.pruneCache(this.AVATAR_COLOR_CACHE);

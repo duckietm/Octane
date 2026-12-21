@@ -20,20 +20,20 @@ export const getEventDetails = (item: NotificationAlertItem) => {
     // fall back. Only a notification that carries no placeholders at all - an older
     // emulator, or a replayed one - falls back to the paragraph the localised text
     // produced.
-    const hasPlaceholders = !!(data && data.size);
+    const hasPlaceholders = !!data?.size;
 
     return {
         closed,
-        look: (data && data.get('LOOK')) || '',
-        username: (data && data.get('USERNAME')) || '',
-        roomName: (data && data.get('ROOMNAME')) || '',
-        time: (data && data.get('TIME')) || '',
+        look: data?.get('LOOK') || '',
+        username: data?.get('USERNAME') || '',
+        roomName: data?.get('ROOMNAME') || '',
+        time: data?.get('TIME') || '',
         message: hasPlaceholders ? data.get('MESSAGE') || '' : item.messages.join(' ')
     };
 };
 
 export const NotificationEventAlertView: FC<NotificationEventAlertViewProps> = (props) => {
-    const { item = null, title = (props.item && props.item.title) || '', onClose = null, classNames = [], ...rest } = props;
+    const { item = null, title = props.item?.title || '', onClose = null, classNames = [], ...rest } = props;
     const [imageFailed, setImageFailed] = useState<boolean>(false);
 
     const details = useMemo(() => getEventDetails(item), [item]);

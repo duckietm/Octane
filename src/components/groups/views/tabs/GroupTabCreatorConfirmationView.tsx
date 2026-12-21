@@ -21,7 +21,7 @@ export const GroupTabCreatorConfirmationView: FC<GroupTabCreatorConfirmationView
     const isHandheld = useIsHandheld();
 
     const getCompleteBadgeCode = () => {
-        if (!groupData || !groupData.groupBadgeParts || !groupData.groupBadgeParts.length) return '';
+        if (!groupData?.groupBadgeParts?.length) return '';
 
         let badgeCode = '';
 

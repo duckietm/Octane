@@ -341,7 +341,7 @@ export const RewardTrackView: FC = () => {
             setFilter('all');
             setSelectedTaskId(null);
             setPage(null);
-            requestTracks && requestTracks();
+            requestTracks?.();
         },
         [requestTracks]
     );
@@ -434,8 +434,8 @@ export const RewardTrackView: FC = () => {
 
     if (!trackId) return null;
 
-    const onClaim = (prize: RewardTrackPrizeData) => track && claimPrize && claimPrize(track.id, prize.id);
-    const onPremium = () => track && track.hasPremiumConfig && !track.premium && !track.claimOnly && setPremiumConfirm(true);
+    const onClaim = (prize: RewardTrackPrizeData) => track && claimPrize?.(track.id, prize.id);
+    const onPremium = () => track?.hasPremiumConfig && !track.premium && !track.claimOnly && setPremiumConfirm(true);
 
     const hintLink =
         track && selectedTask
@@ -463,9 +463,9 @@ export const RewardTrackView: FC = () => {
                 onCancelPremium={() => setPremiumConfirm(false)}
                 onClaim={onClaim}
                 onClose={() => setTrackId(null)}
-                onConfirmPremium={() => track && purchasePremium && purchasePremium(track.id)}
-                onCopyTaskId={(id) => copyTaskId && copyTaskId(id)}
-                onCopyTrackId={(id) => copyTrackId && copyTrackId(id)}
+                onConfirmPremium={() => track && purchasePremium?.(track.id)}
+                onCopyTaskId={(id) => copyTaskId?.(id)}
+                onCopyTrackId={(id) => copyTrackId?.(id)}
                 onEditMode={setEditMode}
                 onFilter={setFilter}
                 onPremium={onPremium}
@@ -593,7 +593,7 @@ export const RewardTrackView: FC = () => {
                                                     <BaseButton
                                                         type="button"
                                                         className="octane-reward-track-title octane-reward-track-copy-region"
-                                                        onClick={() => copyTrackId && copyTrackId(track.id)}
+                                                        onClick={() => copyTrackId?.(track.id)}
                                                     >
                                                         {getRewardTrackText(track.id, 'name', track.id)}
                                                     </BaseButton>
@@ -739,7 +739,7 @@ export const RewardTrackView: FC = () => {
                                                     <BaseButton
                                                         type="button"
                                                         className="octane-reward-track-task-info-name octane-reward-track-copy-region"
-                                                        onClick={() => copyTaskId && copyTaskId(selectedTask.id)}
+                                                        onClick={() => copyTaskId?.(selectedTask.id)}
                                                     >
                                                         {getRewardTrackTaskText(track.id, selectedTask.id, 'name', selectedTask.id)}
                                                     </BaseButton>
@@ -833,7 +833,7 @@ export const RewardTrackView: FC = () => {
                     <RewardTrackPremiumConfirmView
                         track={track}
                         pending={pendingPurchase === track.id}
-                        onConfirm={() => purchasePremium && purchasePremium(track.id)}
+                        onConfirm={() => purchasePremium?.(track.id)}
                         onCancel={() => setPremiumConfirm(false)}
                     />
                 )}

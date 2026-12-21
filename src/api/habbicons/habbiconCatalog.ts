@@ -42,7 +42,7 @@ export const getHabbiconsBaseUrl = () => {
 
     const cleanRoot = root.endsWith('/') ? root : `${root}/`;
 
-    if (hash && hash.length) return `${cleanRoot}${hash}/`;
+    if (hash?.length) return `${cleanRoot}${hash}/`;
 
     return cleanRoot;
 };

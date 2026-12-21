@@ -59,7 +59,7 @@ export const FurnitureCraftingView: FC = () => {
     }, [objectId, roomSession]);
 
     const canCraft = useMemo(() => {
-        if (!requiredIngredients || !requiredIngredients.length) return false;
+        if (!requiredIngredients?.length) return false;
 
         for (const ingredient of requiredIngredients) {
             const ingredientData = ingredients.find((data) => data.name === ingredient.itemName);

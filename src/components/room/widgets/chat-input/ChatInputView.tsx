@@ -182,7 +182,7 @@ export const ChatInputView: FC = () => {
 
     const updateChatInput = useCallback(
         (value: string) => {
-            if (!value || !value.length) {
+            if (!value?.length) {
                 setIsTyping(false);
             } else {
                 setIsTyping(true);
@@ -359,7 +359,7 @@ export const ChatInputView: FC = () => {
     useEffect(() => {
         if (!roomSession) return;
 
-        if (portalTarget && portalTarget.isConnected) return;
+        if (portalTarget?.isConnected) return;
 
         let frame = 0;
 

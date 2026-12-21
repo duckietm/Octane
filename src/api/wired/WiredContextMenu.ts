@@ -341,7 +341,7 @@ export const validateWiredContextMenuPredicate = (predicate: IWiredContextMenuPr
 
     const variable = predicate.variableId ? lookup(predicate.target, predicate.variableId) : null;
 
-    if (!variable || !variable.available) return false;
+    if (!variable?.available) return false;
     if (predicate.mode !== WIRED_PREDICATE_MODE_MATCHES) return true;
     if (!variable.hasValue) return false;
 

@@ -42,7 +42,7 @@ export const HotelViewDailyQuestWidget: FC<{ fallback: ReactNode }> = ({ fallbac
 
     const switchDifficulty = (easy: boolean) => {
         setIndex(0);
-        requestDailyQuest && requestDailyQuest(easy, 0);
+        requestDailyQuest?.(easy, 0);
     };
 
     const nextQuest = () => {
@@ -118,9 +118,9 @@ export const HotelViewDailyQuestWidget: FC<{ fallback: ReactNode }> = ({ fallbac
                                 type="button"
                                 className="hotelview-widget-button"
                                 onClick={() => {
-                                    acceptQuest && acceptQuest(quest.id);
+                                    acceptQuest?.(quest.id);
                                     // The server answers the activation with the quest, not the daily widget: ask again.
-                                    requestDailyQuest && requestDailyQuest(quest.easy, index);
+                                    requestDailyQuest?.(quest.easy, index);
                                 }}
                             >
                                 {localizeWithFallback('landing.view.quest.accept', 'Start >>')}
@@ -143,8 +143,8 @@ export const HotelViewDailyQuestWidget: FC<{ fallback: ReactNode }> = ({ fallbac
                                 type="button"
                                 className="hotelview-widget-link"
                                 onClick={() => {
-                                    cancelDailyQuest && cancelDailyQuest();
-                                    requestDailyQuest && requestDailyQuest(quest.easy, index);
+                                    cancelDailyQuest?.();
+                                    requestDailyQuest?.(quest.easy, index);
                                 }}
                             >
                                 {localizeWithFallback('landing.view.quest.cancel', 'Cancel quest')}

@@ -110,7 +110,7 @@ export const HousekeepingDashboardTab: FC = () => {
     const isStale = ageMs !== null && ageMs > STALE_AFTER_MS;
     const ageLabel = ageMs === null ? '-' : ageMs < 5_000 ? 'now' : `${Math.floor(ageMs / 1000)}s ago`;
 
-    const recentSanctions = useMemo(() => actionLog.filter((entry) => entry && entry.success && entry.targetType === 'user').slice(0, 5), [actionLog]);
+    const recentSanctions = useMemo(() => actionLog.filter((entry) => entry?.success && entry.targetType === 'user').slice(0, 5), [actionLog]);
 
     const trimmedAlert = alertMessage.trim();
     const canSendAlert = trimmedAlert.length > 0 && !isSendingAlert;

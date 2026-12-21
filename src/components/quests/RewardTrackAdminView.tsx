@@ -402,7 +402,7 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
     const textKeys = useMemo(() => getRewardTrackTextKeys(selectedTrack ? selectedTrack.tasks.map((task) => task.id) : []), [selectedTrack]);
 
     useEffect(() => {
-        requestData && requestData();
+        requestData?.();
     }, [requestData]);
 
     useEffect(() => {
@@ -411,7 +411,7 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
 
     // A successful write closes the form it came from; the fresh list follows from the server.
     useEffect(() => {
-        if (!lastResult || !lastResult.success) return;
+        if (!lastResult?.success) return;
 
         setArmed(null);
 
@@ -450,8 +450,8 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
 
         // A duplicate copies the tasks, prizes and texts right behind the track; the queue keeps them in order.
         if (duplicateFrom) {
-            duplicateFrom.tasks.forEach((task) => saveTask && saveTask(taskToInput(trackForm.id, task)));
-            duplicateFrom.prizes.forEach((prize) => savePrize && savePrize(prizeToInput(trackForm.id, prize)));
+            duplicateFrom.tasks.forEach((task) => saveTask?.(taskToInput(trackForm.id, task)));
+            duplicateFrom.prizes.forEach((prize) => savePrize?.(prizeToInput(trackForm.id, prize)));
 
             const texts = Object.entries(duplicateFrom.texts ?? {}).map(([key, value]) => ({ key, value }));
 
@@ -719,7 +719,7 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                                 armed={armed === armKey('track', selectedTrack.id)}
                                                 disabled={pending}
                                                 onArm={() => setArmed(armKey('track', selectedTrack.id))}
-                                                onConfirm={() => deleteEntity && deleteEntity('track', selectedTrack.id, '')}
+                                                onConfirm={() => deleteEntity?.('track', selectedTrack.id, '')}
                                             />
                                         </>
                                     }
@@ -880,7 +880,7 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                                                 armed={armed === armKey('task', task.id)}
                                                                 disabled={pending}
                                                                 onArm={() => setArmed(armKey('task', task.id))}
-                                                                onConfirm={() => deleteEntity && deleteEntity('task', selectedTrack.id, task.id)}
+                                                                onConfirm={() => deleteEntity?.('task', selectedTrack.id, task.id)}
                                                             />
                                                         </td>
                                                     </tr>
@@ -1019,7 +1019,7 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                             <SaveCancel
                                                 disabled={pending}
                                                 errorCount={hasErrors(taskErrors)}
-                                                onSave={() => saveTask && saveTask(taskForm)}
+                                                onSave={() => saveTask?.(taskForm)}
                                                 onCancel={() => setTaskForm(null)}
                                                 before={
                                                     <Button
@@ -1126,7 +1126,7 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                                                 armed={armed === armKey('prize', prize.id)}
                                                                 disabled={pending}
                                                                 onArm={() => setArmed(armKey('prize', prize.id))}
-                                                                onConfirm={() => deleteEntity && deleteEntity('prize', selectedTrack.id, prize.id)}
+                                                                onConfirm={() => deleteEntity?.('prize', selectedTrack.id, prize.id)}
                                                             />
                                                         </td>
                                                     </tr>
@@ -1238,7 +1238,7 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                             <SaveCancel
                                                 disabled={pending}
                                                 errorCount={hasErrors(prizeErrors)}
-                                                onSave={() => savePrize && savePrize(prizeForm)}
+                                                onSave={() => savePrize?.(prizeForm)}
                                                 onCancel={() => setPrizeForm(null)}
                                             />
                                         </div>

@@ -30,7 +30,7 @@ export const QuestCompletedView: FC = () => {
     const isHandheld = useIsHandheld();
 
     useEffect(() => {
-        if (!completion || !completion.showDialog) {
+        if (!completion?.showDialog) {
             setVisibleFor(0);
 
             return;
@@ -41,7 +41,7 @@ export const QuestCompletedView: FC = () => {
         return () => window.clearTimeout(timeout);
     }, [completion]);
 
-    if (!completion || !completion.showDialog || visibleFor !== completion.receivedAt) return null;
+    if (!completion?.showDialog || visibleFor !== completion.receivedAt) return null;
 
     const quest = completion.quest;
     const lastQuestInCampaign = quest.lastQuestInCampaign;
@@ -49,10 +49,10 @@ export const QuestCompletedView: FC = () => {
     const rewardVisible = isQuestRewardVisible(quest.activityPointType, quest.rewardCurrencyAmount);
     const currencyName = getActivityPointName(quest.activityPointType);
 
-    const close = () => clearCompletion && clearCompletion();
+    const close = () => clearCompletion?.();
 
     const onNextQuest = () => {
-        requestNextQuest && requestNextQuest();
+        requestNextQuest?.();
         close();
     };
 
@@ -62,7 +62,7 @@ export const QuestCompletedView: FC = () => {
     };
 
     const onCatalog = () => {
-        CreateLinkEvent(quest.catalogPageName && quest.catalogPageName.length ? `catalog/open/${quest.catalogPageName}` : 'catalog/open');
+        CreateLinkEvent(quest.catalogPageName?.length ? `catalog/open/${quest.catalogPageName}` : 'catalog/open');
         close();
     };
 

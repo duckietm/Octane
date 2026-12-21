@@ -24,7 +24,7 @@ export const CatalogRedeemVoucherView: FC<CatalogRedeemVoucherViewProps> = (prop
         if (isWaiting) return;
 
         // AIR RedeemItemCodeCatalogWidget: an empty field says so instead of doing nothing.
-        if (!voucher || !voucher.trim().length) {
+        if (!voucher?.trim().length) {
             simpleAlert(
                 localizeWithFallback('catalog.voucher.empty.desc', 'You did not enter a voucher code.'),
                 null,

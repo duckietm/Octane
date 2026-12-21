@@ -77,7 +77,7 @@ export const WiredFurniSelectionSourceRow: FC<WiredFurniSelectionSourceRowProps>
                             type="button"
                             className={`octane-wired__selection-toggle octane-wired__selection-toggle--${selectionKind} ${selectionActive ? 'is-active' : ''}`}
                             disabled={!canActivateSelection}
-                            onClick={() => onSelectionActivate && onSelectionActivate()}
+                            onClick={() => onSelectionActivate?.()}
                         >
                             <FaMousePointer />
                         </BaseButton>

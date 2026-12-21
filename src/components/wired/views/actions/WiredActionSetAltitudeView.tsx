@@ -30,7 +30,7 @@ const formatAltitude = (value: number) => {
 };
 
 const parseAltitude = (value: string) => {
-    if (!value || !value.trim().length) return 0;
+    if (!value?.trim().length) return 0;
 
     const parsed = parseFloat(value);
 

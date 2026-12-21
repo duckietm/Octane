@@ -22,7 +22,7 @@ export const FurnitureHighScoreView: FC = () => {
 
     const isHandheld = useIsHandheld();
 
-    if (!stuffDatas || !stuffDatas.size) return null;
+    if (!stuffDatas?.size) return null;
 
     if (isHandheld)
         return (

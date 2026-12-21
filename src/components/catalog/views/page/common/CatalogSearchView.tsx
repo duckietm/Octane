@@ -59,7 +59,7 @@ export const CatalogSearchView: FC = () => {
 
             const furnitureDatas = GetSessionDataManager().getAllFurnitureData();
 
-            if (!furnitureDatas || !furnitureDatas.length) return;
+            if (!furnitureDatas?.length) return;
 
             const index = readCatalogIndex(currentType);
             const nodesByOfferId = (offerId: number) => getNodesByOfferIdFromMap(offerId, index?.offersToNodes, true);

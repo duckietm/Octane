@@ -13,7 +13,7 @@ export const QUEST_TIMER_IMAGE = 'quest_timer_questionmark';
 export const getQuestingImageBaseUrl = (): string => {
     const configured = GetConfigurationValue<string>('image.library.questing.url', '');
 
-    if (configured && configured.length) return configured;
+    if (configured?.length) return configured;
 
     return `${GetConfigurationValue<string>('image.library.url', '')}Quests/`;
 };
@@ -157,7 +157,7 @@ export const getDailyTaskProgressPercent = (repeats: number, requiredRepeats: nu
 
 export const getDailyTaskImageUrl = (task: DailyTaskData): string => {
     const configured = GetConfigurationValue<string>('image.library.dailytasks.url', '');
-    const base = configured && configured.length ? configured : `${GetConfigurationValue<string>('image.library.url', '')}dailytasks/`;
+    const base = configured?.length ? configured : `${GetConfigurationValue<string>('image.library.url', '')}dailytasks/`;
 
     return `${base}${task.taskCode}${task.imageVersion || ''}.png`;
 };

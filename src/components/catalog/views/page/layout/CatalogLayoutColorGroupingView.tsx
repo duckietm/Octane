@@ -82,7 +82,7 @@ const CatalogLayoutColorGroupingGridView: FC<CatalogLayoutColorGroupViewProps> =
 
             const furniData = offer.product.furnitureData;
 
-            if (!furniData || !furniData.hasIndexedColor) {
+            if (!furniData?.hasIndexedColor) {
                 offers.push(offer);
             } else {
                 const name = furniData.className;

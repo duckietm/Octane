@@ -136,7 +136,7 @@ export class Offer implements IPurchasableOffer {
     }
 
     public get product(): IProduct {
-        if (!this._products || !this._products.length) return null;
+        if (!this._products?.length) return null;
 
         if (this._products.length === 1) return this._products[0];
 

@@ -14,7 +14,7 @@ const SOURCE_SELECTED = 100;
 type SelectionMode = 'antenna' | 'furni';
 
 const parseForwardIds = (data: string): number[] => {
-    if (!data || !data.length) return [];
+    if (!data?.length) return [];
 
     const ids = new Set<number>();
 

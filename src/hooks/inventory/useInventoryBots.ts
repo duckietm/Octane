@@ -125,7 +125,7 @@ const useInventoryBotsState = () => {
     });
 
     useEffect(() => {
-        if (!botItems || !botItems.length) {
+        if (!botItems?.length) {
             setSelectedBot(null);
 
             return;

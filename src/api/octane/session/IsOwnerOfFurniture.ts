@@ -1,7 +1,7 @@
 import { GetSessionDataManager, type IRoomObject, RoomObjectVariable } from '@octane/renderer';
 
 export function IsOwnerOfFurniture(roomObject: IRoomObject): boolean {
-    if (!roomObject || !roomObject.model) return false;
+    if (!roomObject?.model) return false;
 
     const userId = GetSessionDataManager().userId;
     const objectOwnerId = roomObject.model.getValue<number>(RoomObjectVariable.FURNITURE_OWNER_ID);

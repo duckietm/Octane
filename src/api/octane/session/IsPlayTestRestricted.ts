@@ -11,7 +11,7 @@ import { GetRoomEngine, type IRoomSession } from '@octane/renderer';
  * shortcut asks this as well.
  */
 export function IsPlayTestRestricted(roomSession: IRoomSession): boolean {
-    if (!roomSession || !roomSession.playTestMode) return false;
+    if (!roomSession?.playTestMode) return false;
 
     return !GetRoomEngine()?.activeRoomHasFreeFurniMovementsMode;
 }

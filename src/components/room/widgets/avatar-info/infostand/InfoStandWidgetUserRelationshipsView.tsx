@@ -10,7 +10,7 @@ interface InfoStandWidgetUserRelationshipsViewProps {
 export const InfoStandWidgetUserRelationshipsView: FC<InfoStandWidgetUserRelationshipsViewProps> = (props) => {
     const { relationships = null } = props;
 
-    if (!relationships || !relationships.relationshipStatusMap.length) return null;
+    if (!relationships?.relationshipStatusMap.length) return null;
 
     return (
         <NativeTextTree>

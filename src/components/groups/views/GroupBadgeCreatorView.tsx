@@ -66,7 +66,7 @@ export const GroupBadgeCreatorView: FC<GroupBadgeCreatorViewProps> = (props) => 
     // symbols from most slots.
     const getAvailableSymbols = () => groupCustomize?.badgeSymbols || [];
 
-    if (!groupCustomize || !badgeParts || !badgeParts.length) return null;
+    if (!groupCustomize || !badgeParts?.length) return null;
 
     if (isHandheld) return <HandheldGroupBadgeEditor badgeParts={badgeParts} customize={groupCustomize} onPart={setPartProperty} />;
 

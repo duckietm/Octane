@@ -85,43 +85,42 @@ export const DiskInventoryView: FC<DiskInventoryViewProps> = (props) => {
                 </div>
                 <div className="h-full py-2 mt-4 overflow-y-scroll">
                     <AutoGrid columnCount={3} columnMinWidth={95} gap={1}>
-                        {diskInventory &&
-                            diskInventory.getKeys().map((key, index) => {
-                                const diskId = diskInventory.getKey(index);
-                                const songId = diskInventory.getWithIndex(index);
-                                const songInfo = GetSoundManager().musicController?.getSongInfo(songId);
+                        {diskInventory?.getKeys().map((key, index) => {
+                            const diskId = diskInventory.getKey(index);
+                            const songId = diskInventory.getWithIndex(index);
+                            const songInfo = GetSoundManager().musicController?.getSongInfo(songId);
 
-                                return (
-                                    <LayoutGridItem
-                                        component="div"
-                                        key={index}
-                                        classNames={['text-black']}
-                                        itemActive={selectedItem === index}
-                                        onClick={() => setSelectedItem((prev) => (prev === index ? -1 : index))}
-                                    >
-                                        <div className="shrink-0 disk-image -mb-2" style={{ backgroundColor: GetDiskColor(songInfo?.songData) }}></div>
-                                        <Text fullWidth truncate className="octane-playlist__song text-center">
-                                            {songInfo?.name}
-                                        </Text>
-                                        {selectedItem === index && (
-                                            <Flex
-                                                alignItems="center"
-                                                className="bottom-0 p-1 mb-1 rounded bg-secondary"
-                                                gap={2}
-                                                justifyContent="center"
-                                                position="absolute"
-                                            >
-                                                <Button variant="light" onClick={(event) => previewSong(event, songId)}>
-                                                    <div className={previewSongId === songId ? 'pause-btn' : 'preview-song'} />
-                                                </Button>
-                                                <Button variant="light" onClick={(event) => addSong(event, diskId)}>
-                                                    <div className="move-disk" />
-                                                </Button>
-                                            </Flex>
-                                        )}
-                                    </LayoutGridItem>
-                                );
-                            })}
+                            return (
+                                <LayoutGridItem
+                                    component="div"
+                                    key={index}
+                                    classNames={['text-black']}
+                                    itemActive={selectedItem === index}
+                                    onClick={() => setSelectedItem((prev) => (prev === index ? -1 : index))}
+                                >
+                                    <div className="shrink-0 disk-image -mb-2" style={{ backgroundColor: GetDiskColor(songInfo?.songData) }}></div>
+                                    <Text fullWidth truncate className="octane-playlist__song text-center">
+                                        {songInfo?.name}
+                                    </Text>
+                                    {selectedItem === index && (
+                                        <Flex
+                                            alignItems="center"
+                                            className="bottom-0 p-1 mb-1 rounded bg-secondary"
+                                            gap={2}
+                                            justifyContent="center"
+                                            position="absolute"
+                                        >
+                                            <Button variant="light" onClick={(event) => previewSong(event, songId)}>
+                                                <div className={previewSongId === songId ? 'pause-btn' : 'preview-song'} />
+                                            </Button>
+                                            <Button variant="light" onClick={(event) => addSong(event, diskId)}>
+                                                <div className="move-disk" />
+                                            </Button>
+                                        </Flex>
+                                    )}
+                                </LayoutGridItem>
+                            );
+                        })}
                     </AutoGrid>
                 </div>
                 <div className="p-1 text-black playlist-bottom">

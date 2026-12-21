@@ -65,7 +65,7 @@ export const Base: FC<BaseProps<HTMLDivElement>> = (props) => {
     const getClassNames = useMemo(() => {
         const newClassNames: string[] = [];
 
-        if (display && display.length) newClassNames.push(display);
+        if (display?.length) newClassNames.push(display);
 
         if (fit || fullWidth) newClassNames.push('w-full');
 

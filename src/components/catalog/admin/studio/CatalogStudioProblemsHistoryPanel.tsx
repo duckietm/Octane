@@ -130,7 +130,7 @@ export const CatalogStudioProblemsHistoryPanel: FC<CatalogStudioProblemsHistoryP
                                         className="octane-catalog-admin-validation-row"
                                         type="button"
                                         disabled={!onSelectEntity || issue.entityType !== SELECTABLE_ENTITY_TYPE}
-                                        onClick={() => onSelectEntity && onSelectEntity(issue)}
+                                        onClick={() => onSelectEntity?.(issue)}
                                     >
                                         <div>
                                             <strong>

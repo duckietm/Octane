@@ -1,7 +1,7 @@
 import type { IGroupChatData } from './IGroupChatData';
 
 export const GetGroupChatData = (extraData: string): IGroupChatData | null => {
-    if (!extraData || !extraData.length) return null;
+    if (!extraData?.length) return null;
 
     const splitData = extraData.split('/');
     const username = splitData[0];

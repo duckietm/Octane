@@ -270,7 +270,7 @@ export const useCatalogEffects = (): void => {
     useMessageEvent<ProductOfferEvent>(ProductOfferEvent, (event) => {
         const offerData = event.getParser().offer;
 
-        if (!offerData || !offerData.products.length) return;
+        if (!offerData?.products.length) return;
 
         const offer = buildPurchasableOffer(offerData);
 
@@ -500,7 +500,7 @@ export const useCatalogEffects = (): void => {
 
                 if (roomObject) roomObject.model.setValue(RoomObjectVariable.FURNITURE_ALPHA_MULTIPLIER, 0.5);
 
-                if (catalogSkipPurchaseConfirmation && !(product && product.isUniqueLimitedItem)) {
+                if (catalogSkipPurchaseConfirmation && !product?.isUniqueLimitedItem) {
                     const pageId = resolveOfferPageId(purchasableOffer, readCatalogIndex(state.currentType)?.offersToNodes);
 
                     SendMessageComposer(new PurchaseFromCatalogComposer(pageId, purchasableOffer.offerId, pickedExtraParam ?? product.extraParam, 1));

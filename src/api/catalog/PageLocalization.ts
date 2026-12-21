@@ -13,7 +13,7 @@ export class PageLocalization implements IPageLocalization {
     public getText(index: number): string {
         let message = this._texts[index] || '';
 
-        if (message && message.length) message = message.replace(/\r\n|\r|\n/g, '<br />');
+        if (message?.length) message = message.replace(/\r\n|\r|\n/g, '<br />');
 
         return message;
     }
@@ -21,7 +21,7 @@ export class PageLocalization implements IPageLocalization {
     public getImage(index: number): string {
         const imageName = this._images[index] || '';
 
-        if (!imageName || !imageName.length) return null;
+        if (!imageName?.length) return null;
 
         // Already a full URL (any extension) -> use it directly.
         if (/^https?:\/\//i.test(imageName)) return imageName;

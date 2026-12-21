@@ -398,11 +398,11 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
         if (!trigger) return;
 
         setFurniIds((prevValue) => {
-            if (prevValue && prevValue.length) WiredSelectionVisualizer.clearSelectionShaderFromFurni(prevValue);
+            if (prevValue?.length) WiredSelectionVisualizer.clearSelectionShaderFromFurni(prevValue);
 
             if (requiresFurni <= WiredFurniType.STUFF_SELECTION_OPTION_NONE) return [];
 
-            if (trigger.selectedItems && trigger.selectedItems.length) {
+            if (trigger.selectedItems?.length) {
                 WiredSelectionVisualizer.applySelectionShaderToFurni(trigger.selectedItems);
 
                 return trigger.selectedItems;

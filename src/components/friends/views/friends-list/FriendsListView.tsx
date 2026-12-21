@@ -129,7 +129,7 @@ export const FriendsListView: FC = () => {
     }, [onlineFriends.length, offlineFriends.length]);
 
     const removeFriendsText = useMemo(() => {
-        if (!selectedFriendsIds || !selectedFriendsIds.length) return '';
+        if (!selectedFriendsIds?.length) return '';
 
         const userNames: string[] = [];
 
@@ -186,7 +186,7 @@ export const FriendsListView: FC = () => {
     }, []);
 
     const sendRoomInvite = (message: string) => {
-        if (!selectedFriendsIds.length || !message || !message.length || message.length > 255) return;
+        if (!selectedFriendsIds.length || !message?.length || message.length > 255) return;
 
         // The server ignores an invite to more than 100 friends without a word: the first 100 are invited.
         SendMessageComposer(new SendRoomInviteComposer(message, selectedFriendsIds.slice(0, MAX_ROOM_INVITE_FRIENDS)));

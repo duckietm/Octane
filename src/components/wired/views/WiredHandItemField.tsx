@@ -58,7 +58,7 @@ export const WiredHandItemField: FC<WiredHandItemFieldProps> = (props) => {
         const roomObject = GetOwnRoomObject();
         const copiedHandItem = roomObject?.model?.getValue<number>(RoomObjectVariable.FIGURE_CARRY_OBJECT) || 0;
 
-        onChange && onChange(copiedHandItem);
+        onChange?.(copiedHandItem);
     };
 
     // Official: the dropdown and the capture button stacked in the hand item section.

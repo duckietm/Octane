@@ -322,7 +322,7 @@ export const useCatalogStore = createOctaneStore<CatalogStoreState>((set, get) =
 
         const nodes = getNodesByOfferIdFromMap(offerId, index.offersToNodes);
 
-        if (!nodes || !nodes.length) return;
+        if (!nodes?.length) return;
 
         get().activateNode(nodes[0], offerId);
     },
@@ -353,7 +353,7 @@ export const useCatalogStore = createOctaneStore<CatalogStoreState>((set, get) =
 
         if (index.rootNode.isBranch) {
             for (const child of index.rootNode.children) {
-                if (child && child.isVisible) {
+                if (child?.isVisible) {
                     get().activateNode(child);
 
                     return;
@@ -516,7 +516,7 @@ export const useCatalogStore = createOctaneStore<CatalogStoreState>((set, get) =
             if (roomEngine && userDataManager && sessionDataManager) {
                 const roomObjects = roomEngine.getRoomObjects(roomSession.roomId, RoomObjectCategory.UNIT);
 
-                if (roomObjects && roomObjects.length) {
+                if (roomObjects?.length) {
                     for (const roomObject of roomObjects) {
                         if (!roomObject) continue;
 
@@ -626,9 +626,9 @@ export const useCatalogStore = createOctaneStore<CatalogStoreState>((set, get) =
         let floorType = roomEngine.getRoomInstanceVariable<string>(roomEngine.activeRoomId, RoomObjectVariable.ROOM_FLOOR_TYPE);
         let landscapeType = roomEngine.getRoomInstanceVariable<string>(roomEngine.activeRoomId, RoomObjectVariable.ROOM_LANDSCAPE_TYPE);
 
-        wallType = wallType && wallType.length ? wallType : '101';
-        floorType = floorType && floorType.length ? floorType : '101';
-        landscapeType = landscapeType && landscapeType.length ? landscapeType : '1.1';
+        wallType = wallType?.length ? wallType : '101';
+        floorType = floorType?.length ? floorType : '101';
+        landscapeType = landscapeType?.length ? landscapeType : '1.1';
 
         switch (planeType) {
             case 'floor':

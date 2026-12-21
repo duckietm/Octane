@@ -158,7 +158,7 @@ export const validateWiredContractElement = (type: number, amount: number, candi
     if (!Number.isInteger(amount) || amount < 1) return 'wiredcontracts.element.amount';
     if (type === WIRED_CONTRACT_COIN) return amount > WIRED_CONTRACT_MAX_COINS ? 'wiredcontracts.element.amount' : null;
     if (amount > WIRED_CONTRACT_MAX_FURNI) return 'wiredcontracts.element.too_many_items';
-    if (!candidate || !candidate.tradeable) return 'wiredcontracts.element.item_not_allowed';
+    if (!candidate?.tradeable) return 'wiredcontracts.element.item_not_allowed';
 
     return null;
 };

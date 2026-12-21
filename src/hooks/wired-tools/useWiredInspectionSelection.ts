@@ -323,7 +323,7 @@ export const useWiredInspectionSelection = ({ roomSession, isVisible, activeTab,
     });
 
     useMessageEvent<FigureUpdateEvent>(FigureUpdateEvent, () => {
-        if (!selectedUser || selectedUser.kind !== 'user' || !roomSession) return;
+        if (selectedUser?.kind !== 'user' || !roomSession) return;
 
         if (selectedUser.roomIndex !== roomSession.ownRoomIndex) return;
 

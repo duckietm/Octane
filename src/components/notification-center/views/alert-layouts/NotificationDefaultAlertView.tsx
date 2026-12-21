@@ -52,7 +52,7 @@ export const isCommandListLines = (lines: string[]): boolean => {
 };
 
 export const NotificationDefaultAlertView: FC<NotificationDefaultAlertViewProps> = (props) => {
-    const { item = null, title = (props.item && props.item.title) || '', onClose = null, classNames = [], ...rest } = props;
+    const { item = null, title = props.item?.title || '', onClose = null, classNames = [], ...rest } = props;
     const [imageFailed, setImageFailed] = useState<boolean>(false);
     const [commandFilter, setCommandFilter] = useState<string>('');
 

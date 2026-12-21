@@ -14,7 +14,7 @@ interface FriendsListGroupViewProps {
 export const FriendsListGroupView: FC<FriendsListGroupViewProps> = (props) => {
     const { list = null, selectedFriendsIds = null, selectFriend = null, firstRowIndex = 1 } = props;
 
-    if (!list || !list.length) return null;
+    if (!list?.length) return null;
 
     return (
         <NativeTextTree>

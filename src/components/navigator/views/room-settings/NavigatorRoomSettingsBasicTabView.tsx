@@ -218,15 +218,14 @@ export const NavigatorRoomSettingsBasicTabView: FC<NavigatorRoomSettingsTabViewP
                         value={roomData.categoryId}
                         onChange={(event) => handleChange('category', event.target.value)}
                     >
-                        {categories &&
-                            // As AIR: the visible categories that are not automatic, plus the room's own one.
-                            categories
-                                .filter((category) => (category.visible || category.id === roomData.categoryId) && !category.automatic)
-                                .map((category) => (
-                                    <option key={category.id} value={category.id}>
-                                        {LocalizeText(category.name)}
-                                    </option>
-                                ))}
+                        {/* As AIR: the visible categories that are not automatic, plus the room's own one. */}
+                        {categories
+                            ?.filter((category) => (category.visible || category.id === roomData.categoryId) && !category.automatic)
+                            .map((category) => (
+                                <option key={category.id} value={category.id}>
+                                    {LocalizeText(category.name)}
+                                </option>
+                            ))}
                     </Select>
                 </Column>
                 <Column gap={1}>
@@ -236,12 +235,11 @@ export const NavigatorRoomSettingsBasicTabView: FC<NavigatorRoomSettingsTabViewP
                         value={roomData.userCount}
                         onChange={(event) => handleChange('max_visitors', event.target.value)}
                     >
-                        {GetMaxVisitorsList &&
-                            GetMaxVisitorsList.map((value) => (
-                                <option key={value} value={value}>
-                                    {value}
-                                </option>
-                            ))}
+                        {GetMaxVisitorsList?.map((value) => (
+                            <option key={value} value={value}>
+                                {value}
+                            </option>
+                        ))}
                     </Select>
                 </Column>
                 <Column gap={1}>

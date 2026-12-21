@@ -75,7 +75,7 @@ export const GroupTabColorsView: FC<GroupTabColorsViewProps> = (props) => {
     }, [groupData, colors, setGroupData, groupCustomize, showAlert]);
 
     useEffect(() => {
-        if (!groupCustomize?.groupColorsA?.length || !groupCustomize?.groupColorsB?.length || (groupData.groupColors && groupData.groupColors.length)) return;
+        if (!groupCustomize?.groupColorsA?.length || !groupCustomize?.groupColorsB?.length || groupData.groupColors?.length) return;
 
         // The v75 layout opens with a different default each session (gold/gold, white/gold, white/white were all observed): first swatch of each list.
         const groupColors = [groupCustomize.groupColorsA[0].id, groupCustomize.groupColorsB[0].id];

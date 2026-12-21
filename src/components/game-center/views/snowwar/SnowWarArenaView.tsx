@@ -284,7 +284,7 @@ export const SnowWarArenaView: FC = () => {
     // stands right now, whether idle or mid-step.
     const walkerTileNow = useCallback((): { x: number; y: number } | null => {
         const plan = editorWalkRef.current;
-        if (!plan || !plan.path.length) return null;
+        if (!plan?.path.length) return null;
         if (plan.path.length === 1) return plan.path[0];
         const total = plan.path.length - 1;
         const stepFloat = Math.max(0, Date.now() - plan.startMs) / SNOWWAR_EDITOR_STEP_MS;
@@ -1037,7 +1037,7 @@ export const SnowWarArenaView: FC = () => {
     const editorWalker = (() => {
         if (!editing) return null;
         const plan = editorWalkRef.current;
-        if (!plan || !plan.path.length) return null;
+        if (!plan?.path.length) return null;
         if (plan.path.length === 1) return { x: plan.path[0].x, y: plan.path[0].y, dir: plan.endDir, walking: false };
         const total = plan.path.length - 1;
         const stepFloat = Math.max(0, frameNow - plan.startMs) / SNOWWAR_EDITOR_STEP_MS;

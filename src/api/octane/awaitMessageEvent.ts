@@ -44,7 +44,7 @@ export const awaitMessageEvent = <T extends IMessageEvent, R = T>(
 
         const communication = GetCommunication();
 
-        if (!communication || !communication.connection) {
+        if (!communication?.connection) {
             reject(new Error('no_connection'));
 
             return;

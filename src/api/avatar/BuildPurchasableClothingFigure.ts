@@ -14,7 +14,7 @@ const getFirstSelectableColorForSetType = (setType: string): number => {
     if (!palette) return -1;
 
     for (const color of palette.colors.getValues()) {
-        if (!color || !color.isSelectable) continue;
+        if (!color?.isSelectable) continue;
 
         return color.id;
     }

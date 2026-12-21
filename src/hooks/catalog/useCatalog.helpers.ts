@@ -75,13 +75,13 @@ export const getNodesByOfferIdFromMap = (
     offersToNodes: Map<number, ICatalogNode[]> | null | undefined,
     onlyVisible: boolean = false
 ): ICatalogNode[] | null => {
-    if (!offersToNodes || !offersToNodes.size) return null;
+    if (!offersToNodes?.size) return null;
 
     if (onlyVisible) {
         const offers = offersToNodes.get(offerId);
         const visible: ICatalogNode[] = [];
 
-        if (offers && offers.length) {
+        if (offers?.length) {
             for (const offer of offers) {
                 if (offer.isVisible) visible.push(offer);
             }

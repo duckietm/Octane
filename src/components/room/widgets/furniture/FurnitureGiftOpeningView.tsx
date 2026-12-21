@@ -170,7 +170,7 @@ export const FurnitureGiftOpeningView: FC = () => {
                                             </Button>
                                         </div>
                                     )}
-                                    {senderName && senderName.length && (
+                                    {!!senderName?.length && (
                                         <Button fullWidth onClick={giveGiftBack}>
                                             {LocalizeText('widget.furni.present.give_gift', ['name'], [senderName])}
                                         </Button>

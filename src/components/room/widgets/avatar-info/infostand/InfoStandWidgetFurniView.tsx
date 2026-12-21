@@ -143,7 +143,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
 
         const roomObject = GetRoomEngine().getRoomObject(roomSession.roomId, avatarInfo.id, avatarInfo.category);
 
-        if (!roomObject || roomObject.type.indexOf('external_image') !== 0) return null;
+        if (roomObject?.type.indexOf('external_image') !== 0) return null;
 
         try {
             const photoData = JSON.parse(roomObject.model.getValue<string>(RoomObjectVariable.FURNITURE_DATA)) as IPhotoData;
@@ -412,7 +412,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
             if (avatarInfo.isWallItem) {
                 const maskType = roomObjForLocation?.model?.getValue<string>(RoomObjectVariable.FURNITURE_PLANE_MASK_TYPE);
 
-                if (maskType && maskType.length) removeBackgroundAllowed = true;
+                if (maskType?.length) removeBackgroundAllowed = true;
             }
         }
 
@@ -1361,7 +1361,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                 id: 'recolor',
                 section: 'item',
                 label: localizeWithFallback('infostand.button.recolor', 'Recolor'),
-                run: () => openRecolor && openRecolor(avatarInfo.id)
+                run: () => openRecolor?.(avatarInfo.id)
             },
             canRelinkTeleport && {
                 id: 'relink_teleport',
@@ -1500,7 +1500,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                         </Button>
                     )}
                     {canRecolor && (
-                        <Button variant="dark" onClick={() => openRecolor && openRecolor(avatarInfo.id)}>
+                        <Button variant="dark" onClick={() => openRecolor?.(avatarInfo.id)}>
                             {localizeWithFallback('infostand.button.recolor', 'Recolor')}
                         </Button>
                     )}

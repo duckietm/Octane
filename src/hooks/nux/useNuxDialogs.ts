@@ -92,7 +92,7 @@ export const useNuxDialogs = () => {
     useMessageEvent<NewUserExperienceGiftOfferMessageEvent>(NewUserExperienceGiftOfferMessageEvent, (event) => {
         const parser = event.getParser();
 
-        if (!parser || !parser.giftOptions?.length) return;
+        if (!parser?.giftOptions?.length) return;
 
         setGiftSteps(
             parser.giftOptions.map((step) => ({

@@ -15,7 +15,7 @@ const processAction = (tag: string) => {
 export const InfoStandWidgetUserTagsView: FC<InfoStandWidgetUserTagsViewProps> = (props) => {
     const { tags = null } = props;
 
-    if (!tags || !tags.length) return null;
+    if (!tags?.length) return null;
 
     return (
         <NativeTextTree>
