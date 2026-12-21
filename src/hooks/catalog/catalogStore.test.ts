@@ -72,6 +72,33 @@ describe('catalogStore navigation', () => {
         expect(useCatalogStore.getState().pageId).toBe(2);
     });
 
+    it('activateNode on a tab goes through a heading to its first page and opens the heading', () => {
+        const root = node(-1, 'root', null);
+        const furni = node(1, 'furni', root);
+        const heading = node(-1, 'heading', furni);
+        const ducket = node(5, 'ducket', heading);
+        client.setQueryData(catalogIndexKey(CatalogType.NORMAL), { rootNode: root, offersToNodes: new Map() });
+
+        useCatalogStore.getState().activateNode(furni);
+
+        expect(useCatalogStore.getState().activeNodes).toEqual([furni, heading, ducket]);
+        expect(useCatalogStore.getState().pageId).toBe(5);
+        expect(heading.isOpen).toBe(true);
+    });
+
+    it('activating a heading only opens it and keeps the page', () => {
+        const { root, chairs } = buildIndex();
+        const heading = node(-1, 'heading', chairs.parent);
+        node(6, 'inside', heading);
+        client.setQueryData(catalogIndexKey(CatalogType.NORMAL), { rootNode: root, offersToNodes: new Map() });
+
+        useCatalogStore.getState().activateNode(chairs);
+        useCatalogStore.getState().activateNode(heading);
+
+        expect(heading.isOpen).toBe(true);
+        expect(useCatalogStore.getState().pageId).toBe(2);
+    });
+
     it('activating the active open node closes it', () => {
         const { root, furni, chairs } = buildIndex();
         client.setQueryData(catalogIndexKey(CatalogType.NORMAL), { rootNode: root, offersToNodes: new Map() });

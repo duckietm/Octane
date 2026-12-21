@@ -11,7 +11,7 @@ import { BuildPurchasableClothingFigure, GetFurnitureDataForRoomObject, Localize
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../../api/handheld/handheldWindowFit';
 import { Button, Column, LayoutAvatarImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
-import { useRoom } from '../../../../../hooks';
+import { useAvatarEditor, useRoom } from '../../../../../hooks';
 import { useIsHandheld } from '../../../../../hooks/handheld/useHandheldLayout';
 import { HandheldPurchasableClothingConfirmView } from '../handheld/HandheldFurniConfirmViews';
 
@@ -22,18 +22,23 @@ interface PurchasableClothingConfirmViewProps {
 
 const MODE_DEFAULT: number = -1;
 const MODE_PURCHASABLE_CLOTHING: number = 0;
+const NO_BOUND_FURNITURE: string[] = [];
 
 export const PurchasableClothingConfirmView: FC<PurchasableClothingConfirmViewProps> = (props) => {
     const { objectId = -1, onClose = null } = props;
     const [mode, setMode] = useState(MODE_DEFAULT);
     const [gender, setGender] = useState<string>(AvatarFigurePartType.MALE);
     const [newFigure, setNewFigure] = useState<string>(null);
+    const [furniName, setFurniName] = useState<string>(null);
     const { roomSession = null } = useRoom('roomSession');
+    const { boundFurnitureNames = NO_BOUND_FURNITURE, wearClothingOnceBound = null } = useAvatarEditor('boundFurnitureNames', 'wearClothingOnceBound');
     const isHandheld = useIsHandheld();
 
+    // As in the official client the look is saved only once the server confirms the furni is bound, so a failed
+    // redeem never saves clothing the player does not own.
     const confirmUse = () => {
         SendMessageComposer(new RedeemItemClothingComposer(objectId));
-        SendMessageComposer(new UserFigureComposer(gender, newFigure));
+        wearClothingOnceBound?.(furniName, newFigure, gender);
 
         onClose();
     };
@@ -44,9 +49,12 @@ export const PurchasableClothingConfirmView: FC<PurchasableClothingConfirmViewPr
         const figure = GetSessionDataManager().figure;
         const gender = GetSessionDataManager().gender;
         const validSets: number[] = [];
+        let className: string = null;
 
         if (roomSession && objectId >= 0) {
             const furniData = GetFurnitureDataForRoomObject(roomSession.roomId, objectId, RoomObjectCategory.FLOOR);
+
+            className = furniData?.className ?? null;
 
             if (furniData?.customParams?.length) {
                 const setIds = furniData.customParams
@@ -68,13 +76,21 @@ export const PurchasableClothingConfirmView: FC<PurchasableClothingConfirmViewPr
             return;
         }
 
+        const figureWithClothing = BuildPurchasableClothingFigure(figure, validSets);
+
+        // Clothing the player already bound is simply put on, without the dialog.
+        if (className && boundFurnitureNames.includes(className)) {
+            SendMessageComposer(new UserFigureComposer(gender, figureWithClothing));
+            onClose();
+
+            return;
+        }
+
         setGender(gender);
-        setNewFigure(BuildPurchasableClothingFigure(figure, validSets));
-
-        // if owns clothing, change to it
-
+        setNewFigure(figureWithClothing);
+        setFurniName(className);
         setMode(mode);
-    }, [roomSession, objectId, onClose]);
+    }, [roomSession, objectId, onClose, boundFurnitureNames]);
 
     if (mode === MODE_DEFAULT) return null;
 

@@ -2,7 +2,7 @@ import { type FC, useCallback, useMemo } from 'react';
 import { CatalogType, getCatalogNodeKey, type ICatalogNode, LocalizeText, localizeWithFallback } from '../../../../api';
 import { ClassicScrollAreaView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-import { useCatalogActions, useCatalogData } from '../../../../hooks';
+import { useCatalogActions, useCatalogData, useCatalogUiState } from '../../../../hooks';
 import { useCatalogAdmin } from '../../CatalogAdminContext';
 import { CatalogNavigationItemView } from './CatalogNavigationItemView';
 import type { CatalogNavigationRuntime } from './CatalogNavigationRuntime';
@@ -13,9 +13,12 @@ export interface CatalogNavigationViewProps {
     catalogType?: string;
 }
 
+const NO_ACTIVE_NODES: ICatalogNode[] = [];
+
 export const CatalogNavigationView: FC<CatalogNavigationViewProps> = (props) => {
     const { node = null, catalogType = CatalogType.NORMAL } = props;
     const { searchResult = null } = useCatalogData();
+    const { activeNodes = NO_ACTIVE_NODES } = useCatalogUiState();
     const { activateNode = null } = useCatalogActions();
     const catalogAdmin = useCatalogAdmin();
     const adminMode = catalogAdmin?.adminMode ?? false;
@@ -48,12 +51,13 @@ export const CatalogNavigationView: FC<CatalogNavigationViewProps> = (props) => 
     const runtime = useMemo<CatalogNavigationRuntime>(
         () => ({
             activateNode,
+            activeNodes,
             adminMode,
             createSubpage,
             deletePage: removePage,
             reorderPage: (pageId, parentId, index) => reorderPage?.(pageId, parentId, index)
         }),
-        [activateNode, adminMode, createSubpage, removePage, reorderPage]
+        [activateNode, activeNodes, adminMode, createSubpage, removePage, reorderPage]
     );
 
     return (

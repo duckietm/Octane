@@ -17,7 +17,8 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('../../../../hooks', () => ({
     useCatalogActions: mocks.useCatalogActions,
-    useCatalogData: () => ({ searchResult: null })
+    useCatalogData: () => ({ searchResult: null }),
+    useCatalogUiState: () => ({ activeNodes: [] })
 }));
 
 vi.mock('../../CatalogAdminContext', () => ({ useCatalogAdmin: mocks.useCatalogAdmin }));

@@ -14,6 +14,7 @@ import {
     RoomObjectCategory,
     RoomObjectVariable,
     type SetType,
+    UserFigureComposer,
     UserWardrobePageEvent
 } from '@octane/renderer';
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
@@ -32,7 +33,9 @@ import {
     type IAvatarEditorCategory,
     type IAvatarEditorCategoryPartItem,
     isListedInAvatarEditor,
+    type PendingClothingWear,
     Randomizer,
+    resolvePendingClothingWear,
     SendMessageComposer,
     sanitizeAvatarFigure
 } from '../../api';
@@ -75,6 +78,8 @@ const useAvatarEditorState = () => {
     const [maxPaletteCount, setMaxPaletteCount] = useState<number>(1);
     const [figureSetIds, setFigureSetIds] = useState<number[]>([]);
     const [boundFurnitureNames, setBoundFurnitureNames] = useState<string[]>([]);
+    // A clothing furni being used: its look is saved once the server lists the furni as bound.
+    const pendingClothingWear = useRef<PendingClothingWear | null>(null);
     const [figureSetNames, setFigureSetNames] = useState<Record<number, string>>({});
     const [savedFigures, setSavedFigures] = useState<[IAvatarFigureContainer, string][]>(null);
     const { selectedColors, gender, setGender, loadAvatarData, selectPart, selectColor, getFigureString, getFigureStringWithFace, selectedParts } =
@@ -326,6 +331,15 @@ const useAvatarEditorState = () => {
 
         setFigureSetIds(parser.figureSetIds);
         setBoundFurnitureNames(parser.boundsFurnitureNames);
+
+        const pending = pendingClothingWear.current;
+        const action = resolvePendingClothingWear(pending, parser.boundsFurnitureNames, Date.now());
+
+        if (action === 'wait') return;
+
+        pendingClothingWear.current = null;
+
+        if (action === 'wear' && pending) SendMessageComposer(new UserFigureComposer(pending.gender, pending.figure));
         setFigureSetNames(parser.figureSetNameMap);
     });
 
@@ -469,9 +483,15 @@ const useAvatarEditorState = () => {
         SendMessageComposer(new GetWardrobeMessageComposer());
     }, [isVisible, savedFigures]);
 
+    const wearClothingOnceBound = useCallback((furniName: string, figure: string, gender: string) => {
+        pendingClothingWear.current = { furniName, figure, gender, requestedAt: Date.now() };
+    }, []);
+
     return {
         isVisible,
         setIsVisible,
+        boundFurnitureNames,
+        wearClothingOnceBound,
         clothingChangeData,
         setClothingChangeData,
         avatarModels,

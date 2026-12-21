@@ -47,7 +47,8 @@ const expectedStudioCodes = [
     'mad_money',
     'productpage1',
     'collectibles',
-    'recolorable_furniture'
+    'recolorable_furniture',
+    'page_heading'
 ] as const;
 
 describe('catalog layout registry', () => {
@@ -61,6 +62,7 @@ describe('catalog layout registry', () => {
         expect(getCatalogLayoutDefinition('guild_custom_furni')?.renderer).toBe('guildCustomFurni');
         expect(getCatalogLayoutDefinition('club_gifts')?.renderer).toBe('clubGifts');
         expect(getCatalogLayoutDefinition('default_3x3')?.renderer).toBe('default');
+        expect(getCatalogLayoutDefinition('page_heading')?.renderer).toBe('info');
     });
 
     it('rejects unknown layout identifiers instead of treating them as standard pages', () => {
