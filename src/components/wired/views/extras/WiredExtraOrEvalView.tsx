@@ -32,7 +32,7 @@ const COMPARISON_OPTIONS = [MODE_LESS_THAN, MODE_EXACTLY, MODE_MORE_THAN];
 const normalizeEvaluationMode = (value: number) => ([...MODE_OPTIONS, ...COMPARISON_OPTIONS].includes(value) ? value : MODE_ALL);
 const normalizeFurniSource = (value: number) => (FURNI_SOURCES.some((option) => option.value === value) ? value : 0);
 const normalizeCompareValue = (value: number) => {
-    if (isNaN(value)) return DEFAULT_COMPARE_VALUE;
+    if (Number.isNaN(Number(value))) return DEFAULT_COMPARE_VALUE;
 
     return Math.max(MIN_COMPARE_VALUE, Math.min(MAX_COMPARE_VALUE, Math.floor(value)));
 };

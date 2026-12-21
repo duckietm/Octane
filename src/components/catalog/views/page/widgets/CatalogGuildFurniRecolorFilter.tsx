@@ -12,7 +12,7 @@ const OUTLINE_LEVEL = 0.08;
 const toUnit = (hex: string, offset: number): number => {
     const value = parseInt(hex.substr(offset, 2), 16);
 
-    return (isNaN(value) ? 0 : value) / 255;
+    return (Number.isNaN(value) ? 0 : value) / 255;
 };
 
 export const CatalogGuildFurniRecolorFilter = memo((props: CatalogGuildFurniRecolorFilterProps) => {

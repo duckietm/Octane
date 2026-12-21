@@ -45,7 +45,7 @@ const SOURCE_GROUP_BUTTONS = [
 ] as const;
 
 const clampQuantity = (value: number) => {
-    if (isNaN(value)) return MIN_QUANTITY;
+    if (Number.isNaN(Number(value))) return MIN_QUANTITY;
 
     return Math.max(MIN_QUANTITY, Math.min(MAX_QUANTITY, Math.floor(value)));
 };

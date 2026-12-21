@@ -1,5 +1,5 @@
 export function LocalizeShortNumber(number: number): string {
-    if (!number || isNaN(number)) return '0';
+    if (!number || Number.isNaN(Number(number))) return '0';
 
     let abs = Math.abs(number);
 

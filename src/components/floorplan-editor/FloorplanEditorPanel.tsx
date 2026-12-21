@@ -197,7 +197,7 @@ export const FloorplanEditorPanel: FC<Props> = ({ externalSession, onHide }) => 
     }, [undo, redo]);
 
     const onWallHeightChange = (value: number) => {
-        if (isNaN(value) || value <= 0) value = MIN_WALL_HEIGHT;
+        if (Number.isNaN(Number(value)) || value <= 0) value = MIN_WALL_HEIGHT;
         if (value > MAX_WALL_HEIGHT) value = MAX_WALL_HEIGHT;
         dispatch({ type: 'SET_WALL_HEIGHT', value, source: 'local' });
     };

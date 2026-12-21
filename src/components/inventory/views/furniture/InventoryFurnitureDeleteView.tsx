@@ -35,7 +35,7 @@ export const InventoryFurnitureDeleteView: FC = () => {
     const updateAmount = (value: string) => {
         let newValue = parseInt(value, 10);
 
-        if (isNaN(newValue)) newValue = 1;
+        if (Number.isNaN(newValue)) newValue = 1;
 
         newValue = Math.max(newValue, 1);
         newValue = Math.min(newValue, maxAmount);

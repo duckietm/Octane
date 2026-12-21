@@ -13,7 +13,7 @@ const HOLD_ACCELERATION_DISTANCE: number = 35;
 type QuantityStepDirection = -1 | 1;
 
 export const clampCatalogPurchaseQuantity = (value: number, maxValue: number = MAX_VALUE): number => {
-    if (isNaN(value)) return MIN_VALUE;
+    if (Number.isNaN(Number(value))) return MIN_VALUE;
 
     return Math.min(Math.max(Math.trunc(value), MIN_VALUE), Math.max(MIN_VALUE, Math.trunc(maxValue)));
 };

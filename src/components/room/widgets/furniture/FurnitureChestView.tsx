@@ -488,7 +488,7 @@ export const FurnitureChestView: FC = () => {
 
     const commitCapacity = () => {
         const parsed = parseInt(capacityDraft ?? '', 10);
-        const next = Math.min(Math.max(isNaN(parsed) ? capacity : parsed, 0), capacityMax);
+        const next = Math.min(Math.max(Number.isNaN(parsed) ? capacity : parsed, 0), capacityMax);
 
         setCapacityDraft(null);
         if (next !== capacity) saveOptions({ capacity: next });

@@ -48,7 +48,7 @@ const TARGET_USER_SOURCES = sortWiredSourceOptions(
     'users'
 );
 
-const clamp = (value: number, bound: number) => Math.max(-bound, Math.min(bound, isNaN(value) ? 0 : value));
+const clamp = (value: number, bound: number) => Math.max(-bound, Math.min(bound, Number.isNaN(Number(value)) ? 0 : value));
 
 /**
  * The official "place furni" (code 55): places temporary copies of the picked furni, as they were when

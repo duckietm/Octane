@@ -410,7 +410,7 @@ export const GroupForumView: FC = () => {
                     default: {
                         const id = parseInt(parts[1], 10);
 
-                        if (isNaN(id) || id <= 0) return;
+                        if (Number.isNaN(id) || id <= 0) return;
 
                         if (parts.length === 2) openForum(id);
                         else openForumThread(id, parseInt(parts[2], 10) || 0, parts.length > 3 ? parseInt(parts[3], 10) || 0 : 0);
