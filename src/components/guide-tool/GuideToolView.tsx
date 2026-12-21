@@ -553,19 +553,17 @@ export const GuideToolView: FC = () => {
 
     return (
         <NativeTextTree>
-            <>
-                {isReporting && canReport && <GuideToolReportView onClose={() => setIsReporting(false)} />}
-                <OctaneCardView
-                    handheldScale={HANDHELD_PAN_ONLY_SCALE}
-                    handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
-                    uniqueKey="guide-tool"
-                    className="octane-guide-tool"
-                    theme="primary-slim"
-                >
-                    <OctaneCardHeaderView headerText={headerText} noCloseButton={noCloseButton} onCloseClick={(event) => processAction('close')} />
-                    <OctaneCardContentView className="text-black">{sessionPage}</OctaneCardContentView>
-                </OctaneCardView>
-            </>
+            {isReporting && canReport && <GuideToolReportView onClose={() => setIsReporting(false)} />}
+            <OctaneCardView
+                handheldScale={HANDHELD_PAN_ONLY_SCALE}
+                handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+                uniqueKey="guide-tool"
+                className="octane-guide-tool"
+                theme="primary-slim"
+            >
+                <OctaneCardHeaderView headerText={headerText} noCloseButton={noCloseButton} onCloseClick={(event) => processAction('close')} />
+                <OctaneCardContentView className="text-black">{sessionPage}</OctaneCardContentView>
+            </OctaneCardView>
         </NativeTextTree>
     );
 };

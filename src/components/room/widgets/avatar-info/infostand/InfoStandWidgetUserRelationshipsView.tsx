@@ -14,20 +14,18 @@ export const InfoStandWidgetUserRelationshipsView: FC<InfoStandWidgetUserRelatio
 
     return (
         <NativeTextTree>
-            <>
-                <InfoStandWidgetUserRelationshipsRelationshipItemView
-                    relationship={relationships.relationshipStatusMap.getValue(RelationshipStatusEnum.HEART)}
-                    type={RelationshipStatusEnum.HEART}
-                />
-                <InfoStandWidgetUserRelationshipsRelationshipItemView
-                    relationship={relationships.relationshipStatusMap.getValue(RelationshipStatusEnum.SMILE)}
-                    type={RelationshipStatusEnum.SMILE}
-                />
-                <InfoStandWidgetUserRelationshipsRelationshipItemView
-                    relationship={relationships.relationshipStatusMap.getValue(RelationshipStatusEnum.BOBBA)}
-                    type={RelationshipStatusEnum.BOBBA}
-                />
-            </>
+            <InfoStandWidgetUserRelationshipsRelationshipItemView
+                relationship={relationships.relationshipStatusMap.getValue(RelationshipStatusEnum.HEART)}
+                type={RelationshipStatusEnum.HEART}
+            />
+            <InfoStandWidgetUserRelationshipsRelationshipItemView
+                relationship={relationships.relationshipStatusMap.getValue(RelationshipStatusEnum.SMILE)}
+                type={RelationshipStatusEnum.SMILE}
+            />
+            <InfoStandWidgetUserRelationshipsRelationshipItemView
+                relationship={relationships.relationshipStatusMap.getValue(RelationshipStatusEnum.BOBBA)}
+                type={RelationshipStatusEnum.BOBBA}
+            />
         </NativeTextTree>
     );
 };

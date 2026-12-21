@@ -45,12 +45,10 @@ export const FriendsView: FC = () => {
 
     return (
         <NativeTextTree>
-            <>
-                <EpicPopupView />
-                {portalTarget && createPortal(<FriendBarView onlineFriends={onlineFriends} requestsCount={requests.length} />, portalTarget)}
-                <FriendsListView />
-                <FriendsMessengerView />
-            </>
+            <EpicPopupView />
+            {portalTarget && createPortal(<FriendBarView onlineFriends={onlineFriends} requestsCount={requests.length} />, portalTarget)}
+            <FriendsListView />
+            <FriendsMessengerView />
         </NativeTextTree>
     );
 };

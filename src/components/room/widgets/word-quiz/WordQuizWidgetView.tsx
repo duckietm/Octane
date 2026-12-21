@@ -10,19 +10,16 @@ export const WordQuizWidgetView: FC = () => {
 
     return (
         <NativeTextTree>
-            <>
-                {question && (
-                    <WordQuizQuestionView
-                        canVote={!answerSent}
-                        noVotes={answerCounts.get(VALUE_KEY_DISLIKE) || 0}
-                        question={question.content}
-                        vote={vote}
-                        yesVotes={answerCounts.get(VALUE_KEY_LIKE) || 0}
-                    />
-                )}
-                {userAnswers &&
-                    Array.from(userAnswers.entries()).map(([key, value], index) => <WordQuizVoteView key={index} userIndex={key} vote={value.value} />)}
-            </>
+            {question && (
+                <WordQuizQuestionView
+                    canVote={!answerSent}
+                    noVotes={answerCounts.get(VALUE_KEY_DISLIKE) || 0}
+                    question={question.content}
+                    vote={vote}
+                    yesVotes={answerCounts.get(VALUE_KEY_LIKE) || 0}
+                />
+            )}
+            {userAnswers && Array.from(userAnswers.entries()).map(([key, value], index) => <WordQuizVoteView key={index} userIndex={key} vote={value.value} />)}
         </NativeTextTree>
     );
 };

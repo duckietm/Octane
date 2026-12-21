@@ -243,68 +243,66 @@ export const WiredChestTransactionLogView: FC<WiredChestTransactionLogViewProps>
 
     return (
         <NativeTextTree>
-            <>
-                <OctaneCardView
-                    handheldScale={HANDHELD_MIN_FRAME_SCALE}
-                    className="octane-widget-chest-log octane-chest-log"
-                    theme="primary-slim"
-                    uniqueKey={`chest-transaction-log-${chestId}`}
-                >
-                    <OctaneCardHeaderView headerText={localizeWithFallback('wiredchests.logs.title', 'Transaction log')} onCloseClick={onClose} />
-                    <OctaneCardContentView>
-                        <div className="octane-chest-log__body">
-                            <div className="octane-chest-log__header">
-                                <div className="octane-chest-log__pairs">
-                                    <div>
-                                        <b>{localizeWithFallback('wiredchests.logs.list_type', 'List type:')}</b>{' '}
-                                        <span>
-                                            {roomList
-                                                ? localizeWithFallback('wiredchests.logs.type.1', 'Room')
-                                                : localizeWithFallback('wiredchests.logs.type.0', 'Chest')}
-                                        </span>
-                                    </div>
-                                    <div>
-                                        <b>
-                                            {roomList
-                                                ? localizeWithFallback('wiredchests.logs.room_id', 'Room id:')
-                                                : localizeWithFallback('wiredchests.logs.chest_id', 'Chest id:')}
-                                        </b>{' '}
-                                        <span>{listId > 0 ? listId : '-'}</span>
-                                    </div>
+            <OctaneCardView
+                handheldScale={HANDHELD_MIN_FRAME_SCALE}
+                className="octane-widget-chest-log octane-chest-log"
+                theme="primary-slim"
+                uniqueKey={`chest-transaction-log-${chestId}`}
+            >
+                <OctaneCardHeaderView headerText={localizeWithFallback('wiredchests.logs.title', 'Transaction log')} onCloseClick={onClose} />
+                <OctaneCardContentView>
+                    <div className="octane-chest-log__body">
+                        <div className="octane-chest-log__header">
+                            <div className="octane-chest-log__pairs">
+                                <div>
+                                    <b>{localizeWithFallback('wiredchests.logs.list_type', 'List type:')}</b>{' '}
+                                    <span>
+                                        {roomList
+                                            ? localizeWithFallback('wiredchests.logs.type.1', 'Room')
+                                            : localizeWithFallback('wiredchests.logs.type.0', 'Chest')}
+                                    </span>
                                 </div>
-                                <label className="octane-chest-log__filter">
-                                    <span>{localizeWithFallback('wiredchests.logs.item_type_filter', 'Filter item type:')}</span>
-                                    <Select value={filter} onChange={(event) => setFilter(parseInt(event.target.value, 10))}>
-                                        {FILTERS.map((option) => (
-                                            <option key={option.value} value={option.value}>
-                                                {localizeWithFallback(option.key, option.fallback)}
-                                            </option>
-                                        ))}
-                                    </Select>
-                                </label>
-                                <Button variant="secondary" onClick={() => requests.refresh()}>
-                                    {localizeWithFallback('wiredchests.logs.refresh', 'Refresh')}
-                                </Button>
+                                <div>
+                                    <b>
+                                        {roomList
+                                            ? localizeWithFallback('wiredchests.logs.room_id', 'Room id:')
+                                            : localizeWithFallback('wiredchests.logs.chest_id', 'Chest id:')}
+                                    </b>{' '}
+                                    <span>{listId > 0 ? listId : '-'}</span>
+                                </div>
                             </div>
-                            <WiredPagedTable
-                                bodyClassName="octane-chest-log__table"
-                                columns={columns}
-                                currentPage={page}
-                                emptyText={localizeWithFallback('wiredchests.logs.empty', 'No transactions yet.')}
-                                getCell={getCell}
-                                getRowId={(row) => String(row.transactionId)}
-                                lastPage={pageCount}
-                                pagingTextKey="wiredchests.logs.bottom_text"
-                                requests={requests}
-                                rows={rows}
-                                scrollResetKey={scrollResetKey}
-                                totalEntries={totalRows}
-                            />
+                            <label className="octane-chest-log__filter">
+                                <span>{localizeWithFallback('wiredchests.logs.item_type_filter', 'Filter item type:')}</span>
+                                <Select value={filter} onChange={(event) => setFilter(parseInt(event.target.value, 10))}>
+                                    {FILTERS.map((option) => (
+                                        <option key={option.value} value={option.value}>
+                                            {localizeWithFallback(option.key, option.fallback)}
+                                        </option>
+                                    ))}
+                                </Select>
+                            </label>
+                            <Button variant="secondary" onClick={() => requests.refresh()}>
+                                {localizeWithFallback('wiredchests.logs.refresh', 'Refresh')}
+                            </Button>
                         </div>
-                    </OctaneCardContentView>
-                </OctaneCardView>
-                {details && <WiredChestTransactionDetailsView details={details} onClose={() => setDetails(null)} />}
-            </>
+                        <WiredPagedTable
+                            bodyClassName="octane-chest-log__table"
+                            columns={columns}
+                            currentPage={page}
+                            emptyText={localizeWithFallback('wiredchests.logs.empty', 'No transactions yet.')}
+                            getCell={getCell}
+                            getRowId={(row) => String(row.transactionId)}
+                            lastPage={pageCount}
+                            pagingTextKey="wiredchests.logs.bottom_text"
+                            requests={requests}
+                            rows={rows}
+                            scrollResetKey={scrollResetKey}
+                            totalEntries={totalRows}
+                        />
+                    </div>
+                </OctaneCardContentView>
+            </OctaneCardView>
+            {details && <WiredChestTransactionDetailsView details={details} onClose={() => setDetails(null)} />}
         </NativeTextTree>
     );
 };

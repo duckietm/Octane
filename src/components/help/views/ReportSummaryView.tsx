@@ -104,15 +104,13 @@ export const ReportSummaryView: FC = () => {
 
     return (
         <NativeTextTree>
-            <>
-                <div className="flex flex-col gap-1">
-                    <Text fontSize={4}>{LocalizeText('help.cfh.button.send')}</Text>
-                    <Text>{LocalizeText('help.main.summary')}</Text>
-                </div>
-                <Button variant="danger" onClick={submitReport}>
-                    {LocalizeText('guide.help.request.emergency.submit.button')}
-                </Button>
-            </>
+            <div className="flex flex-col gap-1">
+                <Text fontSize={4}>{LocalizeText('help.cfh.button.send')}</Text>
+                <Text>{LocalizeText('help.main.summary')}</Text>
+            </div>
+            <Button variant="danger" onClick={submitReport}>
+                {LocalizeText('guide.help.request.emergency.submit.button')}
+            </Button>
         </NativeTextTree>
     );
 };

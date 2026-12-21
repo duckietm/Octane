@@ -64,16 +64,14 @@ export const NotificationCenterView: FC = () => {
 
     return (
         <NativeTextTree>
-            <>
-                <div className="octane-rightside-notifications flex flex-col gap-1">
-                    <NewFeatureNotificationsView />
-                    <WiredClickSettingsToggleView />
-                    {getBubbleAlerts}
-                </div>
-                <HotelAlertToastView />
-                {getConfirms}
-                {getAlerts}
-            </>
+            <div className="octane-rightside-notifications flex flex-col gap-1">
+                <NewFeatureNotificationsView />
+                <WiredClickSettingsToggleView />
+                {getBubbleAlerts}
+            </div>
+            <HotelAlertToastView />
+            {getConfirms}
+            {getAlerts}
         </NativeTextTree>
     );
 };

@@ -50,54 +50,46 @@ export const CatalogLayouGuildCustomFurniView: FC<CatalogLayoutProps> = () => {
 
     return (
         <NativeTextTree>
-            <>
-                {!!groupColors && <CatalogGuildFurniRecolorFilter colorA={groupColors.colorA} colorB={groupColors.colorB} />}
-                <CatalogFirstProductSelectorWidgetView />
-                <Column fullHeight gap={1} overflow="hidden">
-                    {!!currentOffer && (
-                        <div className="relative shrink-0 overflow-hidden">
-                            <BaseButton
-                                aria-label={localizeWithFallback('octane.catalog.rotate_preview', 'Rotate preview')}
-                                className="octane-catalog-preview-btn octane-catalog-preview-rotate"
-                                type="button"
-                                onClick={() => roomPreviewer?.changeRoomObjectDirection()}
-                            >
-                                <FaSyncAlt />
-                            </BaseButton>
-                            <BaseButton
-                                aria-label={localizeWithFallback('octane.catalog.change_preview_state', 'Change preview state')}
-                                className="octane-catalog-preview-btn octane-catalog-preview-state"
-                                type="button"
-                                onClick={() => roomPreviewer?.changeRoomObjectState()}
-                            >
-                                <FaExchangeAlt />
-                            </BaseButton>
-                            <CatalogViewProductWidgetView height={210} />
-                            <div className="absolute bottom-1 left-1 z-10">
-                                <CatalogGuildBadgeWidgetView />
-                            </div>
-                            <div className="octane-catalog-preview-price absolute bottom-1 right-1">
-                                <CatalogTotalPriceWidget alignItems="end" />
-                            </div>
+            {!!groupColors && <CatalogGuildFurniRecolorFilter colorA={groupColors.colorA} colorB={groupColors.colorB} />}
+            <CatalogFirstProductSelectorWidgetView />
+            <Column fullHeight gap={1} overflow="hidden">
+                {!!currentOffer && (
+                    <div className="relative shrink-0 overflow-hidden">
+                        <BaseButton
+                            aria-label={localizeWithFallback('octane.catalog.rotate_preview', 'Rotate preview')}
+                            className="octane-catalog-preview-btn octane-catalog-preview-rotate"
+                            type="button"
+                            onClick={() => roomPreviewer?.changeRoomObjectDirection()}
+                        >
+                            <FaSyncAlt />
+                        </BaseButton>
+                        <BaseButton
+                            aria-label={localizeWithFallback('octane.catalog.change_preview_state', 'Change preview state')}
+                            className="octane-catalog-preview-btn octane-catalog-preview-state"
+                            type="button"
+                            onClick={() => roomPreviewer?.changeRoomObjectState()}
+                        >
+                            <FaExchangeAlt />
+                        </BaseButton>
+                        <CatalogViewProductWidgetView height={210} />
+                        <div className="absolute bottom-1 left-1 z-10">
+                            <CatalogGuildBadgeWidgetView />
                         </div>
-                    )}
-                    <div className="grow! min-h-0 overflow-auto">
-                        <CatalogItemGridWidgetView
-                            className="octane-catalog-grid"
-                            columnCount={6}
-                            columnMinHeight={80}
-                            columnMinWidth={55}
-                            tintColor={tintColor}
-                        />
+                        <div className="octane-catalog-preview-price absolute bottom-1 right-1">
+                            <CatalogTotalPriceWidget alignItems="end" />
+                        </div>
                     </div>
-                    {/* The selector also shows the "start a group" route when nothing is picked yet, so a player
+                )}
+                <div className="grow! min-h-0 overflow-auto">
+                    <CatalogItemGridWidgetView className="octane-catalog-grid" columnCount={6} columnMinHeight={80} columnMinWidth={55} tintColor={tintColor} />
+                </div>
+                {/* The selector also shows the "start a group" route when nothing is picked yet, so a player
                         without a group does not have to select a product first to find it. */}
-                    <div className="flex shrink-0 flex-col gap-1">
-                        <CatalogGuildSelectorWidgetView />
-                        {!!currentOffer && hasGroups && <CatalogPurchaseWidgetView noGiftOption={true} />}
-                    </div>
-                </Column>
-            </>
+                <div className="flex shrink-0 flex-col gap-1">
+                    <CatalogGuildSelectorWidgetView />
+                    {!!currentOffer && hasGroups && <CatalogPurchaseWidgetView noGiftOption={true} />}
+                </div>
+            </Column>
         </NativeTextTree>
     );
 };

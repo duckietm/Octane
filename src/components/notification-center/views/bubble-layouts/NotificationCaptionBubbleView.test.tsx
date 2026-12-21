@@ -27,7 +27,7 @@ describe('the captioned bubbles', () => {
         [NotificationBubbleType.TREASURE_HUNT, 'Treasure hunt'],
         [NotificationBubbleType.NFT_OPENING, 'Collectible reward']
     ])('draws %s with its caption and the text', (type, caption) => {
-        render(<>{GetBubbleLayout(new NotificationBubbleItem('Something happened', type), () => null)}</>);
+        render(GetBubbleLayout(new NotificationBubbleItem('Something happened', type), () => null));
 
         expect(screen.getByText(caption)).toBeTruthy();
         expect(screen.getByText('Something happened')).toBeTruthy();
@@ -44,7 +44,7 @@ describe('the nft_opening bubble', () => {
             rarityColor: 0x6d1c66
         });
 
-        const { container } = render(<>{GetBubbleLayout(item, () => null)}</>);
+        const { container } = render(GetBubbleLayout(item, () => null));
 
         expect(screen.getByText('Rarity: Epic')).toBeTruthy();
         expect((screen.getByText('Rarity: Epic') as HTMLElement).style.color).toBe('rgb(109, 28, 102)');

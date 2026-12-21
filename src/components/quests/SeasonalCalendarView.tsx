@@ -439,59 +439,57 @@ export const SeasonalCalendarView: FC = () => {
 
     return (
         <NativeTextTree>
-            <>
-                {isVisible && (
-                    <OctaneCard className="octane-seasonal-calendar" uniqueKey="seasonal-calendar" windowPosition={DraggableWindowPosition.CENTER}>
-                        <OctaneCard.Header headerText={title} onCloseClick={() => close?.()} />
-                        <OctaneCard.Content className="octane-seasonal-calendar-content">
-                            <div className="octane-seasonal-strip-window">
-                                <div className="octane-seasonal-strip" style={{ transform: `translateX(-${currentOffset * SEASONAL_ENTITY_SPACING}px)` }}>
-                                    {Array.from({ length: backgroundCount }, (_, index) => (
-                                        <img
-                                            key={`background-${index}`}
-                                            className="octane-seasonal-background"
-                                            style={{ left: `${index * SEASONAL_BACKGROUND_WIDTH}px` }}
-                                            src={`${imageHost}background_${index + 1}.png`}
-                                            alt=""
-                                            draggable={false}
-                                            onError={(event) => {
-                                                event.currentTarget.style.visibility = 'hidden';
-                                            }}
-                                        />
-                                    ))}
-                                    {days.map((day) => (
-                                        <SeasonalDayView
-                                            key={day.day}
-                                            day={day}
-                                            imageHost={imageHost}
-                                            prefix={prefix}
-                                            flashing={day.day === flashingDay}
-                                            onOpen={setDetailsQuest}
-                                        />
-                                    ))}
-                                </div>
-                                <img className="octane-seasonal-stripe-mask octane-seasonal-stripe-mask-left" src={stripeMaskLeft} alt="" draggable={false} />
-                                <img className="octane-seasonal-stripe-mask octane-seasonal-stripe-mask-right" src={stripeMaskRight} alt="" draggable={false} />
-                                <SeasonalArrow direction="back" active={canScrollBack} onStep={scrollBack} />
-                                <SeasonalArrow direction="next" active={canScrollForward} onStep={scrollForward} />
+            {isVisible && (
+                <OctaneCard className="octane-seasonal-calendar" uniqueKey="seasonal-calendar" windowPosition={DraggableWindowPosition.CENTER}>
+                    <OctaneCard.Header headerText={title} onCloseClick={() => close?.()} />
+                    <OctaneCard.Content className="octane-seasonal-calendar-content">
+                        <div className="octane-seasonal-strip-window">
+                            <div className="octane-seasonal-strip" style={{ transform: `translateX(-${currentOffset * SEASONAL_ENTITY_SPACING}px)` }}>
+                                {Array.from({ length: backgroundCount }, (_, index) => (
+                                    <img
+                                        key={`background-${index}`}
+                                        className="octane-seasonal-background"
+                                        style={{ left: `${index * SEASONAL_BACKGROUND_WIDTH}px` }}
+                                        src={`${imageHost}background_${index + 1}.png`}
+                                        alt=""
+                                        draggable={false}
+                                        onError={(event) => {
+                                            event.currentTarget.style.visibility = 'hidden';
+                                        }}
+                                    />
+                                ))}
+                                {days.map((day) => (
+                                    <SeasonalDayView
+                                        key={day.day}
+                                        day={day}
+                                        imageHost={imageHost}
+                                        prefix={prefix}
+                                        flashing={day.day === flashingDay}
+                                        onOpen={setDetailsQuest}
+                                    />
+                                ))}
                             </div>
-                            <div className="octane-seasonal-footer">
-                                <SeasonalCatalogPromoView currency={currency} />
-                                <SeasonalRareTeaserView highestDay={highestDay} imageHost={imageHost} />
-                            </div>
-                        </OctaneCard.Content>
-                    </OctaneCard>
-                )}
-                {detailsQuest && (
-                    <OctaneCard className="octane-quest-details" uniqueKey="seasonal-quest-details" windowPosition={DraggableWindowPosition.CENTER}>
-                        <OctaneCard.Header
-                            headerText={localizeWithFallback('quests.details.caption', 'Quest details')}
-                            onCloseClick={() => setDetailsQuest(null)}
-                        />
-                        <OctaneCard.Content className="octane-quest-details-content">{details}</OctaneCard.Content>
-                    </OctaneCard>
-                )}
-            </>
+                            <img className="octane-seasonal-stripe-mask octane-seasonal-stripe-mask-left" src={stripeMaskLeft} alt="" draggable={false} />
+                            <img className="octane-seasonal-stripe-mask octane-seasonal-stripe-mask-right" src={stripeMaskRight} alt="" draggable={false} />
+                            <SeasonalArrow direction="back" active={canScrollBack} onStep={scrollBack} />
+                            <SeasonalArrow direction="next" active={canScrollForward} onStep={scrollForward} />
+                        </div>
+                        <div className="octane-seasonal-footer">
+                            <SeasonalCatalogPromoView currency={currency} />
+                            <SeasonalRareTeaserView highestDay={highestDay} imageHost={imageHost} />
+                        </div>
+                    </OctaneCard.Content>
+                </OctaneCard>
+            )}
+            {detailsQuest && (
+                <OctaneCard className="octane-quest-details" uniqueKey="seasonal-quest-details" windowPosition={DraggableWindowPosition.CENTER}>
+                    <OctaneCard.Header
+                        headerText={localizeWithFallback('quests.details.caption', 'Quest details')}
+                        onCloseClick={() => setDetailsQuest(null)}
+                    />
+                    <OctaneCard.Content className="octane-quest-details-content">{details}</OctaneCard.Content>
+                </OctaneCard>
+            )}
         </NativeTextTree>
     );
 };

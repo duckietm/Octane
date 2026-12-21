@@ -45,30 +45,28 @@ export const DescribeReportView: FC = () => {
 
     return (
         <NativeTextTree>
-            <>
-                <div className="flex flex-col gap-1">
-                    <Text fontSize={4}>{LocalizeText('help.emergency.chat_report.subtitle')}</Text>
-                    <Text>{LocalizeText('help.cfh.input.text')}</Text>
-                </div>
-                <textarea
-                    className="min-h-[calc(1.5em+ .5rem+2px)] px-2 py-1  rounded-[.2rem] h-full"
-                    maxLength={REPORT_MESSAGE_MAX_LENGTH}
-                    value={message}
-                    onChange={(event) => setMessage(event.target.value)}
-                />
-                <Flex gap={2} justifyContent="between">
-                    <Button
-                        disabled={!(activeReport.reportType === ReportType.BULLY || activeReport.reportType === ReportType.EMERGENCY)}
-                        variant="secondary"
-                        onClick={back}
-                    >
-                        {LocalizeText('generic.back')}
-                    </Button>
-                    <Button disabled={!isSendableReportMessage(message)} onClick={submitMessage}>
-                        {LocalizeText('help.emergency.main.submit.button')}
-                    </Button>
-                </Flex>
-            </>
+            <div className="flex flex-col gap-1">
+                <Text fontSize={4}>{LocalizeText('help.emergency.chat_report.subtitle')}</Text>
+                <Text>{LocalizeText('help.cfh.input.text')}</Text>
+            </div>
+            <textarea
+                className="min-h-[calc(1.5em+ .5rem+2px)] px-2 py-1  rounded-[.2rem] h-full"
+                maxLength={REPORT_MESSAGE_MAX_LENGTH}
+                value={message}
+                onChange={(event) => setMessage(event.target.value)}
+            />
+            <Flex gap={2} justifyContent="between">
+                <Button
+                    disabled={!(activeReport.reportType === ReportType.BULLY || activeReport.reportType === ReportType.EMERGENCY)}
+                    variant="secondary"
+                    onClick={back}
+                >
+                    {LocalizeText('generic.back')}
+                </Button>
+                <Button disabled={!isSendableReportMessage(message)} onClick={submitMessage}>
+                    {LocalizeText('help.emergency.main.submit.button')}
+                </Button>
+            </Flex>
         </NativeTextTree>
     );
 };

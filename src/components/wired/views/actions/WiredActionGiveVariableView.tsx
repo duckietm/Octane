@@ -282,89 +282,85 @@ export const WiredActionGiveVariableView: FC = () => {
                         </div>
                     </div>
 
-                    <>
-                        <WiredVariablePicker
-                            entries={resolvedVariableEntries}
-                            recentScope="variable-effects"
-                            selectedToken={selectedVariableToken}
-                            onSelect={(entry) => setSelectedVariableToken(entry.token)}
+                    <WiredVariablePicker
+                        entries={resolvedVariableEntries}
+                        recentScope="variable-effects"
+                        selectedToken={selectedVariableToken}
+                        onSelect={(entry) => setSelectedVariableToken(entry.token)}
+                    />
+
+                    {!targetDefinitions.length && <Text small>{missingVariablesText}</Text>}
+
+                    <label className="octane-wired__give-var-checkbox">
+                        <Checkbox checked={overrideExisting} onCheckedChange={(nextChecked) => setOverrideExisting(nextChecked)} />
+                        <Text>{LocalizeText('wiredfurni.params.variables.value_settings.override_existing')}</Text>
+                    </label>
+
+                    <div className="octane-wired__divider" />
+
+                    <div className="octane-wired__give-var-section">
+                        <div className="octane-wired__give-var-section-title">{LocalizeText('wiredfurni.params.variables.value_settings.initial_value')}</div>
+                        {/* AIR GiveVariable: the initial value is a value-or-variable section (createValueOrVariableSection). */}
+                        <WiredValueOrVariableInput
+                            disabled={!selectedVariableDefinition?.hasValue}
+                            entries={referenceEntries}
+                            isVariable={fromVariable}
+                            label={LocalizeText('wiredfurni.params.variables.value_settings.initial_value')}
+                            literal={initialValueInput}
+                            primaryTarget={selectedTargetType}
+                            sameHolder={sameHolder}
+                            target={referenceTargetKey}
+                            targets={WIRED_VALUE_TARGETS.map((entry) => entry.key)}
+                            token={referenceToken}
+                            onIsVariableChange={setFromVariable}
+                            onLiteralChange={setInitialValueInput}
+                            onSameHolderChange={setSameHolder}
+                            onTargetChange={(key) => setReferenceTarget(WIRED_VALUE_TARGETS.find((entry) => entry.key === key)?.value ?? REFERENCE_GLOBAL)}
+                            onTokenChange={setReferenceToken}
+                            onValidityChange={setInitialValueValid}
                         />
+                    </div>
 
-                        {!targetDefinitions.length && <Text small>{missingVariablesText}</Text>}
+                    <div className="octane-wired__divider" />
 
-                        <label className="octane-wired__give-var-checkbox">
-                            <Checkbox checked={overrideExisting} onCheckedChange={(nextChecked) => setOverrideExisting(nextChecked)} />
-                            <Text>{LocalizeText('wiredfurni.params.variables.value_settings.override_existing')}</Text>
-                        </label>
+                    <WiredActionDelaySection value={actionDelay} onChange={setActionDelay} />
 
-                        <div className="octane-wired__divider" />
+                    {selectedTargetType !== 'context' && (
+                        <>
+                            <div className="octane-wired__divider" />
 
-                        <div className="octane-wired__give-var-section">
-                            <div className="octane-wired__give-var-section-title">
-                                {LocalizeText('wiredfurni.params.variables.value_settings.initial_value')}
-                            </div>
-                            {/* AIR GiveVariable: the initial value is a value-or-variable section (createValueOrVariableSection). */}
-                            <WiredValueOrVariableInput
-                                disabled={!selectedVariableDefinition?.hasValue}
-                                entries={referenceEntries}
-                                isVariable={fromVariable}
-                                label={LocalizeText('wiredfurni.params.variables.value_settings.initial_value')}
-                                literal={initialValueInput}
-                                primaryTarget={selectedTargetType}
-                                sameHolder={sameHolder}
-                                target={referenceTargetKey}
-                                targets={WIRED_VALUE_TARGETS.map((entry) => entry.key)}
-                                token={referenceToken}
-                                onIsVariableChange={setFromVariable}
-                                onLiteralChange={setInitialValueInput}
-                                onSameHolderChange={setSameHolder}
-                                onTargetChange={(key) => setReferenceTarget(WIRED_VALUE_TARGETS.find((entry) => entry.key === key)?.value ?? REFERENCE_GLOBAL)}
-                                onTokenChange={setReferenceToken}
-                                onValidityChange={setInitialValueValid}
-                            />
-                        </div>
-
-                        <div className="octane-wired__divider" />
-
-                        <WiredActionDelaySection value={actionDelay} onChange={setActionDelay} />
-
-                        {selectedTargetType !== 'context' && (
-                            <>
-                                <div className="octane-wired__divider" />
-
-                                <div className="octane-wired__give-var-section">
-                                    <div className="octane-wired__give-var-section-title">
-                                        {localizeWithFallback('wiredfurni.params.sources.merged.title.variables_destination', 'Destinazione variabile:')}
-                                    </div>
-                                    <div className="flex items-center gap-1">
-                                        <Button
-                                            disabled={resolvedSourceOptions.length <= 1}
-                                            variant="primary"
-                                            classNames={['octane-wired__picker-button']}
-                                            className="px-2 py-1"
-                                            onClick={() => cycleSource(-1)}
-                                        >
-                                            <FaChevronLeft />
-                                        </Button>
-                                        <div className="flex min-w-0 flex-1 items-center justify-center octane-wired__picker-label">
-                                            <Text small className="text-center">
-                                                {selectedSourceOption ? LocalizeText(selectedSourceOption.label) : '-'}
-                                            </Text>
-                                        </div>
-                                        <Button
-                                            disabled={resolvedSourceOptions.length <= 1}
-                                            variant="primary"
-                                            classNames={['octane-wired__picker-button']}
-                                            className="px-2 py-1"
-                                            onClick={() => cycleSource(1)}
-                                        >
-                                            <FaChevronRight />
-                                        </Button>
-                                    </div>
+                            <div className="octane-wired__give-var-section">
+                                <div className="octane-wired__give-var-section-title">
+                                    {localizeWithFallback('wiredfurni.params.sources.merged.title.variables_destination', 'Destinazione variabile:')}
                                 </div>
-                            </>
-                        )}
-                    </>
+                                <div className="flex items-center gap-1">
+                                    <Button
+                                        disabled={resolvedSourceOptions.length <= 1}
+                                        variant="primary"
+                                        classNames={['octane-wired__picker-button']}
+                                        className="px-2 py-1"
+                                        onClick={() => cycleSource(-1)}
+                                    >
+                                        <FaChevronLeft />
+                                    </Button>
+                                    <div className="flex min-w-0 flex-1 items-center justify-center octane-wired__picker-label">
+                                        <Text small className="text-center">
+                                            {selectedSourceOption ? LocalizeText(selectedSourceOption.label) : '-'}
+                                        </Text>
+                                    </div>
+                                    <Button
+                                        disabled={resolvedSourceOptions.length <= 1}
+                                        variant="primary"
+                                        classNames={['octane-wired__picker-button']}
+                                        className="px-2 py-1"
+                                        onClick={() => cycleSource(1)}
+                                    >
+                                        <FaChevronRight />
+                                    </Button>
+                                </div>
+                            </div>
+                        </>
+                    )}
                 </div>
             </WiredActionBaseView>
         </NativeTextTree>

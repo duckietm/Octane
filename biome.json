@@ -52,6 +52,7 @@
             },
             "complexity": {
                 "noImportantStyles": "off",
+                "noUselessFragments": "error",
                 "useOptionalChain": "error"
             },
             "style": {

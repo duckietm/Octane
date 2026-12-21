@@ -546,16 +546,14 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
                             />
                         )}
                         {reportedShown && (
-                            <>
-                                <div style={{ position: 'absolute', left: 0, top: yReported, width: 280, height: 207 }}>
-                                    <UserInfoPanel
-                                        key={bundle.reportedUserId}
-                                        settings={settings}
-                                        userId={bundle.reportedUserId}
-                                        {...panelHandlers(bundle.reportedUserId)}
-                                    />
-                                </div>
-                            </>
+                            <div style={{ position: 'absolute', left: 0, top: yReported, width: 280, height: 207 }}>
+                                <UserInfoPanel
+                                    key={bundle.reportedUserId}
+                                    settings={settings}
+                                    userId={bundle.reportedUserId}
+                                    {...panelHandlers(bundle.reportedUserId)}
+                                />
+                            </div>
                         )}
                     </div>
                     {/* right column */}

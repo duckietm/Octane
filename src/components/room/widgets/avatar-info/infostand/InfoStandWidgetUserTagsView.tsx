@@ -19,25 +19,16 @@ export const InfoStandWidgetUserTagsView: FC<InfoStandWidgetUserTagsViewProps> =
 
     return (
         <NativeTextTree>
-            <>
-                <hr className="m-0" />
-                <Flex className="flex-tags">
-                    {tags &&
-                        tags.length > 0 &&
-                        tags.map((tag, index) => (
-                            <Text
-                                component={BaseButton}
-                                type="button"
-                                key={index}
-                                className="text-tags"
-                                variant="white"
-                                onClick={(event) => processAction(tag)}
-                            >
-                                {tag}
-                            </Text>
-                        ))}
-                </Flex>
-            </>
+            <hr className="m-0" />
+            <Flex className="flex-tags">
+                {tags &&
+                    tags.length > 0 &&
+                    tags.map((tag, index) => (
+                        <Text component={BaseButton} type="button" key={index} className="text-tags" variant="white" onClick={(event) => processAction(tag)}>
+                            {tag}
+                        </Text>
+                    ))}
+            </Flex>
         </NativeTextTree>
     );
 };
