@@ -1,5 +1,5 @@
 import { FlatCreatedEvent, RoomSettingsDataEvent, ShowEnforceRoomCategoryDialogEvent, UpdateRoomCategoryAndTradeSettingsComposer } from '@octane/renderer';
-import { FC, useMemo, useRef, useState } from 'react';
+import { type FC, useMemo, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../../api';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
@@ -22,7 +22,7 @@ const TRADE_OPTIONS = [
  * The server found no usable category for the room just created or saved (official EnforceCategoryCtrl):
  * the owner picks one, with a trade mode, before going on.
  */
-export const NavigatorEnforceCategoryView: FC<{}> = () => {
+export const NavigatorEnforceCategoryView: FC = () => {
     const [roomId, setRoomId] = useState(0);
     const [categoryId, setCategoryId] = useState(-1);
     const [tradeMode, setTradeMode] = useState(0);

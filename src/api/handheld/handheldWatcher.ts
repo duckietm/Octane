@@ -1,6 +1,6 @@
 import { useHandheldStore } from '../../state/handheldStore';
 import { GetConfigurationValue } from '../octane/GetConfigurationValue';
-import { HandheldForce, HandheldLayout, isMobileUserAgent, parseHandheldForce, resolveHandheldLayout, resolveKeyboardInset } from './handheldLayout';
+import { type HandheldForce, type HandheldLayout, isMobileUserAgent, parseHandheldForce, resolveHandheldLayout, resolveKeyboardInset } from './handheldLayout';
 
 /** `?handheld=on|off|auto` sets (or clears) a choice that this browser then remembers. */
 export const HANDHELD_QUERY_PARAM = 'handheld';

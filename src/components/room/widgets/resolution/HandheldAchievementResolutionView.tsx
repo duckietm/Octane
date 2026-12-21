@@ -1,5 +1,5 @@
-import { AchievementResolutionData } from '@octane/renderer';
-import { FC } from 'react';
+import type { AchievementResolutionData } from '@octane/renderer';
+import type { FC } from 'react';
 import { LocalizeBadgeDescription, LocalizeBadgeName, localizeWithFallback } from '../../../../api';
 import { LayoutBadgeImageView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';

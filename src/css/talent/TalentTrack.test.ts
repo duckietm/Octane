@@ -1,8 +1,7 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { readStylesheet } from '../../test-utils/readStylesheet';
 
-const css = readFileSync(join(process.cwd(), 'src/css/talent/TalentTrack.css'), 'utf8');
+const css = readStylesheet('src/css/talent/TalentTrack.css');
 
 describe('talent track window (reward track look)', () => {
     it('fixes the frame at 800x580 with a 794x541 content that never scrolls, the stage at (9, 8)', () => {

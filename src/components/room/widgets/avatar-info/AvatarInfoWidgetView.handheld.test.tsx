@@ -8,7 +8,7 @@ import {
     AvatarInfoPet,
     AvatarInfoRentableBot,
     AvatarInfoUser,
-    IAvatarInfo,
+    type IAvatarInfo,
     RoomWidgetUpdateRentableBotTextSkillEvent,
     RoomWidgetUpdateRoomObjectEvent
 } from '../../../../api';

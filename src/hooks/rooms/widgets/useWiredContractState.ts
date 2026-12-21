@@ -1,7 +1,7 @@
 // Official contract editor state (AIR WiredContractController).
 import {
     GetWiredContractContentsComposer,
-    IWiredContractContents,
+    type IWiredContractContents,
     RoomEngineEvent,
     RoomId,
     RoomSessionEvent,

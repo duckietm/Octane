@@ -1,5 +1,5 @@
 import { GetTickerTime, HabboClubLevelEnum } from '@octane/renderer';
-import { IPurse } from './IPurse';
+import type { IPurse } from './IPurse';
 
 export class Purse implements IPurse {
     private _credits: number = 0;

@@ -1,4 +1,4 @@
-import { FriendRequestData } from '@octane/renderer';
+import type { FriendRequestData } from '@octane/renderer';
 
 export class MessengerRequest {
     private _id: number;

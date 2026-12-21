@@ -1,13 +1,13 @@
 import { Autocomplete } from '@base-ui/react/autocomplete';
 import { Dialog } from '@base-ui/react/dialog';
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { CopyToClipboard, localizeWithFallback } from '../../../api';
 import { Button, Flex, LayoutFurniIconImageView, LayoutFurniImageView, Text } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../common/Tooltip';
-import { FurniDetail } from '../../../hooks/furni-editor';
+import type { FurniDetail } from '../../../hooks/furni-editor';
 import { FIELD_LABELS, FIELD_TIPS } from './FurniEditorEditForm';
 
 /** The furni editor's small parts: the interaction type picker, the furni preview, the confirm window, sections, tips and copyable values. */

@@ -1,4 +1,4 @@
-import { IHousekeepingList } from './IHousekeepingTypes';
+import type { IHousekeepingList } from './IHousekeepingTypes';
 
 export const HOUSEKEEPING_PERMISSIONS_LIST = 'hotel.permissions';
 

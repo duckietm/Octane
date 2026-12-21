@@ -1,5 +1,5 @@
-import { GetGuestRoomMessageComposer, GetRoomEngine, OctaneRectangle, OctaneRenderTexture, ThumbnailStatusMessageEvent } from '@octane/renderer';
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { GetGuestRoomMessageComposer, GetRoomEngine, type OctaneRectangle, type OctaneRenderTexture, ThumbnailStatusMessageEvent } from '@octane/renderer';
+import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 import { CaptureCameraRenderMessage, GetCameraRenderMode, LocalizeText, RefreshRoomThumbnail, SendMessageComposer } from '../../../../api';
 import { LayoutMiniCameraView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -8,7 +8,7 @@ import { useMessageEvent, useNotificationActions, useRoom, useUiEvent } from '..
 
 const THUMBNAIL_UPLOAD_TIMEOUT_MS = 10_000;
 
-export const RoomThumbnailWidgetView: FC<{}> = (props) => {
+export const RoomThumbnailWidgetView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [isSaving, setIsSaving] = useState(false);
     const uploadTimeoutRef = useRef<ReturnType<typeof setTimeout>>(null);

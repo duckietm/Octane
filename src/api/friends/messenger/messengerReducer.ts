@@ -1,5 +1,5 @@
-import { MessengerConversation, MessengerHistoryState } from './MessengerConversation';
-import { MessengerMessage } from './MessengerMessage';
+import type { MessengerConversation, MessengerHistoryState } from './MessengerConversation';
+import type { MessengerMessage } from './MessengerMessage';
 
 export interface MessengerState {
     selectedConversationId: number;

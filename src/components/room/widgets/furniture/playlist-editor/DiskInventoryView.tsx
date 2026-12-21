@@ -1,10 +1,12 @@
-import { CreateLinkEvent, GetSoundManager, IAdvancedMap, MusicPriorities } from '@octane/renderer';
-import { FC, MouseEvent, useCallback, useEffect, useState } from 'react';
+import { CreateLinkEvent, GetSoundManager, type IAdvancedMap, MusicPriorities } from '@octane/renderer';
+import { type FC, type MouseEvent, useCallback, useEffect, useState } from 'react';
 import { CatalogPageName, GetConfigurationValue, GetDiskColor, LocalizeText, localizeWithFallback } from '../../../../../api';
 import { AutoGrid, Button, Flex, LayoutGridItem, Text } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';
+import { prefetchOnIntent } from '../../../../../common/lazyPanel';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../../hooks/handheld/useHandheldLayout';
+import { prefetchTraxEditor } from '../../../../trax-editor/traxEditorPanelLoader';
 import { HandheldDiskInventoryView } from '../handheld/HandheldPlaylistEditorView';
 
 export interface DiskInventoryViewProps {
@@ -129,7 +131,11 @@ export const DiskInventoryView: FC<DiskInventoryViewProps> = (props) => {
                     <BaseButton className="btn btn-primary btn-sm" onClick={() => openCatalogPage()}>
                         {LocalizeText('playlist.editor.button.open.catalogue')}
                     </BaseButton>
-                    <BaseButton className="mt-1 btn btn-primary btn-sm" onClick={() => CreateLinkEvent('trax-editor/show')}>
+                    <BaseButton
+                        className="mt-1 btn btn-primary btn-sm"
+                        onClick={() => CreateLinkEvent('trax-editor/show')}
+                        {...prefetchOnIntent(prefetchTraxEditor)}
+                    >
                         {localizeWithFallback('trax.editor.open', 'Compose your own music')}
                     </BaseButton>
                 </div>

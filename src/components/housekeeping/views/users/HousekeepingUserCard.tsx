@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import {
     FaBan,
     FaCalendarAlt,
@@ -14,7 +14,7 @@ import {
     FaUsers,
     FaVolumeMute
 } from 'react-icons/fa';
-import { FriendlyTime, formatHousekeepingDate, IHousekeepingUser, LocalizeText } from '../../../../api';
+import { FriendlyTime, formatHousekeepingDate, type IHousekeepingUser, LocalizeText } from '../../../../api';
 import { LayoutAvatarImageView, LayoutBadgeImageView, LayoutCurrencyIcon } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

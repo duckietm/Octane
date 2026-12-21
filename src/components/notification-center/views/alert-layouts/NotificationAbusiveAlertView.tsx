@@ -1,6 +1,6 @@
-import { FC } from 'react';
-import { LocalizeText, localizeWithFallback, NotificationAlertItem } from '../../../../api';
-import { Button, LayoutNotificationAlertView, LayoutNotificationAlertViewProps } from '../../../../common';
+import type { FC } from 'react';
+import { LocalizeText, localizeWithFallback, type NotificationAlertItem } from '../../../../api';
+import { Button, LayoutNotificationAlertView, type LayoutNotificationAlertViewProps } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 interface NotificationAbusiveAlertViewProps extends LayoutNotificationAlertViewProps {

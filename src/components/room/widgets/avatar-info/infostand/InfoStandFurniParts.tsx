@@ -1,4 +1,4 @@
-import { FC, ReactNode, useEffect, useState } from 'react';
+import { type FC, type ReactNode, useEffect, useState } from 'react';
 import { CopyToClipboard, LocalizeText, localizeWithFallback } from '../../../../../api';
 import { PIXEL_ART_RENDERING, Text } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';

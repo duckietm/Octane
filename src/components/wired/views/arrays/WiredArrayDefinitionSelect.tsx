@@ -1,5 +1,5 @@
-import { FC, useMemo } from 'react';
-import { IWiredArrayEditorDefinition, localizeWithFallback, wiredArrayDefinitionsOfType } from '../../../../api';
+import { type FC, useMemo } from 'react';
+import { type IWiredArrayEditorDefinition, localizeWithFallback, wiredArrayDefinitionsOfType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../../common/Radio';

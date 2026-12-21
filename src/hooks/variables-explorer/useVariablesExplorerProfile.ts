@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { explorerErrorMessage, VariablesWebApiClient, WebApiProfile } from '../../api';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
+import { explorerErrorMessage, type VariablesWebApiClient, type WebApiProfile } from '../../api';
 import type { ExplorerHolderTarget } from '../../components/variables-explorer/VariablesExplorer.helpers';
 
 const fetchProfile = (client: VariablesWebApiClient, target: ExplorerHolderTarget): Promise<WebApiProfile> => {
@@ -33,10 +33,12 @@ export const useVariablesExplorerProfile = (client: VariablesWebApiClient, targe
         }
     };
 
-    useEffect(() => {
+    const onTargetChange = useEffectEvent(() => {
         setProfile(null);
         void reload();
-    }, [client, target]);
+    });
+
+    useEffect(() => onTargetChange(), [client, target]);
 
     /** Runs a write; a returned profile replaces the shown one, otherwise the profile is read again. */
     const write = async (action: () => Promise<WebApiProfile | unknown>): Promise<boolean> => {

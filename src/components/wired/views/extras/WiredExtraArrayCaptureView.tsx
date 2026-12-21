@@ -1,7 +1,7 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import {
     findWiredArrayDefinition,
-    IWiredArrayCapturePayload,
+    type IWiredArrayCapturePayload,
     localizeWithFallback,
     parseWiredArrayCapturePayload,
     serializeWiredArrayCapturePayload,
@@ -38,7 +38,7 @@ const DIRECTION_OPTIONS: Array<{ fallback: string; value: number }> = [
     { fallback: 'a random match', value: WIRED_ARRAY_CAPTURE_DIRECTION_RANDOM }
 ];
 
-export const WiredExtraArrayCaptureView: FC<{}> = () => {
+export const WiredExtraArrayCaptureView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

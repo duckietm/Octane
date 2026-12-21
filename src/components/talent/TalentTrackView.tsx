@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import {
     GetConfigurationValue,
     getAchievementBaseCode,
@@ -8,9 +8,9 @@ import {
     getTalentProductImageUrl,
     getTalentTrackProgress,
     hasTaskProgressDisplay,
-    ITalentLevel,
-    ITalentTask,
-    ITalentTrack,
+    type ITalentLevel,
+    type ITalentTask,
+    type ITalentTrack,
     LocalizeBadgeDescription,
     LocalizeBadgeName,
     localizeWithFallback,

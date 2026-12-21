@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import frankImage from '@/assets/images/notifications/frank.gif';
 import { LocalizeText, PlaySound, SoundNames } from '../../../api';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
@@ -12,7 +12,7 @@ const HOLD_MAX_MS = 15000;
 
 type ToastPhase = 'enter' | 'open' | 'closing';
 
-export const HotelAlertToastView: FC<{}> = () => {
+export const HotelAlertToastView: FC = () => {
     const toast = useHotelAlertToastStore((state) => (state.toasts.length ? state.toasts[0] : null));
     const dismissToast = useHotelAlertToastStore((state) => state.dismissToast);
     const [phase, setPhase] = useState<ToastPhase>('enter');

@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { clampSandboxEffectId, USER_EFFECT_SANDBOX_MAX } from '../../../../api/wired/WiredUserEffect';
 import { Text } from '../../../../common';

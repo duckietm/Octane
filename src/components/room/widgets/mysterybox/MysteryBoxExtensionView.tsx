@@ -1,5 +1,5 @@
 import { MysteryBoxKeysUpdateEvent } from '@octane/renderer';
-import { CSSProperties, FC, useState } from 'react';
+import { type CSSProperties, type FC, useState } from 'react';
 import { ColorUtils, GetOptionalConfigurationValue, LocalizeText, OpenUrl } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -34,7 +34,7 @@ const tintOf = (colour: string): CSSProperties => ({ '--octane-mysterybox-tint':
  * a tinted base under its overlay, with the link to the explanation below. Minimised it keeps a small box and key
  * in its title bar, and it remembers that state.
  */
-export const MysteryBoxExtensionView: FC<{}> = () => {
+export const MysteryBoxExtensionView: FC = () => {
     const [minimised, setMinimised] = useState<boolean>(readMinimised);
     const [keyColor, setKeyColor] = useState<string>('');
     const [boxColor, setBoxColor] = useState<string>('');

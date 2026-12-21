@@ -1,6 +1,6 @@
 import { GetRoomEngine, RoomEngineTriggerWidgetEvent, RoomObjectCategory, RoomObjectVariable } from '@octane/renderer';
 import { useState } from 'react';
-import { getCameraPhotoCreatorId, IPhotoData } from '../../../../api';
+import { getCameraPhotoCreatorId, type IPhotoData } from '../../../../api';
 import { useOctaneEvent } from '../../../events';
 import { useFurniRemovedEvent } from '../../engine';
 import { useRoom } from '../../useRoom';

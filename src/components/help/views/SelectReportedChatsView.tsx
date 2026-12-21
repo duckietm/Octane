@@ -1,6 +1,6 @@
 import { RoomObjectType } from '@octane/renderer';
-import { FC, useMemo, useState } from 'react';
-import { ChatEntryPlainText, ChatEntryType, IChatEntry, LocalizeText, localizeWithFallback, ReportState, ReportType } from '../../../api';
+import { type FC, useMemo, useState } from 'react';
+import { ChatEntryPlainText, ChatEntryType, type IChatEntry, LocalizeText, localizeWithFallback, ReportState, ReportType } from '../../../api';
 import { AutoGrid, Button, Column, Flex, LayoutAvatarImageView, LayoutGridItem, Text } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
@@ -8,7 +8,7 @@ import { useChatHistory, useFriendsState, useHelp, useMessenger } from '../../..
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldSelectReportedChatsView } from './HandheldHelpReportSteps';
 
-export const SelectReportedChatsView: FC<{}> = (props) => {
+export const SelectReportedChatsView: FC = () => {
     const [selectedChats, setSelectedChats] = useState<IChatEntry[]>([]);
     const { activeReport = null, setActiveReport = null } = useHelp('activeReport', 'setActiveReport');
     const { chatHistory = [], messengerHistory = [] } = useChatHistory('chatHistory', 'messengerHistory');

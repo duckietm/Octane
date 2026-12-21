@@ -1,5 +1,5 @@
 import { CreateLinkEvent, DisconnectMessageComposer, GetCommunication, LegacyExternalInterface } from '@octane/renderer';
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     ClearRememberLogin,
     clearAccessToken,
@@ -30,7 +30,7 @@ import { useEarningsIndicatorStore } from '../../state/earningsIndicatorStore';
 import { ClubExtendView } from './views/ClubExtendView';
 import { ClubPromoView, isClubPromoVisible } from './views/ClubPromoView';
 import { CurrencyView } from './views/CurrencyView';
-import { HandheldPurseBalance, HandheldPurseView } from './views/HandheldPurseView';
+import { type HandheldPurseBalance, HandheldPurseView } from './views/HandheldPurseView';
 import { SeasonalView } from './views/SeasonalView';
 import { useVipQuestsPromo, VipQuestsPromoView } from './views/VipQuestsPromoView';
 
@@ -64,7 +64,7 @@ const useHelpLabelWidth = (text: string): number | null => {
 /** The label's x inside the button's padding box: floor(50 / 2) - floor(width / 2), less the 3 px skin border outside it. */
 const helpLabelLeft = (fieldWidth: number | null): number => 22 - Math.floor((fieldWidth ?? 0) / 2);
 
-export const PurseView: FC<{}> = (props) => {
+export const PurseView: FC = () => {
     const { purse = null, hcDisabled = false } = usePurse('purse', 'hcDisabled');
     const [settingsMenuOpen, setSettingsMenuOpen] = useState(false);
     const vipQuestsPromo = useVipQuestsPromo();

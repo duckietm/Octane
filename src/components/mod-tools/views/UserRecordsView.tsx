@@ -1,5 +1,5 @@
-import { GetModeratorUserRecordsMessageComposer, ModeratorUserRecordData, ModeratorUserRecordsEvent } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { GetModeratorUserRecordsMessageComposer, type ModeratorUserRecordData, ModeratorUserRecordsEvent } from '@octane/renderer';
+import { type FC, useEffect, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../../api';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useMessageEvent } from '../../../hooks';

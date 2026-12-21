@@ -1,13 +1,13 @@
 import {
     AchievementEvent,
     AchievementResolutionCompletedMessageEvent,
-    AchievementResolutionData,
+    type AchievementResolutionData,
     AchievementResolutionProgressMessageEvent,
     AchievementResolutionsMessageEvent,
     GetResolutionAchievementsMessageComposer,
     ResetResolutionAchievementMessageComposer
 } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { FriendlyTime, LocalizeBadgeDescription, LocalizeBadgeName, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { Button, LayoutBadgeImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';

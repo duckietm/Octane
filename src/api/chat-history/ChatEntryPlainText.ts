@@ -1,5 +1,5 @@
 import { ChatEntryType } from './ChatEntryType';
-import { IChatEntry } from './IChatEntry';
+import type { IChatEntry } from './IChatEntry';
 
 /**
  * What a chat entry said, as plain text. Room chat is stored as the bubble's HTML - entities for every accented

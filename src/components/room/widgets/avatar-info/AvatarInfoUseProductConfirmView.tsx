@@ -1,21 +1,21 @@
 import {
     GetRoomEngine,
-    IFurnitureData,
-    IPetCustomPart,
-    IRoomUserData,
+    type IFurnitureData,
+    type IPetCustomPart,
+    type IRoomUserData,
     PetCustomPart,
     PetFigureData,
     RoomObjectCategory,
     RoomObjectVariable
 } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
-import { FurniCategory, GetUseProductFurniData, LocalizeText, UseProductItem } from '../../../../api';
+import { type FC, useEffect, useMemo, useState } from 'react';
+import { FurniCategory, GetUseProductFurniData, LocalizeText, type UseProductItem } from '../../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { Button, LayoutPetImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useRoom } from '../../../../hooks';
-import { useProductRequestId } from '../../../../hooks/rooms/widgets/avatarInfo.products';
+import { productRequestId } from '../../../../hooks/rooms/widgets/avatarInfo.products';
 
 interface AvatarInfoUseProductConfirmViewProps {
     item: UseProductItem;
@@ -44,9 +44,9 @@ export const AvatarInfoUseProductConfirmView: FC<AvatarInfoUseProductConfirmView
         GetRoomEngine().selectRoomObject(roomSession.roomId, petData.roomIndex, RoomObjectCategory.UNIT);
     };
 
-    const useProduct = () => {
+    const confirmUse = () => {
         // A product used from the inventory is named by its inventory item id.
-        roomSession.usePetProduct(useProductRequestId(item), petData.webID);
+        roomSession.applyPetProduct(productRequestId(item), petData.webID);
 
         onClose();
     };
@@ -56,7 +56,7 @@ export const AvatarInfoUseProductConfirmView: FC<AvatarInfoUseProductConfirmView
 
         const petFigureData = new PetFigureData(petData.figure);
         const customParts = furniData.customParams.split(' ');
-        const petIndex = parseInt(customParts[0]);
+        const petIndex = parseInt(customParts[0], 10);
 
         switch (furniData.specialType) {
             case FurniCategory.PET_SHAMPOO: {
@@ -69,7 +69,7 @@ export const AvatarInfoUseProductConfirmView: FC<AvatarInfoUseProductConfirmView
 
                 for (const result of possiblePalettes) {
                     if (result.breed === currentPalette.breed) {
-                        paletteId = parseInt(result.id);
+                        paletteId = parseInt(result.id, 10);
 
                         break;
                     }
@@ -92,9 +92,9 @@ export const AvatarInfoUseProductConfirmView: FC<AvatarInfoUseProductConfirmView
 
                 const newCustomParts: IPetCustomPart[] = [];
 
-                const _local_6 = customParts[1].split(',').map((piece) => parseInt(piece));
-                const _local_7 = customParts[2].split(',').map((piece) => parseInt(piece));
-                const _local_8 = customParts[3].split(',').map((piece) => parseInt(piece));
+                const _local_6 = customParts[1].split(',').map((piece) => parseInt(piece, 10));
+                const _local_7 = customParts[2].split(',').map((piece) => parseInt(piece, 10));
+                const _local_8 = customParts[3].split(',').map((piece) => parseInt(piece, 10));
 
                 let _local_10 = 0;
 
@@ -128,8 +128,8 @@ export const AvatarInfoUseProductConfirmView: FC<AvatarInfoUseProductConfirmView
 
                 const newCustomParts: IPetCustomPart[] = [];
 
-                const _local_6 = customParts[1].split(',').map((piece) => parseInt(piece));
-                const _local_8 = customParts[2].split(',').map((piece) => parseInt(piece));
+                const _local_6 = customParts[1].split(',').map((piece) => parseInt(piece, 10));
+                const _local_8 = customParts[2].split(',').map((piece) => parseInt(piece, 10));
 
                 let _local_10 = 0;
 
@@ -163,9 +163,9 @@ export const AvatarInfoUseProductConfirmView: FC<AvatarInfoUseProductConfirmView
 
                 const newCustomParts: IPetCustomPart[] = [];
 
-                const _local_6 = customParts[1].split(',').map((piece) => parseInt(piece));
-                const _local_7 = customParts[2].split(',').map((piece) => parseInt(piece));
-                const _local_8 = customParts[3].split(',').map((piece) => parseInt(piece));
+                const _local_6 = customParts[1].split(',').map((piece) => parseInt(piece, 10));
+                const _local_7 = customParts[2].split(',').map((piece) => parseInt(piece, 10));
+                const _local_8 = customParts[3].split(',').map((piece) => parseInt(piece, 10));
 
                 let _local_10 = 0;
 
@@ -328,7 +328,7 @@ export const AvatarInfoUseProductConfirmView: FC<AvatarInfoUseProductConfirmView
                             <Button variant="secondary" onClick={onClose}>
                                 {LocalizeText('useproduct.widget.cancel')}
                             </Button>
-                            <Button variant="success" onClick={useProduct}>
+                            <Button variant="success" onClick={confirmUse}>
                                 {LocalizeText(plantCopy.save)}
                             </Button>
                         </div>
@@ -371,7 +371,7 @@ export const AvatarInfoUseProductConfirmView: FC<AvatarInfoUseProductConfirmView
                     <BaseButton className="octane-plant-seed-confirm__cancel" onClick={onClose}>
                         {LocalizeText('useproduct.widget.cancel')}
                     </BaseButton>
-                    <Button className="octane-plant-seed-confirm__save" variant="success" onClick={useProduct}>
+                    <Button className="octane-plant-seed-confirm__save" variant="success" onClick={confirmUse}>
                         {LocalizeText('useproduct.widget.use')}
                     </Button>
                 </OctaneCardContentView>

@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -7,7 +7,7 @@ import { useWired } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
 import { WiredTriggerBaseView } from './WiredTriggerBaseView';
 
-export const WiredTriggerAvatarLeaveRoomView: FC<{}> = (props) => {
+export const WiredTriggerAvatarLeaveRoomView: FC = () => {
     const [username, setUsername] = useState('');
     const [avatarMode, setAvatarMode] = useState(0);
     const { trigger = null, setStringParam = null } = useWired('trigger', 'setStringParam');

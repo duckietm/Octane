@@ -32,6 +32,7 @@ describe('catalog navigation item accessibility', () => {
                 node={node}
                 runtime={{
                     activateNode,
+                    activeNodes: [],
                     adminMode: false,
                     createSubpage: vi.fn(),
                     deletePage: vi.fn(),
@@ -50,7 +51,7 @@ describe('catalog navigation item accessibility', () => {
     });
 
     it('shows the page name as AIR does, without the staff page-id suffix, which moves to the tooltip', () => {
-        const runtime = { activateNode, adminMode: false, createSubpage: vi.fn(), deletePage: vi.fn(), reorderPage: vi.fn() };
+        const runtime = { activateNode, activeNodes: [], adminMode: false, createSubpage: vi.fn(), deletePage: vi.fn(), reorderPage: vi.fn() };
         const { container } = render(<CatalogNavigationItemView node={makeNode({ localization: 'Wisselkoers (3)', isOpen: true })} runtime={runtime} />);
         const label = container.querySelector('.octane-catalog-navigation-label');
 

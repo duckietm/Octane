@@ -1,10 +1,10 @@
-import { ComponentProps, CSSProperties, FC, ReactNode } from 'react';
+import type { ComponentProps, CSSProperties, FC, ReactNode } from 'react';
 import { Slider } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';
 import { Checkbox } from '../../../../../common/Checkbox';
 import { DraggableWindow } from '../../../../../common/draggable-window';
 import { HandheldInfoDrawer } from '../../../../../common/handheld/HandheldInfoDrawer';
-import { HandheldSheetFrame, HandheldSheetTab } from '../../../../../common/handheld/HandheldSheetFrame';
+import { HandheldSheetFrame, type HandheldSheetTab } from '../../../../../common/handheld/HandheldSheetFrame';
 
 /*
  * The shared parts of the phone furniture widgets (HandheldFurniWidgets.css):

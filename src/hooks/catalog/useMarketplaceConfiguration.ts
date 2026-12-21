@@ -1,5 +1,5 @@
-import { GetMarketplaceConfigurationMessageComposer, MarketplaceConfigurationEvent, MarketplaceConfigurationMessageParser } from '@octane/renderer';
-import { UseQueryResult } from '@tanstack/react-query';
+import { GetMarketplaceConfigurationMessageComposer, MarketplaceConfigurationEvent, type MarketplaceConfigurationMessageParser } from '@octane/renderer';
+import type { UseQueryResult } from '@tanstack/react-query';
 import { useOctaneQuery } from '../../api/octane-query';
 
 /**

@@ -1,6 +1,6 @@
-import { Dispatch, FC, SetStateAction, useEffect, useState } from 'react';
+import { type Dispatch, type FC, type SetStateAction, useEffect, useState } from 'react';
 import { FaSearch } from 'react-icons/fa';
-import { GroupItem, LocalizeText } from '../../../../api';
+import { type GroupItem, LocalizeText } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { OctaneButton, OctaneInput } from '../../../../layout';
 

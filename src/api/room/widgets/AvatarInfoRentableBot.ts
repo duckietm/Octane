@@ -1,4 +1,4 @@
-import { IAvatarInfo } from './IAvatarInfo';
+import type { IAvatarInfo } from './IAvatarInfo';
 
 export interface IRentableBotSkillCommand {
     id: number;

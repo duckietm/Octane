@@ -1,6 +1,6 @@
-import { FC, useEffect, useRef } from 'react';
+import { type FC, useEffect, useRef } from 'react';
 import { GetProductIconUrl, ProductTypeEnum } from '../../../../../api';
-import { AutoGrid, AutoGridProps, LayoutGridItem } from '../../../../../common';
+import { AutoGrid, type AutoGridProps, LayoutGridItem } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useCatalogData } from '../../../../../hooks';
 

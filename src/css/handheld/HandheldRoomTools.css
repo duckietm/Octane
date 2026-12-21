@@ -16,7 +16,7 @@
 }
 
 /* On its side the board keeps a readable width in the middle. */
-:root[data-handheld='landscape'] .octane-handheld-leaderboard__scroll {
+:root[data-handheld="landscape"] .octane-handheld-leaderboard__scroll {
     padding-right: max(var(--hh-space-3), calc((100% - 640px) / 2));
     padding-left: max(var(--hh-space-3), calc((100% - 640px) / 2));
 }
@@ -116,17 +116,17 @@
     font-weight: 700;
 }
 
-:root[data-handheld] .octane-handheld-leaderboard__row[data-rank='1'] .octane-handheld-leaderboard__rank {
+:root[data-handheld] .octane-handheld-leaderboard__row[data-rank="1"] .octane-handheld-leaderboard__rank {
     background: var(--hh-air-count-yellow);
     color: var(--hh-air-text);
 }
 
-:root[data-handheld] .octane-handheld-leaderboard__row[data-rank='2'] .octane-handheld-leaderboard__rank {
+:root[data-handheld] .octane-handheld-leaderboard__row[data-rank="2"] .octane-handheld-leaderboard__rank {
     background: var(--hh-air-box);
     color: var(--hh-air-text);
 }
 
-:root[data-handheld] .octane-handheld-leaderboard__row[data-rank='3'] .octane-handheld-leaderboard__rank {
+:root[data-handheld] .octane-handheld-leaderboard__row[data-rank="3"] .octane-handheld-leaderboard__rank {
     background: var(--hh-air-track-tip);
     color: var(--hh-air-text);
 }
@@ -450,7 +450,7 @@
 }
 
 /* On its side the rows keep a readable width in the middle. */
-:root[data-handheld='landscape'] :is(.octane-handheld-chooser__bar, .octane-handheld-chooser__all, .octane-handheld-chooser__list) {
+:root[data-handheld="landscape"] :is(.octane-handheld-chooser__bar, .octane-handheld-chooser__all, .octane-handheld-chooser__list) {
     padding-right: max(var(--hh-space-3), calc((100% - 640px) / 2));
     padding-left: max(var(--hh-space-3), calc((100% - 640px) / 2));
 }
@@ -492,7 +492,7 @@
     gap: var(--hh-space-2);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-wired-label__swatches {
+:root[data-handheld="landscape"] .octane-handheld-wired-label__swatches {
     grid-template-columns: repeat(8, minmax(var(--hh-touch), 1fr));
 }
 

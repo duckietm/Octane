@@ -1,8 +1,7 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { readStylesheet } from '../../test-utils/readStylesheet';
 
-const css = readFileSync(join(process.cwd(), 'src/css/handheld/HandheldCatalog.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const css = readStylesheet('src/css/handheld/HandheldCatalog.css').replace(/\/\*[\s\S]*?\*\//g, '');
 
 /** The declarations of the rule with exactly this selector list. */
 const ruleOf = (selector: string): string => {

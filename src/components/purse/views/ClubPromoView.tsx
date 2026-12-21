@@ -1,6 +1,6 @@
 import { HabboClubExtendConfirmMessageComposer } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
-import { GetRenamedConfigurationValue, IPurse, localizeWithFallback, SendMessageComposer } from '../../../api';
+import { type FC, useEffect, useState } from 'react';
+import { GetRenamedConfigurationValue, type IPurse, localizeWithFallback, SendMessageComposer } from '../../../api';
 import extendHilite from '../../../assets/images/purse/air/extend_hilite.png';
 import hcIcon from '../../../assets/images/purse-swf/icons/1801_hc_icon_png$2f8b554609e9c5cbbdc46bcbe5764be5-210881771.png';
 import { BaseButton } from '../../../common/BaseButton';

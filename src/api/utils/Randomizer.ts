@@ -13,7 +13,7 @@ export class Randomizer {
         const taken = new Array(len);
 
         while (count--) {
-            var x = this.getRandomNumber(len);
+            const x = this.getRandomNumber(len);
             result[count] = elements[x in taken ? taken[x] : x];
             taken[x] = --len in taken ? taken[len] : len;
         }

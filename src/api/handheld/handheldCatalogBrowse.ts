@@ -1,4 +1,4 @@
-import { ICatalogNode } from '../catalog/ICatalogNode';
+import type { ICatalogNode } from '../catalog/ICatalogNode';
 
 /**
  * The phone catalogue: the top pages are the tabs, under them a list of pages (one level of the page tree) and the

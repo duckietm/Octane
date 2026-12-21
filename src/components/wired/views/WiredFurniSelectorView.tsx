@@ -1,10 +1,10 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { LocalizeText } from '../../../api';
 import { Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../hooks';
 
-export const WiredFurniSelectorView: FC<{}> = () => {
+export const WiredFurniSelectorView: FC = () => {
     const { trigger = null, furniIds = [] } = useWired('trigger', 'furniIds');
 
     const count = furniIds?.length ?? 0;

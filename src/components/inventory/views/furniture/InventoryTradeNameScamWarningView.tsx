@@ -1,6 +1,6 @@
-import { IRoomUserData, RoomObjectType } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
-import { findLookalikeNames, GetUserProfile, localizeWithFallback, MessengerFriend } from '../../../../api';
+import { type IRoomUserData, RoomObjectType } from '@octane/renderer';
+import { type FC, useEffect, useState } from 'react';
+import { findLookalikeNames, GetUserProfile, localizeWithFallback, type MessengerFriend } from '../../../../api';
 import { LayoutAvatarImageView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useFriendsState, useInventoryTrade, useRoomUserListSnapshot } from '../../../../hooks';
@@ -40,7 +40,7 @@ const findNameScamWarning = (
 };
 
 /** Warns when the trade partner's name could pass for someone in the room or a friend ("B0b" for "Bob"). */
-export const InventoryTradeNameScamWarningView: FC<{}> = () => {
+export const InventoryTradeNameScamWarningView: FC = () => {
     const [warning, setWarning] = useState<NameScamWarning>(null);
     const [lockSeconds, setLockSeconds] = useState(0);
     const { isTrading = false, otherUser = null } = useInventoryTrade('isTrading', 'otherUser');

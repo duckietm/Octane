@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { GetConfigurationValue, LocalizeText } from '../../../../../api';
 import { LayoutBadgeImageView, Popover, PopoverContent } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';
@@ -18,9 +18,11 @@ const BadgeMiniPicker: FC<{
     const { badgeCodes = [], requestBadges = null } = useInventoryBadges('badgeCodes', 'requestBadges');
     const [search, setSearch] = useState('');
 
-    useEffect(() => {
+    const onMount = useEffectEvent(() => {
         if (badgeCodes.length === 0) requestBadges();
-    }, []);
+    });
+
+    useEffect(() => onMount(), []);
 
     const activeSet = new Set(activeBadgeCodes.filter(Boolean));
     const availableBadges = badgeCodes.filter((code) => !activeSet.has(code));

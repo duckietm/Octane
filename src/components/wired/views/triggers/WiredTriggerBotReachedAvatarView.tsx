@@ -1,10 +1,10 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
-import { WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
+import { type WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredTriggerBaseView } from './WiredTriggerBaseView';
 
 const BOT_SOURCE_OPTIONS: WiredSourceOption[] = [
@@ -14,7 +14,7 @@ const BOT_SOURCE_OPTIONS: WiredSourceOption[] = [
 
 const normalizeBotSource = (value: number) => (BOT_SOURCE_OPTIONS.some((option) => option.value === value) ? value : 100);
 
-export const WiredTriggerBotReachedAvatarView: FC<{}> = (props) => {
+export const WiredTriggerBotReachedAvatarView: FC = () => {
     const [botName, setBotName] = useState('');
     const [botSource, setBotSource] = useState(100);
     const {

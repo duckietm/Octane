@@ -1,6 +1,6 @@
-import { AvatarScaleType, AvatarSetType, GetAvatarRenderManager, IAvatarImageListener } from '@octane/renderer';
-import { CSSProperties, FC, useEffect, useMemo, useRef, useState } from 'react';
-import { Base, BaseProps } from '../Base';
+import { AvatarScaleType, AvatarSetType, GetAvatarRenderManager, type IAvatarImageListener } from '@octane/renderer';
+import { type CSSProperties, type FC, useEffect, useMemo, useRef, useState } from 'react';
+import { Base, type BaseProps } from '../Base';
 import { cropAirMeMenuFaceImageUrl, cropOpaqueBoundsImageUrl, cropTransparentImageUrl, dataUrlToBlob } from './avatarImageCrop';
 import { PIXEL_ART_RENDERING } from './PixelArtRendering';
 

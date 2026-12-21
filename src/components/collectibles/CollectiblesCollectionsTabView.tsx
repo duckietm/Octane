@@ -1,5 +1,5 @@
-import { CollectibleCollectionData, CollectibleProductData } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
+import type { CollectibleCollectionData, CollectibleProductData } from '@octane/renderer';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { FriendlyTime, LocalizeText, localizeWithFallback, SanitizeHtml } from '../../api';
 import checkmarkIcon from '../../assets/images/collectibles/icon_checkmark_small.png';
 import { Select } from '../../common';

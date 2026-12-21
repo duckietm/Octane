@@ -1,8 +1,8 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import {
     FURNI_MAIN_FILTER,
     FURNI_TYPE_OPTIONS,
-    FurniMainFilter,
+    type FurniMainFilter,
     furniMainFilterKey,
     furniTypeFilterKey,
     INVENTORY_FURNI_SORTS,

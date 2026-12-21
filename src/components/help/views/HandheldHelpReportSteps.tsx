@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../api';
 import { isSendableReportMessage, REPORT_MESSAGE_MAX_LENGTH } from '../../../api/help/ReportMessage';
 import { BaseButton } from '../../../common/BaseButton';

@@ -1,5 +1,5 @@
 import { CheckUserNameMessageComposer, CheckUserNameResultMessageEvent } from '@octane/renderer';
-import { FC, useRef, useState } from 'react';
+import { type FC, useRef, useState } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -8,7 +8,7 @@ import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { OctaneInput } from '../../../../layout';
 import { HandheldNameChangeInputView, nameChangeFieldLabel } from './HandheldNameChangeViews';
 import { NameChangePreviewView } from './NameChangePreviewView';
-import { NameChangeLayoutViewProps } from './NameChangeView.types';
+import type { NameChangeLayoutViewProps } from './NameChangeView.types';
 
 const AVAILABLE: number = 0;
 const TOO_SHORT: number = 2;

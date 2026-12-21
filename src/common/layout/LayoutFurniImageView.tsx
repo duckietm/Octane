@@ -1,7 +1,7 @@
-import { GetRoomEngine, IGetImageListener, IImageResult, ImageResult, IObjectData, MapDataType, Vector3d } from '@octane/renderer';
-import { CSSProperties, FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { GetRoomEngine, type IGetImageListener, type IImageResult, type ImageResult, type IObjectData, MapDataType, Vector3d } from '@octane/renderer';
+import { type CSSProperties, type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ProductTypeEnum } from '../../api';
-import { Base, BaseProps } from '../Base';
+import { Base, type BaseProps } from '../Base';
 import { PIXEL_ART_RENDERING } from './PixelArtRendering';
 
 interface LayoutFurniImageViewProps extends BaseProps<HTMLDivElement> {

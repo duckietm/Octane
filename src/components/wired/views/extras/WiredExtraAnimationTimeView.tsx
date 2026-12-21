@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
@@ -17,7 +17,7 @@ const normalizeDuration = (value: number) => {
     return Math.max(MIN_DURATION, Math.min(MAX_DURATION, Math.round(value / STEP_DURATION) * STEP_DURATION));
 };
 
-export const WiredExtraAnimationTimeView: FC<{}> = () => {
+export const WiredExtraAnimationTimeView: FC = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [duration, setDuration] = useState(DEFAULT_DURATION);
 

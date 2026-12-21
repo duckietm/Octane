@@ -1,4 +1,4 @@
-import { GetRoomEngine, GetSessionDataManager, IRoomObjectController, RoomObjectCategory } from '@octane/renderer';
+import { GetRoomEngine, GetSessionDataManager, type IRoomObjectController, RoomObjectCategory } from '@octane/renderer';
 import { GetRoomSession } from '../session';
 
 export function GetOwnRoomObject(): IRoomObjectController {

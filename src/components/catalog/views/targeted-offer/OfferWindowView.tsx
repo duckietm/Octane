@@ -1,4 +1,4 @@
-import { GetTargetedOfferComposer, PurchaseTargetedOfferComposer, TargetedOfferData } from '@octane/renderer';
+import { GetTargetedOfferComposer, PurchaseTargetedOfferComposer, type TargetedOfferData } from '@octane/renderer';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
     clampTargetedOfferQuantity,

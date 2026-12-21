@@ -1,8 +1,8 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import {
     CINEMATIC_LIMITS,
-    IWiredCinematicDarknessBox,
+    type IWiredCinematicDarknessBox,
     readWiredCinematicDarkness,
     writeWiredCinematicDarkness
 } from '../../../../api/wired/WiredCinematicBoxes';

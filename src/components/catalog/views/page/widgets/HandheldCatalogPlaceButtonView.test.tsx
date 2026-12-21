@@ -1,7 +1,7 @@
 /* @vitest-environment jsdom */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { IPurchasableOffer } from '../../../../../api/catalog/IPurchasableOffer';
+import type { IPurchasableOffer } from '../../../../../api/catalog/IPurchasableOffer';
 import { DESKTOP_LAYOUT } from '../../../../../api/handheld/handheldLayout';
 import { useHandheldStore } from '../../../../../state/handheldStore';
 import { HandheldCatalogPlaceButtonView } from './HandheldCatalogPlaceButtonView';

@@ -147,7 +147,7 @@
     cursor: pointer;
     border: 1px solid #8b8b84;
     border-radius: 4px;
-    background: linear-gradient(var(--fp-tool-top), var(--fp-tool));
+    background: linear-gradient(to bottom, var(--fp-tool-top), var(--fp-tool));
     color: #4a4a4a;
     user-select: none;
 }
@@ -223,7 +223,6 @@
 .fp-orientation-avatar img {
     object-position: center;
 }
-
 
 .fp-orientation-step {
     display: flex;
@@ -428,7 +427,7 @@
 }
 
 .fp-hslider-thumb::before {
-    content: '';
+    content: "";
     position: absolute;
     left: 0;
     top: 0;
@@ -510,7 +509,9 @@
     cursor: pointer;
     color: #ffffff;
     background: var(--fp-blue);
-    box-shadow: 0 0 0 2px #ffffff, inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+    box-shadow:
+        0 0 0 2px #ffffff,
+        inset 0 -2px 0 rgba(0, 0, 0, 0.25);
     font-size: 13px;
     font-weight: 700;
     line-height: 1;
@@ -523,7 +524,9 @@
 .fp-round-btn:disabled {
     cursor: default;
     background: #7d7d7d;
-    box-shadow: 0 0 0 2px #cfcfcf, inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+    box-shadow:
+        0 0 0 2px #cfcfcf,
+        inset 0 -2px 0 rgba(0, 0, 0, 0.2);
 }
 
 .fp-round-btn.is-on {
@@ -669,16 +672,16 @@
     height: 20px;
     padding: 0;
     border: 0;
-    background: url('@/assets/images/habbo-skin/slices/help-3-default.png') 0 0 / 19px 20px no-repeat;
+    background: url("@/assets/images/habbo-skin/slices/help-3-default.png") 0 0 / 19px 20px no-repeat;
     cursor: pointer;
     image-rendering: var(--octane-pixel-art, pixelated);
     transform: translateY(-50%);
 }
 
 .octane-floorplan-window .octane-card-header-shell .fp-header-help:hover {
-    background-image: url('@/assets/images/habbo-skin/slices/help-3-hover.png');
+    background-image: url("@/assets/images/habbo-skin/slices/help-3-hover.png");
 }
 
 .octane-floorplan-window .octane-card-header-shell .fp-header-help:active {
-    background-image: url('@/assets/images/habbo-skin/slices/help-3-pressed.png');
+    background-image: url("@/assets/images/habbo-skin/slices/help-3-pressed.png");
 }

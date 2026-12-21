@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { AirModalDialog } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';

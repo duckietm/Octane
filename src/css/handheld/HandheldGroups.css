@@ -67,7 +67,7 @@
     background: var(--hh-air-box);
 }
 
-:root[data-handheld] .octane-handheld-groups__step:is([data-state='done'], [data-state='current'])::before {
+:root[data-handheld] .octane-handheld-groups__step:is([data-state="done"], [data-state="current"])::before {
     background: var(--hh-air-blue);
 }
 
@@ -84,23 +84,25 @@
     font-family: var(--hh-font-bold);
     font-size: var(--hh-size-m);
     font-weight: 700;
-    transition: background-color var(--hh-fast) var(--hh-ease), border-color var(--hh-fast) var(--hh-ease);
+    transition:
+        background-color var(--hh-fast) var(--hh-ease),
+        border-color var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld] .octane-handheld-groups__step[data-state='current'] {
+:root[data-handheld] .octane-handheld-groups__step[data-state="current"] {
     color: var(--hh-air-blue-header);
     font-family: var(--hh-font-bold);
     font-weight: 700;
 }
 
-:root[data-handheld] .octane-handheld-groups__step[data-state='current'] .octane-handheld-groups__step-mark {
+:root[data-handheld] .octane-handheld-groups__step[data-state="current"] .octane-handheld-groups__step-mark {
     border-color: var(--hh-air-blue-deep);
     background: var(--hh-air-blue-deep);
     box-shadow: 0 0 0 3px var(--hh-air-track-active);
     color: var(--hh-on-dark);
 }
 
-:root[data-handheld] .octane-handheld-groups__step[data-state='done'] .octane-handheld-groups__step-mark {
+:root[data-handheld] .octane-handheld-groups__step[data-state="done"] .octane-handheld-groups__step-mark {
     border-color: var(--hh-air-green-mid);
     background: var(--hh-air-green-mid);
     color: var(--hh-on-dark);
@@ -114,21 +116,21 @@
 }
 
 /* On its side the marks and their labels sit in one line. */
-:root[data-handheld='landscape'] .octane-handheld-groups__steps {
+:root[data-handheld="landscape"] .octane-handheld-groups__steps {
     padding-bottom: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__step {
+:root[data-handheld="landscape"] .octane-handheld-groups__step {
     flex-direction: row;
     justify-content: center;
     gap: var(--hh-space-2);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__step + .octane-handheld-groups__step::before {
+:root[data-handheld="landscape"] .octane-handheld-groups__step + .octane-handheld-groups__step::before {
     display: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__step-mark {
+:root[data-handheld="landscape"] .octane-handheld-groups__step-mark {
     flex: none;
     width: 24px;
     height: 24px;
@@ -180,25 +182,25 @@
 }
 
 /* On its side there is little height: one line each, no picture. */
-:root[data-handheld='landscape'] .octane-handheld-groups__intro {
+:root[data-handheld="landscape"] .octane-handheld-groups__intro {
     padding: 6px var(--hh-space-3);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__intro-image {
+:root[data-handheld="landscape"] .octane-handheld-groups__intro-image {
     display: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__intro-text {
+:root[data-handheld="landscape"] .octane-handheld-groups__intro-text {
     flex-direction: row;
     align-items: baseline;
     gap: var(--hh-space-2);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__intro-title {
+:root[data-handheld="landscape"] .octane-handheld-groups__intro-title {
     flex: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__intro-description {
+:root[data-handheld="landscape"] .octane-handheld-groups__intro-description {
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -313,7 +315,9 @@
     font-weight: 700;
     line-height: 20px;
     white-space: nowrap;
-    transition: background-color var(--hh-fast) var(--hh-ease), opacity var(--hh-fast) var(--hh-ease);
+    transition:
+        background-color var(--hh-fast) var(--hh-ease),
+        opacity var(--hh-fast) var(--hh-ease);
 }
 
 :root[data-handheld] .octane-handheld-groups__button.is-primary {
@@ -480,7 +484,9 @@
     font-family: var(--hh-font);
     font-size: var(--hh-size-field);
     line-height: 20px;
-    transition: border-color var(--hh-fast) var(--hh-ease), background-color var(--hh-fast) var(--hh-ease);
+    transition:
+        border-color var(--hh-fast) var(--hh-ease),
+        background-color var(--hh-fast) var(--hh-ease);
 }
 
 :root[data-handheld] .octane-handheld-groups .octane-handheld-groups__input:focus {
@@ -554,17 +560,17 @@
 }
 
 /* On its side the fields of a page sit in two columns. */
-:root[data-handheld='landscape'] .octane-handheld-groups__stack[data-testid='group-identity'] {
+:root[data-handheld="landscape"] .octane-handheld-groups__stack[data-testid="group-identity"] {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__stack[data-testid='group-identity']:has(> .octane-handheld-groups__summary) {
+:root[data-handheld="landscape"] .octane-handheld-groups__stack[data-testid="group-identity"]:has(> .octane-handheld-groups__summary) {
     grid-template-columns: 132px minmax(0, 1fr);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__stack[data-testid='group-identity'] > .octane-handheld-groups__summary {
+:root[data-handheld="landscape"] .octane-handheld-groups__stack[data-testid="group-identity"] > .octane-handheld-groups__summary {
     flex-direction: column;
 }
 
@@ -585,14 +591,14 @@
     box-shadow: var(--hh-shadow-card);
 }
 
-:root[data-handheld] .octane-handheld-groups__badge[data-size='l'] {
+:root[data-handheld] .octane-handheld-groups__badge[data-size="l"] {
     width: 96px;
     height: 96px;
     border-width: 5px;
     border-radius: var(--hh-radius-l);
 }
 
-:root[data-handheld] .octane-handheld-groups__badge[data-size='xl'] {
+:root[data-handheld] .octane-handheld-groups__badge[data-size="xl"] {
     width: 124px;
     height: 124px;
     border-width: 6px;
@@ -625,7 +631,9 @@
     border: 4px solid var(--hh-air-white);
     border-radius: var(--hh-radius-m);
     background: linear-gradient(90deg, var(--group-color-a) 0 50%, var(--group-color-b) 50% 100%);
-    box-shadow: var(--hh-shadow-card), inset 0 0 0 1px var(--hh-air-outline);
+    box-shadow:
+        var(--hh-shadow-card),
+        inset 0 0 0 1px var(--hh-air-outline);
 }
 
 :root[data-handheld] .octane-handheld-groups__pair.is-small {
@@ -697,7 +705,9 @@
     box-shadow: inset 0 0 0 1px var(--hh-air-box);
     color: var(--hh-air-text-muted);
     cursor: pointer;
-    transition: background-color var(--hh-fast) var(--hh-ease), box-shadow var(--hh-fast) var(--hh-ease);
+    transition:
+        background-color var(--hh-fast) var(--hh-ease),
+        box-shadow var(--hh-fast) var(--hh-ease);
 }
 
 :root[data-handheld] .octane-handheld-groups__layer[data-pressed] {
@@ -749,7 +759,9 @@
     border-radius: var(--hh-radius-s);
     background: var(--hh-air-box);
     cursor: pointer;
-    transition: box-shadow var(--hh-fast) var(--hh-ease), background-color var(--hh-fast) var(--hh-ease);
+    transition:
+        box-shadow var(--hh-fast) var(--hh-ease),
+        background-color var(--hh-fast) var(--hh-ease);
 }
 
 :root[data-handheld] .octane-handheld-groups__shape:active {
@@ -807,10 +819,14 @@
     border: 0;
     border-radius: var(--hh-radius-s);
     background: var(--group-color);
-    box-shadow: inset 0 0 0 1px var(--hh-air-outline), inset 0 2px 0 var(--hh-hairline);
+    box-shadow:
+        inset 0 0 0 1px var(--hh-air-outline),
+        inset 0 2px 0 var(--hh-hairline);
     color: var(--hh-on-dark);
     cursor: pointer;
-    transition: box-shadow var(--hh-fast) var(--hh-ease), transform var(--hh-fast) var(--hh-ease);
+    transition:
+        box-shadow var(--hh-fast) var(--hh-ease),
+        transform var(--hh-fast) var(--hh-ease);
 }
 
 :root[data-handheld] .octane-handheld-groups__swatches.is-large .octane-handheld-groups__swatch {
@@ -864,7 +880,9 @@
     height: 10px;
     border-radius: var(--hh-radius-pill);
     background: var(--hh-air-border);
-    transition: background-color var(--hh-fast) var(--hh-ease), transform var(--hh-fast) var(--hh-ease);
+    transition:
+        background-color var(--hh-fast) var(--hh-ease),
+        transform var(--hh-fast) var(--hh-ease);
 }
 
 :root[data-handheld] .octane-handheld-groups__position[data-pressed] {
@@ -878,31 +896,31 @@
 
 /* On its side: the badge at the left, the layers over the shapes in the middle, colours and place at the right; the
    step's description gives its height to them. */
-:root[data-handheld='landscape'] .is-create .octane-handheld-groups__page:is([data-step='2'], [data-step='4']) .octane-handheld-groups__intro,
-:root[data-handheld='landscape'] .is-manage .octane-handheld-groups__page[data-step='2'] .octane-handheld-groups__intro {
+:root[data-handheld="landscape"] .is-create .octane-handheld-groups__page:is([data-step="2"], [data-step="4"]) .octane-handheld-groups__intro,
+:root[data-handheld="landscape"] .is-manage .octane-handheld-groups__page[data-step="2"] .octane-handheld-groups__intro {
     display: none;
 }
 
 /* On its side the Club strip is one line. */
-:root[data-handheld='landscape'] .octane-handheld-groups__vip-text > span {
+:root[data-handheld="landscape"] .octane-handheld-groups__vip-text > span {
     display: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__badge-page {
+:root[data-handheld="landscape"] .octane-handheld-groups__badge-page {
     display: grid;
     grid-template-areas:
-        'preview layers layers'
-        'preview shapes options';
+        "preview layers layers"
+        "preview shapes options";
     grid-template-columns: 112px minmax(0, 1fr) auto;
     column-gap: var(--hh-space-3);
     align-items: start;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__editor {
+:root[data-handheld="landscape"] .octane-handheld-groups__editor {
     display: contents;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__preview {
+:root[data-handheld="landscape"] .octane-handheld-groups__preview {
     grid-area: preview;
     top: 0;
     flex-direction: column;
@@ -911,40 +929,40 @@
     padding: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__badge[data-size='xl'] {
+:root[data-handheld="landscape"] .octane-handheld-groups__badge[data-size="xl"] {
     width: 112px;
     height: 112px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__layers {
+:root[data-handheld="landscape"] .octane-handheld-groups__layers {
     grid-area: layers;
     top: calc(var(--hh-space-1) * -1);
     margin: 0;
     padding: var(--hh-space-1) 0 var(--hh-space-2);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__layer {
+:root[data-handheld="landscape"] .octane-handheld-groups__layer {
     flex-direction: row;
     gap: var(--hh-space-2);
     height: 52px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__badge-page .is-shapes {
+:root[data-handheld="landscape"] .octane-handheld-groups__badge-page .is-shapes {
     grid-area: shapes;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__layer-options {
+:root[data-handheld="landscape"] .octane-handheld-groups__layer-options {
     position: sticky;
     top: 60px;
     grid-area: options;
     flex-wrap: nowrap;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__layer-options > .is-colors {
+:root[data-handheld="landscape"] .octane-handheld-groups__layer-options > .is-colors {
     flex: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__layer-options .octane-handheld-groups__swatches {
+:root[data-handheld="landscape"] .octane-handheld-groups__layer-options .octane-handheld-groups__swatches {
     grid-template-columns: repeat(3, 44px);
 }
 
@@ -957,7 +975,7 @@
     min-width: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__columns {
+:root[data-handheld="landscape"] .octane-handheld-groups__columns {
     display: grid;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     align-items: start;
@@ -1022,13 +1040,13 @@
     object-fit: contain;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__stack[data-testid='group-confirm'] {
+:root[data-handheld="landscape"] .octane-handheld-groups__stack[data-testid="group-confirm"] {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__stack[data-testid='group-confirm'] > .octane-handheld-groups__section {
+:root[data-handheld="landscape"] .octane-handheld-groups__stack[data-testid="group-confirm"] > .octane-handheld-groups__section {
     grid-row: span 2;
 }
 
@@ -1077,7 +1095,7 @@
     overflow-wrap: anywhere;
 }
 
-:root[data-handheld] .octane-handheld-groups__choice[data-checked='true'] .octane-handheld-groups__choice-text {
+:root[data-handheld] .octane-handheld-groups__choice[data-checked="true"] .octane-handheld-groups__choice-text {
     color: var(--hh-air-blue-header);
 }
 
@@ -1092,7 +1110,9 @@
     border: 2px solid var(--hh-air-border);
     border-radius: 6px;
     background: var(--hh-air-white);
-    transition: background-color var(--hh-fast) var(--hh-ease), border-color var(--hh-fast) var(--hh-ease);
+    transition:
+        background-color var(--hh-fast) var(--hh-ease),
+        border-color var(--hh-fast) var(--hh-ease);
 }
 
 :root[data-handheld] .octane-handheld-groups .octane-radio {
@@ -1128,7 +1148,7 @@
     background: var(--hh-air-blue-deep);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__stack.is-settings {
+:root[data-handheld="landscape"] .octane-handheld-groups__stack.is-settings {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
@@ -1331,11 +1351,11 @@
     color: var(--hh-air-border);
 }
 
-:root[data-handheld] .octane-handheld-groups__row[data-tone='danger'] {
+:root[data-handheld] .octane-handheld-groups__row[data-tone="danger"] {
     color: var(--hh-air-red);
 }
 
-:root[data-handheld] .octane-handheld-groups__row[data-tone='danger'] .octane-handheld-groups__row-icon {
+:root[data-handheld] .octane-handheld-groups__row[data-tone="danger"] .octane-handheld-groups__row-icon {
     background: var(--hh-air-panel);
     color: var(--hh-air-red);
 }
@@ -1371,14 +1391,14 @@
 }
 
 /* On its side: the group at the left, where it leads at the right. */
-:root[data-handheld='landscape'] .octane-handheld-groups__info-scroll {
+:root[data-handheld="landscape"] .octane-handheld-groups__info-scroll {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-auto-rows: min-content;
     align-content: start;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups__info-scroll > .octane-handheld-groups__rows {
+:root[data-handheld="landscape"] .octane-handheld-groups__info-scroll > .octane-handheld-groups__rows {
     grid-column: 2;
     grid-row: 1 / span 3;
 }
@@ -1482,7 +1502,7 @@
     box-shadow: var(--hh-shadow-card);
 }
 
-:root[data-handheld] .octane-handheld-groups__member[data-rank='blocked'] {
+:root[data-handheld] .octane-handheld-groups__member[data-rank="blocked"] {
     background: var(--hh-air-panel);
 }
 
@@ -1574,17 +1594,17 @@
     white-space: nowrap;
 }
 
-:root[data-handheld] .octane-handheld-groups__rank[data-rank='owner'] {
+:root[data-handheld] .octane-handheld-groups__rank[data-rank="owner"] {
     background: var(--hh-air-track-tip);
     color: var(--hh-air-text);
 }
 
-:root[data-handheld] .octane-handheld-groups__rank[data-rank='requested'] {
+:root[data-handheld] .octane-handheld-groups__rank[data-rank="requested"] {
     background: var(--hh-air-track-free);
     color: var(--hh-air-text);
 }
 
-:root[data-handheld] .octane-handheld-groups__rank[data-rank='blocked'] {
+:root[data-handheld] .octane-handheld-groups__rank[data-rank="blocked"] {
     background: var(--hh-air-red);
     color: var(--hh-on-dark);
 }
@@ -1617,13 +1637,13 @@
     background: var(--hh-air-track-light);
 }
 
-:root[data-handheld] .octane-handheld-groups__round[data-tone='ok'] {
+:root[data-handheld] .octane-handheld-groups__round[data-tone="ok"] {
     background: var(--hh-primary);
     box-shadow: none;
     color: var(--hh-on-primary);
 }
 
-:root[data-handheld] .octane-handheld-groups__round[data-tone='danger'] {
+:root[data-handheld] .octane-handheld-groups__round[data-tone="danger"] {
     background: var(--hh-dismiss);
     box-shadow: none;
     color: var(--hh-on-dark);
@@ -1663,7 +1683,9 @@
     box-shadow: inset 0 0 0 1px var(--hh-air-box);
     color: var(--hh-air-blue-header);
     cursor: pointer;
-    transition: background-color var(--hh-fast) var(--hh-ease), opacity var(--hh-fast) var(--hh-ease);
+    transition:
+        background-color var(--hh-fast) var(--hh-ease),
+        opacity var(--hh-fast) var(--hh-ease);
 }
 
 :root[data-handheld] .octane-handheld-groups__pager-button:disabled {
@@ -1697,14 +1719,14 @@
 }
 
 /* On its side: the group, the search and the lists at the left, the members and the pages at the right. */
-:root[data-handheld='landscape'] .octane-handheld-groups-members .octane-handheld-sheet__body {
+:root[data-handheld="landscape"] .octane-handheld-groups-members .octane-handheld-sheet__body {
     display: grid;
     grid-template-columns: 232px minmax(0, 1fr);
     grid-template-rows: auto auto minmax(0, 1fr) auto;
     column-gap: var(--hh-space-3);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups-members .octane-handheld-groups__filters {
+:root[data-handheld="landscape"] .octane-handheld-groups-members .octane-handheld-groups__filters {
     flex-direction: column;
     align-items: stretch;
     margin: 0;
@@ -1712,11 +1734,11 @@
     overflow: visible;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups-members .octane-handheld-groups__filter {
+:root[data-handheld="landscape"] .octane-handheld-groups-members .octane-handheld-groups__filter {
     text-align: left;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups-members .octane-handheld-groups__members {
+:root[data-handheld="landscape"] .octane-handheld-groups-members .octane-handheld-groups__members {
     display: grid;
     grid-column: 2;
     grid-row: 1 / span 3;
@@ -1727,7 +1749,7 @@
     padding-left: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups-members .octane-handheld-groups__pager {
+:root[data-handheld="landscape"] .octane-handheld-groups-members .octane-handheld-groups__pager {
     grid-column: 2;
     grid-row: 4;
     margin-left: 0;
@@ -1753,7 +1775,7 @@
     height: auto;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-groups-card.is-created .octane-handheld-groups__card-art {
+:root[data-handheld="landscape"] .octane-handheld-groups-card.is-created .octane-handheld-groups__card-art {
     display: none;
 }
 
@@ -1793,11 +1815,11 @@
     background: var(--hh-air-track-light);
 }
 
-:root[data-handheld] .octane-handheld-groups__menu-row[data-tone='danger'] {
+:root[data-handheld] .octane-handheld-groups__menu-row[data-tone="danger"] {
     color: var(--hh-air-red);
 }
 
-:root[data-handheld] :is(.octane-handheld-groups, .octane-handheld-groups-card) :where(button, input, textarea, [role='option']):focus-visible {
+:root[data-handheld] :is(.octane-handheld-groups, .octane-handheld-groups-card) :where(button, input, textarea, [role="option"]):focus-visible {
     outline: var(--hh-focus-on-paper);
     outline-offset: 2px;
 }
@@ -1813,7 +1835,9 @@
     border: 0 !important;
     border-radius: var(--hh-radius-m) !important;
     background: var(--hh-air-hud) !important;
-    box-shadow: var(--hh-shadow-float), inset 0 0 0 1px var(--hh-air-outline) !important;
+    box-shadow:
+        var(--hh-shadow-float),
+        inset 0 0 0 1px var(--hh-air-outline) !important;
     color: var(--hh-on-dark);
 }
 
@@ -1918,7 +1942,7 @@
 }
 
 /* Group invitations (AIR GroupsController): the invited rank on member cards, the popup card and the badge tiles of the overview sheet. */
-:root[data-handheld] .octane-handheld-groups__rank[data-rank='invited'] {
+:root[data-handheld] .octane-handheld-groups__rank[data-rank="invited"] {
     background: var(--hh-air-track-free);
     color: var(--hh-air-text);
 }
@@ -1980,6 +2004,6 @@
     line-height: 15px;
 }
 
-:root[data-handheld] .octane-handheld-groups__rank[data-rank='admin'] {
+:root[data-handheld] .octane-handheld-groups__rank[data-rank="admin"] {
     background: var(--hh-air-track-light);
 }

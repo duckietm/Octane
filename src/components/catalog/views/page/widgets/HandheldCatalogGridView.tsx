@@ -1,5 +1,5 @@
-import { FC, UIEvent, useCallback, useLayoutEffect, useRef, useState } from 'react';
-import { CatalogType, IPurchasableOffer, localizeWithFallback } from '../../../../../api';
+import { type FC, type UIEvent, useCallback, useLayoutEffect, useRef, useState } from 'react';
+import { CatalogType, type IPurchasableOffer, localizeWithFallback } from '../../../../../api';
 import { useCatalogActions, useCatalogData, useCatalogUiState } from '../../../../../hooks';
 import { useCatalogStore } from '../../../../../hooks/catalog/catalogStore';
 import { HandheldCatalogOfferTileView } from '../common/HandheldCatalogOfferTileView';

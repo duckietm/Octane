@@ -1,4 +1,4 @@
-import { FC, useEffect } from 'react';
+import { type FC, useEffect } from 'react';
 import { GetConfigurationValue, localizeWithFallback } from '../../../api';
 import { showsCursedDragonButton } from '../../../api/catalog/CursedDragonAdoption';
 import { BaseButton } from '../../../common/BaseButton';
@@ -10,7 +10,7 @@ import { useCursedDragonAdoption } from '../../../hooks/catalog/useCursedDragonA
  * hotel that does not offer the adoption, or a user who adopted, never sees it. `cursed_dragon_adoption.button.enabled`
  * (default true) turns it off altogether.
  */
-export const HotelViewDragonAdoptionButton: FC<{}> = () => {
+export const HotelViewDragonAdoptionButton: FC = () => {
     const { claimState = 0, open = null, checkAvailability = null } = useCursedDragonAdoption();
     const enabled = GetConfigurationValue<boolean>('cursed_dragon_adoption.button.enabled', true) !== false;
 

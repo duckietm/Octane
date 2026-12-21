@@ -1,6 +1,6 @@
 import type { HallOfFameEntryData } from '@octane/renderer';
 import { ForwardToACompetitionRoomMessageComposer } from '@octane/renderer';
-import { CSSProperties, FC, ReactNode, useState } from 'react';
+import { type CSSProperties, type FC, type ReactNode, useState } from 'react';
 import { GetConfigurationValue, GetUserProfile, localizeWithFallback, SendMessageComposer } from '../../../api';
 import { HALL_OF_FAME_DIRECTIONS, HALL_OF_FAME_MAX_USERS, HALL_OF_FAME_Y_OFFSETS, parseNumberArray } from '../../../api/hotel-view/LandingViewWidgets';
 import goToRoomIcon from '../../../assets/images/hotelview/competition/go_to_room_icon.png';

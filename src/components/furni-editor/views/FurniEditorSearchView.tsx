@@ -1,4 +1,4 @@
-import { FC, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { type FC, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { furniEditorFlaggedHint, furniEditorFlaggedLabel, furniEditorTotalLabel, furniEditorTypeLabel } from '../../../api/furni-editor/FurniEditorSearchTexts';
 import { Column, Flex, LayoutFurniIconImageView, Text } from '../../../common';
@@ -6,7 +6,7 @@ import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../../common/ToggleButton';
 import { Hint } from '../../../common/Tooltip';
-import { FurniItem } from '../../../hooks/furni-editor';
+import type { FurniItem } from '../../../hooks/furni-editor';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { suggestInteractionType } from '../furniEditorSuggestions';
 import { HandheldFurniEditorSearchView } from './HandheldFurniEditorSearchView';

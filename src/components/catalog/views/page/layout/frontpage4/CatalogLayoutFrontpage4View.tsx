@@ -1,11 +1,11 @@
 import { CreateLinkEvent, FrontPageItem } from '@octane/renderer';
-import { FC, useCallback, useEffect, useRef } from 'react';
+import { type FC, useCallback, useEffect, useRef } from 'react';
 import { GetConfigurationValue } from '../../../../../../api';
 import { BaseButton } from '../../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../../common/native-text/NativeTextTree';
 import { useCatalogData } from '../../../../../../hooks';
 import { CatalogRedeemVoucherView } from '../../common/CatalogRedeemVoucherView';
-import { CatalogLayoutProps } from '../CatalogLayout.types';
+import type { CatalogLayoutProps } from '../CatalogLayout.types';
 
 /** One featured item (AIR featured_item_template / firstitem): the promo image with its title in a bar at the bottom. */
 const FeaturedItem: FC<{ item: FrontPageItem; className: string; onSelect: (item: FrontPageItem) => void }> = ({ item, className, onSelect }) => {

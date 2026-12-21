@@ -1,5 +1,5 @@
-import { FC, memo } from 'react';
-import { CatalogType, GetConfigurationValue, GetProductIconUrl, IPurchasableOffer, Offer, ProductTypeEnum } from '../../../../../api';
+import { type FC, memo } from 'react';
+import { CatalogType, GetConfigurationValue, GetProductIconUrl, type IPurchasableOffer, Offer, ProductTypeEnum } from '../../../../../api';
 import { LayoutAvatarImageView, LayoutChatStyleImageView, LayoutHabbiconImageView } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';

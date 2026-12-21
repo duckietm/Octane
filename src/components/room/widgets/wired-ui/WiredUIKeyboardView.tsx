@@ -1,13 +1,13 @@
-import { CSSProperties, FC, useCallback, useRef, useState } from 'react';
+import { type CSSProperties, type FC, useCallback, useRef, useState } from 'react';
 import { wiredUIShownTitle } from '../../../../api/wired/WiredUI';
-import { buildWiredUIKeyboardModel, IWiredUIKeyboardLayoutModel, WIRED_UI_KEYBOARD_TRANSPARENT_OPACITY } from '../../../../api/wired/WiredUIKeyboard';
+import { buildWiredUIKeyboardModel, type IWiredUIKeyboardLayoutModel, WIRED_UI_KEYBOARD_TRANSPARENT_OPACITY } from '../../../../api/wired/WiredUIKeyboard';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { sendWiredUIInput } from '../../../../hooks/wired/useWiredUIEvents';
 import { useWiredUIKeyboardCapture } from '../../../../hooks/wired/useWiredUIKeyboardCapture';
 import { useWiredUIKeyboardLayout } from '../../../../hooks/wired/useWiredUIKeyboardLayout';
-import { IWiredUIWindow } from '../../../../hooks/wired/wiredUIStore';
+import type { IWiredUIWindow } from '../../../../hooks/wired/wiredUIStore';
 import { HandheldWiredUIKeyboardView } from './HandheldWiredUIKeyboardView';
 import { WiredUIDialogIcon } from './WiredUIDialogIcon';
 import { WiredUIKeyboardKeys, WiredUIKeyboardTransparencyToggle } from './WiredUIKeyboardKeys';

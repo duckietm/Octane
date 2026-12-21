@@ -1,7 +1,7 @@
 import { InfiniteGrid } from '@layout/InfiniteGrid';
-import { CSSProperties, FC, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { CatalogType, IPurchasableOffer, localizeWithFallback } from '../../../../../api';
-import { AutoGrid, AutoGridProps, ClassicScrollAreaView } from '../../../../../common';
+import { type CSSProperties, type FC, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { CatalogType, type IPurchasableOffer, localizeWithFallback } from '../../../../../api';
+import { AutoGrid, type AutoGridProps, ClassicScrollAreaView } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useCatalogActions, useCatalogData, useCatalogUiState, useInventoryFurni, useScrollWindow } from '../../../../../hooks';
 import { useCatalogStore } from '../../../../../hooks/catalog/catalogStore';

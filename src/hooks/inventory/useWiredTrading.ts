@@ -1,6 +1,6 @@
 import {
-    ItemDataStructure,
-    IWiredTradeRule,
+    type ItemDataStructure,
+    type IWiredTradeRule,
     WIRED_TRADE_FAILURE_SILENT,
     WIRED_TRADE_REQUIREMENT_ANY,
     WIRED_TRADE_REQUIREMENT_RULES,

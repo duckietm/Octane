@@ -1,6 +1,6 @@
-import { MentionListItem, MentionReceivedEvent, MentionsListEvent, MentionsPageEvent } from '@octane/renderer';
+import { type MentionListItem, MentionReceivedEvent, MentionsListEvent, MentionsPageEvent } from '@octane/renderer';
 import { useCallback, useEffect } from 'react';
-import { GetConfigurationValue, GetRoomSession, IMentionEntry, PlaySound } from '../../api';
+import { GetConfigurationValue, GetRoomSession, type IMentionEntry, PlaySound } from '../../api';
 import { useMessageEvent } from '../events';
 import { useNotificationActions } from '../notification/useNotification';
 import { requestMentions } from './mentionsRequests';

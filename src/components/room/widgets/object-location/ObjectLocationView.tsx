@@ -1,6 +1,6 @@
-import { FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 import { AddAnimationTickerCallback, GetRoomObjectBounds, GetRoomSession } from '../../../../api';
-import { BaseProps } from '../../../../common';
+import type { BaseProps } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 interface ObjectLocationViewProps extends BaseProps<HTMLDivElement> {

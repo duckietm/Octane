@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { CatalogType, GetConfigurationValue, LocalizeText } from '../../../../../api';
 import { getCatalogBundleDiscountFlatPriceSteps, getCatalogBundleDiscountItemCount } from '../../../../../api/catalog/CatalogBundleDiscount';
 import { BaseButton } from '../../../../../common/BaseButton';
@@ -35,7 +35,7 @@ export const stepCatalogPurchaseQuantity = (
     return clampCatalogPurchaseQuantity(nextValue, maxValue);
 };
 
-export const CatalogSpinnerWidgetView: FC<{}> = () => {
+export const CatalogSpinnerWidgetView: FC = () => {
     const { currentOffer = null } = useCatalogData();
     const { currentType = CatalogType.NORMAL, purchaseOptions = null, setPurchaseOptions = null } = useCatalogUiState();
     const { data: bundleDiscountRuleset = null } = useCatalogBundleDiscountRuleset();

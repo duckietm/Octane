@@ -1,14 +1,14 @@
 import {
-    CallForHelpCategoryData,
+    type CallForHelpCategoryData,
     CfhSanctionMessageEvent,
-    CfhSanctionTypeData,
+    type CfhSanctionTypeData,
     CfhTopicsInitEvent,
     GetModeratorUserInfoMessageComposer,
     IssueDeletedMessageEvent,
     IssueInfoMessageEvent,
-    IssueMessageData,
+    type IssueMessageData,
     ModeratorActionResultMessageEvent,
-    ModeratorInitData,
+    type ModeratorInitData,
     ModeratorInitMessageEvent
 } from '@octane/renderer';
 import { useCallback, useState } from 'react';

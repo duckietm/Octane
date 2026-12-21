@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import contextVariableIcon from '../../../../assets/images/wired/var/icon_source_context_clean.png';
 import furniVariableIcon from '../../../../assets/images/wired/var/icon_source_furni.png';
@@ -18,7 +18,7 @@ import {
     createInternalVariableToken,
     flattenWiredVariablePickerEntries,
     getCustomVariableItemId,
-    IWiredVariablePickerEntry
+    type IWiredVariablePickerEntry
 } from '../WiredVariablePickerData';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
 
@@ -125,7 +125,7 @@ export const readEchoEditor = (
  * AIR's echo variable (EchoVariable): the variable's name, then the variable it echoes from the furni, user, global or
  * context list. The name follows the chosen variable while it was empty or still the previous variable's name.
  */
-export const WiredExtraVariableEchoView: FC<{}> = () => {
+export const WiredExtraVariableEchoView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,
@@ -161,7 +161,7 @@ export const WiredExtraVariableEchoView: FC<{}> = () => {
         return fallbackEntry ? [fallbackEntry, ...variableEntries] : variableEntries;
     }, [sourceTargetType, sourceVariableToken, variableEntries]);
 
-    useEffect(() => {
+    const onTrigger = useEffectEvent(() => {
         if (!trigger) {
             setVariableName('');
             setSourceTargetType('user');
@@ -177,7 +177,9 @@ export const WiredExtraVariableEchoView: FC<{}> = () => {
         setSourceVariableToken(state.token);
         lastAutoName.current = '';
         // The definitions only resolve the target when the editor opens.
-    }, [trigger]);
+    });
+
+    useEffect(() => onTrigger(), [trigger]);
 
     const selectSource = (entry: IWiredVariablePickerEntry) => {
         const previous = flattenWiredVariablePickerEntries(resolvedVariableEntries).find((candidate) => candidate.token === sourceVariableToken);

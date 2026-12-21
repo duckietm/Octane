@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
@@ -37,7 +37,7 @@ export const normalizeRewardTrackId = (value: string): string => (value ?? '').r
 /** AIR's reset box: `TextInputParam("", 100, null, -1, "^\t")`, anything but a tab. */
 export const normalizeResetRewardTrackId = (value: string): string => (value ?? '').replace(/\t/g, '').slice(0, REWARD_TRACK_ID_MAX_LENGTH);
 
-export const WiredActionProgressRewardTrackView: FC<{}> = () => {
+export const WiredActionProgressRewardTrackView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

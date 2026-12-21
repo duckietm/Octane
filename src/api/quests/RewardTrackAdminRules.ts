@@ -127,13 +127,20 @@ export const validateRewardTrackTaskInput = (input: RewardTrackRuleTask, actionT
     return errors;
 };
 
+/** The points a new prize starts at: one step past the track's highest prize, never 0. */
+export const REWARD_TRACK_PRIZE_POINTS_STEP = 10;
+
+export const suggestRewardTrackPrizePoints = (prizes: { requiredPoints: number }[]): number =>
+    prizes.reduce((max, prize) => Math.max(max, prize.requiredPoints), 0) + REWARD_TRACK_PRIZE_POINTS_STEP;
+
 export const validateRewardTrackPrizeInput = (input: RewardTrackRulePrize, rewardTypes: string[]): RewardTrackFieldErrors => {
     const errors: RewardTrackFieldErrors = {};
     const id = idProblem(input.id);
     const type = (input.rewardType || '').trim().toLowerCase();
 
     if (id) errors.id = id;
-    if (input.requiredPoints < 0 || input.requiredPoints > REWARD_TRACK_MAX_AMOUNT) errors.requiredPoints = `0 to ${REWARD_TRACK_MAX_AMOUNT}`;
+    // A prize at 0 points is claimable the moment it is saved, before anyone has done a single task.
+    if (input.requiredPoints < 1 || input.requiredPoints > REWARD_TRACK_MAX_AMOUNT) errors.requiredPoints = `1 to ${REWARD_TRACK_MAX_AMOUNT}`;
     if (input.productItemTypeId < 0 || input.productItemTypeId > 32767) errors.productItemTypeId = '0 to 32767';
     if (rewardTypes.length && !rewardTypes.includes(type)) errors.rewardType = localizeWithFallback('octane.quests.pick_a_reward_type', 'Pick a reward type');
 

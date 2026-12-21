@@ -1,4 +1,4 @@
-import { FC, PointerEvent, useEffect, useRef, useState, WheelEvent } from 'react';
+import { type FC, type PointerEvent, useEffect, useEffectEvent, useRef, useState, type WheelEvent } from 'react';
 import {
     clampPlacement,
     drawProfileImage,
@@ -9,8 +9,8 @@ import {
     localizeWithFallback,
     PROFILE_IMAGE_MAX_ZOOM,
     PROFILE_IMAGE_SIZE,
-    ProfileImageKind,
-    ProfileImagePlacement,
+    type ProfileImageKind,
+    type ProfileImagePlacement,
     snapPixelScale,
     zoomPlacement
 } from '../../api';
@@ -59,7 +59,7 @@ export const ProfileImageEditorView: FC<ProfileImageEditorViewProps> = ({
     /** With sharp pixels on, every zoom lands on a scale that keeps the pixels even. */
     const sharpen = (scale: number) => (pixelated ? snapPixelScale(scale, minScale, maxScale) : scale);
 
-    useEffect(() => {
+    const drawPreview = useEffectEvent(() => {
         const context = canvas.current?.getContext('2d');
 
         if (!context) return;
@@ -79,7 +79,9 @@ export const ProfileImageEditorView: FC<ProfileImageEditorViewProps> = ({
             window.clearInterval(timer);
             image.remove();
         };
-    }, [image, placement, pixelated, animated]);
+    });
+
+    useEffect(() => drawPreview(), [image, placement, pixelated, animated]);
 
     /** Frame pixels per screen pixel: the canvas is drawn at full size and shown smaller. */
     const frameRatio = () => {
@@ -168,7 +170,7 @@ export const ProfileImageEditorView: FC<ProfileImageEditorViewProps> = ({
 
     // The slider is logarithmic, so the step from fit to fill feels as long as the step from fill to the maximum.
     const toSlider = (scale: number) => Math.round((Math.log(scale / minScale) / Math.log(maxScale / minScale)) * 1000);
-    const fromSlider = (value: number) => minScale * Math.pow(maxScale / minScale, value / 1000);
+    const fromSlider = (value: number) => minScale * (maxScale / minScale) ** (value / 1000);
 
     return (
         <div className={`octane-profile-image-editor octane-profile-image-editor--${kind}`}>

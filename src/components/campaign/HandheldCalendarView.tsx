@@ -1,5 +1,5 @@
-import { FC, useEffect, useRef } from 'react';
-import { CalendarItemState, getCalendarRewardImageUrl, ICalendarItem, localizeWithFallback } from '../../api';
+import { type FC, useEffect, useRef } from 'react';
+import { CalendarItemState, getCalendarRewardImageUrl, type ICalendarItem, localizeWithFallback } from '../../api';
 import dayActivated from '../../assets/images/campaign/day_generic_activated.png';
 import dayButton from '../../assets/images/campaign/day_generic_button.png';
 import lockIcon from '../../assets/images/campaign/generic_lock.png';
@@ -83,7 +83,7 @@ export const HandheldCalendarView: FC<HandheldCalendarViewProps> = (props) => {
 
     // The selected day (today when the calendar opens) is brought into view.
     useEffect(() => {
-        gridRef.current?.querySelector<HTMLElement>('[data-selected]')?.scrollIntoView?.({ block: 'nearest' });
+        gridRef.current?.querySelector<HTMLElement>(`[data-testid="calendar-day-${selectedDay + 1}"]`)?.scrollIntoView?.({ block: 'nearest' });
     }, [selectedDay]);
 
     return (

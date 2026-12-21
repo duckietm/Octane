@@ -1,4 +1,4 @@
-import { Door, Tile } from './types';
+import type { Door, Tile } from './types';
 
 /** Index of the door picture in AIR's 17 preview tiles (`tile_preview_0`..`f`, then `entry`). */
 export const AIR_PREVIEW_ENTRY = 16;

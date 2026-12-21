@@ -116,7 +116,7 @@ const useFigureDataState = () => {
     const getFigureStringWithFace = useCallback(
         (overridePartId: number, override: boolean = true) => {
             const figureSets = [AvatarFigurePartType.HEAD].map((setType) => {
-                let partId = setType === AvatarFigurePartType.HEAD && override ? overridePartId : selectedParts[setType];
+                const partId = setType === AvatarFigurePartType.HEAD && override ? overridePartId : selectedParts[setType];
                 const colors = selectedColors[setType] || [];
 
                 let figureSet = `${setType}-${partId}`;

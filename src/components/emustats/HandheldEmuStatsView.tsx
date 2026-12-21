@@ -1,5 +1,12 @@
-import { FC, ReactNode } from 'react';
-import { EmuStatsRoomRow, EmuStatsSnapshot, EmuStatsUserRow, EmuStatsWiredRow, EmuStatsWiredTopRoomRow, localizeWithFallback } from '../../api';
+import type { FC, ReactNode } from 'react';
+import {
+    type EmuStatsRoomRow,
+    type EmuStatsSnapshot,
+    type EmuStatsUserRow,
+    type EmuStatsWiredRow,
+    type EmuStatsWiredTopRoomRow,
+    localizeWithFallback
+} from '../../api';
 import { DraggableWindow } from '../../common/draggable-window/DraggableWindow';
 import { HandheldPageButton } from '../../common/handheld/HandheldPageParts';
 import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';

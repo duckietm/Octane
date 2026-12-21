@@ -1,6 +1,6 @@
 import type { PrizeData } from '@octane/renderer';
 import { GetSessionDataManager } from '@octane/renderer';
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 import { GetConfigurationValue, LocalizeBadgeName, localizeWithFallback } from '../../../api';
 import { getPrizeRankLimits, getPrizesUserRankKey } from '../../../api/hotel-view/LandingViewWidgets';
 import { LayoutAvatarImageView, LayoutBadgeImageView } from '../../../common';

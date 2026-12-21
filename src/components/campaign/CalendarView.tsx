@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import {
     CalendarItemState,
     getCalendarDayState,
@@ -6,7 +6,7 @@ import {
     getCalendarListWidth,
     getCalendarRewardName,
     getCalendarSpinnerLayout,
-    ICalendarItem,
+    type ICalendarItem,
     LocalizeText
 } from '../../api';
 import { localizeWithFallback } from '../../api/utils/localizeWithFallback';
@@ -104,6 +104,7 @@ export const CalendarView: FC<CalendarViewProps> = (props) => {
         ? LocalizeText('campaign.calendar.heading.product.received')
         : LocalizeText('campaign.calendar.heading.day', ['number'], [(selectedDay + 1).toString()]);
     const body = receivedProduct ? getCalendarRewardName(receivedProduct) : dayMessage();
+    const calendarDays = Array.from({ length: numDays }, (_, day) => day + 1);
 
     if (isHandheld) {
         return (
@@ -163,13 +164,13 @@ export const CalendarView: FC<CalendarViewProps> = (props) => {
                     </div>
                     <div className="octane-campaign-calendar__spinner" data-testid="calendar-spinner">
                         <div className="octane-campaign-calendar__track" style={{ transform: `translateX(${spinner.offset}px)` }}>
-                            {Array.from({ length: numDays }, (_, day) => (
+                            {calendarDays.map((dayNumber) => (
                                 <CalendarItemView
-                                    key={day}
-                                    active={selectedDay === day}
-                                    itemId={day}
-                                    product={receivedProducts?.get(day) ?? openedRewards?.get(day) ?? null}
-                                    state={getDayState(day)}
+                                    key={`calendar-day-${dayNumber}`}
+                                    active={selectedDay === dayNumber - 1}
+                                    itemId={dayNumber - 1}
+                                    product={receivedProducts?.get(dayNumber - 1) ?? openedRewards?.get(dayNumber - 1) ?? null}
+                                    state={getDayState(dayNumber - 1)}
                                     onClick={onClickItem}
                                 />
                             ))}

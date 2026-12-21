@@ -1,9 +1,9 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { WiredFurniType } from '../../../../api';
 import {
     CINEMATIC_FX_FALLBACKS,
     CINEMATIC_LIMITS,
-    IWiredCinematicFxBox,
+    type IWiredCinematicFxBox,
     readWiredCinematicFx,
     wiredCinematicFxCanStay,
     wiredCinematicFxNeedsControl,

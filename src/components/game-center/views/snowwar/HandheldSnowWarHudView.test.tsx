@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { TRAJECTORY_DEFAULT, TRAJECTORY_LONG_LOB, TRAJECTORY_QUICK, TRAJECTORY_SHORT_LOB } from '../../../../api/snowwar';
-import { HandheldSnowWarHudView, HandheldSnowWarHudViewProps } from './HandheldSnowWarHudView';
+import { HandheldSnowWarHudView, type HandheldSnowWarHudViewProps } from './HandheldSnowWarHudView';
 import { getTouchTrajectory, SNOWWAR_TOUCH_THROW_MODES } from './SnowWarArenaInput';
 
 afterEach(() => cleanup());

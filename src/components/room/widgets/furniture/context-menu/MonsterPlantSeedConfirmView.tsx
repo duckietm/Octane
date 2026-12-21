@@ -1,5 +1,5 @@
-import { IFurnitureData, RoomObjectCategory } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type IFurnitureData, RoomObjectCategory } from '@octane/renderer';
+import { type FC, useEffect, useState } from 'react';
 import { FurniCategory, GetFurnitureDataForRoomObject, LocalizeText } from '../../../../../api';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../../api/handheld/handheldWindowFit';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../../common';
@@ -24,8 +24,8 @@ export const MonsterPlantSeedConfirmView: FC<MonsterPlantSeedConfirmViewProps> =
     const { roomSession = null } = useRoom('roomSession');
     const isHandheld = useIsHandheld();
 
-    const useProduct = () => {
-        roomSession.useMultistateItem(objectId);
+    const confirmUse = () => {
+        roomSession.activateMultistateItem(objectId);
 
         onClose();
     };
@@ -64,7 +64,7 @@ export const MonsterPlantSeedConfirmView: FC<MonsterPlantSeedConfirmViewProps> =
                 name={furniData.name}
                 title={LocalizeText('useproduct.widget.title.plant_seed', ['name'], [furniData.name])}
                 onCancel={onClose}
-                onConfirm={useProduct}
+                onConfirm={confirmUse}
             />
         );
     }
@@ -91,7 +91,7 @@ export const MonsterPlantSeedConfirmView: FC<MonsterPlantSeedConfirmViewProps> =
                     <BaseButton className="octane-plant-seed-confirm__cancel" onClick={onClose}>
                         {LocalizeText('useproduct.widget.cancel')}
                     </BaseButton>
-                    <Button className="octane-plant-seed-confirm__save" variant="success" onClick={useProduct}>
+                    <Button className="octane-plant-seed-confirm__save" variant="success" onClick={confirmUse}>
                         {LocalizeText('useproduct.widget.plant_seed')}
                     </Button>
                 </OctaneCardContentView>

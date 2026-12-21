@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect, useState } from 'react';
+import { type FC, useCallback, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Slider, Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -26,7 +26,7 @@ const formatAltitude = (value: number) => {
     return text.replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
 };
 
-export const WiredSelectorFurniAltitudeView: FC<{}> = () => {
+export const WiredSelectorFurniAltitudeView: FC = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [comparison, setComparison] = useState(1);
     const [altitude, setAltitude] = useState(0);

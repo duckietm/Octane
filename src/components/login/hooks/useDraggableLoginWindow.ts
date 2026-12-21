@@ -1,4 +1,4 @@
-import { CSSProperties, PointerEvent as ReactPointerEvent, RefObject, useCallback, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, type PointerEvent as ReactPointerEvent, type RefObject, useCallback, useEffect, useRef, useState } from 'react';
 import { GetLocalStorage, SetLocalStorage } from '../../../api';
 
 export interface LoginWindowOffset {

@@ -12,19 +12,19 @@ import {
     CatalogStudioValidateComposer,
     CatalogStudioValidationEvent
 } from '@octane/renderer';
-import { FC, ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SendMessageComposer } from '../../../../api';
 import { useConnectionState, useMessageEvent } from '../../../../hooks';
 import { applyCatalogStudioMutation } from './CatalogStudioMutationState';
 import { nextCatalogStudioOperationId } from './CatalogStudioOperationId';
-import {
+import type {
     CatalogStudioDocumentResult,
     CatalogStudioHistoryGroup,
     CatalogStudioMutationResult,
     CatalogStudioSession,
     CatalogStudioValidationState
 } from './CatalogStudioTypes';
-import { CatalogStudioContext, CatalogStudioContextValue } from './useCatalogStudio';
+import { CatalogStudioContext, type CatalogStudioContextValue } from './useCatalogStudio';
 
 export const CatalogStudioProvider: FC<{ active: boolean; children: ReactNode }> = ({ active, children }) => {
     const connectionState = useConnectionState();

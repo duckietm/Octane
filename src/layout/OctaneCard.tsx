@@ -1,5 +1,5 @@
-import { DetailedHTMLProps, HTMLAttributes, MouseEvent, PropsWithChildren, Ref, useImperativeHandle, useRef } from 'react';
-import { DraggableWindow, DraggableWindowPosition, DraggableWindowProps } from '../common';
+import { type DetailedHTMLProps, type HTMLAttributes, type MouseEvent, type PropsWithChildren, type Ref, useImperativeHandle, useRef } from 'react';
+import { DraggableWindow, DraggableWindowPosition, type DraggableWindowProps } from '../common';
 import { BaseButton } from '../common/BaseButton';
 import { CardResizeHandle } from '../common/card/CardResizeHandle';
 import { classNames } from './classNames';

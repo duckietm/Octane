@@ -1,7 +1,7 @@
 import {
     CommunityGoalEarnedPrizesMessageEvent,
     GetCommunityGoalEarnedPrizesMessageComposer,
-    PrizeData,
+    type PrizeData,
     RedeemCommunityGoalPrizeMessageComposer
 } from '@octane/renderer';
 import { useCallback, useEffect, useState } from 'react';

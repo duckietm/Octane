@@ -1,4 +1,4 @@
-import { FC, useEffect, useEffectEvent, useRef, useState } from 'react';
+import { type FC, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { loadTurnstileScript } from './loadTurnstileScript';
 
 declare global {

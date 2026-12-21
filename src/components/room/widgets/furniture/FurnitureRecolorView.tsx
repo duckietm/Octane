@@ -2,12 +2,12 @@ import {
     ColorConverter,
     GetRoomEngine,
     GetSessionDataManager,
-    IRoomObject,
+    type IRoomObject,
     RecolorFurniComposer,
     RoomObjectCategory,
     RoomObjectVariable
 } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { FaArrowRight } from 'react-icons/fa';
 import {
     distinctRecolors,

@@ -1,5 +1,5 @@
-import { RefObject, useEffect, useState } from 'react';
-import { BackgroundTone, measureBackground, Rgb, toneOf } from '../api';
+import { type RefObject, useEffect, useEffectEvent, useState } from 'react';
+import { type BackgroundTone, measureBackground, type Rgb, toneOf } from '../api';
 
 /**
  * Whether the background a player chose for an element is dark or light, measured once the element is
@@ -9,7 +9,7 @@ import { BackgroundTone, measureBackground, Rgb, toneOf } from '../api';
 export const useBackgroundTone = (ref: RefObject<HTMLElement | null>, key: string, fallback: Rgb): BackgroundTone | null => {
     const [tone, setTone] = useState<BackgroundTone | null>(null);
 
-    useEffect(() => {
+    const onKeyChange = useEffectEvent(() => {
         const element = ref.current;
 
         setTone(null);
@@ -25,7 +25,9 @@ export const useBackgroundTone = (ref: RefObject<HTMLElement | null>, key: strin
         return () => {
             cancelled = true;
         };
-    }, [key]);
+    });
+
+    useEffect(() => onKeyChange(), [key]);
 
     return tone;
 };

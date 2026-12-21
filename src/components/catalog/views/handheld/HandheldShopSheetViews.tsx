@@ -1,7 +1,7 @@
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../../api';
 import { NumberInput } from '../../../../common/NumberInput';
-import { HandheldShopButton, HandheldShopPrice, HandheldShopPricePart, HandheldShopSection, HandheldShopSheet } from './HandheldShopDialogParts';
+import { HandheldShopButton, HandheldShopPrice, type HandheldShopPricePart, HandheldShopSection, HandheldShopSheet } from './HandheldShopDialogParts';
 
 /* ------------------------------------------------------------------ marketplace: post an offer */
 

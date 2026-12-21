@@ -1,10 +1,10 @@
 /* @vitest-environment jsdom */
 import { GetRoomEngine, GetRoomSessionManager } from '@octane/renderer';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { GroupItem } from './GroupItem';
-import { IBotItem } from './IBotItem';
+import type { GroupItem } from './GroupItem';
+import type { IBotItem } from './IBotItem';
 import { attemptBotPlacement, attemptItemPlacement, attemptPetPlacement, cancelRoomObjectPlacement } from './InventoryUtilities';
-import { IPetItem } from './IPetItem';
+import type { IPetItem } from './IPetItem';
 
 const processRoomObjectPlacement = vi.fn(() => true);
 

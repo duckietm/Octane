@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { HousekeepingTabId } from '../../../../api';
 import { HousekeepingAuditTab } from '../audit/HousekeepingAuditTab';
 import { HousekeepingBansTab } from '../bans/HousekeepingBansTab';

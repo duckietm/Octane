@@ -1,10 +1,10 @@
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 import { LocalizeText } from '../../../../../api';
 import { BaseButton } from '../../../../../common/BaseButton';
 import { LayoutLoadingSpinnerView } from '../../../../../common/layout/LayoutLoadingSpinnerView';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../../../../common/ToggleButton';
-import { HandheldFurniButton, HandheldFurniSheet, HandheldFurniTone } from './HandheldFurniWidgetParts';
+import { HandheldFurniButton, HandheldFurniSheet, type HandheldFurniTone } from './HandheldFurniWidgetParts';
 
 export interface HandheldCraftingTile {
     key: string | number;

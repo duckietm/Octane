@@ -3,7 +3,7 @@
 import { AddLinkEventTracker, GetSessionDataManager } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ChatEntryType, IChatEntry } from '../../api';
+import { ChatEntryType, type IChatEntry } from '../../api';
 import { DESKTOP_LAYOUT } from '../../api/handheld/handheldLayout';
 import { useChatHistory } from '../../hooks';
 import { useHandheldStore } from '../../state/handheldStore';

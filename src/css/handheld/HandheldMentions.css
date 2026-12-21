@@ -21,7 +21,7 @@
     margin: var(--hh-space-3) var(--hh-space-3) 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-mentions__search {
+:root[data-handheld="landscape"] .octane-handheld-mentions__search {
     margin-top: var(--hh-space-2);
 }
 
@@ -117,7 +117,7 @@
     gap: var(--hh-space-2);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-mentions__cards {
+:root[data-handheld="landscape"] .octane-handheld-mentions__cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
 }
@@ -219,7 +219,7 @@
     line-height: 18px;
 }
 
-:root[data-handheld] .octane-handheld-mentions__chip[data-kind='room'] {
+:root[data-handheld] .octane-handheld-mentions__chip[data-kind="room"] {
     background: var(--hh-air-track-tip);
     color: var(--hh-air-text);
 }
@@ -351,7 +351,7 @@
 }
 
 :root[data-handheld] .octane-handheld-mentions__empty-glyph::before {
-    content: '@';
+    content: "@";
     display: block;
     color: var(--hh-air-white);
     font-family: var(--hh-font-bold);
@@ -392,7 +392,7 @@
     background: var(--hh-air-panel);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-mentions__bar {
+:root[data-handheld="landscape"] .octane-handheld-mentions__bar {
     padding-top: var(--hh-space-1);
     padding-bottom: var(--hh-space-1);
 }
@@ -446,24 +446,24 @@
 /* ---------------------------------------------------------------- on its side */
 
 /* The search and the actions make a column at the left, so the cards get the whole height at the right. */
-:root[data-handheld='landscape'] .octane-handheld-mentions .octane-handheld-sheet__body {
+:root[data-handheld="landscape"] .octane-handheld-mentions .octane-handheld-sheet__body {
     display: grid;
     grid-template-columns: minmax(200px, 30%) minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-mentions__search {
+:root[data-handheld="landscape"] .octane-handheld-mentions__search {
     grid-column: 1;
     grid-row: 1;
     margin: var(--hh-space-3) 0 0 var(--hh-space-3);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-mentions__list {
+:root[data-handheld="landscape"] .octane-handheld-mentions__list {
     grid-column: 2;
     grid-row: 1 / span 2;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-mentions__bar {
+:root[data-handheld="landscape"] .octane-handheld-mentions__bar {
     grid-column: 1;
     grid-row: 2;
     flex-direction: column;
@@ -473,6 +473,6 @@
     background: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-mentions__bar .octane-handheld-mentions__button {
+:root[data-handheld="landscape"] .octane-handheld-mentions__bar .octane-handheld-mentions__button {
     flex: none;
 }

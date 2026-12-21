@@ -1,6 +1,6 @@
-import { AddLinkEventTracker, ILinkEventTracker, NewUserExperienceScriptProceedComposer, RemoveLinkEventTracker } from '@octane/renderer';
+import { AddLinkEventTracker, type ILinkEventTracker, NewUserExperienceScriptProceedComposer, RemoveLinkEventTracker } from '@octane/renderer';
 import { useEffect, useState } from 'react';
-import { IHelpBubbleItem, isLastHelpBubble, localizeWithFallback, parseHelpBubbleLink, SendMessageComposer } from '../../api';
+import { type IHelpBubbleItem, isLastHelpBubble, localizeWithFallback, parseHelpBubbleLink, SendMessageComposer } from '../../api';
 
 /**
  * AIR UiHelpBubblesWidget: `helpBubble/add/...` queues pointer bubbles that are shown one at a

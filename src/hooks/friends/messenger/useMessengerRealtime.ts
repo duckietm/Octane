@@ -7,7 +7,7 @@ import {
     RequestMessengerConversationsComposer
 } from '@octane/renderer';
 import { useEffect } from 'react';
-import { MessengerMessage, SendMessageComposer as SendPacket } from '../../../api';
+import { type MessengerMessage, SendMessageComposer as SendPacket } from '../../../api';
 import { useMessageEvent } from '../../events';
 import { useMessengerStore } from './useMessengerStore';
 

@@ -11,9 +11,9 @@ import {
     GuideTicketCreationResultMessageEvent,
     GuideTicketResolutionMessageEvent,
     IssueCloseNotificationMessageEvent,
-    PendingGuideTicketData,
+    type PendingGuideTicketData,
     SanctionStatusEvent,
-    SanctionStatusMessageParser
+    type SanctionStatusMessageParser
 } from '@octane/renderer';
 import { useRef, useState } from 'react';
 import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
@@ -22,7 +22,7 @@ import {
     creationResultCode,
     GetCloseReasonKey,
     GetConfigurationValue,
-    IHelpReport,
+    type IHelpReport,
     LocalizeText,
     localizeWithFallback,
     NotificationAlertType,

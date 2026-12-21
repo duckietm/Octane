@@ -1,5 +1,5 @@
-import { CSSProperties, FC, useMemo } from 'react';
-import { Grid, GridProps } from './Grid';
+import { type CSSProperties, type FC, useMemo } from 'react';
+import { Grid, type GridProps } from './Grid';
 
 export interface AutoGridProps extends GridProps {
     columnMinWidth?: number;

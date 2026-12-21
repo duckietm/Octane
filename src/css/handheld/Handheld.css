@@ -43,13 +43,13 @@
     cursor: default;
 }
 
-:root[data-handheld] .draggable-window[data-handheld-window='sheet'] {
+:root[data-handheld] .draggable-window[data-handheld-window="sheet"] {
     display: flex;
     flex-direction: column;
 }
 
 /* A window bigger than the screen fills the usable area and scrolls inside, instead of hanging off it. */
-:root[data-handheld] .draggable-window[data-handheld-window='sheet'] > * {
+:root[data-handheld] .draggable-window[data-handheld-window="sheet"] > * {
     flex: 1 1 auto;
     width: 100% !important;
     height: 100% !important;
@@ -66,14 +66,14 @@
 
 /* A full-screen sheet covers the whole viewport; the notch and the home indicator get a strip in the header colour
    instead of content. */
-:root[data-handheld] .draggable-window[data-handheld-window='sheet'][data-handheld-fullscreen] {
+:root[data-handheld] .draggable-window[data-handheld-window="sheet"][data-handheld-fullscreen] {
     box-sizing: border-box;
     padding: var(--octane-safe-top, 0px) var(--octane-safe-right, 0px) var(--octane-safe-bottom, 0px) var(--octane-safe-left, 0px);
     /* Header blue behind the notch, sheet cream behind the home indicator. */
     background: linear-gradient(180deg, var(--hh-air-blue-header-line, #376275) 0 50%, var(--hh-air-cream, #e9e9e1) 50% 100%);
 }
 
-:root[data-handheld] .draggable-window[data-handheld-window='scaled'] {
+:root[data-handheld] .draggable-window[data-handheld-window="scaled"] {
     width: max-content;
     min-width: 0;
     max-width: none;
@@ -83,7 +83,7 @@
 }
 
 /* A fixed-layout window drawn smaller as a whole: its pixel layout stays, the scale comes from DraggableWindow. */
-:root[data-handheld] .draggable-window[data-handheld-window='scaled'] > * {
+:root[data-handheld] .draggable-window[data-handheld-window="scaled"] > * {
     flex: none;
     zoom: var(--octane-handheld-scale, 1);
 }

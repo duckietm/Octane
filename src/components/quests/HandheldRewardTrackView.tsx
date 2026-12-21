@@ -1,5 +1,5 @@
-import { CreateLinkEvent, RewardTrackData, RewardTrackPrizeData, RewardTrackTaskData } from '@octane/renderer';
-import { CSSProperties, FC, ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import { CreateLinkEvent, type RewardTrackData, type RewardTrackPrizeData, type RewardTrackTaskData } from '@octane/renderer';
+import { type CSSProperties, type FC, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { FaCog } from 'react-icons/fa';
 import {
     filterRewardTrackTasks,
@@ -12,8 +12,8 @@ import {
     getRewardTrackTaskText,
     getRewardTrackText,
     localizeWithFallback,
-    RewardTrackPrizeState,
-    RewardTrackTaskFilter,
+    type RewardTrackPrizeState,
+    type RewardTrackTaskFilter,
     resolveRewardTrackTheme,
     rewardTrackColorToCss
 } from '../../api';

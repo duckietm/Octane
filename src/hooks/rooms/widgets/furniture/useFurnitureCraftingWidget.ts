@@ -2,7 +2,7 @@ import {
     CraftableProductsEvent,
     CraftComposer,
     CraftingRecipeEvent,
-    CraftingRecipeIngredientParser,
+    type CraftingRecipeIngredientParser,
     CraftingRecipesAvailableEvent,
     CraftingResultEvent,
     CraftSecretComposer,
@@ -16,12 +16,12 @@ import {
     RoomWidgetEnum
 } from '@octane/renderer';
 import { useEffect, useRef, useState } from 'react';
-import { ICraftingIngredient, ICraftingRecipe, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
+import { type ICraftingIngredient, type ICraftingRecipe, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { useMessageEvent, useOctaneEvent } from '../../../events';
 import { useInventoryFurni } from '../../../inventory';
 import { useNotificationActions } from './../../../notification';
 import { useFurniRemovedEvent } from '../../engine';
-import { CraftingMixerItem, CraftingMixerVerdict, craftingMixerVerdict, pickMixerInventoryId } from './furnitureCraftingMixer';
+import { type CraftingMixerItem, type CraftingMixerVerdict, craftingMixerVerdict, pickMixerInventoryId } from './furnitureCraftingMixer';
 
 const useFurnitureCraftingWidgetState = () => {
     const [objectId, setObjectId] = useState(-1);

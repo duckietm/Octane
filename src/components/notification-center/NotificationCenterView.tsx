@@ -1,4 +1,4 @@
-import { FC, ReactNode, useMemo } from 'react';
+import { type FC, type ReactNode, useMemo } from 'react';
 import { NotificationBubbleType } from '../../api';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useNotification, useTreasureHuntNotifications } from '../../hooks';
@@ -9,7 +9,7 @@ import { HotelAlertToastView } from './views/HotelAlertToastView';
 import { NewFeatureNotificationsView } from './views/NewFeatureNotificationsView';
 import { WiredClickSettingsToggleView } from './views/WiredClickSettingsToggleView';
 
-export const NotificationCenterView: FC<{}> = (props) => {
+export const NotificationCenterView: FC = () => {
     const { alerts = [], bubbleAlerts = [], confirms = [], closeAlert = null, closeBubbleAlert = null, closeConfirm = null } = useNotification();
 
     useTreasureHuntNotifications();

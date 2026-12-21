@@ -1,6 +1,6 @@
 import { Collapsible } from '@base-ui/react/collapsible';
-import { NavigatorSearchResultList, NavigatorSearchSaveComposer, PerkEnum } from '@octane/renderer';
-import { FC } from 'react';
+import { type NavigatorSearchResultList, NavigatorSearchSaveComposer, PerkEnum } from '@octane/renderer';
+import type { FC } from 'react';
 import { LocalizeText, localizeServerText, localizeWithFallback, NavigatorSearchResultViewDisplayMode, SendMessageComposer } from '../../../../api';
 import categoryCollapse from '../../../../assets/images/navigator/air/category-collapse.png';
 import categoryExpand from '../../../../assets/images/navigator/air/category-expand.png';

@@ -1,5 +1,5 @@
-import { IMentionEntry } from '../../api/mentions';
-import { MentionsStatus, useMentionsStore } from './mentionsStore';
+import type { IMentionEntry } from '../../api/mentions';
+import { type MentionsStatus, useMentionsStore } from './mentionsStore';
 
 export const useMentionsSnapshot = (): {
     mentions: ReadonlyArray<IMentionEntry>;

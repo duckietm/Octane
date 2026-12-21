@@ -1,5 +1,5 @@
-import { NavigatorSavedSearch } from '@octane/renderer';
-import { FC } from 'react';
+import type { NavigatorSavedSearch } from '@octane/renderer';
+import type { FC } from 'react';
 import { LocalizeText } from '../../../../api';
 import quicklinkAdd from '../../../../assets/images/navigator/air/quicklink-add.png';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

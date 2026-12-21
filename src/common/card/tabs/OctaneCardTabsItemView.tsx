@@ -1,5 +1,5 @@
-import { FC, useMemo } from 'react';
-import { Flex, FlexProps } from '../../Flex';
+import { type FC, useMemo } from 'react';
+import { Flex, type FlexProps } from '../../Flex';
 import { LayoutItemCountView } from '../../layout';
 import { nativeTextChildren } from '../../native-text/nativeTextChildren';
 

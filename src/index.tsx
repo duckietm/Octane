@@ -73,6 +73,7 @@ import './css/housekeeping/HousekeepingView.css';
 
 import './css/hotelview/HotelView.css';
 import './css/hotelview/HotelDayNightScene.css';
+import './css/hotelview/HotelViewChristmas.css';
 
 import './css/login/LoginView.css';
 
@@ -216,7 +217,7 @@ export const mountApp = (): void => {
                         <LoadingView
                             isError={true}
                             message={`Something went wrong.\n${(error as Error)?.message ?? 'Unknown error'}`}
-                            homeUrl={window.location.origin + '/'}
+                            homeUrl={`${window.location.origin}/`}
                         />
                     )}
                 >

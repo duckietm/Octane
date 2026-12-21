@@ -11,7 +11,7 @@ import {
     SetRelationshipStatusComposer,
     TradingOpenComposer
 } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useEffectEvent, useMemo, useState } from 'react';
 import {
     FaArrowLeft,
     FaBan,
@@ -41,7 +41,7 @@ import {
 } from 'react-icons/fa';
 import {
     AMBASSADOR_MUTE_MINUTES,
-    AvatarInfoUser,
+    type AvatarInfoUser,
     canReplenishRespect,
     DispatchUiEvent,
     GetConfigurationValue,
@@ -361,10 +361,12 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
     // Once per user shown, as the infostand does: every figure, motto or badge update of the same user is a new
     // avatarInfo object, and keyed on it the open submenu jumped back to the main list and the rights level fell back
     // to the stale one (so "Give rights" came back after it was given). FlatControllerAdded/Removed keep it current.
-    useEffect(() => {
+    const onUserChange = useEffectEvent(() => {
         setMode(MODE_NORMAL);
         setControllerLevel(avatarInfo.targetRoomControllerLevel);
-    }, [avatarInfo.webID]);
+    });
+
+    useEffect(() => onUserChange(), [avatarInfo.webID]);
 
     return (
         <NativeTextTree>

@@ -1,8 +1,8 @@
-import { FC, useMemo } from 'react';
+import { type FC, useMemo } from 'react';
 import {
     createWiredArrayReference,
-    IWiredArrayAddress,
-    IWiredArrayReference,
+    type IWiredArrayAddress,
+    type IWiredArrayReference,
     localizeWithFallback,
     WIRED_ARRAY_MODE_CONSTANT,
     WIRED_ARRAY_MODE_VARIABLE,
@@ -21,7 +21,7 @@ import {
     buildWiredVariablePickerEntries,
     createFallbackVariableEntry,
     flattenWiredVariablePickerEntries,
-    WiredVariablePickerTarget
+    type WiredVariablePickerTarget
 } from '../WiredVariablePickerData';
 
 export const WIRED_ARRAY_TARGETS: Array<{ label: string; target: WiredVariablePickerTarget; type: number }> = [

@@ -1,11 +1,11 @@
 import {
-    IWiredLabel,
+    type IWiredLabel,
     WIRED_LABEL_COLORS,
     WIRED_LABEL_VISIBILITY_EVERYONE,
     WIRED_LABEL_VISIBILITY_WIRED_INSPECTORS,
     WiredLabelSaveSettingsComposer
 } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useEffectEvent, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
@@ -31,13 +31,15 @@ export const WiredLabelSettingsView: FC<WiredLabelSettingsViewProps> = ({ label,
     const [visibility, setVisibility] = useState(WIRED_LABEL_VISIBILITY_WIRED_INSPECTORS);
     const [alwaysOpen, setAlwaysOpen] = useState(false);
 
-    useEffect(() => {
+    const onLabelChange = useEffectEvent(() => {
         const index = WIRED_LABEL_COLORS.indexOf(label.color);
 
         setColorIndex(index < 0 ? 0 : index);
         setVisibility(label.visibility === WIRED_LABEL_VISIBILITY_EVERYONE ? WIRED_LABEL_VISIBILITY_EVERYONE : WIRED_LABEL_VISIBILITY_WIRED_INSPECTORS);
         setAlwaysOpen(label.alwaysOpen);
-    }, [label.furnitureId]);
+    });
+
+    useEffect(() => onLabelChange(), [label.furnitureId]);
 
     const everyone = visibility === WIRED_LABEL_VISIBILITY_EVERYONE;
 

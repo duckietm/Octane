@@ -1,5 +1,5 @@
-import { CSSProperties, FC, ReactNode, useId, useState } from 'react';
-import { GroupBadgePart, IGroupCustomize, LocalizeText, localizeWithFallback } from '../../../../api';
+import { type CSSProperties, type FC, type ReactNode, useId, useState } from 'react';
+import { GroupBadgePart, type IGroupCustomize, LocalizeText, localizeWithFallback } from '../../../../api';
 import { GROUP_DESCRIPTION_MAX_LENGTH, GROUP_NAME_MAX_LENGTH } from '../../../../api/groups/GroupIdentityLimits';
 import badgePartEmpty from '../../../../assets/images/groups/native/badge_part_empty.png';
 import creditIcon from '../../../../assets/images/groups/native/gcreate_icon_credit.png';

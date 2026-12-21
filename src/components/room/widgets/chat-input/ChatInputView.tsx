@@ -1,8 +1,8 @@
 import { CreateLinkEvent, HabboClubLevelEnum, SecurityLevel } from '@octane/renderer';
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
-    ChatStyleConfigEntry,
+    type ChatStyleConfigEntry,
     GetClubMemberLevel,
     GetConfigurationValue,
     GetRenamedConfigurationValue,
@@ -46,7 +46,7 @@ import { HandheldChatComposerView } from './HandheldChatComposerView';
 /** RoomObjectType.USER: the entries of the room's unit list that are people. */
 const UNIT_TYPE_PERSON = 1;
 
-export const ChatInputView: FC<{}> = (props) => {
+export const ChatInputView: FC = () => {
     // The phone composer keeps its text in a store (it survives being closed); the desktop field keeps its own.
     const [chatValue, setChatValue] = useChatDraft();
     const isHandheld = useIsHandheld();
@@ -125,7 +125,7 @@ export const ChatInputView: FC<{}> = (props) => {
 
             return `${prevValue} ${selectedUsername}`;
         });
-    }, [selectedUsername, chatModeIdWhisper]);
+    }, [selectedUsername, chatModeIdWhisper, setChatValue]);
 
     const sendChatValue = useCallback(
         (value: string, shiftKey: boolean = false) => {
@@ -191,7 +191,7 @@ export const ChatInputView: FC<{}> = (props) => {
 
             setChatValue(value);
         },
-        [setIsTyping, setIsIdle]
+        [setIsTyping, setIsIdle, setChatValue]
     );
 
     const addChatEmoji = useCallback(
@@ -200,7 +200,7 @@ export const ChatInputView: FC<{}> = (props) => {
             setIsTyping(true);
             inputRef.current?.focus();
         },
-        [setIsTyping, inputRef]
+        [setIsTyping, inputRef, setChatValue]
     );
 
     const onKeyDownEvent = useCallback(
@@ -219,6 +219,7 @@ export const ChatInputView: FC<{}> = (props) => {
                         event.preventDefault();
                         moveDown();
                         return;
+                    // biome-ignore lint/suspicious/noFallthroughSwitchClause: Tab accepts the highlighted suggestion exactly like Enter.
                     case 'Tab':
                         event.preventDefault();
                     case 'NumpadEnter':
@@ -300,7 +301,8 @@ export const ChatInputView: FC<{}> = (props) => {
             selectCurrent,
             closeCommandSelector,
             mention,
-            chatValue
+            chatValue,
+            setChatValue
         ]
     );
 

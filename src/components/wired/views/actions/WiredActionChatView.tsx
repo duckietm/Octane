@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredActionLayoutCode, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { CollapsibleSection } from '../../../../common/CollapsibleSection';
@@ -45,7 +45,7 @@ const FIELDS: Record<number, { key: string; fallback: string; numeric?: boolean;
     [WiredActionLayoutCode.EFFECT_TEXT]: { key: 'wiredfurni.params.value', fallback: 'Value', maxLength: 200 }
 };
 
-export const WiredActionChatView: FC<{}> = (props) => {
+export const WiredActionChatView: FC = () => {
     const [message, setMessage] = useState('');
     const [visibilitySelection, setVisibilitySelection] = useState<number>(0);
     const [bubbleStyle, setBubbleStyle] = useState<number>(DEFAULT_SHOW_MESSAGE_STYLE_ID);

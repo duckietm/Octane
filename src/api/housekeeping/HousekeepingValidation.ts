@@ -1,4 +1,4 @@
-import { IHousekeepingRoomSettingsInput } from './IHousekeepingTypes';
+import type { IHousekeepingRoomSettingsInput } from './IHousekeepingTypes';
 
 export const HousekeepingErrorKey = {
     NONE: 'none',

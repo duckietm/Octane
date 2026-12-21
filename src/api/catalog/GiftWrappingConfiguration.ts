@@ -1,4 +1,4 @@
-import { GiftWrappingConfigurationParser } from '@octane/renderer';
+import type { GiftWrappingConfigurationParser } from '@octane/renderer';
 
 export class GiftWrappingConfiguration {
     private _isEnabled: boolean = false;

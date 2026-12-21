@@ -1,4 +1,4 @@
-import { AchievementLevelUpData } from '@octane/renderer';
+import type { AchievementLevelUpData } from '@octane/renderer';
 import { NotificationBubbleItem } from './NotificationBubbleItem';
 import { NotificationBubbleType } from './NotificationBubbleType';
 

@@ -1,18 +1,19 @@
 import {
     AddLinkEventTracker,
+    ConfigurationItemStatesEvent,
     GetRoomEngine,
     GetSessionDataManager,
-    ILinkEventTracker,
-    IRoomCameraWidgetSelectedEffect,
+    type ILinkEventTracker,
+    type IRoomCameraWidgetSelectedEffect,
     RemoveLinkEventTracker,
     RoomEngineEvent,
     RoomGeometry,
     RoomSessionEvent
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useMemo, useState } from 'react';
-import { CameraPicture, GetConfigurationValue, LocalizeText } from '../../api';
+import { type FC, useCallback, useEffect, useMemo, useState } from 'react';
+import { type CameraPicture, GetConfigurationValue, LocalizeText, localizeWithFallback } from '../../api';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { useAchievements, useCamera, useNotificationActions, useOctaneEvent, useRoom } from '../../hooks';
+import { useAchievements, useCamera, useMessageEvent, useNotificationActions, useOctaneEvent, useRoom } from '../../hooks';
 import { getCameraAchievementLevel } from './CameraAirUtilities';
 import { CameraWidgetCaptureView } from './views/CameraWidgetCaptureView';
 import { CameraWidgetCheckoutView } from './views/CameraWidgetCheckoutView';
@@ -37,7 +38,10 @@ const getLogicalRoomZoom = (roomId: number): number => {
 
 const isDefaultRoomZoom = (roomId: number): boolean => Math.abs(getLogicalRoomZoom(roomId) - DEFAULT_ROOM_ZOOM) <= ROOM_ZOOM_EPSILON;
 
-export const CameraWidgetView: FC<{}> = (props) => {
+/** AIR RoomSession.cameraDisabled: the room's camera disabler is on (ConfigurationItemStates). False on an older renderer. */
+const isCameraDisabledInRoom = (): boolean => GetRoomEngine()?.activeRoomHasCameraDisabled === true;
+
+export const CameraWidgetView: FC = () => {
     const [mode, setMode] = useState<number>(MODE_NONE);
     const [base64Url, setSavedPictureUrl] = useState<string>(null);
     // What the checkout sends when the server renders (camera.render.mode "server"): the photo's scene, effects, zoom.
@@ -59,6 +63,18 @@ export const CameraWidgetView: FC<{}> = (props) => {
 
     const openCamera = useCallback(() => {
         if (!roomSession) return;
+
+        // AIR CameraWidget.startTakingPhoto refuses before anything else while the room's camera is off.
+        if (isCameraDisabledInRoom()) {
+            simpleAlert(
+                localizeWithFallback('camera.alert.disabled_in_room', 'The camera is turned off in this room.'),
+                null,
+                null,
+                null,
+                localizeWithFallback('camera.interface.title', 'Camera')
+            );
+            return;
+        }
 
         if (!isDefaultRoomZoom(roomSession.roomId)) {
             simpleAlert(LocalizeText('camera.zoom.missing.body'), null, null, null, LocalizeText('camera.zoom.missing.header'));
@@ -122,6 +138,14 @@ export const CameraWidgetView: FC<{}> = (props) => {
     };
 
     useOctaneEvent<RoomSessionEvent>(RoomSessionEvent.ENDED, (event) => {
+        setSelectedPictureIndex(-1);
+        setMode(MODE_NONE);
+    });
+
+    // AIR CameraWidgetHandler.onConfigurationItemStates: a camera disabler switched on closes the open camera.
+    useMessageEvent<ConfigurationItemStatesEvent>(ConfigurationItemStatesEvent, (event) => {
+        if (!event.getParser()?.cameraDisabled) return;
+
         setSelectedPictureIndex(-1);
         setMode(MODE_NONE);
     });

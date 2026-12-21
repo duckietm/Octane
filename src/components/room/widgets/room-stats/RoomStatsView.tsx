@@ -1,5 +1,5 @@
 import { GetTicker, LatencyPingRequestMessageComposer, LatencyPingResponseEvent } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 import { SendMessageComposer } from '../../../../api';
 import { useMessageEvent } from '../../../../hooks/events';
 import { formatRoomStats, useRoomStatsStore } from '../../../../hooks/rooms/widgets/roomStatsStore';

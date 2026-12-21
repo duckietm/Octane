@@ -1,5 +1,5 @@
 import { AvatarAction, AvatarScaleType, AvatarSetType, GetAvatarRenderManager } from '@octane/renderer';
-import { CSSProperties, FC, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, type FC, useEffect, useRef, useState } from 'react';
 import { LayoutAvatarImageView, PIXEL_ART_RENDERING } from '../../../../common';
 
 const WALK_FRAME_COUNT = 4;

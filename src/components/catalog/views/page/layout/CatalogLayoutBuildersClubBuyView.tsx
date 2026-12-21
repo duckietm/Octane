@@ -1,5 +1,5 @@
-import { ClubOfferData, NotEnoughBalanceMessageEvent, PurchaseFromCatalogComposer } from '@octane/renderer';
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { type ClubOfferData, NotEnoughBalanceMessageEvent, PurchaseFromCatalogComposer } from '@octane/renderer';
+import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 import {
     CatalogPurchaseState,
     GetConfigurationValue,
@@ -14,7 +14,7 @@ import { LayoutCurrencyIcon, LayoutLoadingSpinnerView } from '../../../../../com
 import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import {
-    CatalogEvent,
+    type CatalogEvent,
     CatalogPurchasedEvent,
     CatalogPurchaseFailureEvent,
     CatalogPurchaseNotAllowedEvent,
@@ -29,7 +29,7 @@ import {
     usePurse,
     useUiEvent
 } from '../../../../../hooks';
-import { CatalogLayoutProps } from './CatalogLayout.types';
+import type { CatalogLayoutProps } from './CatalogLayout.types';
 import { CLUB_PURCHASE_TIMEOUT_MS } from './CatalogLayoutVipBuyView';
 
 const BUILDERS_CLUB_WINDOW_ID = 2;

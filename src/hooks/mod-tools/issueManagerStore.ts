@@ -1,4 +1,4 @@
-import { IssueMessageData } from '@octane/renderer';
+import type { IssueMessageData } from '@octane/renderer';
 import { createOctaneStore } from '../../state/createOctaneStore';
 
 export const ISSUE_STATE_OPEN = 1;

@@ -1,5 +1,5 @@
 import { Autocomplete } from '@base-ui/react/autocomplete';
-import { FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 import { FaCircle, FaHome, FaSearch, FaUser } from 'react-icons/fa';
 import { HousekeepingTabId, LocalizeText, parseHousekeepingSearch } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

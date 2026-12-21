@@ -1,4 +1,4 @@
-import { FC, MouseEvent, ReactNode } from 'react';
+import type { FC, MouseEvent, ReactNode } from 'react';
 import { localizeWithFallback } from '../../../../api/utils/localizeWithFallback';
 import { BaseButton } from '../../../../common/BaseButton';
 import { ToggleButton } from '../../../../common/ToggleButton';

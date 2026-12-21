@@ -1,4 +1,4 @@
-import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
+import { AddLinkEventTracker, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { applyWiredPlayTestMode, WIRED_PLAYTEST_TOGGLE_LINK } from '../../api';
 

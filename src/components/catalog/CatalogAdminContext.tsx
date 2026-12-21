@@ -15,12 +15,12 @@ import {
     CatalogAdminSetPageEnabledComposer,
     CatalogAdminSetPageVisibleComposer
 } from '@octane/renderer';
-import { createContext, FC, ReactNode, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { ICatalogNode, IPurchasableOffer, localizeWithFallback, NotificationAlertType, SendMessageComposer } from '../../api';
+import { createContext, type FC, type ReactNode, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { type ICatalogNode, type IPurchasableOffer, localizeWithFallback, NotificationAlertType, SendMessageComposer } from '../../api';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useCatalogActions, useCatalogUiState, useMessageEvent, useNotificationActions } from '../../hooks';
 import { nextCatalogStudioOperationId } from './admin/studio/CatalogStudioOperationId';
-import { CatalogStudioHistoryGroup, CatalogStudioOfferSnapshot, CatalogStudioPageSnapshot } from './admin/studio/CatalogStudioTypes';
+import type { CatalogStudioHistoryGroup, CatalogStudioOfferSnapshot, CatalogStudioPageSnapshot } from './admin/studio/CatalogStudioTypes';
 import { useCatalogStudio } from './admin/studio/useCatalogStudio';
 import { createCatalogAdminPageDetailsFromSnapshot } from './views/admin/CatalogAdminPageState';
 
@@ -372,7 +372,7 @@ export const CatalogAdminProvider: FC<{ children: ReactNode }> = ({ children }) 
         window.addEventListener('keydown', handleKeyDown);
 
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [adminMode, editingOffer, editingPageData, editingRootPage, editingPageNode]);
+    }, [adminMode, editingOffer, editingPageData, editingRootPage, editingPageNode, setEditingOffer]);
 
     useMessageEvent(CatalogAdminResultEvent, (event: CatalogAdminResultEvent) => {
         const parser = event.getParser();

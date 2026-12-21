@@ -1,5 +1,5 @@
-import { IObjectData } from '@octane/renderer';
-import { IAvatarInfo } from './IAvatarInfo';
+import type { IObjectData } from '@octane/renderer';
+import type { IAvatarInfo } from './IAvatarInfo';
 
 export class AvatarInfoFurni implements IAvatarInfo {
     public static FURNI: string = 'IFI_FURNI';

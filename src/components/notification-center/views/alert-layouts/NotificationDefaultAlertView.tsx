@@ -1,14 +1,14 @@
-import { FC, useMemo, useState } from 'react';
+import { type FC, useMemo, useState } from 'react';
 import {
     DispatchUiEvent,
     LocalizeText,
-    NotificationAlertItem,
+    type NotificationAlertItem,
     NotificationAlertType,
     OpenUrl,
     RoomWidgetUpdateChatInputContentEvent,
     SanitizeHtml
 } from '../../../../api';
-import { Button, Column, Flex, LayoutNotificationAlertView, LayoutNotificationAlertViewProps } from '../../../../common';
+import { Button, Column, Flex, LayoutNotificationAlertView, type LayoutNotificationAlertViewProps } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
@@ -150,7 +150,7 @@ export const NotificationDefaultAlertView: FC<NotificationDefaultAlertViewProps>
                     {item.imageUrl && !imageFailed && (
                         <img
                             alt={item.title}
-                            className="align-self-baseline"
+                            className="self-baseline"
                             src={item.imageUrl}
                             onError={() => {
                                 setImageFailed(true);
@@ -193,7 +193,7 @@ export const NotificationDefaultAlertView: FC<NotificationDefaultAlertViewProps>
                         {item.clickUrl && item.clickUrl.length > 0 && item.imageUrl && !imageFailed && (
                             <>
                                 <hr className="my-2 w-full" />
-                                <Button className="align-self-center px-3" onClick={visitUrl}>
+                                <Button className="self-center px-3" onClick={visitUrl}>
                                     {LocalizeText(item.clickUrlText)}
                                 </Button>
                             </>

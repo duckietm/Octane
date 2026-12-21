@@ -4,8 +4,8 @@ import {
     isWiredObjectInspectionFor,
     SendMessageComposer,
     WIRED_OBJECT_INSPECTION_POLL_MS,
-    WiredObjectInspectionData,
-    WiredObjectInspectionRequest
+    type WiredObjectInspectionData,
+    type WiredObjectInspectionRequest
 } from '../../api';
 import { useMessageEvent } from '../events';
 

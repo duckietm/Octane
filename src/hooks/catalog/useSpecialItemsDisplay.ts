@@ -4,7 +4,7 @@ import {
     GetHasClaimedProductComposer,
     GetSessionDataManager,
     HasClaimedProductEvent,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     RemoveLinkEventTracker
 } from '@octane/renderer';
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
@@ -18,9 +18,9 @@ import {
     parseSpecialItems,
     parseSpecialItemsLink,
     SPECIAL_ITEMS_LINK_PREFIX,
-    SpecialItem,
+    type SpecialItem,
     SpecialItemsClaimState,
-    SpecialItemsClaimStateValue,
+    type SpecialItemsClaimStateValue,
     specialItemsRotationReducer
 } from './specialItemsDisplay.helpers';
 

@@ -1,6 +1,6 @@
 import { Progress } from '@base-ui/react/progress';
-import { FC, MutableRefObject, useMemo } from 'react';
-import { Column, ColumnProps, Flex } from '..';
+import { type FC, type MutableRefObject, useMemo } from 'react';
+import { Column, type ColumnProps, Flex } from '..';
 
 interface LayoutProgressBarProps extends ColumnProps {
     text?: string;

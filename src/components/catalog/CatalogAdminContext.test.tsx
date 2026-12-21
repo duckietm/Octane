@@ -4,9 +4,11 @@ import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CatalogAdminProvider, useCatalogAdmin } from './CatalogAdminContext';
 
+type AdminMessageEvent = { getParser: () => Record<string, unknown> };
+
 const mocks = vi.hoisted(() => ({
     applyMutation: vi.fn(),
-    handlers: new Map<string, (event: any) => void>(),
+    handlers: new Map<string, (event: AdminMessageEvent) => void>(),
     loadHistory: vi.fn(),
     refresh: vi.fn(),
     refreshCurrentPage: vi.fn(),
@@ -25,7 +27,8 @@ vi.mock('../../api', () => ({
 vi.mock('../../hooks', () => ({
     useCatalogActions: () => ({ refreshIndex: mocks.refreshIndex, refreshCurrentPage: mocks.refreshCurrentPage }),
     useCatalogUiState: () => ({ currentType: 'NORMAL' }),
-    useMessageEvent: (eventType: any, handler: (event: any) => void) => mocks.handlers.set(`${eventType?.name ?? 'anonymous'}-${mocks.handlers.size}`, handler),
+    useMessageEvent: (eventType: { name?: string } | undefined, handler: (event: AdminMessageEvent) => void) =>
+        mocks.handlers.set(`${eventType?.name ?? 'anonymous'}-${mocks.handlers.size}`, handler),
     useNotificationActions: () => ({ simpleAlert: null })
 }));
 
@@ -55,7 +58,11 @@ const Probe = ({ action }: { action: PageMutationAction }) => {
         }
     };
 
-    return <button onClick={mutate}>{action}</button>;
+    return (
+        <button type="button" onClick={mutate}>
+            {action}
+        </button>
+    );
 };
 
 const OfferProbe = () => {
@@ -63,7 +70,9 @@ const OfferProbe = () => {
 
     return (
         <div>
-            <button onClick={() => admin.setEditingOffer({ offerId: 99 } as any)}>open-offer</button>
+            <button type="button" onClick={() => admin.setEditingOffer({ offerId: 99 } as NonNullable<Parameters<typeof admin.setEditingOffer>[0]>)}>
+                open-offer
+            </button>
             <span data-testid="offer-name">{admin.editingOfferDetails?.catalogName ?? ''}</span>
         </div>
     );
@@ -74,6 +83,7 @@ const SaveProbe = () => {
     return (
         <div>
             <button
+                type="button"
                 onClick={() =>
                     admin.savePage({
                         pageId: 42,
@@ -120,7 +130,7 @@ const emitAdminResult = (parser: Record<string, unknown>) => {
 };
 
 describe('CatalogAdminProvider page mutations', () => {
-    let studio: Record<string, any>;
+    let studio: Record<string, unknown>;
 
     beforeEach(() => {
         mocks.applyMutation.mockReset();

@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { LocalizeText } from '../../api';
 import { Column } from '../Column';
 import { Flex } from '../Flex';

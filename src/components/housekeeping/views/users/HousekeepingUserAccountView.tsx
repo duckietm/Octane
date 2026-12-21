@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { FaHourglassHalf, FaKey, FaStop, FaUserShield } from 'react-icons/fa';
 import {
     formatHousekeepingDateTime,
@@ -7,8 +7,8 @@ import {
     HOUSEKEEPING_TEMP_RANK_MAX_DAYS,
     HousekeepingApi,
     housekeepingTempRankSeconds,
-    IHousekeepingList,
-    IHousekeepingUser,
+    type IHousekeepingList,
+    type IHousekeepingUser,
     LocalizeText
 } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

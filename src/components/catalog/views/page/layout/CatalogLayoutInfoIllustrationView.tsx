@@ -1,7 +1,7 @@
-import { CSSProperties, FC } from 'react';
+import type { CSSProperties, FC } from 'react';
 import { GetConfigurationValue, handleInternalLinkClick, SanitizeHtmlWithInternalLinks } from '../../../../../api';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
-import { CatalogLayoutProps } from './CatalogLayout.types';
+import type { CatalogLayoutProps } from './CatalogLayout.types';
 
 /** Where AIR places the description html and the illustration of an info page (pixels in the 360 x 460 page). */
 interface InfoIllustrationLayout {

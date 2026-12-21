@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import {
     isPointerAccessorCandidate,
     LocalizeText,
@@ -20,7 +20,12 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
 import { WiredVariablePicker } from '../WiredVariablePicker';
-import { buildWiredVariablePickerEntries, createCustomVariableToken, getCustomVariableItemId, IWiredVariablePickerEntry } from '../WiredVariablePickerData';
+import {
+    buildWiredVariablePickerEntries,
+    createCustomVariableToken,
+    getCustomVariableItemId,
+    type IWiredVariablePickerEntry
+} from '../WiredVariablePickerData';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
 
 const MAX_NAME_LENGTH = 40;
@@ -51,7 +56,7 @@ const normalizeVariableName = (value: string) => {
  * a context variable that holds the furni id of the pointed variable's WIRED box while a stack runs. The header
  * selector picks which variable list (furni, user, global, context) the pointer is listed in.
  */
-export const WiredExtraPointerVariableView: FC<{}> = () => {
+export const WiredExtraPointerVariableView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

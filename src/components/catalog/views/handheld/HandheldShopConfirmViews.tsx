@@ -1,7 +1,7 @@
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 import { LocalizeText } from '../../../../api';
 import { Checkbox } from '../../../../common/Checkbox';
-import { HandheldShopButton, HandheldShopCard, HandheldShopPrice, HandheldShopPricePart } from './HandheldShopDialogParts';
+import { HandheldShopButton, HandheldShopCard, HandheldShopPrice, type HandheldShopPricePart } from './HandheldShopDialogParts';
 
 /** The credit-spending disclaimer some hotels ask to be ticked before a purchase. */
 export interface HandheldShopDisclaimer {

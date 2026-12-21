@@ -1,4 +1,4 @@
-import { GetPromoArticlesComposer, PromoArticleData, PromoArticlesMessageEvent } from '@octane/renderer';
+import { GetPromoArticlesComposer, type PromoArticleData, PromoArticlesMessageEvent } from '@octane/renderer';
 import { useEffect, useState } from 'react';
 import { SendMessageComposer } from '../../api';
 import { PROMO_ARTICLE_MAX, PROMO_ARTICLE_REFRESH_MS } from '../../api/hotel-view/LandingViewWidgets';

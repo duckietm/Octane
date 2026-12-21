@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
@@ -6,7 +6,7 @@ import { WiredSliderSection } from '../WiredSliderSection';
 import { WiredTriggerBaseView } from './WiredTriggerBaseView';
 
 /** Official: [v], 1..10 steps of 50 ms; the title carries the milliseconds, no number input. */
-export const WiredTriggeExecutePeriodicallyShortView: FC<{}> = () => {
+export const WiredTriggeExecutePeriodicallyShortView: FC = () => {
     const [time, setTime] = useState(1);
     const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
 

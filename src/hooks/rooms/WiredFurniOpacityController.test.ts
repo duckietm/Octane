@@ -3,10 +3,10 @@ import { describe, expect, it } from 'vitest';
 import {
     clampWiredOpacity,
     WiredFurniOpacityController,
-    WiredOpacityFrameScheduler,
-    WiredOpacityObject,
-    WiredOpacityObjectModel,
-    WiredOpacityObjectSource,
+    type WiredOpacityFrameScheduler,
+    type WiredOpacityObject,
+    type WiredOpacityObjectModel,
+    type WiredOpacityObjectSource,
     wiredOpacityEasing
 } from './WiredFurniOpacityController';
 

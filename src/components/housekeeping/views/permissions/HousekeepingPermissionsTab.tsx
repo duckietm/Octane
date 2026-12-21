@@ -1,11 +1,11 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { FaExclamationTriangle, FaKey, FaLock, FaSearch, FaSync } from 'react-icons/fa';
 import {
     filterHousekeepingPermissionRows,
     HOUSEKEEPING_PERMISSIONS_LIST,
     HousekeepingApi,
-    HousekeepingMatrixRank,
-    HousekeepingPermissionMatrix,
+    type HousekeepingMatrixRank,
+    type HousekeepingPermissionMatrix,
     housekeepingFailureKey,
     LocalizeText,
     readHousekeepingPermissionMatrix

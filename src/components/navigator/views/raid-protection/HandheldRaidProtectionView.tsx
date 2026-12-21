@@ -1,5 +1,5 @@
-import { FC, useId } from 'react';
-import { IRaidProtectionEditable } from '../../../../api/navigator/RaidProtection';
+import { type FC, useId } from 'react';
+import type { IRaidProtectionEditable } from '../../../../api/navigator/RaidProtection';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Checkbox } from '../../../../common/Checkbox';
 import { DraggableWindow } from '../../../../common/draggable-window';

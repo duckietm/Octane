@@ -1,5 +1,5 @@
-import { AddLinkEventTracker, CreateLinkEvent, GetSessionDataManager, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, KeyboardEvent, useEffect, useMemo, useState } from 'react';
+import { AddLinkEventTracker, CreateLinkEvent, GetSessionDataManager, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
+import { type FC, type KeyboardEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import {
     FaArrowLeft,
     FaCheckCircle,
@@ -29,7 +29,7 @@ import { BaseButton } from '../../common/BaseButton';
 import { DraggableWindow } from '../../common/draggable-window';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
-import { HandheldAccountForm, HandheldUserAccountSettingsView } from './HandheldUserAccountSettingsView';
+import { type HandheldAccountForm, HandheldUserAccountSettingsView } from './HandheldUserAccountSettingsView';
 
 const MIN_PASSWORD_LENGTH = 8;
 const MAX_PASSWORD_LENGTH = 128;
@@ -62,7 +62,7 @@ const passwordStrength = (value: string): { score: number; labelKey: string; col
     return { score: 4, labelKey: 'usersettings.strength.strong', color: 'bg-[#00800b]' };
 };
 
-export const UserAccountSettingsView: FC<{}> = () => {
+export const UserAccountSettingsView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [section, setSection] = useState<Section>('menu');
     const [currentPassword, setCurrentPassword] = useState('');
@@ -94,7 +94,7 @@ export const UserAccountSettingsView: FC<{}> = () => {
 
     const strength = useMemo(() => passwordStrength(newPassword), [newPassword]);
 
-    const resetForm = () => {
+    const resetForm = useCallback(() => {
         setCurrentPassword('');
         setNewPassword('');
         setConfirmPassword('');
@@ -107,14 +107,14 @@ export const UserAccountSettingsView: FC<{}> = () => {
         setNewUsername('');
         setShowUsernamePassword(false);
         setFeedback(null);
-    };
+    }, []);
 
-    const close = () => {
+    const close = useCallback(() => {
         setIsVisible(false);
         setSection('menu');
         resetForm();
         setSubmitting(false);
-    };
+    }, [resetForm]);
 
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {
@@ -144,7 +144,7 @@ export const UserAccountSettingsView: FC<{}> = () => {
         AddLinkEventTracker(linkTracker);
 
         return () => RemoveLinkEventTracker(linkTracker);
-    }, []);
+    }, [resetForm, close]);
 
     const submitPasswordChange = async () => {
         if (submitting) return;

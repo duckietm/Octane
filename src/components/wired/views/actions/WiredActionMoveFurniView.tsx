@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -11,7 +11,7 @@ import {
     WIRED_ROTATE_CCW_ICON,
     WIRED_ROTATE_CW_ICON,
     WiredIconRadioGroup,
-    WiredIconRadioOption
+    type WiredIconRadioOption
 } from '../WiredMoveIconRadios';
 import { slotFurniSource } from '../WiredSourceSlots';
 import { WiredSourcesSelector } from '../WiredSourcesSelector';
@@ -39,7 +39,7 @@ const ROTATION_ICONS: Record<number, string> = { 1: WIRED_ROTATE_CW_ICON, 2: WIR
 
 const rotationOptions: number[] = [0, 1, 2, 3];
 
-export const WiredActionMoveFurniView: FC<{}> = (props) => {
+export const WiredActionMoveFurniView: FC = () => {
     const [movement, setMovement] = useState(0);
     const [rotation, setRotation] = useState(0);
     const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');

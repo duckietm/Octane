@@ -1,4 +1,4 @@
-import { RoomDataParser } from '@octane/renderer';
+import type { RoomDataParser } from '@octane/renderer';
 
 export interface INavigatorData {
     homeRoomId: number;

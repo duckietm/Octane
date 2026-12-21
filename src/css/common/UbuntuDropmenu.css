@@ -12,7 +12,7 @@
 .ubuntu-dropmenu__field,
 .ubuntu-dropmenu__list {
     border: 0 solid transparent;
-    border-image-source: url('../../assets/images/habbo-skin/slices/dropmenu-3-frame.png');
+    border-image-source: url("../../assets/images/habbo-skin/slices/dropmenu-3-frame.png");
     border-image-slice: 6 fill;
     border-image-width: 6px;
     border-image-repeat: stretch;
@@ -29,7 +29,10 @@
     padding: 0;
     overflow: hidden;
     color: #000;
-    font: 400 12px/14px HabboAirUbuntu, Ubuntu, sans-serif;
+    font:
+        400 12px / 14px HabboAirUbuntu,
+        Ubuntu,
+        sans-serif;
     text-align: left;
     cursor: pointer;
 }
@@ -81,7 +84,10 @@
     display: block;
     overflow: hidden;
     color: #000;
-    font: 400 12px/17px HabboAirUbuntu, Ubuntu, sans-serif;
+    font:
+        400 12px / 17px HabboAirUbuntu,
+        Ubuntu,
+        sans-serif;
     white-space: nowrap;
 }
 

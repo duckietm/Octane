@@ -1,6 +1,6 @@
 import { RequestMessengerHistoryComposer } from '@octane/renderer';
-import { MessengerState, selectMessages } from '../../../api';
-import { MessengerAction } from '../../../api/friends/messenger/messengerReducer';
+import { type MessengerState, selectMessages } from '../../../api';
+import type { MessengerAction } from '../../../api/friends/messenger/messengerReducer';
 
 type Dispatch = (action: MessengerAction) => void;
 type Send = (composer: object) => void;

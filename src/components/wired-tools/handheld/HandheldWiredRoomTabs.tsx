@@ -1,5 +1,5 @@
-import { IWiredChestTransactionRow, IWiredSetupImportReport } from '@octane/renderer';
-import { ChangeEvent, FC, RefObject } from 'react';
+import type { IWiredChestTransactionRow, IWiredSetupImportReport } from '@octane/renderer';
+import type { ChangeEvent, FC, RefObject } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { Checkbox } from '../../../common/Checkbox';
 import { Radio } from '../../../common/Radio';

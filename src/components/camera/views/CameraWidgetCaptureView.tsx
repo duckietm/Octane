@@ -1,5 +1,5 @@
-import { CreateLinkEvent, GetRenderer, GetRoomEngine, OctaneTexture, TextureUtils } from '@octane/renderer';
-import { FC, useEffect, useRef } from 'react';
+import { CreateLinkEvent, GetRenderer, GetRoomEngine, type OctaneTexture, TextureUtils } from '@octane/renderer';
+import { type FC, useEffect, useRef } from 'react';
 import {
     blitRoomCanvasToViewfinder,
     CameraPicture,

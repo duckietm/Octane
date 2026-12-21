@@ -1,8 +1,8 @@
 import {
-    ExtendedForumData,
+    type ExtendedForumData,
     GetMessagesMessageComposer,
-    GuildForumThread,
-    MessageData,
+    type GuildForumThread,
+    type MessageData,
     ModerateMessageMessageComposer,
     PostMessageMessageEvent,
     PostThreadMessageEvent,
@@ -10,7 +10,7 @@ import {
     UpdateMessageMessageEvent,
     UpdateThreadMessageEvent
 } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 import { GetUserProfile, LocalizeText, ReportType, SendMessageComposer } from '../../../../api';
 import hideIcon from '../../../../assets/images/groups/native/forum_forum_hide.png';
 import reportIcon from '../../../../assets/images/groups/native/forum_forum_report.png';

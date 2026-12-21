@@ -1,5 +1,5 @@
 import { RoomObjectCategory } from '@octane/renderer';
-import { FC } from 'react';
+import type { FC } from 'react';
 import { LocalizeText } from '../../../../api';
 import { Column, DraggableWindow, Text } from '../../../../common';
 import { useFurnitureHighScoreWidget } from '../../../../hooks';
@@ -11,7 +11,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldHighScoreView } from './handheld/HandheldHighScoreView';
 
-export const FurnitureHighScoreView: FC<{}> = (props) => {
+export const FurnitureHighScoreView: FC = () => {
     const {
         stuffDatas = null,
         getScoreType = null,

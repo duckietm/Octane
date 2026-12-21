@@ -1,5 +1,5 @@
 import { CreateLinkEvent } from '@octane/renderer';
-import { FC } from 'react';
+import type { FC } from 'react';
 import { GetConfigurationValue, LocalizeText, SanitizeHtml } from '../../../api';
 import { Button, Column, Flex, Text } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
@@ -130,7 +130,7 @@ export const GuideToolMenuView: FC<GuideToolMenuViewProps> = (props) => {
                     )}
                 </div>
                 <hr className="octane-card-divider m-0" />
-                <div className="flex justify-enter items-center gap-2">
+                <div className="flex items-center gap-2">
                     <div className="info-icon" />
                     <div className="flex flex-col gap-1">
                         <div

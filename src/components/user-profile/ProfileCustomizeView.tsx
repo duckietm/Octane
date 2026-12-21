@@ -1,5 +1,5 @@
-import { UserProfileParser } from '@octane/renderer';
-import { ChangeEvent, CSSProperties, FC, ReactNode, useEffect, useRef, useState } from 'react';
+import type { UserProfileParser } from '@octane/renderer';
+import { type ChangeEvent, type CSSProperties, type FC, type ReactNode, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { FaArrowDown, FaArrowLeft, FaArrowRight, FaArrowUp, FaLock, FaRedo, FaTimes, FaUndo } from 'react-icons/fa';
 import {
     clampProfileAvatarOffset,
@@ -24,14 +24,14 @@ import {
     PROFILE_IMAGE_ACCEPT,
     PROFILE_IMAGE_MAX_BYTES,
     PROFILE_IMAGE_MAX_SOURCE_BYTES,
-    ProfileAvatarPose,
-    ProfileBackgroundStyle,
-    ProfileCustomizationChange,
-    ProfileCustomizationData,
-    ProfileImageKind,
-    ProfileImagePlacement,
-    ProfileLibraryPicture,
-    ProfileOptions,
+    type ProfileAvatarPose,
+    type ProfileBackgroundStyle,
+    type ProfileCustomizationChange,
+    type ProfileCustomizationData,
+    type ProfileImageKind,
+    type ProfileImagePlacement,
+    type ProfileLibraryPicture,
+    type ProfileOptions,
     parseProfileBackgroundStyle,
     profileAvatarPose,
     profileBackgroundStyleCss,
@@ -351,13 +351,15 @@ export const ProfileCustomizeView: FC<ProfileCustomizeViewProps> = ({ userProfil
         }
     };
 
-    useEffect(() => {
+    const onMoveBannerRequest = useEffectEvent(() => {
         if (moveBannerRequest === handledMoveRequest.current) return;
 
         handledMoveRequest.current = moveBannerRequest;
         setActiveTab('banner');
         void moveBanner();
-    }, [moveBannerRequest]);
+    });
+
+    useEffect(() => onMoveBannerRequest(), [moveBannerRequest]);
 
     const pickFile = (kind: ProfileImageKind) => {
         uploadKind.current = kind;

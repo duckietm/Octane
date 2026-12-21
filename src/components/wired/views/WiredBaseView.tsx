@@ -4,14 +4,14 @@ import {
     ConditionDefinition,
     GetRoomEngine,
     GetSessionDataManager,
-    Triggerable,
+    type Triggerable,
     TriggerDefinition,
     WiredActionDefinition,
     WiredAddonDefinition,
     WiredSelectorDefinition,
     WiredVariableDefinition
 } from '@octane/renderer';
-import { CSSProperties, FC, PropsWithChildren, ReactNode, useEffect, useState } from 'react';
+import { type CSSProperties, type FC, type PropsWithChildren, type ReactNode, useEffect, useEffectEvent, useState } from 'react';
 import {
     CreateLinkEvent,
     GetWebApiDocsUrl,
@@ -26,8 +26,8 @@ import {
     WIRED_HEADER_BUTTON_KEYS,
     WIRED_STYLE_TOKENS,
     WiredFurniType,
-    WiredHeaderButtonMode,
-    WiredHolderKind,
+    type WiredHeaderButtonMode,
+    type WiredHolderKind,
     WiredSelectionVisualizer,
     wiredStyleClassName,
     wiredStyleVariables
@@ -272,7 +272,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
         proceed();
     };
 
-    useEffect(() => {
+    const onSaveRequest = useEffectEvent(() => {
         if (!needsSave) return;
 
         if (keepOpenOnSave && saveWiredAndKeepOpen) {
@@ -282,7 +282,9 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
 
         setNeedsSave(false);
         setKeepOpenOnSave(false);
-    }, [needsSave, keepOpenOnSave, saveWired, saveWiredAndKeepOpen]);
+    });
+
+    useEffect(() => onSaveRequest(), [needsSave, keepOpenOnSave, saveWired, saveWiredAndKeepOpen]);
 
     // The quick menu. Copy pushes the view's current settings into the hook first (the same
     // step "ready" takes), so the clipboard holds what is on screen and not what was last saved.
@@ -410,9 +412,11 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
         });
     }, [trigger, requiresFurni, setFurniIds]);
 
-    useEffect(() => {
+    const onMount = useEffectEvent(() => {
         return () => clearRoomAreaSelection();
-    }, []);
+    });
+
+    useEffect(() => onMount(), []);
 
     // Official highlightActiveWired(): the box being edited is tinted while its window is open.
     const activeWiredId = trigger?.id ?? null;

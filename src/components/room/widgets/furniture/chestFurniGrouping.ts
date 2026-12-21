@@ -1,4 +1,4 @@
-import { IChestFurniStoredItem } from '@octane/renderer';
+import type { IChestFurniStoredItem } from '@octane/renderer';
 
 /** Matches official {@code FurniChestView.itemTypeKey}. */
 export const chestFurniTypeKey = (item: IChestFurniStoredItem): string => `${item.wallItem ? 1 : 0}-${item.baseItemId}-${item.legacyPosterId ?? ''}`;

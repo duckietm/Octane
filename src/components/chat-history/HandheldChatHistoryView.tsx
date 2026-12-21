@@ -1,6 +1,6 @@
-import { FC, RefObject, UIEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, type RefObject, type UIEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { FaArrowDown, FaUserSlash } from 'react-icons/fa';
-import { buildChatHistorySections, ChatEntryType, IChatEntry, localizeWithFallback } from '../../api';
+import { buildChatHistorySections, ChatEntryType, type IChatEntry, localizeWithFallback } from '../../api';
 import { BaseButton } from '../../common/BaseButton';
 import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';

@@ -61,8 +61,8 @@
     -webkit-overflow-scrolling: touch;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-profile__scroll,
-:root[data-handheld='landscape'] .octane-handheld-customize__scroll {
+:root[data-handheld="landscape"] .octane-handheld-profile__scroll,
+:root[data-handheld="landscape"] .octane-handheld-customize__scroll {
     padding: var(--hh-space-2) var(--hh-space-3);
 }
 
@@ -76,7 +76,7 @@
     min-width: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-profile__columns {
+:root[data-handheld="landscape"] .octane-handheld-profile__columns {
     flex-direction: row;
     align-items: flex-start;
 }
@@ -89,7 +89,7 @@
     min-width: 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-profile__main {
+:root[data-handheld="landscape"] .octane-handheld-profile__main {
     flex: 1 1 0;
 }
 
@@ -108,7 +108,7 @@
     color: var(--hh-air-text);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-profile__card.is-friends {
+:root[data-handheld="landscape"] .octane-handheld-profile__card.is-friends {
     flex: 1 1 0;
 }
 
@@ -130,7 +130,7 @@
     border-bottom: 3px solid var(--profile-accent, var(--hh-air-box));
 }
 
-:root[data-handheld='landscape'] .octane-handheld-profile__card.is-hero > .octane-extended-profile__banner {
+:root[data-handheld="landscape"] .octane-handheld-profile__card.is-hero > .octane-extended-profile__banner {
     height: 72px;
 }
 
@@ -317,7 +317,7 @@
     flex-basis: 100%;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-profile__action.is-wide {
+:root[data-handheld="landscape"] .octane-handheld-profile__action.is-wide {
     flex-basis: 40%;
 }
 
@@ -488,7 +488,7 @@
     border-radius: var(--hh-radius-l) var(--hh-radius-l) 0 0;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-profile .octane-extended-profile__blocked-overlay {
+:root[data-handheld="landscape"] .octane-handheld-profile .octane-extended-profile__blocked-overlay {
     flex-direction: row;
 }
 
@@ -510,7 +510,7 @@
     text-decoration: underline;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-profile .octane-extended-profile__blocked-frank {
+:root[data-handheld="landscape"] .octane-handheld-profile .octane-extended-profile__blocked-frank {
     width: 111px;
     height: 144px;
 }
@@ -668,7 +668,7 @@
     box-shadow: var(--hh-shadow-card);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-customize .octane-profile-customize__preview .octane-extended-profile__banner {
+:root[data-handheld="landscape"] .octane-handheld-customize .octane-profile-customize__preview .octane-extended-profile__banner {
     height: 64px;
 }
 
@@ -820,7 +820,7 @@
     font-size: var(--hh-size-m);
 }
 
-:root[data-handheld] .octane-handheld-customize .octane-profile-customize__colour input[type='color'] {
+:root[data-handheld] .octane-handheld-customize .octane-profile-customize__colour input[type="color"] {
     width: 48px;
     height: 36px;
     border-color: var(--hh-air-box-line);
@@ -837,14 +837,14 @@
 }
 
 /* Border and pose: the large picture above its controls upright, beside them on the side. */
-:root[data-handheld='portrait'] .octane-handheld-customize .octane-profile-customize__border-layout,
-:root[data-handheld='portrait'] .octane-handheld-customize .octane-profile-customize__pose {
+:root[data-handheld="portrait"] .octane-handheld-customize .octane-profile-customize__border-layout,
+:root[data-handheld="portrait"] .octane-handheld-customize .octane-profile-customize__pose {
     flex-direction: column;
     align-items: center;
 }
 
-:root[data-handheld='portrait'] .octane-handheld-customize .octane-profile-customize__border-layout > .octane-profile-customize__sections,
-:root[data-handheld='portrait'] .octane-handheld-customize .octane-profile-customize__pose > .octane-profile-customize__sections {
+:root[data-handheld="portrait"] .octane-handheld-customize .octane-profile-customize__border-layout > .octane-profile-customize__sections,
+:root[data-handheld="portrait"] .octane-handheld-customize .octane-profile-customize__pose > .octane-profile-customize__sections {
     width: 100%;
 }
 
@@ -908,7 +908,7 @@
 }
 
 /* Text fields at 16 px, so mobile Safari does not zoom into them. */
-:root[data-handheld] .octane-handheld-customize input:not([type='checkbox'], [type='radio'], [type='color'], [type='file']),
+:root[data-handheld] .octane-handheld-customize input:not([type="checkbox"], [type="radio"], [type="color"], [type="file"]),
 :root[data-handheld] .octane-handheld-customize textarea {
     font-size: var(--hh-size-field);
 }

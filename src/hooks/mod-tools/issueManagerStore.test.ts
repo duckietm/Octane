@@ -1,10 +1,10 @@
-import { IssueMessageData } from '@octane/renderer';
+import type { IssueMessageData } from '@octane/renderer';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
     forgetPendingPicks,
     ISSUE_STATE_OPEN,
     ISSUE_STATE_PICKED,
-    IssueManagerContext,
+    type IssueManagerContext,
     onIssueInfo,
     pickBundle,
     resetTrackedIssues,

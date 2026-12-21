@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect, useState } from 'react';
+import { type FC, useCallback, useEffect, useState } from 'react';
 import { LocalizeText } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -9,7 +9,7 @@ import { WiredSelectorBaseView } from './WiredSelectorBaseView';
 // Official: "any team" on a row of its own, then the teams 1-4 in 2 columns.
 const TEAM_TYPES = [1, 2, 3, 4];
 
-export const WiredSelectorUsersTeamView: FC<{}> = () => {
+export const WiredSelectorUsersTeamView: FC = () => {
     const [teamType, setTeamType] = useState(0);
     const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
 

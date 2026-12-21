@@ -1,5 +1,5 @@
-import { FC, useMemo } from 'react';
-import { Base, BaseProps } from '../Base';
+import { type FC, useMemo } from 'react';
+import { Base, type BaseProps } from '../Base';
 
 interface LayoutRarityLevelViewProps extends BaseProps<HTMLDivElement> {
     level: number;

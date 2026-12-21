@@ -1,5 +1,5 @@
-import { FC } from 'react';
-import { LocalizeText, localizeWithFallback, MessengerRequest } from '../../../../../api';
+import type { FC } from 'react';
+import { LocalizeText, localizeWithFallback, type MessengerRequest } from '../../../../../api';
 import { UserProfileIconView } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';

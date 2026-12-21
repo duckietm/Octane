@@ -1,11 +1,11 @@
-import { GetSessionDataManager, IFurnitureData } from '@octane/renderer';
-import { ChangeEvent, FC, KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { GetSessionDataManager, type IFurnitureData } from '@octane/renderer';
+import { type ChangeEvent, type FC, type KeyboardEvent, useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { FaTimes } from 'react-icons/fa';
 import {
     CatalogPage,
     FurnitureOffer,
     GetProductDataForLocalization,
-    IPurchasableOffer,
+    type IPurchasableOffer,
     LocalizeText,
     localizeWithFallback,
     PageLocalization,
@@ -31,7 +31,7 @@ const getSearchTerms = (furniture: IFurnitureData): string[] => [
     (GetProductDataForLocalization(furniture.fullName) ?? GetProductDataForLocalization(furniture.className))?.name
 ];
 
-export const CatalogSearchView: FC<{}> = () => {
+export const CatalogSearchView: FC = () => {
     const { rootNode = null, searchResult = null } = useCatalogData();
     const { currentType = null } = useCatalogUiState();
     const { beginCatalogSearch = null, endCatalogSearch = null } = useCatalogActions();
@@ -45,11 +45,11 @@ export const CatalogSearchView: FC<{}> = () => {
     const searchRootRef = useRef(rootNode);
     const previousSearchResult = useRef(searchResult);
 
-    const cancelTimer = () => {
+    const cancelTimer = useCallback(() => {
         if (searchTimeout.current) clearTimeout(searchTimeout.current);
 
         searchTimeout.current = null;
-    };
+    }, []);
 
     // HabboCatalog.performSearch (HabboCatalog.as:1901-1968): the results page, and the navigator filtered to the pages
     // that sell a match or whose name holds the text.
@@ -118,7 +118,7 @@ export const CatalogSearchView: FC<{}> = () => {
                 runSearch(value);
             }, CATALOG_SEARCH_DEBOUNCE_MS);
         },
-        [endSearch, runSearch]
+        [cancelTimer, endSearch, runSearch]
     );
 
     const onSearchChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -144,7 +144,7 @@ export const CatalogSearchView: FC<{}> = () => {
 
     // Another catalogue (NORMAL / BUILDERS_CLUB) starts without a search; a new tree (index loaded, publish) reruns the
     // running one. Mounting again (the catalog reopened) keeps the search as it was.
-    useEffect(() => {
+    const onCatalogueChange = useEffectEvent(() => {
         const rootChanged = searchRootRef.current !== rootNode;
 
         searchRootRef.current = rootNode;
@@ -158,7 +158,9 @@ export const CatalogSearchView: FC<{}> = () => {
         }
 
         if (rootChanged && searchValue) scheduleSearch(searchValue, !!searchResult);
-    }, [currentType, rootNode]);
+    });
+
+    useEffect(() => onCatalogueChange(), [currentType, rootNode]);
 
     // The search ended elsewhere (a tab, a catalog link, another catalogue): the field follows.
     useEffect(() => {
@@ -170,9 +172,9 @@ export const CatalogSearchView: FC<{}> = () => {
 
         cancelTimer();
         setSearchValue('');
-    }, [searchResult]);
+    }, [searchResult, cancelTimer]);
 
-    useEffect(() => () => cancelTimer(), []);
+    useEffect(() => () => cancelTimer(), [cancelTimer]);
 
     const hasQuery = searchValue.length > 0;
 

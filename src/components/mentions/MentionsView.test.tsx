@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { IMentionEntry } from '../../api/mentions';
+import type { IMentionEntry } from '../../api/mentions';
 
 const requestMentions = vi.fn();
 const requestMoreMentions = vi.fn();

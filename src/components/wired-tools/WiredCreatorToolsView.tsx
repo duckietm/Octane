@@ -8,7 +8,7 @@ import {
     WiredErrorLogsClearComposer,
     WiredFurniRuntimeStateRequestComposer
 } from '@octane/renderer';
-import { FC, KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, type KeyboardEvent, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import {
     AddAnimationTickerCallback,
     canHighlightWiredBoxesFor,
@@ -37,7 +37,6 @@ import {
 } from '../../api/wired/WiredVariableCatalog';
 import { WIRED_OFFICIAL_TARGET_FURNI, WIRED_OFFICIAL_TARGET_USER } from '../../api/wired/WiredVariableTargets';
 import wiredGlobalPlaceholderImage from '../../assets/images/wiredtools/wired_global_placeholder.png';
-import wiredMonitorImage from '../../assets/images/wiredtools/wired_monitor.png';
 import {
     DraggableWindowPosition,
     LayoutAvatarImageView,
@@ -102,7 +101,7 @@ import {
     resolveMonitorRoomCounters,
     WIRED_MONITOR_CLEAR_LOGS_TIMEOUT_MS
 } from './WiredCreatorTools.helpers';
-import {
+import type {
     InspectionVariable,
     MonitorLog,
     MonitorLogDetails,
@@ -144,90 +143,95 @@ import {
     managedHolderWarningText as managedHolderWarningTextOf,
     variableManageCategoryHeader as variableManageCategoryHeaderOf
 } from './WiredVariableManage.helpers';
-import { HOLDER_TYPE_FURNI, HOLDER_TYPE_USER, WiredHolderDescription, WiredVariableOwnersView } from './WiredVariableOwnersView';
+import { HOLDER_TYPE_FURNI, HOLDER_TYPE_USER, type WiredHolderDescription, WiredVariableOwnersView } from './WiredVariableOwnersView';
 import type { WiredVariablesTabViewProps } from './WiredVariablesTabView';
 import { WiredVariablesTabView } from './WiredVariablesTabView';
 import { useWiredCreatorToolsUiStore } from './wiredCreatorToolsUiStore';
 
+// The store builds its setters once and never replaces them: taking them here keeps them out of every render
+// and out of every dependency list.
+const {
+    setIsVisible,
+    setActiveTab,
+    setVariablesType,
+    setSelectedFurniLiveState,
+    setSelectedUserLiveState,
+    resetMonitorSnapshot,
+    setIsMonitorHistoryOpen,
+    setIsSelfDonationOpen,
+    setIsRoomLogsOpen,
+    setIsMonitorInfoOpen,
+    setMonitorHistorySeverityFilter,
+    setMonitorHistoryTypeFilter,
+    setEditingVariable,
+    setEditingValue,
+    setSelectedInspectionVariableKeys,
+    setIsInspectionGiveOpen,
+    setInspectionGiveVariableItemId,
+    setInspectionGiveValue,
+    setIsVariableManageOpen,
+    setIsArrayInspectorOpen,
+    setSelectedManagedVariableEntry,
+    setSelectedManagedHolderVariableId,
+    setEditingManagedHolderVariableId,
+    setEditingManagedHolderValue,
+    setIsManagedGiveOpen,
+    setManagedGiveVariableItemId,
+    setManagedGiveValue,
+    setIsVariableHighlightActive,
+    setVariableHighlightOverlays,
+    setSelectedVariableKeys
+} = useWiredCreatorToolsUiStore.getState();
+
 /** Our variable types as the official idtype (0 made with a box, 1 internal). */
-export const WiredCreatorToolsView: FC<{}> = () => {
+export const WiredCreatorToolsView: FC = () => {
     const openVariablesExplorer = useVariablesExplorerStore((s) => s.open);
     const isHandheld = useIsHandheld();
     const isVisible = useWiredCreatorToolsUiStore((s) => s.isVisible);
-    const setIsVisible = useWiredCreatorToolsUiStore((s) => s.setIsVisible);
     const activeTab = useWiredCreatorToolsUiStore((s) => s.activeTab);
-    const setActiveTab = useWiredCreatorToolsUiStore((s) => s.setActiveTab);
     const inspectionType = useWiredCreatorToolsUiStore((s) => s.inspectionType);
     const variablesType = useWiredCreatorToolsUiStore((s) => s.variablesType);
-    const setVariablesType = useWiredCreatorToolsUiStore((s) => s.setVariablesType);
     // AIR WiredMenuOverviewTab: a `variable_overview/<name>` link selects that variable once it is known.
     const [pendingVariableName, setPendingVariableName] = useState('');
     const [keepSelected, setKeepSelected] = useState(false);
     const selectedFurni = useWiredCreatorToolsUiStore((s) => s.selectedFurni);
     const selectedFurniLiveState = useWiredCreatorToolsUiStore((s) => s.selectedFurniLiveState);
-    const setSelectedFurniLiveState = useWiredCreatorToolsUiStore((s) => s.setSelectedFurniLiveState);
     const selectedUser = useWiredCreatorToolsUiStore((s) => s.selectedUser);
     const selectedUserLiveState = useWiredCreatorToolsUiStore((s) => s.selectedUserLiveState);
-    const setSelectedUserLiveState = useWiredCreatorToolsUiStore((s) => s.setSelectedUserLiveState);
     const selectedUserActionVersion = useWiredCreatorToolsUiStore((s) => s.selectedUserActionVersion);
     const [globalClock, setGlobalClock] = useState(Date.now());
     const [roomEnteredAt, setRoomEnteredAt] = useState(Date.now());
     const monitorSnapshot = useWiredCreatorToolsUiStore((s) => s.monitorSnapshot);
-    const resetMonitorSnapshot = useWiredCreatorToolsUiStore((s) => s.resetMonitorSnapshot);
     const [selectedMonitorErrorType, setSelectedMonitorErrorType] = useState<string>(null);
     // AIR WiredMenuMonitorTab: "Clear all" stays disabled for CLEAR_LOGS_TIMEOUT after a clear.
     const [isMonitorClearCoolingDown, setIsMonitorClearCoolingDown] = useState(false);
     const [selectedMonitorLogDetails, setSelectedMonitorLogDetails] = useState<MonitorLogDetails>(null);
     const isMonitorHistoryOpen = useWiredCreatorToolsUiStore((s) => s.isMonitorHistoryOpen);
-    const setIsMonitorHistoryOpen = useWiredCreatorToolsUiStore((s) => s.setIsMonitorHistoryOpen);
     const isRoomLogsOpen = useWiredCreatorToolsUiStore((s) => s.isRoomLogsOpen);
     const isSelfDonationOpen = useWiredCreatorToolsUiStore((s) => s.isSelfDonationOpen);
-    const setIsSelfDonationOpen = useWiredCreatorToolsUiStore((s) => s.setIsSelfDonationOpen);
-    const setIsRoomLogsOpen = useWiredCreatorToolsUiStore((s) => s.setIsRoomLogsOpen);
     const isMonitorInfoOpen = useWiredCreatorToolsUiStore((s) => s.isMonitorInfoOpen);
-    const setIsMonitorInfoOpen = useWiredCreatorToolsUiStore((s) => s.setIsMonitorInfoOpen);
     const monitorHistorySeverityFilter = useWiredCreatorToolsUiStore((s) => s.monitorHistorySeverityFilter);
-    const setMonitorHistorySeverityFilter = useWiredCreatorToolsUiStore((s) => s.setMonitorHistorySeverityFilter);
     const monitorHistoryTypeFilter = useWiredCreatorToolsUiStore((s) => s.monitorHistoryTypeFilter);
-    const setMonitorHistoryTypeFilter = useWiredCreatorToolsUiStore((s) => s.setMonitorHistoryTypeFilter);
     const editingVariable = useWiredCreatorToolsUiStore((s) => s.editingVariable);
-    const setEditingVariable = useWiredCreatorToolsUiStore((s) => s.setEditingVariable);
     const editingValue = useWiredCreatorToolsUiStore((s) => s.editingValue);
-    const setEditingValue = useWiredCreatorToolsUiStore((s) => s.setEditingValue);
     const selectedInspectionVariableKeys = useWiredCreatorToolsUiStore((s) => s.selectedInspectionVariableKeys);
-    const setSelectedInspectionVariableKeys = useWiredCreatorToolsUiStore((s) => s.setSelectedInspectionVariableKeys);
     const isInspectionGiveOpen = useWiredCreatorToolsUiStore((s) => s.isInspectionGiveOpen);
-    const setIsInspectionGiveOpen = useWiredCreatorToolsUiStore((s) => s.setIsInspectionGiveOpen);
     const inspectionGiveVariableItemId = useWiredCreatorToolsUiStore((s) => s.inspectionGiveVariableItemId);
-    const setInspectionGiveVariableItemId = useWiredCreatorToolsUiStore((s) => s.setInspectionGiveVariableItemId);
     const inspectionGiveValue = useWiredCreatorToolsUiStore((s) => s.inspectionGiveValue);
-    const setInspectionGiveValue = useWiredCreatorToolsUiStore((s) => s.setInspectionGiveValue);
     const isVariableManageOpen = useWiredCreatorToolsUiStore((s) => s.isVariableManageOpen);
-    const setIsVariableManageOpen = useWiredCreatorToolsUiStore((s) => s.setIsVariableManageOpen);
     const isArrayInspectorOpen = useWiredCreatorToolsUiStore((s) => s.isArrayInspectorOpen);
-    const setIsArrayInspectorOpen = useWiredCreatorToolsUiStore((s) => s.setIsArrayInspectorOpen);
     const selectedManagedVariableEntry = useWiredCreatorToolsUiStore((s) => s.selectedManagedVariableEntry);
-    const setSelectedManagedVariableEntry = useWiredCreatorToolsUiStore((s) => s.setSelectedManagedVariableEntry);
     const selectedManagedHolderVariableId = useWiredCreatorToolsUiStore((s) => s.selectedManagedHolderVariableId);
-    const setSelectedManagedHolderVariableId = useWiredCreatorToolsUiStore((s) => s.setSelectedManagedHolderVariableId);
     const editingManagedHolderVariableId = useWiredCreatorToolsUiStore((s) => s.editingManagedHolderVariableId);
-    const setEditingManagedHolderVariableId = useWiredCreatorToolsUiStore((s) => s.setEditingManagedHolderVariableId);
     const editingManagedHolderValue = useWiredCreatorToolsUiStore((s) => s.editingManagedHolderValue);
-    const setEditingManagedHolderValue = useWiredCreatorToolsUiStore((s) => s.setEditingManagedHolderValue);
     const isManagedGiveOpen = useWiredCreatorToolsUiStore((s) => s.isManagedGiveOpen);
-    const setIsManagedGiveOpen = useWiredCreatorToolsUiStore((s) => s.setIsManagedGiveOpen);
     const managedGiveVariableItemId = useWiredCreatorToolsUiStore((s) => s.managedGiveVariableItemId);
-    const setManagedGiveVariableItemId = useWiredCreatorToolsUiStore((s) => s.setManagedGiveVariableItemId);
     const managedGiveValue = useWiredCreatorToolsUiStore((s) => s.managedGiveValue);
-    const setManagedGiveValue = useWiredCreatorToolsUiStore((s) => s.setManagedGiveValue);
     const isVariableHighlightActive = useWiredCreatorToolsUiStore((s) => s.isVariableHighlightActive);
-    const setIsVariableHighlightActive = useWiredCreatorToolsUiStore((s) => s.setIsVariableHighlightActive);
     const variableHighlightOverlays = useWiredCreatorToolsUiStore((s) => s.variableHighlightOverlays);
-    const setVariableHighlightOverlays = useWiredCreatorToolsUiStore((s) => s.setVariableHighlightOverlays);
     const variableHighlightObjectsRef = useRef<Array<{ category: number; objectId: number }>>([]);
     const shouldPauseVariableSnapshotRefresh = !!editingVariable || !!editingManagedHolderVariableId || isInspectionGiveOpen || isManagedGiveOpen;
     const selectedVariableKeys = useWiredCreatorToolsUiStore((s) => s.selectedVariableKeys);
-    const setSelectedVariableKeys = useWiredCreatorToolsUiStore((s) => s.setSelectedVariableKeys);
     const { roomSession = null } = useRoom('roomSession');
     const { ownUser: tradeOwnUser = null, otherUser: tradeOtherUser = null, isTrading = false } = useInventoryTrade('ownUser', 'otherUser', 'isTrading');
     const {
@@ -531,7 +535,8 @@ export const WiredCreatorToolsView: FC<{}> = () => {
             selectedFurniCustomVariableDefinitions,
             selectedFurniAssignmentMap,
             selectedFurniRuntimeState,
-            furniInternalRevision
+            furniInternalRevision,
+            getFurniLiveState
         ]
     );
     const canEditSelectedUser = useMemo(() => {
@@ -583,7 +588,8 @@ export const WiredCreatorToolsView: FC<{}> = () => {
             tradeOwnUser,
             tradeOtherUser,
             selectedUserCustomVariableDefinitions,
-            selectedUserAssignmentMap
+            selectedUserAssignmentMap,
+            getUserLiveState
         ]
     );
     const globalVariables = useMemo(
@@ -1247,10 +1253,10 @@ export const WiredCreatorToolsView: FC<{}> = () => {
         if (done) cancelVariableEdit();
     };
 
-    const cancelVariableEdit = () => {
+    const cancelVariableEdit = useCallback(() => {
         setEditingVariable(null);
         setEditingValue('');
-    };
+    }, []);
     const giveInspectionVariable = useCallback(() => {
         if (!canManageInspectionVariableAssignments || !selectedInspectionGiveDefinition) return;
 
@@ -1303,7 +1309,9 @@ export const WiredCreatorToolsView: FC<{}> = () => {
         removeUserVariable,
         selectedFurni,
         removeFurniVariable,
-        refreshObjectInspection
+        refreshObjectInspection,
+        selectedUserHolderKey,
+        cancelVariableEdit
     ]);
 
     const onVariableInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -1376,7 +1384,7 @@ export const WiredCreatorToolsView: FC<{}> = () => {
         setInspectionGiveValue('0');
     }, [inspectionType, selectedUser?.userId, selectedFurni?.objectId]);
 
-    useEffect(() => {
+    const syncFurniLiveState = useEffectEvent(() => {
         if (inspectionType !== 'furni' || !selectedFurni) {
             setSelectedFurniLiveState(null);
 
@@ -1384,17 +1392,21 @@ export const WiredCreatorToolsView: FC<{}> = () => {
         }
 
         setSelectedFurniLiveState(getFurniLiveState(selectedFurni.objectId, selectedFurni.category));
-    }, [inspectionType, selectedFurni?.objectId, selectedFurni?.category]);
+    });
 
-    useEffect(() => {
+    useEffect(() => syncFurniLiveState(), [inspectionType, selectedFurni?.objectId, selectedFurni?.category]);
+
+    const requestFurniRuntimeState = useEffectEvent(() => {
         setSelectedFurniRuntimeState(null);
         if (!isVisible || inspectionType !== 'furni' || !roomSettings.canInspect || !selectedFurni || selectedFurni.category !== RoomObjectCategory.FLOOR)
             return;
 
         SendMessageComposer(new WiredFurniRuntimeStateRequestComposer(selectedFurni.objectId, WIRED_FURNI_RUNTIME_ACTION_READ, '@gravity', 0));
-    }, [isVisible, inspectionType, roomSettings.canInspect, selectedFurni?.objectId, selectedFurni?.category]);
+    });
 
-    useEffect(() => {
+    useEffect(() => requestFurniRuntimeState(), [isVisible, inspectionType, roomSettings.canInspect, selectedFurni?.objectId, selectedFurni?.category]);
+
+    const syncUserLiveState = useEffectEvent(() => {
         if (inspectionType !== 'user' || !selectedUser) {
             setSelectedUserLiveState(null);
 
@@ -1402,7 +1414,9 @@ export const WiredCreatorToolsView: FC<{}> = () => {
         }
 
         setSelectedUserLiveState(getUserLiveState(selectedUser.roomIndex));
-    }, [inspectionType, selectedUser?.roomIndex]);
+    });
+
+    useEffect(() => syncUserLiveState(), [inspectionType, selectedUser?.roomIndex]);
 
     if (!isVisible) return null;
 

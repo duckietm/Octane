@@ -4,7 +4,7 @@ import {
     FindNewFriendsMessageComposer,
     GetExtendedProfileByNameMessageComposer,
     GetSessionDataManager,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     RemoveLinkEventTracker
 } from '@octane/renderer';
 import { useEffect } from 'react';

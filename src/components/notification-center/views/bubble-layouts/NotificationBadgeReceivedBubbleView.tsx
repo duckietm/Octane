@@ -1,11 +1,11 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import {
     AchievementNotificationBubbleItem,
     CreateLinkEvent,
     GetConfigurationValue,
     LocalizeText,
     localizeWithFallback,
-    NotificationBubbleItem
+    type NotificationBubbleItem
 } from '../../../../api';
 import {
     badgeRarityColorToCss,
@@ -14,7 +14,7 @@ import {
     getBadgeRarityLocalizationKey,
     isBadgeRarityStandaloneTier
 } from '../../../../api/badges/badgeRarity';
-import { LayoutNotificationBubbleViewProps } from '../../../../common';
+import type { LayoutNotificationBubbleViewProps } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { NotificationItemLayoutView } from './NotificationItemLayoutView';
 

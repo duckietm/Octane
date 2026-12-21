@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { Column } from '../../common';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
@@ -11,7 +11,7 @@ import { PurseNoticesView } from '../purse/views/PurseNoticesView';
 import { MysteryBoxExtensionView } from '../room/widgets/mysterybox/MysteryBoxExtensionView';
 import { RoomPromotesWidgetView } from '../room/widgets/room-promotes/RoomPromotesWidgetView';
 
-export const RightSideView: FC<{}> = (props) => {
+export const RightSideView: FC = () => {
     const isHandheld = useIsHandheld();
     const sideOpen = useHandheldHudStore((state) => state.sideOpen);
 

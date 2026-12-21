@@ -1,4 +1,10 @@
-import { GetRoomEngine, IRoomCameraWidgetEffect, IRoomCameraWidgetSelectedEffect, OctaneRectangle, RenderRoomMessageComposer } from '@octane/renderer';
+import {
+    GetRoomEngine,
+    type IRoomCameraWidgetEffect,
+    type IRoomCameraWidgetSelectedEffect,
+    type OctaneRectangle,
+    type RenderRoomMessageComposer
+} from '@octane/renderer';
 import { GetConfigurationValue } from '../octane/GetConfigurationValue';
 
 // Client configuration: "server" (default) sends the AIR scene (RenderRoom with the zlib-deflated JSON) and

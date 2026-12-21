@@ -81,7 +81,7 @@ import { useHandheldStore } from '../../../../../state/handheldStore';
 import { FurnitureAreaHideView } from '../FurnitureAreaHideView';
 import { FurnitureBackgroundColorView } from '../FurnitureBackgroundColorView';
 import { FurnitureCraftingView } from '../FurnitureCraftingView';
-import { FurnitureDimmerLayout, FurnitureDimmerLayoutProps } from '../FurnitureDimmerView';
+import { FurnitureDimmerLayout, type FurnitureDimmerLayoutProps } from '../FurnitureDimmerView';
 import { FurnitureExchangeCreditView } from '../FurnitureExchangeCreditView';
 import { FurnitureExternalImageView } from '../FurnitureExternalImageView';
 import { FurnitureHighScoreView } from '../FurnitureHighScoreView';

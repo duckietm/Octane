@@ -1,24 +1,24 @@
 import {
     CreateLinkEvent,
-    FrontPageItem,
+    type FrontPageItem,
     GetRoomEngine,
     GetSessionDataManager,
     RoomObjectPlacementSource,
     RoomObjectVariable,
-    RoomPreviewer
+    type RoomPreviewer
 } from '@octane/renderer';
 import {
     BuilderFurniPlaceableStatus,
     CatalogPage,
     CatalogType,
     GetRoomSession,
-    ICatalogNode,
-    ICatalogPage,
-    IPurchasableOffer,
-    IPurchaseOptions,
+    type ICatalogNode,
+    type ICatalogPage,
+    type IPurchasableOffer,
+    type IPurchaseOptions,
     IsPlayTestRestricted,
     Offer,
-    PlacedObjectPurchaseData,
+    type PlacedObjectPurchaseData,
     ProductTypeEnum,
     SearchResult
 } from '../../api';
@@ -225,12 +225,15 @@ export const useCatalogStore = createOctaneStore<CatalogStoreState>((set, get) =
         get().cancelObjectMover();
 
         if (targetNode.parent && targetNode.parent.pageName === 'root' && targetNode.children.length) {
-            for (const child of targetNode.children) {
-                if (!child.isVisible) continue;
+            const firstVisibleChild = (node: ICatalogNode) => node.children.find((child) => child.isVisible) ?? null;
 
-                targetNode = child;
-                break;
-            }
+            // A tab opens its first page. A heading (a node without a page id) has no page of its own: the path goes
+            // through it, which opens it, to its first page.
+            let next = firstVisibleChild(targetNode);
+
+            while (next && next.pageId < 0 && firstVisibleChild(next)) next = firstVisibleChild(next);
+
+            if (next) targetNode = next;
         }
 
         const nodes = pathToRoot(targetNode);

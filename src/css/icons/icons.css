@@ -315,12 +315,12 @@
 }
 
 .chatstyles-anchor {
-  width: 17px;
-  height: 19px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  vertical-align: top;
+    width: 17px;
+    height: 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: top;
 }
 
 .octane-icon.chatstyles-icon:hover {
@@ -538,15 +538,15 @@
 }
 
 .icon-chat-enablebubble {
-	background: url('@/assets/images/icons/enablebubble.png');
-	width: 17px;
-	height: 21px;
+    background: url("@/assets/images/icons/enablebubble.png");
+    width: 17px;
+    height: 21px;
 }
 
- .icon-chat-disablebubble {
-	 background: url('@/assets/images/icons/disablebubble.png');
-	 width: 17px;
-	 height: 21px;
+.icon-chat-disablebubble {
+    background: url("@/assets/images/icons/disablebubble.png");
+    width: 17px;
+    height: 21px;
 }
 
 .octane-icon.icon-arrows {

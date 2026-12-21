@@ -24,7 +24,7 @@ import {
     normalizeWiredStyle,
     SendMessageComposer,
     WIRED_STYLE_DEFAULT,
-    WiredStyleName,
+    type WiredStyleName,
     wiredPlayTestNotificationKey
 } from '../../api';
 import { useMessageEvent } from '../events';

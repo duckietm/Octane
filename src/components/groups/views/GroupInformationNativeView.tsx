@@ -1,5 +1,5 @@
-import { CreateLinkEvent, GetSessionDataManager, GroupDeleteComposer, GroupInformationParser } from '@octane/renderer';
-import { FC, ReactNode, useLayoutEffect, useRef } from 'react';
+import { CreateLinkEvent, GetSessionDataManager, GroupDeleteComposer, type GroupInformationParser } from '@octane/renderer';
+import { type FC, type ReactNode, useLayoutEffect, useRef } from 'react';
 import {
     CatalogPageName,
     GetGroupManager,

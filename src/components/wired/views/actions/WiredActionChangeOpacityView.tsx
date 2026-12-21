@@ -1,4 +1,4 @@
-import { FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Slider, Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
@@ -20,7 +20,7 @@ import {
     WIRED_OPACITY_SELECTED_FURNI_SOURCE,
     WIRED_OPACITY_VISIBILITY_EVERYONE,
     WIRED_OPACITY_VISIBILITY_SOURCE_USERS,
-    WiredActionChangeOpacityState
+    type WiredActionChangeOpacityState
 } from './WiredActionChangeOpacityState';
 
 const EASING_FALLBACKS = ['Instant', 'Linear', 'Ease in', 'Ease out', 'Ease in and out'];
@@ -34,7 +34,7 @@ const visibilityChoice = (opacity: number): VisibilityChoice =>
  * Official set furni transparency (61): audience, visible / invisible, click handling and easing.
  * Ours on top: an in-between transparency and the transition seconds.
  */
-export const WiredActionChangeOpacityView: FC<{}> = () => {
+export const WiredActionChangeOpacityView: FC = () => {
     const {
         trigger = null,
         setFurniIds = null,
@@ -46,9 +46,11 @@ export const WiredActionChangeOpacityView: FC<{}> = () => {
     const [state, setState] = useState<WiredActionChangeOpacityState>(read);
     const everyoneInfoShown = useRef(false);
 
-    useEffect(() => {
+    const onTrigger = useEffectEvent(() => {
         setState(read());
-    }, [trigger]);
+    });
+
+    useEffect(() => onTrigger(), [trigger]);
 
     const update = (patch: Partial<WiredActionChangeOpacityState>) => setState((current) => ({ ...current, ...patch }));
 

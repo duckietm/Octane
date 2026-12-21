@@ -1,7 +1,7 @@
 import {
     AddLinkEventTracker,
     CreateLinkEvent,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     OctaneSettingsEvent,
     RemoveLinkEventTracker,
     RoomChatSettings,
@@ -15,7 +15,7 @@ import {
     UserSettingsRoomInvitesComposer,
     UserSettingsSoundComposer
 } from '@octane/renderer';
-import { FC, ReactNode, useEffect, useState } from 'react';
+import { type FC, type ReactNode, useCallback, useEffect, useState } from 'react';
 import { useUserChatPreferencesStore } from '@/state/userChatPreferences';
 import { DispatchMainEvent, DispatchUiEvent, getAccessToken, localizeWithFallback, SendMessageComposer } from '../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
@@ -111,7 +111,7 @@ const AirSettingsFrame: FC<AirSettingsFrameProps> = ({ backLabel, children, onBa
 
 const clampVolume = (value: number) => Math.max(0, Math.min(100, Number(value)));
 
-export const UserSettingsView: FC<{}> = () => {
+export const UserSettingsView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [section, setSection] = useState<SettingsSection>(null);
     const [returnToMenu, setReturnToMenu] = useState(false);
@@ -132,10 +132,10 @@ export const UserSettingsView: FC<{}> = () => {
     const { updateWiredWhisperDisabled } = useWiredToolsActions();
     const isHandheld = useIsHandheld();
 
-    const closeView = () => {
+    const closeView = useCallback(() => {
         setIsVisible(false);
         setReturnToMenu(false);
-    };
+    }, []);
 
     const processAction = (type: string, value?: boolean | number) => {
         if (type === 'close_view') {
@@ -300,7 +300,7 @@ export const UserSettingsView: FC<{}> = () => {
         AddLinkEventTracker(linkTracker);
 
         return () => RemoveLinkEventTracker(linkTracker);
-    }, []);
+    }, [closeView]);
 
     useEffect(() => {
         if (userSettings) DispatchUiEvent(userSettings);

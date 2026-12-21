@@ -1,5 +1,5 @@
-import { FC } from 'react';
-import { getVisibleAchievementCategories, IAchievementCategory } from '../../../api';
+import type { FC } from 'react';
+import { getVisibleAchievementCategories, type IAchievementCategory } from '../../../api';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { AchievementsCategoryListItemView } from './AchievementsCategoryListItemView';
 

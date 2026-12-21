@@ -73,7 +73,7 @@ const detectKind = (title: string): OctaneInfoSectionKind => {
  */
 export const parseOctaneInfo = (text: string): { version: string; sections: OctaneInfoSection[] } => {
     const version = (text.match(/<b>([^<]+)<\/b>/) || ['', ''])[1];
-    const stripped = text.replace(/^<b>[^<]+<\/b>\r?\n?/, '').replace(/Report issues at:[^]*$/, '');
+    const stripped = text.replace(/^<b>[^<]+<\/b>\r?\n?/, '').replace(/Report issues at:[\s\S]*$/, '');
     const sections: OctaneInfoSection[] = [];
 
     for (const block of stripped.split(/\r?\n+/)) {

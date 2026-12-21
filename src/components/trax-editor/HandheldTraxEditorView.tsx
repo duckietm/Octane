@@ -1,5 +1,5 @@
-import { ITraxEditorSong } from '@octane/renderer';
-import { CSSProperties, FC, MouseEvent, PointerEventHandler, ReactNode, RefObject, useEffect, useState } from 'react';
+import type { ITraxEditorSong } from '@octane/renderer';
+import { type CSSProperties, type FC, type MouseEvent, type PointerEventHandler, type ReactNode, type RefObject, useEffect, useState } from 'react';
 import { GetDiskColor, localizeWithFallback } from '../../api';
 import { GetTraxCartridgeUrl } from '../../assets/images/trax';
 import { LayoutCurrencyIcon } from '../../common';
@@ -8,8 +8,8 @@ import { DraggableWindow } from '../../common/draggable-window';
 import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 import { ToggleButton } from '../../common/ToggleButton';
 import { useHandheldLayout } from '../../hooks/handheld/useHandheldLayout';
-import { ITraxPlacement, TRAX_CHANNEL_COUNT, TRAX_MAX_UNITS, TRAX_MIN_UNITS, TraxChannels } from './TraxSongData';
-import { GetTraxSoundSetForSample, ITraxSoundSet, TraxSoundSets } from './TraxSoundSets';
+import { type ITraxPlacement, TRAX_CHANNEL_COUNT, TRAX_MAX_UNITS, TRAX_MIN_UNITS, type TraxChannels } from './TraxSongData';
+import { GetTraxSoundSetForSample, type ITraxSoundSet, TraxSoundSets } from './TraxSoundSets';
 
 /** One unit (two seconds) of the phone timeline: wide enough to tap. */
 export const HANDHELD_TRAX_CELL_WIDTH = 36;

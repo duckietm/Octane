@@ -1,11 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 
-const {
-    generateShades
-} = require('./css-utils/CSSColorUtils');
+const { generateShades } = require('./css-utils/CSSColorUtils');
 
 const colors = {
-    'toolbar': '#555555',
+    toolbar: '#555555',
     'card-header': '#418DB0',
     'card-close': '#921911',
     'card-tabs': '#185D79',
@@ -17,18 +15,17 @@ const colors = {
     'card-grid-item-active': '#ECECEC',
     'card-grid-item-border': '#B6BEC5',
     'card-grid-item-border-active': '#FFFFFF',
-    'loading': '#393A85',
-    'muted': 'rgba(182, 190, 197)',
-    'blue': '#0d6efd',
-    'indigo': '#6610f2',
-    'pink': '#d63384',
-    'red': '#a81a12',
-    'orange': '#fd7e14',
-    'yellow': '#ffc107',
-    'green': '#00800b',
-    'teal': '#20c997',
-    'cyan': '#0dcaf0',
-    'gray': '#6c757d',
+    loading: '#393A85',
+    blue: '#0d6efd',
+    indigo: '#6610f2',
+    pink: '#d63384',
+    red: '#a81a12',
+    orange: '#fd7e14',
+    yellow: '#ffc107',
+    green: '#00800b',
+    teal: '#20c997',
+    cyan: '#0dcaf0',
+    gray: '#6c757d',
     'gray-dark': '#343a40',
     'gray-100': '#f8f9fa',
     'gray-200': '#e9ecef',
@@ -39,24 +36,24 @@ const colors = {
     'gray-700': '#495057',
     'gray-800': '#343a40',
     'gray-900': '#212529',
-    'primary': '#418DB0',
-    'secondary': '#376275',
-    'success': '#00800b',
-    'info': '#0dcaf0',
-    'warning': '#ffc107',
-    'danger': '#a81a12',
-    'light': '#DFDFDF',
-    'dark': 'rgba(28, 28, 32, .9803921569)',
+    primary: '#418DB0',
+    secondary: '#376275',
+    success: '#00800b',
+    info: '#0dcaf0',
+    warning: '#ffc107',
+    danger: '#a81a12',
+    light: '#DFDFDF',
+    dark: 'rgba(28, 28, 32, .9803921569)',
     'light-dark': '#343a40',
-    'white': '#fff',
-    'black': '#000',
-    'muted': '#B6BEC5',
-    'purple': '#6f42c1',
-    'gainsboro': '#d9d9d9'
+    white: '#fff',
+    black: '#000',
+    muted: '#B6BEC5',
+    purple: '#6f42c1',
+    gainsboro: '#d9d9d9'
 };
 
 const boxShadow = {
-    'inner1px': 'inset 0 0 0 1px rgba(255,255,255,.3)',
+    inner1px: 'inset 0 0 0 1px rgba(255,255,255,.3)',
     'room-previewer': '-2px -2px rgba(0, 0, 0, 0.4), inset 3px 3px rgba(0, 0, 0, 0.2);'
 };
 
@@ -70,17 +67,17 @@ module.exports = {
                 '2xl': '1.563rem',
                 '3xl': '1.953rem',
                 '4xl': '2.441rem',
-                '5xl': '3.052rem',
+                '5xl': '3.052rem'
             },
 
             fontFamily: {
-                sans: ['Ubuntu'],
+                sans: ['Ubuntu']
             },
             colors: generateShades(colors),
             boxShadow,
             backgroundImage: {
                 'button-gradient-gray': 'linear-gradient(to bottom, #f2f8fb 50%, #c5d5de 50%)',
-                'button-gradient-habbo': 'linear-gradient(180deg, #5ba4c4 0%, #418db0 44%, #2e6f8a 100%)',
+                'button-gradient-habbo': 'linear-gradient(180deg, #5ba4c4 0%, #418db0 44%, #2e6f8a 100%)'
             },
             spacing: {
                 'card-header': '33px',
@@ -91,19 +88,17 @@ module.exports = {
                 'inventory-h': '320px'
             },
             borderRadius: {
-
-                '3': '0.3rem',
-
+                3: '0.3rem'
             },
             zIndex: {
-                'toolbar': '',
-                'loading': '100',
+                toolbar: '',
+                loading: '100',
                 'chat-zindex': '20'
             },
             dropShadow: {
-                'hover': '2px 2px 0 rgba(0,0,0,0.8)'
-            },
-        },
+                hover: '2px 2px 0 rgba(0,0,0,0.8)'
+            }
+        }
     },
     safelist: [
         'grid-cols-1',
@@ -155,14 +150,9 @@ module.exports = {
     variants: {
         extend: {
             divideColor: ['group-hover'],
-            backgroundColor: ['group-focus'],
+            backgroundColor: ['group-focus']
         }
     },
-    plugins: [
-        require('@tailwindcss/forms'),
-    ],
-    content: [
-        './index.html',
-        './src/**/*.{html,js,jsx,ts,tsx}'
-    ]
-}
+    plugins: [require('@tailwindcss/forms')],
+    content: ['./index.html', './src/**/*.{html,js,jsx,ts,tsx}']
+};

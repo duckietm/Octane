@@ -20,17 +20,17 @@
     --sb-tone-dark: #286889;
 }
 
-.soundboard-pad[data-tone='green'] {
+.soundboard-pad[data-tone="green"] {
     --sb-tone: #4da462;
     --sb-tone-dark: #327143;
 }
 
-.soundboard-pad[data-tone='gold'] {
+.soundboard-pad[data-tone="gold"] {
     --sb-tone: #d4a43b;
     --sb-tone-dark: #8b681f;
 }
 
-.soundboard-pad[data-tone='purple'] {
+.soundboard-pad[data-tone="purple"] {
     --sb-tone: #8d65ba;
     --sb-tone-dark: #62438a;
 }
@@ -88,7 +88,10 @@
     font-size: 11px;
     font-weight: 700;
     white-space: nowrap;
-    transition: background-color 0.12s, color 0.12s, border-color 0.12s;
+    transition:
+        background-color 0.12s,
+        color 0.12s,
+        border-color 0.12s;
 }
 
 .soundboard-chip:hover {
@@ -142,7 +145,10 @@
     cursor: pointer;
     overflow: hidden;
     text-align: center;
-    transition: transform 0.08s, filter 0.12s, box-shadow 0.12s;
+    transition:
+        transform 0.08s,
+        filter 0.12s,
+        box-shadow 0.12s;
 }
 
 .soundboard-pad__play:hover,
@@ -158,10 +164,12 @@
 }
 
 .soundboard-pad[data-playing] .soundboard-pad__play {
-    box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--sb-tone);
+    box-shadow:
+        0 0 0 2px #fff,
+        0 0 0 4px var(--sb-tone);
 }
 
-.soundboard-pad__play[aria-disabled='true'] {
+.soundboard-pad__play[aria-disabled="true"] {
     cursor: not-allowed;
     filter: grayscale(0.65);
     opacity: 0.6;
@@ -251,7 +259,9 @@
     cursor: pointer;
     font-size: 10px;
     opacity: 0;
-    transition: opacity 0.12s, background-color 0.12s;
+    transition:
+        opacity 0.12s,
+        background-color 0.12s;
 }
 
 .soundboard-pad:hover .soundboard-pad__preview,
@@ -308,7 +318,7 @@
     border-color: #3d8fba;
 }
 
-.soundboard-pager__button[aria-disabled='true'] {
+.soundboard-pager__button[aria-disabled="true"] {
     cursor: default;
     opacity: 0.4;
 }
@@ -378,7 +388,7 @@
     font-size: 12px;
 }
 
-.soundboard-mixer__mute[aria-pressed='true'] {
+.soundboard-mixer__mute[aria-pressed="true"] {
     border-color: #a83c32;
     color: #a83c32;
 }
@@ -528,7 +538,7 @@
     color: #a83c32;
 }
 
-.soundboard-activity__action[aria-disabled='true'] {
+.soundboard-activity__action[aria-disabled="true"] {
     cursor: not-allowed;
     opacity: 0.45;
 }
@@ -595,8 +605,13 @@
 
 /* Three bars that move while the pad's sound is playing. */
 @keyframes soundboard-bar {
-    0%, 100% { transform: scaleY(0.35); }
-    50% { transform: scaleY(1); }
+    0%,
+    100% {
+        transform: scaleY(0.35);
+    }
+    50% {
+        transform: scaleY(1);
+    }
 }
 
 .soundboard-bars {
@@ -615,8 +630,12 @@
     animation: soundboard-bar 0.55s ease-in-out infinite;
 }
 
-.soundboard-bars i:nth-child(2) { animation-delay: 0.15s; }
-.soundboard-bars i:nth-child(3) { animation-delay: 0.3s; }
+.soundboard-bars i:nth-child(2) {
+    animation-delay: 0.15s;
+}
+.soundboard-bars i:nth-child(3) {
+    animation-delay: 0.3s;
+}
 
 /* The shelf above the list: favourites, or what was played last. */
 .soundboard-shelf {
@@ -655,7 +674,7 @@
     line-height: 1;
 }
 
-.soundboard-shelf__button[aria-disabled='true'] {
+.soundboard-shelf__button[aria-disabled="true"] {
     cursor: not-allowed;
     opacity: 0.55;
 }
@@ -689,4 +708,3 @@
     gap: 8px;
     font-size: 11px;
 }
-

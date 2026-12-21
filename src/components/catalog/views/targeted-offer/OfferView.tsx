@@ -1,4 +1,4 @@
-import { GetTargetedOfferComposer, SetTargetedOfferStateComposer, TargetedOfferData, TargetedOfferEvent } from '@octane/renderer';
+import { GetTargetedOfferComposer, SetTargetedOfferStateComposer, type TargetedOfferData, TargetedOfferEvent } from '@octane/renderer';
 import { useEffect, useState } from 'react';
 import { getTargetedOfferSecondsLeft, SendMessageComposer, TargetedOfferTrackingState } from '../../../../api';
 import { useMessageEventState } from '../../../../hooks/events';

@@ -1,5 +1,5 @@
 import { ColorConverter } from '@octane/renderer';
-import { FC, useMemo, useState } from 'react';
+import { type FC, useMemo, useState } from 'react';
 import { ColorUtils, LocalizeText } from '../../../../api';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Slider, Text } from '../../../../common';
 import { useFurnitureBackgroundColorWidget } from '../../../../hooks';
@@ -10,7 +10,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldBackgroundTonerView } from './handheld/HandheldBackgroundTonerView';
 
-export const FurnitureBackgroundColorView: FC<{}> = (props) => {
+export const FurnitureBackgroundColorView: FC = () => {
     const {
         objectId = -1,
         hue = 0,

@@ -3,8 +3,8 @@ import { takePasswordResetTokenFromUrl } from './api/auth/passwordReset';
 import { adoptLoginTokenFromUrl, confirmSignInFromLink, positiveIdFromSearch } from './api/auth/urlToken';
 import configurationDefaults from './api/configuration/configurationDefaults.json';
 import { CONFIGURATION_BASE_FILE, resolveConfigurationFiles } from './api/configuration/configurationFiles';
-import { DerivedPetConfig, derivePetConfig, PetDefinition } from './api/octane/PetData';
-import { parseJsonDocument, UiJsonMode } from './json/JsonDocumentParser';
+import { type DerivedPetConfig, derivePetConfig, type PetDefinition } from './api/octane/PetData';
+import { parseJsonDocument, type UiJsonMode } from './json/JsonDocumentParser';
 import { configFileUrl, getClientMode, installSecureFetch, setRekeyEndpoints } from './secure-assets';
 
 declare const __OCTANE_JSON_MODE__: UiJsonMode | undefined;

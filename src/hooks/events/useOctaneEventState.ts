@@ -1,4 +1,4 @@
-import { OctaneEvent } from '@octane/renderer';
+import type { OctaneEvent } from '@octane/renderer';
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { useOctaneEvent } from './useOctaneEvent';
 

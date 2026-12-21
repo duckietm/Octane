@@ -24,7 +24,7 @@ import {
     SNOWWAR_STATE_INVINCIBLE,
     SNOWWAR_STATE_NORMAL,
     SNOWWAR_STATE_STUNNED,
-    SnowWarSimEvent,
+    type SnowWarSimEvent,
     SnowWarSimulation
 } from './SnowWarSimulation';
 

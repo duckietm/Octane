@@ -1,6 +1,6 @@
 import { createOctaneStore } from '../../state/createOctaneStore';
 import { createEmptyMonitorSnapshot } from './WiredCreatorTools.helpers';
-import {
+import type {
     InspectionElementType,
     InspectionFurniLiveState,
     InspectionFurniSelection,

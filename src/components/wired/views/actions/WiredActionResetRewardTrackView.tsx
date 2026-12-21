@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -14,7 +14,7 @@ import { normalizeResetRewardTrackId, REWARD_TRACK_ID_MAX_LENGTH } from './Wired
  * param the track id (AIR: anything but a tab, at most 100, and it may be left empty), no int params; the
  * user source is the official slot.
  */
-export const WiredActionResetRewardTrackView: FC<{}> = () => {
+export const WiredActionResetRewardTrackView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

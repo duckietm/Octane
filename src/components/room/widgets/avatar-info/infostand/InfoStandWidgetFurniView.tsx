@@ -1,5 +1,5 @@
 import {
-    CrackableDataType,
+    type CrackableDataType,
     CreateLinkEvent,
     FurnitureFloorUpdateEvent,
     GetRoomEngine,
@@ -19,11 +19,11 @@ import {
     SongInfoReceivedEvent,
     UpdateFurniturePositionComposer
 } from '@octane/renderer';
-import { FC, ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FaEraser, FaTimes } from 'react-icons/fa';
 import { GrFormNextLink, GrRotateLeft, GrRotateRight } from 'react-icons/gr';
 import {
-    AvatarInfoFurni,
+    type AvatarInfoFurni,
     BuilderFurniPlaceableStatus,
     canOfferTeleportRelink,
     FriendlyTime,
@@ -31,8 +31,8 @@ import {
     GetGroupInformation,
     GetOptionalConfigurationValue,
     getWiredChestInfostandData,
-    IPhotoData,
-    IPurchasableOffer,
+    type IPhotoData,
+    type IPurchasableOffer,
     isBuildersClubEnabled,
     isRecolorableClass,
     isSafeExternalUrl,
@@ -84,7 +84,7 @@ import { canPlaceMore, requestPlaceMore, resolvePlaceMoreOfferId } from '../../.
 import { useCatalogStore } from '../../../../../hooks/catalog/catalogStore';
 import { OctaneInput } from '../../../../../layout';
 import { HandheldBuildToolsView } from './HandheldBuildToolsView';
-import { HandheldFurniDrawerAction, HandheldFurniDrawerView } from './HandheldFurniDrawerView';
+import { type HandheldFurniDrawerAction, HandheldFurniDrawerView } from './HandheldFurniDrawerView';
 import { ImagePositionEditorView } from './ImagePositionEditorView';
 import {
     formatPlantDuration,
@@ -368,10 +368,10 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
         let canMove = false;
         let canRotate = false;
         let canUse = false;
-        let furniKeyss: string[] = [];
-        let furniValuess: string[] = [];
-        let customKeyss: string[] = [];
-        let customValuess: string[] = [];
+        const furniKeyss: string[] = [];
+        const furniValuess: string[] = [];
+        const customKeyss: string[] = [];
+        const customValuess: string[] = [];
         let isCrackable = false;
         let crackableHits = 0;
         let crackableTarget = 0;
@@ -663,7 +663,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
         (action: string) => {
             if (!action || action === '') return;
 
-            let objectData: string = null;
+            const objectData: string = null;
 
             switch (action) {
                 case 'buy_one': {

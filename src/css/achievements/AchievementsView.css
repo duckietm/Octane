@@ -94,7 +94,7 @@
     z-index: -1;
     width: 112px;
     height: 105px;
-    content: '';
+    content: "";
     background-image: var(--air-achievement-category-background);
     background-position: 0 0;
     background-repeat: no-repeat;
@@ -203,10 +203,10 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    content: '';
+    content: "";
     border: 6px solid transparent;
     border-bottom-width: 7px;
-    border-image: url('../../assets/images/habbo-skin/slices/border-7-de4537.png') 6 6 7 6 fill / 6px 6px 7px 6px;
+    border-image: url("../../assets/images/habbo-skin/slices/border-7-de4537.png") 6 6 7 6 fill / 6px 6px 7px 6px;
     image-rendering: var(--octane-pixel-art, pixelated);
 }
 
@@ -265,7 +265,7 @@
     left: 1px;
     width: 387px;
     height: 75px;
-    content: '';
+    content: "";
     background: #8899a2;
 }
 
@@ -275,7 +275,7 @@
     left: 0;
     width: 387px;
     height: 1px;
-    content: '';
+    content: "";
     background: #000000;
 }
 
@@ -292,7 +292,7 @@
     border: 0;
     border-radius: 0;
     outline: 0;
-    background: url('../../assets/images/achievements/back-arrow.png') 0 0 / 33px 34px no-repeat;
+    background: url("../../assets/images/achievements/back-arrow.png") 0 0 / 33px 34px no-repeat;
     box-shadow: none;
     cursor: pointer;
     image-rendering: var(--octane-pixel-art, pixelated);
@@ -426,7 +426,7 @@
     z-index: -1;
     width: 62px;
     height: 60px;
-    content: '';
+    content: "";
     background-image: var(--air-achievement-tile-background);
     background-position: 0 0;
     background-repeat: no-repeat;
@@ -436,7 +436,7 @@
 .octane-achievements-air .air-achievement-tile.is-unseen:not(.is-selected)::before {
     /* AIR sets the bitmap window color to 0xc4ff7f, which is a direct
        per-channel multiplier rather than an approximate CSS hue filter. */
-    filter: url('#air-achievement-unseen-tint');
+    filter: url("#air-achievement-unseen-tint");
 }
 
 .octane-achievements-air .air-achievement-tile--empty {
@@ -472,7 +472,7 @@
     inset: 0;
     z-index: -1;
     box-sizing: border-box;
-    content: '';
+    content: "";
     border: 6px solid transparent;
     border-image-source: var(--habbo-skin-border-white);
     border-image-slice: 6 fill;
@@ -680,5 +680,5 @@
     width: 25px;
     height: 25px;
     flex: 0 0 25px;
-    background-image: url('../../assets/images/achievements/room-tools-achievements.png');
+    background-image: url("../../assets/images/achievements/room-tools-achievements.png");
 }

@@ -1,11 +1,11 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { LocalizeText } from '../../../api';
 import { Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldGuideMessagePage } from './HandheldGuideToolPages';
 
-export const GuideToolUserSomethingWrogView: FC<{}> = (props) => {
+export const GuideToolUserSomethingWrogView: FC = () => {
     const isHandheld = useIsHandheld();
 
     if (isHandheld)

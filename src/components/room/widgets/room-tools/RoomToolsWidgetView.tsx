@@ -3,20 +3,20 @@ import {
     CreateLinkEvent,
     GetGuestRoomResultEvent,
     GetRoomEngine,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     RateFlatMessageComposer,
     RemoveLinkEventTracker,
     RoomEngineEvent,
     RoomGeometry
 } from '@octane/renderer';
 import { AnimatePresence, motion } from 'framer-motion';
-import { FC, useEffect, useEffectEvent, useRef, useState } from 'react';
+import { type FC, useEffect, useEffectEvent, useRef, useState } from 'react';
 import {
     addRoomToHistory,
     GetConfigurationValue,
     LocalizeText,
     ROOM_HISTORY_KEY,
-    RoomHistoryEntry,
+    type RoomHistoryEntry,
     SendMessageComposer,
     sanitizeRoomHistory,
     TryVisitRoom
@@ -32,7 +32,7 @@ import { useAccountLocalStorage } from '../../../../hooks/useLocalStorage';
 import { selectCinematicControlled, useWiredCinematicStore } from '../../../../hooks/wired/wiredCinematicStore';
 import { classNames } from '../../../../layout';
 import { useRoomZoomIndicatorStore } from '../../../../state/roomZoomIndicatorStore';
-import { getRegisteredPlugins, IOctanePlugin, subscribePlugins } from '../../../plugins/OctanePluginApi';
+import { getRegisteredPlugins, type IOctanePlugin, subscribePlugins } from '../../../plugins/OctanePluginApi';
 import { HandheldRoomChipView } from './HandheldRoomChipView';
 import { RoomZoomIndicatorView } from './RoomZoomIndicatorView';
 import { applyRoomZoom, getNearestZoomScale, getNextZoomScale, getRoomZoomScales, getZoomText } from './roomZoom.helpers';
@@ -50,7 +50,7 @@ const ROOM_INFO_TAG_COUNT = 2;
 // Habbo shortens tags on the entry card to 16 characters.
 const trimRoomTag = (tag: string) => (tag.length > ROOM_INFO_TAG_MAX ? `${tag.slice(0, ROOM_INFO_TAG_MAX)}...` : tag);
 
-export const RoomToolsWidgetView: FC<{}> = (props) => {
+export const RoomToolsWidgetView: FC = () => {
     const [zoomScale, setZoomScale] = useState<number>(1);
     const [hasLikedRoom, setHasLikedRoom] = useState<boolean>(false);
     const [isToolsOpen, setIsToolsOpen] = useState<boolean>(false);
@@ -92,11 +92,13 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
     const roomId = roomSession?.roomId ?? null;
 
     // Read from the engine, not the state: on entering another room the state still holds the last room's zoom.
-    useEffect(() => {
+    const syncIndicatorScale = useEffectEvent(() => {
         if (roomId === null) return;
 
         setIndicatorScale(GetConfigurationValue('room.zoom.enabled', true) ? getLogicalZoomScale() : zoomScale);
-    }, [roomId, zoomScale, setIndicatorScale]);
+    });
+
+    useEffect(() => syncIndicatorScale(), [roomId, zoomScale, setIndicatorScale]);
 
     useEffect(() => {
         if (roomId === null) return;
@@ -169,14 +171,16 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
             case 'room_history':
                 if (roomHistory.length > 0) setIsOpenHistory((prev) => !prev);
                 return;
-            case 'room_history_back':
+            case 'room_history_back': {
                 const prevIndex = roomHistory.findIndex((room) => room.roomId === navigatorData.currentRoomId) - 1;
                 if (prevIndex >= 0) TryVisitRoom(roomHistory[prevIndex].roomId);
                 return;
-            case 'room_history_next':
+            }
+            case 'room_history_next': {
                 const nextIndex = roomHistory.findIndex((room) => room.roomId === navigatorData.currentRoomId) + 1;
                 if (nextIndex < roomHistory.length) TryVisitRoom(roomHistory[nextIndex].roomId);
                 return;
+            }
         }
     };
 
@@ -229,10 +233,12 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
         CreateLinkEvent(`navigator/tag/${tag}`);
     };
 
-    useEffect(() => {
+    const onRoomChange = useEffectEvent(() => {
         setHasLikedRoom(false);
         updateZoomScale();
-    }, [roomSession?.roomId]);
+    });
+
+    useEffect(() => onRoomChange(), [roomSession?.roomId]);
 
     // Ctrl + mouse wheel over the room zooms through the same steps as the buttons.
     const onZoomLink = useEffectEvent((action: string) => handleToolClick(action));

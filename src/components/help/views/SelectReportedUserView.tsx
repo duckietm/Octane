@@ -1,13 +1,13 @@
 import { ChatReviewSessionCreateMessageComposer, RoomObjectType } from '@octane/renderer';
-import { FC, useMemo, useState } from 'react';
-import { ChatEntryType, GetRoomSession, guardianText, IReportedUser, LocalizeText, ReportState, ReportType, SendMessageComposer } from '../../../api';
+import { type FC, useMemo, useState } from 'react';
+import { ChatEntryType, GetRoomSession, guardianText, type IReportedUser, LocalizeText, ReportState, ReportType, SendMessageComposer } from '../../../api';
 import { AutoGrid, Button, Column, Flex, LayoutAvatarImageView, LayoutGridItem, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { isGuardiansEnabled, useChatHistory, useHelp, useUserDataSnapshot } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldSelectReportedUserView } from './HandheldHelpReportSteps';
 
-export const SelectReportedUserView: FC<{}> = (props) => {
+export const SelectReportedUserView: FC = () => {
     const { chatHistory = [] } = useChatHistory('chatHistory');
     const { activeReport = null, setActiveReport = null } = useHelp('activeReport', 'setActiveReport');
     // AIR bully_report: with the Guardians on, a bully report is only the user, sent for review.
@@ -93,7 +93,7 @@ export const SelectReportedUserView: FC<{}> = (props) => {
                     )}
                 </div>
                 <Column gap={1} overflow="hidden">
-                    {!!!availableUsers.length && <Text>{LocalizeText('report.user.error.nolist')}</Text>}
+                    {!availableUsers.length && <Text>{LocalizeText('report.user.error.nolist')}</Text>}
                     {availableUsers.length > 0 && (
                         <AutoGrid columnCount={1} columnMinHeight={25} gap={1}>
                             {availableUsers.map((user, index) => {

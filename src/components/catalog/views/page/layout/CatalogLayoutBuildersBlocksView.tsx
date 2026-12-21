@@ -1,6 +1,6 @@
 import { ColorConverter } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
-import { IPurchasableOffer, localizeWithFallback } from '../../../../../api';
+import { type FC, useEffect, useMemo, useState } from 'react';
+import { type IPurchasableOffer, localizeWithFallback } from '../../../../../api';
 import { AutoGrid, Column, LayoutColorSwatchView, Text } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useCatalogData, useCatalogUiState, useInventoryFurni } from '../../../../../hooks';
@@ -9,7 +9,7 @@ import { CatalogPreviewControls } from '../widgets/CatalogPreviewControls';
 import { CatalogPurchaseWidgetView } from '../widgets/CatalogPurchaseWidgetView';
 import { CatalogViewProductWidgetView } from '../widgets/CatalogViewProductWidgetView';
 import { blockColorOf, groupBlockFamilies, NO_BLOCK_COLORS, pickBlockColor, pickVariant, swatchColor } from './buildersBlocks.helpers';
-import { CatalogLayoutProps } from './CatalogLayout.types';
+import type { CatalogLayoutProps } from './CatalogLayout.types';
 
 /**
  * Builders Club colour grouping page for the old colour variants (bc_x*N): the preview on top, one

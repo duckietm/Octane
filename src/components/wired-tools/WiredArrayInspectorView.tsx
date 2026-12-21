@@ -1,5 +1,5 @@
 import {
-    IWiredArrayInspectionData,
+    type IWiredArrayInspectionData,
     WiredArrayInspectionDataEvent,
     WiredArrayInspectionRequestComposer,
     WiredArrayInspectionUpdateComposer
@@ -15,7 +15,7 @@ import { useMessageEvent } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { useWiredPageRequests } from '../../hooks/wired-tools/useWiredPageRequests';
 import { HandheldWiredButton, HandheldWiredCard, HandheldWiredField, HandheldWiredPage, HandheldWiredPair } from './handheld/HandheldWiredParts';
-import { WiredPagedTable, WiredTableCell, WiredTableColumn } from './WiredPagedTable';
+import { WiredPagedTable, type WiredTableCell, type WiredTableColumn } from './WiredPagedTable';
 import { NO_PAGE } from './WiredPaging.helpers';
 
 export const WIRED_ARRAY_INSPECTOR_PAGE_SIZE = 25;

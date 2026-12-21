@@ -1,5 +1,5 @@
-import { FC } from 'react';
-import { BadgeLeaderboardEntry, LocalizeText } from '../../api';
+import type { FC } from 'react';
+import { type BadgeLeaderboardEntry, LocalizeText } from '../../api';
 import { LayoutAvatarImageView } from '../../common';
 import { DraggableWindow } from '../../common/draggable-window';
 import { HandheldActionBar, HandheldPageButton } from '../../common/handheld/HandheldPageParts';

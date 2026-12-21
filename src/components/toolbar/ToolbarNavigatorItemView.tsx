@@ -1,5 +1,5 @@
 import { CreateLinkEvent } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { localizeWithFallback } from '../../api';
 import { BaseButton } from '../../common/BaseButton';
@@ -59,7 +59,14 @@ export const ToolbarNavigatorItemView: FC = () => {
         setPosition(null);
     };
 
-    useEffect(() => cancelHide, []);
+    useEffect(
+        () => () => {
+            if (hideTimer.current) clearTimeout(hideTimer.current);
+
+            hideTimer.current = null;
+        },
+        []
+    );
 
     return (
         <>
@@ -79,6 +86,8 @@ export const ToolbarNavigatorItemView: FC = () => {
                     <NativeTextTree>
                         <div
                             className="octane-toolbar-navigator-hover"
+                            role="menu"
+                            aria-label={localizeWithFallback('navigator.title', 'Navigator')}
                             style={{ left: position.left, bottom: position.bottom }}
                             onMouseEnter={cancelHide}
                             onMouseLeave={hideLater}

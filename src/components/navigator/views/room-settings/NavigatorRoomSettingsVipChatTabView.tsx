@@ -1,6 +1,6 @@
 import { RoomChatSettings } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
-import { GetClubMemberLevel, IRoomData, LocalizeText, RoomSettingsSaveErrorResult } from '../../../../api';
+import { type FC, useEffect, useState } from 'react';
+import { GetClubMemberLevel, type IRoomData, LocalizeText, type RoomSettingsSaveErrorResult } from '../../../../api';
 import { Column, Flex, Grid, Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

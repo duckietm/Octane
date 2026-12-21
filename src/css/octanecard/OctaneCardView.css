@@ -46,7 +46,6 @@
     overflow: hidden;
 }
 
-
 .octane-card-header,
 .octane-card-header-shell {
     position: relative;
@@ -126,7 +125,7 @@
 
     .octane-card-close-button::before,
     .octane-card-close-button::after {
-        content: '';
+        content: "";
         position: absolute;
         inset: 0;
         width: 9px;
@@ -168,21 +167,46 @@
     image-rendering: var(--octane-pixel-art, pixelated);
 
     clip-path: polygon(
-        6px 0, calc(100% - 6px) 0, calc(100% - 6px) 1px,
-        calc(100% - 4px) 1px, calc(100% - 4px) 2px,
-        calc(100% - 3px) 2px, calc(100% - 3px) 3px,
-        calc(100% - 2px) 3px, calc(100% - 2px) 4px,
-        calc(100% - 1px) 4px, calc(100% - 1px) 6px, 100% 6px,
-        100% calc(100% - 5px), calc(100% - 1px) calc(100% - 5px),
-        calc(100% - 1px) calc(100% - 3px), calc(100% - 2px) calc(100% - 3px),
-        calc(100% - 2px) calc(100% - 2px), calc(100% - 3px) calc(100% - 2px),
-        calc(100% - 3px) calc(100% - 1px), calc(100% - 5px) calc(100% - 1px),
-        calc(100% - 5px) 100%, 5px 100%, 5px calc(100% - 1px),
-        3px calc(100% - 1px), 3px calc(100% - 2px),
-        2px calc(100% - 2px), 2px calc(100% - 3px),
-        1px calc(100% - 3px), 1px calc(100% - 5px), 0 calc(100% - 5px),
-        0 6px, 1px 6px, 1px 4px, 2px 4px, 2px 3px,
-        3px 3px, 3px 2px, 4px 2px, 4px 1px, 6px 1px
+        6px 0,
+        calc(100% - 6px) 0,
+        calc(100% - 6px) 1px,
+        calc(100% - 4px) 1px,
+        calc(100% - 4px) 2px,
+        calc(100% - 3px) 2px,
+        calc(100% - 3px) 3px,
+        calc(100% - 2px) 3px,
+        calc(100% - 2px) 4px,
+        calc(100% - 1px) 4px,
+        calc(100% - 1px) 6px,
+        100% 6px,
+        100% calc(100% - 5px),
+        calc(100% - 1px) calc(100% - 5px),
+        calc(100% - 1px) calc(100% - 3px),
+        calc(100% - 2px) calc(100% - 3px),
+        calc(100% - 2px) calc(100% - 2px),
+        calc(100% - 3px) calc(100% - 2px),
+        calc(100% - 3px) calc(100% - 1px),
+        calc(100% - 5px) calc(100% - 1px),
+        calc(100% - 5px) 100%,
+        5px 100%,
+        5px calc(100% - 1px),
+        3px calc(100% - 1px),
+        3px calc(100% - 2px),
+        2px calc(100% - 2px),
+        2px calc(100% - 3px),
+        1px calc(100% - 3px),
+        1px calc(100% - 5px),
+        0 calc(100% - 5px),
+        0 6px,
+        1px 6px,
+        1px 4px,
+        2px 4px,
+        2px 3px,
+        3px 3px,
+        3px 2px,
+        4px 2px,
+        4px 1px,
+        6px 1px
     );
 }
 
@@ -353,8 +377,14 @@
         background-color: transparent;
         background-image: var(--octane-card-tab-3-left), var(--octane-card-tab-3-right), var(--octane-card-tab-3-mid);
         background-repeat: no-repeat, no-repeat, no-repeat;
-        background-position: left top, right top, 7px top;
-        background-size: 9px 32px, 9px 32px, calc(100% - 14px) 32px;
+        background-position:
+            left top,
+            right top,
+            7px top;
+        background-size:
+            9px 32px,
+            9px 32px,
+            calc(100% - 14px) 32px;
         border: 0;
         border-radius: 0 !important;
         box-shadow: none !important;
@@ -429,7 +459,9 @@
     border: 1px solid var(--habbo-tab, #b6bec5) !important;
     border-radius: 4px !important;
     box-shadow: none !important;
-    transition: background-color .15s ease, border-color .15s ease;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
 }
 
 .octane-card-row:hover {
@@ -447,7 +479,17 @@
     box-shadow: none !important;
 }
 
-.octane-card-shell :where(.border, .border-muted, .border-card-grid-item-border, .border-card-grid-item-border-active, .border-white, .border-white\/10, .border-white\/20, .border-white\/30) {
+.octane-card-shell
+    :where(
+        .border,
+        .border-muted,
+        .border-card-grid-item-border,
+        .border-card-grid-item-border-active,
+        .border-white,
+        .border-white\/10,
+        .border-white\/20,
+        .border-white\/30
+    ) {
     border-color: var(--habbo-tab, #b6bec5) !important;
     box-shadow: none !important;
 }
@@ -604,7 +646,7 @@
 }
 
 @media (max-width: 640px) {
-    .draggable-window:not([data-window-key='octane-radio']) {
+    .draggable-window:not([data-window-key="octane-radio"]) {
         left: 50% !important;
         top: 50% !important;
         transform: translate(-50%, -50%) !important;
@@ -618,15 +660,19 @@
     z-index: 5;
     width: 20px;
     height: 20px;
-    background: url('../../assets/images/habbo-skin/slices/window-resize-grip.png') no-repeat;
+    background: url("../../assets/images/habbo-skin/slices/window-resize-grip.png") no-repeat;
     image-rendering: var(--octane-pixel-art, pixelated);
     cursor: nwse-resize;
     touch-action: none;
     user-select: none;
 }
 
-.octane-card-shell.octane-card-frame-3 > .octane-card-resize-handle.is-vertical { cursor: ns-resize; }
-.octane-card-shell.octane-card-frame-3 > .octane-card-resize-handle.is-horizontal { cursor: ew-resize; }
+.octane-card-shell.octane-card-frame-3 > .octane-card-resize-handle.is-vertical {
+    cursor: ns-resize;
+}
+.octane-card-shell.octane-card-frame-3 > .octane-card-resize-handle.is-horizontal {
+    cursor: ew-resize;
+}
 
 /* The accent a user picked for their profile colours the title bar of every window in their client. */
 html.octane-user-accent .octane-card-shell.octane-card-frame-3 {

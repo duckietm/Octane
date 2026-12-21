@@ -1,4 +1,4 @@
-import { GetSessionDataManager, IFurnitureData } from '@octane/renderer';
+import { GetSessionDataManager, type IFurnitureData } from '@octane/renderer';
 import { ProductTypeEnum } from '../../catalog';
 
 export function GetFurnitureData(furniClassId: number, productType: string): IFurnitureData {

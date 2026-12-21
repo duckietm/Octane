@@ -1,10 +1,11 @@
 import { Collapsible } from '@base-ui/react/collapsible';
-import { RewardTrackAdminPrize, RewardTrackAdminTask, RewardTrackAdminTrack } from '@octane/renderer';
-import { FC, ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import type { RewardTrackAdminPrize, RewardTrackAdminTask, RewardTrackAdminTrack } from '@octane/renderer';
+import { type FC, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import {
     localizeWithFallback,
-    RewardTrackFieldErrors,
+    type RewardTrackFieldErrors,
     reorderRewardTrackEntries,
+    suggestRewardTrackPrizePoints,
     validateRewardTrackInput,
     validateRewardTrackPrizeInput,
     validateRewardTrackTaskInput
@@ -16,7 +17,13 @@ import { NumberInput } from '../../common/NumberInput';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Select } from '../../common/Select';
 import { Hint } from '../../common/Tooltip';
-import { RewardTrackAdminEntity, RewardTrackAdminPrizeInput, RewardTrackAdminTaskInput, RewardTrackAdminTrackInput, useRewardTrackAdmin } from '../../hooks';
+import {
+    type RewardTrackAdminEntity,
+    type RewardTrackAdminPrizeInput,
+    type RewardTrackAdminTaskInput,
+    type RewardTrackAdminTrackInput,
+    useRewardTrackAdmin
+} from '../../hooks';
 import { RewardTrackAdminModalView } from './RewardTrackAdminModalView';
 
 const text = (key: string, fallback: string) => localizeWithFallback(`reward_track.admin.${key}`, fallback);
@@ -133,10 +140,10 @@ const PRIZE_EXTRA_PLACEHOLDERS: Record<string, string> = {
     pet: '15 2 FFFFFF Horse'
 };
 
-const emptyPrize = (trackId: string, rewardType: string, sortOrder: number): RewardTrackAdminPrizeInput => ({
+const emptyPrize = (trackId: string, rewardType: string, sortOrder: number, requiredPoints: number): RewardTrackAdminPrizeInput => ({
     trackId,
     id: '',
-    requiredPoints: 0,
+    requiredPoints,
     productItemTypeId: 0,
     rewardType,
     extraParams: '',
@@ -162,7 +169,7 @@ const prizeTwin = (trackId: string, prize: RewardTrackAdminPrize): RewardTrackAd
     ...prizeToInput(trackId, prize),
     id: prize.premium ? prize.id.replace(/_premium$/, '') + '_free' : prize.id + '_premium',
     premium: !prize.premium,
-    requiredPoints: prize.premium ? Math.max(0, prize.requiredPoints - 20) : prize.requiredPoints + 20,
+    requiredPoints: prize.premium ? Math.max(1, prize.requiredPoints - 20) : prize.requiredPoints + 20,
     sortOrder: prize.sortOrder + 1
 });
 
@@ -1040,7 +1047,14 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                             variant="primary"
                                             classNames={BTN}
                                             onClick={() =>
-                                                setPrizeForm(emptyPrize(selectedTrack.id, rewardTypes[0] ?? '', nextSortOrder(selectedTrack.prizes)))
+                                                setPrizeForm(
+                                                    emptyPrize(
+                                                        selectedTrack.id,
+                                                        rewardTypes[0] ?? '',
+                                                        nextSortOrder(selectedTrack.prizes),
+                                                        suggestRewardTrackPrizePoints(selectedTrack.prizes)
+                                                    )
+                                                )
                                             }
                                         >
                                             {text('prize.new', 'New prize')}
@@ -1133,7 +1147,7 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                                 </Field>
                                                 <Field label={text('prize.required', 'Required points')} error={prizeErrors.requiredPoints}>
                                                     <NumberInput
-                                                        min={0}
+                                                        min={1}
                                                         value={prizeForm.requiredPoints}
                                                         onChange={(e) => setPrizeForm({ ...prizeForm, requiredPoints: toInt(e.target.value) })}
                                                     />

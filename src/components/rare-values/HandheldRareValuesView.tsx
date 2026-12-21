@@ -1,5 +1,5 @@
-import { IRareValue } from '@octane/renderer';
-import { FC, RefObject } from 'react';
+import type { IRareValue } from '@octane/renderer';
+import type { FC, RefObject } from 'react';
 import { LocalizeFormattedNumber, LocalizeText } from '../../api';
 import { LayoutCurrencyIcon, LayoutImage } from '../../common';
 import { DraggableWindow } from '../../common/draggable-window';

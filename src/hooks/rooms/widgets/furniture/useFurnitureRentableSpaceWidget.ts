@@ -15,7 +15,7 @@ import { HasSessionPermission, IsOwnerOfFurniture, SendMessageComposer } from '.
 import { useMessageEvent, useOctaneEvent } from '../../../events';
 import { usePurse } from '../../../purse';
 import { useFurniRemovedEvent } from '../../engine';
-import { RentableSpaceStatus, resolveRentableSpaceRentView } from './useFurnitureRentableSpaceWidget.helpers';
+import { type RentableSpaceStatus, resolveRentableSpaceRentView } from './useFurnitureRentableSpaceWidget.helpers';
 
 interface RentableSpaceTarget {
     roomId: number;

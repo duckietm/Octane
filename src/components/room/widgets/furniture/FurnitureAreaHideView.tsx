@@ -1,4 +1,4 @@
-import { CSSProperties, FC, useState } from 'react';
+import { type CSSProperties, type FC, useState } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../../api';
 import { DraggableWindow } from '../../../../common/draggable-window';
 import { NativeText } from '../../../../common/native-text/NativeText';
@@ -59,7 +59,7 @@ const AreaHideOption: FC<AreaHideOptionProps> = ({ y, name, label, info, checked
 );
 
 /** The area hider furni window, laid out like AIR's area_hide_ui. */
-export const FurnitureAreaHideView: FC<{}> = () => {
+export const FurnitureAreaHideView: FC = () => {
     const {
         objectId = -1,
         isOn,

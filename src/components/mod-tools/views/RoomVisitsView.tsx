@@ -1,12 +1,12 @@
-import { GetRoomVisitsMessageComposer, RoomVisitsData, RoomVisitsEvent } from '@octane/renderer';
-import { FC, useEffect, useMemo, useRef, useState } from 'react';
+import { GetRoomVisitsMessageComposer, type RoomVisitsData, RoomVisitsEvent } from '@octane/renderer';
+import { type FC, useEffect, useMemo, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../../api';
 import roomVisitsXml from '../../../assets/mod-tools/xml/roomvisits_frame.xml?raw';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useMessageEvent } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldModRoomVisitsView } from '../handheld/HandheldModListsView';
-import { findNativeNode, NativeNode, nativeCaption, nativeNumber, nativeScaledRect, parseNativeLayout } from '../native/NativeLayout';
+import { findNativeNode, type NativeNode, nativeCaption, nativeNumber, nativeScaledRect, parseNativeLayout } from '../native/NativeLayout';
 import { Native0Frame, Native0Rows, Native0Scrollbar, Native0Text } from '../native/NativeWindow0';
 import { NativeWindowShell } from '../native/NativeWindowShell';
 

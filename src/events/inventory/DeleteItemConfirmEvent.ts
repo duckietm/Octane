@@ -1,5 +1,5 @@
 import { OctaneEvent } from '@octane/renderer';
-import { FurnitureItem } from '../../api';
+import type { FurnitureItem } from '../../api';
 
 export class DeleteItemConfirmEvent extends OctaneEvent {
     public static DELETE_ITEM_CONFIRM: string = 'DICE_DELETE_ITEM_CONFIRM';

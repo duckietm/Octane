@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import {
     AVATAR_EDITOR_NO_EFFECT,
     CreateLinkEvent,
@@ -15,7 +15,7 @@ import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ClassicScrollAreaView } from '../../common/scroll-area/ClassicScrollAreaView';
 import { ToggleButton } from '../../common/ToggleButton';
 import { Hint } from '../../common/Tooltip';
-import { OwnedAvatarEffect, useAvatarEffects } from '../../hooks';
+import { type OwnedAvatarEffect, useAvatarEffects } from '../../hooks';
 import { effectSecondsLeft } from '../../hooks/avatar-effects/useAvatarEffects';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 

@@ -1,6 +1,6 @@
-import { FC } from 'react';
-import { IPurchasableOffer } from '../../../../../api';
-import { getCatalogBundlePrice, ICatalogBundlePrice } from '../../../../../api/catalog/CatalogBundleDiscount';
+import type { FC } from 'react';
+import type { IPurchasableOffer } from '../../../../../api';
+import { getCatalogBundlePrice, type ICatalogBundlePrice } from '../../../../../api/catalog/CatalogBundleDiscount';
 import { LayoutCurrencyIcon, Text } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useCatalogBundleDiscountRuleset, useCatalogUiState } from '../../../../../hooks';
@@ -9,6 +9,13 @@ interface CatalogPriceDisplayWidgetViewProps {
     offer: IPurchasableOffer;
     separator?: boolean;
 }
+
+const Price = ({ price }: { price: ICatalogBundlePrice }) => (
+    <>
+        {price.hasDiscount && <Text className="octane-catalog-standard-price-original">{price.originalPrice}</Text>}
+        <Text className="octane-catalog-standard-price-text">{price.price}</Text>
+    </>
+);
 
 export const CatalogPriceDisplayWidgetView: FC<CatalogPriceDisplayWidgetViewProps> = (props) => {
     const { offer = null, separator = false } = props;
@@ -20,13 +27,6 @@ export const CatalogPriceDisplayWidgetView: FC<CatalogPriceDisplayWidgetViewProp
 
     const credits = getCatalogBundlePrice(offer.priceInCredits, quantity, offer.bundlePurchaseAllowed, bundleDiscountRuleset);
     const activityPoints = getCatalogBundlePrice(offer.priceInActivityPoints, quantity, offer.bundlePurchaseAllowed, bundleDiscountRuleset);
-
-    const Price = ({ price }: { price: ICatalogBundlePrice }) => (
-        <>
-            {price.hasDiscount && <Text className="octane-catalog-standard-price-original">{price.originalPrice}</Text>}
-            <Text className="octane-catalog-standard-price-text">{price.price}</Text>
-        </>
-    );
 
     return (
         <NativeTextTree>

@@ -1,4 +1,4 @@
-import { IAvatarInfo } from './IAvatarInfo';
+import type { IAvatarInfo } from './IAvatarInfo';
 
 export class AvatarInfoPet implements IAvatarInfo {
     public static PET_INFO: string = 'IPI_PET_INFO';

@@ -1,4 +1,4 @@
-import { FC, MouseEvent, PropsWithChildren } from 'react';
+import type { FC, MouseEvent, PropsWithChildren } from 'react';
 import { BaseButton } from '../../../common/BaseButton';
 import { InlineDialog } from '../../../common/InlineDialog';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';

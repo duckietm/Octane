@@ -47,13 +47,13 @@
 }
 
 /* Upright: the list, or the page. */
-:root[data-handheld='portrait'] .octane-handheld-shop__panes[data-step='menu'] > .octane-handheld-shop__page,
-:root[data-handheld='portrait'] .octane-handheld-shop__panes[data-step='page'] > .octane-handheld-shop__menu {
+:root[data-handheld="portrait"] .octane-handheld-shop__panes[data-step="menu"] > .octane-handheld-shop__page,
+:root[data-handheld="portrait"] .octane-handheld-shop__panes[data-step="page"] > .octane-handheld-shop__menu {
     display: none;
 }
 
 /* On its side: the list in a column left of the page. */
-:root[data-handheld='landscape'] .octane-handheld-shop__panes {
+:root[data-handheld="landscape"] .octane-handheld-shop__panes {
     display: grid;
     grid-template-columns: 200px minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr);
@@ -88,7 +88,7 @@
         box-shadow var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop__search {
+:root[data-handheld="landscape"] .octane-handheld-shop__search {
     height: 44px;
 }
 
@@ -270,7 +270,7 @@
     transition: background-color var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop__row {
+:root[data-handheld="landscape"] .octane-handheld-shop__row {
     gap: var(--hh-space-2);
     min-height: var(--hh-touch);
     padding: 0 var(--hh-space-2);
@@ -282,7 +282,7 @@
 }
 
 /* The open page: the selection blue of our windows, softened, with the name in bold. */
-:root[data-handheld] .octane-handheld-shop__row[aria-current='page'] {
+:root[data-handheld] .octane-handheld-shop__row[aria-current="page"] {
     background: var(--hh-air-track-light);
     box-shadow: inset 3px 0 0 var(--hh-air-select);
     color: var(--hh-air-blue-header);
@@ -358,7 +358,7 @@
 }
 
 /* On its side: the grid, and the panel in a column of its own on the right. */
-:root[data-handheld='landscape'] .octane-handheld-shop__layout {
+:root[data-handheld="landscape"] .octane-handheld-shop__layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 252px;
     grid-template-rows: minmax(0, 1fr);
@@ -613,23 +613,23 @@
     transition: background-color var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld] .octane-handheld-shop__fold[aria-pressed='true'] svg {
+:root[data-handheld] .octane-handheld-shop__fold[aria-pressed="true"] svg {
     transform: rotate(180deg);
 }
 
 /* On its side the list of pages is on screen, and the panel has a column of its own: no back, no fold. */
-:root[data-handheld='landscape'] .octane-handheld-shop__back,
-:root[data-handheld='landscape'] .octane-handheld-shop__fold,
-:root[data-handheld='landscape'] .octane-handheld-shop__page > .octane-handheld-shop__strip {
+:root[data-handheld="landscape"] .octane-handheld-shop__back,
+:root[data-handheld="landscape"] .octane-handheld-shop__fold,
+:root[data-handheld="landscape"] .octane-handheld-shop__page > .octane-handheld-shop__strip {
     display: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop__strip {
+:root[data-handheld="landscape"] .octane-handheld-shop__strip {
     min-height: 36px;
     padding: 0 var(--hh-space-3);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop__product {
+:root[data-handheld="landscape"] .octane-handheld-shop__product {
     height: 100%;
     box-sizing: border-box;
 }
@@ -647,7 +647,7 @@
     line-height: 16px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop__teaser {
+:root[data-handheld="landscape"] .octane-handheld-shop__teaser {
     flex-direction: column;
     max-height: none;
     overflow-y: auto;
@@ -681,7 +681,7 @@
     box-shadow: inset 0 0 0 1px var(--hh-air-box);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop__preview {
+:root[data-handheld="landscape"] .octane-handheld-shop__preview {
     flex: 1 1 0;
     height: auto;
     min-height: 56px;
@@ -738,7 +738,7 @@
 }
 
 :root[data-handheld] .octane-handheld-shop__preview .octane-catalog-preview-controls button:active,
-:root[data-handheld] .octane-handheld-shop__preview .octane-catalog-preview-controls button[aria-pressed='true'] {
+:root[data-handheld] .octane-handheld-shop__preview .octane-catalog-preview-controls button[aria-pressed="true"] {
     background: var(--hh-air-track-light);
 }
 
@@ -777,7 +777,7 @@
     white-space: nowrap;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop__description {
+:root[data-handheld="landscape"] .octane-handheld-shop__description {
     display: none;
 }
 
@@ -794,7 +794,7 @@
     padding: var(--hh-space-2);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop__buy {
+:root[data-handheld="landscape"] .octane-handheld-shop__buy {
     gap: 6px var(--hh-space-2);
     padding: 6px var(--hh-space-2) var(--hh-space-2);
 }
@@ -915,13 +915,13 @@
 }
 
 /* A phone on its side has no height to spare: the stepper is 40 px there. */
-:root[data-handheld='landscape'] .octane-handheld-shop__buy .octane-catalog-standard-spinner-button {
+:root[data-handheld="landscape"] .octane-handheld-shop__buy .octane-catalog-standard-spinner-button {
     flex-basis: 40px;
     width: 40px;
     height: 40px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop__buy .octane-catalog-standard-spinner-input-frame {
+:root[data-handheld="landscape"] .octane-handheld-shop__buy .octane-catalog-standard-spinner-input-frame {
     height: 40px;
 }
 
@@ -1020,8 +1020,8 @@
     transition: background-color var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop__actions .octane-catalog-standard-button,
-:root[data-handheld='landscape'] .octane-handheld-shop__actions .octane-builders-place-button {
+:root[data-handheld="landscape"] .octane-handheld-shop__actions .octane-catalog-standard-button,
+:root[data-handheld="landscape"] .octane-handheld-shop__actions .octane-builders-place-button {
     height: 40px;
     padding: 0 var(--hh-space-2);
     font-size: var(--hh-size-m);
@@ -1072,7 +1072,7 @@
     transition: background-color var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-shop__place {
+:root[data-handheld="landscape"] .octane-handheld-shop__place {
     flex-basis: 40px;
     width: 40px;
     height: 40px;

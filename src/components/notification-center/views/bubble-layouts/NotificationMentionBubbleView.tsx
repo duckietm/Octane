@@ -1,8 +1,8 @@
 import { CreateLinkEvent } from '@octane/renderer';
-import { FC } from 'react';
-import { LocalizeText, localizeWithFallback, MentionNotificationBubbleItem, MentionType } from '../../../../api';
+import type { FC } from 'react';
+import { LocalizeText, localizeWithFallback, type MentionNotificationBubbleItem, MentionType } from '../../../../api';
 import mentionIcon from '../../../../assets/images/mentions/mentions-16.png';
-import { LayoutNotificationBubbleView, LayoutNotificationBubbleViewProps } from '../../../../common';
+import { LayoutNotificationBubbleView, type LayoutNotificationBubbleViewProps } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useUserDataSnapshot } from '../../../../hooks/session/useSessionSnapshots';

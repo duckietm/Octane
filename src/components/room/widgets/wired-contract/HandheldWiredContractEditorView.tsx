@@ -1,5 +1,5 @@
-import { IWiredContractContents, IWiredContractNode, IWiredContractRule } from '@octane/renderer';
-import { FC, ReactNode } from 'react';
+import type { IWiredContractContents, IWiredContractNode, IWiredContractRule } from '@octane/renderer';
+import type { FC, ReactNode } from 'react';
 import { LocalizeText } from '../../../../api';
 import {
     WIRED_CONTRACT_COIN,

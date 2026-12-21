@@ -102,7 +102,9 @@
     border-radius: 3px;
     background: #fff;
     color: #000;
-    font: 12px Ubuntu, sans-serif;
+    font:
+        12px Ubuntu,
+        sans-serif;
     resize: none;
 }
 
@@ -134,10 +136,12 @@
     height: 24px;
     padding: 0 8px;
     border: 3px solid transparent;
-    border-image: url('../../assets/images/habbo-skin/slices/button-default.png') 3 fill / 3px stretch;
+    border-image: url("../../assets/images/habbo-skin/slices/button-default.png") 3 fill / 3px stretch;
     background: transparent;
     color: #000;
-    font: 12px Ubuntu, sans-serif;
+    font:
+        12px Ubuntu,
+        sans-serif;
 }
 
 .wired-contract__button--wide {
@@ -217,7 +221,9 @@
     border-radius: 3px;
     background: #cccccccc;
     color: #222;
-    font: bold 10px Ubuntu, sans-serif;
+    font:
+        bold 10px Ubuntu,
+        sans-serif;
 }
 
 /* AIR shows a node's and a removable rule's close button only while hovered. */
@@ -345,7 +351,9 @@
     padding: 0;
     border: 0;
     background: #f9f9f9;
-    font: 12px Ubuntu, sans-serif;
+    font:
+        12px Ubuntu,
+        sans-serif;
     text-align: left;
 }
 
@@ -363,15 +371,15 @@
     padding-top: 1px;
 }
 
-.wired-contract__item-row[data-even='true'] {
+.wired-contract__item-row[data-even="true"] {
     background: #eaeaea;
 }
 
-.wired-contract__item-row[aria-selected='true'] {
+.wired-contract__item-row[aria-selected="true"] {
     background: #d1d1d1;
 }
 
-.wired-contract__item-row[aria-selected='true']:focus {
+.wired-contract__item-row[aria-selected="true"]:focus {
     background: #b8e2fc;
 }
 

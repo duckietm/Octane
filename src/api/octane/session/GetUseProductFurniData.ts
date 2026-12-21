@@ -1,4 +1,4 @@
-import { IFurnitureData, RoomObjectCategory } from '@octane/renderer';
+import { type IFurnitureData, RoomObjectCategory } from '@octane/renderer';
 import { GetFurnitureDataForRoomObject } from './GetFurnitureDataForRoomObject';
 import { GetSessionDataManager } from './GetSessionDataManager';
 

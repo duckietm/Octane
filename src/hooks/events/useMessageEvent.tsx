@@ -1,4 +1,4 @@
-import { GetCommunication, IMessageEvent, MessageEvent } from '@octane/renderer';
+import { GetCommunication, type IMessageEvent, type MessageEvent } from '@octane/renderer';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 
 /**
@@ -13,7 +13,7 @@ export const useMessageEvent = <T extends IMessageEvent>(eventType: typeof Messa
     });
 
     useEffect(() => {
-        //@ts-ignore
+        //@ts-expect-error
         const event = new eventType((received: T) => handlerRef.current(received));
 
         GetCommunication().registerMessageEvent(event);

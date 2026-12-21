@@ -1,7 +1,13 @@
-import { Triggerable } from '@octane/renderer';
-import { CSSProperties, FC, MouseEvent, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import type { Triggerable } from '@octane/renderer';
+import { type CSSProperties, type FC, type MouseEvent, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { localizeWithFallback, RoomChatFormatter } from '../../../../api';
-import { insertWiredText, WIRED_EDITOR_ALIGN_MARKER, WIRED_EDITOR_COLORS, WiredEditorEdit, wrapWiredSelection } from '../../../../api/wired/WiredMessageEditor';
+import {
+    insertWiredText,
+    WIRED_EDITOR_ALIGN_MARKER,
+    WIRED_EDITOR_COLORS,
+    type WiredEditorEdit,
+    wrapWiredSelection
+} from '../../../../api/wired/WiredMessageEditor';
 import { DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Popover, PopoverContent, PopoverTrigger } from '../../../../common/FloatingPopover';

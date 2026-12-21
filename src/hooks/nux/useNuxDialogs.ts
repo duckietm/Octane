@@ -1,7 +1,7 @@
 import {
     AddLinkEventTracker,
     GetSessionDataManager,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     NewUserExperienceGetGiftsComposer,
     NewUserExperienceGetGiftsSelection,
     NewUserExperienceGiftOfferMessageEvent,
@@ -10,8 +10,8 @@ import {
     RemoveLinkEventTracker,
     RoomSessionEvent
 } from '@octane/renderer';
-import { useEffect, useRef, useState } from 'react';
-import { GetConfigurationValue, INuxGiftSelection, INuxGiftStep, SendMessageComposer, selectNuxGift } from '../../api';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { GetConfigurationValue, type INuxGiftSelection, type INuxGiftStep, SendMessageComposer, selectNuxGift } from '../../api';
 import { useMessageEvent, useOctaneEvent } from '../events';
 import { useNavigatorData } from '../navigator';
 
@@ -34,24 +34,24 @@ export const useNuxDialogs = () => {
 
     homeRoomIdRef.current = navigatorData?.homeRoomId ?? 0;
 
-    const clearLobbyTimer = () => {
+    const clearLobbyTimer = useCallback(() => {
         if (lobbyTimerRef.current) window.clearTimeout(lobbyTimerRef.current);
 
         lobbyTimerRef.current = 0;
-    };
+    }, []);
 
     /** createNoobRoomOfferView / destroyNoobRoomOfferView. */
-    const showLobbyOffer = () => {
+    const showLobbyOffer = useCallback(() => {
         if (!isLobbyOfferAllowed()) return;
 
         clearLobbyTimer();
         setLobbyOffer(true);
-    };
+    }, [clearLobbyTimer]);
 
-    const hideLobbyOffer = () => {
+    const hideLobbyOffer = useCallback(() => {
         clearLobbyTimer();
         setLobbyOffer(false);
-    };
+    }, [clearLobbyTimer]);
 
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {
@@ -72,7 +72,7 @@ export const useNuxDialogs = () => {
             RemoveLinkEventTracker(linkTracker);
             clearLobbyTimer();
         };
-    }, []);
+    }, [clearLobbyTimer, showLobbyOffer, hideLobbyOffer]);
 
     // _r2e8ee6747a8a2b: a real noob in their home room is offered the lobby after a while.
     useOctaneEvent<RoomSessionEvent>([RoomSessionEvent.CREATED, RoomSessionEvent.ENDED], (event) => {

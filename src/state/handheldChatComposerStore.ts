@@ -1,4 +1,4 @@
-import { SetStateAction } from 'react';
+import type { SetStateAction } from 'react';
 import { createOctaneStore } from './createOctaneStore';
 
 /** How the phone composer sends a line that carries no mode keyword of its own. */

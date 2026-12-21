@@ -1,6 +1,6 @@
 import { CreateLinkEvent, GroupSaveInformationComposer } from '@octane/renderer';
-import { Dispatch, FC, SetStateAction, useCallback, useEffect, useState } from 'react';
-import { GetGroupMembers, IGroupData, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
+import { type Dispatch, type FC, type SetStateAction, useCallback, useEffect, useState } from 'react';
+import { GetGroupMembers, type IGroupData, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import {
     GROUP_DESCRIPTION_MAX_LENGTH,
     GROUP_NAME_MAX_LENGTH,

@@ -1,4 +1,4 @@
-import { NativeFontStyle } from './NativeFont';
+import type { NativeFontStyle } from './NativeFont';
 
 // HabboWindowManagerCom/text_styles_css from classic v75.
 export const nativeTextStyles = {

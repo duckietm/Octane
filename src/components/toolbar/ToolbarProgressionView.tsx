@@ -1,5 +1,5 @@
-import { CreateLinkEvent, RewardTrackData } from '@octane/renderer';
-import { Dispatch, FC, SetStateAction, useEffect, useRef } from 'react';
+import { CreateLinkEvent, type RewardTrackData } from '@octane/renderer';
+import { type Dispatch, type FC, type SetStateAction, useEffect, useRef } from 'react';
 import { GetConfigurationValue, GetRenamedSwitch, getRewardTrackClaimableCount, localizeWithFallback } from '../../api';
 import { Flex, LayoutItemCountView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
@@ -41,7 +41,7 @@ export const ToolbarProgressionView: FC<{
 
     useEffect(() => {
         const onClick = (event: MouseEvent) => {
-            if (elementRef.current && elementRef.current.contains(event.target as Node)) return;
+            if (elementRef.current?.contains(event.target as Node)) return;
 
             setExpanded(false);
         };

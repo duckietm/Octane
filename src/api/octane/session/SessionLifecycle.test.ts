@@ -8,7 +8,7 @@ import {
     observeSession,
     onSessionReset as register,
     resetSession,
-    SessionResetListener
+    type SessionResetListener
 } from './SessionLifecycle';
 
 const signedIn = (userId: number) => ({ phase: 'connected', authenticated: true, userId });

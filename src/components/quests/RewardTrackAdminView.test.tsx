@@ -290,6 +290,15 @@ describe('RewardTrackAdminView', () => {
         ]);
     });
 
+    it('starts a new prize one step past the highest prize, never at 0 points', () => {
+        renderOpen();
+
+        fireEvent.click(screen.getByText('New prize'));
+
+        const inputs = screen.getByTestId('rt-admin-prize-form').querySelectorAll('input');
+        expect((inputs[1] as HTMLInputElement).value).toBe('20');
+    });
+
     it('offers the furni search on a furni prize and puts the pick in the name field', () => {
         renderOpen();
 

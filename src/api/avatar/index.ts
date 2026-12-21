@@ -10,4 +10,5 @@ export * from './dedupeBadges';
 export * from './FootballGateLook';
 export * from './IAvatarEditorCategory';
 export * from './IAvatarEditorCategoryPartItem';
+export * from './PurchasableClothingWear';
 export * from './SanitizeAvatarFigure';

@@ -1,8 +1,8 @@
-import { FC, ReactNode, useEffect, useMemo, useState } from 'react';
+import { type FC, type ReactNode, useEffect, useMemo, useState } from 'react';
 import {
     groupWiredFxIcons,
-    IWiredVariableFxParams,
-    IWiredVariableFxTokens,
+    type IWiredVariableFxParams,
+    type IWiredVariableFxTokens,
     localizeWithFallback,
     readWiredVariableFxParams,
     readWiredVariableFxTokens,
@@ -43,7 +43,7 @@ import { Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Checkbox } from '../../../../common/Checkbox';
 import { CollapsibleSection } from '../../../../common/CollapsibleSection';
-import { HierarchicalDropdown, IHierarchicalDropdownOption } from '../../../../common/HierarchicalDropdown';
+import { HierarchicalDropdown, type IHierarchicalDropdownOption } from '../../../../common/HierarchicalDropdown';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../../common/Radio';
 import { Select } from '../../../../common/Select';
@@ -52,8 +52,8 @@ import { OctaneInput } from '../../../../layout';
 import { WiredVariablePicker } from '../WiredVariablePicker';
 import {
     buildWiredVariablePickerEntries,
-    IWiredVariablePickerEntry,
-    WiredVariablePickerTarget,
+    type IWiredVariablePickerEntry,
+    type WiredVariablePickerTarget,
     withoutExecutionContextVariables
 } from '../WiredVariablePickerData';
 import { WiredExtraBaseView } from './WiredExtraBaseView';

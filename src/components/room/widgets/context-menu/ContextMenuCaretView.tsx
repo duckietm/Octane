@@ -1,6 +1,6 @@
-import { FC, useMemo } from 'react';
+import { type FC, useMemo } from 'react';
 import { FaCaretDown, FaCaretUp } from 'react-icons/fa';
-import { Flex, FlexProps } from '../../../../common';
+import { Flex, type FlexProps } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 interface CaretViewProps extends FlexProps {
@@ -21,8 +21,8 @@ export const ContextMenuCaretView: FC<CaretViewProps> = (props) => {
     return (
         <NativeTextTree>
             <Flex alignItems={alignItems} classNames={getClassNames} justifyContent={justifyContent} {...rest}>
-                {showIcon && !collapsed && <FaCaretDown className="fa-icon align-self-center" />}
-                {showIcon && collapsed && <FaCaretUp className="fa-icon align-self-center" />}
+                {showIcon && !collapsed && <FaCaretDown className="fa-icon self-center" />}
+                {showIcon && collapsed && <FaCaretUp className="fa-icon self-center" />}
             </Flex>
         </NativeTextTree>
     );

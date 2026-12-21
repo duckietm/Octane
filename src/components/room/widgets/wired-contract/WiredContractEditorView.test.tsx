@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { IWiredContractContents } from '@octane/renderer';
+import type { IWiredContractContents } from '@octane/renderer';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../../../api', () => ({

@@ -7,8 +7,8 @@ import {
     GuildEditFailedMessageEvent,
     PurchaseErrorMessageEvent
 } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
-import { CreateLinkEvent, GroupBadgePart, HasHabboClub, IGroupData, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../api';
+import { type FC, useCallback, useEffect, useRef, useState } from 'react';
+import { CreateLinkEvent, GroupBadgePart, HasHabboClub, type IGroupData, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../api';
 import creditIcon from '../../../assets/images/groups/native/gcreate_icon_credit.png';
 import vipIcon from '../../../assets/images/groups/native/icon-vip-square.png';
 import { useMessageEvent, useNotificationActions } from '../../../hooks';
@@ -41,14 +41,14 @@ export const GroupCreatorView: FC<GroupCreatorViewProps> = (props) => {
     const buyTimeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
     const isHandheld = useIsHandheld();
 
-    const releaseBuy = () => {
+    const releaseBuy = useCallback(() => {
         buyPendingRef.current = false;
 
         if (buyTimeoutRef.current === null) return;
 
         clearTimeout(buyTimeoutRef.current);
         buyTimeoutRef.current = null;
-    };
+    }, []);
 
     const onCloseClose = () => {
         setCloseAction(null);
@@ -134,7 +134,7 @@ export const GroupCreatorView: FC<GroupCreatorViewProps> = (props) => {
     useMessageEvent<GuildEditFailedMessageEvent>(GuildEditFailedMessageEvent, releaseBuy);
     useMessageEvent<PurchaseErrorMessageEvent>(PurchaseErrorMessageEvent, releaseBuy);
 
-    useEffect(() => releaseBuy, []);
+    useEffect(() => releaseBuy, [releaseBuy]);
 
     useEffect(() => {
         setCurrentTab(1);

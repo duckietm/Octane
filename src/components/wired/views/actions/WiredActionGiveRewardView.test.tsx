@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { ButtonHTMLAttributes, InputHTMLAttributes, PropsWithChildren } from 'react';
+import type { ButtonHTMLAttributes, InputHTMLAttributes, PropsWithChildren } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { selectOption } from '../../../../test-utils/selectOption';
 

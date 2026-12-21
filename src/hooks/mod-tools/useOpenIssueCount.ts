@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { ISSUE_STATE_OPEN, TrackedIssue, useIssueManagerStore } from './issueManagerStore';
+import { ISSUE_STATE_OPEN, type TrackedIssue, useIssueManagerStore } from './issueManagerStore';
 
 /** The individual issues (not the bundles they are shown in) that are still open. */
 export const countOpenIssues = (issues: ReadonlyMap<number, TrackedIssue>): number => {

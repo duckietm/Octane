@@ -1,5 +1,5 @@
-import { FC } from 'react';
-import { MessengerThread } from '../../../../../api';
+import type { FC } from 'react';
+import type { MessengerThread } from '../../../../../api';
 import { FriendsMessengerThreadGroup } from './FriendsMessengerThreadGroup';
 
 export const FriendsMessengerThreadView: FC<{ thread: MessengerThread }> = (props) => {

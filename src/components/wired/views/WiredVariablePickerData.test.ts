@@ -3,7 +3,7 @@ import {
     buildWiredVariableNodes,
     buildWiredVariablePickerEntries,
     flattenWiredVariablePickerEntries,
-    IWiredVariableNode,
+    type IWiredVariableNode,
     isDerivedVariableItemId,
     isSmartVariableKey,
     isWiredVariableNodeDisabled,

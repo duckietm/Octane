@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useRoom, useWiredLabelEvents, useWiredLabelStore, useWiredTools } from '../../../../hooks';
 import { WiredLabelBubbleView } from './WiredLabelBubbleView';
@@ -8,7 +8,7 @@ import { WiredLabelSettingsView } from './WiredLabelSettingsView';
  * The room's furniture labels (official wf_label): a bubble per label that is open, kept open or
  * under the mouse, and the settings window opened from the furni's infostand.
  */
-export const WiredLabelOverlayView: FC<{}> = () => {
+export const WiredLabelOverlayView: FC = () => {
     useWiredLabelEvents();
 
     const { roomSession = null } = useRoom('roomSession');

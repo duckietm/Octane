@@ -5,9 +5,9 @@ import {
     collectUseProductBubbles,
     isInventoryPetProduct,
     isUseProductFromInventory,
-    UseProductCandidate,
-    UseProductUnit,
-    useProductRequestId
+    productRequestId,
+    type UseProductCandidate,
+    type UseProductUnit
 } from './avatarInfo.products';
 
 const OWNER = 5;
@@ -93,14 +93,14 @@ describe('pet products used from the inventory (AIR ROSM_USE_PRODUCT_FROM_INVENT
         expect(bubble.requestRoomObjectId).toBe(FURNI_TYPE);
         expect(bubble.requestInventoryStripId).toBe(INVENTORY_ITEM);
         expect(isUseProductFromInventory(bubble)).toBe(true);
-        expect(useProductRequestId(bubble)).toBe(INVENTORY_ITEM);
+        expect(productRequestId(bubble)).toBe(INVENTORY_ITEM);
     });
 
     it('asks the server with the room object for a product lying in the room', () => {
         const [bubble] = collect(0, [unit(11, pet())]);
 
         expect(isUseProductFromInventory(bubble)).toBe(false);
-        expect(useProductRequestId(bubble)).toBe(PRODUCT_OBJECT);
+        expect(productRequestId(bubble)).toBe(PRODUCT_OBJECT);
         expect(isUseProductFromInventory(null)).toBe(false);
     });
 

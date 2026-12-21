@@ -1,5 +1,5 @@
 import { DeleteMentionComposer, MarkMentionsReadComposer, RequestMentionsComposer, RequestMentionsPageComposer } from '@octane/renderer';
-import { IMentionEntry, SendMessageComposer } from '../../api';
+import { type IMentionEntry, SendMessageComposer } from '../../api';
 import { onSessionReset } from '../../api/octane/session/SessionLifecycle';
 import {
     getHasMoreMentions,

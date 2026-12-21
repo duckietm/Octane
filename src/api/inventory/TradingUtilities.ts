@@ -1,8 +1,8 @@
-import { AdvancedMap, GetSessionDataManager, ItemDataStructure } from '@octane/renderer';
+import { AdvancedMap, GetSessionDataManager, type ItemDataStructure } from '@octane/renderer';
 import { FurniCategory } from './FurniCategory';
 import { FurnitureItem } from './FurnitureItem';
 import { createGroupItem } from './FurnitureUtilities';
-import { GroupItem } from './GroupItem';
+import type { GroupItem } from './GroupItem';
 
 const isExternalImage = (spriteId: number) => GetSessionDataManager().getWallItemData(spriteId)?.isExternalImage || false;
 

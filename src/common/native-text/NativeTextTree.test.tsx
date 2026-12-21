@@ -1,5 +1,5 @@
 import { cleanup, render, screen } from '@testing-library/react';
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { NativeTextTree } from './NativeTextTree';
 import { forceNativeTextEnabled } from './nativeTextEnabled';

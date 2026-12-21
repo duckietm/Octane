@@ -1,6 +1,6 @@
 import { OctaneEventType } from '@octane/renderer';
-import { FC, MouseEventHandler, useEffect, useRef, useState } from 'react';
-import { AvatarEditorThumbnailsHelper, GetClubMemberLevel, GetRenamedSwitch, IAvatarEditorCategoryPartItem } from '../../../api';
+import { type FC, type MouseEventHandler, useEffect, useRef, useState } from 'react';
+import { AvatarEditorThumbnailsHelper, GetClubMemberLevel, GetRenamedSwitch, type IAvatarEditorCategoryPartItem } from '../../../api';
 import hcSmallSrc from '../../../assets/images/avatareditor/air/hc-small.png';
 import { LayoutCurrencyIcon } from '../../../common';
 import { useAvatarEditor } from '../../../hooks';

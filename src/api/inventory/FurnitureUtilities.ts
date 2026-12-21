@@ -1,6 +1,6 @@
-import { FurnitureListItemParser, GetRoomEngine, IObjectData, StringDataType } from '@octane/renderer';
+import { type FurnitureListItemParser, GetRoomEngine, type IObjectData, StringDataType } from '@octane/renderer';
 import { FurniCategory } from './FurniCategory';
-import { FurnitureItem } from './FurnitureItem';
+import type { FurnitureItem } from './FurnitureItem';
 import { GroupItem } from './GroupItem';
 
 export const createGroupItem = (type: number, category: number, stuffData: IObjectData, extra: number = NaN) =>

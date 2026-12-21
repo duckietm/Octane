@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useEffect, useMemo, useRef, useState } from 'react';
 import { fromOfficialVariableTarget, LocalizeText, localizeWithFallback, toOfficialVariableTarget, WiredFurniType } from '../../../../api';
 import contextVariableIcon from '../../../../assets/images/wired/var/icon_source_context_clean.png';
 import furniVariableIcon from '../../../../assets/images/wired/var/icon_source_furni.png';
@@ -146,7 +146,7 @@ const getTargetDefinitions = (
 const serializePlaceholderString = (placeholderName: string, multiple: boolean, delimiter: string) =>
     multiple ? `${normalizePlaceholderName(placeholderName)}\t${normalizeDelimiter(delimiter)}` : normalizePlaceholderName(placeholderName);
 
-export const WiredExtraTextOutputVariableView: FC<{}> = () => {
+export const WiredExtraTextOutputVariableView: FC = () => {
     const {
         trigger = null,
         furniIds = [],

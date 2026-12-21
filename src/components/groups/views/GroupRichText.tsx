@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { loadNativeFont, measureNativeText } from '../../../common/native-text/NativeFont';
 import { NativeText } from '../../../common/native-text/NativeText';
 import { resolveLineMetrics } from '../../../common/native-text/NativeTextRenderer';

@@ -1,5 +1,5 @@
-import { CatalogPageMessageOfferData } from '@octane/renderer';
-import { FC, MutableRefObject } from 'react';
+import type { CatalogPageMessageOfferData } from '@octane/renderer';
+import type { FC, MutableRefObject } from 'react';
 import { LocalizeText, ProductImageUtility } from '../../../../../../api';
 import { LayoutImage, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../../../common';
 import { BaseButton } from '../../../../../../common/BaseButton';

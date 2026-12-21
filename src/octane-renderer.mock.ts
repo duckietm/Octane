@@ -308,6 +308,7 @@ export class RoomDoorbellAcceptedEvent extends MessageEvent {}
 export class FlatAccessDeniedMessageEvent extends MessageEvent {}
 export class GenericErrorEvent extends MessageEvent {}
 export class GetGuestRoomResultEvent extends MessageEvent {}
+export class ConfigurationItemStatesEvent extends MessageEvent {}
 export class ThumbnailStatusMessageEvent extends MessageEvent {}
 
 // Shared hooks mounted by the registry subscribe even when their feature is

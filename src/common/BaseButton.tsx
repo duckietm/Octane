@@ -1,5 +1,5 @@
 import { Button } from '@base-ui/react/button';
-import { ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
 import { nativeTextChildren } from './native-text/nativeTextChildren';
 
 /**

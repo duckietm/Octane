@@ -90,6 +90,9 @@ export const CATALOG_LAYOUT_REGISTRY = [
     { studioCode: 'productpage1', runtimeCodes: ['productpage1'], renderer: 'default', availability: 'ready' },
     { studioCode: 'collectibles', runtimeCodes: ['collectibles'], renderer: 'collectibles', availability: 'ready' },
     { studioCode: 'recolorable_furniture', runtimeCodes: ['recolorable_furniture'], renderer: 'recolorableFurniture', availability: 'ready' },
+    // Only a heading in the catalogue tree: the index sends it without a page id, so a click only opens its sub-pages.
+    // Its page (header and text) only shows when a link asks for it by id.
+    { studioCode: 'page_heading', runtimeCodes: ['page_heading'], renderer: 'info', availability: 'ready' },
     { runtimeCodes: ['default_3x3_extrainfo'], renderer: 'default', availability: 'ready' },
     { runtimeCodes: ['pixeleffects'], renderer: 'info', availability: 'ready' }
 ] as const satisfies readonly CatalogLayoutDefinition[];

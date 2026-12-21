@@ -3,7 +3,7 @@ import wiredMonitorImage from '../../assets/images/wiredtools/wired_monitor.png'
 import { Button, Text } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { MonitorLog, MonitorLogDetails, MonitorStat } from './WiredCreatorTools.types';
+import type { MonitorLog, MonitorLogDetails, MonitorStat } from './WiredCreatorTools.types';
 
 export interface WiredMonitorTabViewProps {
     monitorStats: MonitorStat[];

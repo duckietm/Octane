@@ -7,9 +7,9 @@ import {
     NotEnoughBalanceMessageEvent,
     PurchaseFromCatalogComposer,
     RoomContentLoadedEvent,
-    SellablePetPaletteData
+    type SellablePetPaletteData
 } from '@octane/renderer';
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FaCheck, FaLock, FaTimes } from 'react-icons/fa';
 import {
     DispatchUiEvent,
@@ -40,7 +40,7 @@ import {
 import { CatalogScrollAreaView } from '../../common/CatalogScrollAreaView';
 import { CatalogAddOnBadgeWidgetView } from '../../widgets/CatalogAddOnBadgeWidgetView';
 import { CatalogTotalPriceWidget } from '../../widgets/CatalogTotalPriceWidget';
-import { CatalogLayoutProps } from '../CatalogLayout.types';
+import type { CatalogLayoutProps } from '../CatalogLayout.types';
 import {
     buildNewPetPaletteChoices,
     buildPalettelessPetChoices,
@@ -49,7 +49,7 @@ import {
     filterPetPalettes,
     getPetNameMaxLength,
     isLegacyPetType,
-    PetPaletteLike,
+    type PetPaletteLike,
     petProductCode
 } from './petCatalog.helpers';
 

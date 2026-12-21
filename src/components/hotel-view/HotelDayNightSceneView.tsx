@@ -1,12 +1,12 @@
-import { CSSProperties, FC, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type CSSProperties, type FC, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { CreateLinkEvent, GetConfigurationValue, localizeWithFallback } from '../../api';
 import { DAY_NIGHT_FIREFLIES, DAY_NIGHT_STARS, getDayNightAmbience } from '../../api/hotel-view/DayNightAmbience';
-import { DAY_NIGHT_GHOST_IMAGE } from '../../api/hotel-view/DayNightGhost';
+import { DAY_NIGHT_GHOST_SHEET, getDayNightGhostCell, pickDayNightGhost } from '../../api/hotel-view/DayNightGhost';
 import {
     DAY_NIGHT_ROOMS,
-    DayNightFit,
-    DayNightLayer,
-    DayNightRoomId,
+    type DayNightFit,
+    type DayNightLayer,
+    type DayNightRoomId,
     getDayNightAssetUrl,
     getDayNightDetailScale,
     getDayNightFit,
@@ -157,6 +157,9 @@ export const HotelDayNightSceneView: FC<HotelDayNightSceneViewProps> = ({ fitted
     const rooms = GetConfigurationValue<unknown>('hotelview.daynight.rooms');
     const effects = GetConfigurationValue<boolean>('hotelview.daynight.effects.enabled') !== false;
     const url = (image: string) => getDayNightAssetUrl(baseUrl, image);
+    // The night's ghost: a random one from the sheet, a different one each pass.
+    const [ghost, setGhost] = useState(() => pickDayNightGhost(Math.random));
+    const ghostCell = getDayNightGhostCell(ghost);
 
     const renderLayers = (kind: string, layers: DayNightLayer[]) =>
         layers.map((layer, index) => (
@@ -236,8 +239,23 @@ export const HotelDayNightSceneView: FC<HotelDayNightSceneViewProps> = ({ fitted
                     </div>
                 )}
                 {ambience?.ghost && !isLeaving && (
-                    <div className="octane-daynight-ghost" aria-hidden="true">
-                        <img src={DAY_NIGHT_GHOST_IMAGE} alt="" draggable={false} />
+                    <div
+                        className="octane-daynight-ghost"
+                        aria-hidden="true"
+                        // A new ghost for every pass. The swap happens as a pass ends, while the ghost is out of sight;
+                        // the picture's own bobbing also fires this event, so only the flight itself counts.
+                        onAnimationIteration={(event) => {
+                            if (event.target === event.currentTarget) setGhost((previous) => pickDayNightGhost(Math.random, previous));
+                        }}
+                    >
+                        <img
+                            src={DAY_NIGHT_GHOST_SHEET}
+                            alt=""
+                            draggable={false}
+                            data-ghost={ghost + 1}
+                            className={ghostCell.mirrored ? 'is-mirrored' : undefined}
+                            style={{ objectPosition: `-${ghostCell.x}px -${ghostCell.y}px` }}
+                        />
                     </div>
                 )}
             </div>

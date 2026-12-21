@@ -1,5 +1,5 @@
 import type { GroupListEntryData } from '@octane/renderer';
-import { FC, KeyboardEvent } from 'react';
+import type { FC, KeyboardEvent } from 'react';
 import { GroupInvitationText, GroupsOverviewText, getGroupResultText, getGroupsOverviewRowLook, NotificationBubbleType } from '../../../../api';
 import groupsInvitesIcon from '../../../../assets/images/groups/overview/groups_invites_icon.png';
 import groupsNewIcon from '../../../../assets/images/groups/overview/groups_new_icon.png';
@@ -311,6 +311,7 @@ const GroupsOverviewRow: FC<{ row: GroupListEntryData; listType: number; model: 
                     {look.metadata &&
                         (look.metadataTooltip ? (
                             <Hint content={look.metadataTooltip}>
+                                {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the Hint target must take focus or its tooltip is mouse-only. */}
                                 <span className={`octane-groups-overview__metadata${look.isInvitation ? ' is-invitation' : ''}`} tabIndex={0}>
                                     {look.metadata}
                                 </span>

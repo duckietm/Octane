@@ -1,5 +1,5 @@
 import { parseCssTextColor } from './CssNativeText';
-import { NativeFontStyle } from './NativeFont';
+import type { NativeFontStyle } from './NativeFont';
 
 /** The computed CSS a label is drawn from (a CSSStyleDeclaration fits). */
 export interface CssFontSource {

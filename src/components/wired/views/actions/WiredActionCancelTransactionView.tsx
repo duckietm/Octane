@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -19,7 +19,7 @@ const MATCH_LABELS = ['Specific contract', 'Any running transaction'];
  * negotiation started from one of the contracts of furni slot 0, 1 any running one. Ints `[match criteria]`;
  * the contract picker is disabled while any transaction matches (isInputSourceDisabled).
  */
-export const WiredActionCancelTransactionView: FC<{}> = () => {
+export const WiredActionCancelTransactionView: FC = () => {
     const {
         trigger = null,
         furniIds = [],

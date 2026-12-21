@@ -2891,6 +2891,7 @@
     "octane.toolbar.no_videos_watched_yet": "Aún no has visto vídeos",
     "octane.toolbar.play_this_video_for_everyone_in": "Reproducir este vídeo para toda la sala",
     "octane.toolbar.playlist_is_empty": "La lista está vacía",
+    "octane.toolbar.queue": "Cola:",
     "octane.toolbar.quick_share": "📋 Compartir rápido",
     "octane.toolbar.select_a_video_first_to_share": "Elige primero un vídeo para compartir",
     "octane.toolbar.share_video": "📤 Compartir vídeo",

@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
@@ -8,8 +8,8 @@ import { Select } from '../../../../common/Select';
 import { useWired, useWiredToolsState } from '../../../../hooks';
 import {
     availableTimeUtilModes,
-    ITimeUtilSubVariable,
-    ITimeUtilVariableCapabilities,
+    type ITimeUtilSubVariable,
+    type ITimeUtilVariableCapabilities,
     isTimeUtilModeWritable,
     isTimeUtilSubVariableSelected,
     normalizeTimeUtilMask,
@@ -26,7 +26,7 @@ import { WiredExtraBaseView } from './WiredExtraBaseView';
 const MODE_FALLBACKS = ['Variable value', 'Creation time', 'Last update time'];
 const SUB_VARIABLE_KEY = 'wiredfurni.params.time_util.subvariable.';
 
-export const WiredExtraTimeUtilitiesView: FC<{}> = () => {
+export const WiredExtraTimeUtilitiesView: FC = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [mask, setMask] = useState(0);
     const [mode, setMode] = useState(TIME_UTIL_MODE_VALUE);

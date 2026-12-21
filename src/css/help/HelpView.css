@@ -62,7 +62,9 @@
     cursor: pointer;
 }
 
-.help-link:hover { filter: brightness(1.15); }
+.help-link:hover {
+    filter: brightness(1.15);
+}
 
 .help-link__icon {
     flex: 0 0 auto;

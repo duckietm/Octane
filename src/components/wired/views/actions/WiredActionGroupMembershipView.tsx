@@ -1,7 +1,7 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { WiredActionLayoutCode } from '../../../../api/wired/WiredActionLayoutCode';
-import { buildOwnedGroupRows, IWiredGroupDropdownRow, WIRED_GROUP_NONE_KEY, writeGroupMembershipAction } from '../../../../api/wired/WiredGroupMembership';
+import { buildOwnedGroupRows, type IWiredGroupDropdownRow, WIRED_GROUP_NONE_KEY, writeGroupMembershipAction } from '../../../../api/wired/WiredGroupMembership';
 import { Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

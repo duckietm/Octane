@@ -1,11 +1,11 @@
 import { GetRoomEngine, RoomChatSettings, RoomObjectCategory } from '@octane/renderer';
-import { CSSProperties, FC, memo, useEffect, useMemo, useRef, useState } from 'react';
-import { ChatBubbleMessage, GetConfigurationValue, GetServerMentionAliases, localizeWithFallback } from '../../../../api';
+import { type CSSProperties, type FC, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type ChatBubbleMessage, GetConfigurationValue, GetServerMentionAliases, localizeWithFallback } from '../../../../api';
 import { getSpeechIndicatorColor } from '../../../../api/wired/WiredSpeechVisibility';
 import { UserIdentityView } from '../../../../common';
 import { useOnClickChat } from '../../../../hooks';
 import { useUserDataSnapshot } from '../../../../hooks/session/useSessionSnapshots';
-import { CHAT_TEXT_SIZE_EVENT, CHAT_TEXT_SIZE_PIXELS, ChatTextSize, getStoredChatTextSize } from '../chat-input/chatTextSize';
+import { CHAT_TEXT_SIZE_EVENT, CHAT_TEXT_SIZE_PIXELS, type ChatTextSize, getStoredChatTextSize } from '../chat-input/chatTextSize';
 import { ChatNativeContent } from './ChatNativeContent';
 import { measureBubbleVisualOffsets } from './chatBubbleMetrics';
 import { highlightMentions } from './highlightMentions';
@@ -45,16 +45,19 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
 
     const mentionsHighlightOn = GetConfigurationValue<boolean>('mentions_ui.enabled', true);
 
-    const highlight = (html: string): string => (mentionsHighlightOn ? highlightMentions(html, ownUsername, GetServerMentionAliases() ?? undefined) : html);
+    const highlight = useCallback(
+        (html: string): string => (mentionsHighlightOn ? highlightMentions(html, ownUsername, GetServerMentionAliases() ?? undefined) : html),
+        [mentionsHighlightOn, ownUsername]
+    );
 
-    const formattedText = useMemo(() => highlight(`${chat.formattedText}`), [chat.formattedText, ownUsername, mentionsHighlightOn]);
+    const formattedText = useMemo(() => highlight(`${chat.formattedText}`), [chat.formattedText, highlight]);
     const originalFormattedText = useMemo(
         () => highlight(`${chat.originalFormattedText || chat.formattedText}`),
-        [chat.originalFormattedText, chat.formattedText, ownUsername, mentionsHighlightOn]
+        [chat.originalFormattedText, chat.formattedText, highlight]
     );
     const translatedFormattedText = useMemo(
         () => highlight(`${chat.translatedFormattedText || chat.formattedText}`),
-        [chat.translatedFormattedText, chat.formattedText, ownUsername, mentionsHighlightOn]
+        [chat.translatedFormattedText, chat.formattedText, highlight]
     );
 
     const getBubbleWidth = useMemo(() => {

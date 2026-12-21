@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { GetConfigurationList, LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -19,7 +19,7 @@ import {
     WIRED_HIGHLIGHT_COLORS,
     WIRED_HIGHLIGHT_SELECTED_FURNI_SOURCE,
     WIRED_HIGHLIGHT_TYPES,
-    WiredActionSetHighlightState,
+    type WiredActionSetHighlightState,
     wiredHighlightAnimations,
     wiredHighlightDarkenLevels,
     wiredHighlightHasColor,
@@ -32,7 +32,7 @@ const EASING_FALLBACKS = ['Instant', 'Linear', 'Ease in', 'Ease out', 'Ease in a
 const hexColor = (color: number) => `#${(color & 0xffffff).toString(16).padStart(6, '0')}`;
 
 /** Official set furni highlight (62): audience, type, strength, colour, animation and easing, on furni or users. */
-export const WiredActionSetHighlightView: FC<{}> = () => {
+export const WiredActionSetHighlightView: FC = () => {
     const {
         trigger = null,
         setFurniIds = null,
@@ -45,13 +45,15 @@ export const WiredActionSetHighlightView: FC<{}> = () => {
     const [state, setState] = useState<WiredActionSetHighlightState>(read);
     const everyoneInfoShown = useRef(false);
 
-    useEffect(() => {
+    const onTrigger = useEffectEvent(() => {
         const next = read();
 
         // Official: a box already showing to everyone does not explain it again.
         if (next.audience === WIRED_HIGHLIGHT_AUDIENCE_EVERYONE) everyoneInfoShown.current = true;
         setState(next);
-    }, [trigger]);
+    });
+
+    useEffect(() => onTrigger(), [trigger]);
 
     const update = (patch: Partial<WiredActionSetHighlightState>) => setState((current) => ({ ...current, ...patch }));
 

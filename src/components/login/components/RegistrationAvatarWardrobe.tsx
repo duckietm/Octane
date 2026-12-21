@@ -1,5 +1,5 @@
-import { AvatarDirectionAngle, GetAvatarRenderManager, IPartColor } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
+import { AvatarDirectionAngle, GetAvatarRenderManager, type IPartColor } from '@octane/renderer';
+import { type FC, useEffect, useEffectEvent, useMemo, useState } from 'react';
 import { AvatarEditorThumbnailsHelper } from '../../../api';
 import faceTabIcon from '../../../assets/images/wardrobe/hd.png';
 import headTabIcon from '../../../assets/images/wardrobe/head.png';
@@ -66,7 +66,7 @@ const WardrobePartItem: FC<WardrobePartItemProps> = ({ setType, partId, colorIds
     const [assetUrl, setAssetUrl] = useState('');
     const colorKey = colorIds.join('-');
 
-    useEffect(() => {
+    const onPartChange = useEffectEvent(() => {
         if (partId < 0) {
             setAssetUrl('');
             return;
@@ -109,7 +109,9 @@ const WardrobePartItem: FC<WardrobePartItemProps> = ({ setType, partId, colorIds
         return () => {
             cancelled = true;
         };
-    }, [setType, partId, colorKey]);
+    });
+
+    useEffect(() => onPartChange(), [setType, partId, colorKey]);
 
     return (
         <NativeTextTree>

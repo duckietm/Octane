@@ -2,17 +2,17 @@ import {
     AddLinkEventTracker,
     CreateLinkEvent,
     FurnitureType,
-    ILinkEventTracker,
-    IWiredTradeNode,
+    type ILinkEventTracker,
+    type IWiredTradeNode,
     RemoveLinkEventTracker,
     WIRED_TRADE_NODE_COINS,
     WIRED_TRADE_NODE_FURNI
 } from '@octane/renderer';
-import { FC, useEffect } from 'react';
+import { type FC, useEffect } from 'react';
 import { localizeWithFallback, ProductImageUtility, WIRED_CHEST_REWARD_LINK } from '../../../../api';
 import { BaseButton, Button, Column, Flex, LayoutCurrencyIcon, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { useRoom } from '../../../../hooks';
-import { IWiredRewardReceipt, useWiredRewardStore, WIRED_REWARD_MAX_OPEN } from '../../../../hooks/rooms/widgets/wiredRewardStore';
+import { type IWiredRewardReceipt, useWiredRewardStore, WIRED_REWARD_MAX_OPEN } from '../../../../hooks/rooms/widgets/wiredRewardStore';
 import '../../../../css/room/FurniWindowsCAir.css';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';

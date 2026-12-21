@@ -1,13 +1,13 @@
-import { FC, useMemo, useRef, useState } from 'react';
+import { type FC, useMemo, useRef, useState } from 'react';
 import roomIcon from '../../../assets/mod-tools/images/room_icon.png';
 import userIcon from '../../../assets/mod-tools/images/user_icon.png';
 import issueBrowserXml from '../../../assets/mod-tools/xml/issue_browser.xml?raw';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import {
     bundlesFor,
-    IssueBundle,
-    IssueManagerContext,
-    IssueTab,
+    type IssueBundle,
+    type IssueManagerContext,
+    type IssueTab,
     pickBundle,
     pickNext,
     releaseAll,
@@ -17,7 +17,7 @@ import {
 } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldModIssueBrowserView } from '../handheld/HandheldModTicketsView';
-import { findNativeNode, NativeNode, nativeCaption, nativeFollow, nativeNumber, parseNativeLayout } from '../native/NativeLayout';
+import { findNativeNode, type NativeNode, nativeCaption, nativeFollow, nativeNumber, parseNativeLayout } from '../native/NativeLayout';
 import { Native0Border, Native0Button, Native0Frame, Native0Rows, Native0Scrollbar, Native0Tab, Native0Text } from '../native/NativeWindow0';
 import { NativeWindowShell } from '../native/NativeWindowShell';
 

@@ -1,5 +1,5 @@
-import { IWiredLinkNetwork } from '@octane/renderer';
-import { FC, useMemo, useState } from 'react';
+import type { IWiredLinkNetwork } from '@octane/renderer';
+import { type FC, useMemo, useState } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { canConnectWiredLink, sortWiredLinkNetworks, WIRED_LINK_FALLBACKS } from '../../../../api/wired/WiredLink';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
@@ -13,7 +13,7 @@ import {
     setWiredLinkReceiveLocal
 } from '../../../../hooks/rooms/widgets/useWiredLinkActions';
 import { useWiredLinkStore } from '../../../../hooks/rooms/widgets/useWiredLinkState';
-import { WiredLinkAction, WiredLinkColumn, WiredLinkTable } from './WiredLinkTable';
+import { WiredLinkAction, type WiredLinkColumn, WiredLinkTable } from './WiredLinkTable';
 import '../../../../css/room/RoomWidgetsSweepAir.css';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -25,7 +25,7 @@ import { HandheldWiredLinkView } from './HandheldWiredLinkViews';
  * networks (name, connected Links, status, manage), a field to create one, and "receive messages sent by this
  * room". Connect, Clear and Receive save at once, as in AIR.
  */
-export const WiredLinkView: FC<{}> = () => {
+export const WiredLinkView: FC = () => {
     const networks = useWiredLinkStore((state) => state.networks);
     const selectedNetworkId = useWiredLinkStore((state) => state.selectedNetworkId);
     const receiveLocal = useWiredLinkStore((state) => state.receiveLocal);

@@ -1,5 +1,5 @@
-import { FC } from 'react';
-import { IRoomModel, LocalizeText, localizeWithFallback } from '../../../api';
+import type { FC } from 'react';
+import { type IRoomModel, LocalizeText, localizeWithFallback } from '../../../api';
 import vipIconBig from '../../../assets/images/navigator/air/icon-vip-big.png';
 import vipIconSmall from '../../../assets/images/navigator/air/icon-vip-small.png';
 import { BaseButton } from '../../../common/BaseButton';

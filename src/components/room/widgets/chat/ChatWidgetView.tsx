@@ -1,5 +1,5 @@
-import { FC, useCallback, useEffect, useRef } from 'react';
-import { CHAT_MODE_LINE_BY_LINE, ChatBubbleMessage, GetConfigurationValue, resolveChatBubbleWidth } from '../../../../api';
+import { type FC, useCallback, useEffect, useRef } from 'react';
+import { CHAT_MODE_LINE_BY_LINE, type ChatBubbleMessage, GetConfigurationValue, resolveChatBubbleWidth } from '../../../../api';
 import { useChatWidget, useChatWindow } from '../../../../hooks';
 import { selectCinematicRoomSpeechHidden, useWiredCinematicStore } from '../../../../hooks/wired/wiredCinematicStore';
 import IntervalWebWorker from '../../../../workers/IntervalWebWorker';
@@ -22,7 +22,7 @@ const CHAT_REMOVE_TOP_MARGIN = -10;
 // The scroll timer checks this often, so a line-by-line insert can push the next scroll back.
 const CHAT_SCROLL_TICK_MS = 250;
 
-export const ChatWidgetView: FC<{}> = (props) => {
+export const ChatWidgetView: FC = () => {
     const { chatMessages = [], setChatMessages = null, chatSettings = null, getScrollSpeed = 6000, chatMode = 0 } = useChatWidget();
     const [chatWindowEnabled] = useChatWindow();
     // A cinematic that controls the camera without keeping room speech hides the bubbles (they keep their layout).

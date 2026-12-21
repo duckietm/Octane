@@ -9,8 +9,8 @@ import {
     NEW_FEATURE_TYPE_NORMAL,
     NEW_FEATURE_TYPE_PROMO,
     NewFeatureConditionState,
-    NewFeatureNotificationConfig,
-    NewFeaturePropertyReader,
+    type NewFeatureNotificationConfig,
+    type NewFeaturePropertyReader,
     readNewFeatureConfig
 } from '../../api/notification/NewFeatureNotification';
 import { GetConfigurationValue } from '../../api/octane/GetConfigurationValue';

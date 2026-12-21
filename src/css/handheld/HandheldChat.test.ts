@@ -1,10 +1,7 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { readStylesheet } from '../../test-utils/readStylesheet';
 
-const read = (path: string) => readFileSync(join(process.cwd(), path), 'utf8');
-
-const css = read('src/css/handheld/HandheldChat.css');
+const css = readStylesheet('src/css/handheld/HandheldChat.css');
 
 const selectors = [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{[^{}]*\}/g)].flatMap((match) =>
     match[1]
@@ -28,7 +25,7 @@ describe('phone chat composer stylesheet', () => {
     });
 
     it('is loaded after the desktop chat input and the phone HUD', () => {
-        const imports = [...read('src/index.tsx').matchAll(/import '([^']+\.css)'/g)].map((match) => match[1]);
+        const imports = [...readStylesheet('src/index.tsx').matchAll(/import '([^']+\.css)'/g)].map((match) => match[1]);
         const sheet = imports.indexOf('./css/handheld/HandheldChat.css');
 
         for (const earlier of [
@@ -50,7 +47,7 @@ describe('phone chat composer stylesheet', () => {
         const band = rule(':root[data-handheld] .octane-handheld-composer');
 
         expect(band).toContain('background: var(--hh-air-hud)');
-        expect(read('src/css/handheld/HandheldTokens.css')).toMatch(/--hh-air-hud: rgba\(\d+, \d+, \d+, 0\.\d+\)/);
+        expect(readStylesheet('src/css/handheld/HandheldTokens.css')).toMatch(/--hh-air-hud: rgba\(\d+, \d+, \d+, 0\.\d+\)/);
         expect(band).toContain('var(--octane-safe-bottom)');
         expect(band).toContain('var(--octane-safe-left)');
         expect(band).toContain('var(--octane-safe-right)');
@@ -79,6 +76,6 @@ describe('phone chat composer stylesheet', () => {
 
     it('types at 16 px, so mobile Safari does not zoom into the field', () => {
         expect(rule(':root[data-handheld] .octane-handheld-composer__input')).toContain('font-size: var(--hh-size-field)');
-        expect(read('src/css/handheld/HandheldTokens.css')).toContain('--hh-size-field: 16px;');
+        expect(readStylesheet('src/css/handheld/HandheldTokens.css')).toContain('--hh-size-field: 16px;');
     });
 });

@@ -2,7 +2,7 @@
 
 import { OctaneLogger } from '@octane/renderer';
 import { cleanup, render, screen } from '@testing-library/react';
-import { FC } from 'react';
+import type { FC } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { WidgetErrorBoundary } from './WidgetErrorBoundary';
 

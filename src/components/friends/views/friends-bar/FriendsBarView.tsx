@@ -1,6 +1,6 @@
-import { AnimatePresence, motion, Variants } from 'framer-motion';
-import { FC, useLayoutEffect, useRef, useState } from 'react';
-import { localizeWithFallback, MessengerFriend } from '../../../../api';
+import { AnimatePresence, motion, type Variants } from 'framer-motion';
+import { type FC, useLayoutEffect, useRef, useState } from 'react';
+import { localizeWithFallback, type MessengerFriend } from '../../../../api';
 import friendsBrowseArrowLeft from '../../../../assets/images/toolbar/air/friend-browse-arrow-left.png';
 import friendsBrowseArrowRight from '../../../../assets/images/toolbar/air/friend-browse-arrow-right.png';
 import friendsBrowseBg from '../../../../assets/images/toolbar/air/friends-browse-bg.png';

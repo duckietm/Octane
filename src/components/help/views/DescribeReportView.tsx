@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { LocalizeText, ReportState, ReportType } from '../../../api';
 import { isSendableReportMessage, REPORT_MESSAGE_MAX_LENGTH, REPORT_MESSAGE_MIN_LENGTH } from '../../../api/help/ReportMessage';
 import { Button, Flex, Text } from '../../../common';
@@ -9,7 +9,7 @@ import { HandheldDescribeReportView } from './HandheldHelpReportSteps';
 
 /** The fewest characters a description of a report may have. */
 
-export const DescribeReportView: FC<{}> = (props) => {
+export const DescribeReportView: FC = () => {
     const [message, setMessage] = useState('');
     const { activeReport = null, setActiveReport = null } = useHelp('activeReport', 'setActiveReport');
     const isHandheld = useIsHandheld();

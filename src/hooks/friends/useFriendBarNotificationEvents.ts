@@ -1,6 +1,6 @@
 import { FriendNotificationEvent } from '@octane/renderer';
 import { useEffect, useRef } from 'react';
-import { GetConfigurationValue, MessengerFriend } from '../../api';
+import { GetConfigurationValue, type MessengerFriend } from '../../api';
 import { useMessageEvent } from '../events';
 import { FriendNotificationType } from './friendBarNotifications.helpers';
 import { useFriendBarNotificationsStore } from './friendBarNotificationsStore';

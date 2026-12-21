@@ -1,10 +1,10 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { Select } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../../../common/ToggleButton';
 import {
-    CollectibleGroup,
+    type CollectibleGroup,
     filterCollectibleGroups,
     groupCollectibles,
     INVENTORY_FILTER_TYPES,

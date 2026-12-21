@@ -1,11 +1,11 @@
 import { Progress } from '@base-ui/react/progress';
-import { FC, MouseEvent, ReactNode } from 'react';
+import type { FC, MouseEvent, ReactNode } from 'react';
 import { FaHeadphones } from 'react-icons/fa';
 import { LocalizeText, localizeWithFallback } from '../../api';
 import { BaseButton } from '../../common/BaseButton';
-import { HandheldSheetFrame, HandheldSheetTab } from '../../common/handheld/HandheldSheetFrame';
+import { HandheldSheetFrame, type HandheldSheetTab } from '../../common/handheld/HandheldSheetFrame';
 import { ToggleButton } from '../../common/ToggleButton';
-import { DisplaySoundboardSound } from '../../hooks/soundboard/soundboardPresentation';
+import type { DisplaySoundboardSound } from '../../hooks/soundboard/soundboardPresentation';
 import { formatSoundboardSeconds } from '../../hooks/soundboard/soundboardUi.helpers';
 import { SoundboardBars } from './SoundboardPadView';
 

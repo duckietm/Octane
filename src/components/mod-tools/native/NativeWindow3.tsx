@@ -1,4 +1,4 @@
-import { CSSProperties, FC, ReactNode, useLayoutEffect, useRef, useState } from 'react';
+import { type CSSProperties, type FC, type ReactNode, useLayoutEffect, useRef, useState } from 'react';
 import blueAtlas from '../../../assets/mod-tools/skins/habbo-blue-skin.png';
 import ubuntuAtlas from '../../../assets/mod-tools/skins/habbo-ubuntu-skin.png';
 import closeXml from '../../../assets/mod-tools/skins/skin-button_close_3.xml?raw';

@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { useRoom, useWiredVariableFxEvents, useWiredVariableFxRoomDrawing } from '../../../../hooks';
 
 /**
@@ -6,7 +6,7 @@ import { useRoom, useWiredVariableFxEvents, useWiredVariableFxRoomDrawing } from
  * Nothing is drawn here: the room renderer stacks them as sprites over the avatars and furni
  * holding the variables, as AIR does; this feeds it from the four fx packets.
  */
-export const WiredVariableFxView: FC<{}> = () => {
+export const WiredVariableFxView: FC = () => {
     const { roomSession = null } = useRoom('roomSession');
 
     useWiredVariableFxEvents();

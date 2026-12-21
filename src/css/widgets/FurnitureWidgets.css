@@ -86,19 +86,14 @@
     }
 
     .bgcolor-widget-slider-shell::before {
-        content: '';
+        content: "";
         position: absolute;
         left: 4px;
         right: 4px;
         top: 50%;
         height: 8px;
         transform: translateY(-50%);
-        background:
-            repeating-linear-gradient(
-                to right,
-                transparent 0 9px,
-                #1a1a1a 9px 10px
-            );
+        background: repeating-linear-gradient(to right, transparent 0 9px, #1a1a1a 9px 10px);
         opacity: 0.75;
         pointer-events: none;
     }
@@ -132,7 +127,9 @@
         border-radius: 4px !important;
         border: 1px solid #345b72 !important;
         background: linear-gradient(180deg, #6ba7c7 0%, #4a87a9 100%) !important;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 1px 0 rgba(0, 0, 0, 0.25);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.55),
+            0 1px 0 rgba(0, 0, 0, 0.25);
         cursor: pointer;
     }
 
@@ -147,7 +144,9 @@
         color: #000 !important;
         border-color: #7f7f7f !important;
         background: linear-gradient(180deg, #f7f7f7 0%, #d9d9d9 100%) !important;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 1px 0 rgba(0, 0, 0, 0.15) !important;
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.95),
+            0 1px 0 rgba(0, 0, 0, 0.15) !important;
     }
 
     .bgcolor-widget-button:hover {
@@ -164,7 +163,7 @@
 
     .color-swatch {
         height: 30px;
-        border: 2px solid #FFF;
+        border: 2px solid #fff;
         box-shadow: inset 3px 3px rgba(0, 0, 0, 0.2);
 
         &.active {
@@ -217,7 +216,7 @@
     position: absolute;
     inset: 0;
     border: 6px solid transparent;
-    border-image: url('@/assets/images/camera/photo-viewer/panel.png') 6 fill / 6px stretch;
+    border-image: url("@/assets/images/camera/photo-viewer/panel.png") 6 fill / 6px stretch;
     opacity: 0.65;
 }
 
@@ -247,7 +246,7 @@
     top: min(200px, calc(50vh - 32px));
     width: 64px;
     height: 64px;
-    background: url('@/assets/images/camera/photo-viewer/browse-ffwd.png') 0 0 / 64px 64px no-repeat !important;
+    background: url("@/assets/images/camera/photo-viewer/browse-ffwd.png") 0 0 / 64px 64px no-repeat !important;
 }
 
 .octane-photo-viewer__browse--previous {
@@ -313,19 +312,19 @@
     width: 19px;
     height: 20px;
     border: 5px solid transparent !important;
-    border-image: url('@/assets/images/camera/photo-viewer/report-button-default.png') 5 fill / 5px stretch !important;
+    border-image: url("@/assets/images/camera/photo-viewer/report-button-default.png") 5 fill / 5px stretch !important;
 
     &:hover {
-        border-image-source: url('@/assets/images/camera/photo-viewer/report-button-hover.png') !important;
+        border-image-source: url("@/assets/images/camera/photo-viewer/report-button-hover.png") !important;
     }
 
     &:active {
-        border-image-source: url('@/assets/images/camera/photo-viewer/report-button-pressed.png') !important;
+        border-image-source: url("@/assets/images/camera/photo-viewer/report-button-pressed.png") !important;
     }
 
     &::after {
         position: absolute;
-        content: '';
+        content: "";
     }
 }
 
@@ -338,7 +337,7 @@
         left: -1px;
         width: 11px;
         height: 13px;
-        background: url('@/assets/images/camera/photo-viewer/flag.png') no-repeat;
+        background: url("@/assets/images/camera/photo-viewer/flag.png") no-repeat;
     }
 }
 
@@ -348,21 +347,21 @@
     left: 0;
     width: 9px;
     height: 10px;
-    background: url('@/assets/images/camera/photo-viewer/trashcan.png') no-repeat;
+    background: url("@/assets/images/camera/photo-viewer/trashcan.png") no-repeat;
     filter: drop-shadow(0 -1px 0 rgb(0 0 0 / 0.282));
 }
 
 .octane-photo-viewer__close {
     width: 19px;
     height: 20px;
-    background: url('@/assets/images/habbo-skin/slices/close-3-default.png') 0 0 / 19px 20px no-repeat !important;
+    background: url("@/assets/images/habbo-skin/slices/close-3-default.png") 0 0 / 19px 20px no-repeat !important;
 
     &:hover {
-        background-image: url('@/assets/images/habbo-skin/slices/close-3-hover.png') !important;
+        background-image: url("@/assets/images/habbo-skin/slices/close-3-hover.png") !important;
     }
 
     &:active {
-        background-image: url('@/assets/images/habbo-skin/slices/close-3-pressed.png') !important;
+        background-image: url("@/assets/images/habbo-skin/slices/close-3-pressed.png") !important;
     }
 }
 
@@ -383,7 +382,7 @@
         align-items: center;
         width: 83px;
         height: 130px;
-        background-image: url('@/assets/images/room-widgets/mannequin-widget/mannequin-spritesheet.png');
+        background-image: url("@/assets/images/room-widgets/mannequin-widget/mannequin-spritesheet.png");
         overflow: hidden;
 
         .avatar-image {
@@ -406,7 +405,7 @@
         filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3)) drop-shadow(2px 4px 4px rgba(0, 0, 0, 0.25));
 
         &::before {
-            content: '';
+            content: "";
             position: absolute;
             z-index: -1;
             inset: 0;
@@ -420,7 +419,7 @@
         }
 
         &::after {
-            content: '';
+            content: "";
             position: absolute;
             right: 0;
             bottom: 0;
@@ -432,7 +431,7 @@
         }
 
         .stickie-context {
-            font-family: 'Segoe Print', 'Bradley Hand', 'Lucida Handwriting', 'Comic Sans MS', cursive;
+            font-family: "Segoe Print", "Bradley Hand", "Lucida Handwriting", "Comic Sans MS", cursive;
             line-height: 1.4;
 
             textarea {
@@ -496,35 +495,35 @@
 
 .octane-stickie-image {
     &.stickie-christmas {
-        background-image: url('@/assets/images/room-widgets/stickie-widget/stickie-christmas.png');
+        background-image: url("@/assets/images/room-widgets/stickie-widget/stickie-christmas.png");
     }
 
     &.stickie-shakesp {
-        background-image: url('@/assets/images/room-widgets/stickie-widget/stickie-shakesp.png');
+        background-image: url("@/assets/images/room-widgets/stickie-widget/stickie-shakesp.png");
     }
 
     &.stickie-dreams {
-        background-image: url('@/assets/images/room-widgets/stickie-widget/stickie-dreams.png');
+        background-image: url("@/assets/images/room-widgets/stickie-widget/stickie-dreams.png");
     }
 
     &.stickie-heart {
-        background-image: url('@/assets/images/room-widgets/stickie-widget/stickie-heart.png');
+        background-image: url("@/assets/images/room-widgets/stickie-widget/stickie-heart.png");
     }
 
     &.stickie-juninas {
-        background-image: url('@/assets/images/room-widgets/stickie-widget/stickie-juninas.png');
+        background-image: url("@/assets/images/room-widgets/stickie-widget/stickie-juninas.png");
     }
 
     &.stickie-close {
         width: 10px;
         height: 10px;
-        background-image: url('@/assets/images/room-widgets/stickie-widget/stickie-close.png');
+        background-image: url("@/assets/images/room-widgets/stickie-widget/stickie-close.png");
     }
 
     &.stickie-trash {
         width: 9px;
         height: 10px;
-        background-image: url('@/assets/images/room-widgets/stickie-widget/stickie-trash.png');
+        background-image: url("@/assets/images/room-widgets/stickie-widget/stickie-trash.png");
     }
 }
 
@@ -535,14 +534,14 @@
         width: 31px;
         height: 39px;
         background-position: -380px -43px;
-        background-image: url('@/assets/images/room-widgets/engraving-lock-widget/engraving-lock-spritesheet.png');
+        background-image: url("@/assets/images/room-widgets/engraving-lock-widget/engraving-lock-spritesheet.png");
     }
 
     .engraving-lock-stage-2 {
         width: 36px;
         height: 43px;
         background-position: -375px 0px;
-        background-image: url('@/assets/images/room-widgets/engraving-lock-widget/engraving-lock-spritesheet.png');
+        background-image: url("@/assets/images/room-widgets/engraving-lock-widget/engraving-lock-spritesheet.png");
     }
 }
 
@@ -551,7 +550,7 @@
     position: relative;
     width: 375px;
     height: 210px;
-    background-image: url('@/assets/images/room-widgets/engraving-lock-widget/engraving-lock-spritesheet.png');
+    background-image: url("@/assets/images/room-widgets/engraving-lock-widget/engraving-lock-spritesheet.png");
     background-position: 0 0;
     background-repeat: no-repeat;
     background-size: 411px 630px;
@@ -782,7 +781,7 @@
     .move-disk {
         width: 22px;
         height: 18px;
-        background-image: url('@/assets/images/room-widgets/playlist-editor/move.png');
+        background-image: url("@/assets/images/room-widgets/playlist-editor/move.png");
     }
 
     .disk-2,
@@ -793,48 +792,48 @@
     .disk-2 {
         width: 38px;
         height: 38px;
-        background-image: url('@/assets/images/room-widgets/playlist-editor/disk_2.png');
+        background-image: url("@/assets/images/room-widgets/playlist-editor/disk_2.png");
         background-position: center;
         background-repeat: no-repeat;
 
         &.playing-song {
-            background-image: url('@/assets/images/room-widgets/playlist-editor/playing.png');
+            background-image: url("@/assets/images/room-widgets/playlist-editor/playing.png");
         }
 
         &.selected-song {
-            background-image: url('@/assets/images/room-widgets/playlist-editor/move.png');
+            background-image: url("@/assets/images/room-widgets/playlist-editor/move.png");
             transform: scaleX(-1);
         }
 
         &:not(.playing-song):not(.selected-song) {
-            -webkit-mask-image: url('@/assets/images/room-widgets/playlist-editor/disk_2.png');
-            mask-image: url('@/assets/images/room-widgets/playlist-editor/disk_2.png');
+            -webkit-mask-image: url("@/assets/images/room-widgets/playlist-editor/disk_2.png");
+            mask-image: url("@/assets/images/room-widgets/playlist-editor/disk_2.png");
         }
     }
 
     .pause-song {
         width: 18px;
         height: 20px;
-        background-image: url('@/assets/images/room-widgets/playlist-editor/pause.png');
+        background-image: url("@/assets/images/room-widgets/playlist-editor/pause.png");
     }
 
     .pause-btn {
         width: 16px;
         height: 16px;
 
-        background-image: url('@/assets/images/room-widgets/playlist-editor/pause-btn.png');
+        background-image: url("@/assets/images/room-widgets/playlist-editor/pause-btn.png");
     }
 
     .music-note {
         width: 38px;
         height: 38px;
-        background-image: url('@/assets/images/room-widgets/playlist-editor/playing.png');
+        background-image: url("@/assets/images/room-widgets/playlist-editor/playing.png");
     }
 
     .preview-song {
         width: 16px;
         height: 16px;
-        background-image: url('@/assets/images/room-widgets/playlist-editor/preview.png');
+        background-image: url("@/assets/images/room-widgets/playlist-editor/preview.png");
     }
 
     .layout-grid-item {
@@ -843,9 +842,9 @@
         position: relative;
 
         .disk-image {
-            background: url('@/assets/images/room-widgets/playlist-editor/disk_image.png');
-            -webkit-mask-image: url('@/assets/images/room-widgets/playlist-editor/disk_image.png');
-            mask-image: url('@/assets/images/room-widgets/playlist-editor/disk_image.png');
+            background: url("@/assets/images/room-widgets/playlist-editor/disk_image.png");
+            -webkit-mask-image: url("@/assets/images/room-widgets/playlist-editor/disk_image.png");
+            mask-image: url("@/assets/images/room-widgets/playlist-editor/disk_image.png");
             height: 76px;
             width: 76px;
         }
@@ -876,7 +875,7 @@
     .prize-container {
         height: 80px;
         width: 81px;
-        background-image: url('@/assets/images/prize/prize_background.png');
+        background-image: url("@/assets/images/prize/prize_background.png");
         background-repeat: no-repeat;
         background-position: center;
     }
@@ -887,13 +886,13 @@
         width: 100%;
         min-height: 120px;
         border-radius: 2px;
-        background-color: #0E3F52;
+        background-color: #0e3f52;
 
         .mysterytrophy-image {
             width: 80px;
             height: 84px;
             position: relative;
-            background-image: url('@/assets/images/mysterytrophy/frank_mystery_trophy.png');
+            background-image: url("@/assets/images/mysterytrophy/frank_mystery_trophy.png");
             background-repeat: no-repeat;
         }
 
@@ -908,7 +907,7 @@
         width: 100%;
         min-height: 120px;
         border-radius: 2px;
-        background-color: #E9E9E1;
+        background-color: #e9e9e1;
 
         .input-mysterytrophy-dialog {
             width: min(380px, 100%);
@@ -926,7 +925,7 @@
                 width: 16px;
                 height: 16px;
                 position: relative;
-                background-image: url('@/assets/images/infostand/pencil-icon.png');
+                background-image: url("@/assets/images/infostand/pencil-icon.png");
                 background-repeat: no-repeat;
             }
         }
@@ -1030,4 +1029,3 @@
         width: 50px;
     }
 }
-

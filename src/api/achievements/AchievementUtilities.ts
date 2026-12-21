@@ -1,7 +1,7 @@
-import { AchievementData, GetLocalizationManager } from '@octane/renderer';
+import { type AchievementData, GetLocalizationManager } from '@octane/renderer';
 import { GetConfigurationValue, GetOptionalConfigurationValue } from '../octane';
 import { localizeWithFallback } from '../utils/localizeWithFallback';
-import { IAchievementCategory } from './IAchievementCategory';
+import type { IAchievementCategory } from './IAchievementCategory';
 
 const categoryNameFallbacks: Record<string, string> = { new: 'New achievements', wired_games: 'Wired games' };
 const achievementImages = import.meta.glob('../../assets/images/achievements/*.png', { eager: true, import: 'default' });

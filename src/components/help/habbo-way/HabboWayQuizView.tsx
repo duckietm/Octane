@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import {
     GetConfigurationValue,
     getQuizAnalysis,
@@ -10,7 +10,7 @@ import {
     getQuizQuestionKey,
     getQuizRawKey,
     HABBO_WAY_QUIZ_CODE,
-    IQuizState,
+    type IQuizState,
     isQuizLocked,
     LocalizeText,
     localizeWithFallback,

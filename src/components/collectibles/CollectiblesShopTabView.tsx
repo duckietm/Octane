@@ -1,5 +1,5 @@
-import { CollectibleShopOfferData } from '@octane/renderer';
-import { FC, useMemo, useState } from 'react';
+import type { CollectibleShopOfferData } from '@octane/renderer';
+import { type FC, useMemo, useState } from 'react';
 import { localizeWithFallback } from '../../api';
 import emeraldIcon from '../../assets/images/collectibles/pursearea_tiny_emerald_icon.png';
 import { BaseButton } from '../../common/BaseButton';

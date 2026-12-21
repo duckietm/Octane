@@ -1,13 +1,13 @@
-import { FC, useMemo, useState } from 'react';
+import { type FC, useMemo, useState } from 'react';
 import { FaComments, FaHistory, FaHome, FaMapMarkerAlt, FaSearch, FaShieldAlt, FaSlidersH } from 'react-icons/fa';
-import { HousekeepingRoomSection, IHousekeepingRoom, isAuditEntryAboutRoom, LocalizeText } from '../../../../api';
+import { HousekeepingRoomSection, type IHousekeepingRoom, isAuditEntryAboutRoom, LocalizeText } from '../../../../api';
 import { NumberInput } from '../../../../common/NumberInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useHousekeeping, useRoom } from '../../../../hooks';
 import { HousekeepingHistoryView } from '../common/HousekeepingHistoryView';
-import { HousekeepingListChoice, HousekeepingListView } from '../common/HousekeepingListView';
+import { type HousekeepingListChoice, HousekeepingListView } from '../common/HousekeepingListView';
 import { HousekeepingButton, HousekeepingEmptyState } from '../common/HousekeepingParts';
-import { HousekeepingSubTab, HousekeepingSubTabs } from '../common/HousekeepingSubTabs';
+import { type HousekeepingSubTab, HousekeepingSubTabs } from '../common/HousekeepingSubTabs';
 import { HousekeepingRoomCard } from './HousekeepingRoomCard';
 import { HousekeepingRoomModerationView } from './HousekeepingRoomModerationView';
 import { HousekeepingRoomSettingsForm } from './HousekeepingRoomSettingsForm';
@@ -30,13 +30,13 @@ export const HousekeepingRoomsTab: FC = () => {
     const history = useMemo(() => (selectedRoom ? actionLog.filter((entry) => isAuditEntryAboutRoom(entry, selectedRoom.id)) : []), [actionLog, selectedRoom]);
 
     const submitLookup = () => {
-        const idFromQuery = parseInt(query.trim());
+        const idFromQuery = parseInt(query.trim(), 10);
         const id = Number.isFinite(idFromQuery) && idFromQuery > 0 ? idFromQuery : currentRoomId;
 
         if (id > 0) lookupRoomById(id);
     };
 
-    const useCurrentRoom = () => {
+    const lookupCurrentRoom = () => {
         if (currentRoomId <= 0) return;
 
         setQuery(String(currentRoomId));
@@ -73,7 +73,7 @@ export const HousekeepingRoomsTab: FC = () => {
                             gap={1}
                             title={LocalizeText('housekeeping.room.here.title', ['id'], [String(currentRoomId)])}
                             variant="secondary"
-                            onClick={useCurrentRoom}
+                            onClick={lookupCurrentRoom}
                         >
                             <FaMapMarkerAlt className="text-sky-500" size={10} />
                             <span>{LocalizeText('housekeeping.room.here')}</span>

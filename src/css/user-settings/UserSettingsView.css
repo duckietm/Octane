@@ -64,7 +64,7 @@
     z-index: 0;
     box-sizing: border-box;
     border: 8px solid transparent;
-    border-image-source: url('../../assets/images/user-settings/air/border-ubuntu-6-79756e.png');
+    border-image-source: url("../../assets/images/user-settings/air/border-ubuntu-6-79756e.png");
     border-image-slice: 16 fill;
     border-image-width: 8px;
     border-image-repeat: stretch;
@@ -83,7 +83,10 @@
     padding: 0 10px;
     color: #ffffff;
     cursor: move;
-    font: 400 12px/17px HabboAirUbuntu, UbuntuRegular, sans-serif;
+    font:
+        400 12px / 17px HabboAirUbuntu,
+        UbuntuRegular,
+        sans-serif;
     text-align: left;
     text-shadow: none;
     white-space: nowrap;
@@ -140,7 +143,10 @@
     box-shadow: none;
     color: #000000;
     cursor: pointer;
-    font: 400 12px/16px HabboAirUbuntu, UbuntuRegular, sans-serif;
+    font:
+        400 12px / 16px HabboAirUbuntu,
+        UbuntuRegular,
+        sans-serif;
     text-align: center;
     text-overflow: ellipsis;
     text-shadow: none;
@@ -225,7 +231,10 @@
     min-width: 60px;
     padding-right: 4px;
     color: #ffffff;
-    font: 400 12px/18px HabboAirUbuntu, UbuntuRegular, sans-serif;
+    font:
+        400 12px / 18px HabboAirUbuntu,
+        UbuntuRegular,
+        sans-serif;
     white-space: nowrap;
 }
 
@@ -245,22 +254,22 @@
 }
 
 .air-settings-volume-row__speaker--off {
-    background-image: url('../../assets/images/user-settings/air/sounds-off-white.png');
+    background-image: url("../../assets/images/user-settings/air/sounds-off-white.png");
 }
 
 .air-settings-volume-row__speaker--off:hover,
 .air-settings-volume-row__speaker--off:focus-visible {
-    background-image: url('../../assets/images/user-settings/air/sounds-off-color.png');
+    background-image: url("../../assets/images/user-settings/air/sounds-off-color.png");
 }
 
 .air-settings-volume-row__speaker--on {
     margin-left: 9px;
-    background-image: url('../../assets/images/user-settings/air/sounds-on-white.png');
+    background-image: url("../../assets/images/user-settings/air/sounds-on-white.png");
 }
 
 .air-settings-volume-row__speaker--on:hover,
 .air-settings-volume-row__speaker--on:focus-visible {
-    background-image: url('../../assets/images/user-settings/air/sounds-on-color.png');
+    background-image: url("../../assets/images/user-settings/air/sounds-on-color.png");
 }
 
 .air-settings-volume-row__slider {
@@ -271,13 +280,13 @@
 }
 
 .air-settings-volume-row__slider::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 2px;
     width: 139px;
     height: 20px;
-    background: url('../../assets/images/user-settings/air/slider-base.png') no-repeat 0 0;
+    background: url("../../assets/images/user-settings/air/slider-base.png") no-repeat 0 0;
     pointer-events: none;
     image-rendering: var(--octane-pixel-art, pixelated);
 }
@@ -311,7 +320,7 @@
     height: 15px;
     border: 0;
     border-radius: 0;
-    background: url('../../assets/images/user-settings/air/slider-button.png') no-repeat 0 0;
+    background: url("../../assets/images/user-settings/air/slider-button.png") no-repeat 0 0;
     box-shadow: none;
     image-rendering: var(--octane-pixel-art, pixelated);
 }
@@ -324,7 +333,10 @@
     width: 100%;
     margin: 0;
     color: #ffffff;
-    font: 400 12px/17px HabboAirUbuntu, UbuntuRegular, sans-serif;
+    font:
+        400 12px / 17px HabboAirUbuntu,
+        UbuntuRegular,
+        sans-serif;
 }
 
 .air-settings-check-row {
@@ -422,7 +434,10 @@
     border-radius: 5px;
     background: #ffffff;
     color: #111111;
-    font: 400 12px/22px HabboAirUbuntu, UbuntuRegular, sans-serif;
+    font:
+        400 12px / 22px HabboAirUbuntu,
+        UbuntuRegular,
+        sans-serif;
 }
 
 /* Prose wraps to the width the controls give the window instead of
@@ -431,7 +446,10 @@
     contain: inline-size;
     margin: 0 0 5px;
     color: #ffffff;
-    font: 400 12px/16px HabboAirUbuntu, UbuntuRegular, sans-serif;
+    font:
+        400 12px / 16px HabboAirUbuntu,
+        UbuntuRegular,
+        sans-serif;
 }
 
 .air-settings-chat__list {
@@ -467,7 +485,10 @@
     margin: 0;
     padding: 0;
     color: #ffffff;
-    font: 400 12px/17px HabboAirUbuntu, UbuntuRegular, sans-serif;
+    font:
+        400 12px / 17px HabboAirUbuntu,
+        UbuntuRegular,
+        sans-serif;
 }
 
 .air-settings-privacy__content legend {
@@ -533,7 +554,10 @@
     border-radius: 3px;
     background: #ffffff;
     color: #111111;
-    font: 400 12px/20px HabboAirUbuntu, UbuntuRegular, sans-serif;
+    font:
+        400 12px / 20px HabboAirUbuntu,
+        UbuntuRegular,
+        sans-serif;
 }
 
 .air-settings-wordfilter__error {
@@ -574,7 +598,10 @@
     background: transparent;
     color: #ffffff;
     cursor: pointer;
-    font: 700 13px/16px HabboAirUbuntu, UbuntuRegular, sans-serif;
+    font:
+        700 13px / 16px HabboAirUbuntu,
+        UbuntuRegular,
+        sans-serif;
 }
 
 .air-settings-wordfilter__remove:hover,

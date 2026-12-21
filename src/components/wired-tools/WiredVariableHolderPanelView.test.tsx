@@ -6,7 +6,7 @@ vi.mock('../../api', async (importOriginal) => ({
     localizeWithFallback: (_key: string, fallback: string) => fallback
 }));
 
-import { WiredHolderPanelEntry, WiredVariableHolderPanelView, WiredVariableHolderPanelViewProps } from './WiredVariableHolderPanelView';
+import { type WiredHolderPanelEntry, WiredVariableHolderPanelView, type WiredVariableHolderPanelViewProps } from './WiredVariableHolderPanelView';
 
 const entries: WiredHolderPanelEntry[] = [
     { id: '1', name: 'score', availability: 'Permanent', hasValue: true, value: 12 },

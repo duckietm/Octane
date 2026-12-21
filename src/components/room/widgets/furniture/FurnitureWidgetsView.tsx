@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { WidgetErrorBoundary } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { FurnitureContextMenuView } from './context-menu/FurnitureContextMenuView';
@@ -30,7 +30,7 @@ import { FurnitureWiredChestRewardView } from './FurnitureWiredChestRewardView';
 import { FurnitureYoutubeDisplayView } from './FurnitureYoutubeDisplayView';
 import { FurniturePlaylistEditorWidgetView } from './playlist-editor/FurniturePlaylistEditorWidgetView';
 
-export const FurnitureWidgetsView: FC<{}> = (props) => {
+export const FurnitureWidgetsView: FC = () => {
     return (
         <NativeTextTree>
             <>

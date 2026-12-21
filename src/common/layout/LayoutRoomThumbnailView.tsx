@@ -1,6 +1,6 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { GetConfigurationValue, GetRoomThumbnailRevision, SubscribeRoomThumbnail } from '../../api';
-import { Base, BaseProps } from '../Base';
+import { Base, type BaseProps } from '../Base';
 
 export interface LayoutRoomThumbnailViewProps extends BaseProps<HTMLDivElement> {
     roomId?: number;

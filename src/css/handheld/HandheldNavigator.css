@@ -48,7 +48,7 @@
 }
 
 /* A flat phone has little height: the header and the tab row are each a little lower. */
-:root[data-handheld='landscape'] .octane-handheld-nav__caption {
+:root[data-handheld="landscape"] .octane-handheld-nav__caption {
     flex-basis: 46px;
     height: 46px;
 }
@@ -165,12 +165,12 @@
     transition: background-color var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-nav__tabs {
+:root[data-handheld="landscape"] .octane-handheld-nav__tabs {
     flex-basis: 42px;
     height: 42px;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-nav__tab {
+:root[data-handheld="landscape"] .octane-handheld-nav__tab {
     height: 32px;
     line-height: 32px;
 }
@@ -216,7 +216,7 @@
     background: var(--hh-air-cream);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-nav__body {
+:root[data-handheld="landscape"] .octane-handheld-nav__body {
     grid-template-columns: 216px minmax(0, 1fr);
     grid-template-rows: auto auto minmax(0, 1fr);
     grid-template-areas:
@@ -548,7 +548,7 @@
     box-shadow: inset 0 0 0 1px var(--hh-air-outline);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-room__thumb {
+:root[data-handheld="landscape"] .octane-handheld-room__thumb {
     flex-basis: 88px;
     width: 88px !important;
 }
@@ -605,15 +605,15 @@
     background: var(--hh-air-cream);
 }
 
-:root[data-handheld] .octane-handheld-room__meter[data-level='open'] {
+:root[data-handheld] .octane-handheld-room__meter[data-level="open"] {
     --hh-level: var(--hh-air-count-green);
 }
 
-:root[data-handheld] .octane-handheld-room__meter[data-level='busy'] {
+:root[data-handheld] .octane-handheld-room__meter[data-level="busy"] {
     --hh-level: var(--hh-air-count-yellow);
 }
 
-:root[data-handheld] .octane-handheld-room__meter[data-level='full'] {
+:root[data-handheld] .octane-handheld-room__meter[data-level="full"] {
     --hh-level: var(--hh-air-count-red);
 }
 
@@ -695,7 +695,7 @@
     padding-bottom: var(--hh-space-1);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-nav__actions {
+:root[data-handheld="landscape"] .octane-handheld-nav__actions {
     flex-direction: column;
     margin-top: var(--hh-space-1);
 }
@@ -724,7 +724,7 @@
     transition: background-color var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-nav__action {
+:root[data-handheld="landscape"] .octane-handheld-nav__action {
     flex: 0 0 48px;
 }
 
@@ -840,7 +840,7 @@
 }
 
 :root[data-handheld] .octane-room-creator-air > .octane-room-creator-air__field,
-:root[data-handheld] .octane-room-creator-air > [class*='octane-room-creator-air__dropmenu--'] {
+:root[data-handheld] .octane-room-creator-air > [class*="octane-room-creator-air__dropmenu--"] {
     height: 38px !important;
 }
 

@@ -1,5 +1,5 @@
 import {
-    ISoundboardCatalogSound,
+    type ISoundboardCatalogSound,
     SoundboardCatalogEvent,
     SoundboardCatalogReorderComposer,
     SoundboardCatalogRequestComposer,
@@ -9,7 +9,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';
-import { SOUNDBOARD_CATALOG_NO_ANSWER_CODE, SoundboardCatalogDraft } from './soundboardCatalogState';
+import { SOUNDBOARD_CATALOG_NO_ANSWER_CODE, type SoundboardCatalogDraft } from './soundboardCatalogState';
 
 export interface SoundboardCatalogOperationResult {
     operation: number;

@@ -1,5 +1,5 @@
 import { GetRoomEngine, GetSessionDataManager, RoomObjectVariable } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { GetRoomObjectBounds, localizeWithFallback } from '../../../../api';
 import { GetRoomSession } from '../../../../api/octane/session/GetRoomSession';
 import {
@@ -8,8 +8,8 @@ import {
     CINEMATIC_SPEECH_RESULT,
     cinematicSpeechLayout,
     cinematicSpeechStatus,
-    ICinematicRect,
-    ICinematicSpeech,
+    type ICinematicRect,
+    type ICinematicSpeech,
     placeCinematicBubble
 } from '../../../../api/wired/WiredCinematic';
 import { LayoutAvatarImageView, LayoutPetImageView, LayoutRoomObjectImageView } from '../../../../common';

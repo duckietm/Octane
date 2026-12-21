@@ -1,4 +1,4 @@
-import { IWiredLabel } from '@octane/renderer';
+import type { IWiredLabel } from '@octane/renderer';
 import { createOctaneStore } from '../../state/createOctaneStore';
 
 export type WiredLabelState = {

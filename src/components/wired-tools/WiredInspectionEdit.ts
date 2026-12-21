@@ -3,7 +3,7 @@ import {
     FurnitureWallMultiStateComposer,
     FurnitureWallUpdateComposer,
     GetRoomEngine,
-    IRoomObject,
+    type IRoomObject,
     RoomObjectCategory,
     RoomObjectVariable,
     UpdateFurniturePositionComposer,

@@ -3,18 +3,18 @@ import {
     GetSessionDataManager,
     GiftReceiverNotFoundEvent,
     NotEnoughBalanceMessageEvent,
-    OctaneEvent,
+    type OctaneEvent,
     PurchaseFromCatalogAsGiftComposer,
     SecurityLevel
 } from '@octane/renderer';
-import { CSSProperties, FC, KeyboardEvent, ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, type FC, type KeyboardEvent, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     ColorUtils,
     GetConfigurationValue,
-    GiftWrappingConfiguration,
+    type GiftWrappingConfiguration,
     HasSessionPermission,
     LocalizeText,
-    MessengerFriend,
+    type MessengerFriend,
     OpenUrl,
     ProductTypeEnum,
     SendMessageComposer
@@ -33,7 +33,7 @@ import { Checkbox } from '../../../../common/Checkbox';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import {
     CatalogEvent,
-    CatalogInitGiftEvent,
+    type CatalogInitGiftEvent,
     CatalogPurchasedEvent,
     CatalogPurchaseFailureEvent,
     CatalogPurchaseNotAllowedEvent,

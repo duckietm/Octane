@@ -1,10 +1,10 @@
-import { FC, MouseEvent } from 'react';
+import type { FC, MouseEvent } from 'react';
 import { FaHeadphones } from 'react-icons/fa';
 import { LocalizeText } from '../../api';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Hint } from '../../common/Tooltip';
-import { DisplaySoundboardSound, SoundboardTone } from '../../hooks/soundboard/soundboardPresentation';
+import type { DisplaySoundboardSound, SoundboardTone } from '../../hooks/soundboard/soundboardPresentation';
 import { formatSoundboardSeconds } from '../../hooks/soundboard/soundboardUi.helpers';
 
 interface SoundboardPadViewProps {

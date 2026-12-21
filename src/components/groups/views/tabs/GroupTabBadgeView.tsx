@@ -1,6 +1,6 @@
 import { GroupSaveBadgeComposer } from '@octane/renderer';
-import { Dispatch, FC, SetStateAction, useCallback, useEffect, useState } from 'react';
-import { GroupBadgePart, IGroupData, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
+import { type Dispatch, type FC, type SetStateAction, useCallback, useEffect, useState } from 'react';
+import { GroupBadgePart, type IGroupData, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { LayoutBadgeImageView } from '../../../../common';
 import { useGroup } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';

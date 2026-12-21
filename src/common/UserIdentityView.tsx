@@ -1,4 +1,4 @@
-import { FC, Fragment, ReactNode, useMemo } from 'react';
+import { type FC, Fragment, type ReactNode, useMemo } from 'react';
 import { getPrefixEffectStyle, getPrefixFontStyle, parseFontSegments, parsePrefixColors } from '../api';
 import { GetNickIconUrl } from '../assets/images/user_custom/nick_icons';
 

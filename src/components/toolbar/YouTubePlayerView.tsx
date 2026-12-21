@@ -7,7 +7,7 @@ import {
     YouTubeRoomWatchersEvent,
     YouTubeRoomWatchingComposer
 } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 import {
     CopyToClipboard,
     GetRoomSession,
@@ -75,7 +75,7 @@ const writeStoredIds = (key: string, ids: string[]) => {
     } catch {}
 };
 
-export const YouTubePlayerView: FC<{}> = () => {
+export const YouTubePlayerView: FC = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [tab, setTab] = useState<'player' | 'playlist' | 'spectators' | 'settings' | 'history' | 'share'>('player');
     const [inputValue, setInputValue] = useState('');
@@ -134,12 +134,12 @@ export const YouTubePlayerView: FC<{}> = () => {
         if (isOpen && hasVideo && !sentWatchingRef.current) {
             try {
                 SendMessageComposer(new YouTubeRoomWatchingComposer(true));
-            } catch (e) {}
+            } catch {}
             sentWatchingRef.current = true;
         } else if ((!isOpen || !hasVideo) && sentWatchingRef.current) {
             try {
                 SendMessageComposer(new YouTubeRoomWatchingComposer(false));
-            } catch (e) {}
+            } catch {}
             sentWatchingRef.current = false;
         }
     }, [isOpen, hasVideo]);
@@ -161,13 +161,13 @@ export const YouTubePlayerView: FC<{}> = () => {
 
             try {
                 SendMessageComposer(new YouTubeRoomWatchingComposer(false));
-            } catch (e) {}
+            } catch {}
             sentWatchingRef.current = false;
         },
         []
     );
 
-    const loadRoomUsers = () => {
+    const loadRoomUsers = useCallback(() => {
         try {
             const roomSession = GetRoomSession();
             if (!roomSession) {
@@ -178,20 +178,20 @@ export const YouTubePlayerView: FC<{}> = () => {
             const seen = new Set<number>();
             for (let i = 0; i < 500; i++) {
                 const userData = roomSession.userDataManager.getUserDataByIndex(i);
-                if (userData && userData.name && userData.type === 1 && !seen.has(userData.webID)) {
+                if (userData?.name && userData.type === 1 && !seen.has(userData.webID)) {
                     seen.add(userData.webID);
                     users.push({ id: userData.webID, name: userData.name, look: userData.figure });
                 }
             }
             setSpectators(users);
-        } catch (e) {
+        } catch {
             setSpectators([]);
         }
-    };
+    }, []);
 
     useEffect(() => {
         if (isOpen) loadRoomUsers();
-    }, [isOpen]);
+    }, [isOpen, loadRoomUsers]);
 
     useEffect(() => {
         if (youtubeObjectId && youtubeObjectId !== -1) {
@@ -272,9 +272,9 @@ export const YouTubePlayerView: FC<{}> = () => {
     const isPlaying = currentVideoState === YoutubeVideoPlaybackStateEnum.PLAYING;
     const isPaused = currentVideoState === YoutubeVideoPlaybackStateEnum.PAUSED;
     const roomSession = GetRoomSession();
-    const isMyRoom = isModerator || (roomSession && roomSession.isRoomOwner);
+    const isMyRoom = isModerator || roomSession?.isRoomOwner;
 
-    const QuickVolumeButton = ({ value, label }: { value: number; label: string }) => (
+    const renderQuickVolumeButton = (value: number, label: string) => (
         <BaseButton
             onClick={() => {
                 setVolume(value);
@@ -401,7 +401,7 @@ export const YouTubePlayerView: FC<{}> = () => {
                                         onClick={() => {
                                             try {
                                                 SendMessageComposer(new YouTubeRoomPlayComposer('', []));
-                                            } catch (e) {}
+                                            } catch {}
                                             setBroadcastVideo('');
                                             setBroadcastSender('');
                                             setBroadcastPlaylist([]);
@@ -410,6 +410,11 @@ export const YouTubePlayerView: FC<{}> = () => {
                                     >
                                         ⏹ {LocalizeText('useproduct.widget.cancel')}
                                     </BaseButton>
+                                )}
+                                {broadcastPlaylist.length > 0 && (
+                                    <span className="text-purple-200 text-xs">
+                                        {localizeWithFallback('octane.toolbar.queue', 'Queue:')} {broadcastPlaylist.length}
+                                    </span>
                                 )}
                             </div>
                         )}
@@ -420,7 +425,7 @@ export const YouTubePlayerView: FC<{}> = () => {
                                 value={inputValue}
                                 onChange={(e) => setInputValue(e.target.value)}
                                 disabled={!!broadcastVideo && !isMyRoom}
-                                className={`flex-1 p-2 rounded text-white text-sm ${!!broadcastVideo && !isMyRoom ? 'bg-gray-800' : 'bg-gray-700'}`}
+                                className={`flex-1 p-2 rounded text-white text-sm ${broadcastVideo && !isMyRoom ? 'bg-gray-800' : 'bg-gray-700'}`}
                                 placeholder={localizeWithFallback('octane.toolbar.youtube_url_video_id', 'YouTube URL / video ID')}
                             />
                             {isMyRoom && youtubeEnabled && videoId && (
@@ -431,7 +436,7 @@ export const YouTubePlayerView: FC<{}> = () => {
                                         onClick={() => {
                                             try {
                                                 SendMessageComposer(new YouTubeRoomPlayComposer(videoId, playlist));
-                                            } catch (e) {}
+                                            } catch {}
                                         }}
                                         className="px-3 bg-purple-600 rounded text-white text-sm whitespace-nowrap"
                                     >
@@ -473,23 +478,18 @@ export const YouTubePlayerView: FC<{}> = () => {
                         ) : (
                             <div className="max-h-62.5 overflow-y-auto space-y-1">
                                 {playlist.map((id, i) => (
-                                    <div
-                                        key={i}
-                                        className="flex items-center gap-2 p-2 bg-gray-800 rounded hover:bg-gray-700 cursor-pointer"
-                                        onClick={() => {
-                                            setInputValue(id);
-                                            setTab('player');
-                                        }}
-                                    >
-                                        <span className="text-amber-500 text-sm w-6">{i + 1}.</span>
-                                        <div className="flex-1 min-w-0 text-white text-sm truncate font-mono">{id}</div>
+                                    <div key={id} className="flex items-center gap-2 p-2 bg-gray-800 rounded hover:bg-gray-700">
                                         <BaseButton
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                setPlaylist((p) => p.filter((x) => x !== id));
+                                            className="flex flex-1 min-w-0 items-center gap-2 text-left cursor-pointer"
+                                            onClick={() => {
+                                                setInputValue(id);
+                                                setTab('player');
                                             }}
-                                            className="text-red-500 px-2"
                                         >
+                                            <span className="text-amber-500 text-sm w-6">{i + 1}.</span>
+                                            <span className="flex-1 min-w-0 text-white text-sm truncate font-mono">{id}</span>
+                                        </BaseButton>
+                                        <BaseButton onClick={() => setPlaylist((p) => p.filter((x) => x !== id))} className="text-red-500 px-2">
                                             ✕
                                         </BaseButton>
                                     </div>
@@ -513,17 +513,17 @@ export const YouTubePlayerView: FC<{}> = () => {
                             </div>
                         ) : (
                             <div className="max-h-75 overflow-y-auto space-y-1">
-                                {history.map((id, i) => (
-                                    <div
-                                        key={i}
-                                        className="flex items-center gap-2 p-2 bg-gray-800 rounded hover:bg-gray-700 cursor-pointer"
+                                {history.map((id) => (
+                                    <BaseButton
+                                        key={id}
+                                        className="flex w-full items-center gap-2 p-2 bg-gray-800 rounded hover:bg-gray-700 text-left cursor-pointer"
                                         onClick={() => {
                                             setInputValue(id);
                                             setTab('player');
                                         }}
                                     >
-                                        <div className="flex-1 min-w-0 text-white text-sm truncate font-mono">{id}</div>
-                                    </div>
+                                        <span className="flex-1 min-w-0 text-white text-sm truncate font-mono">{id}</span>
+                                    </BaseButton>
                                 ))}
                             </div>
                         )}
@@ -583,16 +583,19 @@ export const YouTubePlayerView: FC<{}> = () => {
 
                 {tab === 'spectators' &&
                     (() => {
-                        const watchers: { id: number; name: string; look: string }[] = [];
-                        const rs = GetRoomSession();
-                        if (rs) {
-                            for (const uid of watcherIds) {
-                                const ud = rs.userDataManager.getUserData(uid);
-                                if (ud && ud.name) {
-                                    watchers.push({ id: ud.webID, name: ud.name, look: ud.figure });
-                                }
-                            }
-                        }
+                        // Resolved at render, not from the snapshot `loadRoomUsers` took when the panel
+                        // opened: a watcher who arrives afterwards is counted by the badge, so the list
+                        // has to show them too. The snapshot is the fallback for an id the room session
+                        // cannot resolve.
+                        const watchers = [...watcherIds]
+                            .map((id) => {
+                                const userData = GetRoomSession()?.userDataManager.getUserData(id);
+
+                                return userData?.name
+                                    ? { id: userData.webID, name: userData.name, look: userData.figure }
+                                    : spectators.find((user) => user.id === id);
+                            })
+                            .filter((user) => user !== undefined);
                         return (
                             <div className="p-3 bg-gray-800 rounded">
                                 <div className="flex justify-between items-center mb-2">
@@ -632,7 +635,7 @@ export const YouTubePlayerView: FC<{}> = () => {
                     <div className="space-y-3">
                         <div>
                             <div className="flex justify-between items-center mb-1">
-                                <label className="text-white text-sm">🔊 Volume: {volume}%</label>
+                                <span className="text-white text-sm">🔊 Volume: {volume}%</span>
                                 <BaseButton onClick={() => setShowVolumeSlider(!showVolumeSlider)} className="text-gray-400 text-xs">
                                     {showVolumeSlider ? '▼' : '▲'}
                                 </BaseButton>
@@ -651,11 +654,11 @@ export const YouTubePlayerView: FC<{}> = () => {
                                 />
                             )}
                             <div className="flex gap-1 mt-2">
-                                <QuickVolumeButton value={0} label="🔇" />
-                                <QuickVolumeButton value={25} label="25%" />
-                                <QuickVolumeButton value={50} label="50%" />
-                                <QuickVolumeButton value={75} label="75%" />
-                                <QuickVolumeButton value={100} label="100%" />
+                                {renderQuickVolumeButton(0, '🔇')}
+                                {renderQuickVolumeButton(25, '25%')}
+                                {renderQuickVolumeButton(50, '50%')}
+                                {renderQuickVolumeButton(75, '75%')}
+                                {renderQuickVolumeButton(100, '100%')}
                             </div>
                         </div>
 

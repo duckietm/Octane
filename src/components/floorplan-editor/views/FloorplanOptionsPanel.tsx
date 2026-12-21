@@ -1,4 +1,4 @@
-import { Dispatch, FC } from 'react';
+import type { Dispatch, FC } from 'react';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import { LocalizeText, localizeWithFallback } from '../../../api';
 import { Base, LayoutAvatarImageView } from '../../../common';
@@ -7,7 +7,7 @@ import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../common/Tooltip';
 import { useUserDataSnapshot } from '../../../hooks/session/useSessionSnapshots';
 import { localizeOr } from '../state/localize';
-import { EntryDir, FloorplanAction, FloorplanState, ThicknessLevel } from '../state/types';
+import type { EntryDir, FloorplanAction, FloorplanState, ThicknessLevel } from '../state/types';
 
 type Props = {
     state: FloorplanState;

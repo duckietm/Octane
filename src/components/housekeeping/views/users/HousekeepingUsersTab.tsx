@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useEffect, useMemo, useRef, useState } from 'react';
 import {
     FaBan,
     FaCircle,
@@ -21,14 +21,14 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../../common/Tooltip';
 import { useHasPermission, useHousekeeping, useHousekeepingDangerConfirm, useRoomUserListSnapshot } from '../../../../hooks';
 import { HousekeepingHistoryView } from '../common/HousekeepingHistoryView';
-import { HousekeepingListChoice, HousekeepingListView } from '../common/HousekeepingListView';
+import { type HousekeepingListChoice, HousekeepingListView } from '../common/HousekeepingListView';
 import { HousekeepingButton, HousekeepingEmptyState } from '../common/HousekeepingParts';
-import { HousekeepingSubTab, HousekeepingSubTabs } from '../common/HousekeepingSubTabs';
+import { type HousekeepingSubTab, HousekeepingSubTabs } from '../common/HousekeepingSubTabs';
 import { HousekeepingUserAccountView } from './HousekeepingUserAccountView';
 import { HousekeepingUserCard } from './HousekeepingUserCard';
 import { HousekeepingUserEconomyView } from './HousekeepingUserEconomyView';
 import { HousekeepingUserNotesView } from './HousekeepingUserNotesView';
-import { DEFAULT_SANCTION_DRAFT, HousekeepingSanctionDraft, HousekeepingUserSanctionsView, sanctionReason } from './HousekeepingUserSanctionsView';
+import { DEFAULT_SANCTION_DRAFT, type HousekeepingSanctionDraft, HousekeepingUserSanctionsView, sanctionReason } from './HousekeepingUserSanctionsView';
 
 const BULK_CONFIRM_THRESHOLD = 5;
 

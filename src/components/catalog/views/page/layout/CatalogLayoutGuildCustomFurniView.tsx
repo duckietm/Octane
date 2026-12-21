@@ -1,5 +1,5 @@
-import { StringDataType } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
+import type { StringDataType } from '@octane/renderer';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { FaExchangeAlt, FaSyncAlt } from 'react-icons/fa';
 import { localizeWithFallback } from '../../../../../api';
 import { Column } from '../../../../../common';
@@ -14,7 +14,7 @@ import { CatalogItemGridWidgetView } from '../widgets/CatalogItemGridWidgetView'
 import { CatalogPurchaseWidgetView } from '../widgets/CatalogPurchaseWidgetView';
 import { CatalogTotalPriceWidget } from '../widgets/CatalogTotalPriceWidget';
 import { CatalogViewProductWidgetView } from '../widgets/CatalogViewProductWidgetView';
-import { CatalogLayoutProps } from './CatalogLayout.types';
+import type { CatalogLayoutProps } from './CatalogLayout.types';
 
 export const CatalogLayouGuildCustomFurniView: FC<CatalogLayoutProps> = () => {
     const { currentOffer = null, roomPreviewer = null } = useCatalogData();

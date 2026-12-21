@@ -1,4 +1,4 @@
-import { IFigurePartSet } from '@octane/renderer';
+import type { IFigurePartSet } from '@octane/renderer';
 
 export interface IAvatarEditorCategoryPartItem {
     id?: number;

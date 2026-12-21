@@ -1,4 +1,4 @@
-import { FC, ReactNode, useState } from 'react';
+import { type FC, type ReactNode, useState } from 'react';
 import { FaMinus, FaPause, FaPlay, FaPlus } from 'react-icons/fa';
 import { LocalizeText, localizeWithFallback } from '../../../../../api';
 import { BaseButton } from '../../../../../common/BaseButton';

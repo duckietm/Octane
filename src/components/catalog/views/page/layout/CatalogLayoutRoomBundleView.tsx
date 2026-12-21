@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { SanitizeHotelHtml } from '../../../../../api';
 import { Column, Flex, Grid, Text } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
@@ -8,7 +8,7 @@ import { CatalogBundleGridWidgetView } from '../widgets/CatalogBundleGridWidgetV
 import { CatalogFirstProductSelectorWidgetView } from '../widgets/CatalogFirstProductSelectorWidgetView';
 import { CatalogPurchaseWidgetView } from '../widgets/CatalogPurchaseWidgetView';
 import { CatalogSimplePriceWidgetView } from '../widgets/CatalogSimplePriceWidgetView';
-import { CatalogLayoutProps } from './CatalogLayout.types';
+import type { CatalogLayoutProps } from './CatalogLayout.types';
 
 export const CatalogLayoutRoomBundleView: FC<CatalogLayoutProps> = (props) => {
     const { page = null } = props;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { MAX_NUM_TILE_PER_AXIS } from './constants';
 import { initialState, reducer } from './reducer';
-import { FloorplanState } from './types';
+import type { FloorplanState } from './types';
 
 const blockedTilemap = (rows: number, cols: number): FloorplanState['tiles'] =>
     Array.from({ length: rows }, () => Array.from({ length: cols }, () => ({ h: 0, blocked: true })));

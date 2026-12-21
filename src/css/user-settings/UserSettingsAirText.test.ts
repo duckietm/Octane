@@ -1,8 +1,7 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { readStylesheet } from '../../test-utils/readStylesheet';
 
-const css = readFileSync(join(process.cwd(), 'src/css/user-settings/UserSettingsView.css'), 'utf8');
+const css = readStylesheet('src/css/user-settings/UserSettingsView.css');
 
 describe('user settings text (memenu settings / sound / chat / other settings)', () => {
     it('is regular Ubuntu everywhere, never the condensed `Ubuntu` face', () => {

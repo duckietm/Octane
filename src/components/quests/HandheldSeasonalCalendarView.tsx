@@ -1,12 +1,12 @@
-import { QuestMessageData } from '@octane/renderer';
-import { FC, ReactNode, useEffect, useRef, useState } from 'react';
+import type { QuestMessageData } from '@octane/renderer';
+import { type FC, type ReactNode, useEffect, useRef, useState } from 'react';
 import {
     getSeasonalDayImageName,
     localizeWithFallback,
     SEASONAL_DAY_ACTIVE,
     SEASONAL_DAY_COMPLETED,
     SEASONAL_DAY_INACTIVE,
-    SeasonalCalendarDay
+    type SeasonalCalendarDay
 } from '../../api';
 import questCompleteIcon from '../../assets/images/quests/seasonal-calendar/calendar_quest_complete.png';
 import { BaseButton } from '../../common/BaseButton';

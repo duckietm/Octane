@@ -1,4 +1,4 @@
-import { FurnitureItem } from '../../api';
+import type { FurnitureItem } from '../../api';
 import { CatalogEvent } from '.';
 
 export class CatalogPostMarketplaceOfferEvent extends CatalogEvent {

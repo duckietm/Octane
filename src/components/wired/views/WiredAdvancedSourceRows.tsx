@@ -1,5 +1,5 @@
-import { Triggerable } from '@octane/renderer';
-import { FC, Fragment, useEffect, useState } from 'react';
+import type { Triggerable } from '@octane/renderer';
+import { type FC, Fragment, useEffect, useState } from 'react';
 import { useWired } from '../../../hooks';
 import { WiredSourcesSelector } from './WiredSourcesSelector';
 

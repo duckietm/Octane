@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { IMentionEntry } from '../../../api/mentions';
+import type { IMentionEntry } from '../../../api/mentions';
 
 const sent: unknown[] = [];
 

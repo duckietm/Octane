@@ -1,5 +1,5 @@
-import { IFurnitureData, IProductData } from '@octane/renderer';
-import { IPurchasableOffer } from './IPurchasableOffer';
+import type { IFurnitureData, IProductData } from '@octane/renderer';
+import type { IPurchasableOffer } from './IPurchasableOffer';
 
 export class PlacedObjectPurchaseData {
     constructor(

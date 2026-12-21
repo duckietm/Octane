@@ -1,5 +1,5 @@
-import { GetRoomEngine, PetData, PetFigureData, Vector3d } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { GetRoomEngine, type PetData, PetFigureData, Vector3d } from '@octane/renderer';
+import { type FC, useEffect, useState } from 'react';
 
 /** The fields a pet picture is drawn from: an inventory pet, or a pet known only by its figure (level 0 if unknown). */
 export type InventoryPetImageSource = Pick<PetData, 'figureString' | 'typeId' | 'level'>;

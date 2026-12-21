@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect, useState } from 'react';
+import { type FC, useCallback, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
@@ -7,7 +7,7 @@ import { useWired } from '../../../../hooks';
 import { hasWiredAdvancedSources, WiredAdvancedSourceRows } from '../WiredAdvancedSourceRows';
 import { WiredSelectorBaseView } from './WiredSelectorBaseView';
 
-export const WiredSelectorFurniByTypeView: FC<{}> = () => {
+export const WiredSelectorFurniByTypeView: FC = () => {
     const [matchState, setMatchState] = useState(false);
     const [furniSource, setFurniSource] = useState(100);
 

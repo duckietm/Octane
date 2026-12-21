@@ -67,11 +67,9 @@ describe('UI CSS ownership', () => {
         const navigatorView = readSource('src/components/navigator/NavigatorView.tsx');
         const navigatorRoomSettingsView = readSource('src/components/navigator/views/room-settings/NavigatorRoomSettingsView.tsx');
         const wiredBaseView = readSource('src/components/wired/views/WiredBaseView.tsx');
-        const friendsListView = readSource('src/components/friends/views/friends-list/FriendsListView.tsx');
         const friendsListCss = readSource('src/components/friends/views/friends-list/FriendsListView.css');
         const friendsListRemoveConfirmationView = readSource('src/components/friends/views/friends-list/FriendsListRemoveConfirmationView.tsx');
         const friendsListRoomInviteView = readSource('src/components/friends/views/friends-list/FriendsListRoomInviteView.tsx');
-        const friendsMessengerView = readSource('src/components/friends/views/messenger/FriendsMessengerView.tsx');
         const friendsMessengerCss = readSource('src/components/friends/views/messenger/FriendsMessengerView.css');
         const vaultView = readSource('src/components/vault/VaultView.tsx');
         const helpView = readSource('src/components/help/HelpView.tsx');
@@ -141,9 +139,11 @@ describe('UI CSS ownership', () => {
         // Checkboxes/radios are excluded from the text-input skin: its
         // `background` shorthand would wipe the @tailwindcss/forms check glyph.
         expect(roomSettingsCss).toContain(':where(input:not([type="checkbox"]):not([type="radio"]), select, .octane-select-trigger, textarea)');
-        expect(indexCss).not.toContain(".octane-wired :where(select, input[type='text'], input[type='number'], .octane-number-input, textarea)");
-        expect(wiredCss).toContain(
-            ".octane-wired :where(select, .octane-select-trigger, input[type='text'], input[type='number'], .octane-number-input, textarea)"
+        expect(indexCss).not.toMatch(/\.octane-wired :where\(select, input\[type=["']text["']\]/);
+        // The quotes around an attribute value are the CSS formatter's to choose, so the
+        // selector is matched without committing to one.
+        expect(wiredCss).toMatch(
+            /\.octane-wired :where\(select, \.octane-select-trigger, input\[type=["']text["']\], input\[type=["']number["']\], \.octane-number-input, textarea\)/
         );
         expect(wiredCss).toContain('.octane-wired__variable-picker-portal');
         // The mod tools are drawn as native windows (src/css/mod-tools): the old card skin is gone from the shared sheet.

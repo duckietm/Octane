@@ -1,5 +1,13 @@
-import { FC, useEffect, useState } from 'react';
-import { FriendlyTime, GUARDIAN_VOTE_BAD, GUARDIAN_VOTE_OK, GUARDIAN_VOTE_VERY_BAD, guardianText, IChatReviewRecord, secondsSinceIncident } from '../../../api';
+import { type FC, useEffect, useState } from 'react';
+import {
+    FriendlyTime,
+    GUARDIAN_VOTE_BAD,
+    GUARDIAN_VOTE_OK,
+    GUARDIAN_VOTE_VERY_BAD,
+    guardianText,
+    type IChatReviewRecord,
+    secondsSinceIncident
+} from '../../../api';
 import avatarAnonymous from '../../../assets/images/guide-tool/chat-review/avatar-anonymous.png';
 import avatarPerpetrator from '../../../assets/images/guide-tool/chat-review/avatar-perpetrator.png';
 import progress1 from '../../../assets/images/guide-tool/chat-review/progress-big-1.png';

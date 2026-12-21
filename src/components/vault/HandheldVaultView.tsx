@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { LayoutCurrencyIcon } from '../../common/layout/LayoutCurrencyIcon';
 import { HandheldFurniButton, HandheldFurniSheet } from '../room/widgets/furniture/handheld/HandheldFurniDialogParts';
 

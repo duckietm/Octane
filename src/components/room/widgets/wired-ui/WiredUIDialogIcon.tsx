@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { WIRED_UI_TYPE, wiredUIDialogLook } from '../../../../api/wired/WiredUI';
 import confirmationIcon from '../../../../assets/images/wired/ui/confirmation.png';
 import informationIcon from '../../../../assets/images/wired/ui/information.png';

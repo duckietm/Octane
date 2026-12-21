@@ -1,5 +1,5 @@
-import { GetTickerTime, IFurnitureItemData, IObjectData } from '@octane/renderer';
-import { IFurnitureItem } from './IFurnitureItem';
+import { GetTickerTime, type IFurnitureItemData, type IObjectData } from '@octane/renderer';
+import type { IFurnitureItem } from './IFurnitureItem';
 
 export class FurnitureItem implements IFurnitureItem {
     private _expirationTimeStamp: number;

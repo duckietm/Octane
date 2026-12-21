@@ -1,5 +1,5 @@
-import { HabboSearchComposer, HabboSearchResultData } from '@octane/renderer';
-import { FC, FormEvent, useEffect, useRef, useState } from 'react';
+import { HabboSearchComposer, type HabboSearchResultData } from '@octane/renderer';
+import { type FC, type FormEvent, useEffect, useRef, useState } from 'react';
 import { GetConfigurationValue, GetUserProfile, LocalizeText, OpenMessengerChat, SendMessageComposer } from '../../../../api';
 import { LayoutAvatarImageView, UserProfileIconView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';

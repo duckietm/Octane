@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { localizeWithFallback } from '../../../../api';
 import { isCinematicSkipAllowed } from '../../../../api/wired/WiredCinematic';
 import { BaseButton } from '../../../../common/BaseButton';
@@ -11,7 +11,7 @@ import { useWiredToolsState } from '../../../../hooks/wired-tools';
 import { HandheldWiredCinematicBarsView } from './HandheldWiredCinematicBarsView';
 import { WiredCinematicDarknessView } from './WiredCinematicDarknessView';
 import { WiredCinematicFxView } from './WiredCinematicFxView';
-import { WiredCinematicBarsProps, WiredCinematicIndicatorIcon, WiredCinematicSkipIcon } from './WiredCinematicIndicatorIcon';
+import { type WiredCinematicBarsProps, WiredCinematicIndicatorIcon, WiredCinematicSkipIcon } from './WiredCinematicIndicatorIcon';
 import { WiredCinematicSpeechView } from './WiredCinematicSpeechView';
 
 /** The letterbox of the desktop: the indicator at the left of the top bar, the skip button in its middle. */

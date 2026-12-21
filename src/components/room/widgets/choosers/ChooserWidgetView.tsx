@@ -1,6 +1,6 @@
 import { FurniturePickupAllComposer, RoomObjectCategory } from '@octane/renderer';
-import { FC, useMemo, useState } from 'react';
-import { chooserSelectionVisualizer, localizeWithFallback, RoomObjectItem, SendMessageComposer } from '../../../../api';
+import { type FC, useMemo, useState } from 'react';
+import { chooserSelectionVisualizer, localizeWithFallback, type RoomObjectItem, SendMessageComposer } from '../../../../api';
 import { IsBuildersClubFurniId, IsTemporaryFurniId } from '../../../../api/utils/FurniIdBand';
 import { Button, InfiniteScroll, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';

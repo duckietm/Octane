@@ -1,4 +1,4 @@
-import { FC, ReactNode, useState } from 'react';
+import { type FC, type ReactNode, useState } from 'react';
 import { LocalizeText } from '../../../api';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import gcreate10 from '../../../assets/images/groups/native/gcreate_1_0.png';
@@ -13,7 +13,7 @@ import headerColors from '../../../assets/images/groups/native/group_UI_colors.p
 import headerIdentity from '../../../assets/images/groups/native/group_UI_identity.png';
 import headerReady from '../../../assets/images/groups/native/group_UI_ready.png';
 import { OctaneCardHeaderView, OctaneCardView } from '../../../common';
-import { GroupAlert, GroupAlertContext, GroupNativeAlertView } from './GroupNativeAlertView';
+import { type GroupAlert, GroupAlertContext, GroupNativeAlertView } from './GroupNativeAlertView';
 import { flatText, GROUP_HEADER_SURFACE, GroupText, GroupWindowTitle } from './GroupNativeLayout';
 
 // header_pic_bitmap_step_N, stretched into their 114x62 layout rectangle.

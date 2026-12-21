@@ -7,12 +7,12 @@ import {
     RoomObjectVariable,
     SetObjectDataMessageComposer
 } from '@octane/renderer';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { cancelAreaSelecting, IsAnyRoomController, SendMessageComposer } from '../../../../api';
 import { useOctaneEvent } from '../../../events';
 import { useFurniRemovedEvent } from '../../engine';
 import { useRoom } from '../../useRoom';
-import { AreaHideSettings, buildAreaHideValues, canOpenAreaHide } from './useFurnitureAreaHideWidget.helpers';
+import { type AreaHideSettings, buildAreaHideValues, canOpenAreaHide } from './useFurnitureAreaHideWidget.helpers';
 
 const EMPTY_SETTINGS: AreaHideSettings = {
     rootX: 0,
@@ -56,7 +56,7 @@ const useFurnitureAreaHideWidgetState = () => {
         GetRoomEngine().areaSelectionManager.deactivate();
     };
 
-    const saveSettings = (next: AreaHideSettings) => {
+    const saveSettings = useCallback((next: AreaHideSettings) => {
         const { objectId: currentId, isOn: currentOn } = latest.current;
 
         setSettings(next);
@@ -65,7 +65,7 @@ const useFurnitureAreaHideWidgetState = () => {
         if (currentId === -1 || currentOn) return;
 
         SendMessageComposer(new SetObjectDataMessageComposer(currentId, buildAreaHideValues(currentOn, next)));
-    };
+    }, []);
 
     const updateSetting = (change: Partial<AreaHideSettings>) => saveSettings({ ...latest.current.settings, ...change });
 
@@ -174,7 +174,7 @@ const useFurnitureAreaHideWidgetState = () => {
         // The selection belongs to the room engine, not to this window: left active when the room was left (or another
         // hider opened), it made every furni of the next room see-through and blocked every other area picker.
         return () => selection.deactivate();
-    }, [objectId, isOn]);
+    }, [objectId, isOn, saveSettings]);
 
     return {
         objectId,

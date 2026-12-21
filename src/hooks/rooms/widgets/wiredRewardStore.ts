@@ -1,4 +1,4 @@
-import { IWiredTradeNode, IWiredTradeRule, WIRED_TRANSACTION_SUCCESS_REWARD } from '@octane/renderer';
+import { type IWiredTradeNode, type IWiredTradeRule, WIRED_TRANSACTION_SUCCESS_REWARD } from '@octane/renderer';
 import { WIRED_CHEST_REWARD_LINK } from '../../../api/wired/WiredChests';
 import { createOctaneStore } from '../../../state/createOctaneStore';
 

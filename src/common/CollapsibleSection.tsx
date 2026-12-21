@@ -1,5 +1,5 @@
 import { Collapsible } from '@base-ui/react/collapsible';
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 
 export interface CollapsibleSectionProps {
     /** The always-visible heading (what a native `<summary>` held). */

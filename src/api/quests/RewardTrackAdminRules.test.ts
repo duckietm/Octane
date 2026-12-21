@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { reorderRewardTrackEntries, validateRewardTrackInput, validateRewardTrackPrizeInput, validateRewardTrackTaskInput } from './RewardTrackAdminRules';
+import {
+    reorderRewardTrackEntries,
+    suggestRewardTrackPrizePoints,
+    validateRewardTrackInput,
+    validateRewardTrackPrizeInput,
+    validateRewardTrackTaskInput
+} from './RewardTrackAdminRules';
 
 const track = {
     id: 'season_1',
@@ -62,6 +68,18 @@ describe('reward track editor rules', () => {
         expect(validateRewardTrackPrizeInput({ ...prize, rewardType: 'furni', extraParams: 'club_sofa', rewardAmount: 50 }, types).rewardAmount).toBeTruthy();
         expect(validateRewardTrackPrizeInput({ ...prize, rewardType: 'furni', extraParams: 'club_sofa', rewardAmount: 1 }, types)).toEqual({});
         expect(validateRewardTrackPrizeInput({ ...prize, rewardType: 'gold' }, types).rewardType).toBeTruthy();
+    });
+
+    it('refuse a prize at 0 points, which every player could claim the moment it is saved', () => {
+        const prize = { id: 'p1', requiredPoints: 0, productItemTypeId: 0, rewardType: 'duckets', extraParams: '', rewardAmount: 50 };
+
+        expect(validateRewardTrackPrizeInput(prize, ['duckets']).requiredPoints).toBeTruthy();
+        expect(validateRewardTrackPrizeInput({ ...prize, requiredPoints: 1 }, ['duckets'])).toEqual({});
+    });
+
+    it('start a new prize one step past the highest prize of the track', () => {
+        expect(suggestRewardTrackPrizePoints([])).toBe(10);
+        expect(suggestRewardTrackPrizePoints([{ requiredPoints: 40 }, { requiredPoints: 25 }])).toBe(50);
     });
 
     it('ask a bot prize for its figure and a pet prize for its type, race and colour', () => {

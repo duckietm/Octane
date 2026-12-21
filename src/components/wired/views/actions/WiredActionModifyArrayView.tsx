@@ -1,9 +1,9 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import {
     createWiredArrayReference,
     findWiredArrayDefinition,
-    IWiredArrayReference,
-    IWiredModifyArrayPayload,
+    type IWiredArrayReference,
+    type IWiredModifyArrayPayload,
     localizeWithFallback,
     parseWiredModifyArrayPayload,
     serializeWiredModifyArrayPayload,
@@ -43,7 +43,7 @@ const OPERATION_FALLBACKS: Record<number, string> = {
     10: 'Shuffle the entries'
 };
 
-export const WiredActionModifyArrayView: FC<{}> = () => {
+export const WiredActionModifyArrayView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

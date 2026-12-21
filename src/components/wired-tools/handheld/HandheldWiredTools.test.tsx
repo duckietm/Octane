@@ -1,7 +1,7 @@
 /* @vitest-environment jsdom */
 
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
@@ -49,7 +49,7 @@ vi.mock('../../../common', async () => {
     return { ...actual, LayoutRoomObjectImageView: () => null, LayoutAvatarImageView: () => null, LayoutPetImageView: () => null };
 });
 
-import { DESKTOP_LAYOUT, HandheldLayout } from '../../../api/handheld/handheldLayout';
+import { DESKTOP_LAYOUT, type HandheldLayout } from '../../../api/handheld/handheldLayout';
 import { useHandheldStore } from '../../../state/handheldStore';
 import { WiredChestsTabView } from '../WiredChestsTabView';
 import { WiredPagedTable } from '../WiredPagedTable';
@@ -57,8 +57,8 @@ import { NO_PAGE } from '../WiredPaging.helpers';
 import { WiredToolsSettingsTabView } from '../WiredToolsSettingsTabView';
 import { WiredVariableHolderPanelView } from '../WiredVariableHolderPanelView';
 import { useWiredCreatorToolsUiStore } from '../wiredCreatorToolsUiStore';
-import { HandheldWiredInspectionTab, HandheldWiredInspectionTabProps } from './HandheldWiredInspectionTab';
-import { HandheldWiredMonitorTab, HandheldWiredMonitorTabProps } from './HandheldWiredMonitorTab';
+import { HandheldWiredInspectionTab, type HandheldWiredInspectionTabProps } from './HandheldWiredInspectionTab';
+import { HandheldWiredMonitorTab, type HandheldWiredMonitorTabProps } from './HandheldWiredMonitorTab';
 import { HandheldWiredToolsView } from './HandheldWiredToolsView';
 import { HandheldWiredVariablesTab } from './HandheldWiredVariablesTab';
 

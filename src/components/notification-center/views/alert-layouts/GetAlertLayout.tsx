@@ -1,4 +1,4 @@
-import { NotificationAlertItem, NotificationAlertType } from '../../../../api';
+import { type NotificationAlertItem, NotificationAlertType } from '../../../../api';
 import { NativeWindowAlert } from '../../../mod-tools/views/NativeAlertView';
 import { NotificationAbusiveAlertView } from './NotificationAbusiveAlertView';
 import { isCommandListLines, NotificationDefaultAlertView } from './NotificationDefaultAlertView';

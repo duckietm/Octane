@@ -1,6 +1,6 @@
-import { AchievementData } from '@octane/renderer';
+import type { AchievementData } from '@octane/renderer';
 import { AchievementUtilities } from './AchievementUtilities';
-import { IAchievementCategory } from './IAchievementCategory';
+import type { IAchievementCategory } from './IAchievementCategory';
 
 export class AchievementCategory implements IAchievementCategory {
     private _code: string;

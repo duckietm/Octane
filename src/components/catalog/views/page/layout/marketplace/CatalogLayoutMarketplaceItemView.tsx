@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import {
     collectiblesMarketplaceText,
     GetImageIconUrlForProduct,
@@ -6,7 +6,7 @@ import {
     getMarketplaceTimeLeftText,
     localizeWithFallback,
     MarketPlaceOfferState,
-    MarketplaceOfferData,
+    type MarketplaceOfferData,
     ProductTypeEnum
 } from '../../../../../../api';
 import { BaseButton, LayoutLimitedEditionStyledNumberView, LayoutRarityLevelView } from '../../../../../../common';

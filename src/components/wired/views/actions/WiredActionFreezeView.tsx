@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
@@ -13,7 +13,7 @@ import { WiredActionBaseView } from './WiredActionBaseView';
 const EFFECT_OPTIONS = [218, 12, 11, 53, 163];
 
 /** Official: [effect index, cancel on teleport], both in one section; the user source is the official slot. */
-export const WiredActionFreezeView: FC<{}> = () => {
+export const WiredActionFreezeView: FC = () => {
     const [effectIndex, setEffectIndex] = useState(0);
     const [cancelOnTeleport, setCancelOnTeleport] = useState(false);
     const [userSource, setUserSource] = useState(0);

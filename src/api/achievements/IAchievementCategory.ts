@@ -1,4 +1,4 @@
-import { AchievementData } from '@octane/renderer';
+import type { AchievementData } from '@octane/renderer';
 
 export interface IAchievementCategory {
     code: string;

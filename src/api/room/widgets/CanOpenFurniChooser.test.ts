@@ -1,4 +1,4 @@
-import { GetSessionDataManager, IRoomSession } from '@octane/renderer';
+import { GetSessionDataManager, type IRoomSession } from '@octane/renderer';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CanOpenFurniChooser } from './CanOpenFurniChooser';
 

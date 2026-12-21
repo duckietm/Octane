@@ -1,38 +1,122 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
-	"vcs": {
-		"enabled": true,
-		"clientKind": "git",
-		"useIgnoreFile": true
-	},
-	"files": {
-		"includes": ["src/**/*.ts", "src/**/*.tsx", "*.js", "*.mjs", "*.json", "*.jsonc", "public/configuration/*.example", "!!dist"]
-	},
-	"formatter": {
-		"enabled": true,
-		"indentStyle": "space",
-		"indentWidth": 4,
-		"lineWidth": 160
-	},
-	"linter": {
-		"enabled": true,
-		"rules": {
-			"preset": "none"
-		}
-	},
-	"javascript": {
-		"formatter": {
-			"quoteStyle": "single",
-			"semicolons": "always",
-			"trailingCommas": "none"
-		}
-	},
-	"assist": {
-		"enabled": true,
-		"actions": {
-			"source": {
-				"organizeImports": "on"
-			}
-		}
-	}
+    "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+    "vcs": {
+        "enabled": true,
+        "clientKind": "git",
+        "useIgnoreFile": true
+    },
+    "files": {
+        "includes": [
+            "src/**/*.ts",
+            "src/**/*.tsx",
+            "src/**/*.css",
+            "src/**/*.json",
+            "src/**/*.jsonc",
+            "*.js",
+            "*.mjs",
+            "*.json",
+            "*.jsonc",
+            "public/configuration/*.example",
+            "!src/api/configuration/configurationDefaults.json",
+            "!src/api/utils/emojiShortcodes.data.json",
+            "!src/assets/native-fonts/*.json",
+            "!!dist"
+        ]
+    },
+    "formatter": {
+        "enabled": true,
+        "indentStyle": "space",
+        "indentWidth": 4,
+        "lineWidth": 160
+    },
+    "linter": {
+        "enabled": true,
+        "rules": {
+            "preset": "recommended",
+            "a11y": {
+                "noAriaHiddenOnFocusable": "warn",
+                "noAutofocus": "warn",
+                "noLabelWithoutControl": {
+                    "level": "warn",
+                    "options": {
+                        "inputComponents": ["Checkbox", "Radio", "Select", "NumberInput", "Slider", "SuggestInput"]
+                    }
+                },
+                "noStaticElementInteractions": "warn",
+                "noSvgWithoutTitle": "warn",
+                "useAriaPropsSupportedByRole": "warn",
+                "useButtonType": "warn",
+                "useFocusableInteractive": "warn",
+                "useKeyWithClickEvents": "warn",
+                "useSemanticElements": "warn"
+            },
+            "complexity": {
+                "noImportantStyles": "off"
+            },
+            "style": {
+                "noDescendingSpecificity": "off"
+            },
+            "correctness": {
+                "noComponentHookFactories": "error",
+                "useExhaustiveDependencies": {
+                    "level": "error",
+                    "options": {
+                        "reportUnnecessaryDependencies": false,
+                        "hooks": [
+                            { "name": "useLiveState", "stableResult": [1, 2] },
+                            { "name": "useSoundboardManifest", "stableResult": ["manifestRef"] },
+                            { "name": "useColumnMeasure", "stableResult": ["parentRef"] }
+                        ]
+                    }
+                }
+            },
+            "security": {
+                "noDangerouslySetInnerHtml": "warn"
+            },
+            "suspicious": {
+                "noArrayIndexKey": "warn",
+                "noAssignInExpressions": "warn",
+                "noDoubleEquals": "warn",
+                "useIterableCallbackReturn": "warn"
+            }
+        }
+    },
+    "javascript": {
+        "formatter": {
+            "quoteStyle": "single",
+            "semicolons": "always",
+            "trailingCommas": "none"
+        }
+    },
+    "css": {
+        "parser": {
+            "tailwindDirectives": true
+        },
+        "formatter": {
+            "enabled": true
+        },
+        "linter": {
+            "enabled": true
+        }
+    },
+    "overrides": [
+        {
+            "includes": ["src/**/*.test.tsx"],
+            "linter": {
+                "rules": {
+                    "correctness": {
+                        "noComponentHookFactories": "off"
+                    }
+                }
+            }
+        }
+    ],
+    "assist": {
+        "enabled": true,
+        "actions": {
+            "source": {
+                "organizeImports": "on"
+            }
+        }
+    }
 }

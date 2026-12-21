@@ -1,8 +1,9 @@
 /* @vitest-environment jsdom */
 
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { PropsWithChildren, ReactNode } from 'react';
+import type { PropsWithChildren, ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { numberInputText } from '../../../../test-utils/numberInputText';
 import { selectOption } from '../../../../test-utils/selectOption';
 
 const mocks = vi.hoisted(() => ({
@@ -148,7 +149,7 @@ describe('WiredActionCinematicControlView (76)', () => {
         render(<WiredActionCinematicControlView />);
 
         expect(check('Chat bar stays active')).toHaveAttribute('aria-checked', 'true');
-        expect(number('wired-cinematic-initial-zoom').value).toBe('3.5');
+        expect(number('wired-cinematic-initial-zoom').value).toBe(numberInputText(3.5));
 
         fireEvent.click(check('Keep speech bubbles in the room visible'));
         expect(check('Chat bar stays active')).toHaveAttribute('aria-disabled', 'true');
@@ -237,7 +238,7 @@ describe('WiredActionCinematicZoomView (74)', () => {
         mocks.trigger = { intData: [300, 150], stringData: '', userSourceTypes: [0] };
         render(<WiredActionCinematicZoomView />);
 
-        expect(number('wired-cinematic-zoom').value).toBe('1.5');
+        expect(number('wired-cinematic-zoom').value).toBe(numberInputText(1.5));
         type('wired-cinematic-zoom', '4.25');
         save();
 

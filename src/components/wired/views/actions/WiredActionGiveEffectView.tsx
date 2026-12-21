@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NumberInput } from '../../../../common/NumberInput';
@@ -20,7 +20,7 @@ const clamp = (value: number, min: number, max: number) => (Number.isFinite(valu
  * a new box) and a two-way type. Ints `[effect id, priority, type]`; the user source is the slot.
  * A box saved before the official layout kept its effect id as text.
  */
-export const WiredActionGiveEffectView: FC<{}> = () => {
+export const WiredActionGiveEffectView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

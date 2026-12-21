@@ -1,5 +1,5 @@
-import { IWiredVariableHolder } from '@octane/renderer';
-import { ReactNode } from 'react';
+import type { IWiredVariableHolder } from '@octane/renderer';
+import type { ReactNode } from 'react';
 import { localizeWithFallback } from '../../api';
 import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { Button, DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
@@ -7,10 +7,10 @@ import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Select } from '../../common/Select';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
-import { WiredPageRequests } from '../../hooks/wired-tools/useWiredPageRequests';
+import type { WiredPageRequests } from '../../hooks/wired-tools/useWiredPageRequests';
 import { HandheldWiredButton, HandheldWiredCard, HandheldWiredField, HandheldWiredPage, HandheldWiredPair } from './handheld/HandheldWiredParts';
-import { VariablesElementType } from './WiredCreatorTools.types';
-import { WiredPagedTable, WiredTableCell, WiredTableColumn } from './WiredPagedTable';
+import type { VariablesElementType } from './WiredCreatorTools.types';
+import { WiredPagedTable, type WiredTableCell, type WiredTableColumn } from './WiredPagedTable';
 
 /** The server's holder kinds (`entityType`). */
 export const HOLDER_TYPE_ROOM = 0;

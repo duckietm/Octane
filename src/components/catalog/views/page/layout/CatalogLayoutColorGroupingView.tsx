@@ -1,7 +1,7 @@
 import { ColorConverter } from '@octane/renderer';
-import { FC, useMemo, useState } from 'react';
+import { type FC, useMemo, useState } from 'react';
 import { FaFillDrip } from 'react-icons/fa';
-import { CatalogType, IPurchasableOffer, SanitizeHotelHtml } from '../../../../../api';
+import { CatalogType, type IPurchasableOffer, SanitizeHotelHtml } from '../../../../../api';
 import { AutoGrid, BaseButton, Button, Column, LayoutGridItem, Text } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useCatalogData, useCatalogUiState, useInventoryFurni } from '../../../../../hooks';
@@ -13,7 +13,7 @@ import { CatalogPurchaseWidgetView } from '../widgets/CatalogPurchaseWidgetView'
 import { CatalogSpinnerWidgetView } from '../widgets/CatalogSpinnerWidgetView';
 import { CatalogTotalPriceWidget } from '../widgets/CatalogTotalPriceWidget';
 import { CatalogViewProductWidgetView } from '../widgets/CatalogViewProductWidgetView';
-import { CatalogLayoutProps } from './CatalogLayout.types';
+import type { CatalogLayoutProps } from './CatalogLayout.types';
 import { CatalogLayoutBuildersBlocksView } from './CatalogLayoutBuildersBlocksView';
 
 export interface CatalogLayoutColorGroupViewProps extends CatalogLayoutProps {}
@@ -26,6 +26,29 @@ export const CatalogLayoutColorGroupingView: FC<CatalogLayoutColorGroupViewProps
     return <CatalogLayoutColorGroupingGridView {...props} />;
 };
 
+const sortyByFurnitureClassName = (a: IPurchasableOffer, b: IPurchasableOffer) => {
+    if (a.product.furnitureData.className > b.product.furnitureData.className) {
+        return 1;
+    }
+    if (a == b) {
+        return 0;
+    }
+    return -1;
+};
+
+const sortByColorIndex = (a: IPurchasableOffer, b: IPurchasableOffer) => {
+    if (!a.product.furnitureData.colorIndex || !b.product.furnitureData.colorIndex) {
+        return 1;
+    }
+    if (a.product.furnitureData.colorIndex > b.product.furnitureData.colorIndex) {
+        return 1;
+    }
+    if (a == b) {
+        return 0;
+    }
+    return -1;
+};
+
 const CatalogLayoutColorGroupingGridView: FC<CatalogLayoutColorGroupViewProps> = (props) => {
     const { page = null } = props;
     const [colorableItems, setColorableItems] = useState<Map<string, number[]>>(new Map<string, number[]>());
@@ -33,29 +56,6 @@ const CatalogLayoutColorGroupingGridView: FC<CatalogLayoutColorGroupViewProps> =
     const { setCurrentOffer = null } = useCatalogUiState();
     const { isVisible: inventoryVisible = false } = useInventoryFurni('isVisible');
     const [colorsShowing, setColorsShowing] = useState<boolean>(false);
-
-    const sortByColorIndex = (a: IPurchasableOffer, b: IPurchasableOffer) => {
-        if (!a.product.furnitureData.colorIndex || !b.product.furnitureData.colorIndex) {
-            return 1;
-        }
-        if (a.product.furnitureData.colorIndex > b.product.furnitureData.colorIndex) {
-            return 1;
-        }
-        if (a == b) {
-            return 0;
-        }
-        return -1;
-    };
-
-    const sortyByFurnitureClassName = (a: IPurchasableOffer, b: IPurchasableOffer) => {
-        if (a.product.furnitureData.className > b.product.furnitureData.className) {
-            return 1;
-        }
-        if (a == b) {
-            return 0;
-        }
-        return -1;
-    };
 
     const selectOffer = (offer: IPurchasableOffer) => {
         offer.activate();
@@ -95,7 +95,7 @@ const CatalogLayoutColorGroupingGridView: FC<CatalogLayoutColorGroupViewProps> =
                 let selectedColor = 0xffffff;
 
                 if (furniData.colors) {
-                    for (let color of furniData.colors) {
+                    for (const color of furniData.colors) {
                         if (color !== 0xffffff) {
                             // skip the white colors
                             selectedColor = color;

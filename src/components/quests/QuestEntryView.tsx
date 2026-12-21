@@ -1,5 +1,5 @@
-import { QuestMessageData } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import type { QuestMessageData } from '@octane/renderer';
+import { type FC, useEffect, useState } from 'react';
 import {
     formatFriendlySeconds,
     formatQuestWaitTime,

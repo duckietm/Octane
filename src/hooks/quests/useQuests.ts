@@ -8,7 +8,7 @@ import {
     QuestCancelledMessageEvent,
     QuestCompletedMessageEvent,
     QuestDailyMessageEvent,
-    QuestMessageData,
+    type QuestMessageData,
     QuestMessageEvent,
     QuestsMessageEvent,
     RejectQuestMessageComposer,

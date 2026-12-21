@@ -1,5 +1,5 @@
-import { FC, useMemo } from 'react';
-import { Flex, FlexProps } from '../..';
+import { type FC, useMemo } from 'react';
+import { Flex, type FlexProps } from '../..';
 
 export const OctaneCardTabsView: FC<FlexProps> = (props) => {
     const { justifyContent = 'center', gap = 1, classNames = [], children = null, ...rest } = props;

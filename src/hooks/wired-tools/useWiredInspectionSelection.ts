@@ -5,7 +5,7 @@ import {
     FurnitureWallUpdateEvent,
     GetRoomEngine,
     GetSessionDataManager,
-    IRoomSession,
+    type IRoomSession,
     RoomControllerLevel,
     RoomObjectCategory,
     RoomObjectType,
@@ -31,6 +31,11 @@ import { useWiredCreatorToolsUiStore } from '../../components/wired-tools/wiredC
 import { useMessageEvent } from '../events';
 import { useObjectSelectedEvent } from '../rooms/engine/useObjectSelectedEvent';
 
+// The store builds its setters once and never replaces them: taking them here keeps them out of every render
+// and out of every dependency list.
+const { setSelectedFurni, setSelectedFurniLiveState, setSelectedUser, setSelectedUserLiveState, setSelectedUserActionVersion } =
+    useWiredCreatorToolsUiStore.getState();
+
 export interface WiredInspectionSelectionOptions {
     roomSession: IRoomSession | null;
     isVisible: boolean;
@@ -47,13 +52,8 @@ export interface WiredInspectionSelectionOptions {
  */
 export const useWiredInspectionSelection = ({ roomSession, isVisible, activeTab, inspectionType, keepSelected }: WiredInspectionSelectionOptions) => {
     const selectedFurni = useWiredCreatorToolsUiStore((s) => s.selectedFurni);
-    const setSelectedFurni = useWiredCreatorToolsUiStore((s) => s.setSelectedFurni);
-    const setSelectedFurniLiveState = useWiredCreatorToolsUiStore((s) => s.setSelectedFurniLiveState);
     const selectedUser = useWiredCreatorToolsUiStore((s) => s.selectedUser);
-    const setSelectedUser = useWiredCreatorToolsUiStore((s) => s.setSelectedUser);
-    const setSelectedUserLiveState = useWiredCreatorToolsUiStore((s) => s.setSelectedUserLiveState);
     const selectedUserActionVersion = useWiredCreatorToolsUiStore((s) => s.selectedUserActionVersion);
-    const setSelectedUserActionVersion = useWiredCreatorToolsUiStore((s) => s.setSelectedUserActionVersion);
     const [selectedFurniRuntimeState, setSelectedFurniRuntimeState] = useState<{
         itemId: number;
         key: string;

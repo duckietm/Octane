@@ -1,4 +1,4 @@
-import { GetTicker, OctaneTicker } from '@octane/renderer';
+import { GetTicker, type OctaneTicker } from '@octane/renderer';
 import { GetConfigurationValue } from '../GetConfigurationValue';
 
 // Milliseconds between frames of the room's animation clock (system.fps.animation, 24 Hz).

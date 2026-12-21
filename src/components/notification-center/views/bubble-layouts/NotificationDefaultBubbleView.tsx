@@ -1,6 +1,6 @@
-import { FC } from 'react';
-import { NotificationBubbleItem, OpenUrl, SanitizeHtml } from '../../../../api';
-import { LayoutNotificationBubbleViewProps } from '../../../../common';
+import type { FC } from 'react';
+import { type NotificationBubbleItem, OpenUrl, SanitizeHtml } from '../../../../api';
+import type { LayoutNotificationBubbleViewProps } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { getBubbleIcon, getBubbleLink } from './bubbleDefaults';
 import { NotificationItemLayoutView } from './NotificationItemLayoutView';

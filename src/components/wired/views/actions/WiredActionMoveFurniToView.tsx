@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -28,7 +28,7 @@ const directionOptions: { value: number; icon: string }[] = [
     }
 ];
 
-export const WiredActionMoveFurniToView: FC<{}> = (props) => {
+export const WiredActionMoveFurniToView: FC = () => {
     const [spacing, setSpacing] = useState(1);
     const [movement, setMovement] = useState(0);
     const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');

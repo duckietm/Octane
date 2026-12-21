@@ -5,9 +5,9 @@ import {
     RoomEngineObjectEvent,
     RoomObjectCategory,
     RoomObjectVariable,
-    Triggerable
+    type Triggerable
 } from '@octane/renderer';
-import { FC, ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
+import { type FC, type ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import { GetRoomSession, LocalizeText } from '../../../api';
 import { Button, Text } from '../../../common';

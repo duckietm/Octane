@@ -540,7 +540,7 @@ See `docs/ARCHITECTURE.md` "Recently fixed" for fix shapes.
   (`VariableFxVisualizer` / `VariableFxRendererRegistry`, `renderers/*`, AIR's `variablefx_*` PNGs in
   `Octane-Renderer/packages/assets/src/assets/variablefx/images`, loaded as `local://variablefx`), wrapped per value by
   `src/api/wired/WiredVariableFxVisualizer.ts`. Colour / width ids are AIR's (`WIRED_FX_COLOR`, `WIRED_FX_WIDTH`,
-  per-style options in `wiredVariableFxAppearance`). `src/css/room/WiredVariableFx.css` only holds the editor rule. Only `custom:<id>`
+  per-style options in `wiredVariableFxAppearance`). The editor is laid out as AIR's (style beside its title, a framed live preview drawn by the same painter through `WiredVariableFxPreview.tsx` with AIR's zoom and randomize from `src/api/wired/WiredVariableFxPreview.ts`, a "Configurations:" box of named rows, collapsed visibility / advanced range / stack order sections) and puts the user / furni switch in the header through `WiredBaseView`'s `headerOption`; `src/css/room/WiredVariableFx.css` holds only the editor, under `octane-wired-fx-editor*` (`ui-css-ownership.test.ts`). Only `custom:<id>`
   variable tokens are offered for overrides/audience, since that is what the server resolves.
 - Wired setup quick menu (`src/components/wired/views/WiredBaseView.tsx`, the ≡ button): copy / paste /
   paste-into / clear picks / reset / save-without-closing, backed by `useWired` (`clipboardEntry`,
@@ -657,8 +657,28 @@ See `docs/ARCHITECTURE.md` "Recently fixed" for fix shapes.
   `slot`, over the clock. Phones have no picker and follow the clock.
   Living details (`hotelview.daynight.effects.enabled`, default on; `src/api/hotel-view/DayNightAmbience.ts` says what each half
   hour has): stars as box-shadows of three twinkling dots, a shooting star, moon, sun with turning rays (rises and sinks at the
-  left), fireflies over the tints, a ghost that drifts past now and then in the night (pixels in `DayNightGhost.ts`, one inline SVG, no asset file); all plain elements inside the half hour's `.octane-daynight-stack`. When the half hour changes
+  left), fireflies over the tints, a ghost that drifts past now and then in the night (a random one of the 16 in the sprite sheet
+  `src/assets/images/hotelview/daynight_ghosts.png`, 64 x 64 cells cut out with `object-position`, a different one each pass through
+  the flight's `animationiteration`; `DayNightGhost.ts` holds the cells and the pick, and mirrors number 9, the only one drawn looking right); all plain elements inside the half hour's `.octane-daynight-stack`. When the half hour changes
   to another look, the old stack stays on top and fades out (`useLeavingSlot`). Reduced motion turns the movement off.
+- Hotel view Christmas decoration (scene editor switch "Christmas decoration", `christmasEnabled` on the scene: a trailing
+  boolean of the landing and save-scene packets, column `hotelview_landing_settings.christmas_enabled`, default off):
+  `hotel-view/HotelViewChristmasView.tsx` (mounted in `.octane-hotel-view` and as `HandheldHotelView`'s `overlay`, follows the open
+  editor) starts `src/api/hotel-view/HotelChristmasScene.ts`, a see-through PixiJS canvas loaded on demand, all pixel art in the
+  hotel's style (`CHRISTMAS_PIXEL` = 2 CSS px, outlines, nearest textures, whole-number resolution, `roundPixels`): falling snow in
+  three depths, a string of blinking lights with icicles, a snow bank of round mounds on the scene's ground (lit from the upper
+  left, shaded by slope, twinkling glints), Santa's sleigh every 45 s (the hotel's own side-view pictures in
+  `src/assets/images/hotelview/christmas/santa_sleigh_{left,right}.png`, loaded as plain browser images (not Pixi's `Assets`, whose worker
+  loader can be blocked; a failure is logged), nearest, at the art's
+  pixel size; the reindeer were moved ahead of the sleigh, up to its runner level, on reins and the sleigh's hidden runner filled in;
+  each file is a sheet of 6 running frames, legs swinging and bodies bobbing, played at 10 a second) with a soft light behind it and a gold glitter trail of pixels and sparkles from its runners, wind gusts every 32 s,
+  two waving curtains of northern lights (additive columns, `christmasAuroraColumn`) and, standing in the bank at the
+  sleigh's pixel size, a shaded five-tier tree with snow, a garland, blinking lights, a glowing star and presents (right).
+  Pixel maps and maths are in `ChristmasScene.ts`. The view also renders an SVG filter (`HOTEL_VIEW_SNOW_CAP_FILTER_ID`) that
+  `HotelViewChristmas.css` puts on the side and drape art through `:has(> .hotelview-christmas)`: snow caps on every top surface,
+  found from the picture's own alpha (no pixel reads, so cross-origin art works). Reduced motion keeps it still; without WebGL
+  (and in jsdom) the canvas stays empty and only the caps show. Never on the day and night hotel's layers: their cut edges
+  come out as long white lines.
 - Phone hotel view (`src/css/handheld/HandheldHotelView.css`): `HotelView` hands the scene, the slot content
   (`renderSlotContent`) and its editor forms to `hotel-view/HandheldHotelView.tsx`: the art as a picture across the top with the
   slots as glass cards scrolling over it (on its side scene left, cards right), a green home-room button, staff pencils opening

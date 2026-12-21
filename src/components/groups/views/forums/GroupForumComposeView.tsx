@@ -1,12 +1,12 @@
 import {
     ConnectionErrorEvent,
-    ExtendedForumData,
-    GuildForumThread,
+    type ExtendedForumData,
+    type GuildForumThread,
     PostMessageMessageComposer,
     PostMessageMessageEvent,
     PostThreadMessageEvent
 } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 import { CreateLinkEvent, FriendlyTime, LocalizeText, SendMessageComposer } from '../../../../api';
 import { LayoutBadgeImageView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';

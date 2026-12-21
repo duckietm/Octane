@@ -1,5 +1,5 @@
 import { WiredGenerateWebApiKeyComposer, WiredWebApiKeyResultEvent } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 import {
     buildWebApiBoxParams,
     CopyToClipboard,
@@ -33,7 +33,7 @@ const localizeText = (key: string, fallback: string): string =>
  * The keys are minted by the server (2819 / 59) and only shown here. Save sends back the keys the
  * box already holds, or an empty one to clear it; the server ignores anything else.
  */
-export const WiredExtraVariableWebApiView: FC<{}> = () => {
+export const WiredExtraVariableWebApiView: FC = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const { showSingleBubble = null, showConfirm = null } = useNotificationActions();
     const openExplorer = useVariablesExplorerStore((s) => s.open);

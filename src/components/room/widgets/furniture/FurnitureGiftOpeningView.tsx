@@ -1,5 +1,5 @@
 import { CreateLinkEvent, GetRoomEngine, RoomObjectCategory, RoomObjectOperationType } from '@octane/renderer';
-import { FC } from 'react';
+import type { FC } from 'react';
 import { attemptItemPlacement, CatalogPageName, LocalizeText, localizeWithFallback, ProductTypeEnum } from '../../../../api';
 import { isAccountRewardPresent } from '../../../../api/inventory/PresentCurrency';
 import {
@@ -20,7 +20,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldGiftOpeningView } from './handheld/HandheldGiftOpeningView';
 
-export const FurnitureGiftOpeningView: FC<{}> = (props) => {
+export const FurnitureGiftOpeningView: FC = () => {
     const {
         objectId = -1,
         classId = -1,

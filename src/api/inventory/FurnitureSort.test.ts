@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { compareInventoryFurniGroups, InventoryFurniSortSubject, isInventoryFurniSort, sortFurnitureGroupItems } from './FurnitureSort';
-import { GroupItem } from './GroupItem';
+import { compareInventoryFurniGroups, type InventoryFurniSortSubject, isInventoryFurniSort, sortFurnitureGroupItems } from './FurnitureSort';
+import type { GroupItem } from './GroupItem';
 
 const subject = (name: string, sequence: number, itemCount: number, hasUnseenItems = false): InventoryFurniSortSubject => ({
     name,

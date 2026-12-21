@@ -9,7 +9,7 @@ import {
     ToggleStaffPickMessageComposer,
     UpdateHomeRoomMessageComposer
 } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { DispatchUiEvent, GetGroupInformation, isHousekeepingEnabled, LocalizeText, localizeWithFallback, ReportType, SendMessageComposer } from '../../../api';
 import weblinkIcon from '../../../assets/images/navigator/air/icon-weblink.png';
 import removeRightsIcon from '../../../assets/images/navigator/air/remove-rights.png';
@@ -24,6 +24,7 @@ import {
     UserProfileIconView
 } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
+import { prefetchOnIntent } from '../../../common/lazyPanel';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../common/Tooltip';
 import { RoomWidgetThumbnailEvent } from '../../../events';
@@ -39,6 +40,7 @@ import {
 } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { classNames } from '../../../layout';
+import { prefetchFloorplanEditor } from '../../floorplan-editor/floorplanEditorPanelLoader';
 import { HandheldRoomInfoView } from './HandheldRoomInfoView';
 
 export interface NavigatorRoomInfoViewProps {
@@ -318,6 +320,7 @@ export const NavigatorRoomInfoView: FC<NavigatorRoomInfoViewProps> = (props) => 
                                 type="button"
                                 className="octane-room-info__action habbo-btn-primary"
                                 onClick={() => processAction('open_floorplan_editor')}
+                                {...prefetchOnIntent(prefetchFloorplanEditor)}
                             >
                                 {LocalizeText('open.floor.plan.editor')}
                             </BaseButton>

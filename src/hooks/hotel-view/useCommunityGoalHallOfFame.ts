@@ -1,5 +1,5 @@
 import {
-    CommunityGoalHallOfFameData,
+    type CommunityGoalHallOfFameData,
     CommunityGoalHallOfFameMessageEvent,
     CurrentTimingCodeMessageEvent,
     GetCommunityGoalHallOfFameMessageComposer,

@@ -1,4 +1,4 @@
-import { ICatalogNode } from './ICatalogNode';
+import type { ICatalogNode } from './ICatalogNode';
 
 /** The sub-pages a heading shows: the visible children of its node, in the catalogue's order. */
 export const catalogCategoryChildren = (node: ICatalogNode | null | undefined): ICatalogNode[] =>

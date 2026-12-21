@@ -1,4 +1,4 @@
-import { RoomDataParser } from '@octane/renderer';
+import type { RoomDataParser } from '@octane/renderer';
 import { createOctaneStore } from '../../state/createOctaneStore';
 
 export type NavigatorRoomInfoAnchorKind = 'info' | 'row' | 'tile';

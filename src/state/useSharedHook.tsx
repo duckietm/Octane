@@ -1,9 +1,9 @@
 import { OctaneLogger } from '@octane/renderer';
-import { ReactNode, Suspense, useLayoutEffect, useSyncExternalStore } from 'react';
+import { type ReactNode, Suspense, useLayoutEffect, useSyncExternalStore } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { useStore } from 'zustand';
 import { useShallow } from 'zustand/react/shallow';
-import { createStore, StoreApi } from 'zustand/vanilla';
+import { createStore, type StoreApi } from 'zustand/vanilla';
 
 type SourceHook<T> = () => T;
 
@@ -26,7 +26,7 @@ let notificationQueued = false;
 const emitRegistryChange = () => {
     notificationQueued = false;
     registryVersion++;
-    registryListeners.forEach((listener) => listener());
+    for (const listener of registryListeners) listener();
 };
 
 const queueRegistryChange = () => {
@@ -72,6 +72,7 @@ const createSharedHookResource = <T,>(useSourceHook: SourceHook<T>): SharedHookR
         store
     };
 
+    // biome-ignore lint/correctness/noComponentHookFactories: one host per source hook, built once and kept in `resources`.
     const SharedHookHost = () => {
         const snapshot = useSourceHook();
 
@@ -152,6 +153,7 @@ export interface SharedFieldsHook<T extends object> {
  * `useFoo('a', 'b')` returns only those fields and re-renders only when one of them changes.
  */
 export const createSharedFieldsHook = <T extends object>(useSourceHook: SourceHook<T>): SharedFieldsHook<T> => {
+    // biome-ignore lint/correctness/noComponentHookFactories: the factory runs once at module scope and its result is the hook.
     function useSharedFields<K extends keyof T>(...keys: K[]): T | Pick<T, K> {
         return useSharedHookFields(useSourceHook, keys);
     }
@@ -168,6 +170,7 @@ export const SharedHookRegistry = ({ children, fallback = null }: { children: Re
                 const Host = resource.Host;
 
                 return (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: the set only grows, so a host keeps its position for the whole session.
                     <Suspense fallback={null} key={index}>
                         <ErrorBoundary
                             FallbackComponent={HostFallback}

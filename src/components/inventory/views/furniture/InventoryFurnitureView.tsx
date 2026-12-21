@@ -1,13 +1,13 @@
 import { InfiniteGrid } from '@layout/InfiniteGrid';
-import { GetRoomEngine, GetSessionDataManager, IRoomSession, RoomEngineUseProductEvent, RoomPreviewer, Vector3d } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
+import { GetRoomEngine, GetSessionDataManager, type IRoomSession, RoomEngineUseProductEvent, type RoomPreviewer, Vector3d } from '@octane/renderer';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { FaTrashAlt } from 'react-icons/fa';
 import {
     attemptItemPlacement,
     DispatchMainEvent,
     DispatchUiEvent,
     FurniCategory,
-    GroupItem,
+    type GroupItem,
     getGroupItemKey,
     inventoryPageOfSelection,
     isCollectiblesMarketplaceEnabled,
@@ -25,7 +25,7 @@ import { useInventoryFurni, useInventoryUnseenTracker, useMarketplaceConfigurati
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { isInventoryPetProduct } from '../../../../hooks/rooms/widgets/avatarInfo.products';
 import { OctaneButton } from '../../../../layout';
-import { HandheldInventoryAction, HandheldInventorySelectionView } from '../HandheldInventorySelectionView';
+import { type HandheldInventoryAction, HandheldInventorySelectionView } from '../HandheldInventorySelectionView';
 import { InventoryCategoryEmptyView } from '../InventoryCategoryEmptyView';
 import { InventoryCategoryLoadingView } from '../InventoryCategoryLoadingView';
 import { InventoryFurnitureItemView } from './InventoryFurnitureItemView';
@@ -81,6 +81,7 @@ export const InventoryFurnitureView: FC<{
     const [page, setPage] = useState(0);
     const pageCount = Math.floor(filteredGroupItems.length / 200) + 1;
     const currentPage = Math.min(page, pageCount - 1);
+    const pageNumbers = Array.from({ length: pageCount }, (_, index) => index);
 
     // The grid shows the page of the selected item: a search or another tab selects the first shown (page 1), while
     // an inventory change (a furni placed, one bought) keeps the page the player was on.
@@ -146,7 +147,7 @@ export const InventoryFurnitureView: FC<{
     }, [roomPreviewer, selectedItem]);
 
     useEffect(() => {
-        if (!selectedItem || !selectedItem.hasUnseenItems) return;
+        if (!selectedItem?.hasUnseenItems) return;
         resetItems(
             UnseenItemCategory.FURNI,
             selectedItem.items.map((item) => item.id)
@@ -165,13 +166,13 @@ export const InventoryFurnitureView: FC<{
         return () => setIsVisible(false);
     }, []);
 
-    if (!tabItems || !tabItems.length) {
+    if (!tabItems?.length) {
         if (!isLoaded) return <InventoryCategoryLoadingView />;
 
         return <InventoryCategoryEmptyView desc={LocalizeText('inventory.empty.desc')} title={LocalizeText('inventory.empty.title')} />;
     }
 
-    const useSelectedProduct = () => {
+    const applySelectedProduct = () => {
         const item = selectedItem?.getLastItem();
 
         if (!item || !roomSession) return;
@@ -186,12 +187,12 @@ export const InventoryFurnitureView: FC<{
         const actions: HandheldInventoryAction[] = [];
 
         if (selectedItem) {
-            if (!!roomSession?.isPrivateRoom && isInventoryPetProduct(selectedItem.category)) {
+            if (roomSession?.isPrivateRoom && isInventoryPetProduct(selectedItem.category)) {
                 actions.push({
                     key: 'use',
                     label: LocalizeText('inventory.furni.use'),
                     disabled: !selectedItem.getUnlockedCount() || playTestRestricted,
-                    onClick: useSelectedProduct
+                    onClick: applySelectedProduct
                 });
             }
 
@@ -220,9 +221,9 @@ export const InventoryFurnitureView: FC<{
                         />
                         {pageCount > 1 && (
                             <div className="octane-handheld-inv__pages">
-                                {Array.from({ length: pageCount }, (_, index) => (
-                                    <BaseButton key={index} aria-current={index === currentPage ? 'page' : undefined} onClick={() => setPage(index)}>
-                                        {index + 1}
+                                {pageNumbers.map((page) => (
+                                    <BaseButton key={page} aria-current={page === currentPage ? 'page' : undefined} onClick={() => setPage(page)}>
+                                        {page + 1}
                                     </BaseButton>
                                 ))}
                             </div>
@@ -299,9 +300,9 @@ export const InventoryFurnitureView: FC<{
                     />
                     {pageCount > 1 && (
                         <div className="octane-inventory-pages">
-                            {Array.from({ length: pageCount }, (_, index) => (
-                                <BaseButton key={index} type="button" aria-current={index === currentPage ? 'page' : undefined} onClick={() => setPage(index)}>
-                                    {index + 1}
+                            {pageNumbers.map((page) => (
+                                <BaseButton key={page} type="button" aria-current={page === currentPage ? 'page' : undefined} onClick={() => setPage(page)}>
+                                    {page + 1}
                                 </BaseButton>
                             ))}
                         </div>
@@ -312,6 +313,9 @@ export const InventoryFurnitureView: FC<{
                         className="octane-inventory-furni-preview-stage"
                         onPointerDown={(event) => {
                             if (isHandheld || event.button !== 0 || !roomSession || !selectedItem) return;
+                            // AIR tradeable_info_region / recyclable_info_region: they only carry a tooltip, so a press on them
+                            // does not pick the furni up as a press on the preview does.
+                            if ((event.target as HTMLElement).closest('.octane-inventory-furni-status')) return;
                             if ([FurniCategory.FLOOR, FurniCategory.WALL_PAPER, FurniCategory.LANDSCAPE].includes(selectedItem.category)) return;
                             attemptItemPlacement(selectedItem);
                         }}
@@ -324,13 +328,7 @@ export const InventoryFurnitureView: FC<{
                             }}
                         />
                         {selectedItem && (
-                            // AIR tradeable_info_region / recyclable_info_region: they only carry a tooltip, and a click on
-                            // them is theirs, so it does not pick the furni up as a click on the preview does.
-                            <div
-                                className="octane-inventory-furni-status"
-                                onClick={(event) => event.stopPropagation()}
-                                onPointerDown={(event) => event.stopPropagation()}
-                            >
+                            <div className="octane-inventory-furni-status">
                                 <div
                                     className={`octane-inventory-furni-status-icon ${tradeableCount > 0 ? 'is-trade' : 'is-no-trade'}`}
                                     title={
@@ -366,7 +364,7 @@ export const InventoryFurnitureView: FC<{
                                 </BaseButton>
                             </Hint>
                         )}
-                        {selectedItem && selectedItem.stuffData.isUnique && (
+                        {selectedItem?.stuffData.isUnique && (
                             <LayoutLimitedEditionCompactPlateView
                                 className="top-2 inset-e-2"
                                 position="absolute"

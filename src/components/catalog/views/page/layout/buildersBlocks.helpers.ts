@@ -1,4 +1,4 @@
-import { IPurchasableOffer } from '../../../../../api';
+import type { IPurchasableOffer } from '../../../../../api';
 
 export interface BuildersBlockFamily {
     className: string;

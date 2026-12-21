@@ -1,11 +1,11 @@
-import { AddLinkEventTracker, GetSessionDataManager, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, useEffect, useState } from 'react';
+import { AddLinkEventTracker, GetSessionDataManager, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
+import { type FC, useEffect, useState } from 'react';
 import { FaDiscord } from 'react-icons/fa';
 import { GetConfigurationValue, LocalizeText, OpenUrl } from '../../api';
 import { LayoutAvatarImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { Checkbox } from '../../common/Checkbox';
-import { DiscordPreferences, useDiscordSettings } from '../../hooks';
+import { type DiscordPreferences, useDiscordSettings } from '../../hooks';
 import '../../css/discord/DiscordSettingsAirText.css';
 import { HANDHELD_PAN_ONLY_SCALE } from '../../api/handheld/handheldWindowFit';
 import { DraggableWindow } from '../../common/draggable-window';

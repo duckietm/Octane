@@ -1,6 +1,6 @@
-import { AddLinkEventTracker, GetSessionDataManager, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { FC, useEffect, useMemo, useRef, useState } from 'react';
-import { ChatEntryType, IChatEntry, LocalizeText, localizeWithFallback } from '../../api';
+import { AddLinkEventTracker, GetSessionDataManager, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
+import { type FC, useEffect, useMemo, useRef, useState } from 'react';
+import { ChatEntryType, type IChatEntry, LocalizeText, localizeWithFallback } from '../../api';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Hint } from '../../common/Tooltip';
@@ -17,7 +17,7 @@ import { HandheldChatHistoryView } from './HandheldChatHistoryView';
 export const canIgnoreFromHistory = (entry: Pick<IChatEntry, 'type' | 'webId'>, ownUserId: number, ignoredUserIds: ReadonlyArray<number>): boolean =>
     entry.type === ChatEntryType.TYPE_CHAT && entry.webId > 0 && entry.webId !== ownUserId && !ignoredUserIds.includes(entry.webId);
 
-export const ChatHistoryView: FC<{}> = (props) => {
+export const ChatHistoryView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const { chatHistory = [] } = useChatHistory('chatHistory');
     const ignoredUserIds = useIgnoredUsersSnapshot();

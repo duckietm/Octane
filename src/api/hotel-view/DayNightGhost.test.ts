@@ -1,40 +1,33 @@
 import { describe, expect, it } from 'vitest';
-import { DAY_NIGHT_GHOST_COLORS, DAY_NIGHT_GHOST_IMAGE, DAY_NIGHT_GHOST_PIXELS, DAY_NIGHT_GHOST_SIZE, getDayNightGhostSvg } from './DayNightGhost';
+import { DAY_NIGHT_GHOST_CELL, DAY_NIGHT_GHOST_COUNT, getDayNightGhostCell, pickDayNightGhost } from './DayNightGhost';
 
-describe('the ghost of the day and night hotel', () => {
-    it('is a rectangle of known colours', () => {
-        for (const row of DAY_NIGHT_GHOST_PIXELS) {
-            expect(row).toHaveLength(DAY_NIGHT_GHOST_SIZE.width);
+describe('the ghosts of the day and night hotel', () => {
+    it('finds each ghost in its cell of the sheet, numbered left to right, top to bottom', () => {
+        expect(getDayNightGhostCell(0)).toEqual({ x: 0, y: 0, mirrored: false });
+        expect(getDayNightGhostCell(3)).toEqual({ x: 3 * DAY_NIGHT_GHOST_CELL, y: 0, mirrored: false });
+        expect(getDayNightGhostCell(5)).toEqual({ x: DAY_NIGHT_GHOST_CELL, y: DAY_NIGHT_GHOST_CELL, mirrored: false });
+        expect(getDayNightGhostCell(15)).toEqual({ x: 3 * DAY_NIGHT_GHOST_CELL, y: 3 * DAY_NIGHT_GHOST_CELL, mirrored: false });
+        expect(getDayNightGhostCell(16)).toEqual(getDayNightGhostCell(0));
+    });
 
-            for (const pixel of row) expect(pixel === '.' || pixel in DAY_NIGHT_GHOST_COLORS).toBe(true);
+    it('mirrors only ghost number 9, the one that looks right', () => {
+        const mirrored = Array.from({ length: DAY_NIGHT_GHOST_COUNT }, (_, index) => index).filter((index) => getDayNightGhostCell(index).mirrored);
+
+        expect(mirrored).toEqual([8]);
+        expect(getDayNightGhostCell(8)).toEqual({ x: 0, y: 2 * DAY_NIGHT_GHOST_CELL, mirrored: true });
+    });
+
+    it('picks every ghost now and then, and never the same one twice in a row', () => {
+        const first = new Set(Array.from({ length: 100 }, (_, step) => pickDayNightGhost(() => step / 100)));
+
+        expect(first.size).toBe(DAY_NIGHT_GHOST_COUNT);
+        expect(pickDayNightGhost(() => 0.9999)).toBe(DAY_NIGHT_GHOST_COUNT - 1);
+
+        for (let previous = 0; previous < DAY_NIGHT_GHOST_COUNT; previous++) {
+            const next = new Set(Array.from({ length: 100 }, (_, step) => pickDayNightGhost(() => step / 100, previous)));
+
+            expect(next.has(previous)).toBe(false);
+            expect(next.size).toBe(DAY_NIGHT_GHOST_COUNT - 1);
         }
-    });
-
-    it('has a closed outline: no body pixel touches the edge of the picture or an empty pixel', () => {
-        const at = (x: number, y: number) => DAY_NIGHT_GHOST_PIXELS[y]?.[x] ?? '.';
-
-        DAY_NIGHT_GHOST_PIXELS.forEach((row, y) =>
-            [...row].forEach((pixel, x) => {
-                if (pixel === '.' || pixel === 'o') return;
-
-                for (const [dx, dy] of [
-                    [1, 0],
-                    [-1, 0],
-                    [0, 1],
-                    [0, -1]
-                ])
-                    expect(at(x + dx, y + dy), `${x},${y}`).not.toBe('.');
-            })
-        );
-    });
-
-    it('becomes one crisp SVG picture that covers every pixel once', () => {
-        const svg = getDayNightGhostSvg();
-        const covered = [...svg.matchAll(/width="(\d+)" height="1"/g)].reduce((sum, match) => sum + Number(match[1]), 0);
-        const drawn = DAY_NIGHT_GHOST_PIXELS.join('').replaceAll('.', '').length;
-
-        expect(svg).toContain('shape-rendering="crispEdges"');
-        expect(covered).toBe(drawn);
-        expect(DAY_NIGHT_GHOST_IMAGE.startsWith('data:image/svg+xml,')).toBe(true);
     });
 });

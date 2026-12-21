@@ -1,4 +1,4 @@
-import { Dispatch, RefObject, SetStateAction, useCallback, useRef, useState } from 'react';
+import { type Dispatch, type RefObject, type SetStateAction, useCallback, useRef, useState } from 'react';
 
 export const useLiveState = <T>(initialValue: T): [T, Dispatch<SetStateAction<T>>, RefObject<T>] => {
     const [value, setValue] = useState<T>(initialValue);

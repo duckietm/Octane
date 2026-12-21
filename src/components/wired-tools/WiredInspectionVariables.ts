@@ -1,9 +1,9 @@
 import {
     AvatarExpressionEnum,
     GetRoomEngine,
-    IFurnitureData,
-    IRoomObject,
-    IRoomSession,
+    type IFurnitureData,
+    type IRoomObject,
+    type IRoomSession,
     RoomControllerLevel,
     RoomObjectCategory,
     RoomObjectType,

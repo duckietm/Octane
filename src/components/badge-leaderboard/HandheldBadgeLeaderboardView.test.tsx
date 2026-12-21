@@ -3,7 +3,7 @@
 import { AddLinkEventTracker } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { BadgeLeaderboardResponse } from '../../api';
+import type { BadgeLeaderboardResponse } from '../../api';
 import { DESKTOP_LAYOUT } from '../../api/handheld/handheldLayout';
 import { useHandheldStore } from '../../state/handheldStore';
 import { BadgeLeaderboardView } from './BadgeLeaderboardView';

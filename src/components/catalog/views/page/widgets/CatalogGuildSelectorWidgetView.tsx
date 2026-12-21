@@ -1,5 +1,5 @@
-import { CatalogGroupsComposer, CreateLinkEvent, GetSessionDataManager, HabboGroupEntryData, StringDataType } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
+import { CatalogGroupsComposer, CreateLinkEvent, GetSessionDataManager, type HabboGroupEntryData, StringDataType } from '@octane/renderer';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../../api';
 import { Button, Flex } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';

@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../../api';
 import { Button, DraggableWindow, LayoutAvatarImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
@@ -32,7 +32,7 @@ const getEngravingCaption = (type: number) => {
     }
 };
 
-export const FurnitureFriendFurniView: FC<{}> = (props) => {
+export const FurnitureFriendFurniView: FC = () => {
     const {
         objectId = -1,
         type = 0,

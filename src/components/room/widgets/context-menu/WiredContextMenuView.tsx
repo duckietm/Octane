@@ -1,5 +1,5 @@
-import { FC } from 'react';
-import { IWiredContextMenuRow } from '../../../../api/wired/WiredContextMenu';
+import type { FC } from 'react';
+import type { IWiredContextMenuRow } from '../../../../api/wired/WiredContextMenu';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { ContextMenuHeaderView } from './ContextMenuHeaderView';
 import { ContextMenuListItemView } from './ContextMenuListItemView';

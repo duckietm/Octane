@@ -1,28 +1,86 @@
-import { ComponentType, FC, lazy, Suspense } from 'react';
-
-type EmojiPickerProps = Record<string, unknown>;
+import { type CSSProperties, type DetailedHTMLProps, type FC, type HTMLAttributes, lazy, Suspense, useCallback, useEffect, useRef } from 'react';
 
 /**
- * emoji-mart's data bundle (`@emoji-mart/data`) is ~430 KB (~82 KB gzip) and was
- * pulled into the initial app bundle by three always-mounted views that import it
- * statically. The picker itself opens rarely, so we load both the data and the
- * `<Picker>` component on demand via a dynamic import — deferring that payload out
- * of first paint. Drop-in for `<Picker data={data} … />` (the `data` prop is
- * injected here; forward every other prop unchanged).
+ * The emoji picker, loaded on demand.
+ *
+ * `emoji-picker-element` keeps its emoji in IndexedDB rather than in memory, so the element
+ * itself is ~12 kB and the set never enters a JS chunk. Its default data source is a jsDelivr
+ * URL; a hotel serves itself, so `data-source` points at `public/emoji/data.json`, built by
+ * `scripts/build-emoji-shortcodes.mjs`. Both that and `locale` are observed attributes, set
+ * here declaratively so they are in place when the element connects — set as properties they
+ * would arrive one tick late and the element would fetch the CDN copy first.
+ *
+ * The element is rendered directly, with no wrapper: it is the node `RoomWidgets.css`,
+ * `HandheldChat.css` and `HandheldPlayerWidgets.css` select to give it the hotel's surface
+ * and to bound its height, and a wrapper would take the height rules out of its containing block.
  */
-const PickerWithData = lazy(async () => {
-    const [dataModule, pickerModule] = await Promise.all([import('@emoji-mart/data'), import('@emoji-mart/react')]);
 
-    const data = (dataModule as { default: unknown }).default;
-    const Picker = (pickerModule as { default: ComponentType<EmojiPickerProps> }).default;
+// The host is a custom element, as in `common/native-text/NativeLabel.tsx`.
+declare module 'react' {
+    namespace JSX {
+        interface IntrinsicElements {
+            'emoji-picker': DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & {
+                'data-source'?: string;
+                locale?: string;
+            };
+        }
+    }
+}
 
-    const Wrapped: ComponentType<EmojiPickerProps> = (props) => <Picker data={data} {...props} />;
+export interface EmojiPickerProps {
+    locale?: string;
+    onEmojiSelect?: (emoji: { native: string }) => void;
+    /** Columns in the grid; the element's own default (8) when omitted. */
+    perLine?: number;
+    theme?: 'dark' | 'light';
+}
 
-    return { default: Wrapped };
+const DATA_SOURCE = `${import.meta.env.BASE_URL}emoji/data.json`;
+
+const PickerHost: FC<EmojiPickerProps> = (props) => {
+    const { locale = 'en', onEmojiSelect = null, perLine = 0, theme = 'dark' } = props;
+    const selectRef = useRef(onEmojiSelect);
+
+    useEffect(() => {
+        selectRef.current = onEmojiSelect;
+    }, [onEmojiSelect]);
+
+    const attachPicker = useCallback((node: HTMLElement | null) => {
+        if (!node) return;
+
+        // `detail.unicode` is the emoji as typed, with the chosen skin tone applied.
+        const onEmojiClick = (event: Event) => {
+            const native = (event as CustomEvent<{ unicode?: string }>).detail?.unicode;
+
+            if (native) selectRef.current?.({ native });
+        };
+
+        node.addEventListener('emoji-click', onEmojiClick);
+
+        return () => node.removeEventListener('emoji-click', onEmojiClick);
+    }, []);
+
+    return (
+        <emoji-picker
+            // `dark` / `light` is how the element is told which palette to use.
+            className={theme === 'light' ? 'light' : 'dark'}
+            data-source={DATA_SOURCE}
+            locale={locale}
+            ref={attachPicker}
+            style={perLine > 0 ? ({ '--num-columns': perLine } as CSSProperties) : undefined}
+        />
+    );
+};
+
+const LazyPickerHost = lazy(async () => {
+    // Registers <emoji-picker>; it has to be defined before the host renders one.
+    await import('emoji-picker-element/picker');
+
+    return { default: PickerHost };
 });
 
 export const LazyEmojiPicker: FC<EmojiPickerProps> = (props) => (
-    <Suspense fallback={<div className="px-2 py-1 text-[11px] text-white/60">…</div>}>
-        <PickerWithData {...props} />
+    <Suspense fallback={null}>
+        <LazyPickerHost {...props} />
     </Suspense>
 );

@@ -15,7 +15,9 @@ describe('AvatarInfoWidgetAvatarView chrome', () => {
         const source = readFileSync(join(process.cwd(), 'src/components/room/widgets/avatar-info/menu/AvatarInfoWidgetAvatarView.tsx'), 'utf8');
         const reset = source.slice(source.indexOf('setControllerLevel(avatarInfo.targetRoomControllerLevel);'));
 
-        expect(reset).toMatch(/^setControllerLevel\(avatarInfo\.targetRoomControllerLevel\);\s*\}, \[avatarInfo\.webID\]\);/);
+        expect(reset).toMatch(
+            /^setControllerLevel\(avatarInfo\.targetRoomControllerLevel\);\s*\}\);\s*useEffect\(\(\) => onUserChange\(\), \[avatarInfo\.webID\]\);/
+        );
         expect(source).not.toContain('}, [avatarInfo]);');
     });
 });

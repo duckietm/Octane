@@ -1,6 +1,6 @@
 import type { IHotelViewHallOfFameUser } from '@octane/renderer';
 import { CreateLinkEvent } from '@octane/renderer';
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 import { localizeWithFallback } from '../../api';
 import { LayoutAvatarImageView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
@@ -46,6 +46,8 @@ export interface HandheldHotelViewProps {
     onCloseEditor: () => void;
     /** A scene drawn by the hotel view itself (the day and night hotel): it stands in for the background and side art. */
     sceneArt?: ReactNode;
+    /** A decoration drawn over the scene's picture (the Christmas snow); it takes no taps. */
+    overlay?: ReactNode;
     /** Buttons the hotel adds to the home screen (the free cursed dragon), shown above the cards. */
     extras?: ReactNode;
 }
@@ -79,6 +81,7 @@ export const HandheldHotelView: FC<HandheldHotelViewProps> = (props) => {
         editorTitle,
         onCloseEditor,
         sceneArt = null,
+        overlay = null,
         extras = null
     } = props;
     const { navigatorData } = useNavigatorData();
@@ -105,6 +108,7 @@ export const HandheldHotelView: FC<HandheldHotelViewProps> = (props) => {
                             <LayoutAvatarImageView classNames={['octane-handheld-hotel__figure']} direction={2} figure={figure} gender={gender} />
                         </div>
                     )}
+                    {overlay}
                 </div>
                 <div className="octane-handheld-hotel__feed" data-testid="handheld-hotel-feed">
                     <div className="octane-handheld-hotel__actions">

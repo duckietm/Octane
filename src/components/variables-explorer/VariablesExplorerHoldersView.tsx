@@ -1,19 +1,19 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import {
     EXPLORER_SORT_OPTIONS,
     explorerErrorMessage,
     localizeWithFallback,
     targetKindLabel,
     targetKindsOf,
-    VariablesWebApiClient,
-    WebApiHolderScope,
-    WebApiTargetKind
+    type VariablesWebApiClient,
+    type WebApiHolderScope,
+    type WebApiTargetKind
 } from '../../api';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useNotificationActions } from '../../hooks/notification';
 import { useVariablesExplorerHolders } from '../../hooks/variables-explorer/useVariablesExplorerHolders';
 import { WiredVariableOwnersPanel } from '../wired-tools/WiredVariableOwnersPanel';
-import { ExplorerHolderTarget, explorerHolderDescription } from './VariablesExplorer.helpers';
+import { type ExplorerHolderTarget, explorerHolderDescription } from './VariablesExplorer.helpers';
 
 export interface VariablesExplorerHoldersViewProps {
     client: VariablesWebApiClient;

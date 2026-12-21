@@ -1,8 +1,8 @@
-import { FC } from 'react';
-import { getCatalogNodeKey, ICatalogNode } from '../../../../api';
+import type { FC } from 'react';
+import { getCatalogNodeKey, type ICatalogNode } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { CatalogNavigationItemView } from './CatalogNavigationItemView';
-import { CatalogNavigationRuntime } from './CatalogNavigationRuntime';
+import type { CatalogNavigationRuntime } from './CatalogNavigationRuntime';
 
 export interface CatalogNavigationSetViewProps {
     node: ICatalogNode;

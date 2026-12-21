@@ -1,7 +1,7 @@
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 import { FaArrowUp, FaRedoAlt, FaUndoAlt } from 'react-icons/fa';
 import { LocalizeText, localizeWithFallback } from '../../../../../api';
-import { BaseButton, NumberInput, NumberInputProps } from '../../../../../common';
+import { BaseButton, NumberInput, type NumberInputProps } from '../../../../../common';
 import { HandheldInfoDrawer } from '../../../../../common/handheld/HandheldInfoDrawer';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { MAX_FURNI_HEIGHT } from './infostandFurni.helpers';

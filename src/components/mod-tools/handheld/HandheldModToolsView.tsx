@@ -1,5 +1,5 @@
-import { HabboSearchResultData } from '@octane/renderer';
-import { FC, ReactNode } from 'react';
+import type { HabboSearchResultData } from '@octane/renderer';
+import type { FC, ReactNode } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { MOD_START_PAGE } from '../../../api/mod-tools/handheldModPages';
 import userIcon from '../../../assets/mod-tools/images/placeholder_avatar_small_head_cropped_png.png';
@@ -13,7 +13,7 @@ import { LayoutAvatarImageView } from '../../../common/layout/LayoutAvatarImageV
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { resolveAvatarFigure } from '../../friends/views/friends-list/resolveAvatarFigure';
 import { resolveAvatarGender } from '../../friends/views/friends-list/resolveAvatarGender';
-import { StartPanelSelectedUser } from '../views/StartPanelView';
+import type { StartPanelSelectedUser } from '../views/StartPanelView';
 import { HandheldModChevron, HandheldModCross, HandheldModHeading, HandheldModNote } from './HandheldModPage';
 
 export interface HandheldModStartProps {

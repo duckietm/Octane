@@ -34,7 +34,9 @@ env:
 jobs:
   # Biome only on the files a pull request changes: the rest of src/ is not formatted yet, and a one-off
   # reformat would conflict with every open branch. A touched file is formatted, import-sorted and linted
-  # as a whole, so the clean part grows with each change. Locally:
+  # as a whole, so the clean part grows with each change. This is the only lint gate: the recommended
+  # preset covers the Rules of Hooks (correctness/useHookAtTopLevel), which ESLint used to gate alone.
+  # Locally:
   #   yarn biome check --write --changed --since=origin/Dev
   biome:
     name: Biome (changed files)
@@ -163,14 +165,6 @@ jobs:
         working-directory: octane
         run: yarn typecheck
 
-      # Hook-order lint gate — ESLint runs only react-hooks/rules-of-hooks
-      # (Biome does the rest). Catches the
-      # "hook below early-return" pattern that produced two production
-      # crashes this session (CatalogPurchaseWidgetView, CatalogItemGridWidgetView).
-      - name: ESLint (hook-order gate)
-        working-directory: octane
-        run: yarn lint:hooks
-
       # Dead code gate: a file nothing imports, an export no file uses, a
       # package.json entry nothing imports, or an import package.json does not
       # list. A deliberate export nothing imports yet carries /** @public */
@@ -179,6 +173,17 @@ jobs:
       - name: Knip
         working-directory: octane
         run: yarn knip
+
+      # Native-control gate: a control written without its src/common wrapper, or a file
+      # restored from an older copy, loses the skin, the keyboard behaviour and the ARIA the
+      # wrappers carry - and nothing else here notices, because a <select> type-checks and
+      # tests fine. Deliberate exceptions live in scripts/native-allow.json with their reason;
+      # an exception that matches nothing fails too, so the list cannot outlive its subject.
+      - name: Native control gate
+        working-directory: octane
+        run: |
+          node --test scripts/native-check.test.mjs
+          yarn check:native
 
       - name: Vitest
         working-directory: octane

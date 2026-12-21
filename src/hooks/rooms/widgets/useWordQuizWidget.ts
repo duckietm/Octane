@@ -1,6 +1,6 @@
-import { AvatarAction, GetRoomEngine, IQuestion, RoomSessionWordQuizEvent } from '@octane/renderer';
+import { AvatarAction, GetRoomEngine, type IQuestion, RoomSessionWordQuizEvent } from '@octane/renderer';
 import { useEffect, useRef, useState } from 'react';
-import { VoteValue } from '../../../api';
+import type { VoteValue } from '../../../api';
 import { useOctaneEvent } from '../../events';
 import { useRoom } from '../useRoom';
 import { usePollActions } from './usePollActions';

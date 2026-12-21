@@ -1,7 +1,7 @@
-import { IObjectData } from '@octane/renderer';
-import { FC, MutableRefObject, useEffect, useState } from 'react';
-import { GetConfigurationValue, IPurchasableOffer, LocalizeText, ProductTypeEnum } from '../../../api';
-import { getCatalogBundlePrice, ICatalogBundleDiscountRuleset } from '../../../api/catalog/CatalogBundleDiscount';
+import type { IObjectData } from '@octane/renderer';
+import { type FC, type MutableRefObject, useEffect, useState } from 'react';
+import { GetConfigurationValue, type IPurchasableOffer, LocalizeText, ProductTypeEnum } from '../../../api';
+import { getCatalogBundlePrice, type ICatalogBundleDiscountRuleset } from '../../../api/catalog/CatalogBundleDiscount';
 import { localizeWithFallback } from '../../../api/utils/localizeWithFallback';
 import {
     LayoutAvatarImageView,

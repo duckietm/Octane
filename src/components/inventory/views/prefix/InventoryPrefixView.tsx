@@ -1,6 +1,6 @@
 import { CreateLinkEvent } from '@octane/renderer';
-import { FC, useEffect, useMemo, useState } from 'react';
-import { getPrefixEffectStyle, getPrefixFontStyle, IPrefixItem, LocalizeText, localizeWithFallback, parsePrefixColors } from '../../../../api';
+import { type FC, useEffect, useMemo, useState } from 'react';
+import { getPrefixEffectStyle, getPrefixFontStyle, type IPrefixItem, LocalizeText, localizeWithFallback, parsePrefixColors } from '../../../../api';
 import { GetNickIconUrl } from '../../../../assets/images/user_custom/nick_icons';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -51,7 +51,7 @@ const PrefixPreview: FC<{ text: string; color: string; icon: string; effect?: st
 const cellClass = (isSelected: boolean, isActive: boolean) =>
     `octane-inventory-identity-cell${isSelected ? ' is-selected' : ''}${isActive ? ' is-active' : ''}`;
 
-export const InventoryPrefixView: FC<{}> = () => {
+export const InventoryPrefixView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [activeTab, setActiveTab] = useState<InventoryIdentityTab>('prefixes');
     const {

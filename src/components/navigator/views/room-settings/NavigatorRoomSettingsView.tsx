@@ -1,11 +1,18 @@
 import { RoomDataParser, RoomSettingsDataEvent, RoomSettingsSavedEvent, RoomSettingsSaveErrorEvent, SaveRoomSettingsComposer } from '@octane/renderer';
-import { FC, useRef, useState } from 'react';
-import { CreateLinkEvent, IRoomData, LocalizeText, RoomSettingsSaveErrorResult, resolveRoomSettingsSaveError, SendMessageComposer } from '../../../../api';
+import { type FC, useRef, useState } from 'react';
+import {
+    CreateLinkEvent,
+    type IRoomData,
+    LocalizeText,
+    type RoomSettingsSaveErrorResult,
+    resolveRoomSettingsSaveError,
+    SendMessageComposer
+} from '../../../../api';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardTabsItemView, OctaneCardTabsView, OctaneCardView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useMessageEvent } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
-import { HandheldRoomSettingsView, RoomSettingsSaveState } from './HandheldRoomSettingsView';
+import { HandheldRoomSettingsView, type RoomSettingsSaveState } from './HandheldRoomSettingsView';
 import { NavigatorRoomSettingsAccessTabView } from './NavigatorRoomSettingsAccessTabView';
 import { NavigatorRoomSettingsBasicTabView } from './NavigatorRoomSettingsBasicTabView';
 import { NavigatorRoomSettingsModTabView } from './NavigatorRoomSettingsModTabView';
@@ -20,7 +27,7 @@ const TABS: string[] = [
     'navigator.roomsettings.tab.5'
 ];
 
-export const NavigatorRoomSettingsView: FC<{}> = (props) => {
+export const NavigatorRoomSettingsView: FC = () => {
     const [roomData, setRoomData] = useState<IRoomData>(null);
     const latestRoomData = useRef<IRoomData>(null);
     latestRoomData.current = roomData;

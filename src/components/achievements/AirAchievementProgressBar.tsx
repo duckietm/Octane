@@ -1,5 +1,5 @@
 import { Progress } from '@base-ui/react/progress';
-import { CSSProperties, FC, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, type FC, useEffect, useRef, useState } from 'react';
 import { AchievementUtilities, LocalizeText } from '../../api';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 

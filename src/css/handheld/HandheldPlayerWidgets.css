@@ -122,7 +122,7 @@
     flex-direction: column;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-resolution.is-stacked .octane-handheld-rx-card__actions {
+:root[data-handheld="landscape"] .octane-handheld-resolution.is-stacked .octane-handheld-rx-card__actions {
     flex-direction: row;
 }
 
@@ -130,7 +130,7 @@
     flex: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-resolution.is-stacked .octane-handheld-rx__button {
+:root[data-handheld="landscape"] .octane-handheld-resolution.is-stacked .octane-handheld-rx__button {
     flex: 1 1 0;
 }
 
@@ -229,7 +229,7 @@
     background: var(--hh-air-panel);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-resolution__grid {
+:root[data-handheld="landscape"] .octane-handheld-resolution__grid {
     max-height: 132px;
 }
 
@@ -367,7 +367,7 @@
     gap: var(--hh-space-2);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-customize__grid {
+:root[data-handheld="landscape"] .octane-handheld-customize__grid {
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
 }
 
@@ -377,7 +377,7 @@
     gap: var(--hh-space-2);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-customize__list {
+:root[data-handheld="landscape"] .octane-handheld-customize__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -584,7 +584,7 @@
     gap: var(--hh-space-2);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-customize__swatches {
+:root[data-handheld="landscape"] .octane-handheld-customize__swatches {
     grid-template-columns: repeat(12, minmax(0, 1fr));
 }
 
@@ -641,7 +641,7 @@
     gap: var(--hh-space-2);
 }
 
-:root[data-handheld='landscape'] .octane-handheld-customize__orders {
+:root[data-handheld="landscape"] .octane-handheld-customize__orders {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -712,7 +712,7 @@
     padding: 0;
 }
 
-:root[data-handheld] .octane-handheld-customize-emoji em-emoji-picker {
+:root[data-handheld] .octane-handheld-customize-emoji emoji-picker {
     width: 100%;
     max-height: 100%;
 }

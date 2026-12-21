@@ -1,5 +1,5 @@
 import { GetRoomEngine, Vector3d } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 import { GetSessionDataManager, getLoopFrame, getOfficialTeamReference, LocalizeText } from '../../../../api';
 import { SNOWWAR_AIR_ASSETS } from '../../../../assets/images/snowstorm/air';
 import { LayoutAvatarImageView } from '../../../../common';

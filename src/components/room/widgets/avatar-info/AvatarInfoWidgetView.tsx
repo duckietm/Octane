@@ -2,7 +2,7 @@ import {
     AddLinkEventTracker,
     GetRoomEngine,
     GetSessionDataManager,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     RemoveLinkEventTracker,
     RoomEngineEvent,
     RoomEngineObjectEvent,
@@ -12,21 +12,21 @@ import {
     RoomSessionDanceEvent,
     WiredContextMenuClickComposer
 } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 import {
     AvatarInfoFurni,
     AvatarInfoPet,
     AvatarInfoRentableBot,
     AvatarInfoUser,
     GetConfigurationValue,
-    IAvatarInfo,
+    type IAvatarInfo,
     RoomWidgetUpdateRentableBotChatEvent,
     RoomWidgetUpdateRentableBotTextSkillEvent,
     RoomWidgetUpdateRoomObjectEvent,
     SendMessageComposer
 } from '../../../../api';
 import { localizeWithFallback } from '../../../../api/utils/localizeWithFallback';
-import { buildWiredContextMenuRows, IWiredContextMenuRow } from '../../../../api/wired/WiredContextMenu';
+import { buildWiredContextMenuRows, type IWiredContextMenuRow } from '../../../../api/wired/WiredContextMenu';
 import { Column, LayoutFurniIconImageView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { HandheldInfoDrawer } from '../../../../common/handheld/HandheldInfoDrawer';
@@ -56,7 +56,7 @@ import { AvatarInfoWidgetOwnPetView } from './menu/AvatarInfoWidgetOwnPetView';
 import { AvatarInfoWidgetPetView } from './menu/AvatarInfoWidgetPetView';
 import { AvatarInfoWidgetRentableBotView } from './menu/AvatarInfoWidgetRentableBotView';
 
-export const AvatarInfoWidgetView: FC<{}> = (props) => {
+export const AvatarInfoWidgetView: FC = () => {
     const BLOCK_MENU_WINDOW_MS = 500;
     const BLOCK_ROTATE_WINDOW_MS = 500;
     const [isGameMode, setGameMode] = useState(false);
@@ -94,7 +94,7 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
 
     useWiredContextMenuEvents();
 
-    const updateAvatarClickControl = (updates: { suppressMenuUntil?: number; suppressRotateUntil?: number }) => {
+    const updateAvatarClickControl = useCallback((updates: { suppressMenuUntil?: number; suppressRotateUntil?: number }) => {
         const globalScope = globalThis as any;
 
         if (!globalScope.__octaneAvatarClickControl) {
@@ -105,7 +105,7 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
         }
 
         Object.assign(globalScope.__octaneAvatarClickControl, updates);
-    };
+    }, []);
 
     useOctaneEvent<RoomEngineEvent>(RoomEngineEvent.NORMAL_MODE, (event) => {
         if (isGameMode) setGameMode(false);
@@ -191,7 +191,7 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
         AddLinkEventTracker(linkTracker);
 
         return () => RemoveLinkEventTracker(linkTracker);
-    }, [roomSession, setActiveNameBubble, setAvatarInfo]);
+    }, [roomSession, setActiveNameBubble, setAvatarInfo, updateAvatarClickControl]);
 
     useEffect(() => {
         if (avatarInfo?.type !== AvatarInfoFurni.FURNI) {

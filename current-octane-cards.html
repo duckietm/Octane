@@ -79,6 +79,14 @@
             max-width: 380px;
         }
 
+        .octane-card-header {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         .octane-card.theme-primary .octane-card-header {
             min-height: 33px;
             max-height: 33px;
@@ -107,21 +115,6 @@
             background-color: rgba(255, 255, 255, 0.3);
         }
 
-        .octane-card.theme-primary-slim .octane-card-header-text {
-            color: #fff;
-            text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
-            font-size: 18px;
-            min-height: 21px;
-        }
-
-        .octane-card-header {
-            position: relative;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
         .octane-card-header-inner {
             position: relative;
             display: flex;
@@ -135,6 +128,13 @@
             color: #fff;
             text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
             font-weight: 700;
+        }
+
+        .octane-card.theme-primary-slim .octane-card-header-text {
+            color: #fff;
+            text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+            font-size: 18px;
+            min-height: 21px;
         }
 
         .ubuntu-close-button {
@@ -373,7 +373,7 @@ export const OctaneCardHeaderView: FC&lt;OctaneCardHeaderViewProps&gt; = props =
                 { isInfoToHabboPages &amp;&amp;
                     &lt;Base className="absolute right-8 octane-card-header-info-habbopages cursor-pointer" position="absolute" onClick={ onClickInfoHabboPages } /&gt;
                 }
-                &lt;div className="absolute flex items-center justify-center cursor-pointer right-2 p-[2px] ubuntu-close-button" onClick={ onCloseClick } onMouseDownCapture={ onMouseDown }&gt;
+                &lt;div className="absolute flex items-center justify-center cursor-pointer right-2 p-0.5 ubuntu-close-button" onClick={ onCloseClick } onMouseDownCapture={ onMouseDown }&gt;
                 &lt;/div&gt;
 
             &lt;/Flex&gt;

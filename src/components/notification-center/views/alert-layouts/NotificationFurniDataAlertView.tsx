@@ -1,7 +1,7 @@
-import { FC, useMemo, useState } from 'react';
+import { type FC, useMemo, useState } from 'react';
 import { FaCheck, FaCopy } from 'react-icons/fa';
-import { LocalizeText, localizeWithFallback, NotificationAlertItem } from '../../../../api';
-import { Button, Column, LayoutNotificationAlertView, LayoutNotificationAlertViewProps } from '../../../../common';
+import { LocalizeText, localizeWithFallback, type NotificationAlertItem } from '../../../../api';
+import { Button, Column, LayoutNotificationAlertView, type LayoutNotificationAlertViewProps } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 

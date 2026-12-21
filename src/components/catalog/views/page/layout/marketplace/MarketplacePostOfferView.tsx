@@ -8,12 +8,12 @@ import {
     MarketplaceCanMakeOfferResult,
     NotEnoughBalanceMessageEvent
 } from '@octane/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useEffectEvent, useRef, useState } from 'react';
 import {
     checkMarketplaceOfferPrice,
     collectiblesMarketplaceText,
     FurniCategory,
-    FurnitureItem,
+    type FurnitureItem,
     GetConfigurationValue,
     getCollectibleOfferDays,
     getCollectibleOfferRevenue,
@@ -113,7 +113,7 @@ const getFurniName = (item: FurnitureItem): string => {
  * AIR make_marketplace_offer (habbo-inventory-com, MarketplaceView.showMakeOffer): the 300x429 window
  * the inventory's "sell in marketplace" opens once the server says selling is allowed.
  */
-export const MarketplacePostOfferView: FC<{}> = () => {
+export const MarketplacePostOfferView: FC = () => {
     const [item, setItem] = useState<FurnitureItem>(null);
     const [items, setItems] = useState<FurnitureItem[]>([]);
     const [priceText, setPriceText] = useState('');
@@ -149,7 +149,7 @@ export const MarketplacePostOfferView: FC<{}> = () => {
 
     // A collectible opens AIR's make_nft_marketplace_offer while the Collectibles marketplace is on, and the furni
     // window otherwise, as before.
-    useEffect(() => {
+    const openCandidateOffer = useEffectEvent(() => {
         if (!collectibleCandidate || !configuration) return;
 
         const candidate = collectibleCandidate;
@@ -167,7 +167,9 @@ export const MarketplacePostOfferView: FC<{}> = () => {
         setAmountText('1');
         setProductCode(candidate.productCode);
         setItem(candidate.item);
-    }, [collectibleCandidate, configuration]);
+    });
+
+    useEffect(() => openCandidateOffer(), [collectibleCandidate, configuration]);
 
     // Ask the server first, like Habbo: the window only opens when selling is allowed.
     useUiEvent<CatalogPostMarketplaceOfferEvent>(CatalogPostMarketplaceOfferEvent.POST_MARKETPLACE, (event) => {

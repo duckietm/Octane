@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ChatStyleAccess, ChatStyleConfigEntry, ResolveChatStyleIds } from './ResolveChatStyleIds';
+import { type ChatStyleAccess, type ChatStyleConfigEntry, ResolveChatStyleIds } from './ResolveChatStyleIds';
 
 const style = (styleId: number, flags: Partial<ChatStyleConfigEntry> = {}): ChatStyleConfigEntry => ({
     styleId,

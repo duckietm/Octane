@@ -1,5 +1,5 @@
 import { CreateLinkEvent, DeleteBadgeMessageComposer } from '@octane/renderer';
-import { FC, useCallback, useEffect, useMemo, useState } from 'react';
+import { type FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { FaPaintBrush, FaPencilAlt, FaTrashAlt } from 'react-icons/fa';
 import {
     deleteCustomBadge,
@@ -25,7 +25,7 @@ import { ToggleButton } from '../../../../common/ToggleButton';
 import { useInventoryBadges, useInventoryUnseenTracker, useNotificationActions } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { OctaneButton } from '../../../../layout';
-import { HandheldInventoryAction, HandheldInventorySelectionView } from '../HandheldInventorySelectionView';
+import { type HandheldInventoryAction, HandheldInventorySelectionView } from '../HandheldInventorySelectionView';
 import { InventoryBadgeItemView } from './InventoryBadgeItemView';
 
 const ActiveBadgeSlot: FC<{

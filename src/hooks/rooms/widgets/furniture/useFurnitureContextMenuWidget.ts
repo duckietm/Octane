@@ -2,7 +2,7 @@ import {
     ContextMenuEnum,
     GetRoomEngine,
     GroupFurniContextMenuInfoMessageEvent,
-    GroupFurniContextMenuInfoMessageParser,
+    type GroupFurniContextMenuInfoMessageParser,
     RoomEngineTriggerWidgetEvent,
     RoomObjectCategory,
     RoomObjectVariable
@@ -52,7 +52,7 @@ const useFurnitureContextMenuWidgetState = () => {
         if (name) {
             switch (name) {
                 case 'use_friend_furni':
-                    roomSession.useMultistateItem(objectId);
+                    roomSession.activateMultistateItem(objectId);
                     break;
                 case 'use_monsterplant_seed':
                     setConfirmMode(MONSTERPLANT_SEED_CONFIRMATION);
@@ -68,7 +68,7 @@ const useFurnitureContextMenuWidgetState = () => {
                     confirmingCategoryRef.current = objectCategoryRef.current;
                     break;
                 case 'use_mystery_box':
-                    roomSession.useMultistateItem(objectId);
+                    roomSession.activateMultistateItem(objectId);
                     break;
                 case 'use_mystery_trophy':
                     setConfirmMode(MYSTERYTROPHY_OPEN_DIALOG);
@@ -84,7 +84,7 @@ const useFurnitureContextMenuWidgetState = () => {
                     break;
                 case 'open_forum':
                     // The "Open forum" button on group furni was drawn but did nothing.
-                    if (groupData) CreateLinkEvent('groupforum/' + groupData.guildId);
+                    if (groupData) CreateLinkEvent(`groupforum/${groupData.guildId}`);
                     break;
             }
         }
@@ -138,7 +138,7 @@ const useFurnitureContextMenuWidgetState = () => {
                     onClose();
                     return;
                 case RoomEngineTriggerWidgetEvent.REQUEST_MYSTERYBOX_OPEN_DIALOG:
-                    roomSession.useMultistateItem(object.id);
+                    roomSession.activateMultistateItem(object.id);
 
                     onClose();
                     return;

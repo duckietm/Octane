@@ -1,4 +1,4 @@
-import { ICatalogNode, ICatalogPage } from '../../../../api';
+import type { ICatalogNode, ICatalogPage } from '../../../../api';
 import { findActiveCatalogNode, isCatalogHeadingPage } from '../../../../api/catalog/CatalogCategoryIndex';
 import { getCatalogLayoutDefinition } from '../page/layout/catalogLayoutRegistry';
 

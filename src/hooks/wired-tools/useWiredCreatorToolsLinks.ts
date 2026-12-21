@@ -1,10 +1,14 @@
-import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
+import { AddLinkEventTracker, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
 import { useEffect, useRef } from 'react';
 import { LocalizeText, NotificationAlertType } from '../../api';
 import { TABS } from '../../components/wired-tools/WiredCreatorTools.constants';
 import type { WiredToolsTab } from '../../components/wired-tools/WiredCreatorTools.types';
 import { translateWiredMenuLink } from '../../components/wired-tools/WiredMenuLinks';
 import { useWiredCreatorToolsUiStore } from '../../components/wired-tools/wiredCreatorToolsUiStore';
+
+// The store builds its setters once and never replaces them: taking them here keeps them out of every render
+// and out of every dependency list.
+const { setIsVisible, setActiveTab, setInspectionType, setIsRoomLogsOpen, setIsSelfDonationOpen } = useWiredCreatorToolsUiStore.getState();
 
 export interface WiredCreatorToolsLinksOptions {
     /** Whether the player may read the room's wired; without it every wiredmenu link only alerts. */
@@ -27,11 +31,6 @@ export const useWiredCreatorToolsLinks = ({
     simpleAlert,
     setPendingVariableName
 }: WiredCreatorToolsLinksOptions) => {
-    const setIsVisible = useWiredCreatorToolsUiStore((s) => s.setIsVisible);
-    const setActiveTab = useWiredCreatorToolsUiStore((s) => s.setActiveTab);
-    const setInspectionType = useWiredCreatorToolsUiStore((s) => s.setInspectionType);
-    const setIsRoomLogsOpen = useWiredCreatorToolsUiStore((s) => s.setIsRoomLogsOpen);
-    const setIsSelfDonationOpen = useWiredCreatorToolsUiStore((s) => s.setIsSelfDonationOpen);
     const canInspectRef = useRef(false);
 
     useEffect(() => {
@@ -153,7 +152,7 @@ export const useWiredCreatorToolsLinks = ({
             RemoveLinkEventTracker(linkTracker);
             RemoveLinkEventTracker(wiredMenuTracker);
         };
-    }, [refreshSelectedFurni, refreshSelectedUser, simpleAlert, setIsRoomLogsOpen]);
+    }, [refreshSelectedFurni, refreshSelectedUser, simpleAlert, setIsRoomLogsOpen, setPendingVariableName]);
 
     useEffect(() => {
         canInspectRef.current = canInspect;

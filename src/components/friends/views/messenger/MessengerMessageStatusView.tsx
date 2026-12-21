@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { FaCheck } from 'react-icons/fa';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 

@@ -41,7 +41,7 @@
     flex: none;
 }
 
-:root[data-handheld='landscape'] .octane-handheld-talent__list {
+:root[data-handheld="landscape"] .octane-handheld-talent__list {
     flex: 0 0 42%;
     border-right: 1px solid var(--hh-air-box);
 }
@@ -110,7 +110,7 @@
     transition: width var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld] .octane-handheld-talent [data-state='achieved'] .octane-handheld-talent__bar-fill {
+:root[data-handheld] .octane-handheld-talent [data-state="achieved"] .octane-handheld-talent__bar-fill {
     background: var(--hh-air-count-green);
 }
 
@@ -172,18 +172,18 @@
 }
 
 /* The level the player is working on, and (on its side) the one shown beside the list. */
-:root[data-handheld] .octane-handheld-talent__level[data-state='current'] {
+:root[data-handheld] .octane-handheld-talent__level[data-state="current"] {
     border-color: var(--hh-air-track-blue);
     background: var(--hh-air-track-light);
 }
 
-:root[data-handheld] .octane-handheld-talent__level[data-active='true'] {
+:root[data-handheld] .octane-handheld-talent__level[data-active="true"] {
     box-shadow:
         0 0 0 2px var(--hh-air-select),
         var(--hh-shadow-card);
 }
 
-:root[data-handheld] .octane-handheld-talent__level[data-state='locked'] {
+:root[data-handheld] .octane-handheld-talent__level[data-state="locked"] {
     background: var(--hh-air-panel);
     box-shadow: none;
     color: var(--hh-air-text-muted);
@@ -229,7 +229,7 @@
 
 /* The pill is 36 px; the finger gets 44. */
 :root[data-handheld] .octane-handheld-talent__back::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: -4px 0;
 }
@@ -344,7 +344,7 @@
     background: var(--hh-air-track-light);
 }
 
-:root[data-handheld] .octane-handheld-talent__task[data-state='locked'] {
+:root[data-handheld] .octane-handheld-talent__task[data-state="locked"] {
     background: var(--hh-air-panel);
     color: var(--hh-air-text-muted);
 }

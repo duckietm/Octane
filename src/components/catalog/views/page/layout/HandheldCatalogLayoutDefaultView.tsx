@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { localizeWithFallback, ProductTypeEnum, SanitizeHotelHtml } from '../../../../../api';
 import { getCatalogBundlePrice } from '../../../../../api/catalog/CatalogBundleDiscount';
 import { LayoutChatStyleImageView, LayoutCurrencyIcon } from '../../../../../common';
@@ -15,10 +15,10 @@ import { CatalogPurchaseWidgetView } from '../widgets/CatalogPurchaseWidgetView'
 import { CatalogSpinnerWidgetView } from '../widgets/CatalogSpinnerWidgetView';
 import { CatalogViewProductWidgetView } from '../widgets/CatalogViewProductWidgetView';
 import { HandheldCatalogGridView } from '../widgets/HandheldCatalogGridView';
-import { CatalogLayoutProps } from './CatalogLayout.types';
+import type { CatalogLayoutProps } from './CatalogLayout.types';
 
 /** The price of the chosen offer for the chosen quantity, with the bundle discount (the old price struck through). */
-const HandheldCatalogPriceView: FC<{}> = () => {
+const HandheldCatalogPriceView: FC = () => {
     const { currentOffer = null } = useCatalogData();
     const { purchaseOptions = null } = useCatalogUiState();
     const { data: ruleset = null } = useCatalogBundleDiscountRuleset();

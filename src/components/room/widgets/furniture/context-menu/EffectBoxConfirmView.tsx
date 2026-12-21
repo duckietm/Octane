@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import type { FC } from 'react';
 import { LocalizeText } from '../../../../../api';
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../../../api/handheld/handheldWindowFit';
 import { Button, Column, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../../common';
@@ -17,8 +17,8 @@ export const EffectBoxConfirmView: FC<EffectBoxConfirmViewProps> = (props) => {
     const { roomSession = null } = useRoom('roomSession');
     const isHandheld = useIsHandheld();
 
-    const useProduct = () => {
-        roomSession.useMultistateItem(objectId);
+    const confirmUse = () => {
+        roomSession.activateMultistateItem(objectId);
 
         onClose();
     };
@@ -31,7 +31,7 @@ export const EffectBoxConfirmView: FC<EffectBoxConfirmViewProps> = (props) => {
                 text={LocalizeText('effectbox.header.description')}
                 title={LocalizeText('effectbox.header.title')}
                 onCancel={onClose}
-                onConfirm={useProduct}
+                onConfirm={confirmUse}
             />
         );
     }
@@ -52,7 +52,7 @@ export const EffectBoxConfirmView: FC<EffectBoxConfirmViewProps> = (props) => {
                                 <Button variant="danger" onClick={onClose}>
                                     {LocalizeText('generic.cancel')}
                                 </Button>
-                                <Button variant="success" onClick={useProduct}>
+                                <Button variant="success" onClick={confirmUse}>
                                     {LocalizeText('generic.ok')}
                                 </Button>
                             </div>

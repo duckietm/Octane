@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 import { describe, expect, it } from 'vitest';
-import { IRoomQueueSet, ROOM_QUEUE_TARGET_SPECTATOR, ROOM_QUEUE_TARGET_VISITOR, resolveRoomQueueStatus } from './useRoomQueueWidget';
+import { type IRoomQueueSet, ROOM_QUEUE_TARGET_SPECTATOR, ROOM_QUEUE_TARGET_VISITOR, resolveRoomQueueStatus } from './useRoomQueueWidget';
 
 const queueSet = (target: number, queues: Record<string, number>): IRoomQueueSet => ({
     target,

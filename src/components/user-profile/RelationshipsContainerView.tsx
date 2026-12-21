@@ -1,5 +1,5 @@
-import { FindNewFriendsMessageComposer, RelationshipStatusEnum, RelationshipStatusInfoMessageParser } from '@octane/renderer';
-import { FC } from 'react';
+import { FindNewFriendsMessageComposer, RelationshipStatusEnum, type RelationshipStatusInfoMessageParser } from '@octane/renderer';
+import type { FC } from 'react';
 import { GetUserProfile, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../api';
 import { Flex, LayoutAvatarImageView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
@@ -10,10 +10,6 @@ interface RelationshipsContainerViewProps {
     relationships: RelationshipStatusInfoMessageParser;
     /** Closes the profile once the user agrees to go looking for friends. */
     onClose?: () => void;
-}
-
-interface RelationshipsContainerRelationshipViewProps {
-    type: number;
 }
 
 export const RelationshipsContainerView: FC<RelationshipsContainerViewProps> = (props) => {
@@ -38,8 +34,8 @@ export const RelationshipsContainerView: FC<RelationshipsContainerViewProps> = (
             localizeWithFallback('extendedprofile.add.friends.alert.title', 'Leave the room?')
         );
 
-    const RelationshipComponent = ({ type }: RelationshipsContainerRelationshipViewProps) => {
-        const relationshipInfo = relationships && relationships.relationshipStatusMap.hasKey(type) ? relationships.relationshipStatusMap.getValue(type) : null;
+    const renderRelationship = (type: number) => {
+        const relationshipInfo = relationships?.relationshipStatusMap.hasKey(type) ? relationships.relationshipStatusMap.getValue(type) : null;
         const relationshipName = RelationshipStatusEnum.RELATIONSHIP_NAMES[type].toLocaleLowerCase();
 
         return (
@@ -52,7 +48,7 @@ export const RelationshipsContainerView: FC<RelationshipsContainerViewProps> = (
                         <div className="octane-extended-profile__relationship-box">
                             <BaseButton
                                 className="octane-extended-profile__relationship-name"
-                                onClick={(event) =>
+                                onClick={() =>
                                     relationshipInfo && relationshipInfo.randomFriendId >= 1 ? GetUserProfile(relationshipInfo.randomFriendId) : findFriends()
                                 }
                             >
@@ -85,11 +81,9 @@ export const RelationshipsContainerView: FC<RelationshipsContainerViewProps> = (
 
     return (
         <NativeTextTree>
-            <>
-                <RelationshipComponent type={RelationshipStatusEnum.HEART} />
-                <RelationshipComponent type={RelationshipStatusEnum.SMILE} />
-                <RelationshipComponent type={RelationshipStatusEnum.BOBBA} />
-            </>
+            {renderRelationship(RelationshipStatusEnum.HEART)}
+            {renderRelationship(RelationshipStatusEnum.SMILE)}
+            {renderRelationship(RelationshipStatusEnum.BOBBA)}
         </NativeTextTree>
     );
 };

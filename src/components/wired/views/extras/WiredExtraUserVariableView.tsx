@@ -1,4 +1,4 @@
-﻿import { FC, useEffect, useMemo, useState } from 'react';
+﻿import { type FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
@@ -176,7 +176,7 @@ export const WiredExtraVariableView: FC<WiredExtraVariableViewProps> = (props) =
     );
 };
 
-export const WiredExtraUserVariableView: FC<{}> = () => {
+export const WiredExtraUserVariableView: FC = () => {
     return (
         <WiredExtraVariableView
             availabilityRadioName="wiredUserVariableAvailability"

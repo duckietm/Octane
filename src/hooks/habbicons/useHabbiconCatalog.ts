@@ -9,8 +9,8 @@ import {
     GetHabbiconShopDataComposer,
     HabbiconAction,
     HabbiconAssetManager,
-    HabbiconCollectionData,
-    HabbiconData,
+    type HabbiconCollectionData,
+    type HabbiconData,
     HabbiconInfoEvent,
     HabbiconShopDataEvent,
     HabbiconState,
@@ -28,8 +28,8 @@ import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHoo
 import {
     GetConfigurationValue,
     getHabbiconsBaseUrl,
-    HabbiconEntry,
-    HabbiconSet,
+    type HabbiconEntry,
+    type HabbiconSet,
     localizeHabbiconName,
     localizeHabbiconSetDescription,
     localizeHabbiconSetTitle,
@@ -56,6 +56,8 @@ const PURCHASE_ERRORS = [
     'The action failed. Please try again.'
 ];
 
+const refresh = () => SendMessageComposer(new GetHabbiconShopDataComposer());
+
 const useHabbiconCatalogState = () => {
     const enabled = GetConfigurationValue<boolean>('habbicons.enabled', false);
     const baseUrl = getHabbiconsBaseUrl();
@@ -77,8 +79,6 @@ const useHabbiconCatalogState = () => {
     statesRef.current = states;
     const { showSingleBubble } = useNotificationActions();
     const { getCount, resetCategory, resetItems, isUnseen } = useInventoryUnseenTracker('getCount', 'resetCategory', 'resetItems', 'isUnseen');
-
-    const refresh = () => SendMessageComposer(new GetHabbiconShopDataComposer());
 
     useEffect(() => {
         if (!enabled || (loaded && assetsLoaded) || error) return;

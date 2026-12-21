@@ -1,5 +1,5 @@
 import { AchievementData } from '@octane/renderer';
-import { IAchievementCategory } from './IAchievementCategory';
+import type { IAchievementCategory } from './IAchievementCategory';
 
 /** The order of the category tiles, as in AIR; unknown categories come after these, the archive last. */
 const AIR_CATEGORY_ORDER = ['identity', 'explore', 'social', 'pets', 'games', 'room_builder', 'crackables', 'crafting', 'collectibles'];

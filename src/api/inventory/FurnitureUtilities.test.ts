@@ -3,7 +3,7 @@ import { StringDataType } from '@octane/renderer';
 import { describe, expect, it } from 'vitest';
 import { FurniCategory } from './FurniCategory';
 import { getGroupItemKey } from './FurnitureUtilities';
-import { GroupItem } from './GroupItem';
+import type { GroupItem } from './GroupItem';
 
 class FakeStringData extends StringDataType {
     constructor(private readonly values: string[]) {

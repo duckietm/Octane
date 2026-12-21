@@ -1,14 +1,14 @@
 import {
     AddLinkEventTracker,
     CreateLinkEvent,
-    ILinkEventTracker,
+    type ILinkEventTracker,
     RemoveLinkEventTracker,
-    RewardTrackData,
-    RewardTrackPrizeData,
-    RewardTrackTaskData,
+    type RewardTrackData,
+    type RewardTrackPrizeData,
+    type RewardTrackTaskData,
     SecurityLevel
 } from '@octane/renderer';
-import { CSSProperties, FC, useCallback, useEffect, useMemo, useState } from 'react';
+import { type CSSProperties, type FC, useCallback, useEffect, useEffectEvent, useMemo, useState } from 'react';
 import { FaCog } from 'react-icons/fa';
 import {
     buildRewardTrackLayout,
@@ -29,7 +29,7 @@ import {
     localizeWithFallback,
     NotificationAlertType,
     REWARD_TRACK_BAR_WIDTH,
-    RewardTrackTaskFilter,
+    type RewardTrackTaskFilter,
     resolveRewardTrackTheme
 } from '../../api';
 import availableIcon from '../../assets/images/reward-track/available-icon.png';
@@ -276,7 +276,7 @@ const RewardTrackPremiumConfirmView: FC<{ track: RewardTrackData; pending: boole
  * the page buttons, and the profile cut-out over its left edge) and the body (the task list with its
  * filters and tip, the task details with the levels and the hint).
  */
-export const RewardTrackView: FC<{}> = () => {
+export const RewardTrackView: FC = () => {
     const [trackId, setTrackId] = useState<string>(null);
     const [filter, setFilter] = useState<RewardTrackTaskFilter>('all');
     const [selectedTaskId, setSelectedTaskId] = useState<string>(null);
@@ -363,7 +363,7 @@ export const RewardTrackView: FC<{}> = () => {
         if (trackId && !track && tracks.length && !tracks.some((existing) => existing.id === trackId)) setTrackId(tracks[0].id);
     }, [trackId, track, tracks]);
 
-    useEffect(() => {
+    const loadTrack = useEffectEvent(() => {
         if (reloadCount > 0 && trackId && simpleAlert) {
             simpleAlert(
                 localizeWithFallback('reward_track.reload.desc', 'The reward track was updated and has been reloaded.'),
@@ -374,7 +374,9 @@ export const RewardTrackView: FC<{}> = () => {
             );
         }
         // the alert belongs to the reload, not to the open track
-    }, [reloadCount]);
+    });
+
+    useEffect(() => loadTrack(), [reloadCount]);
 
     useEffect(() => {
         if (pendingPurchase === null) setPremiumConfirm(false);

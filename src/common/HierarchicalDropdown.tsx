@@ -1,5 +1,5 @@
 import { Menu } from '@base-ui/react/menu';
-import { FC, ReactNode, useRef, useState } from 'react';
+import { type FC, type ReactNode, useRef, useState } from 'react';
 
 /** One row of a {@link HierarchicalDropdown}: a choice (`value`), or a branch that opens a column of `children`. */
 export interface IHierarchicalDropdownOption {
