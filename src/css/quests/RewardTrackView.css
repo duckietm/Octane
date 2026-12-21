@@ -1415,3 +1415,48 @@
         font-family: HabboAirUbuntu, UbuntuRegular, sans-serif !important;
     }
 }
+
+/* Octane: the tag of a premium task (top right of its row) or level (under its name), in the premium tint of
+   get_premium_btn (0xb265ce). Without the pass it carries the lock and is lighter: the task or level does not count. */
+.octane-reward-track-premium-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 13px;
+    padding: 0 4px;
+    border-radius: 3px;
+    background: #b265ce;
+    color: #fff;
+    font-size: 9px;
+    font-weight: bold;
+    line-height: 13px;
+    white-space: nowrap;
+    pointer-events: auto;
+}
+
+.octane-reward-track-premium-tag[data-locked="true"] {
+    background: #c9a6d6;
+}
+
+.octane-reward-track-premium-tag > img {
+    height: 10px;
+}
+
+.octane-reward-track-premium-tag.is-task {
+    left: 206px;
+    top: 8px;
+}
+
+/* the name gives the tag its room: 202px narrowed to the tag's left edge */
+.octane-reward-track-task[data-premium="true"] > .octane-reward-track-task-name {
+    width: 138px;
+}
+
+.octane-reward-track-premium-tag.is-level {
+    left: 19px;
+    top: 29px;
+}
+
+.octane-reward-track-level[data-premium="true"]:not([data-active="true"]) {
+    --rt-panel: #f1def7;
+}

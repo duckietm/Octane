@@ -16,6 +16,8 @@ import {
     countRewardTrackUnclaimed,
     filterRewardTrackTasks,
     GetConfigurationValue,
+    getRewardTrackClaimOnlyText,
+    getRewardTrackEmptyText,
     getRewardTrackLevelProgress,
     getRewardTrackMainBarFillWidth,
     getRewardTrackMainBarRatio,
@@ -111,6 +113,21 @@ const RewardTrackMainBar: FC<{ x: number; snapKey: string }> = ({ x, snapKey }) 
         </NativeTextTree>
     );
 };
+
+/**
+ * Octane: tags a premium task or level. Without the pass (`locked`) it carries the lock and says it needs the pass:
+ * a premium task does not move and a premium level pays nothing until the pass is bought.
+ */
+const RewardTrackPremiumTag: FC<{ locked: boolean; className: string }> = ({ locked, className }) => (
+    <NativeTextTree>
+        <Hint content={locked ? localizeWithFallback('octane.quests.premium_pass_needed', 'Counts once you have the premium pass') : undefined}>
+            <span className={`octane-reward-track-premium-tag ${className}`} data-locked={locked}>
+                {locked && <img src={lockedRewardIcon} alt="" draggable={false} />}
+                <span>{localizeWithFallback('reward_track.rewards.premium', 'Premium')}</span>
+            </span>
+        </Hint>
+    </NativeTextTree>
+);
 
 /** The points value with the small points icon (track_reward_txt / level_reward_txt). */
 const RewardTrackPointsReward: FC<{ value: number }> = ({ value }) => (
@@ -288,6 +305,7 @@ export const RewardTrackView: FC = () => {
     const [editMode, setEditMode] = useState(false);
     const {
         tracks = [],
+        disabled = false,
         reloadCount = 0,
         tracksVersion = 0,
         pendingPurchase = null,
@@ -298,6 +316,7 @@ export const RewardTrackView: FC = () => {
         copyTaskId = null
     } = useRewardTracks(
         'tracks',
+        'disabled',
         'reloadCount',
         'tracksVersion',
         'pendingPurchase',
@@ -416,7 +435,7 @@ export const RewardTrackView: FC = () => {
     if (!trackId) return null;
 
     const onClaim = (prize: RewardTrackPrizeData) => track && claimPrize && claimPrize(track.id, prize.id);
-    const onPremium = () => track && track.hasPremiumConfig && !track.premium && setPremiumConfirm(true);
+    const onPremium = () => track && track.hasPremiumConfig && !track.premium && !track.claimOnly && setPremiumConfirm(true);
 
     const hintLink =
         track && selectedTask
@@ -439,6 +458,7 @@ export const RewardTrackView: FC = () => {
                 selectedTaskId={selectedTaskId}
                 track={track}
                 tracks={tracks}
+                disabled={disabled}
                 tracksVersion={tracksVersion}
                 onCancelPremium={() => setPremiumConfirm(false)}
                 onClaim={onClaim}
@@ -496,7 +516,7 @@ export const RewardTrackView: FC = () => {
                         )}
                         {!editMode && !track && (
                             <Text center className="octane-reward-track-loading">
-                                {localizeWithFallback('reward_track.loading', 'Loading the reward track...')}
+                                {getRewardTrackEmptyText(disabled, tracksVersion)}
                             </Text>
                         )}
                         {!editMode && track && (
@@ -647,8 +667,10 @@ export const RewardTrackView: FC = () => {
                                                         className="octane-reward-track-task"
                                                         data-selected={selectedTask?.id === task.id}
                                                         data-complete={task.isComplete}
+                                                        data-premium={task.premium}
                                                         onClick={() => setSelectedTaskId(task.id)}
                                                     >
+                                                        {task.premium && <RewardTrackPremiumTag locked={!track.premium} className="is-task" />}
                                                         <RewardTrackTaskGlyph actionType={task.actionType} />
                                                         <span className="octane-reward-track-task-name">
                                                             {getRewardTrackTaskText(track.id, task.id, 'name', task.id)}
@@ -675,7 +697,13 @@ export const RewardTrackView: FC = () => {
                                                 );
                                             })}
                                         </RewardTrackScrollList>
-                                        {(!track.hasPremiumConfig || track.premium) && (
+                                        {track.claimOnly && (
+                                            <div className="octane-reward-track-tip" data-testid="reward-track-claim-only">
+                                                <img src={rewardGiftIcon} alt="" draggable={false} className="octane-reward-track-tip-gift" />
+                                                <span className="octane-reward-track-tip-text">{getRewardTrackClaimOnlyText(track.claimOnlyUntil)}</span>
+                                            </div>
+                                        )}
+                                        {!track.claimOnly && (!track.hasPremiumConfig || track.premium) && (
                                             <div className="octane-reward-track-tip">
                                                 <img src={rewardGiftIcon} alt="" draggable={false} className="octane-reward-track-tip-gift" />
                                                 <span className="octane-reward-track-tip-text">
@@ -684,7 +712,7 @@ export const RewardTrackView: FC = () => {
                                                 <img src={frankAndPiccoloImage} alt="" draggable={false} className="octane-reward-track-tip-frank" />
                                             </div>
                                         )}
-                                        {track.hasPremiumConfig && !track.premium && (
+                                        {!track.claimOnly && track.hasPremiumConfig && !track.premium && (
                                             <div className="octane-reward-track-tip octane-reward-track-tip-premium">
                                                 <img src={rewardGiftPremiumIcon} alt="" draggable={false} className="octane-reward-track-tip-gift" />
                                                 <span className="octane-reward-track-tip-text">
@@ -736,7 +764,9 @@ export const RewardTrackView: FC = () => {
                                                                 key={index}
                                                                 className="octane-reward-track-level"
                                                                 data-active={index === selectedTask.activeLevelIndex}
+                                                                data-premium={level.premium}
                                                             >
+                                                                {level.premium && <RewardTrackPremiumTag locked={!track.premium} className="is-level" />}
                                                                 <span className="octane-reward-track-level-name">
                                                                     {localizeWithFallback(
                                                                         'reward_track.levels.level',

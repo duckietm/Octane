@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
     bubble: vi.fn(),
+    send: vi.fn(),
     handlers: new Map<unknown, (event: unknown) => void>()
 }));
 
@@ -20,11 +21,12 @@ vi.mock('../events', () => ({
 }));
 vi.mock('@octane/renderer', async (importOriginal) => ({
     ...(await importOriginal<object>()),
+    GetRewardTracksMessageComposer: class {},
     PurchaseRewardTrackPremiumMessageComposer: class {}
 }));
 vi.mock('../../api', async (importOriginal) => ({
     ...(await importOriginal<object>()),
-    SendMessageComposer: () => undefined
+    SendMessageComposer: (composer: unknown) => mocks.send(composer)
 }));
 vi.mock('../notification', () => ({ useNotificationActions: () => ({ showSingleBubble: mocks.bubble, simpleAlert: vi.fn() }) }));
 
@@ -53,6 +55,7 @@ const fakeTrack = () => {
 afterEach(() => {
     cleanup();
     mocks.bubble.mockClear();
+    mocks.send.mockClear();
     mocks.handlers.clear();
 });
 
@@ -81,6 +84,74 @@ describe('useRewardTracks claim result', () => {
         await dispatch(RewardTrackClaimResultMessageEvent, { trackId: 'other', rewardId: 'p1', resultCode: 0 });
 
         expect(mocks.bubble).not.toHaveBeenCalled();
+    });
+});
+
+// The views compare tracks by reference (the React Compiler caches on them): a track changed in place kept
+// showing its old progress and prizes.
+describe('useRewardTracks updates', () => {
+    const cloneableTrack = (points: number, progress: number) => {
+        const task = { id: 'talk', progressCount: progress };
+        const track = {
+            id: 'intro',
+            points,
+            task,
+            claimablePrizeCount: 0,
+            getTask: (id: string) => (id === 'talk' ? task : null),
+            getPrize: () => null,
+            markPrizeClaimed: vi.fn(),
+            clone: () => cloneableTrack(track.points, task.progressCount)
+        };
+
+        return track;
+    };
+
+    it('replaces the track with a changed copy when progress arrives', async () => {
+        const { RewardTracksMessageEvent, RewardTrackProgressMessageEvent } = await import('@octane/renderer');
+        const track = cloneableTrack(10, 1);
+        const { result } = renderHook(() => useRewardTracks());
+
+        await dispatch(RewardTracksMessageEvent, { disabled: false, reload: false, tracks: [track] });
+        await dispatch(RewardTrackProgressMessageEvent, { trackId: 'intro', taskId: 'talk', progressCount: 3, points: 25 });
+
+        const shown = result.current.tracks[0] as unknown as ReturnType<typeof cloneableTrack>;
+
+        expect(shown).not.toBe(track);
+        expect(shown.points).toBe(25);
+        expect(shown.task.progressCount).toBe(3);
+        expect(track.points).toBe(10);
+        expect(track.task.progressCount).toBe(1);
+    });
+
+    it('shows a prize the server already paid as claimed', async () => {
+        const { RewardTracksMessageEvent, RewardTrackClaimResultMessageEvent } = await import('@octane/renderer');
+        const track = fakeTrack();
+        const { result } = renderHook(() => useRewardTracks());
+
+        await dispatch(RewardTracksMessageEvent, { disabled: false, reload: false, tracks: [track] });
+        await dispatch(RewardTrackClaimResultMessageEvent, { trackId: 'intro', rewardId: 'p1', resultCode: 6 });
+
+        expect(track.claimed.has('p1')).toBe(true);
+        expect(result.current.unseenCount).toBe(0);
+        expect(mocks.send).not.toHaveBeenCalled();
+    });
+
+    it('fetches the tracks again when a claim or purchase shows the screen is out of date', async () => {
+        const { RewardTrackClaimResultMessageEvent, RewardTrackPremiumPurchaseResultMessageEvent } = await import('@octane/renderer');
+
+        renderHook(() => useRewardTracks());
+
+        await dispatch(RewardTrackClaimResultMessageEvent, { trackId: 'gone', rewardId: 'p1', resultCode: 2 });
+        expect(mocks.send).toHaveBeenCalledTimes(1);
+        // A failed claim still says why, even for a track the screen no longer knows.
+        expect(mocks.bubble).toHaveBeenCalledTimes(1);
+
+        await dispatch(RewardTrackPremiumPurchaseResultMessageEvent, { trackId: 'intro', resultCode: 5, points: 0 });
+        expect(mocks.send).toHaveBeenCalledTimes(2);
+
+        // Not enough credits changes nothing on the server: no refresh.
+        await dispatch(RewardTrackPremiumPurchaseResultMessageEvent, { trackId: 'intro', resultCode: 7, points: 0 });
+        expect(mocks.send).toHaveBeenCalledTimes(2);
     });
 });
 

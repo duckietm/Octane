@@ -403,3 +403,27 @@ export const getDailyTaskRewardIcon = (
             return null;
     }
 };
+
+/**
+ * Polaris: the notice of a track whose season has ended but whose earned prizes can still be claimed
+ * (`RewardTrackData.claimOnlyUntil`, a unix time). Tasks no longer count and the pass is no longer sold then.
+ */
+export const getRewardTrackClaimOnlyText = (claimOnlyUntil: number): string =>
+    localizeWithFallback(
+        'octane.quests.season_ended_claim_until',
+        'This season has ended. Claim your rewards before %date%.',
+        ['date'],
+        [new Date(claimOnlyUntil * 1000).toLocaleDateString()]
+    );
+
+/**
+ * What the reward track window says when it has no track to show. "Loading" only until the server has answered:
+ * after that (`tracksVersion` > 0) it says the reward track is turned off (`disabled`), or that no track runs now.
+ */
+export const getRewardTrackEmptyText = (disabled: boolean, tracksVersion: number): string => {
+    if (disabled) return localizeWithFallback('octane.quests.reward_track_off', 'The reward track is not available right now.');
+
+    if (tracksVersion > 0) return localizeWithFallback('octane.quests.no_reward_track', 'There is no reward track running right now.');
+
+    return localizeWithFallback('reward_track.loading', 'Loading the reward track...');
+};

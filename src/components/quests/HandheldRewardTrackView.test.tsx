@@ -14,6 +14,7 @@ const mocks = vi.hoisted(() => ({
     securityLevel: 0,
     isEditor: false,
     pendingPurchase: null as string | null,
+    disabled: false,
     tracks: [] as unknown[]
 }));
 
@@ -27,6 +28,7 @@ vi.mock('../../hooks', async () => {
         useUserDataSnapshot: () => ({ securityLevel: mocks.securityLevel }),
         useRewardTracks: () => ({
             tracks: mocks.tracks,
+            disabled: mocks.disabled,
             reloadCount: 0,
             tracksVersion: 1,
             pendingPurchase: mocks.pendingPurchase,
@@ -205,6 +207,7 @@ beforeEach(() => {
     mocks.isEditor = false;
     mocks.securityLevel = 0;
     mocks.pendingPurchase = null;
+    mocks.disabled = false;
     mocks.tracks = [makeTrack('season', 160)];
     setLayout(true);
 });
@@ -325,6 +328,51 @@ describe('HandheldRewardTrackView', () => {
         fireEvent.click(tab('Track Tasks'));
         fireEvent.click(screen.getByText('Get Premium', { selector: '.octane-handheld-rt__tip button' }));
         expect(screen.getByTestId('handheld-rt-premium')).toBeTruthy();
+    });
+
+    it('tags premium tasks and levels, and says a locked one counts once the pass is bought', () => {
+        const track = makeTrack('season', 160);
+        const vip = makeTask('vip', 'wave', 0, [5, 10]);
+
+        vip.levels[1].premium = true;
+        mocks.tracks = [{ ...track, tasks: [...track.tasks, { ...vip, premium: true }] }];
+        render(<RewardTrackView />);
+        openTrack();
+        fireEvent.click(tab('Track Tasks'));
+
+        const row = document.querySelector<HTMLElement>('[data-task="vip"]');
+
+        expect(row.dataset.premium).toBe('true');
+        expect(within(row).getByText('Counts once you have the premium pass')).toBeTruthy();
+        expect(document.querySelector('[data-task="visit"] .octane-handheld-rt__premium-tag')).toBeNull();
+
+        fireEvent.click(row);
+
+        const levels = [...screen.getByTestId('handheld-rt-detail').querySelectorAll<HTMLElement>('.octane-handheld-rt__level')];
+
+        expect(levels.map((level) => level.dataset.premium)).toEqual(['false', 'true']);
+        expect(levels[1].querySelector('.octane-handheld-rt__premium-tag').getAttribute('data-locked')).toBe('true');
+    });
+
+    it('says the reward track is off instead of loading for good', () => {
+        mocks.tracks = [];
+        mocks.disabled = true;
+        render(<RewardTrackView />);
+        openTrack();
+
+        expect(document.querySelector('.octane-handheld-rt__loading').textContent).toBe('The reward track is not available right now.');
+    });
+
+    // Polaris claim grace: an ended season keeps its prizes claimable, but the pass is no longer sold.
+    it('says until when an ended season can be claimed and offers no premium', () => {
+        mocks.tracks = [{ ...makeTrack('season', 160), claimOnly: true, claimOnlyUntil: 1_700_000_000 }];
+        render(<RewardTrackView />);
+        openTrack();
+
+        expect(screen.getByTestId('handheld-rt-claim-only').textContent).toContain(new Date(1_700_000_000_000).toLocaleDateString());
+        expect(screen.queryByTestId('handheld-rt-get-premium')).toBeNull();
+        fireEvent.click(prize('prem50'));
+        expect(screen.queryByTestId('handheld-rt-premium')).toBeNull();
     });
 
     it('has no way to the pass for its owner, nor on a track without one', () => {

@@ -303,7 +303,8 @@ const SaveCancel: FC<{ disabled: boolean; errorCount: number; onSave: () => void
 
 const hasErrors = (errors: RewardTrackFieldErrors) => Object.keys(errors).length;
 
-const FURNI_SEARCH_DELAY_MS = 300;
+// Over the server's 500 ms per packet kind: a search sooner after the last one is dropped without an answer.
+const FURNI_SEARCH_DELAY_MS = 550;
 
 /** The furni picker of the prize form: a debounced search on the server, the matches with their icon. */
 const FurniPicker: FC<{
@@ -852,6 +853,10 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                                         <td>
                                                             {task.actionType}
                                                             {task.parameter && <span className="octane-reward-track-admin-muted"> ({task.parameter})</span>}
+                                                            {/* The hotel skips a task whose action it does not know: it never counts until it gets one. */}
+                                                            {actionTypes.length > 0 && !actionTypes.includes(task.actionType) && (
+                                                                <Tag kind="off">{text('task.unknown_action', 'unknown action, not counted')}</Tag>
+                                                            )}
                                                         </td>
                                                         <td className="octane-reward-track-admin-chips">
                                                             {task.levels.map((level, levelIndex) => (
@@ -910,6 +915,12 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                                         value={taskForm.actionType}
                                                         onChange={(e) => setTaskForm({ ...taskForm, actionType: e.target.value })}
                                                     >
+                                                        {/* A stored action the server no longer knows stays shown, so the form says what to replace. */}
+                                                        {taskForm.actionType && !actionTypes.includes(taskForm.actionType) && (
+                                                            <option value={taskForm.actionType}>
+                                                                {`${taskForm.actionType} (${text('task.unknown_action', 'unknown action, not counted')})`}
+                                                            </option>
+                                                        )}
                                                         {actionTypes.map((actionType) => (
                                                             <option key={actionType} value={actionType}>
                                                                 {actionType}

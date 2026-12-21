@@ -76,6 +76,9 @@ export const validateRewardTrackInput = (input: RewardTrackRuleTrack): RewardTra
     if (input.hasPremium) {
         if (input.premiumBoostPercent < 0 || input.premiumBoostPercent > REWARD_TRACK_MAX_BOOST_PERCENT)
             errors.premiumBoostPercent = `0 to ${REWARD_TRACK_MAX_BOOST_PERCENT}% (10x)`;
+        // The boost multiplies the task points; the server refuses one under 100% (it would lower them).
+        else if (input.premiumBoostPercent > 0 && input.premiumBoostPercent < 100)
+            errors.premiumBoostPercent = localizeWithFallback('octane.quests.boost_none_or_from_100', '0 (none) or from 100% (1x) up');
         if (input.premiumInstantPoints < 0 || input.premiumInstantPoints > REWARD_TRACK_MAX_AMOUNT)
             errors.premiumInstantPoints = `0 to ${REWARD_TRACK_MAX_AMOUNT}`;
         if (input.premiumCostDiamonds < 0 || input.premiumCostDiamonds > REWARD_TRACK_MAX_AMOUNT)
@@ -160,7 +163,9 @@ export const validateRewardTrackPrizeInput = (input: RewardTrackRulePrize, rewar
             errors.extraParams = localizeWithFallback('octane.quests.the_furni_name_items_base_item', 'The furni name (items_base.item_name)');
         if (input.rewardAmount < 1 || input.rewardAmount > REWARD_TRACK_MAX_FURNI_PER_PRIZE)
             errors.rewardAmount = `1 to ${REWARD_TRACK_MAX_FURNI_PER_PRIZE} copies`;
-    } else if (input.rewardAmount < 0 || input.rewardAmount > REWARD_TRACK_MAX_AMOUNT) errors.rewardAmount = `0 to ${REWARD_TRACK_MAX_AMOUNT}`;
+    } else if (['credits', 'duckets', 'diamonds'].includes(type) && (input.rewardAmount < 1 || input.rewardAmount > REWARD_TRACK_MAX_AMOUNT))
+        errors.rewardAmount = `1 to ${REWARD_TRACK_MAX_AMOUNT}`;
+    else if (input.rewardAmount < 0 || input.rewardAmount > REWARD_TRACK_MAX_AMOUNT) errors.rewardAmount = `0 to ${REWARD_TRACK_MAX_AMOUNT}`;
 
     if (input.extraParams.length > REWARD_TRACK_TEXT_MAX_LENGTH)
         errors.extraParams = localizeWithFallback(

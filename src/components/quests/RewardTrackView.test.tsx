@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
     copyTaskId: vi.fn(),
     securityLevel: 0,
     tracksVersion: 1,
+    disabled: false,
     isEditor: false,
     tracks: [] as unknown[]
 }));
@@ -26,6 +27,7 @@ vi.mock('../../hooks', async () => {
         useUserDataSnapshot: () => ({ securityLevel: mocks.securityLevel }),
         useRewardTracks: () => ({
             tracks: mocks.tracks,
+            disabled: mocks.disabled,
             reloadCount: 0,
             tracksVersion: mocks.tracksVersion,
             pendingPurchase: null,
@@ -165,6 +167,7 @@ beforeEach(() => {
     mocks.isEditor = false;
     mocks.securityLevel = 0;
     mocks.tracksVersion = 1;
+    mocks.disabled = false;
 });
 
 afterEach(() => {
@@ -310,6 +313,64 @@ describe('RewardTrackView', () => {
         openTrack();
         expect(second.container.querySelector('.octane-reward-track-tip-premium')).toBeNull();
         expect(second.container.querySelector('.octane-reward-track-tip-frank')).toBeTruthy();
+    });
+
+    it('tags premium tasks and levels, with the lock until the pass is bought', () => {
+        const premiumTask = () => {
+            const task = makeTask('vip_talk', 'chat_with_someone', 0, 5);
+
+            task.levels.push({ requiredCount: 10, pointsReward: 50, premium: true });
+
+            return { ...task, premium: true };
+        };
+        const tags = () => [...document.querySelectorAll<HTMLElement>('.octane-reward-track-premium-tag')];
+
+        mocks.tracks = [{ ...makeTrack(60), tasks: [makeTask('visit_rooms', 'enter_other_users_room', 1, 1), premiumTask()] }];
+        const { unmount } = render(<RewardTrackView />);
+
+        openTrack();
+        fireEvent.click(screen.getByText('vip_talk'));
+        // The task row, then its premium level; the free task and its free level carry none.
+        expect(tags().map((tag) => tag.className)).toEqual(['octane-reward-track-premium-tag is-task', 'octane-reward-track-premium-tag is-level']);
+        expect(tags().every((tag) => tag.dataset.locked === 'true' && tag.querySelector('img'))).toBe(true);
+        expect(document.querySelector('.octane-reward-track-level[data-premium="true"]')).toBeTruthy();
+        unmount();
+
+        mocks.tracks = [{ ...makeTrack(60, true), tasks: [premiumTask()] }];
+        render(<RewardTrackView />);
+        openTrack();
+        expect(tags().length).toBe(2);
+        expect(tags().every((tag) => tag.dataset.locked === 'false' && !tag.querySelector('img'))).toBe(true);
+    });
+
+    // The window said "Loading the reward track..." for good when the hotel had none to show.
+    it('says loading only until the server answers, then that the track is off or none runs', () => {
+        mocks.tracks = [];
+        mocks.tracksVersion = 0;
+        const { container, rerender } = render(<RewardTrackView />);
+        const text = () => container.querySelector('.octane-reward-track-content')?.textContent;
+
+        openTrack();
+        expect(text()).toBe('Loading the reward track...');
+
+        mocks.tracksVersion = 1;
+        rerender(<RewardTrackView />);
+        expect(text()).toBe('There is no reward track running right now.');
+
+        mocks.disabled = true;
+        rerender(<RewardTrackView />);
+        expect(text()).toBe('The reward track is not available right now.');
+    });
+
+    // Polaris claim grace: the season has ended, earned prizes can still be claimed, the pass is not sold.
+    it('says until when an ended season can be claimed and offers no premium', () => {
+        mocks.tracks = [{ ...makeTrack(60), claimOnly: true, claimOnlyUntil: 1_700_000_000 }];
+        const { container } = render(<RewardTrackView />);
+
+        openTrack();
+        expect(screen.getByTestId('reward-track-claim-only').textContent).toContain(new Date(1_700_000_000_000).toLocaleDateString());
+        expect(container.querySelector('.octane-reward-track-tip-premium')).toBeNull();
+        expect(container.querySelector('.octane-reward-track-get-premium')).toBeNull();
     });
 
     it('lets staff (security 4+) copy the track id from the title and the task id from the task name', () => {

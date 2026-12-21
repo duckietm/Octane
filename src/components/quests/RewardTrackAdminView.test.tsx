@@ -149,6 +149,32 @@ describe('RewardTrackAdminView', () => {
         expect(screen.queryAllByTestId('rt-admin-task-row')).toHaveLength(0);
     });
 
+    // The server now lists a task whose action it no longer knows; the editor says so and asks for a new one.
+    it('flags a task whose action the server does not know and asks for a known one before saving', () => {
+        const known = mocks.state.actionTypes;
+
+        mocks.state.actionTypes = ['chat_with_someone'];
+        try {
+            renderOpen();
+
+            const rows = screen.getAllByTestId('rt-admin-task-row');
+
+            expect(within(rows[0]).queryByText('unknown action, not counted')).toBeNull();
+            expect(within(rows[1]).getByText('unknown action, not counted')).toBeTruthy();
+
+            fireEvent.click(screen.getAllByText('Edit')[2]);
+
+            const form = screen.getByTestId('rt-admin-task-form');
+
+            expect(within(form).getByText('place_item (unknown action, not counted)')).toBeTruthy();
+            expect(within(form).getByText('Pick an action')).toBeTruthy();
+            fireEvent.click(within(form).getByText('Save'));
+            expect(mocks.saveTask).not.toHaveBeenCalled();
+        } finally {
+            mocks.state.actionTypes = known;
+        }
+    });
+
     it('edits a task, adds a level and sends the whole task back', () => {
         renderOpen();
 
