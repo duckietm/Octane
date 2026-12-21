@@ -52,8 +52,6 @@ export const processPetFragment = (set: IPetItem[], fragment: Map<number, PetDat
 
     for (const itemId of existingIds) !fragment.get(itemId) && removedIds.push(itemId);
 
-    const emptyExistingSet = existingIds.length === 0;
-
     for (const id of removedIds) removePetItemById(id, set);
 
     for (const id of addedIds) {

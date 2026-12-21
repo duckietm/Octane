@@ -321,15 +321,6 @@ export const WiredExtraVariableLevelUpSystemView: FC = () => {
         });
     };
 
-    const modeOptions = [
-        { value: MODE_LINEAR, label: localizeOrFallback('wiredfurni.params.levelup.mode.1', 'Lineare') },
-        { value: MODE_EXPONENTIAL, label: localizeOrFallback('wiredfurni.params.levelup.mode.2', 'Esponenziale') },
-        {
-            value: MODE_MANUAL,
-            label: localizeWithFallback('wiredfurni.params.levelup.mode.0', localizeOrFallback('wiredfurni.params.levelup.mode.3', 'Manuale'))
-        }
-    ];
-
     const subvariableOptions = [
         { key: SUB_CURRENT_LEVEL, suffix: 'current_level' },
         { key: SUB_CURRENT_XP, suffix: 'current_xp' },

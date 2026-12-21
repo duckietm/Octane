@@ -86,8 +86,8 @@ export const useWiredState = () => {
     const [quantifierCode, setQuantifierCode, quantifierCodeRef] = useLiveState<number | null>(null);
     const [allowsFurni, setAllowsFurni] = useState<number>(WiredFurniType.STUFF_SELECTION_OPTION_NONE);
     const selectByType = false;
-    const [neighborhoodTiles, setNeighborhoodTiles] = useState<{ x: number; y: number }[] | null>(null);
-    const [neighborhoodInvert, setNeighborhoodInvert] = useState<boolean>(false);
+    const [, setNeighborhoodTiles] = useState<{ x: number; y: number }[] | null>(null);
+    const [, setNeighborhoodInvert] = useState<boolean>(false);
     const [allowedInteractionTypes, setAllowedInteractionTypes] = useState<string[] | null>(null);
     const [allowedInteractionErrorKey, setAllowedInteractionErrorKey] = useState<string | null>(null);
     // A view's own test for a floor furni pick, next to the interaction names.

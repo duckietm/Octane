@@ -112,8 +112,7 @@ export function air32FlattenedPathToLines(path: FlattenedPath) {
 }
 var defaultQuadraticFlatness = 0.4,
     defaultFlatnessMode = 'second-euclidean',
-    lcdSampleOffsets = Object.freeze([-1 / 3, 0, 1 / 3]),
-    lcdSampleWidth = Math.fround(1 / 3);
+    lcdSampleOffsets = Object.freeze([-1 / 3, 0, 1 / 3]);
 export function rasterizeImp1(glyph: Imp1Glyph, setup: Imp1RasterSetup) {
     validateSetup(setup);
     const lines =

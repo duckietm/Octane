@@ -1,5 +1,5 @@
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { type FC, type ReactElement, useRef, useState } from 'react';
+import { type FC, type ReactElement, useRef } from 'react';
 import { Base } from './Base';
 
 interface InfiniteScrollProps<T = any> {
@@ -10,8 +10,7 @@ interface InfiniteScrollProps<T = any> {
 }
 
 export const InfiniteScroll: FC<InfiniteScrollProps> = (props) => {
-    const { rows = [], overscan = 5, scrollToBottom = false, rowRender = null } = props;
-    const [scrollIndex, setScrollIndex] = useState<number>(rows.length - 1);
+    const { rows = [], overscan = 5, rowRender = null } = props;
     const parentRef = useRef<HTMLDivElement>(null);
 
     const virtualizer = useVirtualizer({

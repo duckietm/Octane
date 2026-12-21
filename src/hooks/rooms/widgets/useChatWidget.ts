@@ -1,7 +1,6 @@
 import {
     GetGuestRoomResultEvent,
     GetRoomEngine,
-    PetFigureData,
     RoomChatSettings,
     RoomChatSettingsEvent,
     RoomDragEvent,
@@ -183,7 +182,6 @@ const useChatWidgetState = () => {
         const chatType = event.chatType;
         let styleId = event.style;
         let userType = 0;
-        let petType = -1;
         let text = event.message;
 
         if (userData) {
@@ -194,7 +192,6 @@ const useChatWidgetState = () => {
             switch (userType) {
                 case RoomObjectType.PET:
                     imageRequest = ChatBubbleUtilities.getPetImage(figure, 2, true, 64, roomObject.model.getValue<string>(RoomObjectVariable.FIGURE_POSTURE));
-                    petType = new PetFigureData(figure).typeId;
                     break;
                 case RoomObjectType.USER:
                     imageRequest = ChatBubbleUtilities.getUserImage(figure);

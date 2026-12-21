@@ -70,7 +70,7 @@ export const CatalogNavigationItemView: FC<CatalogNavigationItemViewProps> = (pr
 
                     reorderPage(data.pageId, targetParentId, targetIndex);
                 }
-            } catch (err) {
+            } catch {
                 // Invalid drag data
             }
         },

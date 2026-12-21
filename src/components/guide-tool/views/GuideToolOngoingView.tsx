@@ -27,7 +27,7 @@ interface GuideToolOngoingViewProps {
 export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
     const scrollDiv = useRef<HTMLDivElement>(null);
 
-    const { isGuide = false, userId = 0, userName = null, userFigure = null, isTyping = false, messageGroups = [], onReport = null } = props;
+    const { isGuide = false, userName = null, userFigure = null, isTyping = false, messageGroups = [], onReport = null } = props;
 
     const [messageText, setMessageText] = useState<string>('');
     const lastSentAtRef = useRef<number | null>(null);

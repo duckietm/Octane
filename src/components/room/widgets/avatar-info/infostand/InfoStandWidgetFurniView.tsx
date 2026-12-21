@@ -663,8 +663,6 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
         (action: string) => {
             if (!action || action === '') return;
 
-            const objectData: string = null;
-
             switch (action) {
                 case 'buy_one': {
                     // One more of a recolourable furni comes in the colour of this one.

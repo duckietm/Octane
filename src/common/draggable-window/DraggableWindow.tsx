@@ -31,9 +31,7 @@ import { DraggableWindowPosition } from './DraggableWindowPosition';
 import { HandheldPeekControls } from './HandheldPeekControls';
 
 const CURRENT_WINDOWS: HTMLElement[] = [];
-const POS_MEMORY: Map<Key, { x: number; y: number }> = new Map();
 const BOUNDS_THRESHOLD_TOP: number = 0;
-const BOUNDS_THRESHOLD_LEFT: number = 0;
 const DRAG_OUTSIDE_PERCENT: number = 0.8;
 const DRAG_START_THRESHOLD_PX: number = 3;
 const CLOSE_BUTTON_SELECTOR: string = '.octane-card-close-button';
