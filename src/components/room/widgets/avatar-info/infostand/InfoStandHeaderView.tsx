@@ -16,13 +16,11 @@ interface InfoStandHeaderViewProps {
  */
 export const InfoStandHeaderView: FC<InfoStandHeaderViewProps> = ({ name, onClose }) => (
     <NativeTextTree>
-        <>
-            <Hint content={LocalizeText('generic.close')}>
-                <BaseButton type="button" className="octane-infostand__close" aria-label={LocalizeText('generic.close')} onClick={onClose} />
-            </Hint>
-            <div className="octane-infostand__header">
-                <span className="octane-infostand__identity">{name}</span>
-            </div>
-        </>
+        <Hint content={LocalizeText('generic.close')}>
+            <BaseButton type="button" className="octane-infostand__close" aria-label={LocalizeText('generic.close')} onClick={onClose} />
+        </Hint>
+        <div className="octane-infostand__header">
+            <span className="octane-infostand__identity">{name}</span>
+        </div>
     </NativeTextTree>
 );

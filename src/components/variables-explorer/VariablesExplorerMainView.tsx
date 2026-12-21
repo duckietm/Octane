@@ -180,113 +180,106 @@ export const VariablesExplorerMainView: FC<VariablesExplorerMainViewProps> = ({ 
     if (isHandheld)
         return (
             <NativeTextTree>
-                <>
-                    <HandheldVariablesExplorerMain
-                        hasWriteAccess={client.hasWriteAccess}
-                        hotelName={hotelName}
-                        lookupInput={lookupInput}
-                        lookupKind={lookupKind}
-                        lookupKinds={EXPLORER_LOOKUP_KINDS}
-                        roomId={connection.roomId}
-                        status={status}
-                        tab={tabProps}
-                        onClose={onClose}
-                        onDisconnect={onDisconnect}
-                        onGlobalVariables={() => setHolderTarget({ scope: 'global' })}
-                        onLookupInput={setLookupInput}
-                        onLookupKind={(value) => setLookupKind(value as ExplorerLookupKind)}
-                        onOpenLookup={openLookup}
-                        onReload={reloadVariables}
-                    />
-                    {subWindows}
-                </>
+                <HandheldVariablesExplorerMain
+                    hasWriteAccess={client.hasWriteAccess}
+                    hotelName={hotelName}
+                    lookupInput={lookupInput}
+                    lookupKind={lookupKind}
+                    lookupKinds={EXPLORER_LOOKUP_KINDS}
+                    roomId={connection.roomId}
+                    status={status}
+                    tab={tabProps}
+                    onClose={onClose}
+                    onDisconnect={onDisconnect}
+                    onGlobalVariables={() => setHolderTarget({ scope: 'global' })}
+                    onLookupInput={setLookupInput}
+                    onLookupKind={(value) => setLookupKind(value as ExplorerLookupKind)}
+                    onOpenLookup={openLookup}
+                    onReload={reloadVariables}
+                />
+                {subWindows}
             </NativeTextTree>
         );
 
     return (
         <NativeTextTree>
-            <>
-                <OctaneCardView
-                    handheldScale={HANDHELD_MIN_FRAME_SCALE}
-                    className="min-w-140 max-w-140 octane-variables-explorer-window"
-                    theme="primary-slim"
-                    uniqueKey="variables-explorer"
-                    windowPosition={DraggableWindowPosition.TOP_LEFT}
-                    offsetLeft={120}
-                    offsetTop={60}
-                >
-                    <OctaneCardHeaderView
-                        headerText={localizeWithFallback('wiredmenu.variables_explorer.title', 'Variables Explorer')}
-                        onCloseClick={onClose}
-                    />
-                    <OctaneCardContentView className="text-black bg-[#e9e6d9]" gap={2}>
-                        <div className="mx-3 mt-3 rounded border border-[#c8c2b2] bg-white px-3 py-2 flex items-center justify-between gap-3 text-[12px]">
-                            <div className="flex flex-col min-w-0">
-                                <Text bold truncate>
-                                    {hotelName} &middot; {explorerRoomLabel(connection.roomId)}
-                                </Text>
-                                <Text small className="text-[#6b6659]">
-                                    {explorerAccessLabel(client.hasWriteAccess)}
-                                </Text>
-                            </div>
-                            <div className="flex gap-2 shrink-0">
-                                <Button variant="secondary" onClick={reloadVariables}>
-                                    {localizeWithFallback('octane.variables_explorer.reload', 'Reload')}
-                                </Button>
-                                <Button variant="secondary" onClick={onDisconnect}>
-                                    {localizeWithFallback('octane.variables_explorer.disconnect', 'Disconnect')}
-                                </Button>
-                            </div>
+            <OctaneCardView
+                handheldScale={HANDHELD_MIN_FRAME_SCALE}
+                className="min-w-140 max-w-140 octane-variables-explorer-window"
+                theme="primary-slim"
+                uniqueKey="variables-explorer"
+                windowPosition={DraggableWindowPosition.TOP_LEFT}
+                offsetLeft={120}
+                offsetTop={60}
+            >
+                <OctaneCardHeaderView headerText={localizeWithFallback('wiredmenu.variables_explorer.title', 'Variables Explorer')} onCloseClick={onClose} />
+                <OctaneCardContentView className="text-black bg-[#e9e6d9]" gap={2}>
+                    <div className="mx-3 mt-3 rounded border border-[#c8c2b2] bg-white px-3 py-2 flex items-center justify-between gap-3 text-[12px]">
+                        <div className="flex flex-col min-w-0">
+                            <Text bold truncate>
+                                {hotelName} &middot; {explorerRoomLabel(connection.roomId)}
+                            </Text>
+                            <Text small className="text-[#6b6659]">
+                                {explorerAccessLabel(client.hasWriteAccess)}
+                            </Text>
                         </div>
-                        <WiredVariablesTabView {...tabProps} />
-                        <div className="mx-3 flex flex-wrap items-center gap-2 text-[12px]">
-                            <Text bold>{localizeWithFallback('octane.variables_explorer.look_up_a_holder', 'Look up a holder:')}</Text>
-                            <Select
-                                aria-label={localizeWithFallback('octane.variables_explorer.holder_kind', 'Holder kind')}
-                                className={FIELD_CLASS}
-                                value={lookupKind}
-                                onChange={(event) => setLookupKind(event.target.value as ExplorerLookupKind)}
-                            >
-                                {EXPLORER_LOOKUP_KINDS.map((kind) => (
-                                    <option key={kind.value} value={kind.value}>
-                                        {kind.label}
-                                    </option>
-                                ))}
-                            </Select>
-                            <input
-                                aria-label={localizeWithFallback('octane.variables_explorer.holder', 'Holder')}
-                                className={`${FIELD_CLASS} w-35`}
-                                type="text"
-                                value={lookupInput}
-                                onChange={(event) => setLookupInput(event.target.value)}
-                                onKeyDown={(event) => {
-                                    if (event.key !== 'Enter') return;
+                        <div className="flex gap-2 shrink-0">
+                            <Button variant="secondary" onClick={reloadVariables}>
+                                {localizeWithFallback('octane.variables_explorer.reload', 'Reload')}
+                            </Button>
+                            <Button variant="secondary" onClick={onDisconnect}>
+                                {localizeWithFallback('octane.variables_explorer.disconnect', 'Disconnect')}
+                            </Button>
+                        </div>
+                    </div>
+                    <WiredVariablesTabView {...tabProps} />
+                    <div className="mx-3 flex flex-wrap items-center gap-2 text-[12px]">
+                        <Text bold>{localizeWithFallback('octane.variables_explorer.look_up_a_holder', 'Look up a holder:')}</Text>
+                        <Select
+                            aria-label={localizeWithFallback('octane.variables_explorer.holder_kind', 'Holder kind')}
+                            className={FIELD_CLASS}
+                            value={lookupKind}
+                            onChange={(event) => setLookupKind(event.target.value as ExplorerLookupKind)}
+                        >
+                            {EXPLORER_LOOKUP_KINDS.map((kind) => (
+                                <option key={kind.value} value={kind.value}>
+                                    {kind.label}
+                                </option>
+                            ))}
+                        </Select>
+                        <input
+                            aria-label={localizeWithFallback('octane.variables_explorer.holder', 'Holder')}
+                            className={`${FIELD_CLASS} w-35`}
+                            type="text"
+                            value={lookupInput}
+                            onChange={(event) => setLookupInput(event.target.value)}
+                            onKeyDown={(event) => {
+                                if (event.key !== 'Enter') return;
 
-                                    event.preventDefault();
-                                    openLookup();
-                                }}
-                            />
-                            <Button variant="secondary" onClick={openLookup}>
-                                {localizeWithFallback('octane.variables_explorer.open', 'Open')}
-                            </Button>
-                            <Button variant="secondary" onClick={() => setHolderTarget({ scope: 'global' })}>
-                                {localizeWithFallback('octane.variables_explorer.global_variables', 'Global variables')}
-                            </Button>
-                        </div>
-                        <div className="mx-3 mb-3 min-h-6.5">
-                            {!!status && (
-                                <div
-                                    className={`rounded border px-2 py-1 text-[12px] ${status.isError ? 'border-[#d9a3a3] bg-[#fbeaea] text-[#8c2424]' : 'border-[#a9c9a4] bg-[#e8f4e5] text-[#2a6a24]'}`}
-                                    role={status.isError ? 'alert' : 'status'}
-                                >
-                                    {status.text}
-                                </div>
-                            )}
-                        </div>
-                    </OctaneCardContentView>
-                </OctaneCardView>
-                {subWindows}
-            </>
+                                event.preventDefault();
+                                openLookup();
+                            }}
+                        />
+                        <Button variant="secondary" onClick={openLookup}>
+                            {localizeWithFallback('octane.variables_explorer.open', 'Open')}
+                        </Button>
+                        <Button variant="secondary" onClick={() => setHolderTarget({ scope: 'global' })}>
+                            {localizeWithFallback('octane.variables_explorer.global_variables', 'Global variables')}
+                        </Button>
+                    </div>
+                    <div className="mx-3 mb-3 min-h-6.5">
+                        {!!status && (
+                            <div
+                                className={`rounded border px-2 py-1 text-[12px] ${status.isError ? 'border-[#d9a3a3] bg-[#fbeaea] text-[#8c2424]' : 'border-[#a9c9a4] bg-[#e8f4e5] text-[#2a6a24]'}`}
+                                role={status.isError ? 'alert' : 'status'}
+                            >
+                                {status.text}
+                            </div>
+                        )}
+                    </div>
+                </OctaneCardContentView>
+            </OctaneCardView>
+            {subWindows}
         </NativeTextTree>
     );
 };

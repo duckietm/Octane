@@ -26,46 +26,44 @@ export const RoomPromotesWidgetView: FC = () => {
 
     return (
         <NativeTextTree>
-            <>
-                {promoteInformation.data.adId !== -1 && (
-                    <div className="px-1.25 py-1.5 [box-shadow:inset_0_5px_#22222799,inset_0_-4px_#12121599] text-sm  bg-[#1c1c20f2] rounded">
-                        <div className="flex flex-col">
-                            <Flex
-                                component={BaseButton}
-                                type="button"
-                                pointer
-                                alignItems="center"
-                                justifyContent="between"
-                                onClick={(event) => setIsOpen((value) => !value)}
-                            >
-                                <Text overflow="hidden" variant="white">
-                                    {promoteInformation.data.eventName}
-                                </Text>
-                                {isOpen && <FaChevronUp className="fa-icon" />}
-                                {!isOpen && <FaChevronDown className="fa-icon" />}
-                            </Flex>
-                            {isOpen && userId !== promoteInformation.data.ownerAvatarId && (
-                                <RoomPromoteOtherEventWidgetView eventDescription={promoteInformation.data.eventDescription} />
-                            )}
-                            {isOpen && isOwnEvent && (
-                                <RoomPromoteMyOwnEventWidgetView
-                                    eventDescription={promoteInformation.data.eventDescription}
-                                    setIsEditingPromote={() => setEditingAdId(promoteInformation.data.adId)}
-                                />
-                            )}
-                            {isEditingPromote && (
-                                <RoomPromoteEditWidgetView
-                                    key={promoteInformation.data.adId}
-                                    eventDescription={promoteInformation.data.eventDescription}
-                                    eventId={promoteInformation.data.adId}
-                                    eventName={promoteInformation.data.eventName}
-                                    setIsEditingPromote={() => setEditingAdId(null)}
-                                />
-                            )}
-                        </div>
+            {promoteInformation.data.adId !== -1 && (
+                <div className="px-1.25 py-1.5 [box-shadow:inset_0_5px_#22222799,inset_0_-4px_#12121599] text-sm  bg-[#1c1c20f2] rounded">
+                    <div className="flex flex-col">
+                        <Flex
+                            component={BaseButton}
+                            type="button"
+                            pointer
+                            alignItems="center"
+                            justifyContent="between"
+                            onClick={(event) => setIsOpen((value) => !value)}
+                        >
+                            <Text overflow="hidden" variant="white">
+                                {promoteInformation.data.eventName}
+                            </Text>
+                            {isOpen && <FaChevronUp className="fa-icon" />}
+                            {!isOpen && <FaChevronDown className="fa-icon" />}
+                        </Flex>
+                        {isOpen && userId !== promoteInformation.data.ownerAvatarId && (
+                            <RoomPromoteOtherEventWidgetView eventDescription={promoteInformation.data.eventDescription} />
+                        )}
+                        {isOpen && isOwnEvent && (
+                            <RoomPromoteMyOwnEventWidgetView
+                                eventDescription={promoteInformation.data.eventDescription}
+                                setIsEditingPromote={() => setEditingAdId(promoteInformation.data.adId)}
+                            />
+                        )}
+                        {isEditingPromote && (
+                            <RoomPromoteEditWidgetView
+                                key={promoteInformation.data.adId}
+                                eventDescription={promoteInformation.data.eventDescription}
+                                eventId={promoteInformation.data.adId}
+                                eventName={promoteInformation.data.eventName}
+                                setIsEditingPromote={() => setEditingAdId(null)}
+                            />
+                        )}
                     </div>
-                )}
-            </>
+                </div>
+            )}
         </NativeTextTree>
     );
 };

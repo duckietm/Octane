@@ -11,11 +11,9 @@ export const HabboWayWindowsView: FC = () => {
 
     return (
         <NativeTextTree>
-            <>
-                {habboWayPage >= 0 && <HabboWayView page={habboWayPage} setPage={setHabboWayPage} startQuiz={startQuiz} />}
-                {bookletPage >= 0 && <SafetyBookletView page={bookletPage} setPage={setBookletPage} startQuiz={startQuiz} />}
-                {quiz && <HabboWayQuizView closeQuiz={closeQuiz} moveQuestion={moveQuestion} quiz={quiz} reviewQuiz={reviewQuiz} selectAnswer={selectAnswer} />}
-            </>
+            {habboWayPage >= 0 && <HabboWayView page={habboWayPage} setPage={setHabboWayPage} startQuiz={startQuiz} />}
+            {bookletPage >= 0 && <SafetyBookletView page={bookletPage} setPage={setBookletPage} startQuiz={startQuiz} />}
+            {quiz && <HabboWayQuizView closeQuiz={closeQuiz} moveQuestion={moveQuestion} quiz={quiz} reviewQuiz={reviewQuiz} selectAnswer={selectAnswer} />}
         </NativeTextTree>
     );
 };

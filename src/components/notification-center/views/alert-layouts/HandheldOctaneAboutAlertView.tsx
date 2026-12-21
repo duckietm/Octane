@@ -22,15 +22,11 @@ export const HandheldOctaneAboutAlertView: FC<HandheldOctaneAboutAlertViewProps>
 
     return (
         <HandheldCenterCard
-            actions={
-                <>
-                    {OCTANE_ABOUT.links.map((link) => (
-                        <BaseButton key={link.url} className="octane-handheld-rx__button is-primary" onClick={() => onLink(link.url)}>
-                            {link.label}
-                        </BaseButton>
-                    ))}
-                </>
-            }
+            actions={OCTANE_ABOUT.links.map((link) => (
+                <BaseButton key={link.url} className="octane-handheld-rx__button is-primary" onClick={() => onLink(link.url)}>
+                    {link.label}
+                </BaseButton>
+            ))}
             className="octane-handheld-about"
             testId="handheld-octane-about"
             title={title}

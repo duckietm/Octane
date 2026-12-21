@@ -84,11 +84,9 @@ export const CatalogBuildersClubStatusView: FC = () => {
 
     return (
         <NativeTextTree>
-            <>
-                <div className="octane-catalog-standard-header-title">{title}</div>
-                <div className="octane-catalog-standard-header-description is-builder-membership">{durationText}</div>
-                <div className="octane-catalog-standard-header-description is-builder-limit">{limitText}</div>
-            </>
+            <div className="octane-catalog-standard-header-title">{title}</div>
+            <div className="octane-catalog-standard-header-description is-builder-membership">{durationText}</div>
+            <div className="octane-catalog-standard-header-description is-builder-limit">{limitText}</div>
         </NativeTextTree>
     );
 };

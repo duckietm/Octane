@@ -1087,145 +1087,141 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                                 )}
                             </div>
                         )}
-                        {showBuildtools && (
-                            <>
-                                {dropdownOpen && !handheld && (
-                                    <div className="octane-infostand-buildtools flex gap-1 w-full">
-                                        <div className="flex-1 bg-[#3D5D63] rounded-md border border-white p-0.5 flex flex-col gap-1">
-                                            <Text small variant="white">
-                                                {LocalizeText('group.edit.badge.position')}
-                                            </Text>
-                                            <div className="flex flex-col items-center gap-0.5">
-                                                <div className="flex gap-[0.6em]">
-                                                    <BaseButton
-                                                        className={`${MOVE_BUTTON_CLASS} rotate-225`}
-                                                        aria-label={localizeWithFallback('octane.infostand.position.move_up_left', 'Move up-left')}
-                                                        onClick={() => sendUpdate(-1, 0, furniLocationZ ?? 0, 0)}
-                                                    >
-                                                        <GrFormNextLink size="1.7em" />
-                                                    </BaseButton>
-                                                    <BaseButton
-                                                        className={`${MOVE_BUTTON_CLASS} rotate-315`}
-                                                        aria-label={localizeWithFallback('octane.infostand.position.move_up_right', 'Move up-right')}
-                                                        onClick={() => sendUpdate(0, -1, furniLocationZ ?? 0, 0)}
-                                                    >
-                                                        <GrFormNextLink size="1.7em" />
-                                                    </BaseButton>
-                                                </div>
-                                                <div className="flex gap-[0.6em]">
-                                                    <BaseButton
-                                                        className={`${MOVE_BUTTON_CLASS} rotate-135`}
-                                                        aria-label={localizeWithFallback('octane.infostand.position.move_down_left', 'Move down-left')}
-                                                        onClick={() => sendUpdate(0, 1, furniLocationZ ?? 0, 0)}
-                                                    >
-                                                        <GrFormNextLink size="1.7em" />
-                                                    </BaseButton>
-                                                    <BaseButton
-                                                        className={`${MOVE_BUTTON_CLASS} rotate-45`}
-                                                        aria-label={localizeWithFallback('octane.infostand.position.move_down_right', 'Move down-right')}
-                                                        onClick={() => sendUpdate(1, 0, furniLocationZ ?? 0, 0)}
-                                                    >
-                                                        <GrFormNextLink size="1.7em" />
-                                                    </BaseButton>
-                                                </div>
-                                            </div>
-                                            <Text small variant="white">
-                                                {LocalizeText('infostand.button.rotate')}
-                                            </Text>
-                                            <div className="flex justify-center gap-[0.6em]">
-                                                <BaseButton
-                                                    className="bg-[#D1A245] text-black w-7 h-7 border-2 border-[#eee] cursor-pointer rounded-full flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
-                                                    aria-label={localizeWithFallback('octane.infostand.position.rotate_left', 'Rotate left')}
-                                                    onClick={() => sendUpdate(0, 0, furniLocationZ ?? 0, -1)}
-                                                >
-                                                    <GrRotateLeft size="1.4em" />
-                                                </BaseButton>
-                                                <BaseButton
-                                                    className="bg-[#D1A245] text-black w-7 h-7 border-2 border-[#eee] cursor-pointer rounded-full flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
-                                                    aria-label={localizeWithFallback('octane.infostand.position.rotate_right', 'Rotate right')}
-                                                    onClick={() => sendUpdate(0, 0, furniLocationZ ?? 0, 1)}
-                                                >
-                                                    <GrRotateRight size="1.4em" />
-                                                </BaseButton>
-                                            </div>
+                        {showBuildtools && dropdownOpen && !handheld && (
+                            <div className="octane-infostand-buildtools flex gap-1 w-full">
+                                <div className="flex-1 bg-[#3D5D63] rounded-md border border-white p-0.5 flex flex-col gap-1">
+                                    <Text small variant="white">
+                                        {LocalizeText('group.edit.badge.position')}
+                                    </Text>
+                                    <div className="flex flex-col items-center gap-0.5">
+                                        <div className="flex gap-[0.6em]">
+                                            <BaseButton
+                                                className={`${MOVE_BUTTON_CLASS} rotate-225`}
+                                                aria-label={localizeWithFallback('octane.infostand.position.move_up_left', 'Move up-left')}
+                                                onClick={() => sendUpdate(-1, 0, furniLocationZ ?? 0, 0)}
+                                            >
+                                                <GrFormNextLink size="1.7em" />
+                                            </BaseButton>
+                                            <BaseButton
+                                                className={`${MOVE_BUTTON_CLASS} rotate-315`}
+                                                aria-label={localizeWithFallback('octane.infostand.position.move_up_right', 'Move up-right')}
+                                                onClick={() => sendUpdate(0, -1, furniLocationZ ?? 0, 0)}
+                                            >
+                                                <GrFormNextLink size="1.7em" />
+                                            </BaseButton>
                                         </div>
-                                        <div className="flex-1 bg-[#3D5D63] rounded-md border border-white p-0.5 flex flex-col gap-1">
-                                            <Text small variant="white">
-                                                {LocalizeText('stack.magic.tile.height.label')}
-                                            </Text>
-                                            <NumberInput
-                                                spellCheck={false}
-                                                className="w-full text-xs bg-[#1a1a2a] text-white border border-[#ffffff44] rounded px-1 py-0.5"
-                                                value={furniLocationZ !== null ? furniLocationZ.toString() : ''}
-                                                onChange={handleHeightChange}
-                                                onBlur={handleHeightBlur}
-                                                min={0}
-                                                max={MAX_FURNI_HEIGHT}
-                                                step={0.1}
-                                            />
-                                            <div className="flex justify-center gap-1">
-                                                <div className="flex flex-col items-center gap-0.5">
-                                                    <BaseButton
-                                                        className={RAISE_BUTTON_CLASS}
-                                                        aria-label={`${LocalizeText('stack.magic.tile.height.label')} +1`}
-                                                        onClick={() => adjustHeight(1)}
-                                                    >
-                                                        <span>↑</span>
-                                                    </BaseButton>
-                                                    <Text small variant="white" align="center">
-                                                        █
-                                                    </Text>
-                                                    <BaseButton
-                                                        className={LOWER_BUTTON_CLASS}
-                                                        aria-label={`${LocalizeText('stack.magic.tile.height.label')} -1`}
-                                                        onClick={() => adjustHeight(-1)}
-                                                    >
-                                                        <span>↓</span>
-                                                    </BaseButton>
-                                                </div>
-                                                <div className="flex flex-col items-center gap-0.5">
-                                                    <BaseButton
-                                                        className={RAISE_BUTTON_CLASS}
-                                                        aria-label={`${LocalizeText('stack.magic.tile.height.label')} +0.1`}
-                                                        onClick={() => adjustHeight(0.1)}
-                                                    >
-                                                        <span>↑</span>
-                                                    </BaseButton>
-                                                    <Text small variant="white" align="center">
-                                                        ▄
-                                                    </Text>
-                                                    <BaseButton
-                                                        className={LOWER_BUTTON_CLASS}
-                                                        aria-label={`${LocalizeText('stack.magic.tile.height.label')} -0.1`}
-                                                        onClick={() => adjustHeight(-0.1)}
-                                                    >
-                                                        <span>↓</span>
-                                                    </BaseButton>
-                                                </div>
-                                                <div className="flex flex-col items-center gap-0.5">
-                                                    <BaseButton
-                                                        className={RAISE_BUTTON_CLASS}
-                                                        aria-label={`${LocalizeText('stack.magic.tile.height.label')} +0.01`}
-                                                        onClick={() => adjustHeight(0.01)}
-                                                    >
-                                                        <span>↑</span>
-                                                    </BaseButton>
-                                                    <Text small variant="white" align="center">
-                                                        _
-                                                    </Text>
-                                                    <BaseButton
-                                                        className={LOWER_BUTTON_CLASS}
-                                                        aria-label={`${LocalizeText('stack.magic.tile.height.label')} -0.01`}
-                                                        onClick={() => adjustHeight(-0.01)}
-                                                    >
-                                                        <span>↓</span>
-                                                    </BaseButton>
-                                                </div>
-                                            </div>
+                                        <div className="flex gap-[0.6em]">
+                                            <BaseButton
+                                                className={`${MOVE_BUTTON_CLASS} rotate-135`}
+                                                aria-label={localizeWithFallback('octane.infostand.position.move_down_left', 'Move down-left')}
+                                                onClick={() => sendUpdate(0, 1, furniLocationZ ?? 0, 0)}
+                                            >
+                                                <GrFormNextLink size="1.7em" />
+                                            </BaseButton>
+                                            <BaseButton
+                                                className={`${MOVE_BUTTON_CLASS} rotate-45`}
+                                                aria-label={localizeWithFallback('octane.infostand.position.move_down_right', 'Move down-right')}
+                                                onClick={() => sendUpdate(1, 0, furniLocationZ ?? 0, 0)}
+                                            >
+                                                <GrFormNextLink size="1.7em" />
+                                            </BaseButton>
                                         </div>
                                     </div>
-                                )}
-                            </>
+                                    <Text small variant="white">
+                                        {LocalizeText('infostand.button.rotate')}
+                                    </Text>
+                                    <div className="flex justify-center gap-[0.6em]">
+                                        <BaseButton
+                                            className="bg-[#D1A245] text-black w-7 h-7 border-2 border-[#eee] cursor-pointer rounded-full flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
+                                            aria-label={localizeWithFallback('octane.infostand.position.rotate_left', 'Rotate left')}
+                                            onClick={() => sendUpdate(0, 0, furniLocationZ ?? 0, -1)}
+                                        >
+                                            <GrRotateLeft size="1.4em" />
+                                        </BaseButton>
+                                        <BaseButton
+                                            className="bg-[#D1A245] text-black w-7 h-7 border-2 border-[#eee] cursor-pointer rounded-full flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
+                                            aria-label={localizeWithFallback('octane.infostand.position.rotate_right', 'Rotate right')}
+                                            onClick={() => sendUpdate(0, 0, furniLocationZ ?? 0, 1)}
+                                        >
+                                            <GrRotateRight size="1.4em" />
+                                        </BaseButton>
+                                    </div>
+                                </div>
+                                <div className="flex-1 bg-[#3D5D63] rounded-md border border-white p-0.5 flex flex-col gap-1">
+                                    <Text small variant="white">
+                                        {LocalizeText('stack.magic.tile.height.label')}
+                                    </Text>
+                                    <NumberInput
+                                        spellCheck={false}
+                                        className="w-full text-xs bg-[#1a1a2a] text-white border border-[#ffffff44] rounded px-1 py-0.5"
+                                        value={furniLocationZ !== null ? furniLocationZ.toString() : ''}
+                                        onChange={handleHeightChange}
+                                        onBlur={handleHeightBlur}
+                                        min={0}
+                                        max={MAX_FURNI_HEIGHT}
+                                        step={0.1}
+                                    />
+                                    <div className="flex justify-center gap-1">
+                                        <div className="flex flex-col items-center gap-0.5">
+                                            <BaseButton
+                                                className={RAISE_BUTTON_CLASS}
+                                                aria-label={`${LocalizeText('stack.magic.tile.height.label')} +1`}
+                                                onClick={() => adjustHeight(1)}
+                                            >
+                                                <span>↑</span>
+                                            </BaseButton>
+                                            <Text small variant="white" align="center">
+                                                █
+                                            </Text>
+                                            <BaseButton
+                                                className={LOWER_BUTTON_CLASS}
+                                                aria-label={`${LocalizeText('stack.magic.tile.height.label')} -1`}
+                                                onClick={() => adjustHeight(-1)}
+                                            >
+                                                <span>↓</span>
+                                            </BaseButton>
+                                        </div>
+                                        <div className="flex flex-col items-center gap-0.5">
+                                            <BaseButton
+                                                className={RAISE_BUTTON_CLASS}
+                                                aria-label={`${LocalizeText('stack.magic.tile.height.label')} +0.1`}
+                                                onClick={() => adjustHeight(0.1)}
+                                            >
+                                                <span>↑</span>
+                                            </BaseButton>
+                                            <Text small variant="white" align="center">
+                                                ▄
+                                            </Text>
+                                            <BaseButton
+                                                className={LOWER_BUTTON_CLASS}
+                                                aria-label={`${LocalizeText('stack.magic.tile.height.label')} -0.1`}
+                                                onClick={() => adjustHeight(-0.1)}
+                                            >
+                                                <span>↓</span>
+                                            </BaseButton>
+                                        </div>
+                                        <div className="flex flex-col items-center gap-0.5">
+                                            <BaseButton
+                                                className={RAISE_BUTTON_CLASS}
+                                                aria-label={`${LocalizeText('stack.magic.tile.height.label')} +0.01`}
+                                                onClick={() => adjustHeight(0.01)}
+                                            >
+                                                <span>↑</span>
+                                            </BaseButton>
+                                            <Text small variant="white" align="center">
+                                                _
+                                            </Text>
+                                            <BaseButton
+                                                className={LOWER_BUTTON_CLASS}
+                                                aria-label={`${LocalizeText('stack.magic.tile.height.label')} -0.01`}
+                                                onClick={() => adjustHeight(-0.01)}
+                                            >
+                                                <span>↓</span>
+                                            </BaseButton>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         )}
                         {furniKeys.length > 0 && (
                             <>
@@ -1448,20 +1444,18 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
 
         return (
             <NativeTextTree>
-                <>
-                    <HandheldFurniDrawerView
-                        actions={actions.filter(Boolean) as HandheldFurniDrawerAction[]}
-                        avatarInfo={avatarInfo}
-                        details={panel}
-                        expanded={handheld.expanded}
-                        menu={handheld.menu}
-                        ownerText={infostandFurniOwnerText(avatarInfo)}
-                        roomId={roomSession.roomId}
-                        onClose={onClose}
-                        onExpandedChange={handheld.onExpandedChange}
-                    />
-                    {positionEditor}
-                </>
+                <HandheldFurniDrawerView
+                    actions={actions.filter(Boolean) as HandheldFurniDrawerAction[]}
+                    avatarInfo={avatarInfo}
+                    details={panel}
+                    expanded={handheld.expanded}
+                    menu={handheld.menu}
+                    ownerText={infostandFurniOwnerText(avatarInfo)}
+                    roomId={roomSession.roomId}
+                    onClose={onClose}
+                    onExpandedChange={handheld.onExpandedChange}
+                />
+                {positionEditor}
             </NativeTextTree>
         );
     }

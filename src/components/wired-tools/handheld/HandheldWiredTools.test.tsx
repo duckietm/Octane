@@ -71,7 +71,7 @@ const withWindows = (node: ReactNode) => {
     container.id = 'draggable-windows-container';
     document.body.appendChild(container);
 
-    return render(<>{node}</>);
+    return render(node);
 };
 
 const TABS = [

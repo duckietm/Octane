@@ -85,21 +85,18 @@ export const FurnitureStickieView: FC = () => {
                             {canModify && (
                                 <>
                                     <BaseButton type="button" className="octane-stickie-image stickie-trash header-trash" onClick={trash}></BaseButton>
-                                    {!isThemed && (
-                                        <>
-                                            {STICKIE_COLORS.map((stickieColor) => {
-                                                return (
-                                                    <BaseButton
-                                                        type="button"
-                                                        key={stickieColor}
-                                                        className="stickie-color ms-1"
-                                                        style={{ backgroundColor: ColorUtils.makeColorHex(stickieColor) }}
-                                                        onClick={(event) => updateColor(stickieColor)}
-                                                    />
-                                                );
-                                            })}
-                                        </>
-                                    )}
+                                    {!isThemed &&
+                                        STICKIE_COLORS.map((stickieColor) => {
+                                            return (
+                                                <BaseButton
+                                                    type="button"
+                                                    key={stickieColor}
+                                                    className="stickie-color ms-1"
+                                                    style={{ backgroundColor: ColorUtils.makeColorHex(stickieColor) }}
+                                                    onClick={(event) => updateColor(stickieColor)}
+                                                />
+                                            );
+                                        })}
                                 </>
                             )}
                         </div>

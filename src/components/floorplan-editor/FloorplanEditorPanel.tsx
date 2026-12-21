@@ -238,246 +238,230 @@ export const FloorplanEditorPanel: FC<Props> = ({ externalSession, onHide }) => 
 
     return (
         <NativeTextTree>
-            <>
-                {
-                    // AIR floor_plan_editor_bc: a 662x600 frame, which can be made bigger (the plan then gets the room), with the subtitle strip, the plan panel (draw mode, tile height,
-                    // heightmap) on the left, the preview panel (enter direction, room options, wall height, preview) on the
-                    // right and the reload / import-export / cancel / save buttons at the bottom.
-                    <OctaneCardView
-                        handheldSheet
-                        handheldPeek={{ label: externalSession?.title ?? LocalizeText('floor.plan.editor.title') }}
-                        uniqueKey="floorpan-editor"
-                        className="w-165.5 h-150 min-w-165.5 min-h-150 max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]"
-                        classNames={['octane-floorplan-window']}
-                        theme="primary-slim"
-                    >
-                        <OctaneCardHeaderView headerText={externalSession?.title ?? LocalizeText('floor.plan.editor.title')} onCloseClick={closeEditor}>
-                            {/* AIR's floor plan editor frame has a help button beside the close button: the Builders Club info page. */}
-                            <Hint content={localizeWithFallback('help.button.tooltip', 'Help')}>
-                                <BaseButton
-                                    aria-label={localizeWithFallback('help.button.tooltip', 'Help')}
-                                    className="fp-header-help"
-                                    type="button"
-                                    onClick={() => CreateLinkEvent('habbopages/builders-club/info')}
-                                    onMouseDown={(event) => event.stopPropagation()}
-                                />
-                            </Hint>
-                        </OctaneCardHeaderView>
-                        <OctaneCardContentView overflow="hidden" className="flex flex-col">
-                            <div className="fp-body">
-                                <div className="fp-banner">
-                                    <span className="fp-banner-logo" />
-                                    <span className="fp-banner-text">
-                                        {localizeOr(
-                                            'floor.plan.editor.subtitle',
-                                            localizeWithFallback(
-                                                'octane.floorplan_editor.edit_the_floor_plan_of_your',
-                                                'Edit the floor plan of your room to build more complex rooms and games.'
-                                            )
-                                        )}
-                                    </span>
-                                    {!isExternal && (
-                                        <div className="fp-banner-toggles">
-                                            <Base
-                                                component={BaseButton}
-                                                type="button"
-                                                pointer
-                                                data-testid="floorplan-live-sync"
-                                                data-active={liveSync ? 'true' : 'false'}
-                                                className={`fp-toggle ${liveSync ? 'is-on' : ''}`}
-                                                onClick={() => setLiveSync((v) => !v)}
-                                                title={localizeWithFallback(
-                                                    'octane.floorplan_editor.local_in_room_preview_while_drawing',
-                                                    'Local in-room preview while drawing (does not save to server)'
-                                                )}
-                                            >
-                                                <span className="fp-toggle-dot" />
-                                                {liveSync
-                                                    ? localizeWithFallback('octane.floorplan_editor.live_preview_on', 'Live preview ON')
-                                                    : localizeWithFallback('octane.floorplan_editor.live_preview_off', 'Live preview OFF')}
-                                            </Base>
-                                            <Base
-                                                component={BaseButton}
-                                                type="button"
-                                                pointer
-                                                data-testid="floorplan-auto-pickup"
-                                                data-active={state.pickUpBlocking ? 'true' : 'false'}
-                                                className={`fp-toggle is-warm ${state.pickUpBlocking ? 'is-on' : ''}`}
-                                                onClick={() => dispatch({ type: 'SET_PICK_UP_BLOCKING', value: !state.pickUpBlocking })}
-                                                title={localizeWithFallback(
-                                                    'octane.floorplan_editor.on_save_pick_up_furniture_blocking',
-                                                    "On save: pick up furniture blocking the new floor plan and return it to its owner's inventory"
-                                                )}
-                                            >
-                                                <span className="fp-toggle-dot" />
-                                                {state.pickUpBlocking
-                                                    ? localizeWithFallback('octane.floorplan_editor.pick_up_blocking_furni_on', 'Pick up blocking furni ON')
-                                                    : localizeWithFallback('octane.floorplan_editor.pick_up_blocking_furni_off', 'Pick up blocking furni OFF')}
-                                            </Base>
-                                        </div>
+            {
+                // AIR floor_plan_editor_bc: a 662x600 frame, which can be made bigger (the plan then gets the room), with the subtitle strip, the plan panel (draw mode, tile height,
+                // heightmap) on the left, the preview panel (enter direction, room options, wall height, preview) on the
+                // right and the reload / import-export / cancel / save buttons at the bottom.
+                <OctaneCardView
+                    handheldSheet
+                    handheldPeek={{ label: externalSession?.title ?? LocalizeText('floor.plan.editor.title') }}
+                    uniqueKey="floorpan-editor"
+                    className="w-165.5 h-150 min-w-165.5 min-h-150 max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]"
+                    classNames={['octane-floorplan-window']}
+                    theme="primary-slim"
+                >
+                    <OctaneCardHeaderView headerText={externalSession?.title ?? LocalizeText('floor.plan.editor.title')} onCloseClick={closeEditor}>
+                        {/* AIR's floor plan editor frame has a help button beside the close button: the Builders Club info page. */}
+                        <Hint content={localizeWithFallback('help.button.tooltip', 'Help')}>
+                            <BaseButton
+                                aria-label={localizeWithFallback('help.button.tooltip', 'Help')}
+                                className="fp-header-help"
+                                type="button"
+                                onClick={() => CreateLinkEvent('habbopages/builders-club/info')}
+                                onMouseDown={(event) => event.stopPropagation()}
+                            />
+                        </Hint>
+                    </OctaneCardHeaderView>
+                    <OctaneCardContentView overflow="hidden" className="flex flex-col">
+                        <div className="fp-body">
+                            <div className="fp-banner">
+                                <span className="fp-banner-logo" />
+                                <span className="fp-banner-text">
+                                    {localizeOr(
+                                        'floor.plan.editor.subtitle',
+                                        localizeWithFallback(
+                                            'octane.floorplan_editor.edit_the_floor_plan_of_your',
+                                            'Edit the floor plan of your room to build more complex rooms and games.'
+                                        )
                                     )}
-                                </div>
-                                <div className="fp-panels">
-                                    <div className="fp-panel is-plan" data-testid="floorplan-plan-panel">
-                                        <FloorplanToolbar
-                                            state={state}
-                                            dispatch={dispatch}
-                                            canUndo={canUndo}
-                                            canRedo={canRedo}
-                                            onUndo={undo}
-                                            onRedo={redo}
-                                            panMode={panMode}
-                                            setPanMode={setPanMode}
-                                            includeDoor={!isExternal}
-                                        />
-                                        <div className="fp-panel-head">
-                                            <span className="fp-panel-title">
-                                                {localizeOr(
-                                                    'floor.plan.editor.tile.height',
-                                                    localizeWithFallback('octane.floorplan_editor.set_height', 'Set height')
+                                </span>
+                                {!isExternal && (
+                                    <div className="fp-banner-toggles">
+                                        <Base
+                                            component={BaseButton}
+                                            type="button"
+                                            pointer
+                                            data-testid="floorplan-live-sync"
+                                            data-active={liveSync ? 'true' : 'false'}
+                                            className={`fp-toggle ${liveSync ? 'is-on' : ''}`}
+                                            onClick={() => setLiveSync((v) => !v)}
+                                            title={localizeWithFallback(
+                                                'octane.floorplan_editor.local_in_room_preview_while_drawing',
+                                                'Local in-room preview while drawing (does not save to server)'
+                                            )}
+                                        >
+                                            <span className="fp-toggle-dot" />
+                                            {liveSync
+                                                ? localizeWithFallback('octane.floorplan_editor.live_preview_on', 'Live preview ON')
+                                                : localizeWithFallback('octane.floorplan_editor.live_preview_off', 'Live preview OFF')}
+                                        </Base>
+                                        <Base
+                                            component={BaseButton}
+                                            type="button"
+                                            pointer
+                                            data-testid="floorplan-auto-pickup"
+                                            data-active={state.pickUpBlocking ? 'true' : 'false'}
+                                            className={`fp-toggle is-warm ${state.pickUpBlocking ? 'is-on' : ''}`}
+                                            onClick={() => dispatch({ type: 'SET_PICK_UP_BLOCKING', value: !state.pickUpBlocking })}
+                                            title={localizeWithFallback(
+                                                'octane.floorplan_editor.on_save_pick_up_furniture_blocking',
+                                                "On save: pick up furniture blocking the new floor plan and return it to its owner's inventory"
+                                            )}
+                                        >
+                                            <span className="fp-toggle-dot" />
+                                            {state.pickUpBlocking
+                                                ? localizeWithFallback('octane.floorplan_editor.pick_up_blocking_furni_on', 'Pick up blocking furni ON')
+                                                : localizeWithFallback('octane.floorplan_editor.pick_up_blocking_furni_off', 'Pick up blocking furni OFF')}
+                                        </Base>
+                                    </div>
+                                )}
+                            </div>
+                            <div className="fp-panels">
+                                <div className="fp-panel is-plan" data-testid="floorplan-plan-panel">
+                                    <FloorplanToolbar
+                                        state={state}
+                                        dispatch={dispatch}
+                                        canUndo={canUndo}
+                                        canRedo={canRedo}
+                                        onUndo={undo}
+                                        onRedo={redo}
+                                        panMode={panMode}
+                                        setPanMode={setPanMode}
+                                        includeDoor={!isExternal}
+                                    />
+                                    <div className="fp-panel-head">
+                                        <span className="fp-panel-title">
+                                            {localizeOr(
+                                                'floor.plan.editor.tile.height',
+                                                localizeWithFallback('octane.floorplan_editor.set_height', 'Set height')
+                                            )}
+                                        </span>
+                                        <Hint content={localizeWithFallback('octane.floorplan_editor.brush_height', 'Brush height')}>
+                                            <div
+                                                aria-label={localizeWithFallback(
+                                                    'octane.floorplan_editor.brush_height_h',
+                                                    'Brush height %h%',
+                                                    ['h'],
+                                                    [String(state.brush.h)]
                                                 )}
-                                            </span>
-                                            <Hint content={localizeWithFallback('octane.floorplan_editor.brush_height', 'Brush height')}>
-                                                <div
-                                                    aria-label={localizeWithFallback(
-                                                        'octane.floorplan_editor.brush_height_h',
-                                                        'Brush height %h%',
-                                                        ['h'],
-                                                        [String(state.brush.h)]
-                                                    )}
-                                                    className="fp-badge is-brush"
-                                                    data-testid="brush-height-badge"
-                                                    role="img"
-                                                >
-                                                    {state.brush.h}
-                                                </div>
-                                            </Hint>
-                                            <span className="fp-panel-info" data-testid="floorplan-area">
-                                                {localizeOr(
-                                                    'floor.plan.editor.area',
-                                                    localizeWithFallback(
-                                                        'octane.floorplan_editor.area_total_walkable_tiles',
-                                                        'Area: %total% (%walkable% tiles)',
-                                                        ['total', 'walkable'],
-                                                        [String(area.total), String(area.walkable)]
-                                                    ),
+                                                className="fp-badge is-brush"
+                                                data-testid="brush-height-badge"
+                                                role="img"
+                                            >
+                                                {state.brush.h}
+                                            </div>
+                                        </Hint>
+                                        <span className="fp-panel-info" data-testid="floorplan-area">
+                                            {localizeOr(
+                                                'floor.plan.editor.area',
+                                                localizeWithFallback(
+                                                    'octane.floorplan_editor.area_total_walkable_tiles',
+                                                    'Area: %total% (%walkable% tiles)',
                                                     ['total', 'walkable'],
                                                     [String(area.total), String(area.walkable)]
-                                                )}
-                                            </span>
-                                        </div>
-                                        <FloorplanHeightPicker selectedH={state.brush.h} onSelect={(h) => dispatch({ type: 'BRUSH_SET', h })} />
-                                        <div className="fp-panel-body">
-                                            <FloorplanCanvasSVG state={state} dispatch={dispatch} panMode={panMode} />
-                                        </div>
+                                                ),
+                                                ['total', 'walkable'],
+                                                [String(area.total), String(area.walkable)]
+                                            )}
+                                        </span>
                                     </div>
-                                    <div className="fp-panel is-preview" data-testid="floorplan-preview-panel">
-                                        {!isExternal && (
-                                            <div className="fp-options">
-                                                <FloorplanOptionsPanel state={state} dispatch={dispatch} />
-                                            </div>
-                                        )}
-                                        <div className="fp-panel-head">
-                                            <span className="fp-panel-title">{LocalizeText('floor.editor.wall.height')}</span>
-                                            <Hint content={localizeWithFallback('octane.floorplan_editor.wall_height', 'Wall height')}>
-                                                <div
-                                                    aria-label={localizeWithFallback(
-                                                        'octane.floorplan_editor.wall_height_wall_height',
-                                                        'Wall height %wall_height%',
-                                                        ['wall_height'],
-                                                        [String(state.wallHeight)]
-                                                    )}
-                                                    className="fp-badge"
-                                                    data-testid="wall-height-badge"
-                                                    role="img"
-                                                >
-                                                    {state.wallHeight}
-                                                </div>
-                                            </Hint>
-                                            <FloorplanWallHeightSlider value={state.wallHeight} onChange={onWallHeightChange} />
-                                        </div>
-                                        <div className="fp-panel-body">
-                                            <FloorplanAirPreview state={state} />
-                                        </div>
+                                    <FloorplanHeightPicker selectedH={state.brush.h} onSelect={(h) => dispatch({ type: 'BRUSH_SET', h })} />
+                                    <div className="fp-panel-body">
+                                        <FloorplanCanvasSVG state={state} dispatch={dispatch} panMode={panMode} />
                                     </div>
                                 </div>
-                                <div className="fp-footer">
+                                <div className="fp-panel is-preview" data-testid="floorplan-preview-panel">
+                                    {!isExternal && (
+                                        <div className="fp-options">
+                                            <FloorplanOptionsPanel state={state} dispatch={dispatch} />
+                                        </div>
+                                    )}
+                                    <div className="fp-panel-head">
+                                        <span className="fp-panel-title">{LocalizeText('floor.editor.wall.height')}</span>
+                                        <Hint content={localizeWithFallback('octane.floorplan_editor.wall_height', 'Wall height')}>
+                                            <div
+                                                aria-label={localizeWithFallback(
+                                                    'octane.floorplan_editor.wall_height_wall_height',
+                                                    'Wall height %wall_height%',
+                                                    ['wall_height'],
+                                                    [String(state.wallHeight)]
+                                                )}
+                                                className="fp-badge"
+                                                data-testid="wall-height-badge"
+                                                role="img"
+                                            >
+                                                {state.wallHeight}
+                                            </div>
+                                        </Hint>
+                                        <FloorplanWallHeightSlider value={state.wallHeight} onChange={onWallHeightChange} />
+                                    </div>
+                                    <div className="fp-panel-body">
+                                        <FloorplanAirPreview state={state} />
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="fp-footer">
+                                <Base component={BaseButton} type="button" pointer className="fp-btn" data-testid="floorplan-revert" onClick={revertChanges}>
+                                    {LocalizeText('floor.plan.editor.reload')}
+                                </Base>
+                                <div className="fp-footer-right">
                                     <Base
                                         component={BaseButton}
                                         type="button"
                                         pointer
                                         className="fp-btn"
-                                        data-testid="floorplan-revert"
-                                        onClick={revertChanges}
+                                        data-testid="floorplan-import-export"
+                                        onClick={() => setImportExportVisible(true)}
                                     >
-                                        {LocalizeText('floor.plan.editor.reload')}
+                                        {LocalizeText('floor.plan.editor.import.export')}
                                     </Base>
-                                    <div className="fp-footer-right">
-                                        <Base
-                                            component={BaseButton}
-                                            type="button"
-                                            pointer
-                                            className="fp-btn"
-                                            data-testid="floorplan-import-export"
-                                            onClick={() => setImportExportVisible(true)}
-                                        >
-                                            {LocalizeText('floor.plan.editor.import.export')}
-                                        </Base>
-                                        <Base
-                                            component={BaseButton}
-                                            type="button"
-                                            pointer
-                                            className="fp-btn"
-                                            data-testid="floorplan-cancel"
-                                            onClick={closeEditor}
-                                        >
-                                            {localizeOr('floor.plan.editor.cancel', 'Cancel')}
-                                        </Base>
-                                        <Base
-                                            component={BaseButton}
-                                            type="button"
-                                            pointer
-                                            className="fp-btn is-blue"
-                                            data-testid="floorplan-save"
-                                            onClick={saveFloorChanges}
-                                        >
-                                            {LocalizeText('floor.plan.editor.save')}
-                                        </Base>
-                                    </div>
+                                    <Base component={BaseButton} type="button" pointer className="fp-btn" data-testid="floorplan-cancel" onClick={closeEditor}>
+                                        {localizeOr('floor.plan.editor.cancel', 'Cancel')}
+                                    </Base>
+                                    <Base
+                                        component={BaseButton}
+                                        type="button"
+                                        pointer
+                                        className="fp-btn is-blue"
+                                        data-testid="floorplan-save"
+                                        onClick={saveFloorChanges}
+                                    >
+                                        {LocalizeText('floor.plan.editor.save')}
+                                    </Base>
                                 </div>
                             </div>
-                        </OctaneCardContentView>
-                    </OctaneCardView>
-                }
-                {importExportVisible && (
-                    <FloorplanImportExport
-                        state={state}
-                        dispatch={dispatch}
-                        onClose={() => setImportExportVisible(false)}
-                        onSaveFromText={(raw) => {
-                            if (externalSession) {
-                                externalSession.onSave(raw);
-                                setImportExportVisible(false);
-                                externalSession.onClose();
-                                return;
-                            }
-                            SendMessageComposer(
-                                new UpdateFloorPropertiesMessageComposer(
-                                    raw,
-                                    state.door.x,
-                                    state.door.y,
-                                    state.door.dir,
-                                    convertNumbersForSaving(state.thickness.wall),
-                                    convertNumbersForSaving(state.thickness.floor),
-                                    state.wallHeight - 1,
-                                    state.pickUpBlocking
-                                )
-                            );
-                        }}
-                        onRevertText={() => originalRef.current?.tilemap ?? serializeTilemap(state.tiles)}
-                    />
-                )}
-            </>
+                        </div>
+                    </OctaneCardContentView>
+                </OctaneCardView>
+            }
+            {importExportVisible && (
+                <FloorplanImportExport
+                    state={state}
+                    dispatch={dispatch}
+                    onClose={() => setImportExportVisible(false)}
+                    onSaveFromText={(raw) => {
+                        if (externalSession) {
+                            externalSession.onSave(raw);
+                            setImportExportVisible(false);
+                            externalSession.onClose();
+                            return;
+                        }
+                        SendMessageComposer(
+                            new UpdateFloorPropertiesMessageComposer(
+                                raw,
+                                state.door.x,
+                                state.door.y,
+                                state.door.dir,
+                                convertNumbersForSaving(state.thickness.wall),
+                                convertNumbersForSaving(state.thickness.floor),
+                                state.wallHeight - 1,
+                                state.pickUpBlocking
+                            )
+                        );
+                    }}
+                    onRevertText={() => originalRef.current?.tilemap ?? serializeTilemap(state.tiles)}
+                />
+            )}
         </NativeTextTree>
     );
 };

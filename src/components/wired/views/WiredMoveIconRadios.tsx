@@ -46,10 +46,8 @@ interface WiredIconRadioGroupProps {
 
 const OptionContent: FC<{ option: WiredIconRadioOption }> = ({ option }) => (
     <NativeTextTree>
-        <>
-            {option.icon && <img alt="" className="h-auto w-auto object-contain" draggable={false} src={option.icon} />}
-            {option.label !== undefined && option.label !== null && <Text>{option.label}</Text>}
-        </>
+        {option.icon && <img alt="" className="h-auto w-auto object-contain" draggable={false} src={option.icon} />}
+        {option.label !== undefined && option.label !== null && <Text>{option.label}</Text>}
     </NativeTextTree>
 );
 

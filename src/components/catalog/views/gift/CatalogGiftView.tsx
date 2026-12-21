@@ -468,11 +468,9 @@ export const CatalogGiftView: FC = () => {
 
             return (
                 <NativeTextTree>
-                    <>
-                        {name.slice(0, matchIndex)}
-                        <strong>{name.slice(matchIndex, matchEnd)}</strong>
-                        {name.slice(matchEnd)}
-                    </>
+                    {name.slice(0, matchIndex)}
+                    <strong>{name.slice(matchIndex, matchEnd)}</strong>
+                    {name.slice(matchEnd)}
                 </NativeTextTree>
             );
         },

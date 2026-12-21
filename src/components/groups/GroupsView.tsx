@@ -154,17 +154,15 @@ export const GroupsView: FC = () => {
 
     return (
         <NativeTextTree>
-            <>
-                {isCreatorVisible && <GroupCreatorView onClose={() => setCreatorVisible(false)} />}
-                {createdGroupId !== 0 && <GroupCreatedView onClose={closeCreated} />}
-                {!isCreatorVisible && <GroupManagerView />}
-                <GroupMembersView />
-                <GroupInformationStandaloneView />
-                <GroupsOverviewView />
-                <GroupInvitationsView />
-                {joinFailure && <GroupNativeAlertView alert={joinFailure} onClose={() => setJoinFailure(null)} />}
-                {isHcRequiredVisible && <GroupHcRequiredView onClose={() => setHcRequiredVisible(false)} />}
-            </>
+            {isCreatorVisible && <GroupCreatorView onClose={() => setCreatorVisible(false)} />}
+            {createdGroupId !== 0 && <GroupCreatedView onClose={closeCreated} />}
+            {!isCreatorVisible && <GroupManagerView />}
+            <GroupMembersView />
+            <GroupInformationStandaloneView />
+            <GroupsOverviewView />
+            <GroupInvitationsView />
+            {joinFailure && <GroupNativeAlertView alert={joinFailure} onClose={() => setJoinFailure(null)} />}
+            {isHcRequiredVisible && <GroupHcRequiredView onClose={() => setHcRequiredVisible(false)} />}
         </NativeTextTree>
     );
 };

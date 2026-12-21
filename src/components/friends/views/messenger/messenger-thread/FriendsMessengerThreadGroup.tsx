@@ -44,28 +44,26 @@ export const FriendsMessengerThreadGroup: FC<{ thread: MessengerThread; group: M
     if (!group.userId)
         return (
             <NativeTextTree>
-                <>
-                    {group.chats.map((chat, index) =>
-                        chat.type === MessengerThreadChat.ROOM_INVITE ? (
-                            <div key={index} className="messenger-notification">
-                                <img src={MessengerNotificationIcon} alt="" />
-                                <span>
-                                    {LocalizeText('messenger.invitation')} {chat.message}
-                                </span>
-                            </div>
-                        ) : chat.type === MessengerThreadChat.SECURITY_NOTIFICATION ? (
-                            // AIR msg_notification: warnings (moderation, refused messages, stored messages) with the caution icon.
-                            <div key={index} className="messenger-notification is-warning">
-                                <img src={MessengerCautionIcon} alt="" />
-                                <span>{chat.message}</span>
-                            </div>
-                        ) : chat.type === MessengerThreadChat.STATUS_NOTIFICATION ? (
-                            <div key={index} className="messenger-status-notification">
-                                {chat.message}
-                            </div>
-                        ) : null
-                    )}
-                </>
+                {group.chats.map((chat, index) =>
+                    chat.type === MessengerThreadChat.ROOM_INVITE ? (
+                        <div key={index} className="messenger-notification">
+                            <img src={MessengerNotificationIcon} alt="" />
+                            <span>
+                                {LocalizeText('messenger.invitation')} {chat.message}
+                            </span>
+                        </div>
+                    ) : chat.type === MessengerThreadChat.SECURITY_NOTIFICATION ? (
+                        // AIR msg_notification: warnings (moderation, refused messages, stored messages) with the caution icon.
+                        <div key={index} className="messenger-notification is-warning">
+                            <img src={MessengerCautionIcon} alt="" />
+                            <span>{chat.message}</span>
+                        </div>
+                    ) : chat.type === MessengerThreadChat.STATUS_NOTIFICATION ? (
+                        <div key={index} className="messenger-status-notification">
+                            {chat.message}
+                        </div>
+                    ) : null
+                )}
             </NativeTextTree>
         );
 

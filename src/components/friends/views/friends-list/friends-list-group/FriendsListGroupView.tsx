@@ -18,17 +18,15 @@ export const FriendsListGroupView: FC<FriendsListGroupViewProps> = (props) => {
 
     return (
         <NativeTextTree>
-            <>
-                {list.map((item, index) => (
-                    <FriendsListGroupItemView
-                        key={item.id}
-                        friend={item}
-                        odd={(firstRowIndex + index) % 2 === 1}
-                        selected={selectedFriendsIds && selectedFriendsIds.indexOf(item.id) >= 0}
-                        selectFriend={selectFriend}
-                    />
-                ))}
-            </>
+            {list.map((item, index) => (
+                <FriendsListGroupItemView
+                    key={item.id}
+                    friend={item}
+                    odd={(firstRowIndex + index) % 2 === 1}
+                    selected={selectedFriendsIds && selectedFriendsIds.indexOf(item.id) >= 0}
+                    selectFriend={selectFriend}
+                />
+            ))}
         </NativeTextTree>
     );
 };

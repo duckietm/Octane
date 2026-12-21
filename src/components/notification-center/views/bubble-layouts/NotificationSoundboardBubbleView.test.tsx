@@ -19,7 +19,7 @@ afterEach(cleanup);
 
 describe('the Soundboard bubble', () => {
     it('shows the speaker, the caption and the text', () => {
-        render(<>{GetBubbleLayout(new NotificationBubbleItem('Wait 8 seconds', NotificationBubbleType.SOUNDBOARD), () => null)}</>);
+        render(GetBubbleLayout(new NotificationBubbleItem('Wait 8 seconds', NotificationBubbleType.SOUNDBOARD), () => null));
 
         expect(screen.getByTestId('soundboard-icon')).toBeTruthy();
         expect(screen.getByText('Soundboard')).toBeTruthy();

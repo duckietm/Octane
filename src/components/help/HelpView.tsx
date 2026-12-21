@@ -100,51 +100,49 @@ export const HelpView: FC = () => {
 
     return (
         <NativeTextTree>
-            <>
-                {isVisible && isHandheld && (
-                    <HandheldHelpSheet
-                        progress={
-                            isReporting
-                                ? getHelpReportProgress(
-                                      activeReport.reportType,
-                                      activeReport.currentStep,
-                                      activeReport.reportType === ReportType.BULLY && isGuardiansEnabled()
-                                  )
-                                : null
-                        }
-                        title={LocalizeText('help.button.cfh')}
-                        uniqueKey="help"
-                        onClose={onClose}
-                    >
-                        {renderCurrentStep()}
-                    </HandheldHelpSheet>
-                )}
-                {isVisible && !isHandheld && (
-                    <OctaneCardView
-                        handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
-                        uniqueKey="help"
-                        className={`octane-help min-w-0 ${isReporting ? 'w-[min(448px,calc(100vw-16px))]' : 'w-[min(420px,calc(100vw-16px))]'} max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]`}
-                        theme="primary-slim"
-                    >
-                        <OctaneCardHeaderView headerText={LocalizeText('help.button.cfh')} onCloseClick={onClose} />
-                        <OctaneCardContentView className="text-black">
-                            {isReporting ? (
-                                <Column grow className="octane-help-report" gap={2} justifyContent="between" overflow="hidden">
-                                    {renderCurrentStep()}
-                                </Column>
-                            ) : (
-                                renderCurrentStep()
-                            )}
-                        </OctaneCardContentView>
-                    </OctaneCardView>
-                )}
-                <ChatReviewReporterFeedbackView />
-                <PendingBullyReportView />
-                <SanctionSatusView />
-                <MyReportsStatusView />
-                <NameChangeView />
-                <HabboWayWindowsView />
-            </>
+            {isVisible && isHandheld && (
+                <HandheldHelpSheet
+                    progress={
+                        isReporting
+                            ? getHelpReportProgress(
+                                  activeReport.reportType,
+                                  activeReport.currentStep,
+                                  activeReport.reportType === ReportType.BULLY && isGuardiansEnabled()
+                              )
+                            : null
+                    }
+                    title={LocalizeText('help.button.cfh')}
+                    uniqueKey="help"
+                    onClose={onClose}
+                >
+                    {renderCurrentStep()}
+                </HandheldHelpSheet>
+            )}
+            {isVisible && !isHandheld && (
+                <OctaneCardView
+                    handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                    uniqueKey="help"
+                    className={`octane-help min-w-0 ${isReporting ? 'w-[min(448px,calc(100vw-16px))]' : 'w-[min(420px,calc(100vw-16px))]'} max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]`}
+                    theme="primary-slim"
+                >
+                    <OctaneCardHeaderView headerText={LocalizeText('help.button.cfh')} onCloseClick={onClose} />
+                    <OctaneCardContentView className="text-black">
+                        {isReporting ? (
+                            <Column grow className="octane-help-report" gap={2} justifyContent="between" overflow="hidden">
+                                {renderCurrentStep()}
+                            </Column>
+                        ) : (
+                            renderCurrentStep()
+                        )}
+                    </OctaneCardContentView>
+                </OctaneCardView>
+            )}
+            <ChatReviewReporterFeedbackView />
+            <PendingBullyReportView />
+            <SanctionSatusView />
+            <MyReportsStatusView />
+            <NameChangeView />
+            <HabboWayWindowsView />
         </NativeTextTree>
     );
 };
