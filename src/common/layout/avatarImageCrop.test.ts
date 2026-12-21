@@ -37,7 +37,7 @@ describe('AIR me-menu face crop', () => {
 
 describe('dataUrlToBlob', () => {
     it('decodes a base64 data url into a typed blob', async () => {
-        const blob = dataUrlToBlob('data:image/png;base64,' + btoa('\x89PNG'));
+        const blob = dataUrlToBlob(`data:image/png;base64,${btoa('\x89PNG')}`);
 
         expect(blob.type).toBe('image/png');
         expect(new Uint8Array(await blob.arrayBuffer())).toEqual(new Uint8Array([0x89, 0x50, 0x4e, 0x47]));

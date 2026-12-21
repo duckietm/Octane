@@ -34,7 +34,7 @@ export const LayoutNotificationAlertView: FC<LayoutNotificationAlertViewProps> =
     const getClassNames = useMemo(() => {
         const newClassNames: string[] = ['octane-alert'];
 
-        newClassNames.push('octane-alert-' + type);
+        newClassNames.push(`octane-alert-${type}`);
 
         if (classNames.length) newClassNames.push(...classNames);
 

@@ -11,7 +11,7 @@ export const LayoutLimitedEditionStyledNumberView: FC<LayoutLimitedEditionStyled
     return (
         <>
             {numbers.map((number, index) => (
-                <i key={index} className={'limited-edition-number n-' + number} />
+                <i key={index} className={`limited-edition-number n-${number}`} />
             ))}
         </>
     );

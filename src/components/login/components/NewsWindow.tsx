@@ -58,7 +58,7 @@ export const NewsWindow: FC<NewsWindowProps> = ({ newsUrl }) => {
 
         fetch(newsUrl, { credentials: 'omit', signal: controller.signal })
             .then(async (r) => {
-                if (!r.ok) throw new Error('status ' + r.status);
+                if (!r.ok) throw new Error(`status ${r.status}`);
                 return r.json();
             })
             .then((json: unknown) => {

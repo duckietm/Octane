@@ -160,12 +160,12 @@ const RegularPetStats: FC<{ avatarInfo: AvatarInfoPet }> = ({ avatarInfo }) => (
                             <div className="bg-light-dark rounded relative overflow-hidden w-full">
                                 <div className="flex justify-center items-center size-full absolute">
                                     <Text small variant="white">
-                                        {avatarInfo.happyness + '/' + avatarInfo.maximumHappyness}
+                                        {`${avatarInfo.happyness}/${avatarInfo.maximumHappyness}`}
                                     </Text>
                                 </div>
                                 <div
                                     className="bg-info rounded pet-stats"
-                                    style={{ width: (avatarInfo.happyness / avatarInfo.maximumHappyness) * 100 + '%' }}
+                                    style={{ width: `${(avatarInfo.happyness / avatarInfo.maximumHappyness) * 100}%` }}
                                 />
                             </div>
                         </Column>
@@ -176,12 +176,12 @@ const RegularPetStats: FC<{ avatarInfo: AvatarInfoPet }> = ({ avatarInfo }) => (
                             <div className="bg-light-dark rounded relative overflow-hidden w-full">
                                 <div className="flex justify-center items-center size-full absolute">
                                     <Text small variant="white">
-                                        {avatarInfo.experience + '/' + avatarInfo.levelExperienceGoal}
+                                        {`${avatarInfo.experience}/${avatarInfo.levelExperienceGoal}`}
                                     </Text>
                                 </div>
                                 <div
                                     className="bg-purple rounded pet-stats"
-                                    style={{ width: (avatarInfo.experience / avatarInfo.levelExperienceGoal) * 100 + '%' }}
+                                    style={{ width: `${(avatarInfo.experience / avatarInfo.levelExperienceGoal) * 100}%` }}
                                 />
                             </div>
                         </Column>
@@ -192,10 +192,10 @@ const RegularPetStats: FC<{ avatarInfo: AvatarInfoPet }> = ({ avatarInfo }) => (
                             <div className="bg-light-dark rounded relative overflow-hidden w-full">
                                 <div className="flex justify-center items-center size-full absolute">
                                     <Text small variant="white">
-                                        {avatarInfo.energy + '/' + avatarInfo.maximumEnergy}
+                                        {`${avatarInfo.energy}/${avatarInfo.maximumEnergy}`}
                                     </Text>
                                 </div>
-                                <div className="bg-success rounded pet-stats" style={{ width: (avatarInfo.energy / avatarInfo.maximumEnergy) * 100 + '%' }} />
+                                <div className="bg-success rounded pet-stats" style={{ width: `${(avatarInfo.energy / avatarInfo.maximumEnergy) * 100}%` }} />
                             </div>
                         </Column>
                     </Column>
@@ -247,7 +247,7 @@ export const InfoStandWidgetPetView: FC<InfoStandWidgetPetViewProps> = ({ avatar
                         if (petRespectRemaining - 1 >= 1) hideMenu = false;
                         break;
                     case 'buyfood':
-                        CreateLinkEvent('catalog/open/' + GetConfigurationRecord('catalog.links')['pets.buy_food']);
+                        CreateLinkEvent(`catalog/open/${GetConfigurationRecord('catalog.links')['pets.buy_food']}`);
                         break;
                     case 'train':
                         roomSession?.requestPetCommands(avatarInfo.id);

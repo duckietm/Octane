@@ -69,7 +69,7 @@ export class FurnitureOffer implements IPurchasableOffer {
     }
 
     public get localizationId(): string {
-        return 'roomItem.name.' + this._furniData.id;
+        return `roomItem.name.${this._furniData.id}`;
     }
 
     public get bundlePurchaseAllowed(): boolean {

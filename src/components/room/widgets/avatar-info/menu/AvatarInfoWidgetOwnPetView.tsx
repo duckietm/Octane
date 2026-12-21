@@ -142,7 +142,7 @@ export const AvatarInfoWidgetOwnPetView: FC<AvatarInfoWidgetOwnPetViewProps> = (
                     confirmCompostPlant(showConfirm, () => roomSession.compostPlant(avatarInfo.id));
                     break;
                 case 'buy_saddle':
-                    CreateLinkEvent('catalog/open/' + GetConfigurationRecord('catalog.links')['pets.buy_saddle']);
+                    CreateLinkEvent(`catalog/open/${GetConfigurationRecord('catalog.links')['pets.buy_saddle']}`);
                     break;
             }
         }

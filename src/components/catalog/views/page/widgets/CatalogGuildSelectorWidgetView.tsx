@@ -109,8 +109,8 @@ export const CatalogGuildSelectorWidgetView: FC<CatalogGuildSelectorWidgetViewPr
             <div className="flex gap-1">
                 {!!selectedGroup && (
                     <Flex className="rounded border" overflow="hidden">
-                        <div className="h-full" style={{ width: '20px', backgroundColor: '#' + selectedGroup.colorA }} />
-                        <div className="h-full" style={{ width: '20px', backgroundColor: '#' + selectedGroup.colorB }} />
+                        <div className="h-full" style={{ width: '20px', backgroundColor: `#${selectedGroup.colorA}` }} />
+                        <div className="h-full" style={{ width: '20px', backgroundColor: `#${selectedGroup.colorB}` }} />
                     </Flex>
                 )}
                 <Select className="form-select form-select-sm" value={selectedIndex} onChange={(event) => setPickedIndex(parseInt(event.target.value))}>

@@ -54,7 +54,8 @@
                 "noImportantStyles": "off"
             },
             "style": {
-                "noDescendingSpecificity": "off"
+                "noDescendingSpecificity": "off",
+                "useTemplate": "error"
             },
             "correctness": {
                 "noComponentHookFactories": "error",

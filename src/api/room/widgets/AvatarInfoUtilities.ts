@@ -41,7 +41,7 @@ export class AvatarInfoUtilities {
                 if (!roomObject) break;
 
                 if (roomObject.type.indexOf('poster') === 0) {
-                    name = LocalizeText('${poster_' + parseInt(roomObject.type.replace('poster', '')) + '_name}');
+                    name = LocalizeText(`\${poster_${parseInt(roomObject.type.replace('poster', ''))}_name}`);
                 } else {
                     let furniData: IFurnitureData = null;
                     const className = roomObject.type;
@@ -105,8 +105,8 @@ export class AvatarInfoUtilities {
         if (objectType.indexOf('poster') === 0) {
             const posterId = parseInt(objectType.replace('poster', ''));
 
-            furniInfo.name = LocalizeText('${poster_' + posterId + '_name}');
-            furniInfo.description = LocalizeText('${poster_' + posterId + '_desc}');
+            furniInfo.name = LocalizeText(`\${poster_${posterId}_name}`);
+            furniInfo.description = LocalizeText(`\${poster_${posterId}_desc}`);
         } else {
             let furnitureData: IFurnitureData = null;
 
@@ -344,7 +344,7 @@ export class AvatarInfoUtilities {
 
         if (figure.typeId === PetType.MONSTERPLANT) {
             if (petData.level >= petData.adultLevel) posture = 'std';
-            else posture = 'grw' + petData.level;
+            else posture = `grw${petData.level}`;
         }
 
         const isOwner = petData.ownerId === GetSessionDataManager().userId;

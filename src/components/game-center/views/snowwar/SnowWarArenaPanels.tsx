@@ -296,21 +296,21 @@ export const SnowWarArenaEditorPanel: FC<SnowWarArenaEditorPanelProps> = ({
             <div className="snowwar-editor__tools snowwar-editor__tools--modes">
                 <BaseButton
                     type="button"
-                    className={'snowwar-editor__chip' + (paletteSel === null ? ' snowwar-editor__chip--active' : '')}
+                    className={`snowwar-editor__chip${paletteSel === null ? ' snowwar-editor__chip--active' : ''}`}
                     onClick={() => onPaletteSelect(null)}
                 >
                     {localizeWithFallback('snowwar.editor.select', 'Select / Move')}
                 </BaseButton>
                 <BaseButton
                     type="button"
-                    className={'snowwar-editor__chip' + (paletteSel === 'edit' ? ' snowwar-editor__chip--active' : '')}
+                    className={`snowwar-editor__chip${paletteSel === 'edit' ? ' snowwar-editor__chip--active' : ''}`}
                     onClick={() => onPaletteSelect('edit')}
                 >
                     {localizeWithFallback('snowwar.editor.edit', 'Edit')}
                 </BaseButton>
                 <BaseButton
                     type="button"
-                    className={'snowwar-editor__chip' + (paletteSel === 'walk' ? ' snowwar-editor__chip--active' : '')}
+                    className={`snowwar-editor__chip${paletteSel === 'walk' ? ' snowwar-editor__chip--active' : ''}`}
                     onClick={() => {
                         onPaletteSelect('walk');
                         onSelectIndex(-1);
@@ -347,7 +347,7 @@ export const SnowWarArenaEditorPanel: FC<SnowWarArenaEditorPanelProps> = ({
                         <BaseButton
                             key={name}
                             type="button"
-                            className={'snowwar-editor__chip' + (paletteSel === name ? ' snowwar-editor__chip--active' : '')}
+                            className={`snowwar-editor__chip${paletteSel === name ? ' snowwar-editor__chip--active' : ''}`}
                             onClick={() => {
                                 onPaletteSelect((prev) => (prev === name ? null : name));
                                 onSelectIndex(-1);
@@ -372,7 +372,7 @@ export const SnowWarArenaEditorPanel: FC<SnowWarArenaEditorPanelProps> = ({
                         <Hint key={furni.id} content={furni.className}>
                             <BaseButton
                                 type="button"
-                                className={'snowwar-editor__chip' + (paletteSel === furni.className ? ' snowwar-editor__chip--active' : '')}
+                                className={`snowwar-editor__chip${paletteSel === furni.className ? ' snowwar-editor__chip--active' : ''}`}
                                 onClick={() => {
                                     onPaletteSelect((prev) => (prev === furni.className ? null : furni.className));
                                     onSelectIndex(-1);

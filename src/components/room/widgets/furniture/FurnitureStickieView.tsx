@@ -77,7 +77,7 @@ export const FurnitureStickieView: FC = () => {
                 windowPosition={DraggableWindowPosition.TOP_LEFT}
             >
                 <div
-                    className={'octane-stickie ' + (isThemed ? 'octane-stickie-image stickie-' + getStickieTypeName(type) : 'stickie-plain')}
+                    className={`octane-stickie ${isThemed ? `octane-stickie-image stickie-${getStickieTypeName(type)}` : 'stickie-plain'}`}
                     style={isThemed ? undefined : ({ '--stickie-color': getStickieColor(color) } as CSSProperties)}
                 >
                     <div className="flex items-center stickie-header drag-handler">

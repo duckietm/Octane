@@ -167,7 +167,7 @@ const prizeToInput = (trackId: string, prize: RewardTrackAdminPrize): RewardTrac
 /** The twin of a prize on the other row: the free one gets a premium copy 20 points further, and the other way round. */
 const prizeTwin = (trackId: string, prize: RewardTrackAdminPrize): RewardTrackAdminPrizeInput => ({
     ...prizeToInput(trackId, prize),
-    id: prize.premium ? prize.id.replace(/_premium$/, '') + '_free' : prize.id + '_premium',
+    id: prize.premium ? `${prize.id.replace(/_premium$/, '')}_free` : `${prize.id}_premium`,
     premium: !prize.premium,
     requiredPoints: prize.premium ? Math.max(1, prize.requiredPoints - 20) : prize.requiredPoints + 20,
     sortOrder: prize.sortOrder + 1

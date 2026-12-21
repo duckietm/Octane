@@ -31,7 +31,7 @@ const t = (key: string, fallback: string, params?: string[], replacements?: stri
     if (!params || !replacements) return fallback;
     let out = fallback;
     for (let i = 0; i < params.length; i++) {
-        if (replacements[i] !== undefined) out = out.replace('%' + params[i] + '%', replacements[i]);
+        if (replacements[i] !== undefined) out = out.replace(`%${params[i]}%`, replacements[i]);
     }
     return out;
 };
@@ -124,7 +124,7 @@ const argbToHex = (argb: number): string => {
     const r = (argb >>> 16) & 0xff;
     const g = (argb >>> 8) & 0xff;
     const b = argb & 0xff;
-    return '#' + [r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('');
+    return `#${[r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('')}`;
 };
 
 const hexToArgb = (hex: string): number => {
@@ -225,7 +225,7 @@ const loadGridFromUrl = (url: string): Promise<Uint32Array> =>
             }
         };
         image.onerror = () => reject(new Error('Could not load badge image (CORS?).'));
-        image.src = url + (url.includes('?') ? '&' : '?') + 't=' + Date.now();
+        image.src = `${url + (url.includes('?') ? '&' : '?')}t=${Date.now()}`;
     });
 
 export const BadgeCreatorView: FC = () => {

@@ -247,7 +247,7 @@ const useChatWidgetState = () => {
                 text = LocalizeText('widget.chatbubble.pettreat', ['petname'], [username]);
                 break;
             case RoomSessionChatEvent.CHAT_TYPE_HAND_ITEM_RECEIVED:
-                text = LocalizeText('widget.chatbubble.handitem', ['username', 'handitem'], [username, LocalizeText('handitem' + event.extraParam)]);
+                text = LocalizeText('widget.chatbubble.handitem', ['username', 'handitem'], [username, LocalizeText(`handitem${event.extraParam}`)]);
                 break;
             case RoomSessionChatEvent.CHAT_TYPE_MUTE_REMAINING: {
                 const remainingSeconds = Math.max(0, event.extraParam);
@@ -267,7 +267,7 @@ const useChatWidgetState = () => {
         const outgoingTranslation = isTranslatableChatType && userData.webID === ownUserId ? consumeOutgoingTranslation(text) : null;
         const originalText = outgoingTranslation?.originalText || text;
         const formattedText = RoomChatFormatter(originalText);
-        const color = avatarColor && ('#' + avatarColor.toString(16).padStart(6, '0') || null);
+        const color = avatarColor && (`#${avatarColor.toString(16).padStart(6, '0')}` || null);
 
         const chatMessage = new ChatBubbleMessage(
             userData.roomIndex,

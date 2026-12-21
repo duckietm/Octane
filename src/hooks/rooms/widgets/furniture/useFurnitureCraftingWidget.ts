@@ -160,7 +160,7 @@ const useFurnitureCraftingWidgetState = () => {
 
                 newValue.push({
                     name: recipe.recipeName,
-                    localizedName: LocalizeText('roomItem.name.' + itemId),
+                    localizedName: LocalizeText(`roomItem.name.${itemId}`),
                     iconUrl
                 });
             }

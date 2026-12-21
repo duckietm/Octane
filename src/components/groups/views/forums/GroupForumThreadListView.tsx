@@ -185,7 +185,7 @@ export const GroupForumThreadListView: FC<GroupForumThreadListViewProps> = ({
                         const unreadCount = thread.totalMessages - getLastReadMessageIndex(thread) - 1;
                         const isUnread = unreadCount > 0;
                         const background = threadColor(thread.state, rowIndex);
-                        const rowColor = '#' + background.toString(16).padStart(6, '0');
+                        const rowColor = `#${background.toString(16).padStart(6, '0')}`;
                         const subject = thread.header === '' ? '(No Subject)' : thread.header;
                         const header = thread.state > 1 && !canModerate && !isStaff ? moderationMessage(thread) : subject;
                         const details = stripTags(

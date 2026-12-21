@@ -1894,7 +1894,7 @@ export const SnowWarArenaView: FC = () => {
                                             >
                                                 <div aria-hidden="true" className="snowwar-avatar__hitbox" />
                                                 <div
-                                                    className={'snowwar-avatar__name' + (isOwn ? ' snowwar-avatar__name--own' : '')}
+                                                    className={`snowwar-avatar__name${isOwn ? ' snowwar-avatar__name--own' : ''}`}
                                                     style={{ color: TEAM_COLORS[avatar.teamId % TEAM_COLORS.length] }}
                                                 >
                                                     {avatar.isBot ? localizeWithFallback('snowwar.pve.bot.name', 'Snow bandit') : avatar.name}

@@ -181,7 +181,7 @@ export const App: FC = () => {
         stopSessionTimers();
         clearStoredCredentials();
 
-        const baseUrl = window.location.origin + '/';
+        const baseUrl = `${window.location.origin}/`;
         setHomeUrl(baseUrl);
         setErrorMessage(
             localizeWithFallback('octane.app.your_session_has_expired_please_log', 'Your session has expired.\nPlease log in again to enter the hotel.')
@@ -578,7 +578,7 @@ export const App: FC = () => {
                         }
                     } else {
                         if (configInitError) {
-                            setHomeUrl(window.location.origin + '/');
+                            setHomeUrl(`${window.location.origin}/`);
                             setErrorMessage(`Unable to load the configuration files.\n${String((configInitError as Error)?.message ?? configInitError)}`);
                             setIsReady(false);
                             setShowLogin(false);

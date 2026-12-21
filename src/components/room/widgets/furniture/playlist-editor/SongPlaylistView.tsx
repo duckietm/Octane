@@ -44,7 +44,7 @@ export const SongPlaylistView: FC<SongPlaylistViewProps> = (props) => {
         <NativeTextTree>
             <>
                 <div className="bg-primary py-3 container-fluid justify-center flex rounded">
-                    <img alt="" className="playlist-img" src={GetConfigurationValue('image.library.url') + 'playlist/title_playlist.gif'} />
+                    <img alt="" className="playlist-img" src={`${GetConfigurationValue('image.library.url')}playlist/title_playlist.gif`} />
                     <h2 className="octane-playlist__title ms-4">{LocalizeText('playlist.editor.playlist')}</h2>
                 </div>
                 <div className="h-full overflow-y-scroll py-2">
@@ -62,7 +62,7 @@ export const SongPlaylistView: FC<SongPlaylistViewProps> = (props) => {
                                     >
                                         <BaseButton
                                             type="button"
-                                            className={'disk-2 ' + (selectedItem === index ? 'selected-song' : '')}
+                                            className={`disk-2 ${selectedItem === index ? 'selected-song' : ''}`}
                                             style={{ backgroundColor: selectedItem === index ? '' : GetDiskColor(songInfo.songData) }}
                                             onClick={() => action(index)}
                                         />
@@ -78,7 +78,7 @@ export const SongPlaylistView: FC<SongPlaylistViewProps> = (props) => {
                             <h5 className="octane-playlist__subtitle">{LocalizeText('playlist.editor.add.songs.to.your.playlist')}</h5>
                             <div>{LocalizeText('playlist.editor.text.click.song.to.choose.click.again.to.move')}</div>
                         </div>
-                        <img alt="" className="add-songs" src={GetConfigurationValue('image.library.url') + 'playlist/background_add_songs.gif'} />
+                        <img alt="" className="add-songs" src={`${GetConfigurationValue('image.library.url')}playlist/background_add_songs.gif`} />
                     </>
                 )}
                 {playlist && playlist.length > 0 && (
@@ -97,7 +97,7 @@ export const SongPlaylistView: FC<SongPlaylistViewProps> = (props) => {
                                     <Text bold display="block" className="octane-playlist__subtitle">
                                         {LocalizeText('playlist.editor.text.now.playing.in.your.room')}
                                     </Text>
-                                    <Text>{playlist[currentPlayingIndex]?.name + ' - ' + playlist[currentPlayingIndex]?.creator}</Text>
+                                    <Text>{`${playlist[currentPlayingIndex]?.name} - ${playlist[currentPlayingIndex]?.creator}`}</Text>
                                 </div>
                             </div>
                         )}

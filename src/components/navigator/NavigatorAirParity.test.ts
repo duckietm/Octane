@@ -78,7 +78,7 @@ describe('AIR navigator visual contract', () => {
         const view = read('src/components/navigator/views/search/NavigatorSearchSavesResultView.tsx');
         const css = read('src/css/navigator/NavigatorView.css');
         const rule = (selector: string) => {
-            const at = css.indexOf(selector + ' {');
+            const at = css.indexOf(`${selector} {`);
             return css.slice(at, css.indexOf('}', at));
         };
 

@@ -105,9 +105,7 @@ export const GroupsContainerView: FC<GroupsContainerViewProps> = (props) => {
                                 >
                                     {itsMe && (
                                         <i
-                                            className={
-                                                'absolute inset-e-0 top-0 z-20 octane-icon icon-group-' + (group.favourite ? 'favorite' : 'not-favorite')
-                                            }
+                                            className={`absolute inset-e-0 top-0 z-20 octane-icon icon-group-${group.favourite ? 'favorite' : 'not-favorite'}`}
                                             onClick={(event) => {
                                                 event.stopPropagation();
                                                 ToggleFavoriteGroup(group);

@@ -31,18 +31,18 @@ export const SanctionSatusView: FC = () => {
 
         switch (sanctionName) {
             case 'ALERT':
-                localizationName = localizationName + '.alert';
+                localizationName = `${localizationName}.alert`;
                 break;
             case 'MUTE':
-                localizationName = localizationName + '.mute';
+                localizationName = `${localizationName}.mute`;
                 break;
             case 'BAN_PERMANENT':
-                localizationName = localizationName + '.permban';
+                localizationName = `${localizationName}.permban`;
                 break;
             default:
-                localizationName = localizationName + '.ban';
+                localizationName = `${localizationName}.ban`;
                 if (length > 24) {
-                    localizationName = localizationName + '.days';
+                    localizationName = `${localizationName}.days`;
                     return LocalizeText(localizationName, ['days'], [(length / 24).toString()]);
                 }
         }

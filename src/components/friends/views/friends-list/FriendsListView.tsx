@@ -366,7 +366,7 @@ export const FriendsListView: FC = () => {
                                             onOpenChange={setIsOnlineExpanded}
                                         >
                                             <Collapsible.Trigger className={`hfl-section-header${isOnlineExpanded ? '' : ' collapsed'}`}>
-                                                <span>{LocalizeText('friendlist.friends') + ` (${filteredOnlineFriends.length})`}</span>
+                                                <span>{`${LocalizeText('friendlist.friends')} (${filteredOnlineFriends.length})`}</span>
                                                 {showSelectAll && (
                                                     <span
                                                         className="hfl-select-all"
@@ -399,7 +399,7 @@ export const FriendsListView: FC = () => {
                                             <Collapsible.Trigger
                                                 className={`hfl-section-header${offlineHeaderRow % 2 === 1 ? ' hfl-row-odd' : ''}${isOfflineExpanded ? '' : ' collapsed'}`}
                                             >
-                                                <span>{LocalizeText('friendlist.friends.offlinecaption') + ` (${filteredOfflineFriends.length})`}</span>
+                                                <span>{`${LocalizeText('friendlist.friends.offlinecaption')} (${filteredOfflineFriends.length})`}</span>
                                             </Collapsible.Trigger>
                                             <Collapsible.Panel className="hfl-list">
                                                 <FriendsListGroupView

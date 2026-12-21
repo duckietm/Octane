@@ -77,17 +77,17 @@ export const Base: FC<BaseProps<HTMLDivElement>> = (props) => {
 
         if (shrink) newClassNames.push('shrink-0!');
 
-        if (overflow) newClassNames.push('overflow-' + overflow);
+        if (overflow) newClassNames.push(`overflow-${overflow}`);
 
         if (position) newClassNames.push(position);
 
-        if (float) newClassNames.push('float-' + float);
+        if (float) newClassNames.push(`float-${float}`);
 
         if (pointer) newClassNames.push('cursor-pointer');
 
         if (visible !== null) newClassNames.push(visible ? 'visible' : 'invisible');
 
-        if (textColor) newClassNames.push('text-' + textColor);
+        if (textColor) newClassNames.push(`text-${textColor}`);
 
         if (safeClassNames.length) newClassNames.push(...safeClassNames);
 
@@ -97,7 +97,7 @@ export const Base: FC<BaseProps<HTMLDivElement>> = (props) => {
     const getClassName = useMemo(() => {
         let newClassName = getClassNames.join(' ');
 
-        if (safeClassName.length) newClassName += ' ' + safeClassName;
+        if (safeClassName.length) newClassName += ` ${safeClassName}`;
 
         return newClassName.trim();
     }, [getClassNames, safeClassName]);

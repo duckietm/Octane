@@ -46,7 +46,7 @@ export const WiredConditionFurniHasFurniOnView: FC = () => {
                                     name="requireAll"
                                     onCheckedChange={() => setRequireAll(value)}
                                 />
-                                <Text>{LocalizeText('wiredfurni.params.requireall.' + value)}</Text>
+                                <Text>{LocalizeText(`wiredfurni.params.requireall.${value}`)}</Text>
                             </div>
                         );
                     })}

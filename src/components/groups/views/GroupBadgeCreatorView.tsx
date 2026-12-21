@@ -26,7 +26,7 @@ const LIST_Y = 29;
 const ROW_PITCH = 51;
 
 export const GroupColorChip: FC<{ color: string; selected: boolean; onSelect: () => void }> = ({ color, selected, onSelect }) => (
-    <BaseButton className="octane-group-native__color" style={{ '--group-color': '#' + color } as CSSProperties} type="button" onClick={onSelect}>
+    <BaseButton className="octane-group-native__color" style={{ '--group-color': `#${color}` } as CSSProperties} type="button" onClick={onSelect}>
         <img alt="" draggable={false} src={colorChooserBg} />
         <span className="octane-group-native__color-fill" />
         {selected && <img alt="" draggable={false} src={colorChooserSelected} />}

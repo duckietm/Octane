@@ -51,7 +51,7 @@ export const WordFilterSettingsView: FC = () => {
                         <li key={word}>
                             <span>{word}</span>
                             <BaseButton
-                                aria-label={localizeWithFallback('memenu.settings.wordfilter.remove', 'Remove') + ' ' + word}
+                                aria-label={`${localizeWithFallback('memenu.settings.wordfilter.remove', 'Remove')} ${word}`}
                                 className="air-settings-wordfilter__remove"
                                 onClick={() => removeWord(word)}
                                 type="button"

@@ -256,7 +256,7 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
                 result[st.type] = [];
                 continue;
             }
-            result[st.type] = palette.colors.filter((c) => c.selectable && c.club === 0).map((c) => ({ id: c.id, hex: '#' + c.hexCode.toUpperCase() }));
+            result[st.type] = palette.colors.filter((c) => c.selectable && c.club === 0).map((c) => ({ id: c.id, hex: `#${c.hexCode.toUpperCase()}` }));
         }
         return result;
     }, [figureData]);

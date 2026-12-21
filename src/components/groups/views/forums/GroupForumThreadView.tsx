@@ -266,7 +266,7 @@ export const GroupForumThreadView: FC<GroupForumThreadViewProps> = ({
                                         align="center"
                                         background={0x227aad}
                                         overrides={flatText(12, { color: 0xeeeeee })}
-                                        text={'#' + (message.messageIndex + 1)}
+                                        text={`#${message.messageIndex + 1}`}
                                         width={40}
                                         x={ITEM_WIDTH - actionsWidth - 40}
                                         y={4}
@@ -302,7 +302,7 @@ export const GroupForumThreadView: FC<GroupForumThreadViewProps> = ({
                                     </div>
                                 </div>
                                 <div className="octane-forum__message-body">
-                                    <div className="octane-forum__message-author" style={{ background: '#' + panelColor.toString(16).padStart(6, '0') }}>
+                                    <div className="octane-forum__message-author" style={{ background: `#${panelColor.toString(16).padStart(6, '0')}` }}>
                                         <GroupText
                                             background={panelColor}
                                             className="is-link"
@@ -333,7 +333,7 @@ export const GroupForumThreadView: FC<GroupForumThreadViewProps> = ({
                                             </BaseButton>
                                         </Hint>
                                     </div>
-                                    <div className="octane-forum__message-text" style={{ background: '#' + textColor.toString(16).padStart(6, '0') }}>
+                                    <div className="octane-forum__message-text" style={{ background: `#${textColor.toString(16).padStart(6, '0')}` }}>
                                         {showText && (
                                             <GroupText
                                                 background={textColor}

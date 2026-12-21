@@ -305,16 +305,16 @@ export class GroupItem {
 
         switch (this._category) {
             case FurniCategory.POSTER:
-                key = 'poster_' + k.stuffData.getLegacyString() + '_name';
+                key = `poster_${k.stuffData.getLegacyString()}_name`;
                 break;
             case FurniCategory.TRAX_SONG:
                 this._name = 'SONG_NAME';
                 return;
             default:
                 if (this.isWallItem) {
-                    key = 'wallItem.name.' + k.type;
+                    key = `wallItem.name.${k.type}`;
                 } else {
-                    key = 'roomItem.name.' + k.type;
+                    key = `roomItem.name.${k.type}`;
                 }
         }
 

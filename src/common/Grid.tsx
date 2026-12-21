@@ -36,16 +36,16 @@ export const Grid: FC<GridProps> = (props) => {
         if (inline) newClassNames.push('inline-grid');
         else newClassNames.push('grid grid-rows-[repeat(var(--bs-rows,1),1fr)] grid-cols-[repeat(var(--bs-columns,12),1fr)]');
 
-        if (gap) newClassNames.push('gap-' + gap);
+        if (gap) newClassNames.push(`gap-${gap}`);
         else if (gap === 0) newClassNames.push('gap-0');
 
         if (maxContent) newClassNames.push('basis-[max-content]');
 
-        if (alignSelf) newClassNames.push('self-' + alignSelf);
+        if (alignSelf) newClassNames.push(`self-${alignSelf}`);
 
-        if (alignItems) newClassNames.push('items-' + alignItems);
+        if (alignItems) newClassNames.push(`items-${alignItems}`);
 
-        if (justifyContent) newClassNames.push('justify-' + justifyContent);
+        if (justifyContent) newClassNames.push(`justify-${justifyContent}`);
 
         if (!alignItems && !justifyContent && center) newClassNames.push('items-center', 'justify-center');
 

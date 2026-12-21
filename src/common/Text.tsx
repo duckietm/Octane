@@ -58,10 +58,10 @@ export const Text: FC<TextProps> = (props) => {
         }
 
         if (bold) newClassNames.push('font-bold');
-        if (fontWeight) newClassNames.push('font-' + fontWeight);
-        if (fontSize) newClassNames.push('fs-' + fontSize);
+        if (fontWeight) newClassNames.push(`font-${fontWeight}`);
+        if (fontSize) newClassNames.push(`fs-${fontSize}`);
         if (fontSizeCustom) newClassNames.push('fs-custom');
-        if (align) newClassNames.push('text-' + align);
+        if (align) newClassNames.push(`text-${align}`);
         if (underline) newClassNames.push('underline');
         if (italics) newClassNames.push('italic');
         if (truncate) newClassNames.push('truncate', 'min-w-0');

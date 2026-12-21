@@ -162,7 +162,7 @@ export const HcCenterView: FC = () => {
             <BaseButton
                 type="button"
                 className="btn btn-link text-primary p-0"
-                onClick={() => CreateLinkEvent('habbopages/' + GetConfigurationRecord('hc.center')['payday.habbopage'])}
+                onClick={() => CreateLinkEvent(`habbopages/${GetConfigurationRecord('hc.center')['payday.habbopage']}`)}
             >
                 {LocalizeText('hccenter.special.infolink')}
             </BaseButton>
@@ -190,13 +190,13 @@ export const HcCenterView: FC = () => {
                 }
                 payday={hcCenter['payday.info'] ? { time: getHcPaydayTime(), amount: clubStatus === ClubStatus.ACTIVE ? getHcPaydayAmount() : null } : null}
                 statusInfoHtml={SanitizeHtml(getInfoText())}
-                statusTitle={LocalizeText('hccenter.status.' + clubStatus)}
+                statusTitle={LocalizeText(`hccenter.status.${clubStatus}`)}
                 userFigure={userFigure}
-                onBenefitsInfo={() => CreateLinkEvent('habbopages/' + hcCenter['benefits.habbopage'])}
-                onBuy={() => CreateLinkEvent('catalog/open/' + GetConfigurationRecord('catalog.links')['hc.buy_hc'])}
+                onBenefitsInfo={() => CreateLinkEvent(`habbopages/${hcCenter['benefits.habbopage']}`)}
+                onBuy={() => CreateLinkEvent(`catalog/open/${GetConfigurationRecord('catalog.links')['hc.buy_hc']}`)}
                 onClose={() => setIsVisible(false)}
-                onGifts={() => CreateLinkEvent('catalog/open/' + GetConfigurationRecord('catalog.links')['hc.hc_gifts'])}
-                onPaydayInfo={() => CreateLinkEvent('habbopages/' + hcCenter['payday.habbopage'])}
+                onGifts={() => CreateLinkEvent(`catalog/open/${GetConfigurationRecord('catalog.links')['hc.hc_gifts']}`)}
+                onPaydayInfo={() => CreateLinkEvent(`habbopages/${hcCenter['payday.habbopage']}`)}
                 breakdown={popover}
             />
         );
@@ -217,7 +217,7 @@ export const HcCenterView: FC = () => {
                         <Button
                             variant="success"
                             className="octane-hc-center__buy"
-                            onClick={(event) => CreateLinkEvent('catalog/open/' + GetConfigurationRecord('catalog.links')['hc.buy_hc'])}
+                            onClick={(event) => CreateLinkEvent(`catalog/open/${GetConfigurationRecord('catalog.links')['hc.buy_hc']}`)}
                         >
                             {LocalizeText(clubStatus === ClubStatus.ACTIVE ? 'hccenter.btn.extend' : 'hccenter.btn.buy')}
                         </Button>
@@ -231,7 +231,7 @@ export const HcCenterView: FC = () => {
                         <LayoutBadgeImageView badgeCode={badgeCode} className="shrink-0" />
                         <Column gap={0} className="min-h-12 leading-4">
                             <Text bold className="octane-hc-center__status-title">
-                                {LocalizeText('hccenter.status.' + clubStatus)}
+                                {LocalizeText(`hccenter.status.${clubStatus}`)}
                             </Text>
                             <Text className="octane-hc-center__status-info" dangerouslySetInnerHTML={{ __html: SanitizeHtml(getInfoText()) }} />
                         </Column>
@@ -249,7 +249,7 @@ export const HcCenterView: FC = () => {
                                     <BaseButton
                                         type="button"
                                         className="octane-hc-center__link octane-hc-center__link--white cursor-pointer"
-                                        onClick={() => CreateLinkEvent('habbopages/' + GetConfigurationRecord('hc.center')['payday.habbopage'])}
+                                        onClick={() => CreateLinkEvent(`habbopages/${GetConfigurationRecord('hc.center')['payday.habbopage']}`)}
                                     >
                                         {LocalizeText('hccenter.special.infolink')}
                                     </BaseButton>
@@ -321,7 +321,7 @@ export const HcCenterView: FC = () => {
                             <Button
                                 variant="primary"
                                 className="octane-hc-center__gifts shrink-0"
-                                onClick={() => CreateLinkEvent('catalog/open/' + GetConfigurationRecord('catalog.links')['hc.hc_gifts'])}
+                                onClick={() => CreateLinkEvent(`catalog/open/${GetConfigurationRecord('catalog.links')['hc.hc_gifts']}`)}
                             >
                                 {LocalizeText(clubStatus === ClubStatus.ACTIVE ? 'hccenter.btn.gifts.redeem' : 'hccenter.btn.gifts.view')}
                             </Button>
@@ -343,7 +343,7 @@ export const HcCenterView: FC = () => {
                             <BaseButton
                                 type="button"
                                 className="octane-hc-center__link octane-hc-center__link--blue cursor-pointer mt-1"
-                                onClick={() => CreateLinkEvent('habbopages/' + GetConfigurationRecord('hc.center')['benefits.habbopage'])}
+                                onClick={() => CreateLinkEvent(`habbopages/${GetConfigurationRecord('hc.center')['benefits.habbopage']}`)}
                             >
                                 {LocalizeText('hccenter.general.infolink')}
                             </BaseButton>

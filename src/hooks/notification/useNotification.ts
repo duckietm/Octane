@@ -243,7 +243,7 @@ const useNotificationStore = () => {
             return;
         }
 
-        const configuration = getNotificationConfig('notification.' + type);
+        const configuration = getNotificationConfig(`notification.${type}`);
 
         if (configuration) for (const key in configuration) options.set(key, configuration[key]);
 

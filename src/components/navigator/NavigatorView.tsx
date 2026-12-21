@@ -411,7 +411,7 @@ export const NavigatorView: FC = () => {
                                                     }}
                                                 >
                                                     <span className="octane-navigator-air__tab-label">
-                                                        {LocalizeText('navigator.toplevelview.' + context.code)}
+                                                        {LocalizeText(`navigator.toplevelview.${context.code}`)}
                                                     </span>
                                                 </TabBarTab>
                                             );

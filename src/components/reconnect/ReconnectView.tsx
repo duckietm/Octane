@@ -115,14 +115,14 @@ export const ReconnectView: FC = () => {
                             &#9888;
                         </Text>
                         <Text fontSizeCustom={18} variant="white" className="text-center font-semibold">
-                            {localizeOr('disconnected.' + key, fallback.title)}
+                            {localizeOr(`disconnected.${key}`, fallback.title)}
                         </Text>
                         <Text fontSizeCustom={14} variant="white" className="text-center opacity-70">
-                            {localizeOr('disconnected.info.' + key, fallback.info)}
+                            {localizeOr(`disconnected.info.${key}`, fallback.info)}
                         </Text>
                         <Base className="mt-2 flex gap-3">
                             <a
-                                href={window.location.origin + '/'}
+                                href={`${window.location.origin}/`}
                                 className="px-6 py-2 rounded-lg bg-[#3b82f6] text-white font-semibold cursor-pointer hover:bg-[#2563eb] transition-colors no-underline"
                             >
                                 {localizeOr('disconnected.back_to_hotel', localizeWithFallback('octane.reconnect.back_to_hotel', 'Back to Hotel'))}
@@ -185,7 +185,7 @@ export const ReconnectView: FC = () => {
                             </Text>
                             <Base className="mt-2 flex gap-3">
                                 <a
-                                    href={window.location.origin + '/'}
+                                    href={`${window.location.origin}/`}
                                     className="px-6 py-2 rounded-lg bg-[#3b82f6] text-white font-semibold cursor-pointer hover:bg-[#2563eb] transition-colors no-underline"
                                 >
                                     {localizeOr('disconnected.back_to_hotel', localizeWithFallback('octane.reconnect.back_to_hotel', 'Back to Hotel'))}

@@ -102,13 +102,13 @@ export const GroupInformationNativeView: FC<GroupInformationNativeViewProps> = (
                 TryVisitRoom(groupInformation.roomId);
                 break;
             case 'furniture':
-                CreateLinkEvent('catalog/open/' + CatalogPageName.GUILD_CUSTOM_FURNI);
+                CreateLinkEvent(`catalog/open/${CatalogPageName.GUILD_CUSTOM_FURNI}`);
                 break;
             case 'popular_groups':
                 CreateLinkEvent('navigator/search/groups');
                 break;
             case 'forum':
-                CreateLinkEvent('groupforum/' + groupInformation.id);
+                CreateLinkEvent(`groupforum/${groupInformation.id}`);
                 break;
             case 'invite_friends':
                 // GroupDetailsCtrl: invite_friends_link_region, for the group's owner and admins.
