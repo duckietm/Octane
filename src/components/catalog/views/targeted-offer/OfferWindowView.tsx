@@ -122,7 +122,7 @@ export const OfferWindowView = (props: { offer: TargetedOfferData; secondsLeft: 
                                             max={offer.purchaseLimit}
                                             min={1}
                                             value={amount}
-                                            onChange={(evt) => setAmount(parseInt(evt.target.value))}
+                                            onChange={(evt) => setAmount(parseInt(evt.target.value, 10))}
                                         />
                                     </div>
                                 )}

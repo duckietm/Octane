@@ -33,7 +33,7 @@ export const InventoryFurnitureDeleteView: FC = () => {
     };
 
     const updateAmount = (value: string) => {
-        let newValue = parseInt(value);
+        let newValue = parseInt(value, 10);
 
         if (isNaN(newValue)) newValue = 1;
 

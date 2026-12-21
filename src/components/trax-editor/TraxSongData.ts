@@ -49,7 +49,7 @@ export const ParseTraxSong = (data: string): { channels: TraxChannels; songLengt
     const parts = (data ?? '').split(':');
 
     for (let i = 0; i + 1 < parts.length; i += 2) {
-        const channel = parseInt(parts[i]) - 1;
+        const channel = parseInt(parts[i], 10) - 1;
         if (isNaN(channel) || channel < 0 || channel >= TRAX_CHANNEL_COUNT) continue;
 
         let cursor = 0;
@@ -58,8 +58,8 @@ export const ParseTraxSong = (data: string): { channels: TraxChannels; songLengt
             const comma = item.indexOf(',');
             if (comma <= 0) continue;
 
-            const sampleId = parseInt(item.substring(0, comma));
-            const length = parseInt(item.substring(comma + 1));
+            const sampleId = parseInt(item.substring(0, comma), 10);
+            const length = parseInt(item.substring(comma + 1), 10);
             if (isNaN(sampleId) || isNaN(length) || length < 1) continue;
 
             if (sampleId > 0) channels[channel].push({ position: cursor, sampleId, length });

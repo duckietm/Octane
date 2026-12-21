@@ -295,7 +295,7 @@ export const HandheldOfferWindowView: FC<HandheldOfferWindowViewProps> = (props)
                                     max={quantity.max}
                                     min={1}
                                     value={quantity.value}
-                                    onChange={(event) => quantity.onChange(parseInt(event.target.value))}
+                                    onChange={(event) => quantity.onChange(parseInt(event.target.value, 10))}
                                 />
                                 <HandheldShopButton
                                     aria-label={localizeWithFallback('octane.handheld.shop_dialogs.more', 'More')}

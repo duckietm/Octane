@@ -154,7 +154,7 @@ export const formatHousekeepingListCell = (column: string, value: string, locale
     const text = (value ?? '').trim();
 
     if (HOUSEKEEPING_TIME_COLUMNS.has(column)) {
-        const seconds = parseInt(text);
+        const seconds = parseInt(text, 10);
 
         return seconds > 0 ? formatHousekeepingDateTime(seconds * 1000, locale) : '-';
     }
@@ -162,7 +162,7 @@ export const formatHousekeepingListCell = (column: string, value: string, locale
     if (column === 'mute_minutes') return text && text !== '0' ? text : '-';
 
     if (column === 'duration') {
-        const seconds = parseInt(text);
+        const seconds = parseInt(text, 10);
 
         return seconds > 0 ? formatUptime(seconds) : '-';
     }

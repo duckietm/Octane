@@ -79,7 +79,7 @@ export const WiredConditionTeamHasScoreView: FC<WiredConditionTeamHasScoreViewPr
             return;
         }
 
-        updateScore(parseInt(value));
+        updateScore(parseInt(value, 10));
     };
 
     const save = () => {

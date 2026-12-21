@@ -281,7 +281,7 @@ export const FriendsListView: FC = () => {
                     case 'request':
                         if (parts.length < 4) return;
 
-                        requestFriend(parseInt(parts[2]), parts[3]);
+                        requestFriend(parseInt(parts[2], 10), parts[3]);
                 }
             },
             eventUrlPrefix: 'friends/'

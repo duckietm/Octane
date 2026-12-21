@@ -465,7 +465,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
 
                 furniIsJukebox = true;
             } else if (avatarInfo.extraParam.indexOf(RoomWidgetEnumItemExtradataParameter.SONGDISK) === 0) {
-                furniSongId = parseInt(avatarInfo.extraParam.substr(RoomWidgetEnumItemExtradataParameter.SONGDISK.length));
+                furniSongId = parseInt(avatarInfo.extraParam.substr(RoomWidgetEnumItemExtradataParameter.SONGDISK.length), 10);
 
                 furniIsSongDisk = true;
             }
@@ -616,7 +616,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
         (key: string): number => {
             const index = furniKeys.indexOf(key);
             if (index < 0) return 0;
-            const value = parseInt(furniValues[index]);
+            const value = parseInt(furniValues[index], 10);
             return isNaN(value) ? 0 : value;
         },
         [furniKeys, furniValues]

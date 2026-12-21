@@ -126,7 +126,7 @@ export const AvatarInfoWidgetOwnAvatarView: FC<AvatarInfoWidgetOwnAvatarViewProp
                 CreateLinkEvent('habboUI/open/hccenter');
                 hideMenu = false;
             } else if (name.startsWith('sign_')) {
-                const sign = parseInt(name.split('_')[1]);
+                const sign = parseInt(name.split('_')[1], 10);
 
                 roomSession.sendSignMessage(sign);
             } else {
@@ -190,7 +190,7 @@ export const AvatarInfoWidgetOwnAvatarView: FC<AvatarInfoWidgetOwnAvatarViewProp
                     case 'dance_2':
                     case 'dance_3':
                     case 'dance_4':
-                        roomSession.sendDanceMessage(parseInt(name.charAt(name.length - 1)));
+                        roomSession.sendDanceMessage(parseInt(name.charAt(name.length - 1), 10));
                         break;
                     case 'signs':
                         hideMenu = false;

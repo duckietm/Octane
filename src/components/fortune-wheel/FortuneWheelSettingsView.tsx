@@ -51,7 +51,7 @@ const prizeToCategory = (prize: IWheelAdminPrize): string => {
     }
 };
 
-const prizeToNum = (prize: IWheelAdminPrize): number => (prize.type === 'item' ? parseInt(prize.value) || 0 : prize.amount);
+const prizeToNum = (prize: IWheelAdminPrize): number => (prize.type === 'item' ? parseInt(prize.value, 10) || 0 : prize.amount);
 
 const rowToEdit = (row: EditRow): IWheelAdminPrizeEdit => {
     // Locally-added rows carry a negative temp id; the server treats id <= 0
@@ -159,12 +159,12 @@ export const FortuneWheelSettingsView: FC<FortuneWheelSettingsViewProps> = ({ on
                                     <NumberInput
                                         value={row.num}
                                         disabled={row.category === 'nothing'}
-                                        onChange={(event) => updateRow(row.id, { num: parseInt(event.target.value) || 0 })}
+                                        onChange={(event) => updateRow(row.id, { num: parseInt(event.target.value, 10) || 0 })}
                                         className="w-16 rounded border border-black/20 bg-white px-1 py-0.5 text-sm text-[#1f2d34] disabled:opacity-40"
                                     />
                                     <NumberInput
                                         value={row.weight}
-                                        onChange={(event) => updateRow(row.id, { weight: parseInt(event.target.value) || 0 })}
+                                        onChange={(event) => updateRow(row.id, { weight: parseInt(event.target.value, 10) || 0 })}
                                         className="w-12 rounded border border-black/20 bg-white px-1 py-0.5 text-sm text-[#1f2d34]"
                                     />
                                     <input

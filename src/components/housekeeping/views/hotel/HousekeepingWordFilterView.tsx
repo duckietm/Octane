@@ -139,7 +139,7 @@ export const HousekeepingWordFilterView: FC = () => {
                         {rows.map((row) => {
                             const entry = cell(row, 'word');
                             const flags = ['hide', 'report', 'prefix'].filter((flag) => cell(row, flag) === '1');
-                            const mute = parseInt(cell(row, 'mute')) || 0;
+                            const mute = parseInt(cell(row, 'mute'), 10) || 0;
 
                             return (
                                 <div key={entry} className="octane-handheld-hk__card is-static is-row">
@@ -193,7 +193,7 @@ export const HousekeepingWordFilterView: FC = () => {
                                 {rows.map((row) => {
                                     const entry = cell(row, 'word');
                                     const flags = ['hide', 'report', 'prefix'].filter((flag) => cell(row, flag) === '1');
-                                    const mute = parseInt(cell(row, 'mute')) || 0;
+                                    const mute = parseInt(cell(row, 'mute'), 10) || 0;
 
                                     return (
                                         <tr key={entry} className="border-t border-zinc-100 hover:bg-sky-50/50">

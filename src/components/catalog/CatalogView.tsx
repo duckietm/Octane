@@ -157,7 +157,7 @@ const CatalogViewInner: FC = () => {
                     case 'open':
                         if (parts.length > 2) {
                             if (parts.length === 4 && parts[2] === 'offerId') {
-                                openPageByOfferId(parseInt(parts[3]));
+                                openPageByOfferId(parseInt(parts[3], 10));
                             } else if (parts.length > 3) {
                                 // A page path: catalog/open/clothing/effects.
                                 openPageByName(parts.slice(2).join('/'));

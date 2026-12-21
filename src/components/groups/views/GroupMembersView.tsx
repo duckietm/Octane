@@ -296,8 +296,8 @@ export const GroupMembersView: FC = () => {
 
                 if (parts.length < 2) return;
 
-                const groupId = parseInt(parts[1]) || -1;
-                const levelId = Number.isInteger(parseInt(parts[2])) ? parseInt(parts[2]) : 0;
+                const groupId = parseInt(parts[1], 10) || -1;
+                const levelId = Number.isInteger(parseInt(parts[2], 10)) ? parseInt(parts[2], 10) : 0;
 
                 setGroupId(groupId);
                 setLevelId(levelId);
@@ -329,7 +329,7 @@ export const GroupMembersView: FC = () => {
         if (pageDraft === null) return;
 
         setPageDraft(null);
-        setPageId(Math.min(Math.max(parseInt(pageDraft) || 1, 1), Math.max(1, totalPages)) - 1);
+        setPageId(Math.min(Math.max(parseInt(pageDraft, 10) || 1, 1), Math.max(1, totalPages)) - 1);
     };
 
     useEffect(() => () => membersRequests.cancel(), [membersRequests]);
@@ -406,7 +406,7 @@ export const GroupMembersView: FC = () => {
                             <Select
                                 className="octane-groups-select form-select form-select-sm w-full"
                                 value={levelId}
-                                onChange={(event) => setLevelId(parseInt(event.target.value))}
+                                onChange={(event) => setLevelId(parseInt(event.target.value, 10))}
                             >
                                 <option value="0">{LocalizeText('group.members.search.all')}</option>
                                 <option value="1">{LocalizeText('group.members.search.admins')}</option>

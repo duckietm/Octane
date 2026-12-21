@@ -129,7 +129,7 @@ export const InfoStandBadgeSlotView: FC<InfoStandBadgeSlotProps> = ({ slotIndex,
             if (!droppedBadgeCode) return;
 
             if (sourceSlotStr !== '') {
-                const sourceSlot = parseInt(sourceSlotStr);
+                const sourceSlot = parseInt(sourceSlotStr, 10);
 
                 if (sourceSlot !== slotIndex) swapBadges(sourceSlot, slotIndex);
             } else {

@@ -108,7 +108,7 @@ export const HousekeepingNumberField: FC<{
             max={max}
             min={min}
             value={Number.isFinite(value) && value > 0 ? value : ''}
-            onChange={(event) => onChange(parseInt(event.target.value) || 0)}
+            onChange={(event) => onChange(parseInt(event.target.value, 10) || 0)}
         />
         {unit && <span className="text-[11px] text-[#666666]">{unit}</span>}
     </label>

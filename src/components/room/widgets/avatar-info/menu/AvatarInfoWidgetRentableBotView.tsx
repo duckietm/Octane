@@ -106,7 +106,7 @@ export const AvatarInfoWidgetRentableBotView: FC<AvatarInfoWidgetRentableBotView
                             avatarInfo.webID,
                             pieces[0],
                             pieces[1].toLowerCase() === 'true' || pieces[1] === '1',
-                            parseInt(pieces[2]),
+                            parseInt(pieces[2], 10),
                             pieces[3] ? pieces[3].toLowerCase() === 'true' || pieces[3] === '1' : false
                         )
                     );

@@ -153,7 +153,7 @@ export const WiredConditionSelectionQuantityView: FC = () => {
             return;
         }
 
-        updateQuantity(parseInt(value));
+        updateQuantity(parseInt(value, 10));
     };
 
     const save = () => {

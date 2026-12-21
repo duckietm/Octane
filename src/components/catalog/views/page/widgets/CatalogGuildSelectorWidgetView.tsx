@@ -113,7 +113,7 @@ export const CatalogGuildSelectorWidgetView: FC<CatalogGuildSelectorWidgetViewPr
                         <div className="h-full" style={{ width: '20px', backgroundColor: `#${selectedGroup.colorB}` }} />
                     </Flex>
                 )}
-                <Select className="form-select form-select-sm" value={selectedIndex} onChange={(event) => setPickedIndex(parseInt(event.target.value))}>
+                <Select className="form-select form-select-sm" value={selectedIndex} onChange={(event) => setPickedIndex(parseInt(event.target.value, 10))}>
                     {groups.map((group, index) => (
                         <option key={group.groupId} value={index}>
                             {group.groupName}
