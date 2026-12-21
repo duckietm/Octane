@@ -273,9 +273,17 @@ export const WiredCreatorToolsView: FC = () => {
     );
     const { catalog: variableCatalog, ready: variableCatalogReady, refresh: refreshVariableCatalog } = useWiredVariableCatalog();
     // AIR's inspection tab reads the inspected object's variables from the server (and re-reads them while open).
+    // Keyed on the two ids: the store replaces the selected furni and user objects while the id stays the same.
+    const selectedFurniObjectId = selectedFurni?.objectId ?? null;
+    const selectedUserRoomIndex = selectedUser?.roomIndex ?? null;
     const objectInspectionRequest = useMemo(
-        () => getWiredObjectInspectionRequest(inspectionType, selectedFurni, selectedUser),
-        [inspectionType, selectedFurni?.objectId, selectedUser?.roomIndex]
+        () =>
+            getWiredObjectInspectionRequest(
+                inspectionType,
+                selectedFurniObjectId === null ? null : { objectId: selectedFurniObjectId },
+                selectedUserRoomIndex === null ? null : { roomIndex: selectedUserRoomIndex }
+            ),
+        [inspectionType, selectedFurniObjectId, selectedUserRoomIndex]
     );
     const { data: objectInspection, refresh: refreshObjectInspection } = useWiredObjectInspection({
         active: isVisible && activeTab === 'inspection' && !!roomSession?.roomId && roomSettings.canInspect,
