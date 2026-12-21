@@ -42,12 +42,12 @@ export function GetPetIndexFromLocalization(localization: string) {
     let index = localization.length - 1;
 
     while (index >= 0) {
-        if (isNaN(parseInt(localization.charAt(index)))) break;
+        if (isNaN(parseInt(localization.charAt(index), 10))) break;
 
         index--;
     }
 
-    if (index > 0) return parseInt(localization.substring(index + 1));
+    if (index > 0) return parseInt(localization.substring(index + 1), 10);
 
     return -1;
 }
