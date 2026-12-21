@@ -218,6 +218,7 @@ export const NavigatorRoomSettingsBasicTabView: FC<NavigatorRoomSettingsTabViewP
                         value={roomData.categoryId}
                         onChange={(event) => handleChange('category', event.target.value)}
                     >
+                        {/* As AIR: the visible categories that are not automatic, plus the room's own one. */}
                         {categories
                             ?.filter((category) => (category.visible || category.id === roomData.categoryId) && !category.automatic)
                             .map((category) => (
