@@ -15,7 +15,7 @@ export class MannequinUtilities {
         const figureContainer = GetAvatarRenderManager().createFigureContainer(figure);
         const targetFigureContainer = GetAvatarRenderManager().createFigureContainer(targetFigure);
 
-        for (const part of this.MANNEQUIN_CLOTHING_PART_TYPES) figureContainer.removePart(part);
+        for (const part of MannequinUtilities.MANNEQUIN_CLOTHING_PART_TYPES) figureContainer.removePart(part);
 
         for (const part of targetFigureContainer.getPartTypeIds())
             figureContainer.updatePart(part, targetFigureContainer.getPartSetId(part), targetFigureContainer.getPartColorIds(part));
@@ -25,11 +25,11 @@ export class MannequinUtilities {
 
     public static transformAsMannequinFigure(figureContainer: IAvatarFigureContainer): void {
         for (const part of figureContainer.getPartTypeIds()) {
-            if (this.MANNEQUIN_CLOTHING_PART_TYPES.indexOf(part) >= 0) continue;
+            if (MannequinUtilities.MANNEQUIN_CLOTHING_PART_TYPES.indexOf(part) >= 0) continue;
 
             figureContainer.removePart(part);
         }
 
-        figureContainer.updatePart(this.MANNEQUIN_FIGURE[0], this.MANNEQUIN_FIGURE[1], this.MANNEQUIN_FIGURE[2]);
+        figureContainer.updatePart(MannequinUtilities.MANNEQUIN_FIGURE[0], MannequinUtilities.MANNEQUIN_FIGURE[1], MannequinUtilities.MANNEQUIN_FIGURE[2]);
     }
 }
