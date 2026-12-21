@@ -38,7 +38,7 @@ export const InventoryBadgeItemView: FC<PropsWithChildren<{ badgeCode: string }>
                 onDoubleClick={() => toggleBadge(badgeCode)}
                 onDragEnd={onDragEnd}
                 onDragStart={onDragStart}
-                onMouseDown={(event) => setSelectedBadgeCode(badgeCode)}
+                onMouseDown={() => setSelectedBadgeCode(badgeCode)}
                 {...rest}
             >
                 <LayoutBadgeImageView badgeCode={badgeCode} />

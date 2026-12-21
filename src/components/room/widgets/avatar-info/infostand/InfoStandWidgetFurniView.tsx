@@ -1479,12 +1479,12 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                         </Button>
                     )}
                     {canMove && (
-                        <Button variant="dark" onClick={(event) => processButtonAction('move')}>
+                        <Button variant="dark" onClick={() => processButtonAction('move')}>
                             {LocalizeText('infostand.button.move')}
                         </Button>
                     )}
                     {canRotate && (
-                        <Button variant="dark" onClick={(event) => processButtonAction('rotate')}>
+                        <Button variant="dark" onClick={() => processButtonAction('rotate')}>
                             {LocalizeText('infostand.button.rotate')}
                         </Button>
                     )}
@@ -1504,19 +1504,19 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                         </Button>
                     )}
                     {pickupMode !== PICKUP_MODE_NONE && (
-                        <Button variant="dark" onClick={(event) => processButtonAction('pickup')}>
+                        <Button variant="dark" onClick={() => processButtonAction('pickup')}>
                             {isPlant && plantDead
                                 ? LocalizeText('generic.delete')
                                 : LocalizeText(pickupMode === PICKUP_MODE_EJECT ? 'infostand.button.eject' : 'infostand.button.pickup')}
                         </Button>
                     )}
                     {canUse && (
-                        <Button variant="dark" onClick={(event) => processButtonAction('use')}>
+                        <Button variant="dark" onClick={() => processButtonAction('use')}>
                             {LocalizeText('infostand.button.use')}
                         </Button>
                     )}
                     {canRemoveBackground && (
-                        <Button variant="dark" onClick={(event) => processButtonAction('remove_background')}>
+                        <Button variant="dark" onClick={() => processButtonAction('remove_background')}>
                             <Flex alignItems="center" gap={1}>
                                 <FaEraser className="fa-icon" />
                                 {removeLandscapeLabel()}

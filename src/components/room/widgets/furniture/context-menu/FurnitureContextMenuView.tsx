@@ -155,7 +155,7 @@ export const FurnitureContextMenuView: FC = () => {
                         <>
                             <ContextMenuHeaderView>{LocalizeText('friendfurni.context.title')}</ContextMenuHeaderView>
                             <div className="air-avatar-menu-buttons">
-                                <ContextMenuListItemView onClick={(event) => processAction('use_friend_furni')}>
+                                <ContextMenuListItemView onClick={() => processAction('use_friend_furni')}>
                                     {LocalizeText('friendfurni.context.use')}
                                 </ContextMenuListItemView>
                             </div>
@@ -165,7 +165,7 @@ export const FurnitureContextMenuView: FC = () => {
                         <>
                             <ContextMenuHeaderView>{LocalizeText('furni.mnstr_seed.name')}</ContextMenuHeaderView>
                             <div className="air-avatar-menu-buttons">
-                                <ContextMenuListItemView onClick={(event) => processAction('use_monsterplant_seed')}>
+                                <ContextMenuListItemView onClick={() => processAction('use_monsterplant_seed')}>
                                     {LocalizeText('widget.monsterplant_seed.button.use')}
                                 </ContextMenuListItemView>
                             </div>
@@ -175,7 +175,7 @@ export const FurnitureContextMenuView: FC = () => {
                         <>
                             <ContextMenuHeaderView>{LocalizeText('furni.random_teleport.name')}</ContextMenuHeaderView>
                             <div className="air-avatar-menu-buttons">
-                                <ContextMenuListItemView onClick={(event) => processAction('use_random_teleport')}>
+                                <ContextMenuListItemView onClick={() => processAction('use_random_teleport')}>
                                     {LocalizeText('widget.random_teleport.button.use')}
                                 </ContextMenuListItemView>
                             </div>
@@ -185,7 +185,7 @@ export const FurnitureContextMenuView: FC = () => {
                         <>
                             <ContextMenuHeaderView>{LocalizeText('furni.generic_usable.name')}</ContextMenuHeaderView>
                             <div className="air-avatar-menu-buttons">
-                                <ContextMenuListItemView onClick={(event) => processAction('use_purchaseable_clothing')}>
+                                <ContextMenuListItemView onClick={() => processAction('use_purchaseable_clothing')}>
                                     {LocalizeText('widget.generic_usable.button.use')}
                                 </ContextMenuListItemView>
                             </div>
@@ -195,7 +195,7 @@ export const FurnitureContextMenuView: FC = () => {
                         <>
                             <ContextMenuHeaderView>{LocalizeText('mysterybox.context.title')}</ContextMenuHeaderView>
                             <div className="air-avatar-menu-buttons">
-                                <ContextMenuListItemView onClick={(event) => processAction('use_mystery_box')}>
+                                <ContextMenuListItemView onClick={() => processAction('use_mystery_box')}>
                                     {LocalizeText(`mysterybox.context.${isOwner ? 'owner' : 'other'}.use`)}
                                 </ContextMenuListItemView>
                             </div>
@@ -205,7 +205,7 @@ export const FurnitureContextMenuView: FC = () => {
                         <>
                             <ContextMenuHeaderView>{LocalizeText('mysterytrophy.header.title')}</ContextMenuHeaderView>
                             <div className="air-avatar-menu-buttons">
-                                <ContextMenuListItemView onClick={(event) => processAction('use_mystery_trophy')}>
+                                <ContextMenuListItemView onClick={() => processAction('use_mystery_trophy')}>
                                     {LocalizeText('friendfurni.context.use')}
                                 </ContextMenuListItemView>
                             </div>
@@ -221,15 +221,15 @@ export const FurnitureContextMenuView: FC = () => {
                             </ContextMenuHeaderView>
                             <div className="air-avatar-menu-buttons">
                                 {!isGroupMember && (
-                                    <ContextMenuListItemView onClick={(event) => processAction('join_group')}>
+                                    <ContextMenuListItemView onClick={() => processAction('join_group')}>
                                         {LocalizeText('widget.furniture.button.join.group')}
                                     </ContextMenuListItemView>
                                 )}
-                                <ContextMenuListItemView onClick={(event) => processAction('go_to_group_homeroom')}>
+                                <ContextMenuListItemView onClick={() => processAction('go_to_group_homeroom')}>
                                     {LocalizeText('widget.furniture.button.go.to.group.home.room')}
                                 </ContextMenuListItemView>
                                 {groupData.guildHasReadableForum && (
-                                    <ContextMenuListItemView onClick={(event) => processAction('open_forum')}>
+                                    <ContextMenuListItemView onClick={() => processAction('open_forum')}>
                                         {LocalizeText('widget.furniture.button.open_group_forum')}
                                     </ContextMenuListItemView>
                                 )}

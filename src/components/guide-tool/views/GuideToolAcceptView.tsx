@@ -33,10 +33,10 @@ export const GuideToolAcceptView: FC<GuideToolAcceptViewProps> = (props) => {
                     </Text>
                 </div>
                 <div className="flex flex-col gap-1">
-                    <Button variant="success" onClick={(event) => answerRequest(true)}>
+                    <Button variant="success" onClick={() => answerRequest(true)}>
                         {LocalizeText('guide.help.request.guide.accept.accept.button')}
                     </Button>
-                    <Button variant="danger" onClick={(event) => answerRequest(false)}>
+                    <Button variant="danger" onClick={() => answerRequest(false)}>
                         {LocalizeText('guide.help.request.guide.accept.skip.link')}
                     </Button>
                 </div>

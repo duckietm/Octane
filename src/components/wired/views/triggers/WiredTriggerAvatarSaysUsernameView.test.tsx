@@ -8,7 +8,7 @@ let trigger: { intData: number[]; stringData: string } | null = null;
 
 vi.mock('../../../../api', () => ({
     LocalizeText: (key: string) => key,
-    localizeWithFallback: (key: string, fallback: string) => fallback,
+    localizeWithFallback: (_key: string, fallback: string) => fallback,
     WiredFurniType: { STUFF_SELECTION_OPTION_NONE: 0 }
 }));
 

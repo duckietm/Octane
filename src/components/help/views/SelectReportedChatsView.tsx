@@ -128,9 +128,9 @@ export const SelectReportedChatsView: FC = () => {
                 {!userChats || (!userChats.length && <Text>{LocalizeText('help.cfh.error.no_user_data')}</Text>)}
                 {userChats.length > 0 && (
                     <AutoGrid columnCount={1} columnMinHeight={25} gap={1} overflow="auto">
-                        {userChats.map((chat, index) => {
+                        {userChats.map((chat) => {
                             return (
-                                <LayoutGridItem key={chat.id} itemActive={selectedChats.indexOf(chat) >= 0} onClick={(event) => selectChat(chat)}>
+                                <LayoutGridItem key={chat.id} itemActive={selectedChats.indexOf(chat) >= 0} onClick={() => selectChat(chat)}>
                                     <Text>{ChatEntryPlainText(chat)}</Text>
                                 </LayoutGridItem>
                             );

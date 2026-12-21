@@ -90,7 +90,7 @@ export const AvatarInfoWidgetPetView: FC<AvatarInfoWidgetPetViewProps> = (props)
     };
 
     useEffect(() => {
-        setMode((prevValue) => {
+        setMode(() => {
             if (avatarInfo.petType === PetType.MONSTERPLANT) return MODE_MONSTER_PLANT;
             else if (avatarInfo.saddle && !avatarInfo.rider) return MODE_SADDLED_UP;
             else if (avatarInfo.rider) return MODE_RIDING;
@@ -115,19 +115,19 @@ export const AvatarInfoWidgetPetView: FC<AvatarInfoWidgetPetViewProps> = (props)
                 <ContextMenuHeaderView>{avatarInfo.name}</ContextMenuHeaderView>
                 <div className="air-avatar-menu-buttons">
                     {mode === MODE_NORMAL && petRespectRemaining > 0 && (
-                        <ContextMenuListItemView icon={<FaPaw />} onClick={(event) => processAction('respect')}>
+                        <ContextMenuListItemView icon={<FaPaw />} onClick={() => processAction('respect')}>
                             {LocalizeText('infostand.button.petrespect', ['count'], [petRespectRemaining.toString()])}
                         </ContextMenuListItemView>
                     )}
                     {mode === MODE_SADDLED_UP && (
                         <>
                             {!!avatarInfo.publiclyRideable && (
-                                <ContextMenuListItemView icon={<FaHorse />} onClick={(event) => processAction('mount')}>
+                                <ContextMenuListItemView icon={<FaHorse />} onClick={() => processAction('mount')}>
                                     {LocalizeText('infostand.button.mount')}
                                 </ContextMenuListItemView>
                             )}
                             {petRespectRemaining > 0 && (
-                                <ContextMenuListItemView icon={<FaPaw />} onClick={(event) => processAction('respect')}>
+                                <ContextMenuListItemView icon={<FaPaw />} onClick={() => processAction('respect')}>
                                     {LocalizeText('infostand.button.petrespect', ['count'], [petRespectRemaining.toString()])}
                                 </ContextMenuListItemView>
                             )}
@@ -135,34 +135,34 @@ export const AvatarInfoWidgetPetView: FC<AvatarInfoWidgetPetViewProps> = (props)
                     )}
                     {mode === MODE_RIDING && (
                         <>
-                            <ContextMenuListItemView icon={<FaWalking />} onClick={(event) => processAction('dismount')}>
+                            <ContextMenuListItemView icon={<FaWalking />} onClick={() => processAction('dismount')}>
                                 {LocalizeText('infostand.button.dismount')}
                             </ContextMenuListItemView>
                             {petRespectRemaining > 0 && (
-                                <ContextMenuListItemView icon={<FaPaw />} onClick={(event) => processAction('respect')}>
+                                <ContextMenuListItemView icon={<FaPaw />} onClick={() => processAction('respect')}>
                                     {LocalizeText('infostand.button.petrespect', ['count'], [petRespectRemaining.toString()])}
                                 </ContextMenuListItemView>
                             )}
                         </>
                     )}
                     {mode === MODE_MONSTER_PLANT && !avatarInfo.dead && avatarInfo.energy / avatarInfo.maximumEnergy < 0.98 && (
-                        <ContextMenuListItemView icon={<FaCookieBite />} onClick={(event) => processAction('treat')}>
+                        <ContextMenuListItemView icon={<FaCookieBite />} onClick={() => processAction('treat')}>
                             {LocalizeText('infostand.button.pettreat')}
                         </ContextMenuListItemView>
                     )}
                     {canPickUp && (
-                        <ContextMenuListItemView icon={<FaBoxOpen />} tone="danger" onClick={(event) => processAction('pick_up')}>
+                        <ContextMenuListItemView icon={<FaBoxOpen />} tone="danger" onClick={() => processAction('pick_up')}>
                             {LocalizeText('infostand.button.pickup')}
                         </ContextMenuListItemView>
                     )}
                     {canGiveHandItem && (
-                        <ContextMenuListItemView icon={<FaHandHolding />} onClick={(event) => processAction('pass_hand_item')}>
+                        <ContextMenuListItemView icon={<FaHandHolding />} onClick={() => processAction('pass_hand_item')}>
                             {LocalizeText('infostand.button.pass_hand_item')}
                         </ContextMenuListItemView>
                     )}
                     {/* Official wired_inspect: the creator tools' inspection, for whoever may open it. */}
                     {showInspectButton && (
-                        <ContextMenuListItemView icon={<FaSearch />} onClick={(event) => processAction('inspect')}>
+                        <ContextMenuListItemView icon={<FaSearch />} onClick={() => processAction('inspect')}>
                             {localizeWithFallback('octane.room.inspect', 'Inspect')}
                         </ContextMenuListItemView>
                     )}

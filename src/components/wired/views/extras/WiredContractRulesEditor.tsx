@@ -32,12 +32,12 @@ export const WiredContractRulesEditor: FC<WiredContractRulesEditorProps> = ({ ru
     const removeRow = (ruleIndex: number, rowIndex: number) =>
         replaceRule(
             ruleIndex,
-            rules[ruleIndex].filter((unused, position) => position !== rowIndex)
+            rules[ruleIndex].filter((_, position) => position !== rowIndex)
         );
 
     const addRule = () => onChange([...rules, [emptyRow(direction)]]);
 
-    const removeRule = (index: number) => onChange(rules.filter((unused, position) => position !== index));
+    const removeRule = (index: number) => onChange(rules.filter((_, position) => position !== index));
 
     return (
         <div className="flex flex-col gap-2">

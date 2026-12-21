@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('../../api', () => ({
-    localizeWithFallback: (key: string, fallback: string, parameters?: string[], replacements?: string[]) =>
+    localizeWithFallback: (_key: string, fallback: string, parameters?: string[], replacements?: string[]) =>
         (parameters ?? []).reduce((text, parameter, index) => text.replace(`%${parameter}%`, replacements?.[index] ?? ''), fallback),
     SendMessageComposer: mocks.send
 }));

@@ -362,7 +362,7 @@ const useAvatarInfoWidgetState = () => {
         getObjectInfo(event.id, event.category);
     });
 
-    useObjectDeselectedEvent((event) => {
+    useObjectDeselectedEvent(() => {
         clearPendingAvatarInfo();
         setAvatarInfo(null);
         setProductBubbles([]);

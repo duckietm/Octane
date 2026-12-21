@@ -476,7 +476,7 @@ export const FurnitureChestView: FC = () => {
     const upgradeStep = getWiredChestMaxCapacity(kind, false, 1, configNumber) - getWiredChestMaxCapacity(kind, false, 0, configNumber);
     const upgradesLeft =
         isStarter || upgradeStep <= 0 ? 0 : Math.max(0, Math.floor(((isFurni ? FURNI_MAX_CAPACITY : COIN_MAX_CAPACITY) - capacityMax) / upgradeStep));
-    const upgradeOptions = Array.from({ length: Math.min(upgradesLeft, MAX_UPGRADES_PER_PURCHASE) }, (unused, index) => index + 1);
+    const upgradeOptions = Array.from({ length: Math.min(upgradesLeft, MAX_UPGRADES_PER_PURCHASE) }, (_, index) => index + 1);
     const upgradeQty = clampUpgradeQuantity(chosenUpgradeQty, upgradesLeft, MAX_UPGRADES_PER_PURCHASE);
 
     /** The reason the buy button is off, in the official's own order: capacity first, then money. */

@@ -108,7 +108,7 @@ export const RoomFilterWordsWidgetView: FC = () => {
                                         pointer
                                         alignItems="center"
                                         className={classNames('rounded p-1', selectedWord === word && 'bg-muted')}
-                                        onClick={(event) => onSelectedWord(word)}
+                                        onClick={() => onSelectedWord(word)}
                                     >
                                         <Text truncate>{word}</Text>
                                     </Flex>

@@ -77,7 +77,7 @@ type OctaneCardHeaderProps = {
     ref?: Ref<HTMLDivElement>;
 } & DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 
-const OctaneCardHeader = ({ ref, headerText = '', onCloseClick = null, className = null, ...rest }: OctaneCardHeaderProps) => {
+const OctaneCardHeader = ({ ref, headerText = '', onCloseClick = null, className = null }: OctaneCardHeaderProps) => {
     const onMouseDown = (event: MouseEvent<HTMLElement>) => {
         event.stopPropagation();
         event.nativeEvent.stopImmediatePropagation();

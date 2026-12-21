@@ -87,7 +87,7 @@ export const NavigatorRoomSettingsModTabView: FC<NavigatorRoomSettingsTabViewPro
                                                     grow
                                                     className="border-0 bg-transparent p-0 text-left"
                                                     component={BaseButton}
-                                                    onClick={(event) => setSelectedUserId(user.userId)}
+                                                    onClick={() => setSelectedUserId(user.userId)}
                                                 >
                                                     {' '}
                                                     {user.userName}
@@ -100,7 +100,7 @@ export const NavigatorRoomSettingsModTabView: FC<NavigatorRoomSettingsTabViewPro
                         {!inThisRoom && (
                             <Text small>{localizeWithFallback('navigator.roomsettings.unban.not_in_room', 'Enter this room to unban someone.')}</Text>
                         )}
-                        <Button disabled={selectedUserId <= 0 || !inThisRoom} variant="secondary" onClick={(event) => unBanUser(selectedUserId)}>
+                        <Button disabled={selectedUserId <= 0 || !inThisRoom} variant="secondary" onClick={() => unBanUser(selectedUserId)}>
                             {LocalizeText('navigator.roomsettings.moderation.unban')}{' '}
                             {selectedUserId > 0 && bannedUsers.find((user) => user.userId === selectedUserId)?.userName}
                         </Button>

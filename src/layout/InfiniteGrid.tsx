@@ -221,7 +221,7 @@ const InfiniteGridVirtualized = <T,>(props: Props<T>) => {
                 transform: `translateY(${virtualRow.start}px)`
             }}
         >
-            {Array.from(Array(columnCount)).map((e, i) => {
+            {Array.from(Array(columnCount)).map((_, i) => {
                 const index = i + virtualRow.index * columnCount;
                 const item = items[index];
 

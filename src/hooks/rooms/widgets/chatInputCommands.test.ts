@@ -24,7 +24,7 @@ const makeEnv = (over: Partial<ChatCommandEnv> = {}, sessionOver: Record<string,
         isAnyRoomController: false,
         cameraAllowed: false,
         createLink: log('link'),
-        confirm: (message, onConfirm, title) => {
+        confirm: (_message, onConfirm, title) => {
             calls.push(`confirm ${title}`);
             onConfirm();
         },

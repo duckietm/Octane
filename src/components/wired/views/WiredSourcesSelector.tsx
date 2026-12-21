@@ -175,7 +175,7 @@ const insertAfterTrigger = (userSources: WiredSourceOption[], extra: WiredSource
 export const getAvailableUserSources = (
     trigger: Triggerable,
     userSources: WiredSourceOption[],
-    currentUserSource: number,
+    _currentUserSource: number,
     usersTitle = 'wiredfurni.params.sources.users.title',
     allowClickedUserSource = true,
     stackSources: { clickedUser: boolean; reachedUser: boolean } = getStackUserSources(trigger)

@@ -47,10 +47,10 @@ export const GuideToolUserFeedbackView: FC<GuideToolUserFeedbackViewProps> = (pr
                                 {LocalizeText('guide.help.request.user.feedback.question')}
                             </Text>
                             <div className="flex gap-1">
-                                <Button fullWidth variant="success" onClick={(event) => giveFeedback(true)}>
+                                <Button fullWidth variant="success" onClick={() => giveFeedback(true)}>
                                     {LocalizeText('guide.help.request.user.feedback.positive.button')}
                                 </Button>
-                                <Button fullWidth variant="danger" onClick={(event) => giveFeedback(false)}>
+                                <Button fullWidth variant="danger" onClick={() => giveFeedback(false)}>
                                     {LocalizeText('guide.help.request.user.feedback.negative.button')}
                                 </Button>
                             </div>

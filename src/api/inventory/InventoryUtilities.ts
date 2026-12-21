@@ -41,7 +41,7 @@ export const cancelRoomObjectPlacement = () => {
     setObjectMoverRequested(false);
 };
 
-export const attemptPetPlacement = (petItem: IPetItem, flag: boolean = false) => {
+export const attemptPetPlacement = (petItem: IPetItem) => {
     const petData = petItem.petData;
 
     if (!petData) return false;
@@ -132,7 +132,7 @@ export const attemptItemPlacement = (groupItem: GroupItem, flag: boolean = false
     return true;
 };
 
-export const attemptBotPlacement = (botItem: IBotItem, flag: boolean = false) => {
+export const attemptBotPlacement = (botItem: IBotItem) => {
     const botData = botItem.botData;
 
     if (!botData) return false;

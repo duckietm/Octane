@@ -1,17 +1,4 @@
-import {
-    type CSSProperties,
-    type FC,
-    type Key,
-    type MouseEvent as ReactMouseEvent,
-    type ReactNode,
-    type TouchEvent as ReactTouchEvent,
-    useCallback,
-    useEffect,
-    useEffectEvent,
-    useLayoutEffect,
-    useRef,
-    useState
-} from 'react';
+import { type CSSProperties, type FC, type Key, type ReactNode, useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { GetLocalStorage, SetLocalStorage, type WindowSaveOptions } from '../../api';
 import { type HandheldPeekOptions, resolveHandheldPeek } from '../../api/handheld/handheldPeek';
@@ -173,19 +160,13 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
         bringToTop();
     }, [bringToTop]);
 
-    const onMouseDown = useCallback(
-        (event: ReactMouseEvent<HTMLDivElement>) => {
-            moveCurrentWindow();
-        },
-        [moveCurrentWindow]
-    );
+    const onMouseDown = useCallback(() => {
+        moveCurrentWindow();
+    }, [moveCurrentWindow]);
 
-    const onTouchStart = useCallback(
-        (event: ReactTouchEvent<HTMLDivElement>) => {
-            moveCurrentWindow();
-        },
-        [moveCurrentWindow]
-    );
+    const onTouchStart = useCallback(() => {
+        moveCurrentWindow();
+    }, [moveCurrentWindow]);
 
     const clampPosition = useCallback(
         (newX: number, newY: number) => {

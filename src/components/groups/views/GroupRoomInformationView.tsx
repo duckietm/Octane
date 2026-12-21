@@ -76,11 +76,11 @@ export const GroupRoomInformationView: FC = () => {
         expectedGroupIdRef.current = groupId;
     };
 
-    useMessageEvent<DesktopViewEvent>(DesktopViewEvent, (event) => {
+    useMessageEvent<DesktopViewEvent>(DesktopViewEvent, () => {
         resetGroupState();
     });
 
-    useMessageEvent<RoomEntryInfoMessageEvent>(RoomEntryInfoMessageEvent, (event) => {
+    useMessageEvent<RoomEntryInfoMessageEvent>(RoomEntryInfoMessageEvent, () => {
         resetGroupState();
     });
 

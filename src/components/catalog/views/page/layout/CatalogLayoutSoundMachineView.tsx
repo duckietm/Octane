@@ -11,7 +11,7 @@ import { CatalogPurchaseSelectionPrompt } from '../widgets/CatalogPurchaseSelect
 import { CatalogPurchaseWidgetView } from '../widgets/CatalogPurchaseWidgetView';
 import type { CatalogLayoutProps } from './CatalogLayout.types';
 
-export const CatalogLayoutSoundMachineView: FC<CatalogLayoutProps> = (props) => {
+export const CatalogLayoutSoundMachineView: FC<CatalogLayoutProps> = () => {
     const [songId, setSongId] = useState(-1);
     const [officialSongId, setOfficialSongId] = useState('');
     const [songLength, setSongLength] = useState<number | null>(null);

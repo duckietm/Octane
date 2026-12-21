@@ -245,8 +245,8 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                                             itemCount={count}
                                             itemImage={item.iconUrl}
                                             itemUniqueNumber={item.stuffData.uniqueNumber}
-                                            onClick={(event) => count && setGroupItem(item)}
-                                            onDoubleClick={(event) => {
+                                            onClick={() => count && setGroupItem(item)}
+                                            onDoubleClick={() => {
                                                 // A stack with every item locked offers nothing, not the one selected before.
                                                 if (!count) return;
 
@@ -259,7 +259,7 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                                                     className="bottom-1 inset-e-1 z-5 min-h-0 text-[8px] px-0.5 py-px"
                                                     position="absolute"
                                                     variant="success"
-                                                    onClick={(event) => attemptItemOffer(1)}
+                                                    onClick={() => attemptItemOffer(1)}
                                                 >
                                                     <FaChevronRight className="fa-icon" />
                                                 </Button>
@@ -284,7 +284,7 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                                         className="octane-trade-button"
                                         disabled={!groupItem}
                                         variant="secondary"
-                                        onClick={(event) => changeCount(groupItem.getUnlockedCount())}
+                                        onClick={() => changeCount(groupItem.getUnlockedCount())}
                                     >
                                         {LocalizeText('inventory.trading.areoffering')}
                                     </Button>
@@ -305,7 +305,7 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                                 {getLockIcon(ownUser.accepts)}
                             </div>
                             <AutoGrid columnCount={3}>
-                                {Array.from(Array(MAX_ITEMS_TO_TRADE), (e, i) => {
+                                {Array.from(Array(MAX_ITEMS_TO_TRADE), (_, i) => {
                                     const item = ownUser.userItems.getWithIndex(i) || null;
 
                                     if (!item) return <LayoutGridItem key={i} />;
@@ -318,15 +318,15 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                                             itemCount={item.getTotalCount()}
                                             itemImage={item.iconUrl}
                                             itemUniqueNumber={item.stuffData.uniqueNumber}
-                                            onClick={(event) => setOwnGroupItem(item)}
-                                            onDoubleClick={(event) => removeItem(item)}
+                                            onClick={() => setOwnGroupItem(item)}
+                                            onDoubleClick={() => removeItem(item)}
                                         >
                                             {ownGroupItem === item && (
                                                 <Button
                                                     className="bottom-1 inset-s-1 z-5 min-h-0 text-[8px] px-0.5 py-px"
                                                     position="absolute"
                                                     variant="danger"
-                                                    onClick={(event) => removeItem(item)}
+                                                    onClick={() => removeItem(item)}
                                                 >
                                                     <FaChevronLeft className="fa-icon" />
                                                 </Button>
@@ -346,7 +346,7 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                                 {getLockIcon(otherUser.accepts)}
                             </div>
                             <AutoGrid columnCount={3}>
-                                {Array.from(Array(MAX_ITEMS_TO_TRADE), (e, i) => {
+                                {Array.from(Array(MAX_ITEMS_TO_TRADE), (_, i) => {
                                     const item = otherUser.userItems.getWithIndex(i) || null;
 
                                     if (!item) return <LayoutGridItem key={i} />;
@@ -360,7 +360,7 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                                             itemCount={item.getTotalCount()}
                                             itemImage={item.iconUrl}
                                             itemUniqueNumber={item.stuffData.uniqueNumber}
-                                            onClick={(event) => setOtherGroupItem(item)}
+                                            onClick={() => setOtherGroupItem(item)}
                                         />
                                     );
                                 })}

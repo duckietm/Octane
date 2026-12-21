@@ -381,7 +381,7 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                 userType={avatarInfo.userType}
                 onClose={onClose}
             >
-                <ContextMenuHeaderView className="cursor-pointer" onClick={(event) => GetUserProfile(avatarInfo.webID)}>
+                <ContextMenuHeaderView className="cursor-pointer" onClick={() => GetUserProfile(avatarInfo.webID)}>
                     {avatarInfo.name}
                 </ContextMenuHeaderView>
                 {isBlocked && <div className="px-2 pb-1 text-[11px] italic opacity-80">{localizeWithFallback('infostand.blocked_user', 'Blocked user')}</div>}
@@ -389,7 +389,7 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                     {mode === MODE_NORMAL && (
                         <>
                             {canRequestFriend(avatarInfo.webID) && (
-                                <ContextMenuListItemView icon={<FaUserPlus />} onClick={(event) => processAction('friend')}>
+                                <ContextMenuListItemView icon={<FaUserPlus />} onClick={() => processAction('friend')}>
                                     {LocalizeText('infostand.button.friend')}
                                 </ContextMenuListItemView>
                             )}
@@ -398,67 +398,67 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                                     disabled={!!tradeBlockedKey}
                                     title={tradeBlockedKey ? LocalizeText(tradeBlockedKey) : undefined}
                                     icon={<FaExchangeAlt />}
-                                    onClick={(event) => processAction('trade')}
+                                    onClick={() => processAction('trade')}
                                 >
                                     {LocalizeText('infostand.button.trade')}
                                 </ContextMenuListItemView>
                             )}
-                            <ContextMenuListItemView icon={<FaCommentDots />} onClick={(event) => processAction('whisper')}>
+                            <ContextMenuListItemView icon={<FaCommentDots />} onClick={() => processAction('whisper')}>
                                 {LocalizeText('infostand.button.whisper')}
                             </ContextMenuListItemView>
                             {userRespectRemaining > 0 && (
-                                <ContextMenuListItemView icon={<FaThumbsUp />} onClick={(event) => processAction('respect')}>
+                                <ContextMenuListItemView icon={<FaThumbsUp />} onClick={() => processAction('respect')}>
                                     {LocalizeText('infostand.button.respect', ['count'], [userRespectRemaining.toString()])}
                                 </ContextMenuListItemView>
                             )}
                             {canReplenishRespect(userRespectRemaining, respectReplenishesLeft) && (
-                                <ContextMenuListItemView icon={<FaCoins />} onClick={(event) => processAction('replenish_respect')}>
+                                <ContextMenuListItemView icon={<FaCoins />} onClick={() => processAction('replenish_respect')}>
                                     {LocalizeText('infostand.button.replenish_respect')}
                                 </ContextMenuListItemView>
                             )}
                             {!canRequestFriend(avatarInfo.webID) && (
-                                <ContextMenuListItemView icon={<FaHeart />} onClick={(event) => processAction('relationship')}>
+                                <ContextMenuListItemView icon={<FaHeart />} onClick={() => processAction('relationship')}>
                                     {LocalizeText('infostand.link.relationship')}
                                     <FaChevronRight className="right fa-icon" />
                                 </ContextMenuListItemView>
                             )}
                             {!isIgnored && (
-                                <ContextMenuListItemView icon={<FaVolumeMute />} onClick={(event) => processAction('ignore')}>
+                                <ContextMenuListItemView icon={<FaVolumeMute />} onClick={() => processAction('ignore')}>
                                     {LocalizeText('infostand.button.ignore')}
                                 </ContextMenuListItemView>
                             )}
                             {isIgnored && (
-                                <ContextMenuListItemView icon={<FaVolumeUp />} onClick={(event) => processAction('unignore')}>
+                                <ContextMenuListItemView icon={<FaVolumeUp />} onClick={() => processAction('unignore')}>
                                     {LocalizeText('infostand.button.unignore')}
                                 </ContextMenuListItemView>
                             )}
-                            <ContextMenuListItemView icon={<FaFlag />} onClick={(event) => processAction('report')}>
+                            <ContextMenuListItemView icon={<FaFlag />} onClick={() => processAction('report')}>
                                 {LocalizeText('infostand.button.report')}
                             </ContextMenuListItemView>
                             {showInspectButton && (
-                                <ContextMenuListItemView icon={<FaSearch />} onClick={(event) => processAction('inspect')}>
+                                <ContextMenuListItemView icon={<FaSearch />} onClick={() => processAction('inspect')}>
                                     {localizeWithFallback('octane.room.inspect', 'Inspect')}
                                 </ContextMenuListItemView>
                             )}
                             {moderateMenuHasContent && (
-                                <ContextMenuListItemView icon={<FaShieldAlt />} onClick={(event) => processAction('moderate')}>
+                                <ContextMenuListItemView icon={<FaShieldAlt />} onClick={() => processAction('moderate')}>
                                     <FaChevronRight className="right fa-icon" />
                                     {LocalizeText('infostand.link.moderate')}
                                 </ContextMenuListItemView>
                             )}
                             {canOpenHousekeeping && (
-                                <ContextMenuListItemView icon={<FaTools />} onClick={(event) => processAction('housekeeping')}>
+                                <ContextMenuListItemView icon={<FaTools />} onClick={() => processAction('housekeeping')}>
                                     {LocalizeText('housekeeping.menu.open_user')}
                                 </ContextMenuListItemView>
                             )}
                             {avatarInfo.isAmbassador && (
-                                <ContextMenuListItemView icon={<FaUserShield />} onClick={(event) => processAction('ambassador')}>
+                                <ContextMenuListItemView icon={<FaUserShield />} onClick={() => processAction('ambassador')}>
                                     <FaChevronRight className="right fa-icon" />
                                     {LocalizeText('infostand.link.ambassador')}
                                 </ContextMenuListItemView>
                             )}
                             {canGiveHandItem && (
-                                <ContextMenuListItemView icon={<FaHandHolding />} onClick={(event) => processAction('pass_hand_item')}>
+                                <ContextMenuListItemView icon={<FaHandHolding />} onClick={() => processAction('pass_hand_item')}>
                                     {LocalizeText('avatar.widget.pass_hand_item')}
                                 </ContextMenuListItemView>
                             )}
@@ -467,38 +467,38 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                     {mode === MODE_MODERATE && (
                         <>
                             {(avatarInfo.canBeKicked || !canInviteToGroup) && (
-                                <ContextMenuListItemView icon={<FaDoorOpen />} tone="danger" onClick={(event) => processAction('kick')}>
+                                <ContextMenuListItemView icon={<FaDoorOpen />} tone="danger" onClick={() => processAction('kick')}>
                                     {LocalizeText('infostand.button.kick')}
                                 </ContextMenuListItemView>
                             )}
                             {(avatarInfo.canBeMuted || !canInviteToGroup) && (
-                                <ContextMenuListItemView icon={<FaMicrophoneSlash />} onClick={(event) => processAction('mute')}>
+                                <ContextMenuListItemView icon={<FaMicrophoneSlash />} onClick={() => processAction('mute')}>
                                     <FaChevronRight className="right fa-icon" />
                                     {LocalizeText('infostand.button.mute')}
                                 </ContextMenuListItemView>
                             )}
                             {(avatarInfo.canBeBanned || !canInviteToGroup) && (
-                                <ContextMenuListItemView icon={<FaBan />} tone="danger" onClick={(event) => processAction('ban')}>
+                                <ContextMenuListItemView icon={<FaBan />} tone="danger" onClick={() => processAction('ban')}>
                                     <FaChevronRight className="right fa-icon" />
                                     {LocalizeText('infostand.button.ban')}
                                 </ContextMenuListItemView>
                             )}
                             {isShowGiveRights && (
-                                <ContextMenuListItemView icon={<FaKey />} onClick={(event) => processAction('give_rights')}>
+                                <ContextMenuListItemView icon={<FaKey />} onClick={() => processAction('give_rights')}>
                                     {LocalizeText('infostand.button.giverights')}
                                 </ContextMenuListItemView>
                             )}
                             {isShowRemoveRights && (
-                                <ContextMenuListItemView icon={<FaKey />} tone="danger" onClick={(event) => processAction('remove_rights')}>
+                                <ContextMenuListItemView icon={<FaKey />} tone="danger" onClick={() => processAction('remove_rights')}>
                                     {LocalizeText('infostand.button.removerights')}
                                 </ContextMenuListItemView>
                             )}
                             {canInviteToGroup && (
-                                <ContextMenuListItemView icon={<FaUserFriends />} onClick={(event) => processAction('invite_to_group')}>
+                                <ContextMenuListItemView icon={<FaUserFriends />} onClick={() => processAction('invite_to_group')}>
                                     {GroupInvitationText.inviteToGroup()}
                                 </ContextMenuListItemView>
                             )}
-                            <ContextMenuListItemView icon={<FaArrowLeft />} onClick={(event) => processAction('back')}>
+                            <ContextMenuListItemView icon={<FaArrowLeft />} onClick={() => processAction('back')}>
                                 <FaChevronLeft className="left fa-icon" />
                                 {LocalizeText('generic.back')}
                             </ContextMenuListItemView>
@@ -506,16 +506,16 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                     )}
                     {mode === MODE_MODERATE_BAN && (
                         <>
-                            <ContextMenuListItemView icon={<FaBan />} tone="danger" onClick={(event) => processAction('ban_hour')}>
+                            <ContextMenuListItemView icon={<FaBan />} tone="danger" onClick={() => processAction('ban_hour')}>
                                 {LocalizeText('infostand.button.ban_hour')}
                             </ContextMenuListItemView>
-                            <ContextMenuListItemView icon={<FaBan />} tone="danger" onClick={(event) => processAction('ban_day')}>
+                            <ContextMenuListItemView icon={<FaBan />} tone="danger" onClick={() => processAction('ban_day')}>
                                 {LocalizeText('infostand.button.ban_day')}
                             </ContextMenuListItemView>
-                            <ContextMenuListItemView icon={<FaBan />} tone="danger" onClick={(event) => processAction('perm_ban')}>
+                            <ContextMenuListItemView icon={<FaBan />} tone="danger" onClick={() => processAction('perm_ban')}>
                                 {LocalizeText('infostand.button.perm_ban')}
                             </ContextMenuListItemView>
-                            <ContextMenuListItemView icon={<FaArrowLeft />} onClick={(event) => processAction('back_moderate')}>
+                            <ContextMenuListItemView icon={<FaArrowLeft />} onClick={() => processAction('back_moderate')}>
                                 <FaChevronLeft className="left fa-icon" />
                                 {LocalizeText('generic.back')}
                             </ContextMenuListItemView>
@@ -523,16 +523,16 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                     )}
                     {mode === MODE_MODERATE_MUTE && (
                         <>
-                            <ContextMenuListItemView icon={<FaMicrophoneSlash />} onClick={(event) => processAction('mute_2min')}>
+                            <ContextMenuListItemView icon={<FaMicrophoneSlash />} onClick={() => processAction('mute_2min')}>
                                 {LocalizeText('infostand.button.mute_2min')}
                             </ContextMenuListItemView>
-                            <ContextMenuListItemView icon={<FaMicrophoneSlash />} onClick={(event) => processAction('mute_5min')}>
+                            <ContextMenuListItemView icon={<FaMicrophoneSlash />} onClick={() => processAction('mute_5min')}>
                                 {LocalizeText('infostand.button.mute_5min')}
                             </ContextMenuListItemView>
-                            <ContextMenuListItemView icon={<FaMicrophoneSlash />} onClick={(event) => processAction('mute_10min')}>
+                            <ContextMenuListItemView icon={<FaMicrophoneSlash />} onClick={() => processAction('mute_10min')}>
                                 {LocalizeText('infostand.button.mute_10min')}
                             </ContextMenuListItemView>
-                            <ContextMenuListItemView icon={<FaArrowLeft />} onClick={(event) => processAction('back_moderate')}>
+                            <ContextMenuListItemView icon={<FaArrowLeft />} onClick={() => processAction('back_moderate')}>
                                 <FaChevronLeft className="left fa-icon" />
                                 {LocalizeText('generic.back')}
                             </ContextMenuListItemView>
@@ -540,20 +540,20 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                     )}
                     {mode === MODE_AMBASSADOR && (
                         <>
-                            <ContextMenuListItemView icon={<FaExclamationTriangle />} onClick={(event) => processAction('ambassador_alert')}>
+                            <ContextMenuListItemView icon={<FaExclamationTriangle />} onClick={() => processAction('ambassador_alert')}>
                                 {LocalizeText('infostand.button.alert')}
                             </ContextMenuListItemView>
-                            <ContextMenuListItemView icon={<FaDoorOpen />} tone="danger" onClick={(event) => processAction('ambassador_kick')}>
+                            <ContextMenuListItemView icon={<FaDoorOpen />} tone="danger" onClick={() => processAction('ambassador_kick')}>
                                 {LocalizeText('infostand.button.kick')}
                             </ContextMenuListItemView>
-                            <ContextMenuListItemView icon={<FaMicrophoneSlash />} onClick={(event) => processAction('ambassador_mute')}>
+                            <ContextMenuListItemView icon={<FaMicrophoneSlash />} onClick={() => processAction('ambassador_mute')}>
                                 {LocalizeText('infostand.button.mute')}
                                 <FaChevronRight className="right fa-icon" />
                             </ContextMenuListItemView>
-                            <ContextMenuListItemView icon={<FaMicrophone />} onClick={(event) => processAction('ambassador_unmute')}>
+                            <ContextMenuListItemView icon={<FaMicrophone />} onClick={() => processAction('ambassador_unmute')}>
                                 {LocalizeText('infostand.button.unmute')}
                             </ContextMenuListItemView>
-                            <ContextMenuListItemView icon={<FaArrowLeft />} onClick={(event) => processAction('back')}>
+                            <ContextMenuListItemView icon={<FaArrowLeft />} onClick={() => processAction('back')}>
                                 <FaChevronLeft className="left fa-icon" />
                                 {LocalizeText('generic.back')}
                             </ContextMenuListItemView>
@@ -562,11 +562,11 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                     {mode === MODE_AMBASSADOR_MUTE && (
                         <>
                             {AMBASSADOR_MUTE_MINUTES.map((minutes) => (
-                                <ContextMenuListItemView key={minutes} onClick={(event) => processAction(`ambassador_mute_${minutes}`)}>
+                                <ContextMenuListItemView key={minutes} onClick={() => processAction(`ambassador_mute_${minutes}`)}>
                                     {LocalizeText(getMuteLabelKey(minutes))}
                                 </ContextMenuListItemView>
                             ))}
-                            <ContextMenuListItemView icon={<FaArrowLeft />} onClick={(event) => processAction('back_ambassador')}>
+                            <ContextMenuListItemView icon={<FaArrowLeft />} onClick={() => processAction('back_ambassador')}>
                                 <FaChevronLeft className="left fa-icon" />
                                 {LocalizeText('generic.back')}
                             </ContextMenuListItemView>
@@ -575,20 +575,20 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                     {mode === MODE_RELATIONSHIP && (
                         <>
                             <Flex className="menu-list-split-3">
-                                <ContextMenuListItemView onClick={(event) => processAction('rship_heart')}>
+                                <ContextMenuListItemView onClick={() => processAction('rship_heart')}>
                                     <div className="octane-friends-spritesheet icon-heart cursor-pointer" />
                                 </ContextMenuListItemView>
-                                <ContextMenuListItemView onClick={(event) => processAction('rship_smile')}>
+                                <ContextMenuListItemView onClick={() => processAction('rship_smile')}>
                                     <div className="octane-friends-spritesheet icon-smile cursor-pointer" />
                                 </ContextMenuListItemView>
-                                <ContextMenuListItemView onClick={(event) => processAction('rship_bobba')}>
+                                <ContextMenuListItemView onClick={() => processAction('rship_bobba')}>
                                     <div className="octane-friends-spritesheet icon-bobba cursor-pointer" />
                                 </ContextMenuListItemView>
                             </Flex>
-                            <ContextMenuListItemView icon={<FaHeartBroken />} onClick={(event) => processAction('rship_none')}>
+                            <ContextMenuListItemView icon={<FaHeartBroken />} onClick={() => processAction('rship_none')}>
                                 {LocalizeText('avatar.widget.clear_relationship')}
                             </ContextMenuListItemView>
-                            <ContextMenuListItemView icon={<FaArrowLeft />} onClick={(event) => processAction('back')}>
+                            <ContextMenuListItemView icon={<FaArrowLeft />} onClick={() => processAction('back')}>
                                 <FaChevronLeft className="left fa-icon" />
                                 {LocalizeText('generic.back')}
                             </ContextMenuListItemView>

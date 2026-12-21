@@ -155,7 +155,7 @@ const CatalogLayoutColorGroupingGridView: FC<CatalogLayoutColorGroupViewProps> =
                                     component={BaseButton}
                                     itemActive={currentOffer.product.furnitureData.colorIndex === index}
                                     itemColor={ColorConverter.int2rgb(color)}
-                                    onClick={(event) => selectColor(index, currentOffer.product.furnitureData.className)}
+                                    onClick={() => selectColor(index, currentOffer.product.furnitureData.className)}
                                 />
                             ))}
                         </div>
@@ -179,7 +179,7 @@ const CatalogLayoutColorGroupingGridView: FC<CatalogLayoutColorGroupViewProps> =
                             <CatalogViewProductWidgetView height={348} />
                             <CatalogAddOnBadgeWidgetView className="bg-muted rounded bottom-1 inset-e-1" position="absolute" />
                             {currentOffer.product.furnitureData.hasIndexedColor && (
-                                <Button className="bottom-1 inset-s-1" position="absolute" onClick={(event) => setColorsShowing((prev) => !prev)}>
+                                <Button className="bottom-1 inset-s-1" position="absolute" onClick={() => setColorsShowing((prev) => !prev)}>
                                     <FaFillDrip className="fa-icon" />
                                 </Button>
                             )}

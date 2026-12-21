@@ -519,7 +519,7 @@ export const ChatInputView: FC = () => {
                         value={chatValue}
                         onChange={(event) => updateChatInput(event.target.value)}
                         onFocus={() => nuxReminder.dismiss()}
-                        onMouseDown={(event) => setInputFocus()}
+                        onMouseDown={() => setInputFocus()}
                     />
                 </div>
             )}

@@ -66,7 +66,7 @@ export const GroupManagerView: FC = () => {
 
         const groupBadgeParts: GroupBadgePart[] = [];
 
-        parser.badgeParts.forEach((part, id) => {
+        parser.badgeParts.forEach((part) => {
             groupBadgeParts.push(new GroupBadgePart(part.isBase ? GroupBadgePart.BASE : GroupBadgePart.SYMBOL, part.key, part.color, part.position));
         });
 

@@ -30,7 +30,7 @@ export const fitScale = (image: Size, frame: Size): number => Math.min(frame.wid
 /** The scale at which the picture covers the whole frame. */
 export const fillScale = (image: Size, frame: Size): number => Math.max(frame.width / image.width, frame.height / image.height);
 
-export const centeredPlacement = (image: Size, frame: Size, scale: number): ProfileImagePlacement => ({
+export const centeredPlacement = (_image: Size, frame: Size, scale: number): ProfileImagePlacement => ({
     scale,
     centerX: frame.width / 2,
     centerY: frame.height / 2
