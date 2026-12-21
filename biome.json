@@ -84,7 +84,7 @@
             "suspicious": {
                 "noArrayIndexKey": "warn",
                 "noAssignInExpressions": "warn",
-                "noDoubleEquals": "warn",
+                "noDoubleEquals": "error",
                 "noGlobalIsNan": "error",
                 "useIterableCallbackReturn": "warn"
             }

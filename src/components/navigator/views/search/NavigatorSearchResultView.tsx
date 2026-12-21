@@ -64,11 +64,11 @@ export const NavigatorSearchResultView: FC<NavigatorSearchResultViewProps> = (pr
     };
 
     const showMore = () => {
-        if (searchResult.action == 1) {
+        if (searchResult.action === 1) {
             useNavigatorUiStore.getState().setSearch(searchResult.code, parentFilter);
             return;
         }
-        if (searchResult.action != 2) return;
+        if (searchResult.action !== 2) return;
 
         // Back returns to the previous search, like Habbo; without history it goes to the tab root.
         const store = useNavigatorUiStore.getState();

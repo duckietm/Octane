@@ -7,7 +7,7 @@ import type { NativeFont, NativeTextLayout, SwfFont } from './NativeTextTypes';
 export var zonedLayoutCaches = new WeakMap<NativeFont, Map<string, number[]>>();
 export function layoutNormalText(font: NativeFont, text: string, size: number, useKerning = true): NativeTextLayout {
     if (!isSafeInteger(size) || size <= 0) throw new RangeError('the exact native layout currently requires integer size');
-    if (typeof useKerning != 'boolean') throw new TypeError('useKerning must be boolean');
+    if (typeof useKerning !== 'boolean') throw new TypeError('useKerning must be boolean');
     let { emSquare } = font.swfFont,
         penTwips = 0,
         scaledWidth = 0,

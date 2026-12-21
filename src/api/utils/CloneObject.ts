@@ -1,5 +1,5 @@
 export const CloneObject = <T>(object: T): T => {
-    if (object == null || 'object' != typeof object) return object;
+    if (object == null || 'object' !== typeof object) return object;
 
     // @ts-expect-error
     const copy = new object.constructor();

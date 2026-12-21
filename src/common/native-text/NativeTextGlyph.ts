@@ -466,7 +466,7 @@ export function prepareNativeProfile(profile: RawNativeProfile) {
     if (!profile || !isArray(profile.glyphs)) throw new TypeError('native profile must contain a glyphs array');
     const glyphs = new Map<number, NativeGlyph>();
     for (const record of profile.glyphs) {
-        if (!isSafeInteger(record.codepoint) || typeof record.imp1Base64 != 'string')
+        if (!isSafeInteger(record.codepoint) || typeof record.imp1Base64 !== 'string')
             throw new TypeError('native glyph records require codepoint and imp1Base64');
         const imp1 = parseImp1(decodeBase64(record.imp1Base64));
         if (imp1.userId !== record.codepoint) throw new Error(`IMP1 user id does not match U+${record.codepoint.toString(16)}`);
@@ -481,7 +481,7 @@ export function prepareNativeProfile(profile: RawNativeProfile) {
     return { schemaVersion: profile.schemaVersion, runtime: profile.runtime, fontSha256: profile.fontSha256, glyphs: glyphs, source: profile };
 }
 export function decodeBase64(text: string) {
-    if (typeof globalThis.atob == 'function') {
+    if (typeof globalThis.atob === 'function') {
         const binary = globalThis.atob(text),
             bytes = new Uint8Array(binary.length);
         for (let index = 0; index < binary.length; index++) bytes[index]! = binary.charCodeAt(index);

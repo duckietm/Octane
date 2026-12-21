@@ -21,25 +21,25 @@ export const Button: FC<ButtonProps> = (props) => {
         ];
 
         if (variant) {
-            if (variant == 'primary' || variant == 'success') newClassNames.push('habbo-btn-primary');
+            if (variant === 'primary' || variant === 'success') newClassNames.push('habbo-btn-primary');
 
-            if (variant == 'danger') newClassNames.push('habbo-btn-danger');
+            if (variant === 'danger') newClassNames.push('habbo-btn-danger');
 
-            if (variant == 'warning' || variant == 'secondary' || variant == 'gray') newClassNames.push('habbo-btn-secondary');
+            if (variant === 'warning' || variant === 'secondary' || variant === 'gray') newClassNames.push('habbo-btn-secondary');
 
-            if (variant == 'black')
+            if (variant === 'black')
                 newClassNames.push(
                     'text-white  bg-[#000] border-[#000] [box-shadow:inset_0_2px_#ffffff26,inset_0_-2px_#0000001a,0_1px_#0000001a] hover:text-white  hover:bg-[#000] hover:border-[#000]'
                 );
 
-            if (variant == 'dark')
+            if (variant === 'dark')
                 newClassNames.push(
                     'text-white bg-dark [box-shadow:inset_0_2px_#ffffff26,inset_0_-2px_#0000001a,0_1px_#0000001a] hover:text-white hover:bg-[#18181bfb] hover:border-[#161619fb]'
                 );
         }
 
         if (size) {
-            if (size == 'sm') {
+            if (size === 'sm') {
                 newClassNames.push('px-2! py-1! text-[.7875rem]! rounded-none! min-h-6!');
             }
         }

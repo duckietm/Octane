@@ -203,7 +203,7 @@ export const UserProfileView: FC = () => {
     useMessageEvent<ExtendedProfileChangedMessageEvent>(ExtendedProfileChangedMessageEvent, (event) => {
         const parser = event.getParser();
 
-        if (parser.userId != userProfile?.id) return;
+        if (parser.userId !== userProfile?.id) return;
 
         GetUserProfile(parser.userId);
     });

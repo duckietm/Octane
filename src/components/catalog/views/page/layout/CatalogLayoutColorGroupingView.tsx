@@ -30,7 +30,7 @@ const sortyByFurnitureClassName = (a: IPurchasableOffer, b: IPurchasableOffer) =
     if (a.product.furnitureData.className > b.product.furnitureData.className) {
         return 1;
     }
-    if (a == b) {
+    if (a === b) {
         return 0;
     }
     return -1;
@@ -43,7 +43,7 @@ const sortByColorIndex = (a: IPurchasableOffer, b: IPurchasableOffer) => {
     if (a.product.furnitureData.colorIndex > b.product.furnitureData.colorIndex) {
         return 1;
     }
-    if (a == b) {
+    if (a === b) {
         return 0;
     }
     return -1;
