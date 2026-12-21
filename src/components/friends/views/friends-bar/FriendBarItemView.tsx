@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { type CSSProperties, type FC, useEffect, useRef, useState } from 'react';
 import { GetUserProfile, LocalizeText, localizeWithFallback, type MessengerFriend, OpenMessengerChat, SendMessageComposer } from '../../../../api';
 import gameIcon from '../../../../assets/images/friends/air/game_center_snowball_notification_icon.png';
-import staffChatFrankIcon from '../../../../assets/images/friends/staff-chat-frank.svg';
 import addFriendsIcon from '../../../../assets/images/friends/swf/add_friends_icon.png';
 import chatIcon from '../../../../assets/images/friends/swf/friendlist_chat.png';
 import profileIcon from '../../../../assets/images/friends/swf/friendlist_eye.png';

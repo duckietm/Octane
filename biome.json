@@ -58,6 +58,7 @@
             },
             "correctness": {
                 "noComponentHookFactories": "error",
+                "noUnusedImports": "error",
                 "useExhaustiveDependencies": {
                     "level": "error",
                     "options": {

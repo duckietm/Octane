@@ -6,7 +6,6 @@ import {
     FurnitureListRemovedEvent,
     FurnitureMultiStateComposer,
     GetRoomEngine,
-    GetSessionDataManager,
     GetSoundManager,
     type IAdvancedMap,
     type IMessageEvent,

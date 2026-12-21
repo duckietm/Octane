@@ -1,7 +1,6 @@
 import { type FC, type ReactNode, useState } from 'react';
 import { CreateLinkEvent, GetClubMemberLevel, type IAvatarEditorCategory, localizeWithFallback } from '../../api';
 import { LayoutCurrencyIcon } from '../../common';
-import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../common/ToggleButton';
 import { useAvatarEditor } from '../../hooks';

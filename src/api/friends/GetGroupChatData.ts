@@ -1,5 +1,3 @@
-import { IGroupChatData } from './IGroupChatData';
-
 export const GetGroupChatData = (extraData: string) => {
     if (!extraData || !extraData.length) return null;
 

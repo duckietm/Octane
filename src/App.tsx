@@ -15,7 +15,6 @@ import {
     HabboWebTools,
     LegacyExternalInterface,
     LoadGameUrlEvent,
-    OctaneEventType,
     OctaneLogger,
     OctaneVersion,
     PrepareRenderer
@@ -56,7 +55,6 @@ import {
     useConnectionState,
     useDevicePixelRatio,
     useMessageEvent,
-    useOctaneEvent,
     useSessionLifecycle
 } from './hooks';
 import { isHandheldActive, useHandheldStore } from './state/handheldStore';

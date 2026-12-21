@@ -1,5 +1,5 @@
 import { GetGuestRoomResultEvent, NewConsoleMessageEvent, RoomInviteEvent, RoomSessionEvent } from '@octane/renderer';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import {
     ChatEntryType,

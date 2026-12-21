@@ -11,7 +11,6 @@ import {
     STUN_TIME,
     SUBTURN_MOVEMENT,
     SUBTURN_MS,
-    SUBTURNS_PER_TICK,
     TILE_SIZE_WORLD,
     tileToWorld,
     worldToTile

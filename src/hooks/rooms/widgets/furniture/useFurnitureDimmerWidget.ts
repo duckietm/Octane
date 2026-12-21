@@ -1,11 +1,4 @@
-import {
-    GetSessionDataManager,
-    RoomControllerLevel,
-    RoomEngineDimmerStateEvent,
-    RoomEngineTriggerWidgetEvent,
-    RoomId,
-    RoomSessionDimmerPresetsEvent
-} from '@octane/renderer';
+import { RoomControllerLevel, RoomEngineDimmerStateEvent, RoomEngineTriggerWidgetEvent, RoomId, RoomSessionDimmerPresetsEvent } from '@octane/renderer';
 import { useEffect, useState } from 'react';
 import { DimmerFurnitureWidgetPresetItem, FurnitureDimmerUtilities, IsAnyRoomController, IsPlayTestRestricted } from '../../../../api';
 import { useOctaneEvent } from '../../../events';

@@ -34,7 +34,7 @@ import {
 } from '../../api';
 import { getRoomRenderResolution } from '../../api/handheld/handheldRoomRendering';
 import { useHandheldStore } from '../../state/handheldStore';
-import { useMessageEvent, useOctaneEvent, useUiEvent } from '../events';
+import { useOctaneEvent, useUiEvent } from '../events';
 import { applyRoomDimmerColor, type RoomTintTarget, updateRoomTint } from './updateRoomTint';
 import { useWiredFurniOpacity } from './useWiredFurniOpacity';
 

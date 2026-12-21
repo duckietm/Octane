@@ -16,7 +16,7 @@ import evidenceXml from '../../../assets/mod-tools/xml/evidence_frame.xml?raw';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeText } from '../../../common/native-text/NativeText';
 import { useMessageEvent } from '../../../hooks';
-import { findNativeNode, type NativeNode, nativeCaption, nativeNumber, parseNativeLayout } from '../native/NativeLayout';
+import { findNativeNode, type NativeNode, nativeNumber, parseNativeLayout } from '../native/NativeLayout';
 import { Native0Button, Native0Rows, Native0Scrollbar } from '../native/NativeWindow0';
 import { chatlineMatches } from './chatlogFilter';
 

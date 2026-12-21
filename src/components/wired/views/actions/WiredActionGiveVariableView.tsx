@@ -16,7 +16,6 @@ import { fromWiredVariableId, toWiredVariableId, wiredVariableIdList } from '../
 import { WiredVariablePicker } from '../WiredVariablePicker';
 import {
     buildWiredVariablePickerEntries,
-    createCustomVariableToken,
     createFallbackVariableEntry,
     flattenWiredVariablePickerEntries,
     normalizeVariableTokenFromWire

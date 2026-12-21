@@ -57,7 +57,6 @@ import {
     NotificationAlertType,
     ReportType,
     RoomWidgetUpdateChatInputContentEvent,
-    SanitizeHtml,
     SendMessageComposer,
     shouldShowTrade
 } from '../../../../../api';

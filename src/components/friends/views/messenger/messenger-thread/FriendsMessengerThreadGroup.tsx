@@ -17,8 +17,6 @@ import { LayoutAvatarImageView, LayoutHabbiconImageView } from '../../../../../c
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useFriends, useUserDataSnapshot } from '../../../../../hooks';
 import { resolveAvatarFigure } from '../../friends-list/resolveAvatarFigure';
-import { MessengerMessageStatusView } from '../MessengerMessageStatusView';
-import { getMessageStatusPresentation } from './messageStatus.helpers';
 
 const MessengerMessageTime: FC<{ date: Date }> = ({ date }) => {
     const [now, setNow] = useState(() => Date.now());
