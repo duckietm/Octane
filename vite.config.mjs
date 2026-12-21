@@ -147,7 +147,13 @@ if(pinnedPixiVersion && (installedPixiVersion !== pinnedPixiVersion))
 }
 
 const ReactCompilerConfig = {
-    target: '19'
+    target: '19',
+    environment: {
+        // Components read fields of state that can be null inside callbacks and return null
+        // early when it is. Without this the compiler compares `state.field` as a memo
+        // dependency at render time, before that early return, and throws on null.
+        enableTreatFunctionDepsAsConditional: true
+    }
 };
 
 // The compiler is for this client's components only: the renderer sources the aliases pull in are plain
