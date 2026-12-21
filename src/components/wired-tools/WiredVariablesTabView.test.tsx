@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes, PropsWithChildren } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../api', () => ({
-    localizeWithFallback: (key: string, fallback: string) => fallback
+    localizeWithFallback: (_key: string, fallback: string) => fallback
 }));
 
 vi.mock('../../common', () => ({

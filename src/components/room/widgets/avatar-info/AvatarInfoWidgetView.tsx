@@ -107,11 +107,11 @@ export const AvatarInfoWidgetView: FC = () => {
         Object.assign(globalScope.__octaneAvatarClickControl, updates);
     }, []);
 
-    useOctaneEvent<RoomEngineEvent>(RoomEngineEvent.NORMAL_MODE, (event) => {
+    useOctaneEvent<RoomEngineEvent>(RoomEngineEvent.NORMAL_MODE, () => {
         if (isGameMode) setGameMode(false);
     });
 
-    useOctaneEvent<RoomEngineEvent>(RoomEngineEvent.GAME_MODE, (event) => {
+    useOctaneEvent<RoomEngineEvent>(RoomEngineEvent.GAME_MODE, () => {
         if (!isGameMode) setGameMode(true);
     });
 

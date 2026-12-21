@@ -388,7 +388,7 @@ export const GroupMembersView: FC = () => {
             >
                 <OctaneCardHeaderView
                     headerText={LocalizeText('group.members.title', ['groupName'], [membersData ? membersData.groupTitle : ''])}
-                    onCloseClick={(event) => setGroupId(-1)}
+                    onCloseClick={() => setGroupId(-1)}
                 />
                 <OctaneCardContentView className="octane-groups-content" overflow="hidden">
                     <div className="octane-group-members-search flex gap-2">
@@ -449,7 +449,7 @@ export const GroupMembersView: FC = () => {
                                             pointer
                                             small
                                             className="octane-group-member-row__name"
-                                            onClick={(event) => GetUserProfile(member.id)}
+                                            onClick={() => GetUserProfile(member.id)}
                                         >
                                             {member.name}
                                         </Text>
@@ -472,7 +472,7 @@ export const GroupMembersView: FC = () => {
                                                             `octane-icon icon-group-small-${member.rank === GroupRank.OWNER ? 'owner' : member.rank === GroupRank.ADMIN ? 'admin' : membersData.admin && member.rank === GroupRank.MEMBER ? 'not-admin' : ''}`,
                                                             membersData.admin && 'cursor-pointer'
                                                         )}
-                                                        onClick={(event) => toggleAdmin(member)}
+                                                        onClick={() => toggleAdmin(member)}
                                                     />
                                                 </Hint>
                                             </div>
@@ -484,7 +484,7 @@ export const GroupMembersView: FC = () => {
                                                         type="button"
                                                         aria-label={LocalizeText('group.members.accept')}
                                                         className="cursor-pointer octane-friends-spritesheet icon-accept"
-                                                        onClick={(event) => acceptMembership(member)}
+                                                        onClick={() => acceptMembership(member)}
                                                     />
                                                 </Hint>
                                             </Flex>
@@ -550,7 +550,7 @@ export const GroupMembersView: FC = () => {
                                                                 member.rank === GroupRank.REQUESTED ? 'group.members.reject' : 'group.members.kick'
                                                             )}
                                                             className="cursor-pointer octane-friends-spritesheet icon-deny"
-                                                            onClick={(event) => removeMemberOrDeclineMembership(member)}
+                                                            onClick={() => removeMemberOrDeclineMembership(member)}
                                                         />
                                                     </Hint>
                                                 </Flex>
@@ -574,7 +574,7 @@ export const GroupMembersView: FC = () => {
                         <Button
                             className="octane-groups-button octane-groups-button--pager"
                             disabled={pageId <= 0}
-                            onClick={(event) => setPageId((prevValue) => Math.max(0, prevValue - 1))}
+                            onClick={() => setPageId((prevValue) => Math.max(0, prevValue - 1))}
                         >
                             <FaChevronLeft className="fa-icon" />
                         </Button>
@@ -606,7 +606,7 @@ export const GroupMembersView: FC = () => {
                         <Button
                             className="octane-groups-button octane-groups-button--pager"
                             disabled={totalPages === 0 || pageId >= totalPages - 1}
-                            onClick={(event) => setPageId((prevValue) => Math.min(totalPages - 1, prevValue + 1))}
+                            onClick={() => setPageId((prevValue) => Math.min(totalPages - 1, prevValue + 1))}
                         >
                             <FaChevronRight className="fa-icon" />
                         </Button>

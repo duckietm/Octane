@@ -47,7 +47,7 @@ export const OctanepediaView: FC = () => {
 
                 setHeader(line[0]);
 
-                setDimensions((prevValue) => {
+                setDimensions(() => {
                     if (line[1] && line[1].split(';').length === 2) {
                         const [width, height] = line[1].split(';').map((value) => parseInt(value, 10));
 

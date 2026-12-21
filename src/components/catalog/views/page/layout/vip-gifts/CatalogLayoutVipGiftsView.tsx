@@ -26,7 +26,7 @@ const localizeClubGiftText = (text: ClubGiftText | null): string => {
     return LocalizeText(`${text.key}.long`, names, values);
 };
 
-export const CatalogLayoutVipGiftsView: FC<CatalogLayoutProps> = (props) => {
+export const CatalogLayoutVipGiftsView: FC<CatalogLayoutProps> = () => {
     const { purse = null } = usePurse('purse');
     const { data: clubGifts = null } = useClubGifts();
     const [pendingGift, setPendingGift] = useState<CatalogPageMessageOfferData | null>(null);

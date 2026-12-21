@@ -51,7 +51,7 @@ export const AvatarEditorFigureSetView: FC<{
                             isSelected={isPartItemSelected(item)}
                             partItem={item}
                             setType={category.setType}
-                            onClick={(event) => selectEditorPart(category.setType, item.partSet?.id ?? -1)}
+                            onClick={() => selectEditorPart(category.setType, item.partSet?.id ?? -1)}
                         />
                     );
                 }}

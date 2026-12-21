@@ -140,7 +140,7 @@ export const useNavigatorStore = () => {
 
     useMessageEvent<UserInfoEvent>(
         UserInfoEvent,
-        useCallback((event) => {
+        useCallback(() => {
             SendMessageComposer(new GetUserFlatCatsMessageComposer());
             SendMessageComposer(new GetUserEventCatsMessageComposer());
         }, [])

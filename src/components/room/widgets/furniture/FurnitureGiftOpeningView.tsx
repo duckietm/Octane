@@ -165,7 +165,7 @@ export const FurnitureGiftOpeningView: FC = () => {
                                                     {LocalizeText('widget.furni.present.put_in_inventory')}
                                                 </Button>
                                             )}
-                                            <Button fullWidth variant="success" onClick={(event) => place(placedItemId)}>
+                                            <Button fullWidth variant="success" onClick={() => place(placedItemId)}>
                                                 {LocalizeText(placedInRoom ? 'widget.furni.present.keep_in_room' : 'widget.furni.present.place_in_room')}
                                             </Button>
                                         </div>

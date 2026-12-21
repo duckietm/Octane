@@ -107,7 +107,7 @@ export const FurnitureYoutubeDisplayView: FC = () => {
                                             type="button"
                                             key={index}
                                             itemActive={entry.video === selectedVideo}
-                                            onClick={(event) => selectVideo(entry.video)}
+                                            onClick={() => selectVideo(entry.video)}
                                         >
                                             <b>{entry.title}</b>
                                         </LayoutGridItem>

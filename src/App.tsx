@@ -659,7 +659,7 @@ export const App: FC = () => {
                         )
                             renderer.render(stage);
                     });
-                    GetTicker().add((ticker) => GetTexturePool().run());
+                    GetTicker().add(() => GetTexturePool().run());
                 }
 
                 bumpProgress(100, taskLabel('onboarding.button.ready', 'Ready!'));

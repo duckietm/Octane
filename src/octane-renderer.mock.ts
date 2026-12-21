@@ -1123,7 +1123,7 @@ export const TextureUtils = {
         destroy: (_options?: unknown) => undefined
     }),
     generateCanvas: () => null,
-    writeToTexture: (container: unknown, target: unknown) => target
+    writeToTexture: (_container: unknown, target: unknown) => target
 };
 export const OctaneVersion = stubManager();
 

@@ -134,7 +134,7 @@ export const ChatWidgetView: FC = () => {
     }, [chatMessages, getScrollSpeed]);
 
     useEffect(() => {
-        const resize = (event: UIEvent = null) => {
+        const resize = () => {
             if (!elementRef?.current) return;
 
             const currentHeight = elementRef.current.offsetHeight;

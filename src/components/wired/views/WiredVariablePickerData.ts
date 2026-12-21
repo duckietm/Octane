@@ -301,7 +301,7 @@ const getInternalSelectable = (usage: WiredVariablePickerUsage, meta: IInternalV
     }
 };
 
-const getCustomSelectable = (usage: WiredVariablePickerUsage, definition: IWiredVariableDefinitionLike, target: WiredVariablePickerTarget) => {
+const getCustomSelectable = (usage: WiredVariablePickerUsage, definition: IWiredVariableDefinitionLike) => {
     switch (usage) {
         case 'condition':
         case 'filter-main':
@@ -341,7 +341,7 @@ const createCustomEntry = (
     label: definition.name,
     displayLabel: definition.name,
     searchableText: definition.name,
-    selectable: getCustomSelectable(usage, definition, target),
+    selectable: getCustomSelectable(usage, definition),
     hasValue: !!definition.hasValue,
     kind: 'custom',
     variableType: definition.variableType ?? WIRED_VARIABLE_TYPE_USER,

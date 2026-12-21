@@ -62,7 +62,7 @@ describe('collectibles helpers', () => {
             floorName: (id: number) => (id === 18 ? 'Bear' : null),
             wallName: () => null,
             badgeName: (code: string) => `badge ${code}`,
-            localize: (key: string, fallback: string) => fallback
+            localize: (_key: string, fallback: string) => fallback
         };
 
         expect(collectibleProductName(product('a', 1), lookup)).toBe('Bear');

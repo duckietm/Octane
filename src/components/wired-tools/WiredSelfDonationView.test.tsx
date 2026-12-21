@@ -28,7 +28,7 @@ vi.mock('@octane/renderer', () => ({
 
 vi.mock('../../api', () => ({
     GetConfigurationValue: (_key: string, fallback: unknown) => fallback,
-    localizeWithFallback: (key: string, fallback: string, parameters?: string[], replacements?: string[]) =>
+    localizeWithFallback: (_key: string, fallback: string, parameters?: string[], replacements?: string[]) =>
         (parameters ?? []).reduce((text, parameter, index) => text.replace(`%${parameter}%`, replacements?.[index] ?? ''), fallback),
     NotificationAlertType: { DEFAULT: 'default' },
     SendMessageComposer: mocks.send

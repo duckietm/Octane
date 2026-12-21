@@ -15,7 +15,7 @@ export const RoomPromotesWidgetView: FC = () => {
     const { promoteInformation, setPromoteInformation } = useRoomPromote('promoteInformation', 'setPromoteInformation');
     const { userId } = useUserDataSnapshot();
 
-    useMessageEvent<DesktopViewEvent>(DesktopViewEvent, (event) => {
+    useMessageEvent<DesktopViewEvent>(DesktopViewEvent, () => {
         setPromoteInformation(null);
     });
 
@@ -35,7 +35,7 @@ export const RoomPromotesWidgetView: FC = () => {
                             pointer
                             alignItems="center"
                             justifyContent="between"
-                            onClick={(event) => setIsOpen((value) => !value)}
+                            onClick={() => setIsOpen((value) => !value)}
                         >
                             <Text overflow="hidden" variant="white">
                                 {promoteInformation.data.eventName}

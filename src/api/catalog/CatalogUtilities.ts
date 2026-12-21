@@ -32,7 +32,7 @@ export const GetProductIconUrl = (product: IProduct, offer: IPurchasableOffer = 
     return typeof product.getIconUrl === 'function' ? (product.getIconUrl(offer) ?? null) : null;
 };
 
-export const GetSubscriptionProductIcon = (id: number) => {
+export const GetSubscriptionProductIcon = (_id: number) => {
     return '';
 };
 

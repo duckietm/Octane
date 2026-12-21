@@ -185,7 +185,7 @@ const useHelpState = () => {
         }
     });
 
-    useMessageEvent<CallForHelpPendingCallsDeletedMessageEvent>(CallForHelpPendingCallsDeletedMessageEvent, (event) => {
+    useMessageEvent<CallForHelpPendingCallsDeletedMessageEvent>(CallForHelpPendingCallsDeletedMessageEvent, () => {
         const message = localizeWithFallback('octane.help.your_pending_calls_were_deleted', 'Your pending calls were deleted'); // todo: add localization
 
         simpleAlert(message, NotificationAlertType.MODERATION, null, null, LocalizeText('mod.alert.title'));

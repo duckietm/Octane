@@ -52,8 +52,8 @@ export const FurnitureFootballGateView: FC = () => {
                         <Text>{LocalizeText('widget.furni.clothingchange.gender.info')}</Text>
                     </div>
                     <div className="flex justify-between gap-2 px-2 mt-4">
-                        <Button onClick={(event) => onGender(AvatarFigurePartType.MALE)}>{LocalizeText('widget.furni.clothingchange.gender.male')}</Button>
-                        <Button onClick={(event) => onGender(AvatarFigurePartType.FEMALE)}>{LocalizeText('widget.furni.clothingchange.gender.female')}</Button>
+                        <Button onClick={() => onGender(AvatarFigurePartType.MALE)}>{LocalizeText('widget.furni.clothingchange.gender.male')}</Button>
+                        <Button onClick={() => onGender(AvatarFigurePartType.FEMALE)}>{LocalizeText('widget.furni.clothingchange.gender.female')}</Button>
                     </div>
                 </OctaneCardContentView>
             </OctaneCardView>

@@ -24,7 +24,7 @@ export const InfoStandWidgetUserTagsView: FC<InfoStandWidgetUserTagsViewProps> =
                 {tags &&
                     tags.length > 0 &&
                     tags.map((tag, index) => (
-                        <Text component={BaseButton} type="button" key={index} className="text-tags" variant="white" onClick={(event) => processAction(tag)}>
+                        <Text component={BaseButton} type="button" key={index} className="text-tags" variant="white" onClick={() => processAction(tag)}>
                             {tag}
                         </Text>
                     ))}

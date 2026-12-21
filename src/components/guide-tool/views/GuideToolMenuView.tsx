@@ -152,7 +152,7 @@ export const GuideToolMenuView: FC<GuideToolMenuViewProps> = (props) => {
                 </div>
                 <hr className="octane-card-divider m-0" />
                 <Flex gap={2} justifyContent="between">
-                    <Button disabled onClick={(event) => processAction('forum_link')}>
+                    <Button disabled onClick={() => processAction('forum_link')}>
                         {LocalizeText('guide.help.guide.tool.forum.link')}
                     </Button>
                     {/* Official guide_tool_talent: the helper talent track. */}

@@ -414,7 +414,7 @@ export const FriendsMessengerView: FC = () => {
                                             </Hint>
                                         </>
                                     )}
-                                    <BaseButton className="messenger-btn close-btn" onClick={(event) => closeThread(activeThread.threadId)}>
+                                    <BaseButton className="messenger-btn close-btn" onClick={() => closeThread(activeThread.threadId)}>
                                         <FaTimes />
                                     </BaseButton>
                                 </div>

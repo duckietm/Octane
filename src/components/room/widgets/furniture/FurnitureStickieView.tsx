@@ -93,7 +93,7 @@ export const FurnitureStickieView: FC = () => {
                                                     key={stickieColor}
                                                     className="stickie-color ms-1"
                                                     style={{ backgroundColor: ColorUtils.makeColorHex(stickieColor) }}
-                                                    onClick={(event) => updateColor(stickieColor)}
+                                                    onClick={() => updateColor(stickieColor)}
                                                 />
                                             );
                                         })}
@@ -104,7 +104,7 @@ export const FurnitureStickieView: FC = () => {
                     </div>
                     <div className="stickie-context">
                         {!isEditing || !canModify ? (
-                            <div className="context-text" onClick={(event) => canModify && setIsEditing(true)}>
+                            <div className="context-text" onClick={() => canModify && setIsEditing(true)}>
                                 {text}
                             </div>
                         ) : (

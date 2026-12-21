@@ -75,7 +75,7 @@ const useFurnitureDimmerWidgetState = () => {
         FurnitureDimmerUtilities.savePreset(preset.id, selectedEffectId, selectedColor, selectedBrightness, true, selectedKeepLights);
     };
 
-    useOctaneEvent<RoomEngineTriggerWidgetEvent>(RoomEngineTriggerWidgetEvent.REQUEST_DIMMER, (event) => {
+    useOctaneEvent<RoomEngineTriggerWidgetEvent>(RoomEngineTriggerWidgetEvent.REQUEST_DIMMER, () => {
         if (!canOpenWidget()) return;
 
         roomSession.requestMoodlightSettings();

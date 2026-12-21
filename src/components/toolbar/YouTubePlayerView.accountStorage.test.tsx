@@ -29,7 +29,7 @@ vi.mock('@octane/renderer', async (importOriginal) => {
     };
     return new Proxy(real, {
         get: (target, prop: string) => (prop in target || prop === 'then' ? target[prop] : stub(prop)),
-        has: (target, prop) => prop !== 'then'
+        has: (_target, prop) => prop !== 'then'
     });
 });
 vi.mock('../../hooks', () => ({

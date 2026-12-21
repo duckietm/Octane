@@ -204,7 +204,7 @@ export class AvatarEditorThumbnailsHelper {
         const promise = new Promise<string>((resolve) => {
             let completed = false;
 
-            const resetFigure = async (figure: string) => {
+            const resetFigure = async (_figure: string) => {
                 if (completed) return;
 
                 const { container, renderedCount } = buildContainer(part, useColors, partColors, isDisabled);

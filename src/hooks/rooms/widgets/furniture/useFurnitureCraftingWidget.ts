@@ -151,7 +151,7 @@ const useFurnitureCraftingWidgetState = () => {
             return;
         }
 
-        setRecipes((prevValue) => {
+        setRecipes(() => {
             const newValue: ICraftingRecipe[] = [];
 
             for (const recipe of parser.recipes) {
@@ -234,7 +234,7 @@ const useFurnitureCraftingWidgetState = () => {
     useEffect(() => {
         if (!ingredientNames?.length) return;
 
-        setIngredients((prevValue) => {
+        setIngredients(() => {
             const newValue: ICraftingIngredient[] = [];
 
             for (const name of ingredientNames) {
