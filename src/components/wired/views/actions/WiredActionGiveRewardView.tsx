@@ -392,93 +392,92 @@ export const WiredActionGiveRewardView: FC = () => {
                     </Button>
                 </div>
                 <div className="flex flex-col gap-2">
-                    {rewards &&
-                        rewards.map((reward, index) => {
-                            const rewardTypeOptions = reward.rewardType === 'respect' ? REWARD_TYPES : SELECTABLE_REWARD_TYPES;
+                    {rewards?.map((reward, index) => {
+                        const rewardTypeOptions = reward.rewardType === 'respect' ? REWARD_TYPES : SELECTABLE_REWARD_TYPES;
 
-                            return (
-                                <div key={index} className="flex flex-col gap-1 p-1 rounded bg-muted">
-                                    <div className="flex items-center gap-1">
-                                        <Select
-                                            aria-label={localizeWithFallback('octane.wired.reward_type', 'Reward type')}
-                                            className="min-w-0 grow form-select form-select-sm"
-                                            value={reward.rewardType}
-                                            onChange={(event) =>
-                                                updateReward(index, (prevValue) => ({
-                                                    ...prevValue,
-                                                    rewardType: event.target.value as RewardType,
-                                                    rewardValue: ''
-                                                }))
-                                            }
-                                        >
-                                            {rewardTypeOptions.map((entry) => (
-                                                <option key={entry.value} value={entry.value}>
-                                                    {localizeWithFallback(entry.key, entry.label)}
-                                                </option>
-                                            ))}
-                                        </Select>
-                                        {index > 0 && (
-                                            <Button variant="danger" onClick={() => removeReward(index)}>
-                                                <FaTrash className="fa-icon" />
-                                            </Button>
+                        return (
+                            <div key={index} className="flex flex-col gap-1 p-1 rounded bg-muted">
+                                <div className="flex items-center gap-1">
+                                    <Select
+                                        aria-label={localizeWithFallback('octane.wired.reward_type', 'Reward type')}
+                                        className="min-w-0 grow form-select form-select-sm"
+                                        value={reward.rewardType}
+                                        onChange={(event) =>
+                                            updateReward(index, (prevValue) => ({
+                                                ...prevValue,
+                                                rewardType: event.target.value as RewardType,
+                                                rewardValue: ''
+                                            }))
+                                        }
+                                    >
+                                        {rewardTypeOptions.map((entry) => (
+                                            <option key={entry.value} value={entry.value}>
+                                                {localizeWithFallback(entry.key, entry.label)}
+                                            </option>
+                                        ))}
+                                    </Select>
+                                    {index > 0 && (
+                                        <Button variant="danger" onClick={() => removeReward(index)}>
+                                            <FaTrash className="fa-icon" />
+                                        </Button>
+                                    )}
+                                </div>
+                                <div className="flex flex-col gap-0.5">
+                                    <Text small bold>
+                                        {getRewardValuePlaceholder(reward.rewardType)}
+                                    </Text>
+                                    <OctaneInput
+                                        aria-label={getRewardValuePlaceholder(reward.rewardType)}
+                                        placeholder={getRewardValuePlaceholder(reward.rewardType)}
+                                        type={reward.rewardType === 'badge' ? 'text' : 'number'}
+                                        {...(reward.rewardType === 'badge' ? {} : { min: 1, max: MAX_REWARD_AMOUNT, step: 1 })}
+                                        value={reward.rewardValue}
+                                        onChange={(event) => updateReward(index, (prevValue) => ({ ...prevValue, rewardValue: event.target.value }))}
+                                    />
+                                </div>
+                                <div className="flex gap-1">
+                                    <div className="flex flex-col gap-0.5 min-w-0 grow">
+                                        <Text small bold>
+                                            {localizeWithFallback('octane.wired.chance', 'Chance %')}
+                                        </Text>
+                                        {uniqueRewards ? (
+                                            <Text small className="px-1">
+                                                {localizeWithFallback('octane.wired.unique', 'Unique')}
+                                            </Text>
+                                        ) : (
+                                            <OctaneInput
+                                                aria-label={localizeWithFallback('octane.wired.chance', 'Chance %')}
+                                                min={0}
+                                                max={100}
+                                                type="number"
+                                                value={reward.probability}
+                                                onChange={(event) =>
+                                                    updateReward(index, (prevValue) => ({ ...prevValue, probability: Number(event.target.value) }))
+                                                }
+                                            />
                                         )}
                                     </div>
-                                    <div className="flex flex-col gap-0.5">
-                                        <Text small bold>
-                                            {getRewardValuePlaceholder(reward.rewardType)}
-                                        </Text>
-                                        <OctaneInput
-                                            aria-label={getRewardValuePlaceholder(reward.rewardType)}
-                                            placeholder={getRewardValuePlaceholder(reward.rewardType)}
-                                            type={reward.rewardType === 'badge' ? 'text' : 'number'}
-                                            {...(reward.rewardType === 'badge' ? {} : { min: 1, max: MAX_REWARD_AMOUNT, step: 1 })}
-                                            value={reward.rewardValue}
-                                            onChange={(event) => updateReward(index, (prevValue) => ({ ...prevValue, rewardValue: event.target.value }))}
-                                        />
-                                    </div>
-                                    <div className="flex gap-1">
+                                    {reward.rewardType === 'points' && (
                                         <div className="flex flex-col gap-0.5 min-w-0 grow">
                                             <Text small bold>
-                                                {localizeWithFallback('octane.wired.chance', 'Chance %')}
+                                                {getExtraFieldLabel(reward.rewardType)}
                                             </Text>
-                                            {uniqueRewards ? (
-                                                <Text small className="px-1">
-                                                    {localizeWithFallback('octane.wired.unique', 'Unique')}
-                                                </Text>
-                                            ) : (
-                                                <OctaneInput
-                                                    aria-label={localizeWithFallback('octane.wired.chance', 'Chance %')}
-                                                    min={0}
-                                                    max={100}
-                                                    type="number"
-                                                    value={reward.probability}
-                                                    onChange={(event) =>
-                                                        updateReward(index, (prevValue) => ({ ...prevValue, probability: Number(event.target.value) }))
-                                                    }
-                                                />
-                                            )}
+                                            <OctaneInput
+                                                aria-label={getExtraFieldLabel(reward.rewardType)}
+                                                min={0}
+                                                placeholder={getExtraFieldPlaceholder(reward.rewardType)}
+                                                type="number"
+                                                value={reward.pointsType}
+                                                onChange={(event) =>
+                                                    updateReward(index, (prevValue) => ({ ...prevValue, pointsType: Number(event.target.value) }))
+                                                }
+                                            />
                                         </div>
-                                        {reward.rewardType === 'points' && (
-                                            <div className="flex flex-col gap-0.5 min-w-0 grow">
-                                                <Text small bold>
-                                                    {getExtraFieldLabel(reward.rewardType)}
-                                                </Text>
-                                                <OctaneInput
-                                                    aria-label={getExtraFieldLabel(reward.rewardType)}
-                                                    min={0}
-                                                    placeholder={getExtraFieldPlaceholder(reward.rewardType)}
-                                                    type="number"
-                                                    value={reward.pointsType}
-                                                    onChange={(event) =>
-                                                        updateReward(index, (prevValue) => ({ ...prevValue, pointsType: Number(event.target.value) }))
-                                                    }
-                                                />
-                                            </div>
-                                        )}
-                                    </div>
+                                    )}
                                 </div>
-                            );
-                        })}
+                            </div>
+                        );
+                    })}
                 </div>
                 {error && (
                     <Text small className="text-red-500" data-testid="give-reward-error">

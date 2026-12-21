@@ -22,7 +22,7 @@ export const AvatarEditorFigureSetView: FC<{
     const isHandheld = useIsHandheld();
 
     const isPartItemSelected = (partItem: IAvatarEditorCategoryPartItem) => {
-        if (!category || !category.setType || !selectedParts) return false;
+        if (!category?.setType || !selectedParts) return false;
 
         if (!selectedParts[category.setType]) {
             if (partItem.isClear) return true;

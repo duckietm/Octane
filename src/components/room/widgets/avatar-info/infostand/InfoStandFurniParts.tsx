@@ -88,7 +88,7 @@ export function formatPlantDuration(totalSeconds: number): string {
 }
 
 export function getValidRoomObjectDirection(roomObject: any, isPositive: boolean) {
-    if (!roomObject || !roomObject.model) return 0;
+    if (!roomObject?.model) return 0;
 
     let allowedDirections: number[] = [];
 
@@ -100,7 +100,7 @@ export function getValidRoomObjectDirection(roomObject: any, isPositive: boolean
 
     let direction = roomObject.getDirection().x;
 
-    if (allowedDirections && allowedDirections.length) {
+    if (allowedDirections?.length) {
         let index = allowedDirections.indexOf(direction);
 
         if (index < 0) {

@@ -182,7 +182,7 @@ const useFurniturePresentWidgetState = () => {
                 if (event.placedItemType === ProductTypeEnum.PET) {
                     const petfigureString = event.petFigureString;
 
-                    if (petfigureString && petfigureString.length) {
+                    if (petfigureString?.length) {
                         const petFigureData = new PetFigureData(petfigureString);
 
                         (async () => {
@@ -215,7 +215,7 @@ const useFurniturePresentWidgetState = () => {
                 const productData = GetSessionDataManager().getProductData(event.productCode);
 
                 // A class missing from the furnidata (a known state after bulk imports) threw and left the widget open.
-                setText((productData && productData.name) || furniData?.name || null);
+                setText(productData?.name || furniData?.name || null);
                 break;
             }
         }

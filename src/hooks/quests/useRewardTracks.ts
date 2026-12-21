@@ -156,7 +156,7 @@ const useRewardTracksState = () => {
                 showSingleBubble(
                     localizeWithFallback('reward_track.claim.notification.success', 'Reward claimed!'),
                     NotificationBubbleType.INFO,
-                    prize && prize.premium ? PREMIUM_CLAIM_ICON : FREE_CLAIM_ICON,
+                    prize?.premium ? PREMIUM_CLAIM_ICON : FREE_CLAIM_ICON,
                     `reward_track/open/${track.id}`
                 );
             }

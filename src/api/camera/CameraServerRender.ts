@@ -67,7 +67,7 @@ export const CaptureCameraRenderMessage = (
     try {
         const composer = GetRoomEngine().getRenderRoomMessage(frame, backgroundColor || 0, isThumbnail);
 
-        if (!composer || !composer.isSendable()) return null;
+        if (!composer?.isSendable()) return null;
 
         return composer;
     } catch {

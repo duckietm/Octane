@@ -112,7 +112,7 @@ export const LayoutBadgeImageView: FC<LayoutBadgeImageViewProps> = (props) => {
     }, [badgeCode, rarityTier, highlightRarity, isGroup, imageElement, scale, style, uncommonRarityEnabled]);
 
     useEffect(() => {
-        if (!badgeCode || !badgeCode.length) return;
+        if (!badgeCode?.length) return;
 
         let didSetBadge = false;
         let cancelled = false;

@@ -51,7 +51,8 @@
                 "useSemanticElements": "warn"
             },
             "complexity": {
-                "noImportantStyles": "off"
+                "noImportantStyles": "off",
+                "useOptionalChain": "error"
             },
             "style": {
                 "noDescendingSpecificity": "off",

@@ -30,7 +30,7 @@ export class chooserSelectionVisualizer {
         if (!roomObject) return;
 
         const visualization = roomObject.visualization as IRoomObjectSpriteVisualization;
-        if (!visualization || !visualization.sprites || !visualization.sprites.length) return;
+        if (!visualization?.sprites?.length) return;
 
         const filter = new ChooserSelectionFilter([0.7, 0.88, 0.95], [0.29, 0.35, 0.39]);
         const key = `${id}_${category}`;

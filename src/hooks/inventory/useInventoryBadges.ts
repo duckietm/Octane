@@ -145,7 +145,7 @@ const useInventoryBadgesState = () => {
     });
 
     useEffect(() => {
-        if (!badgeCodes || !badgeCodes.length) return;
+        if (!badgeCodes?.length) return;
 
         setSelectedBadgeCode((prevValue) => {
             let newValue = prevValue;

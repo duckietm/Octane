@@ -64,7 +64,7 @@ export const UiHelpBubblesView: FC = () => {
         let found: HTMLElement = null;
 
         const poll = () => {
-            if (!found || !found.isConnected) found = findAnchor(current.name);
+            if (!found?.isConnected) found = findAnchor(current.name);
 
             if (found) {
                 setAnchor(found);

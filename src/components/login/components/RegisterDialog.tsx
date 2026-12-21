@@ -101,7 +101,7 @@ export const buildFigureString = (selection: FigureSelection): string => {
         seen.add(setType);
         const sel = selection[setType];
         if (!sel || sel.partId < 0) return;
-        const tail = sel.colors && sel.colors.length ? `-${sel.colors.join('-')}` : '';
+        const tail = sel.colors?.length ? `-${sel.colors.join('-')}` : '';
         parts.push(`${setType}-${sel.partId}${tail}`);
     };
     for (const setType of AVATAR_SET_TYPES) push(setType);
@@ -372,7 +372,7 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
     const getPartList = useCallback(
         (setType: string): number[] => {
             const loaded = partOptions[setType]?.[gender];
-            if (loaded && loaded.length) return loaded;
+            if (loaded?.length) return loaded;
             const fallback = FALLBACK_DEFAULTS[gender][setType]?.partId;
             return fallback !== undefined ? [fallback] : [];
         },
@@ -382,7 +382,7 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
     const getColorList = useCallback(
         (setType: string): number[] => {
             const loaded = paletteOptions[setType];
-            if (loaded && loaded.length) return loaded.map((c) => c.id);
+            if (loaded?.length) return loaded.map((c) => c.id);
             const fallback = FALLBACK_DEFAULTS[gender][setType]?.colors?.[0];
             return fallback !== undefined ? [fallback] : [];
         },
@@ -772,33 +772,32 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
 
                             {roomTemplates === null && <div className="info-line">{t('nitro.login.register.room.loading', 'Loading rooms…')}</div>}
 
-                            {roomTemplates !== null &&
-                                roomTemplates.map((template) => (
-                                    <label
-                                        key={template.templateId}
-                                        className={`room-template-option ${selectedTemplateId === template.templateId ? 'selected' : ''}`}
-                                    >
-                                        <Radio
-                                            name="register-room-template"
-                                            checked={selectedTemplateId === template.templateId}
-                                            onCheckedChange={() => setSelectedTemplateId(template.templateId)}
+                            {roomTemplates?.map((template) => (
+                                <label
+                                    key={template.templateId}
+                                    className={`room-template-option ${selectedTemplateId === template.templateId ? 'selected' : ''}`}
+                                >
+                                    <Radio
+                                        name="register-room-template"
+                                        checked={selectedTemplateId === template.templateId}
+                                        onCheckedChange={() => setSelectedTemplateId(template.templateId)}
+                                    />
+                                    {template.thumbnail && (
+                                        <img
+                                            className="room-template-thumb"
+                                            src={template.thumbnail}
+                                            alt={template.title}
+                                            onError={(e) => {
+                                                (e.currentTarget as HTMLImageElement).style.visibility = 'hidden';
+                                            }}
                                         />
-                                        {template.thumbnail && (
-                                            <img
-                                                className="room-template-thumb"
-                                                src={template.thumbnail}
-                                                alt={template.title}
-                                                onError={(e) => {
-                                                    (e.currentTarget as HTMLImageElement).style.visibility = 'hidden';
-                                                }}
-                                            />
-                                        )}
-                                        <div className="room-template-body">
-                                            <div className="room-template-title">{template.title}</div>
-                                            {template.description && <div className="room-template-description">{template.description}</div>}
-                                        </div>
-                                    </label>
-                                ))}
+                                    )}
+                                    <div className="room-template-body">
+                                        <div className="room-template-title">{template.title}</div>
+                                        {template.description && <div className="room-template-description">{template.description}</div>}
+                                    </div>
+                                </label>
+                            ))}
                         </div>
 
                         {roomTemplatesError && <div className="error-line">{roomTemplatesError}</div>}

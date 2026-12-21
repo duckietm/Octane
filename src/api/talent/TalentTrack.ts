@@ -79,7 +79,7 @@ export const getCurrentLevelIndex = (levels: ITalentLevel[]): number => {
 
 /** class_2646: the share of the tasks of a level that are achieved. */
 export const getLevelProgress = (level: ITalentLevel): number => {
-    if (!level || !level.tasks.length) return 0;
+    if (!level?.tasks.length) return 0;
 
     const done = level.tasks.filter((task) => task.state === TALENT_STATE_ACHIEVED).length;
 

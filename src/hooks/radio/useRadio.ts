@@ -39,7 +39,7 @@ const useRadioState = () => {
         (async () => {
             try {
                 const json = await loadGamedata<{ stations?: RadioStation[] }>(url);
-                const list = Array.isArray(json?.stations) ? json.stations.filter((s) => s && s.id && s.url) : [];
+                const list = Array.isArray(json?.stations) ? json.stations.filter((s) => s?.id && s.url) : [];
                 setStations(list);
             } catch (error) {
                 setLoadError(String((error as Error)?.message ?? error));

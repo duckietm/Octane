@@ -58,7 +58,7 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
     });
 
     const sendMessage = useCallback(() => {
-        if (!messageText || !messageText.length) return;
+        if (!messageText?.length) return;
 
         // The server drops a line sent within half a second of the last one; it stays in the field to send again.
         const now = Date.now();

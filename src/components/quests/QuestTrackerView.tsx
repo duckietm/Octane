@@ -58,10 +58,10 @@ export const QuestTrackerView: FC = () => {
                 if (cancelled) return;
 
                 if (!completion.showDialog) {
-                    requestNextQuest && requestNextQuest();
+                    requestNextQuest?.();
                     timeout = window.setTimeout(() => !cancelled && clearTrackedQuest && clearTrackedQuest(), NEXT_QUEST_TIMEOUT_MS);
                 } else {
-                    clearTrackedQuest && clearTrackedQuest();
+                    clearTrackedQuest?.();
                 }
             }, COMPLETION_CLOSE_WAIT_MS);
         };

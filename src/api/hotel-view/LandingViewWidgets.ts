@@ -136,7 +136,7 @@ export const HALL_OF_FAME_DIRECTIONS = [2, 4, 2, 2, 4, 2, 2, 2, 4, 2];
 
 /** `landing.view.<code>.avatarlist.yoffsets.array` style overrides: "0,10,5" -> [0, 10, 5]; invalid -> fallback. */
 export const parseNumberArray = (value: string, fallback: number[]): number[] => {
-    if (!value || !value.trim()) return fallback;
+    if (!value?.trim()) return fallback;
 
     const parsed = value.split(',').map((part) => Number.parseInt(part.trim(), 10));
 

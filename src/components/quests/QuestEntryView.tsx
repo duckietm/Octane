@@ -106,12 +106,12 @@ export const QuestEntryView: FC<QuestEntryViewProps> = (props) => {
                         </div>
                         <div className="octane-quest-block-actions">
                             {!accepted && !waiting && (
-                                <Button variant="secondary" className="octane-quest-accept" onClick={() => onAccept && onAccept(quest)}>
+                                <Button variant="secondary" className="octane-quest-accept" onClick={() => onAccept?.(quest)}>
                                     {localizeWithFallback('quests.list.accept', 'Accept quest')}
                                 </Button>
                             )}
                             {accepted && (
-                                <BaseButton className="octane-quest-link" onClick={() => onReject && onReject(quest)}>
+                                <BaseButton className="octane-quest-link" onClick={() => onReject?.(quest)}>
                                     {localizeWithFallback('quests.list.reject', 'Cancel quest')}
                                 </BaseButton>
                             )}

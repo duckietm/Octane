@@ -51,7 +51,7 @@ export const NextQuestTimerView: FC = () => {
         if (waiting || !trackedQuest || shownQuest.current !== trackedQuest) return;
 
         shownQuest.current = null;
-        releaseDelayedQuest && releaseDelayedQuest(trackedQuest);
+        releaseDelayedQuest?.(trackedQuest);
     }, [waiting, trackedQuest, releaseDelayedQuest]);
 
     if (!trackedQuest || !waiting) return null;

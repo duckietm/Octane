@@ -20,7 +20,7 @@ export const CatalogLayouGuildForumView: FC<CatalogLayoutProps> = (props) => {
     // AIR layout_guild_forum_xml: the page's teaser, else the library's guild_forums_teaser.gif.
     const imageLibraryUrl = GetConfigurationValue<string>('image.library.url', '');
     const teaserImage = page.localization.getImage(1) || (imageLibraryUrl ? `${imageLibraryUrl}catalogue/guild_forums_teaser.gif` : '');
-    const hasGroups = !!(groups && groups.length);
+    const hasGroups = !!groups?.length;
     // The guild selector stores the chosen guild id as the purchase parameter.
     const selectedGroupId = purchaseOptions?.extraData ?? null;
     const selectedGroup = (selectedGroupId && groups?.find((group) => group.groupId.toString() === selectedGroupId)) || null;

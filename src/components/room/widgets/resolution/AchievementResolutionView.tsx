@@ -37,7 +37,7 @@ export const AchievementResolutionView: FC = () => {
         const parser = event.getParser();
 
         // Habbo keeps the picker closed when there is nothing to choose.
-        if (!parser || !parser.achievements?.length) return;
+        if (!parser?.achievements?.length) return;
 
         setSelectedId(-1);
         setView({ kind: 'picker', stuffId: parser.stuffId, achievements: parser.achievements, endsAt: Date.now() + parser.endTime * 1000 });

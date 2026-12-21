@@ -15,7 +15,7 @@ export const NotificationCenterView: FC = () => {
     useTreasureHuntNotifications();
 
     const getAlerts = useMemo(() => {
-        if (!alerts || !alerts.length) return null;
+        if (!alerts?.length) return null;
 
         const elements: ReactNode[] = [];
 
@@ -29,7 +29,7 @@ export const NotificationCenterView: FC = () => {
     }, [alerts, closeAlert]);
 
     const getBubbleAlerts = useMemo(() => {
-        if (!bubbleAlerts || !bubbleAlerts.length) return null;
+        if (!bubbleAlerts?.length) return null;
 
         const elements: ReactNode[] = [];
 
@@ -49,7 +49,7 @@ export const NotificationCenterView: FC = () => {
     }, [bubbleAlerts, closeBubbleAlert]);
 
     const getConfirms = useMemo(() => {
-        if (!confirms || !confirms.length) return null;
+        if (!confirms?.length) return null;
 
         const elements: ReactNode[] = [];
 

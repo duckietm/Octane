@@ -20,7 +20,7 @@ export const CatalogLayouGuildCustomFurniView: FC<CatalogLayoutProps> = () => {
     const { currentOffer = null, roomPreviewer = null } = useCatalogData();
     const { purchaseOptions = null } = useCatalogUiState();
     const { data: groups = null } = useUserGroups();
-    const hasGroups = !!(groups && groups.length);
+    const hasGroups = !!groups?.length;
     const [groupColors, setGroupColors] = useState<{ colorA: string; colorB: string } | null>(null);
 
     useEffect(() => {
@@ -31,9 +31,9 @@ export const CatalogLayouGuildCustomFurniView: FC<CatalogLayoutProps> = () => {
         const colorA = (previewStuffData as StringDataType).getValue(3);
         const colorB = (previewStuffData as StringDataType).getValue(4);
 
-        if (!colorA || !colorA.length) return;
+        if (!colorA?.length) return;
 
-        const next = { colorA, colorB: colorB && colorB.length ? colorB : colorA };
+        const next = { colorA, colorB: colorB?.length ? colorB : colorA };
 
         setGroupColors((prev) => (prev && prev.colorA === next.colorA && prev.colorB === next.colorB ? prev : next));
     }, [purchaseOptions]);

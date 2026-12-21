@@ -541,7 +541,7 @@ export function renderAdvancedRetainedPass(
 }
 var nativeBundleFormat = 'air32-native-font-bundle-v1';
 export function prepareNativeBundle(bundle: NativeBundle) {
-    if (!bundle || bundle.schemaVersion !== 1 || bundle.format !== nativeBundleFormat) throw new TypeError(`native bundle must use ${nativeBundleFormat}`);
+    if (bundle?.schemaVersion !== 1 || bundle.format !== nativeBundleFormat) throw new TypeError(`native bundle must use ${nativeBundleFormat}`);
     if (typeof bundle.fontKey != 'string' || bundle.fontKey.length === 0) throw new TypeError('native bundle fontKey must be a non-empty string');
     if (!bundle.nativeProfile || !isArray(bundle.nativeProfile.glyphs) || !bundle.swfFont || !isArray(bundle.swfFont.glyphs))
         throw new TypeError('native bundle must contain nativeProfile and swfFont glyphs');

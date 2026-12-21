@@ -34,7 +34,7 @@ export const QuestsView: FC = () => {
 
     const show = useCallback(() => {
         setIsVisible(true);
-        requestQuests && requestQuests();
+        requestQuests?.();
     }, [requestQuests]);
 
     useEffect(() => {
@@ -60,7 +60,7 @@ export const QuestsView: FC = () => {
                         }
 
                         setIsVisible((prevValue) => {
-                            if (!prevValue) requestQuests && requestQuests();
+                            if (!prevValue) requestQuests?.();
 
                             return !prevValue;
                         });
@@ -113,7 +113,7 @@ export const QuestsView: FC = () => {
 
     const onAccept = useCallback(
         (quest: QuestMessageData) => {
-            acceptQuest && acceptQuest(quest.id);
+            acceptQuest?.(quest.id);
             setDetailsQuest(null);
         },
         [acceptQuest]
@@ -121,7 +121,7 @@ export const QuestsView: FC = () => {
 
     const onReject = useCallback(
         (quest: QuestMessageData) => {
-            rejectQuest && rejectQuest(quest.id);
+            rejectQuest?.(quest.id);
             setDetailsQuest(null);
         },
         [rejectQuest]

@@ -44,7 +44,7 @@ export interface RewardTrackRulePrize {
 }
 
 const idProblem = (id: string): string | null => {
-    if (!id || !id.trim()) return 'Required';
+    if (!id?.trim()) return 'Required';
     if (id.length > REWARD_TRACK_ID_MAX_LENGTH)
         return localizeWithFallback(
             'octane.quests.up_to_reward_track_id_max',
@@ -62,7 +62,7 @@ export const validateRewardTrackInput = (input: RewardTrackRuleTrack): RewardTra
     const id = idProblem(input.id);
 
     if (id) errors.id = id;
-    if (!input.theme || !input.theme.trim()) errors.theme = 'Required';
+    if (!input.theme?.trim()) errors.theme = 'Required';
     else if (input.theme.length > REWARD_TRACK_ID_MAX_LENGTH)
         errors.theme = localizeWithFallback(
             'octane.quests.up_to_reward_track_id_max',

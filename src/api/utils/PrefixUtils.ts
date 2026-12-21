@@ -46,7 +46,7 @@ export const parsePrefixColors = (text: string, colorStr: string): string[] => {
 export const getPrefixFontStyle = (font: string): Record<string, string> => {
     const option = PRESET_PREFIX_FONTS.find((entry) => entry.id === font);
 
-    if (!option || !option.id.length) return {};
+    if (!option?.id.length) return {};
 
     return { fontFamily: option.family };
 };

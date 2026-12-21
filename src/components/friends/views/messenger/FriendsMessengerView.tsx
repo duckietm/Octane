@@ -71,7 +71,7 @@ export const FriendsMessengerView: FC = () => {
             typingTimeoutRef.current = null;
         }
 
-        if (isTypingRef.current && activeThread && activeThread.participant && activeThread.participant.id > 0) {
+        if (isTypingRef.current && activeThread?.participant && activeThread.participant.id > 0) {
             sendTypingStatus(activeThread.participant.id, false);
         }
 
@@ -81,7 +81,7 @@ export const FriendsMessengerView: FC = () => {
     const handleInputChange = (value: string) => {
         setMessageText(value);
 
-        const peerId = activeThread && activeThread.participant ? activeThread.participant.id : 0;
+        const peerId = activeThread?.participant ? activeThread.participant.id : 0;
 
         if (peerId <= 0) return;
 
@@ -99,8 +99,8 @@ export const FriendsMessengerView: FC = () => {
         typingTimeoutRef.current = setTimeout(() => stopTyping(), 4000);
     };
 
-    const followFriend = () => activeThread && activeThread.participant && SendMessageComposer(new FollowFriendMessageComposer(activeThread.participant.id));
-    const openProfile = () => activeThread && activeThread.participant && GetUserProfile(activeThread.participant.id);
+    const followFriend = () => activeThread?.participant && SendMessageComposer(new FollowFriendMessageComposer(activeThread.participant.id));
+    const openProfile = () => activeThread?.participant && GetUserProfile(activeThread.participant.id);
 
     const send = async () => {
         if (!activeThread || !messageText.trim().length || sendingRef.current) return;
@@ -133,7 +133,7 @@ export const FriendsMessengerView: FC = () => {
             sendingRef.current = false;
         }
 
-        if (translation && translation.translatedText?.length && translation.translatedText.length <= 255) {
+        if (translation?.translatedText?.length && translation.translatedText.length <= 255) {
             sendMessage(activeThread, GetSessionDataManager().userId, translation.translatedText, 0, null, undefined, translation);
             return;
         }

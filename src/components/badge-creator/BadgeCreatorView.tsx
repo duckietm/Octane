@@ -526,7 +526,7 @@ export const BadgeCreatorView: FC = () => {
             }
             const body = { name: name.trim(), description: description.trim(), image: b64 };
             const saved = editingBadgeId ? await updateCustomBadge(editingBadgeId, body) : await createCustomBadge(body);
-            if (saved && saved.badgeId) setCustomBadgeText(saved.badgeId, saved.name, saved.description);
+            if (saved?.badgeId) setCustomBadgeText(saved.badgeId, saved.name, saved.description);
             await refresh();
             refreshCustomBadgeTexts();
             resetEditor();
@@ -789,40 +789,39 @@ export const BadgeCreatorView: FC = () => {
                 </Text>
                 {badges === null && <Text variant="black">{t('badgecreator.list.loading', 'Loading…')}</Text>}
                 {badges !== null && !badges.length && <Text variant="black">{t('badgecreator.list.empty', "You haven't made any badges yet.")}</Text>}
-                {badges !== null &&
-                    badges.map((badge) => (
-                        <Flex
-                            key={badge.badgeId}
-                            alignItems="center"
-                            gap={2}
-                            className="badge-creator-list__row"
-                            style={{ padding: 4, borderTop: '1px solid #ccc' }}
-                        >
-                            <img
-                                src={badge.url}
-                                alt={badge.name || badge.badgeId}
-                                width={GRID_WIDTH}
-                                height={GRID_HEIGHT}
-                                style={{ imageRendering: 'pixelated', border: '1px solid #888' }}
-                            />
-                            <Column gap={0} style={{ flex: 1, minWidth: 0 }}>
-                                <Text bold variant="black" truncate>
-                                    {badge.name || badge.badgeId}
+                {badges?.map((badge) => (
+                    <Flex
+                        key={badge.badgeId}
+                        alignItems="center"
+                        gap={2}
+                        className="badge-creator-list__row"
+                        style={{ padding: 4, borderTop: '1px solid #ccc' }}
+                    >
+                        <img
+                            src={badge.url}
+                            alt={badge.name || badge.badgeId}
+                            width={GRID_WIDTH}
+                            height={GRID_HEIGHT}
+                            style={{ imageRendering: 'pixelated', border: '1px solid #888' }}
+                        />
+                        <Column gap={0} style={{ flex: 1, minWidth: 0 }}>
+                            <Text bold variant="black" truncate>
+                                {badge.name || badge.badgeId}
+                            </Text>
+                            {badge.description && (
+                                <Text small variant="muted" truncate>
+                                    {badge.description}
                                 </Text>
-                                {badge.description && (
-                                    <Text small variant="muted" truncate>
-                                        {badge.description}
-                                    </Text>
-                                )}
-                            </Column>
-                            <Button onClick={() => startEdit(badge)} variant="secondary">
-                                {t('generic.edit', 'Edit')}
-                            </Button>
-                            <Button onClick={() => handleDelete(badge)} variant="danger">
-                                {t('generic.delete', 'Delete')}
-                            </Button>
-                        </Flex>
-                    ))}
+                            )}
+                        </Column>
+                        <Button onClick={() => startEdit(badge)} variant="secondary">
+                            {t('generic.edit', 'Edit')}
+                        </Button>
+                        <Button onClick={() => handleDelete(badge)} variant="danger">
+                            {t('generic.delete', 'Delete')}
+                        </Button>
+                    </Flex>
+                ))}
             </Column>
         </>
     );

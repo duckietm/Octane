@@ -115,7 +115,7 @@ export const receiveFriendNotification = (state: FriendBarNotificationsState, fr
 export const removeFriendNotificationType = (state: FriendBarNotificationsState, friendId: number, type: number): FriendBarNotificationsState => {
     const current = state.byFriend[friendId];
 
-    if (!current || !current.some((entry) => entry.type === type)) return state;
+    if (!current?.some((entry) => entry.type === type)) return state;
 
     return {
         ...state,
@@ -131,7 +131,7 @@ export const removeFriendNotificationType = (state: FriendBarNotificationsState,
 export const dismissViewedNotifications = (state: FriendBarNotificationsState, friendId: number): FriendBarNotificationsState => {
     const current = state.byFriend[friendId];
 
-    if (!current || !current.some((entry) => entry.viewOnce)) return state;
+    if (!current?.some((entry) => entry.viewOnce)) return state;
 
     return {
         ...state,

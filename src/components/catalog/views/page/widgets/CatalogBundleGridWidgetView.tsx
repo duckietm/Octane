@@ -15,7 +15,7 @@ export const CatalogBundleGridWidgetView: FC<CatalogBundleGridWidgetViewProps> =
     const elementRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        if (elementRef && elementRef.current) elementRef.current.scrollTop = 0;
+        if (elementRef?.current) elementRef.current.scrollTop = 0;
     }, [currentOffer]);
 
     if (!currentOffer) return null;

@@ -436,16 +436,15 @@ export const NavigatorView: FC = () => {
                                                     {searchResult?.code === NAVIGATOR_LIFTED_VIEW_CODE && !searchResult.data && (
                                                         <NavigatorLiftedRoomsView rooms={liftedRooms} />
                                                     )}
-                                                    {searchResult &&
-                                                        searchResult.results.map((result, index) => (
-                                                            <NavigatorSearchResultView
-                                                                key={result.code || index}
-                                                                searchResult={result}
-                                                                parentCode={searchResult.code}
-                                                                parentFilter={searchResult.data}
-                                                                forceOpen={searchResult.results.length === 1}
-                                                            />
-                                                        ))}
+                                                    {searchResult?.results.map((result, index) => (
+                                                        <NavigatorSearchResultView
+                                                            key={result.code || index}
+                                                            searchResult={result}
+                                                            parentCode={searchResult.code}
+                                                            parentFilter={searchResult.data}
+                                                            forceOpen={searchResult.results.length === 1}
+                                                        />
+                                                    ))}
                                                     {searchResult && (!searchResult.results || searchResult.results.length === 0) && (
                                                         <NavigatorEmptyStateView code={searchResult.code} />
                                                     )}

@@ -25,7 +25,7 @@ interface FurniDataSection {
 }
 
 const splitAlertLines = (item: NotificationAlertItem): string[] => {
-    if (!item || !item.messages || !item.messages.length) return [];
+    if (!item?.messages?.length) return [];
 
     return item.messages.flatMap((message) => message.split(/\r\n|\r|\n/g)).map((line) => line.trim());
 };
@@ -72,7 +72,7 @@ const copyTextToClipboard = async (text: string): Promise<boolean> => {
 };
 
 export const NotificationFurniDataAlertView: FC<NotificationFurniDataAlertViewProps> = (props) => {
-    const { item = null, title = (props.item && props.item.title) || '', onClose = null, classNames = [], ...rest } = props;
+    const { item = null, title = props.item?.title || '', onClose = null, classNames = [], ...rest } = props;
     const [copiedSection, setCopiedSection] = useState<string>(null);
 
     const { itemName, sections } = useMemo(() => {

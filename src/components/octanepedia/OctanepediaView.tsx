@@ -116,7 +116,7 @@ export const OctanepediaView: FC = () => {
 
             const link = anchor.href;
 
-            if (!link || !link.length) return;
+            if (!link?.length) return;
 
             OpenUrl(link);
         };

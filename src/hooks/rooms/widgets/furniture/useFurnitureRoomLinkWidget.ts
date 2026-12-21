@@ -37,9 +37,9 @@ const useFurnitureRoomLinkWidgetState = () => {
 
         let link = data?.[INTERNALLINK];
 
-        if (!link || !link.length) link = roomObject.model.getValue<string>(RoomObjectVariable.FURNITURE_INTERNAL_LINK);
+        if (!link?.length) link = roomObject.model.getValue<string>(RoomObjectVariable.FURNITURE_INTERNAL_LINK);
 
-        if (!link || !link.length) return;
+        if (!link?.length) return;
 
         const roomId = parseInt(link, 10);
 

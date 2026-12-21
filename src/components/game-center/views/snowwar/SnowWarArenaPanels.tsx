@@ -379,7 +379,7 @@ export const SnowWarArenaEditorPanel: FC<SnowWarArenaEditorPanelProps> = ({
                                     onResetHover();
                                 }}
                             >
-                                {(furni.name && furni.name.trim()) || furni.className}
+                                {furni.name?.trim() || furni.className}
                             </BaseButton>
                         </Hint>
                     ))}
@@ -389,7 +389,7 @@ export const SnowWarArenaEditorPanel: FC<SnowWarArenaEditorPanelProps> = ({
                 <div className="snowwar-editor__preview">
                     <span className="snowwar-editor__preview-label">{localizeWithFallback('snowwar.editor.placing', 'Placing')}:</span>
                     <LayoutFurniImageView direction={2} productClassId={placingFurni.id} productType="s" style={{ transform: 'scale(0.5)' }} />
-                    <span>{(placingFurni.name && placingFurni.name.trim()) || paletteSel}</span>
+                    <span>{placingFurni.name?.trim() || paletteSel}</span>
                 </div>
             )}
             {selectedItem && (
@@ -406,7 +406,7 @@ export const SnowWarArenaEditorPanel: FC<SnowWarArenaEditorPanelProps> = ({
                         ) : (
                             <div className="snowwar-furni__fallback" />
                         )}
-                        <span>{(selectedFurni?.name && selectedFurni.name.trim()) || selectedItem.name}</span>
+                        <span>{selectedFurni?.name?.trim() || selectedItem.name}</span>
                     </div>
                     <div className="snowwar-editor__tools">
                         <BaseButton type="button" className="snowwar-button" onClick={onRotate}>

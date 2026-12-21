@@ -25,11 +25,11 @@ export const OctaneInfoAlertView: FC<OctaneInfoAlertViewProps> = (props) => {
     const { item = null, title: titleProp = null, onClose = null, ...rest } = props;
 
     const { version, sections } = useMemo(() => {
-        const text = (item && item.messages && item.messages[0]) || '';
+        const text = item?.messages?.[0] || '';
         return parseInfoSections(text);
     }, [item]);
 
-    const rawTitle = titleProp || (item && item.title) || '';
+    const rawTitle = titleProp || item?.title || '';
     const displayTitle = rawTitle && rawTitle !== 'nitro.info.title' ? rawTitle : localizeWithFallback('octane.notification_center.hotel_info', 'Hotel Info');
     const isHandheld = useIsHandheld();
 

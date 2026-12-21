@@ -127,12 +127,11 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
                         value={categoryId}
                         onChange={(event) => setCategoryId(parseInt(event.target.value))}
                     >
-                        {categories &&
-                            categories.map((cat, index) => (
-                                <option key={index} value={cat.id}>
-                                    {localizeWithFallback(cat.name, cat.name)}
-                                </option>
-                            ))}
+                        {categories?.map((cat, index) => (
+                            <option key={index} value={cat.id}>
+                                {localizeWithFallback(cat.name, cat.name)}
+                            </option>
+                        ))}
                     </Select>
                 </div>
                 <label className="octane-catalog-air-roomads__label is-name" htmlFor="octane-roomad-name">
@@ -170,12 +169,11 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
                         <option disabled value={-1}>
                             {LocalizeText('roomad.catalog_roomname')}
                         </option>
-                        {availableRooms &&
-                            availableRooms.map((room, index) => (
-                                <option key={index} value={room.roomId}>
-                                    {room.roomName}
-                                </option>
-                            ))}
+                        {availableRooms?.map((room, index) => (
+                            <option key={index} value={room.roomId}>
+                                {room.roomName}
+                            </option>
+                        ))}
                     </Select>
                 </div>
                 {!!offer && (

@@ -13,14 +13,7 @@ export const AvatarEditorPaletteSetView: FC<{
     const { selectedColorParts = null, selectEditorColor = null } = useAvatarEditor('selectedColorParts', 'selectEditorColor');
 
     const isPartColorSelected = (partColor: IPartColor) => {
-        if (
-            !category ||
-            !category.setType ||
-            !selectedColorParts ||
-            !selectedColorParts[category.setType] ||
-            !selectedColorParts[category.setType][paletteIndex]
-        )
-            return false;
+        if (!category?.setType || !selectedColorParts?.[category.setType] || !selectedColorParts[category.setType][paletteIndex]) return false;
 
         const selectedColorPart = selectedColorParts[category.setType][paletteIndex];
 

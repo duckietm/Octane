@@ -53,13 +53,13 @@ export const AvatarEditorPetView: FC<{
 
         const selectedPalettes = selectedColorParts?.['pt'];
 
-        if (!selectedPalettes || !selectedPalettes.length) selectEditorColor?.('pt', 0, getFirstSelectableColor?.('pt'));
+        if (!selectedPalettes?.length) selectEditorColor?.('pt', 0, getFirstSelectableColor?.('pt'));
     }, [petCategory, selectedColorParts, selectEditorColor, getFirstSelectableColor]);
 
     useEffect(() => {
         const requestId = ++thumbnailRequestRef.current;
 
-        if (!selectedPartItem || !selectedPartItem.partSet) {
+        if (!selectedPartItem?.partSet) {
             setSlotThumbnail(null);
 
             return;
@@ -104,7 +104,7 @@ export const AvatarEditorPetView: FC<{
         setSlotThumbnail(null);
     }, [selectEditorPart]);
 
-    if (!petCategory || !petCategory.partItems || !petCategory.partItems.length) {
+    if (!petCategory?.partItems?.length) {
         return (
             <div className={isHandheld ? 'octane-handheld-looks__note' : 'octane-avatar-editor-empty-state'}>
                 {localizeWithFallback('octane.avatar_editor.no_companion_pets_available', 'No companion pets available.')}

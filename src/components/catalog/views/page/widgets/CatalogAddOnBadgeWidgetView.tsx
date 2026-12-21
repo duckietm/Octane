@@ -8,7 +8,7 @@ export const CatalogAddOnBadgeWidgetView: FC<CatalogAddOnBadgeWidgetViewProps> =
     const { ...rest } = props;
     const { currentOffer = null } = useCatalogData();
 
-    if (!currentOffer || !currentOffer.badgeCode || !currentOffer.badgeCode.length) return null;
+    if (!currentOffer?.badgeCode?.length) return null;
 
     return <LayoutBadgeImageView badgeCode={currentOffer.badgeCode} {...rest} />;
 };

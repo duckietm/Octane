@@ -73,7 +73,7 @@ export const LayoutAvatarImageView: FC<LayoutAvatarImageViewProps> = (props) => 
     const getStyle = useMemo(() => {
         let newStyle: CSSProperties = {};
 
-        if (!fit && !nativeCroppedHead && !airMeMenu && avatarUrl && avatarUrl.length) newStyle.backgroundImage = `url('${avatarUrl}')`;
+        if (!fit && !nativeCroppedHead && !airMeMenu && avatarUrl?.length) newStyle.backgroundImage = `url('${avatarUrl}')`;
 
         if (headOnly && !fit && !nativeCroppedHead && !airMeMenu) {
             newStyle.backgroundSize = compactHead ? `${compactHeadSize}px ${compactHeadSize}px` : '130px auto';

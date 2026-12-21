@@ -232,7 +232,7 @@ const useFurnitureCraftingWidgetState = () => {
     });
 
     useEffect(() => {
-        if (!ingredientNames || !ingredientNames.length) return;
+        if (!ingredientNames?.length) return;
 
         setIngredients((prevValue) => {
             const newValue: ICraftingIngredient[] = [];

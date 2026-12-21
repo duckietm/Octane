@@ -399,18 +399,18 @@ export const SeasonalCalendarView: FC = () => {
                 showHint
                 onAccept={(quest) => {
                     // QuestDetails opened from the calendar: accept, close the calendar, go to a quest room.
-                    acceptQuest && acceptQuest(quest.id);
+                    acceptQuest?.(quest.id);
                     setDetailsQuest(null);
-                    close && close();
+                    close?.();
                     if (hasRoomLink && goToQuestRoom) goToQuestRoom();
                 }}
                 onReject={(quest) => {
-                    rejectQuest && rejectQuest(quest.id);
+                    rejectQuest?.(quest.id);
                     setDetailsQuest(null);
                 }}
             />
             {hasRoomLink && detailsQuest.waitPeriodSeconds < 1 && (
-                <BaseButton className="octane-quest-link" onClick={() => goToQuestRoom && goToQuestRoom()}>
+                <BaseButton className="octane-quest-link" onClick={() => goToQuestRoom?.()}>
                     {localizeWithFallback('quests.gotocampaignroom', 'Go to the campaign room')}
                 </BaseButton>
             )}
@@ -431,7 +431,7 @@ export const SeasonalCalendarView: FC = () => {
                 promo={<SeasonalCatalogPromoView handheld currency={currency} />}
                 teaser={<SeasonalRareTeaserView handheld highestDay={highestDay} imageHost={imageHost} />}
                 title={title}
-                onClose={() => close && close()}
+                onClose={() => close?.()}
                 onCloseDetails={() => setDetailsQuest(null)}
                 onOpenDay={setDetailsQuest}
             />
@@ -442,7 +442,7 @@ export const SeasonalCalendarView: FC = () => {
             <>
                 {isVisible && (
                     <OctaneCard className="octane-seasonal-calendar" uniqueKey="seasonal-calendar" windowPosition={DraggableWindowPosition.CENTER}>
-                        <OctaneCard.Header headerText={title} onCloseClick={() => close && close()} />
+                        <OctaneCard.Header headerText={title} onCloseClick={() => close?.()} />
                         <OctaneCard.Content className="octane-seasonal-calendar-content">
                             <div className="octane-seasonal-strip-window">
                                 <div className="octane-seasonal-strip" style={{ transform: `translateX(-${currentOffset * SEASONAL_ENTITY_SPACING}px)` }}>

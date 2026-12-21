@@ -60,7 +60,7 @@ export const HotelViewConcurrentUsersWidget: FC<{ fallback: ReactNode; badgeCode
                     </div>
                 )}
                 {view.showRedeemButton && (
-                    <BaseButton type="button" className="hotelview-widget-button" disabled={claiming} onClick={() => claimReward && claimReward()}>
+                    <BaseButton type="button" className="hotelview-widget-button" disabled={claiming} onClick={() => claimReward?.()}>
                         {localizeWithFallback('landing.view.concurrentusers.redeem', 'Claim reward')}
                     </BaseButton>
                 )}

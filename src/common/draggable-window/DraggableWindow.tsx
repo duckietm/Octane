@@ -511,7 +511,7 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
         if (!uniqueKey || hasInitialPosition || handheldActive) return;
 
         const localStorage = GetLocalStorage<WindowSaveOptions>(`nitro.windows.${uniqueKey}`);
-        if (!localStorage || !localStorage.offset) return;
+        if (!localStorage?.offset) return;
 
         const clampedPos = clampPosition(localStorage.offset.x, localStorage.offset.y);
         offsetRef.current = { x: clampedPos.x, y: clampedPos.y };

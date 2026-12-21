@@ -48,7 +48,7 @@ export const CatalogBadgeSelectorWidgetView: FC<CatalogBadgeSelectorWidgetViewPr
             const newValue = { ...prevValue };
 
             newValue.extraParamRequired = true;
-            newValue.extraData = (previewStuffData && previewStuffData.getValue(1)) || null;
+            newValue.extraData = previewStuffData?.getValue(1) || null;
             newValue.previewStuffData = previewStuffData;
 
             return newValue;

@@ -173,14 +173,14 @@ const awaitUserDetail = (matches: (user: HousekeepingUserDetailData) => boolean)
         accept: (event) => {
             const parser = event.getParser();
 
-            if (!parser || !parser.found || !parser.user) return true;
+            if (!parser?.found || !parser.user) return true;
 
             return matches(parser.user);
         },
         select: (event) => {
             const parser = event.getParser();
 
-            if (!parser || !parser.found || !parser.user) return null;
+            if (!parser?.found || !parser.user) return null;
 
             return mapUserDetail(parser.user);
         }
@@ -288,14 +288,14 @@ const findRoomByIdViaPacket = (roomId: number): Promise<IHousekeepingRoom | null
         accept: (event) => {
             const parser = event.getParser();
 
-            if (!parser || !parser.found || !parser.room) return true;
+            if (!parser?.found || !parser.room) return true;
 
             return parser.room.id === roomId;
         },
         select: (event) => {
             const parser = event.getParser();
 
-            if (!parser || !parser.found || !parser.room) return null;
+            if (!parser?.found || !parser.room) return null;
 
             // Category ids start at 1, so zero means the server sent no settings tail.
             const settings: IHousekeepingRoomSettings | null =

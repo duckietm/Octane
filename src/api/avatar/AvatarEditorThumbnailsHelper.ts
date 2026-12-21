@@ -124,7 +124,7 @@ export class AvatarEditorThumbnailsHelper {
         /** 'box': centred in the grid's square cell; 'drawing': cropped to the drawing, for slots that scale it to fit. */
         framing: 'box' | 'drawing' = 'box'
     ): Promise<string> {
-        if (!setType || !setType.length || !part || !part.partSet || !part.partSet.parts || !part.partSet.parts.length) return null;
+        if (!setType?.length || !part?.partSet?.parts?.length) return null;
 
         const thumbnailKey = this.getThumbnailKey(setType, part, useColors ? partColors : null, isDisabled, framing);
         const cached = this.THUMBNAIL_CACHE.get(thumbnailKey);
@@ -186,7 +186,7 @@ export class AvatarEditorThumbnailsHelper {
 
                 sprite.position.set(dest.x, dest.y);
 
-                if (useColors && figurePart.colorLayerIndex > 0 && partColors && partColors.length) {
+                if (useColors && figurePart.colorLayerIndex > 0 && partColors?.length) {
                     const color = partColors[figurePart.colorLayerIndex - 1];
 
                     if (color) sprite.tint = color.rgb;
@@ -265,7 +265,7 @@ export class AvatarEditorThumbnailsHelper {
     }
 
     public static async buildForFace(figureString: string, isDisabled: boolean = false): Promise<string> {
-        if (!figureString || !figureString.length) return null;
+        if (!figureString?.length) return null;
 
         const thumbnailKey = `face:${figureString}${isDisabled ? '-d' : ''}`;
         const cached = this.THUMBNAIL_CACHE.get(thumbnailKey);

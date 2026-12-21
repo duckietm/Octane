@@ -100,20 +100,19 @@ export const FurnitureYoutubeDisplayView: FC = () => {
                             </span>
                             <div className="mb-1">{LocalizeText('widget.furni.video_viewer.playlists')}</div>
                             <AutoGrid className="mb-1" columnCount={1} columnMinHeight={100} columnMinWidth={80} overflow="auto">
-                                {playlists &&
-                                    playlists.map((entry, index) => {
-                                        return (
-                                            <LayoutGridItem
-                                                component={BaseButton}
-                                                type="button"
-                                                key={index}
-                                                itemActive={entry.video === selectedVideo}
-                                                onClick={(event) => selectVideo(entry.video)}
-                                            >
-                                                <b>{entry.title}</b>
-                                            </LayoutGridItem>
-                                        );
-                                    })}
+                                {playlists?.map((entry, index) => {
+                                    return (
+                                        <LayoutGridItem
+                                            component={BaseButton}
+                                            type="button"
+                                            key={index}
+                                            itemActive={entry.video === selectedVideo}
+                                            onClick={(event) => selectVideo(entry.video)}
+                                        >
+                                            <b>{entry.title}</b>
+                                        </LayoutGridItem>
+                                    );
+                                })}
                             </AutoGrid>
                         </div>
                     </div>

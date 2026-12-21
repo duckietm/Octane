@@ -20,7 +20,7 @@ interface NavigatorLiftedRoomsViewProps {
  * A click goes to the room.
  */
 export const NavigatorLiftedRoomsView: FC<NavigatorLiftedRoomsViewProps> = ({ rooms }) => {
-    if (!rooms || !rooms.length) return null;
+    if (!rooms?.length) return null;
 
     const imageLibraryUrl = GetConfigurationValue<string>('image.library.url', '');
     const label = localizeWithFallback('navigator.lifted.title', 'Featured rooms');

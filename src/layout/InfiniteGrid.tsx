@@ -301,7 +301,7 @@ const InfiniteGridItem = ({
     const disposed = useRef<boolean>(false);
 
     useEffect(() => {
-        if (!itemImage || !itemImage.length) {
+        if (!itemImage?.length) {
             setBackgroundImageUrl(null);
 
             return;
@@ -332,7 +332,7 @@ const InfiniteGridItem = ({
             pressed={itemActive}
             className={classNames(
                 'flex flex-col items-center justify-center cursor-pointer overflow-hidden relative bg-center bg-no-repeat w-full rounded-md border-2',
-                itemImage && (!backgroundImageUrl || !backgroundImageUrl.length) && 'octane-icon icon-loading',
+                itemImage && !backgroundImageUrl?.length && 'octane-icon icon-loading',
                 itemActive
                     ? itemColor
                         ? 'border-card-grid-item-active'
@@ -346,8 +346,7 @@ const InfiniteGridItem = ({
                 className
             )}
             style={styleNames(
-                backgroundImageUrl &&
-                    backgroundImageUrl.length &&
+                backgroundImageUrl?.length &&
                     !(itemUniqueSoldout || itemUniqueNumber > 0) && {
                         backgroundImage: `url(${backgroundImageUrl})`
                     },

@@ -71,7 +71,7 @@ export class AvatarInfoUtilities {
             }
         }
 
-        if (!name || !name.length) return null;
+        if (!name?.length) return null;
 
         return new AvatarInfoName(objectId, category, id, name, userType);
     }

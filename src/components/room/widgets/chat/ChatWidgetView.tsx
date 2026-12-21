@@ -135,7 +135,7 @@ export const ChatWidgetView: FC = () => {
 
     useEffect(() => {
         const resize = (event: UIEvent = null) => {
-            if (!elementRef || !elementRef.current) return;
+            if (!elementRef?.current) return;
 
             const currentHeight = elementRef.current.offsetHeight;
             const configuredHeightPercentage = GetConfigurationValue<number>('chat.viewer.height.percentage', 0.25);

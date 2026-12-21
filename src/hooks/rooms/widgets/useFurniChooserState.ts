@@ -31,7 +31,7 @@ export const buildWallItem = (roomObject: IRoomObject): RoomObjectItem | null =>
         const typeId = roomObject.model.getValue<number>(RoomObjectVariable.FURNITURE_TYPE_ID);
         const furniData = sessionDataManager.getWallItemData(typeId);
 
-        if (furniData && furniData.name.length) name = furniData.name;
+        if (furniData?.name.length) name = furniData.name;
     }
 
     const ownerId = roomObject.model.getValue<number>(RoomObjectVariable.FURNITURE_OWNER_ID) || 0;
@@ -49,7 +49,7 @@ export const buildFloorItem = (roomObject: IRoomObject): RoomObjectItem | null =
     const typeId = roomObject.model.getValue<number>(RoomObjectVariable.FURNITURE_TYPE_ID);
     const furniData = sessionDataManager.getFloorItemData(typeId);
 
-    if (furniData && furniData.name.length) name = furniData.name;
+    if (furniData?.name.length) name = furniData.name;
 
     const ownerId = roomObject.model.getValue<number>(RoomObjectVariable.FURNITURE_OWNER_ID) || 0;
     const ownerName = chooserOwnerName(roomObject, ownerId);

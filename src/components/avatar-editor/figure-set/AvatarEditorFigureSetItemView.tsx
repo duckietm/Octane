@@ -61,7 +61,7 @@ export const AvatarEditorFigureSetItemView: FC<{
     useEffect(() => {
         const requestId = ++requestIdRef.current;
 
-        if (!setType || !setType.length || !partItem || partItem.isClear) {
+        if (!setType?.length || !partItem || partItem.isClear) {
             setLoadingState({ partKey, isLoading: false });
 
             return;
@@ -88,7 +88,7 @@ export const AvatarEditorFigureSetItemView: FC<{
 
             if (disposed || requestIdRef.current !== requestId) return;
 
-            if (url && url.length) {
+            if (url?.length) {
                 setThumbnail({ partKey, url });
             }
 
@@ -105,7 +105,7 @@ export const AvatarEditorFigureSetItemView: FC<{
 
     if (!partItem) return null;
 
-    const showLoading = !partItem.isClear && isLoading && (!assetUrl || !assetUrl.length);
+    const showLoading = !partItem.isClear && isLoading && !assetUrl?.length;
 
     return (
         <InfiniteGrid.Item

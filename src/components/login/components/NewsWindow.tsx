@@ -88,7 +88,7 @@ export const NewsWindow: FC<NewsWindowProps> = ({ newsUrl }) => {
     }, [items, index, autoTick]);
 
     if (failed) return null;
-    if (!items || !items.length) return null;
+    if (!items?.length) return null;
 
     const current = items[Math.min(index, items.length - 1)];
     const hasMany = items.length > 1;

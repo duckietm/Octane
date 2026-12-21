@@ -39,7 +39,7 @@ export const InventoryBotView: FC<{
         return () => setIsVisible(false);
     }, []);
 
-    if (!botItems || !botItems.length) {
+    if (!botItems?.length) {
         if (!isLoaded) return <InventoryCategoryLoadingView />;
 
         return <InventoryCategoryEmptyView desc={LocalizeText('inventory.empty.bots.desc')} title={LocalizeText('inventory.empty.bots.title')} />;

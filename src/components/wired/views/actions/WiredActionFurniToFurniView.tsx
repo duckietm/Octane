@@ -23,7 +23,7 @@ const TARGET_FURNI_SOURCES: WiredSourceOption[] = sortWiredSourceOptions(
 type SelectionMode = 'move' | 'target';
 
 const parseIds = (data: string): number[] => {
-    if (!data || !data.length) return [];
+    if (!data?.length) return [];
 
     const ids = new Set<number>();
 

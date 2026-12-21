@@ -297,7 +297,7 @@ export const FurnitureDimmerView: FC = () => {
     useOctaneEvent<RoomEngineTriggerWidgetEvent>(RoomEngineTriggerWidgetEvent.REMOVE_DIMMER, () => setIsVisible(false));
 
     useEffect(() => {
-        if (!presets || !presets.length) return;
+        if (!presets?.length) return;
 
         setIsVisible(true);
     }, [presets]);

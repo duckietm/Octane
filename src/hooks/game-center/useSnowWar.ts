@@ -722,7 +722,7 @@ const useSnowWarState = () => {
             friendsOnly: boolean
         ) => {
             const parser = event.getParser();
-            if (!parser || parser.gameTypeId !== 0) return;
+            if (parser?.gameTypeId !== 0) return;
             // The all-time lists (Game2LeaderboardParser) have no week header.
             const week = 'week' in parser ? parser : null;
             setLeaderboard({
@@ -753,7 +753,7 @@ const useSnowWarState = () => {
 
     const applyGroupLeaderboard = useCallback((event: Game2TotalGroupLeaderboardEvent | Game2WeeklyGroupLeaderboardEvent, weekly: boolean) => {
         const parser = event.getParser();
-        if (!parser || parser.gameTypeId !== 0) return;
+        if (parser?.gameTypeId !== 0) return;
         const weeklyParser = weekly ? (parser as Game2WeeklyGroupLeaderboardParser) : null;
         setLeaderboard((current) => ({
             isOpen: true,

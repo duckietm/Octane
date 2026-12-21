@@ -49,27 +49,26 @@ export const SongPlaylistView: FC<SongPlaylistViewProps> = (props) => {
                 </div>
                 <div className="h-full overflow-y-scroll py-2">
                     <div className="flex flex-col gap-2">
-                        {playlist &&
-                            playlist.map((songInfo, index) => {
-                                return (
-                                    <div
-                                        key={index}
-                                        className={
-                                            'octane-playlist__song flex gap-1 items-center text-black cursor-pointer ' +
-                                            (selectedItem === index ? 'border border-muted border-2 rounded' : 'border-2')
-                                        }
-                                        onClick={() => setSelectedItem((prev) => (prev === index ? -1 : index))}
-                                    >
-                                        <BaseButton
-                                            type="button"
-                                            className={`disk-2 ${selectedItem === index ? 'selected-song' : ''}`}
-                                            style={{ backgroundColor: selectedItem === index ? '' : GetDiskColor(songInfo.songData) }}
-                                            onClick={() => action(index)}
-                                        />
-                                        {songInfo.name}
-                                    </div>
-                                );
-                            })}
+                        {playlist?.map((songInfo, index) => {
+                            return (
+                                <div
+                                    key={index}
+                                    className={
+                                        'octane-playlist__song flex gap-1 items-center text-black cursor-pointer ' +
+                                        (selectedItem === index ? 'border border-muted border-2 rounded' : 'border-2')
+                                    }
+                                    onClick={() => setSelectedItem((prev) => (prev === index ? -1 : index))}
+                                >
+                                    <BaseButton
+                                        type="button"
+                                        className={`disk-2 ${selectedItem === index ? 'selected-song' : ''}`}
+                                        style={{ backgroundColor: selectedItem === index ? '' : GetDiskColor(songInfo.songData) }}
+                                        onClick={() => action(index)}
+                                    />
+                                    {songInfo.name}
+                                </div>
+                            );
+                        })}
                     </div>
                 </div>
                 {(!playlist || playlist.length === 0) && (

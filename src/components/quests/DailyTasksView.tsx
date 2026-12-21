@@ -146,7 +146,7 @@ export const DailyTasksView: FC = () => {
     useEffect(() => {
         if (!isVisible) return;
 
-        requestTasks && requestTasks();
+        requestTasks?.();
 
         const interval = window.setInterval(() => setTick((prevValue) => prevValue + 1), 1000);
 
@@ -182,7 +182,7 @@ export const DailyTasksView: FC = () => {
 
     if (!isVisible) return null;
 
-    const onClaim = (task: DailyTaskData) => claimTask && claimTask(task.taskId);
+    const onClaim = (task: DailyTaskData) => claimTask?.(task.taskId);
 
     // Phone layout: one sheet in the phone's own look; the unclaimed rewards window is its second tab.
     if (isHandheld) {
