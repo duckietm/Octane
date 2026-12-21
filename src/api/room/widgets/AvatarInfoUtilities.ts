@@ -41,7 +41,7 @@ export class AvatarInfoUtilities {
                 if (!roomObject) break;
 
                 if (roomObject.type.indexOf('poster') === 0) {
-                    name = LocalizeText(`\${poster_${parseInt(roomObject.type.replace('poster', ''))}_name}`);
+                    name = LocalizeText(`\${poster_${parseInt(roomObject.type.replace('poster', ''), 10)}_name}`);
                 } else {
                     let furniData: IFurnitureData = null;
                     const className = roomObject.type;
@@ -103,7 +103,7 @@ export class AvatarInfoUtilities {
         const objectType = roomObject.type;
 
         if (objectType.indexOf('poster') === 0) {
-            const posterId = parseInt(objectType.replace('poster', ''));
+            const posterId = parseInt(objectType.replace('poster', ''), 10);
 
             furniInfo.name = LocalizeText(`\${poster_${posterId}_name}`);
             furniInfo.description = LocalizeText(`\${poster_${posterId}_desc}`);

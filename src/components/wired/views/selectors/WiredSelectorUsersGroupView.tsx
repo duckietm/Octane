@@ -61,7 +61,7 @@ export const WiredSelectorUsersGroupView: FC = () => {
                             aria-label={LocalizeText('wiredfurni.tooltip.group')}
                             className="form-select form-select-sm"
                             value={selectedGroupId}
-                            onChange={(event) => setSelectedGroupId(parseInt(event.target.value))}
+                            onChange={(event) => setSelectedGroupId(parseInt(event.target.value, 10))}
                         >
                             {!selectedGroupOptions.length && <option value={0}>-</option>}
                             {selectedGroupOptions.map((group) => (

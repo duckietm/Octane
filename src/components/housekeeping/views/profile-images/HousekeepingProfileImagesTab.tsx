@@ -130,8 +130,8 @@ export const HousekeepingProfileImagesTab: FC = () => {
                 <div className="grid grid-cols-2 gap-2">
                     {!error &&
                         rows.map((row) => {
-                            const pictureId = parseInt(cell(row, 'id')) || 0;
-                            const userId = parseInt(cell(row, 'user_id')) || 0;
+                            const pictureId = parseInt(cell(row, 'id'), 10) || 0;
+                            const userId = parseInt(cell(row, 'user_id'), 10) || 0;
                             const username = cell(row, 'username') || `#${userId}`;
                             const kind = cell(row, 'kind');
 

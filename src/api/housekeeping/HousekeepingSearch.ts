@@ -22,7 +22,7 @@ export const parseHousekeepingSearch = (raw: string): HousekeepingSearchQuery =>
     const room = ROOM_PREFIX.exec(text);
 
     if (room) {
-        const id = parseInt(room[1]);
+        const id = parseInt(room[1], 10);
 
         return id > 0 ? { kind: 'room-id', id } : { kind: 'too-short' };
     }
@@ -30,7 +30,7 @@ export const parseHousekeepingSearch = (raw: string): HousekeepingSearchQuery =>
     const user = USER_ID.exec(text);
 
     if (user) {
-        const id = parseInt(user[1]);
+        const id = parseInt(user[1], 10);
 
         return id > 0 ? { kind: 'user-id', id } : { kind: 'too-short' };
     }

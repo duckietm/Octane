@@ -452,7 +452,7 @@ export const CatalogAdminPageEditView: FC = () => {
                                             className={inputClass}
                                             min={1}
                                             value={minRank}
-                                            onChange={(e) => setMinRank(parseInt(e.target.value) || 1)}
+                                            onChange={(e) => setMinRank(parseInt(e.target.value, 10) || 1)}
                                         />
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
@@ -463,7 +463,7 @@ export const CatalogAdminPageEditView: FC = () => {
                                             className={inputClass}
                                             min={0}
                                             value={iconImage}
-                                            onChange={(e) => setIconImage(parseInt(e.target.value) || 0)}
+                                            onChange={(e) => setIconImage(parseInt(e.target.value, 10) || 0)}
                                         />
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
@@ -474,7 +474,7 @@ export const CatalogAdminPageEditView: FC = () => {
                                             className={inputClass}
                                             min={0}
                                             value={iconColor}
-                                            onChange={(e) => setIconColor(parseInt(e.target.value) || 0)}
+                                            onChange={(e) => setIconColor(parseInt(e.target.value, 10) || 0)}
                                         />
                                     </div>
                                 </div>
@@ -509,7 +509,7 @@ export const CatalogAdminPageEditView: FC = () => {
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
                                         <label className="octane-catalog-admin-label is-field">{LocalizeText('catalog.admin.order')}</label>
-                                        <NumberInput className={inputClass} value={orderNum} onChange={(e) => setOrderNum(parseInt(e.target.value) || 0)} />
+                                        <NumberInput className={inputClass} value={orderNum} onChange={(e) => setOrderNum(parseInt(e.target.value, 10) || 0)} />
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
                                         <label className="octane-catalog-admin-label is-field">
@@ -519,7 +519,7 @@ export const CatalogAdminPageEditView: FC = () => {
                                             className={inputClass}
                                             disabled={isRoot}
                                             value={parentId}
-                                            onChange={(e) => setParentId(parseInt(e.target.value) || -1)}
+                                            onChange={(e) => setParentId(parseInt(e.target.value, 10) || -1)}
                                         />
                                     </div>
                                     <div className="octane-catalog-admin-form-field is-span-2">
@@ -549,7 +549,12 @@ export const CatalogAdminPageEditView: FC = () => {
                                         <label className="octane-catalog-admin-label is-field">
                                             {localizeWithFallback('catalog.admin.page.room.id', 'Room ID')}
                                         </label>
-                                        <NumberInput className={inputClass} min={0} value={roomId} onChange={(e) => setRoomId(parseInt(e.target.value) || 0)} />
+                                        <NumberInput
+                                            className={inputClass}
+                                            min={0}
+                                            value={roomId}
+                                            onChange={(e) => setRoomId(parseInt(e.target.value, 10) || 0)}
+                                        />
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
                                         <label className="octane-catalog-admin-label is-field">

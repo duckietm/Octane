@@ -172,7 +172,7 @@ export const FriendsMessengerView: FC = () => {
                         return;
                     }
 
-                    const participantId = parseInt(parts[1]);
+                    const participantId = parseInt(parts[1], 10);
                     const friend = getFriend(participantId);
                     if (!friend) return;
 

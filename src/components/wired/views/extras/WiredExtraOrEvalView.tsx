@@ -81,7 +81,7 @@ export const WiredExtraOrEvalView: FC = () => {
             return;
         }
 
-        updateCompareValue(parseInt(value));
+        updateCompareValue(parseInt(value, 10));
     };
 
     const save = () => {

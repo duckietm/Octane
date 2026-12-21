@@ -48,8 +48,8 @@ export const FurniRentConfirmView: FC = () => {
         const linkTracker: ILinkEventTracker = {
             linkReceived: (url: string) => {
                 const [, mode, objectIdText, categoryText] = url.split('/');
-                const objectId = parseInt(objectIdText);
-                const category = parseInt(categoryText);
+                const objectId = parseInt(objectIdText, 10);
+                const category = parseInt(categoryText, 10);
 
                 if ((mode !== 'extend' && mode !== 'buyout') || !(objectId > 0) || !roomSession) return;
 

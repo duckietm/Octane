@@ -122,7 +122,7 @@ export const HousekeepingView: FC = () => {
                         // housekeeping/user/<id>[/<name>/<figure>] — the optional,
                         // URI-encoded name and figure paint the card at once while
                         // the find-by-id packet fills in the rest.
-                        const userId = parseInt(parts[2] ?? '');
+                        const userId = parseInt(parts[2] ?? '', 10);
 
                         if (!Number.isFinite(userId) || userId <= 0 || !isHousekeepingTabOpen(HousekeepingTabId.USERS, holds)) return;
 
@@ -136,7 +136,7 @@ export const HousekeepingView: FC = () => {
                     }
                     case 'room': {
                         // housekeeping/room/<id> — opens the room page on that room.
-                        const roomId = parseInt(parts[2] ?? '');
+                        const roomId = parseInt(parts[2] ?? '', 10);
 
                         if (!Number.isFinite(roomId) || roomId <= 0 || !isHousekeepingTabOpen(HousekeepingTabId.ROOMS, holds)) return;
 

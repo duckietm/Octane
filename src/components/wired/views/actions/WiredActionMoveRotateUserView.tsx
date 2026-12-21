@@ -95,7 +95,7 @@ export const WiredActionMoveRotateUserView: FC = () => {
                             min={MIN_TILE_COUNT}
                             type="number"
                             value={tileCount}
-                            onChange={(event) => setTileCount(clampTileCount(parseInt(event.target.value)))}
+                            onChange={(event) => setTileCount(clampTileCount(parseInt(event.target.value, 10)))}
                         />
                     </div>
                 )}

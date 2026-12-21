@@ -121,11 +121,11 @@ export const HousekeepingBansTab: FC = () => {
 
                 {!error &&
                     list?.rows.map((row, index) => {
-                        const userId = parseInt(cell(row, 'id')) || 0;
-                        const banId = parseInt(cell(row, 'ban_id')) || 0;
+                        const userId = parseInt(cell(row, 'id'), 10) || 0;
+                        const banId = parseInt(cell(row, 'ban_id'), 10) || 0;
                         const username = cell(row, 'user');
                         const type = cell(row, 'type');
-                        const permanent = isPermanentHousekeepingBan(parseInt(cell(row, 'expires')) || 0);
+                        const permanent = isPermanentHousekeepingBan(parseInt(cell(row, 'expires'), 10) || 0);
                         const shownName = username || `#${userId}`;
 
                         return (

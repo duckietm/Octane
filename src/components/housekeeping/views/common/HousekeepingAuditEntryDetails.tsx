@@ -17,7 +17,7 @@ export const HousekeepingAuditEntryDetails: FC<{ entry: IHousekeepingActionLogEn
     const { lookupUserById, lookupRoomById, setActiveTab } = useHousekeepingStore('lookupUserById', 'lookupRoomById', 'setActiveTab');
     const fields = parseAuditDetail(entry.detail);
     const roomField = fields.find((field) => field.key === 'roomId');
-    const roomId = entry.targetType === 'room' && entry.targetId ? entry.targetId : roomField ? parseInt(roomField.value) || 0 : 0;
+    const roomId = entry.targetType === 'room' && entry.targetId ? entry.targetId : roomField ? parseInt(roomField.value, 10) || 0 : 0;
     const userId = entry.targetType === 'user' && entry.targetId ? entry.targetId : 0;
 
     const open = () => {

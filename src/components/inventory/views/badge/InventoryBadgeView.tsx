@@ -59,7 +59,7 @@ const ActiveBadgeSlot: FC<{
                     setIsDragOver(false);
                     const droppedBadgeCode = event.dataTransfer.getData('badgeCode');
                     const sourceSlotStr = event.dataTransfer.getData('activeSlot');
-                    const sourceSlot = sourceSlotStr !== '' ? parseInt(sourceSlotStr) : undefined;
+                    const sourceSlot = sourceSlotStr !== '' ? parseInt(sourceSlotStr, 10) : undefined;
                     if (droppedBadgeCode) onDropBadge(droppedBadgeCode, slotIndex, sourceSlot);
                 }}
                 onMouseDown={() => badgeCode && onSelectBadge(badgeCode)}

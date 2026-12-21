@@ -191,7 +191,7 @@ export const useChatInputActions = () => {
                         return null;
                     }
                     case ':habbicon': {
-                        const habbiconId = parseInt(secondPart);
+                        const habbiconId = parseInt(secondPart, 10);
 
                         if (Number.isFinite(habbiconId) && habbiconId > 0) SendMessageComposer(new TriggerHabbiconComposer(habbiconId));
 
@@ -203,7 +203,7 @@ export const useChatInputActions = () => {
 
                         return null;
                     case ':zoom': {
-                        const zoomLevel = parseInt(secondPart);
+                        const zoomLevel = parseInt(secondPart, 10);
 
                         if (roomSession && Number.isFinite(zoomLevel)) GetEventDispatcher().dispatchEvent(new RoomZoomEvent(roomSession.roomId, zoomLevel));
 

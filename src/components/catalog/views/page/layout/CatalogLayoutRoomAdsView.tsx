@@ -125,7 +125,7 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
                         className="form-select form-select-sm"
                         disabled={extended}
                         value={categoryId}
-                        onChange={(event) => setCategoryId(parseInt(event.target.value))}
+                        onChange={(event) => setCategoryId(parseInt(event.target.value, 10))}
                     >
                         {categories?.map((cat, index) => (
                             <option key={index} value={cat.id}>
@@ -164,7 +164,7 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
                         className="form-select form-select-sm"
                         disabled={extended}
                         value={roomId}
-                        onChange={(event) => setRoomId(parseInt(event.target.value))}
+                        onChange={(event) => setRoomId(parseInt(event.target.value, 10))}
                     >
                         <option disabled value={-1}>
                             {LocalizeText('roomad.catalog_roomname')}

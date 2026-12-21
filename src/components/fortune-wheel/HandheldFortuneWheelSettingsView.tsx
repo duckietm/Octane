@@ -98,7 +98,7 @@ export const HandheldFortuneWheelSettingsView: FC<HandheldFortuneWheelSettingsVi
                                     disabled={row.category === 'nothing'}
                                     steppers={false}
                                     value={row.num}
-                                    onChange={(event) => onUpdate(row.id, { num: parseInt(event.target.value) || 0 })}
+                                    onChange={(event) => onUpdate(row.id, { num: parseInt(event.target.value, 10) || 0 })}
                                 />
                             </div>
                             <div className="octane-handheld-wheel-settings__field">
@@ -108,7 +108,7 @@ export const HandheldFortuneWheelSettingsView: FC<HandheldFortuneWheelSettingsVi
                                     className="octane-handheld-wheel-settings__input"
                                     steppers={false}
                                     value={row.weight}
-                                    onChange={(event) => onUpdate(row.id, { weight: parseInt(event.target.value) || 0 })}
+                                    onChange={(event) => onUpdate(row.id, { weight: parseInt(event.target.value, 10) || 0 })}
                                 />
                             </div>
                             <div className="octane-handheld-wheel-settings__field is-wide">

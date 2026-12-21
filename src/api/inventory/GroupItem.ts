@@ -190,7 +190,7 @@ export class GroupItem {
             while (index < this._items.length) {
                 const item = this.getItemByIndex(index);
 
-                count = count + parseInt(item.stuffData.getLegacyString());
+                count = count + parseInt(item.stuffData.getLegacyString(), 10);
 
                 index++;
             }

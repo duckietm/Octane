@@ -21,13 +21,13 @@ const useFigureDataState = () => {
                 if (!parts.length) continue;
 
                 const setType = parts[0];
-                const partId = parseInt(parts[1]);
+                const partId = parseInt(parts[1], 10);
                 const colorIds: number[] = [];
 
                 let offset = 2;
 
                 while (offset < parts.length) {
-                    colorIds.push(parseInt(parts[offset]));
+                    colorIds.push(parseInt(parts[offset], 10));
 
                     offset++;
                 }

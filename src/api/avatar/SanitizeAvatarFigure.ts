@@ -36,7 +36,7 @@ export const sanitizeAvatarFigure = (figure: string, structure: IStructureData, 
 
         if (!setType) continue;
 
-        let partSet = setType.getPartSet(parseInt(idText));
+        let partSet = setType.getPartSet(parseInt(idText, 10));
 
         if (!isWearable(partSet, options)) {
             if (options.mandatorySetTypes.indexOf(type) === -1) continue;
@@ -49,7 +49,7 @@ export const sanitizeAvatarFigure = (figure: string, structure: IStructureData, 
         const palette = structure.getPalette(setType.paletteID);
         const firstColor = palette?.colors.getValues().find((color) => color.isSelectable && color.clubLevel <= options.clubLevel);
         const colors = colorTexts.map((text) => {
-            const color = palette?.getColor(parseInt(text));
+            const color = palette?.getColor(parseInt(text, 10));
 
             return color && color.clubLevel > options.clubLevel && firstColor ? firstColor.id.toString() : text;
         });

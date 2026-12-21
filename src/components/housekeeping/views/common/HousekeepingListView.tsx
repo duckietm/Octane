@@ -80,8 +80,8 @@ export const HousekeepingListView: FC<{ lists: HousekeepingListChoice[]; targetI
     const roomColumn = shown ? shown.columns.indexOf(ROOM_ID_COLUMN) : -1;
 
     const openRow = (row: string[]) => {
-        const userId = userColumn >= 0 ? parseInt(row[userColumn]) : 0;
-        const roomId = roomColumn >= 0 ? parseInt(row[roomColumn]) : 0;
+        const userId = userColumn >= 0 ? parseInt(row[userColumn], 10) : 0;
+        const roomId = roomColumn >= 0 ? parseInt(row[roomColumn], 10) : 0;
 
         if (userId > 0) {
             setActiveTab(HousekeepingTabId.USERS);

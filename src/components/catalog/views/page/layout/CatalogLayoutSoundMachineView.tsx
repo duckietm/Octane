@@ -69,7 +69,7 @@ export const CatalogLayoutSoundMachineView: FC<CatalogLayoutProps> = (props) => 
         if (!product) return;
 
         if (product.extraParam.length > 0) {
-            const id = parseInt(product.extraParam);
+            const id = parseInt(product.extraParam, 10);
 
             if (id > 0) {
                 setSongId(id);
