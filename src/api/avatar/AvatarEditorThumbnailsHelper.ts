@@ -88,7 +88,7 @@ export class AvatarEditorThumbnailsHelper {
 
         if (!entry) return null;
 
-        this.THUMBNAIL_CACHE.set(key, entry);
+        AvatarEditorThumbnailsHelper.THUMBNAIL_CACHE.set(key, entry);
 
         return entry.url;
     }
@@ -112,7 +112,7 @@ export class AvatarEditorThumbnailsHelper {
     }
 
     public static clearCache(): void {
-        this.THUMBNAIL_CACHE.clear();
+        AvatarEditorThumbnailsHelper.THUMBNAIL_CACHE.clear();
     }
 
     public static async build(
@@ -126,19 +126,19 @@ export class AvatarEditorThumbnailsHelper {
     ): Promise<string> {
         if (!setType?.length || !part?.partSet?.parts?.length) return null;
 
-        const thumbnailKey = this.getThumbnailKey(setType, part, useColors ? partColors : null, isDisabled, framing);
-        const cached = this.THUMBNAIL_CACHE.get(thumbnailKey);
+        const thumbnailKey = AvatarEditorThumbnailsHelper.getThumbnailKey(setType, part, useColors ? partColors : null, isDisabled, framing);
+        const cached = AvatarEditorThumbnailsHelper.THUMBNAIL_CACHE.get(thumbnailKey);
 
         if (cached) return cached;
 
-        const pending = this.PENDING_THUMBNAILS.get(thumbnailKey);
+        const pending = AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.get(thumbnailKey);
 
         if (pending) return pending;
 
         const buildContainer = (part: IAvatarEditorCategoryPartItem, useColors: boolean, partColors: IPartColor[], isDisabled: boolean = false) => {
             const container = new OctaneContainer();
             const sourceParts = part.partSet.parts;
-            const parts = sourceParts.concat().sort(this.sortByDrawOrder);
+            const parts = sourceParts.concat().sort(AvatarEditorThumbnailsHelper.sortByDrawOrder);
             let renderedCount = 0;
             let directionIndex = -1;
 
@@ -256,9 +256,10 @@ export class AvatarEditorThumbnailsHelper {
             }
         });
 
-        this.PENDING_THUMBNAILS.set(thumbnailKey, promise);
+        AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.set(thumbnailKey, promise);
         void promise.finally(() => {
-            if (this.PENDING_THUMBNAILS.get(thumbnailKey) === promise) this.PENDING_THUMBNAILS.delete(thumbnailKey);
+            if (AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.get(thumbnailKey) === promise)
+                AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.delete(thumbnailKey);
         });
 
         return promise;
@@ -268,11 +269,11 @@ export class AvatarEditorThumbnailsHelper {
         if (!figureString?.length) return null;
 
         const thumbnailKey = `face:${figureString}${isDisabled ? '-d' : ''}`;
-        const cached = this.THUMBNAIL_CACHE.get(thumbnailKey);
+        const cached = AvatarEditorThumbnailsHelper.THUMBNAIL_CACHE.get(thumbnailKey);
 
         if (cached) return cached;
 
-        const pending = this.PENDING_THUMBNAILS.get(thumbnailKey);
+        const pending = AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.get(thumbnailKey);
 
         if (pending) return pending;
 
@@ -328,9 +329,10 @@ export class AvatarEditorThumbnailsHelper {
             resetFigure(figureString);
         });
 
-        this.PENDING_THUMBNAILS.set(thumbnailKey, promise);
+        AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.set(thumbnailKey, promise);
         void promise.finally(() => {
-            if (this.PENDING_THUMBNAILS.get(thumbnailKey) === promise) this.PENDING_THUMBNAILS.delete(thumbnailKey);
+            if (AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.get(thumbnailKey) === promise)
+                AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.delete(thumbnailKey);
         });
 
         return promise;

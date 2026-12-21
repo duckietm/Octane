@@ -4,7 +4,7 @@ export class Randomizer {
     }
 
     public static getRandomElement<T>(elements: T[]): T {
-        return elements[this.getRandomNumber(elements.length)];
+        return elements[Randomizer.getRandomNumber(elements.length)];
     }
 
     public static getRandomElements<T>(elements: T[], count: number): T[] {
@@ -13,7 +13,7 @@ export class Randomizer {
         const taken = new Array(len);
 
         while (count--) {
-            const x = this.getRandomNumber(len);
+            const x = Randomizer.getRandomNumber(len);
             result[count] = elements[x in taken ? taken[x] : x];
             taken[x] = --len in taken ? taken[len] : len;
         }

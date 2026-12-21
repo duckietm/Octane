@@ -10,7 +10,7 @@ export class ProductImageUtility {
                 imageUrl = GetRoomEngine().getFurnitureFloorIconUrl(furniClassId);
                 break;
             case FurnitureType.WALL: {
-                const productCategory = this.getProductCategory(productType, furniClassId);
+                const productCategory = ProductImageUtility.getProductCategory(productType, furniClassId);
 
                 if (productCategory === 1) {
                     imageUrl = GetRoomEngine().getFurnitureWallIconUrl(furniClassId, extraParam);

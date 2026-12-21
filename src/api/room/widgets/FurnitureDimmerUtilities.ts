@@ -20,6 +20,10 @@ export class FurnitureDimmerUtilities {
     }
 
     public static scaleBrightness(value: number): number {
-        return ~~(((value - this.MIN_BRIGHTNESS) * (100 - 0)) / (this.MAX_BRIGHTNESS - this.MIN_BRIGHTNESS) + 0);
+        return ~~(
+            ((value - FurnitureDimmerUtilities.MIN_BRIGHTNESS) * (100 - 0)) /
+                (FurnitureDimmerUtilities.MAX_BRIGHTNESS - FurnitureDimmerUtilities.MIN_BRIGHTNESS) +
+            0
+        );
     }
 }

@@ -5,23 +5,23 @@ export class chooserSelectionVisualizer {
     private static animationFrameId: number | null = null;
 
     private static startAnimation(): void {
-        if (this.animationFrameId !== null) return;
+        if (chooserSelectionVisualizer.animationFrameId !== null) return;
 
         const animate = (time: number) => {
             const elapsed = time / 1000; // Convert to seconds
-            this.activeFilters.forEach((filter) => {
+            chooserSelectionVisualizer.activeFilters.forEach((filter) => {
                 filter.time = elapsed; // Update time uniform
             });
-            this.animationFrameId = requestAnimationFrame(animate);
+            chooserSelectionVisualizer.animationFrameId = requestAnimationFrame(animate);
         };
 
-        this.animationFrameId = requestAnimationFrame(animate);
+        chooserSelectionVisualizer.animationFrameId = requestAnimationFrame(animate);
     }
 
     private static stopAnimation(): void {
-        if (this.animationFrameId !== null) {
-            cancelAnimationFrame(this.animationFrameId);
-            this.animationFrameId = null;
+        if (chooserSelectionVisualizer.animationFrameId !== null) {
+            cancelAnimationFrame(chooserSelectionVisualizer.animationFrameId);
+            chooserSelectionVisualizer.animationFrameId = null;
         }
     }
 
@@ -34,7 +34,7 @@ export class chooserSelectionVisualizer {
 
         const filter = new ChooserSelectionFilter([0.7, 0.88, 0.95], [0.29, 0.35, 0.39]);
         const key = `${id}_${category}`;
-        this.activeFilters.set(key, filter);
+        chooserSelectionVisualizer.activeFilters.set(key, filter);
 
         for (const sprite of visualization.sprites) {
             if (sprite.blendMode === 'add') continue;
@@ -42,7 +42,7 @@ export class chooserSelectionVisualizer {
             sprite.filters = [...existing, filter];
         }
 
-        this.startAnimation();
+        chooserSelectionVisualizer.startAnimation();
     }
 
     public static hide(id: number, category: number = RoomObjectCategory.FLOOR): void {
@@ -53,14 +53,14 @@ export class chooserSelectionVisualizer {
         if (!visualization) return;
 
         const key = `${id}_${category}`;
-        this.activeFilters.delete(key);
+        chooserSelectionVisualizer.activeFilters.delete(key);
 
         for (const sprite of visualization.sprites) {
             sprite.filters = (sprite.filters || []).filter((f) => !(f instanceof ChooserSelectionFilter));
         }
 
-        if (this.activeFilters.size === 0) {
-            this.stopAnimation();
+        if (chooserSelectionVisualizer.activeFilters.size === 0) {
+            chooserSelectionVisualizer.stopAnimation();
         }
     }
 
@@ -81,7 +81,7 @@ export class chooserSelectionVisualizer {
             }
         }
 
-        this.activeFilters.clear();
-        this.stopAnimation();
+        chooserSelectionVisualizer.activeFilters.clear();
+        chooserSelectionVisualizer.stopAnimation();
     }
 }
