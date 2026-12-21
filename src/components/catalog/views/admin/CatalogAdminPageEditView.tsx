@@ -114,7 +114,7 @@ export const validateCatalogAdminPageForm = (data: IPageEditData): string | null
     if ((data.roomId || 0) < 0) return localizeWithFallback('octane.catalog.room_id_cannot_be_negative', 'Room ID cannot be negative.');
 
     const includes = (data.includes || '').replace(/\s+/g, '');
-    if (includes?.split(/[;,]/).some((id) => !/^[1-9]\d*$/.test(id))) {
+    if (includes.length > 0 && includes.split(/[;,]/).some((id) => !/^[1-9]\d*$/.test(id))) {
         return localizeWithFallback('octane.catalog.included_page_ids_must_be_positive', 'Included page IDs must be positive numbers separated by semicolons.');
     }
     return null;
