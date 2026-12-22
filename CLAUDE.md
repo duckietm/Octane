@@ -789,8 +789,11 @@ See `docs/ARCHITECTURE.md` "Recently fixed" for fix shapes.
   and stops the renderer's reconnect (a ticket works once; a retry would count as a failed login). `useLivecam` follows
   the server's `LivecamStatusEvent` (10325) into the room on air; the view shows the room, every name above its avatar
   (`LivecamNameTagsView`), the chat bubbles (the server already scrambled them), a LIVE badge with a countdown and, top
-  right, a clock with the hotel (`hotel.name`) and room (`LivecamClockView`). A room larger than the screen is toured by
-  the engine's cinematic camera (`useLivecamCamera`; the route is worked out in `api/livecam/LivecamTour.ts`).
+  right, a clock with the hotel (`hotel.name`) and room (`LivecamClockView`). The engine's cinematic camera
+  (`useLivecamCamera`; the route is worked out in `api/livecam/LivecamTour.ts`) looks at the middle of a room that fits the
+  screen; a bigger one is split into islands of floor (at most 3 empty tiles between keeps them together, fewer than 4 tiles
+  are left out), each toured along its top, right, bottom and left over views that floor fills to at least
+  `LIVECAM_FILL` (65 %, or of the best view where the floor is too narrow), with quick hops from island to island.
   Nothing in it takes the pointer. Server side: `polaris.hotel.livecam`, table `livecam_rooms`, `hotel.livecam.*`.
 - Renderer-SDK mock for Vitest: `src/octane-renderer.mock.ts`
   (aliased over `@octane/renderer` via `vitest.config.mts`).

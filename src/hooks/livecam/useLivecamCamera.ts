@@ -1,11 +1,12 @@
 import { GetRoomEngine, Vector3d } from '@octane/renderer';
 import { useEffect } from 'react';
-import { LIVECAM_REST_MS, type LivecamTourStop, livecamFloor, livecamTourSpeed, planLivecamTour } from '../../api/livecam/LivecamTour';
+import { LIVECAM_HOP_MS, LIVECAM_REST_MS, type LivecamTourStop, livecamFloor, livecamTourSpeed, planLivecamTour } from '../../api/livecam/LivecamTour';
 
 const CANVAS_ID = 1;
 /** The cinematic camera's "ease in and out". */
 const EASE_IN_OUT = 4;
 const RETRY_MS = 500;
+const SETTLED_CHECK_MS = 5000;
 
 interface Leg extends LivecamTourStop {
     tileX: number;
@@ -27,11 +28,6 @@ const planRound = (roomId: number): Leg[] | null => {
     if (!floor.length) return null;
 
     const scale = Math.abs(canvas.scale);
-    const stops = planLivecamTour(
-        floor.map(({ x, y, z }) => geometry.getScreenPoint(new Vector3d(x, y, z))),
-        canvas.width / scale,
-        canvas.height / scale
-    );
     // The camera is told where to look in tiles: from the picture back to the floor at height 0.
     const origin = geometry.getScreenPoint(new Vector3d(0, 0, 0));
     const alongX = geometry.getScreenPoint(new Vector3d(1, 0, 0));
@@ -40,6 +36,17 @@ const planRound = (roomId: number): Leg[] | null => {
     const area = ax * by - ay * bx;
 
     if (!area) return null;
+
+    const stops = planLivecamTour(
+        floor.map(({ x, y, z }) => {
+            const point = geometry.getScreenPoint(new Vector3d(x, y, z));
+
+            return { x: point.x, y: point.y, tileX: x, tileY: y };
+        }),
+        canvas.width / scale,
+        canvas.height / scale,
+        Math.abs(area)
+    );
 
     return stops.map((stop) => {
         const x = stop.x - origin.x;
@@ -50,9 +57,9 @@ const planRound = (roomId: number): Leg[] | null => {
 };
 
 /**
- * The livecam's camera man: in a room larger than the screen the view glides along its top, right, bottom and left, where
- * there is floor, for as long as the room is on air. It uses the room engine's cinematic camera, so the names and the chat
- * move along. A room that fits stands still.
+ * The livecam's camera man, for as long as the room is on air. A room that fits the screen is shown in its middle. In a
+ * bigger one the view glides along each island of floor, always on views that floor fills well, and hops from island to
+ * island. It uses the room engine's cinematic camera, so the names and the chat move along.
  */
 export const useLivecamCamera = (roomId: number, turnSeconds: number): void => {
     useEffect(() => {
@@ -78,14 +85,16 @@ export const useLivecamCamera = (roomId: number, turnSeconds: number): void => {
             }
 
             if (!round.length) {
-                // It fits: back to the normal view, until the screen changes.
+                // Nothing to plan (no screen): back to the normal view, until the screen changes.
                 if (engine.isCinematicCameraControlled(roomId)) engine.setCinematicCameraControl(roomId, false);
                 return;
             }
 
             const leg = round[next];
             const from = last ?? round[round.length - 1];
-            const duration = Math.max(1000, (Math.hypot(leg.x - from.x, leg.y - from.y) / livecamTourSpeed(round, turnSeconds)) * 1000);
+            // The first move leaves wherever the room opened, and a hop crosses to another island: both quickly.
+            const duration =
+                !last || leg.hop ? LIVECAM_HOP_MS : Math.max(1000, (Math.hypot(leg.x - from.x, leg.y - from.y) / livecamTourSpeed(round, turnSeconds)) * 1000);
 
             if (!engine.isCinematicCameraControlled(roomId) && !engine.setCinematicCameraControl(roomId, true)) {
                 timer = window.setTimeout(step, RETRY_MS);
@@ -95,6 +104,14 @@ export const useLivecamCamera = (roomId: number, turnSeconds: number): void => {
             engine.moveCinematicCamera(roomId, leg.tileX, leg.tileY, 0, duration, EASE_IN_OUT);
             last = leg;
             next++;
+
+            // A room that fits is one stop: looked at again now and then, in case the room was loaded anew meanwhile.
+            if (round.length === 1) {
+                round = null;
+                timer = window.setTimeout(step, SETTLED_CHECK_MS);
+                return;
+            }
+
             timer = window.setTimeout(step, duration + (leg.rest ? LIVECAM_REST_MS : 0));
         };
         const restart = () => {
@@ -103,8 +120,8 @@ export const useLivecamCamera = (roomId: number, turnSeconds: number): void => {
             timer = window.setTimeout(step, RETRY_MS);
         };
 
-        // The room is shown as it opens first.
-        timer = window.setTimeout(step, LIVECAM_REST_MS);
+        // Straight to the first stop: where the room opens may show no floor at all.
+        timer = window.setTimeout(step, RETRY_MS);
         window.addEventListener('resize', restart);
 
         return () => {

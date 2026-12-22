@@ -55,17 +55,37 @@ describe('useLivecamCamera', () => {
         expect(engine.moveCinematicCamera).toHaveBeenCalledTimes(moves);
     });
 
-    it('leaves a small room alone until the screen gets too small for it', () => {
+    it('looks at the middle of a small room and keeps it there, until the screen gets too small for it', () => {
         const engine = setup(10);
 
         renderHook(() => useLivecamCamera(5, 30));
         wait(60000);
-        expect(engine.setCinematicCameraControl).not.toHaveBeenCalled();
+
+        const spots = new Set((engine.moveCinematicCamera.mock.calls as unknown as number[][]).map(([, x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`));
+
+        expect(engine.moveCinematicCamera).toHaveBeenCalled();
+        expect(spots.size).toBe(1);
 
         engine.getRoomInstanceRenderingCanvas.mockReturnValue({ width: 300, height: 300, scale: 1 });
         act(() => window.dispatchEvent(new Event('resize')));
-        wait(1000);
-        expect(engine.moveCinematicCamera).toHaveBeenCalled();
+        wait(20000);
+
+        const toured = new Set((engine.moveCinematicCamera.mock.calls as unknown as number[][]).map(([, x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`));
+
+        expect(toured.size).toBeGreaterThan(2);
+    });
+
+    it('takes the room back after it was loaded anew', () => {
+        const engine = setup(10);
+
+        renderHook(() => useLivecamCamera(5, 30));
+        wait(2000);
+        expect(engine.isCinematicCameraControlled()).toBe(true);
+        // A new floor plan loads the room again, without the camera.
+        engine.setCinematicCameraControl(5, false);
+        engine.setCinematicCameraControl.mockClear();
+        wait(6000);
+        expect(engine.setCinematicCameraControl).toHaveBeenCalledWith(5, true);
     });
 
     it('waits for a room that is still loading', () => {
