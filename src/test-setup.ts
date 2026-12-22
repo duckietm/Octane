@@ -47,7 +47,9 @@ for (const key of ['localStorage', 'sessionStorage'] as const) {
         clear: () => entries.clear(),
         getItem: (name: string) => (entries.has(String(name)) ? (entries.get(String(name)) as string) : null),
         key: (index: number) => Array.from(entries.keys())[index] ?? null,
-        removeItem: (name: string) => entries.delete(String(name)) as unknown as void,
+        removeItem: (name: string) => {
+            entries.delete(String(name));
+        },
         setItem: (name: string, value: string) => {
             entries.set(String(name), String(value));
         }
