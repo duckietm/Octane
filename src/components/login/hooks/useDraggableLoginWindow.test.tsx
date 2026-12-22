@@ -3,9 +3,9 @@ import { type FC, useRef } from 'react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { loginWindowStorageKey, useDraggableLoginWindow } from './useDraggableLoginWindow';
 
-const Harness: FC<{ id: string }> = ({ id }) => {
+const Harness: FC<{ windowId: string }> = ({ windowId }) => {
     const ref = useRef<HTMLDivElement>(null);
-    const { style, dragging, handleProps } = useDraggableLoginWindow(id, ref);
+    const { style, dragging, handleProps } = useDraggableLoginWindow(windowId, ref);
 
     return (
         <div data-testid="window" ref={ref} style={style} className={dragging ? 'is-dragging' : ''}>
@@ -22,7 +22,7 @@ describe('useDraggableLoginWindow', () => {
     afterEach(cleanup);
 
     it('defaults to the styled spot when nothing is stored', () => {
-        render(<Harness id="auth" />);
+        render(<Harness windowId="auth" />);
 
         const win = screen.getByTestId('window');
 
@@ -31,7 +31,7 @@ describe('useDraggableLoginWindow', () => {
     });
 
     it('drags by the handle, stores per window id and restores it', () => {
-        render(<Harness id="auth" />);
+        render(<Harness windowId="auth" />);
 
         const handle = screen.getByTestId('handle');
         const win = screen.getByTestId('window');
@@ -45,13 +45,13 @@ describe('useDraggableLoginWindow', () => {
         expect(JSON.parse(window.localStorage.getItem(loginWindowStorageKey('auth')))).toEqual({ x: 30, y: -30 });
 
         cleanup();
-        render(<Harness id="auth" />);
+        render(<Harness windowId="auth" />);
 
         expect(screen.getByTestId('window').style.getPropertyValue('--login-drag-x')).toBe('30px');
     });
 
     it('does not start a drag from a button inside the handle', () => {
-        render(<Harness id="register" />);
+        render(<Harness windowId="register" />);
 
         const handle = screen.getByTestId('handle');
         const button = screen.getByRole('button', { name: 'Action' });

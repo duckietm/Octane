@@ -511,11 +511,7 @@ export const CatalogAdminOfferEditView: FC = () => {
                                     </div>
                                 </div>
                                 <label className="octane-catalog-admin-form-toggle">
-                                    <Checkbox
-                                        checked={haveOffer === '1'}
-                                        id="haveOffer"
-                                        onCheckedChange={(nextChecked) => setHaveOffer(nextChecked ? '1' : '0')}
-                                    />
+                                    <Checkbox checked={haveOffer === '1'} onCheckedChange={(nextChecked) => setHaveOffer(nextChecked ? '1' : '0')} />
                                     <span>{LocalizeText('catalog.admin.offer.have.offer')}</span>
                                 </label>
                             </section>

@@ -65,25 +65,15 @@ export const WiredTriggerAvatarSaysSomethingView: FC<WiredTriggerAvatarSaysSomet
                     <div className="flex flex-col gap-1">
                         <Text bold>{LocalizeText('wiredfurni.params.chattriggertype')}</Text>
                         <div className="flex items-center gap-1">
-                            <Radio
-                                checked={matchMode === MATCH_CONTAINS}
-                                id="sayMatchContains"
-                                name="sayMatchMode"
-                                onCheckedChange={() => setMatchMode(MATCH_CONTAINS)}
-                            />
+                            <Radio checked={matchMode === MATCH_CONTAINS} name="sayMatchMode" onCheckedChange={() => setMatchMode(MATCH_CONTAINS)} />
                             <Text>{LocalizeText('wiredfurni.params.chatcontains')}</Text>
                         </div>
                         <div className="flex items-center gap-1">
-                            <Radio
-                                checked={matchMode === MATCH_EXACT}
-                                id="sayMatchExact"
-                                name="sayMatchMode"
-                                onCheckedChange={() => setMatchMode(MATCH_EXACT)}
-                            />
+                            <Radio checked={matchMode === MATCH_EXACT} name="sayMatchMode" onCheckedChange={() => setMatchMode(MATCH_EXACT)} />
                             <Text>{LocalizeText('wiredfurni.params.exactmatch')}</Text>
                         </div>
                         <div className="flex items-center gap-1">
-                            <Radio checked={matchMode === MATCH_ALL} id="sayMatchAll" name="sayMatchMode" onCheckedChange={() => setMatchMode(MATCH_ALL)} />
+                            <Radio checked={matchMode === MATCH_ALL} name="sayMatchMode" onCheckedChange={() => setMatchMode(MATCH_ALL)} />
                             <Text>{LocalizeText('wiredfurni.params.allmatch')}</Text>
                         </div>
                     </div>
@@ -91,11 +81,11 @@ export const WiredTriggerAvatarSaysSomethingView: FC<WiredTriggerAvatarSaysSomet
                 <div className="flex flex-col gap-1">
                     <Text bold>{LocalizeText('wiredfurni.params.select_options')}</Text>
                     <div className="flex items-center gap-1">
-                        <Checkbox checked={hideMessage} id="sayHideMessage" onCheckedChange={(nextChecked) => setHideMessage(nextChecked)} />
+                        <Checkbox checked={hideMessage} onCheckedChange={(nextChecked) => setHideMessage(nextChecked)} />
                         <Text>{LocalizeText('wiredfurni.params.chat.hide')}</Text>
                     </div>
                     <div className="flex items-center gap-1">
-                        <Checkbox checked={ownerOnly} id="sayOwnerOnly" onCheckedChange={(nextChecked) => setOwnerOnly(nextChecked)} />
+                        <Checkbox checked={ownerOnly} onCheckedChange={(nextChecked) => setOwnerOnly(nextChecked)} />
                         <Text>{LocalizeText('wiredfurni.params.chat.onlyowner')}</Text>
                     </div>
                 </div>

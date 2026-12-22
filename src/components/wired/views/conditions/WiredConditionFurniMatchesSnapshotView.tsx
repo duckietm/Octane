@@ -45,19 +45,19 @@ export const WiredConditionFurniMatchesSnapshotView: FC = () => {
                 <div className="flex flex-col gap-1">
                     <Text bold>{LocalizeText('wiredfurni.params.conditions')}</Text>
                     <div className="flex items-center gap-1">
-                        <Checkbox checked={!!stateFlag} id="stateFlag" onCheckedChange={(nextChecked) => setStateFlag(nextChecked ? 1 : 0)} />
+                        <Checkbox checked={!!stateFlag} onCheckedChange={(nextChecked) => setStateFlag(nextChecked ? 1 : 0)} />
                         <Text>{LocalizeText('wiredfurni.params.condition.state')}</Text>
                     </div>
                     <div className="flex items-center gap-1">
-                        <Checkbox checked={!!directionFlag} id="directionFlag" onCheckedChange={(nextChecked) => setDirectionFlag(nextChecked ? 1 : 0)} />
+                        <Checkbox checked={!!directionFlag} onCheckedChange={(nextChecked) => setDirectionFlag(nextChecked ? 1 : 0)} />
                         <Text>{LocalizeText('wiredfurni.params.condition.direction')}</Text>
                     </div>
                     <div className="flex items-center gap-1">
-                        <Checkbox checked={!!positionFlag} id="positionFlag" onCheckedChange={(nextChecked) => setPositionFlag(nextChecked ? 1 : 0)} />
+                        <Checkbox checked={!!positionFlag} onCheckedChange={(nextChecked) => setPositionFlag(nextChecked ? 1 : 0)} />
                         <Text>{LocalizeText('wiredfurni.params.condition.position')}</Text>
                     </div>
                     <div className="flex items-center gap-1">
-                        <Checkbox checked={!!altitudeFlag} id="altitudeFlag" onCheckedChange={(nextChecked) => setAltitudeFlag(nextChecked ? 1 : 0)} />
+                        <Checkbox checked={!!altitudeFlag} onCheckedChange={(nextChecked) => setAltitudeFlag(nextChecked ? 1 : 0)} />
                         <Text>{LocalizeText('wiredfurni.params.condition.altitude')}</Text>
                     </div>
                 </div>

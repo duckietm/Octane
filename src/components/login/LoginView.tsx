@@ -1,4 +1,4 @@
-import { type FC, useActionState, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useActionState, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import {
     ClearRememberLogin,
@@ -61,6 +61,7 @@ export interface LoginViewProps {
 }
 
 export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = false }) => {
+    const uid = useId();
     // Opened from a password reset link: the new password is asked for straight away.
     const [mode, setMode] = useState<DialogMode>(() => (getPendingPasswordResetToken() ? 'reset' : 'login'));
     const [username, setUsername] = useState('');
@@ -741,7 +742,7 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
                     style={languageWindow.style}
                 >
                     <div className="login-language-header octane-card-header-shell login-drag-handle" title={dragHint} {...languageWindow.handleProps}>
-                        <label className="octane-card-title" htmlFor="login-language-select">
+                        <label className="octane-card-title" htmlFor={`${uid}-login-language-select`}>
                             {localeApplying ? t('nitro.login.language.loading', 'Loading...') : t('nitro.login.language.title', 'Language')}
                         </label>
                     </div>
@@ -749,7 +750,7 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
                         <div className="login-language-select-wrap">
                             <img src={selectedLocale.flag} alt="" draggable={false} />
                             <Select
-                                id="login-language-select"
+                                id={`${uid}-login-language-select`}
                                 className="form-select"
                                 value={selectedLocale.code}
                                 disabled={localeApplying}
@@ -778,9 +779,9 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
                         </div>
                         <form className="card-body octane-card-content-shell" action={submitLoginAction} autoComplete="on">
                             <div className="field">
-                                <label htmlFor="login-username">{t('login.username', 'Name of your Habbo')}</label>
+                                <label htmlFor={`${uid}-login-username`}>{t('login.username', 'Name of your Habbo')}</label>
                                 <input
-                                    id="login-username"
+                                    id={`${uid}-login-username`}
                                     name="username"
                                     autoComplete="username"
                                     type="text"
@@ -790,9 +791,9 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
                                 />
                             </div>
                             <div className="field">
-                                <label htmlFor="login-password">{t('generic.password', 'Password')}</label>
+                                <label htmlFor={`${uid}-login-password`}>{t('generic.password', 'Password')}</label>
                                 <input
-                                    id="login-password"
+                                    id={`${uid}-login-password`}
                                     name="password"
                                     autoComplete="current-password"
                                     type="password"

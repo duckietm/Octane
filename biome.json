@@ -86,6 +86,7 @@
                 "noUnusedPrivateClassMembers": "error",
                 "noUnusedVariables": "error",
                 "useJsxKeyInIterable": "error",
+                "useUniqueElementIds": "error",
                 "useParseIntRadix": "error",
                 "useExhaustiveDependencies": {
                     "level": "error",

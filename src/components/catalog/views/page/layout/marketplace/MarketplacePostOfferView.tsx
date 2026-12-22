@@ -8,7 +8,7 @@ import {
     MarketplaceCanMakeOfferResult,
     NotEnoughBalanceMessageEvent
 } from '@octane/renderer';
-import { type FC, useEffect, useEffectEvent, useRef, useState } from 'react';
+import { type FC, useEffect, useEffectEvent, useId, useRef, useState } from 'react';
 import {
     checkMarketplaceOfferPrice,
     collectiblesMarketplaceText,
@@ -114,6 +114,7 @@ const getFurniName = (item: FurnitureItem): string => {
  * the inventory's "sell in marketplace" opens once the server says selling is allowed.
  */
 export const MarketplacePostOfferView: FC = () => {
+    const uid = useId();
     const [item, setItem] = useState<FurnitureItem>(null);
     const [items, setItems] = useState<FurnitureItem[]>([]);
     const [priceText, setPriceText] = useState('');
@@ -489,13 +490,13 @@ export const MarketplacePostOfferView: FC = () => {
                     <span className="octane-marketplace-post-offer-expiration">
                         {text('inventory.marketplace.make_offer.expiration_info_days', ['days'], [expirationDays])}
                     </span>
-                    <label className="octane-marketplace-post-offer-label is-price" htmlFor="marketplace-post-offer-price">
+                    <label className="octane-marketplace-post-offer-label is-price" htmlFor={`${uid}-marketplace-post-offer-price`}>
                         {text('inventory.marketplace.make_offer.price_request')}
                     </label>
                     <span className="octane-marketplace-post-offer-input is-price">
                         <input
                             autoComplete="off"
-                            id="marketplace-post-offer-price"
+                            id={`${uid}-marketplace-post-offer-price`}
                             inputMode="numeric"
                             type="text"
                             value={priceText}
@@ -504,13 +505,13 @@ export const MarketplacePostOfferView: FC = () => {
                     </span>
                     {!isNft && (
                         <>
-                            <label className="octane-marketplace-post-offer-label is-amount" htmlFor="marketplace-post-offer-amount">
+                            <label className="octane-marketplace-post-offer-label is-amount" htmlFor={`${uid}-marketplace-post-offer-amount`}>
                                 {text('sellinmarketplace.amount', ['max_amount'], [String(maxAmount)])}
                             </label>
                             <span className="octane-marketplace-post-offer-input is-amount">
                                 <input
                                     autoComplete="off"
-                                    id="marketplace-post-offer-amount"
+                                    id={`${uid}-marketplace-post-offer-amount`}
                                     inputMode="numeric"
                                     type="text"
                                     value={amountText}

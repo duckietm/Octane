@@ -32,7 +32,7 @@ export const WiredTriggerDiceRolledView: FC = () => {
                         {localizeWithFallback('octane.wired.fires_when_a_dice_is_rolled', 'Fires when a dice is rolled. Leave unchecked to match any value.')}
                     </Text>
                     <div className="flex items-center gap-1">
-                        <Checkbox checked={matchEnabled} id="diceMatchEnabled" onCheckedChange={(nextChecked) => setMatchEnabled(nextChecked)} />
+                        <Checkbox checked={matchEnabled} onCheckedChange={(nextChecked) => setMatchEnabled(nextChecked)} />
                         <Text>{localizeWithFallback('octane.wired.only_a_specific_rolled_value', 'Only a specific rolled value')}</Text>
                     </div>
                     {matchEnabled && (

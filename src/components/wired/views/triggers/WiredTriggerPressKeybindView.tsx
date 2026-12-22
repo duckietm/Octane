@@ -43,7 +43,7 @@ export const WiredTriggerPressKeybindView: FC = () => {
                         )}
                     </Text>
                     <div className="flex items-center gap-1">
-                        <Checkbox checked={matchEnabled} id="keybindMatchEnabled" onCheckedChange={(nextChecked) => setMatchEnabled(nextChecked)} />
+                        <Checkbox checked={matchEnabled} onCheckedChange={(nextChecked) => setMatchEnabled(nextChecked)} />
                         <Text>{localizeWithFallback('wiredfurni.params.presskeybind.specific', 'Only a specific key')}</Text>
                     </div>
                     {matchEnabled && (

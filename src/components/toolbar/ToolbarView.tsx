@@ -510,6 +510,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
                     style={chatFrameStyle}
                     className={`tb-frame absolute ${chatFramePositionClass} left-1/2 -translate-x-1/2 z-71 flex h-9.5 w-116.5 max-w-[95vw] items-center p-0 pointer-events-none`}
                 >
+                    {/* biome-ignore lint/correctness/useUniqueElementIds: the one mount point the chat input looks up by id */}
                     <Flex
                         alignItems="center"
                         justifyContent="center"
@@ -752,6 +753,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
                                     />
                                 </motion.div>
                             )}
+                            {/* biome-ignore lint/correctness/useUniqueElementIds: the one mount point the friend bar looks up by id */}
                             <div className={`h-full shrink-0 ${desktopBlockClasses}`} id="toolbar-friend-bar-container-desktop" />
                         </>
                     )}

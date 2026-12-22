@@ -25,11 +25,11 @@ export const WiredTriggerAvatarLeaveRoomView: FC = () => {
                 <div className="flex flex-col gap-1">
                     <Text bold>{LocalizeText('wiredfurni.params.picktriggerer')}</Text>
                     <div className="flex items-center gap-1">
-                        <Radio checked={avatarMode === 0} id="avatarMode0" name="avatarMode" onCheckedChange={() => setAvatarMode(0)} />
+                        <Radio checked={avatarMode === 0} name="avatarMode" onCheckedChange={() => setAvatarMode(0)} />
                         <Text>{LocalizeText('wiredfurni.params.anyavatar')}</Text>
                     </div>
                     <div className="flex items-center gap-1">
-                        <Radio checked={avatarMode === 1} id="avatarMode1" name="avatarMode" onCheckedChange={() => setAvatarMode(1)} />
+                        <Radio checked={avatarMode === 1} name="avatarMode" onCheckedChange={() => setAvatarMode(1)} />
                         <Text>{LocalizeText('wiredfurni.params.certainavatar')}</Text>
                     </div>
                     {avatarMode === 1 && <OctaneInput type="text" value={username} onChange={(event) => setUsername(event.target.value)} />}

@@ -141,7 +141,7 @@ describe('marketplace catalog pages', () => {
         expect(sent('getOffers')).toHaveLength(2);
 
         fireEvent.change(screen.getByLabelText('Search furni...'), { target: { value: 'troon' } });
-        fireEvent.change(document.getElementById('marketplace-search-min-price'), { target: { value: '1a0' } });
+        fireEvent.change(document.querySelector('.marketplace-search-input.is-min input'), { target: { value: '1a0' } });
         fireEvent.click(screen.getByRole('checkbox'));
         expect(sent('getOffers').at(-1).args).toEqual([10, -1, 'troon', 1, false, 0]);
 
