@@ -104,6 +104,9 @@
                 "noFloatingPromises": "error",
                 "noMisusedPromises": "error"
             },
+            "performance": {
+                "noAccumulatingSpread": "error"
+            },
             "security": {
                 "noDangerouslySetInnerHtml": "warn"
             },
