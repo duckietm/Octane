@@ -1,5 +1,5 @@
 import { GetConfigurationValue } from '../octane';
-import { IPageLocalization } from './IPageLocalization';
+import type { IPageLocalization } from './IPageLocalization';
 
 export class PageLocalization implements IPageLocalization {
     private _images: string[];

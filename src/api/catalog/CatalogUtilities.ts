@@ -1,9 +1,9 @@
-import { GetRoomEngine, SellablePetPaletteData } from '@octane/renderer';
+import { GetRoomEngine, type SellablePetPaletteData } from '@octane/renderer';
 import { getAvatarEffectIconUrl } from '../avatar/AvatarEditorEffects';
 import { GetConfigurationValue } from '../octane';
-import { ICatalogNode } from './ICatalogNode';
-import { IProduct } from './IProduct';
-import { IPurchasableOffer } from './IPurchasableOffer';
+import type { ICatalogNode } from './ICatalogNode';
+import type { IProduct } from './IProduct';
+import type { IPurchasableOffer } from './IPurchasableOffer';
 import { ProductTypeEnum } from './ProductTypeEnum';
 
 // Official getPixelEffectIcon: the fx_icon of the effect.

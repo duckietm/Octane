@@ -23,10 +23,10 @@ export const WiredSelectorUsersGroupView: FC = () => {
         // AIR asks for the user's groups each time the editor opens (throttled in the hook).
         refresh?.();
 
-        const groupId = parseInt((trigger.stringData ?? '').trim(), 10);
+        const groupId = parseInt((trigger.stringData ?? '').trim(), 10) || 0;
 
         setGroupType(groupId > 0 ? GROUP_SELECTED : GROUP_CURRENT_ROOM);
-        setSelectedGroupId(groupId > 0 ? groupId : 0);
+        setSelectedGroupId(Math.max(groupId, 0));
     }, [trigger, refresh]);
 
     useEffect(() => {

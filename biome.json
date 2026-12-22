@@ -54,16 +54,24 @@
                 "noImportantStyles": "off",
                 "noThisInStatic": "error",
                 "noUselessFragments": "error",
+                "noUselessSwitchCase": "error",
+                "noUselessTernary": "error",
+                "useIndexOf": "error",
+                "useLiteralKeys": "error",
+                "useMathMinMax": "error",
                 "useOptionalChain": "error"
             },
             "style": {
                 "noDescendingSpecificity": "off",
+                "useImportType": "error",
+                "useNodejsImportProtocol": "error",
                 "useTemplate": "error"
             },
             "correctness": {
                 "noComponentHookFactories": "error",
                 "noUnusedFunctionParameters": "error",
                 "noUnusedImports": "error",
+                "noUnusedPrivateClassMembers": "error",
                 "noUnusedVariables": "error",
                 "useParseIntRadix": "error",
                 "useExhaustiveDependencies": {
@@ -82,10 +90,12 @@
                 "noDangerouslySetInnerHtml": "warn"
             },
             "suspicious": {
+                "noApproximativeNumericConstant": "error",
                 "noArrayIndexKey": "warn",
                 "noAssignInExpressions": "warn",
                 "noDoubleEquals": "error",
                 "noGlobalIsNan": "error",
+                "useDefaultSwitchClauseLast": "error",
                 "useIterableCallbackReturn": "warn"
             }
         }

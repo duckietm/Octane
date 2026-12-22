@@ -56,7 +56,7 @@ const prizeToNum = (prize: IWheelAdminPrize): number => (prize.type === 'item' ?
 const rowToEdit = (row: EditRow): IWheelAdminPrizeEdit => {
     // Locally-added rows carry a negative temp id; the server treats id <= 0
     // as "insert a new prize", so collapse them to 0 on the wire.
-    const base = { id: row.id > 0 ? row.id : 0, weight: row.weight, label: row.label };
+    const base = { id: Math.max(row.id, 0), weight: row.weight, label: row.label };
 
     switch (row.category) {
         case 'item':

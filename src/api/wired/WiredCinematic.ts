@@ -312,7 +312,7 @@ export const cinematicDarknessFrame = (darkness: ICinematicDarkness, now: number
 export const cinematicDarknessInnerRatio = (edge: number): number => (edge === 1 ? 64 : edge === 2 ? 0 : 224) / 255;
 
 /** AIR: radius in tiles times the tile scale, 0.7071 and the canvas scale. */
-export const cinematicDarknessRadiusPx = (tiles: number, tileScale: number, canvasScale: number): number => tiles * tileScale * 0.7071 * canvasScale;
+export const cinematicDarknessRadiusPx = (tiles: number, tileScale: number, canvasScale: number): number => tiles * tileScale * Math.SQRT1_2 * canvasScale;
 
 const fadeOutDarkness = (darkness: ICinematicDarkness, now: number, ms: number): ICinematicDarkness => {
     const frame = cinematicDarknessFrame(darkness, now);

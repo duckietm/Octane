@@ -53,7 +53,6 @@ export const wiredOpacityEasing = (progress: number, easing: number): number => 
             return 1 - (1 - normalized) ** 3;
         case 4:
             return normalized < 0.5 ? 4 * normalized * normalized * normalized : 1 - (-2 * normalized + 2) ** 3 / 2;
-        case 1:
         default:
             return normalized;
     }

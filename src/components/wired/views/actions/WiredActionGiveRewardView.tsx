@@ -268,12 +268,12 @@ export const WiredActionGiveRewardView: FC = () => {
             stringRewards.push(rewardsString.join(','));
         }
 
-        const interval = parseInt(limitationInterval, 10);
+        const interval = parseInt(limitationInterval, 10) || 1;
 
         // Official: always saved, also without rewards. Layout [interval, unique, limit (0 when not
         // set), n (at least 1)]; the user source is the official source slot.
         setStringParam(stringRewards.join(';'));
-        setIntParams([rewardTime, uniqueRewards ? 1 : 0, limitEnabled ? rewardsLimit : 0, interval >= 1 ? interval : 1]);
+        setIntParams([rewardTime, uniqueRewards ? 1 : 0, limitEnabled ? rewardsLimit : 0, Math.max(interval, 1)]);
         setSourceTypes({ furni: [], users: [userSource] });
     };
 

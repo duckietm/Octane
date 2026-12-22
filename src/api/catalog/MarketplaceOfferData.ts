@@ -1,4 +1,4 @@
-import { IObjectData } from '@octane/renderer';
+import type { IObjectData } from '@octane/renderer';
 
 export class MarketplaceOfferData {
     public static readonly TYPE_FLOOR: number = 1;

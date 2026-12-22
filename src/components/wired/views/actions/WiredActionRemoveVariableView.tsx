@@ -176,7 +176,7 @@ export const WiredActionRemoveVariableView: FC = () => {
     const cycleSource = (direction: number) => {
         if (!resolvedSourceOptions.length) return;
 
-        const currentIndex = selectedSourceIndex >= 0 ? selectedSourceIndex : 0;
+        const currentIndex = Math.max(selectedSourceIndex, 0);
         const nextIndex = (currentIndex + direction + resolvedSourceOptions.length) % resolvedSourceOptions.length;
         const nextSourceValue = resolvedSourceOptions[nextIndex].value;
 

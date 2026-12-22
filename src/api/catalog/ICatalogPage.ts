@@ -1,5 +1,5 @@
-import { IPageLocalization } from './IPageLocalization';
-import { IPurchasableOffer } from './IPurchasableOffer';
+import type { IPageLocalization } from './IPageLocalization';
+import type { IPurchasableOffer } from './IPurchasableOffer';
 
 export interface ICatalogPage {
     readonly pageId: number;

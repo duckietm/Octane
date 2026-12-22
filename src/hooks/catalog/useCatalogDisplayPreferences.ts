@@ -16,7 +16,6 @@ export const getCatalogGridMetrics = (density: CatalogGridDensity): CatalogGridM
             return { columnCount: 7, columnMinHeight: 64, columnMinWidth: 45 };
         case 'large':
             return { columnCount: 5, columnMinHeight: 92, columnMinWidth: 68 };
-        case 'standard':
         default:
             return { columnCount: 6, columnMinHeight: 74, columnMinWidth: 53 };
     }

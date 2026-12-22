@@ -51,7 +51,7 @@ const authHeaders = (): Record<string, string> => {
         'X-Requested-With': 'OctaneCustomBadges'
     };
     const token = getAccessToken();
-    if (token) headers['Authorization'] = `Bearer ${token}`;
+    if (token) headers.Authorization = `Bearer ${token}`;
     return headers;
 };
 

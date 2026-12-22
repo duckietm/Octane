@@ -1,7 +1,7 @@
 import { CatalogType } from './CatalogType';
-import { ICatalogPage } from './ICatalogPage';
-import { IPageLocalization } from './IPageLocalization';
-import { IPurchasableOffer } from './IPurchasableOffer';
+import type { ICatalogPage } from './ICatalogPage';
+import type { IPageLocalization } from './IPageLocalization';
+import type { IPurchasableOffer } from './IPurchasableOffer';
 
 export class CatalogPage implements ICatalogPage {
     public static MODE_NORMAL: number = 0;

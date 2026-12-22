@@ -340,7 +340,7 @@ const useNotificationStore = () => {
     const closeAlert = useCallback((alert: NotificationAlertItem) => {
         setAlerts((prevValue) => {
             const newAlerts = [...prevValue];
-            const index = newAlerts.findIndex((value) => alert === value);
+            const index = newAlerts.indexOf(alert);
 
             if (index >= 0) newAlerts.splice(index, 1);
 
@@ -351,7 +351,7 @@ const useNotificationStore = () => {
     const closeBubbleAlert = useCallback((item: NotificationBubbleItem) => {
         setBubbleAlerts((prevValue) => {
             const newAlerts = [...prevValue];
-            const index = newAlerts.findIndex((value) => item === value);
+            const index = newAlerts.indexOf(item);
 
             if (index >= 0) newAlerts.splice(index, 1);
 
@@ -362,7 +362,7 @@ const useNotificationStore = () => {
     const closeConfirm = useCallback((item: NotificationConfirmItem) => {
         setConfirms((prevValue) => {
             const newConfirms = [...prevValue];
-            const index = newConfirms.findIndex((value) => item === value);
+            const index = newConfirms.indexOf(item);
 
             if (index >= 0) newConfirms.splice(index, 1);
 
@@ -562,16 +562,6 @@ const useNotificationStore = () => {
         const parser = event.getParser();
 
         switch (parser.errorCode) {
-            default:
-            case 0:
-                simpleAlert(
-                    LocalizeText('connection.server.error.desc', ['errorCode'], [parser.errorCode.toString()]),
-                    NotificationAlertType.ALERT,
-                    null,
-                    null,
-                    LocalizeText('connection.server.error.title')
-                );
-                break;
             case 1001:
             case 1002:
             case 1003:
@@ -601,6 +591,15 @@ const useNotificationStore = () => {
                     null,
                     null,
                     LocalizeText('connection.room.maintenance.title')
+                );
+                break;
+            default:
+                simpleAlert(
+                    LocalizeText('connection.server.error.desc', ['errorCode'], [parser.errorCode.toString()]),
+                    NotificationAlertType.ALERT,
+                    null,
+                    null,
+                    LocalizeText('connection.server.error.title')
                 );
                 break;
         }
