@@ -207,17 +207,22 @@ export class AvatarEditorThumbnailsHelper {
             const resetFigure = async (_figure: string) => {
                 if (completed) return;
 
-                const { container, renderedCount } = buildContainer(part, useColors, partColors, isDisabled);
-
-                if (renderedCount === 0) {
-                    completed = true;
-                    container.destroy({ children: true });
-                    resolve(null);
-
-                    return;
-                }
+                // Building the container reads assets and textures: a throw there has to settle the promise too,
+                // or the key stays pending and every later request for this thumbnail waits on it.
+                let container: OctaneContainer | null = null;
 
                 try {
+                    const built = buildContainer(part, useColors, partColors, isDisabled);
+
+                    container = built.container;
+
+                    if (built.renderedCount === 0) {
+                        completed = true;
+                        resolve(null);
+
+                        return;
+                    }
+
                     const rendered = TextureUtils.generateCanvas({ target: container, resolution: 1 }) as HTMLCanvasElement;
                     const imageUrl = rendered
                         ? await AvatarEditorThumbnailsHelper.cacheCanvas(
@@ -239,7 +244,7 @@ export class AvatarEditorThumbnailsHelper {
                         resolve(null);
                     }
                 } finally {
-                    container.destroy({ children: true });
+                    container?.destroy({ children: true });
                 }
             };
 
