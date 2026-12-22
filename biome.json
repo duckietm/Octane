@@ -118,6 +118,7 @@
                 "noGlobalIsNan": "error",
                 "noImplicitAnyLet": "error",
                 "noSkippedTests": "error",
+                "noTemplateCurlyInString": "off",
                 "noTsIgnore": "error",
                 "noUnassignedVariables": "error",
                 "useDefaultSwitchClauseLast": "error",
