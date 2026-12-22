@@ -5,11 +5,7 @@
  *   empty -> show the recent lookups.
  */
 export type HousekeepingSearchQuery =
-    | { kind: 'empty' }
-    | { kind: 'user-id'; id: number }
-    | { kind: 'room-id'; id: number }
-    | { kind: 'text'; text: string }
-    | { kind: 'too-short' };
+    { kind: 'empty' } | { kind: 'user-id'; id: number } | { kind: 'room-id'; id: number } | { kind: 'text'; text: string } | { kind: 'too-short' };
 
 const ROOM_PREFIX = /^(?:s|stanza|room|r):\s*#?(\d+)$/i;
 const USER_ID = /^#(\d+)$/;

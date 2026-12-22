@@ -55,9 +55,7 @@ export const variableProperties = (definition: VariableDefinition | null): { key
 
 /** Whose variables the holder window shows. A user looked up by name gets their id from the profile. */
 export type ExplorerHolderTarget =
-    | { scope: WebApiHolderScope; kind: WebApiTargetKind; entityId: number }
-    | { scope: 'user'; kind: 'users'; username: string }
-    | { scope: 'global' };
+    { scope: WebApiHolderScope; kind: WebApiTargetKind; entityId: number } | { scope: 'user'; kind: 'users'; username: string } | { scope: 'global' };
 
 export type ExplorerLookupKind = 'username' | WebApiTargetKind;
 
