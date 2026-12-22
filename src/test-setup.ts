@@ -13,9 +13,6 @@ if (typeof document !== 'undefined') {
 // resize-driven behavior, they just need the constructor to exist.
 if (typeof globalThis.ResizeObserver === 'undefined') {
     class ResizeObserverStub {
-        constructor(_callback: unknown) {
-            // no-op
-        }
         public observe(): void {
             // no-op
         }
