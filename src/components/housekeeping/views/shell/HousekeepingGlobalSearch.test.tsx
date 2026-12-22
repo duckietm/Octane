@@ -48,7 +48,9 @@ const type = (value: string) => {
 
 describe('HousekeepingGlobalSearch', () => {
     beforeEach(() => {
-        Object.values(mocks.store).forEach((value) => typeof value === 'function' && (value as ReturnType<typeof vi.fn>).mockClear());
+        Object.values(mocks.store).forEach((value) => {
+            if (typeof value === 'function') (value as ReturnType<typeof vi.fn>).mockClear();
+        });
         mocks.store.userSuggestions = [{ id: 7, username: 'Alice', online: true }];
         mocks.store.roomSuggestions = [{ id: 411, name: 'Alice lounge', ownerName: 'Bob' }];
         mocks.store.recentLookups = [{ kind: 'room', id: 12, label: 'Pool' }];

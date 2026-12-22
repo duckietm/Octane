@@ -52,6 +52,9 @@ export const useNewUserPromos = () => {
         if (first && firstDelay > 0) timers.push(setTimeout(() => show(first), firstDelay));
         if (hasRoomPromo(wing) && roomDelay > 0) timers.push(setTimeout(() => show(ROOM_PROMO), roomDelay));
 
-        return () => timers.forEach((timer) => clearTimeout(timer));
+        return () =>
+            timers.forEach((timer) => {
+                clearTimeout(timer);
+            });
     }, []);
 };

@@ -375,7 +375,11 @@ describe('UserProfileView and the signed-in player', () => {
             expect(screen.queryByRole('button', { name: 'extended.profile.change.looks' })).toBeNull();
 
             mocks.userData = { userId: 7, userName: 'DeployCheck' };
-            act(() => listeners.get(OctaneEventType.SESSION_DATA_UPDATED)?.forEach((callback) => callback()));
+            act(() =>
+                listeners.get(OctaneEventType.SESSION_DATA_UPDATED)?.forEach((callback) => {
+                    callback();
+                })
+            );
 
             expect(screen.queryByRole('button', { name: 'extendedprofile.addasafriend' })).toBeNull();
             expect(screen.getByRole('button', { name: 'extended.profile.change.looks' })).toBeInTheDocument();

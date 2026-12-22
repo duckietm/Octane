@@ -125,7 +125,9 @@ const useRewardTracksState = () => {
 
         const manager = GetLocalizationManager();
 
-        texts.forEach((value, key) => manager.setValue(key, value));
+        texts.forEach((value, key) => {
+            manager.setValue(key, value);
+        });
         setTextsVersion((prevValue) => prevValue + 1);
     });
 

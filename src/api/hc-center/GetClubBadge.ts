@@ -4,7 +4,9 @@ const BADGES: string[] = ['ACH_VipHC1', 'ACH_VipHC2', 'ACH_VipHC3', 'ACH_VipHC4'
 export const GetClubBadge = (badgeCodes: string[]) => {
     let badgeCode: string = null;
 
-    BADGES.forEach((badge) => badgeCodes.indexOf(badge) > -1 && (badgeCode = badge));
+    BADGES.forEach((badge) => {
+        if (badgeCodes.indexOf(badge) > -1) badgeCode = badge;
+    });
 
     return badgeCode || DEFAULT_BADGE;
 };

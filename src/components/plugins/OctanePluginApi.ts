@@ -108,11 +108,15 @@ function scopedApi(pluginName: string): IOctanePluginApi {
 function destroyPluginWindows(pluginName: string) {
     const windows = _pluginWindows.get(pluginName);
     _pluginWindows.delete(pluginName);
-    windows?.forEach((id) => pluginApi.destroyWindow(id));
+    windows?.forEach((id) => {
+        pluginApi.destroyWindow(id);
+    });
 
     const channels = _pluginChannels.get(pluginName);
     _pluginChannels.delete(pluginName);
-    channels?.forEach((stop) => stop());
+    channels?.forEach((stop) => {
+        stop();
+    });
 }
 
 // One listener that throws must not stop the others from hearing the change.
@@ -318,7 +322,9 @@ const pluginApi: IOctanePluginApi = {
 
         cleanup?.();
         _windowCleanup.delete(id);
-        _pluginWindows.forEach((windows) => windows.delete(id));
+        _pluginWindows.forEach((windows) => {
+            windows.delete(id);
+        });
 
         const existing = document.getElementById(`octane-plugin-window-${id}`);
         if (existing) existing.remove();

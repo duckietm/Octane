@@ -5,7 +5,9 @@ vi.mock('../utils/LocalizeText', () => ({
         const texts: Record<string, string> = { 'wiredfurni.error.usernames_count': 'At most %max_usernames% names!' };
         let text = texts[key] ?? key;
 
-        (parameters ?? []).forEach((parameter, index) => (text = text.replace(`%${parameter}%`, replacements[index])));
+        (parameters ?? []).forEach((parameter, index) => {
+            text = text.replace(`%${parameter}%`, replacements[index]);
+        });
 
         return text;
     }

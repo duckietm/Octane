@@ -96,7 +96,9 @@ describe('GroupsView links', () => {
     });
 
     it('opens the overview, on the invitations for groups/invites, and the invites behind the AIR group links', () => {
-        Object.values(hookActions).forEach((action) => action.mockClear());
+        Object.values(hookActions).forEach((action) => {
+            action.mockClear();
+        });
         render(<GroupsView />);
 
         act(() => groupsTracker().linkReceived('groups/invites'));

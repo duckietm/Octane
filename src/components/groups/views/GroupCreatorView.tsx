@@ -112,7 +112,9 @@ export const GroupCreatorView: FC<GroupCreatorViewProps> = (props) => {
 
         const rooms: { id: number; name: string }[] = [];
 
-        parser.availableRooms.forEach((name, id) => rooms.push({ id, name }));
+        parser.availableRooms.forEach((name, id) => {
+            rooms.push({ id, name });
+        });
 
         setAvailableRooms(rooms);
         setPurchaseCost(parser.groupCost);

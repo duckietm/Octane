@@ -142,7 +142,9 @@ export const CameraWidgetCaptureView: FC<CameraWidgetCaptureViewProps> = (props)
             video.pause();
             video.srcObject = null;
             video.classList.remove('octane-camera-viewfinder__stream--ready');
-            stream?.getTracks().forEach((track) => track.stop());
+            stream?.getTracks().forEach((track) => {
+                track.stop();
+            });
         };
         // The phone layout mounts its own viewfinder: the stream follows it when the layout changes.
     }, [selectedPicture, isHandheld]);

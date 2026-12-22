@@ -50,7 +50,9 @@ vi.mock('../../api', async (orig) => ({
     localizeWithFallback: (_key: string, fallback: string, parameters: string[] = null, values: string[] = null) => {
         let text = fallback;
 
-        (parameters ?? []).forEach((parameter, index) => (text = text.replace(`%${parameter}%`, values?.[index] ?? '')));
+        (parameters ?? []).forEach((parameter, index) => {
+            text = text.replace(`%${parameter}%`, values?.[index] ?? '');
+        });
 
         return text;
     },

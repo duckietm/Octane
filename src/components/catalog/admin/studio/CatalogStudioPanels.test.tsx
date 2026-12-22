@@ -31,7 +31,9 @@ describe('Catalog Studio essential panels', () => {
     afterEach(cleanup);
 
     beforeEach(() => {
-        Object.values(studio).forEach((value) => typeof value === 'function' && value.mockClear());
+        Object.values(studio).forEach((value) => {
+            if (typeof value === 'function') value.mockClear();
+        });
         vi.mocked(useCatalogStudio).mockReturnValue(studio as any);
     });
 

@@ -231,7 +231,9 @@ describe('ProfileCustomizeView pose tab', () => {
         const previews = document.querySelectorAll<HTMLElement>('.profile-preview .avatar-image');
 
         expect(previews.length).toBeGreaterThan(0);
-        previews.forEach((avatar) => expect(avatar.style.translate).toBe('-5px 3px'));
+        previews.forEach((avatar) => {
+            expect(avatar.style.translate).toBe('-5px 3px');
+        });
     });
 });
 

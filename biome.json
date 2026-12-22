@@ -121,7 +121,7 @@
                 "noUnassignedVariables": "error",
                 "useDefaultSwitchClauseLast": "error",
                 "useIsArray": "error",
-                "useIterableCallbackReturn": "warn"
+                "useIterableCallbackReturn": "error"
             }
         }
     },

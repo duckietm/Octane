@@ -103,7 +103,9 @@ const field = () =>
 
 describe('chest conditions (AIR ChestHasAmount)', () => {
     beforeEach(() => {
-        Object.values(mocks).forEach((value) => typeof value === 'function' && 'mockClear' in value && value.mockClear());
+        Object.values(mocks).forEach((value) => {
+            if (typeof value === 'function' && 'mockClear' in value) value.mockClear();
+        });
         mocks.rows = [];
         mocks.field = null;
         mocks.selector = null;

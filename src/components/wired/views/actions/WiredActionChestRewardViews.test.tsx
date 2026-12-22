@@ -57,7 +57,9 @@ describe('chest reward wired actions', () => {
     afterEach(cleanup);
 
     beforeEach(() => {
-        [setIntParams, setStringParam, setSourceTypes, setVariableIds].forEach((mock) => mock.mockClear());
+        [setIntParams, setStringParam, setSourceTypes, setVariableIds].forEach((mock) => {
+            mock.mockClear();
+        });
         baseProps = null;
     });
 

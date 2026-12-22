@@ -242,8 +242,12 @@ export const createHotelChristmasScene = async (host: HTMLElement, reducedMotion
         }
 
         // The string of lights: a wire of whole pixels, icicles under it, bulbs on short caps.
-        glowLayer.removeChildren().forEach((child) => child.destroy());
-        bulbLayer.removeChildren().forEach((child) => child.destroy());
+        glowLayer.removeChildren().forEach((child) => {
+            child.destroy();
+        });
+        bulbLayer.removeChildren().forEach((child) => {
+            child.destroy();
+        });
         bulbs = [];
         wire.clear();
 

@@ -375,7 +375,11 @@ describe('HotelView and the signed-in player', () => {
             expect(avatar()).toHaveAttribute('data-figure', 'hd-180-1');
 
             userData = { figure: 'hd-190-2.ch-210-66', gender: 'M' };
-            act(() => listeners.get(OctaneEventType.SESSION_DATA_UPDATED)?.forEach((callback) => callback()));
+            act(() =>
+                listeners.get(OctaneEventType.SESSION_DATA_UPDATED)?.forEach((callback) => {
+                    callback();
+                })
+            );
 
             expect(avatar()).toHaveAttribute('data-figure', 'hd-190-2.ch-210-66');
         } finally {

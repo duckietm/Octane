@@ -89,7 +89,12 @@ describe('NativeLabel in a box that moves with its own text', () => {
             </div>
         );
 
-        for (let frame = 0; frame < 20; frame++) act(() => observers.slice().forEach((observer) => observer()));
+        for (let frame = 0; frame < 20; frame++)
+            act(() =>
+                observers.slice().forEach((observer) => {
+                    observer();
+                })
+            );
 
         const fullDraws = drawn.filter((text) => text === title).length;
         expect(screen.getByTestId('native').textContent).not.toBe(title);

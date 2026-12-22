@@ -54,7 +54,9 @@ export const subscribePluginChannel = (channel: string, listener: PluginChannelL
 /** Hands a message from the server to everything listening on its channel. */
 export const publishPluginChannel = (channel: string, data: Record<string, unknown> | null, payload: string): void => {
     latest.set(channel, { data, payload });
-    listeners.get(channel)?.forEach((listener) => notify(listener, data, payload));
+    listeners.get(channel)?.forEach((listener) => {
+        notify(listener, data, payload);
+    });
 };
 
 /** Sends an action to the server plugin on a channel; false, sending nothing, for a bad channel or a payload too long. */

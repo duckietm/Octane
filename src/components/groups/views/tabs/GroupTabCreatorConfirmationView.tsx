@@ -25,7 +25,9 @@ export const GroupTabCreatorConfirmationView: FC<GroupTabCreatorConfirmationView
 
         let badgeCode = '';
 
-        groupData.groupBadgeParts.forEach((part) => part.previewCode && (badgeCode += part.previewCode));
+        groupData.groupBadgeParts.forEach((part) => {
+            if (part.previewCode) badgeCode += part.previewCode;
+        });
 
         return badgeCode;
     };
