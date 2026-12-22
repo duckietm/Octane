@@ -10,7 +10,7 @@ import { WiredConditionBaseView } from './WiredConditionBaseView';
  * Official wf_cnd_ui_is_open (47) and wf_cnd_ui_not_open (50): whether the users have one of the picked windows open.
  * intParams[0] = 1 also counts a window of the same window group; the user quantifier is the base view's.
  */
-export const WiredConditionUIIsOpenView: FC<{}> = () => {
+export const WiredConditionUIIsOpenView: FC = () => {
     const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
     const [matchGroup, setMatchGroup] = useState(false);
 

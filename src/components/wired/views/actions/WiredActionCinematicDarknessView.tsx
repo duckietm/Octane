@@ -71,7 +71,7 @@ const RadioRow: FC<{ name: string; checked: boolean; label: string; disabled?: b
  * [furni 1, user 2] radius holder, [furni 2, user 3] the spot (max. 1); user slot 0 the viewers. Switching off disables
  * the light, shape and edge sections and the spot.
  */
-export const WiredActionCinematicDarknessView: FC<{}> = () => {
+export const WiredActionCinematicDarknessView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

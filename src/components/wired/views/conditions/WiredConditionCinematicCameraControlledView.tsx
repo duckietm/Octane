@@ -10,7 +10,7 @@ import { WiredConditionBaseView } from './WiredConditionBaseView';
  * Official wf_cnd_cine_camera_controlled (48) and its negative wf_cnd_cine_no_camera_control (51), AIR `?_-Oo?`: the
  * selected users' camera is (not) controlled by WIRED. No params; user slot 0 with the default title.
  */
-export const WiredConditionCinematicCameraControlledView: FC<{}> = () => {
+export const WiredConditionCinematicCameraControlledView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

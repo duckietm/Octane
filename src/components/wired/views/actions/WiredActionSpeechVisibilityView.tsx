@@ -14,7 +14,7 @@ import { WiredActionBaseView } from './WiredActionBaseView';
  * stack's "user says keyword" trigger, marked with a coloured indicator. intParams `[colour 0-8]`; no delay (AIR
  * allowDelaying false, sent as 0). The warning shows while the stack has no keyword trigger (wired context 12).
  */
-export const WiredActionSpeechVisibilityView: FC<{}> = () => {
+export const WiredActionSpeechVisibilityView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

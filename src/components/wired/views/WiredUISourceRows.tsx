@@ -11,7 +11,7 @@ export const WIRED_UI_FURNI_SOURCE_TITLE = 'wiredfurni.params.sources.furni.titl
  * The advanced section of the Wired UI boxes: the furni and user sources the server allows for the box, the furni rows
  * titled for the window furni. Nothing when the server sends no sources.
  */
-export const WiredUISourceRows: FC<{}> = () => {
+export const WiredUISourceRows: FC = () => {
     const { trigger = null } = useWired('trigger');
 
     if (!hasWiredAdvancedSources(trigger)) return null;

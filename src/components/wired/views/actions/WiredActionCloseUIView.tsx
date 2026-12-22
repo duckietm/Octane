@@ -7,7 +7,7 @@ import { WiredUISourceRows } from '../WiredUISourceRows';
 import { WiredActionBaseView } from './WiredActionBaseView';
 
 /** Official wf_act_close_ui (68): closes the picked windows; intParams[0] = 1 also closes a window of the same window group. */
-export const WiredActionCloseUIView: FC<{}> = () => {
+export const WiredActionCloseUIView: FC = () => {
     const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
     const [closeGroup, setCloseGroup] = useState(false);
 

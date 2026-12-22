@@ -11,7 +11,7 @@ import { WiredConditionBaseView } from './WiredConditionBaseView';
  * Official wf_cnd_user_has_effect (49) and wf_cnd_not_user_has_effect (52), AIR `?_-3A?`: the give user effect editor
  * without its usage info. intParams `[effectId, fromFxFurni]`; the quantifier is the base view's.
  */
-export const WiredConditionUserHasEffectView: FC<{}> = () => {
+export const WiredConditionUserHasEffectView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

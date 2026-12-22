@@ -36,7 +36,7 @@ const optionOf = (options: IWiredContextMenuOptionLike[], buttonId: string) =>
  * button with the chosen id, in a user (unit) or furni menu. The dropdown lists the room's context menu items of that
  * menu type; switching the type keeps the button when the other list has it. Saves `[menuType]` and the button id.
  */
-export const WiredTriggerClickContextMenuView: FC<{}> = () => {
+export const WiredTriggerClickContextMenuView: FC = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [menuType, setMenuType] = useState(WIRED_CONTEXT_MENU_TYPE_USER);
     const [selected, setSelected] = useState(UNCONFIGURED);

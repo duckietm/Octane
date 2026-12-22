@@ -15,7 +15,7 @@ import { WiredUISafetyWarningView } from './WiredUISafetyWarningView';
  * The official Wired UI (AIR WiredUIController): the configuration window of a wf_ui_* furni, the windows wired shows
  * to players (dialogs, the keyboard, the cutscene options) and the once-per-session safety warning.
  */
-export const WiredUIWidgetView: FC<{}> = () => {
+export const WiredUIWidgetView: FC = () => {
     useWiredUIEvents();
 
     const configuration = useWiredUIStore((state) => state.configuration);

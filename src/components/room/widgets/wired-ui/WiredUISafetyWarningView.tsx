@@ -23,7 +23,7 @@ export interface WiredUISafetyContent {
  * The safety warning of rooms with player-made windows (AIR WiredUISafetyWarningView, wired_ui_safety_warning_xml): a
  * modal without a close button whose acknowledge button counts down five seconds first. Acknowledged once a session.
  */
-export const WiredUISafetyWarningView: FC<{}> = () => {
+export const WiredUISafetyWarningView: FC = () => {
     const isHandheld = useIsHandheld();
     const acknowledgeSafety = useWiredUIStore((state) => state.acknowledgeSafety);
     const [secondsLeft, setSecondsLeft] = useState(WIRED_UI_SAFETY_COUNTDOWN_SECONDS);

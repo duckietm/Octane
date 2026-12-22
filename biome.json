@@ -51,6 +51,7 @@
                 "useSemanticElements": "warn"
             },
             "complexity": {
+                "noBannedTypes": "error",
                 "noImportantStyles": "off",
                 "noThisInStatic": "error",
                 "noUselessFragments": "error",

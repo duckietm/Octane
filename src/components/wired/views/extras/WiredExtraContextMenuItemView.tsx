@@ -74,7 +74,7 @@ const blockOf = (config: IWiredContextMenuItemConfig, block: WiredContextMenuBlo
  * the text may use placeholders. Restrictions pick who gets the button, three visibility and three enable conditions
  * on variables decide whether it shows and whether it may be clicked. AIR's 50 ints / 12 variable ids.
  */
-export const WiredExtraContextMenuItemView: FC<{}> = () => {
+export const WiredExtraContextMenuItemView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,
