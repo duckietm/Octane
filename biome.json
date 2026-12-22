@@ -112,6 +112,7 @@
                 "noApproximativeNumericConstant": "error",
                 "noArrayIndexKey": "warn",
                 "noAssignInExpressions": "warn",
+                "noConfusingVoidType": "error",
                 "noDoubleEquals": "error",
                 "noEmptyBlockStatements": "error",
                 "noGlobalIsFinite": "error",

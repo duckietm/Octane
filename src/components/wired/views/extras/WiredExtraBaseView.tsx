@@ -9,7 +9,7 @@ export interface WiredExtraBaseViewProps {
     hasSpecialInput: boolean;
     requiresFurni: number;
     save: () => void;
-    validate?: () => boolean | string | void;
+    validate?: () => boolean | string | undefined;
     cardStyle?: CSSProperties;
     footer?: ReactNode;
     footerCollapsible?: boolean;
