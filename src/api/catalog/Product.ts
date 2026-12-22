@@ -1,8 +1,8 @@
-import { GetRoomEngine, GetSessionDataManager, IFurnitureData, IObjectData, IProductData } from '@octane/renderer';
+import { GetRoomEngine, GetSessionDataManager, type IFurnitureData, type IObjectData, type IProductData } from '@octane/renderer';
 import { GetConfigurationValue } from '../octane';
 import { GetPixelEffectIcon, GetSubscriptionProductIcon } from './CatalogUtilities';
-import { IProduct } from './IProduct';
-import { IPurchasableOffer } from './IPurchasableOffer';
+import type { IProduct } from './IProduct';
+import type { IPurchasableOffer } from './IPurchasableOffer';
 import { ProductTypeEnum } from './ProductTypeEnum';
 
 export class Product implements IProduct {

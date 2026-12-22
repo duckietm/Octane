@@ -1,5 +1,5 @@
-import { NodeData } from '@octane/renderer';
-import { ICatalogNode } from './ICatalogNode';
+import type { NodeData } from '@octane/renderer';
+import type { ICatalogNode } from './ICatalogNode';
 
 export class CatalogNode implements ICatalogNode {
     private _depth: number = 0;

@@ -1,5 +1,5 @@
-import { ICatalogPage } from './ICatalogPage';
-import { IProduct } from './IProduct';
+import type { ICatalogPage } from './ICatalogPage';
+import type { IProduct } from './IProduct';
 
 export interface IPurchasableOffer {
     activate(): void;
