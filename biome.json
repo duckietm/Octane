@@ -54,6 +54,7 @@
                 "noCommaOperator": "error",
                 "noImportantStyles": "off",
                 "noThisInStatic": "error",
+                "noUselessConstructor": "error",
                 "noUselessFragments": "error",
                 "noUselessSwitchCase": "error",
                 "noUselessStringConcat": "error",
