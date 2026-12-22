@@ -165,6 +165,26 @@ describe('FloorplanEditorView container', () => {
         expect(composer.thicknessFloor).toBe(1);
     });
 
+    it('loads the floor plan and thickness the server sent on room entry, before the editor was opened', async () => {
+        render(<FloorplanEditorView />);
+        // The room was entered long before the editor's module loads: the packets reach only the shell.
+        act(() => messageHandlers.get(FloorHeightMapEvent)!({ getParser: () => ({ model: '00\r0x', wallHeight: 3 }) }));
+        act(() => messageHandlers.get(RoomVisualizationSettingsEvent)!({ getParser: () => ({ thicknessWall: 2, thicknessFloor: 0.5 }) }));
+        const tracker = (AddLinkEventTracker as ReturnType<typeof vi.fn>).mock.calls[0][0];
+        act(() => tracker.linkReceived('floor-editor/show'));
+        await waitForPanel();
+        const saveBtn = findByExactText('floor.plan.editor.save');
+        expect(saveBtn).toBeTruthy();
+        sendMessageComposer.mockClear();
+        fireEvent.click(saveBtn!);
+        const composer = sendMessageComposer.mock.calls[0][0];
+        expect(composer).toBeInstanceOf(UpdateFloorPropertiesMessageComposer);
+        expect(composer.tilemap).toBe('00\r0x');
+        expect(composer.wallHeight).toBe(3);
+        expect(composer.thicknessWall).toBe(1);
+        expect(composer.thicknessFloor).toBe(-1);
+    });
+
     it('RoomOccupiedTilesMessageEvent marks tiles occupied without altering the saved tilemap', async () => {
         await openEditor();
         const fhmHandler = messageHandlers.get(FloorHeightMapEvent);
