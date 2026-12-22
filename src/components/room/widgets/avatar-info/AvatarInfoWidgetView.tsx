@@ -493,7 +493,13 @@ export const AvatarInfoWidgetView: FC = () => {
                     // the previous bot's chat onto it.
                     key={`${rentableBotChatEvent.botId}:${rentableBotChatEvent.chat}`}
                     chatEvent={rentableBotChatEvent}
-                    onBack={backToOrigin && (() => (setRentableBotChatEvent(null), backToOrigin(rentableBotChatEvent.botId)))}
+                    onBack={
+                        backToOrigin &&
+                        (() => {
+                            setRentableBotChatEvent(null);
+                            backToOrigin(rentableBotChatEvent.botId);
+                        })
+                    }
                     onClose={() => setRentableBotChatEvent(null)}
                 />
             )}
@@ -501,7 +507,13 @@ export const AvatarInfoWidgetView: FC = () => {
                 <AvatarInfoRentableBotTextSkillView
                     key={`${rentableBotTextSkillEvent.botId}:${rentableBotTextSkillEvent.skillType}:${rentableBotTextSkillEvent.text}`}
                     skillEvent={rentableBotTextSkillEvent}
-                    onBack={backToOrigin && (() => (setRentableBotTextSkillEvent(null), backToOrigin(rentableBotTextSkillEvent.botId)))}
+                    onBack={
+                        backToOrigin &&
+                        (() => {
+                            setRentableBotTextSkillEvent(null);
+                            backToOrigin(rentableBotTextSkillEvent.botId);
+                        })
+                    }
                     onClose={() => setRentableBotTextSkillEvent(null)}
                 />
             )}
@@ -509,7 +521,13 @@ export const AvatarInfoWidgetView: FC = () => {
                 <AvatarInfoPetRenameView
                     key={renamingPet.id}
                     pet={renamingPet}
-                    onBack={backToOrigin && (() => (setRenamingPet(null), backToOrigin(renamingPet.id)))}
+                    onBack={
+                        backToOrigin &&
+                        (() => {
+                            setRenamingPet(null);
+                            backToOrigin(renamingPet.id);
+                        })
+                    }
                     onClose={() => setRenamingPet(null)}
                 />
             )}
