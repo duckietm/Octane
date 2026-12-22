@@ -168,7 +168,7 @@ export const App: FC = () => {
         ClearRememberLogin();
         clearAccessToken();
         try {
-            delete (window as any).OctaneConfig?.['sso.ticket'];
+            delete (window as Window & { OctaneConfig?: Record<string, unknown> }).OctaneConfig?.['sso.ticket'];
         } catch {
             // Nothing to delete when the global is frozen or missing.
         }
