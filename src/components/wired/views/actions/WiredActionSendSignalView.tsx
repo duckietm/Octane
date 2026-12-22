@@ -202,7 +202,9 @@ export const WiredActionSendSignalView: FC = () => {
                             selectionCount={antennaIds.length}
                             selectionLimit={selectionLimit}
                             selectionEnabledValues={[SOURCE_SELECTED]}
-                            onChange={() => {}}
+                            onChange={() => {
+                                // The value is fixed: only the selection changes.
+                            }}
                             onSelectionActivate={() => switchSelection('antenna')}
                         />
                         <WiredFurniSelectionSourceRow

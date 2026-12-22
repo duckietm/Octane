@@ -18,7 +18,9 @@ export const resolvePluginScripts = (
     entries: readonly PluginEntry[],
     allowedHosts: readonly string[],
     clientOrigin: string,
-    warn: (message: string) => void = () => {},
+    warn: (message: string) => void = () => {
+        // Silent unless the caller wants the warnings.
+    },
     trustedOrigins: readonly string[] = []
 ): PluginScript[] => {
     const hosts = allowedHosts.map((host) => String(host).trim().toLowerCase()).filter(Boolean);
@@ -68,7 +70,13 @@ export const resolvePluginScripts = (
  * with each URL resolved against the endpoint. An entry without a well-formed integrity is skipped: the emulator
  * always sends one, so a missing one means the answer is not the emulator's.
  */
-export const serverPluginEntries = (body: unknown, endpoint: string, warn: (message: string) => void = () => {}): PluginEntry[] => {
+export const serverPluginEntries = (
+    body: unknown,
+    endpoint: string,
+    warn: (message: string) => void = () => {
+        // Silent unless the caller wants the warnings.
+    }
+): PluginEntry[] => {
     const plugins = (body as { plugins?: unknown } | null)?.plugins;
 
     if (!Array.isArray(plugins)) {

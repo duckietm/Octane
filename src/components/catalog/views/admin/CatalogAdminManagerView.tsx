@@ -192,7 +192,9 @@ export const CatalogAdminManagerView: FC = () => {
                     setExpanded((current) => new Set(current).add(node.pageId));
                 }
                 catalogAdmin.reorderPage(plan.pageId, plan.newParentId, plan.newIndex, `Moved page #${plan.pageId} ${position} ${nodeName(node)}`);
-            } catch {}
+            } catch {
+                // A drop that carries no data of ours is ignored.
+            }
         },
         [catalogAdmin, managerRootNode]
     );
@@ -228,7 +230,9 @@ export const CatalogAdminManagerView: FC = () => {
                         [String(plan.pageId)]
                     )
                 );
-            } catch {}
+            } catch {
+                // A drop that carries no data of ours is ignored.
+            }
         },
         [catalogAdmin, managerRootNode]
     );
@@ -294,7 +298,9 @@ export const CatalogAdminManagerView: FC = () => {
                 if (typeof data.index !== 'number') return;
 
                 reorderOffersToIndex(data.index, dropIndex);
-            } catch {}
+            } catch {
+                // A drop that carries no data of ours is ignored.
+            }
         },
         [reorderOffersToIndex]
     );

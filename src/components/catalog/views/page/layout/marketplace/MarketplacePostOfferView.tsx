@@ -327,7 +327,9 @@ export const MarketplacePostOfferView: FC = () => {
         onPriceChange(value);
 
         try {
-            globalThis.navigator?.clipboard?.writeText(value).catch(() => {});
+            globalThis.navigator?.clipboard?.writeText(value).catch(() => {
+                // A refused copy is not worth an error here.
+            });
         } catch {
             // Clipboard access is optional, like AIR's.
         }

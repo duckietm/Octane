@@ -72,7 +72,9 @@ const legacyRememberedKeysStorageKey = (hotelUrl: string, roomId: number): strin
 const dropLegacyRememberedKeys = (storage: Storage, hotelUrl: string, roomId: number): void => {
     try {
         storage.removeItem(legacyRememberedKeysStorageKey(hotelUrl, roomId));
-    } catch {}
+    } catch {
+        // Storage may be blocked: there is nothing to remove then.
+    }
 };
 
 export const loadRememberedKeys = (
@@ -115,7 +117,9 @@ export const saveRememberedKeys = (connection: ExplorerConnection, remember: boo
     try {
         if (remember) storage.setItem(key, JSON.stringify({ readKey: connection.readKey, writeKey: connection.writeKey }));
         else storage.removeItem(key);
-    } catch {}
+    } catch {
+        // Storage may be blocked or full: the value is simply not kept.
+    }
 };
 
 function safeLocalStorage(): Storage | null {

@@ -66,7 +66,9 @@ export class GroupItem {
         this.setDescription();
     }
 
-    public dispose(): void {}
+    public dispose(): void {
+        // Part of the interface: a group holds nothing to release.
+    }
 
     public getItemByIndex(index: number): FurnitureItem {
         return this._items[index];

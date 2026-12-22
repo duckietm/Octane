@@ -47,7 +47,9 @@ export const clearRegistrationDraft = (): void => {
 
     try {
         window.localStorage.removeItem(REGISTRATION_DRAFT_STORAGE_KEY);
-    } catch {}
+    } catch {
+        // Storage may be blocked: there is nothing to remove then.
+    }
 };
 
 export const loadRegistrationDraft = (): RegistrationDraft | null => {
@@ -88,5 +90,7 @@ export const saveRegistrationDraft = (draft: Omit<RegistrationDraft, 'updatedAt'
 
     try {
         window.localStorage.setItem(REGISTRATION_DRAFT_STORAGE_KEY, JSON.stringify({ ...draft, updatedAt: Date.now() } satisfies RegistrationDraft));
-    } catch {}
+    } catch {
+        // Storage may be blocked or full: the value is simply not kept.
+    }
 };

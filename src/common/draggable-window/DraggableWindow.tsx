@@ -374,7 +374,9 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
 
                 try {
                     dragHandler.setPointerCapture(event.pointerId);
-                } catch {}
+                } catch {
+                    // The pointer may already be gone: the gesture goes on without capture.
+                }
 
                 setIsDragging(true);
             }
@@ -396,7 +398,9 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
 
             try {
                 dragHandler.releasePointerCapture(event.pointerId);
-            } catch {}
+            } catch {
+                // The capture may already be released.
+            }
 
             const clampedPos = clampPosition(offsetRef.current.x + deltaRef.current.x, offsetRef.current.y + deltaRef.current.y);
 

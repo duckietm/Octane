@@ -26,7 +26,9 @@ const t = (key: string, fallback: string, params?: string[], replacements?: stri
     try {
         const value = LocalizeText(key, params ?? null, replacements ?? null);
         if (value && value !== key) return value;
-    } catch {}
+    } catch {
+        // Texts not loaded yet: the fallback below is used.
+    }
 
     if (!params || !replacements) return fallback;
     let out = fallback;
