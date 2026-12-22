@@ -133,7 +133,7 @@ export class AvatarEditorThumbnailsHelper {
 
         const pending = AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.get(thumbnailKey);
 
-        if (pending) return pending;
+        if (pending !== undefined) return pending;
 
         const buildContainer = (part: IAvatarEditorCategoryPartItem, useColors: boolean, partColors: IPartColor[], isDisabled: boolean = false) => {
             const container = new OctaneContainer();
@@ -257,7 +257,7 @@ export class AvatarEditorThumbnailsHelper {
                     disposed: false
                 });
             } else {
-                resetFigure(null);
+                void resetFigure(null);
             }
         });
 
@@ -280,7 +280,7 @@ export class AvatarEditorThumbnailsHelper {
 
         const pending = AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.get(thumbnailKey);
 
-        if (pending) return pending;
+        if (pending !== undefined) return pending;
 
         const promise = new Promise<string>((resolve) => {
             let completed = false;
@@ -331,7 +331,7 @@ export class AvatarEditorThumbnailsHelper {
                 }
             };
 
-            resetFigure(figureString);
+            void resetFigure(figureString);
         });
 
         AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.set(thumbnailKey, promise);

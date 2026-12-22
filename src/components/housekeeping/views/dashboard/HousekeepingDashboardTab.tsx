@@ -256,7 +256,7 @@ export const HousekeepingDashboardTab: FC = () => {
                                     onKeyDown={(e) => {
                                         if (e.key === 'Enter' && canSendAlert) {
                                             e.preventDefault();
-                                            onSubmitAlert(e as unknown as FormEvent);
+                                            void onSubmitAlert(e as unknown as FormEvent);
                                         }
                                     }}
                                     placeholder={LocalizeText('housekeeping.hotel.alert.placeholder')}

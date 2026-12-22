@@ -41,7 +41,7 @@ export const TurnstileWidget: FC<TurnstileWidgetProps> = (props) => {
         // Fetched here rather than from index.html, so a hotel with the check off never
         // loads Cloudflare's script at all - and a blocked one gives up instead of
         // polling for as long as the login screen is open.
-        loadTurnstileScript().then((loaded) => {
+        void loadTurnstileScript().then((loaded) => {
             if (cancelled) return;
 
             if (loaded) setScriptReady(true);

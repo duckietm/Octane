@@ -677,7 +677,7 @@ export const UserAccountSettingsView: FC = () => {
                             onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
                                 if (event.key === 'Enter') {
                                     event.preventDefault();
-                                    submitPasswordChange();
+                                    void submitPasswordChange();
                                 }
                             }}
                         >
@@ -826,7 +826,7 @@ export const UserAccountSettingsView: FC = () => {
                             onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
                                 if (event.key === 'Enter') {
                                     event.preventDefault();
-                                    submitEmailChange();
+                                    void submitEmailChange();
                                 }
                             }}
                         >
@@ -942,7 +942,7 @@ export const UserAccountSettingsView: FC = () => {
                             onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
                                 if (event.key === 'Enter') {
                                     event.preventDefault();
-                                    submitUsernameChange();
+                                    void submitUsernameChange();
                                 }
                             }}
                         >

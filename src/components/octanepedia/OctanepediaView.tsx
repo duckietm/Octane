@@ -88,7 +88,7 @@ export const OctanepediaView: FC = () => {
                     return;
                 }
 
-                openPage(links);
+                void openPage(links);
             },
             eventUrlPrefix: 'habbopages/'
         };

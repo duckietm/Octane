@@ -141,8 +141,8 @@ const useHousekeepingStoreInner = () => {
         // set-state-in-effect's docs carve out. The setState inside
         // the fetchers lands in a microtask after the await, not in
         // this synchronous effect body.
-        fetchDashboard(controller.signal);
-        fetchAuditLog(controller.signal);
+        void fetchDashboard(controller.signal);
+        void fetchAuditLog(controller.signal);
 
         return () => controller.abort();
     }, [isVisible, fetchDashboard, fetchAuditLog]);
@@ -175,7 +175,7 @@ const useHousekeepingStoreInner = () => {
             handle = setInterval(() => {
                 if (typeof document !== 'undefined' && document.visibilityState !== 'visible') return;
 
-                fetchAuditLog();
+                void fetchAuditLog();
             }, intervalMs);
         };
 

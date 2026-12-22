@@ -36,7 +36,7 @@ const useRadioState = () => {
 
         const url = GetRenamedConfigurationValue<string>('radio.stations.url', 'radio.url', '') || 'configuration/radio-stations.jsonc';
 
-        (async () => {
+        void (async () => {
             try {
                 const json = await loadGamedata<{ stations?: RadioStation[] }>(url);
                 const list = Array.isArray(json?.stations) ? json.stations.filter((s) => s?.id && s.url) : [];

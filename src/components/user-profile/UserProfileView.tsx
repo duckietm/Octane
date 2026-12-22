@@ -86,7 +86,7 @@ export const UserProfileView: FC = () => {
 
         let cancelled = false;
 
-        loadProfileCustomizationData().then((data) => {
+        void loadProfileCustomizationData().then((data) => {
             if (!cancelled) setBanners(data.banners);
         });
 

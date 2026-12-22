@@ -123,8 +123,8 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
     }, []);
 
     useEffect(() => {
-        refreshOwnCustomBadges();
-        ensureCustomBadgeTexts();
+        void refreshOwnCustomBadges();
+        void ensureCustomBadgeTexts();
         ensureBadgeLeaderboardLoaded().catch(() => {});
     }, [refreshOwnCustomBadges]);
 
@@ -164,7 +164,7 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
                 try {
                     await deleteCustomBadge(target);
                     await refreshOwnCustomBadges();
-                    refreshCustomBadgeTexts();
+                    void refreshCustomBadgeTexts();
                 } catch {
                     /* server surfaces errors */
                 }

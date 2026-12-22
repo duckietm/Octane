@@ -119,7 +119,7 @@ export const LayoutPetImageView: FC<LayoutPetImageViewProps> = (props) => {
         );
 
         if (imageResult) {
-            (async () => {
+            void (async () => {
                 const image = await imageResult.getImage();
 
                 if (image && isCurrentRequest()) {

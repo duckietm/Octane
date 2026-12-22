@@ -85,7 +85,7 @@ export const HousekeepingPermissionsTab: FC = () => {
             return;
         }
 
-        save();
+        void save();
     };
 
     return (

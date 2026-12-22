@@ -212,10 +212,10 @@ export const ProfileCustomizeView: FC<ProfileCustomizeViewProps> = ({ userProfil
     useEffect(() => {
         let cancelled = false;
 
-        loadProfileCustomizationData().then((loaded) => {
+        void loadProfileCustomizationData().then((loaded) => {
             if (!cancelled) setData(loaded);
         });
-        loadProfileOptions().then((loaded) => {
+        void loadProfileOptions().then((loaded) => {
             if (!cancelled) setOptions(loaded);
         });
 
@@ -233,7 +233,7 @@ export const ProfileCustomizeView: FC<ProfileCustomizeViewProps> = ({ userProfil
 
         let cancelled = false;
 
-        Promise.all([loadProfileLibrary('banner'), loadProfileLibrary('background')]).then(([banner, background]) => {
+        void Promise.all([loadProfileLibrary('banner'), loadProfileLibrary('background')]).then(([banner, background]) => {
             if (!cancelled) setLibrary({ banner, background });
         });
 
@@ -584,7 +584,7 @@ export const ProfileCustomizeView: FC<ProfileCustomizeViewProps> = ({ userProfil
                                 !customBanner && banner === 0,
                                 <span className="octane-profile-customize__banner octane-profile-customize__banner--none">{noneLabel}</span>,
                                 noneLabel,
-                                () => choose({ banner: 0 }, banner, 'banner'),
+                                () => void choose({ banner: 0 }, banner, 'banner'),
                                 undefined,
                                 'banner'
                             )}
@@ -594,7 +594,7 @@ export const ProfileCustomizeView: FC<ProfileCustomizeViewProps> = ({ userProfil
                                     !customBanner && entry.id === banner,
                                     <span className="octane-profile-customize__banner" style={profileGalleryBannerStyle(entry)} />,
                                     `${label('banner')} ${entry.id}`,
-                                    () => choose({ banner: entry.id }, banner, 'banner'),
+                                    () => void choose({ banner: entry.id }, banner, 'banner'),
                                     undefined,
                                     'banner'
                                 )
@@ -609,7 +609,7 @@ export const ProfileCustomizeView: FC<ProfileCustomizeViewProps> = ({ userProfil
                         !customBackground && !savedStyle && id === card,
                         cardTile(id),
                         id ? `${label('card')} ${id}` : noneLabel,
-                        () => (savedStyle && id === card ? void applyStyle(null) : choose({ card: id }, card, 'background')),
+                        () => (savedStyle && id === card ? void applyStyle(null) : void choose({ card: id }, card, 'background')),
                         undefined,
                         'card'
                     );
@@ -911,7 +911,7 @@ export const ProfileCustomizeView: FC<ProfileCustomizeViewProps> = ({ userProfil
                         id === border,
                         borderChip(id),
                         id ? `${label('border')} ${id}` : noneLabel,
-                        () => choose({ border: id }, border, null),
+                        () => void choose({ border: id }, border, null),
                         undefined,
                         'border'
                     );
@@ -1007,7 +1007,7 @@ export const ProfileCustomizeView: FC<ProfileCustomizeViewProps> = ({ userProfil
                                     accent === 0,
                                     swatch(null),
                                     noneLabel,
-                                    () => choose({ accent: 0 }, accent, null),
+                                    () => void choose({ accent: 0 }, accent, null),
                                     localizeWithFallback('extendedprofile.customize.accent.default', 'Standard')
                                 )}
                                 {PROFILE_ACCENTS.map((entry) => {
@@ -1018,7 +1018,7 @@ export const ProfileCustomizeView: FC<ProfileCustomizeViewProps> = ({ userProfil
                                         entry.id === accent,
                                         swatch(entry.color),
                                         name,
-                                        () => choose({ accent: entry.id }, accent, null),
+                                        () => void choose({ accent: entry.id }, accent, null),
                                         name,
                                         'accent'
                                     );

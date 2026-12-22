@@ -63,7 +63,7 @@ export const GoogleAdsView: FC = () => {
 
         let cancelled = false;
 
-        (async () => {
+        void (async () => {
             try {
                 const [adsTxtRes, configRes] = await Promise.all([
                     fetch('/ads.txt', { cache: 'no-cache' }),

@@ -56,7 +56,7 @@ export const FloorplanAirPreview: FC<{ state: FloorplanState }> = ({ state }) =>
     useEffect(() => {
         let alive = true;
 
-        loadTileImages().then((loaded) => alive && setImages(loaded));
+        void loadTileImages().then((loaded) => alive && setImages(loaded));
 
         return () => {
             alive = false;

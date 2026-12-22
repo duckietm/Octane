@@ -569,7 +569,7 @@ const useTranslationStore = () => {
             }
         };
 
-        applyLocalizationOverride();
+        void applyLocalizationOverride();
 
         return () => {
             disposed = true;

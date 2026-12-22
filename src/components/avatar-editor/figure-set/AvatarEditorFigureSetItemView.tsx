@@ -95,7 +95,7 @@ export const AvatarEditorFigureSetItemView: FC<{
             setLoadingState({ partKey, isLoading: false });
         };
 
-        loadImage();
+        void loadImage();
 
         return () => {
             disposed = true;
