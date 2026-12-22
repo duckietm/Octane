@@ -6,7 +6,9 @@ import { WidgetErrorBoundary } from '../../common/error-boundary/WidgetErrorBoun
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useRoom } from '../../hooks';
 import { useLivecam } from '../../hooks/livecam/useLivecam';
+import { useLivecamCamera } from '../../hooks/livecam/useLivecamCamera';
 import { ChatWidgetView } from '../room/widgets/chat/ChatWidgetView';
+import { LivecamClockView } from './LivecamClockView';
 import { LivecamNameTagsView } from './LivecamNameTagsView';
 
 /**
@@ -15,7 +17,7 @@ import { LivecamNameTagsView } from './LivecamNameTagsView';
  */
 export const LivecamView: FC = () => {
     const { roomSession = null } = useRoom('roomSession');
-    const { status, closed, onAir, secondsLeft, turnLeft } = useLivecam();
+    const { now, status, closed, onAir, secondsLeft, turnLeft } = useLivecam();
     const stageRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -33,6 +35,9 @@ export const LivecamView: FC = () => {
     }, []);
 
     const showRoom = onAir && !closed && !!roomSession;
+
+    useLivecamCamera(showRoom ? roomSession.roomId : 0, status?.rotateSeconds ?? 0);
+
     let message: string = null;
 
     if (closed) message = localizeWithFallback('octane.livecam.closed', 'The livecam has stopped. Reload the page to watch again.');
@@ -68,6 +73,7 @@ export const LivecamView: FC = () => {
                         <div className="octane-livecam__clock">{formatLivecamCountdown(secondsLeft)}</div>
                     </div>
                 )}
+                {onAir && !closed && status && <LivecamClockView now={now} roomName={status.roomName} />}
                 {message && (
                     <div className="octane-livecam__message">
                         <div className="octane-livecam__message-card">{message}</div>

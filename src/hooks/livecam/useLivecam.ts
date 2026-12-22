@@ -53,6 +53,7 @@ export const useLivecam = () => {
     }, []);
 
     return {
+        now,
         status,
         closed: connection.phase !== 'connected',
         onAir: (status?.roomId ?? 0) > 0,

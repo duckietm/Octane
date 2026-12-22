@@ -788,7 +788,9 @@ See `docs/ARCHITECTURE.md` "Recently fixed" for fix shapes.
   `components/livecam/LivecamView.tsx` instead of `MainView`, leaves the stored login, heartbeat and token renewal alone,
   and stops the renderer's reconnect (a ticket works once; a retry would count as a failed login). `useLivecam` follows
   the server's `LivecamStatusEvent` (10325) into the room on air; the view shows the room, every name above its avatar
-  (`LivecamNameTagsView`), the chat bubbles (the server already scrambled them) and a LIVE badge with a countdown.
+  (`LivecamNameTagsView`), the chat bubbles (the server already scrambled them), a LIVE badge with a countdown and, top
+  right, a clock with the hotel (`hotel.name`) and room (`LivecamClockView`). A room larger than the screen is toured by
+  the engine's cinematic camera (`useLivecamCamera`; the route is worked out in `api/livecam/LivecamTour.ts`).
   Nothing in it takes the pointer. Server side: `polaris.hotel.livecam`, table `livecam_rooms`, `hotel.livecam.*`.
 - Renderer-SDK mock for Vitest: `src/octane-renderer.mock.ts`
   (aliased over `@octane/renderer` via `vitest.config.mts`).
