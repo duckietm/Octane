@@ -1,4 +1,4 @@
-import { type FC, useActionState, useCallback, useState } from 'react';
+import { type FC, useActionState, useCallback, useId, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
@@ -26,6 +26,7 @@ export const ForgotSubmitButton: FC = () => {
 };
 
 export const ForgotDialog: FC<ForgotDialogProps> = (props) => {
+    const uid = useId();
     const { onCancel, onSubmit, error, info, turnstileEnabled, turnstileSiteKey } = props;
     const [email, setEmail] = useState('');
     const [localError, setLocalError] = useState<string | null>(null);
@@ -66,9 +67,9 @@ export const ForgotDialog: FC<ForgotDialogProps> = (props) => {
             >
                 <form className="card-body octane-card-content-shell" action={submitForgotAction} autoComplete="on">
                     <div className="field">
-                        <label htmlFor="forgot-email">{t('nitro.login.forgot.email.label', 'Email address')}</label>
+                        <label htmlFor={`${uid}-forgot-email`}>{t('nitro.login.forgot.email.label', 'Email address')}</label>
                         <input
-                            id="forgot-email"
+                            id={`${uid}-forgot-email`}
                             name="email"
                             type="email"
                             maxLength={120}

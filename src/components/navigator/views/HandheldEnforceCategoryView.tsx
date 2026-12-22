@@ -1,4 +1,4 @@
-import type { FC } from 'react';
+import { type FC, useId } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
@@ -22,6 +22,7 @@ interface HandheldEnforceCategoryViewProps {
  * choice and sends it.
  */
 export const HandheldEnforceCategoryView: FC<HandheldEnforceCategoryViewProps> = (props) => {
+    const uid = useId();
     const { categories, categoryId, tradeOptions, tradeMode } = props;
     const categoryLabel = localizeWithFallback('navigator.category', 'Category');
     const tradeLabel = localizeWithFallback('navigator.roomsettings.trade_settings', localizeWithFallback('navigator.tradesettings', 'Trading'));
@@ -29,9 +30,9 @@ export const HandheldEnforceCategoryView: FC<HandheldEnforceCategoryViewProps> =
     return (
         <NativeTextTree>
             <div className="octane-handheld-rs-modal" data-testid="enforce-category">
-                <div aria-labelledby="octane-handheld-rs-enforce-title" aria-modal="true" className="octane-handheld-rs__dialog" role="dialog">
+                <div aria-labelledby={`${uid}-octane-handheld-rs-enforce-title`} aria-modal="true" className="octane-handheld-rs__dialog" role="dialog">
                     <div className="octane-handheld-rs__dialog-head">
-                        <h3 className="octane-handheld-rs__dialog-title" id="octane-handheld-rs-enforce-title">
+                        <h3 className="octane-handheld-rs__dialog-title" id={`${uid}-octane-handheld-rs-enforce-title`}>
                             {localizeWithFallback('navigator.enforcecategory.title', 'Choose a category')}
                         </h3>
                         <BaseButton

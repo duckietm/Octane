@@ -24,11 +24,11 @@ export const WiredTriggerClickUserView: FC = () => {
                 <div className="flex flex-col gap-1">
                     <Text bold>{LocalizeText('wiredfurni.params.click_user.settings')}</Text>
                     <div className="flex items-center gap-1">
-                        <Checkbox checked={blockMenuOpen} id="clickUserBlockMenuOpen" onCheckedChange={(nextChecked) => setBlockMenuOpen(nextChecked)} />
+                        <Checkbox checked={blockMenuOpen} onCheckedChange={(nextChecked) => setBlockMenuOpen(nextChecked)} />
                         <Text>{LocalizeText('wiredfurni.params.click_user.block_menu_open')}</Text>
                     </div>
                     <div className="flex items-center gap-1">
-                        <Checkbox checked={doNotRotate} id="clickUserDoNotRotate" onCheckedChange={(nextChecked) => setDoNotRotate(nextChecked)} />
+                        <Checkbox checked={doNotRotate} onCheckedChange={(nextChecked) => setDoNotRotate(nextChecked)} />
                         <Text>{LocalizeText('wiredfurni.params.click_user.do_not_rotate')}</Text>
                     </div>
                 </div>

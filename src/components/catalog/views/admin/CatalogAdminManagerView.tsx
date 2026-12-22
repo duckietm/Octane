@@ -1,4 +1,4 @@
-import { type FC, useCallback, useEffect, useEffectEvent, useMemo, useState } from 'react';
+import { type FC, useCallback, useEffect, useEffectEvent, useId, useMemo, useState } from 'react';
 import {
     FaArrowDown,
     FaArrowsAlt,
@@ -92,6 +92,7 @@ const getOfferIconUrl = (offer: IPurchasableOffer): string | null => {
 };
 
 export const CatalogAdminManagerView: FC = () => {
+    const uid = useId();
     const { rootNode = null, currentPage = null, currentOffer = null } = useCatalogData();
     const { setCurrentPage, setCurrentOffer, currentType } = useCatalogUiState();
     const { activateNode = null } = useCatalogActions();
@@ -843,7 +844,7 @@ export const CatalogAdminManagerView: FC = () => {
                                 key={tab.id}
                                 id={`catalog-studio-tab-${tab.id}`}
                                 value={tab.id}
-                                aria-controls="catalog-studio-active-panel"
+                                aria-controls={`${uid}-catalog-studio-active-panel`}
                                 className={`octane-catalog-admin-tab ${activeTab === tab.id ? 'is-active' : ''}`}
                                 onClick={() => setActiveTab(tab.id)}
                             >
@@ -855,7 +856,7 @@ export const CatalogAdminManagerView: FC = () => {
                     </TabBar>
 
                     <div
-                        id="catalog-studio-active-panel"
+                        id={`${uid}-catalog-studio-active-panel`}
                         className="octane-catalog-admin-panel"
                         role="tabpanel"
                         aria-labelledby={`catalog-studio-tab-${activeTab}`}

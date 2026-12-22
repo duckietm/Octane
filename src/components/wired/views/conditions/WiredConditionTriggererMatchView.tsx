@@ -118,18 +118,12 @@ export const WiredConditionTriggererMatchView: FC = () => {
                 <div className="flex flex-col gap-1">
                     <Text bold>{LocalizeText('wiredfurni.params.picktriggerer')}</Text>
                     <div className="flex items-center gap-1">
-                        <Radio
-                            checked={avatarMode === AVATAR_MODE_ANY}
-                            id="triggererAvatarMode0"
-                            name="triggererAvatarMode"
-                            onCheckedChange={() => setAvatarMode(AVATAR_MODE_ANY)}
-                        />
+                        <Radio checked={avatarMode === AVATAR_MODE_ANY} name="triggererAvatarMode" onCheckedChange={() => setAvatarMode(AVATAR_MODE_ANY)} />
                         <Text>{LocalizeText('wiredfurni.params.anyavatar')}</Text>
                     </div>
                     <div className="flex items-center gap-1">
                         <Radio
                             checked={avatarMode === AVATAR_MODE_CERTAIN}
-                            id="triggererAvatarMode1"
                             name="triggererAvatarMode"
                             onCheckedChange={() => setAvatarMode(AVATAR_MODE_CERTAIN)}
                         />

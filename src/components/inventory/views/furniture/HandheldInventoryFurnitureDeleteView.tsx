@@ -1,4 +1,4 @@
-import type { FC } from 'react';
+import { type FC, useId } from 'react';
 import { LocalizeText, localizeWithFallback, ProductTypeEnum } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { DraggableWindow } from '../../../../common/draggable-window';
@@ -28,6 +28,7 @@ export interface HandheldInventoryFurnitureDeleteViewProps {
  * same confirm as the desktop; InventoryFurnitureDeleteView keeps the amount, the confirm and the packet.
  */
 export const HandheldInventoryFurnitureDeleteView: FC<HandheldInventoryFurnitureDeleteViewProps> = (props) => {
+    const uid = useId();
     const { title, furniTitle, productClassId, isWallItem, extraData, amount, maxAmount, confirming, onAmountChange, onDelete, onClose } = props;
     const several = maxAmount > 1;
 
@@ -35,7 +36,7 @@ export const HandheldInventoryFurnitureDeleteView: FC<HandheldInventoryFurniture
         <NativeTextTree>
             <DraggableWindow uniqueKey="inventory-delete">
                 <div
-                    aria-labelledby="octane-handheld-invdlg-delete-title"
+                    aria-labelledby={`${uid}-octane-handheld-invdlg-delete-title`}
                     className="octane-handheld-invdlg is-delete"
                     data-testid="inventory-delete-card"
                     role="dialog"
@@ -46,7 +47,7 @@ export const HandheldInventoryFurnitureDeleteView: FC<HandheldInventoryFurniture
                                 <path d="M3 4.5 H13 M6.5 4.5 V3 H9.5 V4.5 M4.5 4.5 L5.2 13 H10.8 L11.5 4.5 M7 7 V11 M9 7 V11" />
                             </svg>
                         </span>
-                        <h3 className="octane-handheld-invdlg__title" id="octane-handheld-invdlg-delete-title">
+                        <h3 className="octane-handheld-invdlg__title" id={`${uid}-octane-handheld-invdlg-delete-title`}>
                             {title}
                         </h3>
                         <BaseButton aria-label={LocalizeText('generic.close')} className="octane-handheld-invdlg__close" onClick={onClose}>

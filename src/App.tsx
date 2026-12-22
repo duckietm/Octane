@@ -740,6 +740,7 @@ export const App: FC = () => {
                     )}
                 </SharedHookRegistry>
             )}
+            {/* biome-ignore lint/correctness/useUniqueElementIds: the one mount point draggable windows look up by id */}
             <Base id="draggable-windows-container" />
         </Base>
     );

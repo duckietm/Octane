@@ -5,7 +5,7 @@ import {
     RoomAdPurchaseInfoEvent,
     type RoomEntryData
 } from '@octane/renderer';
-import { type FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useId, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback, NotificationAlertType, SendMessageComposer } from '../../../../../api';
 import { Button } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
@@ -16,6 +16,7 @@ import { CatalogPriceDisplayWidgetView } from '../widgets/CatalogPriceDisplayWid
 import type { CatalogLayoutProps } from './CatalogLayout.types';
 
 export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
+    const uid = useId();
     const { page = null } = props;
     const { simpleAlert = null } = useNotificationActions();
     const [eventName, setEventName] = useState<string>('');
@@ -134,23 +135,23 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
                         ))}
                     </Select>
                 </div>
-                <label className="octane-catalog-air-roomads__label is-name" htmlFor="octane-roomad-name">
+                <label className="octane-catalog-air-roomads__label is-name" htmlFor={`${uid}-octane-roomad-name`}>
                     {LocalizeText('roomad.catalog_name')}
                 </label>
                 <div className="octane-catalog-air-roomads__name">
                     <OctaneInput
-                        id="octane-roomad-name"
+                        id={`${uid}-octane-roomad-name`}
                         maxLength={64}
                         readOnly={extended}
                         value={eventName}
                         onChange={(event) => setEventName(event.target.value)}
                     />
                 </div>
-                <label className="octane-catalog-air-roomads__label is-description" htmlFor="octane-roomad-description">
+                <label className="octane-catalog-air-roomads__label is-description" htmlFor={`${uid}-octane-roomad-description`}>
                     {LocalizeText('roomad.catalog_description')}
                 </label>
                 <textarea
-                    id="octane-roomad-description"
+                    id={`${uid}-octane-roomad-description`}
                     className="octane-catalog-air-roomads__description"
                     maxLength={64}
                     readOnly={extended}

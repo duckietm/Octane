@@ -1,5 +1,5 @@
 import { type BannedUserData, RoomChatSettings, RoomDataParser, RoomModerationSettings } from '@octane/renderer';
-import { type FC, useState } from 'react';
+import { type FC, useId, useState } from 'react';
 import { type IRoomData, LocalizeText, localizeWithFallback, type RoomSettingsFieldError, type RoomSettingsSaveErrorResult } from '../../../../api';
 import { ROOM_PASSWORD_MAX_LENGTH } from '../../../../api/navigator/roomPassword';
 import { BaseButton } from '../../../../common/BaseButton';
@@ -66,6 +66,7 @@ export interface HandheldRoomSettingsBasicViewProps {
 }
 
 export const HandheldRoomSettingsBasicView: FC<HandheldRoomSettingsBasicViewProps> = (props) => {
+    const uid = useId();
     const { roomData, errors, handleChange, categories, maxVisitors, nameTooShort, tag1TooLong, tag2TooLong } = props;
     const [confirm, setConfirm] = useState<RoomDeleteConfirm>(null);
     const tooMany = LocalizeText('navigator.roomsettings.toomanycharacters');
@@ -73,11 +74,11 @@ export const HandheldRoomSettingsBasicView: FC<HandheldRoomSettingsBasicViewProp
     return (
         <>
             <HandheldRsSection>
-                <HandheldRsField htmlFor="octane-rs-name" label={LocalizeText('navigator.roomname')}>
+                <HandheldRsField htmlFor={`${uid}-octane-rs-name`} label={LocalizeText('navigator.roomname')}>
                     <input
                         className="octane-handheld-rs__input"
                         enterKeyHint="done"
-                        id="octane-rs-name"
+                        id={`${uid}-octane-rs-name`}
                         maxLength={props.nameMaxLength}
                         value={props.roomName}
                         onBlur={(event) => props.saveRoomName(event.currentTarget.value)}
@@ -90,10 +91,10 @@ export const HandheldRoomSettingsBasicView: FC<HandheldRoomSettingsBasicViewProp
                         {fieldError(errors.name) ?? (nameTooShort ? LocalizeText('navigator.roomsettings.roomnameismandatory') : null)}
                     </HandheldRsError>
                 </HandheldRsField>
-                <HandheldRsField htmlFor="octane-rs-desc" label={LocalizeText('navigator.roomsettings.desc')}>
+                <HandheldRsField htmlFor={`${uid}-octane-rs-desc`} label={LocalizeText('navigator.roomsettings.desc')}>
                     <textarea
                         className="octane-handheld-rs__input is-area"
-                        id="octane-rs-desc"
+                        id={`${uid}-octane-rs-desc`}
                         maxLength={props.descriptionMaxLength}
                         value={props.roomDescription}
                         onBlur={(event) => props.saveRoomDescription(event.currentTarget.value)}
