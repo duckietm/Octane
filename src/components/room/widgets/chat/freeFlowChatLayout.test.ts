@@ -212,7 +212,9 @@ describe('createLayoutBatcher', () => {
                 const pending = [...callbacks.values()];
 
                 callbacks.clear();
-                pending.forEach((callback) => callback());
+                pending.forEach((callback) => {
+                    callback();
+                });
             },
             get size() {
                 return callbacks.size;

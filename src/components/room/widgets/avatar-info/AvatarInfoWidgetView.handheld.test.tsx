@@ -92,7 +92,9 @@ const localize = (key: string, parameters: string[] = [], values: string[] = [])
             ? ['Sit', 'Lie down', 'Follow', 'Beg', 'Play dead', 'Stay', 'Jump', 'Speak', 'Play', 'Silent'][Number(key.split('.')[2]) % 10]
             : key);
 
-    parameters.forEach((parameter, index) => (text = text.replace(`%${parameter}%`, values[index])));
+    parameters.forEach((parameter, index) => {
+        text = text.replace(`%${parameter}%`, values[index]);
+    });
 
     return text;
 };

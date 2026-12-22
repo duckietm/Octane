@@ -27,7 +27,9 @@ export const ReportSummaryView: FC = () => {
             case ReportType.ROOM: {
                 const reportedRoomId = activeReport.roomId <= 0 ? activeReport.reportedChats[0].roomId : activeReport.roomId;
 
-                activeReport.reportedChats.forEach((entry) => chats.push(entry.webId, ChatEntryPlainText(entry)));
+                activeReport.reportedChats.forEach((entry) => {
+                    chats.push(entry.webId, ChatEntryPlainText(entry));
+                });
 
                 SendMessageComposer(
                     new CallForHelpMessageComposer(activeReport.message, activeReport.cfhTopic, activeReport.reportedUserId, reportedRoomId, chats)
@@ -35,7 +37,9 @@ export const ReportSummaryView: FC = () => {
                 break;
             }
             case ReportType.IM:
-                activeReport.reportedChats.forEach((entry) => chats.push(entry.webId, ChatEntryPlainText(entry)));
+                activeReport.reportedChats.forEach((entry) => {
+                    chats.push(entry.webId, ChatEntryPlainText(entry));
+                });
 
                 SendMessageComposer(new CallForHelpFromIMMessageComposer(activeReport.message, activeReport.cfhTopic, activeReport.reportedUserId, chats));
                 break;

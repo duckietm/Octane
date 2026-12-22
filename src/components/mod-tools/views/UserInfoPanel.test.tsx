@@ -122,7 +122,9 @@ describe('UserInfoPanel', () => {
         const links = screen.getAllByRole('button', { name: 'view' });
 
         expect(links).toHaveLength(4);
-        links.forEach((link) => fireEvent.click(link));
+        links.forEach((link) => {
+            fireEvent.click(link);
+        });
 
         // cautions, bans, trade locks and the banned accounts, in the order the rows are laid out
         expect(onOpenRecords.mock.calls).toEqual([

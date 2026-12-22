@@ -106,7 +106,12 @@ import { UserSettingsEvent, UserSettingsPrivacyComposer, UserSettingsSoundCompos
 import { UserSettingsView } from './UserSettingsView';
 
 const phone = (orientation: 'portrait' | 'landscape' = 'portrait') => act(() => useHandheldStore.setState({ layout: { active: true, orientation } }));
-const link = (url: string) => act(() => mocks.trackers.forEach((tracker) => url.startsWith(tracker.eventUrlPrefix) && tracker.linkReceived(url)));
+const link = (url: string) =>
+    act(() =>
+        mocks.trackers.forEach((tracker) => {
+            if (url.startsWith(tracker.eventUrlPrefix)) tracker.linkReceived(url);
+        })
+    );
 const receiveSettings = () =>
     act(() =>
         mocks.handlers.get(UserSettingsEvent)({

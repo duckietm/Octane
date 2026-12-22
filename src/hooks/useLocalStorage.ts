@@ -16,7 +16,9 @@ export const discardLocalStorage = (keys: string[]): void => {
     for (const key of keys) {
         const storageKey = storageKeyOf(key);
 
-        liveResets.get(storageKey)?.forEach((reset) => reset());
+        liveResets.get(storageKey)?.forEach((reset) => {
+            reset();
+        });
 
         try {
             window.localStorage.removeItem(storageKey);
@@ -64,7 +66,10 @@ const removeAccountLocalStorage = (keys: string[], keepUserId = 0): void => {
  * initial value (a logout, a session that ended, a ban).
  */
 export const discardAccountLocalStorage = (keys: string[]): void => {
-    for (const key of keys) liveResets.get(accountResetKey(key))?.forEach((reset) => reset());
+    for (const key of keys)
+        liveResets.get(accountResetKey(key))?.forEach((reset) => {
+            reset();
+        });
 
     removeAccountLocalStorage(keys);
 };

@@ -450,8 +450,12 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
 
         // A duplicate copies the tasks, prizes and texts right behind the track; the queue keeps them in order.
         if (duplicateFrom) {
-            duplicateFrom.tasks.forEach((task) => saveTask?.(taskToInput(trackForm.id, task)));
-            duplicateFrom.prizes.forEach((prize) => savePrize?.(prizeToInput(trackForm.id, prize)));
+            duplicateFrom.tasks.forEach((task) => {
+                saveTask?.(taskToInput(trackForm.id, task));
+            });
+            duplicateFrom.prizes.forEach((prize) => {
+                savePrize?.(prizeToInput(trackForm.id, prize));
+            });
 
             const texts = Object.entries(duplicateFrom.texts ?? {}).map(([key, value]) => ({ key, value }));
 

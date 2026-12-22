@@ -57,7 +57,12 @@ vi.mock('../../hooks', async (importOriginal) => ({
 
 import { FortuneWheelView } from './FortuneWheelView';
 
-const show = () => act(() => wheel.trackers.forEach((tracker) => tracker.linkReceived('fortune-wheel/show')));
+const show = () =>
+    act(() =>
+        wheel.trackers.forEach((tracker) => {
+            tracker.linkReceived('fortune-wheel/show');
+        })
+    );
 
 /** Ends the running phase of the wheel's own transform transition, as the browser does. */
 const endTransition = () => {

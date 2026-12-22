@@ -18,11 +18,21 @@ const useGroupState = () => {
             groupColorsB: []
         };
 
-        parser.bases.forEach((images, id) => customize.badgeBases.push({ id, images }));
-        parser.symbols.forEach((images, id) => customize.badgeSymbols.push({ id, images }));
-        parser.partColors.forEach((color, id) => customize.badgePartColors.push({ id, color }));
-        parser.colorsA.forEach((color, id) => customize.groupColorsA.push({ id, color }));
-        parser.colorsB.forEach((color, id) => customize.groupColorsB.push({ id, color }));
+        parser.bases.forEach((images, id) => {
+            customize.badgeBases.push({ id, images });
+        });
+        parser.symbols.forEach((images, id) => {
+            customize.badgeSymbols.push({ id, images });
+        });
+        parser.partColors.forEach((color, id) => {
+            customize.badgePartColors.push({ id, color });
+        });
+        parser.colorsA.forEach((color, id) => {
+            customize.groupColorsA.push({ id, color });
+        });
+        parser.colorsB.forEach((color, id) => {
+            customize.groupColorsB.push({ id, color });
+        });
 
         const CompareId = (a: { id: number }, b: { id: number }) => {
             if (a.id < b.id) return -1;

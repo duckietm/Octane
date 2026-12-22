@@ -618,7 +618,7 @@ export class SnowWarSimulation {
                 return;
             }
             case SNOWWAR_EVENT_RAY_GUN_BURST: {
-                RAY_GUN_SPREAD.forEach(([dx, dy], index) =>
+                RAY_GUN_SPREAD.forEach(([dx, dy], index) => {
                     this.launchSnowball(
                         event.p1 + index,
                         event.p2,
@@ -627,8 +627,8 @@ export class SnowWarSimulation {
                         event.p5,
                         index === 0,
                         false
-                    )
-                );
+                    );
+                });
                 return;
             }
             case SNOWWAR_EVENT_HIT: {

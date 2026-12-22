@@ -209,7 +209,9 @@ export const applyTextTranslationLocale = async (languageCode: string): Promise<
     const data = await loadTextTranslationData(selectedLocale.file, textUrl);
     const overrideValues = new Map<string, string>();
 
-    Object.keys(data || {}).forEach((key) => overrideValues.set(key, data[key]));
+    Object.keys(data || {}).forEach((key) => {
+        overrideValues.set(key, data[key]);
+    });
     localizationManager.setOverrideValues(overrideValues);
 
     dispatchLocalizationUpdated();
@@ -580,7 +582,9 @@ const useTranslationStore = () => {
         return () => {
             clearLanguagesTimeout();
 
-            pendingRequestsRef.current.forEach((pendingRequest) => window.clearTimeout(pendingRequest.timeoutId));
+            pendingRequestsRef.current.forEach((pendingRequest) => {
+                window.clearTimeout(pendingRequest.timeoutId);
+            });
             pendingRequestsRef.current.clear();
             outgoingQueueRef.current.clear();
         };

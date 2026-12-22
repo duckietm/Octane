@@ -6,7 +6,9 @@ vi.mock('../../../api', () => ({
     LocalizeText: (key: string, params: string[] | null, replacements: string[] | null) => {
         let value = texts[key] ?? key;
 
-        params?.forEach((param, index) => (value = value.replace(`%${param}%`, replacements[index])));
+        params?.forEach((param, index) => {
+            value = value.replace(`%${param}%`, replacements[index]);
+        });
 
         return value;
     }

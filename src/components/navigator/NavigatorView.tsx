@@ -235,7 +235,9 @@ export const NavigatorView: FC = () => {
         };
 
         const observer = new ResizeObserver(sizeTabs);
-        labels.forEach((label) => observer.observe(label));
+        labels.forEach((label) => {
+            observer.observe(label);
+        });
         sizeTabs();
 
         return () => observer.disconnect();
@@ -248,7 +250,9 @@ export const NavigatorView: FC = () => {
         const updateScrollState = () => setResultsScrollable(results.scrollHeight > results.clientHeight);
         const observer = new ResizeObserver(updateScrollState);
         observer.observe(results);
-        Array.from(results.children).forEach((child) => observer.observe(child));
+        Array.from(results.children).forEach((child) => {
+            observer.observe(child);
+        });
         updateScrollState();
 
         return () => observer.disconnect();

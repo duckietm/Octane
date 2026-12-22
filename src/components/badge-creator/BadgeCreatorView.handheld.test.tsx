@@ -67,7 +67,9 @@ const phone = (orientation: 'portrait' | 'landscape' = 'portrait') => act(() => 
 const open = async () => {
     render(<BadgeCreatorView />);
     await act(async () => {
-        mocks.trackers.forEach((tracker) => tracker.linkReceived('badge-creator/show'));
+        mocks.trackers.forEach((tracker) => {
+            tracker.linkReceived('badge-creator/show');
+        });
         await Promise.resolve();
     });
 };

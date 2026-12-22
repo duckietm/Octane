@@ -10,7 +10,9 @@ vi.mock('../utils/LocalizeText', () => ({
     LocalizeText: (key: string, names: string[] = [], values: string[] = []) => {
         let text = texts.get(key) ?? key;
 
-        names?.forEach((name, index) => (text = text.replaceAll(`%${name}%`, values[index])));
+        names?.forEach((name, index) => {
+            text = text.replaceAll(`%${name}%`, values[index]);
+        });
 
         return text;
     }

@@ -408,7 +408,11 @@ describe('RewardTrackView', () => {
 
             const pending = frames.splice(0);
 
-            act(() => pending.forEach((callback) => callback(now)));
+            act(() =>
+                pending.forEach((callback) => {
+                    callback(now);
+                })
+            );
         };
 
         const track = makeTrack(60);

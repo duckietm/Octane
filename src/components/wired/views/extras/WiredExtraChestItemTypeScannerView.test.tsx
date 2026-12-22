@@ -119,7 +119,9 @@ describe('WiredExtraChestItemTypeScannerView', () => {
             { itemId: 8, name: 'list', hasValue: true, availability: 0, isTextConnected: false, valueShape: 'array' }
         ];
         mocks.rows = [];
-        Object.values(mocks).forEach((value) => (typeof value === 'function' && 'mockClear' in value ? value.mockClear() : null));
+        Object.values(mocks).forEach((value) => {
+            if (typeof value === 'function' && 'mockClear' in value) value.mockClear();
+        });
     });
 
     afterEach(() => cleanup());
