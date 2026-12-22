@@ -45,7 +45,9 @@ export class ChatBubbleUtilities {
     public static async setFigureImage(figure: string): Promise<string> {
         const avatarImage = GetAvatarRenderManager().createAvatarImage(figure, AvatarScaleType.LARGE, null, {
             resetFigure: (figure) => ChatBubbleUtilities.setFigureImage(figure),
-            dispose: () => {},
+            dispose: () => {
+                // Nothing to release.
+            },
             disposed: false
         });
 

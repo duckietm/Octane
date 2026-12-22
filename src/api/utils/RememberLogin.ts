@@ -69,14 +69,18 @@ export const SetRememberLogin = (data: RememberLoginData): void => {
 
     try {
         window.localStorage.setItem(REMEMBER_LOGIN_KEY, JSON.stringify(entry));
-    } catch {}
+    } catch {
+        // Storage may be blocked or full: the value is simply not kept.
+    }
 };
 
 export const ClearRememberLogin = (): void => {
     try {
         window.localStorage.removeItem(REMEMBER_LOGIN_KEY);
         window.localStorage.removeItem(LEGACY_REMEMBER_LOGIN_KEY);
-    } catch {}
+    } catch {
+        // Storage may be blocked: there is nothing to remove then.
+    }
 };
 
 /**

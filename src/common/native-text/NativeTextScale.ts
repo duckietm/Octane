@@ -32,7 +32,10 @@ export const getTransformedSpacedScale = (displayScale: number, transformScale: 
 };
 
 const subscribe = (onChange: () => void) => {
-    if (typeof matchMedia !== 'function') return () => {};
+    if (typeof matchMedia !== 'function')
+        return () => {
+            // Nothing was subscribed, so there is nothing to undo.
+        };
 
     let query: MediaQueryList = null;
 
@@ -69,7 +72,9 @@ export const getNativeTextSampling = (): 'pixelated' | 'auto' => {
     return Number.isInteger(Number.isFinite(ratio) && ratio > 0 ? ratio : 1) ? 'pixelated' : 'auto';
 };
 
-const subscribeNothing = () => () => {};
+const subscribeNothing = () => () => {
+    // Nothing was subscribed, so there is nothing to undo.
+};
 
 /** Only a native-resolution text follows the pixel ratio; every other text keeps its constant answer and subscribes to nothing. */
 export const useNativeTextSampling = (enabled: boolean): 'pixelated' | 'auto' =>

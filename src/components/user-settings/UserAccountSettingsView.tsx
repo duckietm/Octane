@@ -204,7 +204,9 @@ export const UserAccountSettingsView: FC = () => {
             let payload: Record<string, unknown> = {};
             try {
                 payload = await response.json();
-            } catch {}
+            } catch {
+                // A body that is not JSON leaves the payload empty.
+            }
 
             if (!response.ok) {
                 const message = localizeServerMessage(
@@ -278,7 +280,9 @@ export const UserAccountSettingsView: FC = () => {
             let payload: Record<string, unknown> = {};
             try {
                 payload = await response.json();
-            } catch {}
+            } catch {
+                // A body that is not JSON leaves the payload empty.
+            }
 
             if (!response.ok) {
                 const message = localizeServerMessage(
@@ -367,7 +371,9 @@ export const UserAccountSettingsView: FC = () => {
             let payload: Record<string, unknown> = {};
             try {
                 payload = await response.json();
-            } catch {}
+            } catch {
+                // A body that is not JSON leaves the payload empty.
+            }
 
             if (!response.ok) {
                 const message = localizeServerMessage(
@@ -396,7 +402,9 @@ export const UserAccountSettingsView: FC = () => {
             window.setTimeout(() => {
                 try {
                     window.location.reload();
-                } catch {}
+                } catch {
+                    // Reload refused: the session is cleared either way.
+                }
             }, 2500);
         } catch {
             setFeedback({ kind: 'error', message: localizeWithFallback('usersettings.error.network', "Couldn't reach the server. Please try again.") });

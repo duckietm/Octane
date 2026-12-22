@@ -97,7 +97,9 @@ export class Offer implements IPurchasableOffer {
         return false;
     }
 
-    public activate(): void {}
+    public activate(): void {
+        // Part of the interface: this offer has nothing to activate.
+    }
 
     public get clubLevel(): number {
         return this._clubLevel;

@@ -102,7 +102,9 @@ const WardrobePartItem: FC<WardrobePartItemProps> = ({ setType, partId, colorIds
                     partColors
                 );
                 if (!cancelled && url) setAssetUrl(url);
-            } catch {}
+            } catch {
+                // No thumbnail: the slot stays without an image.
+            }
         };
 
         void loadThumbnail();

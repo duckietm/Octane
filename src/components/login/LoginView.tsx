@@ -297,7 +297,9 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
         let payload: Record<string, unknown> = {};
         try {
             payload = await response.json();
-        } catch {}
+        } catch {
+            // A body that is not JSON leaves the payload empty.
+        }
 
         return { ok: response.ok, status: response.status, payload };
     }, []);
@@ -391,7 +393,9 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
                     enabled: payload.turnstile.enabled === true,
                     sitekey: typeof payload.turnstile.sitekey === 'string' ? payload.turnstile.sitekey : ''
                 });
-            } catch {}
+            } catch {
+                // The check is optional: without an answer the configured value stays.
+            }
         })();
 
         return () => controller.abort();

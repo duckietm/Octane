@@ -299,13 +299,17 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
     useEffect(() => {
         try {
             window.localStorage.setItem(LEFT_COLLAPSED_STORAGE_KEY, leftCollapsed ? '1' : '0');
-        } catch {}
+        } catch {
+            // Storage may be blocked or full: the value is simply not kept.
+        }
     }, [leftCollapsed]);
 
     useEffect(() => {
         try {
             window.localStorage.setItem(RIGHT_COLLAPSED_STORAGE_KEY, rightCollapsed ? '1' : '0');
-        } catch {}
+        } catch {
+            // Storage may be blocked or full: the value is simply not kept.
+        }
     }, [rightCollapsed]);
 
     // Adding or removing a dock button moves the edge the chat is measured against. The ResizeObserver below watches

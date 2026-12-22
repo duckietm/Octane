@@ -74,9 +74,13 @@ const configuredHosts = (): Set<string> => {
 
             try {
                 hosts.add(new URL(value, window.location.href).host.toLowerCase());
-            } catch {}
+            } catch {
+                // Not a URL after all: it names no host.
+            }
         });
-    } catch {}
+    } catch {
+        // Configuration not ready: no host is trusted yet.
+    }
 
     return hosts;
 };

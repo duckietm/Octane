@@ -12,7 +12,9 @@ const NAVIGATOR_DEFAULT_HEIGHT = 628;
 const persistBooleanPreference = (key: string, value: boolean) => {
     try {
         window.localStorage.setItem(key, value ? '1' : '0');
-    } catch {}
+    } catch {
+        // Storage may be blocked or full: the value is simply not kept.
+    }
 };
 
 const readBooleanPreference = (key: string, fallback: boolean) => {
@@ -38,7 +40,9 @@ const readResultCodeList = (key: string): string[] => {
 const persistResultCodeList = (key: string, codes: string[]) => {
     try {
         window.localStorage.setItem(key, JSON.stringify(codes));
-    } catch {}
+    } catch {
+        // Storage may be blocked or full: the value is simply not kept.
+    }
 };
 
 const readResultViewModes = (): Record<string, number> => {
@@ -263,7 +267,9 @@ export const useNavigatorUiStore = createOctaneStore<NavigatorUiState & Navigato
 
             try {
                 window.localStorage.setItem(RESULT_VIEW_MODES_STORAGE_KEY, JSON.stringify(resultViewModes));
-            } catch {}
+            } catch {
+                // Storage may be blocked or full: the value is simply not kept.
+            }
 
             SendMessageComposer(new NavigatorCategoryListModeComposer(code, resultViewModes[code]));
 

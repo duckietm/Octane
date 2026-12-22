@@ -267,7 +267,13 @@ export const HousekeepingDashboardTab: FC = () => {
                                     size="sm"
                                     variant="primary"
                                     disabled={!canSendAlert}
-                                    onClick={() => onSubmitAlert({ preventDefault: () => {} } as FormEvent)}
+                                    onClick={() =>
+                                        onSubmitAlert({
+                                            preventDefault: () => {
+                                                // There is no real event to cancel.
+                                            }
+                                        } as FormEvent)
+                                    }
                                 >
                                     <FaPaperPlane size={9} className={isSendingAlert ? 'animate-pulse' : ''} />
                                     <span className="ml-1">{LocalizeText('housekeeping.hotel.alert.send')}</span>

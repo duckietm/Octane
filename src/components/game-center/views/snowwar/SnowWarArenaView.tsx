@@ -718,7 +718,9 @@ export const SnowWarArenaView: FC = () => {
             suppressEditorClickRef.current = true;
             try {
                 event.currentTarget.setPointerCapture(event.pointerId);
-            } catch {}
+            } catch {
+                // The pointer may already be gone: the gesture goes on without capture.
+            }
 
             const gesture: EditorGesture = {
                 mode,
@@ -764,7 +766,9 @@ export const SnowWarArenaView: FC = () => {
             setEditorArea(null);
             try {
                 event.currentTarget.releasePointerCapture(event.pointerId);
-            } catch {}
+            } catch {
+                // The capture may already be released.
+            }
 
             if (gesture.mode === 'area') {
                 const tiles = getSnowWarEditorArea(gesture.start, gesture.end);
@@ -784,7 +788,9 @@ export const SnowWarArenaView: FC = () => {
         setEditorArea(null);
         try {
             event.currentTarget.releasePointerCapture(event.pointerId);
-        } catch {}
+        } catch {
+            // The capture may already be released.
+        }
     }, []);
 
     const fireRayGun = useCallback(

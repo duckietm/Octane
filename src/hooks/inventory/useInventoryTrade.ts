@@ -269,7 +269,9 @@ const useInventoryTradeState = () => {
         setTradeState(reopenedTradeState);
     });
 
-    useMessageEvent<TradingNotOpenEvent>(TradingNotOpenEvent, () => {});
+    useMessageEvent<TradingNotOpenEvent>(TradingNotOpenEvent, () => {
+        // Nothing to do: the trade simply never opened.
+    });
 
     useMessageEvent<TradingOpenEvent>(TradingOpenEvent, (event) => {
         const parser = event.getParser();

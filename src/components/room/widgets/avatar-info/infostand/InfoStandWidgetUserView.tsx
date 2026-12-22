@@ -93,7 +93,9 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
             .then((leaderboard) => {
                 if (!cancelled) setBadgesRank({ userId: webID, rank: getBadgesRank(leaderboard, webID) });
             })
-            .catch(() => {});
+            .catch(() => {
+                // Best effort: without the leaderboard the rank is simply not shown.
+            });
 
         return () => {
             cancelled = true;

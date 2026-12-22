@@ -170,7 +170,14 @@ export const SnowWarLobbyView: FC = () => {
         const session = GetSessionDataManager?.();
         if (!engine || !session) return;
 
-        const listener = { imageReady: () => {}, imageFailed: () => {} };
+        const listener = {
+            imageReady: () => {
+                // Only warms the image cache: the result is not used.
+            },
+            imageFailed: () => {
+                // Only warms the image cache: the result is not used.
+            }
+        };
         const warmed = new Set<number>();
         for (const item of items) {
             const furniData = session.getFloorItemDataByName?.(item.name);

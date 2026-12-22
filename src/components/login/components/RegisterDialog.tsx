@@ -227,7 +227,9 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
             .then((json) => {
                 if (!cancelled && json) setFigureData(json as FigureData);
             })
-            .catch(() => {});
+            .catch(() => {
+                // No figure data: the avatar step stays on its defaults.
+            });
         return () => {
             cancelled = true;
         };
@@ -280,7 +282,9 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
                 }
                 if (parsed.length) setHotLooks(parsed);
             })
-            .catch(() => {});
+            .catch(() => {
+                // No hot looks: the list stays empty.
+            });
         return () => {
             cancelled = true;
         };

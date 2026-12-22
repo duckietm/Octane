@@ -53,7 +53,9 @@ export const useTool = (state: FloorplanState, dispatch: Dispatch<FloorplanActio
             lastTileRef.current = null;
             try {
                 e.currentTarget.setPointerCapture?.(e.pointerId);
-            } catch {}
+            } catch {
+                // The pointer may already be gone: the gesture goes on without capture.
+            }
 
             if (state.squareSelect) {
                 const hit = projection.fromClient(e.clientX, e.clientY);
@@ -92,7 +94,9 @@ export const useTool = (state: FloorplanState, dispatch: Dispatch<FloorplanActio
             lastTileRef.current = null;
             try {
                 e.currentTarget.releasePointerCapture?.(e.pointerId);
-            } catch {}
+            } catch {
+                // The capture may already be released.
+            }
 
             if (state.squareSelect && squareStartRef.current) {
                 squareStartRef.current = null;

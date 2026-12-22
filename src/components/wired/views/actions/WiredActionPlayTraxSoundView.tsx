@@ -55,7 +55,9 @@ const packIcon = (packId: number): string | null => {
 const previewSample = (sampleId: number) => {
     void GetSoundManager()
         ?.musicController?.previewSample(sampleId)
-        ?.catch(() => {});
+        ?.catch(() => {
+            // A preview that cannot play stays silent.
+        });
 };
 
 const PackIcon: FC<{ packId: number }> = ({ packId }) => {

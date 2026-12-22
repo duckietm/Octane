@@ -111,6 +111,7 @@
                 "noArrayIndexKey": "warn",
                 "noAssignInExpressions": "warn",
                 "noDoubleEquals": "error",
+                "noEmptyBlockStatements": "error",
                 "noGlobalIsFinite": "error",
                 "noGlobalIsNan": "error",
                 "noImplicitAnyLet": "error",
@@ -148,6 +149,16 @@
                 "rules": {
                     "correctness": {
                         "noComponentHookFactories": "off"
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/octane-renderer.mock.ts"],
+            "linter": {
+                "rules": {
+                    "suspicious": {
+                        "noEmptyBlockStatements": "off"
                     }
                 }
             }

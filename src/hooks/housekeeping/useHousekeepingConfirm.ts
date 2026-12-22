@@ -29,7 +29,9 @@ export const useHousekeepingConfirm = () => {
             showConfirm(
                 message,
                 () => void onConfirm(),
-                () => {},
+                () => {
+                    // Cancelling changes nothing.
+                },
                 confirmText,
                 cancelText,
                 title
