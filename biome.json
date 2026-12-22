@@ -51,6 +51,7 @@
                 "useSemanticElements": "warn"
             },
             "complexity": {
+                "noCommaOperator": "error",
                 "noImportantStyles": "off",
                 "noThisInStatic": "error",
                 "noUselessFragments": "error",
@@ -160,6 +161,16 @@
                 "rules": {
                     "suspicious": {
                         "noEmptyBlockStatements": "off"
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["src/common/native-text/NativeText{Compose,Csm,Glyph,Layout,Math,Raster,Renderer,Runs}.ts"],
+            "linter": {
+                "rules": {
+                    "complexity": {
+                        "noCommaOperator": "off"
                     }
                 }
             }

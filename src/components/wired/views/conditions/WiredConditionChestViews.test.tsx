@@ -83,15 +83,19 @@ vi.mock('./WiredConditionBaseView', () => ({
         save,
         footer,
         requiresFurni
-    }: PropsWithChildren<{ save: () => void; footer?: ReactNode; requiresFurni?: number }>) => (
-        <div data-requires-furni={(mocks.requiresFurni.push(requiresFurni ?? 0), requiresFurni)}>
-            {children}
-            {footer}
-            <button type="button" onClick={save}>
-                Save
-            </button>
-        </div>
-    )
+    }: PropsWithChildren<{ save: () => void; footer?: ReactNode; requiresFurni?: number }>) => {
+        mocks.requiresFurni.push(requiresFurni ?? 0);
+
+        return (
+            <div data-requires-furni={requiresFurni}>
+                {children}
+                {footer}
+                <button type="button" onClick={save}>
+                    Save
+                </button>
+            </div>
+        );
+    }
 }));
 
 import { WiredConditionChestHasItemsView } from './WiredConditionChestHasItemsView';
