@@ -30,7 +30,9 @@ export const InventoryPetImageView: FC<{ pet: InventoryPetImageSource; preview?:
 
                     if (!disposed && request === revision) setImage(nextImage);
                 },
-                imageFailed: () => {}
+                imageFailed: () => {
+                    // No image: the slot stays as it is.
+                }
             },
             !fullBody,
             0,

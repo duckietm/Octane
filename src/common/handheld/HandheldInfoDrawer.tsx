@@ -121,7 +121,9 @@ export const HandheldInfoDrawer: FC<HandheldInfoDrawerProps> = ({
 
         try {
             event.currentTarget.setPointerCapture(event.pointerId);
-        } catch {}
+        } catch {
+            // The pointer may already be gone: the gesture goes on without capture.
+        }
     };
 
     const onDragMove = (event: PointerEvent<HTMLElement>) => {

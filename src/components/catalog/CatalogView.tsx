@@ -52,7 +52,11 @@ const CatalogViewInner: FC = () => {
     } = useCatalogActions();
     const catalogAdmin = useCatalogAdmin();
     const adminMode = catalogAdmin?.adminMode ?? false;
-    const setAdminMode = catalogAdmin?.setAdminMode ?? (() => {});
+    const setAdminMode =
+        catalogAdmin?.setAdminMode ??
+        (() => {
+            // Without the admin hook there is no mode to switch.
+        });
 
     // One function for the whole session: a layout that hides the navigation must not hide it again on every render.
     const hideNavigation = useCallback(() => setNavigationHidden?.(true), [setNavigationHidden]);

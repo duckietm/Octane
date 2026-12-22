@@ -1,5 +1,5 @@
 import { GetConfiguration } from '@octane/renderer';
-import { type FC, useActionState, useCallback, useEffect, useMemo, useState } from 'react';
+import { type FC, useActionState, useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { FaDice } from 'react-icons/fa';
 import { GetConfigurationValue } from '../../../api';
 import { BaseButton } from '../../../common/BaseButton';
@@ -110,6 +110,7 @@ export const buildFigureString = (selection: FigureSelection): string => {
 };
 
 export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
+    const uid = useId();
     const { onCancel, onSubmit, onCheckEmail, onCheckUsername, onCheckServer, submitting, error, info, turnstileEnabled, turnstileSiteKey, roomTemplatesUrl } =
         props;
 
@@ -227,7 +228,9 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
             .then((json) => {
                 if (!cancelled && json) setFigureData(json as FigureData);
             })
-            .catch(() => {});
+            .catch(() => {
+                // No figure data: the avatar step stays on its defaults.
+            });
         return () => {
             cancelled = true;
         };
@@ -280,7 +283,9 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
                 }
                 if (parsed.length) setHotLooks(parsed);
             })
-            .catch(() => {});
+            .catch(() => {
+                // No hot looks: the list stays empty.
+            });
         return () => {
             cancelled = true;
         };
@@ -582,9 +587,9 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
                             </div>
                         )}
                         <div className="field">
-                            <label htmlFor="register-email">{t('nitro.login.forgot.email.label', 'Email')}</label>
+                            <label htmlFor={`${uid}-register-email`}>{t('nitro.login.forgot.email.label', 'Email')}</label>
                             <input
-                                id="register-email"
+                                id={`${uid}-register-email`}
                                 name="email"
                                 type="email"
                                 maxLength={120}
@@ -594,9 +599,9 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
                             />
                         </div>
                         <div className="field">
-                            <label htmlFor="register-password">{t('generic.password', 'Password')}</label>
+                            <label htmlFor={`${uid}-register-password`}>{t('generic.password', 'Password')}</label>
                             <input
-                                id="register-password"
+                                id={`${uid}-register-password`}
                                 name="password"
                                 type="password"
                                 maxLength={128}
@@ -606,9 +611,9 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
                             />
                         </div>
                         <div className="field">
-                            <label htmlFor="register-confirm">{t('nitro.login.register.confirm.label', 'Confirm password')}</label>
+                            <label htmlFor={`${uid}-register-confirm`}>{t('nitro.login.register.confirm.label', 'Confirm password')}</label>
                             <input
-                                id="register-confirm"
+                                id={`${uid}-register-confirm`}
                                 name="confirm"
                                 type="password"
                                 maxLength={128}
@@ -649,7 +654,7 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
                         )}
                         <div className="field">
                             <input
-                                id="register-username"
+                                id={`${uid}-register-username`}
                                 type="text"
                                 maxLength={16}
                                 autoComplete="username"

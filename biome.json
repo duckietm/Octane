@@ -86,6 +86,7 @@
                 "noUnusedPrivateClassMembers": "error",
                 "noUnusedVariables": "error",
                 "useJsxKeyInIterable": "error",
+                "useUniqueElementIds": "error",
                 "useParseIntRadix": "error",
                 "useExhaustiveDependencies": {
                     "level": "error",
@@ -111,6 +112,7 @@
                 "noArrayIndexKey": "warn",
                 "noAssignInExpressions": "warn",
                 "noDoubleEquals": "error",
+                "noEmptyBlockStatements": "error",
                 "noGlobalIsFinite": "error",
                 "noGlobalIsNan": "error",
                 "noImplicitAnyLet": "error",
@@ -148,6 +150,16 @@
                 "rules": {
                     "correctness": {
                         "noComponentHookFactories": "off"
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/octane-renderer.mock.ts"],
+            "linter": {
+                "rules": {
+                    "suspicious": {
+                        "noEmptyBlockStatements": "off"
                     }
                 }
             }

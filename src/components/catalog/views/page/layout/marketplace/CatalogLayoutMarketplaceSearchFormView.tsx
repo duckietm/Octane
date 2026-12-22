@@ -1,4 +1,4 @@
-import type { FC } from 'react';
+import { type FC, useId } from 'react';
 import {
     collectiblesMarketplaceText,
     localizeWithFallback,
@@ -57,6 +57,7 @@ const digits = (value: string) => value.replace(/[^0-9]/g, '').substring(0, MARK
  * marketplace_search_advanced, both 360x120.
  */
 export const SearchFormView: FC<SearchFormViewProps> = (props) => {
+    const uid = useId();
     const {
         searchType,
         sortTypes = [],
@@ -115,26 +116,26 @@ export const SearchFormView: FC<SearchFormViewProps> = (props) => {
     return (
         <NativeTextTree>
             <div className={`octane-marketplace-search is-advanced${layoutClass}`}>
-                <label className="marketplace-search-label is-name" htmlFor="marketplace-search-input">
+                <label className="marketplace-search-label is-name" htmlFor={`${uid}-marketplace-search-input`}>
                     {text('catalog.marketplace.search_name')}
                 </label>
                 <span className="marketplace-search-input is-name">
                     <input
                         autoComplete="off"
-                        id="marketplace-search-input"
+                        id={`${uid}-marketplace-search-input`}
                         maxLength={MARKETPLACE_MAX_SEARCH_LENGTH}
                         type="text"
                         value={form.query}
                         onChange={(event) => onFormChange({ ...form, query: event.target.value.substring(0, MARKETPLACE_MAX_SEARCH_LENGTH) })}
                     />
                 </span>
-                <label className="marketplace-search-label is-price" htmlFor="marketplace-search-min-price">
+                <label className="marketplace-search-label is-price" htmlFor={`${uid}-marketplace-search-min-price`}>
                     {text('catalog.marketplace.search_price')}
                 </label>
                 <span className="marketplace-search-input is-min">
                     <input
                         autoComplete="off"
-                        id="marketplace-search-min-price"
+                        id={`${uid}-marketplace-search-min-price`}
                         inputMode="numeric"
                         type="text"
                         value={form.minPrice}

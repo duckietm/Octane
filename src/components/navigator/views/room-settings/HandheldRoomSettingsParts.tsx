@@ -130,24 +130,28 @@ export const HandheldRsConfirm: FC<{
     tone?: 'danger' | 'primary';
     onConfirm: () => void;
     onCancel: () => void;
-}> = ({ title, message, confirmLabel, tone = 'danger', onConfirm, onCancel }) => (
-    <div className="octane-handheld-rs__scrim" data-testid="rs-confirm">
-        <div aria-labelledby="octane-handheld-rs-confirm-title" aria-modal="true" className="octane-handheld-rs__dialog" role="alertdialog">
-            <h3 className="octane-handheld-rs__dialog-title" id="octane-handheld-rs-confirm-title">
-                {title}
-            </h3>
-            <p className="octane-handheld-rs__dialog-text">{message}</p>
-            <div className="octane-handheld-rs__dialog-actions">
-                <BaseButton className="octane-handheld-rs__button is-secondary" onClick={onCancel}>
-                    {LocalizeText('generic.cancel')}
-                </BaseButton>
-                <BaseButton className={`octane-handheld-rs__button ${tone === 'danger' ? 'is-danger' : 'is-primary'}`} onClick={onConfirm}>
-                    {confirmLabel}
-                </BaseButton>
+}> = ({ title, message, confirmLabel, tone = 'danger', onConfirm, onCancel }) => {
+    const titleId = useId();
+
+    return (
+        <div className="octane-handheld-rs__scrim" data-testid="rs-confirm">
+            <div aria-labelledby={titleId} aria-modal="true" className="octane-handheld-rs__dialog" role="alertdialog">
+                <h3 className="octane-handheld-rs__dialog-title" id={titleId}>
+                    {title}
+                </h3>
+                <p className="octane-handheld-rs__dialog-text">{message}</p>
+                <div className="octane-handheld-rs__dialog-actions">
+                    <BaseButton className="octane-handheld-rs__button is-secondary" onClick={onCancel}>
+                        {LocalizeText('generic.cancel')}
+                    </BaseButton>
+                    <BaseButton className={`octane-handheld-rs__button ${tone === 'danger' ? 'is-danger' : 'is-primary'}`} onClick={onConfirm}>
+                        {confirmLabel}
+                    </BaseButton>
+                </div>
             </div>
         </div>
-    </div>
-);
+    );
+};
 
 /** The round help button in the frame's header. */
 export const HandheldRsHelpButton: FC<{ onClick: () => void }> = ({ onClick }) => (

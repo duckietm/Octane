@@ -252,7 +252,7 @@ describe('UserSettingsView on the desktop', () => {
         openSettings('audio');
 
         expect(screen.getByText('WIRED')).toBeTruthy();
-        expect(document.querySelector('#volumeWired')).toBeTruthy();
+        expect(document.querySelector('[id$="-volumeWired"]')).toBeTruthy();
 
         fireEvent.click(screen.getByRole('button', { name: 'WIRED: Mute' }));
 
@@ -278,6 +278,6 @@ describe('UserSettingsView sound settings on a phone', () => {
         phone();
         openSettings('audio');
 
-        expect(screen.getByTestId('handheld-settings-page').querySelector('#volumeWired')).toBeTruthy();
+        expect(screen.getByTestId('handheld-settings-page').querySelector('[id$="-volumeWired"]')).toBeTruthy();
     });
 });

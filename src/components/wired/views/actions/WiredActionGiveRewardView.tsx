@@ -321,7 +321,6 @@ export const WiredActionGiveRewardView: FC = () => {
                     <div className="flex items-center gap-1">
                         <Checkbox
                             checked={limitEnabled}
-                            id="limitEnabled"
                             aria-label={localizeWithFallback('octane.wired.reward_limit', 'Reward limit')}
                             onCheckedChange={(nextChecked) => setLimitEnabled(nextChecked)}
                         />
@@ -372,7 +371,6 @@ export const WiredActionGiveRewardView: FC = () => {
                     <div className="flex items-center gap-1">
                         <Checkbox
                             checked={uniqueRewards}
-                            id="uniqueRewards"
                             aria-label={localizeWithFallback('octane.wired.unique_rewards_2', 'Unique Rewards?')}
                             onCheckedChange={(nextChecked) => setUniqueRewards(nextChecked)}
                         />

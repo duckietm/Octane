@@ -22,7 +22,9 @@ export const ChatHistoryBubbleView: FC<{ entry: IChatEntry }> = ({ entry }) => {
             .then((image) => {
                 if (!disposed) setRestoredImage(image || null);
             })
-            .catch(() => {});
+            .catch(() => {
+                // No image: the bubble stays without a head.
+            });
 
         return () => {
             disposed = true;

@@ -48,7 +48,9 @@ export const NuxView: FC = () => {
         showConfirm(
             localizeWithFallback('phone.number.never.again.confirm.text', 'Do you want to skip this offer for good?'),
             neverAgainOldUserOffer,
-            () => {},
+            () => {
+                // Declining the question changes nothing.
+            },
             null,
             null,
             localizeWithFallback('phone.number.never.again.confirm.title', 'Are you sure?')
@@ -120,7 +122,9 @@ export const NuxView: FC = () => {
                         noCloseButton
                         className="octane-nux-gifts__header"
                         headerText={getNuxGiftCaption(localizeWithFallback('nux.gift.selection.title', 'Choose a gift'), giftStep, giftSteps.length)}
-                        onCloseClick={() => {}}
+                        onCloseClick={() => {
+                            // This step cannot be closed.
+                        }}
                     />
                     <OctaneCardContentView className="text-black" gap={2}>
                         <div className="octane-nux-offer__banner">

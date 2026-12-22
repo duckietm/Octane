@@ -18,7 +18,9 @@ const copyToClipboard = async (value: string) => {
 
             return true;
         }
-    } catch {}
+    } catch {
+        // The clipboard API refused: the fallback below copies it.
+    }
 
     try {
         const textArea = document.createElement('textarea');

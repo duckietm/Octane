@@ -264,7 +264,9 @@ export const WiredActionSendLinkDataframeView: FC = () => {
                             selectionLimit={selectionLimit}
                             selectionEnabledValues={[100]}
                             showSelectionToggle={usesOtherPicks}
-                            onChange={() => {}}
+                            onChange={() => {
+                                // The value is fixed: only the selection changes.
+                            }}
                             onSelectionActivate={() => switchPickList('endpoints')}
                         />
                         {usesOtherPicks && (
@@ -278,7 +280,9 @@ export const WiredActionSendLinkDataframeView: FC = () => {
                                 selectionCount={otherIds.length}
                                 selectionLimit={selectionLimit}
                                 selectionEnabledValues={[SOURCE_OTHER_PICKS]}
-                                onChange={() => {}}
+                                onChange={() => {
+                                    // The value is fixed: only the selection changes.
+                                }}
                                 onSelectionActivate={() => switchPickList('other')}
                             />
                         )}

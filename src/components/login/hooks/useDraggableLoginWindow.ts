@@ -75,7 +75,9 @@ export const useDraggableLoginWindow = (id: string, rootRef: RefObject<HTMLEleme
             try {
                 if (!next.x && !next.y) window.localStorage.removeItem(loginWindowStorageKey(id));
                 else SetLocalStorage<LoginWindowOffset>(loginWindowStorageKey(id), next);
-            } catch {}
+            } catch {
+                // Storage may be blocked or full: the value is simply not kept.
+            }
         },
         [id]
     );
@@ -89,7 +91,9 @@ export const useDraggableLoginWindow = (id: string, rootRef: RefObject<HTMLEleme
 
         try {
             if (window.matchMedia?.(DRAG_DISABLED_QUERY)?.matches) return;
-        } catch {}
+        } catch {
+            // matchMedia may be missing: dragging stays enabled.
+        }
 
         dragRef.current = {
             pointerId: event.pointerId,
@@ -101,7 +105,9 @@ export const useDraggableLoginWindow = (id: string, rootRef: RefObject<HTMLEleme
 
         try {
             event.currentTarget.setPointerCapture?.(event.pointerId);
-        } catch {}
+        } catch {
+            // The pointer may already be gone: the gesture goes on without capture.
+        }
 
         setDragging(true);
         event.preventDefault();
@@ -128,7 +134,9 @@ export const useDraggableLoginWindow = (id: string, rootRef: RefObject<HTMLEleme
 
             try {
                 event.currentTarget.releasePointerCapture?.(event.pointerId);
-            } catch {}
+            } catch {
+                // The capture may already be released.
+            }
 
             setDragging(false);
             persist(offsetRef.current);

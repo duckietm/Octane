@@ -69,7 +69,9 @@ export const TurnstileWidget: FC<TurnstileWidgetProps> = (props) => {
             if (widgetIdRef.current && window.turnstile) {
                 try {
                     window.turnstile.remove(widgetIdRef.current);
-                } catch {}
+                } catch {
+                    // The widget may already be gone.
+                }
                 widgetIdRef.current = null;
             }
         };
@@ -80,7 +82,9 @@ export const TurnstileWidget: FC<TurnstileWidgetProps> = (props) => {
         if (widgetIdRef.current && window.turnstile) {
             try {
                 window.turnstile.reset(widgetIdRef.current);
-            } catch {}
+            } catch {
+                // The widget may already be gone.
+            }
         }
     }, [resetSignal]);
 

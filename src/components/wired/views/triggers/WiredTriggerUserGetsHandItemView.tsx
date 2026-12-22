@@ -35,7 +35,7 @@ export const WiredTriggerUserGetsHandItemView: FC = () => {
                         )}
                     </Text>
                     <div className="flex items-center gap-1">
-                        <Checkbox checked={filterEnabled} id="handItemFilterEnabled" onCheckedChange={(nextChecked) => setFilterEnabled(nextChecked)} />
+                        <Checkbox checked={filterEnabled} onCheckedChange={(nextChecked) => setFilterEnabled(nextChecked)} />
                         <Text>{localizeWithFallback('octane.wired.only_a_specific_hand_item_id', 'Only a specific hand item id')}</Text>
                     </div>
                     {filterEnabled && (

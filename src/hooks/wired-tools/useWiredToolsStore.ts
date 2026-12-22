@@ -237,7 +237,9 @@ export const useWiredToolsStore = () => {
     useEffect(() => {
         try {
             window.localStorage.setItem(storageKey, JSON.stringify(accountPreferences));
-        } catch {}
+        } catch {
+            // Storage may be blocked or full: the value is simply not kept.
+        }
     }, [accountPreferences, storageKey]);
 
     useEffect(() => {

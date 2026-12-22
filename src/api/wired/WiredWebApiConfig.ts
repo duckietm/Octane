@@ -12,7 +12,9 @@ export const GetWebApiHotels = (): WebApiHotel[] => {
 
     try {
         if (base) name = new URL(base).host;
-    } catch {}
+    } catch {
+        // Not a valid URL: the raw value stays as the name.
+    }
 
     return resolveWebApiHotels(GetConfigurationValue<unknown>('wired.webapi.hotels', null), base ? { name, url: base } : null);
 };

@@ -7,7 +7,7 @@ import {
     PurchaseFromCatalogAsGiftComposer,
     SecurityLevel
 } from '@octane/renderer';
-import { type CSSProperties, type FC, type KeyboardEvent, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, type FC, type KeyboardEvent, type ReactNode, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
     ColorUtils,
     GetConfigurationValue,
@@ -59,6 +59,7 @@ interface GiftPaletteColor {
 const getValentineRibbonIndex = (configuration: GiftWrappingConfiguration): number => (configuration.ribbonTypes.length > 10 ? 10 : 0);
 
 export const CatalogGiftView: FC = () => {
+    const uid = useId();
     const [isVisible, setIsVisible] = useState(false);
     const [initializationSequence, setInitializationSequence] = useState(0);
     const [pageId, setPageId] = useState(0);
@@ -645,10 +646,10 @@ export const CatalogGiftView: FC = () => {
                                 aria-label={LocalizeText('catalog.gift_wrapping.show_face.title')}
                                 checked={showMyFace}
                                 className="octane-catalog-gift-show-face"
-                                id="octane-catalog-gift-show-face"
+                                id={`${uid}-octane-catalog-gift-show-face`}
                                 onCheckedChange={(nextChecked) => setShowMyFace(nextChecked)}
                             />
-                            <label className="octane-catalog-gift-show-face-label" htmlFor="octane-catalog-gift-show-face">
+                            <label className="octane-catalog-gift-show-face-label" htmlFor={`${uid}-octane-catalog-gift-show-face`}>
                                 {LocalizeText('catalog.gift_wrapping.show_face.title')}
                             </label>
                         </>

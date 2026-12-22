@@ -125,7 +125,9 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
     useEffect(() => {
         void refreshOwnCustomBadges();
         void ensureCustomBadgeTexts();
-        ensureBadgeLeaderboardLoaded().catch(() => {});
+        ensureBadgeLeaderboardLoaded().catch(() => {
+            // Best effort: without the leaderboard the rank is simply not shown.
+        });
     }, [refreshOwnCustomBadges]);
 
     useEffect(() => {
@@ -136,7 +138,9 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
         setRarityStat(getCachedBadgeRarityStat(selectedBadgeCode));
         ensureBadgeLeaderboardLoaded()
             .then(() => setRarityStat(getCachedBadgeRarityStat(selectedBadgeCode)))
-            .catch(() => {});
+            .catch(() => {
+                // Best effort: without the leaderboard the rank is simply not shown.
+            });
     }, [selectedBadgeCode]);
 
     const baseCodes = filteredBadgeCodes !== null ? filteredBadgeCodes : badgeCodes;

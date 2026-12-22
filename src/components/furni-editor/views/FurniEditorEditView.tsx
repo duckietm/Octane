@@ -1,4 +1,4 @@
-import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { Button, Flex, Text } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
@@ -58,6 +58,7 @@ interface FurniEditorEditViewProps {
 }
 
 export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
+    const uid = useId();
     const {
         item,
         catalogItems,
@@ -383,10 +384,13 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
 
     // Groups stay mounted and only toggle visibility, so a field can be focused
     // right after its group is switched in.
-    const jumpToField = useCallback((field: EditField) => {
-        setGroup(FIELD_GROUP[field]);
-        window.setTimeout(() => document.getElementById(`furni-editor-${field}`)?.focus(), 0);
-    }, []);
+    const jumpToField = useCallback(
+        (field: EditField) => {
+            setGroup(FIELD_GROUP[field]);
+            window.setTimeout(() => document.getElementById(`${uid}-furni-editor-${field}`)?.focus(), 0);
+        },
+        [uid]
+    );
 
     const [jumpQuery, setJumpQuery] = useState('');
     const handleJump = useCallback(
@@ -1039,11 +1043,11 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                             <Section title={localizeWithFallback('octane.furni_editor.dimensions', 'Dimensions')}>
                                 <div className="grid grid-cols-3 gap-2">
                                     <div>
-                                        <label className={labelClass} htmlFor="furni-editor-width">
+                                        <label className={labelClass} htmlFor={`${uid}-furni-editor-width`}>
                                             Width{revert('width')}
                                         </label>
                                         <NumberInput
-                                            id="furni-editor-width"
+                                            id={`${uid}-furni-editor-width`}
                                             aria-label={FIELD_LABELS.width}
                                             className={inputClass('width')}
                                             value={form.width}
@@ -1053,11 +1057,11 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                         {chipsFor('width')}
                                     </div>
                                     <div>
-                                        <label className={labelClass} htmlFor="furni-editor-length">
+                                        <label className={labelClass} htmlFor={`${uid}-furni-editor-length`}>
                                             Length{revert('length')}
                                         </label>
                                         <NumberInput
-                                            id="furni-editor-length"
+                                            id={`${uid}-furni-editor-length`}
                                             aria-label={FIELD_LABELS.length}
                                             className={inputClass('length')}
                                             value={form.length}
@@ -1073,7 +1077,7 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                             {revert('stackHeight')}
                                         </label>
                                         <NumberInput
-                                            id="furni-editor-stackHeight"
+                                            id={`${uid}-furni-editor-stackHeight`}
                                             aria-label={FIELD_LABELS.stackHeight}
                                             step="0.01"
                                             className={inputClass('stackHeight')}
@@ -1140,7 +1144,7 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                             {revert('interactionType')}
                                         </label>
                                         <InteractionTypePicker
-                                            id="furni-editor-interactionType"
+                                            id={`${uid}-furni-editor-interactionType`}
                                             value={form.interactionType}
                                             options={interactions}
                                             className={inputClass('interactionType')}
@@ -1170,13 +1174,13 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                         )}
                                     </div>
                                     <div>
-                                        <label className={labelClass} htmlFor="furni-editor-interactionModesCount">
+                                        <label className={labelClass} htmlFor={`${uid}-furni-editor-interactionModesCount`}>
                                             {localizeWithFallback('octane.furni_editor.modes', 'Modes')}
                                             <Tip field="interactionModesCount" />
                                             {revert('interactionModesCount')}
                                         </label>
                                         <NumberInput
-                                            id="furni-editor-interactionModesCount"
+                                            id={`${uid}-furni-editor-interactionModesCount`}
                                             aria-label={FIELD_LABELS.interactionModesCount}
                                             className={inputClass('interactionModesCount')}
                                             value={form.interactionModesCount}
@@ -1187,13 +1191,13 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                     </div>
                                 </div>
                                 <div className="mt-1">
-                                    <label className={labelClass} htmlFor="furni-editor-customparams">
+                                    <label className={labelClass} htmlFor={`${uid}-furni-editor-customparams`}>
                                         {localizeWithFallback('octane.furni_editor.custom_params', 'Custom Params')}
                                         <Tip field="customparams" />
                                         {revert('customparams')}
                                     </label>
                                     <input
-                                        id="furni-editor-customparams"
+                                        id={`${uid}-furni-editor-customparams`}
                                         aria-label={FIELD_LABELS.customparams}
                                         className={inputClass('customparams')}
                                         value={form.customparams}
@@ -1203,13 +1207,13 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                 </div>
                                 <div className="grid grid-cols-2 gap-2 mt-1">
                                     <div>
-                                        <label className={labelClass} htmlFor="furni-editor-vendingIds">
+                                        <label className={labelClass} htmlFor={`${uid}-furni-editor-vendingIds`}>
                                             {localizeWithFallback('octane.furni_editor.vending_ids', 'Vending IDs')}
                                             <Tip field="vendingIds" />
                                             {revert('vendingIds')}
                                         </label>
                                         <input
-                                            id="furni-editor-vendingIds"
+                                            id={`${uid}-furni-editor-vendingIds`}
                                             aria-label={FIELD_LABELS.vendingIds}
                                             className={inputClass('vendingIds')}
                                             value={form.vendingIds}
@@ -1219,13 +1223,13 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                         {chipsFor('vendingIds')}
                                     </div>
                                     <div>
-                                        <label className={labelClass} htmlFor="furni-editor-multiheight">
+                                        <label className={labelClass} htmlFor={`${uid}-furni-editor-multiheight`}>
                                             {localizeWithFallback('octane.furni_editor.multiheight', 'Multiheight')}
                                             <Tip field="multiheight" />
                                             {revert('multiheight')}
                                         </label>
                                         <input
-                                            id="furni-editor-multiheight"
+                                            id={`${uid}-furni-editor-multiheight`}
                                             aria-label={FIELD_LABELS.multiheight}
                                             className={inputClass('multiheight')}
                                             value={form.multiheight}
@@ -1240,13 +1244,13 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                             <Section title={localizeWithFallback('octane.furni_editor.effects_clothing', 'Effects & clothing')}>
                                 <div className="grid grid-cols-3 gap-2">
                                     <div>
-                                        <label className={labelClass} htmlFor="furni-editor-effectIdMale">
+                                        <label className={labelClass} htmlFor={`${uid}-furni-editor-effectIdMale`}>
                                             Effect ID (male)
                                             <Tip field="effectIdMale" />
                                             {revert('effectIdMale')}
                                         </label>
                                         <NumberInput
-                                            id="furni-editor-effectIdMale"
+                                            id={`${uid}-furni-editor-effectIdMale`}
                                             aria-label={FIELD_LABELS.effectIdMale}
                                             min={0}
                                             className={inputClass('effectIdMale')}
@@ -1256,13 +1260,13 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                         {fieldError('effectIdMale')}
                                     </div>
                                     <div>
-                                        <label className={labelClass} htmlFor="furni-editor-effectIdFemale">
+                                        <label className={labelClass} htmlFor={`${uid}-furni-editor-effectIdFemale`}>
                                             Effect ID (female)
                                             <Tip field="effectIdFemale" />
                                             {revert('effectIdFemale')}
                                         </label>
                                         <NumberInput
-                                            id="furni-editor-effectIdFemale"
+                                            id={`${uid}-furni-editor-effectIdFemale`}
                                             aria-label={FIELD_LABELS.effectIdFemale}
                                             min={0}
                                             className={inputClass('effectIdFemale')}
@@ -1272,13 +1276,13 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                         {fieldError('effectIdFemale')}
                                     </div>
                                     <div>
-                                        <label className={labelClass} htmlFor="furni-editor-clothingOnWalk">
+                                        <label className={labelClass} htmlFor={`${uid}-furni-editor-clothingOnWalk`}>
                                             {localizeWithFallback('octane.furni_editor.clothing_on_walk', 'Clothing on walk')}
                                             <Tip field="clothingOnWalk" />
                                             {revert('clothingOnWalk')}
                                         </label>
                                         <input
-                                            id="furni-editor-clothingOnWalk"
+                                            id={`${uid}-furni-editor-clothingOnWalk`}
                                             aria-label={FIELD_LABELS.clothingOnWalk}
                                             className={inputClass('clothingOnWalk')}
                                             value={form.clothingOnWalk}

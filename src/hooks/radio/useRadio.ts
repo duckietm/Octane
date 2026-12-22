@@ -182,7 +182,9 @@ const useRadioState = () => {
                 void audioRef.current
                     .play()
                     .then(() => setIsPlaying(true))
-                    .catch(() => {});
+                    .catch(() => {
+                        // Autoplay still refused: the next gesture tries again.
+                    });
         };
         window.addEventListener('pointerdown', resume, { once: true });
         window.addEventListener('keydown', resume, { once: true });

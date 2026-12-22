@@ -5,7 +5,9 @@ export const t = (key: string, fallback: string, params?: string[], replacements
     try {
         const value = LocalizeText(key, params ?? null, replacements ?? null);
         if (value && value !== key) return value;
-    } catch {}
+    } catch {
+        // Texts not loaded yet: the fallback below is used.
+    }
 
     if (!params || !replacements) return fallback;
     let out = fallback;
@@ -23,7 +25,9 @@ export const tOrServer = (key: string, serverText: unknown, fallback: string, pa
     try {
         const value = LocalizeText(key, params ?? null, replacements ?? null);
         if (value && value !== key) return value;
-    } catch {}
+    } catch {
+        // Texts not loaded yet: the fallback below is used.
+    }
 
     if (typeof serverText === 'string' && serverText.length) return serverText;
 

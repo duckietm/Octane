@@ -15,7 +15,9 @@ const dropLegacyToken = (() => {
         try {
             window.localStorage.removeItem(LEGACY_STORAGE_KEY);
             window.localStorage.removeItem(LEGACY_EXPIRES_KEY);
-        } catch {}
+        } catch {
+            // Storage may be blocked: there is nothing to remove then.
+        }
     };
 })();
 

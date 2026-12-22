@@ -15,7 +15,9 @@ const resolveJsonMode = (): UiJsonMode => {
         if (typeof __OCTANE_JSON_MODE__ !== 'undefined' && __OCTANE_JSON_MODE__) {
             if (__OCTANE_JSON_MODE__ === 'legacy' || __OCTANE_JSON_MODE__ === 'jsonc' || __OCTANE_JSON_MODE__ === 'auto') return __OCTANE_JSON_MODE__;
         }
-    } catch {}
+    } catch {
+        // The build constant is missing: the default below is used.
+    }
 
     return 'auto';
 };
@@ -41,19 +43,25 @@ const setBootDebug = (message: string) => {
         const secureNode = document.getElementById('octane-secure-debug');
 
         if (secureNode) secureNode.textContent = `${secureNode.textContent}\n${message}`;
-    } catch {}
+    } catch {
+        // Debug output only: never worth failing the boot.
+    }
 };
 
 const deployBaseUrl = (): string => {
     try {
         const loaderBase = (window as any).__octaneLoaderBase;
         if (typeof loaderBase === 'string' && loaderBase.length) return new URL('..', loaderBase).toString();
-    } catch {}
+    } catch {
+        // No usable loader base: the next source is tried.
+    }
 
     try {
         const moduleUrl = (import.meta as any).url;
         if (typeof moduleUrl === 'string' && moduleUrl.length) return new URL('..', new URL('.', moduleUrl)).toString();
-    } catch {}
+    } catch {
+        // No usable module URL: the next source is tried.
+    }
 
     try {
         const base = (import.meta as any).env?.BASE_URL;
@@ -61,7 +69,9 @@ const deployBaseUrl = (): string => {
             const trimmed = base.replace(/^\/+/, '').replace(/\/+$/, '');
             return trimmed ? `${window.location.origin}/${trimmed}/` : `${window.location.origin}/`;
         }
-    } catch {}
+    } catch {
+        // No usable base: the code below falls back.
+    }
 
     return `${window.location.origin}/`;
 };
@@ -126,7 +136,9 @@ if (search.has('sso') || search.has('livecam') || search.has('room') || search.h
         url.searchParams.delete('room');
         url.searchParams.delete('friend');
         window.history.replaceState(window.history.state, '', url.toString());
-    } catch {}
+    } catch {
+        // The address bar keeps the parameters when history cannot be rewritten.
+    }
 }
 
 // A password reset link first: on a `/reset-password` address its token travels as `?token=`, like a login token.

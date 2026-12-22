@@ -91,7 +91,9 @@ const preloadImage = (url: string): void => {
         const image = new Image();
         image.decoding = 'async';
         image.src = url;
-    } catch {}
+    } catch {
+        // A preload is a hint: an image that cannot be created is loaded when it is shown.
+    }
 };
 
 const asStringArray = (value: unknown): string[] => {
@@ -130,13 +132,17 @@ export const App: FC = () => {
 
                 if (typeof fromLoc === 'string' && fromLoc.length && fromLoc !== key) return fromLoc;
             }
-        } catch {}
+        } catch {
+            // Localization not ready: the next source is tried.
+        }
 
         // A loading text the external texts don't have yet may come from the config; it is optional there.
         try {
             const fromConfig = GetConfiguration().definitions.has(key) ? GetConfiguration().getValue<string>(key, '') : '';
             if (typeof fromConfig === 'string' && fromConfig.length) return fromConfig;
-        } catch {}
+        } catch {
+            // Configuration not ready: the caller's fallback is used.
+        }
 
         return fallback;
     }, []);
@@ -163,10 +169,14 @@ export const App: FC = () => {
         clearAccessToken();
         try {
             delete (window as Window & { OctaneConfig?: Record<string, unknown> }).OctaneConfig?.['sso.ticket'];
-        } catch {}
+        } catch {
+            // Nothing to delete when the global is frozen or missing.
+        }
         try {
             GetConfiguration().setValue('sso.ticket', '');
-        } catch {}
+        } catch {
+            // Configuration not ready: there is no ticket to clear.
+        }
         try {
             const url = new URL(window.location.href);
 
@@ -174,7 +184,9 @@ export const App: FC = () => {
                 url.searchParams.delete('sso');
                 window.history.replaceState({}, '', url.toString());
             }
-        } catch {}
+        } catch {
+            // The address bar keeps the parameter when history cannot be rewritten.
+        }
     }, []);
 
     // The heartbeat and the token renewal belong to a live session: on the session expired screen they kept firing
@@ -276,7 +288,9 @@ export const App: FC = () => {
             let payload: Record<string, unknown> = {};
             try {
                 payload = await response.json();
-            } catch {}
+            } catch {
+                // A body that is not JSON leaves the payload empty.
+            }
 
             const ssoTicket = typeof payload.ssoTicket === 'string' ? payload.ssoTicket : typeof payload.sso === 'string' ? payload.sso : '';
 
@@ -334,7 +348,9 @@ export const App: FC = () => {
             let payload: Record<string, unknown> = {};
             try {
                 payload = await response.json();
-            } catch {}
+            } catch {
+                // A body that is not JSON leaves the payload empty.
+            }
 
             if (response.ok) {
                 persistAccessTokenFromPayload(payload);
@@ -740,6 +756,7 @@ export const App: FC = () => {
                     )}
                 </SharedHookRegistry>
             )}
+            {/* biome-ignore lint/correctness/useUniqueElementIds: the one mount point draggable windows look up by id */}
             <Base id="draggable-windows-container" />
         </Base>
     );

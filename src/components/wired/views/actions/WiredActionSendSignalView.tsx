@@ -1,4 +1,4 @@
-import { type FC, useCallback, useEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useId, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredFurniType, WiredSelectionVisualizer } from '../../../../api';
 import { Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
@@ -30,6 +30,7 @@ const parseForwardIds = (data: string): number[] => {
 };
 
 export const WiredActionSendSignalView: FC = () => {
+    const uid = useId();
     const [furniSource, setFurniSource] = useState<number>(SOURCE_TRIGGER);
     const [userSource, setUserSource] = useState<number>(SOURCE_TRIGGER);
     const [signalPerFurni, setSignalPerFurni] = useState(false);
@@ -202,7 +203,9 @@ export const WiredActionSendSignalView: FC = () => {
                             selectionCount={antennaIds.length}
                             selectionLimit={selectionLimit}
                             selectionEnabledValues={[SOURCE_SELECTED]}
-                            onChange={() => {}}
+                            onChange={() => {
+                                // The value is fixed: only the selection changes.
+                            }}
                             onSelectionActivate={() => switchSelection('antenna')}
                         />
                         <WiredFurniSelectionSourceRow
@@ -238,17 +241,21 @@ export const WiredActionSendSignalView: FC = () => {
                     <Text bold>{localizeWithFallback('wiredfurni.params.signal.send_options', LocalizeText('wiredfurni.params.signal.options'))}</Text>
                     <div className="form-check">
                         <Checkbox
-                            id="signal-per-furni"
+                            id={`${uid}-signal-per-furni`}
                             checked={signalPerFurni}
                             onCheckedChange={(nextChecked) => confirmSplit(nextChecked, setSignalPerFurni)}
                         />
-                        <label className="form-check-label" htmlFor="signal-per-furni">
+                        <label className="form-check-label" htmlFor={`${uid}-signal-per-furni`}>
                             <Text small>{LocalizeText('wiredfurni.params.signal.split_furni')}</Text>
                         </label>
                     </div>
                     <div className="form-check">
-                        <Checkbox id="signal-per-user" checked={signalPerUser} onCheckedChange={(nextChecked) => confirmSplit(nextChecked, setSignalPerUser)} />
-                        <label className="form-check-label" htmlFor="signal-per-user">
+                        <Checkbox
+                            id={`${uid}-signal-per-user`}
+                            checked={signalPerUser}
+                            onCheckedChange={(nextChecked) => confirmSplit(nextChecked, setSignalPerUser)}
+                        />
+                        <label className="form-check-label" htmlFor={`${uid}-signal-per-user`}>
                             <Text small>{LocalizeText('wiredfurni.params.signal.split_users')}</Text>
                         </label>
                     </div>
