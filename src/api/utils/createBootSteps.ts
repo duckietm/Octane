@@ -10,7 +10,7 @@ export const createBootSteps = (): BootStepRunner => {
     return <T>(key: string, task: () => Promise<T>): Promise<T> => {
         const existing = steps.get(key) as Promise<T>;
 
-        if (existing) return existing;
+        if (existing !== undefined) return existing;
 
         const promise = task();
 

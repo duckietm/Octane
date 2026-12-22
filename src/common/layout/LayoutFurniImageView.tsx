@@ -119,7 +119,7 @@ export const LayoutFurniImageView: FC<LayoutFurniImageViewProps> = (props) => {
                 break;
         }
 
-        if (imageResult?.data) updateImage(imageResult, requestId);
+        if (imageResult?.data) void updateImage(imageResult, requestId);
     }, [productType, productClassId, direction, extraData, state, recolor, objectData, updateImage]);
 
     return <Base classNames={['furni-image']} style={getStyle} {...rest} />;

@@ -245,7 +245,7 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
     useEffect(() => {
         setAssets(null);
         const controller = new AbortController();
-        checkAssetPresence(item.itemName, controller.signal).then((report) => {
+        void checkAssetPresence(item.itemName, controller.signal).then((report) => {
             if (!controller.signal.aborted) setAssets(report);
         });
         return () => controller.abort();

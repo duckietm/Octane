@@ -702,7 +702,7 @@ export const App: FC = () => {
 
         const { width, height } = getViewportDimensions();
 
-        prepare(width, height);
+        void prepare(width, height);
 
         return () => {
             if (heartbeatIntervalRef.current !== null) window.clearInterval(heartbeatIntervalRef.current);

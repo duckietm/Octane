@@ -293,8 +293,8 @@ export const BadgeCreatorView: FC = () => {
 
     useEffect(() => {
         if (isVisible) {
-            refresh();
-            ensureCustomBadgeTexts();
+            void refresh();
+            void ensureCustomBadgeTexts();
         }
     }, [isVisible, refresh]);
 
@@ -332,7 +332,7 @@ export const BadgeCreatorView: FC = () => {
         const target = badges.find((b) => b.badgeId === pendingEditBadgeId);
         if (!target) return;
         setPendingEditBadgeId(null);
-        startEdit(target);
+        void startEdit(target);
     }, [pendingEditBadgeId, badges, startEdit]);
 
     // The cell the last paint or erase reached: a drag draws a line from it, so a fast stroke has no gaps.
@@ -528,7 +528,7 @@ export const BadgeCreatorView: FC = () => {
             const saved = editingBadgeId ? await updateCustomBadge(editingBadgeId, body) : await createCustomBadge(body);
             if (saved?.badgeId) setCustomBadgeText(saved.badgeId, saved.name, saved.description);
             await refresh();
-            refreshCustomBadgeTexts();
+            void refreshCustomBadgeTexts();
             resetEditor();
         } catch (err) {
             setError((err as Error)?.message || 'Could not save the badge.');
@@ -546,7 +546,7 @@ export const BadgeCreatorView: FC = () => {
                         await deleteCustomBadge(badge.badgeId);
                         if (editingBadgeId === badge.badgeId) resetEditor();
                         await refresh();
-                        refreshCustomBadgeTexts();
+                        void refreshCustomBadgeTexts();
                     } catch (err) {
                         setError((err as Error)?.message || 'Could not delete the badge.');
                     }

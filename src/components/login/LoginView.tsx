@@ -343,7 +343,7 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
             );
         };
 
-        (async () => {
+        void (async () => {
             try {
                 const response = await fetch(url, { credentials: 'omit', signal: controller.signal });
 
@@ -377,7 +377,7 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
 
         const controller = new AbortController();
 
-        (async () => {
+        void (async () => {
             try {
                 const response = await fetch(address.url, { credentials: 'omit', signal: controller.signal });
 

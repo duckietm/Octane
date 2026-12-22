@@ -215,7 +215,7 @@ export const useChatInputActions = () => {
                         {
                             const texture = GetRoomEngine().createTextureFromRoom(roomSession.roomId, 1);
 
-                            (async () => {
+                            void (async () => {
                                 try {
                                     let imageUrl: string = null;
                                     try {

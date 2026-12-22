@@ -342,7 +342,7 @@ const useChatWidgetState = () => {
                   })
                 : -1;
 
-        if (imageRequest) {
+        if (imageRequest !== null) {
             const bubbleId = chatMessage.id;
 
             void imageRequest
@@ -471,7 +471,7 @@ const useChatWidgetState = () => {
     useEffect(() => {
         isDisposed.current = false;
 
-        if (GetConfigurationValue<boolean>('chat.emoji.enabled', true)) loadEmojiShortcodes();
+        if (GetConfigurationValue<boolean>('chat.emoji.enabled', true)) void loadEmojiShortcodes();
 
         return () => {
             isDisposed.current = true;

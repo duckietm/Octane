@@ -20,7 +20,7 @@ let pending: Promise<boolean> | null = null;
 export const loadTurnstileScript = (timeoutMs: number = TURNSTILE_LOAD_TIMEOUT_MS): Promise<boolean> => {
     if (typeof window === 'undefined' || typeof document === 'undefined') return Promise.resolve(false);
     if (window.turnstile) return Promise.resolve(true);
-    if (pending) return pending;
+    if (pending !== null) return pending;
 
     pending = new Promise<boolean>((resolve) => {
         let settled = false;

@@ -99,6 +99,10 @@
                     }
                 }
             },
+            "nursery": {
+                "noFloatingPromises": "warn",
+                "noMisusedPromises": "warn"
+            },
             "security": {
                 "noDangerouslySetInnerHtml": "warn"
             },

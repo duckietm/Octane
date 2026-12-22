@@ -194,7 +194,7 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
 
     useEffect(() => {
         let cancelled = false;
-        (async () => {
+        void (async () => {
             const ok = await onCheckServer();
             if (!cancelled) setServerReachable(ok);
         })();

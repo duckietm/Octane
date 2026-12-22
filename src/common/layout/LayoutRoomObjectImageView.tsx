@@ -67,7 +67,7 @@ export const LayoutRoomObjectImageView: FC<LayoutRoomObjectImageViewProps> = (pr
 
         if (!imageResult) return;
 
-        updateImage(imageResult, requestId);
+        void updateImage(imageResult, requestId);
     }, [roomId, objectId, category, direction, scale, updateImage]);
 
     if (!imageElement) return null;

@@ -94,7 +94,7 @@ export class ChatBubbleUtilities {
 
         const pending = ChatBubbleUtilities.AVATAR_IMAGE_PENDING_CACHE.get(figure);
 
-        if (pending) return pending;
+        if (pending !== undefined) return pending;
 
         const request = ChatBubbleUtilities.setFigureImage(figure);
 
@@ -115,7 +115,7 @@ export class ChatBubbleUtilities {
 
         const pending = ChatBubbleUtilities.PET_IMAGE_PENDING_CACHE.get(cacheKey);
 
-        if (pending) return pending;
+        if (pending !== undefined) return pending;
 
         const resultPromise = (async () => {
             const figureData = new PetFigureData(figure);

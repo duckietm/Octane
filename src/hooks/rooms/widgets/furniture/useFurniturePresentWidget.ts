@@ -80,7 +80,7 @@ const useFurniturePresentWidgetState = () => {
     // present was opened (its asset still downloading) is dropped instead of replacing that present's picture.
     const createImageListener = (request: number): IGetImageListener => ({
         imageReady: (result) => {
-            (async () => {
+            void (async () => {
                 const image = await result.getImage();
 
                 if (image && request === imageRequestRef.current) setImageUrl(image.src);
@@ -178,7 +178,7 @@ const useFurniturePresentWidgetState = () => {
                     if (petfigureString?.length) {
                         const petFigureData = new PetFigureData(petfigureString);
 
-                        (async () => {
+                        void (async () => {
                             const petImage = GetRoomEngine().getRoomObjectPetImage(
                                 petFigureData.typeId,
                                 petFigureData.paletteId,
@@ -197,7 +197,7 @@ const useFurniturePresentWidgetState = () => {
                         })();
                     }
                 } else {
-                    (async () => {
+                    void (async () => {
                         const furniImage = GetRoomEngine().getFurnitureFloorImage(event.classId, new Vector3d(90), 64, imageListener);
 
                         const image = furniImage ? await furniImage.getImage() : null;
