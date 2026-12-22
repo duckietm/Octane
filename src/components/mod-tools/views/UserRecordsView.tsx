@@ -161,11 +161,18 @@ export const UserRecordsView: FC<UserRecordsProps> = ({ userId, userName, kind, 
     const overflow = contentHeight > viewHeight;
     const listWidth = clientWidth - (overflow ? 17 : 0);
     const fixed = columns.reduce((sum, column) => sum + (column === 'reason' ? 0 : COLUMN_WIDTH[column]), 0);
-    const placed = columns.reduce<{ column: RecordColumn; x: number; width: number }[]>((list, column) => {
-        const left = list.length ? list[list.length - 1].x + list[list.length - 1].width : 0;
+    const placed: { column: RecordColumn; x: number; width: number }[] = [];
 
-        return [...list, { column, x: left, width: column === 'reason' ? Math.max(60, listWidth - fixed) : COLUMN_WIDTH[column] }];
-    }, []);
+    for (const column of columns) {
+        const previous = placed[placed.length - 1];
+
+        placed.push({
+            column,
+            x: previous ? previous.x + previous.width : 0,
+            width: column === 'reason' ? Math.max(60, listWidth - fixed) : COLUMN_WIDTH[column]
+        });
+    }
+
     const rowColors = Array.from({ length: rowCount }, (_, index) => (index % 2 === 0 ? SHADE : 0xffffff));
     const clamped = Math.max(0, Math.min(Math.max(0, contentHeight - viewHeight), offset));
 

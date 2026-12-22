@@ -51,15 +51,16 @@ const insertMessage = (state: MessengerState, message: MessengerMessage): Messen
 export const messengerReducer = (state: MessengerState, action: MessengerAction): MessengerState => {
     switch (action.type) {
         case 'summariesLoaded': {
-            const serverConversations = action.conversations.reduce<MessengerConversation[]>((result, conversation) => {
-                if (!isStaffChat(conversation)) return [...result, conversation];
-                const duplicateIndex = result.findIndex(isStaffChat);
-                if (duplicateIndex === -1) return [...result, conversation];
-                if (result[duplicateIndex].updatedAt >= conversation.updatedAt) return result;
-                const next = [...result];
-                next[duplicateIndex] = conversation;
-                return next;
-            }, []);
+            // The server may list the staff chat more than once: only its most recent copy is kept.
+            const serverConversations: MessengerConversation[] = [];
+
+            for (const conversation of action.conversations) {
+                const duplicateIndex = isStaffChat(conversation) ? serverConversations.findIndex(isStaffChat) : -1;
+
+                if (duplicateIndex === -1) serverConversations.push(conversation);
+                else if (serverConversations[duplicateIndex].updatedAt < conversation.updatedAt) serverConversations[duplicateIndex] = conversation;
+            }
+
             const serverIds = serverConversations.map((item) => item.id);
             const preservedIds = state.conversationIds.filter((id) => {
                 if (serverIds.indexOf(id) !== -1) return false;
