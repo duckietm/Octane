@@ -20,7 +20,7 @@ import { CinematicCheck, CinematicNumberField, CinematicViewersSelector, cinemat
  * `[walk, chat (only with keep speech), zoom, initial zoom ×100, zoom ms, furni interaction, skip, keep speech,
  * click users, click furni]`; user slot 0 the viewers.
  */
-export const WiredActionCinematicControlView: FC<{}> = () => {
+export const WiredActionCinematicControlView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

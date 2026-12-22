@@ -12,7 +12,7 @@ import { WiredActionBaseView } from './WiredActionBaseView';
  * Official wf_act_give_user_effect (83, AIR `?_-AA?`): gives the users a WIRED effect from the server's list (wired
  * context 13) or the effect of the picked FX furni. intParams `[effectId, fromFxFurni]`; the furni are picked only in FX mode.
  */
-export const WiredActionGiveUserEffectView: FC<{}> = () => {
+export const WiredActionGiveUserEffectView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

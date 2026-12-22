@@ -256,18 +256,21 @@ export class OctaneEvent {
     }
 }
 
+// The renderer declares these as `Function`: any listener, called with whatever is dispatched.
+type AnyListener = (...args: unknown[]) => unknown;
+
 // MessageEvent — stores the handler so GetCommunication (below) can
 // route dispatches through mockEventDispatcher. Each concrete subclass
 // exposes a `.type` equal to its constructor name so dispatchEvent
 // can match registered listeners.
 export class MessageEvent {
-    private _callBack: Function | null;
+    private _callBack: AnyListener | null;
 
-    constructor(callBack?: Function) {
+    constructor(callBack?: AnyListener) {
         this._callBack = callBack ?? null;
     }
 
-    public get callBack(): Function | null {
+    public get callBack(): AnyListener | null {
         return this._callBack;
     }
 
@@ -643,9 +646,9 @@ export const CreateLinkEvent = vi.fn();
 // working addEventListener/removeEventListener/dispatchEvent, not a no-op
 // stub.
 export class EventDispatcher {
-    private listeners = new Map<string, Set<Function>>();
+    private listeners = new Map<string, Set<AnyListener>>();
 
-    addEventListener(type: string, handler: Function): void {
+    addEventListener(type: string, handler: AnyListener): void {
         let bucket = this.listeners.get(type);
 
         if (!bucket) {
@@ -656,7 +659,7 @@ export class EventDispatcher {
         bucket.add(handler);
     }
 
-    removeEventListener(type: string, handler: Function): void {
+    removeEventListener(type: string, handler: AnyListener): void {
         this.listeners.get(type)?.delete(handler);
     }
 

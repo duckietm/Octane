@@ -11,7 +11,7 @@ import { WiredActionBaseView } from './WiredActionBaseView';
  * Official wf_act_user_walk_to_furni (78, AIR UserWalkToFurni): the users walk to the target furni, only while WIRED
  * controls their camera. No int or string params; furni slot 0 is the target, user slot 0 the walking users.
  */
-export const WiredActionUserWalkToFurniView: FC<{}> = () => {
+export const WiredActionUserWalkToFurniView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

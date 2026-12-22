@@ -11,7 +11,7 @@ import { CinematicCheck, CinematicNumberField, CinematicViewersSelector, cinemat
  * Official wf_act_cine_stop_camera (70, AIR `?_-3S?`): hands the viewers' camera back. intParams `[zoom back ms,
  * stop the effects that need no camera control]`; user slot 0 the viewers.
  */
-export const WiredActionCinematicStopView: FC<{}> = () => {
+export const WiredActionCinematicStopView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

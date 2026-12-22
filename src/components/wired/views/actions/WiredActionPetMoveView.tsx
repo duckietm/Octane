@@ -15,7 +15,7 @@ export const PET_MOVE_NAME_MAX_LENGTH = 32;
  * Official wf_act_pet_move (77, AIR `?_-Y2z?`): the selected pets (a non-empty name narrows them) walk to the picked
  * furni. stringParam the pet name, no int params; furni slot 0 is the target, user slot 0 the pets.
  */
-export const WiredActionPetMoveView: FC<{}> = () => {
+export const WiredActionPetMoveView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

@@ -29,7 +29,7 @@ const FX_SHOCK = 5;
  * `[type, duration ms (0 = stay active, types 1 2 6 9), strength %, add camera shake (shock)]`; user slot 0 the viewers.
  * Dizziness, flash and blur only work while WIRED controls the camera (a warning says so).
  */
-export const WiredActionCinematicFxView: FC<{}> = () => {
+export const WiredActionCinematicFxView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,
