@@ -115,13 +115,25 @@ describe('the livecam tour', () => {
         expect(planLivecamTour(wide, 1280, 720, TILE_AREA).filter((stop) => stop.hop)).toHaveLength(2);
     });
 
-    it('leaves out tiles without floor and the door at the height of the wall', () => {
+    it('leaves out tiles without floor, holes, unknown tiles and the door at the height of the wall', () => {
         const floor = livecamFloor(3, 2, (x, y) => (x === 0 ? (y === 0 ? 110 : 4.6) : 0));
 
         expect(floor).toEqual([
             { x: 1, y: 0, z: 0 },
             { x: 2, y: 0, z: 0 },
             { x: 1, y: 1, z: 0 },
+            { x: 2, y: 1, z: 0 }
+        ]);
+
+        const heights: number[][] = [
+            [0, 100, 0],
+            [0, Number.NaN, 0]
+        ];
+
+        expect(livecamFloor(3, 2, (x, y) => heights[y][x])).toEqual([
+            { x: 0, y: 0, z: 0 },
+            { x: 2, y: 0, z: 0 },
+            { x: 0, y: 1, z: 0 },
             { x: 2, y: 1, z: 0 }
         ]);
     });

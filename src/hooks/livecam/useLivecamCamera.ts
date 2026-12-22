@@ -23,7 +23,8 @@ const planRound = (roomId: number): Leg[] | null => {
 
     if (!canvas || !geometry || !map || !walls || !(Math.abs(canvas.scale) > 0)) return null;
 
-    const floor = livecamFloor(map.width, map.height, (x, y) => walls.getHeight(x, y));
+    // Only tiles the floor plan has: it comes after the stacking map, and until then the wall map answers 0 everywhere.
+    const floor = livecamFloor(map.width, map.height, (x, y) => (walls.isRoomTile(x, y) ? walls.getHeight(x, y) : Number.NaN));
 
     if (!floor.length) return null;
 
@@ -37,16 +38,15 @@ const planRound = (roomId: number): Leg[] | null => {
 
     if (!area) return null;
 
-    const stops = planLivecamTour(
-        floor.map(({ x, y, z }) => {
-            const point = geometry.getScreenPoint(new Vector3d(x, y, z));
+    const tiles = floor.flatMap(({ x, y, z }) => {
+        const point = geometry.getScreenPoint(new Vector3d(x, y, z));
 
-            return { x: point.x, y: point.y, tileX: x, tileY: y };
-        }),
-        canvas.width / scale,
-        canvas.height / scale,
-        Math.abs(area)
-    );
+        return point ? [{ x: point.x, y: point.y, tileX: x, tileY: y }] : [];
+    });
+
+    if (!tiles.length) return null;
+
+    const stops = planLivecamTour(tiles, canvas.width / scale, canvas.height / scale, Math.abs(area));
 
     return stops.map((stop) => {
         const x = stop.x - origin.x;

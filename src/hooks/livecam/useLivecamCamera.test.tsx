@@ -4,13 +4,14 @@ import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useLivecamCamera } from './useLivecamCamera';
 
-const setup = (size: number) => {
+const setup = (size: number, isRoomTile: (x: number, y: number) => boolean = () => true) => {
     let controlled = false;
+    const walls = { isRoomTile: vi.fn(isRoomTile), getHeight: () => 0 };
     const engine = {
         getRoomInstanceRenderingCanvas: vi.fn(() => ({ width: 1280, height: 720, scale: 1 })),
         getRoomInstanceGeometry: () => ({ getScreenPoint: ({ x, y, z }) => ({ x: (x - y) * 32 + 7, y: (x + y) * 16 - z * 32 - 5 }) }),
         getFurnitureStackingHeightMap: () => ({ width: size, height: size }),
-        getLegacyWallGeometry: () => ({ getHeight: () => 0 }),
+        getLegacyWallGeometry: () => walls,
         isCinematicCameraControlled: () => controlled,
         setCinematicCameraControl: vi.fn((_: number, value: boolean) => {
             controlled = value;
@@ -21,7 +22,7 @@ const setup = (size: number) => {
 
     vi.mocked(GetRoomEngine).mockReturnValue(engine as never);
 
-    return engine;
+    return { ...engine, walls };
 };
 const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
 
@@ -73,6 +74,24 @@ describe('useLivecamCamera', () => {
         const toured = new Set((engine.moveCinematicCamera.mock.calls as unknown as number[][]).map(([, x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`));
 
         expect(toured.size).toBeGreaterThan(2);
+    });
+
+    it('waits for the floor plan, which comes after the stacking map, and then stays on its floor', () => {
+        const engine = setup(64, () => false);
+
+        renderHook(() => useLivecamCamera(5, 30));
+        wait(3000);
+        expect(engine.moveCinematicCamera).not.toHaveBeenCalled();
+
+        // The floor plan: a 12 x 12 room in the corner of a 64 x 64 map.
+        engine.walls.isRoomTile.mockImplementation((x: number, y: number) => x < 12 && y < 12);
+        wait(60000);
+
+        expect(engine.moveCinematicCamera).toHaveBeenCalled();
+
+        for (const [, x, y] of engine.moveCinematicCamera.mock.calls as unknown as number[][]) {
+            expect(Math.max(x, y)).toBeLessThan(12);
+        }
     });
 
     it('takes the room back after it was loaded anew', () => {

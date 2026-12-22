@@ -29,7 +29,7 @@
     // Milliseconds between manual pongs (with system.pong.manually on).
     "system.pong.interval.ms": 20000,
 
-    // Hotel name shown in the Discord activity preview ("Playing %hotel%").
+    // Hotel name shown in the Discord activity preview ("Playing %hotel%") and on the livecam ("Live %hotel% room %room%").
     "hotel.name": "Hotel",
 
     // Origin of the page that embeds the client in a frame, the only one it posts messages to; empty: none.

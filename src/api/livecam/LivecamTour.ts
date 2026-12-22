@@ -39,8 +39,8 @@ export const LIVECAM_HOP_MS = 1200;
 const SLOWEST = 40;
 const FASTEST = 110;
 
-/** The height at which the renderer's wall map keeps a tile without floor (its -110, stored without the sign). */
-const NO_FLOOR = 110;
+/** From this height on the renderer's wall map keeps a tile without floor: 100 for a hole, 110 for no tile (their -100 and -110, stored without the sign). */
+const NO_FLOOR = 100;
 
 /** The tiles with floor. Left out: a tile no neighbour is level with, as the wall map keeps the door at the wall's height. */
 export const livecamFloor = (width: number, height: number, heightAt: (x: number, y: number) => number): { x: number; y: number; z: number }[] => {
