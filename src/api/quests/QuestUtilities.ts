@@ -362,10 +362,7 @@ export const getRewardTrackResultText = (prefix: string, resultCode: number, fal
 
 /** How a daily task reward is drawn (AIR DailyTaskRewardView over ProductIconWidget), or null for no icon. */
 export type DailyTaskRewardIcon =
-    | { kind: 'currency'; type: number }
-    | { kind: 'badge'; code: string }
-    | { kind: 'furni'; productType: 's' | 'i'; classId: number }
-    | null;
+    { kind: 'currency'; type: number } | { kind: 'badge'; code: string } | { kind: 'furni'; productType: 's' | 'i'; classId: number } | null;
 
 const LEGACY_DAILY_TASK_CURRENCIES: Record<string, number> = { credits: -1, duckets: 0, diamonds: 5 };
 

@@ -55,7 +55,9 @@
                 "noThisInStatic": "error",
                 "noUselessFragments": "error",
                 "noUselessSwitchCase": "error",
+                "noUselessStringConcat": "error",
                 "noUselessTernary": "error",
+                "useFlatMap": "error",
                 "useIndexOf": "error",
                 "useLiteralKeys": "error",
                 "useMathMinMax": "error",
@@ -63,16 +65,27 @@
             },
             "style": {
                 "noDescendingSpecificity": "off",
+                "useArrayLiterals": "error",
+                "useAsConstAssertion": "error",
+                "useConst": "error",
+                "useDefaultParameterLast": "error",
+                "useExportType": "error",
                 "useImportType": "error",
                 "useNodejsImportProtocol": "error",
-                "useTemplate": "error"
+                "useObjectSpread": "error",
+                "useTemplate": "error",
+                "useThrowOnlyError": "error"
             },
             "correctness": {
                 "noComponentHookFactories": "error",
+                "noNestedComponentDefinitions": "error",
+                "noReactPropAssignments": "error",
+                "noUndeclaredVariables": "error",
                 "noUnusedFunctionParameters": "error",
                 "noUnusedImports": "error",
                 "noUnusedPrivateClassMembers": "error",
                 "noUnusedVariables": "error",
+                "useJsxKeyInIterable": "error",
                 "useParseIntRadix": "error",
                 "useExhaustiveDependencies": {
                     "level": "error",
@@ -94,8 +107,14 @@
                 "noArrayIndexKey": "warn",
                 "noAssignInExpressions": "warn",
                 "noDoubleEquals": "error",
+                "noGlobalIsFinite": "error",
                 "noGlobalIsNan": "error",
+                "noImplicitAnyLet": "error",
+                "noSkippedTests": "error",
+                "noTsIgnore": "error",
+                "noUnassignedVariables": "error",
                 "useDefaultSwitchClauseLast": "error",
+                "useIsArray": "error",
                 "useIterableCallbackReturn": "warn"
             }
         }

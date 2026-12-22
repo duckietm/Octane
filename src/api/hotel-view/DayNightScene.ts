@@ -12,17 +12,7 @@ export const DAY_NIGHT_ART_WIDTH = 3000;
 export const DAY_NIGHT_ART_HEIGHT = 1185;
 
 export type DayNightBlend =
-    | 'normal'
-    | 'color'
-    | 'color-dodge'
-    | 'darken'
-    | 'hard-light'
-    | 'hue'
-    | 'luminosity'
-    | 'multiply'
-    | 'overlay'
-    | 'screen'
-    | 'soft-light';
+    'normal' | 'color' | 'color-dodge' | 'darken' | 'hard-light' | 'hue' | 'luminosity' | 'multiply' | 'overlay' | 'screen' | 'soft-light';
 
 export interface DayNightLayer {
     /** Picture, relative to the scene's asset folder. */

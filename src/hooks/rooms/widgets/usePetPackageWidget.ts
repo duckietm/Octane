@@ -22,9 +22,7 @@ interface PetPackageState {
 }
 
 type PetPackageAction =
-    | { type: 'open'; objectId: number; objectType: string; figure: PetPackageFigure | null }
-    | { type: 'close' }
-    | { type: 'set-name'; petName: string };
+    { type: 'open'; objectId: number; objectType: string; figure: PetPackageFigure | null } | { type: 'close' } | { type: 'set-name'; petName: string };
 
 const INITIAL_STATE: PetPackageState = {
     isVisible: false,

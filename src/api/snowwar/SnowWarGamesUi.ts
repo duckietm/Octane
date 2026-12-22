@@ -146,8 +146,7 @@ export const SNOWWAR_TEAM_COLORS: Record<1 | 2, string> = {
 export const SNOWWAR_NEUTRAL_COLOR = '#7d8a9a';
 
 export type SnowWarResultHeadline =
-    | { type: 'tie'; textKey: 'snowwar.result.tie'; color: string }
-    | { type: 'winner'; textKey: `snowwar.team_${1 | 2}_wins`; teamId: number; color: string };
+    { type: 'tie'; textKey: 'snowwar.result.tie'; color: string } | { type: 'winner'; textKey: `snowwar.team_${1 | 2}_wins`; teamId: number; color: string };
 
 /**
  * The ending banner. AIR reads `resultType` (2 = tie) and `winnerId` from
