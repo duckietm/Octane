@@ -27,7 +27,7 @@ const Window = ({ name, onClose, children = null }: { name: string; onClose: () 
     <DraggableWindow uniqueKey={name}>
         <div>
             <span>{name}</span>
-            <button className="octane-card-close-button" onClick={onClose}>
+            <button type="button" className="octane-card-close-button" onClick={onClose}>
                 close {name}
             </button>
             {children}

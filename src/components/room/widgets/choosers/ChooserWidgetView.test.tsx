@@ -13,7 +13,7 @@ vi.mock('../../../../api', () => ({
 }));
 vi.mock('../../../../hooks', () => ({ useFurniPickupGuard: () => ({ confirmIfWebApiBox: vi.fn() }) }));
 vi.mock('../../../../common', () => ({
-    Button: (props: { children: ReactNode }) => <button>{props.children}</button>,
+    Button: (props: { children: ReactNode }) => <button type="button">{props.children}</button>,
     InfiniteScroll: (props: { rows: { id: number }[]; rowRender: (row: never) => ReactNode }) => (
         <div>
             {props.rows.map((row) => (

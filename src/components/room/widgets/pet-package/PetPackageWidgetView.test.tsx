@@ -26,7 +26,11 @@ vi.mock('../../../../api', () => ({
 }));
 
 vi.mock('../../../../common', () => ({
-    Button: ({ children, onClick }: PropsWithChildren<{ onClick?: () => void }>) => <button onClick={onClick}>{children}</button>,
+    Button: ({ children, onClick }: PropsWithChildren<{ onClick?: () => void }>) => (
+        <button type="button" onClick={onClick}>
+            {children}
+        </button>
+    ),
     LayoutPetImageView: ({ typeId, paletteId }: { typeId: number; paletteId: number }) => <i data-testid="pet" data-type={typeId} data-palette={paletteId} />,
     OctaneCardContentView: ({ children }: PropsWithChildren) => <div>{children}</div>,
     OctaneCardHeaderView: ({ headerText }: { headerText: string }) => <div data-testid="header">{headerText}</div>,

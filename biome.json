@@ -45,7 +45,7 @@
                 "noStaticElementInteractions": "warn",
                 "noSvgWithoutTitle": "warn",
                 "useAriaPropsSupportedByRole": "warn",
-                "useButtonType": "warn",
+                "useButtonType": "error",
                 "useFocusableInteractive": "warn",
                 "useKeyWithClickEvents": "warn",
                 "useSemanticElements": "warn"

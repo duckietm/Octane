@@ -16,7 +16,11 @@ vi.mock('../../../api', () => ({
 }));
 vi.mock('../../../common', () => ({
     AutoGrid: (props: { children: ReactNode }) => <div>{props.children}</div>,
-    Button: (props: { children: ReactNode; onClick?: () => void }) => <button onClick={props.onClick}>{props.children}</button>,
+    Button: (props: { children: ReactNode; onClick?: () => void }) => (
+        <button type="button" onClick={props.onClick}>
+            {props.children}
+        </button>
+    ),
     Column: (props: { children: ReactNode }) => <div>{props.children}</div>,
     Flex: (props: { children: ReactNode }) => <div>{props.children}</div>,
     LayoutAvatarImageView: () => <span data-testid="head" />,

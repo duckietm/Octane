@@ -42,7 +42,11 @@ vi.mock('../../../../common', () => ({
 vi.mock('../../../../common/Checkbox', () => ({ Checkbox: () => null }));
 
 vi.mock('../../../../common/BaseButton', () => ({
-    BaseButton: ({ children, onClick }: { children: ReactNode; onClick?: () => void }) => <button onClick={onClick}>{children}</button>
+    BaseButton: ({ children, onClick }: { children: ReactNode; onClick?: () => void }) => (
+        <button type="button" onClick={onClick}>
+            {children}
+        </button>
+    )
 }));
 
 const entry = (id: number, name: string, message: string) => ({

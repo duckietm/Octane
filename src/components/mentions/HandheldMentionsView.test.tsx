@@ -26,7 +26,11 @@ vi.mock('../../api', async () => {
 vi.mock('../../api/utils/LocalizeText', () => ({ LocalizeText: (key: string) => key }));
 
 vi.mock('../../common', () => ({
-    Button: (props: { children: ReactNode; onClick: () => void }) => <button onClick={props.onClick}>{props.children}</button>,
+    Button: (props: { children: ReactNode; onClick: () => void }) => (
+        <button type="button" onClick={props.onClick}>
+            {props.children}
+        </button>
+    ),
     LayoutAvatarImageView: () => null,
     OctaneCardView: (props: { children: ReactNode }) => <div data-testid="desktop-card">{props.children}</div>,
     OctaneCardContentView: (props: { children: ReactNode }) => <div>{props.children}</div>,

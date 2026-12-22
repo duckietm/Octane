@@ -31,7 +31,7 @@ vi.mock('../../../../common/Select', () => ({
         </select>
     )
 }));
-vi.mock('../../../../common/BaseButton', () => ({ BaseButton: (props: PropsWithChildren) => <button>{props.children}</button> }));
+vi.mock('../../../../common/BaseButton', () => ({ BaseButton: (props: PropsWithChildren) => <button type="button">{props.children}</button> }));
 vi.mock('../../../../layout', () => ({ OctaneInput: () => <input /> }));
 vi.mock('../../../../hooks', async () => {
     const store = await import('../../../../hooks/wired/wiredLeaderboardStore');

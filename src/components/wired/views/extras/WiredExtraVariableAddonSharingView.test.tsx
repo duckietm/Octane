@@ -23,7 +23,7 @@ vi.mock('../../../../hooks', () => ({
 vi.mock('../../../../common', () => ({
     Text: ({ children }: PropsWithChildren) => <span>{children}</span>,
     Button: ({ children, disabled, onClick }: PropsWithChildren<{ disabled?: boolean; onClick?: () => void }>) => (
-        <button disabled={disabled} onClick={onClick}>
+        <button type="button" disabled={disabled} onClick={onClick}>
             {children}
         </button>
     )

@@ -113,7 +113,7 @@ vi.mock('../../../../common', () => ({
     OctaneCardHeaderView: ({ children, onCloseClick }: { children: ReactNode; onCloseClick: () => void }) => (
         <div>
             {children}
-            <button data-testid="desktop-close" onClick={onCloseClick} />
+            <button type="button" data-testid="desktop-close" onClick={onCloseClick} />
         </div>
     ),
     OctaneCardView: ({ children, className }: { children: ReactNode; className: string }) => (
