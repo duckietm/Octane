@@ -180,7 +180,6 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
     const header = findNativeNode(root, 'issues_header');
     const listNode = findNativeNode(root, 'issues_item_list');
     const region = listNode.children[0];
-    const msgList = findNativeNode(root, 'msg_item_list');
     const buttons = rectOf(findNativeNode(root, 'buttons'));
     const buttonNode = (name: string) => findNativeNode(root, name);
     const menu = rectOf(findNativeNode(root, 'cfh_topics'));

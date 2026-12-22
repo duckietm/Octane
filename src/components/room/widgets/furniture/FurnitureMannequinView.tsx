@@ -159,7 +159,7 @@ export const FurnitureMannequinView: FC = () => {
                                         onChange={(event) => setName(event.target.value)}
                                     />
                                     <div className="flex flex-col gap-1">
-                                        <Button variant="success" onClick={(event) => setMode(MODE_UPDATE)}>
+                                        <Button variant="success" onClick={() => setMode(MODE_UPDATE)}>
                                             {LocalizeText('mannequin.widget.style')}
                                         </Button>
                                         <Button variant="success" onClick={wearFigure}>
@@ -185,7 +185,7 @@ export const FurnitureMannequinView: FC = () => {
                                             pointer
                                             underline
                                             className="octane-mannequin__back"
-                                            onClick={(event) => setMode(MODE_CONTROLLER)}
+                                            onClick={() => setMode(MODE_CONTROLLER)}
                                         >
                                             {LocalizeText('mannequin.widget.back')}
                                         </Text>

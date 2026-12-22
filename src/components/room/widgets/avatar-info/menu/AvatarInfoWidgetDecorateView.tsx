@@ -12,7 +12,7 @@ interface AvatarInfoWidgetDecorateViewProps {
 }
 
 export const AvatarInfoWidgetDecorateView: FC<AvatarInfoWidgetDecorateViewProps> = (props) => {
-    const { userId = -1, userName = '', roomIndex = -1, setIsDecorating = null } = props;
+    const { roomIndex = -1, setIsDecorating = null } = props;
 
     return (
         // AIR DecorateModeView (own_avatar_decorating): the own-menu bubble with one button, at 80% opacity, 10 px up.

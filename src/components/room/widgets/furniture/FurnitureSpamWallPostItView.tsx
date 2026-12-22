@@ -65,7 +65,7 @@ export const FurnitureSpamWallPostItView: FC = () => {
                                                 key={stickieColor}
                                                 className="stickie-color ms-1"
                                                 style={{ backgroundColor: ColorUtils.makeColorHex(stickieColor) }}
-                                                onClick={(event) => setColor(stickieColor)}
+                                                onClick={() => setColor(stickieColor)}
                                             />
                                         );
                                     })}

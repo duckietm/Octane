@@ -444,24 +444,6 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
             {warnings.filter((w) => w.field === field).map(warningChip)}
         </>
     );
-    const permissionSuggestions = suggestions.filter((s) => s.field.startsWith('allow'));
-    const permissionChips = permissionSuggestions.length > 0 && (
-        <div className="flex flex-wrap items-center gap-0.5">
-            {permissionSuggestions.map((s) => (
-                <Hint key={s.field} content={s.reason}>
-                    <BaseButton
-                        type="button"
-                        onClick={() => applySuggestion(s)}
-                        aria-label={`Apply ${FIELD_LABELS[s.field]} ${formatValue(s.value)}`}
-                        className={`${chipClass} mt-0 text-primary bg-primary/10 border border-primary/20 hover:bg-primary/15`}
-                    >
-                        <span aria-hidden="true">✦</span> {FIELD_LABELS[s.field]} {formatValue(s.value)}
-                        <span className="text-primary/70 font-normal">· {s.reason}</span>
-                    </BaseButton>
-                </Hint>
-            ))}
-        </div>
-    );
 
     const groupClass = (id: GroupId) => (group === id ? 'flex flex-col gap-1' : 'hidden');
     const statusRow = 'flex items-center justify-between gap-1 text-[10px] py-1 border-t border-slate-200';

@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { selectOption } from '../../../test-utils/selectOption';
 
 vi.mock('../../../api', () => ({
-    localizeWithFallback: (key: string, fallback: string) => fallback
+    localizeWithFallback: (_key: string, fallback: string) => fallback
 }));
 
 vi.mock('../../../common', () => ({

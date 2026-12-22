@@ -272,7 +272,7 @@ export const InventoryWiredTradeView: FC = () => {
 
     const renderSlots = (slots: IWiredTradeSlot<TableItem>[], own: boolean) => (
         <div className="octane-wired-trade-grid">
-            {Array.from(Array(GRID_SLOTS), (unused, index) => {
+            {Array.from(Array(GRID_SLOTS), (_, index) => {
                 const slot = slots[index];
 
                 if (!slot) return <div key={index} className="octane-wired-trade-slot" />;

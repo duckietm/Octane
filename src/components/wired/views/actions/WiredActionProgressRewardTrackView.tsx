@@ -32,7 +32,11 @@ export const clampRewardTrackAmount = (value: number): number =>
 const GLOBAL_TARGET = -10;
 const CONTEXT_TARGET = -20;
 
-export const normalizeRewardTrackId = (value: string): string => (value ?? '').replace(/[^a-zA-Z0-9_]/g, '').slice(0, REWARD_TRACK_ID_MAX_LENGTH);
+/**
+ * AIR takes `[a-zA-Z0-9_]`; the staff editor also lets tracks and tasks use '-', '.' and other letters
+ * (RewardTrackAdmin.validateId), so the box keeps those too or it could never target such a track.
+ */
+export const normalizeRewardTrackId = (value: string): string => (value ?? '').replace(/[^\p{L}\p{N}_.-]/gu, '').slice(0, REWARD_TRACK_ID_MAX_LENGTH);
 
 /** AIR's reset box: `TextInputParam("", 100, null, -1, "^\t")`, anything but a tab. */
 export const normalizeResetRewardTrackId = (value: string): string => (value ?? '').replace(/\t/g, '').slice(0, REWARD_TRACK_ID_MAX_LENGTH);

@@ -187,7 +187,7 @@ export const useFurniEditor = () => {
             if (parser.furniDataJson && parser.furniDataJson !== '{}' && parser.furniDataJson !== '') {
                 furniData = JSON.parse(parser.furniDataJson);
             }
-        } catch (e) {}
+        } catch {}
 
         setFurniDataEntry(furniData);
 
@@ -197,7 +197,7 @@ export const useFurniEditor = () => {
             if (parser.furniDataDiagnosticJson && parser.furniDataDiagnosticJson !== '{}' && parser.furniDataDiagnosticJson !== '') {
                 diagnostic = JSON.parse(parser.furniDataDiagnosticJson);
             }
-        } catch (e) {}
+        } catch {}
 
         setFurniDataDiagnostic(diagnostic);
     });

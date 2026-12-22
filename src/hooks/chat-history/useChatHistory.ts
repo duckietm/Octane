@@ -124,7 +124,7 @@ const useChatHistoryState = () => {
         });
     };
 
-    useOctaneEvent<RoomSessionEvent>(RoomSessionEvent.STARTED, (event) => setNeedsRoomInsert(true));
+    useOctaneEvent<RoomSessionEvent>(RoomSessionEvent.STARTED, () => setNeedsRoomInsert(true));
 
     useMessageEvent<GetGuestRoomResultEvent>(GetGuestRoomResultEvent, (event) => {
         if (!needsRoomInsert) return;

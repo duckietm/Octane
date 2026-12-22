@@ -25,7 +25,7 @@ export const fetchHabboPage = async (links: ReadonlyArray<string | null>, signal
             const text = await response.text();
 
             if (text && !isWebDocument(text)) return text;
-        } catch (error) {
+        } catch {
             if (signal.aborted) return null;
         }
     }

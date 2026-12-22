@@ -185,9 +185,7 @@ const useInventoryTradeState = () => {
         setTradeState(TradeState.TRADING_STATE_READY);
     });
 
-    useMessageEvent<TradingCompletedEvent>(TradingCompletedEvent, (event) => {
-        const parser = event.getParser();
-
+    useMessageEvent<TradingCompletedEvent>(TradingCompletedEvent, () => {
         unlockOfferedItems();
 
         setOwnUser(null);
@@ -195,9 +193,7 @@ const useInventoryTradeState = () => {
         setTradeState(TradeState.TRADING_STATE_READY);
     });
 
-    useMessageEvent<TradingConfirmationEvent>(TradingConfirmationEvent, (event) => {
-        const parser = event.getParser();
-
+    useMessageEvent<TradingConfirmationEvent>(TradingConfirmationEvent, () => {
         setTradeState(TradeState.TRADING_STATE_COUNTDOWN);
     });
 
@@ -273,9 +269,7 @@ const useInventoryTradeState = () => {
         setTradeState(reopenedTradeState);
     });
 
-    useMessageEvent<TradingNotOpenEvent>(TradingNotOpenEvent, (event) => {
-        const parser = event.getParser();
-    });
+    useMessageEvent<TradingNotOpenEvent>(TradingNotOpenEvent, () => {});
 
     useMessageEvent<TradingOpenEvent>(TradingOpenEvent, (event) => {
         const parser = event.getParser();
@@ -324,15 +318,11 @@ const useInventoryTradeState = () => {
         showTradeAlert(parser.reason, parser.otherUserName);
     });
 
-    useMessageEvent<TradingOtherNotAllowedEvent>(TradingOtherNotAllowedEvent, (event) => {
-        const parser = event.getParser();
-
+    useMessageEvent<TradingOtherNotAllowedEvent>(TradingOtherNotAllowedEvent, () => {
         showTradeAlert(TradingNotificationType.THEY_NOT_ALLOWED);
     });
 
-    useMessageEvent<TradingYouAreNotAllowedEvent>(TradingYouAreNotAllowedEvent, (event) => {
-        const parser = event.getParser();
-
+    useMessageEvent<TradingYouAreNotAllowedEvent>(TradingYouAreNotAllowedEvent, () => {
         showTradeAlert(TradingNotificationType.YOU_NOT_ALLOWED);
     });
 

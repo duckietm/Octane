@@ -324,7 +324,7 @@ export const NavigatorRoomSettingsView: FC = () => {
                 <OctaneCardTabsView>
                     {TABS.map((tab) => {
                         return (
-                            <OctaneCardTabsItemView key={tab} isActive={currentTab === tab} onClick={(event) => setCurrentTab(tab)}>
+                            <OctaneCardTabsItemView key={tab} isActive={currentTab === tab} onClick={() => setCurrentTab(tab)}>
                                 {LocalizeText(tab)}
                             </OctaneCardTabsItemView>
                         );

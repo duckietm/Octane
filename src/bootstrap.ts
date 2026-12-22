@@ -3,6 +3,7 @@ import { takePasswordResetTokenFromUrl } from './api/auth/passwordReset';
 import { adoptLoginTokenFromUrl, confirmSignInFromLink, positiveIdFromSearch } from './api/auth/urlToken';
 import configurationDefaults from './api/configuration/configurationDefaults.json';
 import { CONFIGURATION_BASE_FILE, resolveConfigurationFiles } from './api/configuration/configurationFiles';
+import { isLivecamTicket } from './api/livecam/LivecamStatus';
 import { type DerivedPetConfig, derivePetConfig, type PetDefinition } from './api/octane/PetData';
 import { parseJsonDocument, type UiJsonMode } from './json/JsonDocumentParser';
 import { configFileUrl, getClientMode, installSecureFetch, setRekeyEndpoints } from './secure-assets';
@@ -116,11 +117,12 @@ const search = new URLSearchParams(window.location.search);
 const forwardRoomId = positiveIdFromSearch(search.get('room'));
 const friendId = positiveIdFromSearch(search.get('friend'));
 
-if (search.has('sso') || search.has('room') || search.has('friend')) {
+if (search.has('sso') || search.has('livecam') || search.has('room') || search.has('friend')) {
     try {
         const url = new URL(window.location.href);
 
         url.searchParams.delete('sso');
+        url.searchParams.delete('livecam');
         url.searchParams.delete('room');
         url.searchParams.delete('friend');
         window.history.replaceState(window.history.state, '', url.toString());
@@ -144,6 +146,11 @@ try {
 let ssoTicket = search.get('sso') || null;
 
 if (ssoTicket && !confirmSignInFromLink(null)) ssoTicket = null;
+
+// The CMS livecam page (`?livecam=<ticket>`): a watch-only viewer that never signs anyone in, so it needs no question.
+const livecamTicket = search.get('livecam');
+
+if (isLivecamTicket(livecamTicket)) ssoTicket = livecamTicket;
 
 await loadClientMode();
 

@@ -18,13 +18,6 @@ import {
 import { WiredExtraBaseView } from './WiredExtraBaseView';
 import { WiredPlaceholderPreview } from './WiredPlaceholderPreview';
 
-interface IVariableDefinition {
-    hasValue: boolean;
-    isTextConnected: boolean;
-    itemId: number;
-    name: string;
-}
-
 const DISPLAY_NUMERIC = 1;
 const DISPLAY_TEXTUAL = 2;
 const DEFAULT_CAPTURER_NAME = '';

@@ -56,7 +56,7 @@ export const DiskInventoryView: FC<DiskInventoryViewProps> = (props) => {
 
     if (isHandheld) {
         const disks = diskInventory
-            ? diskInventory.getKeys().map((key, index) => {
+            ? diskInventory.getKeys().map((_key, index) => {
                   const songId = diskInventory.getWithIndex(index);
                   const songInfo = GetSoundManager().musicController?.getSongInfo(songId);
 
@@ -84,7 +84,7 @@ export const DiskInventoryView: FC<DiskInventoryViewProps> = (props) => {
             </div>
             <div className="h-full py-2 mt-4 overflow-y-scroll">
                 <AutoGrid columnCount={3} columnMinWidth={95} gap={1}>
-                    {diskInventory?.getKeys().map((key, index) => {
+                    {diskInventory?.getKeys().map((_key, index) => {
                         const diskId = diskInventory.getKey(index);
                         const songId = diskInventory.getWithIndex(index);
                         const songInfo = GetSoundManager().musicController?.getSongInfo(songId);

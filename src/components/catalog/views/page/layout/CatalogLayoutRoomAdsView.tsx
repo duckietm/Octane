@@ -190,9 +190,3 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
         </NativeTextTree>
     );
 };
-
-interface INavigatorCategory {
-    id: number;
-    name: string;
-    visible: boolean;
-}

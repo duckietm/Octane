@@ -141,7 +141,7 @@ export const RoomToolsWidgetView: FC = () => {
         applyZoomScale(nextScale);
     };
 
-    const handleToolClick = (action: string, value?: string) => {
+    const handleToolClick = (action: string) => {
         if (!roomSession) return;
 
         switch (action) {

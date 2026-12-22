@@ -2,12 +2,10 @@ import {
     CreateLinkEvent,
     convertNumbersForSaving,
     convertSettingToNumber,
-    FloorHeightMapEvent,
     GetOccupiedTilesMessageComposer,
     GetRoomEntryTileMessageComposer,
     RoomEntryTileMessageEvent,
     RoomOccupiedTilesMessageEvent,
-    RoomVisualizationSettingsEvent,
     UpdateFloorPropertiesMessageComposer
 } from '@octane/renderer';
 import { type FC, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
@@ -41,8 +39,23 @@ export type FloorplanEditorExternalSession = {
     onSave: (tilemap: string) => void;
 };
 
+/** The room's floor plan as the server last sent it (`FloorHeightMapEvent`). */
+export type FloorplanRoomHeightMap = {
+    model: string;
+    wallHeight: number;
+};
+
+/** The room's wall and floor thickness as the server last sent them (`RoomVisualizationSettingsEvent`). */
+export type FloorplanRoomVisualization = {
+    thicknessWall: number;
+    thicknessFloor: number;
+};
+
 type Props = {
     externalSession?: FloorplanEditorExternalSession;
+    /** Kept by the shell, which is mounted before the room is entered; null until the server sent it. */
+    heightMap?: FloorplanRoomHeightMap | null;
+    visualization?: FloorplanRoomVisualization | null;
     /** Closes the editor in the room. The shell owns that flag, because it also owns the link tracker that sets it. */
     onHide: () => void;
 };
@@ -58,7 +71,7 @@ const clampThickness = (v: number): ThicknessLevel => {
  * `FloorplanEditorView` mounts it the first time the editor is opened, so a player who never edits
  * a floor plan never downloads it.
  */
-export const FloorplanEditorPanel: FC<Props> = ({ externalSession, onHide }) => {
+export const FloorplanEditorPanel: FC<Props> = ({ externalSession, heightMap = null, visualization = null, onHide }) => {
     const [importExportVisible, setImportExportVisible] = useState(false);
     const [liveSync, setLiveSync] = useState(true);
     const [panMode, setPanMode] = useState(false);
@@ -132,41 +145,10 @@ export const FloorplanEditorPanel: FC<Props> = ({ externalSession, onHide }) => 
         mergeBaseline({ doorX: parser.x, doorY: parser.y, doorDir: (parser.direction | 0) & 7 });
     });
 
-    useMessageEvent<FloorHeightMapEvent>(FloorHeightMapEvent, (event) => {
-        if (isExternal) return;
-        const parser = event.getParser();
-        originalRef.current = {
-            tilemap: parser.model,
-            entryPoint: originalRef.current?.entryPoint ?? [0, 0],
-            entryPointDir: originalRef.current?.entryPointDir ?? 2,
-            thicknessWall: originalRef.current?.thicknessWall ?? 1,
-            thicknessFloor: originalRef.current?.thicknessFloor ?? 1,
-            wallHeight: parser.wallHeight + 1
-        };
-        loadFromServer({
-            tilemap: parser.model,
-            entryPoint: originalRef.current.entryPoint,
-            entryPointDir: originalRef.current.entryPointDir,
-            thicknessWall: originalRef.current.thicknessWall,
-            thicknessFloor: originalRef.current.thicknessFloor,
-            wallHeight: parser.wallHeight + 1
-        });
-        setBaseline({
-            tilemap: parser.model,
-            doorX: originalRef.current.entryPoint[0],
-            doorY: originalRef.current.entryPoint[1],
-            doorDir: originalRef.current.entryPointDir,
-            thicknessWall: originalRef.current.thicknessWall,
-            thicknessFloor: originalRef.current.thicknessFloor,
-            wallHeight: parser.wallHeight + 1
-        });
-    });
-
-    useMessageEvent<RoomVisualizationSettingsEvent>(RoomVisualizationSettingsEvent, (event) => {
-        if (isExternal) return;
-        const parser = event.getParser();
-        const wall = clampThickness(convertSettingToNumber(parser.thicknessWall));
-        const floor = clampThickness(convertSettingToNumber(parser.thicknessFloor));
+    // Thickness first: the floor plan below reads it from originalRef when both arrive in one render.
+    const applyVisualization = useEffectEvent((settings: FloorplanRoomVisualization) => {
+        const wall = clampThickness(convertSettingToNumber(settings.thicknessWall));
+        const floor = clampThickness(convertSettingToNumber(settings.thicknessFloor));
         originalRef.current = {
             tilemap: originalRef.current?.tilemap ?? '',
             entryPoint: originalRef.current?.entryPoint ?? [0, 0],
@@ -178,6 +160,39 @@ export const FloorplanEditorPanel: FC<Props> = ({ externalSession, onHide }) => 
         dispatch({ type: 'SET_THICKNESS', wall, floor, source: 'remote' });
         mergeBaseline({ thicknessWall: wall, thicknessFloor: floor });
     });
+
+    useEffect(() => {
+        if (isExternal || !visualization) return;
+        applyVisualization(visualization);
+    }, [isExternal, visualization]);
+
+    const applyHeightMap = useEffectEvent((map: FloorplanRoomHeightMap) => {
+        const wallHeight = map.wallHeight + 1;
+        const settings = {
+            tilemap: map.model,
+            entryPoint: originalRef.current?.entryPoint ?? ([0, 0] as [number, number]),
+            entryPointDir: originalRef.current?.entryPointDir ?? 2,
+            thicknessWall: originalRef.current?.thicknessWall ?? (1 as ThicknessLevel),
+            thicknessFloor: originalRef.current?.thicknessFloor ?? (1 as ThicknessLevel),
+            wallHeight
+        };
+        originalRef.current = settings;
+        loadFromServer(settings);
+        setBaseline({
+            tilemap: settings.tilemap,
+            doorX: settings.entryPoint[0],
+            doorY: settings.entryPoint[1],
+            doorDir: settings.entryPointDir,
+            thicknessWall: settings.thicknessWall,
+            thicknessFloor: settings.thicknessFloor,
+            wallHeight
+        });
+    });
+
+    useEffect(() => {
+        if (isExternal || !heightMap) return;
+        applyHeightMap(heightMap);
+    }, [isExternal, heightMap]);
 
     useEffect(() => {
         const handler = (e: KeyboardEvent) => {

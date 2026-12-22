@@ -38,16 +38,6 @@ export function blendComponent(destination: number, foregroundPremultiplied: num
         difference = foregroundPremultiplied - scaledDestination;
     return clampByte(destination + Math.floor((difference * mask) / 256));
 }
-var componentMaskInverse = buildComponentMaskInverse();
-export function buildComponentMaskInverse() {
-    const inverse = new Uint8Array(256);
-    inverse[0]! = 255;
-    for (let coverage = 0; coverage <= 255; coverage++) {
-        const component = coverage === 0 ? 255 : 255 - Math.ceil((254 * coverage) / 256);
-        inverse[component]! === 0 && component !== 255 && (inverse[component]! = coverage);
-    }
-    return inverse;
-}
 export function clampByte(value: number) {
     return Math.max(0, Math.min(255, value));
 }

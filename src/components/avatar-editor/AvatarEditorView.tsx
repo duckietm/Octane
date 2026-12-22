@@ -353,7 +353,7 @@ export const AvatarEditorView: FC = () => {
                 isResizable={false}
                 uniqueKey="avatar-editor"
             >
-                <OctaneCardHeaderView headerText={title} onCloseClick={(event) => setIsVisible(false)} />
+                <OctaneCardHeaderView headerText={title} onCloseClick={() => setIsVisible(false)} />
                 <OctaneCardContentView className="octane-avatar-editor-content">
                     <div className="octane-avatar-editor-stage">
                         <div className="octane-avatar-editor-nameplate">

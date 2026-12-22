@@ -1,0 +1,204 @@
+/* The hotel livecam: a watch-only room view, embedded by the CMS. Nothing in it takes the pointer. */
+.octane-livecam {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: #000;
+    pointer-events: none;
+    user-select: none;
+}
+
+.octane-livecam__stage {
+    position: absolute;
+    inset: 0;
+}
+
+.octane-livecam__stage.is-hidden {
+    visibility: hidden;
+}
+
+.octane-livecam__stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.octane-livecam-names {
+    position: absolute;
+    inset: 0;
+}
+
+.octane-livecam-name {
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-family: Ubuntu, sans-serif;
+    font-size: 11px;
+    line-height: 14px;
+    white-space: nowrap;
+}
+
+.octane-livecam__badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: calc(100% - 20px);
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    font-family: Ubuntu, sans-serif;
+}
+
+.octane-livecam__live {
+    flex: none;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #d6312b;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.octane-livecam__room {
+    min-width: 0;
+}
+
+.octane-livecam__name {
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: bold;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.octane-livecam__owner {
+    overflow: hidden;
+    font-size: 11px;
+    opacity: 0.8;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.octane-livecam__turn {
+    height: 3px;
+    margin-top: 5px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.octane-livecam__turn-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: #fff;
+    transition: width 1s linear;
+}
+
+.octane-livecam__clock {
+    flex: none;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.octane-livecam__sign {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    max-width: min(320px, 45%);
+}
+
+/* The hotel's pixel font is drawn on a 9 px grid: only multiples of it stay sharp. */
+.octane-livecam__time {
+    padding: 6px 10px 8px 12px;
+    border: 2px solid #000;
+    border-radius: 6px;
+    background: #1b2a33;
+    box-shadow:
+        inset 0 0 0 2px #4d6775,
+        inset 0 0 0 4px #0d161b;
+    color: #ffcc00;
+    font-family: Volter, monospace;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 36px;
+    white-space: nowrap;
+}
+
+.octane-livecam__time .is-off {
+    opacity: 0.25;
+}
+
+.octane-livecam__place {
+    color: #fff;
+    font-family: Volter, monospace;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 22px;
+    overflow-wrap: anywhere;
+    text-align: right;
+    text-shadow:
+        2px 0 #000,
+        -2px 0 #000,
+        0 2px #000,
+        0 -2px #000,
+        2px 2px #000,
+        -2px 2px #000,
+        2px -2px #000,
+        -2px -2px #000;
+}
+
+/* A phone: under the badge, at half the size. */
+@media (max-width: 720px) {
+    .octane-livecam__sign {
+        top: 76px;
+        gap: 4px;
+        max-width: 60%;
+    }
+
+    .octane-livecam__time {
+        padding: 5px 8px 6px;
+        font-size: 18px;
+        line-height: 18px;
+    }
+
+    .octane-livecam__place {
+        font-size: 9px;
+        line-height: 13px;
+        text-shadow:
+            1px 0 #000,
+            -1px 0 #000,
+            0 1px #000,
+            0 -1px #000;
+    }
+}
+
+.octane-livecam__message {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.octane-livecam__message-card {
+    max-width: 320px;
+    padding: 14px 18px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-family: Ubuntu, sans-serif;
+    font-size: 14px;
+    text-align: center;
+}

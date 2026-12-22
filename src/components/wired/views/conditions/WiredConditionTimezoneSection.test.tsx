@@ -20,7 +20,7 @@ vi.mock('../../../../api', async () => {
                 .map((zone) => zone.trim())
                 .filter(Boolean),
         LocalizeText: (key: string) => key,
-        localizeWithFallback: (key: string, fallback: string) => fallback,
+        localizeWithFallback: (_key: string, fallback: string) => fallback,
         WiredFurniType: { STUFF_SELECTION_OPTION_NONE: 0 }
     };
 });

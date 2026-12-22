@@ -290,7 +290,7 @@ const useNotificationStore = () => {
         []
     );
 
-    const showModeratorMessage = (message: string, url: string = null, showHabboWay: boolean = true) => {
+    const showModeratorMessage = (message: string, url: string = null, _showHabboWay: boolean = true) => {
         simpleAlert(message, NotificationAlertType.DEFAULT, url, LocalizeText('mod.alert.link'), LocalizeText('mod.alert.title'));
     };
 

@@ -52,6 +52,7 @@
             },
             "complexity": {
                 "noImportantStyles": "off",
+                "noThisInStatic": "error",
                 "noUselessFragments": "error",
                 "useOptionalChain": "error"
             },
@@ -61,7 +62,9 @@
             },
             "correctness": {
                 "noComponentHookFactories": "error",
+                "noUnusedFunctionParameters": "error",
                 "noUnusedImports": "error",
+                "noUnusedVariables": "error",
                 "useParseIntRadix": "error",
                 "useExhaustiveDependencies": {
                     "level": "error",

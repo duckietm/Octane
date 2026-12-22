@@ -137,7 +137,7 @@ export const CameraWidgetView: FC = () => {
         setMode(MODE_CHECKOUT);
     };
 
-    useOctaneEvent<RoomSessionEvent>(RoomSessionEvent.ENDED, (event) => {
+    useOctaneEvent<RoomSessionEvent>(RoomSessionEvent.ENDED, () => {
         setSelectedPictureIndex(-1);
         setMode(MODE_NONE);
     });

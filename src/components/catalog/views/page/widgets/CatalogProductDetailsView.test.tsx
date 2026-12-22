@@ -9,7 +9,7 @@ vi.mock('../../../../../api', async () => ({
         await vi.importActual<typeof import('../../../../../api/avatar/AvatarEditorEffects')>('../../../../../api/avatar/AvatarEditorEffects')
     ).getAvatarEffectDurationText,
     LocalizeText: (key: string) => key,
-    localizeWithFallback: (key: string, fallback: string) => fallback,
+    localizeWithFallback: (_key: string, fallback: string) => fallback,
     ProductTypeEnum: { FLOOR: 's', WALL: 'i', EFFECT: 'e' }
 }));
 

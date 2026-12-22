@@ -52,7 +52,7 @@ export class Product implements IProduct {
         );
     }
 
-    public getIconUrl(offer: IPurchasableOffer = null, stuffData: IObjectData = null): string {
+    public getIconUrl(offer: IPurchasableOffer = null, _stuffData: IObjectData = null): string {
         switch (this._productType) {
             case ProductTypeEnum.FLOOR:
                 return GetRoomEngine().getFurnitureFloorIconUrl(this.productClassId);

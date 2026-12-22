@@ -118,7 +118,7 @@ export function rasterizeEndpoint(point: RasterPoint, cutoff: number, grid: Rast
         dy = float32(dy + grid.stepY);
     }
 }
-export function rasterizeAxisLine(line: RasterLine, cutoff: number, normalX: number, normalY: number, grid: RasterGrid) {
+export function rasterizeAxisLine(line: RasterLine, cutoff: number, normalX: number, _normalY: number, grid: RasterGrid) {
     const s = normalX !== 0,
         o = float32((s ? line.from.x - cutoff : Math.min(line.from.x, line.to.x)) * grid.inverseX),
         d = float32((s ? line.from.x + cutoff : Math.max(line.from.x, line.to.x)) * grid.inverseX),

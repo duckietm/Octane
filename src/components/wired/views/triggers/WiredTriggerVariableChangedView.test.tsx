@@ -10,7 +10,7 @@ let userVariableDefinitions: Array<{ itemId: number; name: string; hasValue: boo
 
 vi.mock('../../../../api', () => ({
     LocalizeText: (key: string) => key,
-    localizeWithFallback: (key: string, fallback: string) => fallback,
+    localizeWithFallback: (_key: string, fallback: string) => fallback,
     WiredFurniType: { STUFF_SELECTION_OPTION_NONE: 0, STUFF_SELECTION_OPTION_BY_ID: 1 },
     fromOfficialVariableTarget: (official: number) => (official === 0 ? 1 : official === -20 ? 2 : official === -10 ? 3 : 0),
     toOfficialVariableTarget: (ours: number) => (ours === 1 ? 0 : ours === 2 ? -20 : ours === 3 ? -10 : 1)

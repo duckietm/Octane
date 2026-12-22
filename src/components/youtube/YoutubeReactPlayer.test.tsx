@@ -10,7 +10,7 @@ const elements: HTMLVideoElement[] = [];
 // The real element talks to the YouTube iframe API, which jsdom cannot run: a stand-in with the media API.
 vi.mock('youtube-video-element/react', () => ({
     default: forwardRef<HTMLVideoElement, Record<string, unknown>>((props, ref) => {
-        const { config, controls, loop, muted, src, style, onLoadStart, onPlay, onPause } = props as Record<string, never>;
+        const { config, loop, muted, src, style, onLoadStart, onPlay, onPause } = props as Record<string, never>;
 
         return (
             <video

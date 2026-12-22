@@ -112,8 +112,7 @@ export function air32FlattenedPathToLines(path: FlattenedPath) {
 }
 var defaultQuadraticFlatness = 0.4,
     defaultFlatnessMode = 'second-euclidean',
-    lcdSampleOffsets = Object.freeze([-1 / 3, 0, 1 / 3]),
-    lcdSampleWidth = Math.fround(1 / 3);
+    lcdSampleOffsets = Object.freeze([-1 / 3, 0, 1 / 3]);
 export function rasterizeImp1(glyph: Imp1Glyph, setup: Imp1RasterSetup) {
     validateSetup(setup);
     const lines =
@@ -126,7 +125,7 @@ export function rasterizeImp1(glyph: Imp1Glyph, setup: Imp1RasterSetup) {
         pixels = new Uint8Array(rowStride * setup.height);
     for (let row = 0; row < setup.height; row++)
         for (let column = 0; column < setup.width; column++) {
-            const masks = lcdSampleOffsets.map((l, _) => {
+            const masks = lcdSampleOffsets.map((_l, _) => {
                     const h = column * 3 + _ - 1,
                         p = h < 0 ? -1e3 : distances.values[row * distances.width + h]!;
                     return air32DistanceToMask(p, setup.outsideCutoff, setup.insideCutoff);

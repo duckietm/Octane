@@ -36,7 +36,7 @@ const formatTag = (content: string, tag: string, replacement: (value: string) =>
 
     while (previous !== next && guard < 20) {
         previous = next;
-        next = next.replace(pattern, (match, value) => replacement(value));
+        next = next.replace(pattern, (_match, value) => replacement(value));
         guard++;
     }
 

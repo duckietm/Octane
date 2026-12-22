@@ -75,7 +75,7 @@ vi.mock('../../../api', async () => {
         OpenUrl: vi.fn(),
         SendMessageComposer: (composer: unknown) => mocks.sent.push(composer),
         LocalizeText: (key: string) => key,
-        localizeWithFallback: (key: string, fallback: string) => fallback,
+        localizeWithFallback: (_key: string, fallback: string) => fallback,
         WiredFurniType: { STUFF_SELECTION_OPTION_NONE: 0 },
         WiredSelectionVisualizer: {
             clearAllSelectionShaders: vi.fn(),

@@ -255,7 +255,7 @@ export const GuideToolView: FC = () => {
         }
     });
 
-    useMessageEvent<GuideSessionEndedMessageEvent>(GuideSessionEndedMessageEvent, (event) => {
+    useMessageEvent<GuideSessionEndedMessageEvent>(GuideSessionEndedMessageEvent, () => {
         if (isOnDuty) {
             setOngoingUserId(0);
             setOngoingUsername(null);
@@ -294,7 +294,7 @@ export const GuideToolView: FC = () => {
         }
     });
 
-    useMessageEvent<GuideSessionDetachedMessageEvent>(GuideSessionDetachedMessageEvent, (event) => {
+    useMessageEvent<GuideSessionDetachedMessageEvent>(GuideSessionDetachedMessageEvent, () => {
         setOngoingUserId(0);
         setOngoingUsername(null);
         setOngoingFigure(null);
@@ -561,7 +561,7 @@ export const GuideToolView: FC = () => {
                 className="octane-guide-tool"
                 theme="primary-slim"
             >
-                <OctaneCardHeaderView headerText={headerText} noCloseButton={noCloseButton} onCloseClick={(event) => processAction('close')} />
+                <OctaneCardHeaderView headerText={headerText} noCloseButton={noCloseButton} onCloseClick={() => processAction('close')} />
                 <OctaneCardContentView className="text-black">{sessionPage}</OctaneCardContentView>
             </OctaneCardView>
         </NativeTextTree>

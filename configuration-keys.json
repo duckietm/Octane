@@ -9,7 +9,7 @@
         {"key":"crypto.ws.require_v2","comment":"Refuses the version 1 encrypted session when the server does not accept the version 2 subprotocol.","value":false,"runtime":true},
         {"key":"system.pong.manually","comment":"Client sends a pong on its own timer instead of only answering server pings.","value":false,"example":true,"runtime":true},
         {"key":"system.pong.interval.ms","comment":"Milliseconds between manual pongs (with system.pong.manually on).","value":20000,"runtime":true},
-        {"key":"hotel.name","comment":"Hotel name shown in the Discord activity preview (\"Playing %hotel%\").","value":"Habbo IT","example":"Hotel","runtime":true},
+        {"key":"hotel.name","comment":"Hotel name shown in the Discord activity preview (\"Playing %hotel%\") and on the livecam (\"Live %hotel% room %room%\").","value":"Habbo IT","example":"Hotel","runtime":true},
         {"key":"legacy.parent.origin","comment":"Origin of the page that embeds the client in a frame, the only one it posts messages to; empty: none.","value":""},
         {"key":"url.prefix","comment":"Public address of the hotel site: room share links, YouTube furni and ${url.prefix} in texts.","value":"","runtime":true},
         {"key":"email.verification.url","comment":"Page opened from the camera competition prompt when the email is not verified; empty: nothing opens.","value":"","runtime":true},

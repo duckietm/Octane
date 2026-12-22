@@ -82,7 +82,7 @@ const useRoomState = () => {
         updateRoomBackgroundColor(event.hue, event.saturation, event.lightness)
     );
 
-    useUiEvent<RoomWidgetUpdateBackgroundColorPreviewEvent>(RoomWidgetUpdateBackgroundColorPreviewEvent.CLEAR_PREVIEW, (event) => {
+    useUiEvent<RoomWidgetUpdateBackgroundColorPreviewEvent>(RoomWidgetUpdateBackgroundColorPreviewEvent.CLEAR_PREVIEW, () => {
         if (!roomBackground) return;
 
         roomBackground.tint = originalRoomBackgroundColor;

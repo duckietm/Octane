@@ -223,9 +223,9 @@ export class AvatarInfoUtilities {
         if (userInfo.type === AvatarInfoUser.PEER) {
             if (roomObject) {
                 userInfo.targetRoomControllerLevel = roomObject.model.getValue<number>(RoomObjectVariable.FIGURE_FLAT_CONTROL);
-                userInfo.canBeMuted = this.canBeMuted(userInfo);
-                userInfo.canBeKicked = this.canBeKicked(userInfo);
-                userInfo.canBeBanned = this.canBeBanned(userInfo);
+                userInfo.canBeMuted = AvatarInfoUtilities.canBeMuted(userInfo);
+                userInfo.canBeKicked = AvatarInfoUtilities.canBeKicked(userInfo);
+                userInfo.canBeBanned = AvatarInfoUtilities.canBeBanned(userInfo);
             }
 
             userInfo.isIgnored = GetSessionDataManager().isUserIgnored(userData.webID);
@@ -416,13 +416,13 @@ export class AvatarInfoUtilities {
         const checkSetting = (userInfo: AvatarInfoUser, moderation: IRoomModerationSettings) => {
             switch (moderation.allowMute) {
                 case RoomModerationSettings.MODERATION_LEVEL_USER_WITH_RIGHTS:
-                    return this.checkGuildSetting(userInfo);
+                    return AvatarInfoUtilities.checkGuildSetting(userInfo);
                 default:
                     return userInfo.roomControllerLevel >= RoomControllerLevel.ROOM_OWNER;
             }
         };
 
-        return this.isValidSetting(userInfo, checkSetting);
+        return AvatarInfoUtilities.isValidSetting(userInfo, checkSetting);
     }
 
     private static canBeKicked(userInfo: AvatarInfoUser): boolean {
@@ -431,25 +431,25 @@ export class AvatarInfoUtilities {
                 case RoomModerationSettings.MODERATION_LEVEL_ALL:
                     return true;
                 case RoomModerationSettings.MODERATION_LEVEL_USER_WITH_RIGHTS:
-                    return this.checkGuildSetting(userInfo);
+                    return AvatarInfoUtilities.checkGuildSetting(userInfo);
                 default:
                     return userInfo.roomControllerLevel >= RoomControllerLevel.ROOM_OWNER;
             }
         };
 
-        return this.isValidSetting(userInfo, checkSetting);
+        return AvatarInfoUtilities.isValidSetting(userInfo, checkSetting);
     }
 
     private static canBeBanned(userInfo: AvatarInfoUser): boolean {
         const checkSetting = (userInfo: AvatarInfoUser, moderation: IRoomModerationSettings) => {
             switch (moderation.allowBan) {
                 case RoomModerationSettings.MODERATION_LEVEL_USER_WITH_RIGHTS:
-                    return this.checkGuildSetting(userInfo);
+                    return AvatarInfoUtilities.checkGuildSetting(userInfo);
                 default:
                     return userInfo.roomControllerLevel >= RoomControllerLevel.ROOM_OWNER;
             }
         };
 
-        return this.isValidSetting(userInfo, checkSetting);
+        return AvatarInfoUtilities.isValidSetting(userInfo, checkSetting);
     }
 }

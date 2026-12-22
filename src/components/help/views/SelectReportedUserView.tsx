@@ -93,9 +93,9 @@ export const SelectReportedUserView: FC = () => {
                 {!availableUsers.length && <Text>{LocalizeText('report.user.error.nolist')}</Text>}
                 {availableUsers.length > 0 && (
                     <AutoGrid columnCount={1} columnMinHeight={25} gap={1}>
-                        {availableUsers.map((user, index) => {
+                        {availableUsers.map((user) => {
                             return (
-                                <LayoutGridItem key={user.id} itemActive={selectedUserId === user.id} onClick={(event) => selectUser(user.id)}>
+                                <LayoutGridItem key={user.id} itemActive={selectedUserId === user.id} onClick={() => selectUser(user.id)}>
                                     <span className="octane-help-user">
                                         <span className="octane-help-user__avatar">
                                             <LayoutAvatarImageView

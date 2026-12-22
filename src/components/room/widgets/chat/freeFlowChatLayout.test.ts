@@ -76,7 +76,7 @@ describe('resolveFreeFlowLayout', () => {
     });
 
     it('stacks a burst of bubbles from a single speaker without any of them overlapping', () => {
-        const bubbles = Array.from({ length: 8 }, (unused, index) => ({
+        const bubbles = Array.from({ length: 8 }, (_, index) => ({
             id: index + 1,
             left: 0,
             top: 200,

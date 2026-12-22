@@ -217,7 +217,7 @@ export const HcCenterView: FC = () => {
                         <Button
                             variant="success"
                             className="octane-hc-center__buy"
-                            onClick={(event) => CreateLinkEvent(`catalog/open/${GetConfigurationRecord('catalog.links')['hc.buy_hc']}`)}
+                            onClick={() => CreateLinkEvent(`catalog/open/${GetConfigurationRecord('catalog.links')['hc.buy_hc']}`)}
                         >
                             {LocalizeText(clubStatus === ClubStatus.ACTIVE ? 'hccenter.btn.extend' : 'hccenter.btn.buy')}
                         </Button>

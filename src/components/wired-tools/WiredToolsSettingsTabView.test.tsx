@@ -43,7 +43,7 @@ vi.mock('../../api', () => ({
               : [];
     },
     LocalizeText: (key: string) => key,
-    localizeWithFallback: (key: string, fallback: string) => fallback,
+    localizeWithFallback: (_key: string, fallback: string) => fallback,
     NotificationBubbleType: { INFO: 'info' },
     normalizeWiredStyle: (value: string) => value,
     WIRED_STYLE_DEFAULT: '',

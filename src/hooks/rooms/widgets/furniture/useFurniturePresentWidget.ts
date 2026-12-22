@@ -114,8 +114,6 @@ const useFurniturePresentWidgetState = () => {
             if (roomObject) isOwnerOfFurni = IsOwnerOfFurniture(roomObject);
         }
 
-        const giftImage: string = null;
-
         switch (event.itemType) {
             case ProductTypeEnum.WALL: {
                 if (furniData) {
@@ -123,22 +121,17 @@ const useFurniturePresentWidgetState = () => {
                         case FLOOR:
                         case LANDSCAPE:
                         case WALLPAPER: {
-                            let imageType = null;
                             let message = null;
 
                             if (furniData.className === FLOOR) {
-                                imageType = 'packagecard_icon_floor';
                                 message = LocalizeText('inventory.furni.item.floor.name');
                             } else if (furniData.className === LANDSCAPE) {
-                                imageType = 'packagecard_icon_landscape';
                                 message = LocalizeText('inventory.furni.item.landscape.name');
                             } else {
-                                imageType = 'packagecard_icon_wallpaper';
                                 message = LocalizeText('inventory.furni.item.wallpaper.name');
                             }
 
                             setText(message);
-                            //setImageUrl(getGiftImageUrl(imageType));
                             break;
                         }
                         case POSTER: {

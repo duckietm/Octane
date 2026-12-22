@@ -547,6 +547,7 @@ export class GetPrivateMarketplaceOffersComposer extends StubClass {}
 export class MakePrivateMarketplaceOfferComposer extends StubClass {}
 export class PrivateMarketplaceOfferResultEvent extends StubClass {}
 export class PrivateMarketplaceOffersEvent extends StubClass {}
+export class LivecamStatusEvent extends MessageEvent {}
 export class NameChangeBoughtEvent extends StubClass {}
 export class GetNameChangeOfferComposer {}
 export class BuyNameChangeComposer {}
@@ -669,7 +670,15 @@ export class EventDispatcher {
 }
 export class AdvancedMap extends StubClass {}
 export class AvatarFigureContainer extends StubClass {}
-export class Vector3d extends StubClass {}
+export class Vector3d extends StubClass {
+    constructor(
+        public x = 0,
+        public y = 0,
+        public z = 0
+    ) {
+        super();
+    }
+}
 export class ObjectDataFactory extends StubClass {}
 
 // RoomDataParser — real static constants needed by useDoorState and its tests.
@@ -1123,7 +1132,7 @@ export const TextureUtils = {
         destroy: (_options?: unknown) => undefined
     }),
     generateCanvas: () => null,
-    writeToTexture: (container: unknown, target: unknown) => target
+    writeToTexture: (_container: unknown, target: unknown) => target
 };
 export const OctaneVersion = stubManager();
 

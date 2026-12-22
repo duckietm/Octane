@@ -47,12 +47,12 @@ export const FurnitureMysteryBoxOpenDialogView: FC<FurnitureMysteryBoxOpenDialog
         setPrizeData(undefined);
     };
 
-    useMessageEvent<ShowMysteryBoxWaitMessageEvent>(ShowMysteryBoxWaitMessageEvent, (event) => {
+    useMessageEvent<ShowMysteryBoxWaitMessageEvent>(ShowMysteryBoxWaitMessageEvent, () => {
         if (mode === ViewMode.HIDDEN) setWaitOwnerId(ownerId);
         setMode(ViewMode.WAITING);
     });
 
-    useMessageEvent<CancelMysteryBoxWaitMessageEvent>(CancelMysteryBoxWaitMessageEvent, (event) => {
+    useMessageEvent<CancelMysteryBoxWaitMessageEvent>(CancelMysteryBoxWaitMessageEvent, () => {
         setMode(ViewMode.HIDDEN);
         setPrizeData(undefined);
     });

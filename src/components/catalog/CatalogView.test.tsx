@@ -82,7 +82,7 @@ describe('CatalogView', () => {
     it('shows the page tabs in the normal shop', () => {
         state.currentType = 'NORMAL';
         state.isMod = false;
-        const { container } = render(<CatalogView />);
+        render(<CatalogView />);
 
         expect(document.querySelector('.octane-catalog-tabs-shell')).not.toBeNull();
         expect(document.querySelector('.octane-catalog-tab-label')).toHaveTextContent('Meubels');
@@ -106,7 +106,7 @@ describe('CatalogView', () => {
     it('draws the Builders Club warehouse as AIR does: its own title and no tab row', () => {
         state.currentType = 'BUILDERS_CLUB';
         state.isMod = false;
-        const { container } = render(<CatalogView />);
+        render(<CatalogView />);
 
         expect(document.querySelector('.octane-catalog-tabs-shell')).toBeNull();
         expect(screen.queryByText('Meubels')).toBeNull();

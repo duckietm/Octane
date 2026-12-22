@@ -145,7 +145,7 @@ export const NavigatorRoomSettingsAccessTabView: FC<NavigatorRoomSettingsTabView
                                         value={password}
                                         onChange={(event) => setPassword(event.target.value)}
                                         placeholder={LocalizeText('navigator.roomsettings.password')}
-                                        onFocus={(event) => setIsTryingPassword(true)}
+                                        onFocus={() => setIsTryingPassword(true)}
                                     />
                                     <NavigatorRoomSettingsFieldErrorView error={errors.password} />
                                     {!errors.password && isTryingPassword && password.length <= 0 && (
