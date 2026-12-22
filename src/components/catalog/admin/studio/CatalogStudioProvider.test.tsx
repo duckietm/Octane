@@ -50,11 +50,13 @@ const Probe = () => {
             <span data-testid="page-caption">{studio.session?.pages.find((page) => page.pageId === 42)?.caption ?? ''}</span>
             <span data-testid="history-count">{studio.historyTotalCount}</span>
             <button
+                type="button"
                 onClick={() => studio.applyDocument('SQL', "UPDATE catalog_pages SET caption = 'Shop' WHERE id = 1;", 'fingerprint', 'Import catalog SQL file')}
             >
                 apply
             </button>
             <button
+                type="button"
                 onClick={() =>
                     studio.applyMutation({
                         operationId: 'save-page-1',

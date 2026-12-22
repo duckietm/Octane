@@ -46,7 +46,11 @@ vi.mock('../../common', () => {
     );
 
     return {
-        Button: ({ children, onClick }: { children: React.ReactNode; onClick?: () => void }) => <button onClick={onClick}>{children}</button>,
+        Button: ({ children, onClick }: { children: React.ReactNode; onClick?: () => void }) => (
+            <button type="button" onClick={onClick}>
+                {children}
+            </button>
+        ),
         Column: Box,
         Flex: Box,
         OctaneCardContentView: Box,
