@@ -1,25 +1,25 @@
-﻿export class CatalogPageName {
-    public static DUCKET_INFO: string = 'ducket_info';
-    public static CREDITS: string = 'credits';
-    public static AVATAR_EFFECTS: string = 'avatar_effects';
-    public static HC_MEMBERSHIP: string = 'hc_membership';
-    public static CLUB_GIFTS: string = 'club_gifts';
-    public static LIMITED_SOLD: string = 'limited_sold';
-    public static PET_ACCESSORIES: string = 'pet_accessories';
-    public static TRAX_SONGS: string = 'trax_songs';
-    public static NEW_ADDITIONS: string = 'new_additions';
-    public static QUEST_SHELL: string = 'quest_shell';
-    public static QUEST_SNOWFLAKES: string = 'quest_snowflakes';
-    public static VAL_QUESTS: string = 'val_quests';
-    public static GUILD_CUSTOM_FURNI: string = 'guild_custom_furni';
-    public static GIFT_SHOP: string = 'gift_shop';
-    public static HORSE_STYLES: string = 'horse_styles';
-    public static HORSE_SHOE: string = 'horse_shoe';
-    public static SET_EASTER: string = 'set_easter';
-    public static ECOTRON_TRANSFORM: string = 'ecotron_transform';
-    public static LOYALTY_INFO: string = 'loyalty_info';
-    public static ROOM_BUNDLES: string = 'room_bundles';
-    public static ROOM_BUNDLES_MOBILE: string = 'room_bundles_mobile';
-    public static HABBO_CLUB_DESKTOP: string = 'habbo_club_desktop';
-    public static MOBILE_SUBSCRIPTIONS: string = 'mobile_subscriptions';
-}
+﻿export const CatalogPageName = {
+    DUCKET_INFO: 'ducket_info',
+    CREDITS: 'credits',
+    AVATAR_EFFECTS: 'avatar_effects',
+    HC_MEMBERSHIP: 'hc_membership',
+    CLUB_GIFTS: 'club_gifts',
+    LIMITED_SOLD: 'limited_sold',
+    PET_ACCESSORIES: 'pet_accessories',
+    TRAX_SONGS: 'trax_songs',
+    NEW_ADDITIONS: 'new_additions',
+    QUEST_SHELL: 'quest_shell',
+    QUEST_SNOWFLAKES: 'quest_snowflakes',
+    VAL_QUESTS: 'val_quests',
+    GUILD_CUSTOM_FURNI: 'guild_custom_furni',
+    GIFT_SHOP: 'gift_shop',
+    HORSE_STYLES: 'horse_styles',
+    HORSE_SHOE: 'horse_shoe',
+    SET_EASTER: 'set_easter',
+    ECOTRON_TRANSFORM: 'ecotron_transform',
+    LOYALTY_INFO: 'loyalty_info',
+    ROOM_BUNDLES: 'room_bundles',
+    ROOM_BUNDLES_MOBILE: 'room_bundles_mobile',
+    HABBO_CLUB_DESKTOP: 'habbo_club_desktop',
+    MOBILE_SUBSCRIPTIONS: 'mobile_subscriptions'
+} as const;

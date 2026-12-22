@@ -1,6 +1,6 @@
-export class MarketPlaceOfferState {
-    public static readonly ONGOING = 1;
-    public static readonly ONGOING_OWN = 1;
-    public static readonly SOLD = 2;
-    public static readonly EXPIRED = 3;
-}
+export const MarketPlaceOfferState = {
+    ONGOING: 1,
+    ONGOING_OWN: 1,
+    SOLD: 2,
+    EXPIRED: 3
+} as const;
