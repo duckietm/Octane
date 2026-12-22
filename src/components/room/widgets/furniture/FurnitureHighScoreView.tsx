@@ -53,7 +53,7 @@ export const FurnitureHighScoreView: FC = () => {
 
     return (
         <NativeTextTree>
-            {Array.from(stuffDatas.entries()).map(([objectId, stuffData], index) => {
+            {Array.from(stuffDatas.entries()).map(([objectId, stuffData]) => {
                 const configured = isConfigured(stuffData.scoreType, stuffData.clearType);
                 const timeScore = configured && isTimeScore(stuffData.scoreType);
 
@@ -61,7 +61,7 @@ export const FurnitureHighScoreView: FC = () => {
                     <DraggableWindow
                         handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
                         handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
-                        key={index}
+                        key={objectId}
                         uniqueKey={`high-score-${objectId}`}
                     >
                         <Column className="octane-widget-high-score octane-furni-highscore octane-context-menu bg-[#1e1f23] p-2 w-70 max-w-70 h-80" gap={0}>
@@ -77,7 +77,7 @@ export const FurnitureHighScoreView: FC = () => {
                                       )
                                     : LocalizeText('high.score.display.users.header')}
                             </ContextMenuHeaderView>
-                            <ContextMenuListView className="!h-auto" gap={1} overflow="hidden">
+                            <ContextMenuListView className="h-auto!" gap={1} overflow="hidden">
                                 <div className="flex flex-col gap-1">
                                     <div className="flex items-center justify-between">
                                         <Text center className="col-span-8 octane-furni-highscore__head" variant="white">
@@ -92,6 +92,7 @@ export const FurnitureHighScoreView: FC = () => {
                                 <Column className="overflow-y-scroll" gap={1} overflow="auto">
                                     {stuffData.entries.map((entry, index) => {
                                         return (
+                                            // A row is a rank: the classic board lists every game, so a team and its score can repeat.
                                             <div key={index} className="flex items-center justify-between">
                                                 <Text center className="col-span-8 octane-furni-highscore__entry" variant="white">
                                                     {entry.users.join(', ')}
