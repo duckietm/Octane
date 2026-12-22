@@ -189,7 +189,11 @@ describe('TalentTrackView and the signed-in player', () => {
             expect(figures()).toContain('hd-180-1');
 
             userData = { figure: 'hd-190-2.ch-210-66' };
-            act(() => listeners.get(OctaneEventType.SESSION_DATA_UPDATED)?.forEach((callback) => callback()));
+            act(() =>
+                listeners.get(OctaneEventType.SESSION_DATA_UPDATED)?.forEach((callback) => {
+                    callback();
+                })
+            );
 
             expect(figures()).toContain('hd-190-2.ch-210-66');
             expect(figures()).not.toContain('hd-180-1');

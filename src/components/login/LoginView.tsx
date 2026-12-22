@@ -193,7 +193,9 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
 
         return () => {
             cancelled = true;
-            timers.forEach((timer) => window.clearTimeout(timer));
+            timers.forEach((timer) => {
+                window.clearTimeout(timer);
+            });
         };
     }, []);
 

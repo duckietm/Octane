@@ -264,7 +264,10 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
     const placementFields: EditField[] = ['width', 'length', 'stackHeight', 'allowWalk', 'allowStack', 'allowSit', 'allowLay'];
 
     const applySuggestion = useCallback((s: Suggestion) => setForm((prev) => ({ ...prev, [s.field]: s.value })), []);
-    const applyAllSuggestions = useCallback(() => setForm((prev) => suggestions.reduce((next, s) => ({ ...next, [s.field]: s.value }), prev)), [suggestions]);
+    const applyAllSuggestions = useCallback(
+        () => setForm((prev) => ({ ...prev, ...Object.fromEntries(suggestions.map((s) => [s.field, s.value])) })),
+        [suggestions]
+    );
 
     const furnidataMissReason = useMemo(() => {
         const reason = String(furniDataDiagnostic?.reason ?? '');

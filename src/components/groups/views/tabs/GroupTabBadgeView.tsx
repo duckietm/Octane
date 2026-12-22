@@ -31,7 +31,9 @@ export const GroupTabBadgeView: FC<GroupTabBadgeViewProps> = (props) => {
 
         let badgeCode = '';
 
-        badgeParts.forEach((part) => part.previewCode && (badgeCode += part.previewCode));
+        badgeParts.forEach((part) => {
+            if (part.previewCode) badgeCode += part.previewCode;
+        });
 
         return badgeCode;
     };

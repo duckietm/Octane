@@ -33,7 +33,9 @@ describe('WiredActionGiveEffectView', () => {
     afterEach(cleanup);
 
     beforeEach(() => {
-        [setIntParams, setStringParam, setSourceTypes].forEach((mock) => mock.mockClear());
+        [setIntParams, setStringParam, setSourceTypes].forEach((mock) => {
+            mock.mockClear();
+        });
         baseProps = null;
     });
 

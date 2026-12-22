@@ -7,7 +7,7 @@ export interface WiredTriggerBaseViewProps {
     hasSpecialInput: boolean;
     requiresFurni: number;
     save: () => void;
-    validate?: () => boolean | string | void;
+    validate?: () => boolean | string | undefined;
     footer?: ReactNode;
     footerCollapsible?: boolean;
     selectionPreview?: ReactNode;

@@ -4,7 +4,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../../../api', () => ({ LocalizeText: (key: string) => key, localizeWithFallback: (_key: string, fallback: string) => fallback }));
 vi.mock('../../../../common', () => ({
-    Button: (props: { children: ReactNode; onClick: () => void }) => <button onClick={props.onClick}>{props.children}</button>,
+    Button: (props: { children: ReactNode; onClick: () => void }) => (
+        <button type="button" onClick={props.onClick}>
+            {props.children}
+        </button>
+    ),
     LayoutNotificationAlertView: (props: { children: ReactNode; title: string; classNames: string[] }) => (
         <div className={props.classNames.join(' ')}>
             <h1>{props.title}</h1>

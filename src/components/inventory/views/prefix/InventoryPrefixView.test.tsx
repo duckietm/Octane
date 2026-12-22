@@ -23,7 +23,7 @@ vi.mock('../../../../common/scroll-area/ClassicScrollAreaView', () => ({
 }));
 vi.mock('../../../../layout', () => ({
     OctaneButton: (props: { children: ReactNode; onClick: () => void; disabled?: boolean }) => (
-        <button disabled={props.disabled} onClick={props.onClick}>
+        <button type="button" disabled={props.disabled} onClick={props.onClick}>
             {props.children}
         </button>
     )
@@ -32,7 +32,11 @@ vi.mock('../InventoryCategoryEmptyView', () => ({
     InventoryCategoryEmptyView: (props: { title: string; actionLabel?: string; onAction?: () => void }) => (
         <div>
             {props.title}
-            {props.onAction && <button onClick={props.onAction}>{props.actionLabel}</button>}
+            {props.onAction && (
+                <button type="button" onClick={props.onAction}>
+                    {props.actionLabel}
+                </button>
+            )}
         </div>
     )
 }));

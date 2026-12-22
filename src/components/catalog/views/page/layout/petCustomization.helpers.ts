@@ -36,7 +36,9 @@ export const buildPetCustomizationPreviewFigure = (furnitureData: IFurnitureData
 
             if (!layers || !partIds || !paletteIds || layers.length !== partIds.length || layers.length !== paletteIds.length) return null;
 
-            layers.forEach((layerId, index) => parts.push([layerId, partIds[index], paletteIds[index]]));
+            layers.forEach((layerId, index) => {
+                parts.push([layerId, partIds[index], paletteIds[index]]);
+            });
             break;
         }
         case FurniCategory.PET_CUSTOM_PART_SHAMPOO: {
@@ -47,7 +49,9 @@ export const buildPetCustomizationPreviewFigure = (furnitureData: IFurnitureData
 
             if (!layers || !paletteIds || layers.length !== paletteIds.length) return null;
 
-            layers.forEach((layerId, index) => parts.push([layerId, -1, paletteIds[index]]));
+            layers.forEach((layerId, index) => {
+                parts.push([layerId, -1, paletteIds[index]]);
+            });
             break;
         }
         default:

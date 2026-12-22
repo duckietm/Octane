@@ -51,7 +51,9 @@ describe('useWiredCinematicEvents', () => {
         vi.useFakeTimers();
         mocks.send.mockClear();
         mocks.messages.clear();
-        Object.values(engine).forEach((fn) => fn.mockClear());
+        Object.values(engine).forEach((fn) => {
+            fn.mockClear();
+        });
         engine.getRoomInstanceRenderingCanvas.mockImplementation(() => ({}));
         vi.mocked(GetRoomEngine).mockReturnValue(engine as never);
         useWiredCinematicStore.getState().reset();

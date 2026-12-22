@@ -21,7 +21,7 @@ describe('useSharedHook', () => {
             const { count, setCount } = useSharedHook(useCounterSource);
 
             return (
-                <button data-testid={label} onClick={() => setCount((value) => value + 1)}>
+                <button type="button" data-testid={label} onClick={() => setCount((value) => value + 1)}>
                     {count}
                 </button>
             );

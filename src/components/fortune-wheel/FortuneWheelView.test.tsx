@@ -56,7 +56,11 @@ describe('FortuneWheelView', () => {
 
         const { rerender } = render(<FortuneWheelView />);
 
-        act(() => wheel.trackers.forEach((tracker) => tracker.linkReceived('fortune-wheel/show')));
+        act(() =>
+            wheel.trackers.forEach((tracker) => {
+                tracker.linkReceived('fortune-wheel/show');
+            })
+        );
         expect(counts()).toEqual(['1', '3']);
 
         // The server answers the spin with the result, then the new counts (one spent, two won).

@@ -78,7 +78,11 @@ export const ChooserWidgetView: FC<ChooserWidgetViewProps> = (props) => {
 
     const highlight = (keys: string[]) => {
         chooserSelectionVisualizer.clearAll();
-        items.filter((item) => keys.includes(chooserItemKey(item))).forEach((item) => chooserSelectionVisualizer.show(item.id, item.category));
+        items
+            .filter((item) => keys.includes(chooserItemKey(item)))
+            .forEach((item) => {
+                chooserSelectionVisualizer.show(item.id, item.category);
+            });
     };
 
     const updateChecked = (keys: string[]) => {

@@ -41,7 +41,11 @@ vi.mock('../../hooks', async () => {
 });
 
 vi.mock('../../common', () => ({
-    Button: ({ children, onClick }: { children: ReactNode; onClick?: () => void }) => <button onClick={onClick}>{children}</button>,
+    Button: ({ children, onClick }: { children: ReactNode; onClick?: () => void }) => (
+        <button type="button" onClick={onClick}>
+            {children}
+        </button>
+    ),
     DraggableWindowPosition: { CENTER: 'center', TOP_CENTER: 'top_center' },
     LayoutAvatarImageView: () => <div data-testid="avatar" />,
     LayoutBadgeImageView: ({ badgeCode }: { badgeCode: string }) => <div data-testid={`badge-${badgeCode}`} />,
@@ -408,7 +412,11 @@ describe('RewardTrackView', () => {
 
             const pending = frames.splice(0);
 
-            act(() => pending.forEach((callback) => callback(now)));
+            act(() =>
+                pending.forEach((callback) => {
+                    callback(now);
+                })
+            );
         };
 
         const track = makeTrack(60);

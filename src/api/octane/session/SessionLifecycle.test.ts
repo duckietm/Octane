@@ -22,7 +22,9 @@ const onSessionReset = (listener: SessionResetListener) => {
 };
 
 afterEach(() => {
-    stops.splice(0).forEach((stop) => stop());
+    stops.splice(0).forEach((stop) => {
+        stop();
+    });
     clearSessionLifecycleForTests();
 });
 

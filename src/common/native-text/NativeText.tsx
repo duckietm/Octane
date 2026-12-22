@@ -214,7 +214,7 @@ export const NativeText: FC<NativeTextProps> = ({
             // Line tops in raster rows: whole rows on a fractional scale too.
             const lineTop = (index: number) => Math.round((Math.round(index * lineHeight) + lineOffset) * scale);
             const pixels = new Uint8ClampedArray(pixelWidth * pixelHeight * 4);
-            lines.forEach((line, index) =>
+            lines.forEach((line, index) => {
                 loaded.renderer.render(line, {
                     size: scaledStyle.size,
                     color: fontStyle.color ?? 0,
@@ -243,8 +243,8 @@ export const NativeText: FC<NativeTextProps> = ({
                                   ? Math.round(pixelWidth - 4 * scale - measureNativeText(loaded.font, line, scaledStyle))
                                   : 0
                     }
-                })
-            );
+                });
+            });
             if (disposed || !canvasRef.current) return;
             const canvas = canvasRef.current;
             canvas.width = pixelWidth;

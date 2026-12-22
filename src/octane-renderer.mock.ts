@@ -229,9 +229,7 @@ export class RoomSessionDoorbellEvent {
 // the barrel cascade, but whose behavior tests don't yet exercise.
 // ---------------------------------------------------------------------------
 
-class StubClass {
-    constructor(..._args: unknown[]) {}
-}
+class StubClass {}
 
 export class OctaneAlphaFilter extends StubClass {}
 export class OctaneContainer extends StubClass {}
@@ -1526,7 +1524,6 @@ export class Triggerable {
     _stuffTypeId = 0;
     _furniLimit = 0;
     _stuffTypeSelectionCode = 0;
-    constructor(..._args: unknown[]) {}
     get id() {
         return this._id;
     }

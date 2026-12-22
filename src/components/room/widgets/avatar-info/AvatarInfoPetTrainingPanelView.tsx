@@ -113,7 +113,13 @@ export const AvatarInfoPetTrainingPanelView: FC<{ /** Phone layout: back to the 
                     picture={<LayoutPetImageView direction={2} figure={petData.figure} headOnly={true} posture="std" />}
                     subtitle={title}
                     title={petData.name}
-                    onBack={onBack && (() => (close(), onBack(petTrainInformation.petId)))}
+                    onBack={
+                        onBack &&
+                        (() => {
+                            close();
+                            onBack(petTrainInformation.petId);
+                        })
+                    }
                     onClose={close}
                 />
             </NativeTextTree>

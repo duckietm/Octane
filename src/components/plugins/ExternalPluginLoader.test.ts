@@ -5,7 +5,9 @@ import { appendPluginScript, fetchServerPluginScripts } from './ExternalPluginLo
 
 describe('external plugin scripts', () => {
     afterEach(() => {
-        document.head.querySelectorAll('script[data-octane-plugin]').forEach((element) => element.remove());
+        document.head.querySelectorAll('script[data-octane-plugin]').forEach((element) => {
+            element.remove();
+        });
     });
 
     it('adds a real script element to the head, so the browser runs it', () => {

@@ -30,7 +30,9 @@ const makeFakeDispatcher = () => {
             return () => bucket!.delete(cb);
         },
         dispatch(type: string): void {
-            listeners.get(type)?.forEach((cb) => cb());
+            listeners.get(type)?.forEach((cb) => {
+                cb();
+            });
         }
     };
 };

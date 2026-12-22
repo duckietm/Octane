@@ -62,7 +62,7 @@ export interface WiredBaseViewProps {
      * Official element.validate(): true (or nothing) when the settings may be saved; false, or the
      * error text or key, when not. A failure shows the save failed alert unless the view showed one.
      */
-    validate?: () => boolean | string | void;
+    validate?: () => boolean | string | undefined;
     cardStyle?: CSSProperties;
     footer?: ReactNode;
     footerCollapsible?: boolean;

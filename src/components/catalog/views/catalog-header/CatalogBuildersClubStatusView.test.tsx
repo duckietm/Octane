@@ -16,7 +16,9 @@ vi.mock('../../../../api', () => ({
         };
         let text = texts[key] ?? key;
 
-        parameters.forEach((parameter, index) => (text = text.replace(`%${parameter}%`, values[index])));
+        parameters.forEach((parameter, index) => {
+            text = text.replace(`%${parameter}%`, values[index]);
+        });
 
         return text;
     },

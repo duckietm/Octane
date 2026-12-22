@@ -94,12 +94,12 @@ export const InteractionTypePicker: FC<InteractionTypePickerProps> = ({ id, valu
                     </span>
                     <Autocomplete.Portal>
                         <Autocomplete.Positioner align="start" className="octane-select-positioner" sideOffset={2}>
-                            <Autocomplete.Popup className="w-[var(--anchor-width)] max-h-40 overflow-y-auto rounded-lg border border-slate-200 bg-[#ffffff] shadow-lg text-[11px] font-mono py-0.5">
+                            <Autocomplete.Popup className="w-(--anchor-width) max-h-40 overflow-y-auto rounded-lg border border-slate-200 bg-[#ffffff] shadow-lg text-[11px] font-mono py-0.5">
                                 <Autocomplete.List>
                                     {(type: string) => (
                                         <Autocomplete.Item
                                             key={type || 'none'}
-                                            className={`px-2 py-1 cursor-pointer data-[highlighted]:bg-slate-100 ${type === '' ? 'text-slate-400' : type === value ? 'text-primary font-semibold' : 'text-slate-700'}`}
+                                            className={`px-2 py-1 cursor-pointer data-highlighted:bg-slate-100 ${type === '' ? 'text-slate-400' : type === value ? 'text-primary font-semibold' : 'text-slate-700'}`}
                                             value={type}
                                         >
                                             {type === '' ? 'none (default behaviour)' : type}

@@ -113,7 +113,7 @@ vi.mock('../../../../common', () => ({
     OctaneCardHeaderView: ({ children, onCloseClick }: { children: ReactNode; onCloseClick: () => void }) => (
         <div>
             {children}
-            <button data-testid="desktop-close" onClick={onCloseClick} />
+            <button type="button" data-testid="desktop-close" onClick={onCloseClick} />
         </div>
     ),
     OctaneCardView: ({ children, className }: { children: ReactNode; className: string }) => (
@@ -225,8 +225,18 @@ const THREADS = [
 ];
 const MESSAGES = [message(1101, 0, 'First line\n> quoted line\nAnswer'), message(1102, 1, 'Second message'), message(1103, 2, 'Hidden text', { state: 10 })];
 
-const emit = (type: unknown, parser: unknown) => act(() => mocks.handlers.get(type)?.forEach((handler) => handler({ getParser: () => parser })));
-const link = (url: string) => act(() => mocks.trackers.forEach((tracker) => tracker.linkReceived(url)));
+const emit = (type: unknown, parser: unknown) =>
+    act(() =>
+        mocks.handlers.get(type)?.forEach((handler) => {
+            handler({ getParser: () => parser });
+        })
+    );
+const link = (url: string) =>
+    act(() =>
+        mocks.trackers.forEach((tracker) => {
+            tracker.linkReceived(url);
+        })
+    );
 const sentOf = (name: string) => mocks.sent.filter((entry) => entry.name === name).map((entry) => entry.args);
 const phone = (orientation: 'portrait' | 'landscape' = 'portrait') => act(() => useHandheldStore.setState({ layout: { active: true, orientation } }));
 const pane = (name: string) => document.querySelector<HTMLElement>(`.octane-handheld-forum__pane[data-pane="${name}"]`);

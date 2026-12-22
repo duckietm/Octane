@@ -45,15 +45,17 @@
                 "noStaticElementInteractions": "warn",
                 "noSvgWithoutTitle": "warn",
                 "useAriaPropsSupportedByRole": "warn",
-                "useButtonType": "warn",
+                "useButtonType": "error",
                 "useFocusableInteractive": "warn",
                 "useKeyWithClickEvents": "warn",
                 "useSemanticElements": "warn"
             },
             "complexity": {
                 "noBannedTypes": "error",
+                "noCommaOperator": "error",
                 "noImportantStyles": "off",
                 "noThisInStatic": "error",
+                "noUselessConstructor": "error",
                 "noUselessFragments": "error",
                 "noUselessSwitchCase": "error",
                 "noUselessStringConcat": "error",
@@ -105,6 +107,9 @@
                 "noFloatingPromises": "error",
                 "noMisusedPromises": "error"
             },
+            "performance": {
+                "noAccumulatingSpread": "error"
+            },
             "security": {
                 "noDangerouslySetInnerHtml": "warn"
             },
@@ -112,17 +117,19 @@
                 "noApproximativeNumericConstant": "error",
                 "noArrayIndexKey": "warn",
                 "noAssignInExpressions": "warn",
+                "noConfusingVoidType": "error",
                 "noDoubleEquals": "error",
                 "noEmptyBlockStatements": "error",
                 "noGlobalIsFinite": "error",
                 "noGlobalIsNan": "error",
                 "noImplicitAnyLet": "error",
                 "noSkippedTests": "error",
+                "noTemplateCurlyInString": "off",
                 "noTsIgnore": "error",
                 "noUnassignedVariables": "error",
                 "useDefaultSwitchClauseLast": "error",
                 "useIsArray": "error",
-                "useIterableCallbackReturn": "warn"
+                "useIterableCallbackReturn": "error"
             }
         }
     },
@@ -161,6 +168,16 @@
                 "rules": {
                     "suspicious": {
                         "noEmptyBlockStatements": "off"
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["src/common/native-text/NativeText{Compose,Csm,Glyph,Layout,Math,Raster,Renderer,Runs}.ts"],
+            "linter": {
+                "rules": {
+                    "complexity": {
+                        "noCommaOperator": "off"
                     }
                 }
             }
