@@ -23,7 +23,7 @@ const ALL_WEEKDAYS_MASK = createMask(WEEKDAY_OPTIONS);
 const ALL_MONTHS_MASK = createMask(MONTH_OPTIONS);
 
 const clampValue = (value: number, min: number, max: number) => {
-    if (isNaN(value)) return min;
+    if (Number.isNaN(Number(value))) return min;
 
     return Math.max(min, Math.min(max, Math.floor(value)));
 };

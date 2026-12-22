@@ -85,6 +85,7 @@
                 "noArrayIndexKey": "warn",
                 "noAssignInExpressions": "warn",
                 "noDoubleEquals": "warn",
+                "noGlobalIsNan": "error",
                 "useIterableCallbackReturn": "warn"
             }
         }

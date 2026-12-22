@@ -617,7 +617,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
             const index = furniKeys.indexOf(key);
             if (index < 0) return 0;
             const value = parseInt(furniValues[index], 10);
-            return isNaN(value) ? 0 : value;
+            return Number.isNaN(value) ? 0 : value;
         },
         [furniKeys, furniValues]
     );

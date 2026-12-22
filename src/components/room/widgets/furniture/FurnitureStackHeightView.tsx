@@ -39,7 +39,7 @@ export const FurnitureStackHeightView: FC = () => {
 
         const newValue = parseFloat(value);
 
-        if (isNaN(newValue) || newValue === height) return;
+        if (Number.isNaN(newValue) || newValue === height) return;
 
         updateHeight(newValue);
     };

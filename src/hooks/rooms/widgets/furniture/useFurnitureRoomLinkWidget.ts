@@ -43,7 +43,7 @@ const useFurnitureRoomLinkWidgetState = () => {
 
         const roomId = parseInt(link, 10);
 
-        if (isNaN(roomId) || roomId <= 0) return;
+        if (Number.isNaN(roomId) || roomId <= 0) return;
 
         pendingRoomId.current = roomId;
 

@@ -283,7 +283,7 @@ export const WiredNeighborhoodSelectorView: FC = () => {
         [drawMode]
     );
 
-    const clampRoot = (value: number) => Math.max(-NEIGHBORHOOD_MAX_ROOT, Math.min(NEIGHBORHOOD_MAX_ROOT, isNaN(value) ? 0 : value));
+    const clampRoot = (value: number) => Math.max(-NEIGHBORHOOD_MAX_ROOT, Math.min(NEIGHBORHOOD_MAX_ROOT, Number.isNaN(Number(value)) ? 0 : value));
 
     const save = useCallback(() => {
         setIntParams([isUser ? 1 : 0, root.x, root.y, ...encodeNeighborhood(tileList)]);

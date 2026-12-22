@@ -23,7 +23,7 @@ const VERTICAL_OPTIONS = [
 ];
 
 const normalizeDistance = (value: number) => {
-    if (isNaN(value)) return 0;
+    if (Number.isNaN(Number(value))) return 0;
 
     return Math.max(0, Math.min(MAX_DISTANCE, value));
 };

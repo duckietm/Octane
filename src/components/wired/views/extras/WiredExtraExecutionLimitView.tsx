@@ -14,13 +14,13 @@ const DEFAULT_TIME_WINDOW_MS = 500;
 const TIME_WINDOW_STEP_MS = 500;
 
 const normalizeExecutions = (value: number) => {
-    if (isNaN(value)) return DEFAULT_EXECUTIONS;
+    if (Number.isNaN(Number(value))) return DEFAULT_EXECUTIONS;
 
     return Math.max(MIN_EXECUTIONS, Math.min(MAX_EXECUTIONS, Math.round(value)));
 };
 
 const normalizeTimeWindow = (value: number) => {
-    if (isNaN(value)) return DEFAULT_TIME_WINDOW_MS;
+    if (Number.isNaN(Number(value))) return DEFAULT_TIME_WINDOW_MS;
 
     const clampedValue = Math.max(MIN_TIME_WINDOW_MS, Math.min(MAX_TIME_WINDOW_MS, value));
 

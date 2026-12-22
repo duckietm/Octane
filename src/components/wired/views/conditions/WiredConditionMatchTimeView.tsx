@@ -15,7 +15,7 @@ const MODE_RANGE = 2;
 const toMode = (use: boolean, from: number, to: number) => (!use ? MODE_SKIP : from === to ? MODE_EXACT : MODE_RANGE);
 
 const clampValue = (value: number, min: number, max: number) => {
-    if (isNaN(value)) return min;
+    if (Number.isNaN(Number(value))) return min;
 
     return Math.max(min, Math.min(max, Math.floor(value)));
 };
