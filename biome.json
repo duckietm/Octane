@@ -100,8 +100,8 @@
                 }
             },
             "nursery": {
-                "noFloatingPromises": "warn",
-                "noMisusedPromises": "warn"
+                "noFloatingPromises": "error",
+                "noMisusedPromises": "error"
             },
             "security": {
                 "noDangerouslySetInnerHtml": "warn"
