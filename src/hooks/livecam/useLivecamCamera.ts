@@ -23,8 +23,10 @@ const planRound = (roomId: number): Leg[] | null => {
 
     if (!canvas || !geometry || !map || !walls || !(Math.abs(canvas.scale) > 0)) return null;
 
-    // Only tiles the floor plan has: it comes after the stacking map, and until then the wall map answers 0 everywhere.
-    const floor = livecamFloor(map.width, map.height, (x, y) => (walls.isRoomTile(x, y) ? walls.getHeight(x, y) : Number.NaN));
+    // Which tiles are floor only the stacking map knows: the wall map keeps a tile without floor at the wall's height,
+    // without its sign, so it looks like floor at that height. With no area left out and "stackable", its location
+    // check asks nothing but whether the tile is a room tile. The height comes from the wall map.
+    const floor = livecamFloor(map.width, map.height, (x, y) => (map.validateLocation(x, y, 1, 1, 0, 0, 0, 0, true) ? walls.getHeight(x, y) : Number.NaN));
 
     if (!floor.length) return null;
 

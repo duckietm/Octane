@@ -6,11 +6,33 @@ import { useLivecamCamera } from './useLivecamCamera';
 
 const setup = (size: number, isRoomTile: (x: number, y: number) => boolean = () => true) => {
     let controlled = false;
-    const walls = { isRoomTile: vi.fn(isRoomTile), getHeight: () => 0 };
+    const map = {
+        width: size,
+        height: size,
+        isRoomTile: vi.fn(isRoomTile),
+        // The renderer's check: outside the given area, a stackable item only needs room tiles.
+        validateLocation(
+            x: number,
+            y: number,
+            sizeX: number,
+            sizeY: number,
+            areaX: number,
+            areaY: number,
+            areaWidth: number,
+            areaHeight: number,
+            stackable: boolean
+        ) {
+            if (!stackable || sizeX !== 1 || sizeY !== 1 || areaWidth > 0 || areaHeight > 0 || areaX < 0 || areaY < 0) return false;
+
+            return map.isRoomTile(x, y);
+        }
+    };
+    // As the renderer's: a tile without floor is kept at the wall's height, without its sign, so every tile counts as a room tile.
+    const walls = { getHeight: (x: number, y: number) => (map.isRoomTile(x, y) ? 0 : 3.6), isRoomTile: () => true };
     const engine = {
         getRoomInstanceRenderingCanvas: vi.fn(() => ({ width: 1280, height: 720, scale: 1 })),
         getRoomInstanceGeometry: () => ({ getScreenPoint: ({ x, y, z }) => ({ x: (x - y) * 32 + 7, y: (x + y) * 16 - z * 32 - 5 }) }),
-        getFurnitureStackingHeightMap: () => ({ width: size, height: size }),
+        getFurnitureStackingHeightMap: () => map,
         getLegacyWallGeometry: () => walls,
         isCinematicCameraControlled: () => controlled,
         setCinematicCameraControl: vi.fn((_: number, value: boolean) => {
@@ -22,7 +44,7 @@ const setup = (size: number, isRoomTile: (x: number, y: number) => boolean = () 
 
     vi.mocked(GetRoomEngine).mockReturnValue(engine as never);
 
-    return { ...engine, walls };
+    return { ...engine, map };
 };
 const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
 
@@ -76,15 +98,15 @@ describe('useLivecamCamera', () => {
         expect(toured.size).toBeGreaterThan(2);
     });
 
-    it('waits for the floor plan, which comes after the stacking map, and then stays on its floor', () => {
+    it('stays on the floor of a room that fills only part of its map, though the wall map gives empty tiles a height', () => {
         const engine = setup(64, () => false);
 
         renderHook(() => useLivecamCamera(5, 30));
         wait(3000);
         expect(engine.moveCinematicCamera).not.toHaveBeenCalled();
 
-        // The floor plan: a 12 x 12 room in the corner of a 64 x 64 map.
-        engine.walls.isRoomTile.mockImplementation((x: number, y: number) => x < 12 && y < 12);
+        // The room: 12 x 12 tiles in the corner of a 64 x 64 map.
+        engine.map.isRoomTile.mockImplementation((x: number, y: number) => x < 12 && y < 12);
         wait(60000);
 
         expect(engine.moveCinematicCamera).toHaveBeenCalled();
