@@ -547,6 +547,7 @@ export class GetPrivateMarketplaceOffersComposer extends StubClass {}
 export class MakePrivateMarketplaceOfferComposer extends StubClass {}
 export class PrivateMarketplaceOfferResultEvent extends StubClass {}
 export class PrivateMarketplaceOffersEvent extends StubClass {}
+export class LivecamStatusEvent extends MessageEvent {}
 export class NameChangeBoughtEvent extends StubClass {}
 export class GetNameChangeOfferComposer {}
 export class BuyNameChangeComposer {}

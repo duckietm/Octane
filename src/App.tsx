@@ -15,6 +15,7 @@ import {
     HabboWebTools,
     LegacyExternalInterface,
     LoadGameUrlEvent,
+    OctaneEventType,
     OctaneLogger,
     OctaneVersion,
     PrepareRenderer
@@ -42,7 +43,9 @@ import {
     withRememberLock
 } from './api';
 import { getRoomRenderResolution, isRoomCovered, RoomDrawGate, readHandheldRoomMaxFps } from './api/handheld/handheldRoomRendering';
+import { isLivecamTicket } from './api/livecam/LivecamStatus';
 import { Base } from './common';
+import { LivecamView } from './components/livecam/LivecamView';
 import { LoadingView } from './components/loading/LoadingView';
 import { LoginView } from './components/login/LoginView';
 import { MainView } from './components/MainView';
@@ -55,6 +58,7 @@ import {
     useConnectionState,
     useDevicePixelRatio,
     useMessageEvent,
+    useOctaneEvent,
     useSessionLifecycle
 } from './hooks';
 import { isHandheldActive, useHandheldStore } from './state/handheldStore';
@@ -101,6 +105,12 @@ const hasRememberLogin = (): boolean => !!GetRememberLogin();
 
 export const App: FC = () => {
     const connectionState = useConnectionState();
+    // A CMS livecam page (`?livecam=`): the room on air and nothing else. It never signs a player in, so it leaves the
+    // stored login, the access token and the heartbeat of this browser alone.
+    const [livecamMode] = useState(() => isLivecamTicket(window.OctaneConfig?.['sso.ticket']));
+    // A livecam ticket works once: a reconnect would log in with a used ticket, which the server counts as a failed
+    // login of this address. The renderer has set its retry timer when this event is out, so the stop waits a tick.
+    useOctaneEvent(OctaneEventType.SOCKET_RECONNECTING, () => queueMicrotask(() => GetCommunication().connection.dispose()), livecamMode);
     // Ends a player's session (logout, connection closed for good, another player) for every module that keeps state.
     useSessionLifecycle();
     const devicePixelRatio = useDevicePixelRatio();
@@ -221,7 +231,7 @@ export const App: FC = () => {
     useEffect(() => {
         const ssoTicket = window.OctaneConfig?.['sso.ticket'];
 
-        if (typeof ssoTicket === 'string' && ssoTicket.length) void exchangeSsoTicketForAccessToken(ssoTicket);
+        if (typeof ssoTicket === 'string' && ssoTicket.length && !isLivecamTicket(ssoTicket)) void exchangeSsoTicketForAccessToken(ssoTicket);
     }, []);
 
     const handleAuthenticated = useCallback(
@@ -345,6 +355,9 @@ export const App: FC = () => {
         const currentPhase = connectionState.phase;
         previousConnectionPhaseRef.current = currentPhase;
 
+        // The livecam shows its own "stopped" card: a viewer has no login to forget or to ask for again.
+        if (livecamMode) return;
+
         const action = getConnectionFailureAction(previousPhase, currentPhase, isReady, connectionState.disconnectReason);
 
         if (action === 'kicked') {
@@ -358,7 +371,7 @@ export const App: FC = () => {
         } else if (action === 'expired') {
             showSessionExpired();
         }
-    }, [connectionState.phase, connectionState.disconnectReason, clearStoredCredentials, fallbackToLogin, isReady, showSessionExpired]);
+    }, [connectionState.phase, connectionState.disconnectReason, clearStoredCredentials, fallbackToLogin, isReady, livecamMode, showSessionExpired]);
 
     useEffect(() => {
         if (typeof BroadcastChannel === 'undefined') return;
@@ -624,22 +637,25 @@ export const App: FC = () => {
 
                 const renderer = await startRenderer(width, height);
 
-                if (!bootstrapDoneRef.current) {
-                    bootstrapDoneRef.current = true;
-                    if (LegacyExternalInterface.available) LegacyExternalInterface.call('legacyTrack', 'authentication', 'authok', []);
-                    HabboWebTools.sendHeartBeat();
+                // No heartbeat and no token renewal for the livecam: a viewer is nobody's session.
+                if (!livecamMode) {
+                    if (!bootstrapDoneRef.current) {
+                        bootstrapDoneRef.current = true;
+                        if (LegacyExternalInterface.available) LegacyExternalInterface.call('legacyTrack', 'authentication', 'authok', []);
+                        HabboWebTools.sendHeartBeat();
+                    }
+
+                    if (heartbeatIntervalRef.current !== null) window.clearInterval(heartbeatIntervalRef.current);
+                    heartbeatIntervalRef.current = window.setInterval(() => HabboWebTools.sendHeartBeat(), 10000);
+
+                    if (rememberRotateIntervalRef.current !== null) window.clearInterval(rememberRotateIntervalRef.current);
+
+                    const rotateMinutes = Math.max(1, Number(GetConfiguration().getValue<unknown>('login.remember.rotate.interval.minutes', 15)) || 15);
+                    if (isRememberedLogin(GetRememberLogin()))
+                        rememberRotateIntervalRef.current = window.setInterval(() => rotateRememberLogin(), rotateMinutes * 60 * 1000);
+                    // Without a remembered login the access token is renewed from the session before it expires.
+                    else rememberRotateIntervalRef.current = window.setInterval(() => void renewAccessTokenIfDue(), 60 * 1000);
                 }
-
-                if (heartbeatIntervalRef.current !== null) window.clearInterval(heartbeatIntervalRef.current);
-                heartbeatIntervalRef.current = window.setInterval(() => HabboWebTools.sendHeartBeat(), 10000);
-
-                if (rememberRotateIntervalRef.current !== null) window.clearInterval(rememberRotateIntervalRef.current);
-
-                const rotateMinutes = Math.max(1, Number(GetConfiguration().getValue<unknown>('login.remember.rotate.interval.minutes', 15)) || 15);
-                if (isRememberedLogin(GetRememberLogin()))
-                    rememberRotateIntervalRef.current = window.setInterval(() => rotateRememberLogin(), rotateMinutes * 60 * 1000);
-                // Without a remembered login the access token is renewed from the session before it expires.
-                else rememberRotateIntervalRef.current = window.setInterval(() => void renewAccessTokenIfDue(), 60 * 1000);
 
                 if (!tickersStartedRef.current) {
                     tickersStartedRef.current = true;
@@ -670,6 +686,12 @@ export const App: FC = () => {
                 // A newer login replaced this run (and its connection attempt): that one owns the screen now.
                 if (run !== prepareRunRef.current) return;
 
+                if (livecamMode) {
+                    OctaneLogger.error('[App] The livecam could not start', err);
+                    setErrorMessage(localizeWithFallback('octane.livecam.failed', 'The livecam could not start. Reload the page to try again.'));
+                    return;
+                }
+
                 OctaneLogger.error('[App] Initialization failed — falling back to login', err);
                 onInitFailure();
             }
@@ -696,7 +718,8 @@ export const App: FC = () => {
         applySsoTicket,
         rotateRememberLogin,
         bumpProgress,
-        taskLabel
+        taskLabel,
+        livecamMode
     ]);
 
     return (
@@ -707,8 +730,14 @@ export const App: FC = () => {
             {!isReady && showLogin && <LoginView onAuthenticated={handleAuthenticated} isEntering={isEnteringHotel} />}
             {isReady && (
                 <SharedHookRegistry fallback={<LoadingView message={localizeWithFallback('octane.common.loading', 'Loading…')} />}>
-                    <MainView />
-                    <ReconnectView />
+                    {livecamMode ? (
+                        <LivecamView />
+                    ) : (
+                        <>
+                            <MainView />
+                            <ReconnectView />
+                        </>
+                    )}
                 </SharedHookRegistry>
             )}
             <Base id="draggable-windows-container" />
