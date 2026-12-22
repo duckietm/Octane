@@ -236,7 +236,7 @@ export class NativeTextRenderer {
 }
 export function layoutNativeText(font: NativeFont, text: string, size: number, useKerning = true): NativeTextLayout {
     if (!isSafeInteger(size) || size <= 0) throw new RangeError('the exact native layout currently requires integer size');
-    if (typeof useKerning != 'boolean') throw new TypeError('useKerning must be boolean');
+    if (typeof useKerning !== 'boolean') throw new TypeError('useKerning must be boolean');
     if (font.swfFont.alignmentZones != null) return layoutZonedNativeText(font, text, size, useKerning);
     let { emSquare } = font.swfFont,
         penUnits = 0,
@@ -276,7 +276,7 @@ export function layoutNativeText(font: NativeFont, text: string, size: number, u
 }
 export function layoutZonedNativeText(font: NativeFont, text: string, size: number, useKerning = true): NativeTextLayout {
     if (!isSafeInteger(size) || size <= 0) throw new RangeError('the exact native layout currently requires integer size');
-    if (typeof useKerning != 'boolean') throw new TypeError('useKerning must be boolean');
+    if (typeof useKerning !== 'boolean') throw new TypeError('useKerning must be boolean');
     let cache = zonedLayoutCaches.get(font);
     cache || ((cache = new Map()), zonedLayoutCaches.set(font, cache));
     let penX = 0,
@@ -347,7 +347,7 @@ export function resolveOptions(options: NativeRenderOptions) {
     const fontStyle = options.fontStyle ?? 'normal';
     if (fontStyle !== 'normal' && fontStyle !== 'italic') throw new RangeError('fontStyle must be normal or italic');
     const kerning = options.kerning ?? defaultOptions.kerning;
-    if (typeof kerning != 'boolean') throw new TypeError('kerning must be boolean');
+    if (typeof kerning !== 'boolean') throw new TypeError('kerning must be boolean');
     const padding = options.padding ?? defaultOptions.padding;
     if (!isSafeInteger(padding) || padding < 0) throw new RangeError('padding must be a non-negative integer');
     let color = normalizeTextColor(options.color ?? defaultOptions.color, options.alpha),
@@ -542,7 +542,7 @@ export function renderAdvancedRetainedPass(
 var nativeBundleFormat = 'air32-native-font-bundle-v1';
 export function prepareNativeBundle(bundle: NativeBundle) {
     if (bundle?.schemaVersion !== 1 || bundle.format !== nativeBundleFormat) throw new TypeError(`native bundle must use ${nativeBundleFormat}`);
-    if (typeof bundle.fontKey != 'string' || bundle.fontKey.length === 0) throw new TypeError('native bundle fontKey must be a non-empty string');
+    if (typeof bundle.fontKey !== 'string' || bundle.fontKey.length === 0) throw new TypeError('native bundle fontKey must be a non-empty string');
     if (!bundle.nativeProfile || !isArray(bundle.nativeProfile.glyphs) || !bundle.swfFont || !isArray(bundle.swfFont.glyphs))
         throw new TypeError('native bundle must contain nativeProfile and swfFont glyphs');
     if (bundle.fontSha256 != null && bundle.nativeProfile.fontSha256 != null && bundle.fontSha256 !== bundle.nativeProfile.fontSha256)
