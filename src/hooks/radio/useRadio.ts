@@ -38,7 +38,6 @@ export const useRadioState = () => {
     const lastPlayingStartRef = useRef(0);
     const watchdogTimeRef = useRef({ time: -1, stuckTicks: 0 });
     const startedRef = useRef(false);
-    const loadRequestedAtRef = useRef(0);
     const lastProgressAtRef = useRef(0);
     /** Counts our loads: a play() whose load is no longer the latest was replaced by us, not refused. */
     const loadGenerationRef = useRef(0);
@@ -49,12 +48,10 @@ export const useRadioState = () => {
 
         startedRef.current = false;
         awaitingGestureRef.current = false;
-        loadRequestedAtRef.current = Date.now();
         lastProgressAtRef.current = Date.now();
         watchdogTimeRef.current = { time: -1, stuckTicks: 0 };
         audio.src = station.url;
         audio.load();
-        console.info(`[Radio] load ${generation}: ${station.url}`);
 
         return { generation, playing: audio.play() };
     }, []);
@@ -178,8 +175,6 @@ export const useRadioState = () => {
         document.body.appendChild(audio);
 
         audio.addEventListener('playing', () => {
-            if (!startedRef.current)
-                console.info(`[Radio] load ${loadGenerationRef.current} playing after ${((Date.now() - loadRequestedAtRef.current) / 1000).toFixed(1)} s`);
             startedRef.current = true;
             lastPlayingStartRef.current = Date.now();
             if (intentRef.current) setIsPlaying(true);
