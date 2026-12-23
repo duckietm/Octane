@@ -26,6 +26,7 @@ import { useInventoryUnseenTracker } from './useInventoryUnseenTracker';
 
 const useInventoryFurniState = () => {
     const [needsUpdate, setNeedsUpdate] = useState(true);
+    const [isListNeeded, setListNeeded] = useState(false);
     // AIR shows its loading view until the first list arrives, and the empty view only after it.
     const [isLoaded, setIsLoaded] = useState(false);
     const [groupItems, setGroupItems] = useState<GroupItem[]>([]);
@@ -156,12 +157,12 @@ const useInventoryFurniState = () => {
     }, [isVisible, resetCategory, updateGroupItems]);
 
     useEffect(() => {
-        if (!isVisible || !needsUpdate) return;
+        if ((!isVisible && !isListNeeded) || !needsUpdate) return;
 
         SendMessageComposer(new FurnitureListComposer());
 
         setNeedsUpdate(false);
-    }, [isVisible, needsUpdate]);
+    }, [isVisible, isListNeeded, needsUpdate]);
 
     useEffect(() => {
         const refreshFurnitureLocalization = () => {
@@ -192,6 +193,7 @@ const useInventoryFurniState = () => {
         setSelectedItem,
         activate,
         deactivate,
+        setListNeeded,
         getWallItemById,
         getFloorItemById,
         getItemsByType

@@ -23,6 +23,7 @@ export interface SessionObservation {
 }
 
 const listeners = new Set<SessionResetListener>();
+const startListeners = new Set<(userId: number) => void>();
 
 let sessionUserId: number | null = null;
 
@@ -33,6 +34,25 @@ export const onSessionReset = (listener: SessionResetListener): (() => void) => 
     return () => {
         listeners.delete(listener);
     };
+};
+
+/** Calls `listener` with the player's id whenever a player signs in, after the reset of the player before. */
+export const onSessionStart = (listener: (userId: number) => void): (() => void) => {
+    startListeners.add(listener);
+
+    return () => {
+        startListeners.delete(listener);
+    };
+};
+
+const startSession = (userId: number): void => {
+    for (const listener of [...startListeners]) {
+        try {
+            listener(userId);
+        } catch (error) {
+            console.error('[octane] session start listener failed', error);
+        }
+    }
 };
 
 /** Tells every registered module that the session is over. A listener that throws does not stop the others. */
@@ -58,13 +78,12 @@ export const observeSession = (state: SessionObservation): SessionResetReason | 
 
         sessionUserId = state.userId;
 
-        if (previous !== null && previous !== state.userId) {
-            resetSession('user-changed');
+        if (previous === state.userId) return null;
+        if (previous !== null) resetSession('user-changed');
 
-            return 'user-changed';
-        }
+        startSession(state.userId);
 
-        return null;
+        return previous !== null ? 'user-changed' : null;
     }
 
     if (!state.authenticated && ENDED_PHASES.has(state.phase) && sessionUserId !== null) {

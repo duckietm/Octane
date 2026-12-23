@@ -1,6 +1,7 @@
 import {
     AddLinkEventTracker,
     CreateLinkEvent,
+    GetSessionDataManager,
     type ILinkEventTracker,
     OctaneSettingsEvent,
     RemoveLinkEventTracker,
@@ -17,7 +18,7 @@ import {
 } from '@octane/renderer';
 import { type FC, type ReactNode, useCallback, useEffect, useId, useState } from 'react';
 import { useUserChatPreferencesStore } from '@/state/userChatPreferences';
-import { DispatchMainEvent, DispatchUiEvent, getAccessToken, localizeWithFallback, SendMessageComposer } from '../../api';
+import { DispatchMainEvent, DispatchUiEvent, GetConfigurationValue, getAccessToken, localizeWithFallback, SendMessageComposer } from '../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { DraggableWindow } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
@@ -41,7 +42,10 @@ import {
 } from '../../hooks';
 import { useFriendOnlineNotificationStore } from '../../hooks/friends/friendOnlineNotificationStore';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { useUserDataSnapshot } from '../../hooks/session/useSessionSnapshots';
 import { useWiredUIKeyboardLayout } from '../../hooks/wired/useWiredUIKeyboardLayout';
+import { WIRED_UI_WARNING_IGNORED_FLAG } from '../../hooks/wired/wiredUIStore';
+import { WiredUIIgnoreWarningsView } from '../room/widgets/wired-ui/WiredUISafetyWarningView';
 import { AirSettingsVolumeRow } from './AirSettingsVolumeRow';
 import { SoundboardVolumeControl } from './SoundboardVolumeControl';
 import { WordFilterSettingsView } from './WordFilterSettingsView';
@@ -131,6 +135,8 @@ export const UserSettingsView: FC = () => {
     const [keyboardMovement, setKeyboardMovement] = useKeyboardMovement();
     const [wiredKeyboardLayout, setWiredKeyboardLayout] = useWiredUIKeyboardLayout();
     const { updateWiredWhisperDisabled } = useWiredToolsActions();
+    const { uiFlags } = useUserDataSnapshot();
+    const [confirmsIgnoreWarnings, setConfirmsIgnoreWarnings] = useState(false);
     const isHandheld = useIsHandheld();
 
     const closeView = useCallback(() => {
@@ -145,6 +151,8 @@ export const UserSettingsView: FC = () => {
         }
 
         const clone = userSettings.clone();
+
+        clone.flags = GetSessionDataManager()?.uiFlags ?? clone.flags;
 
         switch (type) {
             case 'oldchat':
@@ -306,6 +314,8 @@ export const UserSettingsView: FC = () => {
     useEffect(() => {
         if (userSettings) DispatchUiEvent(userSettings);
     }, [userSettings]);
+
+    if (confirmsIgnoreWarnings && (!isVisible || section !== 'other')) setConfirmsIgnoreWarnings(false);
 
     if (!isVisible || !userSettings) return null;
 
@@ -621,6 +631,18 @@ export const UserSettingsView: FC = () => {
                             />
                             <span>{localizeWithFallback('memenu.settings.other.disable.wired.whisper', 'Hide wired whisper messages')}</span>
                         </label>
+                        {GetConfigurationValue<boolean>('wired.ui.safety.ignore.enabled', true) && (
+                            <label className="air-settings-check-row">
+                                <Checkbox
+                                    checked={(uiFlags & WIRED_UI_WARNING_IGNORED_FLAG) !== 0}
+                                    className="air-settings-checkbox"
+                                    onCheckedChange={(nextChecked) =>
+                                        nextChecked ? setConfirmsIgnoreWarnings(true) : GetSessionDataManager().setWiredUIWarningIgnored(false)
+                                    }
+                                />
+                                <span>{localizeWithFallback('memenu.settings.other.ignore.wired.ui.warning', 'Skip custom window warnings')}</span>
+                            </label>
+                        )}
                         <label className="air-settings-check-row">
                             <Checkbox
                                 checked={avatarClickThrough}
@@ -694,6 +716,15 @@ export const UserSettingsView: FC = () => {
                             </Select>
                         </label>
                     </div>
+                    {confirmsIgnoreWarnings && (
+                        <WiredUIIgnoreWarningsView
+                            onCancel={() => setConfirmsIgnoreWarnings(false)}
+                            onConfirm={() => {
+                                setConfirmsIgnoreWarnings(false);
+                                GetSessionDataManager().setWiredUIWarningIgnored(true);
+                            }}
+                        />
+                    )}
                     {hasBuiltInAccount() && (
                         <div className="air-settings-other__account" data-testid="other-settings-account">
                             <span className="air-settings-other__account-title">{localizeWithFallback('usersettings.menu.section', 'Account')}</span>

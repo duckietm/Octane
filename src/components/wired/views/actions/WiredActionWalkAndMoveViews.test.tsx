@@ -110,6 +110,14 @@ describe('WiredActionPetMoveView (77)', () => {
         expect(mocks.setIntParams).toHaveBeenCalledWith([]);
         expect(mocks.setSourceTypes).toHaveBeenCalledWith({ furni: [100], users: [0] });
     });
+
+    it('starts a new box on the pet specified by name', () => {
+        mocks.trigger = { intData: [], stringData: '', furniSourceTypes: [100] };
+        render(<WiredActionPetMoveView />);
+        fireEvent.click(screen.getByText('Save box'));
+
+        expect(mocks.setSourceTypes).toHaveBeenCalledWith({ furni: [100], users: [102] });
+    });
 });
 
 describe('WiredActionMoveFurniTowardsView (81)', () => {

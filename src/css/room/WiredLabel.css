@@ -6,34 +6,56 @@
     z-index: 1;
 }
 
+/* The official furniture_label window: 142x80 at least, its text 15 px in, the pointer's tip on the bottom edge. */
 .octane-wired-label {
     --octane-wired-label-color: #414a80;
     position: absolute;
     transform-origin: bottom center;
-    /* The official bubble's margins (8 / 8 / 9, the tail below) and minimum size 142x80. */
     min-width: 142px;
-    min-height: 66px;
-    padding: 8px 9px 8px 8px;
-    background: var(--octane-wired-label-color);
-    border: 1px solid rgba(0, 0, 0, 0.8);
-    border-radius: 6px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    min-height: 80px;
+    padding: 15px 27px 15px 15px;
     pointer-events: none;
 }
 
-/* The tail pointing at the furni. */
-.octane-wired-label::after {
+/*
+ * AIR's bubble skin (habbo_skin_bubble_xml) 6 px inside the window. The pictures hold its outline and shading, the
+ * label's colour lies under them: three rectangles that together stay inside the outline's stepped corners.
+ */
+.octane-wired-label__skin::before,
+.octane-wired-label__skin::after {
     content: "";
     position: absolute;
-    left: 50%;
-    bottom: -7px;
-    width: 12px;
-    height: 12px;
-    margin-left: -6px;
-    background: var(--octane-wired-label-color);
-    border-right: 1px solid rgba(0, 0, 0, 0.8);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.8);
-    transform: rotate(45deg);
+    box-sizing: border-box;
+    image-rendering: pixelated;
+}
+
+.octane-wired-label__skin::before {
+    --fill: linear-gradient(var(--octane-wired-label-color), var(--octane-wired-label-color));
+    inset: 6px;
+    border: 5px solid transparent;
+    border-bottom-width: 6px;
+    border-image: url("../../assets/images/wired/label/bubble.png") 5 5 6 5 fill;
+    background:
+        var(--fill) 1px 4px / calc(100% - 2px) calc(100% - 9px) no-repeat border-box,
+        var(--fill) 2px 2px / calc(100% - 4px) calc(100% - 5px) no-repeat border-box,
+        var(--fill) 4px 1px / calc(100% - 8px) calc(100% - 3px) no-repeat border-box;
+}
+
+/* The pointer covers the lower outline, so the colour is laid over it first. */
+.octane-wired-label__skin::after {
+    left: calc(50% - 6.5px);
+    bottom: 0;
+    width: 13px;
+    height: 9px;
+    background:
+        url("../../assets/images/wired/label/bubble-pointer.png") 0 0 / 13px 9px no-repeat,
+        linear-gradient(var(--octane-wired-label-color), var(--octane-wired-label-color)) 0 0 / 13px 1px no-repeat,
+        linear-gradient(var(--octane-wired-label-color), var(--octane-wired-label-color)) 1px 1px / 11px 1px no-repeat,
+        linear-gradient(var(--octane-wired-label-color), var(--octane-wired-label-color)) 2px 2px / 9px 1px no-repeat,
+        linear-gradient(var(--octane-wired-label-color), var(--octane-wired-label-color)) 3px 3px / 7px 1px no-repeat,
+        linear-gradient(var(--octane-wired-label-color), var(--octane-wired-label-color)) 4px 4px / 5px 1px no-repeat,
+        linear-gradient(var(--octane-wired-label-color), var(--octane-wired-label-color)) 5px 5px / 3px 1px no-repeat,
+        linear-gradient(var(--octane-wired-label-color), var(--octane-wired-label-color)) 6px 6px / 1px 1px no-repeat;
 }
 
 .octane-wired-label.is-preview {
@@ -121,25 +143,10 @@
     opacity: 0.5;
 }
 
+/* The official 52x35 color_preview: the label's own bubble. */
 .octane-wired-label-settings__preview {
     position: relative;
+    flex: none;
     width: 52px;
-    height: 28px;
-    background: var(--octane-wired-label-color);
-    border: 1px solid #000;
-    border-radius: 4px;
-}
-
-.octane-wired-label-settings__preview::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: -4px;
-    width: 6px;
-    height: 6px;
-    margin-left: -3px;
-    background: var(--octane-wired-label-color);
-    border-right: 1px solid #000;
-    border-bottom: 1px solid #000;
-    transform: rotate(45deg);
+    height: 35px;
 }

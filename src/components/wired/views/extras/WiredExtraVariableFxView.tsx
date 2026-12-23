@@ -104,9 +104,9 @@ const TARGET_OPTIONS = [
 ];
 
 const LEVEL_BAR_OPTIONS = [
-    { value: WIRED_FX_LEVEL_BARS[0], key: 'wiredfurni.params.variablefx.style.block', fallback: 'Blocks' },
-    { value: WIRED_FX_LEVEL_BARS[1], key: 'wiredfurni.params.variablefx.style.striped', fallback: 'Striped' },
-    { value: WIRED_FX_LEVEL_BARS[2], key: 'wiredfurni.params.variablefx.style.arrow', fallback: 'Arrows' }
+    { value: WIRED_FX_LEVEL_BARS[0], key: 'wiredfurni.params.variablefx.renderer.2', fallback: 'Blocks' },
+    { value: WIRED_FX_LEVEL_BARS[1], key: 'wiredfurni.params.variablefx.renderer.3', fallback: 'Striped' },
+    { value: WIRED_FX_LEVEL_BARS[2], key: 'wiredfurni.params.variablefx.renderer.4', fallback: 'Arrows' }
 ];
 
 /** Only user-made variables carry an item id the server can look up; internal ones are left out. */
@@ -410,7 +410,7 @@ export const WiredExtraVariableFxView: FC<WiredExtraVariableFxViewProps> = (prop
                                             params.colorId,
                                             appearance.colors.map((colorId) => ({
                                                 value: colorId,
-                                                label: wiredVariableFxColorLabel(colorId, (key, fallback) => localizeWithFallback(key, fallback))
+                                                label: wiredVariableFxColorLabel(colorId, (key, fallback) => localizeWithFallback(key, fallback), category)
                                             })),
                                             (colorId) => patch({ colorId }),
                                             !colorApplies,

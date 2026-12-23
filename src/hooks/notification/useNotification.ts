@@ -134,6 +134,17 @@ export const addSingleBubble = (alerts: NotificationBubbleItem[], item: Notifica
     return [...(shouldReplace ? alerts.filter((value) => value.notificationType !== item.notificationType) : alerts), item];
 };
 
+/** AIR's bubble notices for a hotel whose `notification` config does not list them. */
+const DEFAULT_NOTIFICATION_CONFIG: Record<string, { display: string }> = {
+    'notification.wired.error': { display: 'BUBBLE' }
+};
+
+/** English texts for built-in notices, used when the hotel has none. */
+const NOTIFICATION_TEXT_FALLBACKS: Record<string, string> = {
+    'notification.wired.error.title': 'Wired error',
+    'notification.wired.error.message': 'Something went wrong with your Wired.'
+};
+
 const useNotificationStore = () => {
     const [alerts, setAlerts] = useState<NotificationAlertItem[]>([]);
     const [bubbleAlerts, setBubbleAlerts] = useState<NotificationBubbleItem[]>([]);
@@ -144,18 +155,14 @@ const useNotificationStore = () => {
     const getMainNotificationConfig = () =>
         GetConfigurationValue<{ [key: string]: { delivery?: string; display?: string; title?: string; image?: string } }>('notification', {});
 
-    const getNotificationConfig = (key: string) => {
-        const mainConfig = getMainNotificationConfig();
-
-        if (!mainConfig) return null;
-
-        return mainConfig[key];
-    };
+    const getNotificationConfig = (key: string) => getMainNotificationConfig()?.[key] ?? DEFAULT_NOTIFICATION_CONFIG[key];
 
     const getNotificationPart = (options: Map<string, string>, type: string, key: string, localize: boolean) => {
         if (options.has(key)) return options.get(key);
 
         const localizeKey = ['notification', type, key].join('.');
+
+        if (!GetLocalizationManager().hasValue(localizeKey) && NOTIFICATION_TEXT_FALLBACKS[localizeKey]) return NOTIFICATION_TEXT_FALLBACKS[localizeKey];
 
         if (GetLocalizationManager().hasValue(localizeKey) || localize)
             return LocalizeText(localizeKey, Array.from(options.keys()), Array.from(options.values()));

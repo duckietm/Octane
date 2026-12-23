@@ -2,6 +2,7 @@ import { GetSessionDataManager, RoomObjectType } from '@octane/renderer';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { type FC, type UIEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChatEntryType, LocalizeText, localizeWithFallback, SanitizeHtml } from '../../../../api';
+import { isNotificationChatStyle } from '../../../../api/room/widgets/NotificationChatStyles';
 import { DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Checkbox } from '../../../../common/Checkbox';
@@ -95,7 +96,8 @@ export const ChatWidgetWindowView: FC = () => {
                 const isOwnMessage = chat.webId === ownUserId;
                 // Padding, not margin: the measured height must include the gap between rows.
                 const rowClassName = `absolute left-0 w-full pb-1 flex items-start gap-1 break-words ${isOwnMessage ? 'justify-end' : ''}`;
-                const messageClassName = `message${chat.chatType === 1 ? ' italic text-[#595959]' : ''}${chat.chatType === 2 ? ' font-bold' : ''}`;
+                const isNotice = isNotificationChatStyle(chat.style);
+                const messageClassName = `message${chat.chatType === 1 && !isNotice ? ' italic text-[#595959]' : ''}${chat.chatType === 2 ? ' font-bold' : ''}`;
 
                 return (
                     // `top`, not a transform: a transform would give each row its own stacking context and
@@ -115,7 +117,7 @@ export const ChatWidgetWindowView: FC = () => {
                         )}
                         {hideBalloons && (
                             <div onClick={onClickChat}>
-                                <b>{`${chat.name}: `}</b>
+                                {!isNotice && <b>{`${chat.name}: `}</b>}
                                 {!chat.showTranslation && (
                                     <span className={messageClassName} dangerouslySetInnerHTML={{ __html: SanitizeHtml(chat.message) }} />
                                 )}
@@ -166,7 +168,7 @@ export const ChatWidgetWindowView: FC = () => {
                                     <div
                                         className={`chat-content py-1.25 px-1.5 leading-none min-h-6.25 ${!hideAvatars ? (isOwnMessage ? 'mr-6.75' : 'ml-6.75') : ''}`}
                                     >
-                                        <b className="username">{`${chat.name}: `}</b>
+                                        {!isNotice && <b className="username">{`${chat.name}: `}</b>}
                                         {!chat.showTranslation && (
                                             <span
                                                 className={messageClassName}

@@ -333,6 +333,7 @@
         {"title":"Wired","about":"Wired limits, chests, the web API."},
         {"key":"wired.action.kick.from.room.max.length","comment":"Maximum characters of the kick message in the kick wired box.","value":100,"runtime":true},
         {"key":"wired.timezones","comment":"Timezones the room and the time / date wired conditions offer, e.g. [\"Europe/Rome\"]; empty: every zone the browser knows.","value":[],"runtime":true},
+        {"key":"wired.ui.safety.ignore.enabled","comment":"Shows \"Skip custom window warnings\" in the Other settings.","value":true,"runtime":true},
         {"key":"wired.selfdonation.enabled","comment":"Shows the self-donation button in the wired tools settings tab.","value":false,"runtime":true},
         {"key":"wired.selfdonation.max.amount","comment":"Largest amount the self-donation tool can give at once.","value":500,"runtime":true},
         {"key":"wired.coins_chest.starter_capacity","comment":"Capacity of a starter coins chest.","value":100},

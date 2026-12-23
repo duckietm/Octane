@@ -59,6 +59,26 @@ export const MONITOR_ERROR_INFO: Record<string, { description: string[]; severit
         severity: 'ERROR',
         description: ['The room shows as many variable effects as it may; a new one is not shown.']
     },
+    GROUP_INVITATION_LIMIT: {
+        title: 'GROUP_INVITATION_LIMIT',
+        severity: 'WARNING',
+        description: ['Wired can send the same player at most 10 group invitations a minute. Wait a moment before sending another.']
+    },
+    CAMERA_NOT_CONTROLLED: {
+        title: 'CAMERA_NOT_CONTROLLED',
+        severity: 'WARNING',
+        description: ['An effect that needs camera control ran for a player whose camera wired does not control.']
+    },
+    CINEMATIC_SPEECH_LIMIT: {
+        title: 'CINEMATIC_SPEECH_LIMIT',
+        severity: 'WARNING',
+        description: ['A cinematic text bubble was skipped: the player already sees 20 of them. Close one before adding another speaker.']
+    },
+    TRAX_PACK_NOT_IN_ROOM: {
+        title: 'TRAX_PACK_NOT_IN_ROOM',
+        severity: 'ERROR',
+        description: ['A Trax sound was skipped: its sound pack is not in the room. Place a copy, or choose another pack in the box.']
+    },
     WIRED_LOG: {
         title: 'WIRED_LOG',
         severity: 'INFO',

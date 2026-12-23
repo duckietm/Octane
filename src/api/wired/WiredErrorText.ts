@@ -2,6 +2,7 @@ import { localizeWithFallback } from '../utils/localizeWithFallback';
 
 /** English text for refusal keys the external texts may not carry. */
 const WIRED_ERROR_FALLBACKS: Record<string, string> = {
+    'wiredfurni.error.too_many_newlines': 'The text has too many lines.',
     'wiredfurni.error.invalid_api_keys': 'Invalid Web API keys',
     'wiredfurni.error.variable_leaderboard.invalid_configuration': 'Invalid leaderboard configuration.',
     'wiredfurni.error.variable_leaderboard.missing_context': 'Leaderboard information is unavailable. Close and reopen this Wired box.',

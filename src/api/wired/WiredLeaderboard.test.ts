@@ -149,7 +149,7 @@ describe('WiredLeaderboard formatting', () => {
 
     it('sizes the panel from its columns', () => {
         expect(leaderboardPanelWidth([{ width: 0 }])).toBe(250);
-        expect(leaderboardPanelWidth([{ width: 3 }, { width: 2 }, { width: 1 }])).toBe(38 + 170 + 120 + 90 + 16);
+        expect(leaderboardPanelWidth([{ width: 3 }, { width: 2 }, { width: 1 }])).toBe(38 + 170 + 120 + 90 + 20);
     });
 });
 

@@ -69,6 +69,9 @@
     // Timezones the room and the time / date wired conditions offer, e.g. ["Europe/Rome"]; empty: every zone the browser knows.
     "wired.timezones": [],
 
+    // Shows "Skip custom window warnings" in the Other settings.
+    "wired.ui.safety.ignore.enabled": true,
+
     // Shows the self-donation button in the wired tools settings tab.
     "wired.selfdonation.enabled": false,
 

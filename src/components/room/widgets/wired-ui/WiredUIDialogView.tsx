@@ -34,7 +34,7 @@ export const wiredUIDialogContent = (window: IWiredUIWindow): WiredUIDialogConte
     return {
         title: wiredUIShownTitle(data),
         // RoomChatFormatter escapes the text first, then applies the chat markup and colour tags, as AIR's ChatMarkup does.
-        bodyHtml: RoomChatFormatter(data.body),
+        bodyHtml: RoomChatFormatter(data.body, true),
         primary: wiredUIButtonText(data.type, data.primaryLabel, false),
         secondary: data.hasSecondary ? wiredUIButtonText(data.type, data.secondaryLabel, true) : null,
         busy: !!window.pendingRequestId,

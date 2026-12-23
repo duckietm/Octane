@@ -123,7 +123,7 @@ export const InventoryWiredTradeView: FC = () => {
         progress,
         cancel
     } = useWiredTrading();
-    const { groupItems = [] } = useInventoryFurni('groupItems');
+    const { groupItems = [], setListNeeded } = useInventoryFurni('groupItems', 'setListNeeded');
     const [filteredGroupItems, setFilteredGroupItems] = useState<GroupItem[]>([]);
     const [groupItem, setGroupItem] = useState<GroupItem>(null);
     const [quantity, setQuantity] = useState(1);
@@ -148,6 +148,12 @@ export const InventoryWiredTradeView: FC = () => {
         unlockedCount: group.getUnlockedCount()
     });
     const canOffer = (group: GroupItem) => !!group && canOfferToWiredTrade(requirementType, giveRules, candidate(group));
+
+    useEffect(() => {
+        setListNeeded(true);
+
+        return () => setListNeeded(false);
+    }, [setListNeeded]);
 
     useEffect(() => {
         setQuantity(1);

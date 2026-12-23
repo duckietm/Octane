@@ -25,6 +25,7 @@ export * from './ICraftingIngredient';
 export * from './ICraftingRecipe';
 export * from './IPhotoData';
 export * from './MannequinUtilities';
+export * from './NotificationChatStyles';
 export * from './PollFlow';
 export * from './PostureTypeEnum';
 export * from './RecolorableBcVariables';

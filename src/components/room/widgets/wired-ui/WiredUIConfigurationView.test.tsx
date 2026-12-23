@@ -53,6 +53,16 @@ describe('WiredUIConfigurationView', () => {
         expect(onSave.mock.calls[0][0]).toMatchObject({ furniId: 4, title: 'Welcome', body: 'Hello', windowGroup: 'main_menu' });
     });
 
+    it('edits with a single tap on any touch screen, a tablet too', () => {
+        vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('coarse') || query.includes('hover: none') }));
+        setup({ type: 0, body: 'Hello' });
+
+        expect(screen.getByText('Tap the title, the message or a button text to edit it')).toBeInTheDocument();
+        fireEvent.click(screen.getByTestId('wired-ui-edit-title'));
+        expect(screen.getByTestId('wired-ui-edit-title-input')).toBeInTheDocument();
+        vi.unstubAllGlobals();
+    });
+
     it('cancels an edit with Escape', () => {
         setup({ type: 0, title: 'Old', body: 'Hello' });
 

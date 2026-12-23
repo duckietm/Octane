@@ -106,4 +106,17 @@ describe('room chat order', () => {
         expect(() => act(() => h.handlers.get('chat')(say(5, 'lost')))).not.toThrow();
         expect(result.current.chatMessages).toEqual([]);
     });
+
+    it('reads bracket markup in notification bubbles only, not in what a player types', async () => {
+        h.users.set(1, user(1, 'figure'));
+        h.images.set('figure', h.deferred());
+        const { result } = renderHook(() => useChatWidget());
+
+        act(() => {
+            h.handlers.get('chat')({ ...say(1, '[b]hi[/b]'), style: 0 });
+            h.handlers.get('chat')({ ...say(1, '[b]hi[/b]'), style: 220 });
+        });
+
+        expect(result.current.chatMessages.map((message) => /<b>|<strong>|font-weight/.test(message.formattedText))).toEqual([false, true]);
+    });
 });

@@ -40,6 +40,7 @@ vi.mock('./useInventoryFurni.reducers', () => ({
 }));
 
 import { FurnitureListRemovedEvent } from '@octane/renderer';
+import { SendMessageComposer } from '../../api';
 import { useInventoryFurni } from './useInventoryFurni';
 
 describe('useInventoryFurni group items', () => {
@@ -56,5 +57,18 @@ describe('useInventoryFurni group items', () => {
 
         // The packet used to read the list from the last render, the empty one, and overwrite the update.
         expect(result.current.groupItems).toEqual([kept]);
+    });
+
+    it('asks for the list for a view beside the furni tab (the wired trade), once', () => {
+        const { result, rerender } = renderHook(() => useInventoryFurni());
+
+        expect(SendMessageComposer).not.toHaveBeenCalled();
+
+        act(() => result.current.setListNeeded(true));
+        act(() => result.current.setListNeeded(false));
+        act(() => result.current.setListNeeded(true));
+        rerender();
+
+        expect(SendMessageComposer).toHaveBeenCalledTimes(1);
     });
 });

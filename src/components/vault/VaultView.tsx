@@ -24,6 +24,7 @@ import imgHcpayday from '../../assets/images/vault/hcpayday.png';
 import imgLevel from '../../assets/images/vault/levelprogression.png';
 import imgMarketplace from '../../assets/images/vault/marketplace.png';
 import imgSurprise from '../../assets/images/vault/surprise.png';
+import imgWiredChest from '../../assets/images/vault/wiredchest.png';
 import { LayoutCurrencyIcon, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
@@ -50,6 +51,7 @@ interface EarningCategory {
     fallbackCurrencies: number[];
     // Only shown once the server sends the row enabled (AIR hides the agency row unless the hotel runs it).
     onlyWhenEnabled?: boolean;
+    onlyWhenClaimable?: boolean;
 }
 
 // Fixed display order + icons/labels. Amounts, claimable state and the actual
@@ -117,12 +119,28 @@ const CATEGORIES: EarningCategory[] = [
         fallbackCurrencies: [0]
     },
     // AIR earnings category 13: the credits wired gives with that earnings category wait here (games is category 11).
-    { key: 'agency', textKey: 'earnings.agency.label', label: 'Agenzia', img: imgGeneric, fallbackCurrencies: [-1], onlyWhenEnabled: true }
+    { key: 'agency', textKey: 'earnings.agency.label', label: 'Agenzia', img: imgGeneric, fallbackCurrencies: [-1], onlyWhenEnabled: true },
+    {
+        key: 'wired_chest',
+        textKey: 'earnings.wiredchest.label',
+        label: 'Wired Chests',
+        img: imgWiredChest,
+        fallbackCurrencies: [-1],
+        onlyWhenClaimable: true
+    }
 ];
 
-/** The rows the window shows: every fixed row, and a conditional row only once the server enabled it. */
-const visibleEarningCategories = (entries: ReadonlyMap<string, IEarningsEntry>): EarningCategory[] =>
-    CATEGORIES.filter((category) => !category.onlyWhenEnabled || !!entries.get(category.key)?.enabled);
+const isClaimable = (entry: IEarningsEntry | undefined): boolean => !!entry?.enabled && entry.claimable;
+
+/** The rows the window shows: every fixed row, a conditional row only once the server enabled it or (`shownKeys`) it had something to claim. */
+const visibleEarningCategories = (entries: ReadonlyMap<string, IEarningsEntry>, shownKeys: ReadonlySet<string>): EarningCategory[] =>
+    CATEGORIES.filter((category) => {
+        if (category.onlyWhenClaimable) return shownKeys.has(category.key) || isClaimable(entries.get(category.key));
+
+        return !category.onlyWhenEnabled || !!entries.get(category.key)?.enabled;
+    });
+
+const NO_KEYS: ReadonlySet<string> = new Set();
 
 // Map a server reward type to a LayoutCurrencyIcon `type`. Returns null for
 // rewards that aren't a currency (badge / item) — those show just the amount.
@@ -153,6 +171,18 @@ export const VaultView: FC = () => {
         for (const entry of entries) map.set(entry.categoryKey, entry);
         return map;
     }, [entries]);
+
+    const [shownKeys, setShownKeys] = useState<ReadonlySet<string>>(NO_KEYS);
+
+    if (!isVisible) {
+        if (shownKeys.size) setShownKeys(NO_KEYS);
+    } else {
+        const added = CATEGORIES.filter(({ key, onlyWhenClaimable }) => onlyWhenClaimable && !shownKeys.has(key) && isClaimable(entriesByKey.get(key)));
+
+        if (added.length) setShownKeys(new Set([...shownKeys, ...added.map(({ key }) => key)]));
+    }
+
+    const categories = visibleEarningCategories(entriesByKey, shownKeys);
 
     // Claims waiting for their result: a double click, or Claim then Claim all, sent the packet two or three times.
     const [pendingClaims, setPendingClaims] = useState<ReadonlySet<string>>(new Set());
@@ -323,7 +353,7 @@ export const VaultView: FC = () => {
                 canClaimAll={anyClaimable}
                 claimAllLabel={localizeWithFallback('earnings.claim.all', 'Richiedili Tutti')}
                 claimLabel={localizeWithFallback('earnings.claim.button', 'Riscatta')}
-                rows={visibleEarningCategories(entriesByKey).map((category) => {
+                rows={categories.map((category) => {
                     const entry = entriesByKey.get(category.key) ?? null;
                     const rewards = entry?.rewards ?? [];
 
@@ -355,7 +385,7 @@ export const VaultView: FC = () => {
             >
                 <OctaneCardHeaderView headerText={localizeWithFallback('earnings.title', 'Guadagni')} onCloseClick={() => setIsVisible(false)} />
                 <OctaneCardContentView className="octane-vault-content flex flex-col gap-0.75 text-black">
-                    {visibleEarningCategories(entriesByKey).map((category) => {
+                    {categories.map((category) => {
                         const entry = entriesByKey.get(category.key) ?? null;
                         const canClaim = !!entry && entry.enabled && entry.claimable && !claimingAll && !pendingClaims.has(category.key);
                         const rewards = entry?.rewards ?? [];

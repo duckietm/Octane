@@ -20,14 +20,31 @@ const roomScales = (roomId: number): { tileScale: number; canvasScale: number } 
     }
 };
 
+const endObjectLight = (litRoom: { current: number | null }): void => {
+    const roomId = litRoom.current;
+
+    if (roomId === null) return;
+
+    litRoom.current = null;
+
+    try {
+        GetRoomEngine()?.setRoomObjectLight?.(roomId, -1, 0, null);
+    } catch {
+        return;
+    }
+};
+
 /**
  * Op 79 (AIR CinematicCameraView.onRenderDarkness): the room darkened at the given opacity, with a light round the
  * spot target (circle, or isometric: an ellipse half as high) whose edge is hard, soft or very soft. No target, or
- * one that left, keeps the whole room dark. Opacity and radius tween over the transition; shapes 2 and 3 (lighting
- * the object itself / everything inside the radius) are drawn as the isometric light.
+ * one that left, keeps the whole room dark. Opacity and radius tween over the transition. Shapes 2 and 3 light the
+ * target itself, or every object by its distance from it, along its own outline: the room engine draws those inside the
+ * room canvas (`setRoomObjectLight`), and while it cannot this view draws the plain isometric light instead.
  */
 export const WiredCinematicDarknessView: FC<{ roomId: number; darkness: ICinematicDarkness }> = ({ roomId, darkness }) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
+    /** The room this view has asked the engine to light objects in. */
+    const litRoomRef = useRef<number | null>(null);
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -36,10 +53,34 @@ export const WiredCinematicDarknessView: FC<{ roomId: number; darkness: ICinemat
         if (!canvas || !context) return;
 
         let frame = 0;
+        let cleared = false;
+        const innerRatio = cinematicDarknessInnerRatio(darkness.edge);
+        const lightsObjects = darkness.shape >= 2 && darkness.targetId >= 0;
 
-        const draw = () => {
-            const now = Date.now();
-            const state = cinematicDarknessFrame(darkness, now);
+        const lightObjects = (opacity: number, tiles: number): boolean => {
+            if (!lightsObjects) {
+                endObjectLight(litRoomRef);
+
+                return false;
+            }
+
+            const scales = roomScales(roomId);
+
+            litRoomRef.current = roomId;
+
+            try {
+                return !!GetRoomEngine()?.setRoomObjectLight?.(roomId, darkness.targetId, darkness.targetCategory, {
+                    opacity,
+                    radius: cinematicDarknessRadiusPx(tiles, scales.tileScale, scales.canvasScale),
+                    innerRatio,
+                    allObjects: darkness.shape === 3
+                });
+            } catch {
+                return false;
+            }
+        };
+
+        const drawPlain = (state: { opacity: number; radius: number }) => {
             const width = window.innerWidth;
             const height = window.innerHeight;
 
@@ -59,10 +100,9 @@ export const WiredCinematicDarknessView: FC<{ roomId: number; darkness: ICinemat
                 const centreX = bounds.x + bounds.width / 2;
                 const centreY = darkness.shape === 0 ? bounds.y + bounds.height / 2 : bounds.y + bounds.height;
                 const gradient = context.createRadialGradient(0, 0, 0, 0, 0, radius);
-                const inner = cinematicDarknessInnerRatio(darkness.edge);
 
                 gradient.addColorStop(0, 'rgba(0, 0, 0, 1)');
-                gradient.addColorStop(inner, 'rgba(0, 0, 0, 1)');
+                gradient.addColorStop(innerRatio, 'rgba(0, 0, 0, 1)');
                 gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
 
                 context.save();
@@ -74,6 +114,19 @@ export const WiredCinematicDarknessView: FC<{ roomId: number; darkness: ICinemat
                 context.arc(0, 0, radius, 0, Math.PI * 2);
                 context.fill();
                 context.restore();
+            }
+        };
+
+        const draw = () => {
+            const now = Date.now();
+            const state = cinematicDarknessFrame(darkness, now);
+
+            if (!lightObjects(state.opacity, state.radius)) {
+                drawPlain(state);
+                cleared = false;
+            } else if (!cleared) {
+                context.clearRect(0, 0, canvas.width, canvas.height);
+                cleared = true;
             }
 
             if (state.done) {
@@ -88,6 +141,8 @@ export const WiredCinematicDarknessView: FC<{ roomId: number; darkness: ICinemat
 
         return () => window.cancelAnimationFrame(frame);
     }, [roomId, darkness]);
+
+    useEffect(() => () => endObjectLight(litRoomRef), [roomId]);
 
     return <canvas ref={canvasRef} aria-hidden="true" className="octane-wired-cinematic__darkness" data-testid="wired-cinematic-darkness" />;
 };

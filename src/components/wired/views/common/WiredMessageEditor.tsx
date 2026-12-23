@@ -99,7 +99,7 @@ export const WiredMessageEditor: FC<WiredMessageEditorProps> = (props) => {
     const insert = (token: string) => apply((text, start, end) => insertWiredText(text, start, end, token, fits));
     const change = (text: string) => onChange(normalize ? normalize(text) : text);
 
-    const previewHtml = useMemo(() => (isOpen && preview ? RoomChatFormatter(value) : ''), [isOpen, preview, value]);
+    const previewHtml = useMemo(() => (isOpen && preview ? RoomChatFormatter(value, true) : ''), [isOpen, preview, value]);
 
     const formatButtons = [
         { tag: 'b', label: 'B', className: 'font-bold', key: 'wiredfurni.params.message_editor.bold.tooltip', fallback: 'Bold' },

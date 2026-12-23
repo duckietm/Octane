@@ -11,7 +11,9 @@ const mocks = vi.hoisted(() => ({
     createLinkEvent: vi.fn(),
     send: vi.fn(),
     setAvatarClickThrough: vi.fn(),
-    setRoomWheelZoom: vi.fn()
+    setRoomWheelZoom: vi.fn(),
+    ignoreWarning: vi.fn(),
+    uiFlags: 0
 }));
 
 vi.mock('@octane/renderer', async (importOriginal) => {
@@ -51,6 +53,7 @@ vi.mock('@octane/renderer', async (importOriginal) => {
         AddLinkEventTracker: (tracker: (typeof mocks.trackers)[number]) => mocks.trackers.push(tracker),
         RemoveLinkEventTracker: (tracker: (typeof mocks.trackers)[number]) => mocks.trackers.splice(mocks.trackers.indexOf(tracker), 1),
         CreateLinkEvent: mocks.createLinkEvent,
+        GetSessionDataManager: () => ({ uiFlags: mocks.uiFlags, setWiredUIWarningIgnored: mocks.ignoreWarning }),
         OctaneSettingsEvent,
         UserSettingsEvent: class UserSettingsEvent {},
         SoundboardSaveVolumeComposer: composer(),
@@ -69,6 +72,7 @@ vi.mock('../../api', async (importOriginal) => ({
     DispatchMainEvent: () => undefined,
     DispatchUiEvent: () => undefined,
     getAccessToken: () => 'token',
+    GetConfigurationValue: (_key: string, fallback: unknown) => fallback,
     LocalizeText: (key: string) => key,
     localizeWithFallback: (_key: string, fallback: string) => fallback,
     SendMessageComposer: mocks.send
@@ -89,12 +93,14 @@ vi.mock('../../hooks', () => ({
     CUSTOM_FILTER_MAX_WORD_LENGTH: 32
 }));
 
+vi.mock('../../hooks/session/useSessionSnapshots', () => ({ useUserDataSnapshot: () => ({ uiFlags: mocks.uiFlags }) }));
 vi.mock('../../hooks/wired/useWiredUIKeyboardLayout', () => ({ useWiredUIKeyboardLayout: () => [0, () => undefined] }));
 
 vi.mock('./SoundboardVolumeControl', () => ({ SoundboardVolumeControl: () => <div className="soundboard-volume-stub" /> }));
 
 // The window itself is DraggableWindow's business (and tested there); here it is a plain box that shows what it was given.
 vi.mock('../../common', () => ({
+    AirModalDialog: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
     DraggableWindow: ({ children, handheldSheet, handheldScale }: { children: React.ReactNode; handheldSheet?: boolean; handheldScale?: number }) => (
         <div data-scale={handheldScale ?? ''} data-sheet={String(!!handheldSheet)} data-testid="window">
             {children}
@@ -284,5 +290,40 @@ describe('UserSettingsView sound settings on a phone', () => {
         openSettings('audio');
 
         expect(screen.getByTestId('handheld-settings-page').querySelector('[id$="-volumeWired"]')).toBeTruthy();
+    });
+});
+
+describe('Skip custom window warnings', () => {
+    const box = () => screen.getByRole('checkbox', { name: 'Skip custom window warnings' });
+
+    beforeEach(() => {
+        vi.useFakeTimers();
+        mocks.ignoreWarning.mockClear();
+        mocks.uiFlags = 0;
+    });
+
+    afterEach(() => vi.useRealTimers());
+
+    it('is turned on only after the question and its countdown', () => {
+        openSettings('other');
+        fireEvent.click(box());
+        expect(mocks.ignoreWarning).not.toHaveBeenCalled();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Keep warnings on' }));
+        fireEvent.click(box());
+
+        for (let second = 0; second < 5; second++) act(() => void vi.advanceTimersByTime(1000));
+        fireEvent.click(screen.getByRole('button', { name: 'Turn off warnings' }));
+
+        expect(mocks.ignoreWarning.mock.calls).toEqual([[true]]);
+    });
+
+    it('shows flag 4 and is turned off at once', () => {
+        mocks.uiFlags = 4;
+        openSettings('other');
+
+        expect(box()).toHaveAttribute('aria-checked', 'true');
+        fireEvent.click(box());
+        expect(mocks.ignoreWarning.mock.calls).toEqual([[false]]);
     });
 });

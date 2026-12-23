@@ -178,6 +178,7 @@ describe('WiredVariableFx helpers', () => {
         expect(wiredVariableFxColorLabel(102, (key, fallback) => (key.endsWith('metallic') ? '[Metal]' : key.endsWith('102') ? 'Gold' : fallback))).toBe(
             '[Metal] Gold'
         );
+        expect(wiredVariableFxColorLabel(102, () => 'Gold', WIRED_FX_CATEGORY.NUMBER_DISPLAY)).toBe('Gold');
         expect(wiredVariableFxColorLabel(1000, (key) => (key.endsWith('dynamic') ? '[Dyn]' : 'Red to green'))).toBe('[Dyn] Red to green');
     });
 

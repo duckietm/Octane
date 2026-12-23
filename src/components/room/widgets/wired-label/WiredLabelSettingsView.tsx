@@ -104,7 +104,9 @@ export const WiredLabelSettingsView: FC<WiredLabelSettingsViewProps> = ({ label,
                         <div
                             className="octane-wired-label-settings__preview"
                             style={{ ['--octane-wired-label-color' as string]: wiredLabelCss(WIRED_LABEL_COLORS[colorIndex]) }}
-                        />
+                        >
+                            <i aria-hidden="true" className="octane-wired-label__skin" />
+                        </div>
                     </div>
                     <Text bold className="octane-wired-label-settings__heading">
                         {localizeWithFallback('widget.furniture_label.settings.visibility', 'Who can see this label?')}

@@ -1,4 +1,5 @@
 import type { IWiredVariableHolder } from '@octane/renderer';
+import { onSessionStart } from '../octane/session/SessionLifecycle';
 import { localizeWithFallback } from '../utils/localizeWithFallback';
 import {
     VariablesWebApiError,
@@ -76,6 +77,23 @@ const dropLegacyRememberedKeys = (storage: Storage, hotelUrl: string, roomId: nu
         // Storage may be blocked: there is nothing to remove then.
     }
 };
+
+/** Removes every player's remembered keys but `keepUserId`'s (0 keeps none), those of older clients too. */
+export const removeRememberedKeys = (keepUserId = 0, storage: Storage | null = safeLocalStorage()): void => {
+    if (!storage) return;
+
+    try {
+        const keys = Array.from({ length: storage.length }, (_, index) => storage.key(index) ?? '');
+
+        for (const key of keys) {
+            if (key.startsWith(REMEMBER_PREFIX) && !(keepUserId > 0 && key.endsWith(`#${keepUserId}`))) storage.removeItem(key);
+        }
+    } catch {
+        return;
+    }
+};
+
+onSessionStart((userId) => removeRememberedKeys(userId));
 
 export const loadRememberedKeys = (
     hotelUrl: string,

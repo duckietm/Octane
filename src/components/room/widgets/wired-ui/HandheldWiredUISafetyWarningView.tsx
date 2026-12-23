@@ -9,16 +9,23 @@ export const HandheldWiredUISafetyWarningView: FC<{ content: WiredUISafetyConten
     <NativeTextTree>
         <HandheldCenterCard
             actions={
-                <BaseButton className="octane-handheld-rx__button is-primary" disabled={!content.ready} onClick={content.onAcknowledge}>
-                    {content.button}
-                </BaseButton>
+                <>
+                    {content.cancel && (
+                        <BaseButton className="octane-handheld-rx__button" onClick={content.cancel.onClick}>
+                            {content.cancel.label}
+                        </BaseButton>
+                    )}
+                    <BaseButton className="octane-handheld-rx__button is-primary" disabled={!content.ready} onClick={content.onAcknowledge}>
+                        {content.button}
+                    </BaseButton>
+                </>
             }
             className="octane-handheld-wired-ui octane-handheld-wired-ui--safety"
             testId="handheld-wired-ui-safety"
             title={content.title}
         >
             <p className="octane-handheld-wired-ui__message">{content.message}</p>
-            <p className="octane-handheld-wired-ui__note">{content.session}</p>
+            <p className="octane-handheld-wired-ui__note">{content.note}</p>
         </HandheldCenterCard>
     </NativeTextTree>
 );

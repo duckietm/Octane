@@ -90,8 +90,8 @@ export const useWiredUIEvents = () => {
     });
 
     // AIR clear() on leaving the room: every window and the editor go; the counter and the acknowledgement stay.
-    useOctaneEvent<RoomSessionEvent>(RoomSessionEvent.ENDED, () => useWiredUIStore.getState().clearRoom());
+    useOctaneEvent<RoomSessionEvent>(RoomSessionEvent.ENDED, (event) => useWiredUIStore.getState().clearRoom(event.session?.roomId));
     useOctaneEvent<RoomEngineEvent>(RoomEngineEvent.DISPOSED, (event) => {
-        if (!RoomId.isRoomPreviewerId(event.roomId)) useWiredUIStore.getState().clearRoom();
+        if (!RoomId.isRoomPreviewerId(event.roomId)) useWiredUIStore.getState().clearRoom(event.roomId);
     });
 };

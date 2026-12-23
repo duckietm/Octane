@@ -11,8 +11,11 @@ import { WiredActionBaseView } from './WiredActionBaseView';
 /** AIR `?_-Y2z?`: the pet name is a text input of up to 32 characters. */
 export const PET_MOVE_NAME_MAX_LENGTH = 32;
 
+/** The user source "the pet specified by name"; a new box starts on it. */
+export const NAMED_PET_SOURCE = 102;
+
 /**
- * Official wf_act_pet_move (77, AIR `?_-Y2z?`): the selected pets (a non-empty name narrows them) walk to the picked
+ * Official wf_act_pet_move (77, AIR `?_-Y2z?`): the pet called by name, or the pets of another source, walk to the picked
  * furni. stringParam the pet name, no int params; furni slot 0 is the target, user slot 0 the pets.
  */
 export const WiredActionPetMoveView: FC = () => {
@@ -24,14 +27,14 @@ export const WiredActionPetMoveView: FC = () => {
     } = useWired('trigger', 'setIntParams', 'setStringParam', 'setSourceTypes');
     const [petName, setPetName] = useState('');
     const [furniSource, setFurniSource] = useState(100);
-    const [userSource, setUserSource] = useState(0);
+    const [userSource, setUserSource] = useState(NAMED_PET_SOURCE);
 
     useEffect(() => {
         if (!trigger) return;
 
         setPetName((trigger.stringData ?? '').slice(0, PET_MOVE_NAME_MAX_LENGTH));
         setFurniSource(slotFurniSource(trigger));
-        setUserSource(slotUserSource(trigger));
+        setUserSource(slotUserSource(trigger, 0, NAMED_PET_SOURCE));
     }, [trigger]);
 
     const save = () => {

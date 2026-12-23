@@ -129,6 +129,84 @@ describe('WiredCinematicView', () => {
         expect(screen.queryByTestId('wired-cinematic-bubble')).toBeNull();
     });
 
+    it('takes a click anywhere on the card as Next, but only while Next is offered', () => {
+        render(<WiredCinematicView />);
+        receive([control(false), { code: CINEMATIC_OP.SPEECH, params: [100, 1, 0, 1, 100, 32, 0], text: '[b]Hello[/b]' }]);
+
+        act(() => vi.advanceTimersByTime(160 + 5 * 30 + 80));
+        fireEvent.click(screen.getByTestId('wired-cinematic-text'));
+        expect(completions()).toEqual([]);
+
+        act(() => vi.advanceTimersByTime(60));
+        fireEvent.click(screen.getByTestId('wired-cinematic-text'));
+        expect(completions()).toEqual([[5, 32, 0]]);
+
+        fireEvent.click(screen.getByTestId('wired-cinematic-text'));
+        expect(completions()).toHaveLength(1);
+    });
+
+    it('never offers Next on a card without it', () => {
+        render(<WiredCinematicView />);
+        receive([control(false), { code: CINEMATIC_OP.SPEECH, params: [100, 1, 0, 0, -1, 33, 0], text: 'Hello' }]);
+
+        act(() => vi.advanceTimersByTime(5000));
+        fireEvent.click(screen.getByTestId('wired-cinematic-bubble'));
+
+        expect(completions()).toEqual([]);
+    });
+
+    it('draws the wired markup as elements and reveals it by its visible characters', () => {
+        render(<WiredCinematicView />);
+        receive([control(false), { code: CINEMATIC_OP.SPEECH, params: [100, 1, 0, 1, -1, 34, 0], text: '[b]Hey[/b] <img src=x>' }]);
+
+        act(() => vi.advanceTimersByTime(160 + 80));
+
+        const text = screen.getByTestId('wired-cinematic-text');
+
+        expect(text.querySelector('strong')?.firstChild?.nodeValue).toBe('He');
+        expect(text.querySelector('strong span')).toHaveStyle({ visibility: 'hidden' });
+
+        act(() => vi.advanceTimersByTime(1000));
+
+        expect(text.textContent).toBe('Hey <img src=x>');
+        expect(text.querySelector('img')).toBeNull();
+        expect(text.querySelector('span')).toBeNull();
+    });
+
+    it('fades a closing card out for 160 ms', () => {
+        render(<WiredCinematicView />);
+        receive([control(false), { code: CINEMATIC_OP.SPEECH, params: [100, 1, 0, 0, 0, 35, 0], text: 'Hi' }]);
+        act(() => vi.advanceTimersByTime(200));
+        receive([{ code: CINEMATIC_OP.CLOSE_SPEECH, params: [100, 1], text: '' }]);
+
+        const closing = screen.getByTestId('wired-cinematic-bubble-closing');
+
+        expect(closing).toHaveClass('is-closing');
+        expect(closing).toHaveTextContent('Hi');
+        expect(screen.queryByTestId('wired-cinematic-next')).toBeNull();
+        fireEvent.click(closing);
+        expect(completions()).toEqual([]);
+
+        act(() => vi.advanceTimersByTime(165));
+        expect(screen.queryByTestId('wired-cinematic-bubble-closing')).toBeNull();
+    });
+
+    it('takes the card away at once with less motion, and when the room goes', () => {
+        const speech = { code: CINEMATIC_OP.SPEECH, params: [100, 1, 0, 0, -1, 36, 0], text: 'Hi' };
+
+        render(<WiredCinematicView />);
+        receive([control(false), speech]);
+        act(() => useWiredCinematicStore.getState().reset());
+        expect(screen.queryByTestId('wired-cinematic-bubble-closing')).toBeNull();
+
+        vi.stubGlobal('matchMedia', () => ({ matches: true }));
+        receive([control(false), speech]);
+        receive([{ code: CINEMATIC_OP.CLOSE_SPEECH, params: [100, 1], text: '' }]);
+        expect(screen.queryByTestId('wired-cinematic-bubble')).toBeNull();
+        expect(screen.queryByTestId('wired-cinematic-bubble-closing')).toBeNull();
+        vi.unstubAllGlobals();
+    });
+
     it('times a bubble out with result 1, and a replaced one sends nothing', () => {
         render(<WiredCinematicView />);
         receive([control(false), { code: CINEMATIC_OP.SPEECH, params: [100, 1, 1000, 0, -1, 40, 0], text: 'Old' }]);

@@ -83,6 +83,7 @@ describe('leaderboard editor sends the variable list ids (AIR VariableLeaderboar
 
         expect(screen.getByTestId('leaderboard-filter')).toBeChecked();
         expect(baseProps.validate()).toBe(true);
+        expect(useWiredLeaderboardStore.getState().editChoices).toEqual([{ variableId: 'user:900', displayName: 'Wins' }]);
         baseProps.save();
 
         // Only the stacked variable keeps its name (900 = "Wins"); the filter is the team variable.

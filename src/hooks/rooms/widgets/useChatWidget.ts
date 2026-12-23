@@ -25,6 +25,7 @@ import {
     GetConfigurationValue,
     GetRoomObjectScreenLocation,
     type IRoomChatSettings,
+    isNotificationChatStyle,
     LocalizeText,
     loadEmojiShortcodes,
     PlaySound,
@@ -85,8 +86,9 @@ const useChatWidgetState = () => {
         (chatMessage: ChatBubbleMessage, originalText: string, translatedText: string, detectedLanguage: string, targetLanguage: string) => {
             const resolvedOriginalText = originalText || chatMessage.text || '';
             const resolvedTranslatedText = translatedText || resolvedOriginalText;
-            const originalFormattedText = RoomChatFormatter(resolvedOriginalText);
-            const translatedFormattedText = RoomChatFormatter(resolvedTranslatedText);
+            const wiredMarkup = isNotificationChatStyle(chatMessage.styleId);
+            const originalFormattedText = RoomChatFormatter(resolvedOriginalText, wiredMarkup);
+            const translatedFormattedText = RoomChatFormatter(resolvedTranslatedText, wiredMarkup);
 
             chatMessage.text = resolvedOriginalText;
             chatMessage.formattedText = originalFormattedText;
@@ -263,7 +265,8 @@ const useChatWidgetState = () => {
             chatType === RoomSessionChatEvent.CHAT_TYPE_SHOUT;
         const outgoingTranslation = isTranslatableChatType && userData.webID === ownUserId ? consumeOutgoingTranslation(text) : null;
         const originalText = outgoingTranslation?.originalText || text;
-        const formattedText = RoomChatFormatter(originalText);
+        const isBotLine = userType === RoomObjectType.BOT || userType === RoomObjectType.RENTABLE_BOT;
+        const formattedText = RoomChatFormatter(originalText, isBotLine || isNotificationChatStyle(styleId));
         const color = avatarColor && (`#${avatarColor.toString(16).padStart(6, '0')}` || null);
 
         const chatMessage = new ChatBubbleMessage(

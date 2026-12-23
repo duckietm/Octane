@@ -1,4 +1,4 @@
-import { GetRenderer } from '@octane/renderer';
+import { GetRoomEngine } from '@octane/renderer';
 import { type FC, useEffect, useRef } from 'react';
 import { CINEMATIC_FX, cinematicFxLevel, type ICinematicFx } from '../../../../api/wired/WiredCinematic';
 import { useWiredCinematicStore } from '../../../../hooks/wired/wiredCinematicStore';
@@ -35,32 +35,27 @@ export const cinematicFxOpacity = (type: number, level: number, now: number): nu
     }
 };
 
-/** Dizziness: the room view wobbles (AIR x = sin(t·0.0018)·36·s, y = sin(t·0.0024)·18·s). */
-export const cinematicWobble = (level: number, now: number): { x: number; y: number } => ({
-    x: Math.round(Math.sin(now * 0.0018) * 36 * level),
-    y: Math.round(Math.sin(now * 0.0024) * 18 * level)
-});
-
-const roomCanvas = (): HTMLCanvasElement | null => {
+/** Dizziness: the room camera sways the room itself, so it scales with the zoom and leaves no bare edge. */
+const swayCamera = (roomId: number, level: number): void => {
     try {
-        return (GetRenderer()?.canvas as HTMLCanvasElement) ?? null;
+        GetRoomEngine()?.swayCinematicCamera?.(roomId, level);
     } catch {
-        return null;
+        return;
     }
 };
 
 /**
  * The camera fx of op 75 drawn over the room in CSS: damage, poison, flash, heal, shock and low health as coloured
- * fills and vignettes, blur as a backdrop blur, dizziness as a wobble of the room canvas. One layer per type, its
+ * fills and vignettes, blur as a backdrop blur, dizziness as a sway of the room camera. One layer per type, its
  * opacity set each frame from the fx's envelope; finished fx leave the store.
  */
-export const WiredCinematicFxView: FC<{ fx: readonly ICinematicFx[] }> = ({ fx }) => {
+export const WiredCinematicFxView: FC<{ fx: readonly ICinematicFx[]; roomId: number }> = ({ fx, roomId }) => {
     const layers = useRef<Map<number, HTMLDivElement>>(new Map());
 
     useEffect(() => {
         let frame = 0;
         let lastPrune = 0;
-        const canvas = roomCanvas();
+        const dizzy = fx.some((entry) => entry.type === CINEMATIC_FX.DIZZINESS);
 
         const draw = () => {
             const now = Date.now();
@@ -70,12 +65,7 @@ export const WiredCinematicFxView: FC<{ fx: readonly ICinematicFx[] }> = ({ fx }
                 const layer = layers.current.get(entry.type);
 
                 if (entry.type === CINEMATIC_FX.DIZZINESS) {
-                    if (canvas) {
-                        const wobble = cinematicWobble(level, now);
-
-                        canvas.style.translate = level > 0 ? `${wobble.x}px ${wobble.y}px` : '';
-                    }
-
+                    swayCamera(roomId, level);
                     continue;
                 }
 
@@ -100,14 +90,14 @@ export const WiredCinematicFxView: FC<{ fx: readonly ICinematicFx[] }> = ({ fx }
             frame = window.requestAnimationFrame(draw);
         };
 
-        frame = window.requestAnimationFrame(draw);
+        draw();
 
         return () => {
             window.cancelAnimationFrame(frame);
 
-            if (canvas) canvas.style.translate = '';
+            if (dizzy) swayCamera(roomId, 0);
         };
-    }, [fx]);
+    }, [fx, roomId]);
 
     return (
         <div aria-hidden="true" className="octane-wired-cinematic__fx" data-testid="wired-cinematic-fx">

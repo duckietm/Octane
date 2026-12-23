@@ -107,4 +107,34 @@ describe('WiredUIKeyboardView', () => {
 
         expect(sentInputs()).toEqual(['key_b']);
     });
+
+    it('leaves the keys to a text field that is being typed in', () => {
+        const input = document.body.appendChild(document.createElement('input'));
+
+        input.focus();
+        render(<WiredUIKeyboardView window={show()} />);
+        key('keyDown', 32);
+
+        expect(sentInputs()).toEqual([]);
+        input.remove();
+    });
+
+    it('gives the keys to the keyboard shown last, and only to that one', () => {
+        const sentFurni = () => mocks.send.mock.calls.map(([composer]) => composer.getMessageArray()[0]);
+        const first = show();
+        const { rerender } = render(<WiredUIKeyboardView key={9} window={first} />);
+        const second = show({ furniId: 10 }) && useWiredUIStore.getState().windows[10];
+
+        rerender(
+            <>
+                <WiredUIKeyboardView key={9} window={first} />
+                <WiredUIKeyboardView key={10} window={second} />
+            </>
+        );
+        mocks.send.mockClear();
+        key('keyDown', 32);
+        key('keyUp', 32);
+
+        expect(sentFurni()).toEqual([10]);
+    });
 });

@@ -1,5 +1,5 @@
 import type { IWiredLeaderboardChoice, IWiredLeaderboardColumn, IWiredLeaderboardRow } from '@octane/renderer';
-import { type FC, type MouseEvent as ReactMouseEvent, useEffect, useRef, useState } from 'react';
+import { type FC, type PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from 'react';
 import { AddAnimationTickerCallback, GetRoomTileScreenLocation, GetUserProfile, localizeWithFallback } from '../../../../api';
 import {
     formatLeaderboardTime,
@@ -47,15 +47,10 @@ export interface WiredLeaderboardPanelViewProps {
 }
 
 const TILE_STEP_X = 32;
-const ROW_HEIGHT = 20;
+const ROW_HEIGHT = 25;
 
-/** Usernames and texts read from the left, numbers line up on the right, times sit centred. */
-const columnAlign = (type: number): string => {
-    if (type === LeaderboardColumnType.USERNAME || type === LeaderboardColumnType.TEXT_CONNECTION) return 'is-left';
-    if (type === LeaderboardColumnType.VALUE) return 'is-right';
-
-    return 'is-center';
-};
+/** Usernames read from the left, every other column sits centred. */
+const columnAlign = (type: number): string => (type === LeaderboardColumnType.USERNAME ? 'is-left' : 'is-center');
 const TILE_STEP_Y = 16;
 
 /**
@@ -176,31 +171,36 @@ export const WiredLeaderboardPanelView: FC<WiredLeaderboardPanelViewProps> = (pr
 
     useEffect(() => () => stopDragRef.current?.(), []);
 
-    const startDrag = (event: ReactMouseEvent) => {
-        if (!onRelocate || event.button !== 0) return;
+    const startDrag = (event: ReactPointerEvent) => {
+        if (!onRelocate || event.button !== 0 || (event.target as Element).closest?.('button')) return;
 
         event.preventDefault();
 
         const start = { ...locationRef.current };
         const startX = event.clientX;
         const startY = event.clientY;
+        const pointerId = event.pointerId;
 
-        const move = (moveEvent: MouseEvent) => {
+        const move = (moveEvent: PointerEvent) => {
+            if (moveEvent.pointerId !== pointerId) return;
+
             const scale = scaleRef.current || 1;
 
             onRelocate(relocateLeaderboard(start, (moveEvent.clientX - startX) / scale, (moveEvent.clientY - startY) / scale));
         };
         const stop = () => {
-            window.removeEventListener('mousemove', move);
-            window.removeEventListener('mouseup', stop);
+            window.removeEventListener('pointermove', move);
+            window.removeEventListener('pointerup', stop);
+            window.removeEventListener('pointercancel', stop);
             window.removeEventListener('blur', stop);
             stopDragRef.current = null;
         };
 
         stopDragRef.current?.();
         stopDragRef.current = stop;
-        window.addEventListener('mousemove', move);
-        window.addEventListener('mouseup', stop);
+        window.addEventListener('pointermove', move);
+        window.addEventListener('pointerup', stop);
+        window.addEventListener('pointercancel', stop);
         window.addEventListener('blur', stop);
     };
 
@@ -238,8 +238,9 @@ export const WiredLeaderboardPanelView: FC<WiredLeaderboardPanelViewProps> = (pr
                 className={`octane-wired-leaderboard${dimmed ? ' octane-wired-leaderboard--dimmed' : ''}${onRelocate ? ' octane-wired-leaderboard--editing' : ''}`}
                 style={{ visibility: 'hidden', width }}
                 data-testid="leaderboard-panel"
+                onPointerDown={startDrag}
             >
-                <div className="octane-wired-leaderboard__head" onMouseDown={startDrag}>
+                <div className="octane-wired-leaderboard__head">
                     <div className="octane-wired-leaderboard__heading">
                         <div className={`octane-wired-leaderboard__title${shownTitle.trim().length ? '' : ' is-placeholder'}`}>
                             {shownTitle.trim().length ? shownTitle : localizeWithFallback('wiredfurni.variable_leaderboard.untitled', 'Leaderboard')}
@@ -260,12 +261,11 @@ export const WiredLeaderboardPanelView: FC<WiredLeaderboardPanelViewProps> = (pr
                     {choices.length > 1 && (
                         <BaseButton
                             type="button"
+                            aria-expanded={choicesOpen}
+                            aria-label={localizeWithFallback('wiredfurni.params.variables.variable_selection', 'Select variable:')}
                             className="octane-wired-leaderboard__choice-toggle"
-                            onMouseDown={(event) => event.stopPropagation()}
                             onClick={() => setChoicesOpen((open) => !open)}
-                        >
-                            ▾
-                        </BaseButton>
+                        />
                     )}
                 </div>
                 {choicesOpen && choices.length > 1 && (
@@ -285,74 +285,73 @@ export const WiredLeaderboardPanelView: FC<WiredLeaderboardPanelViewProps> = (pr
                         ))}
                     </div>
                 )}
-                <div className="octane-wired-leaderboard__headers">
-                    <div style={{ width: LEADERBOARD_RANK_GUTTER }}>#</div>
-                    {columns.map((column, index) => (
-                        <div key={index} className={columnAlign(column.type)} style={{ width: LEADERBOARD_COLUMN_PIXELS[column.width] }}>
-                            {column.label}
-                        </div>
-                    ))}
-                </div>
-                <div className="octane-wired-leaderboard__rows" style={{ height: entriesPerPage * ROW_HEIGHT }}>
-                    {(empty || loading) && (
-                        <div className="octane-wired-leaderboard__state">
-                            {loading && !empty
-                                ? localizeWithFallback('wiredfurni.variable_leaderboard.loading', 'Loading...')
-                                : localizeWithFallback('wiredfurni.variable_leaderboard.no_entries', 'No entries yet')}
-                        </div>
-                    )}
-                    {rows.map((row, position) => (
-                        <div key={`${row.rank}-${row.userId}`} className={`octane-wired-leaderboard__row${position % 2 ? ' is-odd' : ''}`}>
-                            <div className="octane-wired-leaderboard__rank" style={{ width: LEADERBOARD_RANK_GUTTER }}>
-                                {row.rank}
+                <div className="octane-wired-leaderboard__content">
+                    <div className="octane-wired-leaderboard__headers">
+                        <div style={{ width: LEADERBOARD_RANK_GUTTER }}>#</div>
+                        {columns.map((column, index) => (
+                            <div key={index} className={columnAlign(column.type)} style={{ width: LEADERBOARD_COLUMN_PIXELS[column.width] }}>
+                                {column.label}
                             </div>
-                            {columns.map((column, index) =>
-                                column.type === LeaderboardColumnType.USERNAME ? (
-                                    <BaseButton
-                                        type="button"
-                                        key={index}
-                                        className="octane-wired-leaderboard__user"
-                                        style={{ width: LEADERBOARD_COLUMN_PIXELS[column.width] }}
-                                        onClick={() => GetUserProfile(row.userId)}
-                                    >
-                                        <div className="octane-wired-leaderboard__face">
-                                            {row.figure && (
-                                                <LayoutAvatarImageView figure={row.figure} headOnly compactHead compactHeadSize={18} direction={2} />
-                                            )}
-                                        </div>
-                                        <span>{row.username}</span>
-                                    </BaseButton>
-                                ) : (
-                                    <div
-                                        key={index}
-                                        className={`octane-wired-leaderboard__cell ${columnAlign(column.type)}`}
-                                        style={{ width: LEADERBOARD_COLUMN_PIXELS[column.width] }}
-                                    >
-                                        {cellText(row, column.type, now)}
-                                    </div>
-                                )
-                            )}
-                        </div>
-                    ))}
-                    {Array.from({ length: Math.max(0, entriesPerPage - rows.length) }, (_, i) => (
-                        <div key={`empty-${i}`} className={`octane-wired-leaderboard__row is-empty${(rows.length + i) % 2 ? ' is-odd' : ''}`} />
-                    ))}
-                </div>
-                <div className="octane-wired-leaderboard__pager">
-                    <BaseButton type="button" disabled={page <= 0} onClick={() => onMovePage?.(-1)}>
-                        ‹
-                    </BaseButton>
-                    <span>
-                        {localizeWithFallback(
-                            'wiredfurni.variable_leaderboard.page',
-                            `Page ${page + 1} / ${pages}`,
-                            ['page', 'pages'],
-                            [String(page + 1), String(pages)]
+                        ))}
+                    </div>
+                    <div className="octane-wired-leaderboard__rows" style={{ height: entriesPerPage * ROW_HEIGHT }}>
+                        {(empty || loading) && (
+                            <div className="octane-wired-leaderboard__state">
+                                {loading && !empty
+                                    ? localizeWithFallback('wiredfurni.variable_leaderboard.loading', 'Loading...')
+                                    : localizeWithFallback('wiredfurni.variable_leaderboard.no_entries', 'No entries yet')}
+                            </div>
                         )}
-                    </span>
-                    <BaseButton type="button" disabled={page + 1 >= pages} onClick={() => onMovePage?.(1)}>
-                        ›
-                    </BaseButton>
+                        {rows.map((row, position) => (
+                            <div key={`${row.rank}-${row.userId}`} className={`octane-wired-leaderboard__row${position % 2 ? ' is-odd' : ''}`}>
+                                <div className="octane-wired-leaderboard__rank" style={{ width: LEADERBOARD_RANK_GUTTER }}>
+                                    {row.rank}
+                                </div>
+                                {columns.map((column, index) =>
+                                    column.type === LeaderboardColumnType.USERNAME ? (
+                                        <BaseButton
+                                            type="button"
+                                            key={index}
+                                            className="octane-wired-leaderboard__user"
+                                            style={{ width: LEADERBOARD_COLUMN_PIXELS[column.width] }}
+                                            onClick={() => GetUserProfile(row.userId)}
+                                        >
+                                            <div className="octane-wired-leaderboard__face">
+                                                {row.figure && (
+                                                    <LayoutAvatarImageView figure={row.figure} headOnly compactHead compactHeadSize={24} direction={2} />
+                                                )}
+                                            </div>
+                                            <span>{row.username}</span>
+                                        </BaseButton>
+                                    ) : (
+                                        <div
+                                            key={index}
+                                            className={`octane-wired-leaderboard__cell ${columnAlign(column.type)}`}
+                                            style={{ width: LEADERBOARD_COLUMN_PIXELS[column.width] }}
+                                        >
+                                            {cellText(row, column.type, now)}
+                                        </div>
+                                    )
+                                )}
+                            </div>
+                        ))}
+                    </div>
+                    <div className="octane-wired-leaderboard__pager">
+                        <BaseButton type="button" disabled={page <= 0} onClick={() => onMovePage?.(-1)}>
+                            {'<'}
+                        </BaseButton>
+                        <span>
+                            {localizeWithFallback(
+                                'wiredfurni.variable_leaderboard.page',
+                                `Page ${page + 1} / ${pages}`,
+                                ['page', 'pages'],
+                                [String(page + 1), String(pages)]
+                            )}
+                        </span>
+                        <BaseButton type="button" disabled={page + 1 >= pages} onClick={() => onMovePage?.(1)}>
+                            {'>'}
+                        </BaseButton>
+                    </div>
                 </div>
             </div>
         </NativeTextTree>

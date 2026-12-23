@@ -1,13 +1,15 @@
 /* @vitest-environment jsdom */
 
 import { RoomChatSettings } from '@octane/renderer';
-import { cleanup, render } from '@testing-library/react';
+import { cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ChatBubbleMessage } from '../../../../api/room/widgets/ChatBubbleMessage';
 import { ChatWidgetMessageView } from './ChatWidgetMessageView';
 
+const { selectRoomObject } = vi.hoisted(() => ({ selectRoomObject: vi.fn() }));
+
 vi.mock('@octane/renderer', () => ({
-    GetRoomEngine: () => ({ selectRoomObject: vi.fn() }),
+    GetRoomEngine: () => ({ selectRoomObject }),
     RoomChatSettings: { CHAT_BUBBLE_WIDTH_WIDE: 0, CHAT_BUBBLE_WIDTH_NORMAL: 1, CHAT_BUBBLE_WIDTH_THIN: 2 },
     RoomObjectCategory: { UNIT: 100 }
 }));
@@ -51,5 +53,26 @@ describe('ChatWidgetMessageView hidden username', () => {
         expect(container.querySelector('.chat-bubble')).not.toBeNull();
         expect(container.querySelector('.message')?.textContent).toBe('hello');
         expect(container.querySelector('.pointer')).not.toBeNull();
+    });
+
+    it('a notification bubble has no speaker: no name, no pointer, not italic, and a click selects nobody', () => {
+        const bubble = (styleId: number) => {
+            const chat = new ChatBubbleMessage(1, 1, 42, 'hello', 'hello', 'Frank', { x: 100, y: 100 }, 1, styleId);
+            const { container } = renderBubble(chat);
+
+            fireEvent.click(container.querySelector('.bubble-container') as Element);
+
+            return container;
+        };
+
+        const notice = bubble(220);
+        expect(notice.querySelector('.username')).toBeNull();
+        expect(notice.querySelector('.pointer')).toBeNull();
+        expect(notice.querySelector('.message')).not.toHaveClass('italic');
+        expect(selectRoomObject).not.toHaveBeenCalled();
+
+        const whisper = bubble(1);
+        expect(whisper.querySelector('.message')).toHaveClass('italic');
+        expect(selectRoomObject).toHaveBeenCalledTimes(1);
     });
 });

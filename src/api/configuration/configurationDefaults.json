@@ -291,6 +291,7 @@
     "stories.image_url_base": "",
     "wired.action.kick.from.room.max.length": 100,
     "wired.timezones": [],
+    "wired.ui.safety.ignore.enabled": true,
     "wired.selfdonation.enabled": false,
     "wired.selfdonation.max.amount": 500,
     "wired.furni_highlight.darken_levels": [],

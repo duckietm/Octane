@@ -504,6 +504,9 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
         setIsPositioned(true);
     }, [uniqueKey, clampPosition, hasInitialPosition, handheldActive]);
 
+    const windowX = Math.round(offset.x + delta.x);
+    const windowY = Math.round(offset.y + delta.y);
+
     return createPortal(
         <div
             ref={elementRef}
@@ -520,9 +523,8 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
                 ...(handheldActive && handheldFrame ? ({ '--octane-handheld-scale': String(handheldFrame.scale) } as CSSProperties) : null),
                 left: 0,
                 top: 0,
-                transform: `translate3d(${Math.round(offset.x + delta.x)}px, ${Math.round(offset.y + delta.y)}px, 0)`,
+                transform: isDragging ? `translate3d(${windowX}px, ${windowY}px, 0)` : `translate(${windowX}px, ${windowY}px)`,
                 willChange: isDragging ? 'transform' : undefined,
-                backfaceVisibility: 'hidden',
                 visibility: isPositioned ? 'visible' : 'hidden'
             }}
             onMouseDownCapture={onMouseDown}

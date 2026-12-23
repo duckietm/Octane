@@ -69,6 +69,7 @@ const trading = (overrides: Record<string, unknown> = {}) => ({
     ...overrides
 });
 
+const setListNeeded = vi.fn();
 const chair = group(30, 'Chair', [11, 12]);
 const goldBar = group(90, 'Gold bar', [21, 22, 23]);
 
@@ -80,10 +81,20 @@ beforeEach(() => {
         getFloorItemData: (id: number) => ({ className: CLASS_BY_TYPE[id] ?? '' }),
         getWallItemData: () => null
     } as any);
-    vi.mocked(useInventoryFurni).mockReturnValue({ groupItems: [chair, goldBar] } as any);
+    vi.mocked(useInventoryFurni).mockReturnValue({ groupItems: [chair, goldBar], setListNeeded } as any);
 });
 
 describe('InventoryWiredTradeView', () => {
+    it('asks for the furni list while it is open', () => {
+        vi.mocked(useWiredTrading).mockReturnValue(trading() as any);
+
+        const { unmount } = render(<InventoryWiredTradeView />);
+        expect(setListNeeded).toHaveBeenLastCalledWith(true);
+
+        unmount();
+        expect(setListNeeded).toHaveBeenLastCalledWith(false);
+    });
+
     it('a coin chest deposit offers credit furni from the inventory and shows the payment picture', () => {
         const state = trading({ offeredItems: [tableItem(21, 90), tableItem(22, 90)], offeredCredits: 100, canAccept: true });
         vi.mocked(useWiredTrading).mockReturnValue(state as any);

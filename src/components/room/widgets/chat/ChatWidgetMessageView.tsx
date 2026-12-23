@@ -1,6 +1,7 @@
 import { GetRoomEngine, RoomChatSettings, RoomObjectCategory } from '@octane/renderer';
 import { type CSSProperties, type FC, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { type ChatBubbleMessage, GetConfigurationValue, GetServerMentionAliases, localizeWithFallback } from '../../../../api';
+import { isNotificationChatStyle } from '../../../../api/room/widgets/NotificationChatStyles';
 import { getSpeechIndicatorColor } from '../../../../api/wired/WiredSpeechVisibility';
 import { UserIdentityView } from '../../../../common';
 import { useOnClickChat } from '../../../../hooks';
@@ -36,6 +37,8 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
     layout = 'room'
 }) => {
     const inHistory = layout === 'history';
+    const isNotice = isNotificationChatStyle(chat.styleId);
+    const hideUsername = chat.hideUsername || isNotice;
     const [isVisible, setIsVisible] = useState(false);
     const [chatTextSize, setChatTextSize] = useState<ChatTextSize>(() => chat?.textSize ?? getStoredChatTextSize());
     const elementRef = useRef<HTMLDivElement>(null);
@@ -179,7 +182,7 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
     }, [chat]);
 
     const speechIndicatorColor = getSpeechIndicatorColor(chat.speechIndicatorColor);
-    const messageClassName = `message [overflow-wrap:anywhere] break-words${chat.type === 1 ? ' italic text-[#595959]' : ''}${chat.type === 2 ? ' font-bold' : ''}`;
+    const messageClassName = `message [overflow-wrap:anywhere] break-words${chat.type === 1 && !isNotice ? ' italic text-[#595959]' : ''}${chat.type === 2 ? ' font-bold' : ''}`;
 
     return (
         <div
@@ -187,7 +190,7 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
             className={`bubble-container chat-text-size ${inHistory ? 'octane-chat-history-bubble relative' : 'newbubblehe absolute'} ${isVisible ? 'visible' : 'invisible'} w-max select-none pointer-events-auto`}
             style={{ '--chat-text-size': `${CHAT_TEXT_SIZE_PIXELS[chatTextSize]}px` } as CSSProperties}
             onClick={() => {
-                if (!inHistory) GetRoomEngine().selectRoomObject(chat.roomId, chat.senderId, RoomObjectCategory.UNIT);
+                if (!inHistory && !isNotice) GetRoomEngine().selectRoomObject(chat.roomId, chat.senderId, RoomObjectCategory.UNIT);
             }}
         >
             {chat.styleId === 0 && (
@@ -216,9 +219,9 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
                 <div className="chat-content py-1.25 px-1.5 ml-6.75 leading-none min-h-6.25">
                     {!chat.showTranslation && (
                         <ChatNativeContent
-                            measureKey={`${chat.username}|${chat.hideUsername}|${chat.type}|${chat.styleId}|${chatTextSize}|${bubbleWidth}|${formattedText}`}
+                            measureKey={`${chat.username}|${hideUsername}|${chat.type}|${chat.styleId}|${chatTextSize}|${bubbleWidth}|${formattedText}`}
                         >
-                            {!chat.hideUsername && (
+                            {!hideUsername && (
                                 <UserIdentityView
                                     className="mr-1 align-middle"
                                     displayOrder={chat.displayOrder}
@@ -238,7 +241,7 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
                             <span className={`${messageClassName} align-middle`} dangerouslySetInnerHTML={{ __html: formattedText }} onClick={onClickChat} />
                         </ChatNativeContent>
                     )}
-                    {chat.showTranslation && !chat.hideUsername && (
+                    {chat.showTranslation && !hideUsername && (
                         <UserIdentityView
                             className="mr-1 align-middle"
                             displayOrder={chat.displayOrder}
@@ -272,7 +275,7 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
                         </div>
                     )}
                 </div>
-                {showPointer && (
+                {showPointer && !isNotice && (
                     <div className="pointer absolute translate-x-[-50%] w-2.25 h-1.5 -bottom-1.25" style={{ left: 'var(--chat-pointer-x, 50%)' }} />
                 )}
             </div>
