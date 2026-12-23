@@ -13,7 +13,10 @@ export type RadioStation = {
 
 const RECONNECT_DELAYS_MS = [250, 1000, 3000, 8000];
 const STABLE_PLAYBACK_RESET_MS = 10_000;
-/** A stream that has not started yet is buffering, not frozen: it gets this long before a reload. */
+/**
+ * A stream that has not started yet is reloaded only when no data came in for this long: one that is still
+ * receiving data is buffering (some browsers need close to a minute), and a reload would only start that over.
+ */
 const START_TIMEOUT_MS = 20_000;
 
 const errorName = (error: unknown): string => (error as DOMException)?.name ?? String(error);
@@ -36,6 +39,7 @@ export const useRadioState = () => {
     const watchdogTimeRef = useRef({ time: -1, stuckTicks: 0 });
     const startedRef = useRef(false);
     const loadRequestedAtRef = useRef(0);
+    const lastProgressAtRef = useRef(0);
     /** Counts our loads: a play() whose load is no longer the latest was replaced by us, not refused. */
     const loadGenerationRef = useRef(0);
     const awaitingGestureRef = useRef(false);
@@ -46,6 +50,7 @@ export const useRadioState = () => {
         startedRef.current = false;
         awaitingGestureRef.current = false;
         loadRequestedAtRef.current = Date.now();
+        lastProgressAtRef.current = Date.now();
         watchdogTimeRef.current = { time: -1, stuckTicks: 0 };
         audio.src = station.url;
         audio.load();
@@ -80,6 +85,7 @@ export const useRadioState = () => {
             if (!audioRef.current || !intentRef.current || !awaitingGestureRef.current) return;
 
             awaitingGestureRef.current = false;
+            lastProgressAtRef.current = Date.now();
             void audioRef.current
                 .play()
                 .then(() => setIsPlaying(true))
@@ -163,6 +169,9 @@ export const useRadioState = () => {
             if (intentRef.current) setIsPlaying(true);
         });
 
+        audio.addEventListener('progress', () => {
+            lastProgressAtRef.current = Date.now();
+        });
         audio.addEventListener('ended', scheduleReconnect);
         audio.addEventListener('error', () => {
             console.warn('[Radio] stream error:', audio.error?.code ?? 'unknown', audio.error?.message ?? '');
@@ -189,9 +198,9 @@ export const useRadioState = () => {
             }
 
             if (!startedRef.current) {
-                // Still buffering the first seconds (currentTime stays 0), or a start that nothing will finish.
-                if (Date.now() - loadRequestedAtRef.current >= START_TIMEOUT_MS) {
-                    console.warn('[Radio] the stream did not start in time, reloading');
+                // Still buffering (currentTime stays 0 while data comes in), or a start that no data arrives for.
+                if (Date.now() - lastProgressAtRef.current >= START_TIMEOUT_MS) {
+                    console.warn('[Radio] no stream data came in, reloading');
                     scheduleReconnect();
                 }
                 return;

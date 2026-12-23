@@ -83,6 +83,43 @@ describe('useRadioState', () => {
         expect(loads).toBe(2);
     });
 
+    it('does not restart a stream that is still receiving data, however long it takes to start', async () => {
+        const { result } = await start();
+        const audio = document.querySelector('audio') as HTMLAudioElement;
+
+        for (let second = 0; second < 60; second += 5) {
+            await act(async () => {
+                audio.dispatchEvent(new Event('progress'));
+                await vi.advanceTimersByTimeAsync(5_000);
+            });
+        }
+
+        expect(loads).toBe(1);
+
+        act(() => {
+            audio.dispatchEvent(new Event('playing'));
+        });
+
+        expect(result.current.isPlaying).toBe(true);
+    });
+
+    it('does not reload the stream right after the click that let it play', async () => {
+        playResult = () => Promise.reject(domError('NotAllowedError'));
+        await start();
+
+        await act(async () => {
+            await vi.advanceTimersByTimeAsync(30_000);
+        });
+
+        playResult = () => new Promise<void>(() => {});
+        await act(async () => {
+            window.dispatchEvent(new Event('pointerdown'));
+            await vi.advanceTimersByTimeAsync(5_000);
+        });
+
+        expect(loads).toBe(1);
+    });
+
     it('reloads a stream that froze after it was playing', async () => {
         await start();
 
